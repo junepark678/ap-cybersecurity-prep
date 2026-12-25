@@ -1,0 +1,4266 @@
+{
+  "format": 1,
+  "id": "fx-trainer",
+  "items": [
+    {
+      "id": "x-fx-trainer-001",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-002",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-003",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-004",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-005",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-006",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-007",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-008",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-009",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-010",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-011",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-012",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-013",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-014",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-015",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [
+          "1.A"
+        ],
+        "code": "2.A"
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-016",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-017",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-018",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-019",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-020",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-021",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-022",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-023",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-024",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-025",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-026",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-027",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-028",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-029",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-030",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-031",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": [
+        {
+          "type": "paragraph",
+          "text": "A community workshop lent tools to neighbors. A sign-out board helped volunteers notice which items needed maintenance."
+        }
+      ],
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-032",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": [
+        {
+          "type": "paragraph",
+          "text": "A small observatory opens once each month. Visitors compare the same stars at different seasons using a rotating paper chart."
+        }
+      ],
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-033",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": [
+        {
+          "type": "paragraph",
+          "text": "A greenhouse labels each tray with its planting date. Staff found that the labels reduced mix-ups during busy weeks."
+        }
+      ],
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-034",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": [
+        {
+          "type": "paragraph",
+          "text": "A ferry crew logs wind direction at each crossing. Over time, the notes helped them choose safer docking approaches."
+        }
+      ],
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-035",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": [
+        {
+          "type": "paragraph",
+          "text": "A neighborhood archive began recording the sounds of its market each spring. Volunteers noticed that the recordings changed as stalls moved, so they added a map to each file. The collection now helps residents compare how the public square has changed without treating one year as the only authentic version. The archivist calls the project a record of choices: each microphone location favors some sounds, each recording date captures one moment, and each map makes those decisions visible. When students use the archive, they first listen for recurring sounds, then consult the map and date before drawing conclusions. A bell near the west entrance appears in nearly every recording, but its volume varies with the microphone position. The archive therefore preserves both evidence and the limits of that evidence, inviting future listeners to ask what was recorded and what may have gone unheard."
+        }
+      ],
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-036",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": [
+        {
+          "type": "paragraph",
+          "text": "Text 1: A town should plant shade trees first along streets where pedestrians wait for buses, because those residents spend the most time exposed to afternoon heat."
+        },
+        {
+          "type": "paragraph",
+          "text": "Text 2: Planting should begin in locations where young trees can be watered reliably; without regular care, the trees least likely to survive may be the ones in greatest need."
+        }
+      ],
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-037",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": [
+        {
+          "type": "table",
+          "columns": [
+            "Route",
+            "Weekday riders",
+            "Weekend riders"
+          ],
+          "rows": [
+            [
+              "Harbor",
+              "42",
+              "31"
+            ],
+            [
+              "Garden",
+              "28",
+              "35"
+            ],
+            [
+              "Hill",
+              "19",
+              "12"
+            ]
+          ],
+          "alt": "Three bus routes and rider counts on weekdays and weekends."
+        }
+      ],
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-038",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": [
+        {
+          "type": "figure",
+          "src": "figures/fx-trainer-riders.svg",
+          "alt": "A line rises from 12 to 20 over four months.",
+          "long_description": "A simple line graph shows monthly visits to a community workshop: 12 in month one, 14 in month two, 17 in month three, and 20 in month four.",
+          "sha256": "bc91ed5f5fc379238675ef68d6b0fc260bb87bb4d2c73bfbeb7bfa1613cc906c"
+        }
+      ],
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-039",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-040",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-041",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-042",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-043",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-044",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-045",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-046",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "math-display",
+          "tex": "x^2-1=(x-1)(x+1)",
+          "alt": "x squared minus one factors into x minus one times x plus one"
+        },
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-047",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-048",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-049",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-050",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-051",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "math-display",
+          "tex": "x^2-1=(x-1)(x+1)",
+          "alt": "x squared minus one factors into x minus one times x plus one"
+        },
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-052",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-053",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-054",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-055",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-056",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "math-display",
+          "tex": "x^2-1=(x-1)(x+1)",
+          "alt": "x squared minus one factors into x minus one times x plus one"
+        },
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-057",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-058",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "Which conclusion is supported by the observations in the passage?"
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-059",
+      "rev": 1,
+      "difficulty": "medium",
+      "est_seconds": 60,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A workshop records 3 completed repairs over 2 hours. What is the average number of repairs per hour?"
+        }
+      ],
+      "answer": {
+        "kind": "numeric",
+        "accept": [
+          "3/2"
+        ],
+        "tolerance": null,
+        "entry": "plain",
+        "unit": null,
+        "near": [
+          {
+            "value": "-3/2",
+            "feedback": "Check the direction before simplifying.",
+            "trap": "sign-error"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    },
+    {
+      "id": "x-fx-trainer-060",
+      "rev": 1,
+      "difficulty": "hard",
+      "est_seconds": 75,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "paragraph",
+          "text": "A folder owner needs read, write, and execute permission; the group needs read and execute; other users get no access. Enter the nine-character permission string."
+        }
+      ],
+      "answer": {
+        "kind": "short",
+        "accept": [
+          "rwxr-x---"
+        ],
+        "normalize": "exact",
+        "format": "Enter nine permission characters.",
+        "keyboard": "text",
+        "near": [
+          {
+            "value": "rwxrwx---",
+            "feedback": "The group has one extra permission.",
+            "trap": "extra-permission"
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    }
+  ],
+  "sheets": [
+    {
+      "schema_version": 1,
+      "skill": "cy-1-1",
+      "rev": 1,
+      "title": "Understanding Social Engineering: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-001",
+        "x-fx-trainer-002"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "cy-1-2",
+      "rev": 1,
+      "title": "Suspicious Website Logins: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-006",
+        "x-fx-trainer-007"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "cy-1-3",
+      "rev": 1,
+      "title": "Best Practices for Public Networks: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-011",
+        "x-fx-trainer-012"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "bc-u1-limit-algebraic",
+      "rev": 1,
+      "title": "Limits of algebraic expressions: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-016",
+        "x-fx-trainer-017"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "bc-u1-continuity",
+      "rev": 1,
+      "title": "Continuity at a point and on an interval: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-021",
+        "x-fx-trainer-022"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "bc-u1-ivt",
+      "rev": 1,
+      "title": "Intermediate Value Theorem: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-026",
+        "x-fx-trainer-027"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "sat-rw-i-01",
+      "rev": 1,
+      "title": "Central Ideas and Details: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-031",
+        "x-fx-trainer-032"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "sat-rw-i-02",
+      "rev": 1,
+      "title": "Inferences: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-036",
+        "x-fx-trainer-037"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "sat-rw-i-03",
+      "rev": 1,
+      "title": "Command of Evidence: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-041",
+        "x-fx-trainer-042"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "sat-m-a-01",
+      "rev": 1,
+      "title": "Linear equations in one variable: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-046",
+        "x-fx-trainer-047"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "sat-m-a-02",
+      "rev": 1,
+      "title": "Linear functions: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-051",
+        "x-fx-trainer-052"
+      ],
+      "see_also": []
+    },
+    {
+      "schema_version": 1,
+      "skill": "sat-m-a-03",
+      "rev": 1,
+      "title": "Linear equations in two variables: focus sheet",
+      "minutes": 8,
+      "key_idea": [
+        {
+          "type": "paragraph",
+          "text": "A conclusion should fit the evidence and the question asked."
+        }
+      ],
+      "worked": [
+        {
+          "prompt": [
+            {
+              "type": "paragraph",
+              "text": "A sample rises from 12 visits to 20 visits."
+            }
+          ],
+          "steps": [
+            {
+              "do": [
+                {
+                  "type": "paragraph",
+                  "text": "Compare the beginning and ending values."
+                }
+              ],
+              "why": "The difference identifies the net change."
+            }
+          ],
+          "answer": [
+            {
+              "type": "paragraph",
+              "text": "Visits increased by 8."
+            }
+          ]
+        }
+      ],
+      "traps": [
+        {
+          "id": "reverse-evidence",
+          "wrong": "Reverse the direction of a relationship.",
+          "right": "Keep the observed direction."
+        },
+        {
+          "id": "extra-permission",
+          "wrong": "Allow one extra permission.",
+          "right": "Compare each position exactly."
+        }
+      ],
+      "checks": [
+        "x-fx-trainer-056",
+        "x-fx-trainer-057"
+      ],
+      "see_also": []
+    }
+  ]
+}

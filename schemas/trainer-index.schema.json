@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "https://apcy.invalid/schemas/trainer-index.schema.json", "title": "Compiled Trainer index",
+  "type": "object", "additionalProperties": false, "required": ["format", "content_version", "skills", "packs", "pools", "sheets", "voids"],
+  "properties": {
+    "format": {"const": 1}, "content_version": {"type": "string", "pattern": "^[a-f0-9]{8,64}$"}, "skills": {"type": "array", "items": {"$ref": "trainer-skills.schema.json#/$defs/skill"}},
+    "packs": {"type": "array", "items": {"type": "object", "required": ["id", "program", "file", "hash", "skills"], "additionalProperties": false, "properties": {"id": {"type": "string", "minLength": 1}, "program": {"$ref": "trainer-skills.schema.json#/$defs/program"}, "file": {"type": "string", "minLength": 1}, "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "skills": {"type": "array", "items": {"type": "string"}}}}},
+    "pools": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "object", "required": ["id", "rev", "d", "s"], "additionalProperties": false, "properties": {"id": {"$ref": "trainer-item.schema.json#/$defs/id"}, "rev": {"type": "integer", "minimum": 1}, "d": {"enum": ["e", "m", "h"]}, "s": {"type": "integer", "minimum": 10, "maximum": 300}, "n": {"type": "integer", "minimum": 1}}}}},
+    "sheets": {"type": "array", "items": {"type": "object", "required": ["skill", "rev", "title", "minutes"], "additionalProperties": false, "properties": {"skill": {"type": "string"}, "rev": {"type": "integer", "minimum": 1}, "title": {"type": "string", "minLength": 1}, "minutes": {"type": "integer", "minimum": 1, "maximum": 60}}}},
+    "voids": {"type": "array", "items": {"type": "object", "required": ["id", "revs"], "additionalProperties": false, "properties": {"id": {"$ref": "trainer-item.schema.json#/$defs/id"}, "revs": {"oneOf": [{"const": "all"}, {"type": "array", "items": {"type": "integer", "minimum": 1}}]}}}}
+  }
+}

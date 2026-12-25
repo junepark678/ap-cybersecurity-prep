@@ -47,6 +47,11 @@ SCHEMA_NAMES = (
     "versioned-questions",
     "versioned-answers",
     "versioned-route-keys",
+    "trainer-item",
+    "trainer-sheet",
+    "trainer-skills",
+    "trainer-pack",
+    "trainer-index",
 )
 
 

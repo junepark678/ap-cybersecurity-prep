@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "skill": "bc-u1-limit-algebraic",
+  "items": [
+    {
+      "id": "x-fx-trainer-01",
+      "rev": 1,
+      "difficulty": "easy",
+      "est_seconds": 45,
+      "tags": {
+        "lo": [],
+        "code": null
+      },
+      "passage": null,
+      "stem": [
+        {
+          "type": "math-inline",
+          "tex": "\\frac{3}{2}",
+          "alt": "three halves"
+        },
+        {
+          "type": "paragraph",
+          "text": "For synthetic skill Limits of algebraic expressions, inspect the supplied evidence and choose the conclusion that follows. Record 16 asks for one clear decision."
+        }
+      ],
+      "answer": {
+        "kind": "choice",
+        "order": "shuffle",
+        "options": [
+          {
+            "id": "a",
+            "correct": true,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The evidence supports the stated conclusion."
+              }
+            ],
+            "feedback": "This option matches the stated evidence."
+          },
+          {
+            "id": "b",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The conclusion reverses the observed relationship."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence.",
+            "trap": "reverse-evidence"
+          },
+          {
+            "id": "c",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice adds a fact not supplied."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          },
+          {
+            "id": "d",
+            "correct": false,
+            "content": [
+              {
+                "type": "paragraph",
+                "text": "The choice confuses a measure with its cause."
+              }
+            ],
+            "feedback": "This option does not match the stated evidence."
+          }
+        ]
+      },
+      "explanation": [
+        {
+          "type": "paragraph",
+          "text": "Compare the requested claim with the evidence, then eliminate choices that reverse it or add unsupported information."
+        }
+      ],
+      "origin": {
+        "kind": "authored",
+        "author": "synthetic-fixture"
+      },
+      "check": {
+        "kind": "blind"
+      }
+    }
+  ]
+}

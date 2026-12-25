@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "skill": "bc-u1-limit-algebraic",
+  "rev": 1,
+  "title": "Limits of algebraic expressions: focus sheet",
+  "minutes": 8,
+  "key_idea": [
+    {
+      "type": "paragraph",
+      "text": "A conclusion should fit the evidence and the question asked."
+    }
+  ],
+  "worked": [
+    {
+      "prompt": [
+        {
+          "type": "paragraph",
+          "text": "A sample rises from 12 visits to 20 visits."
+        }
+      ],
+      "steps": [
+        {
+          "do": [
+            {
+              "type": "paragraph",
+              "text": "Compare the beginning and ending values."
+            }
+          ],
+          "why": "The difference identifies the net change."
+        }
+      ],
+      "answer": [
+        {
+          "type": "paragraph",
+          "text": "Visits increased by 8."
+        }
+      ]
+    }
+  ],
+  "traps": [
+    {
+      "id": "reverse-evidence",
+      "wrong": "Reverse the direction of a relationship.",
+      "right": "Keep the observed direction."
+    },
+    {
+      "id": "extra-permission",
+      "wrong": "Allow one extra permission.",
+      "right": "Compare each position exactly."
+    }
+  ],
+  "checks": [
+    "x-fx-trainer-016",
+    "x-fx-trainer-017"
+  ],
+  "see_also": []
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "https://apcy.invalid/schemas/trainer-item.schema.json", "title": "Trainer authored items",
+  "type": "object", "additionalProperties": false, "required": ["schema_version", "skill", "items"],
+  "properties": {"schema_version": {"const": 1}, "skill": {"type": "string", "pattern": "^(?:cy|bc|sat)-(?:[a-z0-9]+-)*[a-z0-9]+(?![\\s\\S])"}, "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/item"}}},
+  "$defs": {
+    "id": {"type": "string", "pattern": "^(?:(?:(?:cy|bc|sat)(?:-[a-z0-9]+)+-(?:s[0-9]{2,3}|d[0-9]{2}|t[0-9]{1,2}[emh]-[0-9]{3}))|x-[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{3})(?![\\s\\S])"},
+    "blocks": {"type": "array", "minItems": 1, "items": {"oneOf": [
+      {"type": "object", "required": ["type", "text"], "additionalProperties": false, "properties": {"type": {"const": "paragraph"}, "text": {"type": "string", "minLength": 1, "not": {"pattern": "[Aa][Ll][Ll] of (?:the )?[Aa][Bb][Oo][Vv][Ee]|[Nn][Oo][Nn][Ee] of (?:the )?[Aa][Bb][Oo][Vv][Ee]"}}}},
+      {"type": "object", "required": ["type", "tex"], "additionalProperties": false, "properties": {"type": {"enum": ["math-inline", "math-display"]}, "tex": {"type": "string", "minLength": 1}, "alt": {"type": "string", "minLength": 1}}},
+      {"type": "object", "required": ["type", "columns", "rows", "alt"], "additionalProperties": false, "properties": {"type": {"const": "table"}, "columns": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}}, "rows": {"type": "array", "minItems": 1, "items": {"type": "array", "minItems": 2, "items": {"type": "string"}}}, "alt": {"type": "string", "minLength": 1}}},
+      {"type": "object", "required": ["type", "src", "sha256", "alt", "long_description"], "additionalProperties": false, "properties": {"type": {"const": "figure"}, "src": {"type": "string", "pattern": "^figures/[a-z0-9-]+\\.svg(?![\\s\\S])"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "alt": {"type": "string", "minLength": 1}, "long_description": {"type": "string", "minLength": 1}}}
+    ]}},
+    "feedback": {"type": "string", "minLength": 1, "not": {"pattern": "[Oo][Pp][Tt][Ii][Oo][Nn] [A-D]|[Cc][Hh][Oo][Ii][Cc][Ee] [A-D]"}}, "near": {"type": "array", "items": {"type": "object", "required": ["value", "feedback"], "additionalProperties": false, "properties": {"value": {"type": "string", "minLength": 1}, "feedback": {"$ref": "#/$defs/feedback"}, "trap": {"type": ["string", "null"]}}}},
+    "answer": {"oneOf": [
+      {"type": "object", "required": ["kind", "order", "options"], "additionalProperties": false, "properties": {"kind": {"const": "choice"}, "order": {"enum": ["shuffle", "fixed"]}, "options": {"type": "array", "minItems": 4, "maxItems": 4, "contains": {"type": "object", "properties": {"correct": {"const": true}}, "required": ["correct"]}, "minContains": 1, "maxContains": 1, "uniqueItems": true, "items": {"type": "object", "required": ["id", "correct", "content", "feedback"], "additionalProperties": false, "properties": {"id": {"enum": ["a", "b", "c", "d"]}, "correct": {"type": "boolean"}, "content": {"$ref": "#/$defs/blocks"}, "feedback": {"$ref": "#/$defs/feedback"}, "trap": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}}}}}},
+      {"type": "object", "required": ["kind", "accept", "tolerance", "entry", "unit", "near"], "additionalProperties": false, "properties": {"kind": {"const": "numeric"}, "accept": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^-?(?:[0-9]+(?:\\.[0-9]+)?|[0-9]+/[1-9][0-9]*)$"}}, "tolerance": {"type": ["string", "null"], "pattern": "^[0-9]+(?:\\.[0-9]+)?$"}, "entry": {"enum": ["plain", "sat"]}, "unit": {"type": ["string", "null"]}, "near": {"$ref": "#/$defs/near"}}},
+      {"type": "object", "required": ["kind", "accept", "normalize", "format", "keyboard", "near"], "additionalProperties": false, "properties": {"kind": {"const": "short"}, "accept": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "normalize": {"enum": ["exact", "case", "space"]}, "format": {"type": "string", "minLength": 1}, "keyboard": {"enum": ["text", "decimal"]}, "near": {"$ref": "#/$defs/near"}}}
+    ]},
+    "item": {"type": "object", "additionalProperties": false, "required": ["id", "rev", "difficulty", "est_seconds", "tags", "passage", "stem", "answer", "explanation", "origin", "check"], "properties": {
+      "id": {"$ref": "#/$defs/id"}, "rev": {"type": "integer", "minimum": 1}, "difficulty": {"enum": ["easy", "medium", "hard"]}, "est_seconds": {"type": "integer", "minimum": 10, "maximum": 300},
+      "tags": {"type": "object", "required": ["lo", "code"], "additionalProperties": false, "properties": {"lo": {"type": "array", "items": {"type": "string"}}, "code": {"type": ["string", "null"]}}}, "passage": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/blocks"}]}, "stem": {"$ref": "#/$defs/blocks"}, "answer": {"$ref": "#/$defs/answer"}, "explanation": {"$ref": "#/$defs/blocks"},
+      "origin": {"oneOf": [{"type": "object", "required": ["kind", "author"], "additionalProperties": false, "properties": {"kind": {"const": "authored"}, "author": {"type": "string", "minLength": 1}}}, {"type": "object", "required": ["kind", "from"], "additionalProperties": false, "properties": {"kind": {"const": "drill"}, "from": {"type": "string", "minLength": 1}}}]},
+      "check": {"oneOf": [{"type": "object", "required": ["kind"], "additionalProperties": false, "properties": {"kind": {"const": "blind"}}}, {"type": "object", "required": ["kind", "hook"], "additionalProperties": false, "properties": {"kind": {"const": "machine"}, "hook": {"type": "string", "minLength": 1}}}]}
+    }}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"skill": {"type": "string", "pattern": "^cy-"}}, "required": ["skill"]},
+      "then": {
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tags": {
+                  "type": "object",
+                  "properties": {"lo": {"type": "array", "minItems": 1}, "code": {"type": "string", "minLength": 1}}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
