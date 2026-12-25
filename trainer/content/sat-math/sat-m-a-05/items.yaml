@@ -34,7 +34,7 @@ items:
     stem:
       - type: figure
         src: figures/region.svg
-        sha256: 20f6f7467cb83cc69def413840951fca2ca370ec77432c64fae7888303340abd
+        sha256: dd9ec08d7f7e1c246f735e61c3b8e6ca389c9d7b5024744a6b6df6f98a5479d6
         alt: 'A dashed line in the xy-plane with the region on one side of it shaded.'
         long_description: 'The horizontal axis runs from −4 to 6 and the vertical axis from −6 to 6. A dashed line rises from lower left to upper right through (0, −3) and (3, 3). The region above and to the left of the line is shaded.'
         caption: 'The shaded region shows the solutions of an inequality.'
@@ -116,31 +116,25 @@ items:
     check: {kind: machine, hook: 'sat_math.m_a_05:s04'}
   - id: sat-m-a-05-s05
     rev: 1
-    difficulty: easy
+    difficulty: medium
     est_seconds: 60
     tags: {lo: [], code: null}
     passage: null
     stem:
       - type: paragraph
-        text: 'Tomas has $50 on a transit card and wants to keep at least $12 on it. Each trip takes $4 from the card.'
+        text: 'The numbers \(a\) and \(b\) satisfy \(a < b\), and \(c < 0\).'
       - type: paragraph
-        text: 'What is the greatest number of trips Tomas can take?'
+        text: 'Which inequality must be true?'
     answer:
-      kind: numeric
-      accept: ['9']
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-        - {value: '12', trap: partial-step, feedback: 'This spends nearly all of the money. Set aside the 12 dollars first.'}
-        - {value: '10', trap: boundary, feedback: 'Ten trips take 40 dollars and leave only 10.'}
-        - {value: '15', trap: direction, feedback: 'The 12 dollars are kept back, so they are taken from the 50, not added to it.'}
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'ac > bc'}], feedback: 'Multiplying both sides of a < b by a negative number turns the sign round.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'ac < bc'}], trap: no-flip, feedback: 'The sign keeps its direction only when the number multiplied is positive. With a = 1, b = 2 and c = -1 this reads -1 < -2.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'a - c > b - c'}], trap: direction, feedback: 'Taking the same number from both sides keeps the sign as it is, whatever the sign of the number.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '\frac{a}{c} < \frac{b}{c}'}], trap: no-flip, feedback: 'Dividing by a negative number turns the sign round too.'}
     explanation:
       - type: paragraph
-        text: 'With \(t\) trips, what is left must be at least 12.'
-      - {type: math-display, tex: '50 - 4t \ge 12'}
-      - {type: math-display, tex: 't \le 9.5'}
-      - type: paragraph
-        text: 'Trips are whole, so the greatest number is 9.'
+        text: 'Adding or subtracting keeps the sign. Multiplying or dividing by a negative number turns it round, so \(a < b\) becomes \(ac > bc\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_a_05:s05'}

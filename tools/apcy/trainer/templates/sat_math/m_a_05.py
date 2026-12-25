@@ -1,10 +1,24 @@
 r"""Linear inequalities in one or two variables.
 
 ``t1`` solves: which value satisfies a compound inequality and a plain solution set (easy); a
-negative coefficient, the least or greatest integer, and a count of integers (medium); a constant
-fixed by the solution set or by a point (hard). ``t2`` models: the inequality for a limit and a
-point of a system (easy), the most items that fit and the system for two limits (medium), and two
-limits joined (hard).
+negative coefficient, the least or greatest integer, a count of integers and a constant fixed by
+the solution set (medium); a constant in a point, a constant that leaves a system empty, and the
+extreme value of an expression (hard). ``t2`` models: the inequality for a limit and a point of a
+system (easy), the most items that fit and the system for two limits (medium), and two limits
+joined (hard).
+
+Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
+
+* ``_point_constant``: the coefficient is negative, so the sign turns, and the edge is not an
+  integer the question accepts; turning and rounding the right way are joined.
+* ``_strip``: the two lines are parallel, so the answer is about which lies over which, and the
+  equal case depends on both signs. Solving for x and y gets nowhere.
+* ``_extreme_expression``: finding the extreme x and putting it into the expression fails, since
+  the expression can take integer values between those of x.
+* ``_most_of_two``: the second condition has to be turned into the least number of the other
+  item before the money can be spent.
+* ``_system_constant``: one inequality bounds k from above and the other from below, and the
+  integers between them are what is asked.
 
 ``draw`` starts from the boundary. The solvers read the print and test numbers: an option is a
 solution set only if it is true at exactly the same points as the question's inequality, and
@@ -18,7 +32,7 @@ import re
 from fractions import Fraction
 from random import Random
 
-from apcy.trainer import mathwrite
+from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
     Draft,
@@ -59,22 +73,28 @@ def _bound(relation: str, value, var: str = "x") -> str:
 
 def _value_test(rng: Random) -> Draft:
     a, b = rng.randint(2, 5), c.nonzero(rng, -9, 9)
-    low = rng.randint(-15, 9)
+    low = rng.randint(-30, 22)
     high = low + rng.randint(4, 8)
     closed = rng.choice(((True, False), (False, True)))
     first, second = (LE if closed[0] else "<"), (LE if closed[1] else "<")
     key = rng.randint(low + 1, high - 1)
     below = rng.randrange(4)  # where the key stands among the four is drawn first
-    under = [low - n for n in (1, 2, 3, 5)]
-    over = [high + n for n in (1, 2, 3, 5)]
+    under = [low - n for n in (1, 2, 3, 4, 6, 9)]
+    over = [high + n for n in (1, 2, 3, 4, 6, 9)]
     end = low if not closed[0] else high  # the end that is left out
-    wrong = []
-    if (end == low and below) or (end == high and below < 3):
-        wrong.append(end)
     pools = (under, below), (over, 3 - below)
-    for pool, count in pools:
-        taken = sum((value < key) == (pool is under) for value in wrong)
-        wrong += rng.sample(pool, count - taken)
+    apart = rng.random() < 0.5  # is the key to be the value farthest from the mean of the four?
+    for _ in range(60):
+        wrong = []
+        if (end == low and below) or (end == high and below < 3):
+            wrong.append(end)
+        for pool, count in pools:
+            taken = sum((value < key) == (pool is under) for value in wrong)
+            wrong += rng.sample(pool, count - taken)
+        mean = Fraction(key + sum(wrong), 4)
+        stands = all(abs(key - mean) > abs(value - mean) for value in wrong)
+        if stands == apart or below in (1, 2):
+            break
 
     def why(value: int) -> tuple[str, str | None]:
         result = a * value + b
@@ -148,14 +168,19 @@ def _solve_positive(rng: Random) -> Draft:
 
 
 def _solve_negative(rng: Random) -> Draft:
-    a, x = -rng.randint(2, 9), c.nonzero(rng, -9, 9)
-    # Either sign, so the unflipped-constant value falls on both sides of the key.
-    size = -a * rng.randint(1, 4) if rng.random() < 0.6 else rng.randint(1, 30)
-    b = rng.choice((1, -1)) * size
+    a = -rng.randint(2, 9)
     relation = rng.choice(("<", ">", LE, GE))
-    right = a * x + b
-    other = Fraction(right + b, a)
-    if not right or abs(right) > 90 or other == x:
+    smaller = rng.random() < 0.4  # is the key to be the smaller of the two values in size?
+    for _ in range(200):
+        x = c.nonzero(rng, -9, 9)
+        # Either sign, so the unflipped-constant value falls on both sides of the key.
+        size = -a * rng.randint(1, 8) if rng.random() < 0.85 else rng.randint(1, 30)
+        b = rng.choice((1, -1)) * size
+        right = a * x + b
+        other = Fraction(right + b, a)
+        if right and abs(right) <= 90 and abs(other) != abs(x) and (abs(x) < abs(other)) == smaller:
+            break
+    else:
         raise Reject("plain numbers")
 
     def option(sign: str, value, feedback: str, correct=False, trap=None) -> Option:
@@ -326,8 +351,9 @@ def _constant_for_set(rng: Random) -> Draft:
 
 
 def _point_constant(rng: Random) -> Draft:
-    """(k, h) solves y rel mx + b: the constant is in the input, so the sign may turn."""
-    m, b = c.nonzero(rng, -7, 7), c.nonzero(rng, -12, 12)
+    """(k, h) solves y rel mx + b with m negative: the constant is in the input and the sign
+    turns."""
+    m, b = -rng.randint(2, 7), c.nonzero(rng, -12, 12)
     height = c.nonzero(rng, -20, 30)
     relation = rng.choice(("<", ">", LE, GE))
     edge = Fraction(height - b, m)
@@ -335,7 +361,7 @@ def _point_constant(rng: Random) -> Draft:
     shown = TURNED[relation] if m > 0 else relation
     least = shown in (">", GE)
     closed = shown in (LE, GE)
-    if abs(m) == 1 or height == b or (edge.denominator == 1 and rng.random() < 0.5):
+    if height == b or (edge.denominator == 1 and rng.random() < 0.5):
         raise Reject("an edge worth rounding")
     if least:
         key = arithmetic.ceil(edge) if closed else arithmetic.floor(edge) + 1
@@ -440,10 +466,72 @@ def _strip(rng: Random) -> Draft:
     )
 
 
+def _extreme_expression(rng: Random) -> Draft:
+    """An inequality in x, and the least or greatest integer value of kx + q."""
+    a, b = -rng.randint(2, 9), c.nonzero(rng, -20, 30)
+    right = c.nonzero(rng, -40, 50)
+    relation = rng.choice(("<", ">", LE, GE))
+    k, q = rng.choice((-1, 1)) * rng.randint(2, 6), c.nonzero(rng, -12, 12)
+    edge = Fraction(right - b, a)
+    for_x = TURNED[relation]  # a is negative
+    x_least = for_x in (">", GE)
+    closed = for_x in (LE, GE)
+    value_edge = k * edge + q
+    least = x_least == (k > 0)  # the expression runs with x, or against it when k < 0
+
+    def first_integer(bound: Fraction, up: bool, included: bool) -> int:
+        if up:
+            return arithmetic.ceil(bound) if included else arithmetic.floor(bound) + 1
+        return arithmetic.floor(bound) if included else arithmetic.ceil(bound) - 1
+
+    key = first_integer(value_edge, least, closed)
+    through_x = k * first_integer(edge, x_least, closed) + q
+    if edge.denominator == 1 or abs(edge) > 30 or through_x == key or abs(key) > 150:
+        raise Reject("an edge where the two roads differ")
+    word = "least" if least else "greatest"
+    expression = mathwrite.linear(k, q)
+    slips = [
+        (
+            through_x,
+            "This takes the extreme integer x first. The expression takes integer values that "
+            "no integer x gives.",
+            "partial-step",
+        ),
+        (
+            first_integer(value_edge, not least, closed),
+            "The sign was not turned on dividing by the negative number.",
+            "no-flip",
+        ),
+        (value_edge, "This is the edge. The question asks for an integer.", "boundary"),
+        (key + (-1 if least else 1), "This value is past the edge.", "boundary"),
+    ]
+    return Draft(
+        stem=[
+            math(f"{_side(a, b)} {relation} {right}", display=True),
+            paragraph(
+                rf"What is the {word} integer value of \({expression}\) if \(x\) satisfies "
+                "this inequality?"
+            ),
+        ],
+        answer=c.typed(key, slips),
+        explanation=[
+            paragraph(f"Dividing by {a} turns the sign round:"),
+            math(_bound(for_x, edge), display=True),
+            paragraph("Then bound the expression itself, not x:"),
+            math(
+                f"{expression} {for_x if k > 0 else TURNED[for_x]} {mathwrite.number(value_edge)}",
+                display=True,
+            ),
+            paragraph(f"The {word} integer in that range is {key}."),
+        ],
+        identity=f"expression {a} {b} {right} {relation} {k} {q}",
+    )
+
+
 FAMILIES = {
     "easy": (_value_test, _solve_positive),
-    "medium": (_solve_negative, _extreme_integer, _count_integers),
-    "hard": (_constant_for_set, _point_constant, _strip),
+    "medium": (_solve_negative, _extreme_integer, _count_integers, _constant_for_set),
+    "hard": (_point_constant, _strip, _extreme_expression),
 }
 
 
@@ -462,18 +550,18 @@ LIMITS = (
         "n",
         "crates it can carry",
         True,
-        (40, 120),
-        (15, 45),
+        (15, 60),
+        (15, 60),
         (500, 900),
     ),
     (
-        "A club needs at least ${limit} for a trip. It already has ${fixed} and sells plants for "
-        "${each} each.",
-        "p",
-        "plants it must sell",
+        "A swim team needs at least ${limit} for a meet. It already has ${fixed} and sells towels "
+        "for ${each} each.",
+        "t",
+        "towels it must sell",
         False,
-        (40, 200),
-        (4, 15),
+        (6, 30),
+        (6, 30),
         (300, 900),
     ),
     (
@@ -482,8 +570,8 @@ LIMITS = (
         "r",
         "rides she can take",
         True,
-        (5, 20),
-        (2, 8),
+        (3, 12),
+        (3, 12),
         (30, 80),
     ),
     (
@@ -492,8 +580,8 @@ LIMITS = (
         "s",
         "sessions that are needed",
         False,
-        (100, 600),
-        (80, 250),
+        (100, 400),
+        (100, 400),
         (1500, 3000),
     ),
 )
@@ -552,11 +640,23 @@ def _system_point(rng: Random) -> Draft:
         return true(y, first, m1 * x + b1), true(y, second, m2 * x + b2)
 
     grid = [(x, y) for x in range(-6, 7) for y in range(-9, 10)]
-    rng.shuffle(grid)
     wanted = ((True, True), (True, False), (False, True), (False, False))
-    points = [next((p for p in grid if status(p) == want), None) for want in wanted]
-    if None in points:
+    kinds = [[point for point in grid if status(point) == want] for want in wanted]
+    if not all(kinds):
         raise Reject("all four kinds of point")
+    # Where the key stands by the value of x and by the size of y is drawn first, so that
+    # neither says it.
+    across, up = rng.randrange(4), rng.randrange(4)
+    for _ in range(600):
+        points = [rng.choice(kind) for kind in kinds]
+        rows = [point[0] for point in points], [abs(point[1]) for point in points]
+        if all(
+            len(set(row)) == 4 and sorted(row).index(row[0]) == place
+            for row, place in zip(rows, (across, up))
+        ):
+            break
+    else:
+        raise Reject("the drawn order")
     said = (
         "Both inequalities are true at this point.",
         "This point satisfies the first inequality and fails the second.",
@@ -641,24 +741,25 @@ def _most_items(rng: Random) -> Draft:
     )
 
 
-# (the story, the two letters)
+# Where the two kinds are of two sizes, the first word is replaced by the size.
 BASKETS = (
-    "A student buys \\(x\\) notebooks at ${p} each and \\(y\\) folders at ${q} each. The student "
-    "buys {words_n} {n} items and spends {words_m} ${money}.",
-    "A florist makes \\(x\\) small bouquets of {p} stems and \\(y\\) large bouquets of {q} stems. "
-    "The florist makes {words_n} {n} bouquets using {words_m} {money} stems.",
-    "A volunteer packs \\(x\\) small boxes of {p} cans and \\(y\\) large boxes of {q} cans. The "
-    "volunteer packs {words_n} {n} boxes holding {words_m} {money} cans.",
+    "A librarian orders \\(x\\) atlases at ${p} each and \\(y\\) dictionaries at ${q} each. The "
+    "librarian orders {words_n} {n} books and spends {words_m} ${money}.",
+    "A florist makes \\(x\\) {first} bouquets of {p} stems and \\(y\\) {second} bouquets of {q} "
+    "stems. The florist makes {words_n} {n} bouquets using {words_m} {money} stems.",
+    "A volunteer packs \\(x\\) {first} boxes of {p} cans and \\(y\\) {second} boxes of {q} "
+    "cans. The volunteer packs {words_n} {n} boxes holding {words_m} {money} cans.",
 )
 
 
 def _two_limits(rng: Random) -> Draft:
     story = rng.choice(BASKETS)
-    p, q = sorted(rng.sample(range(3, 15), 2))
+    p, q = rng.sample(range(3, 15), 2)
+    first, second = ("small", "large") if p < q else ("large", "small")
     n = rng.randint(6, 30)
     money = rng.randint(8, 30) * 10
     count_up = rng.random() < 0.5  # "at most" for the count, "at least" for the value
-    if (count_up and q * n < money) or (not count_up and p * n > money):
+    if (count_up and max(p, q) * n < money) or (not count_up and min(p, q) * n > money):
         raise Reject("two limits that can both be met")
     count, value = (LE, GE) if count_up else (GE, LE)
     words_n, words_m = ("at most", "at least") if count_up else ("at least", "at most")
@@ -671,7 +772,18 @@ def _two_limits(rng: Random) -> Draft:
     mixed = f"{p} goes with x and {q} goes with y: here they are exchanged."
     return Draft(
         stem=[
-            paragraph(story.format(p=p, q=q, n=n, money=money, words_n=words_n, words_m=words_m)),
+            paragraph(
+                story.format(
+                    p=p,
+                    q=q,
+                    n=n,
+                    money=money,
+                    words_n=words_n,
+                    words_m=words_m,
+                    first=first,
+                    second=second,
+                )
+            ),
             paragraph("Which system of inequalities represents this situation?"),
         ],
         answer=Choices(
@@ -711,12 +823,12 @@ def _two_limits(rng: Random) -> Draft:
 # (the story, the thing asked for, the other thing)
 MIXES = (
     (
-        "A gardener buys rose bushes at ${p} each and herb plants at ${q} each",
-        "rose bushes",
-        "herb plants",
+        "An office manager buys desk lamps at ${p} each and keyboards at ${q} each",
+        "desk lamps",
+        "keyboards",
     ),
     ("A coach buys helmets at ${p} each and balls at ${q} each", "helmets", "balls"),
-    ("A cafe buys chairs at ${p} each and stools at ${q} each", "chairs", "stools"),
+    ("A restaurant owner buys chairs at ${p} each and stools at ${q} each", "chairs", "stools"),
 )
 
 
@@ -782,45 +894,63 @@ def _most_of_two(rng: Random) -> Draft:
 
 
 def _system_constant(rng: Random) -> Draft:
-    m, b = rng.randint(2, 5), c.nonzero(rng, -9, 9)
-    total = rng.randint(8, 30)
-    height = rng.randint(3, 20)
-    first = Fraction(height - b, m)  # y > mx + b gives x < first
-    second = Fraction(total - height)  # x + y < total gives x < second
-    edge = min(first, second)
-    if first == second or not height - b or abs(edge) < 2:
-        raise Reject("two different limits")
-    key = arithmetic.ceil(edge) - 1
-    looser = arithmetic.ceil(max(first, second)) - 1
-    slips = [
-        (
-            looser,
-            "Only one inequality was used. The other does not let k go this far.",
-            "partial-step",
-        ),
-        (key + 1, "At this value one inequality is not true. Check both.", "boundary"),
-        (key - 1, "A larger integer also satisfies both.", "boundary"),
-    ]
+    """One inequality bounds k from above and the other from below."""
+    m, b = rng.randint(2, 4), c.nonzero(rng, -9, 9)
+    total = rng.randint(6, 30)
+    height = rng.randint(15, 45)
+    top = Fraction(height - b, m)  # y > mx + b gives k < top
+    bottom = Fraction(total - height)  # x + y > total gives k > bottom
+    low = arithmetic.floor(bottom) + 1
+    high = arithmetic.ceil(top) - 1
+    inside = high - low + 1
+    if not 3 <= inside <= 40 or top.denominator == 1:
+        raise Reject("several integers between the two bounds")
+    asked = rng.choice(("count", "least"))
+    if asked == "count":
+        key = inside
+        line = r"How many integer values of \(k\) are possible?"
+        slips = [
+            (inside + 1, "An end that a strict sign leaves out was counted.", "boundary"),
+            (inside - 1, "An integer at one end was left out.", "boundary"),
+            (
+                high,
+                "Only the first inequality was used. The other keeps k from going low.",
+                "partial-step",
+            ),
+        ]
+    else:
+        key = low
+        line = r"What is the least possible value of \(k\)?"
+        slips = [
+            (bottom, "This is the edge, which the strict sign leaves out.", "boundary"),
+            (
+                high,
+                "This is the greatest value. The least one comes from the other inequality.",
+                None,
+            ),
+            (low + 1, "A smaller integer also works.", "boundary"),
+        ]
     return Draft(
         stem=[
             math(f"y > {mathwrite.linear(m, b)}", display=True),
-            math(f"x + y < {total}", display=True),
+            math(f"x + y > {total}", display=True),
             paragraph(
                 rf"The point \((k, {height})\) is a solution to this system, where \(k\) is an "
                 "integer."
             ),
-            paragraph(r"What is the greatest possible value of \(k\)?"),
+            paragraph(line),
         ],
-        answer=c.typed(key, slips),
+        answer=c.typed(key, [row if row[2] else row[:2] for row in slips]),
         explanation=[
             paragraph(rf"Put \(y = {height}\) into each inequality:"),
             math(f"{height} > {mathwrite.linear(m, b, 'k')}", display=True),
-            math(f"k + {height} < {total}", display=True),
+            math(f"k + {height} > {total}", display=True),
             paragraph(
-                rf"These give \(k < {mathwrite.number(first)}\) and \(k < {second}\), so the "
-                f"greatest integer is {key}."
+                rf"These give \(k < {mathwrite.number(top)}\) and \(k > {bottom}\), so k runs "
+                rf"from {low} to {high}."
             ),
         ],
+        identity=f"system {m} {b} {total} {height} {asked}",
     )
 
 
@@ -889,6 +1019,12 @@ def solve_solve(q: Printed):
         return Fraction(answer)
     if text == r"How many integers \(x\) satisfy this inequality?":
         return Fraction(len(_integers(tex)))
+    if found := re.fullmatch(
+        r"What is the (least|greatest) integer value of \\\((.+)\\\) if \\\(x\\\) satisfies this "
+        r"inequality\?",
+        text,
+    ):
+        return _solve_expression(tex, found[1], found[2])
     if text == r"What is the value of \(a\)?":
         return _solve_set_constant(q, tex)
     if found := re.fullmatch(r"What is the (least|greatest) possible value of \\\(k\\\)\?", text):
@@ -898,6 +1034,21 @@ def solve_solve(q: Printed):
     if text == STRIP:
         return _judge_strip(q)
     raise ValueError(f"unknown question: {asked}")
+
+
+def _solve_expression(tex: str, word: str, expression: str) -> Fraction:
+    """Whole values v of the expression, kept when the x that gives v satisfies the inequality."""
+    linear = mathread.read_expr(expression)
+    zero, one = (c.value(linear, x=n) for n in (0, 1))
+
+    def reached(v: int) -> bool:
+        return c.holds(tex, x=Fraction(v - zero) / (one - zero))
+
+    fits = [v for v in range(-400, 401) if reached(v)]
+    answer = min(fits) if word == "least" else max(fits)
+    if answer in (-400, 400):
+        raise ValueError("no end in that direction")
+    return Fraction(answer)
 
 
 def _solve_set_constant(q: Printed, tex: str) -> Fraction:
@@ -1032,16 +1183,18 @@ def solve_model(q: Printed):
         return _judge_two(q)
     if text.startswith("What is the greatest possible number of "):
         return _solve_mix(q)
-    if text == r"What is the greatest possible value of \(k\)?":
+    if text in (
+        r"How many integer values of \(k\) are possible?",
+        r"What is the least possible value of \(k\)?",
+    ):
         first, second = formulas(q.stem[:2])
         y = int(re.search(r"\\\(\(k, (\d+)\)\\\)", q.stem[-2]["text"])[1])
-        return Fraction(
-            max(
-                k
-                for k in range(-300, 301)
-                if c.holds(first, x=k, y=y) and c.holds(second, x=k, y=y)
-            )
-        )
+        fits = [
+            k for k in range(-300, 301) if c.holds(first, x=k, y=y) and c.holds(second, x=k, y=y)
+        ]
+        if fits[0] == -300 or fits[-1] == 300:
+            raise ValueError("k is not bounded")
+        return Fraction(len(fits) if text.startswith("How many") else fits[0])
     raise ValueError(f"unknown question: {text}")
 
 
@@ -1061,7 +1214,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_model,
         solve_model,
-        est_seconds={"easy": 50, "medium": 80, "hard": 110},
+        est_seconds={"easy": 70, "medium": 80, "hard": 110},
         author=AUTHOR,
     ),
 ]
@@ -1128,16 +1281,24 @@ def _constant_range(q) -> str:
     return _one_option(q, lambda option: all(allows(option, n) == every(n) for n in values))
 
 
-def _trips(q) -> Fraction:
-    brought, kept, price = map(int, re.findall(r"\$(\d+)", q.stem[0]["text"]))
-    if "greatest number of trips" not in q.stem[-1]["text"]:
-        raise ValueError("another quantity is asked")
-    return Fraction(max(n for n in range(1000) if brought - price * n >= kept))
+def _property(q) -> str:
+    """Each statement tried on many pairs a < b with c below zero."""
+    if q.stem[0]["text"] != r"The numbers \(a\) and \(b\) satisfy \(a < b\), and \(c < 0\).":
+        raise ValueError("other numbers are named")
+    if q.stem[-1]["text"] != "Which inequality must be true?":
+        raise ValueError("another question is asked")
+    samples = [-7, -2, Fraction(-1, 2), 0, Fraction(1, 3), 4, 11]
+    cases = [(a, b, f) for a in samples for b in samples for f in samples if a < b and f < 0]
+
+    def always(tex: str) -> bool:
+        return all(c.holds(tex, a=a, b=b, c=f) for a, b, f in cases)
+
+    return _one_option(q, always)
 
 
 CHECKS = {
     "s02": _region,
     "s03": _table_count,
     "s04": _constant_range,
-    "s05": _trips,
+    "s05": _property,
 }
