@@ -29,7 +29,15 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import nonzero, work
-from apcy.trainer.templates.bc._u6 import by_level, joined, options, scaled, two_by_two, value_typed
+from apcy.trainer.templates.bc._u6 import (
+    by_level,
+    joined,
+    options,
+    scaled,
+    two_by_two,
+    value_typed,
+    when_asked,
+)
 from apcy.trainer.templates.bc._u7 import function_of, near, rate_of, solves
 
 SKILL = "bc-u7-separable"
@@ -520,4 +528,62 @@ TEMPLATES = [
     ),
 ]
 
-CHECKS: dict = {}
+def _separable(q) -> str:
+    """The one right side f with f(a, b) f(c, d) = f(a, d) f(c, b): a product of x and y parts."""
+    points = ((1, 2, 5, 7), (2, 3, 4, 9), (3, 1, 8, 5))
+    right = []
+    for name, content in q.options.items():
+        f = rate_of(content[0]["tex"])
+        if all(abs(f(a, b) * f(c, d) - f(a, d) * f(c, b)) < mpmath.mpf("1e-9") for a, b, c, d in points):
+            right.append(name)
+    (name,) = right
+    return name
+
+
+def _lives_on(q) -> str:
+    """y' = y^n from (x0, y0): x as a function of y says where y runs out of bounds."""
+    said = re.fullmatch(
+        r"The function \\\(y\\\) solves \\\(\\frac\{dy\}\{dx\} = y\^\{(\d+)\}\\\) with "
+        r"\\\(y\((\d+)\) = (\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    power, start, value = map(int, said.groups())
+    end = start + mpmath.quad(lambda y: y ** -power, [value, mpmath.inf])
+    samples = [mpmath.mpf(n) / 3 for n in range(-30, 31)]
+    means = {
+        "x < 2": lambda x: x < 2,
+        r"x \ne 2": lambda x: x != 2,
+        "x > 2": lambda x: x > 2,
+        r"-\infty < x < \infty": lambda x: True,
+    }
+    right = [
+        name
+        for name, content in q.options.items()
+        if all(means[content[0]["tex"]](x) == (x < end - mpmath.mpf("1e-9")) for x in samples)
+    ]
+    (name,) = right
+    return name
+
+
+def _left_end(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"The function \\\(y\\\) solves \\\(\\frac\{dy\}\{dx\} = (\d+)xe\^\{-y\}\\\) with "
+        r"\\\(y\((\d+)\) = (\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    front, start, value = map(int, said.groups())
+    # e^y - e^value = front (x^2 - start^2) / 2, and y runs out where e^y reaches 0.
+    return mpmath.sqrt(start**2 - 2 * mpmath.exp(value) / front)
+
+
+CHECKS = {
+    "s01": when_asked("Which of these differential equations is separable?", _separable),
+    "s03": when_asked(
+        "What is the largest interval, containing 1, on which this solution is defined?", _lives_on
+    ),
+    "s04": when_asked(
+        r"The largest interval, containing 2, on which the solution is defined is \(x > k\). "
+        r"What is \(k\)? Give a decimal to three places.",
+        _left_end,
+    ),
+}
