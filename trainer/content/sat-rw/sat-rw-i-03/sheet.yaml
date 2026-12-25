@@ -64,7 +64,7 @@ more:
   - level: easy
     prompt:
       - type: paragraph
-        text: "A cinema manager says that of the three new films, only one drew a larger audience in its second week than in its first."
+        text: "A movie theater manager says that of the three new films, only one drew a larger audience in its second week than in its first."
       - type: table
         columns: ["Film", "First week", "Second week"]
         rows:
@@ -92,27 +92,27 @@ more:
   - level: medium
     prompt:
       - type: paragraph
-        text: "A landlord says that new thermostats, which let tenants choose the hours when their heating runs, cut the amount of gas that one apartment building burned."
+        text: "A piano tuner believes that pianos go out of tune mainly because the dampness of the air around them changes, and not because they are played hard."
       - type: paragraph
-        text: "Which finding, if true, would most directly weaken the landlord’s explanation?"
+        text: "Which finding, if true, would most directly support the tuner’s belief?"
       - type: paragraph
-        text: "1. Several tenants found the new thermostats awkward to set and asked for help with them."
+        text: "1. Pianos in one music school go out of tune most during the weeks of examinations, when they are played hardest."
       - type: paragraph
-        text: "2. The winter after the thermostats were fitted was far milder than the winter before."
+        text: "2. A much-played piano in a room of steady dampness stayed in tune far longer than a little-used one in a room that swung from damp to dry."
       - type: paragraph
-        text: "3. Most tenants set their heating to switch off during the hours when they were at work."
+        text: "3. The wooden parts inside a piano swell in damp air and shrink in dry air, which pulls on the strings."
       - type: paragraph
-        text: "4. The building still burned more gas than a newer building of the same size next door."
+        text: "4. Owners in the town call the tuner more often in the spring and the autumn than at other times of year."
     steps:
-      - do: [{type: paragraph, text: "Put the explanation as a chain: thermostats, then fewer hours of heating, then less gas. Then ask what else could have lowered the gas used."}]
-        why: "To weaken a cause, look for a rival cause or a broken link in the chain."
-      - do: [{type: paragraph, text: "Test the third choice. Heating that switches off during work hours is exactly how the thermostats would save gas."}]
-        why: "A finding that shows how the cause works supports the claim."
-      - do: [{type: paragraph, text: "Test the first and fourth. Trouble with the settings does not show that the settings went unused, and the newer building says nothing about the change in this one."}]
-        why: "The claim is about a fall in one building, so another building’s level is beside the point."
-      - do: [{type: paragraph, text: "A far milder winter would lower the gas burned with or without new thermostats."}]
-        why: "It offers a second cause that arrived over the same months."
-    answer: [{type: paragraph, text: "The winter after the thermostats were fitted was far milder than the winter before."}]
+      - do: [{type: paragraph, text: "Put the belief as a comparison: dampness matters more than hard playing. Support has to weigh one against the other."}]
+        why: "A claim with “mainly” is not shown by proving that a cause can act at all."
+      - do: [{type: paragraph, text: "Set aside the first choice. Tuning trouble that follows the examinations points to the playing."}]
+        why: "A finding can bear on the claim and count against it."
+      - do: [{type: paragraph, text: "Test the third and fourth. One says how dampness could move the strings; the other gives busy seasons, which may have more than one reason. Neither sets dampness against playing."}]
+        why: "Each fits the belief and would also be true if playing mattered more."
+      - do: [{type: paragraph, text: "The second sets the two causes against each other: heavy use with steady air did far better than light use with changing air."}]
+        why: "The result goes the way the tuner says and the opposite way from the rival idea."
+    answer: [{type: paragraph, text: "A much-played piano in a room of steady dampness stayed in tune far longer than a little-used one in a room that swung from damp to dry."}]
   - level: hard
     prompt:
       - type: paragraph
