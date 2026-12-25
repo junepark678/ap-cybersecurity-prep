@@ -1,11 +1,14 @@
-import type { Destination } from '../screens/trainer';
+import type { Destination, SheetPlace } from '../screens/trainer';
 
-/** Where the Trainer is: one of its destinations, the Sync page under Settings, or the running set. */
-export type Place = Destination | 'sync' | 'set';
+/** Where the Trainer is: one of its destinations, a page opened from one, or the running set. */
+export type Place = Destination | SheetPlace | 'sync' | 'set';
+const DESTINATIONS: readonly Place[] = ['start', 'skills', 'sheets', 'settings'];
+/** A focus session and the page that began it are one stop: Back does not offer to begin it again. */
+const isSitting = (place: Place): boolean => place === 'set' || place === 'focus';
 
 /**
  * The Trainer's own history. `back` is the one way back for the browser, Android's Back (#543) and Escape: from the
- * set and from Sync to where it was opened, from a destination to Start, and from Start out to Home where there is one.
+ * set or a page to where it was opened, from a destination to Start, and from Start out to Home where there is one.
  */
 export interface TrainerNav {
   place(): Place;
@@ -28,7 +31,7 @@ export function createTrainerNav(leave?: () => void): TrainerNav {
     place: () => trail[trail.length - 1] ?? 'start',
     go(place) {
       if (place === nav.place()) return;
-      move(place === 'start' ? [] : place === 'set' || place === 'sync' ? [...trail, place] : [place]);
+      move(place === 'start' ? [] : DESTINATIONS.includes(place) ? [place] : [...isSitting(place) ? trail.filter(at => !isSitting(at)) : trail, place]);
     },
     back() {
       if (guard?.()) return true;

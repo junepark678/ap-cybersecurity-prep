@@ -1,14 +1,14 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
-import { Button, Notice, Page, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup } from '../screens/trainer';
+import { Button, createSheetMemory, FocusScreen, isInSet, isSheetPlace, Notice, Page, SetScreen, SettingsScreen, Sheets, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup } from '../screens/trainer';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
-import { createSetController, type SetController } from '../trainer/set';
+import { createSetController, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, OpenSet, Prefs, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, OpenSet, Prefs, SetPlan, TrainerIndex } from '../trainer/types';
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
@@ -69,6 +69,7 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
   const [backend, setBackend] = useState<TrainerBackend | 'opening' | 'failed'>('opening');
   const root = useRef<HTMLDivElement>(null);
   const arrived = useRef(!!onHome);
+  const [memory] = useState(createSheetMemory);
 
   // Before the first paint: a Back or an Escape that follows at once must find the Trainer listening.
   useLayoutEffect(() => bindBack(nav), [nav]);
@@ -82,21 +83,43 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
   const attempt = () => { setBackend('opening'); open().then(setBackend, () => setBackend('failed')); };
   useEffect(attempt, []);
 
-  // Each arrival puts focus on the page's heading, also when the page it arrived at has just finished opening.
-  useLayoutEffect(() => { if (arrived.current) root.current?.querySelector('h1')?.focus({ preventScroll: true }); }, [place, typeof backend]);
+  // Each arrival puts focus on the page's heading, or on the control the page names for a return to it, also when the page it arrived at has just finished opening.
+  useLayoutEffect(() => {
+    if (arrived.current) (root.current?.querySelector<HTMLElement>('[data-arrive]') ?? root.current?.querySelector('h1'))?.focus({ preventScroll: true });
+  }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  const at = place === 'set' ? null : place === 'sync' ? 'settings' : place;
+  const at = place === 'set' || isInSet(place) ? null : isSheetPlace(place) ? 'sheets' : place === 'sync' ? 'settings' : place;
   return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
-      : place === 'start' || place === 'set' ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
+      : place === 'start' || place === 'set' || isSheetPlace(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : place === 'start' ? <Start key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} />
-        : <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
+        : place === 'set' ? <Running key={place} backend={backend} index={backend.index} sets={backend.sets} nav={nav} memory={memory} />
+        : <Sheets index={backend.index} log={backend.log} fold={backend.fold} clock={backend.clock} pack={backend.pack} memory={memory} place={place} go={nav.go} back={nav.back}
+            begin={(choice, steps) => begin(backend.sets!, nav, choice, steps)} />
       : place === 'settings' ? <SettingsScreen log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
+}
+
+/** Begins a set in place of any open one. An answer that could not be saved is tried once more first: no set starts over it. */
+async function begin(sets: SetController, nav: TrainerNav, choice: Omit<SetPlan, 'set'>, steps?: readonly Step[]): Promise<boolean> {
+  await sets.retry();
+  const begun = await sets.start(choice, steps);
+  if (begun) nav.go('set');
+  return begun;
+}
+
+/** The set on screen: a focus session, or any other. */
+function Running({ backend, index, sets, nav, memory }: { backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav; memory: ReturnType<typeof createSheetMemory> }) {
+  const { log, pack, clock } = backend;
+  const view = sets.view();
+  const props = { sets, index, pack, onFlag: log.append.bind(log), onLeave: () => { nav.back(); }, intercept: nav.intercept, onTrap: (skill: string, trap: string) => nav.go(`trap/${skill}/${trap}`) };
+  return view.phase !== 'idle' && view.plan.mode === 'focus'
+    ? <FocusScreen {...props} memory={memory} clock={clock} onRead={({ skill, rev }, ms) => log.append({ type: 'sheet', skill, rev, ms })} />
+    : <SetScreen {...props} />;
 }
 
 /** Start, over the learner's state as the log gives it. */

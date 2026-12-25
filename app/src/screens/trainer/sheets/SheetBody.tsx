@@ -102,7 +102,7 @@ function Example({ owner, n, title, example, shown, onShow }: {
 }
 
 /** Comes back to where the sheet was left, or to the trap that a question named. */
-function useSheetScroll(root: RefObject<HTMLElement>, kept: OpenSheet, trap: string | undefined) {
+function useSheetScroll(root: RefObject<HTMLElement | null>, kept: OpenSheet, trap: string | undefined) {
   useLayoutEffect(() => {
     const page = root.current?.closest<HTMLElement>('.TrainerPage');
     if (!page) return undefined;
@@ -123,7 +123,7 @@ function useSheetScroll(root: RefObject<HTMLElement>, kept: OpenSheet, trap: str
 const SAME_READING_MS = 60 * 60 * 1000;
 
 /** Counts the time the sheet is on screen, and says once that it was read: every step shown and the last trap seen. */
-function useReading(end: RefObject<HTMLElement>, kept: OpenSheet, clock: () => number, open: boolean, onRead: SheetBodyProps['onRead']) {
+function useReading(end: RefObject<HTMLElement | null>, kept: OpenSheet, clock: () => number, open: boolean, onRead: SheetBodyProps['onRead']) {
   const [seen, setSeen] = useState(false);
   const since = useRef<number | null>(null);
   const count = () => {

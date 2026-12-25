@@ -17,7 +17,6 @@ export const trainerText = {
   noQuestions: 'This copy of the app has no Trainer questions.',
 
   skillsEmpty: 'Your skills will be listed here, weakest first, with the day each one is due.',
-  sheetsEmpty: 'Focus sheets will be listed here. Each one explains a single skill, with an example and the usual traps.',
 
   // On the exam Home.
   homeOpen: 'Open the Trainer',
