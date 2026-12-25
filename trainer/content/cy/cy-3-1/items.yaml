@@ -2483,7 +2483,7 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: A cinema’s scanner report says to update the ticket server. The update restarts that server and takes
+    text: A movie theater’s scanner report says to update the ticket server. The update restarts that server and takes
       half an hour. The server checks tickets at the screen doors. Sales run on a provider’s service. Showings
       start from 6 to 10 each evening.
   stem:

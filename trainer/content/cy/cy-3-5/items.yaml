@@ -1789,7 +1789,7 @@ items:
     code: 3.B
   passage:
   - type: paragraph
-    text: A cinema’s NIDS reads a copy of the office traffic, which the switch sends out of one port. The NIDS
+    text: A movie theater’s NIDS reads a copy of the office traffic, which the switch sends out of one port. The NIDS
       updates its signature list weekly and ran all March without an alert.
   - type: code
     variant: code
