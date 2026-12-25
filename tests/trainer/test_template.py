@@ -6,6 +6,7 @@ import ast
 import copy
 import json
 import os
+import re
 import subprocess
 import sys
 import textwrap
@@ -351,13 +352,24 @@ def test_typed_port_answers_name_two_or_three_mistakes(ports):
                 assert 2 <= len(item["answer"]["near"]) <= 3, item["id"]
 
 
-def test_port_maths_is_tidy_in_options_too(ports):
-    for found in ports.variants.values():
-        for item in found:
-            for option in item["answer"].get("options", []):
-                text = engine.plain_text(option["content"])
-                if "^" in text:
-                    assert mathwrite.faults(text) == [], (item["id"], text)
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict | list):
+        for part in value.values() if isinstance(value, dict) else value:
+            yield from strings(part)
+
+
+def test_port_powers_written_as_plain_text_are_tidy(ports):
+    # Cyber items write powers in prose, such as 2^28, where the engine's TeX rule does not look.
+    found = 0
+    for items in ports.variants.values():
+        for item in items:
+            for text in strings(item):
+                for power in re.findall(r"\w+\^\w+", text):
+                    found += 1
+                    assert mathwrite.faults(power) == [], (item["id"], text)
+    assert found
 
 
 def wrong_keys(item: dict):
