@@ -120,7 +120,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A population grows by \(\frac{dP}{dt} = kP\left(1 - \frac{P}{1200}\right)\). At its fastest it grows by 60 per week.
+    text: A population starts with 100 members and grows by \(\frac{dP}{dt} = kP\left(1 - \frac{P}{1200}\right)\). At its fastest it grows by 60 per week.
   - type: paragraph
     text: What is \(k\)?
   answer:

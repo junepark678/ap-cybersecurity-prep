@@ -1,11 +1,11 @@
 r"""Variants for Calculus BC, ``bc-u7-logistic``.
 
 ``t1`` types a number: the carrying capacity or a limit from an equation that does not print the
-capacity (easy), where growth is fastest or how fast it is then (medium), the fastest growth that
-is still to come, or the rate at a second size from the rate at a first (hard). ``t2`` chooses:
-what happens in the long run, or which size grows fastest (easy), how a solution bends at the
-start, or which start does what (medium), which of four numbers is asked for, or what the rate
-does from then on (hard).
+capacity (easy), where growth is fastest or the fastest growth from a small start (medium), the
+fastest growth from a start past half the capacity, or the rate at a second size from the rate at
+a first (hard). ``t2`` chooses: what happens in the long run, or which size grows fastest (easy),
+how a solution bends at the start, or which start does what (medium), what the rate does from
+then on, or which initial value problem has a graph of a given shape (hard).
 
 ``draw`` works from the capacity and the rate constant. ``solve`` knows neither: it fits a
 parabola to the printed right side and samples its sign, its vertex and its values along the way.
@@ -44,7 +44,6 @@ REGION = "sign-region"
 CAPACITY_ASKED = "What is the carrying capacity?"
 LIMIT_ASKED = r"What is \(\lim_{t\to\infty} P(t)\)?"
 FASTEST_ASKED = r"At what value of \(P\) is the population growing fastest?"
-GREATEST_ASKED = "What is the greatest rate at which the population grows?"
 AFTER_ASKED = r"What is the greatest rate of growth for \(t \ge 0\)?"
 LONG_RUN = r"Which describes \(P\) as \(t\) increases from 0?"
 FASTEST_OF = r"At which of these values of \(P\) is the population growing fastest?"
@@ -55,12 +54,10 @@ STARTS = (
     r"From which of these starting values is \(P\) decreasing at \(t = 0\)?",
     r"From which of these starting values does \(P\) stay the same?",
 )
-FOUR = (
-    r"Which of these is \(\lim_{t\to\infty} P(t)\)?",
-    r"Which of these is the value of \(P\) at which \(P\) grows fastest?",
-    r"Which of these is the greatest value of \(\frac{dP}{dt}\)?",
-    r"Which of these is the limit of \(\frac{1}{P}\cdot\frac{dP}{dt}\) as \(P\) approaches 0?",
+INFLECTS = (
+    r"For which of these does the graph of \(P\) have a point of inflection at some \(t > 0\)?"
 )
+SLOWING = r"For which of these is \(P\) increasing at a decreasing rate for all \(t \ge 0\)?"
 AHEAD = r"Which describes \(\frac{dy}{dt}\) for \(t \ge 0\), for as long as the solution exists?"
 
 _SIZES = (200, 400, 500, 800, 1000, 2000, 2500, 4000, 5000)
@@ -170,77 +167,77 @@ def _limit(rng: Random) -> Draft:
     )
 
 
+def _small_start(rng: Random, size: int) -> Fraction:
+    return Fraction(size, 20) * rng.choice((1, 2, 3, 4, 5, 6, 8))
+
+
 def _fastest(rng: Random) -> Draft:
     size, rate = _model(rng)
     tex = _hidden(rng, size, rate)
+    start = _small_start(rng, size)
     wrong = [
         (size, "Growth has stopped there. It is fastest halfway to it.", HALF),
         (rate / 2, "The top of the parabola is at a over 2b. This leaves out b.", CAPACITY),
         (rate * size / 4, "This is the greatest rate itself. The question asks for P.", HALF),
     ]
     return _typed(
-        _about(tex, FASTEST_ASKED),
+        _about(tex, FASTEST_ASKED, start),
         Fraction(size, 2),
         wrong,
-        "The right side is a downward parabola in P, so its vertex is the fastest.",
+        "The right side is a downward parabola in P, and P passes its vertex on the way up.",
         rf"P = \frac{{{_dec(rate)}}}{{2 \cdot {_dec(rate / size)}}} = {size // 2}",
-        f"{tex} fastest",
+        f"{tex} fastest {start}",
     )
 
 
 def _greatest(rng: Random) -> Draft:
     size, rate = _model(rng)
     tex = _shown(rng, size, rate)
+    start = _small_start(rng, size)
     wrong = [
         (Fraction(size, 2), "This is the size at which growth is fastest, not the rate.", HALF),
         (rate * size / 2, "At half the capacity the second factor is one half too.", HALF),
+        (
+            rate * start * (1 - start / size),
+            "This is the rate at the start. It rises until P is half the capacity.",
+            HALF,
+        ),
         (rate, "This is a coefficient. Put half the capacity into the whole right side.", CAPACITY),
-        (size, "This is the capacity, where the rate is zero.", CAPACITY),
     ]
     return _typed(
-        _about(tex, GREATEST_ASKED),
+        _about(tex, AFTER_ASKED, start),
         rate * size / 4,
         wrong,
-        "Put half the capacity into the right side.",
+        "The population starts below half the capacity, so it passes it: put that size in.",
         rf"{_dec(rate)} \cdot {size // 2} \cdot \frac{{1}}{{2}} = {_dec(rate * size / 4)}",
-        f"{tex} greatest",
+        f"{tex} greatest {start}",
     )
 
 
 def _greatest_after(rng: Random) -> Draft:
     size, rate = _model(rng)
     tex = _shown(rng, size, rate)
-    start = Fraction(size, 20) * rng.choice((2, 4, 5, 12, 14, 15, 16))
-    top = max(start, Fraction(size, 2))
-    key = rate * top * (1 - top / size)
-    if 2 * start > size:
-        wrong = [
-            (
-                rate * size / 4,
-                "The population is past half the capacity and only grows, so it "
-                "never has this rate after t = 0.",
-                HALF,
-            ),
-            (top, "This is a size of the population, not a rate.", CAPACITY),
-            (rate * start, "The second factor slows the growth.", CAPACITY),
-        ]
-    else:
-        wrong = [
-            (
-                rate * start * (1 - start / size),
-                "This is the rate at the start. It rises until P is half the capacity.",
-                HALF,
-            ),
-            (Fraction(size, 2), "This is the size at which growth is fastest, not the rate.", HALF),
-            (rate * size / 2, "At half the capacity the second factor is one half too.", CAPACITY),
-        ]
+    start = Fraction(size, 20) * rng.choice((11, 12, 13, 14, 15, 16, 17, 18))
+    key = rate * start * (1 - start / size)
+    wrong = [
+        (
+            rate * size / 4,
+            "The population is past half the capacity and only grows, so it never has this "
+            "rate after t = 0.",
+            HALF,
+        ),
+        (Fraction(size, 2), "This is where growth would be fastest, which has passed.", HALF),
+        (start, "This is a size of the population, not a rate.", CAPACITY),
+        (rate * start, "The second factor slows the growth.", CAPACITY),
+    ]
     return _typed(
         _about(tex, AFTER_ASKED, start),
         key,
         wrong,
-        "Find which sizes the population still passes through.",
-        rf"\text{{at }} P = {top}: \quad {_dec(rate)} \cdot {top} \cdot "
-        rf"\left(1 - \frac{{{top}}}{{{size}}}\right) = {_dec(key)}",
+        "The population is past half the capacity, so the rate only falls: it is greatest at "
+        "the start.",
+        rf"\text{{at }} P = {start}: \quad {_dec(rate)} \cdot {start} \cdot "
+        rf"\left(1 - \frac{{{start}}}{{{size}}}\right) = {_dec(key)}",
         f"{tex} after {start}",
     )
 
@@ -349,7 +346,8 @@ def _compare_rates(rng: Random) -> Draft:
     wrong = [
         (
             rf"P = {value}",
-            "Its rate is smaller: compare how far each is from half the capacity.",
+            f"The capacity is {size}, so the top of the parabola is at {half}. {value} is "
+            f"{abs(value - half)} from it, farther than {key} is.",
             HALF,
         )
         for value in others
@@ -380,11 +378,20 @@ def _bend(rng: Random) -> Draft:
         ("decreasing", "concave up"),
     )
     rows = [rf"\(y\) is {way} and {bend} at \(t = 0\)." for way, bend in words]
-    wrong = [
-        (row, "Take the sign of the rate, then how the rate changes as y moves.", REGION)
-        for n, row in enumerate(rows)
-        if n != region
-    ]
+    way, bend = words[region]
+    sign = "positive" if way == "increasing" else "negative"
+    side = "below" if 2 * start < size else "above"
+    directions = f"At y = {start} the right side is {sign}, so y is {way}."
+    bends = (
+        f"The second derivative is the slope of the right side times the rate. {start} is {side} "
+        f"half of the capacity {size} and the rate is {sign}, so the graph is {bend}."
+    )
+
+    def told(other: tuple) -> str:
+        said = [directions] if other[0] != way else []
+        return " ".join(said + ([bends] if other[1] != bend else []))
+
+    wrong = [(row, told(words[n]), REGION) for n, row in enumerate(rows) if n != region]
     stem = [
         paragraph(rf"The function \(y\) satisfies the equation below, with \(y(0) = {start}\)."),
         math(tex, display=True),
@@ -441,39 +448,40 @@ def _which_start(rng: Random) -> Draft:
 # -- t2 hard ----------------------------------------------------------------
 
 
-def _four_asked(rng: Random) -> Draft:
-    size, rate = _model(rng)
-    tex = _hidden(rng, size, rate)
-    values = [Fraction(size), Fraction(size, 2), rate * size / 4, rate]
-    if len(set(values)) != 4:
-        raise Reject("two of them alike")
-    asked = rng.randrange(4)
-    why = (
-        "The limit of P is where the right side is zero.",
-        "Growth is fastest at half the capacity, a value of P.",
-        "The greatest rate is the right side at half the capacity.",
-        "Divide by P and let P go to 0.",
-    )
-    names = (
-        "the capacity, the limit of P",
-        "the size at which growth is fastest",
-        "the greatest rate of growth",
-        "the relative rate when P is small",
-    )
-    traps = (CAPACITY, HALF, HALF, CAPACITY)
-    wrong = [
-        (_dec(value), f"This is {names[n]}. {why[asked]}", traps[n])
-        for n, value in enumerate(values)
-        if n != asked
-    ]
-    key = _dec(values[asked])
+_BELOW, _PAST, _ABOVE = (2, 4, 5, 6, 8), (12, 14, 15, 16, 18), (22, 24, 26, 30)
+
+
+def _which_bends(rng: Random) -> Draft:
+    """Which of four initial value problems has a graph of the shape asked: each capacity is its
+    own, so that the starts cannot be compared without it."""
+    inflects = rng.random() < 0.5
+    if inflects:
+        key_shares, others = _BELOW, (_PAST, rng.choice((_PAST, _ABOVE)), _ABOVE)
+    else:
+        key_shares, others = _PAST, (_BELOW, rng.choice((_BELOW, _ABOVE)), _ABOVE)
+    sizes = rng.sample(_SIZES, 4)
+    rows = []
+    for size, shares in zip(sizes, (key_shares, *others)):
+        rate = rng.choice(_RATES)
+        start = Fraction(size, 20) * rng.choice(shares)
+        tex = rf"{_shown(rng, size, rate)}, \quad P(0) = {start}"
+        where = f"The capacity is {size} and P(0) = {start} is"
+        if shares is _BELOW:
+            said = f"{where} below half of it, so P passes {size // 2}: an inflection point."
+        elif shares is _PAST:
+            said = f"{where} past half of it: P rises more and more slowly, with no inflection."
+        else:
+            said = f"{where} above it: P falls toward {size}."
+        rows.append((tex, said, HALF if shares is not _ABOVE else REGION))
+    ask = INFLECTS if inflects else SLOWING
+    words = "Find each capacity, then where the start lies against it and against its half."
     return options(
-        [math(tex, display=True), paragraph(FOUR[asked])],
-        key,
-        wrong,
-        why[asked],
-        work(why[asked], key),
-        identity=f"{tex} four {asked}",
+        [paragraph(ask)],
+        rows[0][0],
+        rows[1:],
+        words,
+        [paragraph(rows[0][1]), math(rows[0][0], display=True)],
+        identity=f"{ask} {sorted(row[0] for row in rows)}",
     )
 
 
@@ -489,8 +497,15 @@ def _ahead(rng: Random) -> Draft:
         r"It is positive and keeps falling.",
         r"It is negative and keeps rising.",
     ]
+    zones = (
+        "below 0",
+        "between 0 and half of the capacity",
+        "between half of the capacity and the capacity",
+        "above the capacity",
+    )
+    here = f"The capacity is {size}, and y(0) = {start} lies {zones[region]}."
     wrong = [
-        (row, "Follow y from its start and see which sizes it passes through.", REGION)
+        (row, f"That is the course from a start {zones[n]}. {here}", REGION)
         for n, row in enumerate(rows)
         if n != region
     ]
@@ -516,7 +531,7 @@ def _ahead(rng: Random) -> Draft:
 T2 = {
     "easy": (_behaviour, _compare_rates),
     "medium": (_bend, _which_start),
-    "hard": (_four_asked, _ahead),
+    "hard": (_which_bends, _ahead),
 }
 
 
@@ -586,9 +601,9 @@ def solve_value_form(q: Printed):
         if question == CAPACITY_ASKED:
             return _round(capacity)
         if question == FASTEST_ASKED:
+            if start is None or not 0 < start < capacity / 2:
+                raise ValueError("the population does not pass half the capacity")
             return _round(capacity / 2)
-        if question == GREATEST_ASKED:
-            return _round(rate(capacity / 2))
         if start is None or start <= 0:
             raise ValueError("a question this does not know")
         if question == LIMIT_ASKED:
@@ -609,8 +624,30 @@ def _path(rate: Callable, a, b, start) -> list:
     return [rate(u) for u in sizes]
 
 
+def _solve_shape(q: Printed, inflects: bool) -> list[str]:
+    """Follows each option's rate along the sizes that its solution passes through."""
+    right = []
+    with mpmath.workdps(40):
+        for name, content in q.options:
+            equation, start = content[0]["tex"].split(r", \quad P(0) = ")
+            rate, a, b = _parabola(equation)
+            values = _path(rate, a, b, mpmath.mpf(start))
+            steps = [later - now for now, later in zip(values, values[1:])]
+            if inflects:
+                fits = values[0] > 0 and steps[0] > 0 and steps[-1] < 0
+            else:
+                fits = values[0] > 0 and all(step < 0 for step in steps)
+            if fits:
+                right.append(name)
+    if len(right) != 1:
+        raise ValueError("not one right option")
+    return right
+
+
 def solve_choice_form(q: Printed) -> list[str]:
     question = plain_text(q.stem[-1:])
+    if question in (INFLECTS, SLOWING):
+        return _solve_shape(q, question == INFLECTS)
     tex = _displayed(q)
     with mpmath.workdps(40):
         rate, a, b = _parabola(tex)
@@ -660,13 +697,6 @@ def solve_choice_form(q: Printed) -> list[str]:
                 return first > mpmath.mpf("1e-9") and (second > 0) == (kind == 0)
 
             right = [name for name, text in texts.items() if does(_numbers(text)[-1])]
-        elif question in FOUR:
-            truth = (capacity, capacity / 2, rate(capacity / 2), a)[FOUR.index(question)]
-            right = [
-                name
-                for name, text in texts.items()
-                if abs(_numbers(text)[-1] - truth) < mpmath.mpf("1e-9")
-            ]
         else:
             raise ValueError("a question this does not know")
     if len(right) != 1:
@@ -768,8 +798,8 @@ def _inflects(q) -> str:
 
 def _constant_from_top(q) -> mpmath.mpf:
     said = re.fullmatch(
-        r"A population grows by \\\(\\frac\{dP\}\{dt\} = kP\\left\(1 - "
-        r"\\frac\{P\}\{(\d+)\}\\right\)\\\)\. "
+        r"A population starts with 100 members and grows by \\\(\\frac\{dP\}\{dt\} = "
+        r"kP\\left\(1 - \\frac\{P\}\{(\d+)\}\\right\)\\\)\. "
         r"At its fastest it grows by (\d+) per week\.",
         plain_text(q.stem[:1]),
     )
