@@ -37,6 +37,74 @@ worked:
     why: A working gate is preventative, but the question is what the repair does, and it corrects.
   answer:
   - {type: paragraph, text: Physical and corrective}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: 'An outsider changes the monthly rates on a parking garage’s website so that they read half the true price. The site stays up and nothing private is shown. Which goal is harmed?'}
+  - {type: paragraph, text: 1. Confidentiality}
+  - {type: paragraph, text: 2. Integrity}
+  - {type: paragraph, text: 3. Availability}
+  - {type: paragraph, text: '4. None of the three, since the site stays up'}
+  steps:
+  - do:
+    - {type: paragraph, text: Say what is now different about the information.}
+    why: 'It is wrong. Drivers can still read it, and nothing secret was opened.'
+  - do:
+    - {type: paragraph, text: Match that to a goal.}
+    why: Integrity keeps information accurate and trustworthy. A site that is up can still be harmed.
+  answer:
+  - {type: paragraph, text: 2. Integrity}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'An intruder gets into a gym’s member system with the password it came with, copies the member list to an outside site and leaves. Nothing was set up for a return and the records of the visit are untouched. Which phases does this show?'}
+  - {type: paragraph, text: '1. Initial access, persistence and taking action'}
+  - {type: paragraph, text: '2. Initial access, lateral movement and taking action'}
+  - {type: paragraph, text: '3. Initial access, taking action and evading detection'}
+  - {type: paragraph, text: 4. Initial access and taking action}
+  steps:
+  - do:
+    - {type: paragraph, text: Name each thing that happened by its purpose.}
+    why: The default password gave the first foothold, and copying the list was the goal.
+  - do:
+    - {type: paragraph, text: 'Look for a way back, a move to wider access and a cleanup.'}
+    why: None is there. An attack can skip phases, so do not fill them in.
+  answer:
+  - {type: paragraph, text: 4. Initial access and taking action}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A food bank’s open counter is the only way its clients get food. Staff list the risk that someone in the line is hurt on the narrow front steps. Which response is not open to it?'}
+  - {type: paragraph, text: 1. Buying insurance that pays injury claims}
+  - {type: paragraph, text: 2. Fitting a handrail and widening the steps}
+  - {type: paragraph, text: '3. Ending the counter so that no line forms'}
+  - {type: paragraph, text: 4. Keeping a small leftover risk after the repairs}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Name each choice: avoid, transfer, mitigate or accept.'}
+    why: 'Ending the counter avoids, insurance transfers, the handrail mitigates and keeping the leftover accepts.'
+  - do:
+    - {type: paragraph, text: Compare the activity with the mission.}
+    why: The counter is the reason the food bank exists, so it cannot give that up to avoid a risk.
+  answer:
+  - {type: paragraph, text: 3. Ending the counter so that no line forms}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A clinic’s alert tool flagged a break-in to its patient files. A technician then restored the files from a backup. Which labels fit the alert tool and the restoring?'}
+  - {type: paragraph, text: '1. Alert tool: technical and detective. Restoring: technical and corrective'}
+  - {type: paragraph, text: '2. Alert tool: technical and preventative. Restoring: technical and corrective'}
+  - {type: paragraph, text: '3. Alert tool: managerial and detective. Restoring: managerial and corrective'}
+  - {type: paragraph, text: '4. Alert tool: technical and corrective. Restoring: technical and preventative'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what each one acts on.'}
+    why: 'The tool watches files and the backup returns them. Both work on the digital side, so both are technical, whoever starts the restore.'
+  - do:
+    - {type: paragraph, text: 'Ask what the tool does for the clinic.'}
+    why: 'It reported the break-in. It neither stopped it nor put anything back, so it is detective.'
+  - do:
+    - {type: paragraph, text: 'Ask when the restoring helps.'}
+    why: 'It returns things to normal after the harm, so it is corrective.'
+  answer:
+  - {type: paragraph, text: '1. Alert tool: technical and detective. Restoring: technical and corrective'}
 traps:
 - {id: surface-label, wrong: 'Naming a tactic, attacker or phase by how it feels or looks, such as calling each sign-in initial access.', right: 'Find the fact that defines the label: the words that persuade, what the attacker wants or what the step achieves.'}
 - {id: one-factor, wrong: 'Rating a risk or choosing a response from one fact, such as how easy the attack is.', right: 'Rate likelihood and severity separately, then weigh what a response costs against the loss expected.'}

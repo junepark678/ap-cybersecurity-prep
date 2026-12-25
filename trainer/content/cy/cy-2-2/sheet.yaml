@@ -1,13 +1,13 @@
 schema_version: 1
 skill: cy-2-2
-rev: 1
+rev: 2
 title: Physical Weaknesses and Attacks
 minutes: 5
 key_idea:
-- {type: paragraph, text: 'For an attack, ask how the access or information was gained. For a risk, ask what is exposed and what still stands in the way.'}
+- {type: paragraph, text: 'For an attack, ask how access or information was gained. For a risk, ask what is exposed and what still stands in the way.'}
 - {type: paragraph, text: 'Physical attacks: piggybacking (a deceived person knowingly lets someone in), tailgating (following unnoticed), shoulder surfing (watching, in person or by camera), dumpster diving (searching waste), card cloning (copying a badge).'}
-- {type: paragraph, text: 'Harm comes as unauthorized access, unauthorized change, disrupted service, or theft and destruction, from people, natural events, cut power or hands on a device.'}
-- {type: paragraph, text: 'Physical risk is high where sensitive systems or information lack adequate restriction, moderate where a thing of little value gives a foothold, and low where value and likelihood of use are both small.'}
+- {type: paragraph, text: 'Harm comes as unauthorized access, unauthorized change, disrupted service, or theft and destruction, from people, natural events, cut power or hands on a device (a keylogger or a drive with malware in a port).'}
+- {type: paragraph, text: 'Risk is high where sensitive systems or information lack adequate restriction, moderate where a thing of little value gives a foothold, and low where value and likelihood of use are both small.'}
 worked:
 - prompt:
   - {type: paragraph, text: 'A storm brings a tree down on the power line to a bakery, and its ordering site is dark for a day. Nobody attacked it. What is the threat, and which form of compromise followed?'}
@@ -31,6 +31,77 @@ worked:
     why: Hardly anyone has a reason to. The price alone does not raise the rating.
   answer:
   - {type: paragraph, text: Low}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: 'Thieves strip the wiring from the transformer beside a gym, and the booking computers go dark. Which kind of power attack is this?'}
+  - {type: paragraph, text: 1. Tampering with an electrical panel}
+  - {type: paragraph, text: 2. Cutting or unplugging a cable in the building}
+  - {type: paragraph, text: 3. Damaging the equipment that distributes power}
+  - {type: paragraph, text: '4. None, since no computer was touched'}
+  steps:
+  - do:
+    - {type: paragraph, text: Find the thing that was damaged.}
+    why: It is a transformer, which stands outside and supplies the building. That rules out the panel and the cables indoors.
+  - do:
+    - {type: paragraph, text: Ask what happened to the computers.}
+    why: They are unharmed but cannot be used. A power attack does not need to touch them.
+  answer:
+  - {type: paragraph, text: 3. Damaging the equipment that distributes power}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'A phone left on a ledge facing a ticket booth records the clerk’s screen and hands for an hour. Its owner collects it and leaves. Which statement is right?'}
+  - {type: paragraph, text: '1. It is shoulder surfing, and the recording can be used later.'}
+  - {type: paragraph, text: '2. It is shoulder surfing, but the danger ended when the phone left.'}
+  - {type: paragraph, text: '3. It is not shoulder surfing, since no person stood watching.'}
+  - {type: paragraph, text: '4. It is not shoulder surfing unless the phone joined the booth’s network.'}
+  steps:
+  - do:
+    - {type: paragraph, text: Name what the phone did.}
+    why: 'It watched someone view and type. A camera can do that as well as a person, so this is shoulder surfing, and nobody has to stand behind the chair.'
+  - do:
+    - {type: paragraph, text: Ask when the harm can happen.}
+    why: A recording keeps what it saw. Passwords and names in it can be used after the phone has gone.
+  - do:
+    - {type: paragraph, text: Ask what touched the computer.}
+    why: Nothing was plugged in or connected. Watching needs neither.
+  answer:
+  - {type: paragraph, text: '1. It is shoulder surfing, and the recording can be used later.'}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'An architect keeps drives holding clients’ files in a room with a locked door. The room’s ground-floor window onto a public alley stands open all day. How does this rate?'}
+  - {type: paragraph, text: '1. Moderate, because the window is a way further in'}
+  - {type: paragraph, text: '2. Low, because the door is locked and the key is kept safe'}
+  - {type: paragraph, text: '3. Low, because the drives are small and cheap to replace'}
+  - {type: paragraph, text: '4. High, because the files can be reached without passing the lock'}
+  steps:
+  - do:
+    - {type: paragraph, text: Ask what is exposed.}
+    why: 'Clients’ files are sensitive, so the price of the drives does not set the level.'
+  - do:
+    - {type: paragraph, text: List each way into the room.}
+    why: A lock on the door says nothing about the window. Access is restricted when the open ways are too.
+  - do:
+    - {type: paragraph, text: Test the moderate level.}
+    why: It is for a thing of little worth that leads elsewhere. This window leads straight to the files.
+  answer:
+  - {type: paragraph, text: '4. High, because the files can be reached without passing the lock'}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'At a film studio a worker holds the outer door for a person who claims to be the new cleaner without a badge yet. The person later slips through the edit room door behind a second worker, who does not notice. No new cleaner was hired. What happened at the two doors, in order?'}
+  - {type: paragraph, text: '1. Tailgating, then piggybacking'}
+  - {type: paragraph, text: '2. Piggybacking, then tailgating'}
+  - {type: paragraph, text: 3. Piggybacking at both doors}
+  - {type: paragraph, text: 4. Tailgating at both doors}
+  steps:
+  - do:
+    - {type: paragraph, text: Judge the outer door by itself.}
+    why: 'The first worker knew the person was coming in and chose to allow it, fooled by the story. That is piggybacking.'
+  - do:
+    - {type: paragraph, text: Judge the inner door by itself.}
+    why: 'The second worker did not know anyone followed. That is tailgating, and the story told earlier to someone else does not change it.'
+  answer:
+  - {type: paragraph, text: '2. Piggybacking, then tailgating'}
 traps:
 - {id: name-by-scene, wrong: 'Naming a physical attack by where it happens, such as calling anything at a door tailgating.', right: 'Ask how access or information was gained: watched, found in waste, followed, let in or copied.'}
 - {id: price-is-risk, wrong: Rating physical risk by what the item costs., right: 'Rate by what is exposed: sensitive material, a foothold toward it, or neither, and how likely use is.'}
