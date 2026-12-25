@@ -405,3 +405,153 @@ reviews:
   agrees: true
   note: 'level: medium; survived: clarity; preserving word order has made the translation harder to follow.'
   ruling: null
+- item: sat-rw-c-01-s05
+  rev: 1
+  hash: 0070fb4fd66efa66bd91995db50ab59a8970484beb00ed5998d7e30221d731d1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s06
+  rev: 1
+  hash: cf44d4d4f1ad1e98a1c80ebc0d22d435589265f4b650c979d1f5a01916b73c82
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s08
+  rev: 1
+  hash: 4429ac7f106b04d3d8e1154628fbf0075cb078a18eb103b4ec33c484a75dfb8b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s09
+  rev: 1
+  hash: 59831e5f2b7999223a413671cbf677f3f8b5fff238538af21e06e8070bf470ba
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s10
+  rev: 1
+  hash: dd4bef4983da733a0659fc0de5d4acccf7a6d0128fac39ebf4d0e8fa445e099f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s12
+  rev: 1
+  hash: 8ddf3f1e5ffc98616963bb4915cb0aece4403dd03dd5b850a35cfcc1d3c1abf7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s16
+  rev: 1
+  hash: 2414347bd21fb67384bd5859a2884f50101bbf5919e45756536e3551bc1dd54b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s20
+  rev: 1
+  hash: 389b4e141ec14f4036b1d30585853220745fa12610ca4f2167012bc44e84d317
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s21
+  rev: 1
+  hash: 302a20f6767fab5e67d1be14410db798039b083a10fbe72acbb02eb8e79cba07
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-c-01-s28
+  rev: 1
+  hash: a56449afc05b0d4c6ff3911fa1a0894a82d20f5780247319d5b9e7e64d191215
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s34
+  rev: 1
+  hash: 0304866e8bed43a89fcd2203675dc04e25b72b612ae3eb03804a2372ca4b6bf7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s49
+  rev: 1
+  hash: 4b4a0012e4709890482fe50f3838a3a74311c94f9dc88ecd5e443e3c20605b39
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-c-01-s51
+  rev: 1
+  hash: 1b50fb63f2f091da659859a44845401bca6fe363402d880fa769a3692ddb97f6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The find looks like a counterexample only until the cleft is described. It is colder than the
+      slope and sheltered from wind, and the pines there are tall, which is what the botanists’ view predicts.
+      “Undermines” would need tall pines in the wind. No wording in the passage supports it, and its feedback
+      already explains the slip. Nothing changes in the item.
+- item: sat-rw-c-01-s53
+  rev: 1
+  hash: 98efd0a29cb4a0a2f708276b35544b960d860ee4386ee7208f280593b4f2f6c6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-c-01-s54
+  rev: 1
+  hash: 8fa95e927a5e5b6dce6f536d40ba7eb820d32a0de55abb98be604dd220087e11
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-c-01-s55
+  rev: 1
+  hash: bde380f3de7a572750678bb10b85b29057a8807a951efafc15a8659b2a120a23
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null

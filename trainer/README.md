@@ -162,5 +162,7 @@ Measured on the pilot: 60 Words in Context items and one sheet.
 | Full read by a reviewer | fable | about 15 min | not recorded | 3 contestable items, 7 wrong levels, 18 weak options |
 | Fix round, with this guide's rewrite | sonnet-5.6 | about 18 min | about 125k | |
 | Second fix round, mostly the hard items | sonnet-5.6 | about 8 min | about 65k | |
+| Blind re-solve of 16 changed items | luna | 3 min or less | not recorded | 1 disputed, no second answer |
+| Ruling on that dispute | opus-5.6 | not recorded | not recorded | the key stands |
 
-A matching solve does not show a batch is good. For 60 items plan on 15 minutes of writing, 6 of blind solving, 10 for the second brief, 15 of review and a fix round of about 20. The pilot also needed a second, to harden its hard end. Rulings and re-solves have not been timed.
+A matching solve does not show a batch is good. For 60 items plan on 15 minutes of writing, 6 of blind solving, 10 for the second brief, 15 of review and a fix round of about 20. The pilot also needed a second, to harden its hard end. Rulings have not been timed.
