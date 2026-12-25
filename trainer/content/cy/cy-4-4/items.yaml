@@ -757,7 +757,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Working time, since the laptops go dead with rounds unfinished
+        text: 'Working time: the laptops go dead with rounds unfinished'
       feedback: The extra processing drains the battery three hours early.
     - id: c
       correct: false
@@ -854,6 +854,8 @@ items:
       text: 10:11:30 blohse signs out
     - n: 4
       text: 10:12:10 blohse signs in
+    - n: 5
+      text: 10:12:11 the sign-in task runs
   - type: paragraph
     text: 'Then its quarantine.log:'
   - type: log
@@ -887,7 +889,7 @@ items:
       content:
       - type: paragraph
         text: Remove the task before a sign-in runs it, which has yet to happen
-      feedback: blohse signed in again at 10:12, after the task was added.
+      feedback: The log shows that the task ran at 10:12:11, as blohse signed in.
     - id: d
       correct: false
       content:
@@ -958,8 +960,8 @@ items:
     kind: blind
 - id: cy-4-4-s17
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.4.B
@@ -967,7 +969,8 @@ items:
   passage:
   - type: paragraph
     text: A community power cooperative can add anomaly detection to one more computer. It wants the one
-      that matters most to running turbines or keeping member data, and that can still take it.
+      that matters most to running turbines or keeping member data, and that has room for it and does
+      not run it yet.
   - type: table
     columns:
     - Computer
@@ -999,7 +1002,6 @@ items:
       - type: paragraph
         text: The controller
       feedback: It matters most to the turbines, but it has no room for another program.
-      trap: stands-out
     - id: b
       correct: false
       content:
@@ -1367,7 +1369,6 @@ items:
       - type: paragraph
         text: Line 5
       feedback: A report to the help desk is the last step the job is given.
-      trap: stands-out
   explanation:
   - type: paragraph
     text: Set each line against what the job is described as doing. Reading, writing to the second disk
@@ -1630,7 +1631,6 @@ items:
       - type: paragraph
         text: Event 4
       feedback: The password was real, but the person was a thief. The flag was right.
-      trap: stands-out
   explanation:
   - type: paragraph
     text: A false positive is a flag on something harmless. Missing a threat is the opposite fault.
@@ -1814,45 +1814,45 @@ items:
     code: 3.C
   passage:
   - type: paragraph
-    text: A school’s internet filter is there to stop known malware being downloaded. Today a PC’s anti-malware
-      quarantined a known trojan as the browser saved it from a website, before anyone opened it. A colleague
-      says the protection worked, so there is nothing more to look at.
+    text: 'A school has no filter on its internet line: the anti-malware on each PC is what stops known
+      malware from websites. Today a PC’s anti-malware quarantined a known trojan as the browser saved
+      it, before anyone opened it. A colleague says the protection worked and the PC needs no search.'
   stem:
   - type: paragraph
-    text: What has the colleague missed?
+    text: What should the technician make of that?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'It holds: the file was caught on arrival and did not run'
+      feedback: It was quarantined as it was saved, before anyone opened it, by the check that is meant
+        to catch it.
+    - id: b
       correct: false
       content:
       - type: paragraph
         text: 'The trojan may have run first: search the PC for changes'
       feedback: It was held as it was saved, before anyone opened it.
-    - id: b
-      correct: true
-      content:
-      - type: paragraph
-        text: It reached a PC despite the filter, so find out how
-      feedback: The last check caught it. The one meant to stop it earlier did not.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Ask staff what they plugged in, in case it came on a drive
-      feedback: The browser saved it from a website.
-      trap: more-than-shown
+        text: It got past an earlier filter, so find out how
+      feedback: The school has no earlier filter. The PC’s own check is the one meant to stop it.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Update the PC’s list today, in case it is old
-      feedback: The list matched the trojan. The question is how the file got this far.
+      feedback: The list matched the trojan. The question is what this catch shows.
   explanation:
   - type: paragraph
-    text: A catch at the computer still protects it, and also shows that something earlier let the file
-      by.
+    text: A known file stopped before it ran, by the control meant to stop it, is the system working.
+      A late catch calls for a search upstream only when an earlier control was passed.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2114,41 +2114,43 @@ items:
     items:
     - 'Report 1: the payroll manager’s account locked after 40 failures from outside, with no success'
     - 'Report 2: fmoss signed in at 3 a.m. from a new address, and the session is open'
+    - 'Report 3: clund signed in at 2 a.m. from a new address and signed out at 2:10'
   stem:
   - type: paragraph
-    text: Which report comes first, and why?
+    text: Which comes first?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: false
       content:
       - type: paragraph
-        text: 'Report 1: forty failures make it the larger attack'
-      feedback: Every one of them failed, and the account is now locked.
+        text: Report 1
+      feedback: Every try failed and the account is locked, so nobody is inside.
       trap: stands-out
     - id: b
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: 'Report 1: somebody may be in that account at this moment'
-      feedback: That account is locked and shows no success, so nobody has got in.
+        text: Report 2
+      feedback: The session is still open, from an address fmoss has not used.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 'Report 2: the lockout failed to protect fmoss’s account'
-      feedback: Report 2 shows no failed tries, so no lockout was due.
+        text: Report 3
+      feedback: Someone may have been inside, but that session ended at 2:10.
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: 'Report 2: somebody may be in that account at this moment'
-      feedback: A session is open, from an address that fmoss has not used.
+        text: Reports 2 and 3, as equals
+      feedback: Both began the same way. One has ended, and the rule asks about now.
   explanation:
   - type: paragraph
-    text: The rule asks where someone may be inside. A locked account has kept them out so far.
+    text: The rule asks where someone may be inside at this moment. A lock has kept them out, and a closed
+      session is over, though it still needs a look afterward.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2156,21 +2158,21 @@ items:
     kind: blind
 - id: cy-4-4-s38
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.4.B
     code: 3.B
   passage:
   - type: paragraph
-    text: 'An academy’s rule: hybrid detection for a computer that holds student records or that lessons
+    text: 'An academy’s rule: hybrid detection for a computer that holds student records or that classes
       stop without, and signature matching for the rest. Each of these can run either.'
   - type: table
     columns:
     - Computer
     - Records
-    - Lessons need it
+    - Classes need it
     rows:
     - - Records server
       - 'yes'
@@ -2235,7 +2237,7 @@ items:
     code: 3.C
   passage:
   - type: paragraph
-    text: 'A vet clinic’s system log from last night:'
+    text: A vet clinic’s system log from last night. Whoever adds an account there chooses its password.
   - type: log
     rows:
     - n: 1
@@ -2366,7 +2368,7 @@ items:
     - n: 1
       text: 09:02 mzhang locked, office PC
     - n: 2
-      text: 09:01 mzhang failed, office PC
+      text: 09:01 mzhang failed x5, office PC
     - n: 3
       text: 08:12 mzhang password changed, .73
     - n: 4
@@ -2382,8 +2384,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: An outsider guessed it after a few tries, got in and changed it
-      feedback: The outside address got in at its first try, at 08:10.
+        text: An outsider got in, locked the account and then changed it
+      feedback: 'The list is newest first: the change came at 08:12 and the lock at 09:02.'
     - id: b
       correct: false
       content:
@@ -2422,7 +2424,7 @@ items:
     code: 3.C
   passage:
   - type: paragraph
-    text: A library’s anomaly detector rings the on-call phone at 2 a.m. every night, when the planned
+    text: A library’s anomaly detector calls the on-call phone at 2 a.m. every night, when the planned
       backup copies the whole disk. The backup program’s file matched its maker’s digest yesterday. Nobody
       is in the building at night, so the phone is the only warning. The detector learned its baseline
       over weeks that included this backup.
