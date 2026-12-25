@@ -293,16 +293,17 @@ def _least_power(rng: Random) -> Draft:
 DEGREES = tuple(Fraction(x) for x in "0 1/2 1 3/2 2".split())
 
 
-def _grown(rng: Random, degree: Fraction) -> str:
+def _grown(rng: Random, degree: Fraction) -> tuple[str, tuple[int, ...]]:
     """Something that grows like n to this power, written one of several ways, so that no number
-    keeps the same place."""
+    keeps the same place; and its coefficients."""
     constant, lead = rng.randint(2, 9), rng.choice(("", "", "2", "3", "5"))
     if not degree:
-        return str(constant)
+        return str(constant), (constant,)
     rooted = degree.denominator == 2 or rng.random() < 0.25
     power = f"{lead}{n_to(degree * 2 if rooted else degree)}"
     inside = f"{constant} + {power}" if rng.random() < 0.4 else f"{power} + {constant}"
-    return rf"\sqrt{{{inside}}}" if rooted else inside
+    text = rf"\sqrt{{{inside}}}" if rooted else inside
+    return text, (int(lead or 1), constant)
 
 
 def _quotient_series(rng: Random, falls: bool) -> str:
@@ -312,9 +313,9 @@ def _quotient_series(rng: Random, falls: bool) -> str:
         bottom, top = sorted(rng.sample(DEGREES, 2))
     else:
         top = bottom = rng.choice(DEGREES[1:])
-    above, below = _grown(rng, top), _grown(rng, bottom)
-    if above == below:
-        raise Reject("the same above and below")
+    (above, over), (below, under) = _grown(rng, top), _grown(rng, bottom)
+    if above == below or gcd(*over, *under) > 1:
+        raise Reject("reduces")
     return r"(-1)^{n} " + frac(above, below)
 
 
