@@ -1,6 +1,6 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { Button, Notice, Page, SetPlaceholder, StartScreen, TrainerLayout } from '../screens/trainer';
+import { Button, Notice, Page, SetPlaceholder, SettingsScreen, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup } from '../screens/trainer';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { fakeEventLog, fakeLearner } from '../trainer/fakes';
@@ -8,7 +8,14 @@ import type { EventLog, FoldLearner, OpenSet, Prefs, TrainerEvent, TrainerIndex 
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `index` is null when the build carries no questions. */
-export interface TrainerBackend { index: TrainerIndex | null; log: EventLog; fold: FoldLearner; clock(): number }
+export interface TrainerBackend {
+  index: TrainerIndex | null;
+  log: EventLog;
+  /** From `openSyncSetup`, whose `log` is then the one above. None in a browser, which has no sync folder. */
+  sync?: SyncSetup;
+  fold: FoldLearner;
+  clock(): number;
+}
 
 const NOW_TICK_MS = 60_000;
 
@@ -63,10 +70,13 @@ export function TrainerHost({ onHome, open = openBackend, nav: given }: { onHome
   useLayoutEffect(() => { if (arrived.current) root.current?.querySelector('h1')?.focus({ preventScroll: true }); }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  return <TrainerLayout rootRef={root} at={place === 'set' ? null : place} onGo={nav.go} onHome={onHome}>
+  const at = place === 'set' ? null : place === 'sync' ? 'settings' : place;
+  return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
       : place === 'start' || place === 'set' ? backend.index ? <Sets key={place} backend={backend} index={backend.index} nav={nav} place={place} /> : message(trainerText.noQuestions)
+      : place === 'settings' ? <SettingsScreen log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
+      : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
 }
@@ -111,7 +121,7 @@ function Sets({ backend, index, nav, place }: { backend: TrainerBackend; index: 
 
   if (place === 'set' && own) return <SetPlaceholder plan={own.plan} onLeave={() => { nav.back(); }} />;
   return <StartScreen state={state} index={index} device={log.dev} now={now} minutes={minutes}
-    notice={failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={start}>{startText[failed]}</Notice> : null}
+    notice={failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={start}>{startText[failed]}</Notice> : <SyncNotice sync={backend.sync ?? null} clock={clock} onOpen={() => nav.go('sync')} />}
     onMinutes={choose} onStart={() => { void start(); }} onContinue={() => nav.go('set')} onSettings={() => nav.go('settings')} />;
 }
 

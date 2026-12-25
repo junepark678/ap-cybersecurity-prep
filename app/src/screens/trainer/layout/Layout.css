@@ -51,6 +51,7 @@
   .TrainerButton--primary { width: 100%; max-width: var(--trainer-measure); min-height: 64px; border-color: var(--colour-accent); border-radius: var(--trainer-radius);
     background: var(--colour-accent); color: var(--colour-page); font-size: var(--trainer-lead); font-weight: var(--weight-bold); }
   .TrainerButton--primary:active { background: var(--colour-accent-pressed); }
+  .Trainer .TrainerButton.TrainerButton[aria-disabled] { border-color: var(--trainer-rule); background: var(--trainer-quiet); color: var(--trainer-ink-quiet); cursor: default; }
 
   .TrainerNotice {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; max-width: var(--trainer-measure); padding: 4px 6px 4px 14px;

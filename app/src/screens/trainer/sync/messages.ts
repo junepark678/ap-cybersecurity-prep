@@ -1,0 +1,78 @@
+import { fill } from '../../../text/trainer';
+import { syncDetails, syncStates, syncText } from '../../../text/trainer-sync';
+import type { SyncSetup, SyncView } from './setup';
+
+/** What a message's button does. `open` leads to the Sync page and is not shown there. */
+export type Act = 'retry' | 'choose' | 'details' | 'open';
+export interface Message {
+  state: keyof typeof syncStates;
+  words: string;
+  short: string;
+  action?: { act: Act; name: string };
+  /** The learner has to know, so Start says it as well. */
+  attention: boolean;
+}
+
+const DAY = 86_400_000;
+/** The Trainer was first built on this day, so no build of it is older. A clock before it is wrong. */
+const FIRST_BUILD = Date.UTC(2026, 11, 25);
+const LATE = 5 * 60_000;
+
+const timeOnly = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' });
+const dayAndTime = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+const midnight = (t: number): number => new Date(t).setHours(0, 0, 0, 0);
+
+export function when(t: number, now: number): string {
+  const days = Math.round((midnight(now) - midnight(t)) / DAY);
+  return days === 0 ? fill(syncText.today, { time: timeOnly.format(t) })
+    : days === 1 ? fill(syncText.yesterday, { time: timeOnly.format(t) }) : dayAndTime.format(t);
+}
+
+/**
+ * What is true now, the most pressing first (section 3.7). "Up to date" and "in a moment" are said only when nothing
+ * else is.
+ */
+export function messages(view: SyncView, platform: SyncSetup['platform'], now: number): Message[] {
+  const { pass, review } = view;
+  const found: Message[] = [];
+  const say = (state: Message['state'], act?: Act, attention = !!act, values: Record<string, string | number> = {}): void => {
+    const { words, short, action } = syncStates[state] as { words: string; short: string; action?: string };
+    found.push({ state, words: fill(words, values), short, attention, ...(act && action ? { action: { act, name: action } } : {}) });
+  };
+
+  if (view.unsaved) say('unsaved', 'retry');
+  if (review) say('review', 'open');
+  else if (!pass) say('checking');
+  else if (pass.folder === 'off') say('off');
+  else if (pass.folder === 'no-permission' || pass.error === 'no-permission') {
+    if (platform === 'android') say('withdrawn', 'choose');
+    else say('denied', 'choose');
+  } else if (pass.folder === 'missing' || pass.error === 'missing') say('missing', 'choose');
+  else if (pass.error && view.ownStorage) say('ownStorage', 'details');
+  else if (pass.error || pass.folder === 'read-only') say('unwritten', 'details');
+
+  if (now < FIRST_BUILD || (view.lastOwn !== null && now < view.lastOwn - LATE)) say('clock', undefined, true);
+  if (pass && !review && pass.folder !== 'off') {
+    for (const { name, gap } of pass.devices) if (gap) say(gap === 1 ? 'gapOne' : 'gap', undefined, false, { name: name ?? syncText.another, count: gap });
+    if (pass.newer) say('newer');
+    if (!found.length && view.waiting) say('waiting');
+    if (!found.length) {
+      const last = pass.devices.reduce<{ name: string | null; t: number } | null>((best, { name, lastAnswer }) =>
+        lastAnswer !== null && lastAnswer > (best?.t ?? 0) ? { name, t: lastAnswer } : best, null);
+      if (last) say('readyFrom', undefined, false, { name: last.name ?? syncText.another, when: when(last.t, now) });
+      else say('ready');
+    }
+  }
+  return found;
+}
+
+/** The sentences behind Details, for a pass that failed. */
+export function details({ pass, ownStorage }: SyncView, now: number): string[] {
+  if (!pass) return [];
+  const code = pass.folder === 'read-only' ? 'read-only' : pass.error;
+  return [
+    code === 'read-only' || code === 'no-space' ? syncDetails[code] : syncDetails.io,
+    ownStorage ? syncDetails.notImported : syncDetails.safe,
+    pass.passedAt === null ? syncDetails.never : fill(syncDetails.last, { when: when(pass.passedAt, now) }),
+  ];
+}
