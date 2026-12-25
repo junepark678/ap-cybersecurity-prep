@@ -1,0 +1,28 @@
+schema_version: 1
+id: commute
+kind: line-graph
+title: A week of commutes
+x_label: Day
+y_label: Commute time (minutes)
+y:
+  min: 0
+  max: 50
+  step: 5
+categories:
+- Mon
+- Tue
+- Wed
+- Thu
+- Fri
+- Sat
+series:
+- id: s0
+  label: Time
+  values:
+  - 25
+  - 35
+  - 20
+  - 40
+  - 30
+  - 45
+scale: 6
