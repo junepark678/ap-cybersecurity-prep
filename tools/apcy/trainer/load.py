@@ -240,7 +240,7 @@ def load(
     template engine.
 
     `targets` are the skills a command was asked for, as `select` takes them. The templates of no
-    other skill are built, and what is wrong with another skill is not reported.
+    other skill are built, and what is wrong with another skill is only counted, in a warning.
     """
     report = Report()
     content = source / "content" if source else root / CONTENT
@@ -280,5 +280,11 @@ def load(
             for name in (skill.path, skill.directory.as_posix())
             for end in "/:"
         )
+        found = len(report.problems)
         report.problems = [line for line in report.problems if not line.startswith(others)]
+        if hidden := found - len(report.problems):
+            report.warnings.append(
+                f"{hidden} problem{'s' if hidden > 1 else ''} in other skills not shown; "
+                "`uv run apcy trainer check` lists them"
+            )
     return bank, report

@@ -866,6 +866,11 @@ def test_no_port_key_is_found_by_its_size(ports):
 # -- the key's shape -----------------------------------------------------------------
 
 
+def test_an_infinity_is_as_long_as_one_sign():
+    options = [r"-\infty", r"\sqrt{2}", "-2"]
+    assert distract.lengths([[engine.math(tex)] for tex in options]) == [2, 2, 2]
+
+
 def test_a_longer_pool_takes_the_key_out_of_the_longest_place():
     key = "x" * 6
     pool = [(value, "Off.") for value in ("x", "xx", "xxx", "x" * 8, "x" * 9, "x" * 10)]

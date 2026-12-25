@@ -13,6 +13,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from apcy import bc_figures
 from apcy.content_lint import check_registry, safety
 from apcy.dupes import trainer as similar
 from apcy.trainer import template, templates
@@ -179,10 +180,13 @@ def test_the_mock_cache_depends_on_the_whole_comparison(
 
 def test_a_check_of_one_skill_prints_only_what_concerns_it(tree: Tree) -> None:
     tree.items("cy-1-1", [make_item("cy-1-1")])
-    tree.items("cy-1-2", [{"id": "cy-1-2-s01"}])
+    tree.items("cy-1-2", [])
+    (tree.directory("cy-1-2") / "items.yaml").write_text("items: [")
     tree.template("cy/broken.py", 'SKILL = "cy-1-3"\nraise RuntimeError("broken")\n')
     _, report = check(tree.root, ["cy-1-1"])
     assert not [line for line in report.problems if "cy-1-2" in line or "broken" in line]
+    note = "1 problem in other skills not shown; `uv run apcy trainer check` lists them"
+    assert note in report.warnings
     for targets in (["cy-1-3"], None):
         _, report = check(tree.root, targets)
         assert any("broken" in line for line in report.problems), report.problems
@@ -260,6 +264,43 @@ def test_a_figure_needs_its_file_digest_and_long_description(tree: Tree) -> None
     item["passage"] = [figure(sha256="0" * 64)]
     tree.items(SAT, [item])
     assert any("is not the digest of" in line for line in tree.problems(SAT))
+
+
+def test_a_description_may_not_call_a_curve_by_its_id(tree: Tree) -> None:
+    curves = [
+        {"id": "f", "expr": "x", "domain": [0, 4]},
+        {"id": "lower", "expr": "x-2", "domain": [0, 4]},
+    ]
+    spec = {
+        "schema_version": 1,
+        "id": "graph",
+        "kind": "function-graph",
+        "title": "Two lines",
+        "window": {"x": [0, 4], "y": [-3, 5]},
+        "grid": {"step": 1},
+        "curves": curves,
+    }
+    directory = tree.directory(SAT) / "figures"
+
+    def found(**written: str) -> list[str]:
+        svg = bc_figures.render(spec).encode()
+        block = figure(
+            src="figures/graph.svg",
+            sha256=hashlib.sha256(svg).hexdigest(),
+            alt=bc_figures.describe_alt(spec),
+            long_description=bc_figures.describe_long(spec),
+        )
+        tree.items(SAT, [make_item(SAT, passage=[{**block, **written}])])
+        directory.mkdir(exist_ok=True)
+        (directory / "graph.svg").write_bytes(svg)
+        tree.write(SAT, "figures/graph.yaml", spec)
+        return [line for line in tree.problems(SAT) if "calls a curve" in line]
+
+    lines = found()
+    assert len(lines) == 2 and all("'lower'" in line for line in lines)  # `f` is a name
+    assert found(alt="Two rising lines.", long_description="One line lies above the other.") == []
+    curves[1]["label"] = {"text": "lower line", "x": 3, "y": 0}
+    assert found() == []
 
 
 def test_a_cyber_figure_needs_alt_text_and_no_long_description(tree: Tree) -> None:

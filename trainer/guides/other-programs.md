@@ -26,7 +26,7 @@ Typed answers replace `options` with `accept` and `near: [{value, feedback}]`. `
 
 ## Figures
 
-Write `figures/<name>.yaml` (`schemas/sat-figure.schema.json`) and draw it with `apcy.sat_figures.render_file(spec, svg)`. A bar graph, line graph or scatterplot is 32 pixels per y unit unless `scale` says otherwise, and at most 4096 pixels high: a long y range needs a smaller `scale`, and the error names one. In geometry, `describe_long` names lines and angles by their points' labels and refuses an unlabelled point: label it, or write `long_description` yourself. A function graph still calls an unlabelled curve `curve <id>`, so label each curve or reword that.
+Write `figures/<name>.yaml` (`schemas/sat-figure.schema.json`) and draw it with `apcy.sat_figures.render_file(spec, svg)`. A bar graph, line graph or scatterplot is 32 pixels per y unit unless `scale` says otherwise, and at most 4096 pixels high: a long y range needs a smaller `scale`, and the error names one. In geometry, `describe_long` names lines and angles by their points' labels and refuses an unlabelled point: label it, or write `long_description` yourself. A function graph calls an unlabelled curve by its id in the spec, and `check` refuses that for an id longer than one letter: label the curve, or write `alt` and `long_description` yourself.
 
 ## By program
 

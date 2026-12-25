@@ -38,6 +38,7 @@ from apcy.schemas import format_path, validator
 from apcy.trainer import distract, lock, review
 from apcy.trainer.load import Bank, Item, Report, Skill, load, read_yaml, select
 from apcy.versioned import MATH_DELIMITER, enterable_numeric_key
+from apcy.yamlio import LoadError
 
 ID_FORMS = {
     "authored": r"s\d{2,3}",
@@ -329,6 +330,38 @@ def _figures(skill: Skill, lists: Iterator[tuple[str, Any]]) -> Iterator[tuple[s
                 svg_safe.check_svg(data, src)
             except svg_safe.FigureProblem as problem:
                 yield f"{here}.src", str(problem)
+            for name, message in _curves_by_id(path, data, block):
+                yield f"{here}.{name}", message
+
+
+def _curves_by_id(path: Path, svg: bytes, block: dict) -> Iterator[tuple[str, str]]:
+    """Descriptions that call a curve of a function graph by its id in the spec, as `bc_figures`
+    writes for a curve without a label. An id of one letter (`f`, `g`) reads as the curve's name."""
+    drawn = re.findall(r'data-curve="([^"]*)"', svg.decode("utf-8", "replace"))
+    ids = [ident for ident in dict.fromkeys(drawn) if len(ident) > 1]
+    if not ids:
+        return
+    try:  # the spec says which curves have a label; without it none is known to
+        curves = read_yaml(path.with_suffix(".yaml"))["curves"]
+        ids = [i for i in ids if not any(c["id"] == i and "label" in c for c in curves)]
+    except (LoadError, KeyError, TypeError):
+        pass
+    # the alt text lists the ids bare: "Graph of the curves left and right on the interval ..."
+    listed = re.match(
+        r"Graph of (?:the curves? )?(.+?) (?:on the interval|with the region)",
+        str(block.get("alt", "")),
+    )
+    bare = {"alt": re.split(", | and ", listed[1]) if listed else []}
+    for name in ("alt", "long_description"):
+        for ident in ids:
+            called = rf"\bcurve {re.escape(ident)}(?![\w-])"
+            if ident in bare.get(name, []) or re.search(called, str(block.get(name, ""))):
+                message = (
+                    f"calls a curve {ident!r}, its id in the spec, which the figure does not show: "
+                    "give the curve a label and draw the figure again, or write this text "
+                    "yourself, telling the curves apart by what is drawn"
+                )
+                yield name, message
 
 
 def _tex(lists: Iterator[tuple[str, Any]], strings: Iterator[tuple[str, str]]) -> Iterator:
