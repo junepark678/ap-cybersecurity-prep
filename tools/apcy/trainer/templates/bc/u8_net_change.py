@@ -1,13 +1,13 @@
 r"""Variants for Calculus BC, ``bc-u8-net-change``.
 
 ``t1`` mixes typed numbers and choices of an expression about an amount that changes. Easy: the
-amount after a polynomial rate has acted; which of four integrals gives a named quantity of one
-rate. Medium: an amount with a rate in and a rate out; with a rate that changes its formula; the
-four quantities of two rates. Hard: the time in a closed interval at which the amount is least or
-greatest; the four quantities that start from an amount known at a later time.
+amount after a polynomial rate has acted; the amount or the number that came or went, with one
+rate in or out. Medium: an amount with a rate in and a rate out; with a rate that changes its
+formula; a quantity of two rates. Hard: the time in a closed interval at which the amount is least
+or greatest; a quantity that starts from an amount known at a time other than 0.
 
-Each choice form has four options that answer four different questions on the same rates, asked
-equally often, so the options alone say nothing.
+In each choice form the askable questions share one set of options, and for each of them two of
+the others are one slip away (the start left out, a wrong sign, a rate left out, a wrong limit).
 
 ``draw`` integrates polynomials by formula. ``solve`` reads the printed rates and integrates them
 numerically.
@@ -68,6 +68,12 @@ PIECES = (
     r"per minute for \(0 \le t \le {h}\), and at {after} liters per minute after that."
 )
 WHICH = "Which expression gives {}?"
+# one rate that takes away, for each of SCENES
+OUT = (
+    r"Water drains out at \(s(t) = {s}\) liters per minute.",
+    r"Boxes leave at \(s(t) = {s}\) boxes per hour.",
+    r"People move away at \(s(t) = {s}\) people per year.",
+)
 
 
 def _whole(terms: dict, low, high) -> Fraction:
@@ -137,59 +143,58 @@ def _e_amount(rng: Random) -> Draft:
     )
 
 
+def _four_of(stem: list, rows: list, asked: int, step: str, identity: str) -> Draft:
+    """``rows`` are (expression, what it is, trap) in a fixed order; ``asked`` is the key."""
+    _apart(tuple(row[0] for row in rows))
+    key = rows[asked]
+    ordered = [(rf"\({key[0]}\)", step, None)]
+    ordered += [(rf"\({e}\)", told, trap) for i, (e, told, trap) in enumerate(rows) if i != asked]
+    return four(stem, ordered, work(step, key[0]), identity=identity)
+
+
 def _e_four(rng: Random) -> Draft:
     rate = _rate(rng)
-    if rng.random() < 0.4:
-        shown = rf"{rng.randint(3, 12)} + e^{{-\frac{{t}}{{2}}}}"
-    else:
-        shown = _shown(rate)
+    shown = _shown(rate)
     body = rf"\left({shown}\right)"
-    end, start = rng.randint(2, 6), rng.choice((50, 80, 120, 200, 350, 500))
-    scene = rng.choice(SCENES)
+    end, start = rng.randint(2, 6), rng.choice((200, 350, 500, 800, 1200))
+    number_of = rng.randrange(len(SCENES))
+    scene = SCENES[number_of]
     what = scene[3].split()[0]
-    expressions = (
-        rf"{start} + {_integral(0, end, body)}",
-        _integral(0, end, body),
-        rf"\frac{{1}}{{{end}}}{_integral(0, end, body)}",
-        _integral(end, 2 * end, body),
-    )
-    questions = (
-        rf"the number of {scene[3]} at \(t = {end}\)",
-        rf"the number of {what} added from \(t = 0\) to \(t = {end}\)",
-        rf"the average rate at which {what} are added from \(t = 0\) to \(t = {end}\)",
-        rf"the number of {what} added from \(t = {end}\) to \(t = {2 * end}\)",
-    )
-    told = (
-        "The starting amount plus the integral of the rate.",
-        "The integral of the rate over the time asked.",
-        "The amount added divided by the time.",
-        "The integral of the rate over the later interval.",
-    )
-    asked = rng.randrange(4)
-    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
-    rows += [
+    # 0: the amount with a rate in, 1: the amount with a rate out, 2: how much came or went
+    asked = rng.randrange(3)
+    into = asked == 0 if asked < 2 else rng.random() < 0.5
+    if not into and _whole(rate, 0, end) >= start:
+        raise Reject("an amount below zero")
+    total = _integral(0, end, body)
+    at_end = mathwrite.number(_at(rate, end))
+    rows = [
+        (f"{start} + {total}", "This adds what the rate brings to the start.", LEFT_OUT),
+        (f"{start} - {total}", "This takes what the rate brings from the start.", LEFT_OUT),
+        (total, "This is what came or went, without the amount at the start.", LEFT_OUT),
         (
-            rf"\({expressions[i]}\)",
-            (
-                "This is the amount present, with what was there at the start.",
-                "This is the amount added in the first interval.",
-                "This is an average rate, an amount per unit of time.",
-                "This is the amount added in the next interval.",
-            )[i],
-            LEFT_OUT if 0 in (i, asked) else RATE,
-        )
-        for i in range(4)
-        if i != asked
+            rf"{end} \cdot {at_end}",
+            "The rate changes with t, so one value of it times the time is not what it brings.",
+            RATE,
+        ),
     ]
-    _apart(expressions)
-    return four(
-        [
-            scene[0].format(p=0, a=start) + " " + scene[1].format(r=shown),
-            WHICH.format(questions[asked]),
-        ],
+    sentence = scene[1].format(r=shown) if into else OUT[number_of].format(s=shown)
+    moved = "come in" if into else "go out"
+    question = (
+        rf"the number of {scene[3]} at \(t = {end}\)"
+        if asked < 2
+        else rf"the number of {what} that {moved} from \(t = 0\) to \(t = {end}\)"
+    )
+    step = (
+        f"The amount is the {start} at the start plus the integral of the rate in.",
+        f"The rate takes away, so its integral is taken from the {start} at the start.",
+        "The number that moved is the integral of the rate alone.",
+    )[asked]
+    return _four_of(
+        [scene[0].format(p=0, a=start) + " " + sentence, WHICH.format(question)],
         rows,
-        work(told[asked], expressions[asked]),
-        identity=f"one {shown} {end} {start} {asked}",
+        asked,
+        step,
+        f"one {shown} {end} {start} {into} {asked}",
     )
 
 
@@ -288,50 +293,38 @@ def _m_four(rng: Random) -> Draft:
     scene = rng.choice(SCENES)
     what = scene[3].split()[0]
     r, s = _shown(into), _shown(out)
-    net = rf"\left(\left({r}\right) - \left({s}\right)\right)"
-    expressions = (
-        rf"{start} + {_integral(0, end, net)}",
-        _integral(0, end, rf"\left({r}\right)"),
-        _integral(0, end, rf"\left({s}\right)"),
-        _integral(0, end, net),
-    )
-    questions = (
-        rf"the number of {scene[3]} at \(t = {end}\)",
-        rf"the number of {what} that come in from \(t = 0\) to \(t = {end}\)",
-        rf"the number of {what} that go out from \(t = 0\) to \(t = {end}\)",
-        rf"the change in the number of {what} from \(t = 0\) to \(t = {end}\)",
-    )
-    told = (
-        "The starting amount plus the net change.",
-        "The integral of the rate in.",
-        "The integral of the rate out.",
-        "The integral of the rate in less the rate out.",
-    )
-    asked = rng.randrange(4)
-    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
-    rows += [
+    net = _integral(0, end, rf"\left(\left({r}\right) - \left({s}\right)\right)")
+    gross = _integral(0, end, rf"\left({r}\right)")
+    rows = [
+        (f"{start} + {net}", "This is the start plus the net change.", LEFT_OUT),
+        (net, "This is the net change alone, without the start.", LEFT_OUT),
+        (gross, "This is only what comes in, without the start.", ADDED),
         (
-            rf"\({expressions[i]}\)",
-            (
-                "This is the amount at the later time.",
-                "This is only what comes in.",
-                "This is only what goes out.",
-                "This is the net change.",
-            )[i],
-            LEFT_OUT if {i, asked} == {0, 3} else ADDED,
-        )
-        for i in range(4)
-        if i != asked
+            f"{start} + {gross}",
+            "This is the start plus what comes in, with nothing going out.",
+            ADDED,
+        ),
     ]
-    _apart(expressions)
-    return four(
-        [
-            scene[0].format(p=0, a=start) + " " + scene[2].format(r=r, s=s),
-            WHICH.format(questions[asked]),
-        ],
+    asked = rng.randrange(4)
+    question = (
+        rf"the number of {scene[3]} at \(t = {end}\)",
+        rf"the change in the number of {what} from \(t = 0\) to \(t = {end}\)",
+        rf"the number of {what} that come in from \(t = 0\) to \(t = {end}\)",
+        rf"the number of {scene[3]} there would be at \(t = {end}\) if none went out",
+    )[asked]
+    step = (
+        f"The amount is the {start} at the start plus the integral of the rate in less the rate "
+        "out.",
+        "The change is the integral of the rate in less the rate out, without the start.",
+        "What comes in is the integral of the rate in alone.",
+        f"With nothing going out, only the rate in is added to the {start} at the start.",
+    )[asked]
+    return _four_of(
+        [scene[0].format(p=0, a=start) + " " + scene[2].format(r=r, s=s), WHICH.format(question)],
         rows,
-        work(told[asked], expressions[asked]),
-        identity=f"four {r} {s} {end} {start} {asked}",
+        asked,
+        step,
+        f"four {r} {s} {end} {start} {asked}",
     )
 
 
@@ -382,50 +375,43 @@ def _h_four(rng: Random) -> Draft:
     scene = rng.choice(SCENES)
     what = scene[3].split()[0]
     r, s = _shown(into), _shown(out)
-    net = rf"\left(\left({r}\right) - \left({s}\right)\right)"
-    expressions = (
-        rf"{known} + {_integral(p, q, net)}",
-        rf"{known} - {_integral(0, p, net)}",
-        _integral(p, q, net),
-        rf"\frac{{1}}{{{q - p}}}{_integral(p, q, net)}",
-    )
-    questions = (
-        rf"the number of {scene[3]} at \(t = {q}\)",
-        rf"the number of {scene[3]} at \(t = 0\)",
-        rf"the change in the number of {what} from \(t = {p}\) to \(t = {q}\)",
-        rf"the average rate of change of the number of {what} from \(t = {p}\) to \(t = {q}\)",
-    )
-    told = (
-        "The known amount plus the change after it.",
-        "The known amount less the change before it.",
-        "The integral of the net rate.",
-        "The change divided by the time.",
-    )
-    asked = rng.randrange(4)
-    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
-    rows += [
+    body = rf"\left(\left({r}\right) - \left({s}\right)\right)"
+    between, early = _integral(p, q, body), _integral(0, q, body)
+    # 0: a later amount, 1: an earlier one, 2: the change between
+    asked = rng.randrange(3)
+    time = (p, q, rng.choice((p, q)))[asked]
+    change = lambda t: Fraction(k * t * t, 2) - k * turn * t  # noqa: E731
+    if min(known + change(t) - change(time) for t in (0, p, q, min(max(turn, 0), q))) <= 0:
+        raise Reject("an amount below zero")
+    rows = [
+        (f"{known} + {between}", rf"This adds the change from {p} to {q} to {known}.", RATE),
+        (f"{known} - {between}", rf"This takes the change from {p} to {q} from {known}.", RATE),
+        (between, "This is the change alone.", LEFT_OUT),
         (
-            rf"\({expressions[i]}\)",
-            (
-                rf"This is the amount at \(t = {q}\).",
-                r"This is the amount at \(t = 0\).",
-                "This is the change alone.",
-                "This is an average rate of change.",
-            )[i],
-            LEFT_OUT if {i, asked} <= {0, 2} else RATE,
-        )
-        for i in range(4)
-        if i != asked
+            f"{known} + {early}",
+            rf"This integrates from 0, but {known} is not the amount then.",
+            LEFT_OUT,
+        ),
     ]
-    _apart(expressions)
-    return four(
+    question = (
+        rf"the number of {scene[3]} at \(t = {q}\)",
+        rf"the number of {scene[3]} at \(t = {p}\)",
+        rf"the change in the number of {what} from \(t = {p}\) to \(t = {q}\)",
+    )[asked]
+    step = (
+        rf"The amount {known} is known at \(t = {p}\): add the change from {p} to {q}.",
+        rf"The amount {known} is known at \(t = {q}\): take away the change from {p} to {q}.",
+        "The change is the integral of the net rate, without the known amount.",
+    )[asked]
+    return _four_of(
         [
-            scene[0].format(p=p, a=known) + " " + scene[2].format(r=r, s=s),
-            WHICH.format(questions[asked]),
+            scene[0].format(p=time, a=known) + " " + scene[2].format(r=r, s=s),
+            WHICH.format(question),
         ],
         rows,
-        work(told[asked], expressions[asked]),
-        identity=f"later {r} {s} {p} {q} {known} {asked}",
+        asked,
+        step,
+        f"later {r} {s} {p} {q} {known} {asked} {time}",
     )
 
 
@@ -450,9 +436,9 @@ _START = r"At \\\(t = (\d+)\\\) .+? (?:holds|has) (\d+) .+?\."
 def _scene(text: str) -> tuple:
     """(time, amount, rate in, rate out or None) of a first paragraph."""
     start = match(_START + r" (.+)", text)
-    rates = re.findall(r"\\\((?:r|s)\(t\) = " + _TEX + r"\\\)", start[3])
-    into = function(rates[0], "t")
-    out = function(rates[1], "t") if len(rates) == 2 else None
+    rates = dict(re.findall(r"\\\(([rs])\(t\) = " + _TEX + r"\\\)", start[3]))
+    into = function(rates["r"], "t") if "r" in rates else (lambda t: mpmath.mpf(0))
+    out = function(rates["s"], "t") if "s" in rates else None
     return int(start[1]), int(start[2]), into, out
 
 
@@ -476,6 +462,11 @@ def _quantity(line: str, time: int, amount: int, into, out):
     """The value of what the choice asks, from the amount known at ``time``."""
     net = _net(into, out)
     total = lambda f, a, b: mpmath.quad(f, [a, b])  # noqa: E731
+    if found := re.fullmatch(
+        r"the number of \w+ in the \w+ there would be at \\\(t = (\d+)\\\) if none went out",
+        line,
+    ):
+        return amount + total(into, time, int(found[1]))
     if found := re.fullmatch(r"the number of \w+ in the \w+ at \\\(t = (\d+)\\\)", line):
         return amount + total(net, time, int(found[1]))
     if found := re.fullmatch(
