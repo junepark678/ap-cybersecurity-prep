@@ -1,0 +1,7 @@
+{
+  "identifier": "android",
+  "description": "The Android shell's own command (#541); it applies on Android only.",
+  "windows": ["main"],
+  "platforms": ["android"],
+  "permissions": ["allow-shell-info"]
+}

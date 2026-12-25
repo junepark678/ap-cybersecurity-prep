@@ -166,7 +166,9 @@ function checkCapabilities(dir, errors) {
     return;
   }
   const names = readdirSync(dir).sort();
-  if (names.length !== 1 || names[0] !== 'main.json') {
+  // android.json applies to Android only; check-android-config.mjs pins all of it.
+  const desktop = names.filter((name) => name !== 'android.json');
+  if (desktop.length !== 1 || desktop[0] !== 'main.json') {
     errors.push(`capabilities/ must hold exactly main.json, found [${names.join(', ')}]`);
     if (!names.includes('main.json')) return;
   }

@@ -1,6 +1,7 @@
 // Freeze for the Android shell (#541): the Tauri overlay, the files committed
-// under src-tauri/gen/android, the placeholder page, the resolved Gradle
-// dependencies and, with --apk, the manifest of built APKs. Restricted marks
+// under src-tauri/gen/android, the placeholder page, the shell's own command and
+// its Android-only permission, the resolved Gradle dependencies and, with --apk,
+// the manifest of built APKs. Restricted marks
 // in these files are `apcy guard`'s to refuse, as everywhere under app/.
 //
 // Usage: node scripts/check-android-config.mjs [appDir]
@@ -31,6 +32,18 @@ const OVERLAY = {
   build: { frontendDist: '../scripts/android/stub' },
   app: { windows: [{ label: 'main', create: false, title: 'Trainer' }] },
 };
+
+/** The shell's own commands on Android: build.rs declares them, this capability alone grants them. */
+export const ANDROID_COMMANDS = ['shell_info'];
+const CAPABILITY = {
+  identifier: 'android',
+  windows: ['main'],
+  platforms: ['android'],
+  permissions: ANDROID_COMMANDS.map(name => `allow-${name.replaceAll('_', '-')}`),
+};
+
+/** data_extraction_rules.xml: what neither a cloud backup nor a device transfer may copy. */
+const EXCLUDED = ['root', 'file', 'database', 'sharedpref', 'external'];
 
 const MAIN = 'app/src/main';
 export const PROJECT_FILES = [
@@ -105,6 +118,12 @@ function checkProject(dir, errors) {
   for (const setting of ['android:allowBackup="false"', 'android:usesCleartextTraffic="false"']) {
     if (!manifest.includes(setting)) errors.push(`AndroidManifest.xml: needs ${setting}`);
   }
+  const rules = text(`${MAIN}/res/xml/data_extraction_rules.xml`);
+  for (const section of ['cloud-backup', 'device-transfer']) {
+    const body = new RegExp(`<${section}>([\\s\\S]*?)</${section}>`).exec(rules)?.[1] ?? '';
+    const excluded = [...body.matchAll(/<exclude domain="([^"]*)" \/>/g)].map(match => match[1]);
+    if (!isDeepStrictEqual(excluded, EXCLUDED)) errors.push(`data_extraction_rules.xml: ${section} must exclude ${EXCLUDED.join(', ')}`);
+  }
   // Lists every artifact the build downloads, so it covers the whole dependency tree.
   const banned = GOOGLE_SERVICES.exec(text('gradle/verification-metadata.xml'));
   if (banned) errors.push(`verification-metadata.xml: Google service dependency ${banned[0].split('"')[1]}`);
@@ -121,6 +140,18 @@ function checkStub(appDir, csp, errors) {
   }
 }
 
+function checkCommands(tauriDir, errors) {
+  const build = read(join(tauriDir, 'build.rs')).replace(/\/\/.*$/gm, '');
+  const declared = /const COMMANDS[^=]*=\s*&\[([^\]]*)\]/.exec(build)?.[1] ?? '';
+  for (const name of ANDROID_COMMANDS) {
+    if (!declared.includes(`"${name}"`)) errors.push(`build.rs: COMMANDS must declare ${name}`);
+  }
+  const { description, ...capability } = JSON.parse(read(join(tauriDir, 'capabilities', 'android.json')));
+  if (!isDeepStrictEqual(capability, CAPABILITY)) {
+    errors.push(`capabilities/android.json: must be exactly ${JSON.stringify(CAPABILITY)} and a description`);
+  }
+}
+
 export function checkAndroidConfig(appDir) {
   const errors = [];
   const tauriDir = join(appDir, 'src-tauri');
@@ -128,6 +159,7 @@ export function checkAndroidConfig(appDir) {
     errors.push(`tauri.android.conf.json: must be exactly ${JSON.stringify(OVERLAY)}`);
   }
   checkProject(join(tauriDir, 'gen', 'android'), errors);
+  checkCommands(tauriDir, errors);
   checkStub(appDir, JSON.parse(read(join(tauriDir, 'tauri.conf.json'))).app.security.csp, errors);
   return errors;
 }

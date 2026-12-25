@@ -9,6 +9,10 @@
 #   smoke    install, start, and check the page, Back and the log
 # The source is exported from the files git tracks, as they are in the checkout.
 # Release signing is separate (#544); no key enters the container.
+# After changing a Gradle dependency, refresh the committed checksums with these
+# two commands, run from the repository root (test dependencies are included):
+#   APCY_GRADLE_FLAGS='--write-verification-metadata sha256' tools/android.sh fetch
+#   cp "${APCY_ANDROID_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-android}/src/app/src-tauri/gen/android/gradle/verification-metadata.xml" app/src-tauri/gen/android/gradle/
 set -euo pipefail
 
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
