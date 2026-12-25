@@ -1460,3 +1460,246 @@ items:
   explanation: [{type: paragraph, text: "Holding heat is about what remains after time passes. The six-hour reading shows that best."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-e-01-s61
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Poets writing in Old English often used a figure of speech called a kenning."}
+  - {type: paragraph, text: "• A kenning is a two-part phrase that names a thing indirectly, by way of something linked to it."}
+  - {type: paragraph, text: "• “Whale-road” is a kenning for the sea."}
+  - {type: paragraph, text: "• The sea appears often in this poetry, and it is named in many different ways."}
+  - {type: paragraph, text: "• Modern translators differ over whether to keep kennings or to spell out what they mean."}
+  stem: [{type: paragraph, text: "The student wants to explain what a kenning is to a reader who has never met the term. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "“Whale-road,” which appears in Old English poetry, is a well-known kenning for the sea."}], feedback: "It offers a case of the term, but a reader who does not know what a kenning is still has no definition.", trap: kind-mixup}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A kenning is a two-part phrase that names a thing by way of something linked to it, as “whale-road” does the sea."}], feedback: "The reader gets the meaning of the term first and then a case of it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Modern translators of Old English poetry differ over whether to keep its kennings or to spell them out."}], feedback: "This is about a choice translators face and takes for granted that the reader knows what a kenning is.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Old English poets, in whose work the sea appears often, frequently made use of kennings."}], feedback: "The poets and the sea are here, but nothing says what a kenning is.", trap: half-goal}
+  explanation: [{type: paragraph, text: "A reader new to the word needs to be told what sort of thing it names. A general description plus one case does that; a case, a dispute or a remark about how often it was used does not."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s62
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Spreading salt on an icy road lowers the temperature at which water freezes."}
+  - {type: paragraph, text: "• This lets ice melt even when the air is below 0 degrees Celsius."}
+  - {type: paragraph, text: "• Rock salt does little once the road is colder than about minus 10 degrees."}
+  - {type: paragraph, text: "• On the coldest nights, one town’s crews spread sand instead, to give tires grip."}
+  - {type: paragraph, text: "• Salty water running off roads can harm plants beside them."}
+  stem: [{type: paragraph, text: "The student wants to emphasize a limit on how well salt works against ice. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Salt may clear ice from a road, but the salty water that runs off can harm plants beside it."}], feedback: "A harm is a drawback of salting, but it says nothing about how well the salt works on ice.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "On the coldest nights of the year, crews in one town spread sand to give tires grip on the roads."}], feedback: "A change of material hints at a problem, but the sentence never says that salt fails or when.", trap: half-goal}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Rock salt does little to clear a road that is colder than about minus 10 degrees Celsius."}], feedback: "It names the point past which salt stops doing its job."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Salt lowers the freezing point of water, so ice can melt even when the air is below 0 degrees."}], feedback: "This shows what salt can do, which is the opposite of saying where it falls short.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The goal asks where salt’s effect on ice runs out. Only the temperature limit answers that; harm to plants is a cost of using salt, not a shortfall in melting."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s63
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A new footbridge swayed from side to side on its opening day as crowds crossed it."}
+  - {type: paragraph, text: "• A person walking pushes slightly sideways with each step."}
+  - {type: paragraph, text: "• When a deck moves underfoot, walkers tend to adjust their steps to its motion."}
+  - {type: paragraph, text: "• When many walkers step in time, their sideways pushes add together and make the sway grow."}
+  - {type: paragraph, text: "• Engineers had tested the bridge for the weight of a full crowd."}
+  - {type: paragraph, text: "• They later fitted dampers, devices that soak up movement."}
+  stem: [{type: paragraph, text: "The student wants to explain why the sway grew as people crossed the bridge. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "As walkers timed their steps to the moving deck, their small sideways pushes added together."}], feedback: "It gives both links: the deck changed how people stepped, and stepping in time stacked their pushes."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Once the bridge’s deck began to move, the people crossing it tended to adjust their steps to its motion."}], feedback: "This stops one link short: that people changed their steps does not say why the sway then became larger.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Every walker pushes slightly sideways with each step, and on opening day the bridge carried a crowd."}], feedback: "Pushes and a crowd are the raw material, but the sentence leaves out what made the pushes build on one another.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Engineers later fitted dampers, which soak up movement of the kind that the crowd caused."}], feedback: "The remedy came after the event and does not say what made the sway grow.", trap: kind-mixup}
+  explanation: [{type: paragraph, text: "A cause of growth has to show how many small pushes became one large one. That needs the walkers falling into step with the deck and the pushes then combining."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s64
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A town museum occupies a brick house built in 1890."}
+  - {type: paragraph, text: "• The front door is reached by five stone steps."}
+  - {type: paragraph, text: "• A side door on Cobbler’s Row opens at ground level."}
+  - {type: paragraph, text: "• The museum is open from Tuesday to Sunday."}
+  - {type: paragraph, text: "• Its collection includes tools once used at a local brickworks."}
+  stem: [{type: paragraph, text: "The student wants to tell a visitor who uses a wheelchair how to get into the museum. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The museum’s collection, which visitors can see from Tuesday to Sunday, includes old brickworks tools."}], feedback: "This describes what is inside and leaves the way in unmentioned.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The front door of the museum, a brick house built in 1890, is reached by five stone steps."}], feedback: "This warns about one entrance but does not tell the visitor where to go instead.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The museum, in a brick house built in 1890, is open to visitors from Tuesday to Sunday."}], feedback: "Opening days matter to any visitor, but they do not say how to get inside.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "You can get in without climbing any steps by using the side door on Cobbler’s Row, which is at ground level."}], feedback: "It gives the one fact this visitor needs: a way in with no steps."}
+  explanation: [{type: paragraph, text: "The reader cannot use steps, so the useful sentence names a door that has none and says where it is."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s65
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Many people believe that a camel’s hump is full of water."}
+  - {type: paragraph, text: "• The hump is in fact mostly fat."}
+  - {type: paragraph, text: "• The fat stores energy for times when food is scarce."}
+  - {type: paragraph, text: "• Camels can drink a great deal of water very quickly."}
+  - {type: paragraph, text: "• A hump may shrink and sag after a long stretch without food."}
+  stem: [{type: paragraph, text: "The student wants to correct a common belief about what a camel’s hump holds. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Many people believe that a camel, an animal that can drink very quickly, stores water in its hump."}], feedback: "This reports the belief without saying that it is wrong.", trap: kind-mixup}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Far from being a tank of water, a camel’s hump is mostly fat, which stores energy for lean times."}], feedback: "It names the mistaken idea and puts the right one in its place."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A camel’s hump may shrink and sag when the animal has gone a long stretch without food."}], feedback: "This is about how the hump changes and leaves the idea about water standing.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Camels are able to drink a great deal of water very quickly when they have the chance."}], feedback: "A fact about drinking says nothing on what the hump contains.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "A correction has to reject the old idea and supply the true contents. Only one sentence does both."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s66
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• The deepest known point of the ocean lies nearly 11 kilometers below the surface."}
+  - {type: paragraph, text: "• The highest mountain on land rises about 8.8 kilometers above sea level."}
+  - {type: paragraph, text: "• Sunlight fades almost entirely within the top kilometer of seawater."}
+  - {type: paragraph, text: "• The pressure at the deepest point is more than a thousand times that at the surface."}
+  - {type: paragraph, text: "• Only a small number of people have traveled there."}
+  stem: [{type: paragraph, text: "The student wants to help readers picture how deep the deepest point of the ocean is. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The deepest known point of the ocean lies nearly 11 kilometers down, and only a few people have been there."}], feedback: "This states the figure but gives the reader nothing to measure it against.", trap: kind-mixup}
+      - {id: b, correct: false, content: [{type: paragraph, text: "At the deepest point of the ocean, the pressure is more than a thousand times what it is at the surface."}], feedback: "A striking number, but about how hard the water presses and not how far down the place is.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Set the highest mountain on the deepest seafloor, and its peak would still lie some 2 full kilometers underwater."}], feedback: "A mountain is something a reader can imagine, so the depth becomes a picture."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Sunlight fades almost entirely within the top kilometer of seawater, leaving the deepest places dark."}], feedback: "This is about light and gives no idea of how far below that first kilometer the bottom lies.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "Readers picture a distance by laying something familiar along it. Standing a mountain in the trench does that with the two heights in the notes."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s67
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A historian interviewed 30 former workers of a textile mill that closed in 1968."}
+  - {type: paragraph, text: "• The interviews were recorded between 2015 and 2017."}
+  - {type: paragraph, text: "• The workers’ accounts of how the looms were tended agree closely."}
+  - {type: paragraph, text: "• They gave several different years for a fire in the mill’s dye shed."}
+  - {type: paragraph, text: "• A newspaper report dates the fire to 1951."}
+  - {type: paragraph, text: "• Their memories include details of mill life found in no written record."}
+  stem: [{type: paragraph, text: "The student wants to point out a limit on what the interviews can be relied on for. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "To date events, the interviews need a second source: workers gave several years for one fire."}], feedback: "It says what the interviews are weak for and shows the weakness."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Although they give several years for a fire in the dye shed, the workers agree closely on how looms were tended."}], feedback: "The disagreement is tucked into an opening clause, and the sentence ends up stressing what is reliable.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The workers’ memories hold details of life at the mill that are not found in any written record at all."}], feedback: "This is a strength of the interviews, the reverse of a limit.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The interviews were recorded between 2015 and 2017, decades after the mill had closed in 1968."}], feedback: "A long gap may raise doubts, but the sentence does not say which kind of information suffers.", trap: half-goal}
+  explanation: [{type: paragraph, text: "A limit on reliance has to name the use that is unsafe. The differing years for a single fire show that the dates in these memories cannot stand alone."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s68
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Of the 22 stops on a town’s Route 4 bus, only 3 have a bench."}
+  - {type: paragraph, text: "• Route 4 buses come once every 30 minutes."}
+  - {type: paragraph, text: "• Many riders over 65 use the route to reach a clinic."}
+  - {type: paragraph, text: "• A bench costs about 900 dollars with installation."}
+  - {type: paragraph, text: "• The town council sets the budget for benches and other street furniture."}
+  stem: [{type: paragraph, text: "The student wants to persuade the town council that more benches are needed on Route 4. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The town council sets the budget for street furniture, including benches that cost about 900 dollars each."}], feedback: "This says who pays and how much, but gives the council no reason to pay.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Of the 22 stops on Route 4, only 3 have benches, and each added bench would cost about 900 dollars."}], feedback: "The count is a start, but with no riders or waits the council learns nothing about why it matters.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Route 4, which many riders over 65 use to reach a clinic, has buses that come once every 30 minutes."}], feedback: "Riders and waits are here, yet the sentence never says that there is nowhere to sit.", trap: half-goal}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Many older riders bound for the clinic must stand at 19 of 22 stops for a bus that is half an hour apart."}], feedback: "It shows who suffers, why the wait matters and how widespread the lack is."}
+  explanation: [{type: paragraph, text: "To persuade, the sentence has to put a need in front of the people who can meet it: older riders, long gaps and very few places to sit."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s69
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• European eels leave rivers and swim toward a part of the Atlantic called the Sargasso Sea."}
+  - {type: paragraph, text: "• Tags have let researchers follow some adults for part of the journey."}
+  - {type: paragraph, text: "• Very young eel larvae have been caught in the Sargasso Sea."}
+  - {type: paragraph, text: "• No one has ever watched eels spawn."}
+  - {type: paragraph, text: "• Eel numbers have fallen sharply in recent decades."}
+  stem: [{type: paragraph, text: "The student wants to point to something about how eels breed that is still unknown. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Very young larvae have been caught in the Sargasso Sea, the region toward which adult eels swim."}], feedback: "These are things that have been found, not something still to be found out.", trap: kind-mixup}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The number of European eels, which leave rivers to make the journey, has fallen sharply in recent decades."}], feedback: "A worrying trend, but a known one and not about how eels breed.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "With the help of tags, researchers have followed adult eels for part of the way to the Sargasso Sea."}], feedback: "This reports what has been done and states no open question.", trap: kind-mixup}
+      - {id: d, correct: true, content: [{type: paragraph, text: "No one has yet watched European eels spawn, so the last act of their long journey is unseen."}], feedback: "It names a gap that the notes leave open."}
+  explanation: [{type: paragraph, text: "Three notes report what people have seen or counted. Only the one about spawning marks something no one has observed."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s70
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A transit agency is comparing diesel buses with electric ones."}
+  - {type: paragraph, text: "• An electric bus costs about 300,000 dollars more to buy than a diesel bus."}
+  - {type: paragraph, text: "• It costs much less each year to fuel and maintain."}
+  - {type: paragraph, text: "• The agency estimates that over 12 years the savings would exceed the extra price."}
+  - {type: paragraph, text: "• Electric buses are quieter than diesel buses."}
+  - {type: paragraph, text: "• Some of the agency’s routes are too long for a bus to cover on one charge."}
+  stem: [{type: paragraph, text: "The student wants to grant a drawback of electric buses and then answer it. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "An electric bus is dearer to buy, but over 12 years its savings are expected to outrun the difference."}], feedback: "The high price is admitted, and the reply speaks to that very price."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "An electric bus costs about 300,000 dollars more than a diesel one, and it cannot cover some routes on one charge."}], feedback: "This grants two drawbacks and answers neither.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Some routes are too long for a single charge, but electric buses are quieter than diesel buses."}], feedback: "A drawback is granted, yet the reply changes the subject: quiet does nothing about range.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Electric buses are quieter than diesel buses, and each year they cost much less to fuel and to maintain."}], feedback: "These are two points in favor, with no drawback admitted.", trap: half-goal}
+  explanation: [{type: paragraph, text: "Answering a drawback means replying to the thing conceded. Long-run savings bear on the purchase price; quietness does not bear on a route that is too long."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

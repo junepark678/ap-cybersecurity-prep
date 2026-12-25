@@ -1141,3 +1141,193 @@ items:
   explanation: [{type: paragraph, text: "Scent and color fit night visitors. The last sentence reinforces this by showing what opening later would cost."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-e-02-s61
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Much of what a film audience hears was not recorded while the cameras ran. ______ the crunch of boots on fresh snow may be made months later, indoors, by squeezing a bag of cornstarch."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "For instance,"}], feedback: "The boots are one case of a sound added later."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The sentence about boots does not reword the general point; it gives one case of it.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Faking a sound is just what the first sentence leads a reader to expect, not something done in spite of it.", trap: looks-contrast}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "Boots and cornstarch are not a further claim beside the first one; they illustrate it.", trap: same-topic}
+  explanation: [{type: paragraph, text: "A broad statement about sounds added afterward is followed by a single example of one."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s62
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A hummingbird burns fuel so fast that a long, cold night without food could leave it starving. ______ on such nights many hummingbirds let their body temperature drop and their hearts slow, which saves energy until morning."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Saving energy is not an instance of burning fuel fast.", trap: same-topic}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Thus,"}], feedback: "The danger described first is why the birds slow down."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In fact,"}], feedback: "Slowing down does not press the point about starvation further; it is the birds’ answer to it.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "The birds do what the danger calls for, so nothing happens in spite of it.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "The first sentence states a problem and the second the response that follows from it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s63
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The town gave each of its houses a number in 1805. ______ anyone sending a letter had to describe where it should go, as in “the green door beside the saddler.”"}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Numbering would end the need to describe a door, not create it.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A wordy address is no instance of a house being given a number.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Since then,"}], feedback: "Numbers would make such descriptions unnecessary, so the habit cannot date from after 1805."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Until then,"}], feedback: "Describing a house is what people did before there were numbers."}
+  explanation: [{type: paragraph, text: "The second sentence describes life without house numbers, so it belongs to the time before the change."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s64
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "A single line that feeds several counters can look discouragingly long, especially at the end of a working day, and some shoppers turn back at the mere sight of it. A row of short lines, each with its own counter, seems to promise much quicker service. ______ the single line has something that the short ones lack: people are served in the order they arrive, so no one watches a latecomer get ahead."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Fairness is a new matter and does not restate the talk of length and speed.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "What follows is a point in the single line’s favor, not one more drawback to add to the list.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Still,"}], feedback: "After two points against the single line, this one speaks for it."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "Looking long is no cause of serving people in order.", trap: looks-cause}
+  explanation: [{type: paragraph, text: "The passage turns from what counts against one line to what counts for it, and admits the first while pressing the second."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s65
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Rust flakes away from iron as it forms, baring fresh metal underneath, so an unprotected iron rail can be eaten right through in time, until little of it is left. Aluminum also reacts with air, and it does so far more readily than iron, coating any freshly cut surface within moments. ______ that coating of oxide clings tightly, as a thin, hard skin that shuts the air out from the metal below."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "However,"}], feedback: "A quicker reaction sounds like quicker ruin, and the clinging skin shows otherwise."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "“Also” invites this, but the clinging skin is what makes aluminum unlike iron.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "The skin is not further evidence that aluminum is at risk; it is what saves the metal.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A skin that stops the air is no instance of reacting more readily than iron.", trap: same-topic}
+  explanation: [{type: paragraph, text: "Iron is destroyed because its rust comes off. A metal that reacts even more readily might be expected to fare worse, but its oxide stays put, which reverses the expectation."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s66
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "An ice house could keep winter ice until late summer. Its thick walls were often sunk into a hillside, its door faced north, and straw packed round the blocks held warm air at bay, while a drain carried off whatever melted. ______ nothing in the building made cold; every part of it only slowed the arrival of heat."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "Walls, door, straw and drain all fit the closing claim, so nothing runs against it.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "No new feature is named; the features already listed are drawn together.", trap: same-topic}
+      - {id: c, correct: true, content: [{type: paragraph, text: "In short,"}], feedback: "The last sentence sums up what all the listed features have in common."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The claim that nothing made cold covers all the features; it is not one more of them.", trap: same-topic}
+  explanation: [{type: paragraph, text: "Several details are followed by the one idea that explains them, which makes the last sentence a summary."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s67
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Salmon returning from the sea do not swim up just any river. They appear to know the smell of the stream where they hatched. ______ young salmon given an added scent in a hatchery have later turned toward water carrying that same scent."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "A belief that salmon use smell could not cause hatchery fish to behave this way.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The hatchery fish are not a second kind of case set beside the claim; they are evidence for it.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The result agrees with the claim that salmon know their stream by smell.", trap: looks-contrast}
+      - {id: d, correct: true, content: [{type: paragraph, text: "In fact,"}], feedback: "The hatchery result backs up the claim about smell with something firmer than appearance."}
+  explanation: [{type: paragraph, text: "“Appear to” makes a cautious claim, and the next sentence strengthens it with a test."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s68
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "Libraries have long chosen sewn books over glued ones for works they mean to keep, since a sewn book opens flat on a desk and can be bound again when its covers give out. Glued spines, by contrast, tend to crack when a reader presses them open. ______ not every sewn book is well made, and some newer glues stay supple for decades. But for a volume that must pass through hundreds of hands, thread is still the safer choice."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "It may look like one more fault beside cracking spines, yet “newer glues stay supple” speaks in favor of glue.", trap: same-topic}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Admittedly,"}], feedback: "The sentence concedes points against the libraries’ preference before the closing “But” restores it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "Cracking glue does not cause sewn books to be badly made.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "Weak sewing and supple glue are not a closer look at how glued spines crack.", trap: same-topic}
+  explanation: [{type: paragraph, text: "The passage argues for sewing, pauses to grant what can be said on the other side and then returns with “But”. The pause answers the whole case for thread, not the line about glue alone."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s69
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The council did not pull down the old town wall, although carts had to queue for an hour at its single gate on market days. Demolishing it would have been quick and cheap, and several merchants had asked the councillors for exactly that, more than once. ______ the council cut broad arches through it at the ends of the two busiest streets, leaving the rest to stand."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Arches and demolition are not two like cases; one was chosen over the other.", trap: same-topic}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Instead,"}], feedback: "Cutting arches is what was done in place of pulling the wall down."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Cutting arches does not restate that merchants wanted the wall gone.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "The merchants’ request comes just before, but arches are not what they asked for.", trap: far-sentence}
+  explanation: [{type: paragraph, text: "The opening sentence says what was not done. After a remark on why it might have been, the last sentence says what was done in its place."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-02-s70
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "The novel told entirely in letters suits a mystery well. Each writer knows only a part of what happened and may be wrong about that part, so the reader is kept guessing along with them, weighing one account against another and suspecting each in turn. ______ the date at the head of every letter lets an alert reader catch a writer who mentions news that could not yet have reached them."}
+  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "What is more,"}], feedback: "A second way the form serves a mystery is added to the first."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Catching a slip by its date is not a case of writers knowing only part of the story.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Dates on letters do not follow from the writers’ limited knowledge.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Dates that expose a liar help the mystery, so nothing here cuts against the first claim.", trap: looks-contrast}
+  explanation: [{type: paragraph, text: "The passage claims that letters suit a mystery, gives one reason and then another of a different kind."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
