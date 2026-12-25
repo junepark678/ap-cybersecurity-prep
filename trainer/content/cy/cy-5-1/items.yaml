@@ -447,3 +447,441 @@ items:
       - {type: paragraph, text: "Rate each file from what it holds and how likely misuse is now. One change of network lowers the likelihood for the notes but leaves staff access loose."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-1-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A surveyor’s laptop has an encrypted drive. Each Friday its job files are copied, as they are, to a USB stick that is not encrypted. A thief takes a bag holding both, with the laptop switched off."}
+    stem:
+      - {type: paragraph, text: "From which can the thief read the job files?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "From the USB stick"}]
+          feedback: "The copy was made as plain files. Anyone who plugs in the stick can open them."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "From the laptop’s drive"}]
+          feedback: "That drive is encrypted and the laptop is off, so what is on it stays scrambled."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "From both the stick and the drive"}]
+          feedback: "Copying files off an encrypted drive does not carry its encryption along, and the drive itself stays scrambled."
+          trap: one-guard
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "From neither, as the laptop was off"}]
+          feedback: "Being off keeps the drive locked. It does nothing for a second copy that was never encrypted."
+          trap: one-guard
+    explanation:
+      - {type: paragraph, text: "Encryption belongs to the place where data is stored. A copy put somewhere else needs protection of its own."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A clinic encrypts the drive of its records PC. The PC runs all week with the drive unlocked, and staff connect to it from home with their passwords."}
+    stem:
+      - {type: paragraph, text: "In which case can an outsider read the patient files despite the encryption?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The PC is shut down and then carried off by a burglar"}]
+          feedback: "After shutdown the drive is locked, and the burglar gets scrambled data."
+          trap: one-guard
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The drive is pulled from the PC at disposal and resold"}]
+          feedback: "A drive taken out has no power and no sign-in behind it. It reads as scrambled data."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A parcel holding a removed spare copy of the drive is lost"}]
+          feedback: "An encrypted drive in the mail cannot be read without the key."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "A nurse’s stolen password is used to connect one night"}]
+          feedback: "The running PC hands readable files to whoever signs in. The encryption is already unlocked."
+    explanation:
+      - {type: paragraph, text: "Encryption at rest protects a drive that is locked. It does not stand between a running system and someone who signs in to it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.A"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A theater volunteer’s account can open the donor list but cannot change or delete it. The account is taken over by an intruder."}
+    stem:
+      - {type: paragraph, text: "What can the intruder do with the donor list?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Delete it so that staff cannot use it"}]
+          feedback: "Deleting needs more than the right to read."
+          trap: whose-rights
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Nothing, since the account just reads"}]
+          feedback: "Read-only guards the contents against change. It does not stop them being copied away."
+          trap: one-guard
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Send a copy of it outside the theater"}]
+          feedback: "Reading is enough to copy. The list’s secrecy is gone even though the file stays as it was."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Alter the gift amounts recorded in it"}]
+          feedback: "Altering needs the right to change the file, which this account lacks."
+          trap: whose-rights
+    explanation:
+      - {type: paragraph, text: "Each right opens a different harm. Read access exposes data; edit and delete access damage it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A bus depot’s booking program reads settings.txt each time it starts, and stops if that file is damaged. An intruder has the cleaner’s password."}
+      - type: table
+        columns: ["File", "Cleaner", "Program"]
+        rows:
+          - ["settings.txt", "change", "read"]
+          - ["bookings", "none", "change"]
+          - ["driver pay", "none", "none"]
+    stem:
+      - {type: paragraph, text: "What can the intruder do to the booking service?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as the account cannot open bookings"}]
+          feedback: "The bookings are shut to it, but the program depends on a file the account can overwrite."
+          trap: one-guard
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Stop it from starting the next time"}]
+          feedback: "The cleaner’s account may change settings.txt, and a damaged file keeps the program from starting."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Read the passengers it has booked"}]
+          feedback: "The program may change bookings, but the intruder holds the cleaner’s account, which has no right to them."
+          trap: whose-rights
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Move a passenger to a different bus"}]
+          feedback: "That would take the right to change bookings, which is the program’s and not the cleaner’s."
+          trap: whose-rights
+    explanation:
+      - {type: paragraph, text: "Loose access to a file an application relies on can interrupt the application, even where its data stays out of reach."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.C"], code: "1.C"}
+    passage:
+      - {type: paragraph, text: "A grant writer’s laptop, switched off and with an encrypted drive, is stolen from a car. It held the one copy of next month’s grant application."}
+    stem:
+      - {type: paragraph, text: "Which loss has the writer suffered?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Availability of the application"}]
+          feedback: "The writer can no longer get at the work, and there is no other copy."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Confidentiality of the application"}]
+          feedback: "The drive is encrypted and was off, so the thief cannot read it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Integrity of the application"}]
+          feedback: "Nobody changed what the file says."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "No loss, since the drive is encrypted"}]
+          feedback: "Encryption keeps the thief from reading. It does not give the writer the file back."
+          trap: one-guard
+    explanation:
+      - {type: paragraph, text: "Encryption protects secrecy. Whether the owner can still use the data is a separate question, answered by having another copy."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s17
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A food pantry has just removed administrator rights from its volunteers’ accounts. Each of them can still edit the shared shift folder. The coordinator’s account files are private to the coordinator, and the PC’s startup settings need an administrator. An intruder holds a volunteer’s password."}
+    stem:
+      - {type: paragraph, text: "Which of these can the intruder still overwrite?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The pantry’s account files"}]
+          feedback: "Those are private to the coordinator, and a standard account cannot reach them."
+          trap: whose-rights
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The PC’s startup settings"}]
+          feedback: "Only an administrator can change them, and the account no longer is one."
+          trap: whose-rights
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The coordinator’s own notes"}]
+          feedback: "They are the coordinator’s private files. The volunteer account lost its way into them with the administrator rights."
+          trap: one-guard
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The shared shift schedule"}]
+          feedback: "The right to edit comes from the folder itself, and removing administrator rights left it in place."
+    explanation:
+      - {type: paragraph, text: "Fixing one excess leaves the others standing. Each folder’s own permissions still decide what a standard account may do."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.A"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A law office has four accounts. To install a scanner, the summer intern’s was made an administrator and never changed back. The partner, the office manager and the receptionist have standard accounts, and the manager can edit the billing folder."}
+    stem:
+      - {type: paragraph, text: "Whose stolen password would let an intruder change the server’s settings?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The office manager’s"}]
+          feedback: "Editing the billing folder is a right over files there, not over the server’s settings."
+          trap: whose-rights
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The receptionist’s"}]
+          feedback: "A standard account cannot change server settings."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The summer intern’s"}]
+          feedback: "That account is still an administrator, whatever the intern’s place in the office."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The senior partner’s"}]
+          feedback: "The partner’s account is a standard one. Rank in the office adds no rights to it."
+          trap: whose-rights
+    explanation:
+      - {type: paragraph, text: "What a stolen password is worth depends on the account’s rights, not on who the person is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "An office manager says: “The PC’s drive is encrypted, so it hardly matters that each signed-in account can open the payroll folder.”"}
+    stem:
+      - {type: paragraph, text: "What is wrong with that reasoning?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as other staff would see scrambled payroll data"}]
+          feedback: "The system decrypts files for a signed-in user who has permission to open them."
+          trap: one-guard
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Signed-in staff see the payroll files in readable form"}]
+          feedback: "The drive is unlocked for use once someone signs in. Permissions decide who may open the folder."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The encryption switches off when a second person signs in"}]
+          feedback: "A second sign-in does not remove encryption from the drive."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Encrypting stops working once a file has been copied once"}]
+          feedback: "Copying does not undo the encryption of the drive."
+    explanation:
+      - {type: paragraph, text: "Encryption answers the stolen drive. Which signed-in person may open a file is answered by permissions."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.A"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A museum’s summer guide can read the folder of leaflets that are handed to visitors, and cannot change it. Handing them out is the guide’s job."}
+    stem:
+      - {type: paragraph, text: "What change does this access call for?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "No change, as the job needs that reading"}]
+          feedback: "The guide reads what is meant to be handed out and can alter none of it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Removing it, as guides are temporary staff"}]
+          feedback: "A temporary worker still needs what the task uses."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Encrypting the folder against the guide"}]
+          feedback: "That would stop the guide from doing the job, and the leaflets are public."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Adding edit rights so the guide can print"}]
+          feedback: "Printing needs reading only. Edit rights would go past the job."
+          trap: whose-rights
+    explanation:
+      - {type: paragraph, text: "Least access means what the work uses. An access that matches the task is not a finding."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.1.A"], code: "1.B"}
+    passage:
+      - {type: paragraph, text: "A teacher’s laptop with an encrypted drive was taken from a staff room. The school asks whether the pupil records on it can now be read."}
+    stem:
+      - {type: paragraph, text: "Which fact would help most to settle that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Whether the records were backed up that week"}]
+          feedback: "A backup decides whether the school still has them, not whether the thief can read them."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Whether the teacher could edit that folder"}]
+          feedback: "Edit rights decide what that account may change. Reading is what is in question."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Whether the thief knows which school it is from"}]
+          feedback: "Knowing the school neither locks nor unlocks the drive."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Whether it was left signed in and unlocked"}]
+          feedback: "An unlocked session shows the files in readable form to whoever holds the laptop."
+    explanation:
+      - {type: paragraph, text: "An encrypted drive is safe while locked. The open question is the state the laptop was in when it left."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.A"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A dental office plans to remove administrator rights from each staff account. The booking program and email run fine without them. The office manager also installs the X-ray viewer’s monthly update, signed in with that same account."}
+    stem:
+      - {type: paragraph, text: "What needs a new arrangement before the change?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The hygienist’s sign-in to the email"}]
+          feedback: "Reading and sending mail needs no administrator rights."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The dentist’s reading of patient charts"}]
+          feedback: "Opening a chart depends on permission to the file, not on being an administrator."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The manager’s monthly viewer update"}]
+          feedback: "Installing needs administrator rights, so someone has to be given a separate way to do it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The receptionist’s daily booking work"}]
+          feedback: "The booking program runs fine without the rights."
+    explanation:
+      - {type: paragraph, text: "Removing excess rights can also remove one a task really uses. Find that task and give it a narrow route."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-1-s23
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.1.B"], code: "1.A"}
+    passage:
+      - {type: paragraph, text: "A form copies each entry into its buffer with no length check. The sizes, in bytes:"}
+      - type: table
+        columns: ["Field", "Buffer", "Entry sent"]
+        rows:
+          - ["name", "40", "38"]
+          - ["city", "20", "26"]
+          - ["code", "8", "8"]
+          - ["note", "200", "150"]
+    stem:
+      - {type: paragraph, text: "Which entry writes past its buffer?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "name"}]
+          feedback: "38 bytes fit inside 40."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "city"}]
+          feedback: "26 bytes into a 20-byte buffer leaves 6 bytes to land in neighboring memory."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "code"}]
+          feedback: "8 bytes fill the buffer exactly and go no further."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "note"}]
+          feedback: "150 is the longest entry, but its buffer holds 200."
+    explanation:
+      - {type: paragraph, text: "Overflow is decided by the entry compared with its own buffer, not by how long the entry is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
