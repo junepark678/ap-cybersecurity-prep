@@ -1,13 +1,13 @@
 schema_version: 1
 skill: cy-2-2
-rev: 1
+rev: 2
 title: Physical Weaknesses and Attacks
 minutes: 5
 key_idea:
-- {type: paragraph, text: 'For an attack, ask how the access or information was gained. For a risk, ask what is exposed and what still stands in the way.'}
+- {type: paragraph, text: 'For an attack, ask how access or information was gained. For a risk, ask what is exposed and what still stands in the way.'}
 - {type: paragraph, text: 'Physical attacks: piggybacking (a deceived person knowingly lets someone in), tailgating (following unnoticed), shoulder surfing (watching, in person or by camera), dumpster diving (searching waste), card cloning (copying a badge).'}
-- {type: paragraph, text: 'Harm comes as unauthorized access, unauthorized change, disrupted service, or theft and destruction, from people, natural events, cut power or hands on a device.'}
-- {type: paragraph, text: 'Physical risk is high where sensitive systems or information lack adequate restriction, moderate where a thing of little value gives a foothold, and low where value and likelihood of use are both small.'}
+- {type: paragraph, text: 'Harm comes as unauthorized access, unauthorized change, disrupted service, or theft and destruction, from people, natural events, cut power or hands on a device (a keylogger or a drive with malware in a port).'}
+- {type: paragraph, text: 'Risk is high where sensitive systems or information lack adequate restriction, moderate where a thing of little value gives a foothold, and low where value and likelihood of use are both small.'}
 worked:
 - prompt:
   - {type: paragraph, text: 'A storm brings a tree down on the power line to a bakery, and its ordering site is dark for a day. Nobody attacked it. What is the threat, and which form of compromise followed?'}
@@ -34,7 +34,7 @@ worked:
 more:
 - level: easy
   prompt:
-  - {type: paragraph, text: 'Thieves strip the wiring from the transformer beside a sports hall, and the booking computers go dark. Which kind of power attack is this?'}
+  - {type: paragraph, text: 'Thieves strip the wiring from the transformer beside a gym, and the booking computers go dark. Which kind of power attack is this?'}
   - {type: paragraph, text: 1. Tampering with an electrical panel}
   - {type: paragraph, text: 2. Cutting or unplugging a cable in the building}
   - {type: paragraph, text: 3. Damaging the equipment that distributes power}
@@ -51,10 +51,10 @@ more:
 - level: medium
   prompt:
   - {type: paragraph, text: 'A phone left on a ledge facing a ticket booth records the clerk’s screen and hands for an hour. Its owner collects it and leaves. Which statement is right?'}
-  - {type: paragraph, text: 1. What it recorded can be studied and used later.}
-  - {type: paragraph, text: 2. The danger ended when the phone was taken away.}
-  - {type: paragraph, text: 3. The booth’s computer now carries the owner’s software.}
-  - {type: paragraph, text: 4. The clerk was safe because nobody stood behind the chair.}
+  - {type: paragraph, text: '1. It is shoulder surfing, and the recording can be used later.'}
+  - {type: paragraph, text: '2. It is shoulder surfing, but the danger ended when the phone left.'}
+  - {type: paragraph, text: '3. It is not shoulder surfing, since no person stood watching.'}
+  - {type: paragraph, text: '4. It is not shoulder surfing unless the phone joined the booth’s network.'}
   steps:
   - do:
     - {type: paragraph, text: Name what the phone did.}
@@ -64,9 +64,9 @@ more:
     why: A recording keeps what it saw. Passwords and names in it can be used after the phone has gone.
   - do:
     - {type: paragraph, text: Ask what touched the computer.}
-    why: Nothing was plugged in or installed. The phone only looked.
+    why: Nothing was plugged in or connected. Watching needs neither.
   answer:
-  - {type: paragraph, text: 1. What it recorded can be studied and used later.}
+  - {type: paragraph, text: '1. It is shoulder surfing, and the recording can be used later.'}
 - level: hard
   prompt:
   - {type: paragraph, text: 'An architect keeps drives holding clients’ files in a room with a locked door. The room’s ground-floor window onto a public alley stands open all day. How does this rate?'}
