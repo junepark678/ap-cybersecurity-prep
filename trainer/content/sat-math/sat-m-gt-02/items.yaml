@@ -1,0 +1,197 @@
+schema_version: 1
+skill: sat-m-gt-02
+items:
+  - id: sat-m-gt-02-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/parallel.svg
+        sha256: 27308b1882265213b7e6c85a8ad7a27dffa0004d6bb786c1f823441b04f618c5
+        alt: 'Lines m and n, one above the other, crossed by line t, with two angles marked between them.'
+        long_description: 'Two horizontal lines, m above n, are crossed by a third line, t, which rises from lower left to upper right. Two angles between lines m and n are marked, both on the right side of line t. The angle at line n is labeled 68°, and the angle at line m is labeled x°.'
+      - type: paragraph
+        text: 'In the figure, lines \(m\) and \(n\) are parallel. What is the value of \(x\)?'
+    answer:
+      kind: numeric
+      accept: ['112']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '68', trap: equal-or-supplementary, feedback: 'The two marked angles sit on the same side of t, between the lines. One is acute and one is obtuse, so they are not equal.'}
+        - {value: '22', trap: equal-or-supplementary, feedback: 'This makes the two angles add to 90 degrees. Between parallel lines, on one side of t, they add to 180.'}
+    explanation:
+      - type: paragraph
+        text: 'Two angles between parallel lines, on the same side of the crossing line, add to 180 degrees:'
+      - {type: math-display, tex: '180 - 68 = 112'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_02:s01'}
+  - id: sat-m-gt-02-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/midline.svg
+        sha256: 60efb1a68bc38705471f320b6d31f9302998015681dfb7adcabcde3ece541467
+        alt: 'Triangle ABC with a segment DE joining side AB to side AC.'
+        long_description: 'Triangle ABC has side BC along the bottom. Point D lies on side AB and point E lies on side AC, and a segment joins them. The length from A to D is labeled 6, the length from D to B is labeled 3, and segment DE is labeled 8. No other length is marked.'
+      - type: paragraph
+        text: 'In the figure, \(DE\) is parallel to \(BC\). What is the length of \(BC\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '12'}], feedback: 'The whole side AB is 9, which is one and a half times AD, so BC is one and a half times DE.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '11'}], trap: scale-misused, feedback: '3 was added to DE, as DB is added to AD. Similar sides keep one ratio, not one difference.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '16'}], trap: wrong-pair, feedback: 'This compares AD with DB. DB is not a side of either triangle: the large side is all of AB.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '24'}], trap: wrong-pair, feedback: 'This compares AB with DB. The side of the small triangle that matches AB is AD.'}
+    explanation:
+      - type: paragraph
+        text: 'Triangle ADE is similar to triangle ABC, and AB is 6 + 3 = 9.'
+      - {type: math-display, tex: '\frac{BC}{8} = \frac{9}{6}'}
+      - {type: math-display, tex: 'BC = 12'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_02:s02'}
+  - id: sat-m-gt-02-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'In triangles \(ABC\) and \(DEF\), \(AB = DE\), and angle \(A\) has the same measure as angle \(D\).'
+      - type: paragraph
+        text: 'Which additional fact is enough to prove that the two triangles are congruent?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: 'AC = DF'}], feedback: 'Now two sides and the angle between them match: AB and AC enclose angle A, and DE and DF enclose angle D.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: 'BC = EF'}], feedback: 'BC and EF are across from the matching angles, not beside them. Two sides and an angle not between them can fit two different triangles.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: 'AC = EF'}], trap: wrong-pair, feedback: 'AC is beside angle A, but EF is across from angle D. The sides do not match.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: 'BC = DF'}], trap: wrong-pair, feedback: 'BC is across from angle A, but DF is beside angle D. The sides do not match.'}
+    explanation:
+      - type: paragraph
+        text: 'With one side and one angle already matched, a second side settles the triangle when the matched angle lies between the two sides.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-gt-02-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/isosceles.svg
+        sha256: b8b0518c2727b0e0f5497c7d756cfc997ee4ad6a7b5f7d255f9eac55acf0484b
+        alt: 'Triangle ABC with a segment AD drawn from A, outside the triangle.'
+        long_description: 'Triangle ABC has side BC along the bottom and vertex A above it. A segment runs from A to the right, to a point D above C. The angle at A between segment AD and side AC is labeled 38°.'
+      - type: paragraph
+        text: 'In the figure, \(AB = AC\), and \(AD\) is parallel to \(BC\). What is the measure, in degrees, of angle \(BAC\)?'
+    answer:
+      kind: numeric
+      accept: ['104']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '38', trap: stops-early, feedback: 'This is the measure of angle C, and of angle B. The question asks for the third angle of the triangle.'}
+        - {value: '142', trap: equal-or-supplementary, feedback: 'Angles BAC and DAC are not the two angles on one side of a straight line, so they need not add to 180 degrees.'}
+        - {value: '76', trap: stops-early, feedback: 'This is the sum of angles B and C. Take it from 180.'}
+    explanation:
+      - type: paragraph
+        text: 'AD is parallel to BC, so angle C equals angle DAC, 38 degrees. AB = AC, so angle B is 38 degrees too.'
+      - {type: math-display, tex: '180 - 38 - 38 = 104'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_02:s04'}
+  - id: sat-m-gt-02-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/diagonals.svg
+        sha256: 74076f8f8db13672ea58754f2722a2a114840f6a7c66b5ba75623a5b004dc6eb
+        alt: 'Figure ABCD with segments AC and BD crossing at point E.'
+        long_description: 'Four-sided figure ABCD has side AB along the bottom and side CD along the top, and CD is the shorter of the two. Segments AC and BD cross inside the figure at point E. Side AB is labeled 12 and side CD is labeled 8.'
+      - type: paragraph
+        text: 'In the figure, \(AB\) is parallel to \(CD\), and \(AC = 15\). What is the length of \(AE\)?'
+    answer:
+      kind: numeric
+      accept: ['9']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '6', trap: wrong-pair, feedback: 'This is EC, the part that belongs to the triangle on side CD. AE belongs to the triangle on the longer side AB.'}
+        - {value: '10', trap: wrong-pair, feedback: 'This takes 8/12 of all of AC. E splits AC as 12 to 8, so AE is 12 of 20 equal parts.'}
+        - {value: '22.5', trap: wrong-pair, feedback: 'This scales all of AC by 12/8. AE and EC are the matching sides; AC is their sum.'}
+    explanation:
+      - type: paragraph
+        text: 'Triangles ABE and CDE are similar, with A matching C, so AE and EC are in the ratio 12 to 8, or 3 to 2.'
+      - type: paragraph
+        text: 'AC is then 5 equal parts of 3 each, and AE takes 3 of them:'
+      - {type: math-display, tex: 'AE = \frac{3}{5} \cdot 15 = 9'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_02:s05'}
+  - id: sat-m-gt-02-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Triangle \(ABC\) is congruent to triangle \(KLM\), with \(A\), \(B\), and \(C\) corresponding to \(M\), \(K\), and \(L\), in that order. \(AB = 7\), \(BC = 9\), and \(AC = 11\).'
+      - type: paragraph
+        text: 'What is the length of \(KL\)?'
+    answer:
+      kind: numeric
+      accept: ['9']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '7', trap: wrong-pair, feedback: 'This is AB. A matches M, so AB matches MK, not KL.'}
+        - {value: '11', trap: wrong-pair, feedback: 'This is AC. A matches M and C matches L, so AC matches ML.'}
+    explanation:
+      - type: paragraph
+        text: 'K matches B and L matches C, so KL matches BC, which is 9.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_02:s06'}
+  - id: sat-m-gt-02-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Two sides of a triangle have lengths 7 and 12. The length of the third side is a whole number.'
+      - type: paragraph
+        text: 'What is the greatest possible length of the third side?'
+    answer:
+      kind: numeric
+      accept: ['18']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '19', trap: stops-early, feedback: 'A side of 19 would let the other two lie flat along it. The third side must be shorter than 19.'}
+        - {value: '5', feedback: '5 is the difference of the two sides. The third side must be longer than that, and the question asks for the greatest.'}
+    explanation:
+      - type: paragraph
+        text: 'Each side of a triangle is shorter than the other two together, so the third side is less than 7 + 12 = 19. The greatest whole number below 19 is 18.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_gt_02:s07'}
