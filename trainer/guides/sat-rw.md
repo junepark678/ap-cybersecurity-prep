@@ -4,7 +4,7 @@ Read [the README](../README.md) first. The learner practises on a phone.
 
 ## The set
 
-Each skill has 60 hand-written items and one sheet. From 60 items `check` requires at least 15 of each level; from 20 it lets the key be the single longest option in at most 35%.
+Each skill has 120 hand-written items, `c-01` 150, and one sheet. From that number on `check` requires at least a quarter of it at each level (30, in `c-01` 38); from 20 it lets the key be the single longest option in at most 35%.
 
 Passages run 25 to 150 words. Long passages are the biggest gap: in `i-01`, `i-02`, `i-03`, `c-01`, `c-02` and `c-03`, at least 14 of every 60 run 80 to 150 words, most of them science or social science. Blocks are paragraphs, tables, figures and inline or display maths; there are no lists. Underlining does not exist: point at a sentence by quoting its first words.
 
@@ -96,7 +96,7 @@ For "The data bear the claim out: ______" the key is "busier Mill Street began 4
 
 **Levels:** easy, a restatement or plain contrast; medium, a turn or a second sense; hard, two words point the right way and strength or scope decides.
 
-**Cover:** restatement, example, contrast, result, ruled-out extreme, irony, second sense. The pilot filled this skill's 60; a later batch adds 30.
+**Cover:** restatement, example, contrast, result, ruled-out extreme, irony, second sense. The skill holds 90 items; a later batch takes it to 150.
 
 ## `c-02` Text structure and purpose
 
