@@ -147,7 +147,6 @@ items:
       near:
         - {value: '2', trap: point-slip, feedback: 'This is the \(x\)-coordinate of the point. The question asks for \(y\).'}
         - {value: '0', trap: point-slip, feedback: 'The top of \(\frac{dy}{dx}\) is also 0 when \(y = 0\), but no point of the curve has \(y = 0\).'}
-        - {value: '-12', trap: solving-slip, feedback: 'With \(y = 3x^{2}\) the curve gives \(x = 2\), so \(y\) is positive.'}
     explanation:
       - type: paragraph
         text: 'Differentiate, solve for \(\frac{dy}{dx}\), and set its top to 0.'

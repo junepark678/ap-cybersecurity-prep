@@ -68,7 +68,10 @@ def _runs(r, keep) -> list[list[tuple]]:
 def _check_s01(q) -> str:
     """Each option is an interval of theta: the right one draws points only below the pole, within
     45 degrees of straight down, and ends at the pole."""
-    if not plain_text([q.stem[-1]]).endswith("trace that petal exactly once?"):
+    if plain_text([q.stem[-1]]) != (
+        r"The area of the shaded petal is found from \(\frac{1}{2}\int r^{2} \, d\theta\). Which "
+        r"values of \(\theta\) trace that petal exactly once?"
+    ):
         raise ValueError("another question")
     figure = q.stem[0]
     if "r = 3 cos 2θ" not in figure["caption"] or "negative y-axis" not in figure["alt"]:
@@ -139,7 +142,11 @@ def _check_s04(q) -> int:
     text = plain_text(q.stem[:1])
     (block,) = [b for b in q.stem if b["type"] == "math-display"]
     first, second = (int(n) for n in re.findall(r"d\\theta = (\d+)", block["tex"]))
-    if "rays" not in plain_text([q.stem[-1]]) or r"f(\theta) \ge 0" not in text:
+    asked = (
+        r"What is the area of the region bounded by \(r = f(\theta)\) and the rays "
+        r"\(\theta = 0\) and \(\theta = \frac{\pi}{2}\)?"
+    )
+    if plain_text([q.stem[-1]]) != asked or r"f(\theta) \ge 0" not in text:
         raise ValueError("another question")
     end = math.pi / 2
     mean = first / end

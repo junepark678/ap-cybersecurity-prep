@@ -152,7 +152,11 @@ def _asked(
     return Draft(
         stem=[paragraph(words), paragraph(WHICH)],
         answer=distract.choices(right, pool, why=why, show=math, rng=rng),
-        explanation=[paragraph(note), math(right, display=True)],
+        explanation=[
+            paragraph(note),
+            *([] if half else [paragraph(DOUBLED)]),
+            math(right, display=True),
+        ],
         identity=identity,
     )
 
@@ -160,12 +164,18 @@ def _asked(
 F = Fraction
 SHORT = r"These limits stop short: \(r\) is not back to 0 at the upper limit."
 TWICE = "These limits take the curve round twice."
+DOUBLED = (
+    r"The limits here cover one of two matching halves of the region. Doubling that half cancels "
+    r"the \(\frac{1}{2}\)."
+)
 PAST_CLOSED = "These limits run on after the curve has closed, so part of it is counted twice."
 
 
 def _e_circle(rng: Random) -> Draft:
     a = rng.randint(2, 30)
     name = rng.choice(("cos", "sin"))
+    if (a, name) == (5, "sin"):
+        raise Reject("the sheet's worked example")
     curve = Curve(mathwrite.term(a, trig(name)))
     if name == "cos":
         full, side = (F(-1, 2), F(1, 2), True), (F(0), F(1, 2), False)
@@ -352,6 +362,8 @@ def _h_loop(rng: Random) -> Draft:
     which = rng.choice(("inner", "outer"))
     c = rng.randint(1, 8)
     name, sign = rng.choice(("cos", "sin")), rng.choice((1, -1))
+    if (which, c, name, sign) == ("inner", 2, "sin", -1):
+        raise Reject("the sheet's worked example")
     curve = limacon(c, 2 * c, name, sign)
     row = LOOPS[name, sign]
     low, high, centre = row[which]
@@ -546,7 +558,7 @@ def _e_area_sector(rng: Random) -> Draft:
         k = Fraction(c * c, 1 if end == 1 else 2)
         wrong = [
             (2 * k, r"The factor \(\frac{1}{2}\) is missing.", "one-half"),
-            (k / 2, r"Check the integral of sine between these limits, and keep one half.", None),
+            (k / 2, "This is halved twice. The formula has one half only.", "one-half"),
             (
                 Fraction(c, 1 if end == 1 else 2),
                 r"The \(c\) in front is squared as well.",
@@ -728,6 +740,8 @@ def _h_area_loops(rng: Random) -> Draft:
     c = rng.randint(1, 6)
     name, sign = rng.choice(("cos", "sin")), rng.choice((1, -1))
     part = rng.choice(("inner", "outer", "between"))
+    if (part, c, name, sign) == ("inner", 2, "sin", -1):
+        raise Reject("the sheet's worked example")
     other = rng.choice([p for p in PARTS if p != part])
     factor = rng.choice((Fraction(2), Fraction(1, 2)))
     curve = limacon(c, 2 * c, name, sign)
@@ -985,6 +999,6 @@ TEMPLATES = [
     )
     for key, draw, solve, seconds in (
         ("t1", _which_integral, _solve_integral, {"easy": 45, "medium": 70, "hard": 90}),
-        ("t2", _area, _solve_area, {"easy": 50, "medium": 80, "hard": 100}),
+        ("t2", _area, _solve_area, {"easy": 50, "medium": 80, "hard": 150}),
     )
 ]

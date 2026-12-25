@@ -174,8 +174,8 @@ OPTIONS = {
 FIRST = "Which rule is applied first, and why?"
 INTRO_NAMED = r"Differentiate \(f\) as it is written, without rewriting it first."
 INTRO_ABSTRACT = (
-    r"The functions \(f\) and \(g\) are differentiable. Differentiate \(h\) as it is written, "
-    "without rewriting it first."
+    r"The functions \(f\) and \(g\) are differentiable and positive. Differentiate \(h\) as it "
+    "is written, without rewriting it first."
 )
 SHEET_TRAPS = {"inside": "inner-rule-first", "shape": "composite-or-product"}
 
@@ -687,7 +687,7 @@ TABLE_INTRO = (
     r"The table gives values of two differentiable functions, \(f\) and \(g\), and of their "
     "derivatives."
 )
-SYMBOL_INTRO = r"The functions \(f\) and \(g\) are differentiable."
+SYMBOL_INTRO = r"The functions \(f\) and \(g\) are differentiable and positive."
 
 COLUMNS = (r"\(x\)", r"\(f(x)\)", r"\(f'(x)\)", r"\(g(x)\)", r"\(g'(x)\)")
 ROWS = (1, 2, 3, 4)
@@ -813,6 +813,9 @@ def _table_form(level: str, rng: Random) -> Draft:
         if len({row[0] for row in mistakes} - {key}) < 3:
             continue
         h = text_of(tree)
+        slope = derivative_text(tree)
+        if tree[0] == "mul" and tree[1] == ("pow", 2) and h.endswith(r"\left(3x\right)"):
+            continue  # the sheet's worked example
         rows = [[str(x), *(str(values[n][x]) for n in values)] for x in ROWS]
         return typed(
             [
@@ -825,6 +828,8 @@ def _table_form(level: str, rng: Random) -> Draft:
             mistakes,
             [
                 paragraph(words),
+                math(f"h'(x) = {slope}", display=True),
+                math(f"h'({a}) = {_with_numbers(slope, a, values)}", display=True),
                 math(rf"h'({a}) = {mathwrite.number(key)}", display=True),
             ],
             identity=f"table {h} {a} {values}",
@@ -920,7 +925,7 @@ def symbolic(node, slips: frozenset) -> list:
         if "sign" in slips:
             second = [(-c, f) for c, f in second]
         return _times(da, own_b) + second
-    raise Reject("a quotient is printed as one fraction")
+    return [(1, (derivative_text(node, slips),))]
 
 
 def _inside(inner, slips: frozenset) -> list:
@@ -954,6 +959,19 @@ def derivative_text(node, slips: frozenset = frozenset()) -> str:
         )
         return rf"\frac{{{top}}}{{{square}}}"
     return _sum_text(symbolic(node, slips))
+
+
+def _with_numbers(tex: str, a: int, values: dict) -> str:
+    """The derivative with x = a and the table's values put in."""
+
+    def put(text: str) -> str:
+        return text.replace("x", bracket(str(a)))
+
+    def read(name: str, inner: str) -> str:
+        return bracket(str(values[name][int(mpmath.nint(mathread.read_expr(put(inner))()))]))
+
+    tex = put(_replaced(tex, read))
+    return re.sub(r"\\left\(\\left\((-?\d+)\\right\)\\right\)", r"\\left(\1\\right)", tex)
 
 
 # The symbolic options are a 2 by 2: a slip at the chain rule, or not, and a slip in the other
@@ -1116,6 +1134,8 @@ def _tried(tex: str) -> tuple:
 def _symbol_form(level: str, rng: Random) -> Draft:
     for _ in range(200):
         tree = _symbol_shape(rng, level)
+        if tree[0] == "mul" and tree[1] == ("pow", 2) and tree[2][2] == ("lin", 3):
+            continue  # the sheet's worked example
         short, long, other = _forks(tree, level)
         chain, rule = rng.choice(rng.choice((short, long))), rng.choice(other)
         sets = [frozenset(), frozenset({chain}), frozenset({rule}), frozenset({chain, rule})]
@@ -1350,8 +1370,9 @@ def _only(found: list):
 
 
 def _s01(q) -> str:
-    asked = re.search(
-        r"is the (product|quotient|chain|sum) rule applied first", plain_text([q.stem[-1]])
+    asked = re.fullmatch(
+        r"For which of these functions is the (product|quotient|chain|sum) rule applied first\?",
+        plain_text([q.stem[-1]]),
     )
     return _only(
         [
@@ -1364,6 +1385,10 @@ def _s01(q) -> str:
 
 def _s02(q) -> str:
     """The one rewriting that takes the values of the printed function."""
+    if plain_text([q.stem[-1]]) != (
+        "Which of these is a correct way to write it before differentiating?"
+    ):
+        raise ValueError("another question")
     (shown,) = [block["tex"] for block in q.stem if block["type"] == "math-display"]
     original = mathread.read_expr(shown.partition(" = ")[2])
     right = []

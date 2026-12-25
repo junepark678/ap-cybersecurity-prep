@@ -130,6 +130,10 @@ FORKS = {
         r"The terms that moved across the equals sign kept their signs.",
         "solving-slip",
     ),
+    "turned": (
+        "The terms that were on the right already did not move, so they keep their signs.",
+        "solving-slip",
+    ),
     "upside": (
         r"This is upside down: divide by the whole coefficient of \(\frac{dy}{dx}\).",
         "solving-slip",
@@ -148,12 +152,18 @@ def _forked(name: str, parts: tuple) -> str:
     if name == "moved":
         if not moved:
             raise Reject("nothing moved")
-        return _ratio(right + [Term(-t.c, t.i, t.j, t.f) for t in moved], bottom)
+        return _ratio(right + _flip(moved), bottom)
+    if name == "turned":
+        if not moved:
+            raise Reject("nothing moved")
+        return _ratio(_flip(right) + moved, bottom)
     # Only the first such term: a constant kept by the other slip stays a constant.
     found = next((n for n, t in enumerate(right) if t.i == 0), None)
     if found is None:
         raise Reject("nothing to copy")
     t = right[found]
+    if any((u.i, u.j, u.f) == (1, t.j, t.f) for u in right + moved):
+        raise Reject("the slip would be hidden in a sum of like terms")
     copied = [*right[:found], Term(t.c, 1, t.j, t.f), *right[found + 1 :]]
     return _ratio(copied + moved, bottom)
 
@@ -224,7 +234,13 @@ ONE_TERM = (
 PRODUCT_OF = "This multiplies the two derivatives. A product needs the product rule."
 MINUS = "The two terms of the product rule are added, not subtracted."
 CONSTANT = "The derivative of a constant is 0, so the constant cannot stay."
-TRIG_SIGN = "The derivative of the function has the wrong sign: cosine gives minus sine."
+TRIG_SIGN = {
+    "sin": "The derivative of sine is cosine, with no minus sign.",
+    "cos": "The derivative of cosine is minus sine. The minus sign is missing here.",
+}
+# The slips of a product each break the match between the two halves of the product rule, above and
+# below the bar. This fork keeps it, so that match alone does not give the key.
+PRODUCT_FORKS = ("turned", "turned", "moved", "upside")
 
 
 def _flip(terms: list[Term]) -> list[Term]:
@@ -356,7 +372,7 @@ def _e_function(rng: Random) -> Draft:
                 )
             )
         if name == "cos":
-            slips.append(((top, [], [Term(1, f=derivative), Term(b)]), TRIG_SIGN, None))
+            slips.append(((top, [], [Term(1, f=derivative), Term(b)]), TRIG_SIGN[name], None))
         line = rf"\left({_side(bottom)}\right)y' = {_side(top)}"
     return _choice(
         rng,
@@ -377,8 +393,12 @@ def _m_product(rng: Random) -> Draft:
     d = a * x0**m * y0**n + b * y0**k - c * x0**j
     if d == 0 or abs(d) > 20:
         raise Reject("constant")
-    if n == k and m == j and a * d == b * c:
-        raise Reject("the curve is only straight lines")
+    # Such a curve holds a whole line y = r or x = r, and on the rest of it a wrong option can
+    # agree with the key: 4y^2 - 4xy = 4x + 4 is (y + 1)(y - x - 1) = 0.
+    if m == j and Fraction(c, a) ** k == Fraction(d, b) ** n:
+        raise Reject("the curve holds a horizontal line")
+    if n == k and Fraction(-b, a) ** j == Fraction(-d, c) ** m:
+        raise Reject("the curve holds a vertical line")
     equation = f"{_side([Term(a, m, n), Term(b, 0, k)])} = {_side([Term(c, j), Term(d)])}"
     kept, moved = [Term(c * j, j - 1)], [Term(-a * m, m - 1, n)]
     other = Term(b * k, 0, k - 1)
@@ -408,6 +428,7 @@ def _m_product(rng: Random) -> Draft:
         line,
         r"The product gives two terms, and only the one that differentiates a power of \(y\) has "
         "the derivative in it.",
+        forks=PRODUCT_FORKS,
     )
 
 
@@ -421,6 +442,8 @@ def _m_function(rng: Random) -> Draft:
     d = a * x0**m * g0 - c * x0**j
     if abs(d) > 20 or abs(b) == 1:
         raise Reject("constant")
+    if m == j and a * g0 == c:
+        raise Reject("the curve holds the line y = 0")
     head = mathwrite.term(a, mathwrite.power("x", m) + g)
     joint = "+" if b > 0 else "-"
     equation = f"{head} {joint} {mathwrite.term(abs(b), 'y')} = {_side([Term(c, j), Term(d)])}"
@@ -456,6 +479,7 @@ def _m_function(rng: Random) -> Draft:
         line,
         r"The product rule gives two terms, and the derivative of the function of \(y\) brings "
         r"\(\frac{dy}{dx}\).",
+        forks=PRODUCT_FORKS,
     )
 
 
@@ -513,7 +537,7 @@ def _h_product(rng: Random) -> Draft:
         ((kept, moved, _flip([times_x]) + [Term(b)]), MINUS, "product-rule"),
     ]
     if name in ("sin", "cos"):
-        slips.append(((kept, _flip(moved), _flip([times_x]) + [Term(b)]), TRIG_SIGN, None))
+        slips.append(((kept, _flip(moved), _flip([times_x]) + [Term(b)]), TRIG_SIGN[name], None))
     line = (
         f"{mathwrite.term(a * sign, derivative)}{bracket('y + xy' + chr(39))}"
         f" {'+' if b > 0 else '-'} {mathwrite.term(abs(b), chr(121) + chr(39))} = {_side(kept)}"
@@ -525,6 +549,7 @@ def _h_product(rng: Random) -> Draft:
         equation,
         line,
         r"The inside is a product, so its derivative is \(y + x\frac{dy}{dx}\).",
+        forks=PRODUCT_FORKS,
     )
 
 
@@ -563,12 +588,13 @@ def _h_sum(rng: Random) -> Draft:
         ((kept + [Term(d)], moved, bottom), CONSTANT, "solving-slip"),
         (
             (kept, moved, _flip([scaled]) + [Term(b)]),
-            "The sign in front of this term is wrong.",
+            r"The term with \(\frac{dy}{dx}\) from the function did not move, so it keeps "
+            "its sign.",
             "solving-slip",
         ),
     ]
     if name in ("sin", "cos"):
-        slips.append(((kept, _flip(moved), _flip([scaled]) + [Term(b)]), TRIG_SIGN, None))
+        slips.append(((kept, _flip(moved), _flip([scaled]) + [Term(b)]), TRIG_SIGN[name], None))
     line = (
         f"{mathwrite.term(a * sign, derivative)}{bracket(f'1 + {k}y' + chr(39))}"
         f" {'+' if b > 0 else '-'} {mathwrite.term(abs(b), chr(121) + chr(39))} = {_side(kept)}"
@@ -581,6 +607,7 @@ def _h_sum(rng: Random) -> Draft:
         line,
         rf"The inside has derivative \(1 + {k}\frac{{dy}}{{dx}}\), which multiplies the outer "
         "derivative.",
+        forks=PRODUCT_FORKS,
     )
 
 
@@ -628,6 +655,8 @@ def _bowl(rng: Random) -> tuple:
     top, bottom = 2 * a * x0 + d, b * n * y0 ** (n - 1)
     if c == 0 or top == 0 or x0 == y0 or abs(c) > 99 or Fraction(top, bottom).denominator > 12:
         raise Reject("flat or an awkward slope")
+    if (a, b, n, d, c) == (1, 3, 2, 0, 7):
+        raise Reject("the sheet's worked example")
     left = [Term(a, 2), Term(b, 0, n), Term(d, 1)]
     return _relation(left, c), (x0, y0), Fraction(-top, bottom), (a, b, n, d, c)
 
@@ -677,10 +706,16 @@ def _e_slope(rng: Random) -> Draft:
             "Differentiate both sides, then put in the point.",
             f"{_side([Term(2 * a, 1), Term(d)])} + "
             f"{mathwrite.term(b * n, mathwrite.power('y', n - 1))}y' = 0",
+            _at_point(top, bottom),
             rf"y' = {mathwrite.number(slope)}",
         ),
         identity=f"slope {relation} {point}",
     )
+
+
+def _at_point(rest, factor) -> str:
+    """The differentiated equation with the point put in."""
+    return _join(mathwrite.number(rest), mathwrite.term(factor, "y'")) + " = 0"
 
 
 def _line_tex(point: tuple, slope: Fraction) -> str:
@@ -760,7 +795,8 @@ def _e_line(rng: Random) -> Draft:
         )
         + " = 0"
     )
-    return _lines(rng, relation, point, slope, wrong, [line], f"line {relation} {point}")
+    at_point = _at_point(2 * a * point[0] + d, b * n * point[1] ** (n - 1))
+    return _lines(rng, relation, point, slope, wrong, [line, at_point], f"line {relation} {point}")
 
 
 def _m_found(rng: Random) -> Draft:
@@ -807,6 +843,7 @@ def _m_found(rng: Random) -> Draft:
             rf"At \(x = {a}\) the equation gives \(y = {y0}\) or \(y = {other}\); take "
             rf"\(y = {y0}\). Then differentiate.",
             _join("2x", mathwrite.term(k, bracket("y + xy'")), "2yy'") + " = 0",
+            _at_point(2 * a + k * y0, k * a + 2 * y0),
             rf"y' = {mathwrite.number(slope)}",
         ),
         identity=f"found {relation} {a}",
@@ -845,7 +882,15 @@ def _m_line(rng: Random) -> Draft:
         )
         + " = 0"
     )
-    return _lines(rng, relation, (x0, y0), slope, wrong, [line], f"line {relation} {(x0, y0)}")
+    return _lines(
+        rng,
+        relation,
+        (x0, y0),
+        slope,
+        wrong,
+        [line, _at_point(top, bottom)],
+        f"line {relation} {(x0, y0)}",
+    )
 
 
 def _h_constant(rng: Random) -> Draft:
@@ -898,6 +943,7 @@ def _h_constant(rng: Random) -> Draft:
                 f"{mathwrite.term(q, mathwrite.power('y', q - 1))}y'",
             )
             + " = 0",
+            _join(mathwrite.number(rest), mathwrite.term(with_slope, "k")) + " = 0",
             rf"k = {k}",
         ),
         identity=f"k {p} {q} {a} {b} {k}",
@@ -1317,7 +1363,9 @@ def _shown(q) -> str:
 def _check_s01(q) -> str:
     """Which equation comes from differentiating: each is tried at points of the curve, with the
     slope there, found numerically, for dy/dx."""
-    if not plain_text([q.stem[-1]]).endswith("gives which equation?"):
+    if plain_text([q.stem[-1]]) != (
+        r"Differentiating both sides with respect to \(x\) gives which equation?"
+    ):
         raise ValueError("another question")
     gap, _ = _difference(_shown(q))
     points = []

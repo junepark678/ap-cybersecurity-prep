@@ -55,7 +55,7 @@ items:
         src: figures/between-loops.svg
         sha256: c8503a6e203881464e526ff4932af7e9faf8e87e4761d786f918dde4df3dfa61
         alt: 'Polar graph of r = 1 + 2 cos θ with an inner loop. The part above the x-axis that lies inside the outer loop and outside the inner loop is shaded.'
-        long_description: 'A limaçon with a small inner loop inside a large outer loop, both on the right of the pole. The outer loop reaches 3 on the positive x-axis and the inner loop reaches 1. Above the x-axis, the region between the two loops is shaded.'
+        long_description: 'A limaçon with a small inner loop inside a large outer loop. Both start and end at the pole. The outer loop goes round the pole and crosses the positive x-axis at 3 and the y-axis at 1 and -1. The inner loop lies to the right of the pole and crosses the positive x-axis at 1. Above the x-axis, the region between the two loops is shaded.'
         caption: 'The graph of r = 1 + 2 cos θ.'
       - type: paragraph
         text: 'For the curve shown, \(r = 1 + 2\cos\theta\). Which expression gives the area of the shaded region?'
