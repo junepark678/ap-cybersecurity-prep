@@ -1,0 +1,185 @@
+r"""Machine checks of the hand-written questions of ``bc-u5-mvt``, which has no template.
+
+Each check reads what the question prints, the figure's drawn graph among it, and works the
+answer out numerically. A question it cannot read is refused.
+"""
+
+from __future__ import annotations
+
+import mpmath
+
+from apcy.trainer import mathread
+from apcy.trainer.templates.bc._u5_u8 import drawn_curve, said
+
+SKILL = "bc-u5-mvt"
+_TEX = r"((?:(?!\\\)).)*)"
+_M = r"\\\(" + _TEX + r"\\\)"
+
+
+def _function(tex: str):
+    expr = mathread.read_expr(tex)
+    return lambda x: expr(x=x)
+
+
+def _roots(gap, a, b) -> list:
+    """Where ``gap`` changes sign strictly inside (a, b)."""
+    points = [a + (b - a) * (i + mpmath.mpf("0.37")) / 400 for i in range(400)]
+    points = [mpmath.mpf(a) + mpmath.mpf("1e-12"), *points, mpmath.mpf(b) - mpmath.mpf("1e-12")]
+    found = []
+    for low, high in zip(points, points[1:]):
+        if gap(low) == 0:
+            found.append(low)
+        elif gap(low) * gap(high) < 0:
+            found.append(mpmath.findroot(gap, (low, high), solver="bisect"))
+    return found
+
+
+def _point(f, a: int, b: int) -> float:
+    """The one c in (a, b) where f' equals the average rate of change."""
+    slope = (f(mpmath.mpf(b)) - f(mpmath.mpf(a))) / (b - a)
+    (c,) = _roots(lambda x: mpmath.diff(f, x) - slope, a, b)
+    return float(mpmath.nint(c * 10**9) / 10**9)
+
+
+def _s01(q):
+    found = said(
+        q,
+        r"Let \\\(f\(x\) = " + _TEX + r"\\\)\. The Mean Value Theorem applies to \\\(f\\\) on "
+        r"\\\(\[(-?\d+), (-?\d+)\]\\\)\.\s+What is the value of \\\(c\\\) in \\\(\(\2, \3\)\\\) "
+        r"that the theorem guarantees\?",
+    )
+    return _point(_function(found[1]), int(found[2]), int(found[3]))
+
+
+def _s04(q):
+    found = said(
+        q,
+        r"Let \\\(f\(x\) = " + _TEX + r"\\\)\.\s+Find the value of \\\(c\\\) in "
+        r"\\\(\((-?\d+), (-?\d+)\)\\\) that satisfies the conclusion of the Mean Value Theorem "
+        r"for \\\(f\\\) on \\\(\[\2, \3\]\\\)\.",
+    )
+    return _point(_function(found[1]), int(found[2]), int(found[3]))
+
+
+def _s07(q):
+    found = said(
+        q,
+        r"The function \\\(f\\\) is differentiable for all \\\(x\\\), "
+        r"\\\(f\((\d+)\) = (-?\d+)\\\), "
+        r"and \\\(f'\(x\) \\le (\d+)\\\) for all \\\(x\\\)\.\s+What is the greatest possible "
+        r"value of \\\(f\((\d+)\)\\\)\?",
+    )
+    start, value, bound, end = map(int, found.groups())
+    if end <= start:
+        raise ValueError("the bound gives a least value to the left")
+    return value + bound * (end - start)
+
+
+def _s09(q):
+    found = said(
+        q,
+        r"The graph of \\\(f'\\\) is shown for \\\(0 \\le x \\le (\d+)\\\), with "
+        r"\\\(f\(0\) = (-?\d+)\\\) and \\\(f\(\1\) = (-?\d+)\\\)\.\s+How many values of "
+        r"\\\(c\\\) in \\\(\(0, \1\)\\\) satisfy the conclusion of the Mean Value Theorem for "
+        r"\\\(f\\\) on \\\(\[0, \1\]\\\)\?",
+    )
+    end, first, last = map(int, found.groups())
+    points = drawn_curve(SKILL, q)
+    area = sum((x1 - x0) * (y0 + y1) / 2 for (x0, y0), (x1, y1) in zip(points, points[1:]))
+    if abs(area - (last - first)) > 0.05:
+        raise ValueError("the graph and the two values of f disagree")
+    level = (last - first) / end
+    met = set()
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if abs(y1 - y0) < 1e-6:
+            if abs(y0 - level) < 1e-3:
+                raise ValueError("the graph lies along the level")
+            continue
+        t = (level - y0) / (y1 - y0)
+        x = x0 + t * (x1 - x0)
+        if -1e-6 <= t <= 1 + 1e-6 and 0.01 < x < end - 0.01:
+            met.add(round(x, 2))
+    return len(met)
+
+
+def _s11(q):
+    said(
+        q,
+        r"The function \\\(f\\\) is twice differentiable\. The table gives some values of "
+        r"\\\(f\\\)\.\s+What is the least number of zeros that \\\(f'\\\) can have in "
+        r"\\\(\(0, 10\)\\\)\?",
+    )
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    values = [int(value) for _, value in table["rows"]]
+    signs = [(b > a) - (b < a) for a, b in zip(values, values[1:])]
+    moving = [s for s in signs if s]
+    turns = sum(a != b for a, b in zip(moving, moving[1:]))
+    # equal values with the same sign on both sides still need a zero of their own
+    flat = sum(
+        1
+        for i, s in enumerate(signs)
+        if s == 0
+        and next((t for t in signs[:i][::-1] if t), 0) == next((t for t in signs[i + 1 :] if t), 0)
+    )
+    return turns + flat
+
+
+def _s14(q):
+    found = said(
+        q,
+        r"Let \\\(f\(x\) = " + _TEX + r"\\\) for \\\((-?\d+) \\le x \\le (-?\d+)\\\), and "
+        r"\\\(f\(x\) = " + _TEX + r"\\\) for \\\(\3 < x \\le (-?\d+)\\\)\.\s+Which statement is "
+        r"true about the numbers \\\(c\\\) in \\\(\(\2, \5\)\\\) with "
+        r"\\\(f'\(c\) = \\frac\{f\(\5\) - f\(\2\)\}\{(\d+)\}\\\)\?",
+    )
+    left, right = _function(found[1]), _function(found[4])
+    a, join, b, width = int(found[2]), int(found[3]), int(found[5]), int(found[6])
+    if width != b - a:
+        raise ValueError("not the average rate of change")
+    slope = (right(mpmath.mpf(b)) - left(mpmath.mpf(a))) / width
+    count = sum(
+        len(_roots(lambda x, f=f: mpmath.diff(f, x) - slope, low, high))
+        for f, low, high in ((left, a, join), (right, join, b))
+    )
+    smooth = mathread.close(left(mpmath.mpf(join)), right(mpmath.mpf(join))) and mathread.close(
+        mpmath.diff(left, join), mpmath.diff(right, join)
+    )
+    start = {
+        (1, False): "There is one, though",
+        (1, True): "There is one, as",
+        (0, False): "There is none",
+        (2, False): "There are two",
+    }[count, smooth]
+    (picked,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if content[0]["text"].startswith(start)
+    ]
+    return picked
+
+
+def _s15(q):
+    found = said(
+        q,
+        r"Let \\\(f\(x\) = " + _TEX + r"\\\) for \\\(x \\le (-?\d+)\\\), and "
+        r"\\\(f\(x\) = ax \+ b\\\) for \\\(x > \2\\\)\. The constants \\\(a\\\) and \\\(b\\\) are "
+        r"chosen so that the Mean Value Theorem applies to \\\(f\\\) on \\\(\[0, (\d+)\]\\\)\."
+        r"\s+What is \\\(f\(\3\)\\\)\?",
+    )
+    left, join, end = _function(found[1]), int(found[2]), int(found[3])
+    if not 0 < join < end:
+        raise ValueError("the pieces do not meet inside the interval")
+    a = mpmath.diff(left, join)
+    b = left(mpmath.mpf(join)) - a * join
+    return int(mpmath.nint(a * end + b))
+
+
+CHECKS = {
+    "s01": _s01,
+    "s04": _s04,
+    "s07": _s07,
+    "s09": _s09,
+    "s11": _s11,
+    "s14": _s14,
+    "s15": _s15,
+}
