@@ -97,6 +97,21 @@ TRAINER_ORDINARY_NAMES = frozenset(
 ) | {"best buy", "carbon black", "check point", "red hat", "secret service"}
 
 
+# Accounts and log files that most systems have. No Trainer pool has to own them: the accounts are
+# free to every `trainer-uN`, the file names to every Trainer namespace.
+TRAINER_ACCOUNTS = frozenset(
+    (
+        "admin administrator anonymous daemon guest nobody postgres root sysadmin www-data"
+    ).split()
+)
+TRAINER_LOG_FILES = frozenset(
+    (
+        "access.log audit.log auth.log error.log events.log firewall.log ids.log proxy.log "
+        "secure.log security.log server.log system.log"
+    ).split()
+)
+
+
 def categories_of(namespace: str) -> tuple[str, ...]:
     applied = (*BC_NAMESPACES, *SAT_NAMESPACES, TRAINER)
     return BC_CATEGORIES if namespace in applied else CATEGORIES
@@ -510,6 +525,8 @@ def segment_ownership(
                 lone = leak.category == "people" and len(match.group(0).split()) == 1
                 if namespace == TRAINER and lone:
                     continue
+                if leak.category == "usernames" and _free_account(namespace, match.group(0)):
+                    continue
                 errors.append(
                     where(
                         relative,
@@ -522,11 +539,20 @@ def segment_ownership(
     return errors
 
 
+def _free_account(namespace: str, name: str) -> bool:
+    return namespace.startswith(f"{TRAINER}-u") and name.casefold() in TRAINER_ACCOUNTS
+
+
 def ownership_errors(
     registry: Registry, namespace: str, artifact: Artifact, relative: str, segment: Segment
 ) -> list[str]:
     if artifact.kind == "invalid":
         return [where(relative, artifact.token, "malformed address or host", segment.field)]
+    if artifact.kind == "username" and _free_account(namespace, artifact.key):
+        return []
+    log = artifact.kind == "file" and artifact.key.casefold() in TRAINER_LOG_FILES
+    if log and namespace.startswith(TRAINER):
+        return []
     owner = owner_of(registry, artifact)
     name = CATEGORY_NAMES[artifact.kind]
     if artifact.kind == "file":

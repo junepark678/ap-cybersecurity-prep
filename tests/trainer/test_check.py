@@ -146,6 +146,23 @@ def test_real_companies_full_names_and_cyber_text_are_still_held(
     assert failed and word in capsys.readouterr().err
 
 
+def test_a_unit_may_show_common_accounts_logs_and_look_alike_domains(
+    tree: Tree, capsys: pytest.CaptureFixture[str]
+) -> None:
+    lines = [
+        {"type": "paragraph", "text": "The message links to rnossgate.test, not mossgate.test."},
+        {
+            "type": "code",
+            "text": "user=root file=access.log\nuser=admin file=auth.log\n"
+            "mail from prize-claim.example",
+        },
+    ]
+    tree.items("cy-1-1", [make_item("cy-1-1", stem=lines)])
+    tree.finish("cy-1-1")
+    assert tree.problems("cy-1-1") == []
+    assert safety(tree.root) == 0 and check_registry(tree.root) == 0, capsys.readouterr().err
+
+
 def numeric(accept: str, **changes: Any) -> dict[str, Any]:
     answer = {"kind": "numeric", "accept": [accept], "tolerance": None, "entry": "plain"}
     return {**answer, "unit": None, "near": [], **changes}
