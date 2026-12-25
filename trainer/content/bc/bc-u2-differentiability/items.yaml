@@ -429,7 +429,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A function \(f\) is continuous at \(x = 2\). The table gives the quotient \(\frac{f(2 + h) - f(2)}{h}\), and the pattern goes on as \(h\) gets closer to 0.
+    text: A function \(f\) is continuous at \(x = 2\). The table gives the quotient \(\frac{f(2 + h) - f(2)}{h}\) for four values of \(h\). As \(h\) gets closer to 0, the quotient keeps these signs and its size grows without bound.
   - type: table
     columns:
     - \(h\)
@@ -531,7 +531,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: For \(f(x) = |x^{2} - 8x + 12|\), what is the slope of the graph just to the right of \(x = 2\)?
+    text: For \(f(x) = |x^{2} - 8x + 12|\), what is the right-hand derivative at \(x = 2\), which is \(\lim_{h \to 0^{+}} \frac{f(2 + h) - f(2)}{h}\)?
   answer:
     kind: numeric
     accept:

@@ -124,7 +124,7 @@ items:
       feedback: That is \(b\). The limit can only be finite if the top goes to 0, which gives \(a\).
       trap: form-not-checked
     - value: '9'
-      feedback: The second use gives \(\frac{b^{2}}{2} = 8\), not \(b^{2} = 8\).
+      feedback: That takes \(b = 8\). From \(\frac{b^{2}}{2} = 8\), \(b^{2} = 16\) and \(b = 4\).
       trap: steps-miscounted
     - value: '17'
       feedback: That takes \(b = 16\). The limit is \(\frac{b^{2}}{2}\).

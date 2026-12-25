@@ -377,7 +377,7 @@ items:
     hook: bc._u4_rate_meaning:s08
 - id: bc-u4-rate-meaning-s09
   rev: 1
-  difficulty: medium
+  difficulty: easy
   est_seconds: 70
   tags:
     lo: []
@@ -484,15 +484,15 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Near 80, a small change of speed changes the economy very little for its size.
+        text: At 80, the economy is changing at a rate of 0 kilometers per liter for each kilometer per hour of speed.
       feedback: The rate of change of \(E\) with respect to speed is 0 there.
     - id: b
       correct: false
       trap: wrong-unit
       content:
       - type: paragraph
-        text: Near 80, a small passage of time changes the economy very little for its size.
-      feedback: \(E\) depends on speed, not on time.
+        text: At 80, the speed is changing at a rate of 0 kilometers per hour for each kilometer per liter of economy.
+      feedback: That turns the rate upside down. \(E'\) is a change of economy for each unit of speed.
     - id: c
       correct: false
       trap: amount-for-rate

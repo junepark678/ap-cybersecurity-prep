@@ -96,7 +96,7 @@ items:
     kind: blind
 - id: bc-u2-tangent-line-s03
   rev: 1
-  difficulty: medium
+  difficulty: hard
   est_seconds: 100
   tags:
     lo: []
@@ -137,7 +137,7 @@ items:
     hook: bc.u2_tangent_line:s03
 - id: bc-u2-tangent-line-s04
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 110
   tags:
     lo: []

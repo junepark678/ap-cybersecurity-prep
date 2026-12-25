@@ -224,6 +224,8 @@ def _two_constants(rng: Random) -> Draft:
     c, e = nonzero(rng, -5, 5), nonzero(rng, -5, 5)
     if low * low == high * high:
         raise Reject("the two joints give one equation")
+    if not low or not high:
+        raise Reject("a joint at 0 gives b at once")
     left, right = a * low * low + b, a * high * high + b
     d, g = left - c * low, right - e * high
     if not d or not g or abs(d) > 15 or abs(g) > 15:
@@ -332,7 +334,7 @@ KINDS = {
 ASK_KIND = r"Which of these describes \(f\) at \(x = {}\)?"
 ASK_BOTH = r"Which of these classifies the discontinuities of \(f\)?"
 ASK_SUMS = r"Which of \(f + g\) and \(fg\) are continuous at \(x = {}\)?"
-ASK_SET = r"On which set is \(f\) continuous?"
+ASK_SET = r"Which is the largest set on which \(f\) is continuous?"
 
 
 def _verdict(definition: str, a: int, key: str, feedback: dict, traps: dict, why: list) -> Draft:
@@ -639,11 +641,6 @@ def _domain(rng: Random) -> Draft:
                 rf"The bottom is 0 at \({a}\), so that point is out.",
                 BOTTOM,
             ),
-            (
-                _union(_span(f"({NEG}", f"{a})"), _span(f"({a}", f"{c})")),
-                rf"At \({c}\) the root is 0 and \(f\) is 0 there, so {c} belongs.",
-                VALUE,
-            ),
             (_span(f"({a}", f"{c}]"), rf"Values left of \({a}\) work too.", None),
             (
                 _span(f"[{c}", f"{INF})"),
@@ -683,11 +680,6 @@ def _domain(rng: Random) -> Draft:
                 _span(f"[{a}", f"{INF})"),
                 rf"The bottom is 0 at \({c}\), so that point is out.",
                 BOTTOM,
-            ),
-            (
-                _union(_span(f"({a}", f"{c})"), _span(f"({c}", f"{INF})")),
-                rf"At \({a}\) the root is 0 and \(f\) is 0 there, so {a} belongs.",
-                VALUE,
             ),
             (
                 _union(_span(f"({NEG}", f"{c})"), _span(f"({c}", f"{INF})")),

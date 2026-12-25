@@ -123,7 +123,7 @@ items:
       unit: null
       near:
         - {value: '36', feedback: 'That is \(k^{2}\). Take the root.', trap: argument-not-matched}
-        - {value: '18', feedback: 'The whole angle \(kx\) is squared: \(1 - \cos kx\) behaves like \(\frac{k^{2}x^{2}}{2}\).', trap: argument-not-matched}
+        - {value: '18', feedback: 'From \(\frac{k^{2}}{4} = 9\), \(k^{2} = 36\). Take the square root, not the half.', trap: argument-not-matched}
         - {value: '3', feedback: 'The bottom behaves like \(2x^{2}\), so the limit is \(\frac{k^{2}}{4}\).', trap: quotient-taken-as-one}
     explanation:
       - type: paragraph

@@ -295,7 +295,8 @@ def _two_combinations(rng: Random) -> Draft:
     key = p * q
     mistakes = [
         (s * d, r"These are the limits of \(f + g\) and \(f - g\), not of \(f\) and \(g\).", LAWS),
-        (Fraction(s * s - d * d, 2), "Each of the two limits needs a division by 2.", LAWS),
+        (s * s - d * d, "Each of the two limits needs a division by 2.", LAWS),
+        (Fraction(s * s - d * d, 2), "Only one of the two limits was divided by 2.", LAWS),
         (p, r"This is the limit of \(f\) alone.", LAWS),
         (p + q, "The question asks for the product.", LAWS),
         (-key, "The sign of the second limit was lost in solving.", LAWS),
@@ -453,8 +454,9 @@ def _growth(rng: Random) -> Draft:
 
 def _ratio(rng: Random) -> Draft:
     a = nonzero(rng, -5, 6)
-    r = rng.choice((2, 4, 5, -2, -4, Fraction(1, 2), Fraction(1, 4), Fraction(1, 5)))
-    split = rng.random() < 0.3
+    size = rng.choice((2, 4, 5, Fraction(1, 2), Fraction(1, 4), Fraction(1, 5)))
+    r = rng.choice((-1, 1)) * size
+    split = rng.random() < 1 / 3
     s, t = nonzero(rng, -2, 2), rng.choice((1, 2))
     g = lambda h: t * h  # noqa: E731
     if split:
@@ -463,6 +465,15 @@ def _ratio(rng: Random) -> Draft:
         f = lambda h: r * t * h + s * h * h  # noqa: E731
     values = _table(a, {"f": f, "g": g})
     said = mathwrite.number(r)
+    # The same kinds of option in both cases: a number, its negative, "does not exist" and one
+    # more. Otherwise a pair of opposite numbers would give away that the sides disagree.
+    # A reciprocal as the fourth option would have the key's sign and so point to it.
+    filler = rng.choice((0, 1))
+    told = (
+        r"\(\frac{0}{0}\) is not 1: divide the entries."
+        if filler
+        else "Both rows shrink, but their quotient does not."
+    )
     if split:
         why = (
             rf"Entry by entry, \(\frac{{f}}{{g}}\) is near \({mathwrite.number(-r)}\) on the "
@@ -472,19 +483,18 @@ def _ratio(rng: Random) -> Draft:
             _no_sides(True, why, None),
             (says_number(r), SIDE_TEXT, False, WRONG_SIDE),
             (says_number(-r), SIDE_TEXT, False, WRONG_SIDE),
-            (says_number(0), "Both rows shrink, but their quotient does not.", False, LAWS),
+            (says_number(filler), told, False, LAWS),
         ]
     else:
         why = rf"Divide entry by entry: the quotient closes in on \({said}\) from both sides."
-        filler = rng.choice((0, 1))
-        told = (
-            r"\(\frac{0}{0}\) is not 1: divide the entries."
-            if filler
-            else "Both rows shrink, but their quotient does not."
-        )
         options = [
             (says_number(r), why, True, None),
-            (says_number(1 / Fraction(r)), r"This is \(\frac{g}{f}\), upside down.", False, LAWS),
+            (
+                says_number(-r),
+                "The sign is wrong. Divide one entry by the entry below it, with their signs.",
+                False,
+                LAWS,
+            ),
             (says_number(filler), told, False, LAWS),
             _no_sides(False, r"Each row goes to 0, but the quotient has a limit.", LAWS),
         ]
@@ -499,15 +509,19 @@ def _ratio(rng: Random) -> Draft:
 
 def _distance_from(rng: Random) -> Draft:
     a = nonzero(rng, -5, 6)
-    c, d = nonzero(rng, -5, 5), rng.choice((1, 2, 3, 4))
+    # A positive centre and positive side limits: a negative option could not be a distance, and
+    # it showed up mostly when the distance had a limit.
+    c, d = rng.randint(3, 8), rng.choice((1, 2, 3, 4))
     even = rng.random() < 0.6  # both sides the same distance from c
     other = d if even else rng.choice([n for n in (1, 2, 3, 4, 5) if n != d])
     first = rng.choice((-1, 1))
     slope = nonzero(rng, -2, 2)
     values = _table(a, {"f": lambda h: c + (first * d if h < 0 else -first * other) + slope * h})
     near_left, near_right = c + first * d, c - first * other
-    if near_left in (d, other) or near_right == d:
+    if near_left in (d, other) or near_right in (d, other):
         raise Reject("a value of f looks like a distance")
+    if near_left <= 0 or near_right <= 0:
+        raise Reject("a side limit that is not positive")
     asked = lim(str(a), rf"\left|f(x) - {bracketed(c)}\right|")
     if even:
         why = (

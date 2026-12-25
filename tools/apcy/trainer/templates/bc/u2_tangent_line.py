@@ -547,7 +547,18 @@ def _curve_constant(rng: Random) -> Draft:
         raise Reject("a bare line")
     mistakes = [
         (Fraction(b - r, a * a), "That has the sign of k reversed.", POINT),
-        (Fraction(b - r, a), r"The \(x^{2}\) term is squared at the point: \(k a^{2}\).", SLOPE),
+        *(
+            [
+                (
+                    Fraction(r - b, a),
+                    rf"The \(x^{{2}}\) terms leave \({mathwrite.term(-a * a, 'k')}\), so divide by "
+                    rf"\({a * a}\), not by \({a}\).",
+                    SLOPE,
+                )
+            ]
+            if a != 1
+            else []
+        ),
         (
             Fraction(b - r - s * a, a * a),
             r"The intercept is \(f(a) - a f'(a)\), not \(f(a)\).",

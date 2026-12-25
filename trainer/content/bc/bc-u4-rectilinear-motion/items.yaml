@@ -161,9 +161,9 @@ items:
     - value: '5'
       feedback: 'A falling or rising graph is not enough: the speed must grow, away from 0.'
       trap: speed-and-velocity
-    - value: '2.5'
-      feedback: That counts the rising part from 6 to 8 and not the part where speed grows.
-      trap: sign-reading
+    - value: '3'
+      feedback: That includes the second from 5 to 6. There the velocity stays at \(-3\), so the speed does not change.
+      trap: speed-and-velocity
     - value: '1.5'
       feedback: The speed also grows after the second change of direction.
       trap: turns-missed

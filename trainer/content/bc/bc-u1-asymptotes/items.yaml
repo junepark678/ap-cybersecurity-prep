@@ -9,7 +9,7 @@ items:
     passage: null
     stem:
       - type: paragraph
-        text: 'A cup of tea is left on a kitchen table. Its temperature \(t\) minutes later is \(T(t)\) degrees Fahrenheit, and \(\lim_{t \to \infty} T(t) = 70\).'
+        text: 'The thermostat of a room is set to a new temperature. The room''s temperature \(t\) minutes later is \(T(t)\) degrees Fahrenheit, and \(\lim_{t \to \infty} T(t) = 70\).'
       - type: paragraph
         text: 'Which of these must be true?'
     answer:
@@ -17,7 +17,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: 'From some time on, \(T(t)\) stays within 0.01 degree of 70.'}], feedback: 'That is what the limit says: however small the gap asked for, the temperature ends up inside it and stays.'}
-        - {id: b, correct: false, content: [{type: paragraph, text: 'From some time on, \(T(t)\) stays above 70.'}], feedback: 'The limit does not say from which side. A cold cup would rise to 70 from below.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'From some time on, \(T(t)\) stays above 70.'}], feedback: 'The limit does not say from which side. A cold room would rise to 70 from below.'}
         - {id: c, correct: false, content: [{type: paragraph, text: 'At no time \(t\) is \(T(t)\) equal to 70.'}], feedback: 'A function may take its limit value, even many times. An asymptote is not a wall.'}
         - {id: d, correct: false, content: [{type: paragraph, text: 'At some time \(t\), \(T(t)\) equals 70.'}], feedback: 'The values may only come closer and closer without ever being 70.'}
     explanation:

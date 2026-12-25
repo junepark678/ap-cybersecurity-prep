@@ -46,7 +46,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: 'The car ended 90 miles farther from its start than it began.'}], feedback: 'The average rate times the length of the time is the change.'}
+        - {id: a, correct: true, content: [{type: paragraph, text: 'At the end of the drive, the car was 90 miles from its start.'}], feedback: 'The average rate times the length of the time is the change.'}
         - {id: b, correct: false, trap: average-for-instant, content: [{type: paragraph, text: 'The speedometer read 45 miles per hour at the 1-hour mark.'}], feedback: 'The average says nothing about any one chosen moment.'}
         - {id: c, correct: false, trap: average-for-instant, content: [{type: paragraph, text: 'The speedometer never read more than 45 miles per hour.'}], feedback: 'An average allows faster stretches balanced by slower ones.'}
         - {id: d, correct: false, trap: values-averaged, content: [{type: paragraph, text: 'The car drove 45 miles in the first hour.'}], feedback: 'The two hours need not be alike.'}

@@ -164,8 +164,8 @@ def _s11(q) -> str:
 
 def _s12(q) -> str:
     formula, at = match(
-        r"For \\\(f\(x\) = \|(.*)\|\\\), what is the slope of the graph just to the right of "
-        r"\\\(x = (\d+)\\\)\?",
+        r"For \\\(f\(x\) = \|(.*)\|\\\), what is the right-hand derivative at \\\(x = (\d+)\\\), "
+        r"which is \\\(\\lim_\{h \\to 0\^\{\+\}\} \\frac\{f\(\2 \+ h\) - f\(\2\)\}\{h\}\\\)\?",
         plain_text([q.stem[-1]]),
     ).groups()
     inside = function_of_x(formula)

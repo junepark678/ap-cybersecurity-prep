@@ -56,10 +56,10 @@ INTERVAL = "wrong-interval"
 # that no story comes twice and a solver reads few sentences.
 TANK = ("The amount of water in a tank", "V", "liters", "minute")
 OVEN = ("The temperature of an oven", "T", "degrees", "minute")
-HIKER = ("The distance of a hiker from a trailhead", "D", "kilometers", "hour")
+SHIP = ("The distance of a cargo ship from its port", "D", "kilometers", "hour")
 MUSEUM = ("The number of visitors inside a museum", "N", "visitors", "hour")
 AVERAGE_Q = r"What is the average rate of change of \(f\) on the interval \([{}, {}]\)?"
-TABLE_INTRO = r"The table gives {} at several times \(t\), where \({}(t)\) is in {}."
+TABLE_INTRO = r"The table gives {} at several times \(t\), in {}s, where \({}(t)\) is in {}."
 TABLE_AVERAGE = (
     r"What is the average rate of change of \({}\) from \(t = {}\) to \(t = {}\), in {} per {}?"
 )
@@ -69,8 +69,8 @@ TABLE_ESTIMATE = (
 )
 INSTANT_Q = r"What is the instantaneous rate of change of \(f\) at \(x = {}\)?"
 EXCEEDS = (
-    r"By how much does the instantaneous rate of change of \(f\) at \(x = {}\) exceed its "
-    r"average rate of change on \([{}, {}]\)?"
+    r"What is the instantaneous rate of change of \(f\) at \(x = {}\) minus its average rate "
+    r"of change on \([{}, {}]\)?"
 )
 TWO_PARTS = (
     r"The function \(f\) has average rate of change \({}\) on \([{}, {}]\) and average rate of "
@@ -176,7 +176,7 @@ def _average_table(rng: Random) -> Draft:
     ]
     return typed(
         [
-            TABLE_INTRO.format(what.lower(), name, unit),
+            TABLE_INTRO.format(what.lower(), per, name, unit),
             _sheet(name, times, values),
             TABLE_AVERAGE.format(name, a, b, unit, per),
         ],
@@ -237,7 +237,7 @@ def _estimate(rng: Random) -> Draft:
     ]
     return typed(
         [
-            TABLE_INTRO.format(what.lower(), name, unit),
+            TABLE_INTRO.format(what.lower(), per, name, unit),
             _sheet(name, times, values),
             TABLE_ESTIMATE.format(c, name, c, unit, per),
         ],
@@ -382,7 +382,7 @@ def _expression(rng: Random) -> Draft:
 
 
 def _means(rng: Random) -> Draft:
-    what, name, unit, per = HIKER
+    what, name, unit, per = SHIP
     a = rng.randint(0, 6)
     gap = rng.choice((2, 3, 4, 5, 6))
     rate = rng.randint(11, 19)
@@ -473,16 +473,30 @@ def _winners(rng: Random) -> Draft:
     """Two curves: who leads on average, and who leads at the end."""
     a = rng.choice((0, 1, 2))
     b = a + rng.choice((2, 3, 4))
-    m = rng.randint(2, 20)
     n = rng.choice((0, 1, 2))
     r = rng.choice((1, 2, 3))
     s = nonzero(rng, -5, 5)
+    # The answer first, so that each of the four is the key equally often. A curve that bends up
+    # is steeper at the end than on average, so it cannot lead on average and trail at the end:
+    # that answer takes a curve that bends down.
+    on_average, at_end = rng.choice("fg"), rng.choice("fg")
+    if (on_average, at_end) == ("g", "f"):
+        r = -r
+    low, high = sorted((r * (a + b) + s, 2 * r * b + s))
+    if on_average != at_end:
+        if high - low < 2:
+            raise Reject("no room between the two rates")
+        m = rng.randint(low + 1, high - 1)
+    elif on_average == "f":
+        m = high + rng.randint(1, 6)
+    else:
+        m = low - rng.randint(1, 6)
+    if not m:
+        raise Reject("a level line")
     average = {"f": m, "g": r * (a + b) + s}
     instant = {"f": m, "g": 2 * r * b + s}
-    if average["f"] == average["g"] or instant["f"] == instant["g"]:
-        raise Reject("a tie")
-    on_average = max(average, key=average.get)
-    at_end = max(instant, key=instant.get)
+    if on_average != max(average, key=average.get) or at_end != max(instant, key=instant.get):
+        raise AssertionError("the line does not give the answer drawn")
 
     def other(name: str) -> str:
         return "g" if name == "f" else "f"
@@ -606,7 +620,7 @@ def _greatest(rng: Random) -> Draft:
         )
     return Draft(
         stem=[
-            paragraph(TABLE_INTRO.format(what.lower(), name, unit)),
+            paragraph(TABLE_INTRO.format(what.lower(), per, name, unit)),
             _sheet(name, times, values),
             paragraph(GREATEST.format(name)),
         ],
@@ -663,8 +677,8 @@ def _solve_t1(q: Printed) -> mpmath.mpf:
             f = _formula(formulas([q.stem[0]])[0])
             return _as_fraction(mpmath.diff(f, int(found[1])))
         found = re.fullmatch(
-            r"By how much does the instantaneous rate of change of \\\(f\\\) at "
-            r"\\\(x = (\d+)\\\) exceed its average rate of change on \\\(\[(\d+), \1\]\\\)\?",
+            r"What is the instantaneous rate of change of \\\(f\\\) at \\\(x = (\d+)\\\) "
+            r"minus its average rate of change on \\\(\[(\d+), \1\]\\\)\?",
             question,
         )
         if found:
@@ -685,7 +699,10 @@ def _solve_t1(q: Printed) -> mpmath.mpf:
             if (a, b) != (int(found[1]), int(found[2])):
                 raise ValueError("another interval")
             return mpmath.mpf(r1 * (c - a) + r2 * (b - c)) / (b - a)
-        match(r"The table gives .* at several times \\\(t\\\), where .*\.", plain_text([q.stem[0]]))
+        match(
+            r"The table gives .* at several times \\\(t\\\), in \w+, where .*\.",
+            plain_text([q.stem[0]]),
+        )
         times, values = _read_table(q.stem[1])
         found = re.fullmatch(
             r"What is the average rate of change of \\\(\w\\\) from \\\(t = (\d+)\\\) to "

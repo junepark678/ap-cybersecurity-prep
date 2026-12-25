@@ -385,7 +385,11 @@ def _root_constant(rng: Random) -> Draft:
             rf"Take the root of \({r * r}\) too.",
             COMPARE,
         ),
-        (level / r, "Solve for the constant: multiply by the coefficient, do not divide.", COMPARE),
+        (
+            -level / r if left else level / r,
+            "Solve for the constant: multiply by the coefficient, do not divide.",
+            COMPARE,
+        ),
     ]
     stem = [
         math(rf"f(x) = {tidy(frac(top, bottom))}", display=True),
