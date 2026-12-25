@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="254" height="390" viewBox="0 0 254 390" role="img" font-family="sans-serif" font-size="12">
+<title>Raffle tickets sold by a club</title>
+<rect width="254" height="390" fill="#ffffff"/>
+<g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="36" data-left="62" data-top="40" data-scale="8" data-count="3" data-catw="56">
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Raffle tickets sold by a club</text>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="62" y1="328" x2="230" y2="328"/>
+<line x1="62" y1="280" x2="230" y2="280"/>
+<line x1="62" y1="232" x2="230" y2="232"/>
+<line x1="62" y1="184" x2="230" y2="184"/>
+<line x1="62" y1="136" x2="230" y2="136"/>
+<line x1="62" y1="88" x2="230" y2="88"/>
+<line x1="62" y1="40" x2="230" y2="40"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="62" y1="328" x2="230" y2="328"/>
+<line x1="62" y1="40" x2="62" y2="328"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="end">
+<text x="54" y="332">0</text>
+<text x="54" y="284">6</text>
+<text x="54" y="236">12</text>
+<text x="54" y="188">18</text>
+<text x="54" y="140">24</text>
+<text x="54" y="92">30</text>
+<text x="54" y="44">36</text>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="90" y="346">Mon</text>
+<text x="146" y="346">Tue</text>
+<text x="202" y="346">Wed</text>
+</g>
+<rect class="bar" data-series="sold" data-category="Mon" data-value="18" x="72.64" y="184" width="34.72" height="144" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="sold" data-category="Tue" data-value="30" x="128.64" y="88" width="34.72" height="240" fill="#555555" stroke="#111111" stroke-width="1"/>
+<rect class="bar" data-series="sold" data-category="Wed" data-value="24" x="184.64" y="136" width="34.72" height="192" fill="#555555" stroke="#111111" stroke-width="1"/>
+<text class="x-title" x="146" y="372" text-anchor="middle" fill="#111111">Day</text>
+<text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Tickets sold</text>
+</g>
+</svg>

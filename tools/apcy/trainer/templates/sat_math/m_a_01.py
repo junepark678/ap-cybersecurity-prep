@@ -1393,4 +1393,425 @@ def _twice(q) -> Fraction:
     return Fraction(2 * number)
 
 
-CHECKS = {"s02": _guests, "s03": _none_of_four, "s04": _always, "s05": _twice}
+def _solution(tex: str, name: str = "x", **fixed) -> Fraction:
+    """The number that makes the two sides of a printed equation equal."""
+    left, right = mathread.read_equation(tex)
+    return c.only(
+        [
+            c.root(
+                lambda x: c.value(left, **{name: x}, **fixed) - c.value(right, **{name: x}, **fixed)
+            )
+        ]
+    )
+
+
+def _displayed(q) -> str:
+    (tex,) = [block["tex"] for block in q.stem if block["type"] == "math-display"]
+    return tex
+
+
+def _figure_words(q) -> str:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    return figure["long_description"].replace("−", "-")
+
+
+def _labelled(words: str, name: str) -> str:
+    """The label the figure's description gives to a side or an angle."""
+    (label,) = re.findall(rf"{name} is labelled \(?([^()°]+?)\)?°?(?:, |\.| and )", words)
+    return label
+
+
+def _rows(q) -> list[list[str]]:
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    return rows
+
+
+def _first_step(low: int, high: int, holds) -> Fraction:
+    """The one number among the quarters from low to high that fits."""
+    (found,) = [Fraction(n, 4) for n in range(4 * low, 4 * high + 1) if holds(Fraction(n, 4))]
+    return found
+
+
+def _right_option(q, fits) -> str:
+    (found,) = [ident for ident, content in q.options.items() if fits(formulas(content)[0])]
+    return found
+
+
+def _stall(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"Dana buys (\d+) wraps and some bottles of juice from a food stall with these prices, and "
+        r"pays \$(\d+) in all\.",
+        r"How many bottles of juice does Dana buy\?",
+    )
+    wraps, total = map(int, said.groups())
+    price = {name: int(cost.lstrip("$")) for name, cost in _rows(q)}
+    return _first_step(
+        0, 100, lambda n: wraps * price["Wrap"] + n * price["Bottle of juice"] == total
+    )
+
+
+def _which_has(q) -> str:
+    (asked,) = c.page(q, r"Which equation has \\\(x = (-?\d+)\\\) as its solution\?")
+    return _right_option(q, lambda tex: _solution(tex) == int(asked[1]))
+
+
+def _rectangle(q) -> Fraction:
+    c.page(
+        q,
+        r"Opposite sides of a rectangle have the same length\.",
+        r"What is the length of side AB\?",
+    )
+    words = _figure_words(q)
+    one, other = (mathread.read_expr(_labelled(words, side)) for side in ("Side AB", "Side CD"))
+    x = c.only([c.root(lambda x: c.value(one, x=x) - c.value(other, x=x))])
+    return c.value(one, x=x)
+
+
+def _same_solution(q) -> str:
+    (asked,) = c.page(q, r"Which equation has the same solution as \\\((.+)\\\)\?")
+    target = _solution(asked[1])
+    return _right_option(q, lambda tex: _solution(tex) == target)
+
+
+def _translated(q) -> str:
+    """The sentence is tried on every whole number, and an option must agree with it on each."""
+    said, _ = c.page(
+        q,
+        r"(\d+) less than (\d+) times a number is equal to the number increased by (\d+)\.",
+        r"Which equation gives the number, \\\(n\\\)\?",
+    )
+    less, times, more = map(int, said.groups())
+
+    def fits(tex: str) -> bool:
+        left, right = mathread.read_equation(tex)
+        return all(
+            (c.value(left, n=n) == c.value(right, n=n)) == (times * n - less == n + more)
+            for n in range(-60, 61)
+        )
+
+    return _right_option(q, fits)
+
+
+def _segment(q) -> Fraction:
+    said, asked = c.page(
+        q,
+        r"The length of segment AB is (\d+)\.",
+        r"What is the length of segment (PQ)\?",
+    )
+    words = _figure_words(q)
+    parts = {}
+    for name in ("AP", "PQ", "QB"):
+        (label,) = re.findall(rf"{name} is labelled (x(?: \+ \d+)?|\d+)", words)
+        parts[name] = mathread.read_expr(label)
+
+    def length(part, x: Fraction) -> Fraction:
+        return c.value(part, x=x)
+
+    x = c.only([c.root(lambda x: sum(length(p, x) for p in parts.values()) - int(said[1]))])
+    return length(parts[asked[1]], x)
+
+
+def _straight_angle(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"Angles that together make a straight line add to (\d+) degrees\.",
+        r"What is the value of \\\(x\\\)\?",
+    )
+    labels = re.findall(r"is labelled \(?([^()°]+)\)?°", _figure_words(q))
+    if len(labels) != 3:
+        raise ValueError("three angles were expected")
+    angles = [mathread.read_expr(label) for label in labels]
+    return c.only(
+        [
+            c.root(
+                lambda x: (
+                    sum(c.value(a, **{n: x for n in a.variables}) for a in angles) - int(said[1])
+                )
+            )
+        ]
+    )
+
+
+def _shifted_expression(q) -> Fraction:
+    (asked,) = c.page(q, r"If \\\((.+)\\\), what is the value of \\\((.+)\\\)\?")
+    return c.value(mathread.read_expr(asked[2]), x=_solution(asked[1]))
+
+
+def _kayaks(q) -> Fraction:
+    c.page(
+        q,
+        r"Two shops rent kayaks\. Each charges its fee to start and then its price for each hour\.",
+        r"For how many hours of renting is the total charge the same at the two shops\?",
+    )
+    first, second = (
+        (int(start.lstrip("$")), int(hourly.lstrip("$"))) for _, start, hourly in _rows(q)
+    )
+    return _first_step(0, 100, lambda h: first[0] + first[1] * h == second[0] + second[1] * h)
+
+
+def _strips(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"One strip of metal is bent into the square and another into the triangle\. The two "
+        r"strips are equally long, and lengths are in centimeters\.",
+        r"How long, in centimeters, is each strip\?",
+    )
+    words = _figure_words(q)
+    extra = int(re.search(r"its side labelled s \+ (\d+)", words)[1])
+    side = _first_step(0, 200, lambda s: 4 * s == 3 * (s + extra))
+    return 4 * side
+
+
+def _raffle(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"The club sold the same number of tickets on Thursday as on Friday, and (\d+) tickets in "
+        r"the five days\.",
+        r"How many tickets did it sell on Friday\?",
+    )
+    shown = [int(n) for n in re.findall(r"(?:Mon|Tue|Wed): (\d+)", _figure_words(q))]
+    if len(shown) != 3:
+        raise ValueError("three days were expected")
+    return _first_step(0, 500, lambda n: sum(shown) + 2 * n == int(said[1]))
+
+
+def _in_terms_of(q) -> str:
+    said, _ = c.page(
+        q,
+        r"In the equation \\\((.+)\\\), \\\(k\\\) is a constant\.",
+        r"Which expression gives \\\(x\\\) in terms of \\\(k\\\)\?",
+    )
+
+    def fits(tex: str) -> bool:
+        option = mathread.read_expr(tex)
+        return all(c.value(option, k=k) == _solution(said[1], k=Fraction(k)) for k in range(-6, 7))
+
+    return _right_option(q, fits)
+
+
+def _first_mistake(q) -> str:
+    """The first written line whose solution is not the solution of the line above it."""
+    texts = [block["text"] for block in q.stem if block["type"] == "paragraph"]
+    given = re.fullmatch(r"A student solves \\\((.+)\\\) and writes these steps\.", texts[0])
+    if texts[-1] != "In which step does the first mistake appear?" or given is None:
+        raise ValueError("another question")
+    before = _solution(given[1])
+    for number, text in enumerate(texts[1:-1], 1):
+        step = re.fullmatch(rf"Step {number}: \\\((.+)\\\)", text)
+        if _solution(step[1]) != before:
+            (found,) = [
+                ident
+                for ident, content in q.options.items()
+                if content[0]["text"] == f"Step {number}"
+            ]
+            return found
+    raise ValueError("no step is wrong")
+
+
+def _ages(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"Today Omar is (\d+) years older than his daughter\. In (\d+) years Omar will be (\d+) "
+        r"times as old as she will be then\.",
+        r"How old is the daughter today\?",
+    )
+    older, later, times = map(int, said.groups())
+    return _first_step(0, 120, lambda d: d + older + later == times * (d + later))
+
+
+def _marbles(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"A red marble weighs (\d+) grams and a blue marble weighs (\d+) grams\. A bag has (\d+) "
+        r"more blue marbles than red ones, and its marbles weigh (\d+) grams in all\.",
+        r"How many marbles are in the bag\?",
+    )
+    red, blue, extra, total = map(int, said.groups())
+    reds = _first_step(0, 500, lambda r: red * r + blue * (r + extra) == total)
+    return 2 * reds + extra
+
+
+def _two_expressions(q) -> Fraction:
+    c.page(
+        q,
+        r"\\\(P\\\) and \\\(Q\\\) are linear expressions in \\\(x\\\), and the table gives their "
+        r"values at two values of \\\(x\\\)\.",
+        r"For what value of \\\(x\\\) is \\\(P\\\) equal to \\\(Q\\\)\?",
+    )
+    (a, p, q_), (b, r, s) = [[int(cell[2:-2]) for cell in row] for row in _rows(q)]
+
+    def gap(x: Fraction) -> Fraction:
+        return (p - q_) + Fraction((r - s) - (p - q_), b - a) * (x - a)
+
+    return c.only([c.root(gap)])
+
+
+def _minus_before_fraction(q) -> Fraction:
+    c.page(q, r"What value of \\\(x\\\) satisfies this equation\?")
+    return _solution(_displayed(q))
+
+
+def _seats(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"At first \\\(\\frac\{(\d+)\}\{(\d+)\}\\\) of the spaces in a parking garage were "
+        r"filled\. After "
+        r"(\d+) more cars came in, \\\(\\frac\{(\d+)\}\{(\d+)\}\\\) of the spaces were filled\.",
+        r"How many spaces does the garage have\?",
+    )
+    a, b, joined, p, r = map(int, said.groups())
+    return _first_step(1, 2000, lambda s: Fraction(a, b) * s + joined == Fraction(p, r) * s)
+
+
+def _patio(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"The path has the same width, \\\(x\\\) feet, on every side of the patio, and the outer "
+        r"edge of the path is (\d+) feet long in all\.",
+        r"What is the value of \\\(x\\\)\?",
+    )
+    long, wide = map(
+        int, re.search(r"(\d+) feet long and (\d+) feet wide", _figure_words(q)).groups()
+    )
+
+    def around(x: Fraction) -> Fraction:
+        corners = [(0, 0), (long + 2 * x, 0), (long + 2 * x, wide + 2 * x), (0, wide + 2 * x)]
+        return sum(
+            abs(u - p) + abs(v - r) for (p, r), (u, v) in zip(corners, corners[1:] + corners[:1])
+        )
+
+    return _first_step(0, 100, lambda x: around(x) == int(said[1]))
+
+
+def _apart(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"The solution of \\\((.+) = p\\\) is (\d+) more than the solution of \\\((.+) = q\\\), "
+        r"where \\\(p\\\) and \\\(q\\\) are constants\.",
+        r"What is the value of \\\(p - q\\\)\?",
+    )
+    one, apart, other = mathread.read_expr(said[1]), int(said[2]), mathread.read_expr(said[3])
+    found = {
+        c.value(one, x=Fraction(x + apart)) - c.value(other, x=Fraction(x)) for x in (0, 3, -8)
+    }
+    (difference,) = found
+    return difference
+
+
+def _library(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"Nia rides a bicycle from home to a library at (\d+) miles per hour and walks back along "
+        r"the same road at (\d+) miles per hour\. The two trips take (\d+) minutes in all\.",
+        r"How far, in miles, is the library from Nia's home\?",
+    )
+    ride, walk, minutes = map(int, said.groups())
+    return _first_step(0, 100, lambda d: (d / ride + d / walk) * 60 == minutes)
+
+
+def _clubs(q) -> Fraction:
+    said, _ = c.page(
+        q,
+        r"Some students leave the chess club and join the art club, and then the art club has "
+        r"(twice) as many students as the chess club\.",
+        r"How many students move\?",
+    )
+    words = _figure_words(q)
+    chess, art = (int(re.search(rf"{name}: (\d+)", words)[1]) for name in ("Chess", "Art"))
+    return _first_step(0, chess, lambda n: art + n == 2 * (chess - n))
+
+
+def _copies(q) -> Fraction:
+    """The cost is built up copy by copy, in cents, until it reaches the order."""
+    said, _ = c.page(
+        q,
+        r"A print shop charges these prices\. An order cost \$(\d+)\.",
+        r"How many copies were in the order\?",
+    )
+    (first_name, first), (later_name, after) = _rows(q)
+    full = int(re.fullmatch(r"The first (\d+)", first_name)[1])
+    if later_name != f"Each one after the first {full}":
+        raise ValueError("another second price")
+    high, low = (round(Fraction(price.lstrip("$")) * 100) for price in (first, after))
+    paid, count = 0, 0
+    while paid < 100 * int(said[1]):
+        paid += high if count < full else low
+        count += 1
+    if paid != 100 * int(said[1]):
+        raise ValueError("no whole number of copies costs that")
+    return Fraction(count)
+
+
+def _own_multiple(q) -> Fraction:
+    said, asked = c.page(
+        q,
+        r"In the equation \\\((.+)\\\), \\\(c\\\) is a constant\.",
+        r"The solution of the equation is (\d+) times \\\(c\\\)\. What is the value of \\\(c\\\)\?",
+    )
+    return c.only([c.root(lambda k: _solution(said[1], c=k) - int(asked[1]) * k)])
+
+
+def _factor_out(q) -> str:
+    said, _ = c.page(
+        q,
+        r"In the equation \\\((.+)\\\), \\\(a\\\) is a constant other than 2\.",
+        r"Which expression gives \\\(x\\\) in terms of \\\(a\\\)\?",
+    )
+
+    def fits(tex: str) -> bool:
+        option = mathread.read_expr(tex)
+        return all(
+            c.value(option, a=a) == _solution(said[1], a=Fraction(a)) for a in (3, 5, 7, -5, -9)
+        )
+
+    return _right_option(q, fits)
+
+
+def _drive(q) -> Fraction:
+    said, asked = c.page(
+        q,
+        r"A driver covers (\d+) miles in (\d+) hours, and that time includes one stop of (\d+) "
+        r"minutes\. The driver goes (\d+) miles per hour before the stop and (\d+) miles per hour "
+        r"after it\.",
+        r"For how many hours does the driver go (\d+) miles per hour\?",
+    )
+    miles, hours, stop, before, after = map(int, said.groups())
+    if int(asked[1]) != before:
+        raise ValueError("the other speed is asked")
+    moving = hours - Fraction(stop, 60)
+    return _first_step(0, hours, lambda t: before * t + after * (moving - t) == miles)
+
+
+CHECKS = {
+    "s02": _guests,
+    "s03": _none_of_four,
+    "s04": _always,
+    "s05": _twice,
+    "s06": _stall,
+    "s07": _which_has,
+    "s08": _rectangle,
+    "s09": _same_solution,
+    "s10": _translated,
+    "s11": _segment,
+    "s12": _straight_angle,
+    "s13": _shifted_expression,
+    "s14": _kayaks,
+    "s15": _strips,
+    "s16": _raffle,
+    "s17": _in_terms_of,
+    "s18": _first_mistake,
+    "s19": _ages,
+    "s20": _marbles,
+    "s21": _two_expressions,
+    "s22": _minus_before_fraction,
+    "s23": _seats,
+    "s24": _patio,
+    "s25": _apart,
+    "s26": _library,
+    "s27": _clubs,
+    "s28": _copies,
+    "s29": _own_multiple,
+    "s30": _factor_out,
+    "s31": _drive,
+}

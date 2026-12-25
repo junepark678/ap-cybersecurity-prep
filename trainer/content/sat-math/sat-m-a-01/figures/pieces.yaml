@@ -1,0 +1,15 @@
+schema_version: 1
+id: pieces
+kind: geometry
+title: Segment AB with points P and Q
+scale: 30
+to_scale: false
+points:
+  - {id: A, x: 0, y: 0, label: A}
+  - {id: P, x: 3, y: 0, label: P}
+  - {id: Q, x: "7.5", y: 0, label: Q}
+  - {id: B, x: 10, y: 0, label: B}
+segments:
+  - {from: A, to: P, label: "x"}
+  - {from: P, to: Q, label: "x + 4"}
+  - {from: Q, to: B, label: "8"}
