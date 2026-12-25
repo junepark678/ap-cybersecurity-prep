@@ -46,3 +46,43 @@ reviews:
   agrees: true
   note: 'level: easy'
   ruling: null
+- item: cy-5-6-t1e-011
+  rev: 1
+  hash: 88fd448a23cd17eb0d78d1d5eb287149c968cc6323d32c0bc104684c992eaa25
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; request_bytes 18,972 exceeds the 8,000-byte cutoff; no unclear wording or missing
+    fact.'
+  ruling: null
+- item: cy-5-6-t1e-004
+  rev: 1
+  hash: a40f081b825f3b0b5e7c455f06c0b1eae5e0ec1cf47df0a023bfa3c017773b4f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; request_bytes 17,889 exceeds the 8,000-byte cutoff; no unclear wording or missing
+    fact.'
+  ruling: null
+- item: cy-5-6-t1e-025
+  rev: 1
+  hash: ce9f8b3d310a3f0174c467dc214d748d15bc3381b0c02676bff5f0920686be1a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; request 2 has 19,367 request bytes and request 1 has 182; no unclear wording or
+    missing fact.'
+  ruling: null
+- item: cy-5-6-t1h-032
+  rev: 1
+  hash: bb235e1cd56bb988f205ffeec911495596c8e475d5f788abebcbbc1e58381057
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the label tokens contain a quote and SQL keyword OR; the values are presented
+    as tokens, sufficient for the intended injection clue.'
+  ruling: null

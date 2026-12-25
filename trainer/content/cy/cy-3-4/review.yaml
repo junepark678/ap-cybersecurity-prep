@@ -137,3 +137,13 @@ reviews:
     allows all other sources, and rule 4 denies other traffic. First-match order resolves the apparent
     overlap.'
   ruling: null
+- item: cy-3-4-s06
+  rev: 1
+  hash: 0952ec65eb8f26e9f3df987a430a21c417e16b18e47338fed19cc3c0efd35118
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the allow must follow the infected host deny and precede the catch-all deny; no
+    unclear wording or missing fact.'
+  ruling: null

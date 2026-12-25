@@ -21,3 +21,67 @@ reviews:
   note: 'level: hard; h′(x)=2x f′(x²). For −2<x<−1, x²>1 and f′>0 while 2x<0; for 0<x<1, x²<1 and f′<0
     while 2x>0. Both products are negative.'
   ruling: null
+- item: bc-u3-chain-s03
+  rev: 1
+  hash: f755c06abb1777449bb9778cccc9c224993eb72411f868cc5bda5ac0e8df127a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; h''(3) = f''(5)g''(3) = 8; no unclear wording or missing fact.'
+  ruling: null
+- item: bc-u3-chain-t1e-038
+  rev: 1
+  hash: ce9dbdf5b98e7603b5acde713d4012b974a7a2dadc44720c8816abef009aa5f6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; chain rule gives -4 sin(4x - 3); no unclear wording or missing fact.'
+  ruling: null
+- item: bc-u3-chain-t1h-021
+  rev: 1
+  hash: 938616a2ecbbcf383a72e2bc08220bd2dd4b4eed1e90e849b453df48c408bd77
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; outer power 4 and inner derivative 3 cos(3x); no unclear wording or missing fact.'
+  ruling: null
+- item: bc-u3-chain-t1m-030
+  rev: 1
+  hash: d6acf99e99886a1b5b03adb2159eb4a56197931a468935a833a52db50ea3c5ef
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; square-root chain rule gives x/sqrt(x^2 + 7); no unclear wording or missing fact.'
+  ruling: null
+- item: bc-u3-chain-t2e-023
+  rev: 1
+  hash: e2a8626bb802c3e9065e99cbe04b77b2b1ec39a2fbe8df5861be21b7c623f6e6
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: medium; f''(g(3))g''(3) = f''(2) times 6 = 18; no unclear wording or missing fact.'
+  ruling: null
+- item: bc-u3-chain-t2h-035
+  rev: 1
+  hash: 17701d0cd7d8600088a25566f47ebb9dce0b54c3f69f34797d758de00abca24b
+  author: sonnet-5.6
+  solver: luna
+  given: '72'
+  agrees: true
+  note: 'level: hard; 2f(g(2))f''(g(2))g''(2) = 2 times 3 times -6 times -2 = 72; no unclear wording or
+    missing fact.'
+  ruling: null
+- item: bc-u3-chain-t2m-023
+  rev: 1
+  hash: d1b4bc0cc6848519f714a1044fe4f556153f3821b91e36eb57afd065eda807fb
+  author: sonnet-5.6
+  solver: luna
+  given: '81'
+  agrees: true
+  note: 'level: easy; 3f(2)^2f''(2) = 3 times 3^2 times 3 = 81; no unclear wording or missing fact.'
+  ruling: null
