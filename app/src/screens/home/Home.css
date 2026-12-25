@@ -11,6 +11,7 @@
   .Home__trainer p { margin: 0; font-size: var(--type-control); line-height: 20px; }
   @media (min-width: 900px) {
     .Home__headerInner { position: relative; }
+    .Home__lead { max-width: min(72ch, calc(100% - 270px)); }
     .Home__trainer { position: absolute; top: 40px; right: 40px; flex-direction: column; align-items: flex-end; margin: 0; }
   }
   .Home__main { padding-top: 24px; padding-bottom: 64px; }
