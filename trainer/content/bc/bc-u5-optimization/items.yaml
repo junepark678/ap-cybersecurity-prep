@@ -330,7 +330,7 @@ items:
       feedback: This is the product.
   explanation:
   - type: paragraph
-    text: "Minimize \\(x + \frac{49}{x}\\) for \\(x > 0\\). The derivative \\(1 - \frac{49}{x^{2}}\\) is zero at \\(x = 7\\), so the least sum is 14."
+    text: Minimize \(x + \frac{49}{x}\) for \(x > 0\). The derivative \(1 - \frac{49}{x^{2}}\) is zero at \(x = 7\), so the least sum is 14.
   origin:
     kind: authored
     author: sonnet-5.6
