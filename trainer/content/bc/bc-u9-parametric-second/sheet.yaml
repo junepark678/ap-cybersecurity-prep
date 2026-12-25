@@ -1,0 +1,56 @@
+schema_version: 1
+skill: bc-u9-parametric-second
+rev: 1
+title: Second derivatives of parametric curves
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first for \(\frac{dy}{dx}\) as a function of \(t\). The second derivative is its derivative with respect to \(x\), so differentiate it in \(t\) and divide by \(\frac{dx}{dt}\) once more.'
+  - type: paragraph
+    text: 'It is not \(\frac{y''''(t)}{x''''(t)}\). The curve is concave up where the quotient is positive, so the sign of \(\frac{dx}{dt}\) counts as much as the sign of the top.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For \(x = 3t\) and \(y = t^{4}\), find \(\frac{d^{2}y}{dx^{2}}\).'
+    steps:
+      - do: [{type: paragraph, text: '\(\frac{dy}{dx} = \frac{4t^{3}}{3}\).'}]
+        why: 'The first derivative is a quotient of the two rates.'
+      - do: [{type: paragraph, text: 'Differentiate in \(t\): \(4t^{2}\). Divide by \(\frac{dx}{dt} = 3\).'}]
+        why: 'The derivative wanted is with respect to \(x\).'
+    answer: [{type: math-display, tex: '\frac{d^{2}y}{dx^{2}} = \frac{4t^{2}}{3}'}]
+  - prompt:
+      - type: paragraph
+        text: 'For \(x = t^{3}\) and \(y = t^{2}\) with \(t > 0\), which of these is \(\frac{d^{2}y}{dx^{2}}\)?'
+      - type: paragraph
+        text: '1. \(-\frac{2}{9t^{4}}\)'
+      - type: paragraph
+        text: '2. \(\frac{1}{3t}\)'
+      - type: paragraph
+        text: '3. \(-\frac{2}{3t^{2}}\)'
+      - type: paragraph
+        text: '4. \(\frac{2}{3t}\)'
+    steps:
+      - do: [{type: paragraph, text: '\(\frac{dy}{dx} = \frac{2}{3t}\), its derivative is \(-\frac{2}{3t^{2}}\), and dividing by \(3t^{2}\) gives choice 1.'}]
+        why: 'Two quotients, one after the other.'
+      - do: [{type: paragraph, text: 'Choice 2 is \(\frac{y''''}{x''''} = \frac{2}{6t}\).'}]
+        why: 'That is not the second derivative.'
+      - do: [{type: paragraph, text: 'Choice 3 stops at the derivative in \(t\).'}]
+        why: 'It still has to be divided by \(\frac{dx}{dt}\).'
+      - do: [{type: paragraph, text: 'Choice 4 is the first derivative.'}]
+        why: 'One more differentiation is needed.'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: not-divided
+    wrong: 'Stop at the derivative of \(\frac{dy}{dx}\) with respect to \(t\).'
+    right: 'Divide that derivative by \(\frac{dx}{dt}\).'
+  - id: second-ratio
+    wrong: 'Divide \(y''''(t)\) by \(x''''(t)\).'
+    right: 'Differentiate the quotient \(\frac{dy}{dx}\) as a whole.'
+  - id: sign-of-dx
+    wrong: 'Read concavity from the top of the quotient alone.'
+    right: 'Take the sign of the whole quotient, including \(\frac{dx}{dt}\).'
+  - id: wrong-point
+    wrong: 'Put a coordinate where the time belongs.'
+    right: 'Find \(t\) from the point, then use that \(t\).'
+checks: [bc-u9-parametric-second-s03, bc-u9-parametric-second-s04]
+see_also: []

@@ -1,0 +1,162 @@
+schema_version: 1
+skill: bc-u9-parametric-second
+items:
+  - id: bc-u9-parametric-second-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve is given by the parametric equations below.'
+      - type: math-display
+        tex: 'x = 2t, \quad y = t^{3}'
+      - type: paragraph
+        text: 'What is \(\frac{d^{2}y}{dx^{2}}\) at \(t = 1\)?'
+    answer:
+      kind: numeric
+      accept: ['3/2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '6', trap: not-divided, feedback: 'This is \(y''''(t)\). Divide by \(\left(\frac{dx}{dt}\right)^{2}\).'}
+        - {value: '3', trap: not-divided, feedback: 'Divide by \(\frac{dx}{dt}\) a second time.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{dy}{dx} = \frac{3t^{2}}{2}, \quad \frac{d^{2}y}{dx^{2}} = \frac{3t}{2}, \quad \text{which is } \frac{3}{2} \text{ at } t = 1'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_second:s01'}
+  - id: bc-u9-parametric-second-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve has \(x = t^{2}\) and \(y = t^{5}\) for \(t > 0\).'
+      - type: paragraph
+        text: 'Which of these is \(\frac{d^{2}y}{dx^{2}}\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{15t}{4}'}]
+          feedback: '\(\frac{dy}{dx} = \frac{5t^{3}}{2}\). Its derivative \(\frac{15t^{2}}{2}\) is divided by \(2t\).'
+        - id: b
+          correct: false
+          trap: second-ratio
+          content: [{type: math-inline, tex: '10t^{3}'}]
+          feedback: 'This is \(\frac{y''''(t)}{x''''(t)}\).'
+        - id: c
+          correct: false
+          trap: not-divided
+          content: [{type: math-inline, tex: '\frac{15t^{2}}{2}'}]
+          feedback: 'This is the derivative of \(\frac{dy}{dx}\) with respect to \(t\). Divide by \(2t\).'
+        - id: d
+          correct: false
+          trap: not-divided
+          content: [{type: math-inline, tex: '\frac{5t^{3}}{2}'}]
+          feedback: 'This is \(\frac{dy}{dx}\) itself.'
+    explanation:
+      - type: math-display
+        tex: '\frac{d^{2}y}{dx^{2}} = \frac{15t^{2}/2}{2t} = \frac{15t}{4}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_second:s02'}
+  - id: bc-u9-parametric-second-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve is given by the parametric equations below.'
+      - type: math-display
+        tex: 'x = t^{2}, \quad y = t^{3} + t^{2}'
+      - type: paragraph
+        text: 'What is \(\frac{d^{2}y}{dx^{2}}\) at \(t = 2\)?'
+    answer:
+      kind: numeric
+      accept: ['3/8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '3/2', trap: not-divided, feedback: 'This is \(\frac{d}{dt}\left(\frac{dy}{dx}\right)\). Divide by \(\frac{dx}{dt} = 4\).'}
+        - {value: '7', trap: second-ratio, feedback: 'This is \(\frac{y''''(t)}{x''''(t)}\).'}
+    explanation:
+      - type: paragraph
+        text: '\(\frac{dy}{dx} = \frac{3t}{2} + 1\). Its derivative \(\frac{3}{2}\) divided by \(\frac{dx}{dt} = 4\) is \(\frac{3}{8}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_second:s03'}
+  - id: bc-u9-parametric-second-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve is given by the parametric equations below.'
+      - type: math-display
+        tex: 'x = \cos t, \quad y = \sin t'
+      - type: paragraph
+        text: 'What is \(\frac{d^{2}y}{dx^{2}}\) at \(t = \frac{\pi}{6}\)?'
+    answer:
+      kind: numeric
+      accept: ['-8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '8', trap: sign-of-dx, feedback: '\(\frac{dx}{dt} = -\sin t\) is negative.'}
+        - {value: '4', trap: not-divided, feedback: 'This is the derivative of \(\frac{dy}{dx}\) with respect to \(t\). Divide by \(\frac{dx}{dt}\).'}
+    explanation:
+      - type: math-display
+        tex: '\frac{dy}{dx} = -\frac{\cos t}{\sin t}, \quad \frac{d^{2}y}{dx^{2}} = \frac{1/\sin^{2} t}{-\sin t} = -\frac{1}{\sin^{3} t}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_second:s04'}
+  - id: bc-u9-parametric-second-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve has \(x = e^{-t}\) and \(y = t\).'
+      - type: paragraph
+        text: 'Which describes its concavity?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'It is concave up for every t.'}]
+          feedback: '\(\frac{dy}{dx} = -e^{t}\), and \(\frac{-e^{t}}{-e^{-t}} = e^{2t}\), which is positive.'
+        - id: b
+          correct: false
+          trap: sign-of-dx
+          content: [{type: paragraph, text: 'It is concave down for every t.'}]
+          feedback: 'The derivative of \(\frac{dy}{dx}\) is negative, but so is \(\frac{dx}{dt}\).'
+        - id: c
+          correct: false
+          trap: sign-of-dx
+          content: [{type: paragraph, text: 'It is concave up only for t > 0.'}]
+          feedback: 'The quotient \(e^{2t}\) is positive for negative \(t\) too.'
+        - id: d
+          correct: false
+          trap: sign-of-dx
+          content: [{type: paragraph, text: 'It is concave down only for t > 0.'}]
+          feedback: 'The quotient \(e^{2t}\) is never negative.'
+    explanation:
+      - type: math-display
+        tex: '\frac{d^{2}y}{dx^{2}} = e^{2t} > 0'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_second:s05'}
