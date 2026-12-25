@@ -1946,3 +1946,637 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-4-3-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A flaw lets a stranger sign in to a library’s server with no password. Version 4.2 fixes it.
+      The server’s records:'
+  - type: log
+    rows:
+    - n: 1
+      text: Mar 05 02:10 .73 in, no password
+    - n: 2
+      text: Mar 09 11:00 update 4.1 to 4.2
+    - n: 3
+      text: 'Mar 10 04:00 scan: no match'
+  stem:
+  - type: paragraph
+    text: What can be said?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The update undid whatever .73 did on March 5
+      feedback: A patch removes the flaw. It does not reverse earlier actions.
+      trap: wrong-fix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The clean scan shows that .73 changed nothing
+      feedback: A scan looks for known files, not at what a visitor did.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The update came after the entry, so it can be skipped
+      feedback: It still closes the flaw for later visitors.
+      trap: wrong-fix
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The server still had the flaw on the day of that sign-in
+      feedback: 4.2 was installed four days after it.
+  explanation:
+  - type: paragraph
+    text: A patch protects from the moment it is in place. What happened before has to be checked separately.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: Outbound rules in the host firewall of a payroll PC. The first matching rule decides.
+  - type: code
+    text: '1 deny  out browser to 10.64.5.30
+
+      2 allow out any     to 10.64.5.30
+
+      3 allow out browser to any
+
+      4 deny  out any     to any'
+  stem:
+  - type: paragraph
+    text: Which new connection is allowed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: backup.exe to 203.0.113.72
+      feedback: Rules 1 to 3 do not match it, so rule 4 denies it.
+      trap: first-match
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: browser to 10.64.5.30
+      feedback: Rule 1 matches first and denies it, although rule 2 would allow.
+      trap: first-match
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: sync.exe to 10.64.9.9
+      feedback: It is not the browser and not bound for .30, so rule 4 denies it.
+      trap: first-match
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: sync.exe to 10.64.5.30
+      feedback: Rule 1 names the browser, so rule 2 is the first match.
+  explanation:
+  - type: paragraph
+    text: A rule can pick out traffic by program as well as by address. Read down until both fit.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s35
+- id: cy-4-3-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A clinic’s PC may send mail to the mail server 10.64.5.25 on TCP 587. No other computer may
+      be sent anything on 587. The last rule in its list allows each outbound connection that reaches
+      it.
+  stem:
+  - type: paragraph
+    text: Which rules, placed above that last one, do this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Deny 587 to any, then allow 587 to .25
+      feedback: The deny matches the mail server too, so the allow is not reached.
+      trap: first-match
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Allow 587 to any, then deny 587 to .25
+      feedback: Other computers are then allowed on 587 and the server is too.
+      trap: first-match
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Allow 587 to .25, and add no deny rule
+      feedback: Other 587 traffic reaches the last rule, which allows it.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Allow 587 to .25, then deny 587 to any
+      feedback: The server matches the allow. Each other 587 connection stops at the deny.
+  explanation:
+  - type: paragraph
+    text: Put the narrow exception first and the broad block under it. Without the block, the closing
+      allow takes the rest.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s36
+- id: cy-4-3-s37
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A clinic retired its fax program last month. These rules are still on the server’s host firewall:'
+  - type: list
+    style: ordered
+    items:
+    - Allow in, TCP 443, from staff, for the records page
+    - Allow in, TCP 22, from the help desk PC
+    - Allow in, TCP 1720, from any, for the fax program
+    - Allow out, TCP 443, to the update server
+  stem:
+  - type: paragraph
+    text: Which rule should now be removed?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1
+      feedback: Staff still use the records page.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 2
+      feedback: The help desk still needs to reach the server.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Rule 3
+      feedback: It opens a port for a program that is no longer used.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 4
+      feedback: The server still needs its updates.
+  explanation:
+  - type: paragraph
+    text: A port left open for a service that has gone is exposure with no use.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s38
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: The help desk PC, 10.64.5.10, may use SSH to a server. The rest of its office, 10.64.5.0/24,
+      may not. Other staff in 10.64.0.0/16 may. The first matching rule decides.
+  - type: list
+    style: ordered
+    items:
+    - Allow SSH from 10.64.0.0/16
+    - Allow SSH from 10.64.5.10
+    - Deny SSH from 10.64.5.0/24
+  stem:
+  - type: paragraph
+    text: In which order should the three rules stand?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 3, 2, 1
+      feedback: The deny then matches the help desk PC before its allow is read.
+      trap: first-match
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 2, 1, 3
+      feedback: The wide allow then lets in the rest of the office before the deny.
+      trap: first-match
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 1, 3, 2
+      feedback: The wide allow matches each staff computer, the whole office included.
+      trap: first-match
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 2, 3, 1
+      feedback: The one PC is let in, the rest of its office is stopped, then other staff.
+  explanation:
+  - type: paragraph
+    text: Order from the narrowest source to the widest, so that each exception is read before the rule
+      it is an exception to.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s38
+- id: cy-4-3-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A server is to let staff, 10.64.0.0/16, open its web page on TCP 443 and to send reports to
+      10.64.5.20 on TCP 443, with no other new connections. Unmatched connections are denied.
+  - type: code
+    text: '1 allow in  tcp 443 from 10.64.0.0/16
+
+      2 allow out tcp 443 to   10.64.5.20'
+  stem:
+  - type: paragraph
+    text: What change does the list need?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A rule at the end that denies each other connection
+      feedback: Unmatched connections are already denied.
+      trap: half-rule
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 2 moved above rule 1, so that it is read first
+      feedback: The two rules face different directions and do not compete.
+      trap: first-match
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rule 1 narrowed to one staff computer
+      feedback: Staff in the whole range are to reach the page.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: 'No change: the two rules and the default meet it'
+      feedback: Each wanted connection is allowed and the default stops the rest.
+  explanation:
+  - type: paragraph
+    text: Read the default before adding a rule. A list can already do what is asked.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s39
+- id: cy-4-3-s40
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A guide tells a museum to deny each new outbound connection from its ticket kiosk. The kiosk
+      fetches its own software updates and signatures from the internet. It sells tickets without going
+      online.
+  stem:
+  - type: paragraph
+    text: What would the rule break?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Visitors could no longer buy tickets at the screen
+      feedback: Selling does not use the network.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Staff could no longer connect to the kiosk from inside
+      feedback: That connection is inbound, and the rule is about outbound.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Quarantine could no longer hold a matched file
+      feedback: Quarantine works on the kiosk itself.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Its updates and signatures would stop arriving
+      feedback: Both are fetched by connections that the kiosk opens.
+  explanation:
+  - type: paragraph
+    text: Outbound filtering limits what leaves, including requests the device needs to make. Allow those
+      before denying the rest.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s41
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A payroll PC’s host firewall log, overnight:'
+  - type: log
+    rows:
+    - n: 1
+      text: 01:00 deny out tcp 21 .73 sync.exe
+    - n: 2
+      text: 01:05 deny out tcp 21 .73 sync.exe
+    - n: 3
+      text: 01:10 deny out tcp 21 .73 sync.exe
+  stem:
+  - type: paragraph
+    text: What do these entries show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Files left the PC by FTP before the rule applied
+      feedback: Each entry is a refusal.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Someone at .73 tried to reach the PC by FTP
+      feedback: The connections are outbound, opened by a program on the PC.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: sync.exe is malware, and the firewall removed it
+      feedback: A firewall filters connections. It does not judge or remove programs.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: sync.exe tried FTP three times and was refused
+      feedback: Outbound, port 21, denied, each time.
+  explanation:
+  - type: paragraph
+    text: A deny entry records an attempt that was stopped. Why the program tried is the next thing to
+      find out.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s42
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A kiosk’s web program, webkiosk.exe, moves from TCP 80 to TCP 8080 next week. Staff at 10.64.0.0/16
+      still need it. Its firewall denies what no rule allows.
+  stem:
+  - type: paragraph
+    text: Which rule admits staff both before and after the move?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Allow in, TCP 80, from 10.64.0.0/16
+      feedback: It stops matching when the program moves.
+      trap: wrong-fix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Allow in, TCP 80 to 8079, from 10.64.0.0/16
+      feedback: The range ends one short of 8080.
+      trap: half-rule
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Allow in, application mailer.exe, from 10.64.0.0/16
+      feedback: It names another program.
+      trap: half-rule
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Allow in, application webkiosk.exe, from 10.64.0.0/16
+      feedback: It follows the program to whichever port it uses.
+  explanation:
+  - type: paragraph
+    text: A rule can say where traffic goes or what it is. One that names the application survives a change
+      of port.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: 'A plan for the host firewall on a dentist’s PC, which now denies what no rule allows:'
+  - type: list
+    style: ordered
+    items:
+    - List the connections that the PC needs
+    - Allow each one by address, port and program
+    - End the list with a rule that allows anything
+    - Test a blocked connection from another computer
+  stem:
+  - type: paragraph
+    text: Which step defeats the plan?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: The list is what the rules are built from.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: These are the narrow rules that the job needs.
+      trap: half-rule
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: It lets through everything the earlier rules left to the default.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Testing shows whether the list does what was meant.
+  explanation:
+  - type: paragraph
+    text: A closing allow replaces the default deny, so the narrow rules above it no longer limit anything.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A server’s inbound rules. The first match decides, and unmatched connections are denied.
+  - type: code
+    text: '1 deny  tcp 22  from 10.64.9.0/24
+
+      2 allow tcp 22  from 10.64.0.0/16
+
+      3 allow tcp 443 from any'
+  - type: list
+    style: ordered
+    items:
+    - 10.64.9.5 to TCP 22
+    - 10.64.3.3 to TCP 22
+    - 172.29.1.1 to TCP 22
+    - 10.64.9.5 to TCP 443
+    - 203.0.113.72 to TCP 443
+  stem:
+  - type: paragraph
+    text: How many of the five connections are allowed?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      feedback: Rule 1 denies 10.64.9.5 on port 22 before rule 2 is read.
+    - value: '2'
+      feedback: Rule 3 allows port 443 from any source, 10.64.9.5 included.
+    - value: '5'
+      feedback: 'Two are refused: one by rule 1 and one that no rule allows.'
+  explanation:
+  - type: paragraph
+    text: Take each connection down the list. The second, fourth and fifth are allowed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_4_3:s44
