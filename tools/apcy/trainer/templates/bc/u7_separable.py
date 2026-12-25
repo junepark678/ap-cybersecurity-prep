@@ -73,11 +73,12 @@ def _given(right: str, value=None, at: int = 0, ask: str = SOLUTION) -> list:
 
 
 def _finish(stem: list, key: str, wrong: list, words: str) -> Draft:
+    given = "" if stem[-1]["text"] == GENERAL else " and the given value"
     return options(
         stem,
         key,
         wrong,
-        "It satisfies the equation and the given value.",
+        f"It satisfies the equation{given}.",
         work(words, key),
     )
 

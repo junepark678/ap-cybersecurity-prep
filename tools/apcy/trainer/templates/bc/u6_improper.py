@@ -51,7 +51,7 @@ BEST = "Which of these is true of this integral?"
 DIVERGES = "It diverges."
 CONVERGES_ASKED = "Which of these integrals converges?"
 DIVERGES_ASKED = "Which of these integrals diverges?"
-DEFINES = r"With \(f(x)\) for the integrand, which of these is what this integral means?"
+DEFINES = r"Which is the definition of \({}\) as an improper integral?"
 INF = r"\infty"
 
 
@@ -374,15 +374,20 @@ def _limit(letter: str, to: str, lower: str, upper: str) -> str:
     return rf"\lim_{{{letter} \to {to}}} {definite(lower, upper, 'f(x)')}"
 
 
-def _means(tex: str, case: int, rows: list) -> Draft:
-    """``rows`` holds four (expression, feedback on it), and ``case`` is the one that is right."""
+def _means(minus: str, low, high, body: str, case: int, rows: list) -> Draft:
+    """``rows`` holds four (expression, feedback on it), and ``case`` is the one that is right.
+    The integrand stands on its own, so that a minus in front of the integral cannot be read
+    into it."""
     key = rf"\({rows[case][0]}\)."
     wrong = [
         (rf"\({text}\).", said, trap) for n, (text, said, trap) in enumerate(rows) if n != case
     ]
     why = rows[case][1]
     return options(
-        [math(tex, display=True), paragraph(DEFINES)],
+        [
+            math(f"f(x) = {body}", display=True),
+            paragraph(DEFINES.format(minus + definite(low, high, "f(x)"))),
+        ],
         key,
         wrong,
         why,
@@ -408,7 +413,7 @@ def _bad_point(rng: Random) -> Draft:
     root = rf"\sqrt[3]{{{under}}}" if case == 2 else rf"\sqrt{{{under}}}"
     line = mathwrite.shift("x", zero) if zero else "x"
     top = line if c == 1 else rf"{c}x" if not zero else rf"{c}\left({line}\right)"
-    tex = definite(a, b, rf"\frac{{{top}}}{{{root}}}")
+    body = rf"\frac{{{top}}}{{{root}}}"
     split = f"{_limit('s', f'{m}^{{-}}', str(a), 's')} + {_limit('t', f'{m}^{{+}}', 't', str(b))}"
     once = (
         rf"\lim_{{h \to 0^{{+}}}} \left({definite(a, mathwrite.linear(-1, m, 'h'), 'f(x)')} + "
@@ -430,7 +435,7 @@ def _bad_point(rng: Random) -> Draft:
         (split, f"{here} Split where the bottom is 0, with a limit on each side.", ENDS),
         (once, f"{here} One shared letter lets two sides cancel: each needs its own.", LIMIT),
     ]
-    return _means(tex, case, rows)
+    return _means("", a, b, body, case, rows)
 
 
 def _unbounded(rng: Random) -> Draft:
@@ -470,7 +475,7 @@ def _unbounded(rng: Random) -> Draft:
                     said.append(order)
                 rows.append((_limit("t", to, *limits), " ".join(said) or order, LIMIT))
         case = (0 if up else 2) + (0 if up != turned else 1)
-    return _means(minus + definite(low, high, body), case, rows)
+    return _means(minus, low, high, body, case, rows)
 
 
 # -- t2 hard ----------------------------------------------------------------
@@ -693,14 +698,21 @@ def solve_value(q: Printed):
     return right
 
 
+_DEFINED = re.compile(
+    r"Which is the definition of \\\((-?)\\int_\{(.*?)\}\^\{(.*?)\} f\(x\)\\,dx\\\) "
+    r"as an improper integral\?"
+)
 _LIMIT = re.compile(r"\\lim_\{[st] \\to (.*?)\} \\int_\{(.*?)\}\^\{(.*?)\} f\(x\)")
 
 
-def _solve_means(q: Printed) -> list[str]:
-    shown = q.stem[0]["tex"]
+def _solve_means(q: Printed, asked: re.Match) -> list[str]:
+    shown, _ = q.stem
+    body = shown["tex"].removeprefix("f(x) = ")
+    if body == shown["tex"]:
+        raise ValueError(f"the integrand is not defined: {body!r}")
+    minus, low, high = asked.groups()
     # A minus in front turns the limits of every piece round.
-    turned = shown.startswith("-")
-    low, high, body = _DEFINITE.fullmatch(shown.removeprefix("-")).groups()
+    turned = minus == "-"
     expr = mathread.read_expr(body)
     if INF in low + high:
         bad = []
@@ -746,8 +758,9 @@ def solve_behaviour(q: Printed):
             for name, content in q.options
             if _integrate(_inside(plain_text(content)))[1] == wanted
         ]
-    if question == DEFINES:
-        return _solve_means(q)
+    asked = _DEFINED.fullmatch(question)
+    if asked:
+        return _solve_means(q, asked)
     return solve_value(q)
 
 
