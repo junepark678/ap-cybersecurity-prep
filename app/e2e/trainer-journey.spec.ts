@@ -86,7 +86,15 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     test.setTimeout(90_000);
     const violations = await recordCspViolations(page);
     await page.setViewportSize({ width, height });
-    const keep = async (name: string) => { await expectNoHorizontalOverflow(page); await shot(`${host}-${width}x${height}-${name}`, 'viewport'); };
+    // In WebKit, Playwright adds a style sheet of its own for each picture, and the page's policy refuses it. Only those refusals are left out.
+    let pictured = 0;
+    const refusals = async () => (await violations()).slice(pictured);
+    const keep = async (name: string) => {
+      await expectNoHorizontalOverflow(page);
+      expect(await refusals()).toEqual([]);
+      await shot(`${host}-${width}x${height}-${name}`, 'viewport');
+      pictured = (await violations()).length;
+    };
     await begin(page, appUrl, host);
     const native = host !== 'browser';
 
@@ -189,7 +197,7 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await expect(page.getByRole('button', { name: new RegExp(`^${startText.resume}`) })).toHaveCount(0);
     const stored = await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('trainer/')).length);
     expect(stored > 0, 'the app never writes progress to the storage of the browser').toBe(!native);
-    expect(await violations()).toEqual([]);
+    expect(await refusals()).toEqual([]);
   });
 }
 
