@@ -1107,15 +1107,15 @@ def _scaled_sector(q: Printed) -> str:
 
 def _cut_off(q: Printed) -> Fraction:
     """s23: a figure with another third tangent is built and its triangle walked round."""
-    (length,) = says(
+    near, rest = says(
         q,
         "From point P, segments PA and PB touch a circle at A and at B. A third segment CD, with "
-        "C on PA and D on PB, touches the circle at E, a point between P and the center.",
-        "In the figure, \\(PA\\), \\(PB\\), and \\(CD\\) are tangent to the circle at \\(A\\), "
-        "\\(B\\), and \\(E\\), and \\(PA = #\\). What is the perimeter of triangle \\(PCD\\)?",
+        "C on PA and D on PB, touches the circle at E, a point between P and the center. Segment "
+        "PC is labeled # and segment CA is labeled #.",
+        "In the figure, \\(PA\\), \\(PB\\), and \\(CD\\) are tangent to the circle at "
+        "\\(A\\), \\(B\\), and \\(E\\). What is the perimeter of triangle \\(PCD\\)?",
     )
-    radius = 1.0
-    far = float(length)  # P at (-far, 0) with tangent length far needs r = far tan(half)
+    far = float(near + rest)  # P at tangent length far from a circle of this radius
     half = _m.radians(30)
     radius = far * _m.tan(half)
     p = (-radius / _m.sin(half), 0.0)

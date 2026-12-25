@@ -1592,23 +1592,23 @@ def _moss(q) -> str:
 
 
 def _first_wrong(q) -> str:
-    """s23: each step is redone from the figure and the step before."""
+    """s23: each step is held against the figure and the steps before."""
     numbers = says(
         q,
         _cloud(6),
         "A student predicts the sales for a month with # days of rain from the line of best fit.",
-        "Step 1: The line passes through (#, #) and (#, #).",
-        "Step 2: Its slope is (# − #) ÷ (# − #) = #.",
+        "Step 1: The line rises by # umbrellas for each day with rain.",
+        "Step 2: The line starts at # umbrellas for # days with rain.",
         "Step 3: So the equation of the line is y = #x + #.",
         "Step 4: For # days of rain, y = # · # + # = #.",
         "Which step is the first one that is wrong?",
     )
     _, slope, start = _through(numbers[:16], 6)
-    days, x0, y0, x1, y1, up, low, right, left, found, m, b, at, m4, x4, b4, result = numbers[16:]
+    days, rate, begins, at_zero, m, b, at, m4, x4, b4, result = numbers[16:]
     right_steps = [
-        y0 == start + slope * x0 and y1 == start + slope * x1,
-        (up, low, right, left) == (y1, y0, x1, x0) and found == (y1 - y0) / (x1 - x0),
-        b + m * x0 == y0 and b + m * x1 == y1,
+        rate == slope,
+        at_zero == 0 and begins == start,
+        (m, b) == (rate, begins),
         (m4, b4, x4, at) == (m, b, days, days) and result == m * days + b,
     ]
     wrong = right_steps.index(False) + 1

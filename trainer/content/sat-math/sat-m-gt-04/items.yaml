@@ -781,11 +781,11 @@ items:
     stem:
     - type: figure
       src: figures/third.svg
-      sha256: f6b264847fc0c2d55595a4472a5327d8326b944827dacbf02a0082fddc5d78a0
+      sha256: 0ef23238c8b0a2319ec7ab5473c56a093be11990a93104c8f77fdf0625f5549c
       alt: A circle with two segments from an outside point P that touch it, and a third segment across them that also touches it.
-      long_description: From point P, segments PA and PB touch a circle at A and at B. A third segment CD, with C on PA and D on PB, touches the circle at E, a point between P and the center.
+      long_description: From point P, segments PA and PB touch a circle at A and at B. A third segment CD, with C on PA and D on PB, touches the circle at E, a point between P and the center. Segment PC is labeled 9 and segment CA is labeled 3.
     - type: paragraph
-      text: In the figure, \(PA\), \(PB\), and \(CD\) are tangent to the circle at \(A\), \(B\), and \(E\), and \(PA = 12\). What is the perimeter of triangle \(PCD\)?
+      text: In the figure, \(PA\), \(PB\), and \(CD\) are tangent to the circle at \(A\), \(B\), and \(E\). What is the perimeter of triangle \(PCD\)?
     answer:
       kind: numeric
       accept:
@@ -796,11 +796,13 @@ items:
       near:
       - value: '36'
         feedback: This takes triangle PCD to have three sides of 12. Each side is shorter than 12.
+      - value: '18'
+        feedback: This doubles PC alone. The way round the triangle reaches as far as A and B, and PA is 9 + 3.
       - value: '12'
         feedback: 12 is the length of one tangent from P. The way round triangle PCD is as long as PA and PB together.
     explanation:
     - type: paragraph
-      text: 'The two tangents from a point are equal, so \(CE = CA\) and \(DE = DB\). Then the perimeter is \(PC + CA + PD + DB = PA + PB\):'
+      text: 'PA is 9 + 3 = 12. The two tangents from a point are equal, so \(CE = CA\), \(DE = DB\), and \(PB = PA\). Then the perimeter is \(PC + CA + PD + DB = PA + PB\):'
     - type: math-display
       tex: 12 + 12 = 24
     origin:

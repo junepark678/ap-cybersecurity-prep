@@ -884,8 +884,8 @@ items:
       hook: sat_math.m_pda_04:s22
   - id: sat-m-pda-04-s23
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 85
     tags:
       lo: []
       code: null
@@ -899,9 +899,9 @@ items:
     - type: paragraph
       text: A student predicts the sales for a month with 12 days of rain from the line of best fit.
     - type: paragraph
-      text: 'Step 1: The line passes through (2, 30) and (10, 70).'
+      text: 'Step 1: The line rises by 5 umbrellas for each day with rain.'
     - type: paragraph
-      text: 'Step 2: Its slope is (70 − 30) ÷ (10 − 2) = 5.'
+      text: 'Step 2: The line starts at 30 umbrellas for 0 days with rain.'
     - type: paragraph
       text: 'Step 3: So the equation of the line is y = 5x + 30.'
     - type: paragraph
@@ -917,28 +917,28 @@ items:
         content:
         - type: paragraph
           text: Step 1
-        feedback: Both of these points are on the dashed line in the graph.
+        feedback: From 2 to 10 days the line rises from 30 to 70, which is 5 for each day.
       - id: b
-        correct: false
-        content:
-        - type: paragraph
-          text: Step 2
-        feedback: The rise is 40 over a run of 8, which is 5.
-      - id: c
         correct: true
         content:
         - type: paragraph
+          text: Step 2
+        feedback: 30 is the height of the line at 2 days. At 0 days it is at 20.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
           text: Step 3
-        feedback: 30 is the height of the line at 2 days. At 0 days it is at 20, so the equation is y = 5x + 20.
+        feedback: Step 3 only puts together the numbers of the two steps before it. Its error comes from one of them.
       - id: d
         correct: false
         content:
         - type: paragraph
           text: Step 4
-        feedback: The answer 90 is too high, but Step 4 only uses the equation from the step before.
+        feedback: Step 4 works out the equation before it correctly. The 90 is wrong because of an earlier step.
     explanation:
     - type: paragraph
-      text: A line with slope 5 through (2, 30) starts at \(30 - 5 \cdot 2 = 20\), not at 30. Step 3 is the first wrong step.
+      text: The line is at 30 for 2 days and rises 5 a day, so at 0 days it is at \(30 - 5 \cdot 2 = 20\). Step 2 is the first wrong step.
     origin:
       kind: authored
       author: sonnet-5.6
