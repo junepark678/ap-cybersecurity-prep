@@ -399,7 +399,7 @@ def solve(q: Printed):
         fits = [
             b
             for b in range(low + 1, low + 13)
-            if abs(mpmath.quad(lambda t: body(x=t), [low, b]) - limit) < mpmath.mpf("1e-3")
+            if abs(mpmath.quad(lambda t: body(x=t), [low, b]) - limit) < max(1, abs(limit)) / 10**5
         ]
         (b,) = fits
         return b

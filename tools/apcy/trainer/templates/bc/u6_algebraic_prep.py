@@ -520,7 +520,9 @@ def _method(tex: str) -> str:
         low, at, high = (value(bottom, mpmath.mpf(x)) for x in (-1, 0, 1))
         second, first = (high + low) / 2 - at, (high - low) / 2
         return FRACTIONS if first**2 - 4 * second * at > 0 else SQUARE
-    return SUBSTITUTION if "x^{2}" in tex else PARTS
+    # A substitution of this shape has the square inside a function; in parts it stands outside.
+    inside = re.search(r"(e\^\{|\\left\(|\\sqrt\{)x\^\{2\}", tex)
+    return SUBSTITUTION if inside else PARTS
 
 
 def _solve_exponent(tex: str) -> Fraction:
