@@ -2,7 +2,7 @@
 
 Both real apps, a real Syncthing on each side, synthetic answers only. Run on 2026-12-25 and 2026-12-26.
 
-Eleven of the twelve steps passed. The timing step did not: reading 24 months from 4 devices takes more than 2 seconds.
+All twelve steps passed. The timing step passed only after the folder was read in another way (#627, run D): 24 months from 4 devices take 0.6 to 1.0 seconds, where the build before took about 2.
 
 ## Environment
 
@@ -21,6 +21,14 @@ The builds are those of the fourth Trainer merge train (`72ffa4a99` is the base 
 a49f83061581421b9a0975a3e5428bcf83657e8f6a49e5fcbd2a05fec3329b81  app-x86_64-dev.apk
 d91023a726205c1aa7f4177980a442afa96bad934ba5c75e7e5cb5a1658588c8  Practice_Exam-dev-x86_64.AppImage
 342afadf51483c07b017a83f6b8871f01cd9301f406f474ce2fb39aadf056b1b  trainer-0.1.0-29969954-x86_64.apk
+```
+
+Run D has the builds of the fifth merge train and one of `b9988bc21` (#627). That one is a release build of the native code and the Kotlin, signed with a debug key, with the fixture questions of a development build:
+
+```
+b92fef4edc8f5963e2196896bd23f102a58ba2f4360d155ebc3a1dd3d13dc484  trainer-0.1.0-29970177-x86_64.apk, before
+f86556652566e47455dddfba90ccf1737f6e245d8224766d768763fe19edbedf  release build of b9988bc21, after
+62f167f491dd0b228e94a78185ab22692359a5181e0d3ae889707dd28c675988  Practice_Exam-dev-x86_64.AppImage
 ```
 
 ### Syncthing-Fork
@@ -50,13 +58,13 @@ Strengths and due dates are computed from the two private logs with the app's ow
 | Killing either app during a set loses at most the question not yet checked | `kill-apps` | Pass | 27 / 23 | 275 s | A |
 | Killing Syncthing during a transfer, the same | `kill-syncthing` | Pass | 8048 / 8042 | 1098 s | A |
 | Rebooting the emulator, the same | `reboot` | Pass | 9 / 6 | 263 s | B |
-| Deleting the shared folder and choosing it again restores every record | `folder-deleted` | Pass | 34 / 30 | 254 s | B |
+| Deleting the shared folder and choosing it again restores every record | `folder-deleted` | Pass | 34 / 30 | 254 s | B, and D the same |
 | Reinstalling the Android app brings all progress back under a new device id | `reinstall` | Pass | 45 / 40 | 227 s | B |
 | A copied desktop profile ends in the state the decision record describes | `copy` | Pass | 26 / 20 | 228 s | B |
 | A clock set a year ahead, the same, with the right message | `clock` | Pass | 22 / 16 | 282 s | B |
 | A revoked folder grant, the same | `revoke` | Pass | 14 / 10 | 351 s | B |
-| A `.sync-conflict-` file, the same | `conflict` | Pass | 17 / 12 | 154 s | B |
-| Listing and reading 24 months from 4 devices takes under 2 seconds | `saf-time` | **Not met** | none | 437 s | B |
+| A `.sync-conflict-` file, the same | `conflict` | Pass | 17 / 12 | 154 s | B, and D the same |
+| Listing and reading 24 months from 4 devices takes under 2 seconds | `saf-time` | Pass | none | 358 s | D (not met in B) |
 | The script cleans up and touches neither `oniondial_api35` nor the user's own Syncthing | every run | Pass | none | | B and C |
 
 ### Notes per step
@@ -95,6 +103,17 @@ Each went back to "Up to date." once the access returned.
 
 The step puts 24 months from 4 devices (96 files) into the folder, then lists them and reads each one through the app's own folder commands, seven times. Figures are medians.
 
+Before and after #627, one after the other in the same session (run D):
+
+| Build | Each file | All 96 | Total, median (range) | Listing | Reading | Load |
+| --- | --- | --- | --- | --- | --- | --- |
+| Release, before | 150 kB | 14 MB | 2.03 s (1.72 to 2.91) | 62 ms | 1.97 s | 8 |
+| Release, before | 600 kB | 58 MB | 1.83 s (1.77 to 1.95) | 41 ms | 1.80 s | 5 |
+| Release, after | 150 kB | 14 MB | **0.62 s** (0.49 to 0.69) | 54 ms | 0.57 s | 6 |
+| Release, after | 600 kB | 58 MB | **1.00 s** (0.97 to 1.39) | 43 ms | 0.96 s | 5 |
+
+The builds of run B, on a busier host:
+
 | Build | Each file | All 96 | Total, median (range) | Listing | Reading | Load |
 | --- | --- | --- | --- | --- | --- | --- |
 | Release APK | 150 kB | 14 MB | 2.30 s (2.10 to 2.36) | 55 ms | 2.24 s | 10 |
@@ -102,11 +121,13 @@ The step puts 24 months from 4 devices (96 files) into the folder, then lists th
 | Development APK | 150 kB | 14 MB | 3.88 s (3.63 to 4.38) | 82 ms | 3.83 s | 13 |
 | Development APK | 600 kB | 58 MB | 6.93 s (6.50 to 7.17) | 67 ms | 6.88 s | 12 |
 
-The release figures are the ones to judge. An earlier run at load 6 to 8 gave 2.22 s and 2.33 s, also over the limit. 600 kB is the decision record's month at 100 answers a day.
+The release figures are the ones to judge. 600 kB is the decision record's month at 100 answers a day.
 
-The folder API showed a file changed by another program in 80 to 96 ms, including the time to ask.
+The folder API showed a file changed by another program in 60 to 96 ms, including the time to ask.
 
-Listing is quick. Reading is what takes the time, and it grows with the number of files more than with their size. The reason in the code: each read looks the path up again, one folder query for each level, before it opens the file (`find` in `app/src-tauri/src/trainer/folder_android.rs`). Keeping the ids from the listing would likely remove most of it. That was not tried, because this run builds nothing.
+Each read used to look its path up again, with one folder query for each level, before it opened the file. Now the app opens the file by its path, which is what a document id is in Android's own storage provider. It asks the provider once. An id made from the path names whatever is at that path now, so a file that was replaced, moved or deleted after the listing is read as it is now or is missing. Another provider, or a file that does not open, goes the old way. Writes always do.
+
+What is left at 150 kB is about 6 ms a file, and 10 ms at 600 kB, with the call through the web view and the transfer of the text in it. The two were not measured apart, since the limit is met.
 
 A normal pass reads only files that changed. All files are read at the first pass after a start.
 
@@ -118,7 +139,7 @@ These match what was seen:
 - Taking an offered folder opens "Create Folder" with the label and id filled in and "Directory" empty, so `Documents/apcy-sync` can be picked.
 - Android's picker refuses the top level of the storage and `Download` ("Can't use this folder").
 
-These are wrong or missing in the set-up steps of the Sync page:
+These were wrong or missing in the set-up steps of the Sync page. #606 and #627 settled them:
 
 1. "On the phone, accept it in the Syncthing app." Syncthing-Fork announces the offer in an Android notification (`Device "computer" wants to share folder "apcy-sync (apcy)"`, ACCEPT or IGNORE). Its Folders tab says "No folders found" meanwhile. The phone's own list, "accept it on the other side", has the same gap.
 2. Neither list says to add each device in the other Syncthing first. Without that no folder can be shared.
@@ -132,6 +153,24 @@ Whether Android refuses `Android/data` and `Android/obb` was not checked. BasicS
 - While a Syncthing was dead, the Sync page said "Up to date." That is about the folder, and the page says it cannot see whether Syncthing runs.
 - After the phone's clock was set right, the desktop shows the phone's last answers with a date a year ahead.
 - The desktop accepted Syncthing's hidden `.stfolder` directory, typed into the chooser by accident, as a sync folder and said "Up to date".
+
+#627 changed the first and the last: a device without answers is no longer listed beside one of the same name that has some, and Syncthing's own folders are refused.
+
+## Folder states on the phone, by hand (#627)
+
+With the build of `b9988bc21`, on the same emulator, through the screens of the app and of Android:
+
+| What was done | What the app said |
+| --- | --- |
+| `Documents` chosen while only `Documents/apcy-sync/.stfolder` was there | "The sync folder is inside this one. Choose apcy-sync instead." Nothing was written into `Documents` |
+| `apcy-sync` deleted in Android's files app, which also takes the grant back | "The sync folder is not there. Your progress is safe on this device." |
+| A new, empty `apcy-sync` chosen | "Syncthing does not seem to sync this folder yet." |
+| `.stfolder` put into it | "Up to date." within about a minute, with nothing pressed |
+| The grant taken away with the folder still there | "Android withdrew access to the folder, or the folder was deleted. Your progress is safe on this device." |
+
+The 14 shared folder cases (`app/scripts/android/folder-cases.mjs`) passed on the same build, with root in place of `run-as`.
+
+Syncthing-Fork's **Autostart** (**Settings**, **Behaviour**) is off at first. With it on, its Syncthing was running about 70 seconds after a cold start of the emulator, with nobody opening the app. `adb reboot` had killed the emulator's process again, so it was a start and not a reboot.
 
 ## What was not run with real apps
 
@@ -155,6 +194,7 @@ The `reboot` result above is from a plain `adb reboot`. The start-again path was
 | A | 2026-12-25 evening | `offline`, `concurrent`, `kill-apps`, `kill-syncthing` | Hung at `reboot` after the emulator crash and was stopped by hand. Its last container was removed by hand |
 | B | 2026-12-26 night | `reboot` to `saf-time` | The same steps, with the time limits and the start-again path added |
 | C | 2026-12-26 night | `reboot` | As B, with the emulator killed instead of rebooted |
+| D | 2026-12-26 morning | `saf-time`, `folder-deleted`, `conflict` | The private files are read as root, so that a release build can be tested too |
 
 ## How to repeat it
 
@@ -164,7 +204,7 @@ Needs `node`, `podman`, `syncthing`, `sha256sum`, `flock`, `timeout`, the Androi
 ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh BUILDS SYNCTHING_APK [STEP...]
 ```
 
-`BUILDS` holds `app-x86_64-dev.apk`, `Practice_Exam-dev-x86_64.AppImage` and, for the release timing, one `trainer-*-x86_64.apk`. Without a step name all steps run, in about 75 minutes. Each step starts from new installations and an empty folder, so any one can run alone. `APCY_SYNC_WORK` sets where the logs, screenshots and `report.json` go.
+`BUILDS` holds `app-x86_64-dev.apk` (a release build under that name works too), `Practice_Exam-dev-x86_64.AppImage` and, for the release timing, one `trainer-*-x86_64.apk`. Without a step name all steps run, in about 75 minutes. Each step starts from new installations and an empty folder, so any one can run alone. `APCY_SYNC_WORK` sets where the logs, screenshots and `report.json` go.
 
 The run holds the emulator lock. At the end it removes the app, Syncthing-Fork and the folder from the emulator, stops its nodes and containers, sets the clock back and deletes its scratch directory. It does not use the user's own Syncthing or profile.
 
