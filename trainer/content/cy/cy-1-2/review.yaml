@@ -1,0 +1,121 @@
+schema_version: 1
+skill: cy-1-2
+reviews:
+- item: cy-1-2-s01
+  rev: 1
+  hash: 2b52c5ead49c0b9c513f62e26074a523c1557bc684375b84e467d005ead72de9
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; only gravel lantern onion walrus avoids every listed personal word; wording is clear.'
+  ruling: null
+- item: cy-1-2-s03
+  rev: 1
+  hash: 3b60870aea7d05cdff8008b1048e6a663afb0dee6b26ee98daa1c7bb7da51037
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the dog and wedding year are salient personal facts used together; the wording
+    is subjective because the other options also combine publicly mentioned details.'
+  ruling: null
+- item: cy-1-2-s04
+  rev: 1
+  hash: a0d16cc2a58a451d549d88aba174c10489dc93dba8f540ec37007a6a337cbb50
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the stolen forum password was reused, while the email password is long and random;
+    wording is clear.'
+  ruling: null
+- item: cy-1-2-s07
+  rev: 1
+  hash: c6a4891a423a21d255d17e9b3817e620fffe14b4457adae5051238ff4e6cf064
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; tfarr succeeds from an unfamiliar numeric address after the same address fails
+    on another account; wording is clear.'
+  ruling: null
+- item: cy-1-2-s08
+  rev: 1
+  hash: 9fe2ec89651941cc85f3874faed5f506f555ead2b91fa0b66c4e150740a04d41
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; a manager supports distinct passwords without requiring the tutor to remember each;
+    wording is clear.'
+  ruling: null
+- item: cy-1-2-s09
+  rev: 1
+  hash: 3c417dd5e65eaca81fd35936e8d9d63e2aa387638965d130e186b4bb92fb2bcf
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; two three-month changes after June lead to December; wording is clear.'
+  ruling: null
+- item: cy-1-2-s11
+  rev: 1
+  hash: 86632a7f6bb5850dccaeace7035bcdfc4bf67ddef90edeca134bdee043461d0f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; m1ll-Lane uses the host’s stated home location and the other shown passwords meet
+    the length rule; wording is clear.'
+  ruling: null
+- item: cy-1-2-s02
+  rev: 1
+  hash: e97988a0f5cb015e9640dd6474fe58cb2e89d1475cc15918b99b5f83ea9937b4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; karai has four rapid failures from an address outside the stated staff-device
+    pattern, late at night; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-2-s05
+  rev: 1
+  hash: 62f728b8760567c1383660b9f46999c0e8c8b581b892f54dbd924f8b1a0c13d5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; many distinct candidate passwords are direct evidence of guessing; no unclear
+    wording or missing fact.'
+  ruling: null
+- item: cy-1-2-s06
+  rev: 1
+  hash: 5e3a35dd67bc5683fa4a6ee2849c0dc327bc7dfff5c24862949c9fc0e0d40b5d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the same baker succeeds from the in-bakery computer shortly before the shift after
+    a password change; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-2-s10
+  rev: 1
+  hash: 4ad1d52600f6f827982befbaf0a5e70bb0b9087a17256850d83e34a0927069c5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; bookings requires a code sent to the manager’s phone, unavailable from the leaked
+    password alone; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-1-2-s10
+  rev: 1
+  hash: 46c441cf65d676147b72a0337d1b7f5625e76fea539023f6c99c90e6886119b9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; only bookings requires a code sent to the manager’s phone and ID in person if
+    no code arrives; no unclear wording or missing fact.'
+  ruling: null

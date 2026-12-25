@@ -1,0 +1,460 @@
+schema_version: 1
+skill: cy-1-3
+items:
+- id: cy-1-3-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Someone walks slowly around a veterinary practice, watching a phone app that lists the practice’s Wi-Fi network, its security type and where the signal reaches. The person does not connect to anything.'}
+  stem:
+  - {type: paragraph, text: 'Which name belongs in the incident report?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: An evil twin}
+      feedback: An evil twin is a fake access point that copies a network’s name. This person has set nothing up.
+      trap: one-sign
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: War driving}
+      feedback: It means scouting a place for wireless beacons, on foot or by car, to learn what is there and how far it reaches.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Jamming}
+      feedback: Jamming floods the radio frequencies so that devices cannot communicate. Nothing here stops working.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Shoulder surfing}
+      feedback: That is watching someone view or type private information. This person is surveying radio signals.
+  explanation:
+  - {type: paragraph, text: 'Listening for a network’s announcements and noting where they can be heard is war driving, even when the person is on foot.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'Four access points show up in a scan at a museum, where the IT worker keeps a list of the ones they installed.'}
+  - type: table
+    columns: [Entry and name, Strongest at, Listed]
+    rows:
+    - [1 Brackenshore-Guest, lobby, 'yes']
+    - [2 Brackenshore-Guest, east gallery, 'yes']
+    - [3 Brackenshore-Guest, parking lot, 'no']
+    - [4 Pellwick-Guest, parking lot, 'no']
+  stem:
+  - {type: paragraph, text: 'Which entry should be treated as a likely evil twin?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Entry 1}
+      feedback: This access point is on the list. Sharing a name is normal when a building needs several access points.
+      trap: one-sign
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Entry 2}
+      feedback: A repeated name can look like copying, but the museum installed this one too.
+      trap: one-sign
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Entry 3}
+      feedback: 'It uses the museum’s network name and the museum did not install it: the two marks of an evil twin.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Entry 4}
+      feedback: It is missing from the list because it is not the museum’s. It has its own name, so it is not posing as the museum.
+  explanation:
+  - {type: paragraph, text: 'An evil twin borrows a real network’s name from an access point that does not belong there. Either sign alone is ordinary: big buildings repeat names, and neighbors run their own networks.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'On a ferry, a passenger joins Wi-Fi with no encryption. The sites use HTTPS, but the phone sends name lookups unencrypted and has no VPN. Someone nearby is capturing the traffic, and the passenger wants their gambling debts kept private.'}
+  stem:
+  - {type: paragraph, text: 'Which visit would tell that person about the debts?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: An article about gambling debts on a large newspaper’s site}
+      feedback: The lookup shows the newspaper. HTTPS hides which article was opened.
+      trap: hides-everything
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A help page about gambling debts on their own bank’s site}
+      feedback: The lookup shows the bank, which says little. HTTPS hides the page.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: A forum whose site name itself mentions gambling debts}
+      feedback: The name alone gives the subject away, and the unencrypted lookup shows the name.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A search for gambling debt advice typed into a search engine}
+      feedback: The lookup shows the search engine. HTTPS hides what was typed into it.
+  explanation:
+  - {type: paragraph, text: 'HTTPS hides pages and searches, while an unencrypted lookup still shows which site was wanted. Ask what that name by itself gives away.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Investigators trace an attack on a garden center’s booking page to a former customer, who had bought a ready-made kit online. When a new filter began blocking it, they rewrote part of the kit so that it got through again. Then they sent a message: pay, and it stops.'}
+  stem:
+  - {type: paragraph, text: 'How should this adversary be classified?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low-skilled, acting for money'}
+      feedback: Buying a kit is where a low-skilled adversary stops. This one changed it to beat a new defense.
+      trap: one-clue
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'High-skilled, acting for money'}
+      feedback: Reworking a tool as defenses change marks high skill, and the demand for payment shows the motive.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low-skilled, acting for revenge'}
+      feedback: The purchase suggests little skill and a former customer suggests a grudge, but the kit was rewritten and the message asks for money.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'High-skilled, acting for revenge'}
+      feedback: The rewrite does show skill, but no grievance is mentioned. What the message asks for is payment.
+      trap: one-clue
+  explanation:
+  - {type: paragraph, text: 'Judge skill by what the person could do with tools, and motive by what they wanted. A bought kit is a start, and the rewrite goes well beyond it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A post found by investigators:'}
+  - {type: paragraph, text: “After six years they let me go by text. Now their customers get to see what that booking page is really made of. They had it coming.”}
+  stem:
+  - {type: paragraph, text: 'What is the writer’s main motive?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Revenge}
+      feedback: 'The writer is paying back a grievance: the way their job ended.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Recognition}
+      feedback: Customers seeing the page is how the harm lands. The writer asks for no credit.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Greed}
+      feedback: No payment, sale or other gain is mentioned.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Political aims}
+      feedback: No law, policy or government is at issue.
+  explanation:
+  - {type: paragraph, text: Motive is what the adversary wants out of the act. Here the post looks back at a wrong and aims to make the employer suffer for it.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Investigators describe four attackers.}
+  - type: list
+    style: ordered
+    items: [Ran a bought kit unchanged against an old website and left an election slogan., Wrote code for a flaw nobody had reported and left a demand to repeal a law., Wrote code for a flaw nobody had reported and asked for payment to stop., Ran a bought kit unchanged and signed the defaced page with their nickname.]
+  stem:
+  - {type: paragraph, text: 'Which attacker was high-skilled and acting for political aims?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Attacker 1}
+      feedback: The slogan is political, but running a bought kit unchanged is what a low-skilled attacker does.
+      trap: one-clue
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Attacker 2}
+      feedback: Finding an unreported flaw and writing code for it marks high skill, and the demand concerns a law.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Attacker 3}
+      feedback: The new code shows high skill, but what is asked for is money.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Attacker 4}
+      feedback: A bought kit and a signature point to low skill and a wish for recognition.
+  explanation:
+  - {type: paragraph, text: 'Read skill from what was done with tools and flaws, and motive from what the attacker wanted. Both have to match.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: Four complaints reach a café owner.}
+  - type: list
+    style: ordered
+    items: ['One old laptop drops its Wi-Fi in the far storeroom, where the signal is weak.', 'The register, the laptop and the wired phone all lose the internet for an hour.', Every Wi-Fi device drops while a certain van is parked outside; the wired register keeps working., A phone lists a second network with the café’s name that the owner did not set up.]
+  stem:
+  - {type: paragraph, text: 'Which complaint points to jamming?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Complaint 1}
+      feedback: One device in one weak spot is a coverage problem.
+      trap: one-sign
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Complaint 2}
+      feedback: Wired equipment failed as well, so radio is not the cause. Suspect the internet service.
+      trap: one-sign
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Complaint 3}
+      feedback: The wireless devices fail together while the cable works, and it follows something that comes and goes outside.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Complaint 4}
+      feedback: That suggests an evil twin. Nothing in it stops devices from communicating.
+  explanation:
+  - {type: paragraph, text: Jamming floods the radio frequencies. Its mark is wireless devices failing as a group while wired ones carry on.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'At a guesthouse, a guest joins a network named like the house Wi-Fi. A page says “Sign in with your email to continue”, and they type their email address and password. Each site they visit afterward uses HTTPS. The network turns out to be an evil twin.'}
+  stem:
+  - {type: paragraph, text: 'What does its operator now hold?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The email password, but not the text of the later pages'}
+      feedback: The password was typed into the operator’s own page. The later pages travel inside HTTPS to their real sites.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The text of the later pages, but not the email password'}
+      feedback: The password is the one thing the guest handed to the operator directly.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Both the email password and the text of the later pages}
+      feedback: Running the network does not let the operator read inside HTTPS.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Neither of those, thanks to the HTTPS on the sites'}
+      feedback: HTTPS protects the trip to a real site. It does nothing for what is typed into the fake network’s own page.
+      trap: hides-everything
+  explanation:
+  - {type: paragraph, text: An evil twin’s owner sees what passes through and receives whatever is typed into pages they put up. HTTPS still protects the contents of real sites.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: '“Guest Wi-Fi: HarborHostel_5,” reads the sign at a hostel desk. A traveler’s phone lists several networks with similar names.'}
+  stem:
+  - {type: paragraph, text: 'Which one should the traveler join?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: HarborHostel-5}
+      feedback: A hyphen stands where the sign has an underscore.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Harbor_Hostel_5}
+      feedback: This name has an extra underscore that the sign does not.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: HarborHostel_S}
+      feedback: The letter S stands where the sign has the digit 5.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: HarborHostel_5}
+      feedback: It matches the sign character for character.
+  explanation:
+  - {type: paragraph, text: 'Read the whole name. A match is a first check and not proof, since an evil twin can copy a name exactly, so ask the staff if the same name appears twice.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'On a train, a worker’s laptop uses a company VPN set to carry the work app and nothing else. In an ordinary browser, which sends lookups unencrypted, the worker then looks up a health website.'}
+  stem:
+  - {type: paragraph, text: 'Who can see that this site was looked up?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The people who run the company’s VPN}
+      feedback: The VPN carries the work app and nothing else, so this lookup does not pass through it.
+      trap: hides-everything
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Whoever runs or captures the train’s Wi-Fi}
+      feedback: The lookup leaves outside the VPN and unencrypted, so it can be read on the local network.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nobody, thanks to the VPN on the laptop'}
+      feedback: A VPN protects the traffic that goes through it. This traffic does not.
+      trap: hides-everything
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The company that makes the work app}
+      feedback: A lookup in a browser does not go to the maker of an unrelated app.
+  explanation:
+  - {type: paragraph, text: Ask which path the traffic takes before asking what protects it. A VPN that covers one app leaves the rest on the open network.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.C]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'Station Wi-Fi with no encryption. A sales rep, working on their own laptop, has two tasks: update a work file and book a fertility clinic. A company rule sends work files through the company VPN, which logs each site. The rep wants the booking kept from the employer and has a paid VPN that they trust.'}
+  stem:
+  - {type: paragraph, text: 'Which plan fits?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Work file and booking both on the company VPN}
+      feedback: The company VPN logs sites, so the employer would learn of the clinic.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Work file and booking both on the rep’s own VPN}
+      feedback: This keeps the clinic private but breaks the rule for work files.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Work file on the company VPN, booking on the rep’s own VPN'}
+      feedback: The work follows the rule, and the booking is hidden both from people nearby and from the employer.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Work file on the rep’s VPN, booking on the company VPN'}
+      feedback: This gets both tasks the wrong way around.
+  explanation:
+  - {type: paragraph, text: A VPN hides traffic from the local network and shows it to whoever runs the VPN. Choose by who may see each task.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
