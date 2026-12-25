@@ -11,7 +11,7 @@ import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { programsWithQuestions } from '../trainer/picker';
-import { latestPrefs } from '../trainer/prefs';
+import { hasPrefs, latestPrefs } from '../trainer/prefs';
 import { createSetController, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
@@ -256,7 +256,8 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
     const used = usedMocks(log.lines());
     return <Welcome state={state} index={index} lines={log.lines()} now={now} programs={programs} asked={asked} sync={backend.sync ?? null}
       mocks={finished.filter(attempt => !used.has(attempt)).length} notice={notice}
-      onSave={change => log.append(change)}
+      // What the page asks about has its answer once goals have arrived, also when it is their arrival that closes the page.
+      onSave={async change => { if (!hasPrefs(log.lines())) await log.append(change); }}
       onStart={save => go(() => begin(async () => { await save(); await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); }))}
       onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
       onOpen={place => place === 'join' ? join() : nav.go(place)} />;

@@ -54,7 +54,8 @@ export function Welcome({ state, index, lines, now, programs, asked, sync, mocks
   const unknown = !!view && !view.review && !view.pass;
   // What the folder was last seen to hold. While something is wrong with it, the notice says what.
   const empty = inUse && view.pass!.folder === 'ready' && view.pass!.passedAt !== null && !view.pass!.error;
-  const asks = !hasPrefs(lines) && !inUse && !unknown;
+  // A folder that holds no goals yet brings none to wait for. Those that arrive later take the place of what is asked here.
+  const asks = !hasPrefs(lines) && !unknown;
   const [, redraw] = useState(0);
   const prefs = (asks ? asked.prefs : null) ?? state.prefs;
   const on = programs.filter(program => prefs.programs[program].on);
