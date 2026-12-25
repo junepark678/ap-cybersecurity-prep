@@ -1184,9 +1184,9 @@ items:
     style: ordered
     items:
     - 'Mount the camera above reach, facing the door'
-    - 'Run its cable down the public hall at waist height'
     - 'Keep the recording unit in a locked closet'
     - 'Show the live feed at the staffed desk'
+    - 'Run its cable down the public hall at waist height'
   stem:
   - {type: paragraph, text: 'Which step invites tampering?'}
   answer:
@@ -1199,20 +1199,20 @@ items:
       - {type: paragraph, text: 'Step 1'}
       feedback: 'Out of reach makes the camera hard to move.'
     - id: b
-      correct: true
+      correct: false
       content:
       - {type: paragraph, text: 'Step 2'}
-      feedback: 'Anyone passing can pull or cut a cable at waist height.'
+      feedback: 'The locked closet protects the recording.'
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Step 3'}
-      feedback: 'The locked closet protects the recording.'
+      feedback: 'Showing the feed to staff does not expose the equipment.'
     - id: d
-      correct: false
+      correct: true
       content:
       - {type: paragraph, text: 'Step 4'}
-      feedback: 'Showing the feed to staff does not expose the equipment.'
+      feedback: 'Anyone passing can pull or cut a cable at waist height.'
   explanation:
   - {type: paragraph, text: 'Tamper resistance matters for the camera’s cabling and recorder, not just for the lens.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1397,9 +1397,9 @@ items:
   - {type: paragraph, text: 'This staff door needs a badge read to open from either side.'}
   - type: log
     rows:
-    - {n: 1, text: '07:58 badge 31, door open 6s'}
-    - {n: 2, text: '08:14 badge 45, door open 7s'}
-    - {n: 3, text: '08:40 no badge read, door open 9s'}
+    - {n: 1, text: '07:58 no badge read, door open 9s'}
+    - {n: 2, text: '08:14 badge 31, door open 6s'}
+    - {n: 3, text: '08:40 badge 45, door open 7s'}
     - {n: 4, text: '09:05 badge 52, door open 5s'}
   stem:
   - {type: paragraph, text: 'Which row needs a look first?'}
@@ -1408,20 +1408,20 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - {type: paragraph, text: 'Row 1'}
-      feedback: 'A badge was read and the opening was short.'
+      feedback: 'The door opened although no badge was read, which this door should not do.'
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'Row 2'}
       feedback: 'A badge was read and the opening was short.'
     - id: c
-      correct: true
+      correct: false
       content:
       - {type: paragraph, text: 'Row 3'}
-      feedback: 'The door opened although no badge was read, which this door should not do.'
+      feedback: 'A badge was read and the opening was short.'
     - id: d
       correct: false
       content:
@@ -1665,8 +1665,8 @@ items:
   - {type: paragraph, text: 'A visitor signed in at 11:00 is being escorted by badge 15. Each row shows a room’s reader and camera.'}
   - type: log
     rows:
-    - {n: 1, text: '09:10 badge 12 in, camera 1 person'}
-    - {n: 2, text: '10:02 badge 15 in, camera 2 people'}
+    - {n: 1, text: '09:10 badge 12 in, camera 2 people'}
+    - {n: 2, text: '10:02 badge 15 in, camera 1 person'}
     - {n: 3, text: '11:05 badge 15 in, camera 2 people'}
     - {n: 4, text: '11:40 badge 12 out, camera 1 person'}
   stem:
@@ -1676,15 +1676,15 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
-      content:
-      - {type: paragraph, text: 'Row 1'}
-      feedback: 'One badge and one person match.'
-    - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Row 2'}
+      - {type: paragraph, text: 'Row 1'}
       feedback: 'Two people entered on one badge before any visitor had signed in.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'One badge and one person match.'
     - id: c
       correct: false
       content:
