@@ -22,14 +22,17 @@ items:
           correct: false
           content: [{type: paragraph, text: "A symmetric block cipher"}]
           feedback: "The shared key is right, but a block cipher works on fixed-size groups, and this one does not wait for a group."
+          trap: two-questions
         - id: c
           correct: false
           content: [{type: paragraph, text: "An asymmetric stream cipher"}]
           feedback: "Bit by bit is right, but an asymmetric system uses a related pair of keys. The gate shares one key."
+          trap: two-questions
         - id: d
           correct: false
           content: [{type: paragraph, text: "An asymmetric block cipher"}]
           feedback: "Neither part fits: the gate shares one key with the box office and handles single bits."
+          trap: two-questions
     explanation:
       - {type: paragraph, text: "Two separate questions. Which keys: one shared key, so symmetric. How the data goes through: bit by bit, so a stream cipher."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -96,14 +99,17 @@ items:
           correct: false
           content: [{type: paragraph, text: "Undo AES-256 with Tide7Lamp, then AES-128 with Oak4Stone"}]
           feedback: "jar’s outer layer was made by the second command, so that one has to be undone first."
+          trap: command-match
         - id: c
           correct: false
           content: [{type: paragraph, text: "Undo AES-256 with Oak4Stone, then AES-128 with Tide7Lamp"}]
           feedback: "The order is right, but each layer is undone with the cipher that made it, and Oak4Stone went with AES-128."
+          trap: command-match
         - id: d
           correct: false
           content: [{type: paragraph, text: "Undo AES-128 with Tide7Lamp, then AES-256 with Oak4Stone"}]
           feedback: "The passwords are in the wrong order. The second command used Oak4Stone, so it is needed first."
+          trap: command-match
     explanation:
       - {type: paragraph, text: "Decryption reverses the steps: the newest layer first, each with the same cipher and password that made it."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -140,11 +146,250 @@ items:
           correct: false
           content: [{type: paragraph, text: "File 3"}]
           feedback: "It looks weakest, with a short key and plain letters, but six random letters give about 309 million candidates."
+          trap: longer-key-cure
         - id: d
           correct: false
           content: [{type: paragraph, text: "File 4"}]
           feedback: "Eight random digits give 100 million candidates, thousands of times more than the pet-name pattern."
     explanation:
       - {type: paragraph, text: "When a key comes from a password, a guesser needs to search the passwords and not the keys. A pattern built from a short list falls first, however long the key is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A choir keeps its member list in a file named roster. It wants an encrypted copy named roster-aes, with roster left as it is."}
+    stem:
+      - {type: paragraph, text: "Which command does that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: [{code: "openssl enc -aes-128-cbc -d -in roster -k Elm9Pass -out roster-aes"}]}]
+          feedback: "-d decrypts. roster is not encrypted yet, so there is nothing for it to undo."
+          trap: command-match
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "openssl enc -aes-128-cbc -e -in roster -k Elm9Pass -out roster"}]}]
+          feedback: "The output name is the input name, so roster would be replaced and no roster-aes made."
+          trap: command-match
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: [{code: "openssl enc -aes-128-cbc -e -in roster -k Elm9Pass -out roster-aes"}]}]
+          feedback: "-e encrypts, -in reads roster and -out writes the new file beside it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "openssl enc -aes-128-cbc -e -in roster-aes -k Elm9Pass -out roster"}]}]
+          feedback: "The files are swapped: this reads a copy that does not exist and writes over roster."
+          trap: command-match
+    explanation:
+      - {type: paragraph, text: "Read the flags as a sentence: encrypt, take this file in, write that file out. The file to keep is never the output."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A law office encrypts its files with AES-128 and wants the cipher to have a larger keyspace."}
+    stem:
+      - {type: paragraph, text: "Which change gives it one?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Move to AES with 256-bit blocks"}]
+          feedback: "AES blocks are 128 bits at every key length. A block is not the key."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Move to AES with a 256-bit key"}]
+          feedback: "Every added key bit doubles the number of possible keys."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Take a new 128-bit key each month"}]
+          feedback: "A different key from the same set leaves the set no larger."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Encrypt longer files with AES-128"}]
+          feedback: "The number of possible keys depends on the key length, not on the data."
+    explanation:
+      - {type: paragraph, text: "The keyspace is the set of keys that could have been chosen. Only the key’s length in bits sets its size."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A cold-store sensor produces 2 bytes of readings a minute. Its cipher encrypts 16 bytes at a time, and the sensor sends each result as soon as it exists. A message leaves every 8 minutes."}
+    stem:
+      - {type: paragraph, text: "What explains the 8-minute wait?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A stream cipher waits for the last reading"}]
+          feedback: "A stream cipher handles data as it arrives, so it could send each 2 bytes at once."
+          trap: two-questions
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A 256-bit key takes minutes to work through"}]
+          feedback: "Nothing gives a key length, and a longer key adds far less than minutes to 16 bytes."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "A block cipher waits for its block to fill"}]
+          feedback: "16 bytes at 2 bytes a minute takes 8 minutes to collect."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A symmetric key is renewed before each message"}]
+          feedback: "Symmetric says which keys are used. It does not say how much data the cipher takes."
+          trap: two-questions
+    explanation:
+      - {type: paragraph, text: "A block cipher works on whole blocks. With data trickling in, the first block is not ready until enough bytes have arrived."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "Three garden centers share one password, from which their tool makes the AES-128 key for files sent across a network all three can reach. One center leaves the group."}
+    stem:
+      - {type: paragraph, text: "What keeps the other two’s new files private from it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A 256-bit key made from the old password"}]
+          feedback: "The center that left knows that password, so it can make the longer key too."
+          trap: longer-key-cure
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "A new password that just the two of them share"}]
+          feedback: "Symmetric secrecy rests on who holds the secret. The third center does not hold the new one."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Addressing new files to each other by name"}]
+          feedback: "The third center can still reach the network and still has the password."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A note asking the third to delete the password"}]
+          feedback: "Nothing shows whether it was done, and a copy or a memory of it may remain."
+    explanation:
+      - {type: paragraph, text: "A shared key protects data from whoever does not have it. When someone should no longer have access, the others need a secret that person never had."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.3.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A bakery’s nightly script, named backup, runs these lines on the office computer. By morning the drive is missing."}
+      - type: code
+        text: |-
+          openssl enc -aes-256-cbc -e \
+            -in orders -k Rye4Oven -out orders-aes
+          cp orders-aes backup /media/drive
+    stem:
+      - {type: paragraph, text: "What can the finder of the drive do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as orders-aes is protected by AES-256"}]
+          feedback: "The cipher is strong, but the password that unlocks it is on the same drive."
+          trap: longer-key-cure
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Read a plain copy of the orders saved as backup"}]
+          feedback: "backup is the script itself. cp copies the encrypted file and the script, not orders."
+          trap: command-match
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Decrypt orders-aes after guessing a 256-bit key"}]
+          feedback: "No guessing is needed: the finder can read the password in the script."
+          trap: longer-key-cure
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Decrypt orders-aes with the password in backup"}]
+          feedback: "cp puts both files on the drive, and the script holds the password after -k."
+    explanation:
+      - {type: paragraph, text: "Follow every file the last line copies. The encrypted orders travel with the script, and the script spells out the password."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "The file packed was made with the first command below. Four attempts follow to get the minutes back."}
+      - type: code
+        text: |-
+          # made with
+          openssl enc -aes-256-cbc -e \
+            -in minutes -k Fern2Dock -out packed
+          # attempt 1
+          openssl enc -aes-128-cbc -d \
+            -in packed -k Fern2Dock -out copy
+          # attempt 2
+          openssl enc -d -k Fern2Dock \
+            -aes-256-cbc -out copy -in packed
+          # attempt 3
+          openssl enc -aes-256-cbc -e \
+            -in packed -k Fern2Dock -out copy
+          # attempt 4
+          openssl enc -aes-256-cbc -d \
+            -in packed -k fern2dock -out copy
+    stem:
+      - {type: paragraph, text: "Which attempt recovers the minutes?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Attempt 1"}]
+          feedback: "The password matches, but AES-128 cannot undo what AES-256 made."
+          trap: command-match
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Attempt 2"}]
+          feedback: "Cipher, password, -d and the input all match. The order of options and the output name do not matter."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Attempt 3"}]
+          feedback: "-e encrypts packed a second time and leaves the minutes further away."
+          trap: command-match
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Attempt 4"}]
+          feedback: "Passwords are case-sensitive: fern2dock is not Fern2Dock."
+          trap: command-match
+    explanation:
+      - {type: paragraph, text: "Check what has to agree: the cipher, the password and the direction. Where an option sits in the line changes nothing."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
