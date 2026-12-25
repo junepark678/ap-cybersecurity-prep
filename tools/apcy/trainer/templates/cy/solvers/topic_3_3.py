@@ -110,16 +110,38 @@ def _both(q: Printed, prefixes: dict, rules: dict) -> list[str]:
     return [i for i, content in q.options if claims[plain_text(content)] == found]
 
 
+def _spread(q: Printed, prefixes: dict, rules: dict, stated: str) -> list[str]:
+    """The device's own zone and every zone that a rule starting there leads to."""
+    ip = _match(r"Malware on (\S+) tries to spread to other devices\.", stated)[1]
+    own = _zone(prefixes, ip)
+    held = {own} | {target for source, target, _ in rules.values() if source == own}
+    right = []
+    for identifier, content in q.options:
+        words = plain_text(content)
+        if words.endswith(" alone"):
+            named = [words.removesuffix(" alone")]
+        else:
+            named = re.split(r", | and ", words)
+        if set(named) - set(prefixes.values()) or len(set(named)) != len(named):
+            raise ValueError(f"not a list of zones: {words}")
+        if set(named) == held:
+            right.append(identifier)
+    return right
+
+
 def zones(q: Printed) -> list[str]:
     prefixes, rules, tail = _read(q)
     question = tail[-1]
     if question == "Which rule permits this connection?":
         (stated,) = tail[:-1]
         return _one(q, prefixes, rules, stated)
-    if question == "Which of the two connections do the firewalls let through?":
+    if question == "Which of the two connections can be made?":
         if tail[:-1] != ["Two devices each try to open a new connection."]:
             raise ValueError("unexpected text before the question")
         return _both(q, prefixes, rules)
+    if question == "Into which zones can it open a new connection directly?":
+        (stated,) = tail[:-1]
+        return _spread(q, prefixes, rules, stated)
     (stated,) = tail[:-1]
     first, goal = _match(SUPPOSE, stated).groups()
     start, end = _zone(prefixes, first), _zone(prefixes, goal)

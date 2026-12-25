@@ -1,8 +1,9 @@
 """Topic 3.3: what the rules between network zones let through.
 
-Easy looks two addresses up in the zones and matches a rule. Medium adds the traps of a
-segmented network: the rule that runs the other way, and two devices in one zone, whose traffic
-no boundary firewall sees. Hard follows rules one after another, as an intruder would.
+Easy matches a connection to a rule, or asks which zones an infected device can reach. Medium
+adds the traps of a segmented network: the rule that runs the other way, and two devices in one
+zone, whose traffic no boundary firewall sees. Hard follows rules one after another, as an
+intruder would.
 solvers/topic_3_3.py works from the printed addresses and rows and judges every option.
 """
 
@@ -159,10 +160,7 @@ def _which_rule(rng: Random, level: str) -> Draft:
         ]
         if easy and rng.random() < 0.5:
             near[1] = Rule(third, target, port)
-        if kind == "rule":
-            planted = [Rule(*flow), rng.choice(near)]
-        else:
-            planted = near
+        planted = [Rule(*flow), *near] if kind == "rule" else near
     size = 3 if easy else 4
     taken = {(r.source, r.target) for r in planted} | {(source, target)}
     rest = _noise(rng, net, size - len(planted), taken)
@@ -187,7 +185,7 @@ def _which_rule(rng: Random, level: str) -> Draft:
         said = [f"Rule {i}" for i in shown] + [DENIED]
     else:
         if kind == "rule":
-            shown = sorted([number, number_of(next(r for r in planted if r != Rule(*flow)))])
+            shown = sorted([number, number_of(rng.choice(near))])
         else:
             shown = sorted(number_of(r) for r in planted)
         said = [f"Rule {i}" for i in shown] + [DENIED, INSIDE]
@@ -244,27 +242,113 @@ def _which_rule(rng: Random, level: str) -> Draft:
     )
 
 
+# -- containment: where one infected device can reach --------------------------------
+
+SPREAD = "Malware on {ip} tries to spread to other devices."
+REACH_QUESTION = "Into which zones can it open a new connection directly?"
+
+
+def _zone_words(zones: dict[str, int], held: frozenset[str]) -> str:
+    """A set of zones, named in the order the zone table lists them."""
+    names = [zone for zone in zones if zone in held]
+    if len(names) == 1:
+        return f"{names[0]} alone"
+    return f"{', '.join(names[:-1])} and {names[-1]}"
+
+
+def _reach_zones(rng: Random) -> Draft:
+    # Drawn first, for each of two zones: whether the device can reach it. The four options are the
+    # four ways of answering that, so no option stands out among them.
+    truth = (rng.random() < 0.5, rng.random() < 0.5)
+    zones = _zones(rng, 4)
+    own = rng.choice(list(zones))
+    first, second, third = rng.sample([z for z in zones if z != own], 3)
+    asked = (first, second)
+    # The zone that every option answers the same way about: reached in one case in three.
+    reached = [z for z, true in zip(asked, truth) if true]
+    if rng.random() < 0.35:
+        reached.append(third)
+    planted = [Rule(own, z, rng.choice(PORTS)) for z in reached]
+    # What makes a zone that is out of reach look within it.
+    via: dict[str, str | None] = {}
+    for zone, true in zip(asked, truth):
+        if true:
+            continue
+        via[zone] = rng.choice(reached) if reached and rng.random() < 0.25 else None
+        planted.append(Rule(via[zone] or zone, via[zone] and zone or own, rng.choice(PORTS)))
+    taken = {(r.source, r.target) for r in planted} | {(own, z) for z in zones}
+    rest = _noise(rng, Net(zones, []), 4 - len(planted), taken)
+    if rest is None:
+        raise Reject("too few zone pairs")
+    net = Net(zones, rng.sample(planted + rest, 4))
+
+    def rule_from(source: str, target: str) -> int:
+        return next(
+            i for i, r in enumerate(net.rules, 1) if (r.source, r.target) == (source, target)
+        )
+
+    def told(zone: str) -> str:
+        """Why the device can or cannot reach a zone."""
+        if zone in reached:
+            return f"Rule {rule_from(own, zone)} permits {own} to {zone}."
+        between = via[zone]
+        if between:
+            return (
+                f"Rule {rule_from(between, zone)} goes from {between} to {zone}, so the malware "
+                f"would have to take over a device in {between} first. That is not direct."
+            )
+        return f"Rule {rule_from(zone, own)} lets {zone} connect to {own}, not {own} to {zone}."
+
+    beside = f"Devices in {own} reach each other through the switch."
+    said = " ".join(told(z) for z in zones if z in reached or z in asked)
+    options = []
+    for claim in ((False, False), (True, False), (False, True), (True, True)):
+        held = {own, *(z for z, yes in zip(asked, claim) if yes), *(set(reached) - set(asked))}
+        words = _zone_words(zones, frozenset(held))
+        if claim == truth:
+            options.append(Option(words, f"{beside} {said}", True))
+            continue
+        missed = [i for i in (0, 1) if claim[i] != truth[i]]
+        slipped = any(claim[i] for i in missed)
+        options.append(
+            Option(
+                words,
+                " ".join(told(asked[i]) for i in missed),
+                False,
+                "wrong-crossing" if slipped else None,
+            )
+        )
+    start = _address(rng, net, own)
+    return Draft(
+        stem=[
+            paragraph(_intro(rng)),
+            *_tables(net),
+            paragraph(SPREAD.format(ip=start)),
+            paragraph(REACH_QUESTION),
+        ],
+        answer=Choices(tuple(options)),
+        explanation=f"{start} is in {own}. {beside} {said}",
+        identity=f"reach {net.rules} {own} {asked} {sorted(zones.items())}",
+    )
+
+
 # -- two connections: which get through --------------------------------------------
 
-TWO_QUESTION = "Which of the two connections do the firewalls let through?"
+TWO_QUESTION = "Which of the two connections can be made?"
 BOTH = ("The first, not the second", "The second, not the first", "Both of them", "Neither one")
 
 
-def _connection(rng: Random, level: str, allowed: bool, net: Net) -> tuple | None:
+def _connection(rng: Random, allowed: bool, net: Net) -> tuple:
     """(source, target, port, rules it needs, how it was made)."""
     a, b, c = rng.sample(list(net.zones), 3)
     port, other = rng.sample(PORTS, 2)
     if allowed:
-        if level != "easy" and rng.random() < 0.4:
+        if rng.random() < 0.4:
             return (a, a, port, [Rule(b, a, other), Rule(a, c, port)], "inside")
         return (a, b, port, [Rule(a, b, port)], "rule")
-    if level == "easy":
-        how = rng.choice(("port", "crossing"))
-    else:
-        how = rng.choice(("reverse", "chain", "port"))
+    how = rng.choice(("reverse", "chain", "port"))
     needs = {
         "port": [Rule(a, b, other)],
-        "crossing": [Rule(a, c, port)],
         "reverse": [Rule(b, a, port)],
         "chain": [Rule(a, c, port), Rule(c, b, port)],
     }[how]
@@ -274,10 +358,10 @@ def _connection(rng: Random, level: str, allowed: bool, net: Net) -> tuple | Non
 def _verdict(net: Net, flow: tuple, how: str) -> str:
     source, target, port = flow
     if source == target:
-        return f"is let through: both devices are in {source}, so no firewall is in the way."
+        return f"can be made: both devices are in {source}, so no firewall is in the way."
     number = _permits(net, flow)
     if number:
-        return f"is let through by rule {number}."
+        return f"can be made: rule {number} permits it."
     crossing = f"is denied: no rule goes from {source} to {target} on port {port}."
     if how == "reverse":
         return f"{crossing} The rule for those zones starts in {target}."
@@ -286,12 +370,14 @@ def _verdict(net: Net, flow: tuple, how: str) -> str:
     return crossing
 
 
-def _two(rng: Random, level: str) -> Draft:
+def _two(rng: Random) -> Draft:
     # Drawn first: which of the two get through.
     verdict = (rng.random() < 0.5, rng.random() < 0.5)
     for _ in range(400):
         net = Net(_zones(rng, 4), [])
-        made = [_connection(rng, level, allowed, net) for allowed in verdict]
+        made = [_connection(rng, allowed, net) for allowed in verdict]
+        if not {how for *_, how in made} & {"inside", "reverse", "chain"}:
+            continue
         planted = list(dict.fromkeys(rule for flow in made for rule in flow[3]))
         if len(planted) > 4 or len({(r.source, r.target) for r in planted}) != len(planted):
             continue
@@ -348,7 +434,7 @@ def _two(rng: Random, level: str) -> Draft:
         answer=Choices(tuple(option(words, claim) for words, claim in says.items())),
         explanation="Find each address's zone, then look for a rule in that direction. "
         + " ".join(told),
-        identity=f"two {level} {net.rules} {flows} {sorted(net.zones.items())}",
+        identity=f"two {net.rules} {flows} {sorted(net.zones.items())}",
     )
 
 
@@ -615,7 +701,9 @@ def zones(rng: Random, level: str) -> Draft:
     second = rng.random() < 0.5
     if level == "hard":
         return (_added if second else _chain)(rng)
-    return (_two if second else _which_rule)(rng, level)
+    if not second:
+        return _which_rule(rng, level)
+    return _reach_zones(rng) if level == "easy" else _two(rng)
 
 
 TEMPLATES = [
