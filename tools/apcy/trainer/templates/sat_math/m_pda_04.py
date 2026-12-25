@@ -49,7 +49,7 @@ AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 # (the sentence about the start, the unit of time, the lowest and highest start)
 STARTS = (
     ("The number of members of a club is {a} at first.", "month", 40, 400),
-    ("A warehouse holds {a} crates at first.", "week", 200, 900),
+    ("The number of crates in a warehouse is {a} at first.", "week", 200, 900),
     ("A collector has {a} stamps at first.", "year", 100, 800),
     ("An account holds ${a} at first.", "year", 300, 900),
 )
@@ -128,27 +128,41 @@ def _words_kind(rng: Random) -> Draft:
     )
 
 
-# (the sentence, the x name, the y name, the unit of x)
+# (the sentence, the x name, the y name, the unit of x, the y words)
 TRENDS = (
-    ("The table shows the height of a plant on several days.", "Day", "Height (cm)", "day"),
-    ("The table shows the mass of a puppy in several weeks.", "Week", "Mass (kg)", "week"),
+    (
+        "The table shows the height of a plant on several days.",
+        "Day",
+        "Height (cm)",
+        "day",
+        "height, in centimeters,",
+    ),
+    (
+        "The table shows the mass of a puppy in several weeks.",
+        "Week",
+        "Mass (kg)",
+        "week",
+        "mass, in kilograms,",
+    ),
     (
         "The table shows the depth of water in a pool at several times.",
         "Hour",
         "Depth (cm)",
         "hour",
+        "depth, in centimeters,",
     ),
     (
         "The table shows the cost of a rental for several numbers of days.",
         "Days",
         "Cost ($)",
         "day",
+        "cost, in dollars,",
     ),
 )
 
 
 def _table_rate(rng: Random) -> Draft:
-    text, x_name, y_name, unit = rng.choice(TRENDS)
+    text, x_name, y_name, unit, quantity = rng.choice(TRENDS)
     step = rng.choice((2, 3, 4, 5))
     rate = rng.choice((2, 3, 4, 5, 6, 7, 8, 12))
     start = rng.randint(3, 40)
@@ -157,7 +171,7 @@ def _table_rate(rng: Random) -> Draft:
     if start == rate:
         raise Reject("start and rate differ")
     story = f"{text} The values fit a linear model."
-    question = f"By how much does the second quantity increase for each increase of 1 {unit}?"
+    question = f"By how much does the {quantity} increase for each increase of 1 {unit}?"
     slips = [
         (
             rate * step,
@@ -331,7 +345,8 @@ def _table_model(rng: Random) -> Draft:
         answer=distract.choices(
             math(key),
             [(math(value), note, trap) for value, note, trap in wrong],
-            why="It gives all four values: the start at x = 0 and the same change each step.",
+            why="It gives all four values: the start at x = 0 and the same "
+            f"{'difference' if shape == 'linear' else 'factor'} each step.",
             show=lambda block: [block],
         ),
         explanation=[
@@ -899,10 +914,10 @@ def _kind_ids(q: Printed, kind: tuple[str, str]) -> list[str]:
 def _solve_table(q: Printed, story: str, question: str):
     columns, rows = _rows_in(q)
     if question.startswith("By how much"):
-        asked = r"By how much does the second quantity increase for each increase of 1 (\w+)\?"
-        unit = _match(asked, question)[1]
-        told = [(f"{t} The values fit a linear model.", [x, y], u) for t, x, y, u in TRENDS]
-        if (story, columns, unit) not in told:
+        asked = r"By how much does the (.+) increase for each increase of 1 (\w+)\?"
+        quantity, unit = _match(asked, question).groups()
+        told = [(f"{t} The values fit a linear model.", [x, y], u, q) for t, x, y, u, q in TRENDS]
+        if (story, columns, unit, quantity) not in told:
             raise ValueError("another story")
         rates = {(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(rows, rows[1:], strict=False)}
         (rate,) = rates
