@@ -751,29 +751,26 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Coverage, as known malware now goes unflagged
+        text: 'Coverage: known malware goes unflagged'
       feedback: Nothing says the older checks stopped. The problem is what the new one uses.
-      trap: more-than-shown
     - id: b
       correct: true
       content:
       - type: paragraph
-        text: Working time, as the laptops go dead with rounds unfinished
+        text: Working time, since the laptops go dead with rounds unfinished
       feedback: The extra processing drains the battery three hours early.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Money, as each laptop’s license now costs more
+        text: 'Money: each laptop’s license costs more'
       feedback: No price is given. The loss described is in battery life.
-      trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Money, as each laptop’s battery is now worn out
+        text: 'Money: each laptop’s battery has worn out'
       feedback: The batteries are being drained faster. Nothing says they are failing with age.
-      trap: more-than-shown
   explanation:
   - type: paragraph
     text: A detector spends the computer’s own power. On a battery device that can end the working day
@@ -809,14 +806,12 @@ items:
       - type: paragraph
         text: A program copied from a drive would leave no entry
       feedback: The log records every new program, however it arrives.
-      trap: wrong-record
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The teacher’s date may be off, so the other days need searching
+        text: The other days need searching, in case the date is wrong
       feedback: The whole log was searched, so every day it still holds is covered.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
@@ -878,7 +873,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The task came after the quarantine, so a second copy is loose
+        text: 'The task came after the quarantine: a second copy is loose'
       feedback: The task was added at 10:09:04, and the file was not held until 10:14.
       trap: more-than-shown
     - id: b
@@ -891,16 +886,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: No sign-in has run the task yet, so remove it before one does
+        text: Remove the task before a sign-in runs it, which has yet to happen
       feedback: blohse signed in again at 10:12, after the task was added.
-      trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: It was held as it opened, so just check the hold
+        text: 'It was held as it opened: just check the hold'
       feedback: It opened at 10:09 and was not held until five minutes later.
-      trap: more-than-shown
   explanation:
   - type: paragraph
     text: Put the records on one timeline. Quarantine dealt with the file, but the program had already
@@ -934,16 +927,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Ask nkarimi about it, since the success came from another desk
+        text: Ask nkarimi about the success, which came from another desk
       feedback: Both entries come from desk-4, which is nkarimi’s own.
-      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Reset the password, since the tries began hours before work
       feedback: The failure is at 08:58, and nkarimi starts at about nine.
-      trap: more-than-shown
     - id: c
       correct: true
       content:
@@ -956,7 +947,6 @@ items:
       - type: paragraph
         text: 'Nothing: neither try got in, so it is still safe'
       feedback: The second entry is a success. The account was entered, from the usual desk.
-      trap: more-than-shown
   explanation:
   - type: paragraph
     text: A single failure followed at once by success from the usual desk, at the usual time, is normal
@@ -984,17 +974,17 @@ items:
     - Job
     - Now
     rows:
-    - - Turbine controller
+    - - Controller
       - runs turbines
       - no room
     - - Records server
       - member data
       - hybrid
-    - - Monitoring PC
+    - - Alarm PC
       - watches turbines
       - signature
-    - - Visitor laptop
-      - public slides
+    - - Guest laptop
+      - shows slides
       - signature
   stem:
   - type: paragraph
@@ -1007,7 +997,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The turbine controller
+        text: The controller
       feedback: It matters most to the turbines, but it has no room for another program.
       trap: stands-out
     - id: b
@@ -1016,18 +1006,17 @@ items:
       - type: paragraph
         text: The records server
       feedback: It holds sensitive data, but hybrid already includes anomaly detection.
-      trap: stands-out
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The visitor laptop
+        text: The guest laptop
       feedback: It could take it, but public slides are not what the cooperative depends on.
     - id: d
       correct: true
       content:
       - type: paragraph
-        text: The monitoring PC
+        text: The alarm PC
       feedback: It watches the turbines, runs signatures alone and is not out of room.
   explanation:
   - type: paragraph
@@ -1117,16 +1106,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The account may now be locked, so no more tries can reach it
+        text: The account may be locked and out of reach of more tries
       feedback: The service sets no limit, so nothing locked the account.
-      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The tool may have stopped at 2 a.m., so test it
+        text: The tool may have stopped at 2 a.m. and should be tested
       feedback: It ran all night without a break.
-      trap: more-than-shown
     - id: c
       correct: true
       content:
@@ -1139,7 +1126,6 @@ items:
       - type: paragraph
         text: The guesser may have moved to other accounts, so check those
       feedback: Tries on other accounts would show as failures, and there are none after 2 a.m.
-      trap: wrong-record
   explanation:
   - type: paragraph
     text: A record of failures alone cannot tell giving up from getting in. Look for a success in a record
@@ -1239,7 +1225,6 @@ items:
       - type: paragraph
         text: Step 2
       feedback: Checking on opening is prompt. It can only find what the list holds.
-      trap: stands-out
     - id: c
       correct: false
       content:
@@ -1297,7 +1282,6 @@ items:
       - type: paragraph
         text: A mail program on the desk computer keeps retrying
       feedback: The failures come from 10.64.7.44, the phone, and not from the desk.
-      trap: more-than-shown
     - id: b
       correct: true
       content:
@@ -1315,7 +1299,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A stranger is guessing slowly, so block the address 10.64.7.44
+        text: 'A stranger is guessing slowly from 10.64.7.44: block it'
       feedback: That address is clund’s own phone, checking mail at its usual interval.
       trap: stands-out
   explanation:
@@ -1438,7 +1422,6 @@ items:
       - type: paragraph
         text: Price a faster server
       feedback: The scan already finishes five hours before anybody needs the machine.
-      trap: stands-out
   explanation:
   - type: paragraph
     text: A detector’s cost matters when it takes something from the work. At this hour it takes nothing.
@@ -1524,14 +1507,12 @@ items:
       - type: paragraph
         text: It is written to the log and no more
       feedback: A typing slip explains the failures, but the rule counts them whatever the cause.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The account is locked and the sign-in undone
       feedback: No rule here locks an account or refuses a sign-in.
-      trap: more-than-shown
     - id: d
       correct: true
       content:
@@ -1631,7 +1612,6 @@ items:
       - type: paragraph
         text: Event 1
       feedback: A threat got by unnoticed. That is a miss, not a false alarm.
-      trap: more-than-shown
     - id: b
       correct: true
       content:
@@ -1738,28 +1718,26 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Block the address, since the settings name a different server
+        text: 'Block the address: the settings name a different server'
       feedback: The settings name the same server as the firewall record.
-      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Scan the computer in full, since 2 a.m. is not a set time
+        text: 'Scan the computer in full: 2 a.m. is not a set time'
       feedback: It is set to run hourly on the hour, and 2 a.m. is one of those times.
       trap: stands-out
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: the run did not reach the server, so nothing came in'
+        text: 'Nothing: the run failed to reach the server and brought nothing'
       feedback: The last run is shown as completed, so it did reach the server.
-      trap: more-than-shown
     - id: d
       correct: true
       content:
       - type: paragraph
-        text: 'Nothing: this is the hourly fetch the computer is set for'
+        text: Nothing, since this is the hourly fetch the computer is set for
       feedback: The program, the hour and what followed all match the setting.
   explanation:
   - type: paragraph
@@ -1800,7 +1778,6 @@ items:
       - type: paragraph
         text: Step 1
       feedback: Starting clean keeps malware from being learned as normal.
-      trap: stands-out
     - id: b
       correct: false
       content:
@@ -1819,7 +1796,6 @@ items:
       - type: paragraph
         text: Step 4
       feedback: Alerts are wanted from the first day of trading. The fault lies in what was learned.
-      trap: stands-out
   explanation:
   - type: paragraph
     text: Anomaly detection compares with what it has learned, so it has to learn from normal work.
@@ -1852,9 +1828,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The trojan may have run first, so search the PC for changes
+        text: 'The trojan may have run first: search the PC for changes'
       feedback: It was held as it was saved, before anyone opened it.
-      trap: more-than-shown
     - id: b
       correct: true
       content:
@@ -1865,16 +1840,15 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: It may have come on a drive, so ask staff what they plugged in
+        text: Ask staff what they plugged in, in case it came on a drive
       feedback: The browser saved it from a website.
       trap: more-than-shown
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The PC’s list may be old, so update it today
+        text: Update the PC’s list today, in case it is old
       feedback: The list matched the trojan. The question is how the file got this far.
-      trap: more-than-shown
   explanation:
   - type: paragraph
     text: A catch at the computer still protects it, and also shows that something earlier let the file
@@ -1916,21 +1890,18 @@ items:
       - type: paragraph
         text: Sign-ins accepted from those two addresses on any account
       feedback: A guess that worked could be used later from an address not in the alert.
-      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Which of the 30 accounts the service has locked since the run
       feedback: One failure each is short of five, and a lock would show tries that failed.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Sign-ins accepted on the other 170 accounts, from any address
       feedback: The alert shows tries on 30 accounts. The other 170 were not guessed at.
-      trap: wrong-record
     - id: d
       correct: true
       content:
@@ -1984,7 +1955,6 @@ items:
       - type: paragraph
         text: Copy 2
       feedback: A new message carries the same contents.
-      trap: stands-out
     - id: c
       correct: false
       content:
@@ -2022,7 +1992,7 @@ items:
     columns:
     - Strain
     - Files gone
-    - 'Flagged: sig / anom'
+    - 'Flag: sig / anom'
     rows:
     - - Old
       - 2 min
@@ -2050,14 +2020,12 @@ items:
       - type: paragraph
         text: Anomaly analysis on its own
       feedback: Both are flagged at 4 minutes, after each strain’s files have gone.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The two run together
       feedback: The old strain is caught in time. The new one still waits 4 minutes for a flag.
-      trap: more-than-shown
     - id: d
       correct: true
       content:
@@ -2166,14 +2134,12 @@ items:
       - type: paragraph
         text: 'Report 1: somebody may be in that account at this moment'
       feedback: That account is locked and shows no success, so nobody has got in.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
         text: 'Report 2: the lockout failed to protect fmoss’s account'
       feedback: Report 2 shows no failed tries, so no lockout was due.
-      trap: more-than-shown
     - id: d
       correct: true
       content:
@@ -2203,7 +2169,7 @@ items:
   - type: table
     columns:
     - Computer
-    - Student records
+    - Records
     - Lessons need it
     rows:
     - - Records server
@@ -2237,7 +2203,6 @@ items:
       - type: paragraph
         text: The bell computer
       feedback: Lessons stop without it, so it gets hybrid.
-      trap: more-than-shown
     - id: c
       correct: true
       content:
@@ -2250,7 +2215,6 @@ items:
       - type: paragraph
         text: The science lab PC
       feedback: It holds no records, but lessons need it, and either fact is enough.
-      trap: more-than-shown
   explanation:
   - type: paragraph
     text: Either fact earns hybrid. Only a computer with a no in both columns is left with signatures,
@@ -2298,21 +2262,18 @@ items:
       - type: paragraph
         text: Sign in as mferrer with the password used at 22:06
       feedback: The reset at 23:00 stops that password for new sign-ins.
-      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Run the quarantined copy of the tool
       feedback: A quarantined file is held where it cannot run.
-      trap: more-than-shown
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Nothing, with the tool held and the password changed
       feedback: Both steps deal with what was noticed. The account added at 22:14 is untouched.
-      trap: stands-out
     - id: d
       correct: true
       content:
@@ -2361,7 +2322,6 @@ items:
       - type: paragraph
         text: 4, 2, 1, 3
       feedback: Off the network, the logs can no longer be copied, and the wipe then loses them.
-      trap: stands-out
     - id: b
       correct: false
       content:
@@ -2424,14 +2384,12 @@ items:
       - type: paragraph
         text: An outsider guessed it after a few tries, got in and changed it
       feedback: The outside address got in at its first try, at 08:10.
-      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
         text: mzhang changed it from home after locking the account, then got in
       feedback: The lock came at 09:02, after the change, and .73 is not mzhang’s address.
-      trap: more-than-shown
     - id: c
       correct: true
       content:
@@ -2481,14 +2439,12 @@ items:
       - type: paragraph
         text: Have it learn its baseline again, with the backup running
       feedback: The baseline already included the backup, and the phone still rings.
-      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Check the backup program’s file against the maker’s digest
       feedback: It matched yesterday. The alert is about the copying, which is planned.
-      trap: more-than-shown
     - id: c
       correct: true
       content:
@@ -2501,7 +2457,6 @@ items:
       - type: paragraph
         text: Email its night alerts, to be read each morning
       feedback: Nobody is there at night, so a real attack would wait until morning.
-      trap: stands-out
   explanation:
   - type: paragraph
     text: The fault is one known job treated as strange. Fix what the detector knows about that job.
@@ -2548,7 +2503,6 @@ items:
       - type: paragraph
         text: Rule 2
       feedback: There are 40 failures, but each account has only one.
-      trap: stands-out
     - id: c
       correct: false
       content:
@@ -2602,21 +2556,18 @@ items:
       - type: paragraph
         text: No way in is left, now that the passwords are reset
       feedback: Staff passwords were reset. The printer still has the one it was sold with.
-      trap: more-than-shown
     - id: b
       correct: false
       content:
       - type: paragraph
         text: The router’s admin page
       feedback: Its password is the factory one, but the page is not reachable from outside.
-      trap: stands-out
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The camera’s admin page
       feedback: It is reachable, but the factory password is gone.
-      trap: more-than-shown
     - id: d
       correct: true
       content:
