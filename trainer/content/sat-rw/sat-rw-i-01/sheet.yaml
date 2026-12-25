@@ -36,6 +36,69 @@ worked:
       - do: [{type: paragraph, text: "Test each choice. Tidiness is what he gives up. No cost is mentioned. Nothing is said about what happens to the neighbor’s soil."}]
         why: "A sensible reason from outside the text is still not the text’s reason."
     answer: [{type: paragraph, text: "To stop rain from carrying soil down the slope"}]
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "A public garden grows its herbs in wooden boxes that stand at the height of a table. Flat beds would have been cheaper to build and easier to water. The gardeners chose the boxes so that a visitor in a wheelchair, or one who cannot bend, can reach the leaves and crush one between finger and thumb."}
+      - {type: paragraph, text: "According to the text, why did the gardeners choose raised boxes?"}
+      - {type: paragraph, text: "1. To let visitors who cannot stoop touch the herbs"}
+      - {type: paragraph, text: "2. To make the herbs cheaper and simpler to water"}
+      - {type: paragraph, text: "3. To keep visitors from treading on the flat beds"}
+      - {type: paragraph, text: "4. To give the herbs better soil than the ground has"}
+    steps:
+      - do: [{type: paragraph, text: "Find the sentence that gives the gardeners’ reason: it begins “The gardeners chose the boxes so that.”"}]
+        why: "A “why” question is answered where the text states a purpose."
+      - do: [{type: paragraph, text: "Test each choice. Flat beds would have been cheaper and easier to water, so the second has it backward. Nothing mentions treading or soil."}]
+        why: "A sensible reason that the text never gives is not the answer."
+    answer: [{type: paragraph, text: "1. To let visitors who cannot stoop touch the herbs"}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "A small radio station nearly dropped its program for the hours after midnight, which draws a few hundred listeners against many thousands by day. It kept it when the presenter read out a week of messages. They came from night nurses, a man who drives a snowplow and a mother up with a new baby, most of whom said that no one else was speaking to them at that hour."}
+      - {type: paragraph, text: "Which choice best states the main idea of the text?"}
+      - {type: paragraph, text: "1. The night program has far fewer listeners than the station’s daytime ones."}
+      - {type: paragraph, text: "2. The station saw that a small audience can still have a strong need of a program."}
+      - {type: paragraph, text: "3. Radio stations should judge their programs by letters rather than by numbers."}
+      - {type: paragraph, text: "4. Listeners at night are lonelier than the people who listen during the day."}
+    steps:
+      - do: [{type: paragraph, text: "Find where the story turns: “It kept it when.”"}]
+        why: "What comes after the turn explains the decision, which is where the text ends up."
+      - do: [{type: paragraph, text: "Say it first: few listen, but for those few it matters, so it stayed."}]
+        why: "A summary made before reading the choices keeps one half from being forgotten."
+      - do: [{type: paragraph, text: "Test each choice. The first stops before the turn. The third makes a rule for all stations out of one decision. The fourth compares two groups, but the text says nothing of how daytime listeners feel."}]
+        why: "One is too small, one too big and one is not there."
+    answer: [{type: paragraph, text: "2. The station saw that a small audience can still have a strong need of a program."}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "When a neighborhood group began logging foxes, the sightings doubled within a year, and several members spoke of an invasion. The log itself suggests caution. Most new entries came from streets whose residents had only lately joined the group, and the longest-standing members, watching the same gardens as before, reported about as many foxes as ever. There may be more foxes than there were. The doubled total is a poor way to find out."}
+      - {type: paragraph, text: "Which choice best states the main idea of the text?"}
+      - {type: paragraph, text: "1. The number of foxes in the neighborhood has stayed just what it was."}
+      - {type: paragraph, text: "2. Long-standing members of the group saw about as many foxes as before."}
+      - {type: paragraph, text: "3. A rise in reports need not mean a rise in foxes, since more people are reporting."}
+      - {type: paragraph, text: "4. Residents who fear an invasion have invented many of the sightings they log."}
+    steps:
+      - do: [{type: paragraph, text: "Read to the last two sentences, which hold the writer’s own view."}]
+        why: "The alarm at the start is what the text goes on to question."
+      - do: [{type: paragraph, text: "Notice the limit: there “may be more foxes.”"}]
+        why: "A choice that says the number is unchanged would claim more than the writer does."
+      - do: [{type: paragraph, text: "Test each choice. The first ignores that limit. The second is one piece of evidence. The fourth accuses people of making things up, though the text only says who is reporting."}]
+        why: "The answer has to keep the doubt about the total without settling the number of foxes."
+    answer: [{type: paragraph, text: "3. A rise in reports need not mean a rise in foxes, since more people are reporting."}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "I joined the Sunday walkers in January to get fit. I am not noticeably fitter. They stop for every lichen, one of them insists on reading each milestone aloud, and on a good day we cover less ground than I would alone in half the time. I have complained of this to my husband at length, usually while lacing my boots, and I have not missed a Sunday since."}
+      - {type: paragraph, text: "Which choice best states the main idea of the text?"}
+      - {type: paragraph, text: "1. The narrator is annoyed that the walkers move too slowly to make anyone fit."}
+      - {type: paragraph, text: "2. The narrator has given up hope of getting fit and now studies lichens."}
+      - {type: paragraph, text: "3. The narrator will leave the group, having found that it does not serve its purpose."}
+      - {type: paragraph, text: "4. The group fails the narrator’s first aim yet has come to hold the narrator for another."}
+    steps:
+      - do: [{type: paragraph, text: "Set the complaint against the last clause: “I have not missed a Sunday since.”"}]
+        why: "When words and actions pull apart, the main idea has to account for both."
+      - do: [{type: paragraph, text: "Ask what keeps someone coming if not fitness. The text does not name it, only shows that something does."}]
+        why: "The answer may say that there is another pull without guessing what it is."
+      - do: [{type: paragraph, text: "Test each choice. The first stops at the complaint. The second adds an interest in lichens that is never stated. The third is contradicted by the narrator’s attendance."}]
+        why: "Only one choice holds the failed aim and the steady return together."
+    answer: [{type: paragraph, text: "4. The group fails the narrator’s first aim yet has come to hold the narrator for another."}]
 traps:
   - id: part-only
     wrong: "Taking a true statement about one sentence or one half as the main idea."
