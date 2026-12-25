@@ -47,8 +47,31 @@ function best<T>(candidates: readonly T[], id: (candidate: T) => string, set: st
   return top;
 }
 
-/** Rule 5's fallback and rule 6. `items` must not be empty. */
-function chooseItem(items: readonly PoolItem[], level: number, state: LearnerState, set: string, asOf: number): PoolItem {
+/**
+ * Where a question of the bank comes from, by its id: a template, such as `t1`, or `written`, which the `s` questions
+ * and the drills' `d` ones are. The id of a dropped pack's question tells neither, so it counts for no source.
+ */
+const sourceOf = (item: string): string | null =>
+  item.startsWith('x-') ? null : /-(t\d+)[emh]-\d+$/.exec(item)?.[1] ?? 'written';
+
+/** How many questions of each source `pool`, those of one skill, has had, and where the latest of them came from. */
+function sourcesMet(pool: readonly PoolItem[], seen: LearnerState['seen']) {
+  const met = new Map<string | null, number>();
+  let latest: string | null = null, t = -Infinity;
+  for (const { item } of pool) {
+    const answer = seen.get(item);
+    if (!answer) continue;
+    const source = sourceOf(item);
+    met.set(source, (met.get(source) ?? 0) + 1);
+    if (answer.t > t) { t = answer.t; latest = source; }
+  }
+  return { met, latest };
+}
+
+/** Rule 5's fallback and rule 6. `items`, those of `pool` that may be asked, must not be empty. */
+function chooseItem(
+  items: readonly PoolItem[], pool: readonly PoolItem[], level: number, state: LearnerState, set: string, asOf: number
+): PoolItem {
   // Fresh: unseen, at least 30 days old, or 3 days old after a miss.
   const fresh = ({ item }: PoolItem): boolean => {
     const seen = state.seen.get(item);
@@ -59,10 +82,15 @@ function chooseItem(items: readonly PoolItem[], level: number, state: LearnerSta
     .map(i => LEVELS[i]);
   const first = (list: readonly PoolItem[]) => order.find(wanted => list.some(item => item.d === wanted));
   const d = first(items.filter(fresh)) ?? first(items);
+  const { met, latest } = sourcesMet(pool, state.seen);
   return best(items.filter(item => item.d === d), item => item.item, set, entry => {
     const seen = state.seen.get(entry.item);
+    if (seen) return [fresh(entry) ? 1 : 2, seen.t];
     // Among the unseen, those of a dropped pack first: they were written for a weak skill, to be met soon (C36).
-    return seen ? [fresh(entry) ? 1 : 2, seen.t] : [0, entry.item.startsWith('x-') ? 0 : 1];
+    const source = sourceOf(entry.item);
+    if (source === null) return [0, 0, 0, 0];
+    // Then not the template of the skill's latest question, and of the rest the source met least (C38).
+    return [0, 1, Number(source !== 'written' && source === latest), met.get(source) ?? 0];
   });
 }
 
@@ -115,20 +143,15 @@ export function nextPick(
   state: LearnerState, index: TrainerIndex, plan: SetPlan, done: readonly DoneAnswer[], asOf: number
 ): Pick | null {
   const used = new Set(done.map(answer => answer.item));
-  const pools = new Map<string, PoolItem[]>();
   const open = (item: PoolItem) => !used.has(item.item) && !state.flagged.has(item.item);
-  const pickable = (skill: string): PoolItem[] => {
-    let items = pools.get(skill);
-    if (!items) pools.set(skill, items = [...poolItems(index, skill)].filter(open));
-    return items;
-  };
   // Stops at the first hit, so asking about every skill does not write out every pool.
   const available = (skill: string): boolean => {
     for (const item of poolItems(index, skill)) if (open(item)) return true;
     return false;
   };
   const pick = (skill: string, level: number, why: Pick['why']): Pick => {
-    const { item, rev } = chooseItem(pickable(skill), level, state, plan.set, asOf);
+    const pool = [...poolItems(index, skill)];
+    const { item, rev } = chooseItem(pool.filter(open), pool, level, state, plan.set, asOf);
     return { item, rev, skill, why };
   };
 

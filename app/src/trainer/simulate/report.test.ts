@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { practise } from './learner';
 import { missing, placement, weakRuns, type Start } from './measure';
-import { crowded, full, LEARNERS, longRuns, placementRuns, PROGRAMS, uniform } from './scenarios';
+import { crowded, full, LEARNERS, longRuns, mixed, placementRuns, PROGRAMS, uniform } from './scenarios';
 
 const STARTS: Start[] = ['empty', 'placement', 'one', 'three'];
 const START_NAMES: Record<Start, string> = { empty: 'none', placement: 'a placement set a program', one: 'one a skill', three: 'three a skill' };
@@ -70,6 +70,11 @@ describe.runIf(process.env.APCY_SIM_REPORT)('the report run', () => {
       const { thrice, narrow } = await crowded(low, high, learns);
       same.push([name, percent(thrice), percent(narrow)]);
     }
+    const sources: (string | number)[][] = [];
+    for (const program of PROGRAMS) {
+      const r = await mixed(program);
+      sources.push([program, percent(r.written), r.longest, r.twice, percent(r.weak), percent(r.due)]);
+    }
     const [bare, one, three] = gaps.map(start => weakAt(5, start));
     const gapIn = [...new Set([bare, one, three].flatMap(run => run.programs))].join(' and ');
     const report = `# Trainer simulation report (TE1.3, #530)
@@ -120,6 +125,14 @@ ${table(['Learner', 'Sets with one skill three times or more', 'Sets with three 
 
 Two questions on a skill in one set cost it nothing in the weak slot; from the third on, the other weak skills come
 first. The retry and the due slot can still bring a skill back.
+
+## Written and template questions
+
+One program on, ten minutes a day for 200 days, ability 0.45-0.75, three learners a row. Calculus has 3 written questions
+and 2 template levels a skill here, SAT Math 5 and 6, the others only written ones. "Twice" counts one template twice in a
+row on a skill while another source had an unseen question at the level.
+
+${table(['Program', 'Written, first 30 on a skill', 'Longest run of one template there', 'Twice', 'Weak slot, first six weeks', 'Due slot, first six weeks'], sources)}
 
 ## All four programs, full content
 

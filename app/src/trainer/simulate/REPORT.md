@@ -64,6 +64,19 @@ Ten-minute sets with only SAT RW on, 20 learners a row, six weeks each, the abil
 Two questions on a skill in one set cost it nothing in the weak slot; from the third on, the other weak skills come
 first. The retry and the due slot can still bring a skill back.
 
+## Written and template questions
+
+One program on, ten minutes a day for 200 days, ability 0.45-0.75, three learners a row. Calculus has 3 written questions
+and 2 template levels a skill here, SAT Math 5 and 6, the others only written ones. "Twice" counts one template twice in a
+row on a skill while another source had an unseen question at the level.
+
+| Program | Written, first 30 on a skill | Longest run of one template there | Twice | Weak slot, first six weeks | Due slot, first six weeks |
+| --- | --- | --- | --- | --- | --- |
+| cy | 100% | 0 | 0 | 42% | 24% |
+| bc | 25% | 27 | 0 | 32% | 24% |
+| sat-rw | 100% | 0 | 0 | 44% | 22% |
+| sat-math | 15% | 1 | 0 | 42% | 24% |
+
 ## All four programs, full content
 
 Skills not asked in the first six weeks, of 128 (Cybersecurity 24, Calculus 74, SAT RW 10, SAT Math 20). One learner a
