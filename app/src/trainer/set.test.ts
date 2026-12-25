@@ -102,6 +102,34 @@ describe('a set', () => {
     expect(of('set_end')[0].ms).toBe(15_000);
   });
 
+  it('counts at most five minutes of one silence, as a lid closed without a `hidden` event makes', async () => {
+    const { open, of, wait } = device();
+    const set = open();
+    await set.start({ ...quick, minutes: 20 });
+    wait(9 * HOUR);
+    await set.check(answer);
+    await set.next();
+    await set.end();
+    expect([of('answer')[0].ms, of('set_end')[0].ms]).toEqual([300_000, 300_000]);
+  });
+
+  it('ends at "next" when the answer was shown as the last, and only then, however long the reading took', async () => {
+    const { open, wait } = device();
+    const set = open();
+    await set.start({ ...quick, minutes: 2 });
+    await set.check(answer);
+    await set.next();
+    wait(100_000);
+    await set.check(answer);
+    expect(at(set, 'checked').last).toBe(false);
+    wait(60_000); // past the time while reading
+    await set.next();
+    await set.check(answer);
+    expect(at(set, 'checked').last).toBe(true);
+    await set.next();
+    expect(at(set, 'ended').reason).toBe('time');
+  });
+
   it('closes a set left hidden for over 12 hours', async () => {
     const { open, of, wait } = device();
     const set = open();
@@ -123,6 +151,7 @@ describe('a set', () => {
       wait(100_000);
       await set.check(answer);
       asked++;
+      expect(at(set, 'checked').last).toBe(asked === 12);
       await set.next();
     }
     expect([asked, at(set, 'ended').reason]).toEqual([12, 'done']);
@@ -163,7 +192,7 @@ describe('interrupted', () => {
 
   it('brings back the same question with the typed text, and the time counted', async () => {
     const { open, of, store, wait, question } = await started();
-    expect(store.files.get('trainer/draft.json')).toMatch(/^[\x20-\x7e]+$/);
+    expect(store.files.get('trainer/draft.json')).toMatch(/^[\x20-\x7e]+\n$/);
     wait(11 * HOUR);
     const set = open();
     expect((await set.resumable())!.done).toHaveLength(1);
@@ -216,6 +245,19 @@ describe('interrupted', () => {
     expect(await set.resumable()).toBeNull();
     expect(await set.resume()).toBe(false);
     expect(of('set_end')).toMatchObject([{ reason: 'left', ms: 12_000 }]);
+  });
+
+  it('offers nothing while the close cannot be written, and closes on the next try', async () => {
+    const { open, of, wait, log } = await started();
+    wait(13 * HOUR);
+    log.fail('no-space');
+    const set = open();
+    expect(await set.resumable()).toBeNull();
+    expect(await set.resume()).toBe(false);
+    await expect(set.start(quick)).rejects.toMatchObject({ code: 'no-space' });
+    log.fail(null);
+    expect(await set.resumable()).toBeNull();
+    expect(of('set_end')).toMatchObject([{ reason: 'left' }]);
   });
 
   it('asks another question when the open one has been flagged since', async () => {
@@ -303,5 +345,41 @@ describe('a failed write', () => {
     log.fail('read-only');
     await expect(set.start(quick)).rejects.toMatchObject({ code: 'read-only' });
     at(set, 'idle');
+  });
+});
+
+describe('typing', () => {
+  const turn = () => new Promise(resolve => setTimeout(resolve));
+
+  it('shows the last text at once, and a check after it waits for one write at most', async () => {
+    const { open, store, of } = device();
+    const set = open();
+    await set.start(quick);
+    // A slow disk: each write lands only when the test says.
+    const replace = store.replace.bind(store);
+    const writes: { given: unknown; land: () => void }[] = [];
+    store.replace = (...args) => new Promise<void>(land => writes.push({ given: JSON.parse(args[1]).given, land }))
+      .then(() => replace(...args));
+    const calls = [set.type('1')];
+    await turn();
+    for (const text of ['12', '123', '1234', '12345']) calls.push(set.type(text));
+    expect(at(set, 'question').text).toBe('12345');
+    calls.push(set.check({ kind: 'numeric', given: '12345', ok: true }));
+    writes[0].land();
+    await turn();
+    // The one under way, then the check's own: the four in between are never written.
+    expect(writes.map(write => write.given)).toEqual(['1', '12345']);
+    writes[1].land();
+    await Promise.all(calls);
+    expect(of('answer')).toHaveLength(1);
+  });
+
+  it('writes no draft for text that arrives as the answer is being checked', async () => {
+    const { open, store } = device();
+    const set = open();
+    await set.start(quick);
+    await Promise.all([set.check(answer), set.type('late')]);
+    expect(JSON.parse(store.files.get('trainer/draft.json')!).given).toBe('a');
+    at(set, 'checked');
   });
 });

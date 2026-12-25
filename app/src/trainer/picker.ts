@@ -69,9 +69,11 @@ function inBucket(bucket: Bucket, skill: SkillState, asOf: number): boolean {
   return skill.band === 'solid' && !due;
 }
 
-function bucketRank(bucket: Bucket, skill: Skill, state: LearnerState, asOf: number): number[] {
+/** `asked`: how often the set has asked the skill already. */
+function bucketRank(bucket: Bucket, skill: Skill, state: LearnerState, asked: number, asOf: number): number[] {
   const known = state.skills.get(skill.id)!;
-  if (bucket === 'weak') return [known.strength];
+  // Two questions on a skill cost it nothing, so that a set does not go round the same three weakest.
+  if (bucket === 'weak') return [Math.max(0, asked - 1), known.strength];
   if (bucket === 'due') {
     // A step stamped ahead by a fast clock ranks last (section 3.8).
     return dueReason(known, asOf) === 'clock' ? [1, 0] : [0, -(asOf - known.dueAt!) / (Math.max(1, LADDER_DAYS[known.step]) * DAY)];
@@ -156,7 +158,9 @@ export function nextPick(
         const members = candidates.filter(skill => skill.program === program && !without.includes(skill.id)
           && inBucket(bucket, state.skills.get(skill.id)!, asOf));
         if (!members.length) continue;
-        const skill = best(members, member => member.id, plan.set, member => bucketRank(bucket, member, state, asOf));
+        const asked = (id: string) => done.filter(answer => answer.skill === id).length;
+        const skill = best(members, member => member.id, plan.set,
+          member => bucketRank(bucket, member, state, asked(member.id), asOf));
         const known = state.skills.get(skill.id)!;
         const misses = done.filter(answer => answer.skill === skill.id && !answer.ok).length;
         const level = known.strength < 0.5 ? 0 : known.strength < 0.75 ? 1 : 2;

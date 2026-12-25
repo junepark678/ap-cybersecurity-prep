@@ -60,6 +60,26 @@ export function missing(asked: readonly Asked[], skills: readonly string[], days
   return skills.filter(skill => !had.has(skill));
 }
 
+/**
+ * The share of sets in which one skill came three times or more, and in which three skills made up 80% or more of the
+ * questions.
+ */
+export function crowding(asked: readonly Asked[]) {
+  const sets = new Map<number, Map<string, number>>();
+  for (const { set, pick } of asked) {
+    const counts = sets.get(set) ?? new Map<string, number>();
+    sets.set(set, counts.set(pick.skill, (counts.get(pick.skill) ?? 0) + 1));
+  }
+  let thrice = 0, narrow = 0;
+  for (const counts of sets.values()) {
+    const sorted = [...counts.values()].sort((a, b) => b - a);
+    const sum = (list: number[]) => list.reduce((total, n) => total + n, 0);
+    if (sorted[0] >= 3) thrice++;
+    if (sum(sorted.slice(0, 3)) >= 0.8 * sum(sorted)) narrow++;
+  }
+  return { sets: sets.size, thrice: thrice / sets.size, narrow: narrow / sets.size };
+}
+
 /** The two SAT programs have 30 skills between them. */
 const isSat = (program: Program) => program === 'sat-math' || program === 'sat-rw';
 
@@ -67,7 +87,7 @@ const isSat = (program: Program) => program === 'sat-math' || program === 'sat-r
 export type Start = 'empty' | 'placement' | 'one' | 'three';
 
 /** A learner strong in all but four of the 30 SAT skills. `one` and `three` are earlier answers in every skill. */
-export function weakInFour(seed: number, index: TrainerIndex, start: Start, minutes = 10): { learner: Learner; weak: string[]; others: string[] } {
+export function weakInFour(seed: number, index: TrainerIndex, start: Start, minutes = 10): { learner: Learner; weak: string[]; skills: string[] } {
   const skills = index.skills.filter(skill => isSat(skill.program)).map(skill => skill.id);
   const random = prng(seed * 7919);
   const left = [...skills];
@@ -80,7 +100,7 @@ export function weakInFour(seed: number, index: TrainerIndex, start: Start, minu
   }))).flat();
   const off = { on: false, exam: null };
   return {
-    weak, others: left,
+    weak, skills,
     learner: {
       seed, ability, learns: 0.005, sets: () => [minutes], programs: { cy: off, bc: off }, history,
       placement: start === 'placement' ? ['sat-rw', 'sat-math'] : []
@@ -88,21 +108,23 @@ export function weakInFour(seed: number, index: TrainerIndex, start: Start, minu
   };
 }
 
-/** The first week's share of questions on the weak skills, and the other skills not met in six weeks. */
+/** The first week's share of questions on the weak skills, and the skills not met in six weeks. */
 export async function weakRuns(index: TrainerIndex, start: Start, seeds: number, minutes = 10) {
-  const shares: number[] = [], unasked: number[] = [];
+  const shares: number[] = [], unasked: number[] = [], programs = new Set<Program>();
   for (let seed = 1; seed <= seeds; seed++) {
-    const { learner, weak, others } = weakInFour(seed, index, start, minutes);
+    const { learner, weak, skills } = weakInFour(seed, index, start, minutes);
     const asked = await practise(learner, index, 42);
     const week = asked.filter(a => a.day < 7);
     shares.push(week.filter(a => weak.includes(a.pick.skill)).length / week.length);
-    unasked.push(missing(asked, others, 42).length);
+    const left = missing(asked, skills, 42);
+    unasked.push(left.length);
+    for (const id of left) programs.add(index.skills.find(skill => skill.id === id)!.program);
   }
   return {
     mean: shares.reduce((sum, share) => sum + share, 0) / seeds, lowest: Math.min(...shares),
     reached: shares.filter(share => share >= 0.35).length, seeds,
-    /** Seeds in which some other skill was not asked in six weeks, and the most skills so left out. */
-    left: unasked.filter(Boolean).length, unasked: Math.max(...unasked)
+    /** Seeds in which some skill was not asked in six weeks, and the most skills so left out. */
+    left: unasked.filter(Boolean).length, unasked: Math.max(...unasked), programs: [...programs].sort()
   };
 }
 

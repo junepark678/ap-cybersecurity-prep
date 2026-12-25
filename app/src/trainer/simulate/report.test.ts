@@ -1,144 +1,85 @@
-// The simulation report of TE1.3 (#530): synthetic learners only, driven through the real set controller and fold. Everything is seeded, so the numbers repeat. `it.fails` marks an acceptance target that the rules of
-// ADR 0010 section 3.9 do not reach; REPORT.md gives the numbers and the rule behind each. To write it again:
+// The report of the simulation of TE1.3 (#530): synthetic learners only, driven through the real set controller and
+// fold, everything seeded, so the numbers repeat. It takes minutes, so it runs only when asked. It also holds the rows
+// the suite leaves out. `it.fails` marks a target the rules of ADR 0010 section 3.9 do not reach. To write it again:
 //   APCY_SIM_REPORT=1 npx vitest run src/trainer/simulate
 import { writeFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { Program, TrainerIndex } from '../types';
-import { FULL, syntheticIndex } from './content';
-import { between, practise, type Learner } from './learner';
-import { measure, missing, placement, plainCorrelation, weakInFour, weakRuns, type Start } from './measure';
+import { practise } from './learner';
+import { missing, placement, weakRuns, type Start } from './measure';
+import { crowded, full, LEARNERS, longRuns, placementRuns, PROGRAMS, uniform } from './scenarios';
 
-const full = syntheticIndex();
-const rw = syntheticIndex(skill => skill.program === 'sat-rw' ? FULL['sat-rw'] : null);
-const off = { on: false, exam: null };
-const uniform = (low: number, high: number) => (_: string, random: () => number) => between(random, low, high);
-const PROGRAMS: Program[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
-const SPREAD: [number, number] = [0.25, 0.95];
-/** Just under what was measured (ADR 0010 section 3.9). */
-const FLOOR: Record<Program, number> = { cy: 0.45, bc: 0.35, 'sat-rw': 0.45, 'sat-math': 0.45 };
 const STARTS: Start[] = ['empty', 'placement', 'one', 'three'];
 const START_NAMES: Record<Start, string> = { empty: 'none', placement: 'a placement set a program', one: 'one a skill', three: 'three a skill' };
 
-const LEARNERS: { name: string; what: string; index: TrainerIndex; learner: Learner }[] = [
-  { name: 'steady, SAT RW only', what: 'only SAT RW on, 60 items a skill; ability 0.45-0.75; 10 minutes a day', index: rw,
-    learner: { seed: 1, ability: uniform(0.45, 0.75), learns: 0.01, sets: () => [10], programs: { cy: off, bc: off, 'sat-math': off } } },
-  { name: 'steady, content for one', what: 'all four on, content only for SAT RW; otherwise as above', index: rw,
-    learner: { seed: 2, ability: uniform(0.45, 0.75), learns: 0.01, sets: () => [10] } },
-  { name: 'strong', what: 'all four on, full content; ability 0.75-0.9; two 5-minute sets a day', index: full,
-    learner: { seed: 3, ability: uniform(0.75, 0.9), learns: 0.02, sets: () => [5, 5] } },
-  { name: 'struggling', what: 'all four on, full content; ability 0.25-0.45; one 5-minute set a day', index: full,
-    learner: { seed: 4, ability: uniform(0.25, 0.45), learns: 0.005, sets: () => [5] } },
-  { name: 'irregular', what: 'all four on, SAT RW exam on 2027-03-06; a 20-minute set on one day in five', index: full,
-    learner: { seed: 5, ability: uniform(0.45, 0.75), learns: 0.01, sets: (_, random) => random() < 0.2 ? [20] : [],
-      programs: { 'sat-rw': { on: true, exam: '2027-03-06' } } } },
-  { name: 'weak in 4 of 30', what: 'SAT RW and SAT Math on; 0.25 in four skills, 0.9 in the rest; 10 minutes a day', index: full,
-    learner: weakInFour(1, full, 'empty').learner }
-];
-
-let runs: (ReturnType<typeof measure> & { name: string; skills: number; unasked: number })[];
-const weak = new Map<string, Awaited<ReturnType<typeof weakRuns>>>();
-const weakAt = (minutes: number, start: Start) => weak.get(`${minutes} ${start}`)!;
-let placed: (Awaited<ReturnType<typeof placement>> & { plain: number })[];
-
-beforeAll(async () => {
-  runs = [];
-  for (const { name, index, learner } of LEARNERS) {
-    const asked = await practise(learner, index, 200);
-    const skills = index.skills.filter(skill => index.pools[skill.id] && learner.programs?.[skill.program]?.on !== false).map(skill => skill.id);
-    runs.push({ name, ...measure(asked, index), skills: skills.length, unasked: missing(asked, skills, 42).length });
-  }
-  for (const minutes of [5, 10]) {
-    for (const start of STARTS) weak.set(`${minutes} ${start}`, await weakRuns(full, start, 50, minutes));
-  }
-  placed = [];
-  for (const program of PROGRAMS) {
-    const result = await placement(full, program, 500, SPREAD);
-    placed.push({ ...result, plain: plainCorrelation(result.groups, 12, 3, 20_000, SPREAD) });
-  }
-}, 900_000);
-
-describe('200 days', () => {
-  it('shows no item twice in a set', () => {
-    for (const run of runs) expect(run.twiceInASet, run.name).toBe(0);
-  });
-  it('repeats no item within 30 days while its skill has unseen ones, save one missed 3 days or more before', () => {
-    for (const run of runs) expect([run.rightAgain, run.missedTooSoon], run.name).toEqual([0, 0]);
-  });
-  it('asks no skill three times running', () => {
-    for (const run of runs) expect(run.tripleInSet, run.name).toBe(0);
-  });
-  it('brings every retry three questions after its miss, as another item', () => {
-    for (const run of runs) {
-      expect(run.retriesDue, run.name).toBeGreaterThan(50);
-      expect(run.retriesGiven, run.name).toBe(run.retriesDue);
+describe.runIf(process.env.APCY_SIM_REPORT)('the report run', () => {
+  const weak = new Map<string, Awaited<ReturnType<typeof weakRuns>>>();
+  const weakAt = (minutes: number, start: Start) => weak.get(`${minutes} ${start}`)!;
+  beforeAll(async () => {
+    for (const minutes of [5, 10, 20]) {
+      for (const start of STARTS) weak.set(`${minutes} ${start}`, await weakRuns(full, start, 50, minutes));
     }
-  });
-});
+  }, 900_000);
 
-describe('weak in 4 of 30 skills, 50 learners', () => {
   const known: Start[] = ['placement', 'one', 'three'];
-  it.each(known)('at 10 minutes a day, after %s: at least 35% of the first week on the four, on average', start => {
-    expect(weakAt(10, start).mean).toBeGreaterThanOrEqual(0.35);
-  });
-  it.each(known.slice(1))('at 5 minutes a day, after %s: the same', start => {
+  it.each(known)('at 5 minutes a day, after %s: at least 35% of the first week on the four, on average', start => {
     expect(weakAt(5, start).mean).toBeGreaterThanOrEqual(0.35);
   });
-  it.fails('at 5 minutes a day, after placement: the same (missed: Weak needs three answers)', () => {
-    expect(weakAt(5, 'placement').mean).toBeGreaterThanOrEqual(0.35);
+  it('at 10 minutes a day, after three: the same', () => {
+    expect(weakAt(10, 'three').mean).toBeGreaterThanOrEqual(0.35);
   });
-  it.each(STARTS)('at 10 minutes a day, after %s: every other skill within six weeks', start => {
-    expect(weakAt(10, start).unasked).toBe(0);
+  it('at 5 minutes a day, after placement: every skill within six weeks', () => {
+    expect(weakAt(5, 'placement').unasked).toBe(0);
   });
-  it.each(known)('at 5 minutes a day, after %s: every other skill within six weeks', start => {
+  it('at 10 minutes a day, after three: every skill within six weeks', () => {
+    expect(weakAt(10, 'three').unasked).toBe(0);
+  });
+  const gaps: Start[] = ['empty', 'one', 'three'];
+  it.fails.each(gaps)('at 5 minutes a day, after %s: every skill within six weeks (missed: rules 2 and 3)', start => {
     expect(weakAt(5, start).unasked).toBe(0);
   });
-  it.fails('at 5 minutes a day, from an empty log: every other skill within six weeks (missed: rules 2 and 3)', () => {
-    expect(weakAt(5, 'empty').unasked).toBe(0);
-  });
-});
 
-describe('placement, 500 learners a program', () => {
-  it('asks 12 questions', () => {
-    for (const { fewest, most } of placed) expect([fewest, most]).toEqual([12, 12]);
-  });
-  it.each(PROGRAMS)('ranks the groups of %s no worse than the floor', program => {
-    expect(placed.find(result => result.program === program)!.correlation).toBeGreaterThanOrEqual(FLOOR[program]);
-  });
-});
-
-it.runIf(process.env.APCY_SIM_REPORT)('writes REPORT.md', async () => {
-  const percent = (share: number) => `${Math.round(share * 100)}%`;
-  const table = (head: string[], rows: (string | number)[][]) =>
-    [head, head.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n');
-  const volumes: (string | number)[][] = [];
-  for (const minutes of [5, 10, 20]) {
-    for (const start of STARTS) {
-      const r = minutes === 20 ? await weakRuns(full, start, 50, minutes) : weakAt(minutes, start);
-      volumes.push([minutes, START_NAMES[start], percent(r.mean), percent(r.lowest), `${r.reached}/50`, `${r.left}/50`, r.unasked]);
-    }
-  }
-  const everything: (string | number)[][] = [];
-  for (const [name, low, high, learns] of [['steady', 0.45, 0.75, 0.01], ['strong', 0.75, 0.9, 0.02], ['struggling', 0.25, 0.45, 0.005]] as const) {
+  it('writes REPORT.md', async () => {
+    const runs = await longRuns(), placed = await placementRuns();
+    const percent = (share: number) => `${Math.round(share * 100)}%`;
+    const table = (head: string[], rows: (string | number)[][]) =>
+      [head, head.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n');
+    const volumes: (string | number)[][] = [];
     for (const minutes of [5, 10, 20]) {
-      const asked = await practise({ seed: 6, ability: uniform(low, high), learns, sets: () => [minutes] }, full, 42);
-      const left = missing(asked, full.skills.map(skill => skill.id), 42);
-      everything.push([name, minutes, asked.length, left.length,
-        ...PROGRAMS.map(program => full.skills.filter(skill => skill.program === program && left.includes(skill.id)).length)]);
+      for (const start of STARTS) {
+        const r = weakAt(minutes, start);
+        volumes.push([minutes, START_NAMES[start], percent(r.mean), percent(r.lowest), `${r.reached}/50`, `${r.left}/50`, r.unasked]);
+      }
     }
-  }
-  const wide: (string | number)[][] = [];
-  for (const [i, program] of PROGRAMS.entries()) {
-    const { correlation, groups, plain } = placed[i];
-    const other = await placement(full, program, 500, [0.05, 0.98]);
-    wide.push([program, groups, correlation.toFixed(2), plain.toFixed(2), other.correlation.toFixed(2)]);
-  }
-  const report = `# Trainer simulation report (TE1.3, #530)
+    const everything: (string | number)[][] = [];
+    for (const [name, low, high, learns] of [['steady', 0.45, 0.75, 0.01], ['strong', 0.75, 0.9, 0.02], ['struggling', 0.25, 0.45, 0.005]] as const) {
+      for (const minutes of [5, 10, 20]) {
+        const asked = await practise({ seed: 6, ability: uniform(low, high), learns, sets: () => [minutes] }, full, 42);
+        const left = missing(asked, full.skills.map(skill => skill.id), 42);
+        everything.push([name, minutes, asked.length, left.length,
+          ...PROGRAMS.map(program => full.skills.filter(skill => skill.program === program && left.includes(skill.id)).length)]);
+      }
+    }
+    const wide: (string | number)[][] = [];
+    for (const [i, program] of PROGRAMS.entries()) {
+      const { correlation, groups, plain } = placed[i];
+      const other = await placement(full, program, 500, [0.05, 0.98]);
+      wide.push([program, groups, correlation.toFixed(2), plain.toFixed(2), other.correlation.toFixed(2)]);
+    }
+    const same: (string | number)[][] = [];
+    for (const [name, low, high, learns] of [['steady', 0.45, 0.75, 0.01], ['struggling', 0.25, 0.45, 0.005]] as const) {
+      const { thrice, narrow } = await crowded(low, high, learns);
+      same.push([name, percent(thrice), percent(narrow)]);
+    }
+    const [bare, one, three] = gaps.map(start => weakAt(5, start));
+    const gapIn = [...new Set([bare, one, three].flatMap(run => run.programs))].join(' and ');
+    const report = `# Trainer simulation report (TE1.3, #530)
 
 Synthetic learners only. Written by \`report.test.ts\`; every run is seeded. The fold is \`model.ts\` of TE1.2 (#529).
 The index is synthetic, sized as ADR 0010 section 2.8 says.
 
 A learner of ability a answers a medium question right with chance a, an easy one a + 0.15, a hard one a - 0.15. Every
-answer closes a small share of the gap to certainty. A question takes 30 to 90 seconds and its feedback 10.
+answer closes a small share of the gap to certainty. A question takes 30 to 90 seconds and its feedback 10. These
+learners never forget, skip or quit, so the report says nothing about whether the due dates are right.
 
 ## Targets
 
@@ -147,8 +88,8 @@ answer closes a small share of the gap to certainty. A question takes 30 to 90 s
 | No item within 30 days while unseen items remain | Met, except that a missed item may come back after 3 days, as rules 5 and 6 say. |
 | None twice in one set | Met. |
 | No skill three times running; the retry three after a miss | Met. |
-| Weak in 4 of 30: 35% in week one, after placement or earlier answers | Met on average at 10 minutes a day (by little after placement), not by every learner. **Missed** at 5 minutes after placement. |
-| Every other skill in six weeks | Met, except **missed** from an empty log at 5 minutes a day. |
+| Weak in 4 of 30: 35% in week one, after placement or earlier answers | Met on average at 5 and 10 minutes a day, after placement by little (${percent(weakAt(5, 'placement').mean)} and ${percent(weakAt(10, 'placement').mean)}), not by every learner. |
+| Every skill in six weeks | Met at 10 and 20 minutes a day. **Missed** at 5: from an empty log by ${bare.left} learners in 50, after one answer a skill by ${one.left}, after three by ${three.left}. |
 | Placement | 12 questions. Rank correlation above the floors of section 3.9. |
 
 ## The learners
@@ -171,6 +112,15 @@ ${table(['Learner', 'Repeats', 'Unseen in the skill: missed item, 3 days or more
 The third column is by design: the level the item came from had no unseen item left but held a missed one 3 days old,
 so rule 5 does not count it as empty. The last column is rules 3 and 4, which choose the skill without regard to what is unseen.
 
+## The same skill in one set
+
+Ten-minute sets with only SAT RW on, 20 learners a row, six weeks each, the abilities of the 200-day learners.
+
+${table(['Learner', 'Sets with one skill three times or more', 'Sets with three skills filling 80% or more'], same)}
+
+Two questions on a skill in one set cost it nothing in the weak slot; from the third on, the other weak skills come
+first. The retry and the due slot can still bring a skill back.
+
 ## All four programs, full content
 
 Skills not asked in the first six weeks, of 128 (Cybersecurity 24, Calculus 74, SAT RW 10, SAT Math 20). One learner a
@@ -189,7 +139,8 @@ and one in SAT Math just before the first day; their own questions count neither
 
 ${table(['Minutes a day', 'Earlier answers', 'Mean share', 'Lowest', 'Reached 35%', 'Learners with a skill not asked in 6 weeks', 'Most such skills'], volumes)}
 
-The test checks the 5 and 10 minute rows.
+The suite checks the 10 minute rows from none, a placement set and one a skill. The report run checks the other 5 and 10
+minute rows.
 
 **Cause of the low shares.** Rule 3 calls a skill weak only from three answers. A placement set asks at most three
 questions a group and so leaves every SAT skill with fewer than three. Part of the first week goes to reaching three,
@@ -197,9 +148,10 @@ and at 5 minutes a day a week is about 30 questions. Single learners fall well b
 skill, the share rises with the number of the four that the answer got wrong: a weak skill answered right by luck does
 not look weak.
 
-**Cause of the gap at 5 minutes from an empty log.** Every skill left out is in SAT Math. Rule 2 gives its 20 skills the
-same share as SAT RW's 10, and under rule 3 a new skill waits while missed skills, due at once, take the Due, Weak and
-retry places.
+**Cause of the gaps at 5 minutes.** The skills left out are in ${gapIn}, at most ${bare.unasked} of 30 for one learner
+from an empty log and ${Math.max(one.unasked, three.unasked)} after earlier answers. Rule 2 gives SAT Math's 20 skills the same share as SAT
+RW's 10, so each gets about half as many questions, and missed skills, due at once, take the Due, Weak and retry places
+before a skill not yet met or not yet due.
 
 ## Placement
 
@@ -213,5 +165,6 @@ ranking is close to what the plain count gets from as many answers, so the limit
 choice of them. The wider spread is shown because the figure depends on how much a learner's groups really differ, which
 nothing here measures.
 `;
-  writeFileSync(new URL('./REPORT.md', import.meta.url), report);
-}, 900_000);
+    writeFileSync(new URL('./REPORT.md', import.meta.url), report);
+  }, 900_000);
+});

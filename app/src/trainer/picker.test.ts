@@ -95,6 +95,14 @@ describe('slot', () => {
       .toEqual(['weak', 'due', 'weak', 'new', 'due', 'weak', 'due', 'new', 'weak', 'stretch']);
     expect(play(all, index, 2, { set: setAt(9) }).map(pick => pick.why)).toEqual(['stretch', 'weak']);
   });
+  it('lets the other weak skills come first once one has had two questions in the set', () => {
+    const scoped = only(A, B);
+    const two = fakeLearner(scoped, { [A]: weak(0.3), [B]: weak(0.6) });
+    const after = (...skills: string[]) => ask(two, scoped, { set: setAt(0), mode: 'skill', skills: [A, B] },
+      skills.map((skill, i): DoneAnswer => ({ item: `x${i}`, skill, d: 'm', ok: true, why: 'chosen' })))!.skill;
+    // setAt(0) has a weak slot after none, two and five answers.
+    expect([after(), after(A, B), after(A, A), after(A, A, A, B, B), after(A, A, B, B, B)]).toEqual([A, A, B, B, A]);
+  });
   it('takes the new skill with the fewest answers', () => {
     const some = fakeLearner(index, { [A]: { n: 2 }, [B]: { n: 1 } });
     expect(ask(some, index, { set: setAt(3) })!.skill).toBe(C);
