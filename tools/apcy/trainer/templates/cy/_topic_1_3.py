@@ -9,6 +9,7 @@ against what a listener on the network could read.
 from __future__ import annotations
 
 import re
+from difflib import SequenceMatcher
 
 from apcy.trainer.template import plain_text
 
@@ -66,4 +67,78 @@ def _s21(q) -> str:
     raise ValueError("no rule fits")
 
 
-CHECKS = {"s18": _s18, "s21": _s21}
+def _rows(q) -> list[str]:
+    (block,) = [b for b in q.passage if b["type"] == "log"]
+    return [row["text"] for row in block["rows"]]
+
+
+def _table(q) -> list[list[str]]:
+    (block,) = [b for b in q.passage if b["type"] == "table"]
+    return block["rows"]
+
+
+def _numbers(found: str) -> set[str]:
+    return set(re.findall(r"\d+", found))
+
+
+def _s24(q) -> str:
+    """The spots in order of reading, the one nearest zero first."""
+    if "closer to zero is stronger" not in _text(q):
+        raise ValueError("the passage no longer says which reading is stronger")
+    short = {"parking lot bench": "bench", "back alley": "alley", "bus stop": "bus stop",
+             "café across the street": "café"}
+    spots = sorted(_table(q), key=lambda row: abs(int(row[2])))
+    order = ", ".join(short[row[0]] for row in spots)
+    order = order[0].upper() + order[1:]
+    found = [i for i, c in q.options.items() if plain_text(c) == order]
+    if len(found) != 1:
+        raise ValueError(f"no option reads {order!r}")
+    return found[0]
+
+
+def _s27(q) -> str:
+    """The row that joins the café’s name on hardware the café does not own."""
+    own = re.search(r"hardware numbers (\d+ and \d+), both named (\S+?)\.", _text(q))
+    numbers, name = _numbers(own[1]), own[2]
+    found = [
+        number
+        for number, row in enumerate(_rows(q), 1)
+        if row.split()[2] == name and row.split()[3] not in numbers
+    ]
+    (only,) = found
+    return str(only)
+
+
+def _s29(q) -> str:
+    """The first line of the card that the case meets."""
+    case = _text(q).split("log an equipment fault.")[-1]
+    held = {
+        "we did not install": "usual two networks" not in case,
+        "failing together": "Other devices stay" not in case,
+        "recording our signal": "Nobody outside" not in case and "outside" in case,
+    }
+    (rules,) = _lists(q)
+    for number, rule in enumerate(rules, 1):
+        named = [value for name, value in held.items() if name in rule]
+        if (named and all(named)) or rule.startswith("Anything else"):
+            return _label(q, f"Line {number}")
+    raise ValueError("no line fits")
+
+
+def _s32(q) -> str:
+    """Networks with the library’s name or a near copy on hardware it did not install."""
+    text = _text(q)
+    own = re.search(r"numbered ([\d, and]+), all named (\S+?)\.", text)
+    numbers, name = _numbers(own[1]), own[2]
+    close = "close copy" in text
+
+    def copies(other: str) -> bool:
+        if other == name:
+            return True
+        ratio = SequenceMatcher(None, other.lower(), name.lower()).ratio()
+        return close and ratio > 0.9
+
+    return str(sum(number not in numbers and copies(other) for other, number in _table(q)))
+
+
+CHECKS = {"s18": _s18, "s21": _s21, "s24": _s24, "s27": _s27, "s29": _s29, "s32": _s32}

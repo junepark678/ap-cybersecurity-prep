@@ -693,8 +693,8 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s17
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: [1.3.A]
     code: 1.A
@@ -997,5 +997,490 @@ items:
   explanation:
   - {type: paragraph, text: 'Revenge aims to repay a wrong. Evidence for it ties the act to a grievance,
       not merely to a chance to do harm or to a gain.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'An intruder’s notebook records where a clinic’s beacons could be heard. The
+      reading is signal strength, and a number closer to zero is stronger.'}
+  - type: table
+    columns: [Spot, Distance, Reading]
+    rows:
+    - [parking lot bench, 10 m, '-71']
+    - [back alley, 15 m, '-48']
+    - [bus stop, 30 m, '-63']
+    - [café across the street, 40 m, '-55']
+  stem:
+  - {type: paragraph, text: 'In which order do the spots rank, from strongest signal to weakest?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Alley, café, bus stop, bench'}
+      feedback: -48, then -55, -63 and -71.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Bench, alley, bus stop, café'}
+      feedback: That is the order of distance. The bench is nearest but its signal is the weakest.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Bench, bus stop, café, alley'}
+      feedback: That runs from the weakest reading to the strongest as if -71 were best.
+      trap: one-sign
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Alley, bus stop, café, bench'}
+      feedback: The café’s -55 is closer to zero than the bus stop’s -63.
+  explanation:
+  - {type: paragraph, text: 'War driving shows where a network can be picked up from outside. Walls and
+      windows matter, so the nearest spot need not be the best one.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s24'}
+- id: cy-1-3-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'On Tuesday a café’s installer added a second access point, hardware number
+      72, in the back room. It uses the café’s network name. The first one is number 71. On Wednesday
+      a barista sees both and says “Two with our name. That is an evil twin!”'}
+  stem:
+  - {type: paragraph, text: 'What should the owner do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Leave both running: number 72 is the one the installer added'}
+      feedback: Both numbers are accounted for.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Switch off number 72, since two access points share a name'}
+      feedback: Sharing a name is how one network covers two rooms.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Give number 72 a new name so customers can tell the two apart}
+      feedback: One name on both lets devices move between the rooms. Nothing needs telling apart.
+      trap: one-sign
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Report number 71, which was in place before the change'}
+      feedback: Number 71 is the café’s own first access point.
+  explanation:
+  - {type: paragraph, text: A repeated name is normal where a place has several access points of its own.
+      The mark of an evil twin is a copy that the owner did not install.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A shop’s only access point is number 31. At 14:00 every phone and tablet
+      lost the shop’s network at once, while the cabled register stayed online. A few seconds later the
+      phones joined a network with the shop’s name, sent by number 88 from a van outside.'}
+  stem:
+  - {type: paragraph, text: 'Which attacks do these facts show?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Jamming alone}
+      feedback: It explains the loss at 14:00, not the new network from number 88.
+      trap: one-sign
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: An evil twin alone}
+      feedback: A copy network does not by itself make every device drop the real one.
+      trap: one-sign
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Jamming, then an evil twin'}
+      feedback: Wireless devices failed together, and then a copy the shop did not install took them in.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'War driving, then jamming'}
+      feedback: War driving listens and records. It does not offer a network to join.
+  explanation:
+  - {type: paragraph, text: 'Attacks can be used together. Jamming knocks devices off the real network,
+      and an evil twin then offers them a copy to join.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A café’s own access points are hardware numbers 71 and 72, both named Mossgate-Cafe.
+      A regular customer’s phone keeps this record:'}
+  - type: log
+    rows:
+    - {n: 1, text: '08:02 joined Mossgate-Cafe 71'}
+    - {n: 2, text: '08:40 joined Mossgate-Cafe 72'}
+    - {n: 3, text: '09:05 joined Pellwick-Free 05'}
+    - {n: 4, text: '09:31 joined Mossgate-Cafe 93'}
+    - {n: 5, text: '09:55 joined Mossgate-Cafe 71'}
+  stem:
+  - {type: paragraph, text: 'At which row number did the phone join a likely evil twin?'}
+  answer:
+    kind: numeric
+    accept: ['4']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '2', feedback: Number 72 is one of the café’s own.}
+    - {value: '3', feedback: 'Pellwick-Free has its own name, so it is not posing as the café.'}
+    - {value: '1', feedback: Number 71 is one of the café’s own.}
+    - {value: '5', feedback: The phone is back on number 71 there.}
+  explanation:
+  - {type: paragraph, text: Compare both the name and the hardware. A copy bears the right name and comes
+      from equipment that the owner did not install.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s27'}
+- id: cy-1-3-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.B]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A stall market takes card payments on tablets over its own Wi-Fi. This afternoon
+      the tablets keep losing the network and cannot take payments. A copy of the market’s network, seen
+      this morning, has not shown in a scan since. Someone across the road is listing networks.'}
+  stem:
+  - {type: paragraph, text: 'Which should the manager deal with first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The lost Wi-Fi: it is stopping the tablets from taking payments'}
+      feedback: It is under way and it halts the market’s sales.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The copy network: it collects passwords, which is lasting harm'}
+      feedback: That would come first if it were running. It has not been seen since the morning.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The person across the road: listing networks comes before any attack'}
+      feedback: Listing takes nothing by itself, while payments are failing now.
+      trap: one-sign
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The lost Wi-Fi: it is letting someone take the card numbers'}
+      feedback: Losing the network stops traffic. It does not hand over card numbers.
+      trap: one-sign
+  explanation:
+  - {type: paragraph, text: 'Put first what is doing harm now. A copy network matters and belongs in the
+      report, but one that has gone collects nothing this afternoon, while the loss of Wi-Fi is stopping
+      sales.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: 'A gym’s wireless card is read from the top, and the first line that fits
+      is followed:'}
+  - type: list
+    style: ordered
+    items: ['A network with our name that we did not install: warn members at the door.', 'Wireless devices
+        failing together while cabled ones work: look for a source of noise.', 'Someone outside recording
+        our signal: note the time and place.', 'Anything else: log an equipment fault.']
+  - {type: paragraph, text: 'One old tablet keeps dropping Wi-Fi at the far end of the pool hall. Other
+      devices stay connected there, and the usual two networks show in the scan.'}
+  stem:
+  - {type: paragraph, text: 'Which line is followed?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Line 1}
+      feedback: No network has been added to the usual two.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Line 2}
+      feedback: Only one device drops, and the others stay on.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Line 3}
+      feedback: Nobody is reported outside.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Line 4}
+      feedback: None of the three signs is present.
+  explanation:
+  - {type: paragraph, text: 'One device with a weak link in one spot is an ordinary fault. The wireless
+      attacks show as a copy, a group failure or a survey.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s29'}
+- id: cy-1-3-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'After a bout of jamming, a diner moves its card register to a cable. Servers
+      still take orders on tablets over Wi-Fi, which send them to the kitchen screen.'}
+  stem:
+  - {type: paragraph, text: 'What could a jammer outside still do to the diner?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Stop the servers’ orders from reaching the kitchen}
+      feedback: The tablets still use Wi-Fi.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Stop the card register from taking payments}
+      feedback: The register is on a cable, which radio noise does not block.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Read the card numbers that the register sends}
+      feedback: Jamming blocks signals. It does not read them.
+      trap: one-sign
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Send the tablets’ orders to a kitchen of its own}
+      feedback: That would need a copy network. Jamming floods the radio and carries nothing.
+      trap: one-sign
+  explanation:
+  - {type: paragraph, text: A cable takes one device out of reach of radio noise. Whatever still depends
+      on the radio can still be blocked.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A museum writes a plan for finding evil twins:'}
+  - type: list
+    style: ordered
+    items: [Write down the hardware number of each access point it installs., Scan each morning for networks
+        bearing the museum’s name or one like it., Accept a network as the museum’s if its name matches
+        exactly., Tell the manager about hardware numbers that are not on the list.]
+  stem:
+  - {type: paragraph, text: 'Which step would let an evil twin pass?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Step 1}
+      feedback: The list is what the later check compares against.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: Looking for near copies as well as exact ones is sensible.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Step 3}
+      feedback: An evil twin can use the museum’s name letter for letter.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Step 4}
+      feedback: This catches copies, whatever name they use.
+  explanation:
+  - {type: paragraph, text: 'A name costs nothing to copy exactly. A check has to rest on something the
+      copy does not share, such as which equipment is sending it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A library installed access points numbered 11, 12 and 13, all named Saltmarrow-Library.
+      It treats as a likely evil twin any network from other hardware whose name is the library’s or a
+      close copy. A scan shows:'}
+  - type: table
+    columns: [Name, Number]
+    rows:
+    - [Saltmarrow-Library, '11']
+    - [Saltmarrow-Library, '40']
+    - [Saltmarrow_Library, '41']
+    - [Pellwick-Cafe, '55']
+    - [Saltmarrow-Library, '12']
+    - [Saltmarrow-Libary, '42']
+  stem:
+  - {type: paragraph, text: 'How many likely evil twins does the scan show?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '1', feedback: The names with an underscore and a missing letter are close copies too.}
+    - {value: '5', feedback: Numbers 11 and 12 are the library’s own equipment.}
+    - {value: '4', feedback: 'Pellwick-Cafe is a different name, not a copy.'}
+    - {value: '2', feedback: 'Numbers 40, 41 and 42 each fit.'}
+  explanation:
+  - {type: paragraph, text: Check the hardware first and then the name. Copies may be exact or differ
+      by a mark or a letter.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s32'}
+- id: cy-1-3-s33
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: A laptop ran a network named like a museum’s and showed a sign-in form. Visitor
+      A typed an email password into the form. Visitor B closed the form and then read sites over HTTPS
+      on the same network.}
+  stem:
+  - {type: paragraph, text: 'What does the laptop’s owner now hold?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A’s password, and a recording of B’s traffic that they cannot read'}
+      feedback: A handed the password over, and B’s pages went by encrypted.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A’s password, and B’s pages in readable form'}
+      feedback: Running the network does not open HTTPS.
+      trap: hides-everything
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A’s password, and nothing from B’s browsing'}
+      feedback: B’s traffic still went through the laptop and could be recorded.
+      trap: hides-everything
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The passwords of both A and B, since both saw the form'}
+      feedback: Seeing a form hands over nothing. B typed no password into it.
+      trap: one-sign
+  explanation:
+  - {type: paragraph, text: 'An evil twin’s owner gets whatever is typed into its own pages, and can record
+      what else passes through. HTTPS keeps the recorded contents unreadable.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s34
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Four things happen at a movie theater one week.}
+  - type: list
+    style: ordered
+    items: [Strong radio noise stops staff scanners from checking tickets., A copy of the guest network
+        collects email passwords., A walker notes where the office network can be heard., A sticker on
+        the door sends people to a copied ticket page.]
+  stem:
+  - {type: paragraph, text: 'Which one is a denial of service?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Event 1}
+      feedback: The scanners cannot be used while the noise lasts.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Event 2}
+      feedback: This takes passwords. The network goes on working.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Event 3}
+      feedback: This only listens.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Event 4}
+      feedback: This misleads people. It stops no service.
+  explanation:
+  - {type: paragraph, text: Denial of service keeps authorized users from using something. Jamming is
+      that kind of attack on a wireless network.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
