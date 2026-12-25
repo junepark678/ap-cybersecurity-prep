@@ -454,6 +454,7 @@ export interface SkillState {
 }
 export interface LearnerState {
   skills: Map<string, SkillState>;                    // every skill of the index
+  groupRate: Map<string, number>;                     // P of each group of the index, by group id [C21]
   seen: Map<string, { t: number; ok: boolean }>;      // latest answer to each item, counted or not
   flagged: Set<string>; recent: Program[];            // for the picker [C8]
   prefs: Prefs; openSets: Map<string, OpenSet>;       // open sets by device [C13]
@@ -471,6 +472,7 @@ For each counted answer or evidence record of a skill, in `(t, id)` order, with 
 
 Mock evidence uses half the weight. `W = 0.8 * W + w` and `G = 0.8 * G + (right ? w : 0)`.
 Group rate `P = (1 + sum of G) / (2 + sum of W)` over the group's skills, added in the order of the index so that every engine rounds alike. `strength = (2 * P + G) / (2 + W)`.
+`groupRate` holds `P` for every group: it is where a skill without records starts, and what placement compares.
 
 Bands: `n` under 3 is `new`; under 0.5 `shaky`; under 0.75 `building`; otherwise `solid`.
 
@@ -490,16 +492,20 @@ export function nextPick(state: LearnerState, index: TrainerIndex, plan: SetPlan
 
 A skill is a candidate only if it has a pickable item (rule 6).
 
-1. **Retry.** A skill missed 3 questions ago in this set comes back once, one level easier, as a different item. A retry without a pickable item is dropped.
+1. **Retry.** A skill missed 3 questions ago in this set comes back, one level easier than that question, as a different item. A skill has at most one retry in a set, so a missed retry does not come round again. A retry without a pickable item is dropped.
 2. **Program.** Among those switched on, the one furthest below its share of the last 50 answers: the largest `w / (sum of w) - count / length`, where `w` is the program's weight and the second term is 0 for an empty history. A program's weight is 1 and counts double from 21 days before its exam date through the date, and normally after it. Dates are compared as UTC calendar days. A set that names a program or skills stays within them.
-3. **Slot.** The rhythm `weak, due, weak, new, due, weak, due, new, weak, stretch` by position. An empty slot tries weak, due, new, stretch in that order.
-   Weak: `n` of 3 or more and not solid, lowest strength first. Due: `dueAt <= asOf`, most overdue relative to its interval first, taking step 0 as one day. New: `n` under 3 and not due, starred first, then curriculum order, so a new skill soon has the three answers its estimate needs. Stretch: solid and not due.
+3. **Slot.** The rhythm `weak, due, weak, new, due, weak, due, new, weak, stretch`. A set starts in it at FNV-1a of the set id modulo 10 and runs on from there, so that short sets reach every slot over time [C19]. An empty slot tries weak, due, new, stretch in that order.
+   Weak: `n` of 3 or more and not solid, lowest strength first. Due: `dueAt <= asOf`, most overdue relative to its interval first, taking step 0 as one day. New: `n` under 3 and not due, starred first, then lowest `n`, then curriculum order [C18]. A skill once answered comes back through the due slot anyway, at once after a miss and after a day when right, so its three answers still come soon. Stretch: solid and not due, least recent `lastT` first [C20].
 4. **Interleave.** Not the skill of either of the last two questions, unless the set was started for chosen skills. If that leaves nothing in any slot, allow the older of the two, then both, then take the next program by the ranking of rule 2. The result is null only when no allowed program has a pickable item [C14].
-5. **Difficulty.** Strength under 0.5 easy, under 0.75 medium, otherwise hard. Two misses on the skill in this set lower it one level. If a level is empty, take the nearest lower, then higher.
-6. **Item.** Never-seen items first. Then the least recently seen that is at least 30 days old, or 3 days after a miss. Then the least recently seen of all. An item is pickable if it is neither flagged nor voided and not yet in `done`.
+5. **Difficulty.** Strength under 0.5 easy, under 0.75 medium, otherwise hard. Two misses on the skill in this set lower it one level. An item is fresh if it was never seen, was last seen at least 30 days ago, or was missed at least 3 days ago. A level with no fresh item counts as empty: take the nearest lower level with one, then the higher ones [C17]. When no level of the skill has a fresh item, take the level asked, or if it has no pickable item the nearest lower, then higher.
+6. **Item.** Within that level, never-seen items first, then the least recently seen fresh one. Where nothing is fresh, the least recently seen of all. An item is pickable if it is neither flagged nor voided and not yet in `done`.
 7. **Ties** break by FNV-1a (32-bit, `Math.imul`) of `set + candidate id`, where the candidate id is that of the program, skill or item. The lowest hash wins.
 
-Placement: a placement set names its program and has at most 12 questions, at most 3 a group [C15]. First one question per group, in curriculum order. Then each next question goes to the group whose rate `P` is nearest 0.5. Distances within 1e-9 of each other are a tie, and ties go in curriculum order. The skill is the one in the group with the fewest answers in `done`, then the lowest `n`, then curriculum order. Difficulty runs per group: medium first, one level up after a right answer and one down after a miss. Skippable at any point. Its answers are ordinary `answer` records.
+A set ends after the question that crosses its time, but not before its second answer, so that one slow question does not make a set of one. A placement set has no time limit.
+
+Placement: a placement set names its program and has at most 12 questions, at most 3 a group [C15]. First one question per group, in curriculum order. Then each next question goes to the group whose `groupRate` is nearest 0.5. Distances within 1e-9 of each other are a tie, and ties go in curriculum order. The skill is the one in the group with the fewest answers in `done`, then the lowest `n`, then curriculum order. Difficulty runs per group: medium first, one level up after a right answer and one down after a miss. Skippable at any point. Its answers are ordinary `answer` records.
+
+How well placement ranks was measured by the simulation of TE1.3: 500 synthetic learners a program, each group's ability uniform on 0.25 to 0.95, the estimate being `groupRate` after the set. The mean rank correlation with the true abilities is 0.50 for `cy`, 0.40 for `bc`, 0.51 for `sat-rw` and 0.49 for `sat-math`. Ranking by the share right of the same number of medium questions, spread the same way, gives 0.50, 0.41, 0.53 and 0.53, so the limit is the number of answers more than the choice of them. Placement stays at 12 questions and 3 a group: a longer test before any practice costs more than it gives, and daily practice corrects the estimate. The tests require at least 0.35 for `bc` and 0.45 for the others.
 
 ### 3.10 Module boundaries
 
@@ -550,7 +556,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Everything else in section 3 stands as approved.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C21. Everything else in section 3 stands as approved. In the rows C17 to C20, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -570,6 +576,11 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C14 | No rule when the program or the skills are used up; New not defined by `n` | The order in 3.9, rules 3 and 4 | With content for one program only, the learner would have been offered nothing. Picker and Start button must count "new" alike |
 | C15 | Placement "10 to 12 questions", a second one in "ambiguous" groups | At most 12 a program and 3 a group, chosen by `P` | "Ambiguous" was not defined, and programs have different numbers of groups |
 | C16 | "3 answers from Pixel have not arrived" | "Some progress from Pixel has not arrived (3 records)" | `seq` counts every type of record, so the number of answers is not known |
+| C17 | A level is empty only when it has no pickable item | A level with no fresh item counts as empty | An SAT Reading and Writing skill has about 20 items a level. Over 200 days a learner of that program alone repeated 371 items within 30 days, 363 of them while another level of the skill had unseen ones. With C17 to C20 it is 160: 141 missed items back after 3 days or more, 19 with unseen items only in another skill, and none answered right while its skill had an unseen one |
+| C18 | New: starred first, then curriculum order | Starred first, then lowest `n`, then curriculum order | Three answers to one skill before the next is met is slow. With C17 to C20 together, of 50 learners with 30 skills starting from an empty log, those left with a skill unmet after six weeks went from 14 to none at 10 minutes a day, and from 50 to 5 at 5 minutes |
+| C19 | The rhythm by position in the set | It starts at FNV-1a of the set id modulo 10 | A 5-minute set holds about five questions, so it seldom reached the later slots, among them the only stretch slot |
+| C20 | Stretch skills in the order of their hash | Least recent `lastT` first | The hash order stays the same through a set, so a learner with every skill solid was given three skills in turn |
+| C21 | `LearnerState` without the group rates | It holds `groupRate` | Placement compares `P` by group, which cannot be recovered from the strengths once every skill of a group has records |
 
 **Known limits**
 
