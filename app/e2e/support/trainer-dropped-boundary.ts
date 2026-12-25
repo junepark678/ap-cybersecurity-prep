@@ -11,6 +11,11 @@ export interface DroppedControl {
   old(path: string, text: string): Promise<void>;
   /** Closes the app and opens it again, over what it has stored. */
   restart(): Promise<void>;
+  /** Stops the folder from answering a listing, until `release`. */
+  hold(): void;
+  release(): void;
+  /** Gives the folder another state, as when it is moved away. */
+  state(next: 'ready' | 'missing'): void;
   /** Starts a set that asks these questions, and opens it. */
   ask(steps: Step[]): Promise<boolean>;
   view(): SetView;

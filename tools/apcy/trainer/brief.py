@@ -55,6 +55,11 @@ def read_reports(folder: Path) -> tuple[list[dict[str, Any]], list[str]]:
     return reports, problems
 
 
+def level(strength: float) -> str:
+    """The level the app asks of a skill at that strength (ADR 0010 section 3.9 rule 5)."""
+    return "easy" if strength < 0.5 else "medium" if strength < 0.75 else "hard"
+
+
 def _latest(report: dict[str, Any]) -> int:
     return max((row["last"] for row in report["skills"]), default=0)
 
@@ -94,14 +99,15 @@ def render(root: Path, report: dict[str, Any], count: int) -> str:
     lines += ["", "## Skills, weakest first", ""]
     if report["skills"]:
         lines += [
-            "| skill | title | strength | standing | answers | wrong |",
-            "|---|---|---|---|---|---|",
+            "| skill | title | strength | asks now | standing | answers | wrong |",
+            "|---|---|---|---|---|---|---|",
         ]
-        lines += [
-            f"| `{r['skill']}` | {title(r['skill'])} | {r['strength']:.2f} | {r['band']} "
-            f"| {r['n']} | {r['misses']} |"
-            for r in sorted(report["skills"], key=lambda row: (row["strength"], row["skill"]))
-        ]
+        for r in sorted(report["skills"], key=lambda row: (row["strength"], row["skill"])):
+            strength = r["strength"]
+            lines.append(
+                f"| `{r['skill']}` | {title(r['skill'])} | {strength:.2f} | {level(strength)} "
+                f"| {r['band']} | {r['n']} | {r['misses']} |"
+            )
     else:
         lines.append("Nothing has been answered yet.")
     lines += ["", "## Missed questions, latest first", ""]
@@ -124,10 +130,11 @@ def render(root: Path, report: dict[str, Any], count: int) -> str:
         "## What to write",
         "",
         "New questions for the weakest skills of the programs above, and questions that set the "
-        "same traps in a new situation. Follow `docs/trainer-packs.md`: write them in a directory "
-        "outside the repository, have them solved blind, run `uv run apcy trainer pack`, and copy "
-        "the pack into `packs/` of the sync folder. Do not repeat a missed question, and do not "
-        "open the mock exams or their blueprints while writing.",
+        "same traps in a new situation. Put most of a skill's questions at the level it asks now. "
+        "Follow `docs/trainer-packs.md`: write them in a directory outside the repository, have "
+        "them solved blind, run `uv run apcy trainer pack`, and copy the pack into `packs/` of "
+        "the sync folder. Do not repeat a missed question, and do not open the mock exams or "
+        "their blueprints while writing.",
         "",
     ]
     return "\n".join(lines)

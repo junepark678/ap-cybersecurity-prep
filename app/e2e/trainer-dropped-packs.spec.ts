@@ -292,7 +292,7 @@ test('a folder that cannot be read is said to be so, not to hold no packs', asyn
   await expect(body(page)).toContainText(syncStates.missing.words);
   await expect(body(page)).not.toContainText(packsText.none);
   await pictures(page, shot, 'packs-folder-missing');
-  await button(page, syncStates.review.action).click();
+  await button(page, packsText.openSync).click();
   await expect(heading(page, syncText.title)).toBeFocused();
   await expect(page.locator('.Trainer')).toContainText(syncStates.missing.words);
 });
@@ -315,5 +315,43 @@ test('Continue says that the pack of the question has not loaded, and puts the q
   await expect(page.getByText(startText.packMissing)).toHaveCount(0);
   await resume.click();
   await expect(body(page)).toContainText('Made-up question 1 of the mine pack.');
+  expect(await page.evaluate(() => window.dropped!.lines('set_end'))).toEqual([]);
+});
+
+test('Continue is busy while the pack is waited for, and does not pull back a learner who has gone on', async ({ page, appUrl }) => {
+  await start(page, appUrl, { 'packs/mine.json': json(MINE) });
+  await ask(page, ['x-mine-001', 'cy-1-1']);
+  await expect(body(page)).toContainText('Made-up question 1 of the mine pack.');
+  await page.evaluate(() => { window.dropped!.hold(); return window.dropped!.restart(); });
+  const resume = page.getByRole('button', { name: new RegExp(`^${startText.resume}`) });
+  await resume.click();
+  await expect(resume).toContainText(startText.resuming);
+  await expect(page.locator('.SetBlock[aria-busy="true"]')).toContainText(startText.resuming);
+  await page.getByRole('button', { name: trainerText.skills, exact: true }).click();
+  await page.evaluate(() => window.dropped!.release());
+  await expect.poll(() => page.evaluate(() => window.dropped!.view().phase)).toBe('question');
+  await settle(page);
+  await expect(page.getByText('Made-up question 1 of the mine pack.')).toHaveCount(0);
+  expect(await page.evaluate(() => window.dropped!.nav.place())).toBe('skills');
+  await goTo(page, 'start');
+  await resume.click();
+  await expect(body(page)).toContainText('Made-up question 1 of the mine pack.');
+});
+
+test('a folder that is itself in trouble is what Start says, not the missing pack', async ({ page, appUrl, shot }) => {
+  await start(page, appUrl, { 'packs/mine.json': json(MINE) });
+  await ask(page, ['x-mine-001', 'cy-1-1']);
+  await expect(body(page)).toContainText('Made-up question 1 of the mine pack.');
+  await page.evaluate(() => { window.dropped!.state('missing'); return window.dropped!.restart(); });
+  const notice = page.locator('.TrainerNotice');
+  await expect(notice).toContainText(syncStates.missing.words);
+  const resume = page.getByRole('button', { name: new RegExp(`^${startText.resume}`) });
+  // The wait ends with the pass, far inside the five seconds a silent folder is given.
+  await resume.click();
+  await expect(resume).not.toContainText(startText.resuming, { timeout: 2000 });
+  await expect(notice).toContainText(syncStates.missing.words);
+  await expect(page.getByText(startText.packMissing)).toHaveCount(0);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await shot('start-folder-missing-412x915', 'viewport');
   expect(await page.evaluate(() => window.dropped!.lines('set_end'))).toEqual([]);
 });

@@ -19,8 +19,8 @@ export type ShelfPack = { name: string; pack: TrainerPack; refused?: undefined }
 export interface Shelf {
   /** By name. A file that is still arriving is not here, unless an earlier version of it is. */
   readonly list: readonly ShelfPack[];
-  /** Resolves once the folder's packs have been taken up, or there is known to be no folder. */
-  readonly looked: Promise<void>;
+  /** Resolves, to true, once the folder's packs have been taken up, or there is known to be no folder. */
+  readonly looked: Promise<true>;
   subscribe(listener: () => void): () => void;
   /** Takes the folder as it was listed. `reread` reads also what looks unchanged. It never throws for a file. */
   update(folder: SyncFolder, entries: readonly Entry[], reread: boolean): Promise<void>;
@@ -47,7 +47,7 @@ export function createShelf({ check, clock }: { check: (name: string, text: stri
   let list: readonly ShelfPack[] = [];
   const listeners = new Set<() => void>();
   let done = (): void => {};
-  const looked = new Promise<void>(resolve => { done = resolve; });
+  const looked = new Promise<true>(resolve => { done = () => resolve(true); });
 
   const same = (a: ShelfPack, b: ShelfPack): boolean =>
     a.name === b.name && a.pack === b.pack && JSON.stringify(a.refused) === JSON.stringify(b.refused);

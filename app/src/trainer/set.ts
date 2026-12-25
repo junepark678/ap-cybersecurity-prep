@@ -21,10 +21,10 @@ export interface SetDeps {
   /** Read at each use: dropped packs change it while the app runs. */
   index: TrainerIndex;
   /**
-   * Resolves once the sync folder has been looked into for dropped packs, or when that has been waited for long enough.
-   * None where there is no such folder.
+   * True once the sync folder has been looked into for dropped packs; false when the wait for that ran out, or the
+   * folder cannot be read. None where there is no such folder.
    */
-  packsArrive?: () => Promise<void>;
+  packsArrive?: () => Promise<boolean>;
   /** Epoch milliseconds, whole. */
   clock: () => number;
   /** That many random bytes as lower-case hex. */
@@ -185,9 +185,11 @@ export function createSetController(deps: SetDeps): SetController {
   }
   async function openSet(): Promise<{ open: OpenSet; draft: SetDraft | null } | null> {
     const open = ownOpen();
-    if (!open) return null;
+    // With no set left to continue, nothing is left waiting for a pack.
+    if (!open) { lacking = null; return null; }
     const draft = await draftOf(open.plan.set);
     if (clock() - Math.max(open.lastT, draft?.at ?? 0) <= RESUME_MS) return { open, draft };
+    lacking = null;
     // Where the record cannot be written, the set stays open and the next call tries again.
     await leave(open.plan.set, storedMs(open.plan.set, draft)).catch(() => undefined);
     return null;
@@ -338,8 +340,10 @@ export function createSetController(deps: SetDeps): SetController {
       // without it would replace the question and the typed text, or end a set that only packs have questions for.
       if (draft?.item?.startsWith('x-')) {
         const { skill, item } = draft;
-        if (!findItem(deps.index, skill, item)) await deps.packsArrive?.();
-        lacking = findItem(deps.index, skill, item) ? null : { skill, item };
+        const here = () => !!findItem(deps.index, skill, item);
+        const looked = here() || !!await deps.packsArrive?.();
+        // Gone from the folder with its answer already in the log, there is nothing of it to put back: the set goes on.
+        lacking = here() || (looked && answered.some(answer => answer.item === item)) ? null : { skill, item };
         if (lacking) return false;
       }
       pending = null;

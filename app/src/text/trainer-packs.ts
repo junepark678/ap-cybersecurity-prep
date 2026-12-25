@@ -33,6 +33,8 @@ export const packsText = {
   lead: 'A pack adds questions written for you. Put its file in the folder named `packs`, inside your sync folder.',
   /** To the Sync page, while the folder is off. */
   setUp: 'Set up sync',
+  /** To the Sync page, for any other trouble with the folder. */
+  openSync: 'Open Sync',
   none: 'No packs yet.',
   loaded: 'Loaded',
   refused: 'Not loaded',

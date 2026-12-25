@@ -2,7 +2,6 @@
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { fill } from '../../../text/trainer';
 import { packsText } from '../../../text/trainer-packs';
-import { syncStates } from '../../../text/trainer-sync';
 import { Button } from '../layout';
 import { SubPage } from '../skills/SubPage';
 import { folderTrouble } from './messages';
@@ -46,8 +45,9 @@ export function PacksScreen({ packs, sync, clock, onBack, onSync }: {
   const loaded = list.filter(pack => pack.pack !== undefined);
   return <SubPage title={packsText.title} class="TrainerSync TrainerPacks" onBack={onBack}>
     <p><Words>{packsText.lead}</Words></p>
-    {trouble ? <div class="TrainerPacks__off"><p class="TrainerSync__quiet">{trouble.words}</p>
-      <Button onClick={onSync}>{trouble.state === 'off' ? packsText.setUp : syncStates.review.action}</Button></div>
+    {/* The first look at the folder says nothing yet: neither that it is in trouble, nor that it holds no packs. */}
+    {trouble?.state === 'checking' ? null : trouble ? <div class="TrainerPacks__off"><p class="TrainerSync__quiet">{trouble.words}</p>
+      <Button onClick={onSync}>{trouble.state === 'off' ? packsText.setUp : packsText.openSync}</Button></div>
       : !list.length ? <p class="TrainerSync__quiet">{packsText.none}</p> : null}
     {refused.length ? <section aria-labelledby="packs-refused">
       <h2 id="packs-refused">{packsText.refused}</h2>

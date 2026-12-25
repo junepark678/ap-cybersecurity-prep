@@ -79,7 +79,8 @@ export async function buildReport(
     content_version: index.content_version,
     goals: state.prefs,
     skills: [...state.skills.values()].filter(({ n }) => n).map(({ skill, n, strength, band, misses, lastT }) =>
-      ({ skill, n, strength: Math.round(strength * 1000) / 1000, band, misses, last: lastT! })),
+      // Rounded down, so that a strength just under the edge of a level is not written as past it.
+      ({ skill, n, strength: Math.floor(strength * 1000) / 1000, band, misses, last: lastT! })),
     missed,
   };
 }

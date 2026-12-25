@@ -66,7 +66,7 @@ async function app(kept = device()) {
   shelf.subscribe(() => bank.drop(shelf.list.flatMap(found => found.pack ?? [])));
   const report = createReport({ log, index: bank.index, pack: bank.pack });
   const sync = createSync({ log, store, folder, clock, packs: shelf, report });
-  const sets = (packsArrive?: () => Promise<void>) =>
+  const sets = (packsArrive?: () => Promise<boolean>) =>
     createSetController({ log, store, get index() { return bank.index(); }, packsArrive, fold: foldLearner, clock, random: hex });
   return {
     log, store, folder, shared, shelf, bank, sync, sets, loads,
@@ -297,7 +297,7 @@ describe('continuing a set whose question is from a pack, in a new run of the ap
 
   it('leaves the set and what was typed as they are while the pack does not come, for the next Continue', async () => {
     const { on, pick } = await leftTyping();
-    const sets = on.sets(async () => {});
+    const sets = on.sets(async () => false);
     expect(await sets.resume()).toBe(false);
     expect([sets.lacksPack(), sets.view().phase, ends(on)]).toEqual([true, 'idle', []]);
     expect(await sets.resumable()).not.toBeNull();
@@ -320,10 +320,47 @@ describe('continuing a set whose question is from a pack, in a new run of the ap
     expect(ends(on)).toHaveLength(1);
   });
 
+  /** A set whose only answer is to a question of the pack, closed on the feedback; the pack then taken away. */
+  async function leftOnFeedback(skills: string[]) {
+    const on = await app();
+    on.drop('mine', PACK);
+    await on.pass();
+    const sets = on.sets();
+    await sets.start({ ...FOCUS, skills }, asks(['x-mine-002', 'cy-1-2']));
+    await sets.check({ kind: 'choice', given: 'a', ok: true });
+    on.remove('mine');
+    return on.restart();
+  }
+
+  it('goes on past a question that was answered, once the folder has been looked into and its pack is gone', async () => {
+    const on = await leftOnFeedback(FOCUS.skills);
+    await on.pass();
+    const sets = on.sets(() => on.shelf.looked);
+    expect(await sets.resume()).toBe(true);
+    expect(sets.view()).toMatchObject({ phase: 'question', pick: { item: 'cy-1-1-s01' } });
+    expect(sets.lacksPack()).toBe(false);
+  });
+
+  it('holds an answered one too while the folder has not been looked into, so a set only packs cover does not end', async () => {
+    const on = await leftOnFeedback(['cy-1-2']);
+    const sets = on.sets(async () => false);
+    expect(await sets.resume()).toBe(false);
+    expect([sets.lacksPack(), ends(on)]).toEqual([true, []]);
+  });
+
+  it('stops waiting for the pack when the set is closed for being left too long', async () => {
+    const { on } = await leftTyping();
+    const sets = on.sets(async () => false);
+    expect(await sets.resume()).toBe(false);
+    on.wait(13 * 60 * 60_000);
+    expect(await sets.resumable()).toBeNull();
+    expect([sets.lacksPack(), ends(on).length]).toEqual([false, 1]);
+  });
+
   it('does not wait at all for a built-in question', async () => {
     const on = await app();
     await on.sets().start(FOCUS, asks(['cy-1-1-s01', 'cy-1-1']));
-    const sets = (await on.restart()).sets(() => new Promise<void>(() => {}));
+    const sets = (await on.restart()).sets(() => new Promise<boolean>(() => {}));
     expect(await sets.resume()).toBe(true);
     expect(sets.view()).toMatchObject({ phase: 'question', pick: { item: 'cy-1-1-s01' } });
   });

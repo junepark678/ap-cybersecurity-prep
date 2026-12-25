@@ -90,6 +90,7 @@ def test_from_a_report_to_the_pack_the_app_loads(
     assert "Cybersecurity (`cy`), exam on 2027-05-10" in text
     assert "Calculus BC" not in text
     assert text.index("| `cy-1-1` |") < text.index("| `cy-1-2` |")  # weakest first
+    assert "| 0.32 | easy | shaky |" in text and "| 0.81 | hard | solid |" in text
     assert "`cy-1-1-s02` rev 1" in text
     assert f"trap `pressure-mixed`: {TRAP['wrong']} Instead: {TRAP['right']}" in text
 
@@ -122,6 +123,11 @@ def test_a_brief_is_never_written_inside_a_checkout(
         assert brief.run(tmp_path, folder, output) == 1
         assert not output.exists()
     assert "inside the git checkout" in capsys.readouterr().err
+
+
+def test_the_brief_gives_the_level_as_the_picker_does() -> None:
+    levels = [brief.level(strength) for strength in (0.499, 0.5, 0.749, 0.75)]
+    assert levels == ["easy", "medium", "medium", "hard"]
 
 
 def test_a_brief_needs_a_report_and_skips_what_is_not_one(

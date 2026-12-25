@@ -117,6 +117,10 @@ for your sync folder.
      check: {kind: blind}
    ```
 
+   **Put most questions at the level the app asks of the skill now**, which the brief gives under
+   `asks now`: `easy` below a strength of 0.5, `medium` below 0.75, else `hard`. A question at
+   another level may wait a long time to be asked.
+
    Quote any text that holds a comma, a colon or a bracket. A `trap` on a wrong option must be an id
    on the skill's `trainer/content/<program>/<skill>/sheet.yaml`; the brief names the ones that were
    fallen into.

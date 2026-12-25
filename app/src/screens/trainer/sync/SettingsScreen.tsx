@@ -45,7 +45,7 @@ export function SettingsScreen({ log, sync, packs, clock, programs, mocks, onOpe
         {mocks ? row('mocks', goalsText.mocks) : null}
       </> : null}
       {row('sync', syncText.title, sync && view ? messages(view, sync.platform, now)[0].short : null)}
-      {packs ? row('packs', packsText.title, trouble && !list.length ? trouble.short : packsState(list)) : null}
+      {packs ? row('packs', packsText.title, !trouble || list.length ? packsState(list) : trouble.state === 'checking' ? null : trouble.short) : null}
       {programs.length ? row('reset', goalsText.reset) : null}
     </ul>
   </Page>;

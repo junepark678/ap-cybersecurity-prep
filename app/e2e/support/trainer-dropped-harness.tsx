@@ -20,6 +20,7 @@ async function start(): Promise<void> {
   if (state) folder.setState(state as FolderState);
   const device = fakeDeviceHost({ name: 'Phone', platform: 'android', app: '0.1.0' });
   let runs = 0;
+  let held: Promise<void> | null = null, release = () => {};
   const element = document.getElementById('app')!;
 
   /** One run of the app, over the same private store and folder. */
@@ -27,7 +28,8 @@ async function start(): Promise<void> {
     // A closed run does nothing more with the folder: its calls stay unanswered.
     const mine = ++runs;
     const link = new Proxy(folder, {
-      get: (target, key: keyof typeof folder) => mine === runs ? target[key] : () => new Promise<never>(() => {})
+      get: (target, key: keyof typeof folder) => mine !== runs ? () => new Promise<never>(() => {})
+        : key !== 'list' ? target[key] : async () => { await held; return target.list(); }
     });
     const backend = await openBackend(createTrainerPackLoader(), { store, folder: link, device }, localStorage);
     dev = backend.log.dev;
@@ -45,6 +47,9 @@ async function start(): Promise<void> {
         render(null, element);
         await run();
       },
+      hold: () => { held = new Promise(done => { release = () => { held = null; done(); }; }); },
+      release: () => release(),
+      state: next => folder.setState(next),
       ask: async steps => {
         const skills = [...new Set(steps.flatMap(step => 'ask' in step ? [step.skill] : []))];
         const started = await backend.sets!.start({ mode: 'focus', minutes: 15, program: null, skills }, steps);
