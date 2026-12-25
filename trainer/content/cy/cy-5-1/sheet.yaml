@@ -1,0 +1,48 @@
+schema_version: 1
+skill: cy-5-1
+rev: 1
+title: "Application and Data Weaknesses"
+minutes: 6
+key_idea:
+  - {type: paragraph, text: "To name an attack, follow the text someone supplies. Into a database command: SQL injection. Onto a page as script: XSS, reflected (Type I, carried by the request) or stored (Type II, saved). Into a file path with ../: directory traversal, climbing toward the root directory. Past a memory buffer: buffer overflow."}
+  - {type: paragraph, text: "Input validation checks a value before use."}
+  - {type: paragraph, text: "To name harm: disclosed is confidentiality, altered is integrity, unusable is availability. An intruder, or injected code, gets the rights of the account it uses; an administrator has far more than a standard user. An unencrypted drive can be read elsewhere."}
+  - {type: paragraph, text: "To rate risk, weigh sensitivity, likelihood and safeguards: high, moderate or low."}
+worked:
+  - prompt:
+      - {type: paragraph, text: "A tool library’s site puts search words straight into a database command. It saves reviews and shows them to each visitor as page content. A stranger uses the search box to change return dates. Name each weakness and the property that was harmed."}
+    steps:
+      - do:
+          - {type: paragraph, text: "Follow the search words. They become part of a command that the database carries out."}
+        why: "Text that can change a database command allows SQL injection."
+      - do:
+          - {type: paragraph, text: "Follow a review. It is saved, then handed to later browsers as part of the page."}
+        why: "A script inside it would run for each reader: stored XSS, though nobody has used it yet."
+      - do:
+          - {type: paragraph, text: "Look at what happened to the return dates. They were altered, not read or removed."}
+        why: "Unapproved changes are a loss of integrity."
+    answer:
+      - {type: paragraph, text: "Search: SQL injection. Reviews: stored XSS. Harmed so far: the integrity of the return dates."}
+  - prompt:
+      - {type: paragraph, text: "A club’s server shares the folder /srv/club/site/maps. A request asks for ../../../[omitted]. Which folder does it reach, and is that the root directory?"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Take one ../ at a time: maps to site, site to club, club to srv."}
+        why: "Each ../ climbs exactly one folder."
+      - do:
+          - {type: paragraph, text: "Compare /srv with the root, /."}
+        why: "One more step would be needed to arrive at the root."
+    answer:
+      - {type: paragraph, text: "It reaches /srv, one level short of the root directory."}
+traps:
+  - id: wrong-route
+    wrong: "Matching an attack or a fix to the wrong place the text goes."
+    right: "Follow the text: database command, browser page, file path or memory buffer. Each has its own attack and its own fix."
+  - id: one-guard
+    wrong: "Trusting a safeguard for a route or a moment it does not cover, such as a sign-in for a drive taken out of its laptop."
+    right: "Ask what the safeguard acts on, when it acts and what gets past it."
+  - id: whose-rights
+    wrong: "Judging harm by a person’s job, or by who is signed in at the screen."
+    right: "The limit is what the account or program actually in use may do."
+checks: [cy-5-1-s02, cy-5-1-s09, cy-5-1-s11]
+see_also: []
