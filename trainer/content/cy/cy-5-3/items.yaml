@@ -794,3 +794,430 @@ items:
       - {type: paragraph, text: "A shared-key cipher suits a file whose writer is also its reader."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-3-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A salesperson says, “Our 256-bit keys have so many possible values that a guess can never succeed.”"}
+    stem:
+      - {type: paragraph, text: "Which correction is right?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The number of possible keys does not affect guessing time"}]
+          feedback: "More candidates mean more work on average."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Guessing succeeds faster as the number of keys grows"}]
+          feedback: "It is the other way around."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "A guess can succeed; a big keyspace makes it take far longer"}]
+          feedback: "Each guess has some chance. The size sets how long finding the key is expected to take."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A guess cannot succeed once a key is longer than 128 bits"}]
+          feedback: "No length removes the chance. It makes it very small."
+          trap: longer-key-cure
+    explanation:
+      - {type: paragraph, text: "A larger keyspace buys time. It does not make the right key impossible to pick."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A colleague says AES must be a stream cipher, because it encrypted a two-gigabyte video without trouble."}
+    stem:
+      - {type: paragraph, text: "What is wrong with that reasoning?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Stream ciphers cannot be used on files that are stored"}]
+          feedback: "Stored data can be processed bit by bit too."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "AES handles long files as a series of 16-byte blocks"}]
+          feedback: "Size does not make a cipher a stream cipher. AES works in fixed blocks however long the file."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "AES switches to a stream mode once a file is large"}]
+          feedback: "AES keeps its block size at any file size."
+          trap: two-questions
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A video is a stream, so its cipher is a stream cipher"}]
+          feedback: "What the file is called says nothing about how the cipher takes it in."
+          trap: two-questions
+    explanation:
+      - {type: paragraph, text: "Block or stream describes how the cipher takes in data, not how much data there is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A head office exchanges files with four branches using symmetric encryption. No branch may be able to read another branch’s files."}
+    stem:
+      - {type: paragraph, text: "How many secret keys does this arrangement need at least?"}
+    answer:
+      kind: numeric
+      accept: ["4"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: "1"
+          feedback: "One shared key would let each branch read the others’ files."
+          trap: two-questions
+        - value: "8"
+          feedback: "A symmetric key serves both directions, so one per branch is enough."
+        - value: "5"
+          feedback: "Head office uses the branch keys and needs no extra one of its own here."
+    explanation:
+      - {type: paragraph, text: "Each branch shares its own key with head office. A key held by two branches would open each other’s files."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A vendor says its locks are safe because it tells no one which encryption algorithm it uses. It stores the key in a file anyone on the server can read."}
+    stem:
+      - {type: paragraph, text: "What should the buyer conclude?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The files are safe while the algorithm stays secret"}]
+          feedback: "Someone with the key and some effort can find the method. The key is what was to be guarded."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The files are safe if the key is at least 256 bits"}]
+          feedback: "A long key that can be read is no protection."
+          trap: longer-key-cure
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The vendor should publish the key and hide the method"}]
+          feedback: "That reverses what has to stay secret."
+          trap: two-questions
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The files can be opened by whoever reads that key file"}]
+          feedback: "Secrecy rests on the key. Well-known algorithms are safe with a secret key and useless with an exposed one."
+    explanation:
+      - {type: paragraph, text: "An encryption algorithm combines data with a key. Guard the key."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A drone encrypts its live video with AES-128 and only just keeps up with the camera. The owner plans to switch to AES-256."}
+    stem:
+      - {type: paragraph, text: "What should the owner expect?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The same work, since the block size does not change"}]
+          feedback: "Block size stays, but the longer key takes more processing."
+          trap: two-questions
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Twice the file size, since the key is twice as long"}]
+          feedback: "The key is not stored in every block of output."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Somewhat more work per block, so it may fall behind"}]
+          feedback: "A longer key asks for more computation in both directions."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Less work, since the longer key uses larger blocks"}]
+          feedback: "The block is 16 bytes under both."
+          trap: two-questions
+    explanation:
+      - {type: paragraph, text: "More key bits mean more security and more computing, which matters on a device with little to spare."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A clerk’s recovery fails. The two commands:"}
+      - type: code
+        text: |-
+          openssl enc -aes-256-cbc -e -pbkdf2 \
+            -in slips -out slips-aes
+          openssl enc -aes-128-cbc -d -pbkdf2 \
+            -in slips-aes -out slips-back
+    stem:
+      - {type: paragraph, text: "Given that the same password was typed twice, what is wrong?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The first command leaves the original in place"}]
+          feedback: "Keeping the original has no effect on decryption."
+          trap: command-match
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The second command names a different cipher"}]
+          feedback: "Decryption has to use the cipher that encryption used: -aes-256-cbc."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The second command writes to a new file name"}]
+          feedback: "A new output name is good practice and does not stop recovery."
+          trap: command-match
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The second command reads the encrypted file"}]
+          feedback: "That is what decryption should read."
+          trap: command-match
+    explanation:
+      - {type: paragraph, text: "Compare the two lines: only the direction and the file names should differ."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A recipient’s decrypt command ends with a “bad decrypt” error. The file arrived with the same digest it had when sent."}
+    stem:
+      - {type: paragraph, text: "What should they check first?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "That password and cipher match the sender’s"}]
+          feedback: "The file is intact, so the likeliest fault is in what was supplied to open it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "That the sender chose a long enough key"}]
+          feedback: "A short key would still decrypt with the right password."
+          trap: longer-key-cure
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "That the file was not altered on the way"}]
+          feedback: "The matching digest has already settled that."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "That the output file does not exist yet"}]
+          feedback: "An existing output name would be overwritten, not give this error."
+    explanation:
+      - {type: paragraph, text: "Rule out what the evidence already answers, then check what decryption depends on."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A counselor’s notes must not be readable by the server’s administrator."}
+    stem:
+      - {type: paragraph, text: "Which measure does that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Setting the notes to mode 600 under the counselor"}]
+          feedback: "An administrator can override file permissions."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Moving them to a folder the counselor owns"}]
+          feedback: "The administrator reaches that folder too."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Encrypting them with the password kept on the server"}]
+          feedback: "An administrator can read the password and decrypt."
+          trap: longer-key-cure
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Encrypting them with a password the admin lacks"}]
+          feedback: "The administrator can open the file but gets ciphertext."
+    explanation:
+      - {type: paragraph, text: "Permissions bind ordinary accounts. Encryption with a key held elsewhere binds anyone without the key."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A file named layoffs-june-aes, encrypted with a strong password, is found on a lost USB stick. The password is not on the stick."}
+    stem:
+      - {type: paragraph, text: "What can the finder still learn?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The password, by opening the file in an editor"}]
+          feedback: "An editor shows scrambled bytes, not the password."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as the contents are encrypted"}]
+          feedback: "The name on the stick is outside the encrypted contents."
+          trap: command-match
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "That the owner had a file about June layoffs"}]
+          feedback: "Encrypting the contents does not hide the name the file was given."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Which employees the file lists for layoff"}]
+          feedback: "The names are inside the encrypted contents."
+    explanation:
+      - {type: paragraph, text: "Encryption covers what is inside the file. Choose names that give nothing away."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A volunteer has forgotten the password used to encrypt a club’s archive with OpenSSL."}
+    stem:
+      - {type: paragraph, text: "What can restore the archive’s contents?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Encrypting the archive again with a new password"}]
+          feedback: "That puts a second layer over content that is still locked."
+          trap: command-match
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "A copy kept in readable or separately keyed form"}]
+          feedback: "Without the password there is no way to derive the key, so another copy is what helps."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A password reset sent by the maker of OpenSSL"}]
+          feedback: "OpenSSL keeps no passwords and has no reset."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Running the decrypt command with a longer key"}]
+          feedback: "The key is derived from the password. Another length gives another key."
+          trap: longer-key-cure
+    explanation:
+      - {type: paragraph, text: "Encryption that keeps others out also keeps out an owner who loses the secret."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "On a shared lab PC where the next user can scroll back through earlier commands, a student encrypts a survey with -k and a password on the command line."}
+    stem:
+      - {type: paragraph, text: "What has been exposed?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The password, to anyone who reads the history"}]
+          feedback: "What is typed on the line can be saved and read back, and it opens the file."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The survey, since -k leaves the input unencrypted"}]
+          feedback: "-k passes the password. The output is still encrypted."
+          trap: command-match
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The key length, which lets the file be decrypted"}]
+          feedback: "Knowing the length does not reveal the key."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Nothing, since the output file is encrypted"}]
+          feedback: "The encryption is as safe as the password, which is now on view."
+          trap: command-match
+    explanation:
+      - {type: paragraph, text: "A password on the command line can be seen. Let the tool prompt for it instead."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s33
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.3.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A tutor sends each of 30 families their child’s report, all encrypted with the same password. Reports sometimes reach the wrong family."}
+    stem:
+      - {type: paragraph, text: "Which change keeps a misdirected report unreadable?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A longer key for the same shared password"}]
+          feedback: "Each family still knows the password that opens all reports."
+          trap: longer-key-cure
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A new shared password each school term"}]
+          feedback: "Within a term, every family can still open every report."
+          trap: longer-key-cure
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Encrypting each report a second time over"}]
+          feedback: "The same people would know both layers."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "A different password for each family"}]
+          feedback: "The wrong family holds its own password, which does not open another child’s report."
+    explanation:
+      - {type: paragraph, text: "A shared key is as private as the smallest circle that holds it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
