@@ -42,6 +42,8 @@ if [ "${SMOKE:-0}" = 1 ]; then
     --webkit-driver /kit/webdriver --drop-source /kit/drop-source --fail-on-gap \
     --report /out/report.json --artifacts-dir /out
   "$NODE" /scripts/desktop-ci/check-smoke.mjs /out/report.json
+  dbus-run-session -- "$NODE" /smoke/trainer.mjs --appdir "$work/squashfs-root" \
+    --webkit-driver /kit/webdriver --artifacts-dir /out
   exit
 fi
 

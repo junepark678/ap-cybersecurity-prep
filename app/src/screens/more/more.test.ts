@@ -41,7 +41,11 @@ describe('the licence notices Help shows (ADR 0002 section 13)', () => {
     expect(Object.keys(FONT_NOTICES).sort()).toEqual(roles.map(role => role.family).sort());
     for (const role of roles) expect(role.licence).toBe('OFL-1.1');
     for (const key of Object.values(FONT_NOTICES)) expect(text[key]).toMatch(/SIL Open Font License 1\.1$/);
-    const spelled: Record<string, RegExp> = { MIT: /MIT License$/, 'BSD-3-Clause': /BSD 3-Clause License$/ };
+    const spelled: Record<string, RegExp> = {
+      MIT: /MIT License$/, 'BSD-3-Clause': /BSD 3-Clause License$/,
+      // Taken under its MIT option, as scripts/build-app.mjs does.
+      'Apache-2.0 OR MIT': /MIT License$/
+    };
     const licences = runtimePackages();
     for (const [name, key] of Object.entries(PACKAGE_NOTICES)) {
       expect(text[key], name).toMatch(spelled[licences.get(name)!]);

@@ -1,3 +1,4 @@
+import type { VNode } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { partLetters, type Command, type Engine, type Phase, type QuestionPackage } from '../engine';
 import { LineReaderMask, useLineReader } from '../components';
@@ -16,7 +17,7 @@ import { HelpDialog, UnscheduledBreak, beneathBreak, useMoreTools } from '../scr
 import { Completion, type CompletionProps } from '../screens/completion';
 import { ExamFrame, formatClock, frameModel, TIME_UP_MS, TimeUp, timeUpMessage, type FrameModel } from '../screens/frame';
 import { CalculatorStores, useCalculatorTool } from '../calculator/ui';
-import { HomeScreen, homeModel, resolveSelection, type HomeFocus, type HomeNotice, type HomeSelection, type ImportOutcome } from '../screens/home';
+import { HomeScreen, homeModel, resolveSelection, type HomeFocus, type HomeNotice, type HomeSelection, type HomeTrainer, type ImportOutcome } from '../screens/home';
 import { InterimScreen } from '../screens/interim';
 import { ResultsScreen } from '../screens/results';
 import { SetupScreen } from '../screens/setup';
@@ -34,6 +35,7 @@ import { openablePlans, readPlanCatalogue } from '../content/plan-catalogue';
 import { EXAM_PROFILES } from '../content/generated/profiles';
 import { isPlanFile, usePlanHost, type PlanHost } from './plan-host';
 import { maxPlanFileBytes } from '../storage/plan-attempts';
+import { TrainerHost } from './trainer-host';
 
 /** How much of an attempt file over the version 2 limit Home reads to tell a legacy file from any other. */
 const FILE_HEAD_BYTES = 64;
@@ -303,7 +305,7 @@ function useHistory(session: WindowSession, plans?: PlanHost) {
  * Home (S0): the history from the storage binding, the exam cards, and every action home offers. Versioned forms (#435)
  * are listed beside the legacy ones from the plan host, which opens their setup and sittings.
  */
-function Home({ session, plans }: { session: WindowSession; plans?: PlanHost }) {
+function Home({ session, plans, trainer }: { session: WindowSession; plans?: PlanHost; trainer: HomeTrainer }) {
   const { version, entries, model } = useHistory(session, plans);
   const byId = useMemo(() => new Map(entries.map(row => [row.id, row])), [entries]);
   const [loadingExam, setLoadingExam] = useState<string | null>(null);
@@ -424,7 +426,7 @@ function Home({ session, plans }: { session: WindowSession; plans?: PlanHost }) 
     budgetWarning={!!usage && (usage.overBudget || usage.largeAttempts.length > 0)}
     notice={notice} loadingExam={loadingExam ?? plans?.loading ?? null} examErrors={examErrors}
     busy={busy || !!plans?.loading || loadingExam !== null} focus={focus}
-    selection={selection} onSelect={select}
+    selection={selection} onSelect={select} trainer={trainer}
     onChoose={choose} onResume={resume} onResults={results} onChoosePlan={superseding(plans?.choose)} onResumePlan={superseding(plans?.resume)}
     records={byId} onDelete={id => session.deleteAttempt(byId.get(id)!.identity)}
     onImport={importFile} onRetrySave={retrySave} />;
@@ -469,7 +471,7 @@ function Results({ session, questions }: { session: WindowSession; questions: Qu
  * The phase-to-screen switch (ADR 0001 section 2). Home and Setup are #90's; Results is #95's; every other phase of an
  * open attempt is the sitting's, which draws the frame or a stand-in for it.
  */
-function Screens({ session, plans, calculatorStores }: { session: WindowSession; plans?: PlanHost; calculatorStores: CalculatorStores }) {
+function Screens({ session, plans, trainer, calculatorStores }: { session: WindowSession; plans?: PlanHost; trainer: HomeTrainer; calculatorStores: CalculatorStores }) {
   useSessionVersion(session);
   const phase = useEngineState(state => state.phase);
   const examId = useEngineState(state => state.attempt?.examId ?? null);
@@ -477,7 +479,7 @@ function Screens({ session, plans, calculatorStores }: { session: WindowSession;
   const readOnly = useEngineState(state => state.readOnly);
   const dispatch = useDispatch();
   const questions = examId === null ? undefined : session.questions(examId);
-  if (phase.kind === 'home') return <Home session={session} plans={plans} />;
+  if (phase.kind === 'home') return <Home session={session} plans={plans} trainer={trainer} />;
   if (phase.kind === 'setup') return <Setup session={session} examId={phase.examId} />;
   if (phase.kind === 'results' && questions && session.resultsAnswers()) return <Results session={session} questions={questions} />;
   if (questions) {
@@ -492,7 +494,7 @@ function Screens({ session, plans, calculatorStores }: { session: WindowSession;
 }
 
 /** One window's session for the page's whole life: the engine, the storage binding and the 250 ms ticker. */
-function Window({ exams, plans }: { exams: CatalogueEntry[]; plans?: PlanHost }) {
+function Window({ exams, plans, trainer }: { exams: CatalogueEntry[]; plans?: PlanHost; trainer: HomeTrainer }) {
   const [session] = useState(() => createWindowSession(exams));
   const [calculatorStores] = useState(() => new CalculatorStores());
   useEffect(() => {
@@ -500,7 +502,22 @@ function Window({ exams, plans }: { exams: CatalogueEntry[]; plans?: PlanHost })
     void session.prepare();
     return () => { stop(); session.dispose(); };
   }, [session]);
-  return <EngineContext.Provider value={session.engine}><Screens session={session} plans={plans} calculatorStores={calculatorStores} /></EngineContext.Provider>;
+  return <EngineContext.Provider value={session.engine}><Screens session={session} plans={plans} trainer={trainer} calculatorStores={calculatorStores} /></EngineContext.Provider>;
+}
+
+/**
+ * The Trainer over the window (#531). The window stays mounted and hidden beneath, as under a plan sitting, so its
+ * clocks and records go on; coming back puts focus on Home's Trainer button.
+ */
+function useTrainer(): { home: HomeTrainer; screen: VNode | null } {
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const returning = useRef(false);
+  useLayoutEffect(() => {
+    if (!open && returning.current) buttonRef.current?.focus();
+    returning.current = open;
+  }, [open]);
+  return { home: { buttonRef, onOpen: () => setOpen(true) }, screen: open ? <TrainerHost onHome={() => setOpen(false)} /> : null };
 }
 
 /**
@@ -514,14 +531,24 @@ export function Root({ catalogue, planCatalogue }: { catalogue: unknown; planCat
   const reading = useMemo(() => catalogue === undefined ? null : readCatalogue(catalogue), [catalogue]);
   const exams = reading?.ok ? reading.exams : catalogue === undefined && entries.length ? [] : null;
   if (!exams) return <App catalogue={catalogue} />;
-  if (!entries.length) return <Window exams={exams} />;
+  if (!entries.length) return <LegacyWindow exams={exams} />;
   return <PlanWindow exams={exams} entries={entries} />;
+}
+
+function LegacyWindow({ exams }: { exams: CatalogueEntry[] }) {
+  const trainer = useTrainer();
+  return <>
+    <div hidden={!!trainer.screen}><Window exams={exams} trainer={trainer.home} /></div>
+    {trainer.screen}
+  </>;
 }
 
 function PlanWindow({ exams, entries }: { exams: CatalogueEntry[]; entries: Parameters<typeof usePlanHost>[0] }) {
   const plans = usePlanHost(entries);
+  const trainer = useTrainer();
   return <>
-    <div hidden={!!plans.screen}><Window exams={exams} plans={plans} /></div>
+    <div hidden={!!plans.screen || !!trainer.screen}><Window exams={exams} plans={plans} trainer={trainer.home} /></div>
     {plans.screen}
+    {trainer.screen}
   </>;
 }

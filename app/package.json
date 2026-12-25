@@ -24,6 +24,7 @@
     "check": "node scripts/keymap.mjs --check && pnpm gen && pnpm lint && pnpm type-check && pnpm test && pnpm test:desktop && node scripts/build.mjs && node scripts/check-desktop-config.mjs && node scripts/check-no-python.mjs"
   },
   "dependencies": {
+    "@tauri-apps/api": "2.13.0",
     "ajv": "^8.20.0",
     "preact": "^11.3.0",
     "prosemirror-commands": "^1.7.2",

@@ -47,9 +47,13 @@ def test_runtime_packages():
     for package, version, licence, credit, filename in rows("Web app libraries"):
         name = package.strip("`")
         listed.append((name, version))
-        assert f"'{name}, {labels[licence]}'" in catalogue
+        # A package under a choice of licences names the one taken, then the choice.
+        taken, _, choice = licence.partition(", elected from ")
+        assert f"'{name}, {labels[taken]}'" in catalogue
         assert credit
-        assert filename == ("`license`" if name == "require-from-string" else "`LICENSE`")
+        names = {"require-from-string": "license"}
+        assert filename == f"`{names.get(name, f'LICENSE-{taken}' if choice else 'LICENSE')}`"
+        assert not choice or taken in choice.split(" OR ")
     assert sorted(listed) == sorted(runtime)
 
 

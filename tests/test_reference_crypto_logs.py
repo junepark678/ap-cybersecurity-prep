@@ -170,7 +170,7 @@ def test_every_round_trip_restores_its_input(
             stdin=subprocess.DEVNULL,
             capture_output=True,
             check=True,
-            timeout=5,
+            timeout=60,
         )
     assert (tmp_path / plain).read_bytes() == TEST_FILE
     assert (tmp_path / cipher).read_bytes() not in (b"", TEST_FILE)

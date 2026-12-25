@@ -1,0 +1,588 @@
+schema_version: 1
+skill: sat-rw-s-01
+reviews:
+- item: sat-rw-s-01-s01
+  rev: 1
+  hash: 26bdcfb019c67013142952e9da41d4f59ed677f85d9a8e876f200aadd932f9d0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Herrera has six novels, so the title says which one is meant and takes no commas.
+- item: sat-rw-s-01-s02
+  rev: 1
+  hash: a07118d19adbc59f6a9d329dfc6cd90a6e2f8bc0a4b4ce6a2ff433ad109a3f73
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s03
+  rev: 1
+  hash: 80db1779b8aa8b5b27399a97acd50bb97b78e915a38f0ac7d24bbcb62ad6866b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s04
+  rev: 1
+  hash: 012e7aae0efb4e5db3b7be652a6346556d52a87425be8ed0c4f3762f912b37e1
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s05
+  rev: 1
+  hash: 8b4477e1ae78ad4e613eac3f783a12c0f8cd4197155a8edc08b7961d4cb0ae59
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s06
+  rev: 1
+  hash: 436539b6d55b4ce69fcaab7591d77e29f07a5a7ac6529fae84d93d30e78284e5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The words before the mark begin with “Although” and cannot stand alone, so a semicolon cannot
+      follow them.
+- item: sat-rw-s-01-s07
+  rev: 1
+  hash: 613f451b7b28f022decbe52c8121766b831a251dc101af67d4d6991a0e2ceb1b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The second clause, about one afternoon’s flood and centuries of settling, supports “not annual”,
+      so there is nothing for “however” to oppose there.
+- item: sat-rw-s-01-s08
+  rev: 1
+  hash: 7c785f3ccae64f8c1be0973b3f3706b79503980650849d7679e7fa73c76a0ebd
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s09
+  rev: 1
+  hash: e346b74d3f6db8ee2cff4c2b52216745ba3fbf7fe63eb5e90b244d70523e7d7b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s10
+  rev: 1
+  hash: 3ef1d430ec194dd01c95bb0b4050f8ada06061c70aebad694c0f55cf4c1d9673
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s11
+  rev: 1
+  hash: 1acbd2c9aebc11f6d102ff6f3fa065c0ff13039a6434afb97d646c67fbd80277
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s12
+  rev: 1
+  hash: 3632b628a44116275f3d69d1aae7f90f3b79bceef260296b487246da8bc214d6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s13
+  rev: 1
+  hash: 88d365cbeee0cef5cd6e6b0bb112996e81b84e19b2b512d1bb708eb2198be15b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s14
+  rev: 1
+  hash: 35e1010151e0caf49c80165b0a52cc5b9e2ed4f202cd6ac89a6fe1d593fd61db
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s15
+  rev: 1
+  hash: 5e5f73c6ca54ca33cc6e02733d18853c836e54f9638d33432895f99f1e1fc279
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s16
+  rev: 1
+  hash: 617c28a805b654848088940930bb6c7eca402131640f836c7382dcd710399d82
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s17
+  rev: 1
+  hash: f53443fcdbc611a8df3b4a17344372877dfa7e9cf6688ea564573278083daaae
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s18
+  rev: 1
+  hash: 668fe04a625523c1654640e91b67192759792614471a7456a450f257622a153b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s19
+  rev: 1
+  hash: dd868ef505c08535fc15f5deff2e44393dc005fd66c2929af645e8d76e394a71
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s20
+  rev: 1
+  hash: faa47bbfd8dcbb7215754e208d72c3004d01db34091a23ca16836c0c97e47317
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s21
+  rev: 1
+  hash: acb2df0994a40210519386d414fff94b50cc5543e1c06b5a0890377f0bac5609
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s22
+  rev: 1
+  hash: 1d02b61a47b402e77af22117dc8bb914836a6c838b63525da910d323e9eeea0e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s23
+  rev: 1
+  hash: 2882f595b5f520dc98d21adc2ed3825af2a07edbdff4682b960055f6e4f0c144
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s24
+  rev: 1
+  hash: e7dad6e5685fc9aa2a52ebe066de18dc3efefc13c2d670849de738fa050ae3dd
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s25
+  rev: 1
+  hash: a39ea9bfb46c109770cb8eec876e50fafb049ec7639c8958cfa105d3b382cccb
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s26
+  rev: 1
+  hash: 4acf49512b66db434d416f88b544a603fb86a7fc6189eb2017b92610fe728f5c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The second clause, spawning all summer, supports “does not wait”, so there is nothing for “however”
+      to oppose there.
+- item: sat-rw-s-01-s27
+  rev: 1
+  hash: f30b006e53b0bc4fa0c0345143877e34752beed4f5ed2f5994228070c0e2781c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s28
+  rev: 1
+  hash: 8b3f62875bb64c00df77502b333ee66054eafcc5983064d65be4776f7f143c8d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “Each singer relying on the others” has no full verb, so after a period it would be a fragment.
+- item: sat-rw-s-01-s29
+  rev: 1
+  hash: a924615bd49c816dc46e1a18e08fdb9f628df47e171f2a721abc48f7dfb596fc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s30
+  rev: 1
+  hash: 9ce480816757048a1d39d36788b2125d73ae7f6d76ce69f6c8591997ce4634cc
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s31
+  rev: 1
+  hash: 8c3c95c06e626e7fc3067a1342112c3d5a37757cda033f8322c67c40429007f0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s32
+  rev: 1
+  hash: 49f447bdc5878b678ca8d052c9b7a2dad0bc34a60ad5eb98495eee34394afbe7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s33
+  rev: 1
+  hash: fb18bab4e297ce702c2a6cd6b3d8486c52104fd6b4b1b7740d459b25aa0d9042
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s34
+  rev: 1
+  hash: 947463dd792ff9481525a82cb30677a26ba0c9dbb2299d2ad17080f4a4c0e569
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s35
+  rev: 1
+  hash: 4c571933e32fd8a800784971b30f566af4c2f76bc953abe1a9995e641ca1c7ad
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s36
+  rev: 1
+  hash: d02efdd87baf596e782164102a999173e4aaf334062cf4b0aaaff18874583980
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Everything up to “green” is still inside the opening “If” clause, so a period there leaves a
+      fragment.
+- item: sat-rw-s-01-s37
+  rev: 1
+  hash: ea839c71db05c72000c6bbefb705c93d36d901a88a8cc1530f154c0679f34962
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s38
+  rev: 1
+  hash: e735ca3154d4d7337131a5e3536c3bee74899d43767f85ba01fe206d6f96759a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s40
+  rev: 1
+  hash: 5c14f9316fb6d3deb980cd9612c8aab35b5c8aaa228100a25326f4c7fa3f8fc1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The list of crops is closed by a dash after “sheep” and the sentence then goes on, so it has
+      to open with a dash and not a colon.
+- item: sat-rw-s-01-s41
+  rev: 1
+  hash: 991d501968333a458c51869be693bad16771085827c4ae5c55bb2a24f6d51b47
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s42
+  rev: 1
+  hash: 1239782c6b13e817f707a8fd66470af724ca19caf707c5e8171bfd4dbeb6cd03
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s43
+  rev: 1
+  hash: 26807071ae2de643c91bd56e4358f7eb089d61e73bb3a5d835ce9830a40e23aa
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s44
+  rev: 1
+  hash: 72b68cbfec1502f1578a741f0378c843a7c90dc818109f2565785824059ba516
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s45
+  rev: 1
+  hash: f2af6eb21f9e902f44e08cb49af64533da98b707fa3a044018875f3d95fac58a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: hard'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The second clause, about a lost afternoon returning, supports “another matter”, so there is nothing
+      for “however” to oppose there.
+- item: sat-rw-s-01-s46
+  rev: 1
+  hash: 3fe91714f9d76ba9eb153f63c5e5a6f5870bffa16ef896149c23c3c26d24fef9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The words up to “pocket” have no subject or main verb, so a period cannot end them.
+- item: sat-rw-s-01-s47
+  rev: 1
+  hash: e78ead3a2c90ef53a538dcd688eb622e17322d314d803d9880cbc86d77abab92
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s49
+  rev: 1
+  hash: c344fa6cac183b7cc45d68b612ebfe207ec5ec6a42735d2e6759ea47e72dcb08
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s51
+  rev: 1
+  hash: 3c657ddbd08513c88207f01e21275e8dcc6c8bda843b54a3000dff1007d85706
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s52
+  rev: 1
+  hash: 2e00d275667748d15b4aec4d060797c180fb91258e56a04098783fd4413c6996
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s53
+  rev: 1
+  hash: a8291403e04fab00ce6f2b1bd0ada5f46754225ccd1ed4e765a1dd3d3996f2a8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The second clause, about the colored flecks, supports “did not”, so there is nothing for “however”
+      to oppose there.
+- item: sat-rw-s-01-s54
+  rev: 1
+  hash: 5e0370414fa8df35ba05e167909a429073cf4bf7d35fbcf9ff30f118ab56363e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The words up to “straw” are an opening “After” clause and cannot be a sentence of their own.
+- item: sat-rw-s-01-s55
+  rev: 1
+  hash: 7e0776828036a86d5e108ff3c7a16e0a0eb4a3c18cedad3383d1f66495df03e2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s56
+  rev: 1
+  hash: e74f9f11c4390e9164b2377e88903f07e168a40566cb4b6e857c6bb2cde018ea
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s57
+  rev: 1
+  hash: a37d4059a4131dc7a2e40c5dcfeaf64d0a374ac21fad4197fa398d02403a5631
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s58
+  rev: 1
+  hash: de38d1532fd461e2765dc389dd68f8a95f398a86faced6477fec8f06e90af52b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s60
+  rev: 1
+  hash: d752ee40165a2c8c8df906109017b6d221a914580d2e0444027a9d3c8ccbd92b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s39
+  rev: 1
+  hash: 3a13ebb9f774fabe9b87ce95cb407cb1850646da96f0d2a7c8bd00e2f64a19be
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s48
+  rev: 1
+  hash: 974f93a5e2c45b9d8ab8048fd116bdef09f7767fa76f32ce24847e5e06b7219b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: a. level: medium; B is also formally acceptable if ‘called Rain Walker’ is treated
+    as a nonessential parenthetical, with both commas enclosing it.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Only the name tells which of the three horses is meant, since “only the horse has had its back
+      rubbed bright” points to none of them, so the words are essential and take no commas.
+- item: sat-rw-s-01-s50
+  rev: 1
+  hash: 08f42e61a4fcbe0b5586b9b4bc39f60ddab3185925969245962155dfbf3b6542
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s59
+  rev: 1
+  hash: 353b734b2f061681adb6330a06ec0caec0266e5f6283432a547adaa5d0e4603b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null

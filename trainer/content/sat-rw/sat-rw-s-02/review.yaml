@@ -1,0 +1,554 @@
+schema_version: 1
+skill: sat-rw-s-02
+reviews:
+- item: sat-rw-s-02-s01
+  rev: 1
+  hash: f4a59a064bd4e5aa3a66e9be280365df78e2fa12732cd2c102212267e218a771
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s02
+  rev: 1
+  hash: 94ea3c9d3b53f53ae8de3c05462e18b90bf18e3cf21ec81d63d6150cd129321f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s03
+  rev: 1
+  hash: 3809c25aa96dae34480bf828793316bdc987b0f20ac815e306483b6006ada2b2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s04
+  rev: 1
+  hash: 60339fb90e4606fdb95b03f9934fba77902eec6b35cadc0e4a3fb4be9bee6078
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s05
+  rev: 1
+  hash: e928685037ab780e2d80d57b19c99b5f2a719785b85096de4f9ba09ae6425256
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s06
+  rev: 1
+  hash: 12ac7fdf4325578d6f9af03f4d4fc7c45092e6367030cff1d5920d431d32253b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s07
+  rev: 1
+  hash: 522d270aa389845452a400aa4c4c96d4d2d83aac701201d262a0c1df59f3f79d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s08
+  rev: 1
+  hash: b0d9db5fa6c2671269fa1bffc2a1020ce9ba39c6e77b9e0106393e4c97122e7e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s09
+  rev: 1
+  hash: 25df438a30a6223799e4e5aec4a29c0af4141af98eb965b7863ad2bea6b7b230
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; The plural subject “three clay storage jars” follows an inverted clause.'
+  ruling: null
+- item: sat-rw-s-02-s10
+  rev: 1
+  hash: 899ca5a00b81962a1e96e93bdfd0c93527468f478bfc79ec0a1cee93944433cc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s11
+  rev: 1
+  hash: 63ebaa697e56d4cd0afac0052cf10198eed4250cee3aa2ea7eec4ceb21384f35
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s12
+  rev: 1
+  hash: 897be7ebc8b1924c92249e85f3ecac7ca6e3c3dafb9f57aea33f463e99c7fabc
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; The five-hour interval runs from midnight to the present moment, calling for present
+    perfect progressive.'
+  ruling: null
+- item: sat-rw-s-02-s13
+  rev: 1
+  hash: 7daea2e20ba4d5b2ff62416069a38f1017cc6bb0c970c9f7967a065af4725e44
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s14
+  rev: 1
+  hash: 1f52f56d94f6a2af40df9077de28dc40b25196810fd5ee8852496007e43ea9e2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s15
+  rev: 1
+  hash: fbd64bc6f323fb68348ffe2e64b1851b2e567e59fd9e3045aa4cd1d840dcc7f2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s16
+  rev: 1
+  hash: b2f87861d05f4688760be6cc0595da6dbd8bd9bef4c96fd38f2a194aee4fdb0e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s17
+  rev: 1
+  hash: 0e6bc145dc725f62dea530555736efb30689b0a2b62fb5c52261d7b8599caa84
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s18
+  rev: 1
+  hash: 42874fba1df3f807ee8269b3b4bc2c89c13d34b96445503cdbd9184cfe66950d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; The participial phrase must describe the student who is sketching.'
+  ruling: null
+- item: sat-rw-s-02-s19
+  rev: 1
+  hash: 7b4d170ff6128535ba45b536731809a0b9c3dede1055e196e18d2abd0eafe378
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s20
+  rev: 1
+  hash: 571b6624133a0db8813c9d8efed960e1517c01b95b197bec5948a169c542e631
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s21
+  rev: 1
+  hash: 1469b330e584493ed82248223d5e29007f7ec2bc481b4df1c5645ae2e41e81c9
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; The inverted existential clause takes singular “is” to agree with “one answer.”'
+  ruling: null
+- item: sat-rw-s-02-s22
+  rev: 1
+  hash: 7d95c2513ec3e6e89dc91793b11ab4d0d6ee59ca7a5d856b05a381eb1ead434e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s23
+  rev: 1
+  hash: 73e474cc85fb7b56c555d7e5b50a6341eb20e45957f11162fd8e13dbcf3e6cfe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Two clauses and five nouns stand between the subject and its verb.
+- item: sat-rw-s-02-s24
+  rev: 1
+  hash: 9a526fc0cb2464eda740c769cc5bb2883a3e3d0bd5ac409df178625f6c47fee3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; “Captured” must describe the collection of calls; the sentence does not say the
+    students or Haddad were captured.'
+  ruling: null
+- item: sat-rw-s-02-s25
+  rev: 1
+  hash: 496755ab288b6721d61ccb3248c3edf21b577f52e87f9ac8eeaf64db322be8fd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s26
+  rev: 1
+  hash: a5736c3f30f4d3256655368d7fd956705f24f4ef13687fb0119723384c34cae8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s27
+  rev: 1
+  hash: 827ddf5e0f69d4b9805ec3beefeb7646ae1c10d355998b70acfb0487311e4efa
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s28
+  rev: 1
+  hash: 15619edf8ad8e822c62deaded9fc2ba3feb87d567b2d60fd341bb097cfc6776d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s30
+  rev: 1
+  hash: 2d160d3ad9ca13ae21cba7a66f0eea8c36ac1ef78a092bec9fb04b06084f9d31
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s31
+  rev: 1
+  hash: 784a63f8de9c13fa79c826f5971855f2dd681487390795b531d8617b6db14ede
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; In the inverted clause, “the dozen hemp ropes” is the plural subject.'
+  ruling: null
+- item: sat-rw-s-02-s32
+  rev: 1
+  hash: 434c7c33123bc0aa3c4c57ae38b0ad18345999d243c2a21a370f536aea57c7e4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s33
+  rev: 1
+  hash: 9bff435b21aa3ce75576c47677229ce7fcf32e2f1635b4352b5998a666bd8dad
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s34
+  rev: 1
+  hash: c923f8dc4c308e381c08e5cc887d9a2d7e0c3a03261ddbd3bbab08974b868031
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s35
+  rev: 1
+  hash: 9610d82707c5537820abeb1de50ef1bb1b119dd2b46d739db20802c4b0ee8b9d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s36
+  rev: 1
+  hash: cf9ad64b6518e945dd79baeb6fa1bc269b94053040f9d101d1f2fe23921457b0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s37
+  rev: 1
+  hash: 553ff05aa23f50c4dd3a35ff15e785b8d2e8e33746447cc6b56722dd92fb2c2d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s38
+  rev: 1
+  hash: baf3534e06c8ede0bbd2620e90173aa9e7a519cce486ac9161a6f8790d3c1e29
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s39
+  rev: 1
+  hash: 851efdafc72c4a15e982f685924d9e192da3cd65a9c1502c6d0ea004a8dce883
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s40
+  rev: 1
+  hash: 6851434b13acf88e42cd0d421cd6fb6fed3b52ba64a4b297271378540a52e8b4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s41
+  rev: 1
+  hash: 7dcd3a7d5554c18714032fcccfcb84ef68dd483de344a5c6d39ff178b52736e5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s42
+  rev: 1
+  hash: 53c07c0510868f64e9828170aa80e9afb6ce7f2fde2308d8c18bba74cde13a8c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s43
+  rev: 1
+  hash: 1c5e787930f5f95d73978b17637272a296b8ca60488cd71b64a759810ebae152
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; The three listed steps need parallel gerund forms.'
+  ruling: null
+- item: sat-rw-s-02-s44
+  rev: 1
+  hash: 70fcf9b2be4f61d53b6a28252f7b5ec3f1d31e767164315b99ee39278693c784
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s45
+  rev: 1
+  hash: f4c2b6fdd93e4a0e6fcc3a91ca411d0f4801d7df8be89dae35d70ef86f55991c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s46
+  rev: 1
+  hash: 14dbcda12f44c5aac9393efc73424fe8e88ec39055759ad915a8ec620d330220
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s47
+  rev: 1
+  hash: d31403bb72473b60d4ac289bf967d6848b46d59c0cde764581d55ed9da7976dd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s48
+  rev: 1
+  hash: b6c333da7a1811194839c67395cf722cc013c42d8b71033380e79fb79d0f9fe2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; “Working in pairs” must describe the volunteers doing the translation.'
+  ruling: null
+- item: sat-rw-s-02-s49
+  rev: 1
+  hash: 835a3af754e9a220937d5d9112cb499d749bf3e736b6aea7549eabd9f6b62eb9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s50
+  rev: 1
+  hash: e2f68c727fdbd9fc18669ab0efbe4ff0cea1c99cf20008bda27dab54a83d0231
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s51
+  rev: 1
+  hash: fcb88d398c3bbd5b8b4aaa018c04df88ffcfdfd750378d53b3b1f9f6f83c549d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; The production continued for eleven months before the past event when hail tested
+    the panels.'
+  ruling: null
+- item: sat-rw-s-02-s52
+  rev: 1
+  hash: cbbd9e8d992cd632b2913bdb028904db709e844cd8061e208207d43bb8b9a2d6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: hard; The participial phrase describes the set of songs, which had been hidden before
+    the librarian uncovered it.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The sentence already has “turned out” as its main verb, and “had been hidden” would add a second
+      full verb inside the commas with no word to join it.
+- item: sat-rw-s-02-s54
+  rev: 1
+  hash: a88b3b0d1ae2bd205f446255058b446d94969ad5bf7e79d2944396c415982535
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s55
+  rev: 1
+  hash: 3691c83ae1ac64586c7b1f70d501fec6fe1705211cea631d692f0daa2f82634a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s56
+  rev: 1
+  hash: c65d7d43ca9968dbb42aa9000af82b8667ff79b9cc297cc6e2f3f9775230110c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s57
+  rev: 1
+  hash: 7de1abbdc2527c631805af0eb2812e410d8bdcb6bfb61b98e041808f7367fe47
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s59
+  rev: 1
+  hash: 0d9bd0c0196a7ebd8b38acfbb98d0102f25e63eb8e06ddd009738937940fdd5e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-02-s60
+  rev: 1
+  hash: e80aa460a482e6202ea49a4963fbd66f9f63b8b552833d872bcd7bb3e3bf6058
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s29
+  rev: 1
+  hash: e9b56e4881a00f26422fe19262002b17d633f14f9f7f78f5589a2455f3fe2083
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-02-s53
+  rev: 1
+  hash: 19a05766c92bda9297f1fd63527e8712e16a4d8313f4c8b499577789d53735cc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-02-s58
+  rev: 1
+  hash: 15543bf05973ea67f0d655313b41dd585b9b6c115c5df62389456d329d6dd819
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null

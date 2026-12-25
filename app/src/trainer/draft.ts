@@ -44,6 +44,8 @@ export function draftFile(store: PrivateStore) {
       const text = draft ? `${asciiJson(draft)}\n` : '';
       return queue(() => store.replace(PATH, text));
     },
+    /** The draft as it stands, answered or not, dropping nothing: the time it counted still holds after the answer. */
+    peek: (): Promise<Draft | null> => queue(async () => parse(await readPrivate(store, PATH))),
     /** The draft to come back to, or null. One whose question was answered is cleared. */
     load: (log: EventLog): Promise<Draft | null> => queue(async () => {
       const draft = parse(await readPrivate(store, PATH));

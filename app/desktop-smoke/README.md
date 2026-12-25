@@ -63,6 +63,17 @@ in `$APCY_DESKTOP_CACHE/smoke/latest` points to the directory with
 `--only` run can help diagnose a failure but cannot qualify the build.
 Run the harness tests from `app/` with `node --test desktop-smoke/*.test.mjs`.
 
+## The Trainer's commands
+
+`trainer.mjs` drives the same development AppImage for the native bridge of ADR 0010 section 3.7: the message
+fallback under the unchanged policy, the private store, the GTK folder chooser (answered with `xdotool`), the sync
+folder, and what a relaunch from a second copy of the AppDir keeps. `tools/desktop-linux.sh smoke` runs it after the
+shell checks, with the same options:
+
+```sh
+dbus-run-session -- node desktop-smoke/trainer.mjs --appdir <extracted AppImage> --webkit-driver <wrapper>
+```
+
 ## What isolation means here
 
 On Linux the app starts with `HOME`, `XDG_DATA_HOME`, `XDG_CONFIG_HOME`,

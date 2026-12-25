@@ -8,6 +8,7 @@ import {
 } from './support/sitting.ts';
 import type { Snapshot } from '../src/engine/index.ts';
 import { t, text } from '../src/text/catalogue.ts';
+import { trainerText } from '../src/text/trainer.ts';
 
 /**
  * Home (S0), setup (S1) and Resume, #90, in the built app over HTTP in both browsers. Every sitting is written by the
@@ -485,8 +486,10 @@ test('home and setup work from the keyboard and focus returns where the student 
   await page.clock.setFixedTime(EPOCH);
   await openHome(page, appUrl);
   const focused = () => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
-  // The development build's fixture plan forms (#435) add programs, so the program choice comes first, and this
-  // program's plan cards follow its legacy cards.
+  // The Trainer's button (#531) is in the header. The development build's fixture plan forms (#435) add programs, so
+  // the program choice comes next, and this program's plan cards follow its legacy cards.
+  await page.keyboard.press('Tab');
+  await expect(button(page, trainerText.homeOpen)).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('radio', { name: text.programLegacy })).toBeFocused();
   await page.keyboard.press('Tab');
