@@ -585,6 +585,55 @@ def by_cases(rows: Sequence[tuple[str, str]], **constants) -> Callable:
     return function
 
 
+# -- graphs of straight segments, read from their long description -----------
+
+
+def segments(description: str) -> list[tuple]:
+    """The pieces a figure's long description states, as ``(x1, y1, x2, y2, left, right)`` where
+    ``left`` and ``right`` say whether that end belongs to the graph."""
+    text = description.replace("−", "-")
+    end = r"\((-?\d+), (-?\d+)\)"
+    said = r"(?:(closed|open) at its {} end)"
+    found = []
+    for part in text.split(": ", 1)[1].rstrip(".").split("; "):
+        if single := re.fullmatch(rf"a single closed point at {end}", part):
+            x, y = (Fraction(v) for v in single.groups())
+            found.append((x, y, x, y, True, True))
+            continue
+        row = match(
+            rf"from {end} to {end}(?:, {said.format('left')}(?: and {said.format('right')})?)?"
+            rf"(?:, {said.format('right')})?",
+            part,
+        )
+        ends = [Fraction(v) for v in row.groups()[:4]]
+        left, right, alone = row.groups()[4:]
+        found.append((*ends, left != "open", (right or alone) != "open"))
+    return found
+
+
+def graph_value(pieces: list, x) -> Fraction | None:
+    """The value of the graph at x, or None where it has none."""
+    found = set()
+    for x1, y1, x2, y2, left, right in pieces:
+        if x1 < x < x2:
+            found.add(y1 + (y2 - y1) * (x - x1) / (x2 - x1))
+        else:
+            found |= {
+                y for at_, y, drawn_ in ((x1, y1, left), (x2, y2, right)) if at_ == x and drawn_
+            }
+    if len(found) > 1:
+        raise ValueError("two values at one point")
+    return found.pop() if found else None
+
+
+def graph_side(pieces: list, x, side: int) -> Fraction | None:
+    """The limit of the graph at x from one side (-1 left, 1 right), or None off the graph."""
+    for x1, y1, x2, y2, _, _ in pieces:
+        if x1 < x2 and (x1 < x <= x2 if side < 0 else x1 <= x < x2):
+            return y1 + (y2 - y1) * (x - x1) / (x2 - x1)
+    return None
+
+
 # -- guessing ---------------------------------------------------------------
 
 PLACES = ("smallest", "second smallest", "second largest", "largest")

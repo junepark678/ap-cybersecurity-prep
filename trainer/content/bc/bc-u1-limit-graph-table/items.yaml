@@ -1,0 +1,112 @@
+schema_version: 1
+skill: bc-u1-limit-graph-table
+items:
+  - id: bc-u1-limit-graph-table-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 30
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/meeting.svg
+        sha256: 236336291a203da846a8bd9ef26e8dcfdea5e2e91887f46dcfda5a70b1885dd4
+        alt: 'Graph of f in two segments that meet at an open circle at x = 1, with a separate filled point above it.'
+        long_description: 'The graph of f is made of straight segments: from (−3, 4) to (1, 0), closed at its left end and open at its right end; from (1, 0) to (4, 3), open at its left end and closed at its right end; a single closed point at (1, 3).'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'What is \(\lim_{x \to 1} f(x)\)?'
+    answer:
+      kind: numeric
+      accept: ['0']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '3', feedback: 'This is \(f(1)\), the filled point. The limit follows the graph around it.', trap: value-not-limit}
+        - {value: '1', feedback: 'This is where \(x\) goes. The limit is the height the graph heads to.'}
+    explanation:
+      - type: paragraph
+        text: 'From both sides the graph heads to the height 0. The filled point at \((1, 3)\) gives \(f(1)\) and does not change the limit.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_limit_graph_table:s01'}
+  - id: bc-u1-limit-graph-table-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = \sin\left(\frac{\pi}{x}\right)\) for \(x \ne 0\). The table shows values of \(f\).'
+      - type: table
+        columns: ['\(x\)', '-0.1', '-0.01', '-0.001', '0.001', '0.01', '0.1']
+        rows:
+          - ['\(f(x)\)', '0', '0', '0', '0', '0', '0']
+      - type: paragraph
+        text: 'What is true of \(\lim_{x \to 0} f(x)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'It does not exist, because \(f\) takes both 1 and \(-1\) as close to 0 as we like.'}], feedback: '\(\frac{\pi}{x}\) passes through every angle again and again. The table happens to pick only places where the sine is 0.'}
+        - {id: b, correct: false, trap: nearest-entry, content: [{type: paragraph, text: 'It equals 0, because the entries on both sides are 0.'}], feedback: 'A table shows chosen points only. Between them \(f\) swings from \(-1\) to 1.'}
+        - {id: c, correct: false, trap: value-not-limit, content: [{type: paragraph, text: 'It does not exist, because \(f(0)\) is not defined.'}], feedback: 'A limit needs no value at the point. The oscillation is the reason.'}
+        - {id: d, correct: false, trap: limit-laws, content: [{type: paragraph, text: 'It equals 0, because \(\frac{\pi}{x}\) grows without bound and \(\sin\) of it settles.'}], feedback: 'The sine of a growing angle does not settle. It keeps running between \(-1\) and 1.'}
+    explanation:
+      - type: paragraph
+        text: 'At \(x = \frac{2}{4n + 1}\) the value is 1, and at \(x = \frac{2}{4n + 3}\) it is \(-1\), for every whole number \(n\). Both lists approach 0, so there is no single limit.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_limit_graph_table:s02'}
+  - id: bc-u1-limit-graph-table-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/jump.svg
+        sha256: 51eb73f5b605a55796a84ddbd0c4998676c1bb20135737c190ec345df278d12c
+        alt: 'Graph of f in two segments with a jump at x = 2.'
+        long_description: 'The graph of f is made of straight segments: from (−1, 1) to (2, 4), closed at its left end and open at its right end; from (2, −1) to (5, 2), closed at its left end and closed at its right end.'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'What is \(\lim_{x \to 1^{+}} f(3 - x)\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-1', feedback: 'As \(x\) comes down to 1, \(3 - x\) comes up to 2 from below. That is the left side of \(f\).', trap: wrong-side}
+        - {value: '2', feedback: 'This is where \(3 - x\) goes. Now read \(f\) there.', trap: limit-laws}
+        - {value: '3', feedback: 'This reads \(f\) near \(x = 1\). The input of \(f\) is \(3 - x\), which is near 2.', trap: wrong-side}
+    explanation:
+      - type: paragraph
+        text: 'Put \(u = 3 - x\). When \(x > 1\) is close to 1, \(u < 2\) is close to 2. So the limit is \(\lim_{u \to 2^{-}} f(u) = 4\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_limit_graph_table:s03'}
+  - id: bc-u1-limit-graph-table-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Neither \(\lim_{x \to 0} p(x)\) nor \(\lim_{x \to 0} q(x)\) exists. What follows for \(\lim_{x \to 0} \left(p(x) + q(x)\right)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'It may exist or not, depending on \(p\) and \(q\).'}], feedback: 'The sum law needs both limits to exist. Without them it promises nothing in either direction.'}
+        - {id: b, correct: false, trap: limit-laws, content: [{type: paragraph, text: 'It cannot exist.'}], feedback: 'The two breaks can cancel: with \(q = -p\) the sum is 0 everywhere.'}
+        - {id: c, correct: false, trap: limit-laws, content: [{type: paragraph, text: 'It must exist, because the two breaks offset each other.'}], feedback: 'Nothing makes them offset: with \(q = p\) the sum \(2p\) still has no limit.'}
+        - {id: d, correct: false, trap: limit-laws, content: [{type: paragraph, text: 'It must equal the sum of the right-hand limits.'}], feedback: 'The right-hand limits say nothing about the left side.'}
+    explanation:
+      - type: paragraph
+        text: 'With \(p(x) = \sin\left(\frac{1}{x}\right)\) and \(q = -p\), the sum is 0 and has a limit. With \(q = p\), the sum is \(2\sin\left(\frac{1}{x}\right)\) and has none.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

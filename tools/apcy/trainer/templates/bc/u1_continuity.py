@@ -34,12 +34,15 @@ from apcy.trainer.templates.bc._shared import (
     cases,
     drawn,
     frac,
+    graph_side,
+    graph_value,
     limit_of,
     match,
     nonzero,
     operand,
     read_cases,
     roots,
+    segments,
     tidy,
     typed,
     work,
@@ -941,22 +944,8 @@ def _s02(q) -> str:
     return str(len(_undefined(function, [Fraction(n, 4) for n in range(-200, 201)])))
 
 
-def _segments(description: str) -> list:
-    """The segments a figure's long description states: ends and whether each end is drawn."""
-    found = re.findall(
-        r"from \((\S+), (\S+)\) to \((\S+), (\S+)\), (closed|open) at its left end and "
-        r"(closed|open) at its right end",
-        description.replace("\u2212", "-"),
-    )
-    if not found:
-        raise ValueError("a description this does not know")
-    return [
-        (*(Fraction(v) for v in row[:4]), row[4] == "closed", row[5] == "closed") for row in found
-    ]
-
-
 def _s03(q) -> str:
-    segments = _segments(q.stem[0]["long_description"])
+    pieces = segments(q.stem[0]["long_description"])
     found = match(
         r"Let \\\(g\(x\) = \(x - (\d+)\)f\(x\)\\\)\. "
         r"At which of the points \\\(x = (-?\d+)\\\) and "
@@ -966,20 +955,7 @@ def _s03(q) -> str:
     zero, points = int(found[1]), (int(found[2]), int(found[3]))
 
     def sides(x):
-        left = [s for s in segments if s[0] < x <= s[2]]
-        right = [s for s in segments if s[0] <= x < s[2]]
-        value = [
-            y
-            for x1, y1, x2, y2, closed_l, closed_r in segments
-            for at_, y, closed in ((x1, y1, closed_l), (x2, y2, closed_r))
-            if at_ == x and closed
-        ]
-        (first,), (second,), (here,) = left, right, value
-        return (
-            first[1] + (first[3] - first[1]) * (x - first[0]) / (first[2] - first[0]),
-            second[1] + (second[3] - second[1]) * (x - second[0]) / (second[2] - second[0]),
-            here,
-        )
+        return graph_side(pieces, x, -1), graph_side(pieces, x, 1), graph_value(pieces, x)
 
     smooth = [x for x in points if len({(x - zero) * y for y in sides(x)}) == 1]
     said = {
