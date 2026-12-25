@@ -1,0 +1,50 @@
+schema_version: 1
+skill: bc-u6-substitution
+rev: 1
+title: Substitution
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Pick \(u\) as an inner function whose derivative is also there, up to a constant factor. Write \(du\), then replace every \(x\) and \(dx\).'
+  - type: paragraph
+    text: 'If an \(x\) is left over, solve your equation for \(u\) to get \(x\). With limits, turn each one into a value of \(u\), and do not go back to \(x\).'
+  - type: paragraph
+    text: 'Check an antiderivative by differentiating it. Two right answers may differ by a constant.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the value of \(\int_{0}^{1} x^{2}e^{x^{3}}\,dx\).'
+    steps:
+      - do: [{type: paragraph, text: 'Let \(u = x^{3}\), so \(du = 3x^{2}\,dx\) and \(x^{2}\,dx = \frac{du}{3}\).'}]
+        why: 'The factor beside the exponential is the derivative of the exponent, apart from the 3.'
+      - do: [{type: paragraph, text: 'Change the limits: \(x = 0\) gives \(u = 0\), and \(x = 1\) gives \(u = 1\).'}]
+        why: 'The new integral is in \(u\), so its limits are values of \(u\).'
+      - do: [{type: paragraph, text: 'Integrate: \(\frac{1}{3}\int_{0}^{1} e^{u}\,du = \frac{e - 1}{3}\).'}]
+        why: 'The constant from \(du\) stays in front.'
+    answer: [{type: paragraph, text: 'The value is \(\frac{e - 1}{3}\).'}]
+  - prompt:
+      - type: paragraph
+        text: 'Find \(\int \frac{2x + 1}{x - 3}\,dx\).'
+    steps:
+      - do: [{type: paragraph, text: 'Let \(u = x - 3\). Then \(dx = du\) and \(x = u + 3\), so the top is \(2u + 7\).'}]
+        why: 'The top still has \(x\) in it, and every \(x\) must be written in \(u\).'
+      - do: [{type: paragraph, text: 'Split the fraction: \(\int \left(2 + \frac{7}{u}\right) du = 2u + 7\ln\left|u\right| + C\).'}]
+        why: 'Each part now fits a basic rule.'
+      - do: [{type: paragraph, text: 'Go back to \(x\): \(2x + 7\ln\left|x - 3\right| + C\).'}]
+        why: 'The \(-6\) from \(2(x - 3)\) is a constant, so \(C\) takes it in.'
+    answer: [{type: paragraph, text: '\(2x + 7\ln\left|x - 3\right| + C\).'}]
+traps:
+  - id: du-factor
+    wrong: 'Put \(du\) where \(dx\) was, without the constant that goes with it.'
+    right: 'Differentiate \(u\) and solve for \(dx\) before you replace it.'
+  - id: x-limits
+    wrong: 'Keep the limits of \(x\) on an integral in \(u\).'
+    right: 'Put each limit into \(u\), or go back to \(x\) before you use them.'
+  - id: leftover-x
+    wrong: 'Leave an \(x\) inside an integral in \(u\), or treat it as a constant.'
+    right: 'Solve for \(x\) in terms of \(u\), so that only \(u\) is left.'
+  - id: wrong-rule
+    wrong: 'Use a rule that does not fit the new integral, such as the power rule on \(\frac{1}{u}\).'
+    right: 'Match the form in \(u\), then differentiate the answer to check it.'
+checks: [bc-u6-substitution-s04, bc-u6-substitution-s05]
+see_also: []
