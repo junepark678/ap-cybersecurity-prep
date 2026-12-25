@@ -591,6 +591,32 @@ test('the first page works at 200% zoom, with forced colours and with reduced mo
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
+test('at twice the text size, as a phone’s settings can make it, nothing stays over the first page', async ({ page, appUrl, shot }) => {
+  await first(page, appUrl, 'phone', { release: false });
+  await serveBank(page, releaseBank());
+  await open(page, appUrl, 'phone');
+  const scroller = page.locator('.TrainerPage'), action = page.locator('.TrainerPage__action'), header = page.locator('.TrainerPage__header');
+  const top = async (target: typeof action) => (await target.boundingBox())!.y;
+  // At the usual size the buttons wait under the thumb.
+  await expect(start(page)).toBeInViewport({ ratio: 1 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  await expectNoHorizontalOverflow(page);
+  // The introduction can be read to its end, and the buttons come after everything else.
+  await expect(action).not.toBeInViewport();
+  expect(await top(action)).toBeGreaterThanOrEqual(await page.locator('.TrainerPage__body').evaluate(element => element.getBoundingClientRect().bottom) - 1);
+  await shot('text-200-welcome', 'viewport');
+  const [before, title] = [await top(action), await top(header)];
+  await scroller.evaluate(element => { element.scrollTop = 200; });
+  expect([before - await top(action), title - await top(header)]).toEqual([200, 200]);
+  for (const target of [placement(page), start(page)]) {
+    await target.scrollIntoViewIfNeeded();
+    await expect(target).toBeInViewport({ ratio: 1 });
+  }
+  await shot('text-200-welcome-end', 'viewport');
+  await start(page).click();
+  await expect(question(page, 1)).toBeFocused();
+});
+
 for (const size of [PHONE_SIZE, DESK_SIZE] as const) {
   test(`the first page of the release asks which of its programs are wanted: ${size.join('x')}`, async ({ page, appUrl, shot }) => {
     const both = releaseBank();

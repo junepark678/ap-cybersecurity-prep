@@ -135,11 +135,23 @@ describe('a set', () => {
     const set = open();
     await set.start(quick);
     await set.setHidden(true);
-    wait(13 * HOUR);
-    expect(await set.resumable()).not.toBeNull(); // still on screen
+    wait(11 * HOUR);
+    expect(await set.resumable()).not.toBeNull();
+    wait(2 * HOUR);
     await set.setHidden(false);
     expect(at(set, 'ended').reason).toBe('left');
     expect(of('set_end')).toHaveLength(1);
+  });
+
+  it('no longer offers a set that was left over 12 hours ago while the app kept running', async () => {
+    const { open, of, wait } = device();
+    const set = open();
+    await set.start(quick);
+    await set.setHidden(true); // its screen goes
+    wait(13 * HOUR);
+    expect(await set.resumable()).toBeNull();
+    expect(of('set_end')).toEqual([expect.objectContaining({ reason: 'left' })]);
+    expect(await set.resume()).toBe(false);
   });
 
   it('counts only time away from the running set, not since the screen of an earlier one went', async () => {

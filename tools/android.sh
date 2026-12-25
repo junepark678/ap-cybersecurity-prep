@@ -22,6 +22,9 @@
 # so it goes on no phone. After its first run a change to Kotlin alone compiles
 # no Rust.
 # The source is exported from the files git tracks, as they are in the checkout.
+# The page is built on this machine first, which has uv for the question bank and
+# app/node_modules. A release carries the finished programs. `dev` carries the
+# fixture bank, or the compiled one that $APCY_TRAINER_BANK names.
 # Release signing happens on this side: no key enters the container.
 # The release build's version code is the time of the checkout's commit in
 # minutes, so that each release is above the last. APCY_VERSION_CODE overrides
@@ -55,6 +58,11 @@ step_image() {
   podman image exists "$TAG" || podman build -v "$CACHE/downloads:/dl:ro" -t "$TAG" -f "$HERE/Containerfile" "$HERE"
 }
 
+# build_page FOLDER [--release]
+build_page() {
+  (cd "$ROOT/app" && APCY_BUILD_OUT=$1 node scripts/build.mjs --trainer-only "${@:2}")
+}
+
 # run_build OFFLINE(0|1) PODMAN_ARGS...
 run_build() {
   local offline=$1
@@ -72,6 +80,7 @@ run_build() {
   local head changed
   head=$(git -C "$ROOT" rev-parse HEAD)
   changed=$(git -C "$ROOT" status --porcelain -uno -- . ':!app/src-tauri/android-signing.json')
+  build_page "$CACHE/src/app/dist-trainer" --release
   podman run --rm --pull=never "$@" -v "$CACHE/src:/work" -v "$CACHE/deps:/cache" -v "$CACHE/out:/out" \
     -e OFFLINE="$offline" -e APCY_VERSION_CODE -e APCY_GRADLE_FLAGS="${APCY_GRADLE_FLAGS:-}" "$TAG" sh /work/app/scripts/android/build.sh
   echo "$head ${changed:+uncommitted}" > "$CACHE/out/built-from"
@@ -115,6 +124,9 @@ step_dev() {
   fi
   mv "$dev/files.new" "$dev/files"
   tar -C "$ROOT" --null -T "$dev/files" -cf - | tar -C "$dev/src" --overwrite -xf -
+  # The page is part of the Rust library: files that did not change keep their times.
+  build_page "$dev/page"
+  rsync -rc --delete "$dev/page/" "$dev/src/app/dist-trainer/"
   rm -f "$dev/out"/*.apk
   podman run --rm --pull=never --network=none -v "$dev/src:/work" -v "$CACHE/deps:/cache" -v "$dev/out:/out" \
     -e CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" -e APCY_VERSION_CODE "$TAG" sh /work/app/scripts/android/dev.sh
@@ -146,7 +158,7 @@ wait_for() {
 
 start_app() {
   adb shell am start -W -n "$PACKAGE/.MainActivity"
-  wait_for "Native shell: android"
+  wait_for "Start 5 minutes"
 }
 
 step_smoke() {
