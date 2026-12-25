@@ -1,16 +1,17 @@
 r"""Unit 10 Taylor polynomials: coefficients, and estimates made with them.
 
 ``t1`` is typed: one coefficient from derivative values, or one derivative from the polynomial
-(easy); an estimate from the polynomial, or a coefficient from a formula for the nth derivative
-(medium); the estimate for the solution of a differential equation, or a second derivative found
-from an estimate (hard). ``t2`` is a choice: the polynomial from derivative values, or how the
-graph runs (easy); the polynomial of a named function, or extremum or not (medium); the
-third-degree polynomial for a differential equation's solution, or from a formula for the nth
-derivative (hard). No question asks how good an estimate is, which the error-bound strands do,
-and none asks a known Maclaurin series.
+(easy); an estimate from the polynomial, a coefficient from a formula for the nth derivative, or a
+second derivative found from an estimate (medium); the estimate for the solution of a differential
+equation, or a coefficient for a product made from f (hard). ``t2`` is a choice: the polynomial
+from derivative values, or the estimate left unevaluated (easy); the polynomial of a named
+function, or from a formula for the nth derivative (medium); the third-degree polynomial for a
+differential equation's solution, or the polynomial for a composition with f (hard). No question
+asks how good an estimate is, which the error-bound strands do, and none asks a known Maclaurin
+series.
 
 ``draw`` builds each polynomial from derivative values it chose or worked out by the rules. The
-solvers go other ways: they differentiate every printed polynomial and named function
+solvers go other ways: they differentiate every printed polynomial, named function and composition
 numerically, take the nth derivative's formula at its word, and solve a differential equation by
 matching power-series coefficients, not by differentiating it again.
 """
@@ -18,7 +19,7 @@ matching power-series coefficients, not by differentiating it again.
 from __future__ import annotations
 
 import re
-from dataclasses import replace
+from collections.abc import Callable
 from fractions import Fraction
 from math import factorial
 from random import Random
@@ -49,7 +50,7 @@ from apcy.trainer.templates.bc._shared import (
     typed,
     work,
 )
-from apcy.trainer.templates.bc._u10 import when_asked
+from apcy.trainer.templates.bc._u10 import asked, finish, when_asked
 
 SKILL = "bc-u10-taylor-polynomial"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -198,20 +199,6 @@ def _one_derivative(rng: Random) -> Draft:
 # -- t1 medium --------------------------------------------------------------
 
 
-def _as_decimal(draft: Draft) -> Draft:
-    """The draft with a key that has an exact decimal written as that decimal.
-
-    An estimate is asked for as a number near a decimal point and its key is shown to the student
-    as the right answer, where 1.745 reads as the estimate and 349/200 does not."""
-    key = Fraction(draft.answer.accept)
-    if key.denominator == 1 or not terminates(key):
-        return draft
-    places = next(k for k in range(1, 40) if (key * 10**k).denominator == 1)
-    whole, part = divmod(abs(key * 10**places).numerator, 10**places)
-    shown = f"{'-' if key < 0 else ''}{whole}.{part:0{places}d}"
-    return replace(draft, answer=replace(draft.answer, accept=shown))
-
-
 def _estimate(rng: Random) -> Draft:
     a = rng.randint(-4, 6)
     degree = rng.choice((2, 2, 3))
@@ -251,21 +238,19 @@ def _estimate(rng: Random) -> Draft:
         rf"f({at}) \approx {_at_step(coefficients, h)}",
         rf"f({at}) \approx {decimal(key)}",
     ]
-    return _as_decimal(
-        typed(
-            [
-                _given(a, values),
-                rf"What is the estimate of \(f({at})\) from the {NAMES[degree]} Taylor polynomial "
-                rf"for \(f\) {_about(a)}?",
-            ],
-            key,
-            mistakes,
-            work(
-                "Build the polynomial, each derivative over its factorial, then put in the step "
-                f"{decimal(h)} from the center.",
-                *shown,
-            ),
-        )
+    return typed(
+        [
+            _given(a, values),
+            rf"What is the estimate of \(f({at})\) from the {NAMES[degree]} Taylor polynomial "
+            rf"for \(f\) {_about(a)}?",
+        ],
+        key,
+        mistakes,
+        work(
+            "Build the polynomial, each derivative over its factorial, then put in the step "
+            f"{decimal(h)} from the center.",
+            *shown,
+        ),
     )
 
 
@@ -304,8 +289,8 @@ def _from_formula(rng: Random) -> Draft:
     n = rng.choice((2, 3))
     derivative = FORMULAS[name][1](n, b)
     key = derivative / factorial(n)
-    if abs(key) < Fraction(1, 40) and not terminates(key):
-        raise Reject("too small to type as a decimal")
+    if terminates(key) and (key * 1000).denominator != 1:
+        raise Reject("more than three decimals to type")
     mistakes = [
         (
             derivative,
@@ -412,23 +397,21 @@ def _ode_estimate(rng: Random) -> Draft:
         ),
     ]
     at = decimal(a + h)
-    return _as_decimal(
-        typed(
-            [
-                *_ode_stem(a, y0, tidy(rhs(p, q))),
-                rf"What is the estimate of \(f({at})\) from the second-degree Taylor polynomial "
-                rf"for \(f\) {_about(a)}?",
-            ],
-            key,
-            mistakes,
-            work(
-                rf"At \(x = {a}\) the equation gives the first derivative. Differentiate it once "
-                "more for the second, then build the polynomial.",
-                rf"f'({a}) = {d1}",
-                rf"f''({a}) = {d2}",
-                rf"f({at}) \approx {_at_step([y0, d1, Fraction(d2, 2)], h)} = {decimal(key)}",
-            ),
-        )
+    return typed(
+        [
+            *_ode_stem(a, y0, tidy(rhs(p, q))),
+            rf"What is the estimate of \(f({at})\) from the second-degree Taylor polynomial "
+            rf"for \(f\) {_about(a)}?",
+        ],
+        key,
+        mistakes,
+        work(
+            rf"At \(x = {a}\) the equation gives the first derivative. Differentiate it once "
+            "more for the second, then build the polynomial.",
+            rf"f'({a}) = {d1}",
+            rf"f''({a}) = {d2}",
+            rf"f({at}) \approx {_at_step([y0, d1, Fraction(d2, 2)], h)} = {decimal(key)}",
+        ),
     )
 
 
@@ -470,6 +453,74 @@ def _second_from_estimate(rng: Random) -> Draft:
             rf"f''({a}) = {d2}",
         ),
         identity=f"{a} {y0} {d1} {d2} {h}",
+    )
+
+
+def _product_coefficient(rng: Random) -> Draft:
+    """The x^2 coefficient of a product made from f, which needs the product rule twice."""
+    f0, f1, f2 = nonzero(rng, -6, 6), nonzero(rng, -6, 6), nonzero(rng, -12, 12)
+    exponential = rng.random() < 0.6
+    if exponential:
+        k = rng.choice((-3, -2, -1, 2, 3))
+        rule = rf"g(x) = e^{{{mathwrite.term(k, 'x')}}} f(x)"
+        second = f2 + 2 * k * f1 + k * k * f0
+        mistakes = [
+            (
+                second,
+                r"That is \(g''(0)\). The coefficient divides it by \(2!\).",
+                FACTORIAL,
+            ),
+            (
+                Fraction(f2 + k * k * f0, 2),
+                r"The product rule gives a middle term: twice the two first derivatives.",
+                CHAIN,
+            ),
+            (
+                Fraction(f2 + k * f1 + k * k * f0, 2),
+                "The middle term of the second derivative of a product counts twice.",
+                CHAIN,
+            ),
+            (Fraction(f2, 2), r"The factor \(e^{kx}\) changes the derivatives."),
+        ]
+        working = (
+            rf"g''(0) = f''(0) + 2 \cdot {bracket(str(k))} f'(0) + {bracket(str(k))}^{{2}} f(0)"
+            rf" = {second}"
+        )
+    else:
+        rule = r"g(x) = \left(f(x)\right)^{2}"
+        second = 2 * (f1 * f1 + f0 * f2)
+        mistakes = [
+            (
+                second,
+                r"That is \(g''(0)\). The coefficient divides it by \(2!\).",
+                FACTORIAL,
+            ),
+            (f0 * f2, r"The term with \(f'(0)^{2}\) is missing from \(g''\).", CHAIN),
+            (
+                Fraction(f2 * f2, 4),
+                r"The coefficient of \(g\) is not the square of that of \(f\).",
+            ),
+            (Fraction(f2, 2), r"That is the coefficient for \(f\) itself.", CHAIN),
+        ]
+        working = rf"g''(0) = 2 f'(0)^{{2}} + 2 f(0) f''(0) = {second}"
+    key = Fraction(second, 2)
+    if not key:
+        raise Reject("the coefficient vanishes")
+    return typed(
+        [
+            _given(0, [f0, f1, f2]),
+            math(rule, display=True),
+            r"What is the coefficient of \(x^{2}\) in the second-degree Taylor polynomial for "
+            r"\(g\) about \(x = 0\)?",
+        ],
+        key,
+        mistakes,
+        work(
+            r"Differentiate \(g\) twice, put in 0 and divide by \(2!\).",
+            working,
+            rf"{frac("g''(0)", '2!')} = {mathwrite.number(key)}",
+        ),
+        identity=f"{rule} {f0} {f1} {f2}",
     )
 
 
@@ -540,56 +591,54 @@ def _from_values(rng: Random) -> Draft:
     )
 
 
-RUNS = {
-    (True, True): "rising and concave up",
-    (True, False): "rising and concave down",
-    (False, True): "falling and concave up",
-    (False, False): "falling and concave down",
-}
+def _estimate_expression(rng: Random) -> Draft:
+    a = nonzero(rng, -5, 5)
+    h = Fraction(rng.choice((1, 2, 3, -1, -2, -3)), 10)
+    c0, c1 = nonzero(rng, -9, 9), nonzero(rng, -8, 8)
+    # The factorial slip is none at all or one too many, and the numbers are drawn so that the
+    # coefficient of one is the slip of the other: the two coefficients offered are the same pair
+    # of sizes either way.
+    half = nonzero(rng, -6, 6)
+    twice = rng.random() < 0.5
+    c2 = 2 * half if twice else half
+    other = half if twice else 2 * half
+    values = [c0, c1, 2 * c2]
+    at = decimal(a + h)
 
+    def said(coefficient: int, step: Fraction) -> str:
+        return tidy(_at_step([c0, c1, coefficient], step))
 
-def _behaviour(rng: Random) -> Draft:
-    a = nonzero(rng, -6, 6)
-    c0 = nonzero(rng, -9, 9)
-    up, cup = rng.random() < 0.5, rng.random() < 0.5
-    c1 = Fraction(rng.randint(1, 9), rng.choice((1, 1, 2, 3))) * (1 if up else -1)
-    c2 = Fraction(rng.randint(1, 9), rng.choice((1, 1, 2, 4))) * (1 if cup else -1)
-    polynomial = _polynomial(a, [c0, c1, c2])
-
-    def said(pair: tuple) -> str:
-        return rf"At \(x = {a}\) the graph of \(f\) is {RUNS[pair]}."
-
-    options = []
-    for pair in RUNS:
-        wrong = []
-        if pair[0] != up:
-            wrong.append(
-                rf"The sign of \(f'({a})\) is that of the coefficient of \({_step(a, 1)}\)."
-            )
-        if pair[1] != cup:
-            wrong.append(
-                rf"The sign of \(f''({a})\) is that of the coefficient of \({_step(a, 2)}\)."
-            )
-        options.append(
-            Option(
-                said(pair),
-                " ".join(wrong) or "Both signs are read from the two coefficients.",
-                not wrong,
-            )
-        )
+    factorials = (
+        r"The second derivative is divided by \(2!\) once, not twice."
+        if twice
+        else r"The second derivative was not divided by \(2!\)."
+    )
+    sign = rf"The step is from the center to the point: {at} minus {a}, with its sign."
+    trap = () if twice else (FACTORIAL,)
+    options = [
+        Option(
+            math(said(c2, h)), "Value, first derivative and half the second, at the step.", True
+        ),
+        Option(math(said(other, h)), factorials, False, *trap),
+        Option(math(said(c2, -h)), sign, False, CENTER),
+        Option(math(said(other, -h)), f"{sign} {factorials}", False, CENTER),
+    ]
+    if len({plain_text([option.content]) for option in options}) != 4:
+        raise Reject("two options alike")
     return Draft(
         stem=[
-            paragraph(rf"The second-degree Taylor polynomial for \(f\) {_about(a)} is below."),
-            math(f"P(x) = {polynomial}", display=True),
-            paragraph("Which of these must be true?"),
+            paragraph(_given(a, values)),
+            paragraph(
+                rf"Which of these is the estimate of \(f({at})\) from the second-degree Taylor "
+                rf"polynomial for \(f\) {_about(a)}?"
+            ),
         ],
         answer=Choices(tuple(options)),
         explanation=work(
-            rf"The polynomial has the same value and first two derivatives as \(f\) at "
-            rf"\(x = {a}\).",
-            rf"f'({a}) = {mathwrite.number(c1)}",
-            rf"f''({a}) = 2 \cdot {bracket(mathwrite.number(c2))} = {mathwrite.number(2 * c2)}",
+            f"Build the polynomial, then put in the step {decimal(h)} from the center.",
+            rf"f({at}) \approx {said(c2, h)}",
         ),
+        identity=f"{a} {h} {values}",
     )
 
 
@@ -671,138 +720,72 @@ def _function_polynomial(rng: Random) -> Draft:
     )
 
 
-MAXIMUM = r"\(f\) has a relative maximum at \(x = {a}\)."
-MINIMUM = r"\(f\) has a relative minimum at \(x = {a}\)."
-FLAT = r"The graph of \(f\) is level at \(x = {a}\), but \(f\) has no relative extremum there."
-SLOPED = r"The graph of \(f\) is not level at \(x = {a}\)."
-
-
-def _extremum(rng: Random) -> Draft:
-    a = nonzero(rng, -6, 6)
-    case = rng.choice((MAXIMUM, MINIMUM, FLAT, SLOPED))
-    c0, c3 = nonzero(rng, -9, 9), nonzero(rng, -6, 6)
-    c1 = nonzero(rng, -7, 7) if case == SLOPED else 0
-    c2 = {
-        MAXIMUM: -rng.randint(1, 8),
-        MINIMUM: rng.randint(1, 8),
-        FLAT: 0,
-        SLOPED: rng.choice((-1, 1)) * rng.randint(1, 8),
-    }[case]
-    polynomial = _polynomial(a, [c0, c1, c2, c3])
-    level = rf"The coefficient of \({_step(a, 1)}\) is \(f'({a})\)"
-    second = rf"the coefficient of \({_step(a, 2)}\) has the sign of \(f''({a})\)"
-    why = {
-        MAXIMUM: rf"\(f'({a}) = 0\) and \(f''({a}) < 0\).",
-        MINIMUM: rf"\(f'({a}) = 0\) and \(f''({a}) > 0\).",
-        FLAT: rf"\(f'({a}) = 0\) and \(f''({a}) = 0\), and the cubic term changes sign at {a}.",
-        SLOPED: rf"\(f'({a})\) is not 0.",
-    }[case]
-    options = []
-    for other in (MAXIMUM, MINIMUM, FLAT, SLOPED):
-        if other == case:
-            feedback, trap = why, None
-        elif other == SLOPED:
-            feedback, trap = f"{level}, and here it is 0.", None
-        elif case == SLOPED and other == FLAT:
-            feedback, trap = f"{level}, which is not 0, so the graph is not level there.", None
-        elif case == SLOPED:
-            feedback, trap = f"{level}, which is not 0, so there is no extremum here.", None
-        elif case == FLAT:
-            feedback, trap = (
-                (
-                    rf"There is no \({_step(a, 2)}\) term, so \(f''({a}) = 0\) "
-                    "and the cubic decides."
-                ),
-                None,
-            )
-        else:
-            feedback, trap = f"With \\(f'({a}) = 0\\), {second}.", None
-        options.append(Option(other.format(a=a), feedback, other == case, trap))
-    return Draft(
-        stem=[
-            paragraph(rf"The third-degree Taylor polynomial for \(f\) {_about(a)} is below."),
-            math(f"P(x) = {polynomial}", display=True),
-            paragraph("Which of these must be true?"),
-        ],
-        answer=Choices(tuple(options)),
-        explanation=[paragraph(f"Read the derivatives from the coefficients. {why}")],
-    )
-
-
 # -- t2 hard ----------------------------------------------------------------
 
 
 def _ode_polynomial(rng: Random) -> Draft:
-    name = rng.choice(("sum", "square", "product"))
-    y0, p, q = nonzero(rng, -3, 3), nonzero(rng, -4, 4), nonzero(rng, -3, 3)
+    # The options are two sets of derivatives by two centers, the right one and its mirror image.
+    name = rng.choice(("sum", "square"))
+    a, y0 = nonzero(rng, -3, 3), nonzero(rng, -3, 3)
+    p, q = nonzero(rng, -4, 4), nonzero(rng, -3, 3)
     rhs = ODES[name][0](p, q)
+
+    def later(d2: int) -> tuple[int, int]:
+        """The second derivative and the third that follows from it."""
+        return (d2, q * d2) if name == "sum" else (d2, 2 * d1 * d1 + 2 * y0 * d2)
+
+    # The second derivative is q y' + p or 2 y y' + p: the slip either has the x term's derivative
+    # with the wrong sign, or puts y where y' belongs.
     if name == "sum":
-        d1, d2 = q * y0, p + q * q * y0
-        d3 = q * d2
-        lost2, lost3 = p + q, q
-    elif name == "square":
-        d1 = y0 * y0
-        d2 = 2 * y0 * d1 + p
-        d3 = 2 * d1 * d1 + 2 * y0 * d2
-        lost2, lost3 = 2 * y0 + p, 2
+        d1 = p * a + q * y0
+        factor, first = q, y0
     else:
-        d1, d2, d3 = p, y0, 2 * p
-        lost2, lost3 = y0, p
-    if not d1 or not d2 or not d3 or (lost2, lost3) == (d2, d3):
-        raise Reject("a term vanishes")
-    right = _coefficients([y0, d1, d2, d3])
-    chain = _coefficients([y0, d1, lost2, lost3])
-    # The options are the key, a slip in the derivatives, a slip on the factorials and both. The
-    # factorial slip is none at all or one too many, as often one as the other: with only the
-    # first, the two options that another option is the factorial multiple of hold the key.
-    twice = rng.random() < 0.5
-
-    def slipped(coefficients: list) -> list:
-        return [c / factorial(k) if twice else c * factorial(k) for k, c in enumerate(coefficients)]
-
-    factorials = (
-        r"Each derivative is divided by its factorial once, not twice."
-        if twice
-        else "The derivatives were not divided by factorials."
-    )
-    trap = () if twice else (FACTORIAL,)
-    if name == "product":
-        # Here the second derivative is y + x y', and no chain-rule factor can go missing from it.
-        missed = (
-            r"The second derivative is \(y + x \frac{dy}{dx}\). Differentiating it gives "
-            r"\(\frac{dy}{dx}\) twice: once from \(y\) and once from the product."
-        )
+        d1 = y0 * y0 + p * a
+        factor, first = 2 * y0, 1
+    right = later(factor * d1 + p)
+    if rng.random() < 0.5:
+        wrong = later(factor * d1 - p)
+        missed = rf"The derivative of the x term in the right side is {p}, with that sign."
+        trap = None
     else:
+        wrong = later(factor * first + p)
         missed = r"Differentiating the right side, each y gives a factor \(\frac{dy}{dx}\)."
-    mistakes = [
-        (_polynomial(0, slipped(right)), factorials, *trap),
-        (_polynomial(0, chain), missed, CHAIN),
-        (_polynomial(0, slipped(chain)), f"{missed} {factorials}", CHAIN),
+        trap = CHAIN
+    if not d1 or wrong == right or 0 in (*right, *wrong):
+        raise Reject("a term vanishes")
+    centre = rf"Each power is of \(x\) minus the center, \({mathwrite.shift('x', a)}\)."
+
+    def said(center: int, later_ones: tuple) -> str:
+        return _polynomial(center, _coefficients([y0, d1, *later_ones]))
+
+    options = [
+        Option(math(said(a, right)), "Each derivative over its factorial, at the center.", True),
+        Option(math(said(a, wrong)), missed, False, trap),
+        Option(math(said(-a, right)), centre, False, CENTER),
+        Option(math(said(-a, wrong)), f"{missed} {centre}", False, CENTER),
     ]
-    key = _polynomial(0, right)
+    if len({plain_text([option.content]) for option in options}) != 4:
+        raise Reject("two options alike")
+    d2, d3 = right
     return Draft(
         stem=[
             *[
                 paragraph(part) if isinstance(part, str) else part
-                for part in _ode_stem(0, y0, tidy(rhs))
+                for part in _ode_stem(a, y0, tidy(rhs))
             ],
             paragraph(
-                r"Which of these is the third-degree Taylor polynomial for \(f\) about \(x = 0\)?"
+                rf"Which of these is the third-degree Taylor polynomial for \(f\) {_about(a)}?"
             ),
         ],
-        answer=_options(
-            rng,
-            key,
-            mistakes,
-            "Each derivative comes from differentiating the equation, over its factorial.",
-        ),
+        answer=Choices(tuple(options)),
         explanation=work(
             "Put the point into the equation, then differentiate the equation twice more.",
-            rf"f'(0) = {d1}",
-            rf"f''(0) = {d2}",
-            rf"f'''(0) = {d3}",
-            f"P(x) = {key}",
+            rf"f'({a}) = {d1}",
+            rf"f''({a}) = {d2}",
+            rf"f'''({a}) = {d3}",
+            f"P(x) = {said(a, right)}",
         ),
+        identity=f"{rhs} {a} {y0}",
     )
 
 
@@ -881,6 +864,77 @@ def _formula_polynomial(rng: Random) -> Draft:
             f"P(x) = {key}",
         ),
         identity=f"{a} {name} {b} {constant}",
+    )
+
+
+# name: how g is made from f, f(a), and g's value and first two derivatives from f', f''
+# name: how g is made from f, f(a), then from f' = d and g'' = 2c: g(a), g'(a), f'' and the g'' that
+# comes out where the square of f' is left out
+COMPOSED = {
+    "exp": (r"g(x) = e^{f(x)}", 0, lambda d, c: (1, d, 2 * c - d * d, 2 * c - d * d)),
+    "ln": (r"g(x) = \ln\left(f(x)\right)", 1, lambda d, c: (0, d, 2 * c + d * d, 2 * c + d * d)),
+    "over": (
+        r"g(x) = \dfrac{1}{f(x)}",
+        1,
+        lambda d, c: (1, -d, 2 * d * d - 2 * c, 2 * c - 2 * d * d),
+    ),
+}
+
+
+def _composed_polynomial(rng: Random) -> Draft:
+    # The square of f' adds to g'' for two of these and takes from it for the logarithm, which is
+    # drawn as often as the two together.
+    name = rng.choice(("exp", "over", "ln", "ln"))
+    rule, f0, parts = COMPOSED[name]
+    a = rng.randint(-5, 5)
+    d1 = 2 * nonzero(rng, -3, 3)
+    # The factorial slip is none at all or one too many, and the coefficient is drawn so that the
+    # key of one is the slip of the other: the pair offered is h and 2h either way.
+    h = nonzero(rng, -9, 9)
+    twice = rng.random() < 0.5
+    key = 2 * h if twice else h
+    g0, g1, d2, lost = parts(d1, key)
+    g2 = 2 * key
+    if not d2 or not lost:
+        raise Reject("a term vanishes")
+
+    def slipped(second: int) -> Fraction:
+        return Fraction(second, 4) if twice else Fraction(second)
+
+    factorials = (
+        r"The second derivative is divided by \(2!\) once, not twice."
+        if twice
+        else r"The second derivative was not divided by \(2!\)."
+    )
+    chain = r"The second derivative of \(g\) also has a term with the square of \(f'\)."
+    trap = () if twice else (FACTORIAL,)
+    rows = [
+        (Fraction(key), "Value, first derivative and half the second derivative of g.", None),
+        (slipped(g2), factorials, trap),
+        (Fraction(lost, 2), chain, (CHAIN,)),
+        (slipped(lost), f"{chain} {factorials}", (CHAIN,)),
+    ]
+    if len({c for c, _, _ in rows}) != 4:
+        raise Reject("two options alike")
+    options = [
+        Option(math(_polynomial(a, [g0, g1, c])), why, place == 0, *(tags or ()))
+        for place, (c, why, tags) in enumerate(rows)
+    ]
+    return Draft(
+        stem=[
+            paragraph(_given(a, [f0, d1, d2])),
+            math(rule, display=True),
+            paragraph(
+                rf"Which of these is the second-degree Taylor polynomial for \(g\) {_about(a)}?"
+            ),
+        ],
+        answer=Choices(tuple(options)),
+        explanation=work(
+            rf"Differentiate \(g\) twice by the chain rule and put in \(x = {a}\).",
+            rf"g({a}) = {g0}, \quad g'({a}) = {g1}, \quad g''({a}) = {g2}",
+            f"P(x) = {_polynomial(a, [g0, g1, Fraction(key)])}",
+        ),
+        identity=f"{name} {a} {d1} {d2}",
     )
 
 
@@ -968,9 +1022,41 @@ def _one_center(q: Printed, a: int) -> None:
         raise ValueError("the stem names two centers")
 
 
+def _quadratic(a: int, values: list) -> Callable:
+    """The quadratic with these value and derivatives at a, as a function."""
+    c0, c1, c2 = (mpmath.mpf(v.numerator) / v.denominator for v in values)
+    return lambda x: c0 + c1 * (x - a) + c2 / 2 * (x - a) ** 2
+
+
+def _composed(q: Printed) -> tuple[int, Callable]:
+    """The function g a stem makes from the f it lists."""
+    a, values = _listed(plain_text(q.stem[:1]))
+    f = _quadratic(a, values)
+    (rule,) = _displayed(q)
+    made = re.fullmatch(r"g\(x\) = (.*)", rule)
+    text = made[1].replace(r"\left(f(x)\right)", r"\left(y\right)").replace("f(x)", "y")
+    expr = mathread.read_expr(text)
+
+    def g(x):
+        given = {name: value for name, value in (("x", x), ("y", f(x))) if name in expr.variables}
+        return expr(**given)
+
+    return a, g
+
+
 def _solve_typed(q: Printed) -> Fraction:
+    q = asked(q)
     question = plain_text([q.stem[-1]])
     intro = plain_text(q.stem[:1])
+
+    if question == (
+        r"What is the coefficient of \(x^{2}\) in the second-degree Taylor polynomial for "
+        r"\(g\) about \(x = 0\)?"
+    ):
+        a, g = _composed(q)
+        if a != 0:
+            raise ValueError("another center")
+        return _rational(mathread.derivative(g, 0, 2) / 2)
 
     found = re.fullmatch(
         r"What is the coefficient of \\\((.*)\\\) in the third-degree Taylor polynomial for "
@@ -1057,36 +1143,45 @@ def _solve_choice(q: Printed) -> list[str]:
     intro = plain_text(q.stem[:1])
     shown = _displayed(q)
 
-    if question == "Which of these must be true?":
-        function = _polynomial_of(shown[0].removeprefix("P(x) = "))
-        a = int(re.search(r"about \\\(x = (-?\d+)\\\)", intro)[1])
-        d1, d2, d3 = (mathread.derivative(function, a, k) for k in (1, 2, 3))
-        d1, d2, d3 = (0 if abs(v) < mpmath.mpf("1e-12") else v for v in (d1, d2, d3))
-        found = []
-        for identifier, content in q.options:
-            text = plain_text(content)
-            runs = re.fullmatch(
-                rf"At \\\(x = {a}\\\) the graph of \\\(f\\\) is (rising|falling) and concave "
-                r"(up|down)\.",
-                text,
-            )
-            if runs:
-                holds = (d1 > 0 if runs[1] == "rising" else d1 < 0) and (
-                    d2 > 0 if runs[2] == "up" else d2 < 0
+    estimate = re.fullmatch(
+        r"Which of these is the estimate of \\\(f\((-?[\d.]+)\)\\\) from the second-degree Taylor "
+        r"polynomial for \\\(f\\\) about \\\(x = (-?\d+)\\\)\?",
+        question,
+    )
+    if estimate:
+        x, a = Fraction(estimate[1]), int(estimate[2])
+        _one_center(q, a)
+        center, values = _listed(intro)
+        if center != a or len(values) != 3:
+            raise ValueError("the values do not fit the polynomial asked for")
+        wanted = _taylor(values, x - a)
+        return [
+            identifier
+            for identifier, (block,) in q.options
+            if mathread.read_expr(block["tex"]).exact() == wanted
+        ]
+
+    composed = re.fullmatch(
+        r"Which of these is the second-degree Taylor polynomial for \\\(g\\\) about "
+        r"\\\(x = (-?\d+)\\\)\?",
+        question,
+    )
+    if composed:
+        a, g = _composed(q)
+        _one_center(q, a)
+        if a != int(composed[1]):
+            raise ValueError("another center")
+        wanted = _derivatives(g, a, 2)
+        return [
+            identifier
+            for identifier, (block,) in q.options
+            if all(
+                mathread.close(got, want)
+                for got, want in zip(
+                    _derivatives(_polynomial_of(block["tex"]), a, 2), wanted, strict=True
                 )
-            elif text == MAXIMUM.format(a=a):
-                holds = not d1 and d2 < 0
-            elif text == MINIMUM.format(a=a):
-                holds = not d1 and d2 > 0
-            elif text == FLAT.format(a=a):
-                holds = not d1 and not d2 and d3 != 0
-            elif text == SLOPED.format(a=a):
-                holds = d1 != 0
-            else:
-                raise ValueError(f"a statement this does not know: {text!r}")
-            if holds:
-                found.append(identifier)
-        return found
+            )
+        ]
 
     found = re.fullmatch(
         r"Which of these is the (second|third)-degree Taylor polynomial for \\\(f\\\) about "
@@ -1142,22 +1237,18 @@ def _solve_choice(q: Printed) -> list[str]:
 
 TYPED = {
     "easy": (_one_coefficient, _one_derivative),
-    "medium": (_estimate, _from_formula),
-    "hard": (_ode_estimate, _second_from_estimate),
+    "medium": (_estimate, _from_formula, _second_from_estimate),
+    "hard": (_ode_estimate, _product_coefficient),
 }
 CHOICE = {
-    "easy": (_from_values, _behaviour),
-    "medium": (_function_polynomial, _extremum),
-    "hard": (_ode_polynomial, _formula_polynomial),
+    "easy": (_from_values, _estimate_expression),
+    "medium": (_function_polynomial, _formula_polynomial),
+    "hard": (_ode_polynomial, _composed_polynomial),
 }
 
 
 def _draw_typed(rng: Random, level: str) -> Draft:
-    draft = drawn(TYPED[level], rng, level)
-    # A key with no exact decimal is marked to within 0.001, far too wide for a small one.
-    if draft.answer.tolerance and abs(Fraction(draft.answer.accept)) < Fraction(1, 20):
-        raise Reject("too small to mark")
-    return draft
+    return finish(drawn(TYPED[level], rng, level), places=4)
 
 
 def _draw_choice(rng: Random, level: str) -> Draft:
@@ -1227,7 +1318,70 @@ def _s04(q) -> Fraction:
     return c0 + c1 * x + c2 * x * x
 
 
+def _at_center(q) -> list:
+    """The first three derivatives of the printed polynomial at its center."""
+    (tex,) = _displayed(q)
+    head, _, side = tex.partition(" = ")
+    if head != "P(x)":
+        raise ValueError("a polynomial this does not read")
+    a = int(re.search(r"about \\\(x = (-?\d+)\\\)", plain_text(q.stem[:1]))[1])
+    function = _polynomial_of(side)
+    return [_rational(mathread.derivative(function, a, k)) for k in (1, 2, 3)]
+
+
+def _s05(q) -> str:
+    """The two signs at the center against each option's words."""
+    d1, d2, _ = _at_center(q)
+    wanted = f"{'Rising' if d1 > 0 else 'Falling'} and concave {'up' if d2 > 0 else 'down'}"
+    (only,) = [i for i, content in q.options.items() if plain_text(content) == wanted]
+    return only
+
+
+def _s06(q) -> str:
+    d1, d2, d3 = _at_center(q)
+    truth = {
+        "has a relative maximum at": d1 == 0 and d2 < 0,
+        "has a relative minimum at": d1 == 0 and d2 > 0,
+        "is not level at": d1 != 0,
+        "with no relative extremum there": d1 == 0 and d2 == 0 and d3 != 0,
+    }
+    right = []
+    for identifier, content in q.options.items():
+        text = plain_text(content)
+        (claim,) = [words for words in truth if words in text]
+        if truth[claim]:
+            right.append(identifier)
+    (only,) = right
+    return only
+
+
+def _s07(q) -> int:
+    """The order of the third derivative value that is not 0, odd orders being 0."""
+    text = plain_text(q.stem[:1])
+    given = {0: re.search(r"f\(0\) = (-?\d+)", text)[1]}
+    given[2] = re.search(r"f''\(0\) = (-?\d+)", text)[1]
+    for order, value in re.findall(r"f\^\{\((\d+)\)\}\(0\) = (-?\d+)", text):
+        given[int(order)] = value
+    return sorted(k for k, value in given.items() if int(value))[2]
+
+
 CHECKS = {
+    "s05": when_asked(
+        r"The second-degree Taylor polynomial for \\\(f\\\) about \\\(x = -?\d+\\\) is below\.\n"
+        r"Which of these describes the graph of \\\(f\\\) at \\\(x = -?\d+\\\)\?",
+        _s05,
+    ),
+    "s06": when_asked(
+        r"The third-degree Taylor polynomial for \\\(f\\\) about \\\(x = -?\d+\\\) is below\.\n"
+        r"Which of these must be true\?",
+        _s06,
+    ),
+    "s07": when_asked(
+        r"The derivatives of \\\(f\\\) of odd order are all 0 at \\\(x = 0\\\), and .*\.\n"
+        r"The first three nonzero terms of the Taylor series for \\\(f\\\) about \\\(x = 0\\\) "
+        r"make a Taylor polynomial\. What is its degree\?",
+        _s07,
+    ),
     "s01": when_asked(
         r"This is the third-degree Taylor polynomial for a function \\\(f\\\) about "
         r"\\\(x = 0\\\)\.\n"

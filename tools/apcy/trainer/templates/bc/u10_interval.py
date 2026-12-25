@@ -1,11 +1,12 @@
 r"""Unit 10 radius and interval of convergence.
 
 ``t1`` is typed: the radius where the powers are plain or carry a number (easy), where x has a
-coefficient or the exponent is 2n (medium), and where the coefficients are factorials, or the
-number of integers in the interval, which needs both ends (hard). ``t2`` is a choice: the interval
-where both ends behave alike, or what a known radius forces (easy); the interval with one end in,
-or what two known points force (medium); the interval with a coefficient on x, any ends, or which
-interval two known points allow (hard).
+coefficient or the exponent is 2n (medium); and the radius from factorials with an exponent 2n, the
+number of integers in an interval, which needs both ends, or the number of integers that two known
+points settle or leave open (hard). ``t2`` is a choice: the interval where both ends behave alike,
+or what a known radius forces (easy); the interval with one end in, or what two known points force
+(medium); the interval with a coefficient on x, any ends, or which interval two known points allow
+(hard).
 
 ``draw`` puts in the centre, the radius and the power of n at the ends, so it knows each end by
 the p-series and alternating rules. The solvers use none of that. They take the quotient of the
@@ -20,7 +21,7 @@ from __future__ import annotations
 import itertools
 import re
 from fractions import Fraction
-from math import ceil, floor, gcd
+from math import ceil, floor, gcd, isqrt
 from random import Random
 
 import mpmath
@@ -40,9 +41,11 @@ from apcy.trainer.template import (
 )
 from apcy.trainer.templates.bc._shared import bracket, drawn, frac, nonzero, tidy, typed, work
 from apcy.trainer.templates.bc._u10 import (
+    asked,
     body_of,
     converges_at,
     extrapolate,
+    finish,
     series,
     when_asked,
 )
@@ -262,41 +265,101 @@ FACTORIALS = {
 }
 
 
+def _root(value: Fraction) -> Fraction | None:
+    """The square root of a fraction that has one."""
+    top, bottom = isqrt(value.numerator), isqrt(value.denominator)
+    found = Fraction(top, bottom)
+    return found if found * found == value else None
+
+
 def _radius_factorial(rng: Random) -> Draft:
     name = rng.choice(tuple(FACTORIALS))
     above, below, t, slipped = FACTORIALS[name]
-    c, b = rng.randint(-6, 6), rng.choice((1, 1, 2, 3, 5, 7))
+    # A number beside the factorials that leaves the limit a square, so the radius is a fraction.
+    b = rng.choice((1, 9, 25, 36, 49) if name in ("square", "central") else (3, 12, 27, 75))
+    c = rng.randint(-6, 6)
     up = rng.random() < 0.5
     inner = mathwrite.shift("x", c)
     growth = f"{b}^{{n}}" if b > 1 else ""
-    top = _joined(above, growth if up else "", _power(inner))
+    top = _joined(above, growth if up else "", _power(inner, "2n"))
     bottom = _product(below, "" if up else growth)
     constant = t * b if up else t / b
-    key = 1 / constant
-    if key == 1:
-        raise Reject("radius 1")
+    squared = 1 / constant
+    key = _root(squared)
+    if key is None or key == 1:
+        raise Reject("no square root")
     mistakes = [
         (
-            constant,
-            "That is the limit of the coefficients' quotient. The radius is 1 over it.",
+            squared,
+            "The bound is on the square of the distance. Take its square root.",
             SOLVE,
         ),
+        (1 / key, "That is 1 over the radius. Solve the inequality for the distance.", SOLVE),
         (
-            1 / (slipped * b) if up else b / slipped,
-            "A factorial's new factors were miscounted. Write out every one.",
+            constant,
+            "That is the limit of the coefficients' quotient, neither turned over nor rooted.",
+            SOLVE,
         ),
         (2 * key, "That is the length of the whole interval. The radius is half of it."),
     ]
-    if b > 1:
-        mistakes.append((1 / t, rf"The \({b}^{{n}}\) was left out of the quotient."))
+    miscounted = _root(1 / (slipped * b) if up else b / slipped)
+    if miscounted is not None:
+        mistakes.append(
+            (miscounted, "A factorial's new factors were miscounted. Write out every one.")
+        )
+    square = bracket(inner) if c else "x"
     return _typed_radius(
         tidy(frac(top, bottom)),
         key,
         mistakes,
-        "Cancel the factorials in the quotient of the next term over this one. Its limit must be "
-        "below 1.",
-        rf"{mathwrite.term(constant, rf'\left|{inner}\right|')} < 1",
+        "Cancel the factorials in the quotient of the next term over this one. The power grows by "
+        "2 each time, so the limit holds the square of the distance.",
+        rf"{mathwrite.term(constant, rf'{square}^{{2}}')} < 1",
         rf"\left|{inner}\right| < {mathwrite.number(key)}",
+    )
+
+
+def _count_known(rng: Random) -> Draft:
+    c, r = rng.randint(-9, 9), rng.randint(3, 9)
+    s = r + rng.randint(2, 8)
+    side_p, side_q = rng.choice((-1, 1)), rng.choice((-1, 1))
+    p, q = c + side_p * r, c + side_q * s
+    must = rng.random() < 0.5
+    if must:
+        key = 2 * r
+        ask = "At how many integers must the series converge?"
+        mistakes = [
+            (2 * r - 1, f"The point {p} is given: it converges there as well.", ENDS),
+            (2 * r + 1, f"Only one end is given. Nothing is known at the other, {r} away.", ENDS),
+            (r, "That is the least radius, not a number of integers."),
+            (2 * s - 1, f"Points past {r} from the center need not converge.", SOLVE),
+        ]
+        words = (
+            f"The radius is at least {r}, so the {2 * r - 1} integers nearer than that to {c} are "
+            f"in, and so is {p}."
+        )
+    else:
+        key = 2 * (s - r)
+        ask = "At how many integers can this information not settle whether the series converges?"
+        mistakes = [
+            (key + 2, f"The points {p} and {q} are settled: one converges, one diverges.", ENDS),
+            (key + 1, f"The points {p} and {q} are both given, so neither is in doubt.", ENDS),
+            (s - r, "Both sides of the center have points in doubt."),
+            (key - 2, f"The mirror images of {p} and of {q} are still in doubt.", MIRROR),
+        ]
+        words = (
+            f"The radius is from {r} to {s}. The integers that far from {c}, on either side, are "
+            f"in doubt, except {p} and {q}."
+        )
+    stem = [
+        rf"A power series centered at \(x = {c}\) converges at \(x = {p}\) and diverges at "
+        rf"\(x = {q}\). {ask}"
+    ]
+    return typed(
+        stem,
+        key,
+        [row for row in mistakes if row[0] > 0],
+        [paragraph(words), math(rf"{r} \le R \le {s}", display=True)],
     )
 
 
@@ -546,23 +609,46 @@ def _must_draft(rng: Random, intro: str, sets: dict, explain: str) -> Draft:
 
 
 def _must_radius(rng: Random) -> Draft:
-    c, radius = nonzero(rng, -7, 7), rng.randint(3, 8)
+    # A wide range of centers, so that the size of a point says little about where it stands.
+    c, radius = nonzero(rng, -30, 30), rng.randint(3, 8)
     edge = "At the distance R from the center a series may do either."
     near = rf"A point less than {radius} from {c} is inside, where the series converges."
     far = rf"A point more than {radius} from {c} is outside, where the series diverges."
-    sets = {
-        "in": [(Fraction(c + side * d), near, None) for d in range(1, radius) for side in (-1, 1)],
-        "out": [
-            (Fraction(c + side * (radius + d)), far, None) for d in range(1, 4) for side in (-1, 1)
+    inside = [c + side * d for d in range(1, radius) for side in (-1, 1)]
+    outside = [c + side * (radius + d) for d in range(1, 4) for side in (-1, 1)]
+    ends = [c - radius, c + radius]
+    truth = rng.choice(("converges", "diverges"))
+    other = "diverges" if truth == "converges" else "converges"
+    # One point to a statement: two say that it converges, two that it diverges.
+    options = []
+    points = []
+    for place, verdict in enumerate((truth, truth, other, other)):
+        holds, fails = (
+            ((inside, near), (outside, far))
+            if verdict == "converges"
+            else ((outside, far), (inside, near))
+        )
+        if not place:
+            u, why, trap = rng.choice(holds[0]), holds[1], None
+        elif rng.random() < 0.5:
+            u, why, trap = rng.choice(ends), edge, ENDS
+        else:
+            u, why, trap = rng.choice(fails[0]), fails[1], None
+        points.append(u)
+        options.append(Option(_statement((verdict, Fraction(u))), why, not place, trap))
+    if len(set(points)) != 4:
+        raise Reject("one point twice")
+    intro = rf"A power series centered at \(x = {c}\) has radius of convergence {radius}."
+    return Draft(
+        stem=[paragraph(intro), paragraph(MUST_Q)],
+        answer=Choices(tuple(options)),
+        explanation=[
+            paragraph(
+                f"The series converges less than {radius} from {c} and diverges more than "
+                f"{radius} from {c}. Exactly {radius} away nothing is known."
+            )
         ],
-        "free": [(Fraction(c + side * radius), edge, ENDS) for side in (-1, 1)],
-    }
-    return _must_draft(
-        rng,
-        rf"A power series centered at \(x = {c}\) has radius of convergence {radius}.",
-        sets,
-        f"The series converges less than {radius} from {c} and diverges more than {radius} from "
-        f"{c}. Exactly {radius} away nothing is known.",
+        identity=intro + "".join(sorted(str(option.content) for option in options)),
     )
 
 
@@ -757,8 +843,39 @@ def _solved(tex: str) -> tuple[Fraction, Fraction, bool, bool]:
     return low, high, flags[0], flags[1]
 
 
+def _known(c: int, p: int, x_q: int, must: bool) -> Fraction:
+    """Over every radius in steps of a quarter and every choice of ends that fits the two points,
+    the integers where all converge, or where they do not agree."""
+    models = [
+        (Fraction(j, 4), left, right)
+        for j in range(1, 121)
+        for left, right in itertools.product((False, True), repeat=2)
+        if _inside(Fraction(c), Fraction(j, 4), left, right, Fraction(p))
+        and not _inside(Fraction(c), Fraction(j, 4), left, right, Fraction(x_q))
+    ]
+    found = 0
+    for x in range(c - 40, c + 41):
+        says = {_inside(Fraction(c), *model, Fraction(x)) for model in models}
+        found += says == {True} if must else len(says) == 2
+    return Fraction(found)
+
+
 def _solve_typed(q: Printed) -> Fraction:
+    q = asked(q)
     question = plain_text([q.stem[-1]])
+    story = re.fullmatch(
+        r"A power series centered at \\\(x = (-?\d+)\\\) converges at \\\(x = (-?\d+)\\\) and "
+        r"diverges at \\\(x = (-?\d+)\\\)\. (At how many integers .*\?)",
+        question,
+    )
+    if story:
+        wanted = {
+            "At how many integers must the series converge?": True,
+            "At how many integers can this information not settle whether the series converges?": (
+                False
+            ),
+        }
+        return _known(int(story[1]), int(story[2]), int(story[3]), wanted[story[4]])
     (tex,) = formulas(q.stem[:-1])
     low, high, left, right = _solved(tex)
     if question == RADIUS_Q:
@@ -852,7 +969,7 @@ def _solve_choice(q: Printed) -> list[str]:
 TYPED = {
     "easy": (_radius_plain, _radius_factor),
     "medium": (_radius_linear, _radius_even),
-    "hard": (_radius_factorial, _count_integers),
+    "hard": (_radius_factorial, _count_integers, _count_known),
 }
 CHOICE = {
     "easy": (_interval_alike, _must_radius),
@@ -862,11 +979,7 @@ CHOICE = {
 
 
 def _draw_typed(rng: Random, level: str) -> Draft:
-    draft = drawn(TYPED[level], rng, level)
-    # A key with no exact decimal is marked to within 0.001, far too wide for a small one.
-    if draft.answer.tolerance and abs(Fraction(draft.answer.accept)) < Fraction(1, 20):
-        raise Reject("too small to mark")
-    return draft
+    return finish(drawn(TYPED[level], rng, level))
 
 
 def _draw_choice(rng: Random, level: str) -> Draft:
@@ -934,7 +1047,25 @@ def _s04(q) -> str:
     return only
 
 
+def _s05(q) -> str:
+    """The one series whose terms still shrink far out from its center, on both sides."""
+    right = []
+    for identifier, content in q.options.items():
+        ((tex,),) = [formulas(content)]
+        expr = mathread.read_expr(body_of(tex))
+        with mpmath.workdps(40):
+            shrinks = all(
+                abs(expr(n=4001, x=x) / expr(n=4000, x=x)) < mpmath.mpf("0.5")
+                for x in (-1000, 1000)
+            )
+        if shrinks:
+            right.append(identifier)
+    (only,) = right
+    return only
+
+
 CHECKS = {
+    "s05": when_asked(r"Which of these series converges for every real number \\\(x\\\)\?", _s05),
     "s02": when_asked(
         r"The coefficients of the power series "
         r"\\\(\\sum_\{n=1\}\^\{\\infty\} c_\{n\} \(x-\d+\)\^\{n\}\\\) are not 0, and "

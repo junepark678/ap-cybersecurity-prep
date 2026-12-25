@@ -147,3 +147,42 @@ items:
         text: 'The signs alternate and \(\dfrac{1}{n}\) falls to 0, so the series converges by the alternating series test. It does not converge absolutely.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_interval:s04'}
+  - id: bc-u10-interval-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these series converges for every real number \(x\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-display, tex: '\sum_{n=1}^{\infty} \frac{(x-2)^{n}}{n!}'}]
+          feedback: 'The ratio of consecutive terms is \(\dfrac{\left|x-2\right|}{n+1}\), which goes to 0 whatever \(x\) is.'
+        - id: b
+          correct: false
+          trap: not-solved
+          content: [{type: math-display, tex: '\sum_{n=1}^{\infty} n! (x-2)^{n}'}]
+          feedback: 'Here the ratio is \((n+1)\left|x-2\right|\), which grows without bound unless \(x = 2\). This series converges only at its center.'
+        - id: c
+          correct: false
+          trap: not-solved
+          content: [{type: math-display, tex: '\sum_{n=1}^{\infty} \frac{(x-2)^{n}}{2^{n}}'}]
+          feedback: 'This is geometric. It converges only where \(\left|x-2\right| < 2\).'
+        - id: d
+          correct: false
+          trap: not-solved
+          content: [{type: math-display, tex: '\sum_{n=1}^{\infty} \frac{(x-2)^{n}}{n^{2}}'}]
+          feedback: 'The limit of the ratio is \(\left|x-2\right|\), so the radius is 1. A factor of \(\dfrac{1}{n^{2}}\) settles the two ends and nothing farther out.'
+    explanation:
+      - type: paragraph
+        text: 'A series converges for every \(x\) when the limit of its ratio is 0 for every \(x\). Factorials in the denominator do that:'
+      - type: math-display
+        tex: '\left|\frac{a_{n+1}}{a_{n}}\right| = \frac{\left|x-2\right|}{n+1} \to 0'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_interval:s05'}

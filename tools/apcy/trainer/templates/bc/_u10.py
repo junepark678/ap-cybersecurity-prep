@@ -19,26 +19,239 @@ from __future__ import annotations
 
 import re
 from collections.abc import Callable
+from dataclasses import replace
 from fractions import Fraction
+from math import floor
 
 import mpmath
 
-from apcy.trainer.template import plain_text
+from apcy.trainer import mathread
+from apcy.trainer.template import (
+    Choices,
+    Draft,
+    Option,
+    Printed,
+    Reject,
+    math,
+    paragraph,
+    plain_text,
+)
 
 SUM = r"\sum_{n=1}^{\infty}"
+PLACES_LINE = "Give a fraction or a decimal to three places."
 
 
-def series(body: str) -> str:
-    """The series from n = 1 with this term."""
-    return f"{SUM} {body}"
+def series(body: str, first: int = 1) -> str:
+    """The series from n = ``first`` with this term."""
+    return rf"\sum_{{n={first}}}^{{\infty}} {body}"
+
+
+def read_series(tex: str) -> tuple[int, str]:
+    """A printed series as its first index and its term."""
+    found = re.fullmatch(r"\\sum_\{n=(\d+)\}\^\{\\infty\} (.*)", tex)
+    if found is None:
+        raise ValueError(f"not a series: {tex!r}")
+    return int(found[1]), found[2]
 
 
 def body_of(tex: str) -> str:
-    """The term of a printed series."""
-    found = re.fullmatch(r"\\sum_\{n=1\}\^\{\\infty\} (.*)", tex)
+    """The term of a printed series, for a question where the first index changes nothing."""
+    return read_series(tex)[1]
+
+
+# -- the question and its answer, on the drawing side ---------------------------
+
+
+def _shown(value: Fraction, places: int) -> str:
+    """An exact decimal of at most ``places`` places."""
+    scaled = (value * 10**places).numerator
+    whole, part = divmod(abs(scaled), 10**places)
+    text = f"{'-' if value < 0 else ''}{whole}.{part:0{places}d}"
+    return text.rstrip("0").rstrip(".")
+
+
+def finish(draft: Draft, places: int = 3) -> Draft:
+    """A typed question as it is printed. A key with no exact decimal is at least 1/20, since it is
+    marked to within 0.001, and the question says how to give it. A key with one has at most
+    ``places`` places and is written as that decimal. No named slip is the key cut or rounded to
+    two places, which a student who has the key may type."""
+    answer = draft.answer
+    key = Fraction(answer.accept)
+    stem = draft.stem
+    rest = key.denominator
+    for factor in (2, 5):
+        while rest % factor == 0:
+            rest //= factor
+    if rest != 1:
+        if abs(key) < Fraction(1, 20):
+            raise Reject("too small to mark")
+        stem = [*stem, paragraph(PLACES_LINE)]
+    else:
+        if (key * 10**places).denominator != 1:
+            raise Reject("too many decimals")
+        if key.denominator != 1:
+            answer = replace(answer, accept=_shown(key, places))
+    cut = Fraction(int(key * 100), 100)
+    rounded = Fraction(floor(key * 100 + Fraction(1, 2)), 100)
+    if any(Fraction(near.value) in (cut, rounded) != key for near in answer.near):
+        raise Reject("a slip that is the key to two places")
+    return replace(draft, stem=stem, answer=answer)
+
+
+def four(rows: list[tuple]) -> Choices:
+    """Four options from rows ``(content, feedback, is key, trap)``, refused when two are alike or
+    more or fewer than one is the key."""
+    if len(rows) != 4 or len({str(row[0]) for row in rows}) != 4:
+        raise Reject("two options alike")
+    if sum(bool(row[2]) for row in rows) != 1:
+        raise Reject("not one key")
+    return Choices(
+        tuple(
+            Option(content, feedback, bool(key), None if key else trap)
+            for content, feedback, key, trap in rows
+        )
+    )
+
+
+def listed(first: int, body: str) -> dict:
+    """An option or a stem block that shows a series."""
+    return math(series(body, first))
+
+
+# -- reading a question, on the solving side ------------------------------------
+
+
+def asked(q: Printed) -> Printed:
+    """The question without the line that says how to type the answer."""
+    return replace(q, stem=tuple(b for b in q.stem if b.get("text") != PLACES_LINE))
+
+
+def exact_term(body: str) -> Callable[[int], Fraction]:
+    """A printed term as an exact function of n."""
+    expr = mathread.read_expr(body)
+    if set(expr.variables) - {"n"}:
+        raise ValueError(f"a term in more than n: {body!r}")
+    return lambda n: expr.exact(n=n) if expr.variables else expr.exact()
+
+
+def real_term(body: str, **constants) -> Callable:
+    """A printed term as a function of n at the caller's precision."""
+    expr = mathread.read_expr(body)
+    if set(expr.variables) - {"n", *constants}:
+        raise ValueError(f"a term in more than n: {body!r}")
+
+    def term(n: int):
+        given = {name: value for name, value in constants.items() if name in expr.variables}
+        if "n" in expr.variables:
+            given["n"] = n
+        return expr(**given)
+
+    return term
+
+
+# -- does a series converge -----------------------------------------------------
+
+_FAR = (10**12, 10**15)
+
+
+def _power_of(size: Callable, points: tuple[int, int]) -> Fraction | None:
+    """p where size(n) falls like n^-p, p a fraction with a denominator of at most 100: the same at
+    two points far out. None where it does not behave so."""
+    found = []
+    for n in points:
+        estimate = mpmath.log(size(n) / size(2 * n)) / mpmath.log(2)
+        near = Fraction(mpmath.nstr(estimate, 30)).limit_denominator(100)
+        if abs(estimate - mpmath.mpf(near.numerator) / near.denominator) > mpmath.mpf("1e-5"):
+            return None
+        found.append(near)
+    return found[0] if found[0] == found[1] else None
+
+
+def _p_series(size: Callable, points: tuple[int, int]) -> bool | None:
+    """Whether terms of one sign that fall like a power of n add up: they do when p > 1. At p = 1
+    they must be a multiple of 1/n far out, or a logarithm is hiding there."""
+    p = _power_of(size, points)
+    if p is None:
+        return None
+    if p != 1:
+        return p > 1
+    first, second = (n * size(n) for n in points)
+    return False if abs(first / second - 1) < mpmath.mpf("1e-5") else None
+
+
+def _sum_of_sizes(size: Callable) -> bool:
+    """Whether sizes whose ratio tends to 1 add up. A power of n is a p-series; and what does not
+    fall like one is condensed, since a sum of falling terms and the sum of 2^k size(2^k) converge
+    together."""
+    found = _p_series(size, _FAR)
+    if found is not None:
+        return found
+    if any(size(m + 1) >= size(m) for m in (20, 30, 1000, 10**6)):
+        raise ValueError("the terms do not fall, so they cannot be condensed")
+
+    def condensed(k: int):
+        return mpmath.ldexp(size(mpmath.ldexp(1, k)), k)
+
+    k = 10**4
+    ratio = condensed(k + 1) / condensed(k)
+    if ratio < mpmath.mpf("0.99"):
+        return True
+    if ratio > mpmath.mpf("1.01"):
+        return False
+    found = _p_series(condensed, (10**7, 10**9))
     if found is None:
-        raise ValueError(f"not a series from n = 1: {tex!r}")
-    return found[1]
+        raise ValueError("neither a p-series nor one after condensation")
+    return found
+
+
+def settle(term: Callable, first: int = 1) -> str:
+    """ "absolute", "conditional" or "diverges", for terms of one sign or of alternating signs.
+
+    The judgement rests on the ratio test, comparison with a p-series, Cauchy condensation and the
+    alternating series test, each read from the terms themselves far out. A series that none of
+    these settles is refused.
+    """
+    with mpmath.workdps(200):
+        signs = [mpmath.sign(term(n)) for n in range(first + 20, first + 44)]
+        if all(a == b != 0 for a, b in zip(signs, signs[1:])):
+            alternating = False
+        elif all(a == -b != 0 for a, b in zip(signs, signs[1:])):
+            alternating = True
+        else:
+            raise ValueError("the signs follow no pattern this knows")
+
+        def size(n):
+            return abs(term(n))
+
+        # The ratio test, where the ratio is away from 1. It is read at an n whose factorial the
+        # reader still takes.
+        n = 5 * 10**4
+        ratio = size(n + 1) / size(n)
+        if ratio < 1 - mpmath.mpf("1e-3"):
+            return "absolute"
+        if ratio > 1 + mpmath.mpf("1e-3"):
+            return "diverges"
+        if not alternating:
+            return "absolute" if _sum_of_sizes(size) else "diverges"
+        # An alternating series needs sizes that go to 0. Sizes that have stopped falling far out,
+        # well above 0, do not.
+        far, farther = size(_FAR[0]), size(_FAR[1])
+        if far > mpmath.mpf("1e-4") and farther > far * (1 - mpmath.mpf("1e-6")):
+            return "diverges"
+        if _sum_of_sizes(size):
+            return "absolute"
+        samples = [*range(first + 20, first + 60), 10**6, 10**9]
+        if any(size(n + 1) >= size(n) for n in samples):
+            raise ValueError("the sizes do not fall, so the alternating series test is silent")
+        # Far enough for a logarithm to have fallen, near enough for n times pi to be exact.
+        if not size(10**150) < size(10**30) * mpmath.mpf("0.6"):
+            raise ValueError("the sizes are not seen to go to 0")
+        return "conditional"
+
+
+def converges(body: str, first: int = 1) -> bool:
+    """Whether the printed series converges."""
+    return settle(real_term(body), first) != "diverges"
 
 
 def when_asked(wording: str, check: Callable) -> Callable:
