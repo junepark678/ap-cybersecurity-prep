@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { buildApp } from './build-app.mjs';
 import { installedExams } from './read-package.ts';
+import { RELEASE_PROGRAMS } from './trainer-packs.mjs';
 
 const options = process.argv.slice(2);
 const release = options.includes('--release');
@@ -20,12 +21,18 @@ try {
   } : undefined;
   const releaseTrainerRoot = release ? () => {
     const destination = join(temporary, 'trainer');
-    try {
-      execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', '--offline', 'apcy', 'trainer', 'compile', '-o', destination], {
-        cwd: resolve('..'), stdio: 'inherit',
-      });
-    } catch {
-      throw new Error('this release carries the Trainer and needs a complete question bank, but `apcy trainer compile` failed');
+    // Only the finished programs are compiled, and each must meet its content targets.
+    for (const args of [
+      ['compile', ...RELEASE_PROGRAMS.flatMap(program => ['--program', program]), '-o', destination],
+      ['coverage', '--require-full', ...RELEASE_PROGRAMS.map(program => `trainer/content/${program}`)],
+    ]) {
+      try {
+        execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', '--offline', 'apcy', 'trainer', ...args], {
+          cwd: resolve('..'), stdio: 'inherit',
+        });
+      } catch {
+        throw new Error(`this release carries the Trainer and needs a complete question bank, but \`apcy trainer ${args[0]}\` failed`);
+      }
     }
     return destination;
   } : undefined;

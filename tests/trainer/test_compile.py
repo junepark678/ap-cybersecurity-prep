@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 import pytest
-from apcy.trainer import templates
+from apcy.trainer import cli, templates
 from apcy.trainer.compile import compile_packs, payload, pool
 from conftest import ROOT, Tree, make_item
 
@@ -149,3 +149,16 @@ def test_another_source_tree_compiles_on_the_schemas_alone(tree: Tree, tmp_path:
     problems = compile_packs(tree.root, tmp_path / "bad", source).problems
     assert any("none.svg: cannot read this figure" in line for line in problems)
     assert not (tmp_path / "bad").exists()
+
+
+def test_compile_can_be_limited_to_programs(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:
+    tree.items(SKILL, [make_item(SKILL)])
+    tree.finish(SKILL)
+    tree.items("cy-1-1", [make_item("cy-1-1")])  # still being written: no lock and no solve
+    assert compile_packs(tree.root, tree.root / "all").problems
+    monkeypatch.chdir(tree.root)
+    assert cli.main(["compile", "--program", "sat-math", "-o", "dist"]) == 0
+    index = payload((tree.root / "dist/index.js").read_bytes())
+    assert [pack["id"] for pack in index["packs"]] == ["sat-m-a"]
+    assert {skill["program"] for skill in index["skills"]} == {"sat-math"}
+    assert cli.main(["compile", "--program", "sat-math", "--program", "cy", "-o", "both"]) == 1

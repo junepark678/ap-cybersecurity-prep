@@ -54,10 +54,12 @@ const TRAINER_ONLY = ['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'fonts', 
 
 try {
   const args = process.argv.slice(2);
-  // `--trainer`: the tree must carry the Trainer's bank. A bank that is there is checked either way.
-  const trainer = args[0] === '--trainer' || args[0] === '--trainer-only' ? args.shift() : undefined;
+  // `--trainer-only`: the tree is the Trainer alone. A bank that is there is checked either way, against
+  // RELEASE_PROGRAMS unless `--programs` names others.
+  const trainerOnly = args[0] === '--trainer-only' && Boolean(args.shift());
+  const programs = args[0]?.startsWith('--programs=') ? args.shift().slice('--programs='.length).split(',') : undefined;
   if (args.length > 1 || args[0]?.startsWith('--'))
-    throw new Error('usage: node scripts/check-release-content.mjs [--trainer | --trainer-only] [dist-directory]');
+    throw new Error('usage: node scripts/check-release-content.mjs [--trainer-only] [--programs=a,b] [dist-directory]');
   const developmentProfiles = await developmentProfileIds();
   const root = path.resolve(args[0] || defaultRoot);
   const files = await walk(root, (name, file, bytes) => {
@@ -78,14 +80,14 @@ try {
     }
   }, { directory: rejectDevelopmentPath });
   if (!Object.hasOwn(files, 'index.html')) throw new Error('release missing index.html');
-  if (trainer === '--trainer-only') {
+  if (trainerOnly) {
     const stray = Object.keys(files).find(name => !TRAINER_ONLY.includes(name.split('/')[0]));
     if (stray) throw new Error('not part of a Trainer-only release: ' + stray);
   }
   if (Object.keys(files).some(name => name.startsWith('trainer/'))) {
     const { bankSizes, readBank } = await import('./trainer-packs.mjs');
-    bankSizes(await readBank(path.join(root, 'trainer'), { complete: true }));
-  } else if (trainer) throw new Error('release lacks the Trainer bank');
+    bankSizes(await readBank(path.join(root, 'trainer'), { complete: true, programs }));
+  } else if (trainerOnly) throw new Error('release lacks the Trainer bank');
   console.log('check-release-content: release tree passed (' + Object.keys(files).length + ' files)');
 } catch (error) {
   console.error('check-release-content: ' + error.message);

@@ -105,9 +105,17 @@ step_web() {
     (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.release "$ROOT" "${ids[@]}" --output "$COMPILED_RELEASE")
   fi
   (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.stage_plans --output "$COMPILED_RELEASE/plans")
-  # The Trainer's bank, where the desktop release carries it (app/scripts/trainer-packs.mjs).
-  if [ "$(cat "$CACHE/web/trainer-ships")" = yes ]; then
-    (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline apcy trainer compile -o "$COMPILED_RELEASE/trainer") ||
+  # The Trainer's bank for the finished programs, if any (app/scripts/trainer-packs.mjs).
+  local programs=()
+  read -r -a programs < "$CACHE/web/trainer-programs"
+  if [ "${#programs[@]}" -gt 0 ]; then
+    local program only=() content=()
+    for program in "${programs[@]}"; do
+      only+=(--program "$program")
+      content+=("trainer/content/$program")
+    done
+    (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline apcy trainer compile "${only[@]}" -o "$COMPILED_RELEASE/trainer" &&
+      "${UV_BIN:-uv}" run --locked --offline apcy trainer coverage --require-full "${content[@]}") ||
       { echo "the desktop release carries the Trainer and needs a complete question bank" >&2; exit 1; }
   fi
   run --network=none "${mounts[@]}" -v "$COMPILED_RELEASE:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh

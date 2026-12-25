@@ -303,13 +303,26 @@ def test_populated_catalogue_and_launch_evidence(desktop: Path):
     assert evidence / "appimage-page.json" in desktop_files(desktop, COMMIT)
 
 
-@pytest.mark.parametrize("lacking", [None, "trainer/packs/bc-u3.js"])
-def test_embedded_trainer_bank_is_whole(desktop: Path, lacking):
+@pytest.mark.parametrize(
+    ("programs", "lacking"),
+    [
+        (None, None),
+        ({"sat-rw"}, None),
+        (None, "trainer/packs/bc-u3.js"),
+        ({"sat-rw"}, "trainer/packs/sat-rw-s.js"),
+        (set(), None),
+    ],
+)
+def test_embedded_trainer_bank_has_whole_programs(desktop: Path, programs, lacking):
     folder = desktop / LINUX
     path = folder / "verification.json"
     data = json.loads(path.read_bytes())
     skills = json.loads((ROOT / "trainer/skills.json").read_bytes())["skills"]
-    names = {f"trainer/packs/{skill['group']}.js" for skill in skills}
+    names = {
+        f"trainer/packs/{skill['group']}.js"
+        for skill in skills
+        if programs is None or skill["program"] in programs
+    }
     names |= {"trainer/index.js", "trainer/figures/cy-3-4/network.svg"}
     for name in names - {lacking}:
         data["embeddedAssets"][name] = digest(name.encode())
@@ -317,7 +330,7 @@ def test_embedded_trainer_bank_is_whole(desktop: Path, lacking):
     expected = json.loads((folder / "evidence/expected-page.json").read_bytes())
     write_embedding(folder, expected, data["embeddedAssets"])
     checksums(folder)
-    if lacking:
+    if lacking or programs == set():
         with pytest.raises(ValueError, match="Trainer bank"):
             desktop_files(desktop, COMMIT)
     else:

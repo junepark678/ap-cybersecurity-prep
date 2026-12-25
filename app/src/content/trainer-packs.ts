@@ -9,7 +9,8 @@ import { trainerScript } from './trainer-script';
 
 /**
  * `missing`: the script could not be fetched. `broken`: it ran without registering, as a file cut short does, or as the
- * desktop host's answer for a missing file does. `wrong-hash`: not the bytes the index names. `invalid`: not the schema.
+ * desktop host's answer for a missing file does. `wrong-hash`: not the bytes the index names. `invalid`: the index is
+ * not its schema.
  */
 export type TrainerPackErrorCode = 'missing' | 'broken' | 'wrong-hash' | 'invalid';
 
@@ -24,7 +25,7 @@ export class TrainerPackError extends Error {
 const problemsOf = (errors: ErrorObject[] | null | undefined): string[] =>
   (errors ?? []).map(error => `${error.instancePath || '/'} ${error.message}`);
 
-/** Every way a value is not a `TrainerPack`; empty when it is one. A dropped pack is checked with this too (#539). */
+/** Every way a value is not a `TrainerPack`; empty when it is one. For a pack from outside the build, a dropped one (#539). */
 export function trainerPackProblems(value: unknown): string[] {
   return validateTrainerPackShape(value) ? [] : problemsOf(validateTrainerPackShape.errors);
 }
@@ -81,9 +82,9 @@ export function createTrainerPackLoader(env: ScriptEnvironment = browserScriptEn
       const key = `trainer/pack/${group}`;
       return once(key, async () => {
         const value = await registered(entry.file, key, group);
+        // These are the bytes the build validated (scripts/trainer-packs.mjs): checking the schema again would cost
+        // about half of the load.
         if (await sha256(trainerScript(key, value)) !== entry.hash) throw new TrainerPackError('wrong-hash', group);
-        const problems = trainerPackProblems(value);
-        if (problems.length) throw new TrainerPackError('invalid', group, problems);
         return value as TrainerPack;
       });
     },

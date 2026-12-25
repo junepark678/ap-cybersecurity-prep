@@ -119,15 +119,19 @@ def _signature(path: Path) -> None:
 
 
 def _trainer_assets(assets) -> set:
-    """The Trainer's embedded files (#526): none, or the index, every group pack and any figures."""
+    """The Trainer's embedded files (#526): none, or the index, figures and every group pack of
+    each program that has any."""
     names = {name for name in assets if name.startswith("trainer/")}
     if not names:
         return names
-    groups = {skill["group"] for skill in load_json(_SKILLS)["skills"]}
-    packs = {"trainer/index.js"} | {f"trainer/packs/{group}.js" for group in groups}
+    programs: dict[str, set[str]] = {}
+    for skill in load_json(_SKILLS)["skills"]:
+        programs.setdefault(skill["program"], set()).add(f"trainer/packs/{skill['group']}.js")
+    held = [packs for packs in programs.values() if packs & names]
+    packs = {"trainer/index.js"}.union(*held)
     figure = r"trainer/figures/[a-z0-9-]+/[a-z0-9][a-z0-9._-]*\.svg"
     _require(
-        packs <= names and all(re.fullmatch(figure, name) for name in names - packs),
+        bool(held) and packs <= names and all(re.fullmatch(figure, name) for name in names - packs),
         "incomplete or unexpected Trainer bank",
     )
     return names

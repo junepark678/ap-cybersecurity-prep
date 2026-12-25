@@ -21,9 +21,8 @@ test('loads and checks every group pack under the policy', { tag: '@file' }, asy
   expect(await violations()).toEqual([]);
 });
 
-test('names a missing, a cut-short and an altered pack and still loads the rest', { tag: '@file' }, async ({ page, appUrl }) => {
-  // Over file:// nothing can be intercepted, so the loader's own tests cover the three faults there.
-  test.skip(appUrl.startsWith('file:'));
+// Over HTTP only: from file:// nothing can be intercepted, and the loader's own tests cover the three faults.
+test('names a missing, a cut-short and an altered pack and still loads the rest', async ({ page, appUrl }) => {
   const [gone, cut, altered] = index.packs;
   const text = (file: string) => readFileSync(join(appRoot, 'e2e/fixtures/trainer/compiled', file), 'utf8');
   await page.route(`**/trainer/${gone.file}`, route => route.fulfill({ status: 404, body: '' }));

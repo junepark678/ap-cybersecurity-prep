@@ -52,9 +52,18 @@ This folder builds a static browser app from the committed fixture packages. Run
 
 ## Trainer bank (#526)
 
-Every build can carry the Trainer's compiled bank in `trainer/` ([ADR 0010](../docs/decisions/0010-trainer.md) section 3.5). Development builds take the committed output of the `fxtrainer` fixture, need no Python, and add `gallery-trainer.html`, the Trainer on its own. `node scripts/build.mjs --trainer-only` writes `dist-trainer/`, the Trainer without exam code or data.
+Every build can carry the Trainer's compiled bank in `trainer/` ([ADR 0010](../docs/decisions/0010-trainer.md) section 3.5). Development builds take the committed output of the `fxtrainer` fixture, need no Python, and add `gallery-trainer.html`, the Trainer on its own. `APCY_TRAINER_BANK=<dir>` gives a development build another bank that `apcy trainer compile -o <dir>` wrote; a release ignores it. `node scripts/build.mjs --trainer-only` writes `dist-trainer/`, the Trainer without exam code or data.
 
-A release compiles the bank with `uv run apcy trainer compile` and refuses one that lacks any group pack, lists a pack with another hash, holds fixture content or is over a size limit of [trainer-packs.mjs](scripts/trainer-packs.mjs). `--release --trainer-only` always asks for it. The desktop release, on the web and in the AppImage, carries no Trainer until `DESKTOP_SHIPS_TRAINER` in that file is `true`; the change that lands the last content sets it.
+A release holds the questions of the programs in `RELEASE_PROGRAMS` in [trainer-packs.mjs](scripts/trainer-packs.mjs), and no others. While that list is empty, the desktop release, on the web and in the AppImage, carries no Trainer, and `--release --trainer-only` is refused. The change that lands a program's last content adds its name. A release then runs `apcy trainer compile --program` and `apcy trainer coverage --require-full` for the listed programs, and refuses a bank that lacks one of their group packs, or questions or a sheet for one of their skills, holds another program's pack, lists a pack with another hash, holds fixture content or a mock exam id, or is over a limit:
+
+| Size | Limit in bytes |
+|---|---|
+| All files | 40,000,000 |
+| Largest pack | 4,000,000 |
+| Index | 1,000,000 |
+| Added to the program (each file Brotli-compressed at quality 9) | 8,000,000 |
+
+Load time, measured on 2026-12-25 in Chromium 160 with 4x CPU throttling, on a synthetic bank of 19,956 items whose largest pack had 3,807,197 bytes, at a host load average of 38 to 58: `loader.pack` (script load, parse and hash) took a median of 200 ms and 208 ms in two sets of 7 runs, 259 ms at most. The target is 300 ms. No test times it.
 
 ## Release exam packaging (#96)
 

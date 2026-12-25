@@ -10,21 +10,28 @@ import { trainerScript } from '../src/content/trainer-script.ts';
 import { walk } from './check-no-python-files.mjs';
 
 /**
- * Whether the desktop release carries the Trainer. A Trainer-only release always does. The issue that lands the last
- * content sets this to true: the desktop release, the AppImage pipeline and the candidate manifest then compile the
- * bank and refuse to go on without all of it.
+ * The programs of trainer/skills.json whose content is finished. A release holds exactly their questions. While the list
+ * is empty the desktop release carries no Trainer and a Trainer-only release is refused. The change that lands a
+ * program's last content adds its name: the desktop release, the AppImage pipeline and the candidate manifest then
+ * compile the bank and refuse to go on without all of that program.
  */
-export const DESKTOP_SHIPS_TRAINER = false;
+export const RELEASE_PROGRAMS = [];
 
 export const FIXTURE_BANK = resolve(import.meta.dirname, '../e2e/fixtures/trainer/compiled');
 
 /** Bytes. `embedded` is what Tauri adds to the program: each file as its own Brotli stream at quality 9. */
-export const LIMITS = { raw: 30_000_000, pack: 3_000_000, index: 1_000_000, embedded: 8_000_000 };
+export const LIMITS = { raw: 40_000_000, pack: 4_000_000, index: 1_000_000, embedded: 8_000_000 };
 
-/** The group packs a complete bank has, one for each group of trainer/skills.json. */
-export async function bankGroups() {
+// A question or stimulus id of a mock exam, which the Trainer never shows.
+const MOCK_ID = /\b(?:exam|bc|sat)-[1-5](?:-[a-z0-9]+)*-[qs]\d{2}\b/;
+
+/** The skills of trainer/skills.json that a release of these programs holds. */
+async function releaseSkills(programs) {
+  if (!programs.length) throw new Error('Trainer bank: no program is finished; RELEASE_PROGRAMS in app/scripts/trainer-packs.mjs is empty');
   const { skills } = JSON.parse(await readFile(resolve(import.meta.dirname, '../../trainer/skills.json'), 'utf8'));
-  return [...new Set(skills.map(skill => skill.group))];
+  const unknown = programs.find(program => !skills.some(skill => skill.program === program));
+  if (unknown !== undefined) throw new Error(`Trainer bank: ${unknown} is not a program of trainer/skills.json`);
+  return skills.filter(skill => programs.includes(skill.program));
 }
 
 function registered(name, bytes, key, validate) {
@@ -46,15 +53,19 @@ function registered(name, bytes, key, validate) {
 }
 
 /**
- * Every file of a bank, held in memory, after checking it. `complete` is for a release: all group packs and nothing
- * of the fixture.
+ * Every file of a bank, held in memory, after checking it. `complete` is for a release: exactly the group packs of
+ * `programs`, questions and a sheet for each of their skills, and nothing of the fixture.
  */
-export async function readBank(root, { complete = false } = {}) {
+export async function readBank(root, { complete = false, programs = RELEASE_PROGRAMS } = {}) {
   if (!existsSync(resolve(root, 'index.js'))) throw new Error(`Trainer bank: no index.js in ${root}`);
   // Imported here: the pipeline runs this script before `pnpm gen` to ask whether the desktop release carries the Trainer.
   const { validateTrainerIndexShape, validateTrainerPackShape } = await import('../src/content/generated/validators.js');
   const files = new Map();
-  await walk(root, (name, _file, bytes) => { files.set(name, bytes); });
+  await walk(root, (name, _file, bytes) => {
+    const mock = MOCK_ID.exec(bytes.toString('utf8'));
+    if (mock) throw new Error(`Trainer bank: ${name} holds the mock exam id ${mock[0]}`);
+    files.set(name, bytes);
+  });
   const index = registered('index.js', files.get('index.js'), 'trainer/index', validateTrainerIndexShape);
   const listed = new Set(['index.js']);
   for (const entry of index.packs) {
@@ -73,10 +84,20 @@ export async function readBank(root, { complete = false } = {}) {
       throw new Error(`Trainer bank: ${name} is not in the index`);
   }
   if (complete) {
-    const groups = await bankGroups();
+    const skills = await releaseSkills(programs);
+    const groups = [...new Set(skills.map(skill => skill.group))];
+    const release = `a release of ${programs.join(', ')}`;
     const lacking = groups.filter(group => !listed.has(`packs/${group}.js`));
-    if (lacking.length) throw new Error(`Trainer bank: a release needs all ${groups.length} group packs; missing ${lacking.join(', ')}`);
-    if (index.packs.length !== groups.length) throw new Error(`Trainer bank: a release holds only the ${groups.length} group packs`);
+    if (lacking.length) throw new Error(`Trainer bank: ${release} needs all ${groups.length} group packs; missing ${lacking.join(', ')}`);
+    const stray = index.packs.find(entry => !groups.includes(entry.id));
+    if (stray) throw new Error(`Trainer bank: pack ${stray.id} is not part of ${release}`);
+    // The compiler writes a group's pack when any one of its skills has a question.
+    const sheets = new Set(index.sheets.map(sheet => sheet.skill));
+    const short = skills.filter(({ id }) => !index.pools[id]?.length || !sheets.has(id)).map(({ id }) => id);
+    if (short.length) {
+      throw new Error(`Trainer bank: ${release} needs questions and a sheet for every skill; ${short.length} lack one or both: ` +
+        short.slice(0, 8).join(', ') + (short.length > 8 ? ', ...' : ''));
+    }
     for (const [name, bytes] of files) {
       if (/fx-?trainer/i.test(bytes.toString('utf8'))) throw new Error(`Trainer bank: fixture content in ${name}`);
     }
@@ -106,8 +127,8 @@ export async function writeBank({ files }, destination) {
   }
 }
 
-// The AppImage pipeline asks before it compiles anything.
+// The AppImage pipeline asks which programs to compile before it compiles anything.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (process.argv.slice(2).join() !== '--desktop-ships') throw new Error('usage: node scripts/trainer-packs.mjs --desktop-ships');
-  console.log(DESKTOP_SHIPS_TRAINER ? 'yes' : 'no');
+  if (process.argv.slice(2).join() !== '--release-programs') throw new Error('usage: node scripts/trainer-packs.mjs --release-programs');
+  console.log(RELEASE_PROGRAMS.join(' '));
 }

@@ -57,13 +57,20 @@ it.each([
   expect((await loader.pack('bc-u3')).id).toBe('bc-u3');
 });
 
-it('refuses a pack that has the listed hash and is not a pack', async () => {
+it('trusts the build for a pack with the listed hash, and still checks a value from elsewhere', async () => {
   const text = trainerScript('trainer/pack/bc-u3', { format: 1, id: 'bc-u3', items: [], sheets: [] });
   const listed = structuredClone(index);
   listed.packs.find(pack => pack.id === 'bc-u3')!.hash = createHash('sha256').update(text).digest('hex');
   const { loader } = page({ 'index.js': trainerScript('trainer/index', listed), 'packs/bc-u3.js': text });
-  await expect(loader.pack('bc-u3')).rejects.toMatchObject({ code: 'invalid', group: 'bc-u3' });
-  expect(trainerPackProblems({ format: 1 })).not.toEqual([]);
+  const taken = await loader.pack('bc-u3');
+  expect(taken.items).toEqual([]);
+  // The schema wants at least one item, so this would be refused if the loader validated it.
+  expect(trainerPackProblems(taken)).not.toEqual([]);
+});
+
+it('refuses an index that is not its schema', async () => {
+  const { loader } = page({ 'index.js': trainerScript('trainer/index', { format: 1 }) });
+  await expect(loader.index()).rejects.toMatchObject({ code: 'invalid', group: null });
 });
 
 it('reports a broken index without a group', async () => {

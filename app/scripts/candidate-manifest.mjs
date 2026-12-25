@@ -9,7 +9,7 @@ import { planCatalogue } from './plan-catalogue.mjs';
 import { checkCatalogue } from './desktop-ci/release.mjs';
 import { sha256, walk } from './check-no-python-files.mjs';
 import { checkFonts, readManifest } from './fonts.mjs';
-import { DESKTOP_SHIPS_TRAINER, readBank } from './trainer-packs.mjs';
+import { readBank, RELEASE_PROGRAMS } from './trainer-packs.mjs';
 
 const FORMS = ['bc-1','bc-2','bc-3','bc-4','bc-5','sat-1','sat-2','sat-3','sat-4','sat-5'];
 const LEGACY = ['exam-1','exam-2','exam-3','exam-4','exam-5'];
@@ -40,12 +40,13 @@ export function makeManifest({ files, legacy, plans, planFiles, rootFiles }) {
   };
 }
 
-export async function createCandidateManifest(dist, compiledPlans, appRoot, shipTrainer = DESKTOP_SHIPS_TRAINER) {
+export async function createCandidateManifest(dist, compiledPlans, appRoot) {
   const root = resolve(appRoot);
   const output = resolve(dist);
   const compiled = resolve(compiledPlans);
-  same(await readdir(output), shipTrainer ? [...TOP, 'trainer'] : TOP, 'release root assets');
-  if (shipTrainer) await readBank(resolve(output, 'trainer'), { complete: true });
+  const trainer = RELEASE_PROGRAMS.length > 0;
+  same(await readdir(output), trainer ? [...TOP, 'trainer'] : TOP, 'release root assets');
+  if (trainer) await readBank(resolve(output, 'trainer'), { complete: true });
   const fontCheck = checkFonts(readManifest().manifest, { release: true });
   const expectedFonts = fontCheck.copies.map(copy => copy.to).sort();
   const actualFonts = (await walk(resolve(output, 'fonts'), () => {}));
