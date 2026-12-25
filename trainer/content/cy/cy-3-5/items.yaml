@@ -718,7 +718,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The switch’s log
+        text: The office switch’s log
       feedback: A switch sees on which of its ports each hardware address arrives.
     - id: b
       correct: false
@@ -1062,7 +1062,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: This volume does not call for a new tool
+        text: The volume here does not call for any new tool
       feedback: A person is already reading each line. The case for AI is volume that people cannot handle.
     - id: b
       correct: false
@@ -1365,7 +1365,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Add a signature for that address and keep 70%
+        text: Add a signature for that listed address and keep 70%
       feedback: A listed address is a known sign, so a signature catches it without adding alerts for other work.
     - id: b
       correct: false
@@ -1818,7 +1818,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Little, as the NIDS had no copy to read
+        text: Little, as the NIDS had no copy of the traffic to read
       feedback: The switch still sends the copy to port 8, and the NIDS is now on port 7.
     - id: b
       correct: false
@@ -2409,7 +2409,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The access point’s power and cable
+        text: The power and cable of the floor’s access point
       feedback: A dark access point explains a floor without wireless, and it is quick to test.
     - id: b
       correct: false
