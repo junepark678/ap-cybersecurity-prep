@@ -1,0 +1,347 @@
+schema_version: 1
+skill: bc-u8-average-value
+items:
+- id: bc-u8-average-value-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The temperature of a liquid, \(t\) minutes after it is poured, is \(T(t)\) degrees Celsius for \(0 \le t \le 10\).
+  - type: paragraph
+    text: What does \(\frac{1}{10}\int_{0}^{10} T(t)\,dt = 42\) say?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Over the 10 minutes, the average temperature is \(42\) degrees.
+      feedback: The integral of a quantity divided by the length of the interval is its average.
+    - id: b
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: Over the 10 minutes, the temperature changes by \(42\) degrees per minute on average.
+      feedback: An average rate of change is \(\frac{T(10) - T(0)}{10}\).
+    - id: c
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: The temperature at minute 10 is \(42\) degrees above the temperature at minute 0.
+      feedback: That change is \(\int_{0}^{10} T'(t)\,dt\).
+    - id: d
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: The temperatures at minute 0 and minute 10 have a mean of \(42\) degrees.
+      feedback: The average value uses all the values in between, not only the two ends.
+  explanation:
+  - type: paragraph
+    text: The average value of a function on an interval is its integral divided by the length of the interval.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-average-value-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A continuous function \(f\) satisfies \(\int_{2}^{7} f(x)\,dx = 30\). What is the average value of \(f\) on \([2, 7]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '30'
+      trap: divide-by-length
+      feedback: This is the integral. Divide it by the length of the interval.
+    - value: '150'
+      trap: divide-by-length
+      feedback: Divide by the length of the interval, do not multiply by it.
+    - value: '15'
+      trap: divide-by-length
+      feedback: Divide by the length of the interval, which is 5.
+  explanation:
+  - type: paragraph
+    text: The interval has length 5, so the average value is \(\frac{30}{5} = 6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s02
+- id: bc-u8-average-value-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph of a function \(f\) is shown for \(0 \le x \le 8\).
+  - type: figure
+    src: figures/pieces.svg
+    sha256: 096cca5ea9109f18d78bda7082debdd61689c258d3510d21551818e654e287d5
+    alt: Graph of f, made of line segments.
+    long_description: The graph of f is drawn through the points (0, 2), (2, 6), (4, 6) and (8, 0), with a straight segment between neighboring points.
+    caption: The graph of f on [0, 8].
+  - type: paragraph
+    text: What is the average value of \(f\) on \([0, 8]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '32'
+      trap: divide-by-length
+      feedback: This is the area under the graph. Divide it by the length of the interval.
+    - value: '3.5'
+      trap: other-average
+      feedback: This is the mean of the values at the four corners. The pieces have different widths.
+    - value: '1'
+      trap: other-average
+      feedback: This is the mean of the two end values.
+  explanation:
+  - type: paragraph
+    text: The areas under the three pieces are 8, 12 and 12, so \(\int_{0}^{8} f(x)\,dx = 32\) and the average value is \(\frac{32}{8} = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s03
+- id: bc-u8-average-value-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The rate at which water flows into a tank, \(R(t)\) liters per minute, is measured at the times in the table.
+  - type: table
+    columns:
+    - \(t\) (minutes)
+    - \(R(t)\)
+    rows:
+    - - '0'
+      - '10'
+    - - '2'
+      - '14'
+    - - '5'
+      - '12'
+    - - '10'
+      - '8'
+  - type: paragraph
+    text: Use a trapezoidal sum with the three subintervals in the table to estimate the average rate of flow, in liters per minute, for \(0 \le t \le 10\).
+  answer:
+    kind: numeric
+    accept:
+    - '11.3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '113'
+      trap: divide-by-length
+      feedback: This estimates the total amount of water. Divide by the 10 minutes.
+    - value: '11'
+      trap: other-average
+      feedback: This is the mean of the four readings. The subintervals have different lengths.
+    - value: '12.2'
+      feedback: This is a left Riemann sum. A trapezoid takes the mean of both ends of each subinterval.
+  explanation:
+  - type: paragraph
+    text: The trapezoids have areas \(2 \cdot 12\), \(3 \cdot 13\) and \(5 \cdot 10\), for \(113\) liters. Divided by 10 minutes, this is \(11.3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s04
+- id: bc-u8-average-value-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the average value of \(f(x) = \left|x - 2\right|\) on \([0, 5]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1.3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6.5'
+      trap: divide-by-length
+      feedback: This is the integral. Divide it by the length of the interval.
+    - value: '0.5'
+      feedback: Below the point where \(x - 2\) is zero, the absolute value changes the sign. Split the integral there.
+    - value: '2.5'
+      trap: other-average
+      feedback: This is the mean of the two end values.
+  explanation:
+  - type: paragraph
+    text: The graph is two segments that meet at \((2, 0)\), with triangle areas \(2\) and \(\frac{9}{2}\). The average value is \(\frac{13}{2} \div 5 = 1.3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s05
+- id: bc-u8-average-value-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A function \(f\) is continuous and increasing on \([1, 5]\), and \(V\) is its average value on this interval. Which of these must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f(1) < V < f(5)\)
+      feedback: Every value lies between \(f(1)\) and \(f(5)\), and \(f\) is not constant, so the average lies strictly between them.
+    - id: b
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: \(V = f(3)\)
+      feedback: The value at the middle equals the average only for some functions, such as linear ones.
+    - id: c
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: \(V = \frac{f(1) + f(5)}{2}\)
+      feedback: The mean of the end values equals the average only for some functions, such as linear ones.
+    - id: d
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: \(V = \frac{f(5) - f(1)}{4}\)
+      feedback: This is the average rate of change.
+  explanation:
+  - type: paragraph
+    text: An increasing function takes values between \(f(1)\) and \(f(5)\), so its average lies between them too. The three equalities fail for \(f(x) = x^{3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-average-value-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The average value of a continuous function \(f\) is \(4\) on \([0, 6]\) and \(1\) on \([0, 2]\). What is the average value of \(f\) on \([2, 6]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2.5'
+      trap: other-average
+      feedback: This is the mean of the two averages. Work with the integrals.
+    - value: '22'
+      trap: divide-by-length
+      feedback: This is \(\int_{2}^{6} f(x)\,dx\). Divide it by the length 4.
+    - value: '3'
+      trap: other-average
+      feedback: Averages do not subtract. Subtract the integrals.
+  explanation:
+  - type: paragraph
+    text: \(\int_{0}^{6} f = 24\) and \(\int_{0}^{2} f = 2\), so \(\int_{2}^{6} f = 22\) and the average on \([2, 6]\) is \(\frac{22}{4} = 5.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s07
+- id: bc-u8-average-value-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A function \(f\) is continuous, and \(A(x)\) is its average value on \([0, x]\) for \(x > 0\). Given \(f(4) = 10\) and \(A(4) = 6\), what is \(A'(4)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      trap: divide-by-length
+      feedback: This is \(f(4) - A(4)\). Divide by \(x\) too.
+    - value: '2.5'
+      feedback: This is \(\frac{f(4)}{4}\). The derivative of \(\frac{1}{x}\) gives a second term.
+    - value: '10'
+      trap: divide-by-length
+      feedback: This is \(f(4)\), the derivative of the integral alone.
+  explanation:
+  - type: paragraph
+    text: \(A(x) = \frac{1}{x}\int_{0}^{x} f(t)\,dt\), so \(A'(x) = \frac{f(x)}{x} - \frac{1}{x^{2}}\int_{0}^{x} f(t)\,dt = \frac{f(x) - A(x)}{x}\). At 4 this is \(\frac{10 - 6}{4} = 1\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s08

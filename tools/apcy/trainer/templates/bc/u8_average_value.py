@@ -1,0 +1,540 @@
+r"""Variants for Calculus BC, ``bc-u8-average-value``.
+
+``t1`` mixes typed numbers and choices of an expression. Easy: the average value of a polynomial;
+one of four quantities of a polynomial on an interval. Medium: the end of an interval found from a
+given average; an integral of a changed function found from a given average; one of four
+quantities of a cosine, an exponential, a root or a reciprocal. Hard: the number where f takes its
+average value; one of four quantities of f and f'.
+
+The four options of each choice form are the right expressions for four different quantities, and
+each quantity is asked equally often, so the options alone say nothing.
+
+``draw`` starts from the answer where it can. ``solve`` reads the printed formula and interval and
+integrates numerically.
+"""
+
+from __future__ import annotations
+
+import re
+from fractions import Fraction
+from random import Random
+
+import mpmath
+
+from apcy.trainer import mathread, mathwrite
+from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
+from apcy.trainer.templates.bc._shared import drawn, match, nonzero, poly, work
+from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
+from apcy.trainer.templates.bc._u5_u8_draw import four, number
+from apcy.trainer.templates.bc._u5_u8_read import function, sign_changes
+
+SKILL = "bc-u8-average-value"
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
+
+INTERVAL = "divide-by-length"
+CONFUSED = "other-average"
+
+AVERAGE = r"What is the average value of \(f\) on \([{}, {}]\)?"
+FUNCTION = r"Let \(f(x) = {}\)."
+QUANTITY = r"Which expression gives the {} on \([{}, {}]\)?"
+END = (
+    r"The average value of \(f\) on \([0, b]\) is \({}\), where \(b > 0\). What is the value of "
+    r"\(b\)?"
+)
+GIVEN = r"The average value of a continuous function \(f\) on \([{}, {}]\) is \({}\)."
+INTEGRAL = r"What is the value of \(\int_{{{}}}^{{{}}} \left(f(x) {} {}\right)\,dx\)?"
+WHERE = (
+    r"For what value of \(c\) in \(({}, {})\) is \(f(c)\) equal to the average value of \(f\) on "
+    r"\([{}, {}]\)?"
+)
+NAMES = ("average value of \\(f\\)", "average rate of change of \\(f\\)")
+NAMES += ("mean of the two end values of \\(f\\)", "value of the integral of \\(f\\)")
+PRIMED = (
+    "average value of \\(f'\\)",
+    "average value of \\(f\\)",
+    "average rate of change of \\(f'\\)",
+    "value of the integral of \\(f\\)",
+)
+
+
+def _over(a: int, b: int, top: str) -> str:
+    n = b - a
+    return top if n == 1 else rf"\frac{{1}}{{{n}}}\left({top}\right)"
+
+
+def _average_of(a: int, b: int, body: str) -> str:
+    front = "" if b - a == 1 else rf"\frac{{1}}{{{b - a}}}"
+    return rf"{front}\int_{{{a}}}^{{{b}}} {body}\,dx"
+
+
+def _integral(a: int, b: int, body: str) -> str:
+    return rf"\int_{{{a}}}^{{{b}}} {body}\,dx"
+
+
+def _value(terms: dict, x) -> Fraction:
+    return sum((c * Fraction(x) ** p for p, c in terms.items()), Fraction(0))
+
+
+def _mean(terms: dict, a: int, b: int) -> Fraction:
+    total = sum(
+        (c * (Fraction(b) ** (p + 1) - Fraction(a) ** (p + 1)) / (p + 1) for p, c in terms.items()),
+        Fraction(0),
+    )
+    return total / (b - a)
+
+
+# -- easy -------------------------------------------------------------------
+
+
+def _e_poly(rng: Random) -> Draft:
+    a = rng.choice((0, 0, 1, -1, 2))
+    b = a + rng.randint(2, 6)
+    terms = {2: rng.choice((0, 1, 3)), 1: rng.randint(-6, 8), 0: rng.randint(-5, 9)}
+    if not terms[2] and not terms[1]:
+        raise Reject("a constant")
+    mean = _mean(terms, a, b)
+    ends = (_value(terms, a) + _value(terms, b)) / 2
+    rate = (_value(terms, b) - _value(terms, a)) / (b - a)
+    if mean == ends and terms[2]:
+        raise Reject("the ends give it")
+    slips = [
+        (
+            mean * (b - a),
+            "This is the integral. Divide it by the length of the interval.",
+            INTERVAL,
+        ),
+        (ends, "This averages the two end values.", CONFUSED),
+        (rate, "This is the average rate of change.", CONFUSED),
+        (_value(terms, Fraction(a + b, 2)), "This is the value at the middle.", CONFUSED),
+    ]
+    shown = poly(terms[2], terms[1], terms[0])
+    return number(
+        [FUNCTION.format(shown), AVERAGE.format(a, b)],
+        mean,
+        slips,
+        work(
+            "The average value is the integral divided by the length of the interval.",
+            rf"{_average_of(a, b, rf'({shown})')} = {mathwrite.number(mean)}",
+        ),
+        identity=f"poly {terms} {a} {b}",
+    )
+
+
+def _four_draft(a: int, b: int, shown: str, f, asked: int, identity: str) -> Draft:
+    """``f`` prints f at a number. The four quantities of NAMES."""
+    n = b - a
+    second = f(a) if not f(a).startswith("-") else rf"\left({f(a)}\right)"
+    last = f(b) if not f(b).startswith("-") else rf"\left({f(b)}\right)"
+    expressions = (
+        _average_of(a, b, shown),
+        _over(a, b, f"{f(b)} - {second}"),
+        rf"\frac{{1}}{{2}}\left({f(a)} + {last}\right)",
+        _integral(a, b, shown),
+    )
+    told = (
+        "The integral divided by the length.",
+        "The change in the values divided by the length.",
+        "Half of the sum of the end values.",
+        "The integral alone.",
+    )
+    if n == 1:
+        raise Reject("a length of 1 makes two quantities one")
+    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
+    rows += [
+        (
+            rf"\({expressions[i]}\)",
+            rf"This is the {NAMES[i]}.",
+            INTERVAL if {i, asked} <= {0, 3} else CONFUSED,
+        )
+        for i in range(4)
+        if i != asked
+    ]
+    values = [mathread.read_expr(e)() for e in expressions]
+    if any(abs(x - y) < mpmath.mpf("1e-9") for i, x in enumerate(values) for y in values[:i]):
+        raise Reject("two quantities of one value")
+    return four(
+        [FUNCTION.format(shown), QUANTITY.format(NAMES[asked], a, b)],
+        rows,
+        work(told[asked], expressions[asked]),
+        identity=identity,
+    )
+
+
+def _e_four(rng: Random) -> Draft:
+    a = rng.randint(1, 4)
+    b = a + rng.randint(2, 5)
+    power = rng.choice((2, 3, 4))
+    f = lambda x: f"{x}^{{{power}}}"  # noqa: E731
+    return _four_draft(a, b, f"x^{{{power}}}", f, rng.randrange(4), f"four {power} {a} {b}")
+
+
+# -- medium -----------------------------------------------------------------
+
+
+def _m_end(rng: Random) -> Draft:
+    b = rng.randint(2, 9)
+    if rng.random() < 0.5:
+        m = rng.choice((2, 4, 6, -2, 1, 3))
+        q = rng.randint(-8, 12)
+        shown = mathwrite.linear(m, q)
+        average = Fraction(m * b, 2) + q
+        inside = Fraction(average - q, m)
+        slips = [
+            (
+                inside,
+                r"The average of \(mx\) over \([0, b]\) is \(\frac{mb}{2}\), not \(mb\).",
+                None,
+            ),
+            (average, "This is the average value, not the end of the interval.", None),
+            (Fraction(2 * (average + q), m), "The constant has the wrong sign here.", None),
+        ]
+        line = mathwrite.signed_sum([(1, mathwrite.term(Fraction(m, 2), "b")), (q, "")])
+    else:
+        q = rng.randint(-20, 20)
+        shown = mathwrite.polynomial({2: 3, 0: q})
+        average = b * b + q
+        slips = [
+            (b * b, r"This is \(b^{2}\). Take the square root.", None),
+            (average, "This is the average value, not the end of the interval.", None),
+            (
+                Fraction(average - q, 3),
+                r"The integral of \(3x^{2}\) is \(x^{3}\), so the average of \(3x^{2}\) is "
+                r"\(b^{2}\).",
+                INTERVAL,
+            ),
+        ]
+        line = mathwrite.signed_sum([(1, "b^{2}"), (q, "")])
+    return number(
+        [FUNCTION.format(shown), END.format(mathwrite.number(average))],
+        b,
+        slips,
+        work(
+            "Write the average value in terms of b and set it equal to the given number.",
+            rf"{line} = {mathwrite.number(average)} \text{{ gives }} b = {b}",
+        ),
+        identity=f"end {shown} {b}",
+    )
+
+
+def _m_given(rng: Random) -> Draft:
+    a = rng.randint(-4, 5)
+    b = a + rng.randint(2, 7)
+    average = rng.randint(-9, 12)
+    c = nonzero(rng, -6, 6)
+    key = (b - a) * (average + c)
+    slips = [
+        ((b - a) * average + c, "The constant is added over the whole interval.", None),
+        (average + c, "This is the new average value, not the integral.", INTERVAL),
+        ((b - a) * average, r"This is \(\int f(x)\,dx\). The constant adds to it.", None),
+        ((b - a) * average - c * (b - a), "The constant was taken away.", None),
+    ]
+    sign = "+" if c > 0 else "-"
+    return number(
+        [GIVEN.format(a, b, average), INTEGRAL.format(a, b, sign, abs(c))],
+        key,
+        slips,
+        [
+            rf"\(\int_{{{a}}}^{{{b}}} f(x)\,dx = {b - a} \cdot {average}\), the average times the "
+            "length.",
+            rf"The constant adds \({c} \cdot {b - a}\), for \({key}\) in all.",
+        ],
+        identity=f"given {a} {b} {average} {c}",
+    )
+
+
+_KINDS = {
+    "cos": (r"\cos x", lambda x: rf"\cos {x}"),
+    "exp": (r"e^{x}", lambda x: f"e^{{{x}}}"),
+    "root": (r"\sqrt{x}", lambda x: rf"\sqrt{{{x}}}"),
+    "over": (r"\frac{1}{x}", lambda x: rf"\frac{{1}}{{{x}}}"),
+}
+
+
+def _m_four(rng: Random) -> Draft:
+    kind = rng.choice(sorted(_KINDS))
+    shown, f = _KINDS[kind]
+    a = rng.randint(2, 6)
+    b = a + rng.randint(2, 4)
+    return _four_draft(a, b, shown, f, rng.randrange(4), f"four {kind} {a} {b}")
+
+
+# -- hard -------------------------------------------------------------------
+
+
+def _h_where(rng: Random) -> Draft:
+    if rng.random() < 0.4:
+        k = rng.randint(1, 7)
+        b, c = 9 * k, 4 * k
+        a = 0
+        shown = r"\sqrt{x}"
+        average = rf"\frac{{2}}{{3}}\sqrt{{{b}}}"
+        slips = [
+            (Fraction(b, 2), "This is the middle of the interval.", CONFUSED),
+            (Fraction(2 * b, 3), r"Square the factor \(\frac{2}{3}\) too.", None),
+            (
+                Fraction(b, 4),
+                "The integral of the root is two thirds of x to the three halves.",
+                None,
+            ),
+        ]
+    else:
+        b = rng.randint(2, 20)
+        c = rng.randint(1, b - 1)
+        a = 0
+        if b == 2 * c:
+            raise Reject("the middle")
+        p = Fraction(3 * c * c - b * b, 1) / (Fraction(b, 2) - c)
+        if p.denominator != 1 or abs(p) > 60 or not p:
+            raise Reject("an awkward coefficient")
+        p = int(p)
+        shown = mathwrite.polynomial({2: 3, 1: p})
+        mean = b * b + Fraction(p * b, 2)
+        other = Fraction(-p, 3) - c
+        if 0 < other < b:
+            raise Reject("two such numbers")
+        average = mathwrite.number(mean)
+        slips = [
+            (Fraction(b, 2), "This is the middle of the interval.", CONFUSED),
+            (other, "This solves the equation but lies outside the interval.", None),
+            (mean, r"This is the average value, not \(c\).", None),
+        ]
+    return number(
+        [FUNCTION.format(shown), WHERE.format(a, b, a, b)],
+        c,
+        slips,
+        work(
+            "Find the average value and solve f(c) equal to it.",
+            rf"f(c) = {average} \text{{ gives }} c = {c}",
+        ),
+        identity=f"where {shown} {b}",
+    )
+
+
+def _h_prime(rng: Random) -> Draft:
+    power = rng.choice((3, 4, 5))
+    k = rng.choice((1, 2, 3))
+    a = rng.randint(1, 3)
+    b = a + rng.randint(2, 4)
+    shown = mathwrite.term(k, f"x^{{{power}}}")
+    front = "" if k == 1 else rf"{k} \cdot "
+    slope = k * power
+    f = lambda x: rf"{front}{x}^{{{power}}}"  # noqa: E731
+    d = lambda x: rf"{slope} \cdot {x}^{{{power - 1}}}"  # noqa: E731
+    expressions = (
+        _over(a, b, f"{f(b)} - {f(a)}"),
+        _average_of(a, b, shown),
+        _over(a, b, f"{d(b)} - {d(a)}"),
+        _integral(a, b, shown),
+    )
+    told = (
+        r"The integral of \(f'\) is the change in \(f\), and it is divided by the length.",
+        "The integral of f divided by the length.",
+        r"The change in \(f'\) divided by the length.",
+        "The integral alone.",
+    )
+    asked = rng.randrange(4)
+    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
+    rows += [
+        (rf"\({expressions[i]}\)", rf"This is the {PRIMED[i]}.", CONFUSED)
+        for i in range(4)
+        if i != asked
+    ]
+    values = [mathread.read_expr(e)() for e in expressions]
+    if any(abs(x - y) < mpmath.mpf("1e-9") for i, x in enumerate(values) for y in values[:i]):
+        raise Reject("two quantities of one value")
+    return four(
+        [FUNCTION.format(shown), QUANTITY.format(PRIMED[asked], a, b)],
+        rows,
+        work(told[asked], expressions[asked]),
+        identity=f"prime {k} {power} {a} {b}",
+    )
+
+
+_T1 = {
+    "easy": (_e_poly, _e_four),
+    "medium": (_m_end, _m_given, _m_four),
+    "hard": (_h_where, _h_prime),
+}
+
+
+def draw(rng: Random, level: str) -> Draft:
+    return drawn(_T1[level], rng, level)
+
+
+# -- solving ------------------------------------------------------------------
+
+_TEX = r"((?:(?!\\\)).)*)"
+_FUNCTION = r"Let \\\(f\(x\) = " + _TEX + r"\\\)\."
+_PAIR = r"\\\(\[(-?\d+), (-?\d+)\]\\\)"
+
+
+def _quantity(f, name: str, a: int, b: int):
+    a, b = mpmath.mpf(a), mpmath.mpf(b)
+    total = lambda g: mpmath.quad(g, [a, b])  # noqa: E731
+    if name == r"average value of \(f\)":
+        return total(f) / (b - a)
+    if name == r"average rate of change of \(f\)":
+        return (f(b) - f(a)) / (b - a)
+    if name == r"mean of the two end values of \(f\)":
+        return (f(a) + f(b)) / 2
+    if name == r"value of the integral of \(f\)":
+        return total(f)
+    if name == r"average value of \(f'\)":
+        return total(lambda x: mpmath.diff(f, x)) / (b - a)
+    if name == r"average rate of change of \(f'\)":
+        return (mpmath.diff(f, b) - mpmath.diff(f, a)) / (b - a)
+    raise ValueError(f"an unknown quantity: {name!r}")
+
+
+def solve(q: Printed):
+    last = plain_text([q.stem[-1]])
+    if found := re.fullmatch(r"Which expression gives the (.+) on " + _PAIR + r"\?", last):
+        f = function(match(_FUNCTION, plain_text(q.stem[:1]))[1])
+        truth = _quantity(f, found[1], int(found[2]), int(found[3]))
+        return [
+            identifier
+            for identifier, content in q.options
+            if abs(mathread.read_expr(formulas(content)[0])() - truth) < mpmath.mpf("1e-9")
+        ]
+    if found := re.fullmatch(r"What is the average value of \\\(f\\\) on " + _PAIR + r"\?", last):
+        f = function(match(_FUNCTION, plain_text(q.stem[:1]))[1])
+        value = _quantity(f, r"average value of \(f\)", int(found[1]), int(found[2]))
+        return Fraction(float(value)).limit_denominator(1000)
+    if found := re.fullmatch(
+        r"The average value of \\\(f\\\) on \\\(\[0, b\]\\\) is \\\(" + _TEX + r"\\\), where "
+        r"\\\(b > 0\\\)\. What is the value of \\\(b\\\)\?",
+        last,
+    ):
+        f = function(match(_FUNCTION, plain_text(q.stem[:1]))[1])
+        average = mathread.read_expr(found[1])()
+        b = mpmath.findroot(
+            lambda b: mpmath.quad(f, [0, b]) - average * b,
+            mpmath.mpf("30"),
+            tol=mpmath.mpf("1e-20"),
+        )
+        return int(mpmath.nint(b))
+    if found := re.fullmatch(
+        r"What is the value of \\\(\\int_\{(-?\d+)\}\^\{(-?\d+)\} \\left\(f\(x\) ([+-]) "
+        r"(\d+)\\right\)\\,dx\\\)\?",
+        last,
+    ):
+        given = match(
+            r"The average value of a continuous function \\\(f\\\) on " + _PAIR + r" is "
+            r"\\\((-?\d+)\\\)\.",
+            plain_text(q.stem[:1]),
+        )
+        a, b = int(found[1]), int(found[2])
+        if (a, b) != (int(given[1]), int(given[2])):
+            raise ValueError("another interval")
+        c = int(found[4]) * (1 if found[3] == "+" else -1)
+        average = int(given[3])
+        return int(mpmath.nint(mpmath.quad(lambda x: average + c, [a, b])))
+    found = match(
+        r"For what value of \\\(c\\\) in \\\(\((-?\d+), (-?\d+)\)\\\) is \\\(f\(c\)\\\) equal to "
+        r"the average value of \\\(f\\\) on " + _PAIR + r"\?",
+        last,
+    )
+    f = function(match(_FUNCTION, plain_text(q.stem[:1]))[1])
+    a, b = int(found[1]), int(found[2])
+    if (a, b) != (int(found[3]), int(found[4])):
+        raise ValueError("another interval")
+    average = _quantity(f, r"average value of \(f\)", a, b)
+    points = [a + (b - a) * (i + mpmath.mpf("0.37")) / 600 for i in range(600)]
+    ((c, _),) = sign_changes(lambda x: f(x) - average, points)
+    return int(mpmath.nint(c))
+
+
+TEMPLATES = [
+    Template(
+        "t1",
+        1,
+        ("easy", "medium", "hard"),
+        draw,
+        solve,
+        est_seconds={"easy": 60, "medium": 80, "hard": 100},
+        author=AUTHOR,
+    ),
+]
+
+
+# -- machine checks of the hand-written questions ------------------------------
+
+
+def _exact(value) -> Fraction:
+    return Fraction(float(value)).limit_denominator(100)
+
+
+def _s02(q, found) -> Fraction:
+    total, a, b = int(found[3]), int(found[4]), int(found[5])
+    height = mpmath.findroot(lambda c: mpmath.quad(lambda x: c, [a, b]) - total, 1)
+    if (int(found[1]), int(found[2])) != (a, b):
+        raise ValueError("another interval")
+    return _exact(height)
+
+
+def _s03(q, found) -> Fraction:
+    points = drawn_curve(SKILL, q)
+    area = sum((x1 - x0) * (y0 + y1) / 2 for (x0, y0), (x1, y1) in zip(points, points[1:]))
+    return _exact(round(area / (points[-1][0] - points[0][0]), 2))
+
+
+def _s04(q, found) -> Fraction:
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    points = [(Fraction(t), Fraction(r)) for t, r in rows]
+    area = sum((x1 - x0) * (y0 + y1) / 2 for (x0, y0), (x1, y1) in zip(points, points[1:]))
+    return area / (points[-1][0] - points[0][0])
+
+
+def _s05(q, found) -> Fraction:
+    f = function(found[1])
+    a, b = int(found[2]), int(found[3])
+    return _exact(mpmath.quad(f, list(range(a, b + 1))) / (b - a))
+
+
+def _s07(q, found) -> Fraction:
+    whole, b, first, a, low, high = (int(found[i]) for i in range(1, 7))
+    if (low, high) != (a, b):
+        raise ValueError("another interval")
+    return Fraction(whole * b - first * a, b - a)
+
+
+def _s08(q, found) -> Fraction:
+    x, value, at, average = (int(found[i]) for i in (1, 2, 3, 4))
+    if x != at or int(found[5]) != x:
+        raise ValueError("another point")
+    # a linear f with that value at x and that average on [0, x], then A differentiated
+    f = lambda t: 2 * average - value + mpmath.mpf(2 * (value - average)) / x * t  # noqa: E731
+    mean = lambda u: mpmath.quad(f, [0, u]) / u  # noqa: E731
+    return _exact(mpmath.diff(mean, x))
+
+
+CHECKS = {
+    "s02": asked(
+        r"A continuous function \(f\) satisfies \(\int_{§}^{§} f(x)\,dx = §\). What is the "
+        r"average value of \(f\) on \([§, §]\)?",
+        check=_s02,
+    ),
+    "s03": asked(
+        r"The graph of a function \(f\) is shown for \(0 \le x \le 8\).",
+        r"What is the average value of \(f\) on \([0, 8]\)?",
+        check=_s03,
+    ),
+    "s04": asked(
+        r"The rate at which water flows into a tank, \(R(t)\) liters per minute, is measured at "
+        r"the times in the table.",
+        r"Use a trapezoidal sum with the three subintervals in the table to estimate the average "
+        r"rate of flow, in liters per minute, for \(0 \le t \le 10\).",
+        check=_s04,
+    ),
+    "s05": asked(r"What is the average value of \(f(x) = §\) on \([§, §]\)?", check=_s05),
+    "s07": asked(
+        r"The average value of a continuous function \(f\) is \(§\) on \([0, §]\) and \(§\) on "
+        r"\([0, §]\). What is the average value of \(f\) on \([§, §]\)?",
+        check=_s07,
+    ),
+    "s08": asked(
+        r"A function \(f\) is continuous, and \(A(x)\) is its average value on \([0, x]\) for "
+        r"\(x > 0\). Given \(f(§) = §\) and \(A(§) = §\), what is \(A'(§)\)?",
+        check=_s08,
+    ),
+}

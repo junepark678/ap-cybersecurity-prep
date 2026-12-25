@@ -1,0 +1,70 @@
+schema_version: 1
+skill: bc-u8-average-value
+rev: 1
+title: Average value of a function
+minutes: 4
+key_idea:
+- type: paragraph
+  text: The average value of \(f\) on \([a, b]\) is \(\frac{1}{b - a}\int_{a}^{b} f(x)\,dx\).
+- type: paragraph
+  text: 'Tell it apart from the average rate of change of \(f\) and from the mean of the two end values, and give the integral first: it is the area with its sign.'
+worked:
+- prompt:
+  - type: paragraph
+    text: What is the average value of \(f(x) = 2x\) on \([1, 5]\)?
+  - type: paragraph
+    text: 1. 4
+  - type: paragraph
+    text: 2. 6
+  - type: paragraph
+    text: 3. 12
+  - type: paragraph
+    text: 4. 24
+  steps:
+  - do:
+    - type: paragraph
+      text: The integral is \(x^{2}\) from 1 to 5, which is 24.
+    why: Choice 4 stops here.
+  - do:
+    - type: paragraph
+      text: Divide by the length 4.
+    why: That gives 6, choice 2.
+  - do:
+    - type: paragraph
+      text: Choice 3 halves the integral.
+    why: The length is 4, not 2.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: 6.'
+- prompt:
+  - type: paragraph
+    text: The average value of \(f\) on \([0, 3]\) is 5. What is \(\int_{0}^{3} \left(f(x) + 1\right)\,dx\)?
+  - type: paragraph
+    text: 1. 6
+  - type: paragraph
+    text: 2. 16
+  - type: paragraph
+    text: 3. 18
+  steps:
+  - do:
+    - type: paragraph
+      text: The integral of \(f\) is the average times the length, 15.
+    why: Choice 1 adds 1 to the average instead.
+  - do:
+    - type: paragraph
+      text: The added 1 gives \(1 \cdot 3\).
+    why: That is 18, choice 3, not 16.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: 18.'
+traps:
+- id: divide-by-length
+  wrong: Leaving the integral undivided, or dividing by the wrong number.
+  right: Divide by the length of the interval, b minus a.
+- id: other-average
+  wrong: Taking the mean of the end values or the average rate of change.
+  right: Use the integral of the function over the whole interval.
+checks:
+- bc-u8-average-value-s02
+- bc-u8-average-value-s03
+see_also: []
