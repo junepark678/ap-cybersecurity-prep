@@ -72,7 +72,10 @@ def _evaluate(rng: Random) -> Draft:
     if abs(a) == 1 or a == b:
         raise Reject("plain numbers")
     return Draft(
-        stem=[paragraph(rf"{_defined(_rule('f', m, b))} What is the value of \(f({a})\)?")],
+        stem=[
+            paragraph(_defined(_rule("f", m, b))),
+            paragraph(rf"What is the value of \(f({a})\)?"),
+        ],
         answer=c.typed(
             key,
             [
@@ -103,9 +106,8 @@ def _input_for(rng: Random) -> Draft:
         raise Reject("plain numbers")
     return Draft(
         stem=[
-            paragraph(
-                rf"{_defined(_rule('f', m, b))} For what value of \(x\) is \(f(x) = {value}\)?"
-            )
+            paragraph(_defined(_rule("f", m, b))),
+            paragraph(rf"For what value of \(x\) is \(f(x) = {value}\)?"),
         ],
         answer=c.typed(
             x,
@@ -317,9 +319,9 @@ def _two_values(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(
-                rf"For the linear function \(f\), \(f({p}) = {first}\) and \(f({q}) = {second}\). "
-                rf"What is the value of \(f({at})\)?"
-            )
+                rf"For the linear function \(f\), \(f({p}) = {first}\) and \(f({q}) = {second}\)."
+            ),
+            paragraph(rf"What is the value of \(f({at})\)?"),
         ],
         answer=c.typed(
             key,
@@ -450,8 +452,9 @@ def _shifted_input(rng: Random) -> Draft:
         stem=[
             paragraph(
                 rf"The function \(f\) is linear, and \(f({inner}) = {mathwrite.linear(m, q)}\) for "
-                rf"all values of \(x\). What is the value of \(f({at})\)?"
-            )
+                rf"all values of \(x\)."
+            ),
+            paragraph(rf"What is the value of \(f({at})\)?"),
         ],
         answer=c.typed(
             key,
@@ -495,9 +498,9 @@ def _conditions(rng: Random) -> Draft:
         stem=[
             paragraph(
                 rf"For the linear function \(f\), \(f({p}) = {start}\), and "
-                rf"\(f(x + {d}) - f(x) = {whole}\) for all values of \(x\). What is the value of "
-                rf"\(f({at})\)?"
-            )
+                rf"\(f(x + {d}) - f(x) = {whole}\) for all values of \(x\)."
+            ),
+            paragraph(rf"What is the value of \(f({at})\)?"),
         ],
         answer=c.typed(
             key,
@@ -629,10 +632,8 @@ def _intercept_point(rng: Random) -> Draft:
 
     return Draft(
         stem=[
-            paragraph(
-                rf"{_defined(_rule('f', m, b))} In the xy-plane, what is the y-intercept of the "
-                r"graph of \(y = f(x)\)?"
-            )
+            paragraph(_defined(_rule("f", m, b))),
+            paragraph(r"In the xy-plane, what is the y-intercept of the graph of \(y = f(x)\)?"),
         ],
         answer=Choices(
             (
@@ -677,10 +678,11 @@ def _zero(rng: Random) -> Draft:
         raise Reject("a crossing that can be typed")
     return Draft(
         stem=[
+            paragraph(_defined(_rule("f", m, b))),
             paragraph(
-                rf"{_defined(_rule('f', m, b))} In the xy-plane, the graph of \(y = f(x)\) crosses "
-                r"the x-axis at \((a, 0)\). What is the value of \(a\)?"
-            )
+                r"In the xy-plane, the graph of \(y = f(x)\) crosses the x-axis at \((a, 0)\). "
+                r"What is the value of \(a\)?"
+            ),
         ],
         answer=c.typed(
             key,
@@ -850,8 +852,9 @@ def _two_functions(rng: Random) -> Draft:
         stem=[
             paragraph(
                 rf"{_defined(_rule('f', a, b))} The function \(g\) is linear, with \(g(0) = {p}\) "
-                rf"and \(g({q}) = {r}\). For what value of \(x\) is \(f(x) = g(x)\)?"
-            )
+                rf"and \(g({q}) = {r}\)."
+            ),
+            paragraph(r"For what value of \(x\) is \(f(x) = g(x)\)?"),
         ],
         answer=c.typed(
             x,
@@ -959,11 +962,12 @@ def _judge_table(q: Printed) -> list[str]:
 def solve_rule(q: Printed):
     asked = c.question(q)
     spans = formulas(q.stem)
-    text = q.stem[-1]["text"]
-    if text == "Which equation defines this function?":
+    if asked == "Which equation defines this function?":
         return _judge_story(q)
-    if text == r"Which equation defines \(f\)?":
+    if q.stem[-1]["text"] == r"Which equation defines \(f\)?":
         return _judge_table(q)
+    # The other forms are read whole: what is given, then what is asked.
+    text = " ".join(block["text"] for block in q.stem)
     if re.fullmatch(
         r"The function .+ is defined by .+ What is the value of \\\(f\(-?\d+\)\\\)\?", text
     ):
