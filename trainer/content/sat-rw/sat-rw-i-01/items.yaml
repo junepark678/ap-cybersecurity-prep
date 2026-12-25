@@ -1081,3 +1081,183 @@ items:
     explanation: [{type: paragraph, text: "The steps build to two copies, and the last sentence extends that to what a whole rock of them can be."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-01-s61
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A loaf sealed tightly in a bag can turn firm within days, although hardly any water has escaped. Much of the change happens inside the crumb. Starch that swelled and loosened in the oven slowly packs itself back into orderly clumps, squeezing water away from where it was. Gentle reheating loosens the clumps again for a while."}]
+    stem: [{type: paragraph, text: "According to the text, why can bread in a sealed bag still turn firm?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Its water slowly escapes through the sides of the sealed bag."}], feedback: "Stale bread is often dry bread, but here “hardly any water has escaped.”", trap: outside-text}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Its crumb goes on baking slowly after the loaf has left the oven."}], feedback: "The oven is where the starch loosened. Nothing says baking carries on afterward.", trap: outside-text}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Its starch gradually settles back into tightly packed clumps."}], feedback: "The starch “slowly packs itself back into orderly clumps,” which needs no water to leave the bag."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Its starch soaks up water from the air trapped inside the bag."}], feedback: "Water does move, but it is squeezed out from where it was in the crumb, not taken from the air.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The passage sets drying aside and looks inside the crumb, where the loosened starch packs tight again."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s62
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Mira plays the triangle in the town orchestra, and friends assume she has the easy seat. In the slow movement of tonight’s symphony she strikes it four times. For the other eleven minutes she counts silent bars while sixty people play around her, and she cannot drift off: the first stroke comes alone, on a beat nobody will give her, and a late one cannot be taken back."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Mira strikes the triangle only four times in the slow movement."}], feedback: "This is true and it is why friends think her job easy, but the text goes on to what the silences demand.", trap: part-only}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Playing the triangle is harder than playing any other part in an orchestra."}], feedback: "The text shows the part is not easy. It compares it with no other part.", trap: too-far}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The triangle part asks for steady attention, although it has few notes."}], feedback: "Four strokes are few, yet the counting and the exposed first stroke allow no drifting."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Friends think that Mira has the easiest seat in the town orchestra."}], feedback: "This is the view the text starts from and then answers with her counting.", trap: first-view}
+    explanation: [{type: paragraph, text: "The friends’ idea that the seat is easy is answered by what Mira has to do while she is silent."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s63
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The town paid its lamp man by a calendar that followed the moon. On the nights around the full moon he left every lamp unlit, cloudy or not, since the contract said that the sky supplied the light. In the dark half of each month he lit them all at dusk and trimmed the wicks again at midnight."}]
+    stem: [{type: paragraph, text: "According to the text, when did the lamp man leave the lamps unlit?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "On any night when the sky was clear enough to see by"}], feedback: "It sounds like the sensible rule, but he followed the calendar even when clouds hid the moon.", trap: outside-text}
+        - {id: b, correct: true, content: [{type: paragraph, text: "On the nights near the full moon, whatever the weather was"}], feedback: "He left them unlit around the full moon, “cloudy or not.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "After midnight, once he had trimmed the wicks a second time"}], feedback: "Trimming at midnight keeps the lamps burning on dark nights; it does not put them out."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Through the dark half of each month, to save the town money"}], feedback: "Those are the nights when he lit all of them."}
+    explanation: [{type: paragraph, text: "The rule went by the date of the moon, so the weather on a given night made no difference."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s64
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A food bank used to ask new volunteers to come “whenever you can.” Hundreds signed up, and on most mornings a handful appeared. This year the form asks each person to pick one weekly hour or not to sign up at all. The list is now less than half as long, and some staff miss the old one, which looked so well in reports. The shelves, however, are being filled: nearly everyone who chose an hour turns up for it."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Asking volunteers to choose an hour cut the sign-up list to less than half its length."}], feedback: "The list did shrink, but the text turns on “however” to say the shelves are now filled.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Asking for a set hour shrank the volunteer list but brought in more reliable help."}], feedback: "This keeps the cost and the gain: a shorter list, and volunteers who turn up."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Some staff regret the change because a shorter list looks worse in their reports."}], feedback: "This is one reaction along the way, not what the text reports as the result.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Volunteers will help a charity only if they are made to promise a fixed time."}], feedback: "Under the old form a handful did come. One food bank’s experience cannot show this about all volunteers.", trap: too-far}
+    explanation: [{type: paragraph, text: "The loss (a shorter list) and the gain (people who actually come) both belong in the answer, and the final sentence gives the gain the last word."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s65
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A hummingbird burns fuel so fast that a cold night could drain it before morning. Many species escape this by letting their body temperature fall far below its daytime level, a state called torpor, which saves a large share of the night’s energy. The saving has a price. A torpid bird cannot fly off at once; it may need many minutes of shivering to warm up, and a cat or snake that finds it meanwhile meets little resistance."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "By lowering its temperature a hummingbird saves much of the energy it would use."}], feedback: "True, but it stops before “The saving has a price.”", trap: part-only}
+        - {id: b, correct: false, content: [{type: paragraph, text: "A torpid hummingbird must shiver for many minutes before it is able to fly again."}], feedback: "This is one detail of the danger and leaves out why the bird enters torpor at all.", trap: part-only}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Torpor helps a hummingbird last the night but leaves it open to attack for a time."}], feedback: "It joins the energy saved with the price paid while the bird warms up."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Torpor is more likely to get hummingbirds killed than to keep them alive at night."}], feedback: "A risk is described, but the text never weighs it as greater than the benefit.", trap: too-far}
+    explanation: [{type: paragraph, text: "The text gives a benefit and then, with “The saving has a price,” a risk. The main idea needs both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s66
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Ask my neighbor Delia the way to the clinic and she will tell you to go left where the feed store was, straight past the big elm that came down in the ice storm, and right at Harmon’s, which has been a bank for ten years. Newcomers thank her and then consult their telephones. The people who grew up here simply set off. When she speaks of the town she means all of it, the part that is gone included, and they can still see it too."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Delia’s directions are of no use to anyone who has lately arrived in the town."}], feedback: "Newcomers turn to their telephones, but the text is about who can follow her and why.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Delia’s directions rely on a remembered town that longtime residents still share."}], feedback: "Newcomers are lost and natives set off because they can still picture what is gone."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Many of the places that Delia names in her directions have since disappeared."}], feedback: "This is the oddity the text starts with. It leaves out that others still understand her.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Delia cannot accept that the town she grew up in has changed around her."}], feedback: "She knows the elm came down. Nothing says she resists the change.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The vanished places would be useless as landmarks except to people who remember them, and the last sentence says that these people do."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s67
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Set into the wall of the old market hall is an iron bar exactly one yard long, by the town’s own reckoning of a yard. A buyer who suspected that a draper had measured cloth short could carry the length to the wall and lay it there. The drapers, knowing this, had reason to measure with care in the first place."}]
+    stem: [{type: paragraph, text: "According to the text, what could a buyer do with the iron bar?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Borrow it to measure out cloth at the draper’s own stall"}], feedback: "The bar is “set into the wall,” so it stays where it is."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Use it to learn how long a yard was in neighboring towns"}], feedback: "The bar follows “the town’s own reckoning,” and no other town is mentioned.", trap: outside-text}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Lay bought cloth against it to see whether it fell short"}], feedback: "A buyer who doubted the measure could carry the cloth to the wall and lay it on the bar."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Ask the drapers to come to the wall and cut their cloth there"}], feedback: "The cloth is brought after it has been bought; nothing has drapers cutting at the wall.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The bar is a fixed public standard: the buyer brings the cloth to it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s68
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Banks that replace a separate queue at each window with one line feeding all of them are sometimes thought to have made service faster. The tellers work no quicker, and when every window stays busy the average wait comes out much the same. What the single line removes is the sight of someone who arrived after you being served first because they happened to pick the luckier queue. Customers describe the new arrangement as shorter, and they are wrong about the minutes. They are not wrong that something has improved, unless one holds that a wait is only its length."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Customers who praise a single line are fooled into thinking that it has helped."}], feedback: "They are wrong about the minutes, but the last sentence says they are right that something is better.", trap: part-only}
+        - {id: b, correct: false, content: [{type: paragraph, text: "A single line stops later arrivals from being served before earlier ones."}], feedback: "This is the particular change the text names. The point is what it shows about waiting.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A single line is the fairest way there is for a bank to serve its customers."}], feedback: "One source of unfairness is removed. No other arrangement is compared with it for fairness.", trap: too-far}
+        - {id: d, correct: true, content: [{type: paragraph, text: "A single line can improve a wait without making the average one any shorter."}], feedback: "The minutes are much the same, yet “something has improved.”"}
+    explanation: [{type: paragraph, text: "The writer grants that the average time is unchanged and still says something is better, so a wait is more than its length."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s69
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Campers beside a lake often remark that voices from the far shore come through far more clearly at night, and they put it down to the quiet. There is something in that. But sound also travels faster in warm air than in cool. On a still evening the water chills the air just above it while the air higher up stays warm, so that sound setting off upward is bent back down toward the surface instead of escaping into the sky. On a windy night, when the layers are stirred together, the far voices fade."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Voices carry over a lake at night chiefly because the world around it has gone quiet."}], feedback: "This is the campers’ explanation. The text allows “something in that” and then gives another cause.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The water of a lake cools the air above it, so that warmer air lies on top at dusk."}], feedback: "This is one step in the explanation and does not mention voices or what follows for them.", trap: part-only}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Still layers of air, along with the quiet, help voices carry over a lake at night."}], feedback: "It keeps the campers’ reason and adds the one the text goes on to explain."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Sound over water is always bent downward, which is why lakes carry voices so well."}], feedback: "It happens on still evenings; wind stirs the layers and the voices fade.", trap: too-far}
+    explanation: [{type: paragraph, text: "Quiet is granted some part, but the warm and cool layers, which wind destroys, do more of the work than the campers suppose."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s70
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "For two years Rafe let his daughter believe that he was letting her win at chess. When she took his queen he would nod, as though he had left it there for her, and say she was coming along. The fiction cost him nothing while it was true. It grew harder to keep up in the spring, when she began to take pieces he had very much meant to hold on to. Last night she beat him in nineteen moves. He looked at the board for some time, and then he asked her, in a voice he had not used with her before, what he ought to have done."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Rafe stops posing as the stronger player and starts to learn from his daughter."}], feedback: "His question, in a new voice, drops the pretense and asks her for advice."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Rafe finds it hard to admit that his daughter now plays better than he does."}], feedback: "This fits the spring, but last night he asks her what he should have done.", trap: first-view}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Rafe let his daughter win at chess until she could beat him without his help."}], feedback: "He did let her win at first. This leaves out the change in him, which is the end of the text.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Rafe is proud of his daughter and has decided that she no longer needs him."}], feedback: "He may well be proud, but the text shows him needing her advice, not stepping back.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The story ends past the struggle to keep up appearances: by asking her what to do, he treats her as someone who can teach him."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
