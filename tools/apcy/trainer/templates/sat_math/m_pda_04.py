@@ -210,10 +210,6 @@ def _table_rate(rng: Random) -> Draft:
 # -- t1, medium: the kind of model, and the equation, that fit a table ----------------
 
 
-RISING = (Fraction(3), Fraction(3, 2))
-FALLING = (Fraction(1, 2), Fraction(1, 4), Fraction(3, 4))
-
-
 def _table_values(rng: Random, shape: str, way: str) -> tuple:
     up = way == "increasing"
     if shape == "linear":
@@ -271,77 +267,60 @@ def _table_kind(rng: Random) -> Draft:
     )
 
 
+# (the factor of a rising table, the starts that keep all four rows whole)
+RATIOS = (
+    (Fraction(2), tuple(range(8, 73, 8))),
+    (Fraction(3), tuple(range(27, 244, 27))),
+    (Fraction(3, 2), tuple(range(216, 1081, 216))),
+)
+
+
 def _table_model(rng: Random) -> Draft:
-    # Both kinds of table are built from the same starts and first ratios, so the four options
-    # alone cannot tell which kind was drawn: a first ratio of 53 to 19 would mean a line.
+    # A fixed 2 by 2: a sum or a power, going up or down. The same start, difference and factor
+    # serve all four tables, so the options alone say nothing about which one was drawn.
     shape, way = rng.choice(KINDS)
-    first = rng.choice(RISING if way == "increasing" else FALLING)
-    start = rng.randint(2, 9) * first.denominator**3
-    step = start * (first - 1)
-    powers = [start * first**x for x in range(4)]
-    values = [start + step * x for x in range(4)] if shape == "linear" else powers
-    if any(v.denominator != 1 for v in values):
-        raise Reject("whole numbers")
-    values = [int(v) for v in values]
-    change = step if shape == "linear" else first
-    story = "The table shows four values of \\(x\\) and \\(y\\)."
-    question = "Which equation fits all four rows?"
-    # A fixed 2 by 2: a sum or a power, with the two numbers in their places or swapped. The
-    # table decides both, and the other kind of model is the one that fits its first two rows.
-    jump = values[1] - values[0]
-    ratio = Fraction(values[1], values[0])
-    if jump == 0 or abs(jump) == start or ratio.denominator > 100:
-        raise Reject("four different equations")
-    factor, size = _d(ratio), abs(int(jump))
-    if factor == str(start):
-        raise Reject("a start that differs from the factor")
-    sign = "+" if jump > 0 else "-"
-    total = rf"y = {start} {sign} {size}x"
-    total_swapped = rf"y = {size} {sign} {start}x"
-    power = rf"y = {start}\left({factor}\right)^x"
-    power_swapped = rf"y = {factor}({start})^x"
-    round_note = f"At x = 0 the value is {start}."
+    ratio, starts = rng.choice(RATIOS)
+    start = rng.choice(starts)
+    # The difference of a rising or a falling power's first two rows, whichever table is drawn:
+    # so one of the other kind's options often fits two rows.
+    size = int(start * rng.choice((ratio - 1, 1 - 1 / ratio)))
+    up = way == "increasing"
+    factor = ratio if up else 1 / ratio
     if shape == "linear":
-        key = total
-        wrong = [
-            (
-                power,
-                "This fits the first two rows only. The differences are equal, not the ratios.",
-                "kind-mixed",
-            ),
-            (
-                total_swapped,
-                f"The start and the change are the other way round. {round_note}",
-                "start-and-rate",
-            ),
-            (
-                power_swapped,
-                "The differences are equal, so this is not a power. The start is also out of "
-                "place.",
-                "kind-mixed",
-            ),
-        ]
+        values = [start + (size if up else -size) * x for x in range(4)]
     else:
-        key = power
-        wrong = [
-            (
-                total,
-                "This fits the first two rows only. The ratios are equal, not the differences.",
-                "kind-mixed",
-            ),
-            (
-                power_swapped,
-                f"The start and the factor are the other way round. {round_note}",
-                "start-and-rate",
-            ),
-            (
-                total_swapped,
-                "The ratios are equal, so this is not a sum. The start is also out of place.",
-                "start-and-rate",
-            ),
-        ]
+        values = [int(start * factor**x) for x in range(4)]
+
+    def total(rises: bool) -> str:
+        return rf"y = {start} {'+' if rises else '-'} {size}x"
+
+    def power(rises: bool) -> str:
+        return rf"y = {start}\left({_d(ratio if rises else 1 / ratio)}\right)^x"
+
+    build, other = (total, power) if shape == "linear" else (power, total)
+    key = build(up)
+    unlike = (
+        "The differences are equal, so the amount is added or taken away: it is not a power."
+        if shape == "linear"
+        else "The ratios are equal, so the model multiplies: it is not a sum."
+    )
+    turned = f"The values {'rise' if up else 'fall'} as x grows."
+    wrong = [
+        (other(up), unlike, "kind-mixed"),
+        (build(not up), turned, "direction"),
+        (other(not up), f"{unlike} It also goes the wrong way.", "kind-mixed"),
+    ]
+    change = (
+        f"{'adds' if up else 'takes away'} {size}"
+        if shape == "linear"
+        else f"multiplies by {_d(factor)}"
+    )
     return Draft(
-        stem=[paragraph(story), _four_rows(values), paragraph(question)],
+        stem=[
+            paragraph("The table shows four values of \\(x\\) and \\(y\\)."),
+            _four_rows(values),
+            paragraph("Which equation fits all four rows?"),
+        ],
         answer=distract.choices(
             math(key),
             [(math(value), note, trap) for value, note, trap in wrong],
@@ -350,14 +329,7 @@ def _table_model(rng: Random) -> Draft:
             show=lambda block: [block],
         ),
         explanation=[
-            paragraph(
-                f"At x = 0 the value is {start}. Then each step "
-                + (
-                    f"multiplies by {_d(change)}:"
-                    if shape != "linear"
-                    else f"{'adds' if change > 0 else 'takes away'} {_d(abs(change))}:"
-                )
-            ),
+            paragraph(f"At x = 0 the value is {start}. Then each step {change}:"),
             math(key, display=True),
         ],
         identity=f"model {values}",
@@ -366,66 +338,83 @@ def _table_model(rng: Random) -> Draft:
 
 # -- t1, hard: a period of several units, and scaled units ---------------------------
 
-# (the sentence, the unit of time, how the amount changes)
+# (the sentences, the unit of time, the question, the verbs for a rise and a fall by a percent)
 PERIODS = (
-    ("A lab culture of {a} cells {change} every {p} hours.", "hours"),
-    ("A rare coin worth ${a} now {change} in value every {p} years.", "years"),
-    ("A colony of {a} fish in a lake {change} in size every {p} months.", "months"),
+    (
+        "A lab culture of {a} cells {change} {when}.",
+        "hours",
+        "Which function gives the number of cells after \\(t\\) hours?",
+        ("grows", "shrinks"),
+    ),
+    (
+        "A sample holds {a} milligrams of a substance. The amount {change} {when}.",
+        "days",
+        "Which function gives the amount, in milligrams, after \\(t\\) days?",
+        ("rises", "falls"),
+    ),
+    (
+        "The number of followers of a new account is {a}. It {change} {when}.",
+        "months",
+        "Which function gives the number of followers after \\(t\\) months?",
+        ("grows", "drops"),
+    ),
 )
 
 
 def _period(rng: Random) -> Draft:
-    text, unit = rng.choice(PERIODS)
+    text, unit, question, verbs = rng.choice(PERIODS)
     start = 100 * rng.randint(2, 9)
-    period = rng.choice((2, 3, 4, 5, 6))
-    kind = rng.choice(("double", "triple", "up", "up"))
-    if kind == "double":
-        change, base, turned = "doubles", Fraction(2), Fraction(1, 2)
-    elif kind == "triple":
-        change, base, turned = "triples", Fraction(3), Fraction(1, 3)
+    count = rng.choice((2, 3, 4, 5, 6))
+    # Each change has its opposite among the options, and each way of timing it the other way.
+    kind = rng.choice(("double", "halve", "up", "down"))
+    often = rng.random() < 0.5  # ``count`` times in each unit, not once in ``count`` units
+    if kind in ("double", "halve"):
+        up = kind == "double"
+        change = "doubles" if up else "halves"
+        base, turned = (Fraction(2), Fraction(1, 2))[:: 1 if up else -1]
     else:
+        up = kind == "up"
         percent = rng.choice((10, 20, 30, 40, 50))
-        change = f"grows by {percent}%" if unit != "years" else f"rises by {percent}%"
-        base, turned = 1 + Fraction(percent, 100), Fraction(percent, 100)
-    story = text.format(a=start, change=change, p=period)
-    question = f"Which function gives the amount after \\(t\\) {unit}?"
+        change = f"{verbs[0] if up else verbs[1]} by {percent}%"
+        base = 1 + Fraction(percent if up else -percent, 100)
+        turned = 2 - base
+    when = f"{count} times every {unit[:-1]}" if often else f"every {count} {unit}"
+    story = text.format(a=start, change=change, when=when)
 
-    def written(b: Fraction, exponent: str) -> str:
+    def written(b: Fraction, many: bool) -> str:
         shown = rf"\left({_d(b)}\right)" if b.denominator != 1 else _d(b)
+        exponent = f"{count}t" if many else rf"\frac{{t}}{{{count}}}"
         return rf"{start} \cdot {shown}^{{{exponent}}}"
 
-    key = written(base, rf"\frac{{t}}{{{period}}}")
-    wrong_base = (
-        "That base is the percent alone; the amount keeps what it had and adds to it."
-        if kind == "up"
-        else "That base makes the amount shrink, but it grows."
+    key = written(base, often)
+    timed = (
+        f"This changes once every {count} {unit}. It should change {count} times every {unit[:-1]}."
+        if often
+        else f"This changes {count} times every {unit[:-1]}. It should change once every "
+        f"{count} {unit}."
     )
+    way = f"That base makes the amount {'shrink' if up else 'grow'}, but it does the opposite."
     wrong = [
-        (
-            written(base, f"{period}t"),
-            f"This changes {period} times every {unit[:-1]}. It should change once every "
-            f"{period} {unit}.",
-            "per-step",
-        ),
-        (written(turned, rf"\frac{{t}}{{{period}}}"), wrong_base, "direction"),
-        (written(turned, f"{period}t"), f"{wrong_base} The exponent is also wrong.", "direction"),
+        (written(base, not often), timed, "per-step"),
+        (written(turned, often), way, "direction"),
+        (written(turned, not often), f"{way} The exponent is also wrong.", "direction"),
     ]
+    changes = f"{count}t" if often else f"t over {count}"
     return Draft(
         stem=[paragraph(story), paragraph(question)],
         answer=distract.choices(
             math(key),
             [(math(value), note, trap) for value, note, trap in wrong],
-            why=f"The factor applies once for every {period} {unit}, and t over {period} counts "
-            "them.",
+            why=f"In t {unit} there are {changes} changes, and each multiplies by {_d(base)}.",
             show=lambda block: [block],
         ),
         explanation=[
             paragraph(
-                f"In t {unit} there are t over {period} periods, and each multiplies by {_d(base)}:"
+                f"In t {unit} there are {changes} changes, and each multiplies by {_d(base)}:"
             ),
             math(key, display=True),
         ],
-        identity=f"period {start} {period} {change}",
+        identity=f"period {start} {count} {change} {often}",
     )
 
 
@@ -944,28 +933,32 @@ def _solve_table(q: Printed, story: str, question: str):
 
 
 def _solve_period(q: Printed, story: str, question: str) -> list[str]:
-    patterns = [
-        re.escape(text)
-        .replace(re.escape("{a}"), r"(\d+)")
-        .replace(re.escape("{change}"), r"(doubles|triples|(?:grows|rises) by \d+%)")
-        .replace(re.escape("{p}"), r"(\d+)")
-        for text, _ in PERIODS
-    ]
-    for pattern, (_, unit) in zip(patterns, PERIODS, strict=True):
+    for text, unit, asked, verbs in PERIODS:
+        pattern = (
+            re.escape(text)
+            .replace(re.escape("{a}"), r"(\d+)")
+            .replace(re.escape("{change}"), rf"(doubles|halves|(?:{verbs[0]}|{verbs[1]}) by \d+%)")
+            .replace(
+                re.escape("{when}"),
+                rf"(every \d+ {unit}|\d+ times every {unit[:-1]})",
+            )
+        )
         if found := re.fullmatch(pattern, story):
             break
     else:
         raise ValueError(f"unknown sentence: {story!r}")
-    if question != f"Which function gives the amount after \\(t\\) {unit}?":
+    if question != asked:
         raise ValueError("another question")
-    start, change, period = int(found[1]), found[2], int(found[3])
-    if change == "doubles":
-        factor = Fraction(2)
-    elif change == "triples":
-        factor = Fraction(3)
+    start, change, when = int(found[1]), found[2], found[3]
+    if change in ("doubles", "halves"):
+        factor = Fraction(2) if change == "doubles" else Fraction(1, 2)
     else:
-        factor = 1 + Fraction(int(_match(r"\w+ by N%", change)[1]), 100)
-    points = [(period * k, start * factor**k) for k in (0, 1, 2)]
+        verb, percent = _match(r"(\w+) by N%", change).groups()
+        factor = 1 + Fraction(int(percent), 100) * (1 if verb == verbs[0] else -1)
+    count = int(_match(r"\D*(\d+)\D*", when)[1])
+    often = when.endswith(f"times every {unit[:-1]}")
+    # Times at which a whole number of changes has passed either way of reading the sentence.
+    points = [(count * k, start * factor ** (count * count * k if often else k)) for k in (0, 1, 2)]
 
     def holds(tex: str) -> bool:
         expr = mathread.read_expr(tex)
