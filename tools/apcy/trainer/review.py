@@ -1,21 +1,26 @@
 """Blind solves: the sheet a solver reads, the answers mapped back, and what the gate requires.
 
 The solve sheet leaves out the key, feedback, traps, explanation, difficulty, tags and author, and
-shows the options as A to D in an order taken from a digest of the item, so position says nothing.
-The solver writes an answers file:
+shows the options as A to D in an order taken from a digest of what is shown, so position says
+nothing. The solver writes an answers file:
 
     schema_version: 1
     skill: sat-rw-i-01
     solver: opus-5.5
     answers:
       - item: sat-rw-i-01-s01
-        hash: <copied from the sheet>
+        hash: <the 12 digits from the sheet>
         answer: B            # a letter, or the typed answer; null if none can be given
         also: [C]            # optional: other options that are also defensible
         note: "why"          # required with `also` or a null answer
 
+The sheet's hash covers only what the solver sees, so it cannot be used to test a guess at the key.
 `apcy trainer record-solve` turns each answer into a review.yaml row in the item's own option ids.
-A row that disagrees needs `ruling: {by, verdict: keep|fix|drop, why}`, written by a third model.
+The row's `hash` covers what the solver saw and the key (`solve_hash`): correcting feedback, an
+explanation or a trap costs no new solve. A row is never replaced. A row that disagrees needs
+`ruling: {by, verdict: keep|fix|drop, why}`, written by a third model.
+
+A solver, an author and a ruler are told apart by model line: the one of `MODEL_LINES` in the name.
 """
 
 from __future__ import annotations
@@ -28,18 +33,27 @@ from typing import Any
 import yaml
 
 from apcy.trainer.load import Bank, Item, Report, Skill, read_yaml
-from apcy.trainer.lock import digest, item_hash
+from apcy.trainer.lock import digest
 from apcy.yamlio import LoadError
 
 LETTERS = "ABCD"
 ROW_KEYS = ("item", "rev", "hash", "author", "solver", "given", "agrees", "note", "ruling")
-VENDOR_WORDS = {"claude", "gpt", "openai", "anthropic", "low", "medium", "high", "xhigh", "max"}
+MODEL_LINES = ("sonnet", "opus", "haiku", "fable", "astra", "sol", "luna")
+ONE_LINE = f"one of {', '.join(MODEL_LINES)}"
+HASH_DIGITS = 12
 
 
-def model_line(name: str) -> str:
-    """`claude-sonnet-5-6` and `sonnet-5.5` are one line, `sonnet`; `gpt-6.3-astra` is `astra`."""
-    words = re.findall(r"[a-z]+", name.lower())
-    return next((word for word in words if word not in VENDOR_WORDS), words[0] if words else name)
+def model_line(name: str) -> str | None:
+    """`Claude Code (Sonnet 5.6)` and `sonnet-5.5` are the line `sonnet`. None when a name holds no
+    line or more than one, since it then cannot show who is independent of whom."""
+    words = set(re.findall(r"[a-z]+", name.lower()))
+    found = [line for line in MODEL_LINES if line in words]
+    return found[0] if len(found) == 1 else None
+
+
+def _independent(solver: Any, data: dict[str, Any]) -> bool:
+    line, author = model_line(str(solver)), _author_line(data)
+    return line is not None and author is not None and line != author
 
 
 def needs_solve(item: Item) -> bool:
@@ -47,28 +61,67 @@ def needs_solve(item: Item) -> bool:
     return item.origin == "authored" and isinstance(check, dict) and check.get("kind") == "blind"
 
 
+def _format(answer: dict[str, Any]) -> str:
+    """What the sheet says about a typed answer."""
+    if answer["kind"] == "numeric":
+        return "a number" + (f", in {answer['unit']}" if answer.get("unit") else "")
+    return answer["format"]
+
+
+def _seen(data: dict[str, Any]) -> dict[str, Any]:
+    """What a solver is asked. Nothing in it tells which answer is keyed, or in what order the
+    options were written."""
+    answer = data["answer"]
+    asked = {"passage": data.get("passage"), "stem": data["stem"], "kind": answer["kind"]}
+    if answer["kind"] == "choice":
+        asked["options"] = sorted((o["content"] for o in answer["options"]), key=digest)
+    else:
+        asked["format"] = _format(answer)
+    return asked
+
+
+def sheet_hash(data: dict[str, Any]) -> str:
+    """The digest a solve sheet shows: the question as asked."""
+    return digest(_seen(data))
+
+
+def solve_hash(data: dict[str, Any]) -> str:
+    """The digest a review row binds to: the question as asked, and its key."""
+    answer = data["answer"]
+    if answer["kind"] == "choice":
+        key: Any = sorted(
+            ({name: o[name] for name in ("id", "content", "correct")} for o in answer["options"]),
+            key=lambda option: option["id"],
+        )
+    else:
+        names = ("tolerance", "entry", "unit", "normalize", "format")
+        key = {name: answer.get(name) for name in names}
+        key["accept"] = sorted(map(str, answer["accept"]))
+    return digest([_seen(data), key])
+
+
 def shown_order(data: dict[str, Any]) -> list[str]:
-    """Option ids in the order the solve sheet shows them. The seed includes feedback the solver
-    cannot see, so the order cannot be worked back."""
-    seed = item_hash(data)
-    options = {option["id"]: option for option in data["answer"]["options"]}
-    return sorted(options, key=lambda key: digest([seed, options[key]]))
+    """Option ids in the order the solve sheet shows them. It depends only on what the sheet shows,
+    so it holds while feedback is corrected and says nothing about the ids."""
+    content = {option["id"]: option["content"] for option in data["answer"]["options"]}
+    seed = sheet_hash(data)
+    return sorted(content, key=lambda key: digest([seed, content[key]]))
 
 
 def solve_sheet(skill: Skill) -> str:
-    """YAML of every blind item that has no solve at its current hash."""
+    """YAML of every blind item that has no independent solve of its question and key."""
     rows = _rows(skill)
     items = []
     for item in skill.items:
         data = item.data
         if not needs_solve(item) or any(
             row.get("item") == item.id
-            and row.get("hash") == item_hash(data)
-            and model_line(str(row.get("solver"))) != _author_line(data)
+            and row.get("hash") == solve_hash(data)
+            and _independent(row.get("solver"), data)
             for row in rows
         ):
             continue
-        entry: dict[str, Any] = {"item": item.id, "hash": item_hash(data)}
+        entry: dict[str, Any] = {"item": item.id, "hash": sheet_hash(data)[:HASH_DIGITS]}
         if data.get("passage"):
             entry["passage"] = data["passage"]
         entry["stem"] = data["stem"]
@@ -79,10 +132,8 @@ def solve_sheet(skill: Skill) -> str:
                 letter: content[key]
                 for letter, key in zip(LETTERS, shown_order(data), strict=True)
             }
-        elif answer["kind"] == "numeric":
-            entry["format"] = "a number" + (f", in {answer['unit']}" if answer.get("unit") else "")
         else:
-            entry["format"] = answer["format"]
+            entry["format"] = _format(answer)
         items.append(entry)
     sheet = {
         "schema_version": 1,
@@ -113,9 +164,13 @@ def _rows(skill: Skill) -> list[dict[str, Any]]:
     return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
 
 
-def _author_line(data: dict[str, Any]) -> str:
+def _author(data: dict[str, Any]) -> str:
     origin = data.get("origin")
-    return model_line(str(origin.get("author"))) if isinstance(origin, dict) else ""
+    return str(origin.get("author")) if isinstance(origin, dict) else ""
+
+
+def _author_line(data: dict[str, Any]) -> str | None:
+    return model_line(_author(data))
 
 
 def number(text: str) -> Fraction | None:
@@ -153,8 +208,68 @@ def is_correct(answer: dict[str, Any], given: Any) -> bool:
     )
 
 
+def _malformed(skill: Skill) -> bool:
+    review = skill.review
+    if review is None:
+        return False
+    if not isinstance(review, dict) or not isinstance(review.get("reviews"), list):
+        return True
+    return any(not isinstance(row, dict) or set(row) != set(ROW_KEYS) for row in review["reviews"])
+
+
+def _row(item: Item, entry: dict[str, Any], solver: str) -> dict[str, Any] | str:
+    """The review row for one answer, or why it is refused."""
+    data = item.data
+    shown = sheet_hash(data)
+    given_hash = str(entry.get("hash") or "").strip().lower()
+    if len(given_hash) < HASH_DIGITS or not shown.startswith(given_hash):
+        return (
+            f"hash {given_hash!r} is not this question's; copy the {HASH_DIGITS} digits from a "
+            "current solve sheet"
+        )
+    if _author_line(data) is None:
+        return f"origin.author {_author(data)!r} must name exactly {ONE_LINE}"
+    if model_line(solver) == _author_line(data):
+        return f"solver {solver} shares the author's model line"
+    answer = data["answer"]
+    given = entry.get("answer")
+    also = entry.get("also") or []
+    also = [also] if isinstance(also, str) else list(also)
+    note = str(entry.get("note") or "")
+    if answer["kind"] == "choice":
+        letters = dict(zip(LETTERS, shown_order(data), strict=True))
+        given = None if given is None else str(given).strip().upper()
+        also = [str(x).strip().upper() for x in also]
+        unknown = [x for x in [given, *also] if x is not None and x not in letters]
+        if unknown:
+            return f"answer with a letter A to D, not {unknown}"
+        also = [letters[x] for x in also if x != given]
+        given = None if given is None else letters[given]
+    elif given is not None:
+        given = str(given)
+        if not any("\u2212" in str(value) for value in answer["accept"]):
+            given = given.replace("\u2212", "-")  # a typeset minus sign
+    if (also or given is None) and not note:
+        return "`also` and a null answer need a note"
+    if also:
+        note = f"also defensible: {', '.join(map(str, also))}. {note}"
+    values = (
+        item.id,
+        data["rev"],
+        solve_hash(data),
+        _author(data),
+        solver,
+        given,
+        is_correct(answer, given) and not also,
+        note,
+        None,
+    )
+    return dict(zip(ROW_KEYS, values, strict=True))
+
+
 def record_solve(bank: Bank, path: Path) -> Report:
-    """Append the rows of one answers file to its skill's review.yaml, all or nothing."""
+    """Append the rows of one answers file to its skill's review.yaml. A refused answer is named
+    and the others are still recorded."""
     report = Report()
     name = str(path)
     try:
@@ -168,68 +283,46 @@ def record_solve(bank: Bank, path: Path) -> Report:
     if skill is None or not isinstance(solver, str) or not isinstance(answers, list):
         report.add(name, "expected {schema_version: 1, skill, solver, answers: [...]}")
         return report
-    items = {item.id: item for item in skill.items if needs_solve(item)}
-    rows = []
-    for index, entry in enumerate(answers):
-        item = items.get(entry.get("item")) if isinstance(entry, dict) else None
-        if item is None:
-            report.add(name, f"answers[{index}]: not a blind item of {skill.id}")
-            continue
-        current = item_hash(item.data)
-        if entry.get("hash") != current:
-            report.add(name, "the item changed since the sheet was made; solve it again", item.id)
-            continue
-        if model_line(solver) == _author_line(item.data):
-            report.add(name, f"solver {solver} shares the author's model line", item.id)
-            continue
-        answer = item.data["answer"]
-        given = entry.get("answer")
-        also = entry.get("also") or []
-        note = str(entry.get("note") or "")
-        if answer["kind"] == "choice":
-            letters = dict(zip(LETTERS, shown_order(item.data), strict=True))
-            unknown = [x for x in [given, *also] if x is not None and x not in letters]
-            if unknown:
-                report.add(name, f"answer with a letter A to D, not {unknown}", item.id)
-                continue
-            also = [letters[x] for x in also if x != given]
-            given = None if given is None else letters[given]
-        else:
-            given = None if given is None else str(given)
-        if (also or given is None) and not note:
-            report.add(name, "`also` and a null answer need a note", item.id)
-            continue
-        if also:
-            note = f"also defensible: {', '.join(map(str, also))}. {note}"
-        rows.append(
-            dict(
-                zip(
-                    ROW_KEYS,
-                    (
-                        item.id,
-                        item.data["rev"],
-                        current,
-                        str(item.data["origin"]["author"]),
-                        solver,
-                        given,
-                        is_correct(answer, given) and not also,
-                        note,
-                        None,
-                    ),
-                    strict=True,
-                )
-            )
-        )
-    if report.problems or not rows:
+    if model_line(solver) is None:
+        report.add(name, f"solver {solver!r} must name exactly {ONE_LINE}")
         return report
-    replaced = {(row["item"], row["hash"], row["solver"]) for row in rows}
-    kept = [
-        row
-        for row in _rows(skill)
-        if (row.get("item"), row.get("hash"), row.get("solver")) not in replaced
-    ]
-    skill.review = {"schema_version": 1, "skill": skill.id, "reviews": [*kept, *rows]}
-    (skill.directory / "review.yaml").write_text(_dump(skill.review), encoding="utf-8")
+    if _malformed(skill):
+        report.add(f"{skill.path}/review.yaml", "is malformed; nothing was added to it")
+        return report
+    items = {item.id: item for item in skill.items if needs_solve(item)}
+    old, new = _rows(skill), []
+    for index, entry in enumerate(answers):
+        ident = entry.get("item") if isinstance(entry, dict) else None
+        item = items.get(ident) if isinstance(ident, str) else None
+        if item is None:
+            report.add(name, f"answers[{index}]: not a blind item of {skill.id}", ident)
+            continue
+        try:
+            row = _row(item, entry, solver)
+        except (KeyError, TypeError, ValueError, AttributeError):
+            row = "the item is malformed; run `uv run apcy trainer check`"
+        if isinstance(row, str):
+            report.add(name, row, item.id)
+            continue
+        earlier = [
+            other
+            for other in (*old, *new)
+            if (other["item"], other["hash"]) == (row["item"], row["hash"])
+            and model_line(str(other["solver"])) == model_line(solver)
+        ]
+        same = ("given", "agrees", "note")
+        if not earlier:
+            new.append(row)
+        elif any(any(other[key] != row[key] for key in same) for other in earlier):
+            report.add(
+                name,
+                f"{solver} already answered this question differently; a row is never replaced",
+                item.id,
+            )
+    if new:
+        skill.review = {"schema_version": 1, "skill": skill.id, "reviews": [*old, *new]}
+        (skill.directory / "review.yaml").write_text(_dump(skill.review), encoding="utf-8")
+    report.warnings.append(f"added {len(new)} rows from {len(answers)} answers")
     return report
 
 
@@ -240,45 +333,61 @@ def _ruling_problem(row: dict[str, Any]) -> str | None:
     by, verdict, why = (ruling.get(key) for key in ("by", "verdict", "why"))
     if not by or not why or verdict not in ("keep", "fix", "drop"):
         return "a ruling is {by, verdict: keep|fix|drop, why}"
+    if model_line(str(by)) is None:
+        return f"the ruling's by {by!r} must name exactly {ONE_LINE}"
     if model_line(str(by)) in (model_line(str(row["author"])), model_line(str(row["solver"]))):
         return f"the ruling by {by} must come from a third model line"
     if verdict != "keep":
-        return f"ruled {verdict}, and the item is unchanged"
+        return (
+            f"ruled {verdict}, and the question and key are unchanged (if only feedback or the "
+            "explanation needed work, the verdict is keep)"
+        )
     return None
+
+
+def _row_line(text: str, rows: list[dict[str, Any]], row: dict[str, Any]) -> int | None:
+    """The line of review.yaml on which `row` names its item."""
+    name = re.escape(str(row.get("item")))
+    starts = [m.start() for m in re.finditer(rf"\bitem:\s*['\"]?{name}(?![\w-])", text)]
+    nth = [other for other in rows if other.get("item") == row.get("item")].index(row)
+    return text.count("\n", 0, starts[nth]) + 1 if nth < len(starts) else None
 
 
 def check_review(skill: Skill, report: Report) -> None:
     path = f"{skill.path}/review.yaml"
     rows = _rows(skill)
-    if skill.review is not None and (
-        not isinstance(skill.review, dict)
-        or not isinstance(skill.review.get("reviews"), list)
-        or any(set(row) != set(ROW_KEYS) for row in rows)
-    ):
+    if _malformed(skill):
         keys = ", ".join(ROW_KEYS)
         report.add(path, f"expected {{schema_version, skill, reviews: [{{{keys}}}]}}")
         return
+    file = skill.directory / "review.yaml"
+    text = file.read_text(encoding="utf-8") if rows else ""
     unsolved, same_line = [], []
     for item in skill.items:
         if not needs_solve(item):
             continue
         try:
-            current = item_hash(item.data)
-            mine = [r for r in rows if r.get("item") == item.id and r.get("hash") == current]
-            independent = [
-                r for r in mine if model_line(str(r["solver"])) != _author_line(item.data)
-            ]
-            if not independent:
+            current = solve_hash(item.data)
+            mine = [r for r in rows if r["item"] == item.id and r["hash"] == current]
+            if _author_line(item.data) is None:
+                report.add(
+                    item.path,
+                    f"origin.author {_author(item.data)!r} must name exactly {ONE_LINE}",
+                    item.id,
+                    item.line,
+                )
+            elif not any(_independent(r["solver"], item.data) for r in mine):
                 (same_line if mine else unsolved).append(item.id.removeprefix(f"{skill.id}-"))
             for row in mine:
                 agrees = row["agrees"] is True and is_correct(item.data["answer"], row["given"])
                 if not agrees and (problem := _ruling_problem(row)):
-                    report.add(path, f"{problem} (solver {row['solver']})", item.id, item.line)
-        except (KeyError, TypeError, AttributeError):
+                    message = f"{problem} (solver {row['solver']})"
+                    report.add(path, message, item.id, _row_line(text, rows, row))
+        except (KeyError, TypeError, AttributeError, ValueError):
             continue  # a malformed item; the schema check names it
     for names, message in (
-        (unsolved, "no blind solve at the current hash"),
-        (same_line, "solved only by the author's own model line"),
+        (unsolved, "no blind solve of the current question and key"),
+        (same_line, "no solve from a model line other than the author's"),
     ):
         if names:
             report.add(

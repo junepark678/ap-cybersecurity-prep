@@ -13,6 +13,7 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
+from fractions import Fraction
 from functools import cached_property
 from importlib import import_module
 from pathlib import Path
@@ -41,10 +42,40 @@ ID_FORMS = {
     "drill": r"d\d{2}",
     "template": r"t\d{1,2}[emh]-\d{3}",
 }
-LETTER_REFERENCES = (
-    re.compile(r"(?i:\b(?:option|choice|answer)s?)\s+\(?[A-D](?![\w'’-])"),
-    re.compile(r"(?i:\b(?:option|choice)s?)\s+\(?[bcd](?![\w'’-])"),
-    re.compile(r"(?:^|[.;:!?]\s+)\(?[B-D]\)?\s+(?:is|would be)\s+(?:in)?(?:correct|wrong|right)\b"),
+# A letter or a position names an option, and the order of options changes. Each pattern reads one
+# string: a feedback line or one block of an explanation.
+_LETTER = r"\(?[A-D]\)?"
+_LINK = r"(?i:\b(?:option|choice|answer|key)s?)(?:\s+(?i:is|are|was)\b|\s*:)\s*\(?"
+_SENTENCE = r"(?:^|[.;!?]\s+)"
+# "A" before a lowercase word is the article, and a letter before an operator is a variable.
+_NAMED = (
+    r"(?:[B-D]|A(?![ \t]+(?!(?:because|since|and|or|which|as)\b)[a-z]))"
+    r"(?![\w'’-])(?![ \t]*[=<>+*/^_]|\()"
+)
+LETTER_REFERENCES = tuple(
+    re.compile(pattern)
+    for pattern in (
+        # option B, choice (c)
+        r"(?i:\b(?:option|choice|answer)s?)\s+\(?[A-D](?![\w'’-])",
+        r"(?i:\b(?:option|choice)s?)\s+\(?[bcd](?![\w'’-])",
+        # The answer is B. Answer: C. The key is (d).
+        _LINK + _NAMED,
+        _LINK + r"[bcd]\)?(?=\s*(?:[.,;!?]|$))",
+        # B is the answer.
+        r"(?<![\w'’(-])\(?[A-D]\)?\s+(?:is|was)\s+(?:the\s+)?(?:(?:correct|right|best)\s+)?"
+        r"(?:answer|key|option|choice)\b(?=\s*(?:[.,;:!?)]|$|(?:because|since|here)\b))",
+        # B is wrong.
+        _SENTENCE + _LETTER + r"\s+(?:is|would be)\s+(?:in)?(?:correct|wrong|right)\b",
+        # A and C both leave a splice.
+        _SENTENCE + r"(?:(?i:both|neither|either)\s+)?" + _LETTER + r"(?:,\s*" + _LETTER + r")*,?"
+        r"\s+(?:and|or|nor)\s+\(?[A-D](?![\w'’-])",
+        # (b) drops the comma.
+        r"(?:^|[.;:!?]\s+)\([A-Da-d]\)(?=\s)",
+        # Unlike A, this keeps the verb.
+        r"(?i:\b(?:unlike|like))\s+\(?[A-D]\)?(?=\s*(?:[,;.!?]|$|(?:and|or)\s+[A-D]\b))",
+        # The second option runs the clauses together.
+        r"(?i:\b(?:first|second|third|fourth|last)\s+(?:option|choice)s?\b)",
+    )
 )
 ALL_OR_NONE = re.compile(
     r"\b(?:all|none|both|neither) of the above\b"
@@ -53,9 +84,11 @@ ALL_OR_NONE = re.compile(
 )
 KEY_IDEA_WORDS = 120
 PLAIN_LENGTH = 16
+FLOAT_SLACK = Fraction(1, 10**9)  # relative rounding error allowed to a machine check
 # Per-skill limits on hand-written choice questions, read once a skill has enough of them.
 STATS_MINIMUM = 20
-LEVEL_SHARE_PERCENT = 25
+RW_TARGET = 60  # hand-written questions for each Reading and Writing skill (ADR 0010 section 2.8)
+LEVEL_SHARE_PERCENT = 25  # of the target, for each level of a skill that has reached it
 LONGEST_KEY_PERCENT = 35
 # The repository's own limit for Cybersecurity keys, counted over a unit as for the drills.
 CYBER_LONGEST_KEY_PERCENT = content_lint.KEY_LONGEST_LIMIT_PERCENT
@@ -181,6 +214,7 @@ class Rules:
         self.registry = content_lint.load_registry(self.root, self.errors)
         self.lexicon = content_lint.load_lexicon(self.root, self.registry)
         self.denied = content_lint.load_denylist(self.root)
+        self.trainer_denied = content_lint.load_denylist(self.root, content_lint.TRAINER)
         self.leaks = content_lint.leak_patterns(self.registry) if self.registry else []
         read = content_lint.read_words
         self.absolute = {w.casefold() for w in read(self.root, content_lint.ABSOLUTE_WORDS)}
@@ -304,7 +338,8 @@ def _references(data_strings: list[tuple[str, str]]) -> Iterator[tuple[str, str]
     for field, text in data_strings:
         for pattern in LETTER_REFERENCES:
             if match := pattern.search(text):
-                yield field, f"refers to an option by letter ({match[0].strip()!r}); order changes"
+                found = match[0].strip(" .;:!?")
+                yield field, f"refers to an option by letter or position ({found!r}); order changes"
                 break
 
 
@@ -330,6 +365,17 @@ def _answer_rules(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
     accept = [str(value) for value in answer.get("accept") or []]
     near = [str(row.get("value")) for row in _rows(answer.get("near"))]
     if kind == "numeric":
+        tolerance = answer.get("tolerance")
+        if answer.get("entry") == "sat" and tolerance is not None:
+            yield "answer.tolerance", "the SAT entry rules ignore a tolerance; use null"
+        if answer.get("entry") == "plain" and not review.number(tolerance or "0"):
+            for value in accept:
+                if (key := review.number(value)) is not None and not _terminates(key):
+                    yield (
+                        "answer.tolerance",
+                        f"{value} has no exact decimal form; give a tolerance such as 0.001",
+                    )
+                    break
         for value in accept:
             if review.number(value) is None:
                 yield "answer.accept", f"{value!r} is not an integer, decimal or fraction"
@@ -345,6 +391,32 @@ def _answer_rules(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
             return  # a malformed answer; the schema names it
     if len(set(near)) != len(near):
         yield "answer.near", "values repeat"
+
+
+def _terminates(value: Fraction) -> bool:
+    """Whether the number can be typed exactly as a decimal."""
+    rest = value.denominator
+    for factor in (2, 5):
+        while rest % factor == 0:
+            rest //= factor
+    return rest == 1
+
+
+def _agrees(answer: dict[str, Any], solved: Any) -> bool:
+    """Whether a machine check found the key. A float or mpf may also miss it by rounding."""
+    if review.is_correct(answer, str(solved)):
+        return True
+    computed = isinstance(solved, float) or type(solved).__name__ == "mpf"
+    value = review.number(str(solved)) if computed else None
+    if value is None or answer["kind"] != "numeric":
+        return False
+    tolerance = review.number(answer.get("tolerance") or "0") or 0
+    keys = (review.number(key) for key in answer["accept"])
+    return any(
+        abs(value - key) <= tolerance + FLOAT_SLACK * (abs(key) or 1)
+        for key in keys
+        if key is not None
+    )
 
 
 def _machine(skill: Skill, data: dict[str, Any]) -> str | None:
@@ -368,7 +440,7 @@ def _machine(skill: Skill, data: dict[str, Any]) -> str | None:
     )
     try:
         solved = solve(printed)
-        agrees = review.is_correct(answer, str(solved))
+        agrees = _agrees(answer, solved)
     except Exception as error:  # the hook is author code; report it and keep checking
         return f"machine check {hook!r} failed: {error!r}"
     return None if agrees else f"machine check {hook!r} got {solved}, not the key"
@@ -417,7 +489,8 @@ def _text_rules(
     rules: Rules, skill: Skill, segments: list[Segment], relative: str
 ) -> Iterator[str]:
     """The repository's safety, registry and broken-text checks."""
-    yield from content_lint.segment_safety(segments, relative, rules.lexicon, rules.denied)
+    denied = rules.trainer_denied if namespace(skill) == content_lint.TRAINER else rules.denied
+    yield from content_lint.segment_safety(segments, relative, rules.lexicon, denied)
     if rules.registry:
         yield from content_lint.segment_ownership(
             rules.registry, namespace(skill), segments, relative, rules.lexicon, rules.leaks
@@ -468,6 +541,28 @@ def option_stats(items: list[Item]) -> dict[str, Any]:
     }
 
 
+def _level_shares(skill: Skill, stats: dict[str, Any], report: Report) -> None:
+    """A skill at its target holds a quarter of the target at each level; what it has beyond that
+    is free. Short of the target, a lopsided start is only noted."""
+    total, levels = stats["total"], stats["levels"]
+    need = -(-RW_TARGET * LEVEL_SHARE_PERCENT // 100)
+    if total >= RW_TARGET:
+        for level in ("easy", "medium", "hard"):
+            if levels[level] < need:
+                report.add(
+                    f"{skill.path}/items.yaml",
+                    f"only {levels[level]} items are {level}; a skill with {RW_TARGET} or more "
+                    f"needs at least {need} of each level",
+                )
+    elif total >= STATS_MINIMUM and any(
+        levels[level] * 100 < total * LEVEL_SHARE_PERCENT for level in ("easy", "medium", "hard")
+    ):
+        report.warnings.append(
+            f"{skill.id}: easy {levels['easy']}, medium {levels['medium']}, hard {levels['hard']} "
+            f"so far; each level needs {need} once the skill has {RW_TARGET}"
+        )
+
+
 def _balance(bank: Bank, skill: Skill, report: Report) -> None:
     path = f"{skill.path}/items.yaml"
     if skill.program == "cy":
@@ -488,15 +583,7 @@ def _balance(bank: Bank, skill: Skill, report: Report) -> None:
     if skill.program != "sat-rw":
         return
     stats = option_stats(skill.of("authored"))
-    if stats["total"] >= STATS_MINIMUM:
-        for level in ("easy", "medium", "hard"):
-            count = stats["levels"][level]
-            if count * 100 < stats["total"] * LEVEL_SHARE_PERCENT:
-                report.add(
-                    path,
-                    f"only {count} of {stats['total']} items are {level} "
-                    f"(at least {LEVEL_SHARE_PERCENT}% each)",
-                )
+    _level_shares(skill, stats, report)
     if stats["choices"] >= STATS_MINIMUM:
         if stats["longest"] * 100 > stats["choices"] * LONGEST_KEY_PERCENT:
             report.add(

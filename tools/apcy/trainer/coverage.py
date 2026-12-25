@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass
 
-from apcy.trainer.check import option_stats
+from apcy.trainer.check import RW_TARGET, option_stats
 from apcy.trainer.load import Bank, Skill
 from apcy.trainer.lock import TEMPLATE_KEY
 
@@ -21,10 +21,9 @@ class Target:
 TARGETS = {
     "cy": Target(14),  # the topic drills are three or four of these
     "bc": Target(3, templates=1, levels=2, instead=8),
-    "sat-math": Target(5, templates=2, instead=10),
-    "sat-rw": Target(60),
+    "sat-math": Target(5, templates=2, instead=5),  # ten hand-written where no template fits
+    "sat-rw": Target(RW_TARGET),
 }
-WRITTEN_FOR = {"sat-rw-c-01": 90}  # Words in Context
 
 
 def gaps(skill: Skill) -> tuple[list[str], str]:
@@ -37,7 +36,7 @@ def gaps(skill: Skill) -> tuple[list[str], str]:
         if match := TEMPLATE_KEY.search(item.id):
             families.setdefault(match[1], set()).add(item.data["difficulty"])
     templates = sum(len(found) >= target.levels for found in families.values())
-    need = WRITTEN_FOR.get(skill.id, target.written)
+    need = target.written
     missing = []
     items = f"{need - len(written)} items" if len(written) < need else ""
     alone = need + target.instead - len(written)

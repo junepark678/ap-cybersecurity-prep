@@ -5,10 +5,15 @@ from __future__ import annotations
 import copy
 import hashlib
 import re
+import sys
 from collections.abc import Callable
+from fractions import Fraction
+from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from apcy.content_lint import check_registry, safety
 from apcy.dupes import trainer as similar
 from apcy.trainer.check import check
 from apcy.yamlio import load_yaml
@@ -102,6 +107,119 @@ def test_unknown_skill_and_learning_objective(tree: Tree) -> None:
     assert "not an assessed skill code" in text
 
 
+HONEST = (
+    "The orchard sent its apple harvest down a tributary of the Amazon.",
+    "Priests at the oracle wore a chevron pattern, the colour of a Bing cherry.",
+    "NASA named the probe after Clara, Lucia and Vera.",
+    "Gardeners grow Aloe vera near the door.",
+)
+
+
+def test_honest_prose_passes_in_reading_and_math(
+    tree: Tree, capsys: pytest.CaptureFixture[str]
+) -> None:
+    skill = "sat-rw-i-01"
+    items = [make_item(skill, n, passage=paragraph(text)) for n, text in enumerate(HONEST, 1)]
+    tree.items(skill, items)
+    tree.finish(skill)
+    assert tree.problems(skill) == []
+    assert safety(tree.root) == 0 and check_registry(tree.root) == 0, capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("skill", "text", "word"),
+    [
+        ("sat-rw-i-01", "A clerk at Google wrote the note.", "Google"),
+        ("sat-rw-i-01", "The files sit on Amazon Web Services.", "Amazon Web Services"),
+        ("sat-rw-i-01", "Read more at apple.com today.", "apple.com"),
+        ("sat-rw-i-01", "Then Tomas Bell closed the gate.", "Tomas Bell"),
+        ("cy-1-1", "An apple harvest was logged.", "apple"),
+        ("cy-1-1", "Clara opened the message.", "Clara"),
+    ],
+)
+def test_real_companies_full_names_and_cyber_text_are_still_held(
+    tree: Tree, capsys: pytest.CaptureFixture[str], skill: str, text: str, word: str
+) -> None:
+    tree.items(skill, [make_item(skill, stem=paragraph(text))])
+    tree.finish(skill)
+    assert any(word in line for line in tree.problems(skill))
+    failed = safety(tree.root) + check_registry(tree.root)
+    assert failed and word in capsys.readouterr().err
+
+
+def test_a_unit_may_show_common_accounts_logs_and_look_alike_domains(
+    tree: Tree, capsys: pytest.CaptureFixture[str]
+) -> None:
+    lines = [
+        {"type": "paragraph", "text": "The message links to rnossgate.test, not mossgate.test."},
+        {
+            "type": "code",
+            "text": "user=root file=access.log\nuser=admin file=auth.log\n"
+            "mail from prize-claim.example",
+        },
+    ]
+    tree.items("cy-1-1", [make_item("cy-1-1", stem=lines)])
+    tree.finish("cy-1-1")
+    assert tree.problems("cy-1-1") == []
+    assert safety(tree.root) == 0 and check_registry(tree.root) == 0, capsys.readouterr().err
+
+
+def test_the_mock_cache_depends_on_the_whole_comparison(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "trainer.py").write_text("measure = 1")
+    (tmp_path / "minhash.py").write_text("SHINGLE_WORDS = 5")
+    monkeypatch.setattr(similar, "__file__", str(tmp_path / "trainer.py"))
+    before = similar._cache_key(tmp_path, tmp_path / "registry.yaml")
+    (tmp_path / "minhash.py").write_text("SHINGLE_WORDS = 4")
+    assert similar._cache_key(tmp_path, tmp_path / "registry.yaml") != before
+
+
+def numeric(accept: str, **changes: Any) -> dict[str, Any]:
+    answer = {"kind": "numeric", "accept": [accept], "tolerance": None, "entry": "plain"}
+    return {**answer, "unit": None, "near": [], **changes}
+
+
+@pytest.mark.parametrize(
+    ("answer", "message"),
+    [
+        (numeric("3", entry="sat", tolerance="0.001"), "SAT entry rules ignore a tolerance"),
+        (numeric("1/3"), "1/3 has no exact decimal form"),
+        (numeric("8/3", tolerance="0"), "8/3 has no exact decimal form"),
+        (numeric("1/3", tolerance="0.001"), None),
+        (numeric("3/8"), None),
+        (numeric("1/3", entry="sat"), None),
+    ],
+)
+def test_a_numeric_key_must_be_typeable(tree: Tree, answer: dict, message: str | None) -> None:
+    tree.items(SAT, [make_item(SAT, answer=answer)])
+    tree.finish(SAT)
+    problems = tree.problems(SAT)
+    assert any(message in p for p in problems) if message else problems == []
+
+
+@pytest.mark.parametrize(
+    ("solved", "key", "passes"),
+    [
+        (0.7999999999785955, "4/5", True),
+        (1e-12, "0", True),
+        (0.799999, "4/5", False),
+        (Fraction(7999999999785955, 10**16), "4/5", False),
+        ("0.7999999999785955", "4/5", False),
+    ],
+)
+def test_a_machine_check_may_round_only_in_floats(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch, solved: object, key: str, passes: bool
+) -> None:
+    module = SimpleNamespace(CHECKS={"s01": lambda question: solved})
+    monkeypatch.setitem(sys.modules, "apcy.trainer.templates.probe", module)
+    check_field = {"kind": "machine", "hook": "probe:s01"}
+    tree.items(SAT, [make_item(SAT, answer=numeric(key), check=check_field)])
+    tree.finish(SAT)
+    problems = tree.problems(SAT)
+    assert problems == [] if passes else any("machine check 'probe:s01'" in p for p in problems)
+
+
 def figure(**changes: Any) -> dict[str, Any]:
     block = {
         "type": "figure",
@@ -147,6 +265,45 @@ def test_a_cyber_figure_needs_alt_text_and_no_long_description(tree: Tree) -> No
 @pytest.mark.parametrize(
     "sentence",
     [
+        "The answer is B.",
+        "The correct answer is C, since it keeps the verb.",
+        "Answer: C",
+        "The key is B.",
+        "B is the answer.",
+        "A and C both leave a splice.",
+        "(b) drops the comma.",
+        "Unlike A, this keeps the verb.",
+        "The second option runs the clauses together.",
+        "The answer is A.",
+        "The key is option (d).",
+        "Both B and D add a comma.",
+        "B is wrong because it drops the subject.",
+        "Choice B repeats the noun.",
+    ],
+)
+def test_a_reference_to_an_option_fails(tree: Tree, sentence: str) -> None:
+    item = make_item(SAT)
+    item["answer"]["options"][1]["feedback"] = sentence
+    tree.items(SAT, [item])
+    tree.finish(SAT)
+    # The schema names the plainest forms itself, so either message will do.
+    assert any(
+        f"{SAT}-s01: answer.options[1].feedback:" in p and "option" in p and "letter" in p
+        for p in tree.problems(SAT)
+    )
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Point B is where the line crosses.",
+        "Vitamin D is correct here.",
+        "P(A) counts everyone surveyed.",
+        "A comma is needed here.",
+        "The key is a comma after the clause.",
+        "The answer is A = 12 square units.",
+        "Events A and B are independent.",
+        "Vitamin D is the key nutrient in the study.",
         "The clerk has the option a manager gave them.",
         "Choose the answer a reader would expect.",
         "Vitamin C is listed, and the plan B team is right on time.",
@@ -212,10 +369,25 @@ def test_reading_and_writing_balance_and_repeats(tree: Tree) -> None:
     tree.items(skill, items)
     _, report = check(tree.root, [skill])
     text = "\n".join(report.problems)
-    assert "only 0 of 20 items are easy" in text
+    assert "are easy" not in text
+    assert any("easy 0, medium 20, hard 0 so far" in line for line in report.warnings)
     assert "the key is the longest option in 20 of 20 items (limit 35%)" in text
     assert f"near-duplicate of {skill}-s0" in text
     assert any("name 'Mira Tanaka' appears" in line for line in report.warnings)
+
+
+@pytest.mark.parametrize(
+    ("easy", "medium", "hard", "short"),
+    [(15, 15, 30, None), (15, 15, 45, None), (14, 16, 30, "only 14 items are easy")],
+)
+def test_a_skill_at_its_target_holds_a_quarter_of_it_at_each_level(
+    tree: Tree, easy: int, medium: int, hard: int, short: str | None
+) -> None:
+    skill = "sat-rw-i-01"
+    levels = ["easy"] * easy + ["medium"] * medium + ["hard"] * hard
+    tree.items(skill, [make_item(skill, n, difficulty=d) for n, d in enumerate(levels, 1)])
+    found = [line for line in check(tree.root, [skill])[1].problems if "items are" in line]
+    assert [short in line for line in found] == [True] if short else found == []
 
 
 # -- the near-duplicate rule, against the real mock sources --------------------------------------

@@ -18,7 +18,7 @@ from pathlib import Path
 
 from apcy.trainer import check, coverage, review, skills
 from apcy.trainer.compile import compile_packs
-from apcy.trainer.load import Report, load
+from apcy.trainer.load import Report, Skill, load
 from apcy.trainer.lock import write_lock
 
 EXTENSIONS: tuple[str, ...] = ()  # module names, such as "apcy.trainer.template_cli"
@@ -52,17 +52,25 @@ def _compile(arguments: argparse.Namespace) -> int:
     return _finish(report, f"Trainer packs written to {arguments.output}")
 
 
+def _well_formed(skill: Skill, report: Report, refused: str) -> bool:
+    """Whether items.yaml matches its schema; a command that reads inside items needs that."""
+    schema = check.schema_problems("trainer-item", skill.document) if skill.document else []
+    if schema:
+        report.add(
+            f"{skill.path}/items.yaml",
+            f"{refused}: fix the {len(schema)} schema problems `apcy trainer check` lists",
+        )
+    return not schema
+
+
 def _lock(arguments: argparse.Namespace) -> int:
     bank, report = load(Path("."))
     for skill in check.select(bank, arguments.paths, report):
-        schema = check.schema_problems("trainer-item", skill.document) if skill.document else []
-        if schema:
-            report.add(
-                f"{skill.path}/items.yaml",
-                f"not locked: fix the {len(schema)} schema problems `apcy trainer check` lists",
-            )
+        if not _well_formed(skill, report, "not locked"):
             continue
-        report.problems += write_lock(bank, skill).problems
+        written = write_lock(bank, skill)
+        report.problems += written.problems
+        report.warnings += [note for note in written.warnings if note not in report.warnings]
     return _finish(report, "Trainer locks written")
 
 
@@ -82,6 +90,8 @@ def _solve_sheet(arguments: argparse.Namespace) -> int:
     skill = bank.skills.get(arguments.skill)
     if skill is None:
         report.problems.append(f"unknown skill {arguments.skill}")
+    else:
+        _well_formed(skill, report, "no solve sheet")
     if report.problems:
         return _finish(report, "")
     text = review.solve_sheet(skill)
