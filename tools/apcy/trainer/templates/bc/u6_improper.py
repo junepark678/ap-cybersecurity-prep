@@ -265,21 +265,19 @@ def _interior(rng: Random) -> Draft:
 
 
 def _which(rng: Random, finite: list, infinite: list) -> Draft:
-    """Three of one kind and one of the other."""
+    """Three of one kind and one of the other, from ``(integral, why)`` rows. Every option says
+    what its own integral does."""
     converges = rng.random() < 0.5
     mine, others = (finite, infinite) if converges else (infinite, finite)
-    right = rng.choice(mine)
-    wrong = [
-        (rf"The integral \({tex}\)", "Find the antiderivative and take the limit.", RULE)
-        for tex in rng.sample(others, 3)
-    ]
+    right, why = rng.choice(mine)
+    wrong = [(rf"The integral \({tex}\)", says, RULE) for tex, says in rng.sample(others, 3)]
     ask = CONVERGES_ASKED if converges else DIVERGES_ASKED
     return options(
         [paragraph(ask)],
         rf"The integral \({right}\)",
         wrong,
-        "Compare the power with 1.",
-        [paragraph("A power of x settles by comparing with 1."), math(right, display=True)],
+        why,
+        [paragraph(why), math(right, display=True)],
         identity=f"{ask} {right} {sorted(row[0] for row in wrong)}",
         words=True,
     )
@@ -292,41 +290,79 @@ def _which_tail(rng: Random) -> Draft:
     def integral(body: str) -> str:
         return definite(start, INF, body)
 
+    def above(power: str) -> str:
+        return rf"This one converges: the power of \(x\) is \({power}\), which is above 1."
+
+    def below(power: str) -> str:
+        return rf"This one diverges: the power of \(x\) is \({power}\), which is not above 1."
+
+    half = "" if c == 2 else mathwrite.number(Fraction(c, 2))
+
     finite = [
-        integral(rf"\frac{{{c}}}{{x^{{2}}}}"),
-        integral(rf"\frac{{{c}}}{{x^{{3}}}}"),
-        integral(rf"\frac{{{c}}}{{x\sqrt{{x}}}}"),
-        integral(_exp(c)),
-        integral(rf"\frac{{{c}}}{{x^{{2}} + {c}}}"),
+        (integral(rf"\frac{{{c}}}{{x^{{2}}}}"), above("2")),
+        (integral(rf"\frac{{{c}}}{{x^{{3}}}}"), above("3")),
+        (integral(rf"\frac{{{c}}}{{x\sqrt{{x}}}}"), above(r"\frac{3}{2}")),
+        (
+            integral(_exp(c)),
+            rf"This one converges: an antiderivative is a multiple of \({_exp(c)}\), "
+            "which tends to 0.",
+        ),
+        (
+            integral(rf"\frac{{{c}}}{{x^{{2}} + {c}}}"),
+            rf"This one converges: the integrand is less than \(\frac{{{c}}}{{x^{{2}}}}\), "
+            "and the power 2 is above 1.",
+        ),
     ]
     infinite = [
-        integral(rf"\frac{{{c}}}{{x}}"),
-        integral(rf"\frac{{{c}}}{{\sqrt{{x}}}}"),
-        integral(rf"\frac{{{c}}}{{x + {c}}}"),
-        integral(rf"\frac{{{c}}}{{\sqrt[3]{{x^{{2}}}}}}"),
-        integral(rf"\frac{{{mathwrite.term(c, 'x')}}}{{x^{{2}} + {c}}}"),
+        (
+            integral(rf"\frac{{{c}}}{{x}}"),
+            rf"This one diverges: an antiderivative is \({c}\ln x\), which grows without bound.",
+        ),
+        (integral(rf"\frac{{{c}}}{{\sqrt{{x}}}}"), below(r"\frac{1}{2}")),
+        (
+            integral(rf"\frac{{{c}}}{{x + {c}}}"),
+            rf"This one diverges: an antiderivative is \({c}\ln\left(x + {c}\right)\), "
+            "which grows without bound.",
+        ),
+        (integral(rf"\frac{{{c}}}{{\sqrt[3]{{x^{{2}}}}}}"), below(r"\frac{2}{3}")),
+        (
+            integral(rf"\frac{{{mathwrite.term(c, 'x')}}}{{x^{{2}} + {c}}}"),
+            rf"This one diverges: an antiderivative is \({half}\ln\left(x^{{2}} + {c}\right)\), "
+            "which grows without bound.",
+        ),
     ]
     return _which(rng, finite, infinite)
 
 
 def _which_endpoint(rng: Random) -> Draft:
+    """Roots stand on both sides, so that the look of an integrand does not tell which is which."""
     top = rng.choice((1, 2, 3, 4))
     c = rng.choice((2, 3, 4, 5))
 
     def integral(body: str) -> str:
         return definite(0, top, body)
 
+    def under(power: str) -> str:
+        return rf"This one converges: near 0 the power of \(x\) is \({power}\), below 1."
+
+    def over(power: str) -> str:
+        return rf"This one diverges: near 0 the power of \(x\) is \({power}\), not below 1."
+
     finite = [
-        integral(rf"\frac{{{c}}}{{\sqrt{{x}}}}"),
-        integral(rf"\frac{{{c}}}{{\sqrt[3]{{x}}}}"),
-        integral(rf"\frac{{{c}}}{{\sqrt[3]{{x^{{2}}}}}}"),
-        integral(rf"\frac{{{c}}}{{\sqrt[4]{{x^{{3}}}}}}"),
+        (integral(rf"\frac{{{c}}}{{\sqrt{{x}}}}"), under(r"\frac{1}{2}")),
+        (integral(rf"\frac{{{c}}}{{\sqrt[3]{{x}}}}"), under(r"\frac{1}{3}")),
+        (integral(rf"\frac{{{c}}}{{\sqrt[3]{{x^{{2}}}}}}"), under(r"\frac{2}{3}")),
+        (integral(rf"\frac{{{c}}}{{\sqrt[4]{{x^{{3}}}}}}"), under(r"\frac{3}{4}")),
     ]
     infinite = [
-        integral(rf"\frac{{{c}}}{{x}}"),
-        integral(rf"\frac{{{c}}}{{x^{{2}}}}"),
-        integral(rf"\frac{{{c}}}{{x\sqrt{{x}}}}"),
-        integral(rf"\frac{{{c}}}{{x^{{3}}}}"),
+        (
+            integral(rf"\frac{{{c}}}{{x}}"),
+            rf"This one diverges: an antiderivative is \({c}\ln x\), which has no bound near 0.",
+        ),
+        (integral(rf"\frac{{{c}}}{{x^{{2}}}}"), over("2")),
+        (integral(rf"\frac{{{c}}}{{\sqrt{{x^{{3}}}}}}"), over(r"\frac{3}{2}")),
+        (integral(rf"\frac{{{c}}}{{\sqrt[3]{{x^{{4}}}}}}"), over(r"\frac{4}{3}")),
+        (integral(rf"\frac{{{c}}}{{\sqrt[3]{{x^{{5}}}}}}"), over(r"\frac{5}{3}")),
     ]
     return _which(rng, finite, infinite)
 
@@ -339,100 +375,102 @@ def _limit(letter: str, to: str, lower: str, upper: str) -> str:
 
 
 def _means(tex: str, case: int, rows: list) -> Draft:
-    """``rows`` holds the expressions that are right in cases 0, 1 and 2, and one never right.
-    Each of the three says when it is right, and the last says what is wrong with it."""
+    """``rows`` holds four (expression, feedback on it), and ``case`` is the one that is right."""
     key = rf"\({rows[case][0]}\)."
     wrong = [
-        (rf"\({text}\).", f"That fits {says}. {rows[case][1]}" if n < 3 else says, trap)
-        for n, (text, _, says, trap) in enumerate(rows)
-        if n != case
+        (rf"\({text}\).", said, trap) for n, (text, said, trap) in enumerate(rows) if n != case
     ]
+    why = rows[case][1]
     return options(
         [math(tex, display=True), paragraph(DEFINES)],
         key,
         wrong,
-        rows[case][1],
-        [paragraph("Find where the integral is improper first."), paragraph(key)],
+        why,
+        [paragraph(why), paragraph(key)],
         words=True,
     )
 
 
 def _bad_point(rng: Random) -> Draft:
-    """The integrand has no value at the lower end, the upper end or a point between."""
+    """The integrand has no value at the lower end, the upper end or a point between, and its
+    top is 0 at another of these numbers: each stem prints both."""
     a = rng.randint(-3, 3)
     b = a + rng.randint(3, 6)
     m = rng.randint(a + 1, b - 1)
     case = rng.randrange(3)
     c = rng.choice((1, 2, 3, 4, 5, 6))
+    zero = rng.choice((a, b)) if case == 2 else m
     under = (
         mathwrite.shift("x", a),
         mathwrite.linear(-1, b),
         mathwrite.shift("x", m) if m else "x",
     )[case]
     root = rf"\sqrt[3]{{{under}}}" if case == 2 else rf"\sqrt{{{under}}}"
-    tex = definite(a, b, rf"\frac{{{c}}}{{{root}}}")
+    line = mathwrite.shift("x", zero) if zero else "x"
+    top = line if c == 1 else rf"{c}x" if not zero else rf"{c}\left({line}\right)"
+    tex = definite(a, b, rf"\frac{{{top}}}{{{root}}}")
     split = f"{_limit('s', f'{m}^{{-}}', str(a), 's')} + {_limit('t', f'{m}^{{+}}', 't', str(b))}"
     once = (
         rf"\lim_{{h \to 0^{{+}}}} \left({definite(a, mathwrite.linear(-1, m, 'h'), 'f(x)')} + "
         rf"{definite(mathwrite.linear(1, m, 'h'), b, 'f(x)')}\right)"
     )
+    bad = (a, b, m)[case]
+    here = f"The bottom is 0 at x = {bad}, and at x = {zero} only the top is."
     rows = [
         (
             _limit("t", f"{a}^{{+}}", "t", str(b)),
-            f"The integrand has no value at x = {a}: come to it from inside.",
-            f"an integrand with no value at x = {a}",
+            f"{here} The limit belongs where the integrand has no value.",
             ENDS,
         ),
         (
             _limit("t", f"{b}^{{-}}", str(a), "t"),
-            f"The integrand has no value at x = {b}: come to it from inside.",
-            f"an integrand with no value at x = {b}",
+            f"{here} The limit belongs where the integrand has no value.",
             ENDS,
         ),
-        (
-            split,
-            f"Split at x = {m}; each side gets a limit of its own.",
-            f"an integrand with no value at x = {m}",
-            ENDS,
-        ),
-        (once, "", "One shared letter lets the two sides cancel: each needs its own limit.", LIMIT),
+        (split, f"{here} Split where the bottom is 0, with a limit on each side.", ENDS),
+        (once, f"{here} One shared letter lets two sides cancel: each needs its own.", LIMIT),
     ]
     return _means(tex, case, rows)
 
 
 def _unbounded(rng: Random) -> Draft:
-    """An interval that runs on to the right, to the left or both ways."""
+    """An interval that runs on to one side or both, with or without a minus in front, which
+    turns the limits of every piece round."""
     k = rng.randint(-5, 5)
-    case = rng.randrange(3)
     c, d = rng.choice((1, 2, 3, 4, 5, 6)), rng.choice((1, 2, 3, 4, 5, 7, 9, 10))
-    low, high = ((k, INF), ("-" + INF, k), ("-" + INF, INF))[case]
-    tex = definite(low, high, rf"\frac{{{c}}}{{x^{{2}} + {d}}}")
-    right = _limit("t", INF, str(k), "t")
-    left = _limit("t", "-" + INF, "t", str(k))
-    both = f"{_limit('s', '-' + INF, 's', str(k))} + {_limit('t', INF, str(k), 't')}"
-    together = _limit("t", INF, "-t", "t")
-    rows = [
-        (
-            right,
-            "The interval starts at a number and runs on to the right.",
-            "an interval that runs on to the right only",
-            LIMIT,
-        ),
-        (
-            left,
-            "The interval runs on to the left and stops at a number.",
-            "an interval that runs on to the left only",
-            LIMIT,
-        ),
-        (
-            both,
-            "Both ends are infinite: split anywhere and take two limits.",
-            "an interval with both ends infinite",
-            LIMIT,
-        ),
-        (together, "", "One letter for both ends lets the two sides cancel.", LIMIT),
-    ]
-    return _means(tex, case, rows)
+    body = rf"\frac{{{c}}}{{x^{{2}} + {d}}}"
+    turned = rng.random() < 0.5
+    minus = "-" if turned else ""
+    front = "With the minus in front, the limits of each piece are turned round."
+    plain = "A letter takes the place of the end that runs on, and the other limit stays put."
+    order = front if turned else plain
+    if rng.randrange(3) == 0:
+        low, high = "-" + INF, INF
+        natural = f"{_limit('s', '-' + INF, 's', str(k))} + {_limit('t', INF, str(k), 't')}"
+        backwards = f"{_limit('s', '-' + INF, str(k), 's')} + {_limit('t', INF, 't', str(k))}"
+        one = "Both ends run on: each takes a letter of its own, or the sides can cancel."
+        rows = [
+            (natural, order, LIMIT),
+            (backwards, order, LIMIT),
+            (_limit("t", INF, "-t", "t"), f"{one} {order}", LIMIT),
+            (_limit("t", INF, "t", "-t"), f"{one} {order}", LIMIT),
+        ]
+        case = 1 if turned else 0
+    else:
+        up = rng.random() < 0.5
+        low, high = (k, INF) if up else ("-" + INF, k)
+        rows = []
+        for to in (INF, "-" + INF):
+            for forward in (True, False):
+                limits = (str(k), "t") if forward else ("t", str(k))
+                said = []
+                if (to == INF) != up:
+                    said.append(rf"The end that runs on is \({INF if up else '-' + INF}\).")
+                if forward != (up != turned):
+                    said.append(order)
+                rows.append((_limit("t", to, *limits), " ".join(said) or order, LIMIT))
+        case = (0 if up else 2) + (0 if up != turned else 1)
+    return _means(minus + definite(low, high, body), case, rows)
 
 
 # -- t2 hard ----------------------------------------------------------------
@@ -461,26 +499,51 @@ def _power_at_end(rng: Random) -> Draft:
     return _verdict(tex, size, sign, other, diverges, words)
 
 
-def _tail_value(rng: Random) -> Draft:
+def _split_tail(rng: Random) -> Draft:
+    """Partial fractions on an infinite interval: each logarithm grows without bound, and their
+    difference settles. With an x on top the integrand is like 1 over x far out, and does not."""
     a = rng.randint(-3, 3)
+    apart_by, gap = rng.choice((2, 3, 4, 6)), rng.choice((1, 2, 3, 4, 6))
+    b = a + apart_by
+    size = rng.choice((1, 2, 3, 4, 5))
     sign, diverges = _kind(rng)
-    gap = rng.choice((1, 2, 3, 4))
-    size = rng.choice((2, 3, 4, 5, 6, 8, 10, 12))
-    line = mathwrite.shift("x", a) if a else "x"
-    wrapped = rf"\left({line}\right)" if a else "x"
-    if diverges:
-        if rng.random() < 0.5:
-            below, c = wrapped, size * gap
+    ratio = Fraction(gap + apart_by, gap)
+
+    def said(front: int) -> str:
+        if ratio.denominator == 1:
+            body = str(ratio)
         else:
-            below, c = rf"\sqrt{{{line}}}", size * gap
-    else:
-        p = rng.choice((2, 3))
-        below = rf"{wrapped}^{{{p}}}"
-        c = size * (p - 1) * gap ** (p - 1)
-    other = rng.choice((1, -1)) * (size * 2 if size % 2 or rng.random() < 0.5 else size // 2)
-    tex = definite(a + gap, INF, _over_power(c, below, sign))
-    words = "Integrate up to a letter and take the limit."
-    return _verdict(tex, size, sign, other, diverges, words)
+            body = rf"\left({mathwrite.number(ratio)}\right)"
+        return rf"It equals \({mathwrite.term(front, rf'\ln {body}')}\)."
+
+    top = size if diverges else size * apart_by
+    above = mathwrite.term(top, "x") if diverges else str(top)
+    bottom = mathwrite.polynomial({2: 1, 1: -(a + b), 0: a * b})
+    tex = definite(b + gap, INF, rf"{'-' if sign < 0 else ''}\frac{{{above}}}{{{bottom}}}")
+    key = DIVERGES if diverges else said(sign * size)
+    other = rng.choice((1, -1)) * size * apart_by
+    rows = [
+        (said(size), "Follow the signs through both limits.", LIMIT),
+        (said(-size), "Follow the signs through both limits.", LIMIT),
+        (
+            said(other),
+            rf"The partial fractions carry \(\frac{{1}}{{{apart_by}}}\) of the top.",
+            RULE,
+        ),
+        (DIVERGES, "Each logarithm grows without bound, but their difference settles.", RULE),
+    ]
+    if diverges:
+        far = "Far out the integrand is like a multiple of 1 over x, so the logarithms add up."
+        rows = [(text, far, ENDS) for text, _, _ in rows]
+    words = "Split into partial fractions, join the logarithms, and then take the limit."
+    return options(
+        [math(tex, display=True), paragraph(BEST)],
+        key,
+        [row for row in rows if row[0] != key],
+        words,
+        [paragraph(words), paragraph(key)],
+        words=True,
+    )
 
 
 T1 = {
@@ -491,7 +554,7 @@ T1 = {
 T2 = {
     "easy": (_which_tail, _which_endpoint),
     "medium": (_bad_point, _unbounded),
-    "hard": (_power_at_end, _tail_value),
+    "hard": (_power_at_end, _split_tail),
 }
 
 
@@ -634,7 +697,10 @@ _LIMIT = re.compile(r"\\lim_\{[st] \\to (.*?)\} \\int_\{(.*?)\}\^\{(.*?)\} f\(x\
 
 
 def _solve_means(q: Printed) -> list[str]:
-    low, high, body = _DEFINITE.fullmatch(q.stem[0]["tex"]).groups()
+    shown = q.stem[0]["tex"]
+    # A minus in front turns the limits of every piece round.
+    turned = shown.startswith("-")
+    low, high, body = _DEFINITE.fullmatch(shown.removeprefix("-")).groups()
     expr = mathread.read_expr(body)
     if INF in low + high:
         bad = []
@@ -643,6 +709,9 @@ def _solve_means(q: Printed) -> list[str]:
     right = []
     for name, content in q.options:
         found = _LIMIT.findall(plain_text(content))
+        if turned:
+            # Read each piece the other way round, and compare as for the integral itself.
+            found = [(to, upper, lower) for to, lower, upper in found]
         if low == "-" + INF and high == INF:
             fine = (
                 len(found) == 2
@@ -654,6 +723,8 @@ def _solve_means(q: Printed) -> list[str]:
             fine = found == [(high, low, "t")]
         elif low == "-" + INF:
             fine = found == [(low, "t", high)]
+        elif turned:
+            raise ValueError("a form this does not know")
         elif bad == [int(low)]:
             fine = found == [(f"{low}^{{+}}", "t", high)]
         elif bad == [int(high)]:
@@ -737,8 +808,8 @@ def _both_converge(q) -> str:
     times = int(said[1])
     means = {
         r"\frac{1}{2} < p < 1": lambda p: Fraction(1, 2) < p < 1,
-        r"p > \frac{1}{2}": lambda p: p > Fraction(1, 2),
-        "p < 1": lambda p: p < 1,
+        "p > 1": lambda p: p > 1,
+        r"p < \frac{1}{2}": lambda p: p < Fraction(1, 2),
         "There is no such value of \\(p\\).": lambda p: False,
     }
 

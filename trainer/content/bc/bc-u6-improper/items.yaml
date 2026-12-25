@@ -18,7 +18,7 @@ items:
     options:
     - {id: a, correct: true, content: [{type: paragraph, text: 'The integrand has no value at 0 and grows without bound there, so the integral has to be split at 0.'}], feedback: 'Each piece then needs a limit, and neither limit is finite.'}
     - {id: b, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'The antiderivative should be \(\frac{1}{x}\), so the value is 2.'}], feedback: '\(-\frac{1}{x}\) is right: its derivative is \(\frac{1}{x^{2}}\). The fault is at \(x = 0\).'}
-    - {id: c, correct: false, trap: ignored-point, content: [{type: paragraph, text: An integral from a negative number to a positive one must be 0 for this integrand.}], feedback: 'That holds for some odd functions. This one is even and positive, and it is not bounded.'}
+    - {id: c, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'The integrand has no value at 0, but a single point does not change an integral, so only the sign is wrong.'}], feedback: 'A single point does no harm when the integrand stays bounded. Here it grows without bound at 0, and neither piece has a finite limit.'}
     - {id: d, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'Nothing is wrong: the value is negative because the graph is to the left of 0 on part of the interval.'}], feedback: 'A positive integrand cannot give a negative integral. The rule used needs a continuous integrand on \([-1, 1]\).'}
   explanation:
   - type: paragraph
@@ -97,8 +97,8 @@ items:
     order: shuffle
     options:
     - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{1}{2} < p < 1'}], feedback: The first needs \(p < 1\) and the second needs \(2p > 1\).}
-    - {id: b, correct: false, trap: p-rule, content: [{type: math-inline, tex: 'p > \frac{1}{2}'}], feedback: This is all the second integral needs. The first fails from 1 on.}
-    - {id: c, correct: false, trap: p-rule, content: [{type: math-inline, tex: p < 1}], feedback: 'This is all the first integral needs. The second fails for \(p \le \frac{1}{2}\).'}
+    - {id: b, correct: false, trap: p-rule, content: [{type: math-inline, tex: 'p > 1'}], feedback: 'This uses the rule for the tail on both. Near 0 the power must stay under 1, so the first needs \(p < 1\).'}
+    - {id: c, correct: false, trap: p-rule, content: [{type: math-inline, tex: 'p < \frac{1}{2}'}], feedback: 'This uses the rule for the point 0 on both. Far out the power must beat 1, so the second needs \(2p > 1\).'}
     - {id: d, correct: false, trap: p-rule, content: [{type: paragraph, text: There is no such value of \(p\).}], feedback: 'That is so when both integrands are \(x^{-p}\). Here the second has \(x^{-2p}\).'}
   explanation:
   - type: paragraph
