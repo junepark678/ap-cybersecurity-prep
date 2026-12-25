@@ -1,0 +1,74 @@
+schema_version: 1
+skill: cy-4-4
+rev: 1
+title: Detecting Attacks on Devices
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Ask what a record is able to show, then what is normal for this device and person. A clue is a
+    difference you can name, not just something loud.
+- type: paragraph
+  text: System logs hold events; authentication logs, sign-ins; access logs, requests. Indicators are
+    host-based, file-based or behavior-based. Signature detection is fast with few false alarms and easier
+    to evade; anomaly detection needs a clean baseline; hybrid does both; EDR gathers endpoint evidence
+    centrally. After a password database is taken, reset the accounts in it.
+worked:
+- prompt:
+  - type: paragraph
+    text: 'Sort each clue as host-based, file-based or behavior-based: a new service nobody installed;
+      a file whose digest is on a known-bad list; a day worker’s account downloading 30 files at 03:00.'
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask where the clue lives.
+    why: The kind follows from what is compared.
+  - do:
+    - type: paragraph
+      text: The new service is part of the device’s state.
+    why: It is host-based.
+  - do:
+    - type: paragraph
+      text: The digest describes a file’s content.
+    why: It is file-based.
+  - do:
+    - type: paragraph
+      text: The hour and volume describe an account’s actions.
+    why: That is behavior-based.
+  answer:
+  - type: paragraph
+    text: Host-based, file-based, behavior-based
+- prompt:
+  - type: paragraph
+    text: 'Known-bad digest: 77c1. Two files are both named report.exe. The one in a system folder has
+      digest 77c1; the one on the desktop has digest a04d. Which is a file-based indicator?'
+  steps:
+  - do:
+    - type: paragraph
+      text: A name can be copied or changed freely.
+    why: Matching names say little.
+  - do:
+    - type: paragraph
+      text: The digest follows the content.
+    why: Equal content gives an equal digest.
+  - do:
+    - type: paragraph
+      text: Only the system folder copy matches 77c1.
+    why: Its folder does not excuse it.
+  answer:
+  - type: paragraph
+    text: The report.exe in the system folder
+traps:
+- id: wrong-record
+  wrong: Looking where the event could not have been recorded.
+  right: 'Match the question to the record: events, sign-ins, requests or settings.'
+- id: stands-out
+  wrong: Picking what stands out without asking what is expected.
+  right: Compare with the approved list and with that person’s usual day.
+- id: more-than-shown
+  wrong: Reading more into a record than it holds.
+  right: Separate what is logged from who did it and what happened next.
+checks:
+- cy-4-4-s04
+- cy-4-4-s09
+- cy-4-4-s10
+see_also: []

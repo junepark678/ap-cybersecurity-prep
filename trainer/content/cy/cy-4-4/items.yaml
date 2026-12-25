@@ -33,18 +33,21 @@ items:
       - type: paragraph
         text: The computer’s authentication log
       feedback: It shows who signed in and when, but not what they installed.
+      trap: wrong-record
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The computer’s firewall rule list
       feedback: Rules say what traffic is allowed. They are settings, not a history of installs.
+      trap: wrong-record
     - id: d
       correct: false
       content:
       - type: paragraph
         text: The anti-malware signature list
       feedback: It holds patterns of known malware, not events on this computer.
+      trap: wrong-record
   explanation:
   - type: paragraph
     text: The question is about something that was done on this host, which is what a system log keeps.
@@ -132,6 +135,7 @@ items:
         text: The accounts with failed sign-ins since the copy
       feedback: Guesses against a copy do not appear in the sign-in log, so a quiet account is not a safe
         one.
+      trap: wrong-record
     - id: b
       correct: true
       content:
@@ -202,12 +206,14 @@ items:
       - type: paragraph
         text: The one for sbenami on Tuesday
       feedback: 02:10 is unusual for most staff, but sbenami works nights and it came from their depot.
+      trap: stands-out
     - id: b
       correct: false
       content:
       - type: paragraph
         text: The one for fmoss on Tuesday
       feedback: Late and from outside, but from fmoss’s home address while they are on call.
+      trap: stands-out
     - id: c
       correct: true
       content:
@@ -221,10 +227,376 @@ items:
       - type: paragraph
         text: The one for ohrytsenko on Wednesday
       feedback: A new outside address is expected from someone staying at a hotel for a fair.
+      trap: stands-out
   explanation:
   - type: paragraph
     text: Unusual means unusual for that person. Three odd-looking entries each have an explanation, and
       the ordinary-looking one has a fact against it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.A
+  passage:
+  - type: paragraph
+    text: 'A help desk compares what is running on a slow PC with the list of programs approved for it:'
+  - type: table
+    columns:
+    - Running program
+    - CPU
+    - On list
+    rows:
+    - - Video meeting
+      - 64%
+      - 'yes'
+    - - Anti-malware
+      - 22%
+      - 'yes'
+    - - Remote helper
+      - 1%
+      - 'no'
+    - - Print manager
+      - 3%
+      - 'yes'
+  stem:
+  - type: paragraph
+    text: Which program is the clearest sign to investigate?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Video meeting
+      feedback: It uses the most, which explains the slowness, and it is approved.
+      trap: stands-out
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Anti-malware
+      feedback: A scan can use a good share of the processor, and this program is approved.
+      trap: stands-out
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Remote helper
+      feedback: Nobody approved it on this PC. An unexpected background program is a host-based clue,
+        however little it uses.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Print manager
+      feedback: It is approved and using little.
+      trap: stands-out
+  explanation:
+  - type: paragraph
+    text: Slow and suspicious are different questions. The list of what should be there answers the second.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.4.B
+    code: 3.B
+  passage:
+  - type: paragraph
+    text: An optician has three branches. Each computer’s anti-malware warns only whoever sits at it,
+      and the firm’s one technician cannot see what the other branches report.
+  stem:
+  - type: paragraph
+    text: Which kind of tool fills this gap?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Endpoint detection and response (EDR)
+      feedback: EDR collects what each computer records into one place, where someone can see it and act.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A second anti-malware product on each PC
+      feedback: Two local tools still warn only the person at that computer.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A host firewall turned on for each PC
+      feedback: A firewall filters traffic. It does not bring warnings together.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A longer local log kept on each PC
+      feedback: The record would be fuller and still out of the technician’s sight.
+  explanation:
+  - type: paragraph
+    text: The problem is visibility across machines, which a central service for endpoints provides.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.B
+    code: 3.C
+  passage:
+  - type: paragraph
+    text: 'A gallery needs hybrid detection on its 2 critical computers and signature detection on its
+      other 10. Monthly price per computer: signature $3, anomaly $6, hybrid $8. The budget is $50 a month.'
+  stem:
+  - type: paragraph
+    text: Which plan meets the need within the budget?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Hybrid on the 2, anomaly on the 10
+      feedback: That is $16 plus $60, over budget, and the 10 were to get signature detection.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Anomaly on 2, signature on 10
+      feedback: At $42 it is affordable, and the critical computers lose the signature half of hybrid.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Signature on each of the 12
+      feedback: At $36 it is affordable, and the critical computers do not get hybrid.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Hybrid on 2, signature on 10
+      feedback: That is $16 plus $30, or $46, and each computer has the method it needs.
+  explanation:
+  - type: paragraph
+    text: Check the requirement first, then the sum. The cheaper plans drop something that was asked for.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.4.C
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'The first warning about an intrusion on an energy cooperative’s report PC comes from the computer
+      itself:'
+  - type: log
+    rows:
+    - n: 1
+      text: '13:58 sign-in: oajayi, accepted'
+    - n: 2
+      text: 14:01 oajayi added to administrators
+    - n: 3
+      text: 14:02 turbine reports zipped
+    - n: 4
+      text: 14:03 ALERT upload tool is starting
+  - type: paragraph
+    text: Nothing has been sent yet.
+  stem:
+  - type: paragraph
+    text: What can a quick response still protect?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The account, from being signed in to
+      feedback: The sign-in happened at 13:58.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The reports, from leaving the computer
+      feedback: The upload is only starting. Stopping it now keeps the data where it is.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The account, from gaining wider rights
+      feedback: It was added to administrators at 14:01. That can be undone, not prevented.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The reports, from being gathered up
+      feedback: They were zipped at 14:02.
+  explanation:
+  - type: paragraph
+    text: A late warning can still matter. What is left to save depends on how far the intruder has gone.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.A
+    code: 3.D
+  passage:
+  - type: log
+    rows:
+    - n: 1
+      text: 17:00:12 nkarimi signed out
+    - n: 2
+      text: 17:00:15 nkarimi session closed
+    - n: 3
+      text: 19:42:03 sync.exe starts as nkarimi
+    - n: 4
+      text: 19:42:09 sync.exe reads fs-records
+  - type: paragraph
+    text: No task was ever set up to run under this account, and no sign-in is recorded after 17:00.
+  stem:
+  - type: paragraph
+    text: Which statement does this record support?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Something can act as nkarimi with no new sign-in
+      feedback: A program ran with that account’s rights when its owner was signed out and no job explains
+        it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: nkarimi came back to the PC and started the program
+      feedback: No sign-in is recorded after 17:00, and a running program does not show who is present.
+      trap: more-than-shown
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The files it read have been sent off the network
+      feedback: The log shows a read from the file server. It shows nothing being sent out.
+      trap: more-than-shown
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: sync.exe is a known piece of malware
+      feedback: No signature or file digest is matched, and a name alone says little.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: An unexplained process is a host-based indicator. Say what it shows and leave open what it does
+      not.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-4-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.4.D
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A consultant, dpillai, left the office at 09:05 with a firm laptop. The firm’s laptops connect
+      through its VPN when outside, and the VPN’s exit address, 203.0.113.72, is listed in another continent.
+      The log:'
+  - type: log
+    rows:
+    - n: 1
+      text: 09:00 dpillai ok 10.64.3.20 (office)
+    - n: 2
+      text: 09:20 dpillai ok 203.0.113.72
+  stem:
+  - type: paragraph
+    text: What is the best reading of these entries?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Ordinary: dpillai traveled abroad and signed in'
+      feedback: Twenty minutes is too short for that trip. The address is what places the sign-in far
+        away.
+      trap: more-than-shown
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Stolen password: someone abroad has signed in'
+      feedback: A far-off address would suggest it, but this one belongs to the firm.
+      trap: more-than-shown
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Ordinary: the laptop signed in through the VPN'
+      feedback: The second address is the firm’s own VPN exit, which explains the distant place.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Stolen session: someone abroad copied it'
+      feedback: Nothing shows a second user, and the address is the firm’s VPN.
+      trap: more-than-shown
+  explanation:
+  - type: paragraph
+    text: A sign-in from a distant place counts when nothing explains the place. Know what your own network’s
+      addresses look like from outside.
   origin:
     kind: authored
     author: sonnet-5.6
