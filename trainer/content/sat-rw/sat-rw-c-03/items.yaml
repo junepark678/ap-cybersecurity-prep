@@ -1890,3 +1890,213 @@ items:
     explanation: [{type: paragraph, text: "One fact, two readings. Time at the screens counts as success for Text 1; Text 2 asks what the children were looking at."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-c-03-s91
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Open almost any farm diary from two hundred years ago and there is the weather, noted day after day: rain, wind, frost. Nothing shows more clearly how completely the writers’ minds were ruled by the sky."}
+      - {type: paragraph, text: "Text 2: Many of those diaries are printed almanacs with a narrow column headed “Weather” beside every date. An owner who filled it in was doing what the page asked. The diaries written in blank books, which ask for nothing, are far more often about debts, visitors and sore backs."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the inference in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The diaries should not be used as evidence of anything that their owners cared about."}], feedback: "Text 2 itself uses the blank-book diaries as evidence of concerns.", trap: too-far}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The daily notes may owe more to the design of the books than to the writers’ concerns."}], feedback: "Text 2 offers another cause for the same pattern and checks it against blank books."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The diaries do not in fact record the weather as often as Text 1 supposes."}], feedback: "Text 2 does not dispute the notes; it explains why they are there.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The inference is sound, since writers with blank books noted the weather just as often."}], feedback: "Blank books are far more often about other matters.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The same notes can come from worry or from a printed heading. Where there is no heading, the worry is much less in view."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s92
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Gardeners should plant native shrubs where they can. The insects of a region evolved alongside them and can feed on their leaves, which is often not true of plants brought from abroad."}
+      - {type: paragraph, text: "Text 2: I switched my hedge to native shrubs for a plainer reason: they have lived through this valley’s frosts and droughts for thousands of years, and I no longer have to nurse them."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It is good advice, and there is a further reason for following it."}], feedback: "Text 2 took the same course and names a second benefit, hardiness."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is mistaken, since insects cannot feed on shrubs that resist frost."}], feedback: "Text 2 says nothing about frost stopping insects from feeding.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is poor advice, since native shrubs need a good deal of nursing."}], feedback: "Text 2 says the opposite: they no longer need nursing.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is good advice only for people who care nothing about insects."}], feedback: "Text 2 never speaks against insects.", trap: not-said}
+    explanation: [{type: paragraph, text: "The writers reach the same practice by different routes. A second reason adds to the first without rejecting it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s93
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The speed humps on School Lane have worked. In the year since they went in there has been a single minor collision there, against five the year before. Every street near a school should have them."}
+      - {type: paragraph, text: "Text 2: School Lane is certainly quieter. I live one street over, where the drivers now go to avoid the humps. We had one collision the year before and four this year. Humps on a single street mostly move the danger around."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim in the first sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "The humps have calmed that street, but partly by sending the risk to a neighboring one."}], feedback: "Text 2 grants the fall on School Lane and reports a rise where the traffic went."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The humps have worked so well that streets one over have become safer too."}], feedback: "Collisions on the next street rose from one to four.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The humps have failed, since School Lane has as many collisions as it had before."}], feedback: "Text 2 agrees that School Lane is quieter.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The humps have worked, though drivers will soon stop going out of their way to avoid them."}], feedback: "Text 2 makes no forecast that drivers will give up the detour.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 2 does not dispute the number on School Lane. It adds the number from the next street, where the avoiding drivers went."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s94
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A director who cuts scenes from a great play is telling the audience that they know better than the author what matters. If a work is worth staging, it is worth staging whole."}
+      - {type: paragraph, text: "Text 2: No production gives the whole of anything. The author wrote for an afternoon crowd that ate, talked and came and went; our silent, seated evening has already changed the piece. So the question is never whether to alter it but which alteration loses least."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the standard set in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is mistaken, since cutting a play usually improves it for people today."}], feedback: "Text 2 speaks of losing least, not of improving.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is met by most productions, which change nothing that the author wrote."}], feedback: "Text 2 says that none gives the whole of anything.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It should be met, though only for an audience prepared to stand, eat and talk."}], feedback: "Text 2 offers the old crowd as proof of change, not as a condition for staging plays whole.", trap: not-said}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It cannot be met, since every staging changes a play and cutting is one change among others."}], feedback: "Text 2 denies that any production is whole and turns the question to which changes cost least."}
+    explanation: [{type: paragraph, text: "Text 1 contrasts whole with cut. Text 2 rejects the contrast itself: the evening audience has already altered the work."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s95
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: We invited people over seventy to join a weekly walking group. After a year, those who had joined did better on memory tests than those who had not. Walking, it seems, protects the memory."}
+      - {type: paragraph, text: "Text 2: The members of a walking group are people who were able and keen to come. Some who stayed away may have stayed because their knees, their spirits or their memories were already failing. Unless the two sets of people were tested before the year began, the gap tells us little about the walking."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is unproven, since a year is too short a time for walking to have any effect."}], feedback: "Text 2 objects to who joined, not to how long the study ran.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is false, since walking does nothing for the memory of people over seventy."}], feedback: "Text 2 says the gap tells little, not that walking has no effect.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is sound, since those who stayed away were in better health to begin with."}], feedback: "Text 2 suggests that some who stayed away were already failing.", trap: turned-around}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It is unproven, since the two groups may have differed before anyone took a step."}], feedback: "Text 2 asks for starting scores because joining was a choice that health could shape."}
+    explanation: [{type: paragraph, text: "A difference after a year could be a difference that was there at the start. Only earlier scores would tell."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s96
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Children should still be taught to write by hand. Forming each letter helps them to remember it, and a child who knows the letters well reads with less effort."}
+      - {type: paragraph, text: "Text 2: Keep the handwriting lessons. A pencil needs no charging, and a person who can leave a readable note will never be stranded by a flat battery."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Writing by hand helps children to remember letters better than typing does."}], feedback: "Only Text 1 says anything about memory.", trap: swapped}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Schools ought to go on teaching children to write by hand."}], feedback: "The two give different reasons for the same recommendation."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Children should not use keyboards until they can write by hand with ease."}], feedback: "Neither writer sets any rule about keyboards.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The main value of handwriting is that it works when machines do not."}], feedback: "Only Text 2 makes this point.", trap: swapped}
+    explanation: [{type: paragraph, text: "A reason held by one writer is not shared. What both hold is the recommendation itself."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s97
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: We grew lettuce in sixty pots, half with the new seaweed feed and half without. The fed plants were nearly twice as heavy at harvest. Growers who adopt the feed can expect their yields to soar."}
+      - {type: paragraph, text: "Text 2: I have no quarrel with the pot trial. A pot holds a fistful of soil, soon emptied of what a plant needs, so anything added shows at once. My fields have metres of soil beneath them. I fed four strips and left four, and at harvest I could not tell them apart."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It overlooks the fact that seaweed feed harms crops grown in deep field soil."}], feedback: "Text 2 reports no difference, not harm.", trap: too-far}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It carries a result from poor, cramped soil to conditions where it may not appear."}], feedback: "Text 2 accepts the pot result and explains why a field may behave differently."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It rests on a pot trial that was badly run and whose figures cannot be believed."}], feedback: "Text 2 has no quarrel with the trial.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is borne out by field strips, where the feed had the same effect as in pots."}], feedback: "Fed and unfed strips could not be told apart.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The trial can be right about pots and wrong as a promise to growers. Text 2 names the difference in soil and reports a field with no gain."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s98
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Night cameras in the wood caught badgers on 40 occasions five years ago and on 130 this year. Whatever we have been doing to protect them is plainly working."}
+      - {type: paragraph, text: "Text 2: I set those cameras both times. The old ones woke slowly and often recorded an empty path where something had just passed. The ones we use now fire in a fraction of a second. I should like to see the badgers thriving, but I cannot tell that from these two numbers."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The count is higher because there are now more cameras set in the wood than before."}], feedback: "Text 2 speaks of how fast the cameras fire, not how many there are.", trap: not-said}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The higher count may come from better cameras and need not mean more badgers."}], feedback: "Text 2 points out that the instrument changed between the two counts."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The count can be trusted, since the old cameras caught every badger that passed."}], feedback: "The old cameras often missed what had just gone by.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The count shows that badgers are declining, though the cameras make them seem to grow."}], feedback: "Text 2 says it cannot tell either way from these numbers.", trap: too-far}
+    explanation: [{type: paragraph, text: "Two counts can be compared only if they were made the same way. These were not."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s99
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Practising scales is where young musicians lose heart. An hour of going up and down is not music, and the same skills can be picked up from pieces they actually want to play."}
+      - {type: paragraph, text: "Text 2: Scales are dull, and I would not give a child an hour of them. Ten minutes is another matter. A pupil who has run the scale of a piece a few times meets its hard passages as something already in the fingers, and then gets to enjoy them."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the view in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is right for children, though adult pupils should practise scales for a full hour."}], feedback: "Text 2 says nothing about adult pupils.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right, since whatever scales teach can be learned better from favorite pieces."}], feedback: "Text 2 holds that running the scale first helps with the hard passages.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is wrong about boredom, since pupils enjoy an hour of scales when they see the point."}], feedback: "Text 2 calls scales dull and would not give a child an hour of them.", trap: turned-around}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It is right that long drills discourage, but short ones can make the pieces more enjoyable."}], feedback: "Text 2 concedes the dullness and defends a small dose for what it does to the music."}
+    explanation: [{type: paragraph, text: "Text 2 splits the point: agreement about an hour of drill, disagreement about whether scales have any place."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s100
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The old causeway across the marsh was surely built by the abbey. The abbey’s accounts show it paying to repair the causeway year after year, and monks do not spend money on other people’s roads."}
+      - {type: paragraph, text: "Text 2: The repairs are real. But in that country, whoever was granted land beside a road was bound to mend it, whether or not they had laid a stone of it. The abbey was given the marsh edge in 1190, and its first payment comes the very next year. The accounts show a duty taken over."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It treats payments for upkeep as proof of building, though the duty came with the land."}], feedback: "Text 2 accepts the repairs and gives a rule that would produce them without the abbey having built anything."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It relies on payments that the accounts do not really show the abbey making."}], feedback: "Text 2 says that the repairs are real.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is wrong, since the causeway was not built until after the abbey received the land."}], feedback: "Text 2 says that the duty was taken over, which implies the road was already there, and gives no building date.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is right, since only the builder of a road was bound to keep it in repair."}], feedback: "The rule in Text 2 binds whoever holds the land beside the road.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 reads paying as owning and building. Text 2 shows that the obligation could pass to a newcomer with the land."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
