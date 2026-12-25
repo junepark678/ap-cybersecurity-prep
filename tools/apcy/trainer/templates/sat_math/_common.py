@@ -58,10 +58,10 @@ def nonzero(rng: Random, low: int, high: int) -> int:
     return rng.choice([n for n in range(low, high + 1) if n])
 
 
-def paren(value) -> str:
+def paren(number) -> str:
     """A number that stands after a sign or a factor."""
-    text = mathwrite.number(value)
-    if value >= 0:
+    text = mathwrite.number(number)
+    if number >= 0:
         return text
     return rf"\left({text}\right)" if "frac" in text else f"({text})"
 
