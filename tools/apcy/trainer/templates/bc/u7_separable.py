@@ -2,8 +2,9 @@ r"""Variants for Calculus BC, ``bc-u7-separable``.
 
 ``t1`` chooses a particular solution: x over y or a multiple of y (easy), y squared or y times a
 wave (medium), a right side that must be factored or the square of a gap (hard). ``t2``: a
-value of a solution, typed (easy), an implicit solution or a general one (medium), the sign after
-ln of an absolute value, or a shifted general solution (hard).
+value of a solution, typed (easy), an implicit solution, a general one or a value that takes a
+logarithm or an exponential, typed to three places (medium), the sign after ln of an absolute
+value, or a shifted general solution (hard).
 
 ``draw`` separates and integrates. ``solve`` separates nothing: it tries each printed function in
 the printed equation and at the printed point, and integrates a typed value numerically.
@@ -12,7 +13,9 @@ the printed equation and at the printed point, and integrates a typed value nume
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from fractions import Fraction
+from math import exp, log
 from random import Random
 
 import mpmath
@@ -28,7 +31,7 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import nonzero, work
+from apcy.trainer.templates.bc._shared import decimal, nonzero, typed, work
 from apcy.trainer.templates.bc._u6 import (
     by_level,
     joined,
@@ -51,6 +54,7 @@ SOLUTION = "Which is the solution?"
 GENERAL = "Which is the general solution?"
 IMPLICIT = "Which equation does the solution satisfy?"
 VALUE = "What is this value?"
+DECIMAL = "What is this value? Give a decimal to three places."
 
 
 def _ode(right: str) -> str:
@@ -189,22 +193,29 @@ def _y_wave(rng: Random) -> Draft:
 
 
 def _factor_first(rng: Random) -> Draft:
+    """Every option passes through the given point, so that the point alone does not choose, and
+    the coefficient in the exponent is now the smaller of the two and now the larger."""
     a, b = nonzero(rng, -6, 6), nonzero(rng, -7, 7)
-    if b + a == 0 or b + a == 1 or b == 1:
+    if {b + a, b - a} & {0, 1}:
         raise Reject("a factor of 0 or 1")
-    half = r"\frac{x^{2}}{2}"
+    n = rng.choice((1, 2, 3))
+    right, other = rng.sample((n, 2 * n), 2)
+    k = 2 * right
 
-    def form(front: int, shift: int) -> str:
-        return rf"y = {joined(_times(front, _exp(half)), str(shift))}"
+    def form(shift: int, size: int) -> str:
+        front = _times(b - shift, _exp(mathwrite.term(size, "x^{2}")))
+        return rf"y = {joined(front, str(shift))}"
 
+    whole = mathwrite.term(right, "x^{2}")
+    half = rf"An antiderivative of \({mathwrite.term(k, 'x')}\) is \({whole}\)."
     key, wrong = two_by_two(
         form,
-        (b + a, b, "Find the constant from the solved formula at x = 0.", CONSTANT),
         (-a, a, "The number moves back with the opposite sign.", SIGN),
+        (right, other, half, SEPARATE),
     )
-    rate = joined("xy", mathwrite.term(a, "x"))
+    rate = joined(mathwrite.term(k, "xy"), mathwrite.term(k * a, "x"))
     stem = _given(rate, b)
-    return _finish(stem, key, wrong, "Factor x out of the right side, then separate.")
+    return _finish(stem, key, wrong, "Factor out of the right side, then separate.")
 
 
 def _squared_gap(rng: Random) -> Draft:
@@ -266,7 +277,7 @@ def _value_root(rng: Random) -> Draft:
         (sign * (a * a + b * b), "The square root is still to be taken.", CONSTANT),
         (
             Fraction(start) + Fraction(a * a, 2 * start),
-            "This follows the first slope all the way.",
+            "This integrates x and keeps y at its first value. y changes too: separate first.",
             SEPARATE,
         ),
     ]
@@ -324,23 +335,27 @@ def _value_square(rng: Random) -> Draft:
 
 
 def _implicit(rng: Random) -> Draft:
+    """Two options pass through the given point, so that the point alone does not choose."""
     m, b = nonzero(rng, -7, 7), nonzero(rng, -3, 3)
     at = nonzero(rng, -3, 3)
-    used = at * at + m * at
-    constant = b**3 - used
-    # What a slip with the point leaves; it is now above the right constant and now below.
-    other = rng.choice((b**3 + used, b**3, b - used))
-    if not constant or not other or other == constant:
-        raise Reject("a term missing")
+    # What a slip with the point leaves: a sign on either side, or b not cubed. It is now above
+    # the right constant and now below.
+    slip = rng.choice(
+        (lambda used: b**3 + used, lambda used: -(b**3) - used, lambda used: b - used)
+    )
     rate = rf"\frac{{{mathwrite.linear(2, m)}}}{{3y^{{2}}}}"
 
-    def form(sign: int, number: int) -> str:
+    def form(sign: int, fitted: bool) -> str:
+        used = at * at + sign * m * at
+        number = b**3 - used if fitted else slip(used)
+        if not number or number == b**3 - used and not fitted:
+            raise Reject("a term missing, or a slip that changes nothing")
         return rf"y^{{3}} = {joined('x^{2}', mathwrite.term(sign * m, 'x'), str(number))}"
 
     key, wrong = two_by_two(
         form,
         (1, -1, "Differentiate the right side and compare it with the equation.", SEPARATE),
-        (constant, other, "Put both numbers of the point into the integrated equation.", CONSTANT),
+        (True, False, "Put both numbers of the point into the integrated equation.", CONSTANT),
     )
     stem = _given(rate, b, at=at, ask=IMPLICIT)
     return _finish(stem, key, wrong, "Move the y factor over and integrate both sides.")
@@ -363,29 +378,120 @@ def _general(rng: Random) -> Draft:
     return _finish(stem, key, wrong, "Separate: dy over y = kx dx.")
 
 
+def _rounded(stem: list, value: float, mistakes: list, steps: list) -> Draft:
+    """A typed value to three places. The answer is stored to four."""
+    key = Fraction(f"{value:.4f}")
+    near_values = [(Fraction(f"{found:.4f}"), said, trap) for found, said, trap in mistakes]
+    if any(abs(found - key) <= Fraction(1, 50) for found, _, _ in near_values):
+        raise Reject("a slip too near the key")
+    if not Fraction(1, 20) <= abs(key) <= 200:
+        raise Reject("an awkward size")
+    draft = typed(stem, key, near_values, steps, identity=plain_text(stem))
+    answer = replace(draft.answer, accept=decimal(key), tolerance="0.001")
+    return replace(draft, answer=answer)
+
+
+def _value_later(rng: Random) -> Draft:
+    """y at a second x, where the solution needs an exponential or a logarithm."""
+    return rng.choice((_value_grown, _value_logged))(rng)
+
+
+def _value_grown(rng: Random) -> Draft:
+    k = rng.choice((Fraction(1, 2), Fraction(-1, 2), Fraction(1, 4), Fraction(-1, 4), 2, -1))
+    a, b = nonzero(rng, -8, 8), nonzero(rng, -9, 9)
+    end = rng.choice((1, 2, 3, 4))
+    power = k * end
+    if a == b or abs(power) > 3:
+        raise Reject("no change, or a large one")
+    grown = exp(power)
+    value = a + (b - a) * grown
+    rate = mathwrite.term(k, rf"\left({mathwrite.shift('y', a)}\right)")
+    stem = [
+        math(_ode(rate), display=True),
+        paragraph(rf"The solution has \({_start(b)}\), and \(y({end})\) is wanted."),
+        paragraph(DECIMAL),
+    ]
+    wrong = [
+        (a + b * grown, "The constant is the start less the level, not the start.", CONSTANT),
+        (b * grown, "It is the distance from the level that grows by the exponential.", SEPARATE),
+        ((b - a) * grown, "This is the distance from the level. Add the level back.", CONSTANT),
+        (a + (b - a) * exp(-power), "The exponent has the sign of the rate.", SIGN),
+    ]
+    return _rounded(
+        stem,
+        value,
+        wrong,
+        work(
+            "Separate, integrate to a logarithm and use the point.",
+            rf"y = {joined(str(a), _times(b - a, _exp(mathwrite.term(k, 'x'))))}, \quad "
+            rf"y({end}) \approx {value:.3f}",
+        ),
+    )
+
+
+def _value_logged(rng: Random) -> Draft:
+    """y' = ky^2/x from a negative start, so that no solution runs away."""
+    k, b = rng.choice((1, 2, 3)), -rng.choice((1, 2, 3, 4, 5))
+    end = rng.choice((2, 3, 4, 5, 6, 8, 10))
+    logged = k * log(end)
+    value = 1 / (1 / b - logged)
+    top = "y^{2}" if k == 1 else f"{k}y^{{2}}"
+    stem = [
+        math(_ode(rf"\frac{{{top}}}{{x}}"), display=True),
+        paragraph(rf"The solution has \({_start(b, 1)}\), and \(y({end})\) is wanted."),
+        paragraph(DECIMAL),
+    ]
+    wrong = [
+        (b - logged, "Turn 1 over y back into y.", SEPARATE),
+        (b + k * b * b * log(end), "y changes along the way: separate first.", SEPARATE),
+        (1 / (1 / b - k * end), r"An antiderivative of \(\frac{1}{x}\) is \(\ln x\).", SEPARATE),
+    ]
+    if abs(1 / b + logged) > 0.05:
+        wrong.append(
+            (1 / (1 / b + logged), r"An antiderivative of \(y^{-2}\) is \(-y^{-1}\).", SIGN)
+        )
+    term = mathwrite.term(k, r"\ln x")
+    return _rounded(
+        stem,
+        value,
+        wrong,
+        work(
+            "Separate: dy over y squared = k dx over x, and use the point.",
+            rf"-\frac{{1}}{{y}} = {joined(term, mathwrite.number(Fraction(-1, b)))}, \quad "
+            rf"y({end}) \approx {value:.3f}",
+        ),
+    )
+
+
 # -- t2 hard ----------------------------------------------------------------
 
 
 def _absolute_sign(rng: Random) -> Draft:
-    """y starts on one side of the level a, and stays there."""
+    """y starts on one side of the level a, and stays there. The slip with the level is carried
+    on to its constant, so that the given point leaves two options and not one."""
     k = nonzero(rng, -5, 5)
-    a, gap = nonzero(rng, -6, 8), nonzero(rng, -7, 7)
-    b = a + gap
-    if abs(k) == 1 or abs(gap) == 1 or a + gap == 0:
+    a, b = nonzero(rng, -7, 7), nonzero(rng, -9, 9)
+    gap = b - a
+    if abs(k) == 1 or abs(gap) <= 1 or abs(b + a) <= 1:
         raise Reject("a factor of 1")
     exponent = mathwrite.term(k, "x")
+    bracket = mathwrite.shift("y", a)
 
     def form(front: int, shift: int) -> str:
         return rf"y = {joined(str(shift), _times(front, _exp(exponent)))}"
 
-    key, wrong = two_by_two(
-        form,
-        (gap, -gap, rf"At x = 0 the formula must give {b}: the sign of y - a is kept.", SIGN),
-        (a, -a, "The level moves back with its own sign.", CONSTANT),
-    )
-    rate = rf"{mathwrite.number(k)}\left({mathwrite.shift('y', a)}\right)"
+    kept = rf"At x = 0 the formula must give {b}: the sign of \({bracket}\) is kept."
+    level = "The level moves back with its own sign."
+    wrong = [
+        (form(-gap, a), kept, SIGN),
+        (form(b + a, -a), level, CONSTANT),
+        (form(-(b + a), -a), f"{level} {kept}", CONSTANT),
+    ]
+    rate = rf"{mathwrite.number(k)}\left({bracket}\right)"
     stem = _given(rate, b)
-    return _finish(stem, key, wrong, "Separate, then drop the bars with the sign at the start.")
+    return _finish(
+        stem, form(gap, a), wrong, "Separate, then drop the bars with the sign at the start."
+    )
 
 
 def _general_shifted(rng: Random) -> Draft:
@@ -414,7 +520,7 @@ T1 = {
 }
 T2 = {
     "easy": (_value_root, _value_square),
-    "medium": (_implicit, _general),
+    "medium": (_implicit, _general, _value_later, _value_later),
     "hard": (_absolute_sign, _general_shifted),
 }
 
@@ -486,24 +592,27 @@ def solve_solution(q: Printed) -> list[str]:
 
 
 def solve_other(q: Printed):
-    if plain_text(q.stem[-1:]) != VALUE:
+    question = plain_text(q.stem[-1:])
+    if question not in (VALUE, DECIMAL):
         return solve_solution(q)
     found = re.fullmatch(
-        r"The solution has \\\(y\(0\) = (-?\d+)\\\), and \\\(y\((\d+)\)\\\) is wanted\.",
+        r"The solution has \\\(y\((\d+)\) = (-?\d+)\\\), and \\\(y\((\d+)\)\\\) is wanted\.",
         plain_text(q.stem[1:2]),
     )
-    start, end = int(found[1]), int(found[2])
+    at, start, end = (int(n) for n in found.groups())
     rate = rate_of(q.stem[0]["tex"])
     with mpmath.workdps(20):
-        value, steps = mpmath.mpf(start), 400
-        h = mpmath.mpf(end) / steps
+        value, steps = mpmath.mpf(start), 400 if question == VALUE else 1600
+        h = mpmath.mpf(end - at) / steps
         for n in range(steps):
-            x = n * h
+            x = at + n * h
             one = rate(x, value)
             two = rate(x + h / 2, value + h * one / 2)
             three = rate(x + h / 2, value + h * two / 2)
             four = rate(x + h, value + h * three)
             value += h * (one + 2 * two + 2 * three + four) / 6
+    if question == DECIMAL:
+        return value
     return Fraction(mpmath.nstr(value, 6)).limit_denominator(60)
 
 
