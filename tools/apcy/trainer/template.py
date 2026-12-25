@@ -50,6 +50,8 @@ Rules for authors:
 * ``solve`` gets a :class:`Printed`: stem, passage, option contents and the format hint. It returns
   the value (``Fraction``, ``mpf`` or the exact string) or, for choices, a list of option ids. It
   must use a different method from ``draw`` and must not import what made the key.
+* Options may mix numbers with ``\infty`` and ``-\infty``. The solver of such a choice returns
+  the ids it finds right, or the value, ``mpmath.inf`` or ``-mpmath.inf`` when it is infinite.
 * Of options in words (anything but a number, a formula, an equation or plain arithmetic such as
   ``2^10`` or ``3 × 4``), judge every one and return the list of ids that are right. The engine
   refuses the variant unless that list holds exactly one, the key's.
@@ -89,7 +91,7 @@ import platform
 import re
 import sys
 import tempfile
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from fractions import Fraction
@@ -451,7 +453,10 @@ def _declared(path: Path, root: Path) -> tuple[str, list[Template]]:
     module = load(path)
     skill, templates = getattr(module, "SKILL", None), getattr(module, "TEMPLATES", None)
     if not isinstance(skill, str) or not templates:
-        raise ValueError("a template module defines SKILL and TEMPLATES")
+        raise ValueError(
+            "a template module defines SKILL and TEMPLATES; CHECKS of a skill without templates go "
+            "in a module whose name starts with _, such as sat_math/_m_pda_06.py"
+        )
     prefix = PREFIXES.get(path.parent.name)
     if prefix is None or not skill.startswith(prefix):
         raise ValueError(f"{path.parent.name}/ does not hold templates for {skill!r}")
@@ -615,6 +620,17 @@ def _option_equation(content: Sequence[Block]) -> tuple[mathread.Expr, mathread.
         return None
 
 
+def _infinity(content: Sequence[Block]) -> int:
+    """1 or -1 for an option that is an infinity, else 0. Infinity is not a number, so such an
+    option is told apart from the others by its sign alone."""
+    tex = _option_tex(content)
+    return 0 if tex is None else mathread.infinity(tex)
+
+
+def _infinite(answer) -> bool:
+    return isinstance(answer, mpmath.mpf) and mpmath.isinf(answer)
+
+
 def _points(names: list[str]):
     """Probe values for the variables, and whether each variable has been negative by now."""
     negative: set[str] = set()
@@ -704,7 +720,8 @@ def _by_value(content: Sequence[Block] | str) -> str:
 def _in_words(content: Sequence[Block]) -> bool:
     """Whether an option is neither a number, a formula, an equation nor plain arithmetic."""
     return (
-        _option_formula(content) is None
+        not _infinity(content)
+        and _option_formula(content) is None
         and _option_equation(content) is None
         and not _by_value(content).isdigit()
     )
@@ -717,7 +734,12 @@ def _check_distinct(options: list[dict]) -> None:
         raise _Wrong("two options are the same")
     if len({_by_value(option["content"]) for option in options}) != len(options):
         raise _Wrong("two options have the same value")
-    formulas_read = [_option_formula(option["content"]) for option in options]
+    signs = [_infinity(option["content"]) for option in options]
+    if signs.count(1) > 1 or signs.count(-1) > 1:
+        raise _Wrong("two options are the same infinity")
+    formulas_read = [
+        None if sign else _option_formula(option["content"]) for sign, option in zip(signs, options)
+    ]
     for i, first in enumerate(formulas_read):
         for second in formulas_read[i + 1 :]:
             if first is not None and second is not None and _same_value(first, second):
@@ -733,6 +755,8 @@ def _matches(content: Sequence[Block], answer) -> bool:
     """Whether an option says what the solver computed."""
     if isinstance(answer, str):
         return _by_value(content) == _by_value(answer)
+    if (sign := _infinity(content)) or _infinite(answer):
+        return bool(sign) and _infinite(answer) and (answer > 0) == (sign > 0)
     formula = _option_formula(content)
     if formula is None or formula.variables:
         raise _Wrong(f"cannot read the option {plain_text(content)!r} as a number")
@@ -782,7 +806,8 @@ def _solved(options: list[dict], answer) -> dict:
             "the options are words, so the solver judges each and returns the list of ids it "
             "finds right"
         )
-    return _chosen(options, _solver_value(answer))
+    # A limit may be infinite; a typed answer may not, so only a choice takes it.
+    return _chosen(options, answer if _infinite(answer) else _solver_value(answer))
 
 
 def _check_choice(item: dict, solve: Callable) -> None:
@@ -941,9 +966,13 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
     return items, failures
 
 
+def _stored(path: Path, key: str, cache: Path | None) -> Path | None:
+    return None if cache is None else Path(cache) / f"{_cache_key(path, key)}.json"
+
+
 def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
     path, skill, key, cache = args
-    stored = None if cache is None else Path(cache) / f"{_cache_key(path, key)}.json"
+    stored = _stored(path, key, cache)
     if stored is not None and stored.is_file():
         return json.loads(stored.read_bytes()), []
     try:
@@ -961,27 +990,36 @@ def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
 # -- the whole build -----------------------------------------------------------
 
 
+def _skill_named(path: Path) -> str | None:
+    """The ``SKILL`` a module that cannot be loaded names in its source, if it can be seen."""
+    found = re.search(rb"""^SKILL = ["']([a-z0-9-]+)["']""", path.read_bytes(), re.MULTILINE)
+    return found[1].decode() if found else None
+
+
 def build(
-    skill: str | None = None,
+    skill: str | Collection[str] | None = None,
     *,
     root: Path = TEMPLATE_ROOT,
     processes: int | None = None,
     cache: Path | None = CACHE_DIR,
 ) -> Build:
-    """Generate and prove the variants of one skill, or of all of them.
+    """Generate and prove the variants of one skill, of several, or of all of them.
 
     The result does not depend on ``processes``. ``cache=None`` regenerates everything.
+    A module that cannot be loaded is a failure unless it names a skill that was not asked for.
     """
     result = Build()
+    wanted = {skill} if isinstance(skill, str) else skill
     units = []
     keys: set[tuple[str, str]] = set()
     for path in discover(root):
         try:
             owner, templates = _declared(path, root)
         except Exception as error:
-            result.failures.append(
-                Failure(f"{path.parent.name}/{path.name}", "", "", None, _describe(error))
-            )
+            if wanted is None or _skill_named(path) in (None, *wanted):
+                result.failures.append(
+                    Failure(f"{path.parent.name}/{path.name}", "", "", None, _describe(error))
+                )
             continue
         for template in templates:
             if (owner, template.key) in keys:
@@ -989,14 +1027,20 @@ def build(
                 continue
             keys.add((owner, template.key))
             result.authors.setdefault(owner, {})[template.key] = template.author
-            if skill is None or owner == skill:
+            if wanted is None or owner in wanted:
                 units.append((path, owner, template.key, cache))
-    workers = min(processes or min(8, os.cpu_count() or 1), len(units))
+    # Only what has to be generated is worth a process: reading a proved template is not.
+    fresh = [
+        unit
+        for unit in units
+        if (stored := _stored(unit[0], unit[2], cache)) is None or not stored.is_file()
+    ]
+    workers = min(processes or min(8, os.cpu_count() or 1), len(fresh))
+    made = {}
     if workers > 1:
         with ProcessPoolExecutor(workers) as pool:
-            outputs = list(pool.map(_unit, units))
-    else:
-        outputs = [_unit(unit) for unit in units]
+            made = dict(zip(fresh, pool.map(_unit, fresh)))
+    outputs = [made.get(unit) or _unit(unit) for unit in units]
     asked: dict[tuple[str, str], str] = {}
     for (path, owner, key, _), (items, failures) in zip(units, outputs):
         result.variants.setdefault(owner, []).extend(items)

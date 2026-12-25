@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ANDROID_COMMANDS, permission, TRAINER_COMMANDS } from './check-android-config.mjs';
+import { permission, TRAINER_COMMANDS } from './check-android-config.mjs';
 
 export { TRAINER_COMMANDS };
 
@@ -172,9 +172,7 @@ function checkCapabilities(dir, errors) {
     return;
   }
   const names = readdirSync(dir).sort();
-  // android.json applies to Android only; check-android-config.mjs pins all of it.
-  const desktop = names.filter((name) => name !== 'android.json');
-  if (desktop.length !== 1 || desktop[0] !== 'main.json') {
+  if (names.length !== 1 || names[0] !== 'main.json') {
     errors.push(`capabilities/ must hold exactly main.json, found [${names.join(', ')}]`);
     if (!names.includes('main.json')) return;
   }
@@ -211,7 +209,7 @@ function checkCommands(tauriDir, errors) {
     'registered with generate_handler!': [...rust.matchAll(/generate_handler!\s*\[([^\]]*)\]/g)]
       .flatMap((m) => m[1].split(',').map((item) => item.trim().split('::').pop()).filter(Boolean)),
   };
-  const pinned = JSON.stringify([...TRAINER_COMMANDS, ...ANDROID_COMMANDS].sort());
+  const pinned = JSON.stringify([...TRAINER_COMMANDS].sort());
   for (const [where, names] of Object.entries(found)) {
     if (JSON.stringify([...names].sort()) !== pinned) {
       errors.push(`commands ${where} must be exactly the pinned list, found [${names.join(', ')}]`);

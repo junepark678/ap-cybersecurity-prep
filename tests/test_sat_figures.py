@@ -778,3 +778,30 @@ def test_the_committed_polygon_names_stand_clear_of_its_sides() -> None:
     spec = sat_figures.load_spec(Path("items/sat/sat-1/figures/sat-1-m1-q04.fig.yaml"))
     assert clear_of_drawing(spec)
     assert clear_of_drawing(triangle())
+
+
+@pytest.mark.parametrize(
+    ("top", "step", "scale"),
+    [(160, 40, 3), (200, 5, 4), (5000, 500, None)],
+)
+def test_a_graph_too_tall_to_draw_names_a_scale_that_fits(
+    top: int, step: int, scale: int | None
+) -> None:
+    spec = {**line(), "y": {"min": 0, "max": top, "step": step}}
+    spec["series"] = [{"id": "rain", "label": "Rain", "values": [0, step, top]}]
+    del spec["scale"]
+    (problem,) = sat_figures.spec_problems(spec)
+    if scale is None:
+        assert "no scale fits this range" in problem
+        return
+    assert f"set `scale: {scale}`" in problem
+    svg_safe.check_svg(sat_figures.render({**spec, "scale": scale}).encode(), "l.svg")
+
+
+def test_a_point_without_a_label_is_drawn_and_never_described_by_its_id() -> None:
+    spec = sat_figures.load_spec(TRIANGLE)
+    point = next(p for p in spec["points"] if "label" in p)
+    del point["label"]
+    sat_figures.render(spec)
+    with pytest.raises(sat_figures.FigureError, match="has no label.*long_description"):
+        sat_figures.describe_long(spec)

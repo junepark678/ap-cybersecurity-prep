@@ -3,6 +3,7 @@ app/dist/
 app/dist-trainer/
 node_modules/
 *.pdf
+*.gpg
 .DS_Store
 *.aux
 *.log

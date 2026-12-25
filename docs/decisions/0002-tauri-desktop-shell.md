@@ -318,9 +318,8 @@ app/
 │   ├── Cargo.toml, Cargo.lock, rust-toolchain.toml, build.rs
 │   ├── tauri.conf.json          frontendDist "../dist"; no devUrl; no before* commands
 │   ├── tauri.dev.conf.json      overlay: identifier "dev.apcyprep.practice.dev", product name suffix
-│   ├── tauri.android.conf.json  overlay for the Android shell (#541): label and placeholder page
+│   ├── tauri.android.conf.json  overlay for the Android shell (#541): label and page folder
 │   ├── capabilities/main.json   the one permission
-│   ├── capabilities/android.json  the Android shell's own command, on Android only
 │   ├── src/lib.rs               window, two hooks, single instance; Android loads it as a library
 │   ├── src/main.rs              calls the library
 │   ├── icons/                   generated; git-ignored
@@ -341,7 +340,7 @@ app/
 - `apcy guard` skips `app/src-tauri/target`, `app/src-tauri/gen/schemas`, `app/src-tauri/icons` and the build output under `app/src-tauri/gen/android`, and scans the committed Android files: it walks git-ignored folders, rejects PNG files outside two paths and reads every file under `app/` as text, so `.gitignore` alone does not exempt generated files. The change is a small A0 issue (section 13).
 - `CARGO_TARGET_DIR`, Playwright output and screenshots may live outside the repository.
 - The Linux title comes from the text catalogue (section 5).
-- `check-desktop-config.mjs` is the config-freeze test: identifier, scheme, no `dataDirectory`, no `profileIdentifier`, the CSP string against the meta tag, `capabilities/` holding `main.json` with one permission (and `android.json`, which `check-android-config.mjs` pins), and `withGlobalTauri: false`.
+- `check-desktop-config.mjs` is the config-freeze test: identifier, scheme, no `dataDirectory`, no `profileIdentifier`, the CSP string against the meta tag, `capabilities/` holding `main.json` alone, and `withGlobalTauri: false`.
 
 **What changes in B0.2 (#71).** Its scope stays the browser build, with these edits:
 

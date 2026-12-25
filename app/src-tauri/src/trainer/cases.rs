@@ -6,6 +6,7 @@ use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::fs::{self, File, OpenOptions};
 use std::path::{Path, PathBuf};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::Deserialize;
 use tauri::ipc::InvokeResponseBody;
@@ -47,7 +48,8 @@ struct Step {
     error: Option<Code>,
     returns: Option<u64>,
     read: Option<WantRead>,
-    paths: Option<Vec<String>>,
+    /// The files a list gives, each with its size.
+    sizes: Option<BTreeMap<String, u64>>,
 }
 
 #[derive(Debug, Default, Deserialize)]
@@ -143,7 +145,7 @@ impl Tree for Provider {
                 name,
                 dir: meta.is_dir(),
                 size: meta.len(),
-                mtime: 1,
+                mtime: millis(meta.modified()?),
             });
         }
         Ok(nodes)
@@ -247,20 +249,18 @@ enum Gave {
     Nothing,
     Size(u64),
     Read(Chunk),
-    Paths(Vec<String>),
+    List(Vec<Entry>),
 }
 
-fn paths_of(entries: Vec<Entry>) -> Gave {
-    let mut paths: Vec<String> = entries.into_iter().map(|entry| entry.path).collect();
-    paths.sort();
-    Gave::Paths(paths)
+fn millis(time: SystemTime) -> u64 {
+    time.duration_since(UNIX_EPOCH).unwrap().as_millis() as u64
 }
 
 /// One command, with the checks the command layer makes first.
 fn call(data: &Path, folder: &dyn Folder, command: &str, args: &Args) -> Result<Gave> {
     let (path, text, size) = (&args.path, &args.text, args.expected_size);
     Ok(match command {
-        "private_list" => paths_of(store::list(data, paths::private, paths::private_dir)?),
+        "private_list" => Gave::List(store::list(data, paths::private, paths::private_dir)?),
         "private_read" => {
             check(paths::private(path))?;
             Gave::Read(store::read(data, path, args.offset, args.max)?)
@@ -275,7 +275,7 @@ fn call(data: &Path, folder: &dyn Folder, command: &str, args: &Args) -> Result<
             store::replace(data, path, text.as_bytes(), size)?;
             Gave::Nothing
         }
-        "folder_list" => paths_of(folder.list()?),
+        "folder_list" => Gave::List(folder.list()?),
         "folder_read" => {
             check(paths::folder_read(path))?;
             Gave::Read(folder.read(path, args.offset, args.max)?)
@@ -298,6 +298,8 @@ fn run(platform: &str, open: impl Fn(&Path, Option<&Path>) -> Box<dyn Folder>) {
     let table: Table = InvokeResponseBody::Json(shared).deserialize().unwrap();
     assert!(!table.cases.is_empty());
     for case in &table.cases {
+        // Every file a case lists was written after this. A file system's clock may lag a little.
+        let started = millis(SystemTime::now() - Duration::from_secs(2));
         let (data, outer) = (Scratch::new(), Scratch::new());
         let (data, root) = (&data.0, outer.0.join("apcy-cases"));
         fs::create_dir(&root).unwrap();
@@ -345,8 +347,17 @@ fn run(platform: &str, open: impl Fn(&Path, Option<&Path>) -> Box<dyn Folder>) {
                                 assert_eq!(chunk.text, want.text, "{context}");
                                 assert_eq!(chunk.eof, want.eof, "{context}");
                             }
-                            Gave::Paths(paths) => {
-                                assert_eq!(Some(&paths), step.paths.as_ref(), "{context}")
+                            Gave::List(entries) => {
+                                let now = millis(SystemTime::now());
+                                for entry in &entries {
+                                    let timely = (started..=now).contains(&entry.mtime);
+                                    assert!(timely, "{context}: {entry:?}");
+                                }
+                                let sizes: BTreeMap<_, _> = entries
+                                    .into_iter()
+                                    .map(|entry| (entry.path, entry.size))
+                                    .collect();
+                                assert_eq!(Some(&sizes), step.sizes.as_ref(), "{context}")
                             }
                         }
                     }
