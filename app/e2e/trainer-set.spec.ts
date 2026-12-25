@@ -25,6 +25,9 @@ let harness: string;
 test.beforeAll(async () => {
   const { outputFiles: [script] } = await build({
     entryPoints: [join(appRoot, 'e2e/support/trainer-set-harness.tsx')], bundle: true, write: false, jsx: 'automatic', jsxImportSource: 'preact', loader: { '.css': 'empty' },
+    plugins: [{ name: 'test-picker', setup: ({ onResolve }) => {
+      onResolve({ filter: /^\.\/picker$/ }, ({ importer }) => importer.endsWith('/trainer/set.ts') ? { path: join(appRoot, 'e2e/support/trainer-set-picker.ts') } : null);
+    } }],
   });
   harness = script.text;
 });
@@ -162,6 +165,7 @@ for (const [width, height] of SIZES) {
     await expect(page.locator('.TrainerVerdict')).toContainText(setText.right);
     await picture('22-short-right');
     await settle(page);
+    await expect(next(page), 'the button says that this was the last one').toHaveText(setText.finish);
     await next(page).click();
     await expect(page.getByRole('heading', { name: setText.finished })).toBeFocused();
     await expect(page.getByText(fill(setText.score, { right: 1, count: 2 }))).toBeVisible();
@@ -293,7 +297,7 @@ test('a wrong choice shows its own feedback first, in its place, and then the ex
 test('Check and Next are the same place under the thumb', async ({ page, appUrl }) => {
   for (const [width, height] of [[360, 640], [412, 915], [1440, 900]] as const) {
     await page.setViewportSize({ width, height });
-    await open(page, appUrl, [LONG]);
+    await open(page, appUrl, [LONG, CHOICE]);
     await option(page, 'd').click();
     const before = await measure(check(page));
     await check(page).click();
@@ -329,7 +333,7 @@ test('options keep their order and the entry comes back after a reload, and the 
   const first = await order();
   await option(page, 'c').click();
   await expect(option(page, 'c')).toHaveAttribute('aria-checked', 'true');
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('apcy:trainer:trainer/draft.json'))).toContain('"text":"c"');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('apcy:trainer:trainer/draft.json'))).toContain('"given":"c"');
   await page.reload();
   await resume(page);
   await expect(option(page, 'c')).toHaveAttribute('aria-checked', 'true');
