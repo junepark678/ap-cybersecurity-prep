@@ -245,7 +245,7 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Have the page show saved reviews as plain text"}]
+          content: [{type: paragraph, text: "Have the reviews page show saved reviews as text"}]
           feedback: "A sound habit for reviews, but the script here never passes through a review. It arrives inside each link."
           trap: check-in-wrong-place
         - id: b
