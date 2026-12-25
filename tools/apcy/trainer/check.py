@@ -214,6 +214,7 @@ class Rules:
         self.registry = content_lint.load_registry(self.root, self.errors)
         self.lexicon = content_lint.load_lexicon(self.root, self.registry)
         self.denied = content_lint.load_denylist(self.root)
+        self.trainer_denied = content_lint.load_denylist(self.root, content_lint.TRAINER)
         self.leaks = content_lint.leak_patterns(self.registry) if self.registry else []
         read = content_lint.read_words
         self.absolute = {w.casefold() for w in read(self.root, content_lint.ABSOLUTE_WORDS)}
@@ -488,7 +489,8 @@ def _text_rules(
     rules: Rules, skill: Skill, segments: list[Segment], relative: str
 ) -> Iterator[str]:
     """The repository's safety, registry and broken-text checks."""
-    yield from content_lint.segment_safety(segments, relative, rules.lexicon, rules.denied)
+    denied = rules.trainer_denied if namespace(skill) == content_lint.TRAINER else rules.denied
+    yield from content_lint.segment_safety(segments, relative, rules.lexicon, denied)
     if rules.registry:
         yield from content_lint.segment_ownership(
             rules.registry, namespace(skill), segments, relative, rules.lexicon, rules.leaks

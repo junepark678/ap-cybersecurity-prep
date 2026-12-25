@@ -12,6 +12,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+from apcy.content_lint import check_registry, safety
 from apcy.dupes import trainer as similar
 from apcy.trainer.check import check
 from apcy.yamlio import load_yaml
@@ -103,6 +104,46 @@ def test_unknown_skill_and_learning_objective(tree: Tree) -> None:
     assert "trainer/content/sat-math/sat-m-a-99: unknown skill" in text
     assert "cy-1-1-s01: tags.lo: unknown learning objective '9.9.Z'" in text
     assert "not an assessed skill code" in text
+
+
+HONEST = (
+    "The orchard sent its apple harvest down a tributary of the Amazon.",
+    "Priests at the oracle wore a chevron pattern, the colour of a Bing cherry.",
+    "NASA named the probe after Clara, Lucia and Vera.",
+    "Gardeners grow Aloe vera near the door.",
+)
+
+
+def test_honest_prose_passes_in_reading_and_math(
+    tree: Tree, capsys: pytest.CaptureFixture[str]
+) -> None:
+    skill = "sat-rw-i-01"
+    items = [make_item(skill, n, passage=paragraph(text)) for n, text in enumerate(HONEST, 1)]
+    tree.items(skill, items)
+    tree.finish(skill)
+    assert tree.problems(skill) == []
+    assert safety(tree.root) == 0 and check_registry(tree.root) == 0, capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("skill", "text", "word"),
+    [
+        ("sat-rw-i-01", "A clerk at Google wrote the note.", "Google"),
+        ("sat-rw-i-01", "The files sit on Amazon Web Services.", "Amazon Web Services"),
+        ("sat-rw-i-01", "Read more at apple.com today.", "apple.com"),
+        ("sat-rw-i-01", "Then Tomas Bell closed the gate.", "Tomas Bell"),
+        ("cy-1-1", "An apple harvest was logged.", "apple"),
+        ("cy-1-1", "Clara opened the message.", "Clara"),
+    ],
+)
+def test_real_companies_full_names_and_cyber_text_are_still_held(
+    tree: Tree, capsys: pytest.CaptureFixture[str], skill: str, text: str, word: str
+) -> None:
+    tree.items(skill, [make_item(skill, stem=paragraph(text))])
+    tree.finish(skill)
+    assert any(word in line for line in tree.problems(skill))
+    failed = safety(tree.root) + check_registry(tree.root)
+    assert failed and word in capsys.readouterr().err
 
 
 def numeric(accept: str, **changes: Any) -> dict[str, Any]:

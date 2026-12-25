@@ -84,9 +84,21 @@ BC_NAMESPACES = tuple(f"bc-{number}" for number in range(1, 6))
 SAT_NAMESPACES = tuple(f"sat-{number}" for number in range(1, 6))
 
 
+# `trainer` covers Calculus BC and SAT Trainer text; `trainer-uN` are Cybersecurity pools.
+TRAINER = "trainer"
+# Trainer reading passages are ordinary prose ("an apple harvest", "a tributary of the Amazon"), so
+# in `trainer` these names on the real-organization list pass. Longer forms ("amazon web services")
+# and every domain still fail.
+TRAINER_ORDINARY_NAMES = frozenset(
+    (
+        "acer adobe amazon apple azure bing chevron cisco dell discord hilton intuit meta nasa "
+        "nike norton okta oracle santander siemens suse tenable tesla twitch uber workday"
+    ).split()
+) | {"best buy", "carbon black", "check point", "red hat", "secret service"}
+
+
 def categories_of(namespace: str) -> tuple[str, ...]:
-    # `trainer` covers Calculus BC and SAT Trainer text; `trainer-uN` are Cybersecurity pools.
-    applied = (*BC_NAMESPACES, *SAT_NAMESPACES, "trainer")
+    applied = (*BC_NAMESPACES, *SAT_NAMESPACES, TRAINER)
     return BC_CATEGORIES if namespace in applied else CATEGORIES
 
 
@@ -494,6 +506,10 @@ def segment_ownership(
             for match in (
                 hit for left, right in regions for hit in leak.pattern.finditer(text[left:right])
             ):
+                # A first name alone is anyone's ("Clara", "Aloe vera"); a full name is not.
+                lone = leak.category == "people" and len(match.group(0).split()) == 1
+                if namespace == TRAINER and lone:
+                    continue
                 errors.append(
                     where(
                         relative,
@@ -565,8 +581,11 @@ class Denylist:
         return [match.group(0) for match in self.pattern.finditer(self._cleared(text))]
 
 
-def load_denylist(root: Path) -> Denylist:
-    return Denylist(read_words(root, DENYLIST), read_words(root, COURSE_PHRASES))
+def load_denylist(root: Path, namespace: str = "") -> Denylist:
+    names = read_words(root, DENYLIST)
+    if namespace == TRAINER:
+        names = [name for name in names if name.casefold() not in TRAINER_ORDINARY_NAMES]
+    return Denylist(names, read_words(root, COURSE_PHRASES))
 
 
 def safety_errors(artifact: Artifact, relative: str, segment: Segment) -> list[str]:
@@ -603,11 +622,13 @@ def safety(root: Path | None = None, *, study_only: Path | None = None) -> int:
     try:
         lexicon = load_lexicon(root, registry)
         denied = load_denylist(root)
+        trainer_denied = load_denylist(root, TRAINER)
     except ConfigError as exc:
         return report([str(exc)])
     for item, segments in scenario_content(root, errors, study_only):
         relative = posix(item.path, root)
-        errors.extend(segment_safety(segments, relative, lexicon, denied))
+        names = trainer_denied if item.namespace == TRAINER else denied
+        errors.extend(segment_safety(segments, relative, lexicon, names))
     return report(errors)
 
 
