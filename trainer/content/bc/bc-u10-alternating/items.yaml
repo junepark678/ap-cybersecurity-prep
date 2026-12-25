@@ -61,7 +61,7 @@ items:
           correct: false
           trap: not-decreasing
           content: [{type: paragraph, text: 'It converges, by the alternating series test.'}]
-          feedback: 'The sizes do not keep decreasing: \(\dfrac{1}{3}\) is larger than \(\dfrac{1}{4}\) just before it, and larger than \(\dfrac{1}{16}\).'
+          feedback: 'The sizes do not keep decreasing: \(\dfrac{1}{3}\) is larger than \(\dfrac{1}{4}\) just before it.'
         - id: c
           correct: false
           trap: condition-missed

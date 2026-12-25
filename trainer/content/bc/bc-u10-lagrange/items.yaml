@@ -196,9 +196,9 @@ items:
         - value: '1/32'
           trap: factorial
           feedback: 'The bound divides by \(2!\).'
-        - value: '1/80'
-          trap: max-m
-          feedback: '\(x = 5\) gives the smallest value of \(\left|f''''(x)\right|\) on the interval. \(M\) is the largest, at \(x = 4\).'
+        - value: '1/512'
+          trap: degree
+          feedback: 'That is the bound for degree 2. Degree 1 takes \(f''''(x)\) and \(2!\), not the third derivative.'
     explanation:
       - type: paragraph
         text: '\(f''''(x) = -\dfrac{1}{4}x^{-3/2}\). Its size is largest at \(x = 4\), where it is \(\dfrac{1}{32}\). The bound is \(\dfrac{1}{32} \cdot \dfrac{1^{2}}{2!} = \dfrac{1}{64}\).'

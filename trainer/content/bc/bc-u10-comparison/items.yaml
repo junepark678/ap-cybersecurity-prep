@@ -246,7 +246,7 @@ items:
         - id: b
           correct: false
           trap: wrong-direction
-          content: [{type: paragraph, text: '\(\frac{1}{n^{2}+4} > \frac{1}{5n^{2}}\)'}]
+          content: [{type: paragraph, text: '\(\frac{1}{n^{2}+4} > \frac{1}{6n^{2}}\)'}]
           feedback: 'It is true, but being above a series that converges proves nothing.'
         - id: c
           correct: false
