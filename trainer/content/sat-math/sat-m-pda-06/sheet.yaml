@@ -64,5 +64,5 @@ traps:
   - id: ignore-overlap
     wrong: 'Compare estimates and forget their margins.'
     right: 'Write the ranges. If they overlap or cross the line asked about, the data do not decide.'
-checks: [sat-m-pda-06-s05, sat-m-pda-06-s09]
+checks: [sat-m-pda-06-s11, sat-m-pda-06-s09]
 see_also: []
