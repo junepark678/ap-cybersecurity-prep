@@ -149,7 +149,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s08
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -163,7 +163,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "The evidence cannot support it, since many insects the garden may draw come out later."}], feedback: "A count taken when the likely visitors are absent cannot say whether they come."}
         - {id: b, correct: false, content: [{type: paragraph, text: "It is mistaken: at dusk the garden now draws far more insects than the lawn did."}], feedback: "Text 2 reports no count at dusk; it says only that a noon count could not tell.", trap: not-said}
-        - {id: c, correct: false, content: [{type: paragraph, text: "It holds for insects in general, because these flowers are meant to attract butterflies."}], feedback: "Text 2 names moths as the flowers’ visitors and says a butterfly count at noon misses them.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It goes too far, as a lone volunteer may well have overlooked many butterflies."}], feedback: "Text 2 does not question the volunteer’s care; the likely visitors are not out at noon.", trap: not-said}
         - {id: d, correct: false, content: [{type: paragraph, text: "It is doubtful: butterflies did become more common but were counted at the wrong hour."}], feedback: "Text 1 found no more butterflies than before; the timing problem concerns other insects.", trap: turned-around}
     explanation: [{type: paragraph, text: "Text 2 does not claim to know that the garden succeeded. It shows that the method could not have detected success among night-time visitors, so the verdict goes beyond the evidence."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -191,7 +191,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s10
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -206,7 +206,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "It is a tempting idea but a false one, because slope makes no difference to an orchard’s life."}], feedback: "Text 2 only supposes “no difference” to test the reasoning, and says north slopes may well help.", trap: too-far}
         - {id: b, correct: true, content: [{type: paragraph, text: "It could be true, though old orchards cannot show it without a count of what was planted."}], feedback: "The claim stays open; what is missing is the number of orchards that started on each side."}
         - {id: c, correct: false, content: [{type: paragraph, text: "It is sound: nine in ten of the orchards planted on north slopes have survived."}], feedback: "The nine in ten is an imagined share of survivors, not a measured share of plantings that survived.", trap: not-said}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It is doubtful because Text 1 compared old orchards with young ones and counted neither."}], feedback: "Text 1 looked only at old orchards and made no comparison with young ones.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It may be right, but eighty years is too short a time to show how long an orchard can live."}], feedback: "Text 2 does not ask for older orchards; it asks how many were planted on each side to begin with.", trap: not-said}
     explanation: [{type: paragraph, text: "Survivors alone reflect both how many were planted and how many lasted. Text 2 grants that slope might matter and asks for the starting numbers that would separate the two."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -485,7 +485,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s24
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -499,7 +499,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "Action is needed, though giving the water room upstream would serve better than a wall."}], feedback: "Text 2 takes the flooding seriously and offers a different remedy."}
         - {id: b, correct: false, content: [{type: paragraph, text: "It is right to let the river spread over the meadows, though the villages gain nothing by it."}], feedback: "Spreading water on the meadows is Text 2’s idea, and it says the villages do gain.", trap: swapped}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The wall should go up, and the meadows upstream should be drained to keep the river low."}], feedback: "Text 2 wants the meadows to fill with water, not to be drained.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is the right remedy in the wrong place: a wall upstream would keep the meadows dry."}], feedback: "Text 2 wants the river to spread over the meadows, not to be kept off them.", trap: turned-around}
         - {id: d, correct: false, content: [{type: paragraph, text: "Nothing need be done yet, since three floods in five years may well be a matter of chance."}], feedback: "Text 2 proposes buying land; it does not counsel waiting.", trap: not-said}
     explanation: [{type: paragraph, text: "The two share a problem and differ over the cure. The second objects to what a wall does to the places downstream."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -527,7 +527,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s26
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -542,7 +542,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "It holds for most reluctant pupils, though a few may chance on a subject they like."}], feedback: "Ten of twelve is far more than a lucky few.", trap: not-said}
         - {id: b, correct: false, content: [{type: paragraph, text: "It is right that keen readers gain most, as they know what they want to reach for."}], feedback: "This is the view in Text 1; the class in Text 2 showed the opposite.", trap: swapped}
         - {id: c, correct: true, content: [{type: paragraph, text: "It is wrong about who gains, since in my class it was reluctant pupils whom free choice moved."}], feedback: "The gain came among those Text 1 expects to get nothing."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It is mistaken: free choice raised the reading of every kind of pupil alike."}], feedback: "The keen readers carried on much as before.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is wrong about who gains, since in my class it was keen readers whom free choice held back."}], feedback: "The keen readers carried on much as before; nothing held them back.", trap: turned-around}
     explanation: [{type: paragraph, text: "Text 1 predicts gains for keen readers and none for reluctant ones. The class report has the gains among the reluctant and little change among the keen."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -590,7 +590,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s29
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -605,7 +605,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "A realist novel does owe us the ordinary, and this one supplies it in its bells and rents."}], feedback: "The ordinary as a test is Text 1’s idea, and it says the bells and rents give way.", trap: swapped}
         - {id: b, correct: true, content: [{type: paragraph, text: "It looks for realism in the plot, when the realism of this book lies in how people act."}], feedback: "The heiress keeps the habits of want, and that is where Text 2 finds the realism."}
         - {id: c, correct: false, content: [{type: paragraph, text: "The plot is too far-fetched for realism, though the heroine’s habits are lifelike touches."}], feedback: "Text 2 treats those habits as what makes the book realist, not as touches in some other kind of book.", trap: not-said}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Nothing in the plot is unusual, since mills often burned and the poor often inherited."}], feedback: "Text 2 says “now and then,” which grants that such luck was rare.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is right about the plot, so the book can be called realist only in its opening."}], feedback: "Text 2 finds its realism in how the heiress behaves after the fortune arrives, not only in the opening.", trap: turned-around}
     explanation: [{type: paragraph, text: "The two mean different things by realism. For the second, an unlikely windfall does no harm so long as the person who receives it behaves as such a person would."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -779,7 +779,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s38
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -791,7 +791,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Her hands were not truly affected, so her illness can have had nothing to do with her work."}], feedback: "Text 2 grants that her hands failed.", trap: turned-around}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Illness did force it: she could dictate long letters, but what she drafted herself had to be brief."}], feedback: "The drafts began at twenty lines and were cut to six, so they were not brief from the start.", trap: turned-around}
         - {id: b, correct: false, content: [{type: paragraph, text: "Illness forced the poems to be short at first, and in time she came to prefer them that way."}], feedback: "Drafts that start long and end short do not show any stage at which brevity was forced on her.", trap: not-said}
         - {id: c, correct: false, content: [{type: paragraph, text: "The late poems are short because she was spending her strength on long letters instead."}], feedback: "The letters are offered as proof that she could produce length, not as a drain on the poems.", trap: not-said}
         - {id: d, correct: true, content: [{type: paragraph, text: "The shortness was her choice: she could still compose at length, and she cut what she composed."}], feedback: "The dictated letters show the means, and the drafts show the cutting."}
@@ -800,7 +800,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s39
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -813,7 +813,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "A cook who measures carefully for long enough will learn to judge without trying."}], feedback: "The author of Text 2 measured for years and did not.", trap: turned-around}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Beginners should never measure, because measuring keeps them from learning to taste."}], feedback: "Text 2 says measuring teaches a great deal.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Measuring is of real use only to a cook who has already learned to judge by tasting."}], feedback: "The author of Text 2 learned a great deal from measuring for years, before learning to judge.", trap: turned-around}
         - {id: c, correct: true, content: [{type: paragraph, text: "Measuring has real value, but it will not by itself teach a cook to judge a dish."}], feedback: "Years of exactness left out a skill that only tasting supplied."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Cooks learn most by improvising before they know anything of salt or of heat."}], feedback: "Text 2 does not recommend improvising in ignorance.", trap: not-said}
     explanation: [{type: paragraph, text: "Text 2 does not reject measuring. It names what measuring leaves untaught."}]
@@ -1010,7 +1010,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s49
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -1025,7 +1025,7 @@ items:
         - {id: a, correct: true, content: [{type: paragraph, text: "It still holds, if the thin trust a paper guards against can lie far in the future."}], feedback: "The brothers trusted each other but not what would pass between their heirs."}
         - {id: b, correct: false, content: [{type: paragraph, text: "It is refuted: the brothers show that writing is a product of very strong trust."}], feedback: "Their trust did not produce the paper; concern for later, doubtful readers did.", trap: too-far}
         - {id: c, correct: false, content: [{type: paragraph, text: "It is confirmed, since brothers who wrote things down must secretly have had doubts."}], feedback: "Text 2 says few men can have trusted one another more.", trap: turned-around}
-        - {id: d, correct: false, content: [{type: paragraph, text: "It holds for sales between strangers, while papers between brothers mainly record who got what."}], feedback: "Text 2 gives the brothers’ reason for writing, which was doubt about their heirs and not a record of shares.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It holds for strangers, while the brothers wrote only to remind themselves of what they had agreed."}], feedback: "Text 2 says the paper was written for readers not yet born, not for the brothers themselves.", trap: turned-around}
     explanation: [{type: paragraph, text: "The brothers look like an exception. Their reason for writing, however, is still doubt, only it is doubt about people who do not yet exist."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1241,7 +1241,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s60
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -1253,7 +1253,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The marsh should be left alone, as tall grass would make a better home for its birds."}], feedback: "The birds that nest in short turf would leave.", trap: turned-around}
+        - {id: a, correct: false, content: [{type: paragraph, text: "The marsh would recover if left alone, as cutting has driven away the birds that nested there."}], feedback: "Text 2 says the reverse: the birds that nest in short turf leave when the cutting stops.", trap: turned-around}
         - {id: b, correct: false, content: [{type: paragraph, text: "Cutting does the marsh no good, but the village may go on with it as a harmless custom."}], feedback: "Text 2 holds that the cutting does real work.", trap: turned-around}
         - {id: c, correct: true, content: [{type: paragraph, text: "Leaving the marsh alone would change it, since cutting helped to make it what it is."}], feedback: "What looks natural depends on the very habit that Text 1 wants ended."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Grazing is natural and cutting is not, so animals should replace the August mowing."}], feedback: "Text 2 names grazing and cutting together and ranks neither above the other.", trap: not-said}

@@ -28,7 +28,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s02
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
@@ -40,7 +40,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The largest crabs on a beach were usually found living in much heavier shells than the smallest crabs were."}], feedback: "This links crabs and weight, but big crabs need big openings, and shells with big openings are heavy anyway.", trap: rival-open}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Crabs that were carrying heavy shells walked more slowly across a tank than crabs that were carrying light ones."}], feedback: "A heavy shell has a cost, which makes this tempting, but walking speed does not show that crabs weigh that cost when choosing.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Given two shells of equal weight but different colors, crabs usually moved into the one that matched the sand."}], feedback: "Weight is the same in both shells, so this shows a choice by color and nothing about weight.", trap: off-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "Given two shells alike except that one had been made heavier with resin, crabs usually moved into the lighter one."}], feedback: "Only weight differs between the two shells, so the preference shows that weight affects the choice."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Given two shells of equal weight whose openings differed in size, crabs usually moved into the one that suited their bodies."}], feedback: "This is a test of choice, but of opening size, which was already known to matter; weight is the same in both shells.", trap: off-claim}
     explanation: [{type: paragraph, text: "The proposal is about weight as something separate from fit. A test that changes weight and nothing else, and sees the choice follow it, speaks to exactly that."}]
@@ -253,7 +253,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s12
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -264,7 +264,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "A larger and hairier species on the same shrubs was seldom attacked by the ants that walked there."}], feedback: "Another species differs in more than its hairs, so this cannot show what the hairs of this one do.", trap: rival-open}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Birds and ants alike took trimmed caterpillars far more often than hairy ones."}], feedback: "The hairs help against ants here, but against birds as well, which the proposal denies.", trap: half-claim}
         - {id: b, correct: false, content: [{type: paragraph, text: "Trimmed caterpillars of this species were attacked more often than a larger hairy species was."}], feedback: "The two kinds differ in size and much else, so the hairs cannot be singled out.", trap: rival-open}
         - {id: c, correct: false, content: [{type: paragraph, text: "Birds found trimmed caterpillars far more often than hairy ones, though ants took equal numbers of each."}], feedback: "This shows the hairs doing the reverse of what is proposed: helping against birds, not ants."}
         - {id: d, correct: true, content: [{type: paragraph, text: "Ants carried off trimmed caterpillars far more often than hairy ones, while birds took both about equally."}], feedback: "Removing the hairs changed what ants could do and made no difference with birds."}
@@ -593,7 +593,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s27
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -605,7 +605,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "On nights when the whole pond called, a few frogs could always be heard before most of the others."}], feedback: "Someone has to be first; this order would occur even if each frog answered the weather in its own time.", trap: rival-open}
-        - {id: b, correct: false, content: [{type: paragraph, text: "On rainy evenings, the chorus usually began within minutes of the first drops reaching the pond."}], feedback: "This ties the start to the rain, which is the explanation the zoologist doubts.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "On a still, dry night, water sprinkled over the reeds from a hose soon had the whole pond calling."}], feedback: "No calls were played here; water alone set the frogs off, which favors the rain she doubts."}
         - {id: c, correct: true, content: [{type: paragraph, text: "On a still, dry night, a recording of a few frogs played beside the pond soon had the whole pond calling."}], feedback: "Calls alone, with no rain, brought on the chorus."}
         - {id: d, correct: false, content: [{type: paragraph, text: "On a still, dry night, a recording of falling rain played beside the pond soon had the whole pond calling."}], feedback: "The test is a clean one, but here the sound of rain set the frogs off, which counts against her view."}
     explanation: [{type: paragraph, text: "The view is that hearing calls causes calling. The test that isolates it supplies the calls and leaves out the rain."}]
@@ -791,7 +791,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s36
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -804,7 +804,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "At narrow entrances, bees on their way out often collided with bees that were on their way in."}], feedback: "Crowding is visible here, but not that it keeps any bee at home.", trap: half-claim}
         - {id: b, correct: false, content: [{type: paragraph, text: "Marked foragers moved to a second narrow-doored hive beside more flowers soon flew far more often."}], feedback: "The door stayed narrow and the flowers changed, so this points toward the flowers."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Hives with narrow entrances usually held about as much stored honey as nearby hives with wide ones."}], feedback: "Equal stores would suggest that a narrow door costs a hive little, which does not help the suspicion.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Marked foragers fed sugar water inside their narrow-doored hive soon flew far more often."}], feedback: "The door stayed as it was and the bees still flew more, so something other than the door had kept them in."}
         - {id: d, correct: true, content: [{type: paragraph, text: "Marked foragers moved from a narrow-doored hive to a wide-doored one nearby soon flew far more often."}], feedback: "The same bees, with the same flowers around them, went out once the door was wider."}
     explanation: [{type: paragraph, text: "Moving the same bees to a different door changes the suspected cause and little else."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -994,8 +994,8 @@ items:
 
   - id: sat-rw-i-03-s45
     rev: 1
-    difficulty: hard
-    est_seconds: 95
+    difficulty: medium
+    est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a long poem, a woman looks back on the spring when she went away to nurse her sister and her two grown sons sold the family orchard. A student argues that the speaker takes on herself the blame for what others did."}
@@ -1039,7 +1039,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s47
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -1050,7 +1050,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "A damp bed shaded by a stone wall lost more leaves to slugs than a dry bed out in the full sun."}], feedback: "The wall and the shade could shelter slugs whatever the soil’s dampness.", trap: rival-open}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Of three like beds watered alike, the one nearest the compost lost the most leaves and the one farthest the fewest."}], feedback: "The beds were watered alike, so this points to the compost and not to damp.", trap: off-claim}
         - {id: b, correct: true, content: [{type: paragraph, text: "Of three like beds, the one watered most lost the most leaves and the one watered least the fewest."}], feedback: "Damage rose step by step with water while the beds were otherwise alike."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Of three like beds watered alike, the one sown first lost the most leaves and the one sown last the fewest."}], feedback: "The beds were watered alike, so this shows something about sowing date and nothing about damp.", trap: off-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "A heavily watered bed grew larger lettuces than a lightly watered bed of exactly the same size."}], feedback: "Bigger lettuces say nothing about how much slugs ate.", trap: off-claim}

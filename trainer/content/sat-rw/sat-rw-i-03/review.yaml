@@ -310,3 +310,276 @@ reviews:
   agrees: true
   note: 'level: easy'
   ruling: null
+- item: sat-rw-i-03-s01
+  rev: 1
+  hash: ad23ce792c7563e324e058266424c38ee4a4f35dab941bc308a7e04ecb68d641
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s03
+  rev: 1
+  hash: 7d30a5f1797905de71951290924a1fb74c4b70ed9112d5b9af2fa0822565a81c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s04
+  rev: 1
+  hash: c881ffc4dc1c4b30d4044bf6c0c819325d50d38cd0bac8b3b2fa38c588c13f43
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s05
+  rev: 1
+  hash: 87d421425db489a5510a78eb486b9c88e942a55bb53c5c2676b96e3d06db5adf
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s08
+  rev: 1
+  hash: 1cdfe75c79cd5dddf70a1d66199dfcb5b5b11d438f4f5e65cdfa2213c21d843f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s10
+  rev: 1
+  hash: cc67c46099fbc06d7661d47f55e66b36882a7725eb7232af209245e5573e4499
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s17
+  rev: 1
+  hash: 6830f0a80abed1b55427a18273bcf56563b0abf2d6094f580bf4e0afad1d166f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s18
+  rev: 1
+  hash: 6a6c38de6eb0859f82b73b8ebbf2a1427bc97e2fad94cb47c14326a3a3ca3f3c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s21
+  rev: 1
+  hash: 05010065c17da0101aec3cb10e23663b04f85fcb4a74cb27a286e2fd8ef25e79
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s24
+  rev: 1
+  hash: ca17d8d2bfc3cd3f10e893ca0fd43b1b63659f18c41df5a3bc0c0191a82a1d22
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: d. level: medium; the alternative also has some support in the evidence, though
+    the selected choice is stronger.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Site C lost its ice in 1975 and its oldest tree is 38, so the statement is false.
+- item: sat-rw-i-03-s25
+  rev: 1
+  hash: dbe0781bc0ae82a54d2bf247bab604aae54ef2ebbdb7355d7229957b7acbff41
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s27
+  rev: 1
+  hash: 1c72119d5b5fbe0277c259a19fee2d87a90b1fd685122d5c8c04d43ce5657321
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s28
+  rev: 1
+  hash: da69a61bd86755762561fac7a0c2f59ebb7dc5195057498dcc65bf0c13f8dd19
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s29
+  rev: 1
+  hash: 7db6815ae622b77bf375720113f195abc3964cb69c6f771a16e9db76f6d7e3a9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s34
+  rev: 1
+  hash: e81dc7ce6ba5e9429fb43f7892a0abcee6a9e1c39e1ebaf29025f0a955b69e06
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s35
+  rev: 1
+  hash: 376d166d1f12fa785cb145fdfab05e981b5de00dde0d0cd7b35dd6dd310983fc
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s36
+  rev: 1
+  hash: e01b5ffd2885150bd39b003c8d0eb8241a963e19e516c7d04250c0cafab2ddee
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: medium; the alternative also has some support in the evidence, though
+    the selected choice is stronger.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Collisions show the crowding that the beekeeper already reports, not that it keeps any bee indoors.
+- item: sat-rw-i-03-s39
+  rev: 1
+  hash: b4f77bfbff29057c2c1203d913c95efaf64fc9e4eedf8026701f6c90b370c12b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s40
+  rev: 1
+  hash: 941524cae8f9c1c92272521d215ea379403ecb915767e23949cc9fc4b4e687d7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s42
+  rev: 1
+  hash: ae5e1be6fce363d89a84c2345daff2073aa11e3dc73a96dff872fb1b42911111
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s45
+  rev: 1
+  hash: 10d3530b041eb85ce20b90c09c8735717c3e556d5193c3abfbff68a94fb35471
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-03-s46
+  rev: 1
+  hash: f25696c4e95738d41b22edaa50dc9f17bc8a01f8fde0dfe5d15a248edd86e809
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s47
+  rev: 1
+  hash: 3fdac7876643af158466468b1429b4ec54b40027d645d2b27f5cbec08fe7b266
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s48
+  rev: 1
+  hash: 4934967c5f4fbf5f54196259f3f66f85d01b20ba5d50bc8d677a5d4475120ab9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s49
+  rev: 1
+  hash: 47f1468bdfde21be8a97c1dd7c325f45a9c3efcc47079dc40f254624451223ab
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s55
+  rev: 1
+  hash: dd3c30d2035d93b0e6dbf519aa019ab663eabdbbeddc7d4c35423881b845be9d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s56
+  rev: 1
+  hash: 870bfd0ac67f3f21d74d4e919c5c42370184ae132ec5d594a9b7984e702a29e4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: hard'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: A dry bank takes away the slide, not the time. The account predicts that something pressing stops
+      the play while the chance to slide remains, as the key says.
+- item: sat-rw-i-03-s58
+  rev: 1
+  hash: f0d017720a7cc58c1a1db9c0e2fea7ae5570bafb35adbe7fc9541c8d3355146c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-03-s60
+  rev: 1
+  hash: 22511ffad8ab69d1f34693f3da4566674a8fbded8ef97d86129b0aa891d31baf
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
