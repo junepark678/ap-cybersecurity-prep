@@ -8,6 +8,9 @@
     --trainer-right: #1a6a3c;                                 /* Mark and outline of a right answer */
     --trainer-right-soft: #e0f2e7;                            /* Ground of a right answer */
     --trainer-wrong-soft: #fbe7e9;                            /* Ground of a wrong answer, with --colour-danger for its mark */
+    --trainer-band-shaky: #b4530a;                            /* Shape of the band Shaky */
+    --trainer-band-building: #75630c;                         /* Shape of the band Building */
+    --trainer-band-solid: #12606b;                            /* Shape of the band Solid */
     --trainer-rule: #ced7e0;                                  /* Rules between rows and regions */
     --trainer-edge-ink: #6b7785;                              /* Outline of a control */
     --trainer-ink-quiet: #4f5b69;                             /* State words and supporting text */

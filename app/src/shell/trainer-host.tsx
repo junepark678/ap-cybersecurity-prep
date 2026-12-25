@@ -1,14 +1,15 @@
 import { render } from 'preact';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
-import { Button, Notice, Page, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup } from '../screens/trainer';
+import { Button, isProgress, Notice, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, SyncNotice, SyncScreen, TrainerLayout, type SyncSetup } from '../screens/trainer';
+import { downloadAttempt } from '../storage/files';
 import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { createSetController, type SetController } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, OpenSet, Prefs, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, OpenSet, Prefs, SetPlan, TrainerIndex, TrainerPack } from '../trainer/types';
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
@@ -82,11 +83,13 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
   const attempt = () => { setBackend('opening'); open().then(setBackend, () => setBackend('failed')); };
   useEffect(attempt, []);
 
-  // Each arrival puts focus on the page's heading, also when the page it arrived at has just finished opening.
-  useLayoutEffect(() => { if (arrived.current) root.current?.querySelector('h1')?.focus({ preventScroll: true }); }, [place, typeof backend]);
+  // Each arrival puts focus on the page's heading, or on the control the page names for a return to it, also when the page it arrived at has just finished opening.
+  useLayoutEffect(() => {
+    if (arrived.current) (root.current?.querySelector<HTMLElement>('[data-arrive]') ?? root.current?.querySelector('h1'))?.focus({ preventScroll: true });
+  }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  const at = place === 'set' ? null : place === 'sync' ? 'settings' : place;
+  const at = place === 'set' ? null : place === 'sync' ? 'settings' : isProgress(place) ? sectionOf(place) : place;
   return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
@@ -95,8 +98,27 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
         : <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
       : place === 'settings' ? <SettingsScreen log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
+      : isProgress(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
+        : <Progress place={place} index={backend.index} log={backend.log} clock={backend.clock} go={nav.go} back={nav.back}
+          openItem={heldItem(backend.index)} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={onHome && downloadAttempt} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
+}
+
+/** Finds a question in the packs this window has loaded. */
+const heldItem = (index: TrainerIndex) => async (skill: string, item: string) => {
+  const pack = index.packs.find(({ skills }) => skills.includes(skill));
+  if (!pack) return null;
+  const held = window.APCY_DATA?.[`trainer/pack/${pack.id}`] as TrainerPack | undefined;
+  if (!held) throw new Error(`${pack.file} is not loaded`);
+  return held.items.find(({ id }) => id === item) ?? null;
+};
+
+/** Begins a set from a skill's page or the end of another set. */
+async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPlan, 'set'>): Promise<void> {
+  await sets.retry();
+  if (!await sets.start(choice)) throw new Error('no set was started');
+  nav.go('set');
 }
 
 /** Start, over the learner's state as the log gives it. */
