@@ -2,11 +2,12 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { trainerText } from '../../../text/trainer';
 import { skillsText } from '../../../text/trainer-skills';
 import { foldLearner } from '../../../trainer/model';
-import type { EventLog, Program, SetPlan, TrainerIndex } from '../../../trainer/types';
+import type { EventLog, Program, SetPlan, TrainerIndex, TrainerPack } from '../../../trainer/types';
 import { ActivityPage } from '../activity/ActivityPage';
 import { Notice } from '../layout';
 import { SummaryPage } from '../summary/SummaryPage';
-import { AnswerPage, type OpenItem } from './AnswerPage';
+import { itemFinder } from '../set/question';
+import { AnswerPage } from './AnswerPage';
 import { isoDay } from './days';
 import { readHistory } from './history';
 import type { ProgressPlace } from './places';
@@ -22,7 +23,8 @@ export interface ProgressProps {
   index: TrainerIndex;
   log: EventLog;
   clock(): number;
-  openItem: OpenItem;
+  /** Loads the questions of a group. */
+  pack: (group: string) => Promise<TrainerPack>;
   go(place: ProgressPlace | 'settings'): void;
   back(): void;
   /** Begins a set in place of any open one. Rejects when it could not be saved. */
@@ -41,7 +43,7 @@ function anchorOf(page: Element): Element | undefined {
 }
 
 /** Skills, one skill, an old question, the end of a set and Activity, all over the log as it now stands. */
-export function Progress({ place, index, log, clock, openItem, go, back, startSet, openSheet, saveFile }: ProgressProps) {
+export function Progress({ place, index, log, clock, pack, go, back, startSet, openSheet, saveFile }: ProgressProps) {
   const root = useRef<HTMLDivElement>(null);
   const [version, setVersion] = useState(0);
   const [now, setNow] = useState(clock);
@@ -62,6 +64,7 @@ export function Progress({ place, index, log, clock, openItem, go, back, startSe
 
   const lines = useMemo(() => log.lines(), [log, version]);
   const state = useMemo(() => foldLearner(lines, index), [lines, index]);
+  const openItem = useMemo(() => itemFinder(index, pack), [index, pack]);
   const [, id = ''] = place.split('/');
   // The list alone needs no single answers, and it is what has to open fast.
   const history = useMemo(() => place === 'skills' ? null : readHistory(lines, index), [lines, index, place === 'skills']);

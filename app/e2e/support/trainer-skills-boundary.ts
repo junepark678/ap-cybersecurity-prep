@@ -17,8 +17,6 @@ export interface SkillsHarness {
   explain(skill: string): { n: number; misses: number; band: string; dueAt: number | null };
   /** Every later write fails while this is set. */
   failWrites: boolean;
-  /** The test's own place to keep the content while a pack is missing. */
-  packs?: typeof window.APCY_DATA;
 }
 
 declare global {

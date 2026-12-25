@@ -72,7 +72,7 @@ async function expectFits(page: Page) {
       if (style.clipPath !== 'none' || box.width === 0 || element.closest('.Blocks__scroll, .Math__scroll, .Math__inline, .PlanFigure__scroll, math')) return false;
       return box.left < -0.5 || box.right > innerWidth + 0.5 || (style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1);
     });
-    const small = [...document.querySelectorAll('.Trainer button, .Trainer label')].filter(element => {
+    const small = [...document.querySelectorAll('.Trainer button, .Trainer label:has(input)')].filter(element => {
       const box = element.getBoundingClientRect();
       return element.checkVisibility() && (box.width < 44 || box.height < 44);
     });
@@ -126,7 +126,7 @@ for (const [width, height] of SIZES) {
     await page.evaluate(() => { window.progress!.failWrites = false; });
     const [, lost] = await receive(page, setEvents([['x-fxtrainer-020', 'bc-u3-chain', 'choice', 'e', false]], 'ef'.repeat(16)));
     await go(page, `answer/${lost}`);
-    await expect(page.locator('.OldAnswers')).toBeVisible();
+    await expect(page.getByText(skillsText.optionGone)).toBeVisible();
     await keep('answer-option-gone');
     await go(page, 'skills');
     await row(page, 'Percentages').click();
@@ -242,20 +242,27 @@ test('an old question opens with the answer given, the feedback and the explanat
 
   await missed.nth(0).click();
   await expect(heading(page, 'Chain rule')).toBeFocused();
-  await expect(page.locator('.OldOption--wrong')).toContainText(skillsText.youAnswered);
-  await expect(page.locator('.OldOption--right')).toContainText(skillsText.rightAnswer);
-  await expect(page.getByText('The inner derivative is missing.')).toBeVisible();
-  await expect(page.getByRole('region', { name: skillsText.explanation })).toContainText('Keep the inside, take the cosine');
+  // As the question screen left it, with nothing to announce or to change. That the options keep their order is in `trainer-journey.spec.ts`.
+  await expect(page.locator('.TrainerChoiceRow--wrong')).toHaveAttribute('data-row', 'b');
+  await expect(page.locator('.TrainerChoiceRow--wrong')).toContainText('The inner derivative is missing.');
+  await expect(page.locator('.TrainerChoiceRow--right')).toContainText(setText.rightChoice);
+  await expect(page.getByRole('radio', { checked: true })).toHaveAttribute('data-option', 'b');
+  await page.getByRole('radio', { checked: false }).first().click();
+  await expect(page.getByRole('radio', { checked: true })).toHaveAttribute('data-option', 'b');
+  await expect(page.locator('.AnswerPage [role="status"]:not(:empty), .AnswerPage [role="alert"]:not(:empty)')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: setText.explanation })).toContainText('Keep the inside, take the cosine');
   await button(page, skillsText.back).click();
   await expect(heading(page, '2 of 8 right')).toBeFocused();
 
   await missed.nth(1).click();
-  await expect(page.locator('.OldAnswers')).toContainText('1/4');
-  await expect(page.locator('.OldAnswers')).toContainText('3/2');
+  await expect(page.getByRole('textbox', { name: setText.answer })).toHaveValue('1/4');
+  await expect(page.getByRole('textbox', { name: setText.answer })).toHaveJSProperty('readOnly', true);
+  await expect(page.locator('.TrainerVerdict')).toContainText(fill(setText.rightAnswer, { answer: '3/2' }));
   await expect(page.getByText('The factor from the inside derivative is off.')).toBeVisible();
   await page.goBack();
   await missed.nth(2).click();
-  await expect(page.locator('.OldAnswers')).toContainText(skillsText.dontKnow);
+  await expect(page.locator('.TrainerVerdict')).toContainText(setText.notKnown);
+  await expect(page.getByRole('textbox')).toHaveCount(0);
   await page.keyboard.press('Escape');
   // Withdrawn as wrong, and gone from the content.
   await missed.nth(4).click();
@@ -267,25 +274,26 @@ test('an old question opens with the answer given, the feedback and the explanat
   // The option that was chosen is no longer among the question's.
   const [, lost] = await receive(page, setEvents([['x-fxtrainer-020', 'bc-u3-chain', 'choice', 'e', false]], 'ef'.repeat(16)));
   await go(page, `answer/${lost}`);
-  await expect(page.locator('.OldAnswers')).toHaveText(`${skillsText.youAnswered}e`);
-  await expect(page.locator('.OldOption--right')).toContainText(skillsText.rightAnswer);
-  await expect(page.getByRole('region', { name: skillsText.explanation })).toBeVisible();
+  await expect(page.getByText(skillsText.optionGone)).toBeVisible();
+  await expect(page.locator('.TrainerChoiceRow--right')).toContainText(setText.rightChoice);
+  await expect(page.locator('.TrainerChoiceRow--wrong, .TrainerVerdict')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: setText.explanation })).toBeVisible();
 
   // From the skill, too. The withdrawn answer is marked there.
   await go(page, 'skill/bc-u3-chain');
   await expect(page.locator('.AnswerRow', { hasText: skillsText.withdrawn })).toHaveCount(1);
   await page.locator('.AnswerRow').last().click();
-  await expect(page.locator('.OldQuestion')).toBeVisible();
+  await expect(page.locator('.TrainerQuestion')).toBeVisible();
 
   // Its pack cannot be read: it says so and can be tried again.
   await openHarness(page, appUrl);
   const [, first] = await receive(page, setEvents(MIXED));
-  await page.evaluate(() => { window.progress!.packs = window.APCY_DATA; window.APCY_DATA = Object.fromEntries(Object.entries(window.APCY_DATA!).filter(([name]) => !name.startsWith('trainer/pack/'))) as typeof window.APCY_DATA; });
+  await page.route('**/trainer/packs/*', route => route.abort());
   await go(page, `answer/${first}`);
   await expect(page.getByRole('status')).toContainText(skillsText.openFailed);
-  await page.evaluate(() => { window.APCY_DATA = window.progress!.packs; });
+  await page.unroute('**/trainer/packs/*');
   await button(page, trainerText.tryAgain).click();
-  await expect(page.locator('.OldQuestion')).toBeVisible();
+  await expect(page.locator('.TrainerQuestion')).toBeVisible();
 });
 
 test('the end of a set tells the skills that moved, and leads on, back or to another set', async ({ page, appUrl }) => {

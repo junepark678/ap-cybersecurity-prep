@@ -9,7 +9,7 @@ import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { createSetController, type SetController } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, OpenSet, Prefs, SetPlan, TrainerIndex, TrainerPack } from '../trainer/types';
+import type { EventLog, FoldLearner, OpenSet, Prefs, SetPlan, TrainerIndex } from '../trainer/types';
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
@@ -100,19 +100,10 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : isProgress(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : <Progress place={place} index={backend.index} log={backend.log} clock={backend.clock} go={nav.go} back={nav.back}
-          openItem={heldItem(backend.index)} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={onHome && downloadAttempt} />
+          pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={onHome && downloadAttempt} />
       : <Page key={place} title={trainerText[place]}><p>{trainerText[`${place}Empty`]}</p></Page>}
   </TrainerLayout>;
 }
-
-/** Finds a question in the packs this window has loaded. */
-const heldItem = (index: TrainerIndex) => async (skill: string, item: string) => {
-  const pack = index.packs.find(({ skills }) => skills.includes(skill));
-  if (!pack) return null;
-  const held = window.APCY_DATA?.[`trainer/pack/${pack.id}`] as TrainerPack | undefined;
-  if (!held) throw new Error(`${pack.file} is not loaded`);
-  return held.items.find(({ id }) => id === item) ?? null;
-};
 
 /** Begins a set from a skill's page or the end of another set. */
 async function startSet(sets: SetController, nav: TrainerNav, choice: Omit<SetPlan, 'set'>): Promise<void> {

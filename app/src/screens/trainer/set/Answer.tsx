@@ -16,7 +16,8 @@ export type Given = string | null;
 /** The word, its icon and the feedback for the answer given. The word is announced by the screen, not from here. */
 export function Verdict({ item, given, ok, id, boxRef }: { item: TrainerItem; given: Given; ok: boolean; id: string; boxRef: Ref<HTMLDivElement> }) {
   const grade = gradeAnswer(item.answer, given);
-  const feedback = grade.status === 'not-a-number' ? null : grade.feedback;
+  // The question may have changed since an old answer. Feedback that goes with the other verdict is not about that answer.
+  const feedback = grade.status === (ok ? 'right' : 'wrong') ? grade.feedback : null;
   const { answer } = item;
   return <div ref={boxRef} id={id} class={`TrainerVerdict TrainerVerdict--${ok ? 'right' : 'wrong'}`}>
     <p class="TrainerVerdict__word"><Icon icon={ok ? 'check' : 'close'} />{verdictWord(given, ok)}</p>

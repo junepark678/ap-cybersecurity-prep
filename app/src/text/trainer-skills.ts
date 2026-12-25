@@ -57,11 +57,8 @@ export const skillsText = {
   gone: 'This question has been withdrawn or is not in this copy of the app. Your answer still counts.',
   voided: 'This question was withdrawn because it had a mistake. Your answer to it does not count.',
   changed: 'This question has changed since you answered it.',
-  youAnswered: 'Your answer',
-  youChoseRight: 'Your answer, right',
-  rightAnswer: 'Right answer',
-  dontKnow: 'I don’t know',
-  explanation: 'Explanation',
+  optionGone: 'The option you chose is no longer in this question.',
+  typed: 'You answered {answer}. This question now asks for another kind of answer.',
 
   // The end of a set.
   result: '{right} of {count} right',

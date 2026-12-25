@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { classes } from '../../../components/state';
 import { trainerText } from '../../../text/trainer';
 import { skillsText } from '../../../text/trainer-skills';
 import type { TrainerIndex, TrainerItem } from '../../../trainer/types';
@@ -28,13 +29,15 @@ export function AnswerPage({ entry, index, now, openItem, onBack }: {
   useEffect(() => entry.voided ? undefined : attempt(), [entry.id, entry.voided]);
 
   const failed = !entry.voided && item === 'failed';
-  return <SubPage title={titleOf(index, entry.skill)} class="AnswerPage" onBack={onBack}
+  const passage = !entry.voided && typeof item === 'object' && item?.passage;
+  return <SubPage title={titleOf(index, entry.skill)} class={classes('TrainerSet AnswerPage', passage && 'TrainerSet--split')} onBack={onBack}
     notice={failed ? <Notice action={trainerText.tryAgain} onAction={attempt}>{skillsText.openFailed}</Notice> : null}>
-    <p class="AnswerPage__verdict"><Verdict ok={entry.ok} /><span>{dayName(entry.t, now)}</span></p>
-    {entry.voided || item === null ? <p>{entry.voided ? skillsText.voided : skillsText.gone}</p>
-      : failed ? null : typeof item === 'string' ? <p>{skillsText.opening}</p> : <>
-      {item.rev !== answer.rev ? <p>{skillsText.changed}</p> : null}
-      <ReviewQuestion item={item} answer={answer} />
-    </>}
+    <div class="AnswerPage__about">
+      <p class="AnswerPage__verdict"><Verdict ok={entry.ok} /><span>{dayName(entry.t, now)}</span></p>
+      {entry.voided || item === null ? <p>{entry.voided ? skillsText.voided : skillsText.gone}</p>
+        : failed ? null : typeof item === 'string' ? <p>{skillsText.opening}</p>
+        : item.rev !== answer.rev ? <p>{skillsText.changed}</p> : null}
+    </div>
+    {!entry.voided && item && typeof item === 'object' ? <ReviewQuestion item={item} answer={answer} /> : null}
   </SubPage>;
 }

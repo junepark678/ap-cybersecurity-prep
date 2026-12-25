@@ -60,29 +60,22 @@
   .AnswerRow__about, .AnswerRow__day { color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
   .Verdict { display: inline-flex; align-items: center; gap: 8px; }
   .Verdict .Icon { width: 20px; height: 20px; }
-  .Verdict--right .Icon, .OldOption--right .OldOption__mark { color: var(--trainer-right); }
-  .Verdict--wrong .Icon, .OldOption--wrong .OldOption__mark { color: var(--colour-danger); }
+  .Verdict--right .Icon { color: var(--trainer-right); }
+  .Verdict--wrong .Icon { color: var(--colour-danger); }
 
-  /* An old question. */
-  .AnswerPage .TrainerPage__body > * + * { margin-top: var(--trainer-space-2); }
-  .Trainer .AnswerPage .TrainerPage__body > p { font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
+  /* An old question, drawn as the question screen draws it. It keeps the left edge of the pages beside it. */
+  .AnswerPage { --side: var(--edge); }
+  .AnswerPage :is(.TrainerPassage, .TrainerQuestion) { max-width: var(--trainer-measure); }
+  .AnswerPage__about { display: grid; gap: var(--trainer-space-1); padding-bottom: 20px; }
   .AnswerPage__verdict { display: flex; align-items: center; gap: 16px; }
   .AnswerPage__verdict > :last-child { color: var(--trainer-ink-quiet); }
-  .OldQuestion { max-width: var(--trainer-measure); }
-  .Trainer .OldQuestion > * + * { margin-top: var(--trainer-space-2); }
-  .OldQuestion .Blocks { font: var(--trainer-body)/var(--trainer-body-line) var(--font-ui); }
-  .OldQuestion .OldQuestion__passage .Blocks { font: var(--trainer-reading)/var(--trainer-reading-line) var(--font-reading); }
-  .Trainer .OldOptions { padding: 0; list-style: none; }
-  .OldOption { padding: 12px 14px; border: 1px solid var(--trainer-rule); border-radius: var(--trainer-radius-small); }
-  .OldOption + .OldOption { margin-top: 8px; }
-  .OldOption--right { border-color: var(--trainer-right); background: var(--trainer-right-soft); }
-  .OldOption--wrong { border-color: var(--colour-danger); background: var(--trainer-wrong-soft); }
-  .OldOption__mark { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: var(--trainer-small); font-weight: var(--weight-bold); line-height: var(--trainer-small-line); }
-  .OldOption__mark .Icon { width: 18px; height: 18px; }
-  .OldAnswers { margin: 0; }
-  .OldAnswers dd { margin: 2px 0 0; overflow-wrap: anywhere; }
-  .OldQuestion section { padding-top: var(--trainer-space-1); }
-  .OldQuestion h2 { margin-bottom: var(--trainer-space-1); }
+  .Trainer .AnswerPage__lost { margin-top: 20px; font-weight: var(--weight-medium); }
+  @media (min-width: 800px) {
+    .AnswerPage.TrainerSet--split { grid-template: auto auto auto 1fr / repeat(2, minmax(0, var(--trainer-measure))); }
+    .AnswerPage.TrainerSet--split .AnswerPage__about { grid-column: 1 / -1; padding: 14px 0 0; }
+    .AnswerPage.TrainerSet--split .TrainerPassage { grid-area: 4 / 1; }
+    .AnswerPage.TrainerSet--split .TrainerQuestion { grid-area: 4 / 2; }
+  }
 
   @media (hover: hover) {
     .Progress .TrainerList button:hover:not(:active) { background: var(--trainer-quiet); }
@@ -131,6 +124,5 @@
   @media (forced-colors: active) {
     .BandMark { color: CanvasText; }
     .ProgramFilter__option:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
-    .OldOption--right, .OldOption--wrong { border-width: 2px; }
   }
 }

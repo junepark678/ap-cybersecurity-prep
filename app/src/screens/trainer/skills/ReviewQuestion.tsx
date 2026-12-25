@@ -1,53 +1,40 @@
-import { Icon } from '../../../components';
-import { Blocks, PlanBlocks, type BlocksProps, type PlanBlock } from '../../../render';
-import { classes } from '../../../components/state';
+import { useRef } from 'preact/hooks';
+import { fill } from '../../../text/trainer';
+import { setText } from '../../../text/trainer-set';
 import { skillsText } from '../../../text/trainer-skills';
-import { gradeAnswer } from '../../../trainer/grade';
 import type { AnswerEvent, TrainerItem } from '../../../trainer/types';
+import { Choices, Entry, Verdict } from '../set/Answer';
+import { Content } from '../set/Content';
+import { useScrollStop } from '../set/hooks';
+import { optionOrder } from '../set/question';
+import '../set/Set.css';
 
-/** Cybersecurity has the exam package's blocks; the other programs have the blocks with formulas (ADR 0010 section 3.5). */
-function content(item: TrainerItem, part: string, blocks: TrainerItem['stem']) {
-  const scope = `review-${part}`;
-  return item.skill.startsWith('cy-') ? <Blocks blocks={blocks as BlocksProps['blocks']} scope={scope} exam="" />
-    : <PlanBlocks blocks={blocks as readonly PlanBlock[]} scope={scope} />;
-}
-
-const Mark = ({ right, words }: { right: boolean; words: string }) => <span class="OldOption__mark"><Icon icon={right ? 'check' : 'close'} />{words}</span>;
+const nothing = () => {};
 
 /**
- * A question that was answered before, to read: what was asked, the learner's answer, the right one, the feedback and
- * the explanation. A plain stand-in with the props it needs; the feedback view of the question screen (#532) is to be
- * drawn here instead.
+ * A question that was answered before, to read: as the question screen left it after Check, with the options in the
+ * order they had in that set. Nothing is announced and nothing can be changed.
  */
 export function ReviewQuestion({ item, answer }: { item: TrainerItem; answer: AnswerEvent }) {
+  const passage = useRef<HTMLElement>(null);
+  useScrollStop(passage, item);
   const { answer: key } = item, { given, ok } = answer;
-  // What was given may be no answer to the question as it now is: of another kind, or an option that is gone.
-  const kept = key.kind === answer.kind && (key.kind !== 'choice' || given === null || key.options.some(({ id }) => id === given));
-  const grade = kept ? gradeAnswer(key, given) : null;
-  // The question may have changed since. Feedback that goes with the other verdict is not about this answer.
-  const feedback = grade && grade.status === (ok ? 'right' : 'wrong') ? grade.feedback : null;
-  const unit = key.kind === 'numeric' && key.unit ? ` ${key.unit}` : '';
-  return <article class="OldQuestion">
-    {item.passage ? <div class="OldQuestion__passage">{content(item, 'passage', item.passage)}</div> : null}
-    {content(item, 'stem', item.stem)}
-    {key.kind === 'choice' ? <ul class="OldOptions">{key.options.map(({ id, correct, content: blocks }) => {
-      const chosen = kept && given === id;
-      const words = chosen && correct ? skillsText.youChoseRight : chosen ? skillsText.youAnswered : correct ? skillsText.rightAnswer : null;
-      return <li key={id} class={classes('OldOption', correct && 'OldOption--right', chosen && !correct && 'OldOption--wrong')}>
-        {content(item, id, blocks)}
-        {words ? <Mark right={correct} words={words} /> : null}
-      </li>;
-    })}</ul> : null}
-    {key.kind !== 'choice' || !kept || given === null ? <dl class="OldAnswers">
-      <div class={ok ? 'OldOption OldOption--right' : 'OldOption OldOption--wrong'}>
-        <dt><Mark right={ok} words={ok ? skillsText.youChoseRight : skillsText.youAnswered} /></dt><dd>{given === null ? skillsText.dontKnow : `${given}${unit}`}</dd>
-      </div>
-      {key.kind !== 'choice' && !ok ? <div class="OldOption OldOption--right"><dt><Mark right words={skillsText.rightAnswer} /></dt><dd>{key.accept[0]}{unit}</dd></div> : null}
-    </dl> : null}
-    {feedback ? content(item, 'feedback', [{ type: 'paragraph', text: feedback }]) : null}
-    <section aria-labelledby="review-explanation">
-      <h2 id="review-explanation">{skillsText.explanation}</h2>
-      {content(item, 'explanation', item.explanation)}
-    </section>
-  </article>;
+  // What was given may be no answer to the question as it now is: an option that is gone, or an answer of another kind.
+  const kept = given === null || (key.kind === answer.kind && (key.kind !== 'choice' || key.options.some(({ id }) => id === given)));
+  const verdict = { given, ok, id: `${item.id}-verdict`, boxRef: null };
+  return <>
+    {item.passage ? <section class="TrainerPassage" ref={passage} aria-label={setText.passage}><Content item={item} id="passage" blocks={item.passage} /></section> : null}
+    <div class="TrainerQuestion">
+      <Content item={item} id="stem" blocks={item.stem} />
+      {kept ? null : <p class="AnswerPage__lost">{answer.kind === 'choice' ? skillsText.optionGone : fill(skillsText.typed, { answer: given! })}</p>}
+      {key.kind === 'choice'
+        ? <Choices item={item} order={optionOrder(answer.set, item)} selected={kept ? given : null} locked verdict={verdict} onChoose={nothing} />
+        : kept && given !== null ? <Entry item={item} answer={key} value={given} locked problem={null} fieldRef={null} onType={nothing} onEnter={nothing} /> : null}
+      {kept && (key.kind !== 'choice' || given === null) ? <Verdict item={item} {...verdict} /> : null}
+      <section class="TrainerExplanation" aria-labelledby="review-explanation">
+        <h2 id="review-explanation">{setText.explanation}</h2>
+        <Content item={item} id="explanation" blocks={item.explanation} />
+      </section>
+    </div>
+  </>;
 }
