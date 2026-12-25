@@ -78,6 +78,30 @@ function sound(files: Map<string, string>, bad: number): void {
   expect(new Set(segment.lines.map(line => line.id)).size).toBe(segment.lines.length);
 }
 
+// ---- A new device id ----------------------------------------------------------------------------------------------
+
+it('takes a new id whose file is in place although the replace failed, and not one whose file is not', async () => {
+  const base = fakePrivateStore();
+  let fault: 'after' | 'before' | null = null;
+  const store: PrivateStore = {
+    ...base,
+    async replace(path, text, expectedSize) {
+      if (fault !== 'before') await base.replace(path, text, expectedSize);
+      if (fault) throw nativeFailure('io');
+    }
+  };
+  const log = await open(store);
+  const first = log.dev;
+  fault = 'after';
+  const second = await log.rotateDevice();
+  expect(second).not.toBe(first);
+  expect(base.files.get('trainer/device.json')).toContain(second);
+  expect(ofType(log, 'device').some(line => line.dev === second)).toBe(true);
+  fault = 'before';
+  await expect(log.rotateDevice()).rejects.toMatchObject({ code: 'io' });
+  expect(log.dev).toBe(second);
+});
+
 // ---- The fixtures of section 3.6 ----------------------------------------------------------------------------------
 
 interface Expected {

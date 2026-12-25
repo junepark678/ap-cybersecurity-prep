@@ -29,7 +29,9 @@ interface Device {
   answer(): Promise<string>;
 }
 
-async function device({ disk = new Map(), replica = new Map(), gate = direct }: { disk?: Disk; replica?: Disk; gate?: Gate } = {}): Promise<Device> {
+interface Setup { disk?: Disk; replica?: Disk; gate?: Gate; listed?: (mtime: number) => number }
+
+async function device({ disk = new Map(), replica = new Map(), gate = direct, listed }: Setup = {}): Promise<Device> {
   const ops: Op[] = [], refused: string[] = [];
   const counted: Gate = (op, effect, tear) => {
     ops.push(op);
@@ -37,12 +39,12 @@ async function device({ disk = new Map(), replica = new Map(), gate = direct }: 
   };
   const clock = (): number => now;
   const store = privateStore(disk, tick, counted);
-  const folder = syncFolder({ disk: replica, own: disk, clock: tick, gate: counted, refused: path => refused.push(path) });
+  const folder = syncFolder({ disk: replica, own: disk, clock: tick, gate: counted, listed, refused: path => refused.push(path) });
   const log = await openEventLog(store, clock, hex, async () => ({ name: 'Test device', platform: 'linux', app: '1', tz: 'UTC' }));
   return {
     disk, replica, log, folder, ops, refused,
     sync: createSync({ log, store, folder, clock }),
-    restart: () => device({ disk, replica, gate }),
+    restart: () => device({ disk, replica, gate, listed }),
     answer: async () => (await log.append(answer())).id
   };
 }
@@ -57,6 +59,10 @@ const month = (of: Device): string => `${dir(of)}${new Date(now).toISOString().s
 const carryOf = (by: Device, dev: string): string => `${dir(by)}carry-${dev}.jsonl`;
 const writes = (of: Device): string[] => of.ops.filter(op => op.path.startsWith('folder/') && (op.call === 'append' || op.call === 'replace')).map(op => op.path);
 const reads = (of: Device): Op[] => of.ops.filter(op => op.call === 'read');
+const missingIn = (of: Device): unknown => (JSON.parse(of.disk.get('trainer/sync.json')!.text) as { missing: unknown }).missing;
+/** Every line `of` holds from `dev` is in its carry file for it. */
+const carried = (of: Device, dev: string): boolean => of.log.stored().filter(line => line.dev === dev)
+  .every(({ raw }) => of.replica.get(carryOf(of, dev))?.text.includes(`${raw}\n`));
 
 /** Two devices that have each answered once and hold each other's records. */
 async function pair(): Promise<[Device, Device]> {
@@ -331,6 +337,134 @@ describe('repairing the folder', () => {
   });
 });
 
+describe('"Write everything I have"', () => {
+  /** Two devices, of which `a` has imported what `b` wrote and then lost it from its folder. */
+  async function lost(setup: Setup): Promise<[Device, Device]> {
+    const a = await device(setup), b = await device();
+    await b.answer();
+    await b.answer();
+    await b.sync.run();
+    deliver(b, a);
+    await a.sync.run();
+    a.replica.delete(month(b));
+    return [a, b];
+  }
+
+  it('fails when an older carry file arrives before the write, and keeps the lines due until they are seen', async () => {
+    let arrive: (() => void) | null = null;
+    const [a, b] = await lost({
+      // Between the scan and the replacement.
+      gate: (op, effect, tear) => {
+        if (op.call === 'replace' && op.path.includes('/carry-')) { arrive?.(); arrive = null; }
+        return direct(op, effect, tear);
+      }
+    });
+    const path = carryOf(a, b.log.dev), older = `${b.log.lines()[0].raw}\n`;
+    arrive = () => a.replica.set(path, { text: older, mtime: tick() });
+    const { passedAt } = a.sync.state;
+    now += 1000;
+    await a.sync.writeEverything();
+    expect(a.replica.get(path)!.text).toBe(older);
+    expect(a.sync.state).toMatchObject({ error: 'io', passedAt });
+    expect(missingIn(a)).toEqual({ [b.log.dev]: 0 });
+    // An ordinary pass, with no day gone by.
+    await a.sync.run();
+    expect(carried(a, b.log.dev)).toBe(true);
+    expect(a.sync.state).toMatchObject({ error: null, passedAt: now });
+    await a.sync.run();
+    expect(missingIn(a)).toEqual({});
+  });
+
+  it.each(['io', 'size-mismatch'] as const)('is still owed after a write refused with %s, also across a restart', async code => {
+    let broken = true;
+    const [a, b] = await lost({
+      gate: (op, effect, tear) => broken && op.call === 'replace' && op.path.includes('/carry-')
+        ? Promise.reject(failure(code)) : direct(op, effect, tear)
+    });
+    await a.sync.writeEverything();
+    expect(a.sync.state.error).toBe('io');
+    const again = await a.restart();
+    // Every retry of an asked-for write that does not go through shows too.
+    await again.sync.run();
+    expect(again.sync.state).toMatchObject({ error: 'io', passedAt: null });
+    broken = false;
+    await again.sync.run();
+    expect(again.sync.state.error).toBeNull();
+    expect(carried(again, b.log.dev)).toBe(true);
+  });
+
+  it('counts a month of its own that could not be written as a failure', async () => {
+    let broken = false;
+    const a = await device({
+      gate: (op, effect, tear) => broken && op.call === 'append' && op.path.startsWith('folder/')
+        ? Promise.reject(failure('size-mismatch')) : direct(op, effect, tear)
+    });
+    await a.sync.run();
+    await a.answer();
+    broken = true;
+    await a.sync.writeEverything();
+    expect(a.sync.state.error).toBe('io');
+  });
+
+  it('is not forgotten when the folder is away at the press', async () => {
+    const [a, b] = await lost({});
+    a.folder.state = 'missing';
+    await a.sync.writeEverything();
+    a.folder.state = 'ready';
+    await a.sync.run();
+    expect(carried(a, b.log.dev)).toBe(true);
+  });
+});
+
+describe('a write that finds another size', () => {
+  it('is quiet once and io when it happens again, until it goes through or the file is right', async () => {
+    let refuse = false;
+    const a = await device({
+      gate: (op, effect, tear) => refuse && op.call === 'append' && op.path.startsWith('folder/')
+        ? Promise.reject(failure('size-mismatch')) : direct(op, effect, tear)
+    });
+    const pass = async () => {
+      await a.sync.run();
+      return a.sync.state.error;
+    };
+    await a.sync.run();
+    await a.answer();
+    refuse = true;
+    expect([await pass(), await pass(), await pass()]).toEqual([null, 'io', 'io']);
+    refuse = false;
+    expect(await pass()).toBeNull();
+    await a.answer();
+    refuse = true;
+    expect(await pass()).toBeNull();
+    // The synchroniser brings the file as it should be, so there is nothing left to write.
+    const own = [...a.disk].find(([path]) => path.startsWith('trainer/own/'))![1].text;
+    a.replica.set(month(a), { text: own, mtime: tick() });
+    expect(await pass()).toBeNull();
+    await a.answer();
+    expect(await pass()).toBeNull();
+  });
+});
+
+describe('a change that shows in neither size nor time', () => {
+  it.each(['a day has passed', 'the clock is set back'])('is found once %s', async when => {
+    const a = await device(), b = await device({ listed: () => 0 });
+    await a.answer();
+    await a.sync.run();
+    deliver(a, b);
+    await b.sync.run();
+    const path = month(a);
+    const other = a.replica.get(path)!.text.replace('"ms":1000', '"ms":2000');
+    b.replica.set(path, { text: other, mtime: tick() });
+    const found = () => b.log.stored().some(line => line.raw.includes('"ms":2000'));
+    if (when === 'a day has passed') now += DAY - 1;
+    await b.sync.run();
+    expect(found()).toBe(false);
+    now += when === 'a day has passed' ? 1 : -DAY;
+    await b.sync.run();
+    expect(found()).toBe(true);
+  });
+});
+
 describe('failures', () => {
   it.each(['off', 'missing', 'no-permission', 'read-only'] as const)('stops at a folder that is %s and shows it', async found => {
     const a = await device();
@@ -445,6 +579,8 @@ describe('when passes run', () => {
     expect(passes(a)).toBe(3);
     a.sync.answered();
     a.sync.visible(false);
+    await wait(0);
+    expect(passes(a)).toBe(4);
     await wait(600_000);
     expect(passes(a)).toBe(4);
     a.sync.visible(true);
@@ -453,6 +589,32 @@ describe('when passes run', () => {
     a.sync.stop();
     await wait(600_000);
     expect(passes(a)).toBe(5);
+  });
+
+  it('runs at once when hidden after an answer, also while passes fail, and does not retry', async () => {
+    vi.useFakeTimers();
+    const a = await device({
+      gate: (op, effect, tear) => op.path.startsWith('folder/') && op.call === 'append'
+        ? Promise.reject(failure('no-space')) : direct(op, effect, tear)
+    });
+    const wait = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+    a.sync.visible(true);
+    await wait(0);
+    expect(a.sync.state.error).toBe('no-space');
+    a.sync.answered();
+    a.sync.visible(false);
+    await wait(0);
+    expect(passes(a)).toBe(2);
+    await wait(600_000);
+    a.sync.visible(false);
+    await wait(0);
+    expect(passes(a)).toBe(2);
+    // Hidden with no answer since the last pass began: nothing runs.
+    a.sync.visible(true);
+    await wait(0);
+    a.sync.visible(false);
+    await wait(600_000);
+    expect(passes(a)).toBe(3);
   });
 
   it('retries a failed write with a delay that doubles, and goes back to a minute after success', async () => {

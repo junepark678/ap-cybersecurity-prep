@@ -5,7 +5,7 @@
 // this device's directory. Step 7, the report, comes with #539.
 import { NATIVE_ERRORS, type NativeError, type PrivateStore, type SyncFolder } from '../native/types';
 import type { EventLog, Line } from '../trainer/types';
-import { WAIT, absentDevices, carry, noteMissing } from './carry';
+import { WAIT, absentDevices, ask, carry, noteMissing, settleCarries } from './carry';
 import { mirror, type Pass } from './mirror';
 import { codeOf, remember, scan, type FolderFile } from './scan';
 import { readMissing, summarise, writeMissing, type SyncState } from './state';
@@ -24,13 +24,19 @@ export interface Sync {
   subscribe(listener: () => void): () => void;
   /** Runs a pass now, or joins the one that waits for the running one: passes never overlap. Failures are in `state`. */
   run(): Promise<void>;
-  /** The app was started or came to the foreground (true), or left it (false). */
+  /**
+   * The app was started or came to the foreground (true), or left it (false). On leaving with an answer that no pass has
+   * begun after, one runs at once.
+   */
   visible(on: boolean): void;
   /** A question was answered. */
   answered(): void;
   /** Call after the folder's `pick` or `forget`: every file is read again, now. */
   folderChanged(): Promise<void>;
-  /** "Write everything I have": lines missing from the folder are written now instead of after a day. */
+  /**
+   * "Write everything I have": lines missing from the folder are written now instead of after a day, and until they are
+   * seen there. A write that does not go through shows as an error.
+   */
   writeEverything(): Promise<void>;
   stop(): void;
 }
@@ -43,12 +49,17 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
   let known = new Map<string, FolderFile>();
   let missing: Map<string, number> | null = null;
   let unsaved = false;
-  let reread = false, everything = false;
+  let reread = false;
+  // How often "Write everything I have" was pressed, and how many of those presses a pass has noted in `missing`.
+  let pressed = 0, noted = 0;
+  /** When every file was last read, so that a change that shows in neither size nor time is found within a day. */
+  let readAll = 0;
+  const mismatched = new Set<string>();
   // Both only spare work on a pass with nothing new.
   let summarised: readonly Line[] | null = null;
   let presence: { stored: readonly Line[]; files: FolderFile[]; dev: string; absent: Set<string> } | null = null;
 
-  async function missingLines(pass: Pass, force: boolean): Promise<void> {
+  async function missingLines(pass: Pass, press: number): Promise<void> {
     const stored = log.stored();
     const files = [...pass.files.values()];
     if (!presence || presence.stored !== stored || presence.dev !== log.dev
@@ -58,12 +69,20 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     missing ??= await readMissing(store);
     const now = clock();
     if (noteMissing(missing, presence.absent, now)) unsaved = true;
+    if (pass.forced) {
+      if (ask(missing, presence.absent)) unsaved = true;
+      noted = press;
+    }
     if (unsaved) await writeMissing(store, missing).then(() => { unsaved = false; }, pass.fail);
-    const due = [...presence.absent].filter(dev => force || now - missing!.get(dev)! >= WAIT);
-    await carry(pass, stored, due.sort());
+    settleCarries(mismatched, presence.absent);
+    const due = [...presence.absent].filter(dev => now - missing!.get(dev)! >= WAIT);
+    await carry(pass, stored, due.sort(), missing);
   }
 
-  async function sync(pass: Pass, force: boolean): Promise<void> {
+  async function sync(pass: Pass, press: number): Promise<void> {
+    const now = clock();
+    if (now < readAll || now - readAll >= WAIT) known = new Map();
+    const all = !known.size;
     const scanned = await scan(folder, known, pass.fail);
     pass.files = scanned.files;
     // The log may still have a late write of its own to take in, which would otherwise pass for another device's.
@@ -78,21 +97,26 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     }
     await log.importLines(scanned.fresh.flatMap(([, file]) => file.lines));
     pass.known = known = remember(pass.files);
+    if (all) readAll = now;
     await mirror(pass);
-    await missingLines(pass, force);
+    await missingLines(pass, press);
   }
 
   async function runPass(): Promise<void> {
     clearTimeout(period);
+    clearTimeout(soon);
+    soon = undefined;
+    unsent = false;
     const failures: unknown[] = [];
-    const force = everything;
-    if (reread) known = new Map();
-    reread = everything = false;
+    const press = pressed, forced = press > noted;
+    if (reread || forced) known = new Map();
+    reread = false;
     let { folder: found, label } = state;
     try {
       ({ state: found, label } = await folder.status());
       if (found === 'ready') {
-        await sync({ log, store, folder, files: new Map(), known, fail: error => { failures.push(error); } }, force);
+        const fail = (error: unknown): void => { failures.push(error); };
+        await sync({ log, store, folder, files: new Map(), known, fail, forced, mismatched }, press);
       } else {
         known = new Map();
       }
@@ -113,7 +137,7 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     for (const listener of listeners) listener();
   }
 
-  let shown = false, failed = 0;
+  let shown = false, unsent = false, failed = 0;
   let period: ReturnType<typeof setTimeout> | undefined, soon: ReturnType<typeof setTimeout> | undefined;
   let tail = Promise.resolve();
   let waiting: Promise<void> | null = null;
@@ -144,10 +168,17 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
     run,
     visible(on) {
       shown = on;
-      if (on) void run();
-      else clearTimeout(period);
+      if (on) {
+        void run();
+        return;
+      }
+      clearTimeout(period);
+      // A phone freezes a hidden app within seconds, so the last answer goes out now, also after failed passes. No retry
+      // follows while hidden.
+      if (unsent) void run();
     },
     answered() {
+      unsent = true;
       // While passes fail, the retry that is planned stands.
       if (failed || soon !== undefined) return;
       soon = setTimeout(() => {
@@ -160,7 +191,7 @@ export function createSync({ log, store, folder, clock }: SyncOptions): Sync {
       return run();
     },
     writeEverything() {
-      reread = everything = true;
+      pressed++;
       return run();
     },
     stop() {

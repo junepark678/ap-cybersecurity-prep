@@ -37,9 +37,11 @@ interface Rules {
   inPlace: boolean;
   clock: () => number;
   gate: Gate;
+  /** The time `list` gives for a file last written at `mtime`. */
+  listed?(mtime: number): number;
 }
 
-function store({ name, disk, readable, writable, reach, inPlace, clock, gate }: Rules): PrivateStore {
+function store({ name, disk, readable, writable, reach, inPlace, clock, gate, listed = mtime => mtime }: Rules): PrivateStore {
   const put = (path: string, text: string): void => {
     disk.set(path, { text, mtime: clock() });
   };
@@ -69,7 +71,7 @@ function store({ name, disk, readable, writable, reach, inPlace, clock, gate }: 
 
   return {
     list: () => call('list', '', () => [...disk].filter(([path]) => readable(path))
-      .map(([path, { text, mtime }]) => ({ path, size: text.length, mtime }))),
+      .map(([path, { text, mtime }]) => ({ path, size: text.length, mtime: listed(mtime) }))),
     read: (path, offset, max) => call('read', path, () => {
       const file = disk.get(path);
       if (!file) throw failure('missing');
@@ -105,11 +107,13 @@ export interface FolderOptions {
   gate?: Gate;
   /** Told of every write refused as outside this device's own names. */
   refused?: (path: string) => void;
+  /** Some providers give whole seconds, or one time for every file. */
+  listed?: (mtime: number) => number;
 }
 
 export type FakeFolder = SyncFolder & { state: FolderState };
 
-export function syncFolder({ disk, own, clock, platform = 'linux', gate = direct, refused = () => {} }: FolderOptions): FakeFolder {
+export function syncFolder({ disk, own, clock, platform = 'linux', gate = direct, refused = () => {}, listed }: FolderOptions): FakeFolder {
   const ownId = (): string | null => {
     try {
       const { dev } = JSON.parse(own.get('trainer/device.json')!.text) as { dev: string };
@@ -119,7 +123,7 @@ export function syncFolder({ disk, own, clock, platform = 'linux', gate = direct
     }
   };
   const files = store({
-    name: 'folder', disk, clock, gate, inPlace: platform === 'android',
+    name: 'folder', disk, clock, gate, listed, inPlace: platform === 'android',
     readable: path => FOLDER_READ_PATH.test(path),
     writable: path => {
       const dev = ownId();

@@ -193,7 +193,13 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
 
   async function takeNewId(): Promise<void> {
     const next = random(8);
-    await store.replace(DEVICE_PATH, `${asciiJson({ v: 1, dev: next })}\n`);
+    const text = `${asciiJson({ v: 1, dev: next })}\n`;
+    try {
+      await store.replace(DEVICE_PATH, text);
+    } catch (error) {
+      // The new file may be in place all the same, and the native side goes by what it says.
+      if (await readPrivate(store, DEVICE_PATH).catch(() => '') !== text) throw error;
+    }
     dev = next;
     described = false;
   }
