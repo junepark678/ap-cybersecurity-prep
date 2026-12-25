@@ -1,0 +1,15 @@
+schema_version: 1
+id: triangle
+kind: geometry
+title: Right triangle PQR
+scale: 20
+points:
+  - {id: P, x: 0, y: 0, label: P}
+  - {id: Q, x: 15, y: 0, label: Q}
+  - {id: R, x: 15, y: 8, label: R}
+segments:
+  - {from: P, to: Q, label: "15"}
+  - {from: Q, to: R, label: "8"}
+  - {from: R, to: P, label: "17"}
+angles:
+  - {at: Q, from: P, to: R, right: true}

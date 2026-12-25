@@ -10,7 +10,7 @@ import { useSync } from './SyncNotice';
 import './Sync.css';
 
 /** Draws what stands between backticks as a name to look for. */
-const Words = ({ children }: { children: string }) => <>{children.split('`').map((part, k) => k % 2 ? <code key={k}>{part}</code> : part)}</>;
+export const Words = ({ children }: { children: string }) => <>{children.split('`').map((part, k) => k % 2 ? <code key={k}>{part}</code> : part)}</>;
 
 const answersOf = (count: number): string =>
   count === 0 ? syncText.noAnswers : count === 1 ? syncText.oneAnswer : fill(syncText.answers, { count: count.toLocaleString() });

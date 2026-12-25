@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="404.88" height="308" viewBox="0 0 404.88 308" role="img" font-family="sans-serif" font-size="14">
+<title>Circle with center O and line PT</title>
+<rect width="404.88" height="308" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="22" data-xmin="-9.4036" data-ymax="5">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Circle with center O and line PT</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="O" cx="250.88" cy="158" r="110"/>
+<line class="segment" data-from="O" data-to="T" x1="250.88" y1="158" x2="250.88" y2="268"/>
+<line class="segment" data-from="P" data-to="T" x1="44" y1="268" x2="250.88" y2="268"/>
+<line class="segment" data-from="O" data-to="P" x1="250.88" y1="158" x2="44" y2="268"/>
+<path class="angle-arc" data-at="P" data-from="T" data-to="O" d="M 64 268 A 20 20 0 0 0 61.66 258.61"/>
+<path class="angle-arc" data-at="O" data-from="P" data-to="T" d="M 233.22 167.39 A 20 20 0 0 0 250.88 178"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="O" cx="250.88" cy="158" r="3"/>
+<circle class="vertex" data-id="T" cx="250.88" cy="268" r="3"/>
+<circle class="vertex" data-id="P" cx="44" cy="268" r="3"/>
+<text class="point-label" data-id="O" x="260.47" y="152.8">O</text>
+<text class="point-label" data-id="T" x="263.24" y="279.57">T</text>
+<text class="point-label" data-id="P" x="30.47" y="276.6">P</text>
+<text class="angle-label" data-at="P" data-from="T" data-to="O" x="78.93" y="264.29">28°</text>
+<text class="angle-label" data-at="O" data-from="P" data-to="T" x="232.34" y="193.86">x°</text>
+</g>
+</g>
+</svg>

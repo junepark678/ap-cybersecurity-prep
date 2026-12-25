@@ -1,0 +1,47 @@
+schema_version: 1
+skill: sat-m-gt-03
+rev: 1
+title: Right triangles and trigonometry
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'First find the right angle: the side across from it is the hypotenuse, the longest. With two sides known, the squares of the legs add to the square of the hypotenuse. With an angle, name the other sides opposite and adjacent: sine is opposite over hypotenuse, cosine adjacent over hypotenuse, tangent opposite over adjacent.'
+  - type: paragraph
+    text: 'Sides of a 45-45-90 triangle are x, x, x√2, and of a 30-60-90 triangle x, x√3, 2x. The sine of an angle is the cosine of its complement.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A right triangle has a hypotenuse of length 13 and a leg of length 12. What is the tangent of the angle opposite the leg of length 12?'
+      - type: paragraph
+        text: '1. 5/12'
+      - type: paragraph
+        text: '2. 12/13'
+      - type: paragraph
+        text: '3. 12/5'
+      - type: paragraph
+        text: '4. 5/13'
+    steps:
+      - do: [{type: paragraph, text: 'The other leg is 5, since 169 - 144 = 25. Opposite over adjacent is 12/5, choice 3.'}]
+        why: 'A tangent uses the two legs, so find the missing one first.'
+      - do: [{type: paragraph, text: 'Rule out 5/12. It is adjacent over opposite.'}]
+        why: 'It is the tangent of the other acute angle.'
+      - do: [{type: paragraph, text: 'Rule out 12/13. It is the sine of the angle.'}]
+        why: 'The tangent does not use the hypotenuse.'
+      - do: [{type: paragraph, text: 'Rule out 5/13. It is the cosine of the angle.'}]
+        why: 'It is also the sine of the other acute angle.'
+    answer: [{type: paragraph, text: '12/5, choice 3.'}]
+traps:
+  - id: pythagoras-slip
+    wrong: 'Add or subtract the sides themselves, add where you should subtract, or leave the answer squared.'
+    right: 'Write the squares, decide which side is the hypotenuse, and take the root at the end.'
+  - id: ratio-mixed
+    wrong: 'Take the wrong pair of sides for a ratio, turn it upside down, or scale it with the triangle.'
+    right: 'Stand at the angle asked about and label opposite, adjacent and hypotenuse.'
+  - id: special-mixed
+    wrong: 'Swap √2 and √3, or give the longer side to the smaller angle.'
+    right: 'Write the pattern of the triangle under its angles before you use it.'
+  - id: wrong-quantity
+    wrong: 'Stop at a side on the way, use a slanted side as a height, or leave out the half of an area.'
+    right: 'Reread the last sentence and name the length or area it asks for.'
+checks: [sat-m-gt-03-s02, sat-m-gt-03-s05]
+see_also: []
