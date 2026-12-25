@@ -45,13 +45,19 @@ function best<T>(candidates: readonly T[], id: (candidate: T) => string, set: st
 
 /** Rule 5's fallback and rule 6. `items` must not be empty. */
 function chooseItem(items: readonly PoolItem[], level: number, state: LearnerState, set: string, asOf: number): PoolItem {
-  const order = [0, 1, 2].sort((a, b) => Number(a > level) - Number(b > level) || Math.abs(a - level) - Math.abs(b - level));
-  const d = order.map(i => LEVELS[i]).find(wanted => items.some(item => item.d === wanted));
-  return best(items.filter(item => item.d === d), item => item.item, set, ({ item }) => {
+  // Fresh: unseen, at least 30 days old, or 3 days old after a miss.
+  const fresh = ({ item }: PoolItem): boolean => {
     const seen = state.seen.get(item);
-    if (!seen) return [0, 0];
-    const age = asOf - seen.t;
-    return [age >= 30 * DAY || (!seen.ok && age >= 3 * DAY) ? 1 : 2, seen.t];
+    return !seen || asOf - seen.t >= (seen.ok ? 30 : 3) * DAY;
+  };
+  // The level asked, then the lower ones, then the higher: the first with a fresh item, or failing that with any item.
+  const order = [0, 1, 2].sort((a, b) => Number(a > level) - Number(b > level) || Math.abs(a - level) - Math.abs(b - level))
+    .map(i => LEVELS[i]);
+  const first = (list: readonly PoolItem[]) => order.find(wanted => list.some(item => item.d === wanted));
+  const d = first(items.filter(fresh)) ?? first(items);
+  return best(items.filter(item => item.d === d), item => item.item, set, entry => {
+    const seen = state.seen.get(entry.item);
+    return seen ? [fresh(entry) ? 1 : 2, seen.t] : [0, 0];
   });
 }
 
@@ -70,8 +76,8 @@ function bucketRank(bucket: Bucket, skill: Skill, state: LearnerState, asOf: num
     // A step stamped ahead by a fast clock ranks last (section 3.8).
     return dueReason(known, asOf) === 'clock' ? [1, 0] : [0, -(asOf - known.dueAt!) / (Math.max(1, LADDER_DAYS[known.step]) * DAY)];
   }
-  if (bucket === 'new') return [state.prefs.stars.includes(skill.id) ? 0 : 1, skill.order];
-  return [];
+  if (bucket === 'new') return [state.prefs.stars.includes(skill.id) ? 0 : 1, known.n, skill.order];
+  return [known.lastT ?? 0];
 }
 
 /** Rule 2: the programs, the one furthest below its share of the recent answers first. */
@@ -137,7 +143,8 @@ export function nextPick(
 
   const candidates = skills.filter(skill => available(skill.id));
   const programs = PROGRAMS.filter(program => skills.some(skill => skill.program === program));
-  const slot = RHYTHM[done.length % RHYTHM.length];
+  // The set id says where in the rhythm a set starts, so that short sets reach every slot over time.
+  const slot = RHYTHM[(fnv1a(plan.set) + done.length) % RHYTHM.length];
   const buckets = [slot, ...FALLBACK.filter(bucket => bucket !== slot)];
   // Rule 4: without the last two skills, then allowing the older one, then both.
   const last = done[done.length - 1]?.skill, older = done[done.length - 2]?.skill;

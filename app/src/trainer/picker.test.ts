@@ -13,7 +13,10 @@ const full = syntheticIndex();
 const only = (...skills: string[]) => syntheticIndex(skill => skills.includes(skill.id) ? FULL[skill.program] : null);
 const supply = (skills: Record<string, Partial<Supply>>) =>
   syntheticIndex(skill => skills[skill.id] ? { hand: 0, templates: 0, levels: [], ...skills[skill.id] } : null);
-const plan = (over: Partial<SetPlan> = {}): SetPlan => ({ set: '1'.repeat(32), mode: 'quick', minutes: 5, program: null, skills: [], ...over });
+/** A set id whose rhythm starts at `offset` (rule 3). */
+const setAt = (offset: number) => Array.from({ length: 200 }, (_, i) => i.toString(16).padStart(32, '0'))
+  .find(set => fnv1a(set) % 10 === offset)!;
+const plan = (over: Partial<SetPlan> = {}): SetPlan => ({ set: setAt(0), mode: 'quick', minutes: 5, program: null, skills: [], ...over });
 const done = (pick: Pick, ok = true, d: DoneAnswer['d'] = 'm'): DoneAnswer => ({ item: pick.item, skill: pick.skill, d, ok, why: pick.why });
 const [A, B, C, D, E] = ['sat-rw-i-01', 'sat-rw-i-02', 'sat-rw-i-03', 'sat-rw-c-01', 'sat-rw-c-02'];
 const weak = (strength: number): Partial<SkillState> => ({ n: 3, band: strength < 0.5 ? 'shaky' : 'building', strength, step: 2, dueAt: NOW + 2 * DAY });
@@ -85,6 +88,23 @@ describe('slot', () => {
   it('follows the rhythm, taking the lowest strength, the most overdue and the first new skill', () => {
     expect(play(state, index, 4).map(({ skill, why }) => [skill, why]))
       .toEqual([[A, 'weak'], [C, 'due'], [B, 'weak'], [D, 'new']]);
+  });
+  it('starts the rhythm where the set id says, so a short set can begin at any slot', () => {
+    const all = fakeLearner(index, { [A]: weak(0.4), [B]: due(3), [E]: solid });
+    expect(Array.from({ length: 10 }, (_, offset) => ask(all, index, { set: setAt(offset) })!.why))
+      .toEqual(['weak', 'due', 'weak', 'new', 'due', 'weak', 'due', 'new', 'weak', 'stretch']);
+    expect(play(all, index, 2, { set: setAt(9) }).map(pick => pick.why)).toEqual(['stretch', 'weak']);
+  });
+  it('takes the new skill with the fewest answers', () => {
+    const some = fakeLearner(index, { [A]: { n: 2 }, [B]: { n: 1 } });
+    expect(ask(some, index, { set: setAt(3) })!.skill).toBe(C);
+  });
+  it('takes the solid skill left longest for a stretch', () => {
+    const last = (days: number): Partial<SkillState> => ({ ...solid, lastT: NOW - days * DAY });
+    const all = fakeLearner(index, { [A]: last(1), [B]: last(9), [C]: last(3), [D]: last(5), [E]: last(2) });
+    expect(ask(all, index, { set: setAt(9) })).toMatchObject({ skill: B, why: 'stretch' });
+    all.skills.get(B)!.lastT = NOW;
+    expect(ask(all, index, { set: setAt(9) })).toMatchObject({ skill: D, why: 'stretch' });
   });
   it('fills an empty slot from weak, due, new and stretch in that order', () => {
     expect(ask(fakeLearner(index, { [A]: solid, [B]: solid, [C]: due(1), [D]: solid }), index)).toMatchObject({ why: 'due' });
@@ -160,18 +180,32 @@ describe('difficulty and item', () => {
     expect(one(0.6, levels('h'))).toBe('h');
     expect(one(0.9, levels('e', 'm'))).toBe('m');
   });
+  const medium = [1, 2, 3, 4].map(n => `${A}-s0${n}`);
+  /** `seen[i]` says how many days ago item `i` was answered, and whether rightly. */
+  const chosen = (index: TrainerIndex, items: string[], seen: ([number, boolean] | null)[]) => {
+    const state = fakeLearner(index, { [A]: weak(0.6) });
+    seen.forEach((entry, i) => { if (entry) state.seen.set(items[i], { t: NOW - entry[0] * DAY, ok: entry[1] }); });
+    return items.indexOf(ask(state, index, { skills: [A] })!.item);
+  };
+
   it('takes unseen items first, then the oldest that may come back, then the oldest', () => {
-    const index = supply({ [A]: { hand: 12 } });
-    const items = ['s02', 's05', 's08', 's11'].map(n => `${A}-${n}`); // the medium ones
-    const chosen = (seen: ([number, boolean] | null)[]) => {
-      const state = fakeLearner(index, { [A]: weak(0.6) });
-      seen.forEach((entry, i) => { if (entry) state.seen.set(items[i], { t: NOW - entry[0] * DAY, ok: entry[1] }); });
-      return items.indexOf(ask(state, index, { skills: [A] })!.item);
-    };
-    expect(chosen([[40, true], [40, true], null, [40, true]])).toBe(2);
-    expect(chosen([[29, true], [31, true], [35, true], [2, false]])).toBe(2);
-    expect(chosen([[29, true], [2, false], [3, false], [1, true]])).toBe(2);
-    expect(chosen([[9, true], [2, false], [12, true], [1, true]])).toBe(2);
+    const index = { ...only(A), pools: { [A]: medium.map(id => ({ id, rev: 1, d: 'm' as const, s: 60 })) } };
+    const of = (seen: ([number, boolean] | null)[]) => chosen(index, medium, seen);
+    expect(of([[40, true], [40, true], null, [40, true]])).toBe(2);
+    expect(of([[29, true], [31, true], [35, true], [2, false]])).toBe(2);
+    expect(of([[29, true], [2, false], [3, false], [1, true]])).toBe(2);
+    expect(of([[9, true], [2, false], [12, true], [1, true]])).toBe(2);
+  });
+  it('counts a level with nothing fresh as empty, and keeps to the level asked when none has any', () => {
+    const items = [`${A}-s01`, `${A}-s02`, `${A}-s03`]; // easy, medium, hard; medium is asked
+    const index = supply({ [A]: { hand: 3 } });
+    const of = (...seen: ([number, boolean] | null)[]) => chosen(index, items, seen);
+    expect(of(null, [1, true], null)).toBe(0);
+    expect(of([1, true], [1, true], null)).toBe(2);
+    expect(of([5, true], [1, true], [9, true])).toBe(1);
+    expect(of(null, [3, false], null)).toBe(1);
+    expect(of(null, [2, false], null)).toBe(0);
+    expect(of(null, [30, true], null)).toBe(1);
   });
 });
 
@@ -212,19 +246,22 @@ describe('placement', () => {
   });
   const level = (pick: Pick) => findItem(full, pick.skill, pick.item)!.d;
 
+  const groups = [...new Set(full.skills.filter(skill => skill.program === 'sat-rw').map(skill => skill.group))];
+  const rated = (...rates: number[]) => {
+    const state = fakeLearner(full);
+    groups.forEach((group, i) => state.groupRate.set(group, rates[i]));
+    return state;
+  };
+
   it('goes next to the group whose rate is nearest one half', () => {
-    const rates = [0.9, 0.8, 0.45, 0.2]; // by group, in curriculum order
-    const groups = [...new Set(full.skills.filter(skill => skill.program === 'sat-rw').map(skill => skill.group))];
-    const state = fakeLearner(full, Object.fromEntries(full.skills.filter(skill => skill.program === 'sat-rw')
-      .map(skill => [skill.id, { strength: rates[groups.indexOf(skill.group)] }])));
-    expect(groupOf(play(state, full, 5, placement('sat-rw'))[4].skill)).toBe(groups[2]);
+    expect(groupOf(play(rated(0.9, 0.8, 0.45, 0.2), full, 5, placement('sat-rw'))[4].skill)).toBe(groups[2]);
   });
   it('breaks a tie by curriculum order, and moves the group\'s level with its last answer', () => {
-    // Right and wrong on one medium question are equally far from 0.5.
-    const picks = play(fakeLearner(full), full, 5, placement('sat-rw'), i => i !== 2);
-    expect(groupOf(picks[4].skill)).toBe(groupOf(picks[0].skill));
+    const state = rated(0.75, 0.25, 0.9, 0.8); // the first two are equally far from 0.5
+    const picks = play(state, full, 5, placement('sat-rw'));
+    expect(groupOf(picks[4].skill)).toBe(groups[0]);
     expect([level(picks[0]), level(picks[4])]).toEqual(['m', 'h']);
-    const wrong = play(fakeLearner(full), full, 5, placement('sat-rw'), i => i !== 0);
+    const wrong = play(state, full, 5, placement('sat-rw'), i => i !== 0);
     expect([level(wrong[0]), level(wrong[4])]).toEqual(['m', 'e']);
   });
   it('counts what the learner did before the set', async () => {

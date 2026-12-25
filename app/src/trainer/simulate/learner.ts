@@ -34,6 +34,8 @@ export interface Learner {
   programs?: Partial<Record<Program, { on: boolean; exam: string | null }>>;
   /** Records the learner starts with. */
   history?: NewEvent[];
+  /** Programs the learner takes a placement set in, just before the first day. */
+  placement?: Program[];
 }
 export interface Asked { day: number; set: number; position: number; pick: Pick; d: Difficulty; ok: boolean; t: number }
 
@@ -52,6 +54,26 @@ export async function practise(learner: Learner, index: TrainerIndex, days: numb
     random: bytes => (++ids).toString(16).padStart(bytes * 2, '0')
   });
   const abilities = new Map(index.skills.map(skill => [skill.id, learner.ability(skill.id, random)]));
+  /** Answers the set on screen to its end, telling `record` about each question. */
+  async function answer(record: (question: Omit<Asked, 'day' | 'set'>) => void): Promise<void> {
+    for (let view = controller.view(); view.phase === 'question'; view = controller.view()) {
+      const { pick, n } = view;
+      const { d } = findItem(index, pick.skill, pick.item)!;
+      const ability = abilities.get(pick.skill)!;
+      const ok = random() < chance(ability, d);
+      now += Math.round(between(random, 30_000, 90_000));
+      await controller.check({ kind: 'choice', given: ok ? 'a' : 'b', ok });
+      record({ position: n - 1, pick, d, ok, t: now });
+      abilities.set(pick.skill, ability + learner.learns * (1 - ability));
+      now += 10_000; // reading the feedback
+      await controller.next();
+    }
+  }
+  for (const [nth, program] of (learner.placement ?? []).entries()) {
+    now = START - (6 - nth) * 3_600_000;
+    await controller.start({ mode: 'placement', minutes: 5, program, skills: [] });
+    await answer(() => {});
+  }
   const asked: Asked[] = [];
   let sets = 0;
   for (let day = 0; day < days; day++) {
@@ -60,18 +82,7 @@ export async function practise(learner: Learner, index: TrainerIndex, days: numb
       const choice: Omit<SetPlan, 'set'> = { mode: 'quick', minutes, program: null, skills: [] };
       if (!await controller.start(choice)) continue;
       sets++;
-      for (let view = controller.view(); view.phase === 'question'; view = controller.view()) {
-        const { pick, n } = view;
-        const { d } = findItem(index, pick.skill, pick.item)!;
-        const ability = abilities.get(pick.skill)!;
-        const ok = random() < chance(ability, d);
-        now += Math.round(between(random, 30_000, 90_000));
-        await controller.check({ kind: 'choice', given: ok ? 'a' : 'b', ok });
-        asked.push({ day, set: sets, position: n - 1, pick, d, ok, t: now });
-        abilities.set(pick.skill, ability + learner.learns * (1 - ability));
-        now += 10_000; // reading the feedback
-        await controller.next();
-      }
+      await answer(question => asked.push({ day, set: sets, ...question }));
     }
   }
   return asked;

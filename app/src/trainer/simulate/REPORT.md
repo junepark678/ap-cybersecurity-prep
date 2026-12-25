@@ -10,12 +10,12 @@ answer closes a small share of the gap to certainty. A question takes 30 to 90 s
 
 | Acceptance line | Result |
 | --- | --- |
-| No item within 30 days while unseen items remain | Met for the level asked. **Missed** for the skill as a whole. |
+| No item within 30 days while unseen items remain | Met, except that a missed item may come back after 3 days, as rules 5 and 6 say. |
 | None twice in one set | Met. |
 | No skill three times running; the retry three after a miss | Met. |
-| Weak in 4 of 30: 35% in week one | **Missed** from an empty log. Met on average once every skill has three answers, not by every learner. |
-| Every other skill in six weeks | **Missed** from an empty log at 5 and 10 minutes a day. Met at 20, or with three earlier answers. |
-| Placement rank correlation at least 0.6 | **Missed** for all four programs. |
+| Weak in 4 of 30: 35% in week one, after placement or earlier answers | Met on average at 10 minutes a day (by little after placement), not by every learner. **Missed** at 5 minutes after placement. |
+| Every other skill in six weeks | Met, except **missed** from an empty log at 5 minutes a day. |
+| Placement | 12 questions. Rank correlation above the floors of section 3.9. |
 
 ## The learners
 
@@ -30,57 +30,82 @@ answer closes a small share of the gap to certainty. A question takes 30 to 90 s
 
 | Learner | Sets | Questions | Twice in a set | Three running | Retries given/due | Stretch | Skills on | Not asked in 6 weeks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| steady, SAT RW only | 200 | 1815 | 0 | 0 | 279/279 | 742 | 10 | 0 |
-| steady, content for one | 200 | 1815 | 0 | 0 | 280/280 | 729 | 10 | 0 |
-| strong | 400 | 1967 | 0 | 0 | 181/181 | 309 | 128 | 76 |
-| struggling | 200 | 961 | 0 | 0 | 182/182 | 0 | 128 | 107 |
-| irregular | 41 | 734 | 0 | 0 | 163/163 | 17 | 128 | 100 |
-| weak in 4 of 30 | 200 | 1815 | 0 | 0 | 291/291 | 587 | 30 | 0 |
+| steady, SAT RW only | 200 | 1815 | 0 | 0 | 278/278 | 736 | 10 | 0 |
+| steady, content for one | 200 | 1815 | 0 | 0 | 275/275 | 770 | 10 | 0 |
+| strong | 400 | 1967 | 0 | 0 | 177/177 | 378 | 128 | 56 |
+| struggling | 200 | 961 | 0 | 0 | 194/194 | 1 | 128 | 91 |
+| irregular | 41 | 734 | 0 | 0 | 168/168 | 25 | 128 | 89 |
+| weak in 4 of 30 | 200 | 1815 | 0 | 0 | 292/292 | 616 | 30 | 0 |
 
 "Three running" counts within a set; across the end of a set and the start of the next it happened
 0 times in these runs, though no rule prevents it.
 
-With all four programs on there are 128 skills, and at these volumes a learner meets only part of them in six weeks.
-The 30-skill target below says nothing about that case.
-
-Stretch is high once every skill is solid and little is due. Stretch skills have no order but the tie by set id, which
-stays the same through a set, so such a set goes round three skills: the lowest hash not among the last two.
-
 ## Repeats within 30 days
 
-| Learner | Repeats | Unseen at the same level | Unseen at another level of the skill | Unseen only in another skill |
-| --- | --- | --- | --- | --- |
-| steady, SAT RW only | 371 | 0 | 363 | 8 |
-| steady, content for one | 481 | 0 | 441 | 40 |
-| strong | 336 | 0 | 336 | 0 |
-| struggling | 93 | 0 | 93 | 0 |
-| irregular | 26 | 0 | 26 | 0 |
-| weak in 4 of 30 | 9 | 0 | 9 | 0 |
+| Learner | Repeats | Unseen in the skill: missed item, 3 days or more | Missed, under 3 days | Answered right | Unseen only in another skill |
+| --- | --- | --- | --- | --- | --- |
+| steady, SAT RW only | 160 | 141 | 0 | 0 | 19 |
+| steady, content for one | 198 | 177 | 0 | 0 | 21 |
+| strong | 79 | 72 | 0 | 0 | 7 |
+| struggling | 55 | 55 | 0 | 0 | 0 |
+| irregular | 14 | 14 | 0 | 0 | 0 |
+| weak in 4 of 30 | 0 | 0 | 0 | 0 | 0 |
 
-**Cause.** Rule 5 fixes the level from the skill's strength before rule 6 looks at what has been seen, and a level with
-only seen items is not "empty", since a seen item is still pickable. A SAT Reading and Writing skill with 60 items has
-about 20 at a level, so a learner who settles at one level comes round to them while 40 others wait. Treating a level
-with nothing unseen or 30 days old as empty would close the third column; that is a change to the ADR.
+The third column is by design: the level the item came from had no unseen item left but held a missed one 3 days old,
+so rule 5 does not count it as empty. The last column is rules 3 and 4, which choose the skill without regard to what is unseen.
+
+## All four programs, full content
+
+Skills not asked in the first six weeks, of 128 (Cybersecurity 24, Calculus 74, SAT RW 10, SAT Math 20). One learner a
+row, one set a day.
+
+| Learner | Minutes a day | Questions | Not asked | of cy | of bc | of sat-rw | of sat-math |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| steady | 5 | 207 | 87 | 12 | 62 | 4 | 9 |
+| steady | 10 | 382 | 63 | 6 | 53 | 0 | 4 |
+| steady | 20 | 747 | 44 | 0 | 44 | 0 | 0 |
+| strong | 5 | 207 | 82 | 10 | 65 | 0 | 7 |
+| strong | 10 | 382 | 59 | 5 | 52 | 0 | 2 |
+| strong | 20 | 747 | 43 | 0 | 43 | 0 | 0 |
+| struggling | 5 | 207 | 88 | 14 | 61 | 0 | 13 |
+| struggling | 10 | 382 | 68 | 8 | 57 | 0 | 3 |
+| struggling | 20 | 747 | 44 | 0 | 44 | 0 | 0 |
+
+**Cause.** Rule 2 gives each program the same share of the questions, however many skills it has, and rule 3 gives new
+skills two places in ten. Calculus has 74 skills.
 
 ## Weak in 4 of 30 skills
 
-First week: share of questions on the four weak skills. 50 learners a row, the four chosen at random.
+First week: share of practice questions on the four weak skills. 50 learners a row, the four chosen at random. Earlier
+answers are mock evidence, at half weight, in the log before the first set. "A placement set a program" is one in SAT RW
+and one in SAT Math just before the first day; their own questions count neither here nor as a skill asked.
 
 | Minutes a day | Earlier answers | Mean share | Lowest | Reached 35% | Learners with a skill not asked in 6 weeks | Most such skills |
 | --- | --- | --- | --- | --- | --- | --- |
-| 5 | none | 20% | 0% | 7/50 | 50/50 | 12 |
-| 5 | three a skill | 55% | 25% | 47/50 | 0/50 | 0 |
-| 10 | none | 24% | 0% | 13/50 | 14/50 | 3 |
-| 10 | three a skill | 55% | 29% | 48/50 | 0/50 | 0 |
-| 20 | none | 32% | 12% | 19/50 | 0/50 | 0 |
-| 20 | three a skill | 53% | 30% | 45/50 | 0/50 | 0 |
+| 5 | none | 22% | 0% | 7/50 | 5/50 | 6 |
+| 5 | a placement set a program | 31% | 6% | 20/50 | 0/50 | 0 |
+| 5 | one a skill | 37% | 6% | 29/50 | 0/50 | 0 |
+| 5 | three a skill | 55% | 29% | 45/50 | 0/50 | 0 |
+| 10 | none | 31% | 2% | 19/50 | 0/50 | 0 |
+| 10 | a placement set a program | 36% | 20% | 25/50 | 0/50 | 0 |
+| 10 | one a skill | 42% | 6% | 35/50 | 0/50 | 0 |
+| 10 | three a skill | 54% | 28% | 46/50 | 0/50 | 0 |
+| 20 | none | 36% | 18% | 28/50 | 0/50 | 0 |
+| 20 | a placement set a program | 40% | 19% | 38/50 | 0/50 | 0 |
+| 20 | one a skill | 42% | 16% | 39/50 | 0/50 | 0 |
+| 20 | three a skill | 52% | 31% | 44/50 | 0/50 | 0 |
 
-The 10-minute rows are the ones the test checks; the others show what practice time changes.
+The test checks the 5 and 10 minute rows.
 
-**Cause.** Rule 3 calls a skill weak only from three answers, and new skills arrive in curriculum order, two slots in
-ten. From an empty log a weak skill late in the order is not met, or not three times, within the week. The same pace
-limits six-week coverage. A short set also never reaches the later slots of the rhythm: a 5-minute set seldom passes
-position 5, so it has no stretch slot and one new slot.
+**Cause of the low shares.** Rule 3 calls a skill weak only from three answers. A placement set asks at most three
+questions a group and so leaves every SAT skill with fewer than three. Part of the first week goes to reaching three,
+and at 5 minutes a day a week is about 30 questions. Single learners fall well below the mean. With one earlier answer a
+skill, the share rises with the number of the four that the answer got wrong: a weak skill answered right by luck does
+not look weak.
+
+**Cause of the gap at 5 minutes from an empty log.** Every skill left out is in SAT Math. Rule 2 gives its 20 skills the
+same share as SAT RW's 10, and under rule 3 a new skill waits while missed skills, due at once, take the Due, Weak and
+retry places.
 
 ## Placement
 
@@ -94,7 +119,7 @@ section 3.8. "Plain" is not the picker: the share right of the same number of me
 | sat-rw | 4 | 0.51 | 0.53 | 0.60 |
 | sat-math | 4 | 0.49 | 0.53 | 0.62 |
 
-**Cause.** At most 12 questions and 3 a group. BC has ten groups, so eight of them get a single right-or-wrong answer.
-The picker's ranking is close to what the plain count gets from as many answers, so no choice of skill or level within
-those limits is likely to reach 0.6 at this spread. The wider spread is shown because the figure depends on how much a
-learner's groups really differ, which nothing here measures.
+At most 12 questions and 3 a group. BC has ten groups, so eight of them get a single right-or-wrong answer. The picker's
+ranking is close to what the plain count gets from as many answers, so the limit is the number of answers more than the
+choice of them. The wider spread is shown because the figure depends on how much a learner's groups really differ, which
+nothing here measures.

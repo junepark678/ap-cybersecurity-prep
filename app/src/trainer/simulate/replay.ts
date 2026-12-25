@@ -7,6 +7,7 @@ import { prng } from './learner';
 
 export interface Case {
   skills: SkillState[];
+  groupRate: [string, number][];
   seen: [string, { t: number; ok: boolean }][];
   flagged: string[];
   recent: Program[];
@@ -42,6 +43,7 @@ export function cases(index: TrainerIndex, count: number, seed: number): Case[] 
     const mode = one(['quick', 'quick', 'skill', 'placement'] as const);
     return {
       skills, asOf,
+      groupRate: [...new Set(index.skills.map(skill => skill.group))].map(group => [group, random()]),
       seen: Array.from({ length: below(600) }, () => [some(), { t: asOf - below(60 * DAY), ok: random() < 0.6 }]),
       flagged: Array.from({ length: below(40) }, some),
       recent: Array.from({ length: below(51) }, () => one(PROGRAMS)),
@@ -61,9 +63,9 @@ export function cases(index: TrainerIndex, count: number, seed: number): Case[] 
 
 /** The picks of each case's set, question after question, until the answers run out or nothing is left. */
 export function replay(index: TrainerIndex, list: readonly Case[]): Pick[][] {
-  return list.map(({ skills, seen, flagged, recent, prefs, plan, oks, asOf }) => {
+  return list.map(({ skills, groupRate, seen, flagged, recent, prefs, plan, oks, asOf }) => {
     const state: LearnerState = {
-      skills: new Map(skills.map(skill => [skill.skill, skill])), seen: new Map(seen), flagged: new Set(flagged),
+      skills: new Map(skills.map(skill => [skill.skill, skill])), groupRate: new Map(groupRate), seen: new Map(seen), flagged: new Set(flagged),
       recent, prefs, openSets: new Map()
     };
     const done: DoneAnswer[] = [], picks: Pick[] = [];

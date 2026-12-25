@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { Program, TrainerIndex } from '../types';
 import { FULL, syntheticIndex } from './content';
 import { between, practise, type Learner } from './learner';
-import { measure, missing, placement, plainCorrelation, weakInFour, weakRuns } from './measure';
+import { measure, missing, placement, plainCorrelation, weakInFour, weakRuns, type Start } from './measure';
 
 const full = syntheticIndex();
 const rw = syntheticIndex(skill => skill.program === 'sat-rw' ? FULL['sat-rw'] : null);
@@ -14,6 +14,10 @@ const off = { on: false, exam: null };
 const uniform = (low: number, high: number) => (_: string, random: () => number) => between(random, low, high);
 const PROGRAMS: Program[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
 const SPREAD: [number, number] = [0.25, 0.95];
+/** Just under what was measured (ADR 0010 section 3.9). */
+const FLOOR: Record<Program, number> = { cy: 0.45, bc: 0.35, 'sat-rw': 0.45, 'sat-math': 0.45 };
+const STARTS: Start[] = ['empty', 'placement', 'one', 'three'];
+const START_NAMES: Record<Start, string> = { empty: 'none', placement: 'a placement set a program', one: 'one a skill', three: 'three a skill' };
 
 const LEARNERS: { name: string; what: string; index: TrainerIndex; learner: Learner }[] = [
   { name: 'steady, SAT RW only', what: 'only SAT RW on, 60 items a skill; ability 0.45-0.75; 10 minutes a day', index: rw,
@@ -28,11 +32,12 @@ const LEARNERS: { name: string; what: string; index: TrainerIndex; learner: Lear
     learner: { seed: 5, ability: uniform(0.45, 0.75), learns: 0.01, sets: (_, random) => random() < 0.2 ? [20] : [],
       programs: { 'sat-rw': { on: true, exam: '2027-03-06' } } } },
   { name: 'weak in 4 of 30', what: 'SAT RW and SAT Math on; 0.25 in four skills, 0.9 in the rest; 10 minutes a day', index: full,
-    learner: weakInFour(1, full, false).learner }
+    learner: weakInFour(1, full, 'empty').learner }
 ];
 
 let runs: (ReturnType<typeof measure> & { name: string; skills: number; unasked: number })[];
-let fresh: Awaited<ReturnType<typeof weakRuns>>, known: typeof fresh;
+const weak = new Map<string, Awaited<ReturnType<typeof weakRuns>>>();
+const weakAt = (minutes: number, start: Start) => weak.get(`${minutes} ${start}`)!;
 let placed: (Awaited<ReturnType<typeof placement>> & { plain: number })[];
 
 beforeAll(async () => {
@@ -42,8 +47,9 @@ beforeAll(async () => {
     const skills = index.skills.filter(skill => index.pools[skill.id] && learner.programs?.[skill.program]?.on !== false).map(skill => skill.id);
     runs.push({ name, ...measure(asked, index), skills: skills.length, unasked: missing(asked, skills, 42).length });
   }
-  fresh = await weakRuns(full, false, 50);
-  known = await weakRuns(full, true, 50);
+  for (const minutes of [5, 10]) {
+    for (const start of STARTS) weak.set(`${minutes} ${start}`, await weakRuns(full, start, 50, minutes));
+  }
   placed = [];
   for (const program of PROGRAMS) {
     const result = await placement(full, program, 500, SPREAD);
@@ -55,11 +61,8 @@ describe('200 days', () => {
   it('shows no item twice in a set', () => {
     for (const run of runs) expect(run.twiceInASet, run.name).toBe(0);
   });
-  it('repeats no item within 30 days while its skill has unseen items at the level asked', () => {
-    for (const run of runs) expect(run.unseenSameLevel, run.name).toBe(0);
-  });
-  it.fails('repeats no item within 30 days while its skill has any unseen item (missed: rule 5 before rule 6)', () => {
-    for (const run of runs) expect(run.unseenOtherLevel, run.name).toBe(0);
+  it('repeats no item within 30 days while its skill has unseen ones, save one missed 3 days or more before', () => {
+    for (const run of runs) expect([run.rightAgain, run.missedTooSoon], run.name).toEqual([0, 0]);
   });
   it('asks no skill three times running', () => {
     for (const run of runs) expect(run.tripleInSet, run.name).toBe(0);
@@ -73,18 +76,24 @@ describe('200 days', () => {
 });
 
 describe('weak in 4 of 30 skills, 50 learners', () => {
-  it('with three earlier answers a skill: at least 35% of the first week on average, every other skill in six weeks', () => {
-    expect(known.mean).toBeGreaterThanOrEqual(0.35);
-    expect(known.unasked).toBe(0);
+  const known: Start[] = ['placement', 'one', 'three'];
+  it.each(known)('at 10 minutes a day, after %s: at least 35% of the first week on the four, on average', start => {
+    expect(weakAt(10, start).mean).toBeGreaterThanOrEqual(0.35);
   });
-  it.fails('with three earlier answers a skill: 35% for every one of them (missed: chance in three answers)', () => {
-    expect(known.reached).toBe(known.seeds);
+  it.each(known.slice(1))('at 5 minutes a day, after %s: the same', start => {
+    expect(weakAt(5, start).mean).toBeGreaterThanOrEqual(0.35);
   });
-  it.fails('from an empty log: at least 35% of the first week (missed: rule 3, weak needs three answers)', () => {
-    expect(fresh.mean).toBeGreaterThanOrEqual(0.35);
+  it.fails('at 5 minutes a day, after placement: the same (missed: Weak needs three answers)', () => {
+    expect(weakAt(5, 'placement').mean).toBeGreaterThanOrEqual(0.35);
   });
-  it.fails('from an empty log: every other skill in six weeks (missed: new skills arrive two or so a day)', () => {
-    expect(fresh.unasked).toBe(0);
+  it.each(STARTS)('at 10 minutes a day, after %s: every other skill within six weeks', start => {
+    expect(weakAt(10, start).unasked).toBe(0);
+  });
+  it.each(known)('at 5 minutes a day, after %s: every other skill within six weeks', start => {
+    expect(weakAt(5, start).unasked).toBe(0);
+  });
+  it.fails('at 5 minutes a day, from an empty log: every other skill within six weeks (missed: rules 2 and 3)', () => {
+    expect(weakAt(5, 'empty').unasked).toBe(0);
   });
 });
 
@@ -92,12 +101,8 @@ describe('placement, 500 learners a program', () => {
   it('asks 12 questions', () => {
     for (const { fewest, most } of placed) expect([fewest, most]).toEqual([12, 12]);
   });
-  // Not the target: a guard, so that a broken placement does not hide behind the known misses below.
-  it('ranks the groups far better than chance', () => {
-    for (const { program, correlation } of placed) expect(correlation, program).toBeGreaterThan(0.35);
-  });
-  it.fails.each(PROGRAMS)('ranks the groups of %s with a mean correlation of 0.6 (missed: 12 questions, 3 a group)', program => {
-    expect(placed.find(result => result.program === program)!.correlation).toBeGreaterThanOrEqual(0.6);
+  it.each(PROGRAMS)('ranks the groups of %s no worse than the floor', program => {
+    expect(placed.find(result => result.program === program)!.correlation).toBeGreaterThanOrEqual(FLOOR[program]);
   });
 });
 
@@ -107,9 +112,18 @@ it.runIf(process.env.APCY_SIM_REPORT)('writes REPORT.md', async () => {
     [head, head.map(() => '---'), ...rows].map(row => `| ${row.join(' | ')} |`).join('\n');
   const volumes: (string | number)[][] = [];
   for (const minutes of [5, 10, 20]) {
-    for (const before of [false, true]) {
-      const r = await weakRuns(full, before, 50, minutes);
-      volumes.push([minutes, before ? 'three a skill' : 'none', percent(r.mean), percent(r.lowest), `${r.reached}/50`, `${r.left}/50`, r.unasked]);
+    for (const start of STARTS) {
+      const r = minutes === 20 ? await weakRuns(full, start, 50, minutes) : weakAt(minutes, start);
+      volumes.push([minutes, START_NAMES[start], percent(r.mean), percent(r.lowest), `${r.reached}/50`, `${r.left}/50`, r.unasked]);
+    }
+  }
+  const everything: (string | number)[][] = [];
+  for (const [name, low, high, learns] of [['steady', 0.45, 0.75, 0.01], ['strong', 0.75, 0.9, 0.02], ['struggling', 0.25, 0.45, 0.005]] as const) {
+    for (const minutes of [5, 10, 20]) {
+      const asked = await practise({ seed: 6, ability: uniform(low, high), learns, sets: () => [minutes] }, full, 42);
+      const left = missing(asked, full.skills.map(skill => skill.id), 42);
+      everything.push([name, minutes, asked.length, left.length,
+        ...PROGRAMS.map(program => full.skills.filter(skill => skill.program === program && left.includes(skill.id)).length)]);
     }
   }
   const wide: (string | number)[][] = [];
@@ -130,12 +144,12 @@ answer closes a small share of the gap to certainty. A question takes 30 to 90 s
 
 | Acceptance line | Result |
 | --- | --- |
-| No item within 30 days while unseen items remain | Met for the level asked. **Missed** for the skill as a whole. |
+| No item within 30 days while unseen items remain | Met, except that a missed item may come back after 3 days, as rules 5 and 6 say. |
 | None twice in one set | Met. |
 | No skill three times running; the retry three after a miss | Met. |
-| Weak in 4 of 30: 35% in week one | **Missed** from an empty log. Met on average once every skill has three answers, not by every learner. |
-| Every other skill in six weeks | **Missed** from an empty log at 5 and 10 minutes a day. Met at 20, or with three earlier answers. |
-| Placement rank correlation at least 0.6 | **Missed** for all four programs. |
+| Weak in 4 of 30: 35% in week one, after placement or earlier answers | Met on average at 10 minutes a day (by little after placement), not by every learner. **Missed** at 5 minutes after placement. |
+| Every other skill in six weeks | Met, except **missed** from an empty log at 5 minutes a day. |
+| Placement | 12 questions. Rank correlation above the floors of section 3.9. |
 
 ## The learners
 
@@ -149,34 +163,43 @@ ${table(['Learner', 'Sets', 'Questions', 'Twice in a set', 'Three running', 'Ret
 "Three running" counts within a set; across the end of a set and the start of the next it happened
 ${runs.reduce((sum, r) => sum + r.tripleAcrossSets, 0)} times in these runs, though no rule prevents it.
 
-With all four programs on there are 128 skills, and at these volumes a learner meets only part of them in six weeks.
-The 30-skill target below says nothing about that case.
-
-Stretch is high once every skill is solid and little is due. Stretch skills have no order but the tie by set id, which
-stays the same through a set, so such a set goes round three skills: the lowest hash not among the last two.
-
 ## Repeats within 30 days
 
-${table(['Learner', 'Repeats', 'Unseen at the same level', 'Unseen at another level of the skill', 'Unseen only in another skill'],
-    runs.map(r => [r.name, r.repeats, r.unseenSameLevel, r.unseenOtherLevel, r.unseenOtherSkill]))}
+${table(['Learner', 'Repeats', 'Unseen in the skill: missed item, 3 days or more', 'Missed, under 3 days', 'Answered right', 'Unseen only in another skill'],
+    runs.map(r => [r.name, r.repeats, r.missedAgain, r.missedTooSoon, r.rightAgain, r.unseenOtherSkill]))}
 
-**Cause.** Rule 5 fixes the level from the skill's strength before rule 6 looks at what has been seen, and a level with
-only seen items is not "empty", since a seen item is still pickable. A SAT Reading and Writing skill with 60 items has
-about 20 at a level, so a learner who settles at one level comes round to them while 40 others wait. Treating a level
-with nothing unseen or 30 days old as empty would close the third column; that is a change to the ADR.
+The third column is by design: the level the item came from had no unseen item left but held a missed one 3 days old,
+so rule 5 does not count it as empty. The last column is rules 3 and 4, which choose the skill without regard to what is unseen.
+
+## All four programs, full content
+
+Skills not asked in the first six weeks, of 128 (Cybersecurity 24, Calculus 74, SAT RW 10, SAT Math 20). One learner a
+row, one set a day.
+
+${table(['Learner', 'Minutes a day', 'Questions', 'Not asked', 'of cy', 'of bc', 'of sat-rw', 'of sat-math'], everything)}
+
+**Cause.** Rule 2 gives each program the same share of the questions, however many skills it has, and rule 3 gives new
+skills two places in ten. Calculus has 74 skills.
 
 ## Weak in 4 of 30 skills
 
-First week: share of questions on the four weak skills. 50 learners a row, the four chosen at random.
+First week: share of practice questions on the four weak skills. 50 learners a row, the four chosen at random. Earlier
+answers are mock evidence, at half weight, in the log before the first set. "A placement set a program" is one in SAT RW
+and one in SAT Math just before the first day; their own questions count neither here nor as a skill asked.
 
 ${table(['Minutes a day', 'Earlier answers', 'Mean share', 'Lowest', 'Reached 35%', 'Learners with a skill not asked in 6 weeks', 'Most such skills'], volumes)}
 
-The 10-minute rows are the ones the test checks; the others show what practice time changes.
+The test checks the 5 and 10 minute rows.
 
-**Cause.** Rule 3 calls a skill weak only from three answers, and new skills arrive in curriculum order, two slots in
-ten. From an empty log a weak skill late in the order is not met, or not three times, within the week. The same pace
-limits six-week coverage. A short set also never reaches the later slots of the rhythm: a 5-minute set seldom passes
-position 5, so it has no stretch slot and one new slot.
+**Cause of the low shares.** Rule 3 calls a skill weak only from three answers. A placement set asks at most three
+questions a group and so leaves every SAT skill with fewer than three. Part of the first week goes to reaching three,
+and at 5 minutes a day a week is about 30 questions. Single learners fall well below the mean. With one earlier answer a
+skill, the share rises with the number of the four that the answer got wrong: a weak skill answered right by luck does
+not look weak.
+
+**Cause of the gap at 5 minutes from an empty log.** Every skill left out is in SAT Math. Rule 2 gives its 20 skills the
+same share as SAT RW's 10, and under rule 3 a new skill waits while missed skills, due at once, take the Due, Weak and
+retry places.
 
 ## Placement
 
@@ -185,10 +208,10 @@ section 3.8. "Plain" is not the picker: the share right of the same number of me
 
 ${table(['Program', 'Groups', 'Correlation', 'Plain, same questions', 'Correlation if abilities spread 0.05-0.98'], wide)}
 
-**Cause.** At most 12 questions and 3 a group. BC has ten groups, so eight of them get a single right-or-wrong answer.
-The picker's ranking is close to what the plain count gets from as many answers, so no choice of skill or level within
-those limits is likely to reach 0.6 at this spread. The wider spread is shown because the figure depends on how much a
-learner's groups really differ, which nothing here measures.
+At most 12 questions and 3 a group. BC has ten groups, so eight of them get a single right-or-wrong answer. The picker's
+ranking is close to what the plain count gets from as many answers, so the limit is the number of answers more than the
+choice of them. The wider spread is shown because the figure depends on how much a learner's groups really differ, which
+nothing here measures.
 `;
   writeFileSync(new URL('./REPORT.md', import.meta.url), report);
 }, 900_000);

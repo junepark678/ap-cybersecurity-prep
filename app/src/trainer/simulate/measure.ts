@@ -12,12 +12,15 @@ const itemsBySkill = (index: TrainerIndex) => new Map(Object.entries(index.pools
 
 export function measure(asked: readonly Asked[], index: TrainerIndex) {
   const pools = itemsBySkill(index);
-  const seen = new Map<string, number>();
+  const seen = new Map<string, { t: number; ok: boolean }>();
   const counts = {
     questions: asked.length, sets: new Set(asked.map(a => a.set)).size,
     twiceInASet: 0,
-    /** Repeats within 30 days, by where an unseen item still was. */
-    repeats: 0, unseenSameLevel: 0, unseenOtherLevel: 0, unseenOtherSkill: 0,
+    /**
+     * Repeats within 30 days: of an item answered right, or missed under or over 3 days ago, while its skill had an
+     * unseen one, and those with an unseen item only in another skill.
+     */
+    repeats: 0, rightAgain: 0, missedTooSoon: 0, missedAgain: 0, unseenOtherSkill: 0,
     tripleInSet: 0, tripleAcrossSets: 0,
     retriesDue: 0, retriesGiven: 0,
     stretch: 0
@@ -25,14 +28,15 @@ export function measure(asked: readonly Asked[], index: TrainerIndex) {
   const unseen = (skill: string) => (pools.get(skill) ?? []).filter(entry => !seen.has(entry.item));
   asked.forEach((now, i) => {
     const last = seen.get(now.pick.item);
-    if (last !== undefined && now.t - last < 30 * DAY) {
+    if (last && now.t - last.t < 30 * DAY) {
       counts.repeats++;
-      const here = unseen(now.pick.skill);
-      if (here.some(entry => entry.d === now.d)) counts.unseenSameLevel++;
-      else if (here.length) counts.unseenOtherLevel++;
-      else if ([...pools.keys()].some(skill => unseen(skill).length)) counts.unseenOtherSkill++;
+      if (unseen(now.pick.skill).length) {
+        if (last.ok) counts.rightAgain++;
+        else if (now.t - last.t < 3 * DAY) counts.missedTooSoon++;
+        else counts.missedAgain++;
+      } else if ([...pools.keys()].some(skill => unseen(skill).length)) counts.unseenOtherSkill++;
     }
-    seen.set(now.pick.item, now.t);
+    seen.set(now.pick.item, { t: now.t, ok: now.ok });
     if (now.pick.why === 'stretch') counts.stretch++;
 
     const set = asked.slice(Math.max(0, i - now.position), i);
@@ -59,28 +63,36 @@ export function missing(asked: readonly Asked[], skills: readonly string[], days
 /** The two SAT programs have 30 skills between them. */
 const isSat = (program: Program) => program === 'sat-math' || program === 'sat-rw';
 
-/** A learner strong in all but four of the 30 SAT skills. `known` gives them three earlier answers in each. */
-export function weakInFour(seed: number, index: TrainerIndex, known: boolean, minutes = 10): { learner: Learner; weak: string[]; others: string[] } {
+/** What the log holds about a learner before the first set. */
+export type Start = 'empty' | 'placement' | 'one' | 'three';
+
+/** A learner strong in all but four of the 30 SAT skills. `one` and `three` are earlier answers in every skill. */
+export function weakInFour(seed: number, index: TrainerIndex, start: Start, minutes = 10): { learner: Learner; weak: string[]; others: string[] } {
   const skills = index.skills.filter(skill => isSat(skill.program)).map(skill => skill.id);
   const random = prng(seed * 7919);
   const left = [...skills];
   const weak = Array.from({ length: 4 }, () => left.splice(Math.floor(random() * left.length), 1)[0]);
   const ability = (skill: string) => weak.includes(skill) ? 0.25 : 0.9;
-  const history: NewEvent[] = known ? [0, 1, 2].flatMap(round => skills.map((skill, i): NewEvent => ({
+  const rounds = start === 'one' ? 1 : start === 'three' ? 3 : 0;
+  const history = Array.from({ length: rounds }, (_, round) => skills.map((skill, i): NewEvent => ({
     type: 'evidence', id: (round * 100 + i + 1).toString(16).padStart(32, '0'), attempt: 'sim', question: `q${round}-${i}`,
     skill, d: 'm', ok: random() < ability(skill)
-  }))) : [];
+  }))).flat();
   const off = { on: false, exam: null };
   return {
     weak, others: left,
-    learner: { seed, ability, learns: 0.005, sets: () => [minutes], programs: { cy: off, bc: off }, history }
+    learner: {
+      seed, ability, learns: 0.005, sets: () => [minutes], programs: { cy: off, bc: off }, history,
+      placement: start === 'placement' ? ['sat-rw', 'sat-math'] : []
+    }
   };
 }
 
-export async function weakRuns(index: TrainerIndex, known: boolean, seeds: number, minutes = 10) {
+/** The first week's share of questions on the weak skills, and the other skills not met in six weeks. */
+export async function weakRuns(index: TrainerIndex, start: Start, seeds: number, minutes = 10) {
   const shares: number[] = [], unasked: number[] = [];
   for (let seed = 1; seed <= seeds; seed++) {
-    const { learner, weak, others } = weakInFour(seed, index, known, minutes);
+    const { learner, weak, others } = weakInFour(seed, index, start, minutes);
     const asked = await practise(learner, index, 42);
     const week = asked.filter(a => a.day < 7);
     shares.push(week.filter(a => weak.includes(a.pick.skill)).length / week.length);
@@ -136,9 +148,8 @@ export async function placement(index: TrainerIndex, program: Program, runs: num
     }
     most = Math.max(most, count);
     fewest = Math.min(fewest, count);
-    const { facts } = foldLearner(log.lines(), index);
-    total += rankCorrelation(groups.map(group => truth.get(group)!),
-      groups.map(group => facts.get(skills.find(skill => skill.group === group)!.id)!.groupRate));
+    const { groupRate } = foldLearner(log.lines(), index);
+    total += rankCorrelation(groups.map(group => truth.get(group)!), groups.map(group => groupRate.get(group)!));
   }
   return { program, groups: groups.length, fewest, most, correlation: total / runs };
 }
