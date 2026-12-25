@@ -24,6 +24,14 @@ def test_counts_by_level_and_the_gap(tree: Tree) -> None:
     )
 
 
+def test_a_level_under_a_fifth_is_noted_and_is_not_a_gap(tree: Tree) -> None:
+    levels = ["medium"] * 6 + ["hard"]
+    tree.items(SKILL, [make_item(SKILL, n, difficulty=level) for n, level in enumerate(levels, 1)])
+    printed = lines(tree, SKILL)
+    assert printed[1] == "    under 20% of the hand-written items: easy 0 of 7, hard 1 of 7"
+    assert "easy" not in printed[0].split("gap: ")[1]
+
+
 def test_targets_differ_by_program(tree: Tree) -> None:
     text = "\n".join(lines(tree, "cy-1-1", "bc-u3-chain", "sat-rw-c-01", "sat-rw-i-01"))
     assert "cy-1-1: hand-written 0" in text and "gap: 14 items, sheet" in text
@@ -32,7 +40,7 @@ def test_targets_differ_by_program(tree: Tree) -> None:
 
 
 def test_templates_satisfy_their_share(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:
-    def variants(skill: str) -> list[dict]:
+    def variants(skill: str, only: object = None) -> list[dict]:
         return [
             {"id": f"{skill}-t{key}{level[0]}-001", "difficulty": level, "rev": 1}
             for key in (1, 2)

@@ -23,6 +23,7 @@ TARGETS = {
     "sat-math": Target(5, templates=2, instead=5),  # ten hand-written where no template fits
     "sat-rw": Target(RW_TARGET),
 }
+LEVEL_MIN_PERCENT = 20  # of the hand-written items, for each level
 
 
 def gaps(skill: Skill) -> tuple[list[str], str]:
@@ -73,6 +74,17 @@ def _balance(skill: Skill) -> str:
     )
 
 
+def thin_levels(skill: Skill) -> str:
+    """The levels that hold under a fifth of the hand-written items (issues #545 to #554)."""
+    written = [item for item in skill.items if item.origin != "template"]
+    levels = Counter(item.data.get("difficulty") for item in written)
+    return ", ".join(
+        f"{level} {levels[level]} of {len(written)}"
+        for level in ("easy", "medium", "hard")
+        if levels[level] * 100 < len(written) * LEVEL_MIN_PERCENT
+    )
+
+
 def report(bank: Bank, skills: list[Skill]) -> tuple[list[str], int]:
     """The lines to print and the number of skills with a gap."""
     lines, short = [], 0
@@ -82,5 +94,7 @@ def report(bank: Bank, skills: list[Skill]) -> tuple[list[str], int]:
         lines.append(line)
         if skill.program == "sat-rw" and (balance := _balance(skill)):
             lines.append(balance)
+        if thin := thin_levels(skill):  # a note: it is not counted as a gap
+            lines.append(f"    under {LEVEL_MIN_PERCENT}% of the hand-written items: {thin}")
     lines.append(f"{len(skills) - short} of {len(skills)} skills are at their targets")
     return lines, short

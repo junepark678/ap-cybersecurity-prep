@@ -12,6 +12,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import platform
+import tempfile
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
@@ -30,6 +33,7 @@ SHORT_FAIL = 0.7  # full text with numbers as written, when either side is short
 SOURCES = {"exams": "exams", "calculus-bc": "items/calculus-bc", "sat": "items/sat"}
 VIEWS = ("full", "prompt", "passage")
 CACHE = Path("build/trainer-mocks.json")
+TEXTS = Path("build/trainer-texts")  # the views of Trainer items, a file for each group of them
 
 
 @dataclass
@@ -92,15 +96,11 @@ def _views(
     }
 
 
-def item_text(data: dict[str, Any], masks: RegistryMasks | None, seen: dict | None = None) -> Text:
-    """The compared text of one Trainer item. `seen` keeps lines already normalized."""
-    seen = {} if seen is None else seen
+Lines = tuple[list[str], list[str], list[str]]  # passage lines, stem lines, option texts
 
-    def read(line: str, literal: bool) -> str:
-        if (line, literal) not in seen:
-            seen[line, literal] = normalize.normalize(line, masks, literal_numbers=literal)
-        return seen[line, literal]
 
+def _lines(data: dict[str, Any]) -> Lines:
+    """All of an item that its compared text is made from."""
     passage = block_lines(data.get("passage"))
     passage += [
         block["long_description"]
@@ -113,12 +113,26 @@ def item_text(data: dict[str, Any], masks: RegistryMasks | None, seen: dict | No
         for option in answer.get("options") or []
         if isinstance(option, dict)
     ]
-    raw = (passage, block_lines(data.get("stem")), options)
+    return passage, block_lines(data.get("stem")), options
 
-    def normalized(literal: bool) -> tuple[list[str], list[str], list[str]]:
-        return tuple([read(line, literal) for line in part] for part in raw)
 
-    return Text(str(data.get("id")), "trainer", _views(normalized(False), normalized(True)))
+def _read_views(lines: Lines, masks: RegistryMasks | None, seen: dict) -> dict[str, View]:
+    """`seen` keeps lines already normalized."""
+
+    def read(line: str, literal: bool) -> str:
+        if (line, literal) not in seen:
+            seen[line, literal] = normalize.normalize(line, masks, literal_numbers=literal)
+        return seen[line, literal]
+
+    def normalized(literal: bool) -> Lines:
+        return tuple([read(line, literal) for line in part] for part in lines)
+
+    return _views(normalized(False), normalized(True))
+
+
+def item_text(data: dict[str, Any], masks: RegistryMasks | None) -> Text:
+    """The compared text of one Trainer item."""
+    return Text(str(data.get("id")), "trainer", _read_views(_lines(data), masks, {}))
 
 
 def _mock_text(unit: bank.Unit, source: str) -> Text:
@@ -133,17 +147,61 @@ def _mock_text(unit: bank.Unit, source: str) -> Text:
     return Text(unit.id, source, _views((unit.context, unit.body, unit.options), literal))
 
 
-def _cache_key(root: Path, registry: Path) -> str:
-    """Everything the mock views depend on."""
-    seen = hashlib.sha256()
-    paths = [*sorted(Path(__file__).parent.glob("*.py")), registry]  # every step of the reading
-    for directory in SOURCES.values():
-        paths += sorted((root / directory).rglob("*.yaml"))
+def _reading_files(registry: Path) -> list[Path]:
+    """Every step of the reading of a line, and the values it masks."""
+    return [*sorted(Path(__file__).parent.glob("*.py")), registry]
+
+
+def _digest(paths: list[Path]) -> str:
+    # The Python too: its tables say which characters are one and the same.
+    seen = hashlib.sha256(platform.python_version().encode())
     for path in paths:
         if path.is_file():
             seen.update(f"{path}\0".encode())
             seen.update(hashlib.sha256(path.read_bytes()).digest())
     return seen.hexdigest()
+
+
+def _cache_key(root: Path, registry: Path) -> str:
+    """Everything the mock views depend on."""
+    paths = _reading_files(registry)
+    for directory in SOURCES.values():
+        paths += sorted((root / directory).rglob("*.yaml"))
+    return _digest(paths)
+
+
+def _packed(views: dict[str, View]) -> dict[str, list]:
+    return {
+        name: [
+            view.size,
+            sorted(view.masked),
+            None if view.literal is None else sorted(view.literal),
+        ]
+        for name, view in views.items()
+    }
+
+
+def _unpacked(views: dict[str, list]) -> dict[str, View]:
+    return {
+        name: View(size, frozenset(masked), None if literal is None else frozenset(literal))
+        for name, (size, masked, literal) in views.items()
+    }
+
+
+def _saved(cache: Path, key: str) -> dict:
+    """What a cache file holds under `key`; nothing when it was made otherwise or is unreadable."""
+    try:
+        saved = json.loads(cache.read_text(encoding="utf-8"))
+        return saved["texts"] if saved["key"] == key else {}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def _save(cache: Path, key: str, texts: Any) -> None:
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", dir=cache.parent, delete=False, encoding="utf-8") as out:
+        json.dump({"key": key, "texts": texts}, out, separators=(",", ":"))
+    os.replace(out.name, cache)
 
 
 def _masks(root: Path) -> tuple[RegistryMasks | None, list[str], Path]:
@@ -155,26 +213,8 @@ def _masks(root: Path) -> tuple[RegistryMasks | None, list[str], Path]:
 def _mock_texts(root: Path, masks: RegistryMasks | None, registry: Path) -> tuple[list[Text], list]:
     cache = root / CACHE
     key = _cache_key(root, registry)
-    try:
-        saved = json.loads(cache.read_text(encoding="utf-8"))
-        if saved["key"] == key:
-            return [
-                Text(
-                    ident,
-                    source,
-                    {
-                        name: View(
-                            size,
-                            frozenset(masked),
-                            None if literal is None else frozenset(literal),
-                        )
-                        for name, (size, masked, literal) in views.items()
-                    },
-                )
-                for ident, source, views in saved["texts"]
-            ], []
-    except (OSError, ValueError, KeyError, TypeError):
-        pass
+    if saved := _saved(cache, key):
+        return [Text(ident, source, _unpacked(views)) for ident, source, views in saved], []
     texts, errors = [], []
     for source, directory in SOURCES.items():
         if (root / directory).is_dir():
@@ -182,36 +222,67 @@ def _mock_texts(root: Path, masks: RegistryMasks | None, registry: Path) -> tupl
             errors += loaded.errors
             texts += [_mock_text(unit, source) for unit in loaded.units]
     if not errors:
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        rows = [
-            [
-                text.id,
-                text.source,
-                {
-                    name: [
-                        view.size,
-                        sorted(view.masked),
-                        None if view.literal is None else sorted(view.literal),
-                    ]
-                    for name, view in text.views.items()
-                },
-            ]
-            for text in texts
-        ]
-        cache.write_text(json.dumps({"key": key, "texts": rows}), encoding="utf-8")
+        _save(cache, key, [[text.id, text.source, _packed(text.views)] for text in texts])
     return texts, errors
 
 
-class Index:
-    """Shared-shingle counts give the exact Jaccard score without scoring unrelated pairs."""
+def _item_texts(
+    root: Path,
+    items: list[tuple[dict[str, Any], str]],
+    masks: RegistryMasks | None,
+    registry: Path,
+) -> list[Text]:
+    """`item_text` of each item, read from the cache where the item's lines are as they were.
 
-    def __init__(self, texts: list[Text]) -> None:
+    The variants of a skill have a cache file, and so does the rest of the bank, so that a check
+    of one skill does not put out another's.
+    """
+    key = _digest(_reading_files(registry))
+    groups: dict[str, list[tuple[int, str, Lines]]] = defaultdict(list)
+    for position, (data, origin) in enumerate(items):
+        lines = _lines(data)
+        digest = hashlib.sha256(json.dumps(lines).encode()).hexdigest()
+        group = str(data.get("id")).rsplit("-", 2)[0] if origin == "template" else "bank"
+        groups[group].append((position, digest, lines))
+    texts: dict[int, Text] = {}
+    seen: dict = {}  # the variants of a template repeat most of their lines
+    for group, members in groups.items():
+        cache = root / TEXTS / f"{group}.json"
+        saved = _saved(cache, key)
+        read, fresh = {}, False
+        for position, digest, lines in members:
+            if digest in saved:
+                read[digest] = saved[digest]
+                views = _unpacked(saved[digest])
+            else:
+                views = _read_views(lines, masks, seen)
+                read[digest] = _packed(views)
+                fresh = True
+            texts[position] = Text(str(items[position][0].get("id")), "trainer", views)
+        if fresh:
+            _save(cache, key, read)
+    return [texts[position] for position in range(len(items))]
+
+
+class Index:
+    """Shared-shingle counts give the exact Jaccard score without scoring unrelated pairs.
+
+    Only the shingles of `queries`, the texts that will be looked up, are indexed: no other
+    shingle can be shared with one of them.
+    """
+
+    def __init__(self, texts: list[Text], queries: list[Text]) -> None:
         self.texts = texts
         self.postings: dict[tuple[str, str, int], list[int]] = defaultdict(list)
+        wanted: dict[tuple[str, str], set[int]] = defaultdict(set)
+        for text in queries:
+            for name, view in text.views.items():
+                wanted[name, "masked"] |= view.masked
+                wanted[name, "literal"] |= view.literal or frozenset()
         for position, text in enumerate(texts):
             for name, view in text.views.items():
                 for kind, grams in (("masked", view.masked), ("literal", view.literal)):
-                    for gram in grams or ():
+                    for gram in wanted[name, kind].intersection(grams or ()):
                         self.postings[(name, kind, gram)].append(position)
 
     def _scores(self, name: str, kind: str, grams: frozenset[int]) -> dict[int, float]:
@@ -274,10 +345,17 @@ def compare(root: Path, items: list[tuple[dict[str, Any], str]], selected: set[s
     mocks, mock_errors = _mock_texts(root, masks, registry)
     errors += mock_errors
 
-    seen: dict = {}  # the variants of a template repeat most of their lines
-    compared = [(item_text(data, masks, seen), origin) for data, origin in items]
-    against = Index(mocks)
-    within = Index([text for text, origin in compared if origin != "template"])
+    # A variant that is not selected is compared with nothing, so it is not read.
+    read = [
+        (data, origin)
+        for data, origin in items
+        if origin != "template" or str(data.get("id")) in selected
+    ]
+    texts = _item_texts(root, read, masks, registry)
+    compared = [(text, origin) for text, (_, origin) in zip(texts, read)]
+    queries = [text for text, _ in compared if text.id in selected]
+    against = Index(mocks, queries)
+    within = Index([text for text, origin in compared if origin != "template"], queries)
     origins = {text.id: origin for text, origin in compared}
     failing: list[Match] = []
     highest: dict[str, Match] = {}
