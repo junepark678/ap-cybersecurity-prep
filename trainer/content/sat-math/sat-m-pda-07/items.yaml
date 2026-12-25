@@ -1727,24 +1727,24 @@ items:
       order: fixed
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: Step 3
-        feedback: It uses chance to decide who gets the treatment.
-      - id: b
         correct: false
         content:
         - type: paragraph
           text: Step 1
         trap: randomness-mixed
         feedback: 'This is random selection: it decides who takes part.'
-      - id: c
+      - id: b
         correct: false
         content:
         - type: paragraph
           text: Step 2
         feedback: Recording facts assigns nothing.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: Step 3
+        feedback: It uses chance to decide who gets the treatment.
       - id: d
         correct: false
         content:

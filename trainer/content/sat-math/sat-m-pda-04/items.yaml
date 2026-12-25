@@ -691,18 +691,18 @@ items:
       order: fixed
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: '230'
-        feedback: Above 5 cups the line is halfway between 220 and 240.
-      - id: b
         correct: false
         content:
         - type: paragraph
           text: '200'
         trap: start-and-rate
         feedback: This is 5 times the 40 seconds that each cup adds. The line does not start at 0.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: '230'
+        feedback: Above 5 cups the line is halfway between 220 and 240.
       - id: c
         correct: false
         content:
