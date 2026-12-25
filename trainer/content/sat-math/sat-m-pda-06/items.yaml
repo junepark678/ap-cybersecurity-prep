@@ -1,0 +1,325 @@
+schema_version: 1
+skill: sat-m-pda-06
+items:
+  - id: sat-m-pda-06-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A random sample of households in a town gave an estimate that 62% of all households there own a bicycle. The margin of error is 5 percentage points.'
+      - type: paragraph
+        text: 'Which is a plausible value for the percent of all households in the town that own a bicycle?'
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: '5%'}], trap: margin-misused, feedback: '5 is how far the true value may plausibly be from the estimate. It is not the value itself.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: '52%'}], trap: margin-misused, feedback: 'This is 10 below the estimate. The margin allows 5 below, down to 57%.'}
+        - {id: c, correct: true, content: [{type: paragraph, text: '59%'}], feedback: 'It lies between 57% and 67%, which is 5 points to each side of 62%.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: '72%'}], trap: margin-misused, feedback: 'This is 10 above the estimate. The margin allows 5 above, up to 67%.'}
+    explanation:
+      - type: paragraph
+        text: 'Plausible values run from the estimate minus the margin to the estimate plus the margin:'
+      - {type: math-display, tex: '62 - 5 = 57'}
+      - {type: math-display, tex: '62 + 5 = 67'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math._m_pda_06:s01'}
+  - id: sat-m-pda-06-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A library has 8,000 members. In a random sample of 250 of them, 90 said they had used a study room this year.'
+      - type: paragraph
+        text: 'Based on the sample, what is the best estimate of the number of all members who had used a study room this year?'
+    answer:
+      kind: numeric
+      accept: ['2880']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '90', trap: wrong-subject, feedback: 'This counts only the sample. The question is about all 8,000 members.'}
+        - {value: '5120', feedback: 'This estimates the members who had not used a room.'}
+    explanation:
+      - type: paragraph
+        text: 'The share in the sample is the best estimate of the share among all members.'
+      - {type: math-display, tex: '90 \div 250 = 0.36'}
+      - {type: math-display, tex: '0.36 \cdot 8000 = 2880'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math._m_pda_06:s02'}
+  - id: sat-m-pda-06-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A grower weighed a random sample of 150 apples from an orchard. The mean mass in the sample was 182 grams. The margin of error for the mean mass of all the apples in the orchard is 6 grams.'
+      - type: paragraph
+        text: 'Which conclusion is best supported?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The mean mass of all the orchard’s apples is plausibly from 176 to 188 grams.'}], feedback: 'The margin belongs to the mean of the whole orchard, 6 grams each way from 182.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The mass of any one apple in the orchard is plausibly from 176 to 188 grams.'}], trap: wrong-subject, feedback: 'The margin is about the mean. Single apples vary far more than the mean does.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The mean mass of the orchard’s apples is exactly 182 grams.'}], trap: exact-value, feedback: '182 grams is the mean of 150 apples. The orchard’s mean may differ, which is why there is a margin.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The mean mass of the 150 apples weighed is plausibly from 176 to 188 grams.'}], trap: wrong-subject, feedback: 'The mean of the apples weighed is known: it is 182 grams. The margin is about the whole orchard.'}
+    explanation:
+      - type: paragraph
+        text: 'A margin of error for a mean gives plausible values of the mean for the whole group sampled from: 182 - 6 = 176 and 182 + 6 = 188.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-06-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A city office surveyed a random sample of adults to estimate the percent who recycle glass. The margin of error was larger than the office wanted.'
+      - type: paragraph
+        text: 'Which change in a new survey would most likely give a smaller margin of error?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Surveying a larger random sample of the city’s adults'}], feedback: 'More people chosen at random pin down the city’s percent more closely.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Surveying a smaller random sample of the city’s adults'}], feedback: 'Fewer people leave more to chance, so the margin grows.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Asking the same sample more questions about recycling'}], feedback: 'More questions do not add people, and the margin depends on how many were sampled.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Surveying any adults who choose to reply to a notice'}], feedback: 'People who choose to reply are not a random sample, so the usual margin does not apply.'}
+    explanation:
+      - type: paragraph
+        text: 'With the same way of choosing people, a larger random sample gives a smaller margin of error.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-06-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A county has 60,000 residents. A poll of a random sample of them estimates that 35% favor a new bus route, with a margin of error of 4 percentage points.'
+      - type: paragraph
+        text: 'What is the smallest plausible number of county residents who favor the route?'
+    answer:
+      kind: numeric
+      accept: ['18600']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '21000', trap: exact-value, feedback: 'This is the estimate itself. The margin allows a percent as low as 31%.'}
+        - {value: '20996', trap: margin-misused, feedback: '4 was taken from a number of people. The margin is 4 percentage points.'}
+        - {value: '20160', trap: margin-misused, feedback: 'This takes 4% of the estimated count away. The 4 points come off the 35%.'}
+        - {value: '23400', trap: margin-misused, feedback: 'This is the largest plausible number. The question asks for the smallest.'}
+    explanation:
+      - type: paragraph
+        text: 'The smallest plausible percent is 35 - 4 = 31. Take that share of the county:'
+      - {type: math-display, tex: '0.31 \cdot 60000 = 18600'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math._m_pda_06:s05'}
+  - id: sat-m-pda-06-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A company sampled some of its workers at random. From the sample mean and its margin of error, it reported that the mean commute of all its workers is plausibly between 23.5 and 28.1 minutes.'
+      - type: paragraph
+        text: 'What was the margin of error, in minutes?'
+    answer:
+      kind: numeric
+      accept: ['2.3']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '4.6', trap: margin-misused, feedback: 'This is the width of the whole range. The margin reaches from the middle to one end.'}
+        - {value: '25.8', feedback: 'This is the sample mean, the middle of the range.'}
+    explanation:
+      - type: paragraph
+        text: 'The range goes one margin below the sample mean and one above it, so it is two margins wide:'
+      - {type: math-display, tex: '(28.1 - 23.5) \div 2 = 2.3'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math._m_pda_06:s06'}
+  - id: sat-m-pda-06-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'On four days, a different random sample of students at one school was asked the same question about lunch.'
+      - type: table
+        columns: ['Day', 'Students asked', 'Percent saying yes']
+        rows:
+          - ['Monday', '160', '57%']
+          - ['Tuesday', '40', '52%']
+          - ['Wednesday', '90', '61%']
+          - ['Thursday', '250', '48%']
+      - type: paragraph
+        text: 'The estimate from which day most likely has the largest margin of error?'
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: 'Monday'}], feedback: '160 students is more than were asked on two other days.'}
+        - {id: b, correct: true, content: [{type: paragraph, text: 'Tuesday'}], feedback: 'Only 40 students were asked, the fewest, so chance moves this estimate the most.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Wednesday'}], trap: margin-misused, feedback: '61% is the largest percent, and the size of the margin does not follow the size of the percent.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Thursday'}], feedback: 'The most students were asked that day, which gives the smallest margin.'}
+    explanation:
+      - type: paragraph
+        text: 'For random samples from one school and percents this close together, the smallest sample has the largest margin of error.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math._m_pda_06:s07'}
+  - id: sat-m-pda-06-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'In a random sample of 500 voters in a region, 44% said they support a water measure. The margin of error for all voters in the region is 4 percentage points.'
+      - type: paragraph
+        text: 'Which statement is best supported?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Support among all the region’s voters could well be 47%.'}], feedback: '47% lies between 40% and 48%, so it is a plausible value for all voters.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Support among all the region’s voters is exactly 44%.'}], trap: exact-value, feedback: '44% describes the 500 voters asked. It is only an estimate for everyone else.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Support among the 500 voters asked could well be 47%.'}], trap: wrong-subject, feedback: 'The sample’s percent is known: it was 44%. The margin is about all the voters.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Support among all the region’s voters could well be 53%.'}], trap: margin-misused, feedback: '53% is 9 points above the estimate. The margin allows 4, up to 48%.'}
+    explanation:
+      - type: paragraph
+        text: 'The estimate with its margin gives a range of plausible values for all voters, 40% to 48%. It gives no certain value or limit.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-06-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Random samples of residents on two sides of a city were asked whether they ride the bus. The margin of error for each side is 4 percentage points.'
+      - type: table
+        columns: ['Side of the city', 'Percent of sample who ride']
+        rows:
+          - ['East', '48%']
+          - ['West', '51%']
+      - type: paragraph
+        text: 'Which conclusion about all residents is best supported?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The data do not settle which side has the greater percent of riders.'}], feedback: 'The ranges, 44% to 52% and 47% to 55%, share many values, so either side could be ahead.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The west side has the greater percent of riders, as 51 exceeds 48.'}], trap: ignore-overlap, feedback: 'The gap of 3 points is inside what chance could produce. With the margins, East could be ahead.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The two sides have the same percent of riders, as the ranges overlap.'}], trap: exact-value, feedback: 'Overlap means the data cannot tell them apart. It does not show that they are equal.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The data do not settle whether more than 40% of each side’s residents ride.'}], trap: margin-misused, feedback: 'They do: the low ends of the two ranges, 44% and 47%, are both above 40%.'}
+    explanation:
+      - type: paragraph
+        text: 'Write both ranges: East from 44% to 52%, West from 47% to 55%. They overlap widely, so the samples do not show which side is ahead.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-06-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A rowing club will move its boathouse only if more than half of all its members want the move. In a random sample of 600 members, 52% wanted it. The margin of error is 4 percentage points.'
+      - type: paragraph
+        text: 'Which statement is best supported?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The sample does not show whether more than half of members want it.'}], feedback: 'The plausible range, 48% to 56%, has values on both sides of one half.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'More than half of members want it, because 52% is above one half.'}], trap: ignore-overlap, feedback: '52% is only the sample. With the margin, 49% is just as open to all members.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Fewer than half of members want it, because 48% is plausible.'}], trap: ignore-overlap, feedback: 'One plausible value below half does not place the true percent there.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The sample does not show whether more than 45% of members want it.'}], trap: margin-misused, feedback: 'It does: even the low end of the range, 48%, is above 45%.'}
+    explanation:
+      - type: paragraph
+        text: 'The range from 48% to 56% contains percents below 50% and above it. So the sample cannot decide the question.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-pda-06-s11
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A town has 12,000 residents. From a random sample, a researcher reports that the number of residents who own a dog is plausibly between 3,000 and 3,960. The two ends are one margin of error below and above the estimate.'
+      - type: paragraph
+        text: 'What is the margin of error of the estimated percent of dog owners, in percentage points?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '480', trap: margin-misused, feedback: 'This is the margin as a number of residents. Write it as a percent of 12,000.'}
+        - {value: '8', trap: margin-misused, feedback: 'This is the whole width of the range in points. The margin is half of it.'}
+        - {value: '29', feedback: 'This is the estimated percent of owners, the middle of the range.'}
+    explanation:
+      - type: paragraph
+        text: 'The margin in residents is half the width of the range. Then compare it with the town:'
+      - {type: math-display, tex: '(3960 - 3000) \div 2 = 480'}
+      - {type: math-display, tex: '480 \div 12000 = 0.04'}
+      - type: paragraph
+        text: 'That is 4 percentage points.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math._m_pda_06:s11'}
+  - id: sat-m-pda-06-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A shipment holds 2,000 bags of rice. In a random sample of the bags, the mean mass was 498 grams. The margin of error for the mean mass of all the bags is 3 grams.'
+      - type: paragraph
+        text: 'What is the smallest plausible total mass of all the bags, in kilograms? (1 kilogram = 1,000 grams)'
+    answer:
+      kind: numeric
+      accept: ['990']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '996', trap: exact-value, feedback: 'This uses the sample mean as if it were certain. The mean could be 3 grams lower.'}
+        - {value: '993', trap: margin-misused, feedback: '3 was taken off the total. It comes off the mean mass of one bag, so it counts 2,000 times.'}
+        - {value: '1002', trap: margin-misused, feedback: 'This is the largest plausible total. The question asks for the smallest.'}
+    explanation:
+      - type: paragraph
+        text: 'The smallest plausible mean is 498 - 3 = 495 grams. All 2,000 bags together:'
+      - {type: math-display, tex: '2000 \cdot 495 = 990000'}
+      - type: paragraph
+        text: 'That is 990,000 grams, or 990 kilograms.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math._m_pda_06:s12'}
