@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { trainerText } from '../../../text/trainer';
 import { programNames, syncText } from '../../../text/trainer-sync';
@@ -32,7 +32,7 @@ const dayOf = (now: number, years = 0): string => {
 /** Settings: the programs, their exam dates and the way to Sync. Each change is saved as it is made. */
 export function SettingsScreen({ log, sync, clock, onSync }: { log: EventLog; sync: SyncSetup | null; clock: () => number; onSync: () => void }) {
   const [, redraw] = useState(0);
-  useEffect(() => log.subscribe(() => redraw(value => value + 1)), [log]);
+  useLayoutEffect(() => log.subscribe(() => redraw(value => value + 1)), [log]);
   const view = useSync(sync);
   /** What was chosen and is not in the log yet. Trying again appends the same object, so that it is written once. */
   const [chosen, setChosen] = useState<Prefs & { type: 'prefs' } | null>(null);

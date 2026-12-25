@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import { syncStates } from '../../../text/trainer-sync';
 import { Notice } from '../layout';
 import { messages } from './messages';
 import type { SyncSetup, SyncView } from './setup';
 
-/** What `sync` says now, drawn again whenever that changes. */
+/** What `sync` says now, drawn again whenever that changes. It listens before the first paint: a change just after must not be missed. */
 export function useSync(sync: SyncSetup | null): SyncView | null {
   const [, redraw] = useState(0);
-  useEffect(() => sync?.subscribe(() => redraw(value => value + 1)), [sync]);
+  useLayoutEffect(() => sync?.subscribe(() => redraw(value => value + 1)), [sync]);
   return sync?.view() ?? null;
 }
 

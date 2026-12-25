@@ -155,10 +155,16 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
       throw error;
     }
   }
+  /** The running pass could not save here what it found in the folder. */
+  let ownFailed = false;
+  const notTaken = (error: unknown): never => {
+    ownFailed = true;
+    throw error;
+  };
   const watched: DeviceLog = {
     get dev() { return log.dev; },
     lines: () => log.lines(), stored: () => log.stored(), append, subscribe: listener => log.subscribe(listener),
-    importLines: lines => log.importLines(lines), rotateDevice: () => log.rotateDevice(),
+    importLines: lines => log.importLines(lines).catch(notTaken), rotateDevice: () => log.rotateDevice().catch(notTaken),
     async rename(name) {
       await log.rename(name);
       written++;
@@ -172,7 +178,6 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
   let closed = true;
   /** The running pass met a closed folder, so what it reports says nothing. */
   let refused = false;
-  let folderFailed = false;
   const through = <A extends unknown[], T>(call: (...args: A) => Promise<T>) => async (...args: A): Promise<T> => {
     if (closed) {
       refused = true;
@@ -182,7 +187,6 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
       return await call(...args);
     } catch (error) {
       if (codeOf(error) === 'size-mismatch') skipped = true;
-      else folderFailed = true;
       throw error;
     }
   };
@@ -192,7 +196,7 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     folder: {
       status() {
         // Every pass begins here.
-        refused = folderFailed = skipped = false;
+        refused = ownFailed = skipped = false;
         atStart = written;
         return status();
       },
@@ -206,7 +210,7 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     if (closed || refused) return;
     const pass = engine.state;
     if (pass.folder === 'ready' && !pass.error) mirrored = atStart;
-    show({ pass, ownStorage: !!pass.error && !folderFailed, ...writes() });
+    show({ pass, ownStorage: !!pass.error && ownFailed, ...writes() });
   });
 
   /** Lets the pass at the folder as it now is. */
