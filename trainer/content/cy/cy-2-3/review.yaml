@@ -1,0 +1,53 @@
+schema_version: 1
+skill: cy-2-3
+reviews:
+- item: cy-2-3-s02
+  rev: 1
+  hash: f4249ea205537e47d51125d9ec7adda9c8f8f84c50fa41c592f29d9375beadc0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; health records require a screen lock, clear desk, privacy filter, and UPS, while
+    the nurse setup lists only a surge strip; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s03
+  rev: 1
+  hash: 7243de61d53941bc15b1135a7c2cb03a982031506ad1a4e14a8caf3fc2edd200
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; an access control vestibule can prevent a second person entering behind the badge
+    holder; no unclear wording.'
+  ruling: null
+- item: cy-2-3-s05
+  rev: 1
+  hash: 7b11155122fe5334d6a37e6d0a7bf2c4b056086a87f31b1a8ebe26f6b49973ca
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; all three incidents involve leaving portable devices unattended away from work;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-3-s09
+  rev: 1
+  hash: 2ded9ff61da47f0f73dcc296f4d186fee689940935caeaeb65278f9b832723a4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; bollards physically stop a rolling car before it reaches the doorway; no unclear
+    wording.'
+  ruling: null
+- item: cy-2-3-s10
+  rev: 1
+  hash: ddad8cacd2962016fcc16701d41cad19665dcd6deb7a8cff0342f248f0cbd61d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the cabinet lock keeps cleaners who lack its key from reaching the servers; no
+    unclear wording.'
+  ruling: null

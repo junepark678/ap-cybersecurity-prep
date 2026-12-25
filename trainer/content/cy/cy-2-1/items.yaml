@@ -143,9 +143,9 @@ items:
   passage:
   - {type: paragraph, text: 'Word has reached an arts festival that a crew living by fraud, with skilled members, has picked it. The festival compares two flaws.'}
   - type: table
-    columns: [Flaw in, To exploit it, Lets them change]
+    columns: [Flaw in, To exploit it, Can change]
     rows:
-    - [program page, 'easy, has guide', listings]
+    - [program page, 'easy, guide online', listings]
     - [payroll server, 'hard, no guide', bank details]
   stem:
   - {type: paragraph, text: 'Which flaw is the crew likelier to exploit, and why?'}
@@ -323,10 +323,10 @@ items:
     lo: [2.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: Investigators list what an outsider did at a wholesaler.}
+  - {type: paragraph, text: Investigators list what an outsider did at a museum.}
   - type: list
     style: ordered
-    items: [Read staff names and job titles on the company’s pages., Caught a clerk’s password with a fake invoice link and signed in to the clerk’s computer., 'From there, signed in to an administrator account on the finance server.', Copied payment files to an outside site., Emptied the server’s logs.]
+    items: [Scanned the ticket server to see which services answer., Signed in to it with a default password that nobody had changed., Set up a program that reconnects after each restart., 'From that server, signed in to the member database server.', Scrambled the member records and demanded payment.]
   stem:
   - {type: paragraph, text: 'Which attack phase has no step in this list?'}
   answer:
@@ -337,27 +337,27 @@ items:
       correct: false
       content:
       - {type: paragraph, text: Reconnaissance}
-      feedback: Reading names and titles on public pages is step one, and it is reconnaissance.
+      feedback: Scanning the server to learn what answers is step one, and it is reconnaissance.
       trap: surface-label
     - id: b
       correct: false
       content:
       - {type: paragraph, text: Lateral movement}
-      feedback: Step three moves to an account and a server with wider permissions.
+      feedback: Step four moves from the first machine to another server.
       trap: surface-label
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Evading detection}
-      feedback: Emptying the logs in step five is this phase.
+      - {type: paragraph, text: Persistence}
+      feedback: The program in step three, which reconnects after a restart, is a way back.
       trap: surface-label
     - id: d
       correct: true
       content:
-      - {type: paragraph, text: Persistence}
-      feedback: Nothing sets up a way back, such as a remote access trojan or a new account. An attack may skip a phase.
+      - {type: paragraph, text: Evading detection}
+      feedback: No step hides the visit or removes its traces, such as by clearing logs. An attack may skip a phase.
   explanation:
-  - {type: paragraph, text: 'Give each step its phase by what it achieves, then see which phase is left over. A second sign-in with more rights is not a way back.'}
+  - {type: paragraph, text: 'Give each step its phase by what it achieves, then see which phase is left over. Reaching a second machine is not the same as keeping a way back.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s09
@@ -523,8 +523,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Encryption on the laptops in the main office}
-      feedback: The files were read in the records room, not taken from a laptop.
+      - {type: paragraph, text: 'A camera at the front door, reviewed after a theft'}
+      feedback: It watches the wrong door, and nobody checks it when files are merely read.
   explanation:
   - {type: paragraph, text: 'Layers help when they do different jobs. Controls that prevent did nothing about someone who was allowed in, so a detective one is needed.'}
   origin: {kind: authored, author: sonnet-5.6}

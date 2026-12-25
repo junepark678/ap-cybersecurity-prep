@@ -54,11 +54,11 @@ items:
     rows:
     - {n: 1, text: '09:02:11 FAIL user=mosei from=office-ws'}
     - {n: 2, text: '09:02:24 OK   user=mosei from=office-ws'}
-    - {n: 3, text: '10:00:04 FAIL user=tfarr from=till-61'}
-    - {n: 4, text: '11:00:04 FAIL user=tfarr from=till-61'}
-    - {n: 5, text: '12:00:04 FAIL user=tfarr from=till-61'}
-    - {n: 6, text: '13:00:04 FAIL user=tfarr from=till-61'}
-    - {n: 7, text: '14:00:04 FAIL user=tfarr from=till-61'}
+    - {n: 3, text: '10:00:04 FAIL user=tfarr from=reg-61'}
+    - {n: 4, text: '11:00:04 FAIL user=tfarr from=reg-61'}
+    - {n: 5, text: '12:00:04 FAIL user=tfarr from=reg-61'}
+    - {n: 6, text: '13:00:04 FAIL user=tfarr from=reg-61'}
+    - {n: 7, text: '14:00:04 FAIL user=tfarr from=reg-61'}
     - {n: 8, text: '17:50:38 OK   user=nhaddad from=staff-tab'}
     - {n: 9, text: '23:41:03 FAIL user=karai from=10.61.8.77'}
     - {n: 10, text: '23:41:07 FAIL user=karai from=10.61.8.77'}
@@ -79,7 +79,7 @@ items:
       correct: false
       content:
       - {type: paragraph, text: tfarr}
-      feedback: This account has the most failures, but they come exactly an hour apart from a shop till. A saved password that is out of date would look like this.
+      feedback: This account has the most failures, but they come exactly an hour apart from a shop register. A saved password that is out of date would look like this.
       trap: count-alone
     - id: c
       correct: true
@@ -200,14 +200,14 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The tries stopped when a till was restarted}
-      feedback: If restarting a till ends them, the till was sending them.
+      - {type: paragraph, text: The tries stopped when a register was restarted}
+      feedback: If restarting a register ends them, the register was sending them.
       trap: count-alone
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: The account is the one the busiest till uses}
-      feedback: Which till uses the account says nothing about who was trying.
+      - {type: paragraph, text: The account is the one the busiest register uses}
+      feedback: Which register uses the account says nothing about who was trying.
     - id: d
       correct: true
       content:
@@ -252,8 +252,8 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A password saved on the computer is out of date}
-      feedback: An out-of-date saved password keeps failing. Here the fourth try worked.
+      - {type: paragraph, text: The account was locked after the failed tries}
+      feedback: The fourth try succeeded, so the account was still open.
     - id: d
       correct: false
       content:
@@ -412,7 +412,7 @@ items:
     - [payroll, that email inbox]
     - [supplier, that email inbox]
   stem:
-  - {type: paragraph, text: 'Which account does the leak still not open?'}
+  - {type: paragraph, text: 'Which account stays shut to someone who has only the leaked password?'}
   answer:
     kind: choice
     order: fixed
@@ -422,7 +422,6 @@ items:
       content:
       - {type: paragraph, text: Email}
       feedback: The password is all that protects it, and the password is out.
-      trap: long-or-complex
     - id: b
       correct: false
       content:

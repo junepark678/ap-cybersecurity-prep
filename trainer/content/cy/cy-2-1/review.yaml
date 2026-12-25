@@ -1,0 +1,70 @@
+schema_version: 1
+skill: cy-2-1
+reviews:
+- item: cy-2-1-s01
+  rev: 1
+  hash: 05445a6f077b689576aed46621ef5ff359ed0dc6bfc09b5b62b48b8ad18fb859
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; limited places make scarcity the main cue; no unclear wording.'
+  ruling: null
+- item: cy-2-1-s02
+  rev: 1
+  hash: ff1400ca7f91b3e6f61a1f6e0b3389c85029193925c219701b91b4d3bf364a8d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; moving from clerk access to a wider-rights administrator account is lateral movement;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-1-s03
+  rev: 1
+  hash: bcec22f79388e8e8b4ba24276de719b19496f05bc2124a179abeabea234543f3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; a router flaw fix is a technical corrective control; no unclear wording.'
+  ruling: null
+- item: cy-2-1-s05
+  rev: 1
+  hash: aaa3296dfabfb3bb2980498d7c51453e8708ee5012d055170af7dc3395e1b8f9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; claiming to be the new area manager invokes authority; no unclear wording.'
+  ruling: null
+- item: cy-2-1-s06
+  rev: 1
+  hash: 36bfb74c991b804973eb4ee52c12a44f4c656905a157d170fcb10f9588d24afa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; copied tool use fits script kiddie and a cross-border ransom-and-theft network
+    fits a transnational criminal organization; no unclear wording.'
+  ruling: null
+- item: cy-2-1-s07
+  rev: 1
+  hash: 2e7085d37adb14d32ed9a6e045047632fdc8d2c20ff3de05c81b3f3418179656
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; defacing for protest is hacktivism, while attempting to cut off a town water supply
+    for a political cause is cyberterrorism; no unclear wording.'
+  ruling: null
+- item: cy-2-1-s10
+  rev: 1
+  hash: 70c5293ba54aaadd5fde2624d8797f5cde552bf9cd08b4d09941664dd085a82f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; accept the $50 risk because its $900 control costs more, and avoid the unaffordable
+    $6,000 exposure by stopping the raffle; no unclear wording.'
+  ruling: null

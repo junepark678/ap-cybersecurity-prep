@@ -21,16 +21,16 @@ worked:
   answer:
   - {type: paragraph, text: 'The storm is the threat, and disrupted service is the result'}
 - prompt:
-  - {type: paragraph, text: 'A laptop holding payroll sits unlocked to the desk in a room that visitors walk through. How does its physical risk rate?'}
+  - {type: paragraph, text: 'A coffee machine that is on no network sits in a garage’s public waiting room. It cost $900. How does its physical risk rate?'}
   steps:
   - do:
-    - {type: paragraph, text: Ask what the item holds.}
-    why: Payroll is sensitive information.
+    - {type: paragraph, text: Ask what it holds or leads to.}
+    why: It holds no information and connects to nothing, so it gives no foothold.
   - do:
-    - {type: paragraph, text: Ask what holds a stranger back.}
-    why: Visitors pass through and nothing secures the laptop.
+    - {type: paragraph, text: Ask how likely anyone is to use it against the business.}
+    why: Hardly anyone has a reason to. The price alone does not raise the rating.
   answer:
-  - {type: paragraph, text: High}
+  - {type: paragraph, text: Low}
 traps:
 - {id: name-by-scene, wrong: 'Naming a physical attack by where it happens, such as calling anything at a door tailgating.', right: 'Ask how access or information was gained: watched, found in waste, followed, let in or copied.'}
 - {id: price-is-risk, wrong: Rating physical risk by what the item costs., right: 'Rate by what is exposed: sensitive material, a foothold toward it, or neither, and how likely use is.'}

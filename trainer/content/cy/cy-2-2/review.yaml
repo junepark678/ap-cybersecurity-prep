@@ -1,0 +1,53 @@
+schema_version: 1
+skill: cy-2-2
+reviews:
+- item: cy-2-2-s01
+  rev: 1
+  hash: 78511b577077e303f0e9df410cf81f7284dd0a47a3d3298b9cf8e41429de6107
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; a badge being used while its holder and badge are elsewhere points to a cloned
+    credential; no unclear wording.'
+  ruling: null
+- item: cy-2-2-s02
+  rev: 1
+  hash: 72c3c81eba9722c2211c9f68563f432f3df0100567f29ad6d2b2850d67df0a25
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the crew member knowingly holds the door for the stranger, which is piggybacking;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-2-s03
+  rev: 1
+  hash: 21cbdbacfba2b9bb47c0b19ea6aa7bffcd3967eeea64fb5dcf541da73d3ae279
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a plug inline between keyboard and computer can capture passwords typed at that
+    desk; the plug is not identified, so the keylogging mechanism is inferred.'
+  ruling: null
+- item: cy-2-2-s06
+  rev: 1
+  hash: 8c1921c5b7898b7ce3eeec4dd9291a4ddfe403ea013929634748a7b7786151db
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; at 14:00 the copied cleaner badge is outside its 18:00–22:00 validity window;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-2-s08
+  rev: 1
+  hash: 176c6e8283c1001211bb966b662a831c66f6f2eef021c09ad31e096b6ce362da
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the exposed fuse box is the weakness that permits the truck hazard to cause a power
+    loss; no unclear wording.'
+  ruling: null

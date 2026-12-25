@@ -153,8 +153,8 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Low: hardly anyone would go to the trouble of attacking a drink list'}
-      feedback: The list is not the prize. Someone interested in the tablet would be after what its network reaches.
+      - {type: paragraph, text: 'Low: the office computers it can reach ask for their own passwords'}
+      feedback: Those passwords guard the office computers. The tablet still gives an intruder a place on the network to try them from.
     - id: d
       correct: true
       content:
@@ -172,7 +172,7 @@ items:
     lo: [2.2.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: Torn sheets in a salon’s outside bin give a rival its supplier prices. Filming the keypad from a parked car gives them the door code.}
+  - {type: paragraph, text: Torn sheets in the trash behind a salon give a rival its supplier prices. Filming the keypad from a parked car gives them the door code.}
   stem:
   - {type: paragraph, text: 'Which two attacks are these, in that order?'}
   answer:
@@ -336,13 +336,13 @@ items:
     lo: [2.2.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'One breaker has been switched off by an intruder at an accountant’s. Staff laptops still show full Wi-Fi, but the shared files will not open. The card reader still takes payments.'}
+  - {type: paragraph, text: 'One breaker has been switched off by an intruder at an accounting firm. Staff laptops still show full Wi-Fi, but the shared files will not open. The card reader still takes payments.'}
   - type: table
     columns: [Breaker, Feeds]
     rows:
     - ['1', Wi-Fi access points]
     - ['2', server closet]
-    - ['3', till and card reader]
+    - ['3', register and card reader]
     - ['4', hall and office lights]
   stem:
   - {type: paragraph, text: 'Which breaker was switched off?'}
@@ -433,7 +433,7 @@ items:
   - {type: paragraph, text: 'Three findings from a community hall:'}
   - type: list
     style: ordered
-    items: [A foyer screen playing photos from a memory stick. It is on no network., A foyer printer on the office network. It stores no documents., A server of members’ medical forms in a cupboard with no lock.]
+    items: [A lobby screen playing photos from a memory stick. It is on no network., A lobby printer on the office network. It stores no documents., A server of members’ medical forms in a closet with no lock.]
   stem:
   - {type: paragraph, text: 'Which order runs from the highest rating to the lowest?'}
   answer:

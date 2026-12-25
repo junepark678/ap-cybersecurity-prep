@@ -271,7 +271,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Open a file and follow a link}
+      - {type: paragraph, text: Open a file or follow a link}
       feedback: 'An unexpected program is attached and a web address is offered: two ways into the same trap.'
     - id: b
       correct: false
@@ -304,7 +304,7 @@ items:
   - {type: paragraph, text: Four messages reach the office of a music school.}
   - type: list
     style: ordered
-    items: ['“Lovely concert! Which school did you go to, and what was your first pet called?”', “Your pay is on hold. Sign in at parcel-notice.example/pay to release it.”, “Parents’ evening moves to Thursday at 6. No reply needed.”, “Send me the pupil list by noon or your contract ends.”]
+    items: ['“Lovely concert! Which school did you go to, and what was your first pet called?”', “Your pay is on hold. Sign in at parcel-notice.example/pay to release it.”, “Parent night moves to Thursday at 6. No reply needed.”, “Send me the student list by noon or your contract ends.”]
   stem:
   - {type: paragraph, text: 'Which message shows no warning sign?'}
   answer:

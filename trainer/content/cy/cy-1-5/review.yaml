@@ -1,0 +1,61 @@
+schema_version: 1
+skill: cy-1-5
+reviews:
+- item: cy-1-5-s01
+  rev: 1
+  hash: a8df15470fd4ff1e15cdeade335b5bb0ff4bfce1c431a04004e1e455a746478e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; a programmer should review a proposed code change that closes a software flaw;
+    wording is clear.'
+  ruling: null
+- item: cy-1-5-s02
+  rev: 1
+  hash: 878b0441d571bf4b856dd7ad930026ab36358845a7cf7aff5864cd78bf8eed2c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; suggestion 2 blocks the sports hall subnet that coaches use to save plans; wording
+    is clear.'
+  ruling: null
+- item: cy-1-5-s05
+  rev: 1
+  hash: dfce552e54e05f757e787285a472de667c3df47cc3d90377018769f4cfeae51f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; output 3 is a detection rule for an engineer to evaluate; wording is clear.'
+  ruling: null
+- item: cy-1-5-s08
+  rev: 1
+  hash: 58974f294eca0077e98ffb828b5b3f9208848aea0452357d843f17b241974458
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; file sharing is unused and email scanning stays available; wording is clear.'
+  ruling: null
+- item: cy-1-5-s10
+  rev: 1
+  hash: 41c854ae926214a6136886c5808c9d88d82d6d1fbd864099272916c048b384c2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; setting 3 flags nine attacks in 25 alerts, all within the person’s nightly review
+    capacity; wording is clear.'
+  ruling: null
+- item: cy-1-5-s11
+  rev: 1
+  hash: 5e55ad5ea043797f1553d98c72952e5db3461b72d8d84893787327788b25b271
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; a later successful sign-in from another address contradicts the claim that blocking
+    the first address ended access; wording is clear.'
+  ruling: null

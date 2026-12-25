@@ -294,8 +294,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A door lock that sends a low battery notice}
-      feedback: That reports the state of the lock, not who is inside.
+      - {type: paragraph, text: A smoke sensor that sends an alarm}
+      feedback: It raises the alarm for a fire. A person moving about does not set it off.
   explanation:
   - {type: paragraph, text: 'For an empty room, choose a detector that reacts to presence and reaches the person who can respond.'}
   origin: {kind: authored, author: sonnet-5.6}

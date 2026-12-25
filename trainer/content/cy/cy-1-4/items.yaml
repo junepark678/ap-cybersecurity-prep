@@ -116,7 +116,7 @@ items:
       correct: true
       content:
       - {type: paragraph, text: Customers’ phone numbers}
-      feedback: 'The chatbot can read them, and an instruction is a weak barrier: a prompt may be worded to get round it.'
+      feedback: 'The chatbot can read them, and an instruction is a weak barrier: a prompt may be worded to get around it.'
     - id: c
       correct: false
       content:
@@ -180,7 +180,7 @@ items:
     lo: [1.4.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'On a video call “the owner” of a butcher’s asks an assistant for the safe code. Face and voice look right. The real owner, who posts many short videos online, later says they made no call.'}
+  - {type: paragraph, text: 'On a video call “the owner” of a butcher shop asks an assistant for the safe code. Face and voice look right. The real owner, who posts many short videos online, later says they made no call.'}
   stem:
   - {type: paragraph, text: 'How was the call most likely made?'}
   answer:
@@ -196,7 +196,7 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: With false web pages planted about the butcher’s shop}
+      - {type: paragraph, text: With false web pages planted about the butcher shop}
       feedback: Planted pages aim to change what AI tools say. They do not place calls.
       trap: wrong-use
     - id: c
@@ -207,7 +207,7 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: With an AI tool that searched the till software for flaws}
+      - {type: paragraph, text: With an AI tool that searched the register software for flaws}
       feedback: That would find weaknesses in code. This attack imitated a person.
       trap: wrong-use
   explanation:
@@ -450,7 +450,7 @@ items:
   - {type: paragraph, text: A family has agreed a secret word for urgent or risky requests. Four come in from relatives’ usual numbers.}
   - type: list
     style: ordered
-    items: [“I’m locked out. Text me the door code.”, “Send $200 to my friend’s account right now.”, '“Practice ran late. Same gate as usual, come when you can.”', “I’m at the till. Read me the card number.”]
+    items: [“I’m locked out. Text me the door code.”, “Send $200 to my friend’s account right now.”, '“Practice ran late. Same gate as usual, come when you can.”', “I’m at the register. Read me the card number.”]
   stem:
   - {type: paragraph, text: 'Which can be handled as usual, without the word?'}
   answer:

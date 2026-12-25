@@ -266,7 +266,7 @@ items:
   - {type: paragraph, text: Four complaints reach a café owner.}
   - type: list
     style: ordered
-    items: ['One old laptop drops its Wi-Fi in the far storeroom, where the signal is weak.', 'The till, the laptop and the wired phone all lose the internet for an hour.', Every Wi-Fi device drops while a certain van is parked outside; the wired till keeps working., A phone lists a second network with the café’s name that the owner did not set up.]
+    items: ['One old laptop drops its Wi-Fi in the far storeroom, where the signal is weak.', 'The register, the laptop and the wired phone all lose the internet for an hour.', Every Wi-Fi device drops while a certain van is parked outside; the wired register keeps working., A phone lists a second network with the café’s name that the owner did not set up.]
   stem:
   - {type: paragraph, text: 'Which complaint points to jamming?'}
   answer:
@@ -453,7 +453,7 @@ items:
       correct: false
       content:
       - {type: paragraph, text: 'Work file on the rep’s VPN, booking on the company VPN'}
-      feedback: This gets both tasks the wrong way round.
+      feedback: This gets both tasks the wrong way around.
   explanation:
   - {type: paragraph, text: A VPN hides traffic from the local network and shows it to whoever runs the VPN. Choose by who may see each task.}
   origin: {kind: authored, author: sonnet-5.6}

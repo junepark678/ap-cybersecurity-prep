@@ -9,7 +9,7 @@ items:
     lo: [2.3.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'Power cuts of a few seconds keep switching off the computer at a nursery’s sign-in desk, and staff lose the entry they were typing.'}
+  - {type: paragraph, text: 'Power outages of a few seconds keep switching off the computer at a daycare center’s sign-in desk, and staff lose the entry they were typing.'}
   stem:
   - {type: paragraph, text: 'Which purchase solves this?'}
   answer:
@@ -26,13 +26,13 @@ items:
       correct: false
       content:
       - {type: paragraph, text: A generator that takes about a minute to start up}
-      feedback: These cuts are over before it starts, and the computer goes off the moment power drops.
+      feedback: These outages are over before it starts, and the computer goes off the moment power drops.
       trap: power-kit
     - id: c
       correct: true
       content:
       - {type: paragraph, text: An uninterruptible power supply (UPS)}
-      feedback: It supplies stored power at once, which carries the computer through a cut of a few seconds.
+      feedback: It supplies stored power at once, which carries the computer through an outage of a few seconds.
     - id: d
       correct: false
       content:
@@ -69,7 +69,7 @@ items:
       correct: true
       content:
       - {type: paragraph, text: 'The nurse’s computer, for health records, has a surge strip and nothing else'}
-      feedback: That tier requires a UPS. A surge strip guards against spikes but supplies no power in a cut.
+      feedback: That tier requires a UPS. A surge strip guards against spikes but supplies no power in an outage.
     - id: c
       correct: false
       content:
@@ -132,9 +132,9 @@ items:
     lo: [2.3.B]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'A marina’s payment server is to stay on through power cuts of up to two hours. Its UPS lasts 10 minutes. A generator can run for a day, but a worker has to start it by hand, which can take 15 minutes. An automatic starter would start it in 40 seconds.'}
+  - {type: paragraph, text: 'A marina’s payment server is to stay on through power outages of up to two hours. Its UPS lasts 10 minutes. A generator can run for a day, but a worker has to start it by hand, which can take 15 minutes. An automatic starter would start it in 40 seconds.'}
   stem:
-  - {type: paragraph, text: 'Which plan keeps the server running through such a cut?'}
+  - {type: paragraph, text: 'Which plan keeps the server running through such an outage?'}
   answer:
     kind: choice
     order: shuffle
@@ -161,7 +161,7 @@ items:
       correct: true
       content:
       - {type: paragraph, text: Add the automatic starter and keep the UPS}
-      feedback: The battery carries the server through the 40 seconds, and the generator then runs far longer than the cut.
+      feedback: The battery carries the server through the 40 seconds, and the generator then runs far longer than the outage.
   explanation:
   - {type: paragraph, text: A generator gives long running time and a UPS covers the wait for it. The battery has to last longer than the generator takes to start.}
   origin: {kind: authored, author: sonnet-5.6}
@@ -216,7 +216,7 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'At a post office, the queue forms straight behind the clerk’s chair, and customers can read the screen over the clerk’s shoulder. The screen already has a privacy filter.'}
+  - {type: paragraph, text: 'At a post office, the line forms right behind the clerk’s chair, and customers can read the screen over the clerk’s shoulder. The screen already has a privacy filter.'}
   stem:
   - {type: paragraph, text: 'Which change helps most?'}
   answer:
@@ -226,7 +226,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Move the desk so the back of the screen faces the queue}
+      - {type: paragraph, text: Move the desk so the back of the screen faces the line}
       feedback: Customers can no longer see the display from where they stand.
     - id: b
       correct: false
@@ -243,9 +243,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Clear the papers off the counter at closing time}
-      feedback: That deals with documents left out, not with a screen in view.
-      trap: misses-the-fault
+      - {type: paragraph, text: Post a sign asking those in line not to look}
+      feedback: A sign asks people to look away. The screen is still right in front of them.
   explanation:
   - {type: paragraph, text: A privacy filter helps against people at an angle. Someone directly behind the user needs the screen moved out of their line of sight.}
   origin: {kind: authored, author: sonnet-5.6}
@@ -298,7 +297,7 @@ items:
     lo: [2.3.B]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'Tools have twice been taken from an allotment society’s shed, and each time nobody knew for a week. The committee’s aim now is to hear of a break-in the same night.'}
+  - {type: paragraph, text: 'Tools have twice been taken from a community garden’s shed, and each time nobody knew for a week. The committee’s aim now is to hear of a break-in the same night.'}
   stem:
   - {type: paragraph, text: 'Which purchase meets that aim?'}
   answer:
@@ -426,8 +425,8 @@ items:
     columns: [Fix, Cost, Weakness and rating]
     rows:
     - [door lock, $600, 'open server room: high']
-    - [UPS, $400, 'till power cuts: medium']
-    - [surge strip, $50, 'till power cuts: medium']
+    - [UPS, $400, 'register power loss: medium']
+    - [surge strip, $50, 'register power loss: medium']
     - [block USB ports, $0, 'found drives: medium']
     - [screen filters, $200, 'onlookers: low']
   stem:
@@ -445,7 +444,7 @@ items:
       correct: false
       content:
       - {type: paragraph, text: 'Door lock, surge strip and blocked USB ports'}
-      feedback: A surge strip stores no power, so the till still stops in a cut.
+      feedback: A surge strip stores no power, so the register still stops in an outage.
       trap: power-kit
     - id: c
       correct: false

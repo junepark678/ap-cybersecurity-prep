@@ -98,7 +98,7 @@ items:
     columns: [Device, Needed this morning for]
     rows:
     - [lobby kiosk, patient check-in]
-    - [medicine cabinet, the ward round]
+    - [medicine cabinet, nurses’ rounds]
     - [spare laptop, nothing this week]
     - [front desk PC, phone bookings]
   stem:
@@ -151,7 +151,7 @@ items:
     - {n: 3, text: '02:14:05 FAIL user=ribarra from=10.61.9.40'}
     - {n: 4, text: '02:14:07 FAIL user=sflynn from=10.61.9.40'}
     - {n: 5, text: '02:14:09 FAIL user=broux from=10.61.9.40'}
-    - {n: 6, text: '02:14:11 FAIL user=imarchetti from=10.61.9.40'}
+    - {n: 6, text: '02:14:11 FAIL user=karai from=10.61.9.40'}
     - {n: 7, text: '06:50:02 FAIL user=lcardenas from=ticket-02'}
     - {n: 8, text: '06:50:08 FAIL user=lcardenas from=ticket-02'}
     - {n: 9, text: '06:50:15 FAIL user=lcardenas from=ticket-02'}
@@ -239,12 +239,12 @@ items:
     lo: [1.5.A]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A food bank’s rule: the manager alone edits payroll, leads edit the rota, and volunteers edit the stock list. An AI tool proposes these permissions.'}
+  - {type: paragraph, text: 'A food bank’s rule: the manager alone edits payroll, leads edit the schedule, and volunteers edit the stock list. An AI tool proposes these permissions.'}
   - type: table
     columns: [Role, May edit]
     rows:
-    - [manager, 'payroll, rota, stock']
-    - [lead, 'rota, stock, payroll']
+    - [manager, 'payroll, schedule, stock']
+    - [lead, 'schedule, stock, payroll']
     - [volunteer, 'stock, own hours']
     - [driver, mileage sheet]
   stem:
@@ -286,7 +286,7 @@ items:
     code: 2.C
   passage:
   - {type: paragraph, text: Bookings with no owner crash a café’s app. Users should be able to delete their own bookings and no others. An AI tool offers four changes.}
-  - {type: code, text: "now:\n  if owner_of(b)[\"id\"] == me:\n    delete(b)\n1:\n  delete(b)\n2:\n  if owner_of(b) and owner_of(b)[\"id\"] == me:\n    delete(b)\n3:\n  if not owner_of(b) or owner_of(b)[\"id\"] == me:\n    delete(b)\n4:\n  if owner_of(b):\n    delete(b)"}
+  - {type: code, text: "now:\n  if owner(b).id == me:\n    delete(b)\n1:\n  delete(b)\n2:\n  if owner(b) and owner(b).id == me:\n    delete(b)\n3:\n  if not owner(b) or owner(b).id == me:\n    delete(b)\n4:\n  if owner(b):\n    delete(b)"}
   stem:
   - {type: paragraph, text: 'Which change should the programmer accept?'}
   answer:
@@ -376,7 +376,7 @@ items:
     - [many bad sign-ins, sent an alert]
     - [kiosk sending files, cut it off]
     - [laptop on odd site, cut it off]
-    - [bad file on till, quarantined it]
+    - [bad file on register, quarantined it]
   stem:
   - {type: paragraph, text: 'Which problem can carry on until a person acts?'}
   answer:
@@ -401,7 +401,7 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The bad file on the till}
+      - {type: paragraph, text: The bad file on the register}
       feedback: A quarantined file is kept from running.
   explanation:
   - {type: paragraph, text: An alert asks a person to act. A corrective action has already changed something. Check which one happened before deciding what waits.}

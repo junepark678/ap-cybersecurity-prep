@@ -21,16 +21,19 @@ worked:
   answer:
   - {type: paragraph, text: 'A detection engineer, who will find that ordinary work triggers it'}
 - prompt:
-  - {type: paragraph, text: 'An AI tool suggests blocking all traffic from the network that the cash registers use. What should happen first?'}
+  - {type: paragraph, text: 'A library’s systems log about 2 million events a day, and its one technician can read a few hundred. What does an AI monitoring model change, and what does it not?'}
   steps:
   - do:
-    - {type: paragraph, text: Ask who needs that network and for what.}
-    why: The tool sees settings and traffic, not the working day.
+    - {type: paragraph, text: Compare the number of events with what a person can read.}
+    why: Nearly all of them go unread, so an attack can sit there unseen.
   - do:
-    - {type: paragraph, text: Have a security technician compare the rule with that need.}
-    why: A rule that stops sales costs more than it protects.
+    - {type: paragraph, text: 'Ask what the model does with them: it sorts the whole set and picks out likely hostile ones.'}
+    why: 'The technician’s time goes to those few, so an attack is found sooner.'
+  - do:
+    - {type: paragraph, text: Ask whether its picks are certain.}
+    why: They are judgments that can be wrong, so each is still compared with the log.
   answer:
-  - {type: paragraph, text: A technician checks it against what the registers need before anything is applied}
+  - {type: paragraph, text: 'Far more is examined and attacks surface sooner, but the picks still need checking'}
 traps:
 - {id: wrong-checker, wrong: 'Sending AI output to whoever is handy, or to the wrong specialist.', right: 'Device settings: security technician. Application code: programmer. Detection rules: detection engineer.'}
 - {id: takes-it-on-trust, wrong: 'Accepting AI output because it is tidy, runs without error or reports the events correctly.', right: 'Test what a change lets people do, and whether the conclusion follows from the log.'}

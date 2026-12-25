@@ -1,0 +1,102 @@
+schema_version: 1
+skill: cy-2-4
+reviews:
+- item: cy-2-4-s01
+  rev: 1
+  hash: 7fb846817e23612076c70ae1ac74696367b5f688319e66e895b345eab8df19e2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the lane is the single route every van must use, so a post there targets the paperwork-free
+    exits; no unclear wording.'
+  ruling: null
+- item: cy-2-4-s02
+  rev: 1
+  hash: 4cf313b89898c42116cae8a9d977e77ce2f2c7e9deb0ed1b319bad016cbc1b13
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: a. level: medium; the guard recognizes the manager-authorized worker, so clear
+    the false alarm and have the worker enrolled; A is also defensible because checking identity before
+    clearing an alarm is a cautious verification step.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The guard has already recognized the worker and knows who sent them, so the check that A asks
+      for is done. Closing the alarm and getting the worker added is the step that is left.
+- item: cy-2-4-s03
+  rev: 1
+  hash: b2dd22d769a45e33e1e655ff64093b22cf1611faa56f2baa7e3fea775ff47bc6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the elevated position above the exit both covers the route out and is harder to
+    tamper with; no unclear wording.'
+  ruling: null
+- item: cy-2-4-s04
+  rev: 1
+  hash: 0043cf2ead45c2f62d19cc0d52e09c34af86572e94e4a14ae5d87b23b48a0937
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: medium; row 2 is the 19:40 delivery door event and its 31-second opening is far longer
+    than the usual five seconds; no unclear wording.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Row 2 is the longest opening, but the passage books a crate through that door at 19:40, which
+      explains it. Row 3 is nearly four times the usual time and nothing explains it.
+- item: cy-2-4-s05
+  rev: 1
+  hash: f81a507295624c2d6fe832e2b1961baa6835094fe6a8e0d0da36eb58123124e5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the neighbor called at 20:40, before the guard arrived or footage was reviewed;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-4-s06
+  rev: 1
+  hash: 8737315668762a0cb0f873aade02b2fca038aeb2cf23d8b23170969f2d6ee9f5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the worker should promptly tell the person handling security about an unauthorized
+    person; no unclear wording.'
+  ruling: null
+- item: cy-2-4-s08
+  rev: 1
+  hash: e0af290d384d5eac07e1b58db153b61ca6f8f2343cbded9c64e1bd82efd8584f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the plan controls the office door and stairs door but leaves the loading hatch
+    without a lock; no unclear wording.'
+  ruling: null
+- item: cy-2-4-s10
+  rev: 1
+  hash: 88b3a09fcf6d1b748479147d09f20baccda9a3441d5bb52baef6ffd833cab058
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; alert 3 shows an unbooked person, unlike the known cleaner or ordinary movement;
+    no unclear wording.'
+  ruling: null
+- item: cy-2-4-s11
+  rev: 1
+  hash: 1f1eea0f63b9e95d2eb451cb8aa5f451561397fce79b7008d7605d3b8a222668
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the 13:14 store-door read is the only relevant door event within the loss window
+    and precedes the 13:16 sighting in the yard; no unclear wording.'
+  ruling: null

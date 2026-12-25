@@ -1,0 +1,82 @@
+schema_version: 1
+skill: cy-1-4
+reviews:
+- item: cy-1-4-s01
+  rev: 1
+  hash: a5e716ac46c4ee4f05f83c7a5a1cfe22305c1bde1323a7ba2a6c39fcdd9aba6e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the blood thinner instruction is sensitive patient health information; wording
+    is clear.'
+  ruling: null
+- item: cy-1-4-s02
+  rev: 1
+  hash: 35fe77e405f16a2bf483932e1baee7de61b64186b6ad461e5b9b7e1f58390129
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; thistledovvn.test substitutes two v characters in the expected domain; wording is
+    clear.'
+  ruling: null
+- item: cy-1-4-s03
+  rev: 1
+  hash: 3575ed288e1e3068472010801155524d450bcd81f884c8d3fb96ff256b91e8a7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the chatbot can read customer phones, so a prompt may extract them despite the
+    withholding instruction; wording is clear.'
+  ruling: null
+- item: cy-1-4-s04
+  rev: 1
+  hash: a87e876604daa04b25d709f7901195ad11c7f6d6e1bb2e61f103f5130e38d738
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the pre-agreed secret word is an independent check when the chair’s phone is missing;
+    wording is clear.'
+  ruling: null
+- item: cy-1-4-s07
+  rev: 1
+  hash: 49d561deca6846092287a2fdf90980c1dee63d9099e51e12f1b5e091ba320463
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a never-true claim appearing on many new sites in one week suggests planted pages;
+    wording is clear.'
+  ruling: null
+- item: cy-1-4-s08
+  rev: 1
+  hash: f87cab9ba972089fadc2050f3707d75a7801a58993b580e479e73ab2257b1791
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the developer reviews and fixes their own site code using the pool’s paid assistant;
+    wording is clear.'
+  ruling: null
+- item: cy-1-4-s09
+  rev: 1
+  hash: 427e3c75f5f8ef242a98ade100c170b0afaac5d50ffe34378517028b8547b807
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the malware still does the same job but now evades the scan; wording is clear.'
+  ruling: null
+- item: cy-1-4-s10
+  rev: 1
+  hash: b3574dd0385d1e8dfd2e2ee6a61fbcbf184c10773464031b31ed5c6468e40f7f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; specialist conservation guidance is the authoritative source for material safety;
+    wording is clear.'
+  ruling: null

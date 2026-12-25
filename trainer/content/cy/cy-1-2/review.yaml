@@ -1,0 +1,71 @@
+schema_version: 1
+skill: cy-1-2
+reviews:
+- item: cy-1-2-s01
+  rev: 1
+  hash: 2b52c5ead49c0b9c513f62e26074a523c1557bc684375b84e467d005ead72de9
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; only gravel lantern onion walrus avoids every listed personal word; wording is clear.'
+  ruling: null
+- item: cy-1-2-s03
+  rev: 1
+  hash: 3b60870aea7d05cdff8008b1048e6a663afb0dee6b26ee98daa1c7bb7da51037
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the dog and wedding year are salient personal facts used together; the wording
+    is subjective because the other options also combine publicly mentioned details.'
+  ruling: null
+- item: cy-1-2-s04
+  rev: 1
+  hash: a0d16cc2a58a451d549d88aba174c10489dc93dba8f540ec37007a6a337cbb50
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the stolen forum password was reused, while the email password is long and random;
+    wording is clear.'
+  ruling: null
+- item: cy-1-2-s07
+  rev: 1
+  hash: c6a4891a423a21d255d17e9b3817e620fffe14b4457adae5051238ff4e6cf064
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; tfarr succeeds from an unfamiliar numeric address after the same address fails
+    on another account; wording is clear.'
+  ruling: null
+- item: cy-1-2-s08
+  rev: 1
+  hash: 9fe2ec89651941cc85f3874faed5f506f555ead2b91fa0b66c4e150740a04d41
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; a manager supports distinct passwords without requiring the tutor to remember each;
+    wording is clear.'
+  ruling: null
+- item: cy-1-2-s09
+  rev: 1
+  hash: 3c417dd5e65eaca81fd35936e8d9d63e2aa387638965d130e186b4bb92fb2bcf
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; two three-month changes after June lead to December; wording is clear.'
+  ruling: null
+- item: cy-1-2-s11
+  rev: 1
+  hash: 86632a7f6bb5850dccaeace7035bcdfc4bf67ddef90edeca134bdee043461d0f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; m1ll-Lane uses the host’s stated home location and the other shown passwords meet
+    the length rule; wording is clear.'
+  ruling: null
