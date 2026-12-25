@@ -17,6 +17,7 @@ _NOTICES = "THIRD-PARTY-LICENSES.txt"
 _DOC = "usr/share/doc/practice-exam/"
 _APK_LOCK = Path(__file__).resolve().parents[2] / "app/scripts/desktop-alpine/apk.lock"
 _RUST_POLICY = _APK_LOCK.parents[1] / "native-inventory.policy.json"
+_SKILLS = Path(__file__).resolve().parents[2] / "trainer/skills.json"
 _RUST = b"RUST CRATES LINKED INTO THE DESKTOP SHELL\n"
 _MANDATORY_CHECKS = {
     "page: the packaged release catalogue and rendered content match",
@@ -115,6 +116,21 @@ def _signature(path: Path) -> None:
         header[:4] == b"\x7fELF" and header[8:11] == b"AI\x02",
         f"invalid AppImage signature in {path.name}",
     )
+
+
+def _trainer_assets(assets) -> set:
+    """The Trainer's embedded files (#526): none, or the index, every group pack and any figures."""
+    names = {name for name in assets if name.startswith("trainer/")}
+    if not names:
+        return names
+    groups = {skill["group"] for skill in load_json(_SKILLS)["skills"]}
+    packs = {"trainer/index.js"} | {f"trainer/packs/{group}.js" for group in groups}
+    figure = r"trainer/figures/[a-z0-9-]+/[a-z0-9][a-z0-9._-]*\.svg"
+    _require(
+        packs <= names and all(re.fullmatch(figure, name) for name in names - packs),
+        "incomplete or unexpected Trainer bank",
+    )
+    return names
 
 
 def _summary(root: Path, commit: str) -> dict:
@@ -397,6 +413,7 @@ def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
             for name in summary["embeddedAssets"]
             if re.fullmatch(r"exams/exam-[1-5]/figures/[a-z0-9][a-z0-9._-]*\.svg", name)
         )
+    expected_assets.update(_trainer_assets(summary["embeddedAssets"]))
     _require(
         set(summary["embeddedAssets"]) == expected_assets,
         "embedded assets do not match the complete catalogue inventory",

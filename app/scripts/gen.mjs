@@ -101,11 +101,14 @@ async function readSchema(name) {
   return JSON.parse(await readFile(resolve(schemaDir, name), 'utf8'));
 }
 
-async function generateValidators() {
+/** `wanted` narrows the exports by name: the Trainer-only build takes its own validators, without the exam's (#526). */
+export async function generateValidators(wanted = () => true) {
   const schemas = await Promise.all((await schemaFiles()).map(readSchema));
   const ajv = new Ajv2020({ schemas, allErrors: true, strict: true, code: { source: true, esm: true } });
   const exports = {};
-  for (const [exportName, file] of Object.entries(ENTRY_POINTS)) exports[exportName] = (await readSchema(file)).$id;
+  for (const [exportName, file] of Object.entries(ENTRY_POINTS)) {
+    if (wanted(exportName)) exports[exportName] = (await readSchema(file)).$id;
+  }
   const source = standaloneCode(ajv, exports);
   // The standalone source calls require() for two runtime helpers. Bundling resolves them statically
   // and leaves a file with no imports at all.

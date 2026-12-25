@@ -49,10 +49,17 @@ function hasProfileDefinition(source, id) {
   });
 }
 
+// What a Trainer-only release may hold at its top: no exam package, plan, answer key or catalogue (#526).
+const TRAINER_ONLY = ['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'fonts', 'index.html', 'trainer'];
+
 try {
-  if (process.argv.length > 3) throw new Error('usage: node scripts/check-release-content.mjs [dist-directory]');
+  const args = process.argv.slice(2);
+  // `--trainer`: the tree must carry the Trainer's bank. A bank that is there is checked either way.
+  const trainer = args[0] === '--trainer' || args[0] === '--trainer-only' ? args.shift() : undefined;
+  if (args.length > 1 || args[0]?.startsWith('--'))
+    throw new Error('usage: node scripts/check-release-content.mjs [--trainer | --trainer-only] [dist-directory]');
   const developmentProfiles = await developmentProfileIds();
-  const root = path.resolve(process.argv[2] || defaultRoot);
+  const root = path.resolve(args[0] || defaultRoot);
   const files = await walk(root, (name, file, bytes) => {
     rejectDevelopmentPath(name);
     const text = checkWebFile(name, bytes);
@@ -71,6 +78,14 @@ try {
     }
   }, { directory: rejectDevelopmentPath });
   if (!Object.hasOwn(files, 'index.html')) throw new Error('release missing index.html');
+  if (trainer === '--trainer-only') {
+    const stray = Object.keys(files).find(name => !TRAINER_ONLY.includes(name.split('/')[0]));
+    if (stray) throw new Error('not part of a Trainer-only release: ' + stray);
+  }
+  if (Object.keys(files).some(name => name.startsWith('trainer/'))) {
+    const { bankSizes, readBank } = await import('./trainer-packs.mjs');
+    bankSizes(await readBank(path.join(root, 'trainer'), { complete: true }));
+  } else if (trainer) throw new Error('release lacks the Trainer bank');
   console.log('check-release-content: release tree passed (' + Object.keys(files).length + ' files)');
 } catch (error) {
   console.error('check-release-content: ' + error.message);

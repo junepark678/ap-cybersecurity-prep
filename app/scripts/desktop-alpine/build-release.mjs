@@ -6,5 +6,6 @@ import { desktopExams } from '../read-package.ts';
 await buildApp({
   release: true,
   releasePlansRoot: '/compiled/plans',
+  releaseTrainerRoot: '/compiled/trainer',
   loadExams: () => desktopExams(resolve('..'), '/compiled'),
 });

@@ -63,6 +63,14 @@ test('empty means a single registered empty list, with no stale exam scripts', a
   await assert.rejects(check, /unexpected release file/);
 });
 
+test('the Trainer bank is part of the embedded inventory where the tree carries it', async context => {
+  const { dist, check } = fixture(context, []);
+  assert.deepEqual(Object.keys((await check()).hashes), ['app.js', 'exams/catalog.js']);
+  mkdirSync(join(dist, 'trainer/packs'), { recursive: true });
+  writeFileSync(join(dist, 'trainer/packs/bc-u3.js'), '/* synthetic pack */');
+  assert.ok((await check()).hashes['trainer/packs/bc-u3.js']);
+});
+
 test('manifest order, package metadata and both data scripts must agree exactly', async context => {
   const { dist, file, manifest, catalogue, check } = fixture(context, ids);
   assert.deepEqual((await check()).catalogue, catalogue);

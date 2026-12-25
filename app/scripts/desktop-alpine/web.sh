@@ -17,6 +17,9 @@ if [ "$MODE" = ids ]; then
   fresh released-ids
   node scripts/released.ts --ids > "$tmp"
   place released-ids
+  fresh trainer-ships
+  node scripts/trainer-packs.mjs --desktop-ships > "$tmp"
+  place trainer-ships
   exit 0
 fi
 pnpm build
