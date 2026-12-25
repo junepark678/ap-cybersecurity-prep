@@ -10,8 +10,8 @@ key_idea:
 - type: paragraph
   text: Acceptable use says what may be done and attached. A password policy sets length, age and history.
     A software installation policy says which programs and who installs. Anti-malware matches signatures
-    and quarantines. A patch fixes the flawed program itself. A host firewall filters traffic in each
-    direction on one computer.
+    and quarantines. A patch fixes the flawed program itself. A host firewall’s rule list (ACL) filters
+    inbound and outbound traffic on one computer.
 worked:
 - prompt:
   - type: paragraph

@@ -506,7 +506,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Something can act as nkarimi with no new sign-in
+        text: nkarimi’s account was used with no sign-in logged
       feedback: A program ran with that account’s rights when its owner was signed out and no job explains
         it.
     - id: b
@@ -520,9 +520,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The files it read have been sent off the network
-      feedback: The log shows a read from the file server. It shows nothing being sent out.
-      trap: more-than-shown
+        text: This is ordinary, as programs run after sign-out
+      feedback: Set tasks do. The passage says no task was set up for this account.
     - id: d
       correct: false
       content:

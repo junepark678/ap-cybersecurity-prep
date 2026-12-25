@@ -13,8 +13,9 @@ key_idea:
     used for credential harvesting. Smurf: forged pings draw replies onto a victim. DoS; distributed if
     many devices.'
 - type: paragraph
-  text: 'Ways in: missing firewall, stray radio, open jack, beacons. Ratings: High, easy and serious;
-    Moderate, information gathering; Low, hard and slight.'
+  text: 'Ways in: missing firewall (spoofed traffic, network mapping, then lateral movement), rogue access
+    point, open wall port, radio beacons. Ratings: High, easy and serious; Moderate, information gathering;
+    Low, hard and slight.'
 worked:
 - prompt:
   - type: paragraph

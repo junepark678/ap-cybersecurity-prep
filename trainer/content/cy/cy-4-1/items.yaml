@@ -304,7 +304,7 @@ items:
   passage:
   - type: paragraph
     text: A choir’s office has four computers. Staff read email on a laptop and a desktop. A small old
-      box under the desk hands each computer its IP address at start-up. A new, fast PC is used for video
+      PC under the desk hands each computer its IP address at start-up. A new, fast PC is used for video
       editing.
   stem:
   - type: paragraph
@@ -317,7 +317,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The small old box
+        text: The small old PC
       feedback: It answers requests from the other computers by giving out addresses, which is the DHCP
         service.
     - id: b

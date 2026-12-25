@@ -8,10 +8,10 @@ key_idea:
   text: Ask what a record is able to show, then what is normal for this device and person. A clue is a
     difference you can name, not just something loud.
 - type: paragraph
-  text: System logs hold events; authentication logs, sign-ins; access logs, requests. Indicators are
-    host-based, file-based or behavior-based. Signature detection is fast with few false alarms and easier
-    to evade; anomaly detection needs a clean baseline; hybrid does both; EDR gathers endpoint evidence
-    centrally. After a password database is taken, reset the accounts in it.
+  text: System logs hold events; authentication logs, sign-ins; access logs, requests. Indicators of compromise
+    (IoCs) are host-based, file-based or behavior-based. Signature detection is fast with few false alarms
+    and easier to evade; anomaly detection needs a clean baseline; hybrid does both; EDR gathers endpoint
+    evidence centrally. After a password database is taken, reset the accounts in it.
 worked:
 - prompt:
   - type: paragraph

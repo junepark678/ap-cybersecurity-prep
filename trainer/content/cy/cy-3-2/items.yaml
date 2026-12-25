@@ -646,6 +646,8 @@ items:
       text: 19:05 phone joins Lanes-Guest
     - n: 3
       text: 19:06 phone connects to till
+    - n: 4
+      text: 19:07 phone reaches the internet
   stem:
   - type: paragraph
     text: What shows that the policy is not being met?
@@ -670,8 +672,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A visitor’s phone joined a network at the alley
-      feedback: The guest network is there for visitors to join.
+        text: A phone on the guest name reached the internet
+      feedback: Internet access is what a guest network is for.
       trap: looks-wrong
     - id: d
       correct: false

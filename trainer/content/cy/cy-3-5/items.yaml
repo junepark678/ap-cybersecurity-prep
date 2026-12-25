@@ -332,21 +332,20 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The detector no longer recording traffic when busy
-      feedback: Nothing shows the detector failing. The trouble is what happens to its alerts.
+        text: An intruder shaping traffic to stay below the threshold
+      feedback: That can happen, but nothing here shows anyone adjusting what they send.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The alerts using up the network’s spare capacity
-      feedback: Alerts are small. The cost here is the operator’s time and attention.
+        text: The detector starting to block harmless work on its own
+      feedback: The record shows alerts being closed. It shows nothing being blocked.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The operator’s account being taken over at night
-      feedback: Closing alerts fast is what a tired operator does. Nothing suggests someone else is signed
-        in.
+        text: The detector’s baseline learning to treat attacks as normal
+      feedback: Closing an alert does not change what the detector learned as normal.
     - id: d
       correct: true
       content:

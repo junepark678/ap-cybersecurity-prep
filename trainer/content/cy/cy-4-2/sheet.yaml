@@ -10,8 +10,8 @@ key_idea:
 - type: paragraph
   text: 'Hashes are repeatable, fixed in length, and hard to collide or reverse. SHA-1 and MD5 are deprecated.
     A salt for each account defeats shared tables. Attacks: spraying, stuffing, dictionary, brute force,
-    rainbow table. Factors: knowledge, possession, biometric, location. Apply length, history, lockout
-    and age rules as written.'
+    rainbow table. Factors: knowledge, possession, biometric, location; MFA needs two different kinds.
+    Apply length, history, lockout and age rules as written.'
 worked:
 - prompt:
   - type: paragraph

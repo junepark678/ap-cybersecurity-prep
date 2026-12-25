@@ -11,7 +11,8 @@ key_idea:
   text: Router, switch, VPN and wireless policies set minimums; settings enforce them. Beacons announce
     the name. Antenna aim and power shape coverage. MAC filtering checks a copyable address. EAP takes
     each person’s sign-in to a server. WPA3 with AES protects contents; WEP, original WPA and WPS are
-    weak. Split tunneling lets traffic skip the VPN.
+    weak. Split tunneling lets traffic skip the VPN. Switch off Telnet, check administrators on a central
+    server, and ask for MFA, two kinds of evidence.
 worked:
 - prompt:
   - type: paragraph

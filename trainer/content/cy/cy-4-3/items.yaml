@@ -361,9 +361,8 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: It is isolated, and can be restored or removed
-      feedback: Quarantine holds the file where it cannot be run until someone decides what to do with
-        it.
+        text: It is held apart, where it cannot be run
+      feedback: Quarantine isolates the file until someone decides to remove or restore it.
     - id: d
       correct: false
       content:
@@ -389,7 +388,7 @@ items:
   passage:
   - type: paragraph
     text: A travel agency’s password rules remember the last 5 passwords and set no minimum age. Told
-      to change theirs, a worker changes it six times in five minutes and ends up back on the old one.
+      to change theirs, a worker changes it seven times in five minutes and ends up back on the old one.
   stem:
   - type: paragraph
     text: Which added rule would stop this?

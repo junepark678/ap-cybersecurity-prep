@@ -453,25 +453,26 @@ items:
     code: 2.A
   passage:
   - type: paragraph
-    text: 'A chess federation’s account table:'
+    text: A chess federation’s account table, with each digest cut short for display. In full, the digests
+      for abanks and clund are identical.
   - type: table
     columns:
     - User
     - Salt
-    - SHA-256 starts
+    - SHA-256
     rows:
     - - abanks
       - 7f3a
-      - 9c1e
+      - 9c1e…
     - - blohse
       - 7f3a
-      - 4b22
+      - 4b22…
     - - clund
       - 7f3a
-      - 9c1e
+      - 9c1e…
   stem:
   - type: paragraph
-    text: What explains the matching digests for abanks and clund?
+    text: What explains the two identical digests?
   answer:
     kind: choice
     order: shuffle
@@ -554,8 +555,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Lower the minimum length to 14
-      feedback: The standard sets a floor. A longer minimum meets it.
+        text: No change, since the leaked one was replaced
+      feedback: Replacing it was right, but it says nothing about whether the settings meet the standard.
       trap: wrong-setting
     - id: c
       correct: true

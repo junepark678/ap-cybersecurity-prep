@@ -440,8 +440,8 @@ items:
     kind: blind
 - id: cy-3-1-s08
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 3.1.B
@@ -521,15 +521,15 @@ items:
   - type: log
     rows:
     - n: 1
-      text: 02:00:01 203.0.113.70 ping 10.63.20.1
+      text: 02:00:01 203.0.113.70 ping office-1
     - n: 2
-      text: 02:00:02 203.0.113.70 ping 10.63.20.2
+      text: 02:00:02 203.0.113.70 ping office-2
     - n: 3
-      text: 02:00:03 203.0.113.70 ping 10.63.20.3
+      text: 02:00:03 203.0.113.70 ping kiln-1
     - n: 4
-      text: 02:00:04 203.0.113.70 ping 10.63.20.4
+      text: 02:00:04 203.0.113.70 ping kiln-2
   - type: paragraph
-    text: It goes on through 40 addresses, one ping each, and stops.
+    text: It goes on through 40 inside machines, one ping each, and stops.
   stem:
   - type: paragraph
     text: What is the outside address most likely doing?
@@ -542,14 +542,14 @@ items:
       content:
       - type: paragraph
         text: Flooding the network to stop its service
-      feedback: One ping to each address is far too little to crowd anyone out.
+      feedback: One ping to each machine is far too little to crowd anyone out.
       trap: more-than-shown
     - id: b
       correct: true
       content:
       - type: paragraph
         text: Finding out which machines are there
-      feedback: A ping to each address in turn shows which of them answer. That is network mapping.
+      feedback: A ping to each machine in turn shows which of them answer. That is network mapping.
     - id: c
       correct: false
       content:
@@ -567,7 +567,7 @@ items:
       trap: wrong-side
   explanation:
   - type: paragraph
-    text: With no firewall to refuse them, probes from outside reach inside addresses. The result is a
+    text: With no firewall to refuse them, probes from outside reach inside machines. The result is a
       map to plan from, with nothing yet taken.
   origin:
     kind: authored

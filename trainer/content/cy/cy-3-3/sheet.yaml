@@ -9,9 +9,9 @@ key_idea:
     check that traffic between groups crosses something that filters it.
 - type: paragraph
   text: Subnetting divides addresses into ranges; a router can filter between them. A VLAN is a logical
-    group made on switches. A screened subnet (DMZ) holds what the public reaches and is more exposed
-    than inside. Sensitive data goes in a stricter zone. A segment limits how far a breach spreads, not
-    what happens inside it. Port security limits addresses on a port.
+    group made on switches. A screened subnet (DMZ) holds public-facing services and is more exposed than
+    the internal network. Sensitive data goes in a stricter zone. A segment limits how far a breach spreads,
+    not what happens inside it. Port security limits addresses on a port.
 worked:
 - prompt:
   - type: paragraph
