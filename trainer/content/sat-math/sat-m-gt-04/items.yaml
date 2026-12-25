@@ -372,7 +372,6 @@ items:
       - value: '132'
         feedback: This is what the angles at A and B make together. They are equal, so halve it.
       - value: '24'
-        trap: angle-rule
         feedback: This halves the angle at O. Halve what is left of 180 after it.
     explanation:
     - type: paragraph
@@ -487,7 +486,6 @@ items:
       unit: null
       near:
       - value: '35'
-        trap: angle-rule
         feedback: The angles at A and B are equal only if AC and BC are equal, and they are not.
       - value: '145'
         feedback: The angles at A and B do not add to 180. The angle at C is a right angle.
@@ -529,7 +527,6 @@ items:
       unit: null
       near:
       - value: '46'
-        trap: angle-rule
         feedback: The angles at O and at P are not equal. With two right angles in the shape, they add to 180.
       - value: '67'
         feedback: 'This is half of x: the angle of one of the two triangles cut off by the line from O to P.'
@@ -725,14 +722,14 @@ items:
   - id: sat-m-gt-04-s22
     rev: 1
     difficulty: medium
-    est_seconds: 60
+    est_seconds: 75
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A sector of a circle has a central angle of \(50^\circ\). The radius of the circle is multiplied by 3, and the angle stays the same.
+      text: The radius of a sector is multiplied by 3, and its central angle is cut in half.
     - type: paragraph
       text: Which statement describes the new sector?
     answer:
@@ -743,32 +740,30 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Its arc is 3 times as long, and its area is 9 times as large.
-        feedback: Lengths grow by 3, and an area, which takes the radius twice, by 9.
+          text: Its arc is 1.5 times as long, and its area is 4.5 times as large.
+        feedback: The arc takes the factor 3 and the half once each. The area takes 3 twice and the half once.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Its arc is 3 times as long, and its area is 3 times as large.
+          text: Its arc is 1.5 times as long, and its area is 1.5 times as large.
         trap: circle-measure-mixed
-        feedback: The arc does triple, but the area uses the radius squared, so it grows by 9.
+        feedback: The area uses the radius squared, so it takes the factor 3 twice.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Its arc is 9 times as long, and its area is 9 times as large.
-        trap: circle-measure-mixed
-        feedback: The arc uses the radius once, so it only triples.
+          text: Its arc is 3 times as long, and its area is 9 times as large.
+        feedback: This leaves out the angle. Half the angle halves both.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Its arc is 9 times as long, and its area is 3 times as large.
-        trap: circle-measure-mixed
-        feedback: 'These are exchanged: the arc is a length and triples, the area grows by 9.'
+          text: Its arc is 1.5 times as long, and its area is 2.25 times as large.
+        feedback: This squares the half along with the 3. The angle is not a length.
     explanation:
     - type: paragraph
-      text: The arc is a share of \(2\pi r\), which triples. The area is the same share of \(\pi r^2\), which is multiplied by \(3^2 = 9\).
+      text: 'The arc is in proportion to the angle and the radius: \(\frac{1}{2} \cdot 3 = 1.5\). The area is in proportion to the angle and the square of the radius: \(\frac{1}{2} \cdot 9 = 4.5\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -802,7 +797,7 @@ items:
       - value: '36'
         feedback: This takes triangle PCD to have three sides of 12. Each side is shorter than 12.
       - value: '12'
-        feedback: 12 is one tangent from P. The perimeter goes down to both A and B.
+        feedback: 12 is the length of one tangent from P. The way round triangle PCD is as long as PA and PB together.
     explanation:
     - type: paragraph
       text: 'The two tangents from a point are equal, so \(CE = CA\) and \(DE = DB\). Then the perimeter is \(PC + CA + PD + DB = PA + PB\):'
@@ -880,7 +875,6 @@ items:
       unit: null
       near:
       - value: '50'
-        trap: angle-rule
         feedback: This halves 100. The angle at C stands on the longer arc, the one that does not hold C.
       - value: '260'
         trap: angle-rule
@@ -1108,7 +1102,6 @@ items:
       unit: null
       near:
       - value: '49'
-        trap: radius-mixed
         feedback: 49 is the radius squared. Completing the squares adds 25 and 4 to c before it equals 49.
       - value: '78'
         feedback: This adds 29 to 49. The 29 is added to c, so take it from 49.
@@ -1192,21 +1185,18 @@ items:
         content:
         - type: math-inline
           tex: (-5, 5\sqrt{3})
-        trap: angle-rule
         feedback: These are the coordinates for 120 degrees. At 150 degrees the point is closer to the x-axis than to the y-axis.
       - id: c
         correct: false
         content:
         - type: math-inline
           tex: (5\sqrt{3}, -5)
-        trap: sign-flipped
         feedback: 'Both signs are turned: this point is below the x-axis, but 150 degrees ends above it.'
       - id: d
         correct: false
         content:
         - type: math-inline
           tex: (5, -5\sqrt{3})
-        trap: sign-flipped
         feedback: This point is below the x-axis and right of the y-axis, far from 150 degrees.
     explanation:
     - type: paragraph

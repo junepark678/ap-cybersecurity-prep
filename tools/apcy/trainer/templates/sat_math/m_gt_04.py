@@ -1079,29 +1079,27 @@ def _around_square(q: Printed) -> Fraction:
 
 
 def _scaled_sector(q: Printed) -> str:
-    """s22: both sectors are measured."""
-    angle, factor = says(
+    """s22: a sector of each size is measured."""
+    (factor,) = says(
         q,
-        "A sector of a circle has a central angle of \\(#^\\circ\\). The radius of the circle is "
-        "multiplied by #, and the angle stays the same.",
+        "The radius of a sector is multiplied by #, and its central angle is cut in half.",
         "Which statement describes the new sector?",
     )
-    share = float(angle) / 360
 
-    def arc(r: float) -> float:
-        return share * 2 * _m.pi * r
+    def arc(r: float, turn: float) -> float:
+        return r * turn
 
-    def area(r: float) -> float:
-        return share * _m.pi * r * r
+    def area(r: float, turn: float) -> float:
+        return r * r * turn / 2
 
     def holds(content) -> bool:
         times = _match(
-            r"Its arc is (\d+) times as long, and its area is (\d+) times as large\.",
+            r"Its arc is ([\d.]+) times as long, and its area is ([\d.]+) times as large\.",
             plain_text(content),
         )
         return (
-            abs(arc(float(factor)) / arc(1) - int(times[1])) < 1e-9
-            and abs(area(float(factor)) / area(1) - int(times[2])) < 1e-9
+            abs(arc(float(factor), 0.5) / arc(1, 1) - float(times[1])) < 1e-9
+            and abs(area(float(factor), 0.5) / area(1, 1) - float(times[2])) < 1e-9
         )
 
     return _choose(q, holds)

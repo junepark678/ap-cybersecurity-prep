@@ -56,6 +56,7 @@
 <text x="318" y="366">8</text>
 </g>
 <line class="fit" data-slope="4" data-intercept="8" x1="62" y1="292" x2="318" y2="68" stroke="#111111" stroke-width="1.6" stroke-dasharray="7 4"/>
+<circle class="mark" data-x="0" data-y="20" cx="62" cy="208" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" data-x="1" data-y="12" cx="94" cy="264" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" data-x="2" data-y="20" cx="126" cy="208" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" data-x="3" data-y="28" cx="158" cy="152" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>

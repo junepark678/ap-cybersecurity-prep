@@ -1458,11 +1458,11 @@ def _far(q) -> Fraction:
     """s15: the distance of every point from the line."""
     numbers = says(
         q,
-        _cloud(8),
+        _cloud(9),
         "For how many of the deliveries does the actual time differ from the time the line "
         "predicts by more than # minutes?",
     )
-    pairs, slope, start = _through(numbers[:-1], 8)
+    pairs, slope, start = _through(numbers[:-1], 9)
     return Fraction(sum(abs(y - start - slope * x) > numbers[-1] for x, y in pairs))
 
 
@@ -1637,13 +1637,13 @@ def _cooling(q) -> str:
 
 
 def _nearer(q) -> Fraction:
-    """s25: the two distances in every week."""
+    """s25: the two distances at every age."""
     numbers = says(
         q,
         "Model A gives the mass of a puppy, in kilograms, as \\(# + #w\\), and model B gives it "
-        "as \\(# + #w\\), where \\(w\\) is its age in weeks after an adoption.",
-        "Week | Mass (kg) / # | # / # | # / # | # / # | # / # | #",
-        "In how many of the five weeks is model B closer to the measured mass than model A is?",
+        "as \\(# + #w\\), where \\(w\\) is its age in weeks.",
+        "Age (weeks) | Mass (kg) / # | # / # | # / # | # / # | # / # | #",
+        "At how many of the five ages is model B closer to the measured mass than model A is?",
     )
     a0, a1, b0, b1 = numbers[:4]
     return Fraction(

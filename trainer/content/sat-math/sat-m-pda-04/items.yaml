@@ -282,7 +282,6 @@ items:
       unit: null
       near:
       - value: '10'
-        trap: direction
         feedback: This is the greatest change, but it is a fall, from 28 to 18. The question asks for a rise.
       - value: '18'
         feedback: This is the whole rise from the first reading to the highest one, over three steps.
@@ -330,7 +329,6 @@ items:
         content:
         - type: paragraph
           text: A candle was about 22 cm tall before it was lit.
-        trap: start-and-rate
         feedback: 22 is the height of a candle after 1 hour. At 0 hours the line is higher.
       - id: c
         correct: false
@@ -392,7 +390,6 @@ items:
         content:
         - type: math-inline
           tex: y = 50x + 150
-        trap: start-and-rate
         feedback: 150 grams is the mass of the first book, which already has 100 pages.
       - id: d
         correct: false
@@ -512,27 +509,26 @@ items:
     stem:
     - type: figure
       src: figures/deliveries.svg
-      sha256: 90c870857897f7501b03cdf91cd6b4d0eb13956a04c84c33f013e99370b5332e
+      sha256: fc14ee90f1f2e5e5cb1bfd8f72e07b1f966b1759e462b6c13ce572e76a9d9006
       alt: Scatterplot of delivery time against distance, with a line of best fit.
-      long_description: The points are (1, 12), (2, 20), (3, 28), (4, 16), (5, 28), (6, 40), (7, 32) and (8, 32). The dashed line passes through (1, 12) and (8, 40).
+      long_description: The points are (0, 20), (1, 12), (2, 20), (3, 28), (4, 16), (5, 28), (6, 40), (7, 32) and (8, 32). The dashed line passes through (1, 12) and (8, 40).
     - type: paragraph
       text: For how many of the deliveries does the actual time differ from the time the line predicts by more than 4 minutes?
     answer:
       kind: numeric
       accept:
-      - '4'
+      - '5'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '6'
+      - value: '7'
         feedback: This also counts the two points exactly 4 minutes from the line. The difference must be more than 4.
-      - value: '2'
-        trap: direction
-        feedback: This counts the far points on one side of the line only. A point far below it differs too.
+      - value: '3'
+        feedback: This counts the far points above the line only. A point far below it differs too.
     explanation:
     - type: paragraph
-      text: The points at 3 and 6 kilometers are 8 minutes above the line, and those at 4 and 8 kilometers are 8 minutes below. No other point is more than 4 minutes away, so there are 4.
+      text: The points at 0, 3 and 6 kilometers are far above the line, by 12, 8 and 8 minutes, and those at 4 and 8 kilometers are 8 minutes below. No other point is more than 4 minutes away, so there are 5.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -821,7 +817,6 @@ items:
       unit: null
       near:
       - value: '0.6'
-        trap: direction
         feedback: This looks only at lengths above the model. The length for 4 washers is farther off, below it.
       - value: '-0.9'
         trap: direction
@@ -934,7 +929,6 @@ items:
         content:
         - type: paragraph
           text: Step 3
-        trap: start-and-rate
         feedback: 30 is the height of the line at 2 days. At 0 days it is at 20, so the equation is y = 5x + 20.
       - id: d
         correct: false
@@ -1013,24 +1007,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Model A gives the mass of a puppy, in kilograms, as \(2 + 1.5w\), and model B gives it as \(3 + 1.2w\), where \(w\) is its age in weeks after an adoption.
+      text: Model A gives the mass of a puppy, in kilograms, as \(1 + 0.5w\), and model B gives it as \(1.7 + 0.4w\), where \(w\) is its age in weeks.
     - type: table
       columns:
-      - Week
+      - Age (weeks)
       - Mass (kg)
       rows:
-      - - '1'
-        - '3.6'
-      - - '2'
-        - '5.5'
-      - - '3'
-        - '6.6'
-      - - '4'
-        - '8.6'
-      - - '5'
-        - '9.6'
+      - - '6'
+        - '3.9'
+      - - '8'
+        - '4.9'
+      - - '10'
+        - '5.8'
+      - - '12'
+        - '7.1'
+      - - '14'
+        - '8.2'
     - type: paragraph
-      text: In how many of the five weeks is model B closer to the measured mass than model A is?
+      text: At how many of the five ages is model B closer to the measured mass than model A is?
     answer:
       kind: numeric
       accept:
@@ -1040,12 +1034,12 @@ items:
       unit: null
       near:
       - value: '3'
-        feedback: This counts the weeks where one model gives the larger mass, or where model A is closer. Compare each model's distance from the measured mass.
-      - value: '5'
-        feedback: Model B is not closer every week. Compare the two distances in each row.
+        feedback: This counts the ages at which model A is closer.
+      - value: '1'
+        feedback: This counts the ages at which model B gives the larger mass. Compare each model's distance from the measured mass.
     explanation:
     - type: paragraph
-      text: The distances for A are 0.1, 0.5, 0.1, 0.6 and 0.1. For B they are 0.6, 0.1, 0, 0.8 and 0.6. B is smaller in weeks 2 and 3 only.
+      text: The distances for A are 0.1, 0.1, 0.2, 0.1 and 0.2. For B they are 0.2, 0, 0.1, 0.6 and 0.9. B is smaller at 8 and 10 weeks only.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1079,7 +1073,6 @@ items:
       - value: '14'
         feedback: This puts the point on the line. It is 3 units above it.
       - value: '26'
-        trap: start-and-rate
         feedback: 26 is the height of the line at x = 6. Go back 6 units of x to reach the intercept.
     explanation:
     - type: paragraph
@@ -1277,7 +1270,6 @@ items:
         content:
         - type: paragraph
           text: 'Poorly: the values rise and then fall, so a curve that opens upward fits better.'
-        trap: direction
         feedback: A curve that opens upward falls first and then rises. These points do the reverse.
       - id: c
         correct: false
