@@ -541,3 +541,183 @@ items:
     explanation: [{type: paragraph, text: "An opening parenthesis needs a closing one, placed where the extra remark stops. Without the remark the list reads “brighten, grow a tail, and then crumble.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-01-s31
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An experienced beekeeper does not lift the lid to check on a hive in the depths of ______ the keeper presses an ear to the side of the box and listens for a low, steady hum."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "winter, instead,"}], feedback: "The second action replaces the first, but “instead” is not a joining word, so commas cannot connect the two sentences."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "winter instead,"}], feedback: "The words run together as if the keeper avoided winter itself in favor of something else."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "winter, instead"}], feedback: "One comma before “instead” leaves two complete sentences spliced."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "winter. Instead,"}], feedback: "One sentence says what the keeper avoids and the next says what happens in its place."}
+    explanation: [{type: paragraph, text: "“Instead” links ideas but not grammar. Each side of the mark is a complete sentence, so the first ends with a period."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Visitors tend to expect the plumbing of so old a house to be crude, a trench with a few broken pots laid in it. The clay pipes under its courtyard are nothing of the ______ fact, each length was tapered to fit snugly into the next, and the whole line fell just steeply enough to keep silt from settling."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "kind; in"}], feedback: "The verdict on the visitors’ guess ends at “kind,” and the evidence for it begins a new sentence after the semicolon."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "kind, in"}], feedback: "“In fact” introduces the proof so naturally that the two sentences seem to be one, but a comma cannot join them."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "kind in"}], feedback: "Without a mark, the pipes are said to be nothing of the kind in one breath with the facts about their shape."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "kind, which in"}], feedback: "“Which” promises a description of “the kind,” but the clause that follows has no place for it."}
+    explanation: [{type: paragraph, text: "A semicolon can separate a complete sentence from another that begins with “in fact.” The second one has its own subject, “each length,” and verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The skin on the belly of a glass frog is so clear that a patient observer can watch its heart beat. The same trait helps to explain why the animal is hard to ______ light passes through much of its body, so a frog resting on a leaf shows a hunter only a faint outline."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "spot, light"}], feedback: "The reason follows without a “because,” which leaves a comma trying to join two complete sentences."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "spot: light"}], feedback: "What follows the colon is the explanation that the words before it announced."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "spot light"}], feedback: "Run together, the words make a “spot light” and lose the point where the explanation begins."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "spot, which light"}], feedback: "“Which” has nothing to do in a clause that already runs “light passes through much of its body.”"}
+    explanation: [{type: paragraph, text: "A colon may introduce a complete sentence that explains the one before it. The first sentence raises “why,” and the second answers."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Every Tuesday a dozen retired volunteers meet children at the branch library for an hour of reading aloud, the quietest and, to judge by the length of the waiting list, the most popular program that the library ______ the volunteers have lately begun to ask whether a second afternoon could be added."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "runs,"}], feedback: "After so many commas, one more can pass unnoticed, yet it is the only thing holding two sentences together."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "runs and,"}], feedback: "The comma has moved past “and,” so nothing marks the end of the first sentence."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "runs, and"}], feedback: "The long first statement ends at “runs,” and a comma with “and” attaches the second."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "runs, moreover,"}], feedback: "“Moreover” adds a point in the way “and” does, but it cannot join sentences between commas."}
+    explanation: [{type: paragraph, text: "Two complete sentences joined by “and” take a comma before it. The first one includes the whole description of the program."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s35
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Summer pavement in one district could get hot enough to soften the sole of a shoe, and the plan to line its streets with shade trees had wide support. The trees were meant to make the blocks more comfortable, and by every measure they ______ the same leafy streets also drew wealthier newcomers, and rents soon climbed beyond what many longtime tenants could pay."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "did; however,"}], feedback: "The trees did their job, so the turn comes after the semicolon, where the unwelcome result begins."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "did, however;"}], feedback: "This presents the trees’ success as a surprise, though they were meant to succeed."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "did, however,"}], feedback: "The commas fence in “however” but leave two sentences with nothing strong between them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "did however,"}], feedback: "Here “however” is set off on one side only, and the sentences are spliced."}
+    explanation: [{type: paragraph, text: "“However” goes with the part that cuts against what came before. The cooling was expected; the rising rents were not."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s36
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Reproducing an old textile is partly detective work. If a weaver who is copying a coverlet from nothing but a photograph, in which the colors have faded and the edges are cut off, cannot tell whether a stripe that now looks gray was once blue or ______ only honest course is to say so on the label."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "green; the"}], feedback: "The condition is long enough to feel like a finished statement, but “If” leaves it waiting for its result."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "green. The"}], feedback: "This turns the whole condition into a fragment."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "green the"}], feedback: "With no comma, the reader has to hunt for the place where the condition ends and the advice starts."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "green, the"}], feedback: "This comma closes the long “If” clause, which holds several smaller clauses, before the advice that depends on it."}
+    explanation: [{type: paragraph, text: "An opening “if” clause is followed by a comma, even when the clause holds others inside it. It ends where the main statement, “the only honest course,” begins."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s37
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Ana Moreau, a physicist with a dislike of long ______ kept a notebook in which every idea had to fit into a single sentence. Her students say that the rule annoyed them until they tried it."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "explanations"}], feedback: "Without it, the description never closes and the explanations seem to keep the notebook."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "explanations;"}], feedback: "A semicolon would part Moreau from the verb “kept.”"}
+        - {id: c, correct: true, content: [{type: paragraph, text: "explanations,"}], feedback: "The comma ends the description of Moreau, which began after her name."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "explanations:"}], feedback: "A colon would announce that something is about to explain the explanations, when the sentence is simply going on."}
+    explanation: [{type: paragraph, text: "A description placed right after a name, and not needed to identify the person, takes a comma on both sides."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s38
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In one experiment, students were free to prepare for a quiz either by rereading a chapter or by testing themselves on it. A week later the ______ remembered far more of the chapter than the others did."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "students, who had tested themselves,"}], feedback: "These commas say that all the students had tested themselves, leaving no “others” to compare them with."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "students who had tested themselves"}], feedback: "Only some students did this, so the words that pick them out take no commas."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "students who had tested themselves,"}], feedback: "The lone comma comes between the subject and its verb, “remembered.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "students, who had tested themselves"}], feedback: "An interruption is opened after “students” and never closed."}
+    explanation: [{type: paragraph, text: "A “who” clause that is needed to say which people are meant is written without commas. Here it separates one group of students from the other."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s39
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The last chapter of the novel is short and cruel. At the bottom of a drawer that nobody in the family had opened since the old man’s death, beneath the receipts, the dead batteries, and a single leather glove, ______ that would have settled the whole quarrel twenty years earlier."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "lay, the letter"}], feedback: "The long opening makes a pause tempting, but this one falls between the verb and its subject."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "lay: the letter"}], feedback: "The letter arrives as a revelation, which invites a colon, but the words before it are not a complete sentence without their subject."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "lay; the letter"}], feedback: "Nothing before this semicolon says what lay there, so it cannot stand as a sentence."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "lay the letter"}], feedback: "The verb “lay” leads straight into its subject, “the letter,” even though they come in reverse order."}
+    explanation: [{type: paragraph, text: "Turning a sentence around does not change the rule: no mark separates a verb from its subject. In the usual order it would read “the letter lay at the bottom of a drawer.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Older farmers in the district still defend the system they grew up with. For most of the last century the fields on this slope followed a rotation of three ______ one year, beans the next, and then a year of clover left for the sheep—that kept the soil fertile without any bought fertilizer."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "crops—barley"}], feedback: "This dash opens the list of crops, and the dash after “sheep” closes it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "crops, barley"}], feedback: "A comma cannot open what a dash will close, and it would blend into the commas of the list."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "crops: barley"}], feedback: "A colon can introduce a list at the end of a sentence, but this list is followed by “that kept the soil fertile.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "crops; barley"}], feedback: "A semicolon cannot introduce a list, and the later dash is left without a partner."}
+    explanation: [{type: paragraph, text: "Dashes around an inserted list come in pairs. Take out the list and the sentence reads “a rotation of three crops that kept the soil fertile.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
