@@ -56,8 +56,8 @@ items:
         - id: d
           correct: false
           trap: conditions-not-checked
-          content: [{type: paragraph, text: '\(f(x) = x^{2} - 4x\) on \([0, 3]\)'}]
-          feedback: 'Here \(f(0) = 0\) and \(f(3) = -3\). Rolle''s theorem needs equal values at the ends.'
+          content: [{type: paragraph, text: '\(f(x) = x^{2} - 3x\) on \([0, 4]\)'}]
+          feedback: 'Here \(f(0) = 0\) and \(f(4) = 4\). Rolle''s theorem needs equal values at the ends.'
     explanation:
       - type: paragraph
         text: 'Rolle''s theorem needs three things: continuous on \([a, b]\), differentiable on \((a, b)\), and \(f(a) = f(b)\).'
