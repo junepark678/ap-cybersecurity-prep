@@ -1,0 +1,226 @@
+schema_version: 1
+skill: bc-u10-comparison
+items:
+  - id: bc-u10-comparison-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of the series below converge?'
+      - type: paragraph
+        text: 'I. \(\sum_{n=1}^{\infty} \dfrac{n}{n^{3} + 2}\)'
+      - type: paragraph
+        text: 'II. \(\sum_{n=1}^{\infty} \dfrac{1}{\sqrt{n^{2} + 1}}\)'
+      - type: paragraph
+        text: 'III. \(\sum_{n=1}^{\infty} \dfrac{2^{n}}{3^{n} + n}\)'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'I and III only'}]
+          feedback: 'I behaves like \(\dfrac{1}{n^{2}}\) and III like \(\left(\dfrac{2}{3}\right)^{n}\). II behaves like \(\dfrac{1}{n}\).'
+        - id: b
+          correct: false
+          trap: wrong-compare
+          content: [{type: paragraph, text: 'I only'}]
+          feedback: 'III is below the geometric series of \(\left(\dfrac{2}{3}\right)^{n}\), so it converges too.'
+        - id: c
+          correct: false
+          trap: wrong-compare
+          content: [{type: paragraph, text: 'III only'}]
+          feedback: 'I behaves like \(\dfrac{1}{n^{2}}\): the bottom''s power is 2 above the top''s.'
+        - id: d
+          correct: false
+          trap: wrong-compare
+          content: [{type: paragraph, text: 'I, II, and III'}]
+          feedback: 'II has terms that go to 0, but they behave like \(\dfrac{1}{n}\).'
+    explanation:
+      - type: paragraph
+        text: 'Compare each with what it behaves like: \(\dfrac{1}{n^{2}}\), which has a sum; \(\dfrac{1}{n}\), which has none; and \(\left(\dfrac{2}{3}\right)^{n}\), which has one.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_comparison:s01'}
+  - id: bc-u10-comparison-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of the series below converge?'
+      - type: paragraph
+        text: 'I. \(\sum_{n=1}^{\infty} \sin\left(\dfrac{1}{n}\right)\)'
+      - type: paragraph
+        text: 'II. \(\sum_{n=1}^{\infty} \left(1 - \cos\left(\dfrac{1}{n}\right)\right)\)'
+      - type: paragraph
+        text: 'III. \(\sum_{n=1}^{\infty} \dfrac{1}{n^{1 + \frac{1}{n}}}\)'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'II only'}]
+          feedback: 'II behaves like \(\dfrac{1}{2n^{2}}\). I and III both behave like \(\dfrac{1}{n}\).'
+        - id: b
+          correct: false
+          trap: wrong-compare
+          content: [{type: paragraph, text: 'II and III only'}]
+          feedback: 'In III the exponent is above 1 but goes to 1: \(n^{1/n} \to 1\), so the term over \(\dfrac{1}{n}\) goes to 1 and it diverges.'
+        - id: c
+          correct: false
+          trap: wrong-compare
+          content: [{type: paragraph, text: 'I and II only'}]
+          feedback: '\(\sin u\) behaves like \(u\), so I behaves like the harmonic series.'
+        - id: d
+          correct: false
+          trap: wrong-compare
+          content: [{type: paragraph, text: 'I, II, and III'}]
+          feedback: 'Terms that go to 0 are not enough. I and III behave like \(\dfrac{1}{n}\).'
+    explanation:
+      - type: paragraph
+        text: 'Use limit comparison. \(\sin\left(\dfrac{1}{n}\right)\) over \(\dfrac{1}{n}\) goes to 1. \(1 - \cos\left(\dfrac{1}{n}\right)\) over \(\dfrac{1}{n^{2}}\) goes to \(\dfrac{1}{2}\). In III the quotient by \(\dfrac{1}{n}\) is \(n^{-1/n}\), which goes to 1.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_comparison:s02'}
+  - id: bc-u10-comparison-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For every \(n \ge 1\), \(0 < a_{n} \le b_{n}\), and the sum of the \(b_{n}\) diverges. Which statement must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The sum of the \(a_{n}\) may converge or may diverge.'}]
+          feedback: 'Being below a series with no sum says nothing about a smaller series.'
+        - id: b
+          correct: false
+          trap: wrong-direction
+          content: [{type: paragraph, text: 'The sum of the \(a_{n}\) diverges.'}]
+          feedback: 'A smaller series can still have a sum: \(\dfrac{1}{n^{2}} \le \dfrac{1}{n}\).'
+        - id: c
+          correct: false
+          trap: wrong-direction
+          content: [{type: paragraph, text: 'The sum of the \(a_{n}\) converges.'}]
+          feedback: 'It need not: \(\dfrac{1}{2n} \le \dfrac{1}{n}\), and both diverge.'
+        - id: d
+          correct: false
+          trap: wrong-direction
+          content: [{type: paragraph, text: 'The sum of the \(a_{n}\) converges exactly when \(a_{n} \to 0\).'}]
+          feedback: 'The terms \(\dfrac{1}{2n}\) go to 0, and their sum diverges.'
+    explanation:
+      - type: paragraph
+        text: 'The direct test settles a series that is below a convergent one or above a divergent one. Here neither holds: \(a_{n} = \dfrac{1}{n^{2}}\) and \(a_{n} = \dfrac{1}{2n}\) both fit under \(b_{n} = \dfrac{1}{n}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_comparison:s03'}
+  - id: bc-u10-comparison-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(a_{n}\) and \(b_{n}\) be as below. What is the limit of \(\dfrac{a_{n}}{b_{n}}\) as \(n\) grows without bound?'
+      - type: math-display
+        tex: 'a_{n} = \frac{(2n+1)^{3}}{n^{5} + 4}'
+      - type: math-display
+        tex: 'b_{n} = \frac{1}{n^{2}}'
+    answer:
+      kind: numeric
+      accept: ['8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '2'
+          trap: wrong-compare
+          feedback: 'The 2 is cubed along with the n.'
+        - value: '1/8'
+          trap: wrong-compare
+          feedback: 'That is \(b_{n}\) over \(a_{n}\).'
+    explanation:
+      - type: paragraph
+        text: 'Far out \(a_{n}\) is \(\dfrac{8n^{3}}{n^{5}} = \dfrac{8}{n^{2}}\), so the quotient goes to 8.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_comparison:s04'}
+  - id: bc-u10-comparison-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Here \(p\) is a positive integer. What is the largest \(p\) for which the series below converges?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} n^{p} \left(\sqrt{n^{10} + 3} - n^{5}\right)'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '4'
+          trap: wrong-compare
+          feedback: 'At \(p = 4\) the term behaves like \(\dfrac{3}{2n}\), so the series diverges.'
+    explanation:
+      - type: paragraph
+        text: 'Multiply and divide by the sum of the two parts.'
+      - type: math-display
+        tex: '\sqrt{n^{10} + 3} - n^{5} = \frac{3}{\sqrt{n^{10} + 3} + n^{5}} \approx \frac{3}{2n^{5}}'
+      - type: paragraph
+        text: 'The term behaves like \(\dfrac{1}{n^{5-p}}\), which has a sum when \(5 - p > 1\), so \(p < 4\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_comparison:s05'}
+  - id: bc-u10-comparison-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which argument is correct for the series below?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{n}{n^{3} + 4}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'It converges, since its terms are at most \(\dfrac{1}{n^{2}}\), whose sum converges.'}]
+          feedback: 'The bound is true and it is below a series with a sum.'
+        - id: b
+          correct: false
+          trap: wrong-direction
+          content: [{type: paragraph, text: 'It converges, since its terms are at least \(\dfrac{1}{5n^{2}}\), whose sum converges.'}]
+          feedback: 'The bound is true, but being above a convergent series says nothing.'
+        - id: c
+          correct: false
+          trap: wrong-direction
+          content: [{type: paragraph, text: 'It diverges, since its terms are at most \(\dfrac{1}{n}\), whose sum diverges.'}]
+          feedback: 'The bound is true, but being below a divergent series says nothing.'
+        - id: d
+          correct: false
+          trap: wrong-compare
+          content: [{type: paragraph, text: 'It converges, since its terms are at most \(\dfrac{1}{n^{3}}\), whose sum converges.'}]
+          feedback: 'The bound is false: at \(n = 2\) the term is \(\dfrac{1}{6}\), more than \(\dfrac{1}{8}\).'
+    explanation:
+      - type: paragraph
+        text: 'Since \(n^{3} + 4 > n^{3}\), each term is below \(\dfrac{n}{n^{3}} = \dfrac{1}{n^{2}}\). That series converges, so this one does.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_comparison:s06'}

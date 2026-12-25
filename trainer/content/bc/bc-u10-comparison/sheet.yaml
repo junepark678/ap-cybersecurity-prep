@@ -1,0 +1,52 @@
+schema_version: 1
+skill: bc-u10-comparison
+rev: 1
+title: Comparison and limit comparison
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'First find what the term behaves like far out: the fastest growing parts above and below, or \(u\) for \(\sin u\). Compare with that p-series or geometric series. In limit comparison, a positive, finite limit of \(\dfrac{a_{n}}{b_{n}}\) gives both series the same verdict. The direct test works only below a series with a sum, or above one with none.'
+  - type: math-display
+    tex: '\lim_{n \to \infty} \frac{a_{n}}{b_{n}} = L, \quad 0 < L < \infty'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Does this series converge?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{n + 6}{2n^{3} + 1}'
+    steps:
+      - do: [{type: paragraph, text: 'Keep the fastest growing parts: \(\dfrac{n}{2n^{3}}\). So compare with \(b_{n} = \dfrac{1}{n^{2}}\).'}]
+        why: 'The added numbers do not matter far out.'
+      - do: [{type: paragraph, text: 'The limit of \(\dfrac{a_{n}}{b_{n}}\) is \(\dfrac{1}{2}\).'}]
+        why: 'A positive, finite limit means both series do the same thing.'
+    answer: [{type: paragraph, text: 'It converges, since the sum of \(\dfrac{1}{n^{2}}\) does.'}]
+  - prompt:
+      - type: paragraph
+        text: 'Which of these series converges?'
+      - type: paragraph
+        text: '1. \(\sum_{n=1}^{\infty} \arctan\left(\dfrac{1}{n}\right)\)'
+      - type: paragraph
+        text: '2. \(\sum_{n=1}^{\infty} \dfrac{\ln n}{n}\)'
+      - type: paragraph
+        text: '3. \(\sum_{n=1}^{\infty} \dfrac{5^{n}}{4^{n} + 6^{n}}\)'
+      - type: paragraph
+        text: '4. \(\sum_{n=1}^{\infty} \dfrac{n + 1}{n^{2}}\)'
+    steps:
+      - do: [{type: paragraph, text: 'Choice 1: \(\arctan u\) behaves like \(u\), so it behaves like \(\dfrac{1}{n}\). It diverges.'}]
+        why: 'A small angle can be replaced by itself in a limit comparison.'
+      - do: [{type: paragraph, text: 'Choice 2: each term from \(n = 3\) on is above \(\dfrac{1}{n}\). It diverges.'}]
+        why: 'Above a divergent series is the useful direction.'
+      - do: [{type: paragraph, text: 'Choice 3: it is below \(\left(\dfrac{5}{6}\right)^{n}\). It converges.'}]
+        why: 'Below a convergent geometric series.'
+      - do: [{type: paragraph, text: 'Choice 4: it behaves like \(\dfrac{1}{n}\). It diverges.'}]
+        why: 'The difference of the degrees is exactly 1.'
+    answer: [{type: paragraph, text: 'Choice 3'}]
+traps:
+  - id: wrong-direction
+    wrong: 'Use an inequality that points the wrong way.'
+    right: 'Below a convergent series or above a divergent one. The other two settle nothing.'
+  - id: wrong-compare
+    wrong: 'Compare with a series that does not fall at the same rate, or with a false bound.'
+    right: 'Take the fastest growing parts above and below, and use \(\sin u \approx u\) and \(1 - \cos u \approx \dfrac{u^{2}}{2}\).'
+checks: [bc-u10-comparison-s02, bc-u10-comparison-s01]
+see_also: []

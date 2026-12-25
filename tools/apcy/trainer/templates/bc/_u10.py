@@ -154,6 +154,21 @@ def listed(first: int, body: str) -> dict:
     return math(series(body, first))
 
 
+def n_to(power: Fraction) -> str:
+    """n to a power."""
+    if power == 1:
+        return "n"
+    if power.denominator == 1:
+        return f"n^{{{power.numerator}}}"
+    return f"n^{{{power.numerator}/{power.denominator}}}"
+
+
+def root_of(top: int, degree: int) -> str:
+    """The degree-th root of n^top."""
+    inside = "n" if top == 1 else f"n^{{{top}}}"
+    return rf"\sqrt{{{inside}}}" if degree == 2 else rf"\sqrt[{degree}]{{{inside}}}"
+
+
 # -- reading a question, on the solving side ------------------------------------
 
 

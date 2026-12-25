@@ -35,10 +35,12 @@ from apcy.trainer.template import (
 from apcy.trainer.templates.bc._shared import frac, typed, work
 from apcy.trainer.templates.bc._u10 import (
     asked,
+    n_to,
     named,
     read_named,
     read_series,
     real_term,
+    root_of,
     series,
     settle,
     templates,
@@ -66,21 +68,6 @@ FOR_P_Q = {
     True: r"Which is the least of these values of \(p\) for which this series converges?",
     False: r"Which is the greatest of these values of \(p\) for which this series diverges?",
 }
-
-
-def _n(power: Fraction) -> str:
-    """n to a power, as a root where the power is a fraction."""
-    if power == 1:
-        return "n"
-    if power.denominator == 1:
-        return f"n^{{{power.numerator}}}"
-    return f"n^{{{power.numerator}/{power.denominator}}}"
-
-
-def _root(top: int, degree: int) -> str:
-    """The degree-th root of n^top."""
-    inside = "n" if top == 1 else f"n^{{{top}}}"
-    return rf"\sqrt{{{inside}}}" if degree == 2 else rf"\sqrt[{degree}]{{{inside}}}"
 
 
 def _linear_in_p(k: int, shift: int) -> str:
@@ -151,7 +138,7 @@ def _least_exponent(rng: Random) -> Draft:
     d = rng.choice((1, 2, 3))  # a root on top
     if gcd(a, d) > 1:
         raise Reject("the root comes out")
-    top = _n(Fraction(a)) if d == 1 else _root(a, d)
+    top = n_to(Fraction(a)) if d == 1 else root_of(a, d)
     bottom = rf"\left(n^{{{b}}} + {c}\right)^{{k}}"
     power = Fraction(a, d)
     need = (power + 1) / b
@@ -224,7 +211,7 @@ def _substitution(rng: Random) -> Draft:
     if not a or gcd(k, a) > 1:
         raise Reject("no shift")
     exponent = _linear_in_p(k, -a)
-    body = frac(_n(Fraction(j - 1)), rf"\left(n^{{{j}}} + {c}\right)^{{{exponent}}}")
+    body = frac(n_to(Fraction(j - 1)), rf"\left(n^{{{j}}} + {c}\right)^{{{exponent}}}")
     key = Fraction(1 + a, k)
     mistakes = [
         (
@@ -290,21 +277,21 @@ def _power_term(rng: Random, exponent: Fraction) -> str:
     if look == "root-under":
         if exponent.denominator == 1:
             raise Reject("no root")
-        return frac(a, _root(exponent.numerator, exponent.denominator))
+        return frac(a, root_of(exponent.numerator, exponent.denominator))
     degree = rng.choice((2, 3, 4))
     if look == "split":
         split = Fraction(rng.randint(1, 5), degree)
         rest = exponent - split
         if rest <= 0 or split.denominator == 1:
             raise Reject("nothing to split")
-        return frac(a, rf"{_n(rest)} \cdot {_root(split.numerator, split.denominator)}")
+        return frac(a, rf"{n_to(rest)} \cdot {root_of(split.numerator, split.denominator)}")
     top = Fraction(rng.randint(1, 2 * degree), degree)
     if (top.denominator == 1) != (look == "power-top"):
         raise Reject("not this look")
     bottom = exponent + top
     if look == "power-top":
-        return frac(_n(top), _n(bottom))
-    return frac(_root(top.numerator, top.denominator), _n(bottom))
+        return frac(n_to(top), n_to(bottom))
+    return frac(root_of(top.numerator, top.denominator), n_to(bottom))
 
 
 SMALL = tuple(Fraction(x) for x in "1/3 1/2 2/3 3/4 1 1".split())
@@ -415,7 +402,7 @@ def _values_of_p(rng: Random) -> Draft:
     if gcd(j + 1, m) > 1:
         raise Reject("an end that reduces")
     converge = rng.random() < 0.5
-    body = frac(_n(Fraction(j)), rf"\left(n^{{{m}}} + {c}\right)^{{p}}")
+    body = frac(n_to(Fraction(j)), rf"\left(n^{{{m}}} + {c}\right)^{{p}}")
     bound = Fraction(j + 1, m)
     step = Fraction(1, m)
     # The listed values run in steps of 1/m, and the key may stand at any place among them.
