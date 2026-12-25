@@ -1,0 +1,42 @@
+schema_version: 1
+skill: cy-1-4
+rev: 1
+title: AI-Enabled Attacks
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'Adversaries use AI to imitate voices and faces, write fluent phishing, draw data out of chatbots with prompts, plant false claims where models learn, gather facts about targets and help write or rework malicious code.'}
+- {type: paragraph, text: 'Defend yourself: check through a route the sender did not choose; agree a secret word beforehand for high-stakes requests; use factors that a cloned voice cannot supply; keep sensitive data out of AI tools; and verify what AI says with a reputable source that is not AI.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'A shop’s chatbot can read the staff rota and is told not to reveal it. A visitor wants to know who works alone at night. Is the instruction enough?'}
+  steps:
+  - do:
+    - {type: paragraph, text: Ask what the chatbot can read.}
+    why: What it can read, a clever prompt may draw out.
+  - do:
+    - {type: paragraph, text: Treat the instruction as a weak barrier.}
+    why: Wording can be found that gets round it.
+  - do:
+    - {type: paragraph, text: Remove the rota from what the chatbot can reach.}
+    why: Then no prompt can bring it out.
+  answer:
+  - {type: paragraph, text: No. The rota should be out of the chatbot’s reach}
+- prompt:
+  - {type: paragraph, text: 'A voice just like a grandchild’s asks for bail money at once. The family has a secret word that was not shared anywhere. What should happen?'}
+  steps:
+  - do:
+    - {type: paragraph, text: Set aside how the voice sounds.}
+    why: A voice can be cloned from recordings.
+  - do:
+    - {type: paragraph, text: Ask for the word before doing anything.}
+    why: A stranger with the voice does not have it.
+  - do:
+    - {type: paragraph, text: 'If it is missing, call the grandchild on a known number.'}
+    why: That checks by a route the caller did not choose.
+  answer:
+  - {type: paragraph, text: 'Ask for the secret word, and send nothing without it'}
+traps:
+- {id: seems-genuine, wrong: 'Trusting a request because it looks, sounds or reads right, or comes from a familiar number.', right: 'Voices, faces, writing and caller numbers can be faked. Check with something a copy cannot supply.'}
+- {id: wrong-use, wrong: 'Mixing up what AI is doing: imitating a person, planting a claim, profiling a target or working on code.', right: 'Ask what the AI produced and what it was fed: a voice, a web page, a prompt, a profile or a program.'}
+checks: [cy-1-4-s04, cy-1-4-s06, cy-1-4-s07]
+see_also: []
