@@ -433,7 +433,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.C"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A buyer orders from the firm hollis-paper and relies on certificates signed by the authority town-trust. Four have arrived:"}
+      - {type: paragraph, text: "Certificates signed by the authority town-trust are what a buyer relies on. The buyer orders from the firm hollis-paper, and four have arrived:"}
       - type: table
         columns: ["Cert", "Names", "Signed by"]
         rows:
@@ -474,7 +474,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A debt advice service has had four places suggested for its private key."}
+      - {type: paragraph, text: "Four places have been suggested for the private key of a debt advice service."}
       - type: list
         style: ordered
         items:
@@ -515,7 +515,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A laboratory sends private results to a hospital. The key files in play:"}
+      - {type: paragraph, text: "Private results go from a laboratory to a hospital. The key files in play:"}
       - type: table
         columns: ["File", "Owner", "Half"]
         rows:
@@ -559,7 +559,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.C"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A tool’s menu offers these."}
+      - {type: paragraph, text: "The menu of a tool offers these."}
       - type: list
         style: ordered
         items:
@@ -600,7 +600,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A worker is asked to post the office’s public key on its website. The folder holds:"}
+      - {type: paragraph, text: "The office’s public key is to go on its website. The folder holds:"}
       - type: code
         text: |-
           web.pem:   BEGIN PRIVATE KEY
@@ -676,7 +676,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.4.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "An office’s notes on four of its key files:"}
+      - {type: paragraph, text: "These notes describe four key files in an office:"}
       - type: table
         columns: ["File", "Bits", "Made by"]
         rows:
@@ -751,7 +751,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.4.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A clinic, a laboratory, a pharmacy and an insurer each send confidential files to the other three, using public-key encryption."}
+      - {type: paragraph, text: "Confidential files pass between a clinic, a laboratory, a pharmacy and an insurer. Each sends them to the other three, using public-key encryption."}
     stem:
       - {type: paragraph, text: "How many key pairs does this need at least?"}
     answer:
@@ -848,7 +848,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A records office wants a brute force search against its archive to take longer. It uses a 128-bit key on a 1 MB file."}
+      - {type: paragraph, text: "To slow a brute force search, a records office wants to change its archive. It uses a 128-bit key on a 1 MB file."}
       - type: list
         style: unordered
         items:
@@ -889,7 +889,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A trainer logs four brute force searches, each against its own 20-bit key, trying no key twice."}
+      - {type: paragraph, text: "Each of the four brute force searches logged by a trainer ran against its own 20-bit key, trying no key twice."}
       - type: log
         rows:
           - {n: 1, text: "run 1: found on try 40"}
@@ -956,7 +956,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.C"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "An intruder copied each file on a school’s shared PC. Where the private keys were:"}
+      - {type: paragraph, text: "Each file on a school’s shared PC has been copied by an intruder. Where the private keys were:"}
       - type: table
         columns: ["Pair", "Private key kept"]
         rows:
@@ -1079,7 +1079,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.4.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A test ran a brute force search on a file believed to be locked with a 20-bit key."}
+      - {type: paragraph, text: "The test was a brute force search on a file believed to be locked with a 20-bit key."}
       - type: code
         text: |-
           keys in the list:  1,048,576
@@ -1145,7 +1145,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A salesman’s sheet makes four claims."}
+      - {type: paragraph, text: "Four claims appear on a salesman’s sheet."}
       - type: list
         style: ordered
         items:
@@ -1256,7 +1256,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A clinic wants to encrypt a file directly with a 3,072-bit RSA public key."}
+      - {type: paragraph, text: "With a 3,072-bit RSA public key, a clinic wants to encrypt a file directly."}
       - type: table
         columns: ["File", "Size"]
         rows:
@@ -1446,7 +1446,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A school office publishes its public key. An encrypted message arrives that says it is from the principal and decrypts with the office’s private key."}
+      - {type: paragraph, text: "The public key of a school office is published. An encrypted message arrives that says it is from the principal and decrypts with the office’s private key."}
     stem:
       - {type: paragraph, text: "What does the successful decryption show about the sender?"}
     answer:
@@ -1480,7 +1480,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A thief recorded these messages and later copied Raj’s private key."}
+      - {type: paragraph, text: "The thief recorded these messages and later copied Raj’s private key."}
       - type: log
         rows:
           - {n: 1, text: "1 Ana to Raj: Raj’s public key"}
@@ -1602,7 +1602,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A school office’s main drive has failed. Where the key files were:"}
+      - {type: paragraph, text: "The main drive of a school office has failed. Where the key files were:"}
       - type: table
         columns: ["File", "Copies"]
         rows:
@@ -1641,7 +1641,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A new worker ran these two lines and posted share.pem on the website for suppliers."}
+      - {type: paragraph, text: "These two lines were run by a new worker, who then posted share.pem on the website for suppliers."}
       - type: code
         text: |-
           openssl genrsa -out team.pem 3072

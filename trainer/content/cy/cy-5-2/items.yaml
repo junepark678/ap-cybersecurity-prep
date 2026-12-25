@@ -506,7 +506,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A vet’s office shares X-ray images with a specialist. What protects each copy:"}
+      - {type: paragraph, text: "X-ray images go from a vet’s office to a specialist. What protects each copy:"}
       - type: list
         style: unordered
         items:
@@ -621,7 +621,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.A"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "An accounting firm’s handling rules:"}
+      - {type: paragraph, text: "These are the handling rules of an accounting firm:"}
       - type: table
         columns: ["Label", "Email outside", "Print"]
         rows:
@@ -662,7 +662,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.2.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "An office wants salaries changed by its HR officer and by no other role. The payroll screen now grants this:"}
+      - {type: paragraph, text: "Salaries are to be changed by the HR officer and by no other role. The payroll screen now grants this:"}
       - type: table
         columns: ["Role", "See salary", "Edit salary"]
         rows:
@@ -825,7 +825,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A community pool keeps four kinds of record."}
+      - {type: paragraph, text: "Four kinds of record are kept at a community pool."}
       - type: list
         style: ordered
         items:
@@ -975,7 +975,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.2.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A hospital’s policy: keys are made by the key tool and kept in the key vault. A spare copy may also go in the locked safe, and nowhere else."}
+      - {type: paragraph, text: "Hospital policy: keys are made by the key tool and kept in the key vault. A spare copy may also go in the locked safe, and nowhere else."}
       - type: table
         columns: ["Key", "Made by", "Kept in"]
         rows:
@@ -1098,7 +1098,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.2.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A policy gives each web flaw a fixing time from the day it is found: high 5 days, moderate 21, low 60. Four flaws were all found on May 1."}
+      - {type: paragraph, text: "Web flaws get a fixing time from the day they are found: high 5 days, moderate 21, low 60. Four flaws were all found on May 1."}
       - type: table
         columns: ["Flaw", "Rating", "Fixed"]
         rows:
@@ -1140,7 +1140,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A cryptography policy reads, in full: “Staff may use any algorithm, with a key of 256 bits or longer.”"}
+      - {type: paragraph, text: "In full, a cryptography policy reads: “Staff may use any algorithm, with a key of 256 bits or longer.”"}
     stem:
       - {type: paragraph, text: "Which part of a cryptography policy’s job has it left undone?"}
     answer:
@@ -1344,7 +1344,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.C"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A temporary worker is hired for two weeks to type supplier invoices into a finance system with these roles."}
+      - {type: paragraph, text: "For two weeks, a temporary worker will type supplier invoices into a finance system with these roles."}
       - type: list
         style: unordered
         items:
@@ -1494,7 +1494,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.D"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A setup note says to give a program file mode 754."}
+      - {type: paragraph, text: "According to a setup note, a program file gets mode 754."}
     stem:
       - {type: paragraph, text: "Which listing shows that mode?"}
     answer:
@@ -1605,7 +1605,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.2.D"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A volunteer, rtanabe, has to read a price list."}
+      - {type: paragraph, text: "The volunteer rtanabe has to read a price list."}
       - type: code
         text: |-
           $ id -Gn rtanabe
@@ -1646,7 +1646,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.2.D"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A technician runs chmod a+x on a compiled program whose mode was -rw-r-----. A colleague says its owner, its group and everyone else can now run it."}
+      - {type: paragraph, text: "The mode of a compiled program was -rw-r----- when a technician ran chmod a+x on it. A colleague says its owner, its group and everyone else can now run it."}
     stem:
       - {type: paragraph, text: "Is the colleague right?"}
     answer:
@@ -1680,7 +1680,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.2.D"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "An auditor finds that srao read the file below yesterday. srao is not its owner and not in the payroll group, and the listing was the same then."}
+      - {type: paragraph, text: "Yesterday, an auditor finds, srao read the file below. srao is not its owner and not in the payroll group, and the listing was the same then."}
       - type: code
         text: |-
           -rw-r----- 1 jreyes payroll rates

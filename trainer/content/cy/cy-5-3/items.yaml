@@ -515,7 +515,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A clerk starts with a readable file t and runs these, typing the same password both times."}
+      - {type: paragraph, text: "Starting with a readable file t, a clerk runs these, typing the same password both times."}
       - type: code
         text: |-
           openssl enc -aes-128-cbc -e \
@@ -555,7 +555,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "An office’s key length for each kind of file:"}
+      - {type: paragraph, text: "These are an office’s key lengths for each kind of file:"}
       - type: table
         columns: ["Kind", "AES key"]
         rows:
@@ -629,7 +629,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.3.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A clerk says the files on a stick are protected. Each is opened in a text editor."}
+      - {type: paragraph, text: "The files on a stick are protected, a clerk says. Each is opened in a text editor."}
       - type: table
         columns: ["File", "The editor shows"]
         rows:
@@ -670,7 +670,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A traveler has to decrypt a bank statement and wants no one else to get the readable copy. Each device has a suitable tool."}
+      - {type: paragraph, text: "No one else should get the readable copy when a traveler decrypts a bank statement. Each device has a suitable tool."}
       - type: table
         columns: ["Device", "What it is", "Copies go to"]
         rows:
@@ -820,7 +820,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.3.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A report is encrypted with one symmetric key. Who has what today:"}
+      - {type: paragraph, text: "One symmetric key encrypts a report. Who has what today:"}
       - type: table
         columns: ["Holder", "Has key", "Has file"]
         rows:
@@ -998,7 +998,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "An office rule: once the nightly job ends, the office PC keeps no readable copy of the ledger, here the file f1. The job:"}
+      - {type: paragraph, text: "Office rule: once the nightly job ends, the office PC keeps no readable copy of the ledger, here the file f1. The job:"}
       - type: code
         text: |-
           openssl enc -aes-256-cbc -e \
@@ -1071,7 +1071,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.3.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A counselor’s files sit on a server whose administrator can override file permissions. The password of each encrypted file is known to the counselor alone."}
+      - {type: paragraph, text: "The administrator of a server can override file permissions. A counselor’s files sit on it, and the password of each encrypted file is known to the counselor alone."}
       - type: table
         columns: ["File", "Mode", "Encrypted"]
         rows:
@@ -1146,7 +1146,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A volunteer has forgotten the password of archive-aes. The club also has these:"}
+      - {type: paragraph, text: "The password of archive-aes has been forgotten. The volunteer’s club also has these:"}
       - type: list
         style: ordered
         items:
@@ -1187,7 +1187,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A student ran these on a shared lab PC, where the next user can scroll back through them."}
+      - {type: paragraph, text: "These were run by a student on a shared lab PC, where the next user can scroll back through them."}
       - type: code
         text: |-
           # 1
@@ -1234,7 +1234,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A tutor encrypts each child’s report with the password listed for that family, which the family knows."}
+      - {type: paragraph, text: "Each child’s report from a tutor is encrypted with the password listed for that family, which the family knows."}
       - type: table
         columns: ["Family", "Password"]
         rows:
@@ -1309,7 +1309,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.3.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "An office changes its file password each quarter: Elm for January to March, Oak for April to June, Ivy for July to September, Fir for October to December. Each file keeps the password of the quarter in which it was made."}
+      - {type: paragraph, text: "The file password at an office changes each quarter: Elm for January to March, Oak for April to June, Ivy for July to September, Fir for October to December. Each file keeps the password of the quarter in which it was made."}
       - type: table
         columns: ["File", "Made"]
         rows:
@@ -1392,7 +1392,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A server logs each openssl enc run by its direction, input and output, and other commands as typed."}
+      - {type: paragraph, text: "This server logs each openssl enc run by its direction, input and output, and other commands as typed."}
       - type: log
         rows:
           - {n: 1, text: "01:50 cleaner -e rota rota-aes"}
@@ -1508,7 +1508,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.3.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A law firm’s files must be unreadable to its cloud company at each stage. Four offers:"}
+      - {type: paragraph, text: "Files of a law firm must be unreadable to its cloud company at each stage. Four offers:"}
       - type: table
         columns: ["Offer", "Encrypted", "Key held by"]
         rows:
@@ -1549,7 +1549,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A clerk wants the contents of the encrypted file claims-aes. A readable file named claims-new, from last week, is in the same folder, and this tool writes over an existing file without asking. By mistake the clerk types:"}
+      - {type: paragraph, text: "Wanting the contents of the encrypted file claims-aes, a clerk makes a mistake. A readable file named claims-new, from last week, is in the same folder, and this tool writes over an existing file without asking. The clerk types:"}
       - type: code
         text: |-
           openssl enc -aes-128-cbc -e -k Plum9 \
@@ -1629,7 +1629,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.3.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A school wants its exam papers readable when the principal and the deputy act together, and by neither alone."}
+      - {type: paragraph, text: "Exam papers at a school should be readable when the principal and the deputy act together, and by neither alone."}
     stem:
       - {type: paragraph, text: "Which arrangement does that?"}
     answer:

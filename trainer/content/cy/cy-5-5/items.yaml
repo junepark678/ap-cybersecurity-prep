@@ -571,7 +571,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.5.B"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A booking form takes a real date, today or later. Today is 2026-06-10."}
+      - {type: paragraph, text: "Today is 2026-06-10, and a booking form takes a real date, today or later."}
     stem:
       - {type: paragraph, text: "Which entry should the form accept?"}
     answer:
@@ -605,7 +605,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A team added four features this year."}
+      - {type: paragraph, text: "This year a team added four features."}
       - type: list
         style: unordered
         items:
@@ -684,7 +684,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A lock maker’s year, in four facts."}
+      - {type: paragraph, text: "Here are four facts from a lock maker’s year."}
       - type: list
         style: unordered
         items:
@@ -760,7 +760,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.5.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A backup app shows four dialogs at first start, each with an answer already ticked. Many users click straight through."}
+      - {type: paragraph, text: "At first start, a backup app shows four dialogs, each with an answer already ticked. Many users click straight through."}
       - type: table
         columns: ["Dialog", "Question", "Ticked"]
         rows:
@@ -801,7 +801,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A vendor fixed four flaws this year, each after a customer reported it."}
+      - {type: paragraph, text: "This year a vendor fixed four flaws, each after a customer reported it."}
       - type: list
         style: unordered
         items:
@@ -842,7 +842,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A flaw in version 4 let outsiders read saved notes. Four draft notices to customers, each naming the versions:"}
+      - {type: paragraph, text: "Outsiders could read saved notes through a flaw in version 4. Four draft notices to customers, each naming the versions:"}
       - type: table
         columns: ["Draft", "Says what to do", "Sent"]
         rows:
@@ -883,7 +883,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A maker’s thermostat will now ship with remote access off until the owner turns it on. The night schedule is sent down from the maker’s servers."}
+      - {type: paragraph, text: "From now on, a maker’s thermostat will ship with remote access off until the owner turns it on. The night schedule is sent down from the maker’s servers."}
       - type: table
         columns: ["Use", "Needs remote access"]
         rows:
@@ -924,7 +924,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A shop’s new system makes accounts with this code."}
+      - {type: paragraph, text: "This code makes accounts in a shop’s new system."}
       - type: code
         text: |-
           def add_user(name, role="viewer"):
@@ -963,7 +963,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A team’s summary of its release 2.0:"}
+      - {type: paragraph, text: "Here is a team’s summary of its release 2.0:"}
       - type: code
         text: |-
           sharing: off at first start
@@ -1003,7 +1003,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A service’s two plans, as a new customer first finds them:"}
+      - {type: paragraph, text: "Two plans of a service, as a new customer first finds them:"}
       - type: table
         columns: ["Protection", "Basic", "Plus"]
         rows:
@@ -1044,7 +1044,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A shop’s form removes punctuation, letters and spaces from some fields. One day’s results:"}
+      - {type: paragraph, text: "From some fields, a shop’s form removes punctuation, letters and spaces. One day’s results:"}
       - type: table
         columns: ["Field", "Typed", "Saved"]
         rows:
@@ -1119,7 +1119,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A form refuses a bad quantity, held in qty. Four ways to report it were drafted."}
+      - {type: paragraph, text: "The form refuses a bad quantity, held in qty. Four ways to report it were drafted."}
       - type: code
         text: |-
           # 1
@@ -1267,7 +1267,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A comment filter removes the lowercase text <script> and nothing else. Browsers read a tag’s name the same in capitals and small letters."}
+      - {type: paragraph, text: "The comment filter removes the lowercase text <script> and nothing else. Browsers read a tag’s name the same in capitals and small letters."}
     stem:
       - {type: paragraph, text: "Which comment still carries a script tag after filtering?"}
     answer:
@@ -1531,7 +1531,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A clinic’s staff page handles a patient’s preferred name like this."}
+      - {type: paragraph, text: "This is how a clinic’s staff page handles a patient’s preferred name."}
       - type: code
         text: |-
           db.run("... WHERE name = ?", [name])

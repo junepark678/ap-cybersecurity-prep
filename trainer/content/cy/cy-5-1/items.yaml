@@ -534,7 +534,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.1.B"], code: "1.A"}
     passage:
-      - {type: paragraph, text: "A court booking page does four jobs, each in the place shown."}
+      - {type: paragraph, text: "Four jobs on a court booking page, and where each is done:"}
       - type: list
         style: unordered
         items:
@@ -616,7 +616,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.1.C"], code: "1.C"}
     passage:
-      - {type: paragraph, text: "A laptop is stolen from a community theater. Before the theft, this is where its files were."}
+      - {type: paragraph, text: "Thieves have taken a community theater’s laptop. Before the theft, this is where its files were."}
       - {type: paragraph, text: "The price list was on the laptop and on the shared drive. The seating plan was on the laptop and on an office USB stick. The cast notes were on the laptop and nowhere else. The rota was on the shared drive."}
     stem:
       - {type: paragraph, text: "Which file’s availability has the theater lost?"}
@@ -691,7 +691,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.1.A"], code: "1.A"}
     passage:
-      - {type: paragraph, text: "A law office’s accounts:"}
+      - {type: paragraph, text: "These are the accounts at a law office:"}
       - type: code
         text: |-
           senior partner: standard
@@ -737,7 +737,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.1.A"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A choir backs up its shared folder each Sunday at 23:00. The folder’s log for the week that followed:"}
+      - {type: paragraph, text: "Each Sunday at 23:00, a choir backs up its shared folder. The folder’s log for the week that followed:"}
       - type: log
         rows:
           - {n: 1, text: "Mon 18:02 srao add songs.docx"}
@@ -778,7 +778,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.1.A"], code: "1.A"}
     passage:
-      - {type: paragraph, text: "A museum’s summer guide hands out the leaflets and reads the exhibit notes aloud to visitors."}
+      - {type: paragraph, text: "At a museum, the summer guide hands out the leaflets and reads the exhibit notes aloud to visitors."}
       - {type: paragraph, text: "The guide’s account can read the leaflets and the exhibit notes, and has no access to the donor list."}
     stem:
       - {type: paragraph, text: "What should change?"}
@@ -813,7 +813,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.A"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A clinic’s records program runs with these settings."}
+      - {type: paragraph, text: "These are the settings of a clinic’s records program."}
       - type: code
         text: |-
           run_as  = administrator
@@ -929,7 +929,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.B"], code: "1.A"}
     passage:
-      - {type: paragraph, text: "A craft shop wants visitors’ scripts kept out of its managers’ browsers."}
+      - {type: paragraph, text: "Visitors’ scripts should not reach the managers’ browsers at a craft shop."}
       - type: table
         columns: ["Page", "Shows text as", "Read by"]
         rows:
@@ -970,7 +970,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.B"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A script saved in a school forum runs while a teacher reads the post. How this school’s site is set up:"}
+      - {type: paragraph, text: "While a teacher reads a post on a school forum, a script saved in it runs. How this school’s site is set up:"}
       - type: code
         text: |-
           sign-in token:  hidden from scripts
@@ -1086,7 +1086,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.B"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A site serves its files from the folder /srv/help/docs."}
+      - {type: paragraph, text: "This site serves its files from the folder /srv/help/docs."}
     stem:
       - {type: paragraph, text: "How many ../ steps does a path need to climb from that folder to the root directory?"}
     answer:
@@ -1147,7 +1147,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.B"], code: "1.A"}
     passage:
-      - {type: paragraph, text: "A ticket site has two faults. Fault 1: a search of 900 plain letters crashes the search program. Fault 2: an address ending /pics/../../staff.txt sends back a file that is not in the picture folder."}
+      - {type: paragraph, text: "Two faults turn up on a ticket site. Fault 1: a search of 900 plain letters crashes the search program. Fault 2: an address ending /pics/../../staff.txt sends back a file that is not in the picture folder."}
     stem:
       - {type: paragraph, text: "Which weakness does each fault point to?"}
     answer:
@@ -1263,7 +1263,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.1.B"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A library’s search page handles its fields this way:"}
+      - {type: paragraph, text: "On a library’s search page, the fields are handled this way:"}
       - {type: paragraph, text: "The site sends the author apart from the query, as a value. It checks that the year is 4 digits. It pastes the subject into the query and shows the nickname as plain text."}
     stem:
       - {type: paragraph, text: "Which field is open to SQL injection?"}
@@ -1298,7 +1298,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.B"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A gym’s class search builds its query from the typed text. The database account it uses:"}
+      - {type: paragraph, text: "The class search of a gym builds its query from the typed text. The database account it uses:"}
       - type: code
         text: |-
           account: search
@@ -1451,7 +1451,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.1.C"], code: "1.C"}
     passage:
-      - {type: paragraph, text: "A review of a community center’s site found four things."}
+      - {type: paragraph, text: "Reviewers of a community center’s site found four things."}
       - type: list
         style: ordered
         items:
@@ -1492,7 +1492,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.C"], code: "1.C"}
     passage:
-      - {type: paragraph, text: "An accounting office rates findings by this rule. It judges misuse of findings 2, 3 and 4 unlikely."}
+      - {type: paragraph, text: "This rule rates findings at an accounting office. The office judges misuse of findings 2, 3 and 4 unlikely."}
       - type: list
         style: ordered
         items:
@@ -1669,7 +1669,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.1.C"], code: "1.D"}
     passage:
-      - {type: paragraph, text: "A sports club rates findings by this rule."}
+      - {type: paragraph, text: "At a sports club, findings are rated by this rule."}
       - type: list
         style: ordered
         items:
@@ -1717,7 +1717,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.C"], code: "1.C"}
     passage:
-      - {type: paragraph, text: "A script took a member’s sign-in token at a climbing gym. The site’s log of what that stolen session then did:"}
+      - {type: paragraph, text: "At a climbing gym, a script took a member’s sign-in token. The site’s log of what that stolen session then did:"}
       - type: log
         rows:
           - {n: 1, text: "21:02 view member profile"}

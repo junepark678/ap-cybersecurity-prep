@@ -489,7 +489,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.6.B"], code: "3.A"}
     passage:
-      - {type: paragraph, text: "A home care agency’s nurses work from these four sheets."}
+      - {type: paragraph, text: "Nurses at a home care agency work from these four sheets."}
       - type: table
         columns: ["Sheet", "Holds", "Rounds need it"]
         rows:
@@ -1312,7 +1312,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.6.C"], code: "3.C"}
     passage:
-      - {type: paragraph, text: "A preschool’s server keeps each log entry for 7 days and then deletes it. The director reads the log on the first of each month to spot odd openings of children’s records."}
+      - {type: paragraph, text: "Each log entry on a preschool’s server is kept for 7 days and then deleted. The director reads the log on the first of each month to spot odd openings of children’s records."}
     stem:
       - {type: paragraph, text: "Which change lets that reading cover the whole month?"}
     answer:
@@ -1471,7 +1471,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.6.B"], code: "3.B"}
     passage:
-      - {type: paragraph, text: "A town clinic can pay for live alerts on one data set. Its rule: a set that a law covers comes first, and among those, the one whose loss would stop work soonest."}
+      - {type: paragraph, text: "Live alerts can be paid for on one data set at a town clinic. Its rule: a set that a law covers comes first, and among those, the one whose loss would stop work soonest."}
       - type: table
         columns: ["Data set", "Law", "Work stops in"]
         rows:
@@ -1512,7 +1512,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.6.C"], code: "3.C"}
     passage:
-      - {type: paragraph, text: "A museum put a decoy file on its server. An email told some people which file it was."}
+      - {type: paragraph, text: "There is a decoy file on a museum’s server. An email told some people which file it was."}
       - type: table
         columns: ["Person", "Gets in", "Got the email"]
         rows:
@@ -1670,7 +1670,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.6.E"], code: "3.D"}
     passage:
-      - {type: paragraph, text: "A coding club’s forum saves each field and shows it to other members. Display names are shown as markup. Code samples and topic titles are shown as text."}
+      - {type: paragraph, text: "On a coding club’s forum, each saved field is shown to other members. Display names are shown as markup. Code samples and topic titles are shown as text."}
       - type: log
         rows:
           - {n: 1, text: "16:02 aeze   sample <script>[cut]"}
