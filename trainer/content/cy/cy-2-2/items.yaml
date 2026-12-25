@@ -546,8 +546,8 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Issue new badges that are much harder for anyone to copy'}
-      feedback: 'No badge was copied. The strangers used a door that a worker had already opened.'
+      - {type: paragraph, text: 'Leave it: the badge reader already checks who opens the door'}
+      feedback: 'It checks the person who opens the door and asks nothing of whoever follows. The gap stays.'
     - id: d
       correct: false
       content:
@@ -784,7 +784,7 @@ items:
     style: ordered
     items:
     - 'Staff badge in singly and watch the door close behind them'
-    - 'A worker checks each parent’s name, then lets them in'
+    - 'A worker matches each parent to a photo list, then lets them in'
     - 'A person with a parcel is let in first and signs in after'
     - 'The side door stays locked during the day'
   stem:
@@ -947,7 +947,7 @@ items:
       - {type: paragraph, text: 'The caller could not have got the number from the trash'}
       feedback: 'A whole invoice in the trash was there to be read.'
   explanation:
-  - {type: paragraph, text: 'A detail that can be fished out of the trash proves nothing about the person quoting it, and others having it means the trash search is not proved either. Keep the code and call the wholesaler on a number the shop already has.'}
+  - {type: paragraph, text: 'A detail that can be fished out of the trash proves nothing about the person quoting it, and others having it means the trash search is not proved either. Hold the door code back and call the wholesaler on a number the shop already has.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s23
@@ -1074,8 +1074,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Add a second lock and a camera to the office door'}
-      feedback: 'The office is already locked. The part anyone can reach is out in the hall.'
+      - {type: paragraph, text: 'Leave it: the server and its UPS are already locked away'}
+      feedback: 'The machines are locked away, but the plug that feeds them is out in the hall.'
   explanation:
   - {type: paragraph, text: 'Pulling a plug is a power attack. The lock protects the server but not its supply, so bring the supply inside the lock.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1092,7 +1092,7 @@ items:
   - type: log
     rows:
     - {n: 1, text: '01:12 ups     mains normal'}
-    - {n: 2, text: '01:41 panel   cover opened'}
+    - {n: 2, text: '01:41 fusebox opened'}
     - {n: 3, text: '01:42 ups     on battery'}
     - {n: 4, text: '01:54 ups     battery low'}
     - {n: 5, text: '01:57 server  shut down'}
@@ -1111,7 +1111,7 @@ items:
       correct: true
       content:
       - {type: paragraph, text: 'Row 2'}
-      feedback: 'Someone reached the electrical panel a minute before mains power was lost, which fits a tripped or removed breaker or fuse.'
+      feedback: 'Someone reached the fuses a minute before mains power was lost, which fits a tripped or removed breaker or fuse.'
     - id: c
       correct: false
       content:
@@ -1123,7 +1123,7 @@ items:
       - {type: paragraph, text: 'Row 5'}
       feedback: 'This is the harm that resulted, at the end of the chain.'
   explanation:
-  - {type: paragraph, text: 'Read back from the failure to what came just before the power left. An opened panel followed by a switch to battery points at the panel.'}
+  - {type: paragraph, text: 'Read back from the failure to what came just before the power left. An opened fusebox followed by a switch to battery points at what was done there.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s27
@@ -1304,8 +1304,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The latch: getting inside comes before using a computer'}
-      feedback: 'The order of an attack is not the order of fixes. The stick shows that someone has already reached the computer.'
+      - {type: paragraph, text: 'Neither: the nightly anti-malware scan will report on the stick'}
+      feedback: 'A scan can miss things, and waiting until night leaves whatever the stick does running all day.'
   explanation:
   - {type: paragraph, text: 'A sign that a weakness is being used ranks above a weakness that could be used. Have the stick dealt with by whoever handles security, then fix the latch.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1509,8 +1509,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A cable inside the pharmacy was cut or pulled out'}
-      feedback: 'A fault inside one shop would leave the others lit.'
+      - {type: paragraph, text: 'Too little to place the fault until the wiring is tested'}
+      feedback: 'A test may find the exact cause. The dark neighbors and street light already place the fault outside.'
   explanation:
   - {type: paragraph, text: 'How far an outage spreads shows where to look. It does not say whether a person or an event caused it.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1560,11 +1560,11 @@ items:
   est_seconds: 90
   tags:
     lo: [2.2.C]
-    code: 1.C
+    code: 2.A
   passage:
-  - {type: paragraph, text: 'A town office keeps residents’ tax files on open shelves behind its counter. A clerk sits there from 9 to 5. Evening classes use the same room until 9, after the clerk has gone home.'}
+  - {type: paragraph, text: 'A town office keeps residents’ tax files on open shelves behind its counter. A clerk sits there until 5, then locks the front door and leaves. Evening classes come in by a side door and use the same room until 9.'}
   stem:
-  - {type: paragraph, text: 'Which rating fits the files?'}
+  - {type: paragraph, text: 'Which change would end the high risk to the files?'}
   answer:
     kind: choice
     order: shuffle
@@ -1572,25 +1572,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'High: for hours each day nothing keeps people from them'}
-      feedback: 'After 5 the files are sensitive and within reach of anyone who comes to a class.'
+      - {type: paragraph, text: 'Lock the files in cabinets before the clerk goes home'}
+      feedback: 'The files are then restricted in the hours when the room is open and unstaffed.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Low: a clerk watches over them through the working day'}
-      feedback: 'The clerk is the control, and the clerk goes home while the room stays open.'
+      - {type: paragraph, text: 'Have the clerk lock the front door half an hour earlier'}
+      feedback: 'The classes use the side door, so the front door does not decide who reaches the files.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Moderate: they are exposed for some of the day and not the rest'}
-      feedback: 'The level is not averaged over the day. Four open hours are enough to take or copy a file.'
+      - {type: paragraph, text: 'Put a no-entry sign on the counter in front of the shelves'}
+      feedback: 'A sign states who belongs there. It does not stop anyone from walking past it.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Moderate: the classes give people a route toward them'}
-      feedback: 'This is not a way onward to something else. The files themselves are within reach.'
+      - {type: paragraph, text: 'Have the class sign in by name at the side door each evening'}
+      feedback: 'A list records who came. The files stay open to each of them.'
   explanation:
-  - {type: paragraph, text: 'A control that depends on a person lasts as long as the person is there. Sensitive files in a room open to the public, with nobody and nothing in the way, are a high risk.'}
+  - {type: paragraph, text: 'The rating is high because sensitive files sit in a room that the public can use with nobody and nothing in the way. A change helps when it puts something between the two.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s38
@@ -1601,9 +1601,9 @@ items:
     lo: [2.2.C]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'Hotel staff in green jackets are usually waved through the service door to the laundry and kitchen. Spare jackets hang in an unlocked closet off the lobby. Guest records are kept in a locked office.'}
+  - {type: paragraph, text: 'Hotel staff once waved anyone in a green jacket through the service door. Now that door opens to a personal badge, and staff let nobody follow them in. Spare jackets still hang in an unlocked closet off the lobby.'}
   stem:
-  - {type: paragraph, text: 'Which rating fits the closet of jackets?'}
+  - {type: paragraph, text: 'Which rating fits the closet of jackets now?'}
   answer:
     kind: choice
     order: shuffle
@@ -1611,26 +1611,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Moderate: cheap in itself, but a way to get further inside'}
-      feedback: 'A jacket earns a wave through the service door, which is a foothold toward other resources.'
+      - {type: paragraph, text: 'Low: a jacket is cheap and no longer gets anyone inside'}
+      feedback: 'Little is at stake, and the change at the door took away the use a jacket had.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Low: a jacket holds no information and is cheap to replace'}
-      feedback: 'Price and contents leave out what wearing it gets someone.'
-      trap: price-is-risk
+      - {type: paragraph, text: 'Moderate: a jacket is still a way to get further inside'}
+      feedback: 'It was, while staff waved jackets through. The door now asks for a badge.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Low: a jacket by itself does not open any lock'}
-      feedback: 'It opens no lock, but staff open the door for it, which comes to the same.'
+      - {type: paragraph, text: 'Low: a jacket holds no information about any guest'}
+      feedback: 'The level is right, but this reason would have rated it low before the change too, when a jacket got people in.'
+      trap: price-is-risk
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'High: anyone in a jacket can walk into a restricted area'}
-      feedback: 'The areas beyond hold laundry and food, and the records have their own lock. Nothing sensitive is directly exposed.'
+      - {type: paragraph, text: 'High: anyone in the lobby can still walk off with one'}
+      feedback: 'Easy taking makes a high risk when something sensitive is exposed. A jacket is not.'
   explanation:
-  - {type: paragraph, text: 'The jacket is worth little and leads toward things that matter without reaching them. That is the moderate case.'}
+  - {type: paragraph, text: 'A rating follows what the weakness can lead to today. With the door no longer opening to a jacket, what is left is a cheap item with little use to an intruder.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s39
@@ -1641,7 +1641,7 @@ items:
     lo: [2.2.C]
     code: 1.D
   passage:
-  - {type: paragraph, text: 'At a food bank, the sign-in laptop shows families’ names and addresses. It stands on a table by the open street door, and the volunteer is often in the back.'}
+  - {type: paragraph, text: 'A filing cabinet stands unlocked in a food bank’s lobby. The families’ files were moved to the office last month, and it now holds blank sign-up forms and spare pens.'}
   stem:
   - {type: paragraph, text: 'Which entry records this risk correctly?'}
   answer:
@@ -1651,26 +1651,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'High: families’ addresses are open to whoever walks in'}
-      feedback: 'The level and the reason both fit: sensitive information with nothing to restrict it.'
+      - {type: paragraph, text: 'Low: blank forms and pens are worth little and lead nowhere'}
+      feedback: 'Little is at stake and there is little reason to use it, whoever can open it.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'High: a laptop is among the costliest items in the room'}
-      feedback: 'The level is right but the reason is not. A record has to say why, and price is not why.'
-      trap: price-is-risk
+      - {type: paragraph, text: 'High: a filing cabinet is where families’ records are kept'}
+      feedback: 'The files have been moved. Rate what is there now.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Moderate: the laptop is old, but it is a way to other data'}
-      feedback: 'The data is not somewhere further on. It is on the screen.'
+      - {type: paragraph, text: 'Moderate: it is unlocked, so a visitor can get into it'}
+      feedback: 'Getting in matters when something there leads onward, and pens and blank forms do not.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Low: a volunteer is assigned to watch the sign-in table'}
-      feedback: 'A watcher who is often in the back restricts nothing.'
+      - {type: paragraph, text: 'High: it stands in a lobby with no restriction on who enters'}
+      feedback: 'An open room makes a high risk when something sensitive is in it.'
   explanation:
-  - {type: paragraph, text: 'A written finding is useful when its level and its reason both fit, because the reason tells the next reader what to fix.'}
+  - {type: paragraph, text: 'A level describes what could be lost or reached, not the furniture. An unlocked cabinet with nothing of concern in it is a low risk.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s40
@@ -1702,7 +1701,7 @@ items:
     near:
     - {value: '2', feedback: 'This counts the two high findings. The spare office key is a way to private data that anyone can reach, so it is moderate.'}
     - {value: '5', feedback: 'This counts every finding that holds something. The server and the key safe are reached by staff, so the rule does not rate them high or moderate.'}
-    - {value: '4', feedback: 'Check who reaches each one. The rule needs both private data, or a way to it, and reach by anyone.'}
+    - {value: '4', feedback: 'This counts every finding that anyone can reach. The poster stand holds neither private data nor a way to it.'}
   explanation:
   - {type: paragraph, text: 'The binder and the laptop are high and the spare key is moderate. The server and the key safe are kept to staff, and the poster stand holds nothing that matters.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1843,9 +1842,9 @@ items:
     lo: [2.2.C]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A zoo’s map kiosk is an old computer sealed in a locked steel base. It is on no network and shows the public park map. A trustee wants it moved behind the desk.'}
+  - {type: paragraph, text: 'An optician keeps old pay slips in a drawer of a staff-only office. The office door locks itself when it shuts, and staff do shut it. A new manager asks whether the slips should be moved.'}
   stem:
-  - {type: paragraph, text: 'What should the risk note say?'}
+  - {type: paragraph, text: 'What, if anything, should change?'}
   answer:
     kind: choice
     order: shuffle
@@ -1853,25 +1852,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Low risk, so it can stay where visitors use it now'}
-      feedback: 'It holds nothing private, leads nowhere and its ports are locked away.'
+      - {type: paragraph, text: 'Leave them: the door already keeps visitors away from them'}
+      feedback: 'They are sensitive, and entry to where they sit is restricted and controlled.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Moderate risk, but it can stay where it is'}
-      feedback: 'The moderate level needs a way onward to other resources, and this has none.'
+      - {type: paragraph, text: 'Move them to the stock cellar, which visitors do not know of'}
+      feedback: 'A place strangers may not know about is no better restricted than a door that locks.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'It should move, since people keep putting hands on it'}
-      feedback: 'Touching the screen is what it is for. The ports and drive are sealed in the base.'
+      - {type: paragraph, text: 'Record a high risk, as pay details are sensitive anywhere'}
+      feedback: 'The high level needs sensitive information without enough restriction. This has it.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'High risk, since nothing limits who can walk up to it'}
-      feedback: 'Open access is high risk when what is exposed is sensitive. A public map is not.'
+      - {type: paragraph, text: 'Leave them: old pay slips are no use to anyone outside'}
+      feedback: 'Pay slips carry personal details that an intruder could use. What protects them is the door.'
   explanation:
-  - {type: paragraph, text: 'Little value and little chance of use make a low risk. Moving it would take the map from visitors and protect nothing.'}
+  - {type: paragraph, text: 'Sensitive material is a high risk where access to it is not held back. Here it is, so the finding is that the control is doing its work.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s45
@@ -1882,7 +1881,7 @@ items:
     lo: [2.2.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A veterinary clinic’s reception computer sits under the public side of the counter, its ports facing the waiting chairs. Its password is strong and its anti-malware is current.'}
+  - {type: paragraph, text: 'A bowling alley’s scoring computer sits on an open shelf on the customers’ side of the shoe counter, its ports facing them. People lean there while they wait.'}
   stem:
   - {type: paragraph, text: 'Which change deals with the exposed ports?'}
   answer:
@@ -1892,17 +1891,17 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'Bolt the computer to the counter where it now stands'}
-      feedback: 'A bolt makes it harder to carry off. The ports still face the chairs.'
+      - {type: paragraph, text: 'Bolt the computer to the shelf where it now stands'}
+      feedback: 'A bolt makes it harder to carry off. The ports still face the customers.'
     - id: b
       correct: true
       content:
       - {type: paragraph, text: 'Move it into a locked cabinet on the staff side'}
-      feedback: 'Nobody in the waiting room can then reach a port to plug something in.'
+      feedback: 'No customer can then reach a port to plug something in.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Point a camera along the chairs toward the computer'}
+      - {type: paragraph, text: 'Point a camera along the counter at the computer'}
       feedback: 'A camera may show who did it afterward. It does not stop a plug going in.'
     - id: d
       correct: false
@@ -1910,6 +1909,6 @@ items:
       - {type: paragraph, text: 'Set it to lock its screen after a minute without use'}
       feedback: 'A screen lock does not stop a recorder or drive from being fitted to a port.'
   explanation:
-  - {type: paragraph, text: 'A strong password and anti-malware lose much of their value to someone with a hand on the machine. Take away the reach.'}
+  - {type: paragraph, text: 'Passwords and anti-malware lose much of their value to someone with a hand on the machine. Take away the reach.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
