@@ -143,7 +143,10 @@ export async function play(seed: number): Promise<Outcome> {
   /** Runs one waiting call, which may fail, or take its process with it. */
   async function step(index: number): Promise<void> {
     const [pending] = queue.splice(index, 1);
-    const cut = (): number => random.below(pending.length + 2);
+    // Often one of the ends: nothing written, all but the newline, all, or all of it and then the failure.
+    const { length } = pending;
+    const cut = (): number =>
+      (random.chance(0.5) ? random.pick([0, Math.max(0, length - 1), length, length + 1]) : random.below(length + 2));
     if (random.chance(hostile.kills)) {
       pending.die(pending.writes ? cut() : 0);
       kill(pending.device);
@@ -227,10 +230,18 @@ export async function play(seed: number): Promise<Outcome> {
     } else if (roll < 12) {
       const all = logFiles(to.replica);
       if (all.length) to.replica.delete(random.pick(all));
-    } else if (roll < 14) {
+    } else if (roll < 17) {
+      // A damaged file: zeros where bytes were or after them, as a power cut can leave.
+      const all = logFiles(to.replica);
+      if (!all.length) return;
+      const path = random.pick(all);
+      const { text } = to.replica.get(path)!;
+      const at = random.below(text.length + 1), length = 1 + random.below(200);
+      to.replica.set(path, { text: text.slice(0, at) + '\0'.repeat(length) + text.slice(at + length), mtime: tick() });
+    } else if (roll < 19) {
       const name = random.pick(['.syncthing.2026-12.jsonl.tmp', '~syncthing~2026-12.jsonl.tmp']);
       to.replica.set(`v1/${random.hex(8)}/${name}`, { text: '{"v":1', mtime: tick() });
-    } else if (roll < 20) {
+    } else if (roll < 24) {
       // An old version comes back, in place or beside the current one.
       if (!versions.length) return;
       const [path, file] = random.pick(versions);
@@ -333,8 +344,8 @@ export async function play(seed: number): Promise<Outcome> {
     await act();
   }
 
-  // One device publishes a last time, its files arrive everywhere and it is never seen again. The others may still die
-  // and fail while they take them in, but nothing more is lost on the way.
+  // One device publishes a last time, its files arrive everywhere and it is never seen again. Where another file has the
+  // name, Syncthing keeps one of the two as a conflict copy. The others may be in a pass, die and fail meanwhile.
   const departed = random.chance(0.5);
   const required = new Set<string>();
   hostile.faults = hostile.kills = 0;
@@ -348,13 +359,32 @@ export async function play(seed: number): Promise<Outcome> {
     for (let n = 0; n < 2; n++) { void leaver.sync!.run(); await drain(); }
     leaver.gone = true;
     leaver.life++;
-    for (const { replica, gone } of devices) {
-      if (gone) continue;
-      for (const path of logFiles(leaver.replica)) replica.set(path, leaver.replica.get(path)!);
-    }
+    queue = queue.filter(pending => pending.device !== leaver);
     for (const id of leaver.confirmed) required.add(id);
     hostile.faults = 0.08;
     hostile.kills = 0.04;
+    for (const device of devices) {
+      if (device.gone || !device.alive || !device.log) continue;
+      device.folder!.state = 'ready';
+      void device.sync!.run();
+    }
+    // The files arrive at some point in those passes.
+    await settle();
+    for (let n = random.below(30); n > 0 && queue.length; n--) await step(random.below(queue.length));
+    for (const { replica, gone } of devices) {
+      if (gone) continue;
+      for (const path of logFiles(leaver.replica)) {
+        const file = leaver.replica.get(path)!;
+        const there = replica.get(path);
+        if (!there || there.text === file.text) replica.set(path, file);
+        else if (random.chance(0.5)) replica.set(conflictName(path), file);
+        else {
+          replica.set(conflictName(path), there);
+          replica.set(path, file);
+        }
+      }
+    }
+    await drain();
     for (let n = 0; n < 4; n++) {
       for (const device of devices) {
         if (device.gone) continue;

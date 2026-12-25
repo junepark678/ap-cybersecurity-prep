@@ -11,7 +11,8 @@ import {
 export interface File { text: string; mtime: number }
 export type Disk = Map<string, File>;
 
-export type Call = 'list' | 'read' | 'append' | 'replace' | 'status' | 'pick' | 'forget';
+/** `fsync` is the end of a private append: its text can be read already and is taken back if this fails. */
+export type Call = 'list' | 'read' | 'append' | 'fsync' | 'replace' | 'status' | 'pick' | 'forget';
 export interface Op {
   call: Call;
   /** `private/…` or `folder/…` for a call on a file, else the store's name. */
@@ -57,6 +58,15 @@ function store({ name, disk, readable, writable, reach, inPlace, clock, gate }: 
     return writable(path) && (expectedSize === undefined || textOf(path).length === expectedSize);
   };
 
+  const append = (path: string, text: string, expectedSize: number): Promise<number> => call('append', path, () => {
+    const old = textOf(path);
+    if (old.length !== expectedSize) throw failure('size-mismatch');
+    put(path, old + text);
+    return old.length + text.length;
+  }, text.length, cut => {
+    if (allowed(path, expectedSize) && cut > 0) put(path, textOf(path) + text.slice(0, cut));
+  });
+
   return {
     list: () => call('list', '', () => [...disk].filter(([path]) => readable(path))
       .map(([path, { text, mtime }]) => ({ path, size: text.length, mtime }))),
@@ -65,14 +75,13 @@ function store({ name, disk, readable, writable, reach, inPlace, clock, gate }: 
       if (!file) throw failure('missing');
       return { text: file.text.slice(offset, offset + max).replace(/[\u0080-￿]/g, '�'), eof: offset + max >= file.text.length };
     }),
-    append: (path, text, expectedSize) => call('append', path, () => {
-      const old = textOf(path);
-      if (old.length !== expectedSize) throw failure('size-mismatch');
-      put(path, old + text);
-      return old.length + text.length;
-    }, text.length, cut => {
-      if (allowed(path, expectedSize) && cut > 0) put(path, textOf(path) + text.slice(0, cut));
-    }),
+    append: name === 'folder' ? append : async (path, text, expectedSize) => {
+      const size = await append(path, text, expectedSize);
+      return gate(op('fsync', path), () => size, () => {}).catch((error: unknown) => {
+        put(path, textOf(path).slice(0, expectedSize));
+        throw error;
+      });
+    },
     replace: (path, text, expectedSize) => call('replace', path, () => {
       if (expectedSize !== undefined && textOf(path).length !== expectedSize) throw failure('size-mismatch');
       put(path, text);
