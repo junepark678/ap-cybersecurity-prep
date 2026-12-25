@@ -1,0 +1,61 @@
+schema_version: 1
+skill: bc-u6-parts
+rev: 1
+title: Integration by parts
+minutes: 5
+key_idea:
+- type: paragraph
+  text: First look for a product that no substitution undoes, or a logarithm or arctangent standing alone.
+- type: paragraph
+  text: 'Then pick \(u\) as the factor that gets simpler when differentiated: a logarithm or arctangent first, then a power. The rest is \(dv\).'
+- type: paragraph
+  text: Use \(\int u\,dv = uv - \int v\,du\), with the minus carried through every term.
+- type: paragraph
+  text: A power times an exponential or a wave may need the rule twice.
+- type: paragraph
+  text: With a table or given integrals, the same rule moves the derivative from one function to the other.
+worked:
+- prompt:
+  - type: paragraph
+    text: Find \(\int x e^{4x}\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Take \(u = x\) and \(dv = e^{4x}\,dx\), so \(v = \frac{1}{4}e^{4x}\).
+    why: The power disappears when differentiated.
+  - do:
+    - type: paragraph
+      text: \(\frac{x}{4}e^{4x} - \int \frac{1}{4}e^{4x}\,dx\)
+    why: uv first, then minus the integral of v du.
+  answer:
+  - type: paragraph
+    text: \(\frac{x}{4}e^{4x} - \frac{1}{16}e^{4x} + C\)
+- prompt:
+  - type: paragraph
+    text: Find \(\int_{1}^{e} \ln x\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Take \(u = \ln x\) and \(dv = dx\).
+    why: A logarithm alone is still a product, with 1.
+  - do:
+    - type: paragraph
+      text: \(\left[x \ln x\right]_{1}^{e} - \int_{1}^{e} 1\,dx\)
+    why: v du is just dx.
+  answer:
+  - type: paragraph
+    text: \(e - (e - 1) = 1\)
+traps:
+- id: parts-sign
+  wrong: Add \(\int v\,du\) instead of subtracting it, or lose a minus from \(v\) of a sine.
+  right: Write \(uv - \int v\,du\) with brackets around the whole second integral.
+- id: lost-constant
+  wrong: Drop the factor that comes from integrating or differentiating the inside, or a 2 left after the integral comes back.
+  right: Differentiate the result and compare it with the integrand.
+- id: product-rule
+  wrong: Integrate the two factors separately, or pick u and dv so that the new integral is no easier.
+  right: Check that v du is simpler than u dv before going on.
+checks:
+- bc-u6-parts-s02
+- bc-u6-parts-s03
+see_also: []

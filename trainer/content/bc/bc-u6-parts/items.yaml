@@ -1,0 +1,86 @@
+schema_version: 1
+skill: bc-u6-parts
+items:
+- id: bc-u6-parts-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: You want to find \(\int x^{2} \ln x\,dx\) by parts.
+  - type: paragraph
+    text: Which choice of \(u\) and \(dv\) leads to an integral you can do at once?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: '\(u = \ln x\) and \(dv = x^{2}\,dx\)'}], feedback: 'Then \(du = \frac{1}{x}\,dx\), and \(\int v\,du\) is the integral of a power.'}
+    - {id: b, correct: false, trap: product-rule, content: [{type: paragraph, text: '\(u = x^{2}\) and \(dv = \ln x\,dx\)'}], feedback: 'This needs an antiderivative of \(\ln x\) first, and the integral left over still has a logarithm.'}
+    - {id: c, correct: false, trap: product-rule, content: [{type: paragraph, text: '\(u = x\) and \(dv = x \ln x\,dx\)'}], feedback: Here \(dv\) is as hard to integrate as the question itself.}
+    - {id: d, correct: false, trap: product-rule, content: [{type: paragraph, text: '\(u = x^{2} \ln x\) and \(dv = dx\)'}], feedback: 'Then \(\int v\,du\) has \(x^{2} \ln x\) in it again.'}
+  explanation:
+  - type: paragraph
+    text: Take \(u\) to be the factor that gets simpler when differentiated and that you cannot easily integrate. Here that is \(\ln x\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u6-parts-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) has a continuous derivative, \(f(2) = 5\), and \(\int_{0}^{2} x f'(x)\,dx = 4\).
+  - type: paragraph
+    text: What is \(\int_{0}^{2} f(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '14', trap: parts-sign, feedback: 'This adds the two parts. The rule is \(\int u\,dv = uv - \int v\,du\).'}
+    - {value: '1', trap: lost-constant, feedback: 'This takes \(uv\) as \(f(2)\) alone. It is \(x f(x)\), which is \(2 \cdot 5\) at the upper end.'}
+    - {value: '-6', trap: parts-sign, feedback: 'The sign is reversed. Solve \(4 = 10 - \int_{0}^{2} f\) for the integral.'}
+  explanation:
+  - type: paragraph
+    text: Take \(u = x\) and \(dv = f'(x)\,dx\).
+  - type: math-display
+    tex: 4 = \left[x f(x)\right]_{0}^{2} - \int_{0}^{2} f(x)\,dx = 10 - \int_{0}^{2} f(x)\,dx
+  - type: paragraph
+    text: So the integral is 6.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_parts:s02'}
+- id: bc-u6-parts-s03
+  rev: 1
+  difficulty: hard
+  est_seconds: 180
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{\pi} e^{x} \sin x\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '12.070'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - {value: '24.141', trap: lost-constant, feedback: 'After two rounds the integral \(I\) stands on both sides: \(2I = e^{\pi} + 1\). This leaves out the 2.'}
+    - {value: '11.070', trap: parts-sign, feedback: 'This is \(\frac{e^{\pi} - 1}{2}\). At 0 the term \(-e^{x}\cos x\) is \(-1\), and it is subtracted.'}
+  explanation:
+  - type: paragraph
+    text: Integrate by parts twice, taking the exponential as u both times. The first integral comes back.
+  - type: math-display
+    tex: I = \left[-e^{x}\cos x + e^{x}\sin x\right]_{0}^{\pi} - I
+  - type: math-display
+    tex: I = \frac{e^{\pi} + 1}{2} \approx 12.070
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_parts:s03'}

@@ -40,6 +40,7 @@ from apcy.trainer.templates.bc._u6 import (
     scaled,
     solve_antiderivative,
     value_typed,
+    when_asked,
 )
 
 SKILL = "bc-u6-parts"
@@ -91,7 +92,9 @@ def _three(rng: Random, step: int, over: Fraction, build) -> tuple:
     """(the stem's number, key, wrong). The stem's number is u, u times the step or u times its
     square, and the number in front of the answer is that over ``over``. Three options are right
     antiderivatives, or right values, for the three stem numbers, and the fourth slips a sign
-    beside one of them. So the options do not show which number the stem has."""
+    beside one of them. So the options do not show which number the stem has. The slip stands
+    beside the key's number in one draw of four, so that the key is not the option with most in
+    common with the others more often than chance."""
     u = rng.choice((1, 3, 5, 7))
     numbers = [u * step**n for n in range(3)]
     number = rng.choice(numbers)
@@ -105,7 +108,8 @@ def _three(rng: Random, step: int, over: Fraction, build) -> tuple:
         for other in numbers
         if other != number
     ]
-    slipped = build(rng.choice(numbers) / over, False)
+    beside = number if rng.randrange(4) == 0 else rng.choice([n for n in numbers if n != number])
+    slipped = build(beside / over, False)
     wrong.append((slipped, "Follow the minus of the rule through every term.", SIGN))
     return number, build(number / over, True), wrong
 
@@ -538,4 +542,33 @@ TEMPLATES = [
     ),
 ]
 
-CHECKS: dict = {}
+def _from_moment(q) -> mpmath.mpf:
+    """A polynomial with the two facts given, its x² term free, and then its integral."""
+    said = re.fullmatch(
+        r"The function \\\(f\\\) has a continuous derivative, \\\(f\((\d+)\) = (-?\d+)\\\), and "
+        r"\\\(\\int_\{0\}\^\{(\d+)\} x f'\(x\)\\,dx = (-?\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    end, value, top, moment = map(int, said.groups())
+    if end != top:
+        raise ValueError("the value is not given at the end of the interval")
+    found = []
+    for bend in (0, 7):
+        # p + s x + bend x²: the moment fixes s, then the value at the end fixes p.
+        slope = (moment - bend * mpmath.mpf(2) * end**3 / 3) * 2 / end**2
+        start = value - slope * end - bend * end**2
+        found.append(mpmath.quad(lambda x: start + slope * x + bend * x**2, [0, end]))
+    if abs(found[0] - found[1]) > mpmath.mpf("1e-10"):
+        raise ValueError("the facts do not settle the integral")
+    return mpmath.nint(found[0] * 10**9) / 10**9
+
+
+def _cycle(q) -> mpmath.mpf:
+    said = re.fullmatch(r"What is \\\((.*)\\\)\? Give a decimal to three places\.", plain_text(q.stem))
+    return mathread.read_integral(said[1])
+
+
+CHECKS = {
+    "s02": when_asked(r"What is \(\int_{0}^{2} f(x)\,dx\)?", _from_moment),
+    "s03": _cycle,
+}
