@@ -1081,3 +1081,1083 @@ items:
     explanation: [{type: paragraph, text: "Both ages could steer. After displacement, steering the old bearing was not enough, and the birds that had arrived before made for the place."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-02-s61
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A household’s electricity bill came to the same sum this winter as last, to the cent. The bill is nothing but the number of units used multiplied by the price of a unit, and that price doubled between the two winters. It follows that this winter the household ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "had used only half as many units as it had the winter before."}], feedback: "An unchanged sum with a doubled price leaves exactly half the units."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "paid twice as much for its electricity as it had before."}], feedback: "The price of a unit doubled, but that does not lead to a higher bill: the sum is the same as last winter.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "made a determined effort to save energy when the price rose."}], feedback: "Fewer units were used, but nothing says why. A mild winter or an empty house would do the same.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "used as many units as before and paid a lower price for each."}], feedback: "The price of a unit is stated to have doubled, so it was not lower.", trap: reverses}
+    explanation: [{type: paragraph, text: "The same total at twice the price per unit can only come from half the units."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s62
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When Maren lets herself in, the house is silent and her brother’s note says only “Gone out.” The kettle, though, is still too hot to touch. Their old kettle cools enough to be held within half an hour of boiling, and apart from Maren only her brother has a key. Maren can reasonably conclude that her brother ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "had already left more than half an hour before she came in."}], feedback: "For this the kettle would have to stay too hot to hold for longer than half an hour, and it does not.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "was still at home at some time in the half hour before she got in."}], feedback: "A hot kettle means a recent boil, and he is the only other person who could have boiled it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has gone to buy something for the tea that he meant to make."}], feedback: "Nothing in the note or the kettle shows where he went or why.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "is still somewhere in the house and only pretending to be out."}], feedback: "A hot kettle shows he was there lately, not that he stayed. The silence and the note do not point to a trick.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "A kettle that hot was boiled within the last half hour, and only he could have been in to boil it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s63
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A pendulum clock keeps time by the swing of its rod, and a longer rod swings more slowly. Metal grows very slightly longer as it warms. The brass rod in a certain hall clock has no device to make up for this, and the hall is far warmer in August than in January. If the clock is right in January, then in August it should ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "run a little ahead, since warm brass swings more freely."}], feedback: "Warmth does not make for a freer swing here; the facts give a longer and therefore slower rod.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "run a little behind, since each of its swings takes longer."}], feedback: "Both facts are needed: heat lengthens the rod, and length slows the swing."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "stop altogether once the rod has grown too long to swing."}], feedback: "The rod grows “very slightly longer.” Nothing takes that small change as far as stopping.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "keep the same time, since so small a change cannot matter."}], feedback: "The clock has no device to make up for the change, and a longer rod swings more slowly.", trap: reverses}
+    explanation: [{type: paragraph, text: "Warm brass lengthens, a longer rod swings more slowly, and a slower swing loses time."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s64
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two counts of one hill parish survive, made forty years apart by the same rules. The number of inhabited houses is exactly the same in both. The number of people living in the parish, however, fell by a third between them, and neither count lists anyone as living outside a house. It therefore follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a third of the families in the parish had moved away before the second count."}], feedback: "A third fewer people is not a third fewer families: the inhabited houses are as many as before.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the average house must have held fewer people at the second count."}], feedback: "Fewer people shared among the same number of houses must mean fewer per house."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "many of the houses stood empty by the time the second count was made."}], feedback: "The number of inhabited houses is the same in both counts.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "fewer children were being born there than had been forty years before."}], feedback: "Fewer births could shrink households, but so could people leaving. No fact gets to births.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Everyone lives in a house, the houses are as many as before and the people are fewer, so each house holds fewer on average."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s65
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Light from a flash of lightning reaches an onlooker almost at once, while the sound of the thunder takes about three seconds to cover each kilometer. Siv, watching from her window, counts twelve seconds between a flash and its thunder and, some minutes later, six seconds for another. It follows that the second stroke ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "came from a storm that is sure to pass right over her house."}], feedback: "Two distances do not give a path. A storm can come nearer and then go by to one side.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "was about half as far from her as the first stroke had been."}], feedback: "Twelve seconds is about four kilometers and six is about two."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "came down twice as far off as the first one had come down."}], feedback: "A shorter wait means less ground for the sound to cover, not more.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "came from a weaker storm than the one behind the first flash."}], feedback: "The count measures when the sound arrived, and nothing connects that with the storm’s strength.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Each gap measures a distance, so half the gap means half the distance."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s66
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In a strict canon, one singer leads and a second repeats the leader’s line note for note, entering four measures later and stopping at the moment the leader stops. Of one such piece for two voices, only the second singer’s part survives. It follows that the leader’s part can be rebuilt ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "in full, since both singers perform the same line from start to finish."}], feedback: "The second singer starts four measures late and stops with the leader, so part of the line is never repeated.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "except for its first four measures, when the second singer had not yet entered."}], feedback: "The opening measures are the first thing the second singer repeats. What is missing lies at the other end.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "except for its last four measures, which the second singer never reached."}], feedback: "The follower stops with the leader, so the last four measures that the leader sang were never repeated."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "only for the measures in which the two singers were both singing the same notes."}], feedback: "Nothing says they sing the same notes at the same time. The second part copies the first four measures late.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Each measure the second singer sang was the leader’s measure from four earlier. The leader’s final four had not come round when both stopped."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s67
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A principal reports that attendance has risen: last year, on a typical day, 90 of every 100 enrolled students were present, and this year 95 of every 100 are. Yet the cafeteria, which serves a lunch to every student present, now dishes up fewer lunches on a typical day than it did last year. If both accounts are right, then ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "more students now go without lunch although they are at school."}], feedback: "The cafeteria serves a lunch to every student present.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the principal must have counted some absent students as present."}], feedback: "Both accounts are taken to be right, and a smaller roll fits them without any miscount.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the principal has mistaken a fall in attendance for a rise."}], feedback: "Fewer are present, but attendance here is a share of the roll, and both accounts are right.", trap: keeps-old-answer}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the school has fewer students on its roll than it had last year."}], feedback: "A higher share present and fewer students present require a smaller roll."}
+    explanation: [{type: paragraph, text: "A larger share of a number can still be fewer students, but only if the number itself has shrunk."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s68
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Amara has already paid, and cannot get back, this month’s rent on her flower stall, which works out to 10 dollars a working day. After buying her flowers she usually takes in 60 dollars a day there. A shop offers her 55 dollars a day, for the same hours, to work its counter, starting at once or next month as she likes. If money is all that matters to her, she should ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "move to the shop at once, since the stall clears only 50 dollars a day."}], feedback: "This month’s rent is already paid and lost either way, so leaving now gives up 60 to get 55.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "keep the stall until the month ends and only then move to the shop."}], feedback: "This month the choice is 60 against 55; afterward it is 60 less 10 in rent against 55."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "keep the stall for as long as she can, since 60 dollars is more than 55."}], feedback: "That holds only while the rent is already paid. Later months cost 10 a day, which leaves 50.", trap: keeps-old-answer}
+        - {id: d, correct: false, content: [{type: paragraph, text: "move to the shop at once and return to the stall when the month is over."}], feedback: "This has the two the wrong way round: the stall is the better choice now and the worse one later.", trap: reverses}
+    explanation: [{type: paragraph, text: "This month the rent is gone whatever she does, so 60 beats 55. From next month the rent can be avoided, and the stall is worth only 50."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s69
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A certain flatworm lives as an adult in herons. Its eggs pass into the water, where the young must enter a particular kind of snail; only after growing there can they leave it and infect a fish, and a heron that eats the fish completes the round. Nothing else will serve at any step. In a pond joined to no other water, fish that hatched there are found to carry the worm, though two careful searches have turned up no snail of that kind. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "snails of that kind are living in the pond, or were doing so not very long ago."}], feedback: "The fish caught the worm in this pond, and only such a snail could have passed it to them."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the two searches were too careless to find snails that are still there."}], feedback: "The snails may have died out since the fish were infected, so a fault in the searches is not forced.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "herons passed the worm to these fish directly while hunting there."}], feedback: "The young must pass through a snail, so a heron cannot hand the worm straight to a fish.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the fish picked up the worm elsewhere and afterward reached the pond."}], feedback: "These fish hatched in a pond that joins no other water.", trap: reverses}
+    explanation: [{type: paragraph, text: "A fish can be infected only by young worms that left the right snail, and these fish have never been anywhere else."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s70
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A dramatist left three full drafts of one play, all in her own hand and none of them dated. In the first, the heroine’s mother is alive at the final curtain; in the second and third, she has died before the play begins. A loose page, on the yellow paper of the first draft and unlike the paper of the others, has the heroine speak of “the year we buried Mother.” If the page was written for this play, it suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the page is a cast-off part of the first draft, as the kind of paper shows."}], feedback: "In the first draft the mother is alive at the end, so nobody there can recall burying her.", trap: keeps-old-answer}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the first draft was in truth the last of the three to be written."}], feedback: "The paper of one loose page does not show that three whole drafts are out of order.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the first draft was written with the mother’s early death already in mind."}], feedback: "In the first draft the mother is alive at the final curtain.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the mother was already being written out while the yellow paper was still in use."}], feedback: "A speech about her burial, on that paper, puts the change of plan before the paper ran out."}
+    explanation: [{type: paragraph, text: "The words fit only the later story, while the paper is that of the first draft, so the story changed before that paper was given up."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s71
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A parish chest had a single lock that would open only when three different keys were turned in it together, one held by the vicar and one by each of two wardens. No copies of the keys had been made. On a Monday the chest was found locked and unforced but missing its silver cup, which had been seen inside on Friday just before the lid was shut. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the vicar and the two wardens had agreed together to take the cup."}], feedback: "All three keys were used, but keys can be lent or borrowed. Nothing shows what their holders planned.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "all three of the keys were turned in the lock after the lid was shut on Friday."}], feedback: "The cup could not leave a locked chest without its being opened, and opening needs all three keys."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "someone had had a copy of each key made in order to open the chest."}], feedback: "The passage says no copies had been made.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a thief had found a way to open the lock without using any key."}], feedback: "The lock opens only when the three keys are turned, and nothing was forced.", trap: reverses}
+    explanation: [{type: paragraph, text: "The cup left the chest after the lid was shut on Friday, and the chest could not have been opened without all three keys."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s72
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A ringing alarm clock is set on a soft pad inside a glass jar, and a pump slowly draws the air out. The hammer can be seen striking as briskly as before, yet the ringing grows faint and almost dies. When the air is let back in, the sound returns at its old strength. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the hammer strikes more weakly when less air is around it."}], feedback: "The hammer is seen striking “as briskly as before.”", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "glass stops sound unless a pump is working to push it out."}], feedback: "The sound comes back when air is let in, with no pump pushing it through.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "the sound needs air to carry it from the clock to the listener."}], feedback: "The bell is struck all along; what comes and goes with the air is what reaches the ear."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a bell struck where there is little air does not shake at all."}], feedback: "The hammer still strikes the bell; the fading does not show that the metal holds still.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Only the air changed, and the sound went and came back with it while the bell kept working."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s73
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A hardware shop wants to know why some people who come in leave without buying anything. Its owner prints a short set of questions on the back of every receipt and asks customers to answer them on the way out. A receipt is printed only when something is paid for. Whatever the answers say, they therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "will show that most visitors are content with what the shop sells."}], feedback: "Buyers may well be content, but nothing shows what they will write.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "are likely to come from fewer than half of the people who paid."}], feedback: "No fact gives any rate of reply.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "show that people who buy nothing have no complaint to make."}], feedback: "People who were never asked may still have complaints.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "cannot tell the owner what those who bought nothing would say."}], feedback: "Those who bought nothing have no receipt and so give no answers."}
+    explanation: [{type: paragraph, text: "The people in question pay for nothing, so they are never handed the questions."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s74
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Theo’s program for the evening lists Marianne as the queen, with no note of any change. At the door, ushers were handing out a printed slip headed “Tonight,” which named an understudy in the part. An usher tells him that each evening’s program is printed that morning with the players then expected, and that a slip is run off only for a change that arises later but before the doors open. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Marianne was taken ill during the first act and replaced at very short notice."}], feedback: "The slip was in the ushers’ hands before the play began.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Marianne had arranged some weeks before to have this evening off."}], feedback: "A program printed that morning names her, so she was still expected then.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "news of the change came in between the morning’s printing and the opening of the doors."}], feedback: "She was still expected when the program was printed, and a slip means the change was known before the doors opened."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the understudy has played the queen on most evenings of the run so far."}], feedback: "The slip and the program concern tonight only.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The program fixes a time when she was still expected, and the slip fixes the latest time the change can have arisen."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s75
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A rainbow forms only in the part of the sky directly opposite the sun, when light comes back out of falling drops toward the watcher. A woman writes that on a summer evening, as the sun was going down in the west, she stood on her porch and watched a rainbow over the hills where the sun was setting. If her account of where the sun was is right, then ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the sun’s low light made a rainbow on the same side as itself."}], feedback: "A rainbow forms only opposite the sun, however low the sun is.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "no rain can have been falling anywhere near her house that evening."}], feedback: "The fault is in the direction she gives; nothing shows that there were no drops elsewhere.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the rainbow that she saw was an unusually faint and short one."}], feedback: "Nothing in the facts concerns how bright it was or how long it lasted.", trap: plausible-guess}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the rainbow cannot have stood over the western hills as she says."}], feedback: "The sun was in the west, so a rainbow would have had to be in the east."}
+    explanation: [{type: paragraph, text: "A rainbow cannot stand where the sun is, so one of her two placings must be wrong."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s76
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The caretaker of a glasshouse was away all winter. Finding the lemon tree in full leaf in March, she concludes that the heating never failed for any long stretch. No one has moved or replaced the tree. Her conclusion takes for granted that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the heating was not switched off for even a single hour during the winter."}], feedback: "Her conclusion concerns long failures. A short one would not count against it.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the lemon tree had never dropped its leaves in any winter before this one."}], feedback: "Earlier winters do not matter to what this tree would do after a cold spell now.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "every other plant in the glasshouse has come through the winter just as well."}], feedback: "Other plants might differ in what cold they stand. Her reasoning rests on the lemon tree.", trap: plausible-guess}
+        - {id: d, correct: true, content: [{type: paragraph, text: "after a long spell without heat, the tree would not be in full leaf by March."}], feedback: "Without this, the heat could have failed for weeks and the leaves would prove nothing."}
+    explanation: [{type: paragraph, text: "Full leaves rule out a long failure only if the tree could not have gone through one and still look like this in March."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s77
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A small college has ten courses. Nine of them have ten students each, and the tenth, a required survey of world history, has a hundred and ten. The college’s brochure reports, correctly, that its average class has twenty students. No student takes more than one of these courses. It therefore follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "most of the ten classes at the college have more students than the average."}], feedback: "Nine of the ten have only ten students, which is below twenty.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the college’s brochure has worked out its average class size wrongly."}], feedback: "Two hundred students in ten classes is twenty a class, and the report is correct.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "students in the small courses learn more than those in the survey do."}], feedback: "The facts are about numbers, with nothing that leads to learning.", trap: plausible-guess}
+        - {id: d, correct: true, content: [{type: paragraph, text: "most of the students sit in a class far larger than the average given."}], feedback: "Of 200 students, 110 are in the survey."}
+    explanation: [{type: paragraph, text: "The average counts each class once, but the big class holds more students than the nine small ones together."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s78
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A dog barks furiously when a recording of a doorbell is played through a speaker in the hall. It is played again every few minutes all afternoon, and by the twentieth time she lies still with her eyes open. Less than a minute after the last of these, a neighbor raps on the door, and she is up at once and barking as loudly as at the start. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "she has worked out that the recorded bell never brings a visitor to the door."}], feedback: "That would explain it, but nothing tests what she expects; she may just have grown used to one sound.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "she finds a knock at the door more alarming than any bell could be."}], feedback: "One knock after many rings does not compare a knock with a fresh bell.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "she was too worn out by late afternoon to do more than raise her head."}], feedback: "She was up at once and barking loudly.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "her silence at the recording did not come from being unable to go on barking."}], feedback: "She could bark as loudly as ever the moment something else happened."}
+    explanation: [{type: paragraph, text: "Her full voice at the knock removes tiredness as the reason for her quiet at the recording."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s79
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Until a certain year a kingdom’s silver pennies were nearly pure; after it they held much more copper, and within a few years the new coins far outnumbered the old in every market of the kingdom. A pot dug up from under a farmhouse floor holds three hundred pennies, every one of the old pure kind, together with a lead market token of a sort first issued ten years after the change. If the pot was filled at one time, it is reasonable to infer that its owner ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "buried the pot before the change, while pure pennies were still the only kind."}], feedback: "The token in the pot did not exist until ten years after the change.", trap: keeps-old-answer}
+        - {id: b, correct: true, content: [{type: paragraph, text: "kept the older coins in preference to the many poorer ones then in use."}], feedback: "Filled ten years or more after the change, yet holding only pure coins: someone chose them."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "buried the pot before the new coins had reached that part of the land."}], feedback: "By then the new coins filled every market, this district’s included.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "had melted down the newer pennies in order to get the silver out of them."}], feedback: "The pot holds old coins and a token. Nothing shows what happened to other coins.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The token dates the filling to a time when poor coins were common, so three hundred pure ones are unlikely to be chance."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s80
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A parcel firm received a fifth more complaints this year than last. Over the same year it delivered twice as many parcels, at the same prices and to the same towns. It also added a button to its tracking page that lets a customer complain in a few seconds, where before it took a letter or a long wait on the telephone, and nothing else about how complaints are counted has changed. These facts suggest that, parcel for parcel, the firm’s service ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "may well have worsened, since complaints are up and easier to make."}], feedback: "The total rose, but per parcel it fell by much.", trap: keeps-old-answer}
+        - {id: b, correct: false, content: [{type: paragraph, text: "cannot be compared across the two years because complaining has changed."}], feedback: "The change makes complaints easier, so it cannot explain a fall per parcel.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has delighted so many customers that few can find anything amiss."}], feedback: "Fewer complaints for each parcel does not show delight.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "now draws fewer complaints, since parcels doubled while complaints rose a fifth."}], feedback: "Complaints grew by a fifth while parcels doubled, and an easier button only strengthens the point."}
+    explanation: [{type: paragraph, text: "Complaints per parcel fell sharply even though complaining became easier, which should have pushed them up."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s81
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Grandfather will not unlock the shop until he has read the morning paper from the front page to the back, and in thirty years, Anouk says, he has not once made an exception. Passing at nine, she sees the door standing open and him serving a customer. If she is right about him, then this morning he ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "has already read the paper from the first page to the last."}], feedback: "An open shop means the reading is done, since he makes no exceptions."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "skimmed part of the paper so that he could open for a customer."}], feedback: "He has not once opened before reading it all.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had his paper delivered much earlier than it usually comes."}], feedback: "An early delivery would fit, but so would a thin paper or a fast reader. Nothing leads there.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "means to close early and finish the paper in the afternoon."}], feedback: "The shop does not open with any of the paper unread.", trap: reverses}
+    explanation: [{type: paragraph, text: "The door opens only after the paper is read, and the door is open."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s82
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A library counts visits with a beam across its only doorway. The counter adds one each time a person passes through, in either direction, and it misses nobody. Everyone who comes in leaves again before closing. On Tuesday the counter stood at 600 at the end of the day. That day, therefore, the library had ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "600 different people through its doors in the course of the day."}], feedback: "Each person is counted going in and again going out, so 600 is twice the visits.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "300 different people, each of whom came in only one time."}], feedback: "The count gives 300 visits; nothing shows that no one came back.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "more people inside it at closing than at any other time of day."}], feedback: "Everyone leaves before closing.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "300 visits in all, though perhaps not 300 different people."}], feedback: "Each visit adds two, and one person may have visited more than once."}
+    explanation: [{type: paragraph, text: "Each visit passes the beam twice, so the count is double the number of visits."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s83
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A town survey asked every adult to write down their age. Far more of them put 30, 40 or 50 than put 29, 31, 39 or 41. The town’s register of births shows about the same number from one year to the next, with no rush every tenth year. Few people have moved in from outside, and neither deaths nor departures could well have picked out those born in the years between. This suggests that many of the people surveyed ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "were born in years when the register of births was poorly kept."}], feedback: "The register shows steady numbers, and nothing marks any years as poorly kept.", trap: plausible-guess}
+        - {id: b, correct: true, content: [{type: paragraph, text: "gave a rounded figure in place of their exact age."}], feedback: "Steady births and little movement leave the way of answering as the source of the round numbers."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had moved in from places where more children were born every tenth year."}], feedback: "Few people have moved in.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "lied about their age so as to pass for younger than they are."}], feedback: "Round figures suggest rough answers. Nothing shows that they lean younger, or why they would.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The births do not bunch every ten years, so the bunching in the answers comes from how ages were reported."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s84
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A young fish of one stream species adds one fine ring a day to a small stone in its ear, beginning on the day it hatches. A biologist who had never seen it before netted such a fish on June 20 and counted sixty rings on the stone. The eggs of this species do not hatch in water below a certain warmth, which the stream first reached that year on April 1 and did not fall below again. The rings therefore show that the fish ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "hatched on April 1, the very first day that the water was warm enough."}], feedback: "Warm water allows hatching from April 1; the rings put this fish’s hatching later.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "hatched before the stream had grown warm enough for its eggs."}], feedback: "Sixty days before June 20 falls after April 1.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "hatched about three weeks after the stream first grew warm enough."}], feedback: "Sixty rings reach back to about April 21, well after April 1."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was already some weeks old on April 1, when the stream grew warm."}], feedback: "The rings start on the day of hatching and reach back only to late April.", trap: reverses}
+    explanation: [{type: paragraph, text: "Counting sixty days back from June 20 gives late April, some three weeks after the water was warm enough."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s85
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A city counts a boarding every time a passenger steps onto any of its buses. Last spring it replaced many long routes with short ones that meet at hubs, so that a journey once made on one bus now often takes two. Since then boardings are up by a quarter. A large survey of households, taken before and after, finds that residents make about as many journeys by bus as they did. These facts suggest that the rise in boardings ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "comes from riders changing buses more than from riders riding more."}], feedback: "Splitting routes adds boardings without adding journeys, and the survey finds no more journeys."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "shows that the new routes have drawn many new riders to the buses."}], feedback: "Residents make about as many journeys as before.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is due to hubs that make each journey quicker than it was before."}], feedback: "Nothing shows that journeys are quicker, and a change of bus may well add time.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "means that the survey must have missed a large number of journeys."}], feedback: "The split routes account for the extra boardings without any fault in the survey.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Journeys are level while boardings rose, and the new routes make one journey count twice."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s86
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In one written version of a folktale, a queen gives the hero two feathers, one white and one black, and sends him off. He uses the white one at the river and the black one at the gate. Near the end, without any warning, he is said to reach into his coat for the red one. Nowhere earlier is a red feather so much as mentioned, and the teller does not stop to explain it. This suggests that the version ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "descends from a fuller telling in which he had three feathers."}], feedback: "“The red one” points back to a gift that this version no longer contains."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was made up by a teller who added the red feather to surprise listeners."}], feedback: "A feather meant as a surprise would hardly be brought in as “the red one,” as if already known.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is the oldest form of the tale, from which the other forms grew."}], feedback: "A loose end points away from an original, and nothing compares ages.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "ended at first with the hero using the black feather to win the prize."}], feedback: "The black feather is already used at the gate, and nothing shows a different ending.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "A thing spoken of as already known, but never introduced, was probably introduced in an earlier telling."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s87
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "All the trout in a farm pond were found dead one August morning. Three causes were proposed: a poison washed in from a neighbor’s field, water too warm for trout, and a night-time shortage of oxygen, which can occur when thick weed uses it up after dark. No rain had fallen for weeks, and nothing reaches the pond from the field except in rain. The water, probed each afternoon at its warmest, had stayed cool enough for trout all summer. The pond was choked with weed. Of the three causes, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the shortage of oxygen is the one now shown to have killed the fish."}], feedback: "Ruling out two does not measure the third, and there could be a cause that nobody proposed.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "only the shortage of oxygen is left open by the facts that are given."}], feedback: "The other two are ruled out, and the thick weed makes the third possible."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the poison is the likeliest, as it would kill every fish at once."}], feedback: "With no rain there was no way for anything to come from the field.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the warm water is the likeliest, as the fish died in August."}], feedback: "The water stayed cool enough even at its warmest.", trap: reverses}
+    explanation: [{type: paragraph, text: "Poison had no way in and the water never grew too warm, which leaves the oxygen. No measurement of the oxygen is reported."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s88
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Dr. Weil notes in the margin every fault that she thinks a student is able to mend, and she is not known to let one slip past. Leo gave her two chapters on Monday. The first came back red from top to bottom. The second came back without a single mark, and with it a slip that read, “Do not show this one to anybody. It is not good enough.” It follows that Dr. Weil ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "thinks that the second chapter’s faults are more than Leo can mend."}], feedback: "She would have marked anything he could fix, so the trouble she sees lies beyond that."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "found nothing in the second chapter that she would want to see changed."}], feedback: "The slip says that the chapter is not good enough, so the blank margins are not praise.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "thinks the first chapter, with all its red ink, is the weaker of the two."}], feedback: "Red ink marks faults she believes he can mend. It does not rank the chapters.", trap: keeps-old-answer}
+        - {id: d, correct: false, content: [{type: paragraph, text: "means to mark the second chapter once Leo has finished mending the first."}], feedback: "Nothing says that more marks are coming. She marks the faults that she thinks can be mended.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "A clean page from this reader means no fault that Leo could mend, yet she says the chapter is not good enough."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s89
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "After speed bumps were laid on a certain street, the number of collisions there fell from twelve in one year to five in the next. The council announced that the bumps had made each journey along the street safer. Some residents point out that the street is used differently now, and that certain drivers go round by another road to avoid the bumps. The council’s conclusion can stand only if ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "no driver at all now keeps away from the street because of the bumps."}], feedback: "Some drivers can go elsewhere and each remaining journey still be safer, if not too many leave.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "collisions on the neighboring roads also fell during the same year."}], feedback: "A fall all round would suggest some other cause and would not help the bumps.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "traffic there did not fall as sharply as the collisions did."}], feedback: "If journeys had fallen as far as collisions, each one would be no safer than before."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the drivers who still use the street slow down only at the bumps."}], feedback: "The conclusion does not depend on where on the street drivers slow down.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The claim is about the risk per journey, so collisions must have fallen by more than the number of journeys did."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s90
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The line “the river keeps its own accounts” appears in a book of poems that Hallam published in 2008. The same words stand, undated, on a page of a notebook kept by Hallam’s friend Ruta. Ruta filled that notebook strictly from front to back, and a page well before the one with the line is dated March 2010. The two have exchanged verses since they were students, and neither has ever said a word about where the line came from. Whatever else passed between them, it follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Ruta copied the line onto that page out of Hallam’s printed book."}], feedback: "Ruta could have had the words by heart or made them first. The dates do not show a source.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Ruta had made up the line before Hallam ever thought of using it."}], feedback: "Nothing about the notebook or their habit of exchange shows who was first.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "that page of the notebook was not where Hallam found the line."}], feedback: "The page did not yet have the words on it when Hallam’s book appeared."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Hallam and Ruta each arrived at the line without the other."}], feedback: "They exchange verses, and a later copy does not show two separate inventions.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The notebook page was written after March 2010, two years after the book was out."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s91
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A more reactive metal will push a less reactive one out of a solution of its salt. An iron nail dipped in a blue copper solution comes out coated with copper, and a strip of zinc left in a solution of an iron salt collects iron. It follows that, in the blue copper solution, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "zinc would also draw copper out of the liquid."}], feedback: "Zinc displaces iron, and iron displaces copper, so zinc ranks above copper."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "copper would settle on iron but would not settle on zinc."}], feedback: "Zinc is more reactive than iron, which already pushes copper out. Zinc will too.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "zinc would dissolve and leave the copper where it was."}], feedback: "A metal that dissolves here does so by taking the place of copper, which then comes out.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "nothing but iron would be able to collect any copper."}], feedback: "The rule covers every more reactive metal, and zinc is one.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Iron is more reactive than copper and zinc is more reactive than iron, so zinc is more reactive than copper."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s92
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Only first books may be entered for the Harrow Prize. Dede’s novel, her first book, was published and entered last year. This year Dede has brought out a book of poems, the first she has written in verse. Under the rule, she ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "may enter the poems, as they are her first in verse."}], feedback: "The rule asks for a first book, not a first book of its kind.", trap: plausible-guess}
+        - {id: b, correct: true, content: [{type: paragraph, text: "cannot enter the new poems for the prize."}], feedback: "The rule asks for a first book, and her first book was the novel."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "may enter the poems if the novel won nothing."}], feedback: "How the novel fared has no bearing. The poems are still her second book.", trap: keeps-old-answer}
+        - {id: d, correct: false, content: [{type: paragraph, text: "should not have been allowed to enter the novel."}], feedback: "The novel was her first book, which is just what the rule allows.", trap: reverses}
+    explanation: [{type: paragraph, text: "The novel was her first book, so the poems, though her first in verse, are not."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s93
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An object floats in a liquid if it is less dense than the liquid and sinks if it is denser. A fresh egg lowered into a glass of tap water goes to the bottom. Moved to a glass of water in which plenty of salt has been stirred, the same egg bobs at the top. It follows that the egg ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "becomes lighter in weight as soon as it is put in salty water."}], feedback: "The liquid changed, not the egg; floating needs no loss of weight.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "is a little less dense than the water in each of the two glasses."}], feedback: "It sinks in the tap water, so it is denser than that.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "is denser than the tap water but less dense than the salty water."}], feedback: "Each glass gives one limit, and the egg lies between them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "soaks up enough salt to be carried up to the top of the glass."}], feedback: "The rule about density explains the rise with nothing entering the egg.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Sinking sets the egg above the density of tap water, and floating sets it below that of the salt water."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s94
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Under the rules of one profession, no one may begin training before the age of eighteen, the training then takes seven full years, and only a person who has finished it may be licensed. The public register, which gives the year of each license but no dates of birth, shows that Anders was licensed in 2019. A colleague calls him a late starter but does not say at what age he began. If the rules were kept in his case, Anders ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "was born in 1994 and began training on his eighteenth birthday."}], feedback: "That is the latest case. Nothing rules out an earlier birth or a later start.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was twenty-five years old in the year he was licensed."}], feedback: "Twenty-five is the youngest possible age, and nothing shows that he was as young as that.", trap: one-step-further}
+        - {id: c, correct: true, content: [{type: paragraph, text: "cannot have been born later than 1994, since no one is licensed before twenty-five."}], feedback: "He had begun by 2012 at the latest and was at least eighteen by then."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "cannot have been born before 1994, since he had first to reach eighteen."}], feedback: "The rules set a latest year of birth, not an earliest.", trap: reverses}
+    explanation: [{type: paragraph, text: "Counting back seven years of training and eighteen of life from 2019 gives the latest possible year of birth."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s95
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Clover draws nitrogen from the air only with the help of certain bacteria that live in its roots. A grower bakes a batch of sand until nothing in it is alive, adds every food that clover needs except nitrogen, and sows clover in two pots of it. Into one she stirs a spoonful of soil from an old clover field; into the other, a spoonful of the same soil after baking it. The first pot thrives and the second turns yellow. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the nitrogen in the spoonful of soil was enough by itself to feed the plants."}], feedback: "The second pot had a spoonful of the same soil and failed.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "something living in the field soil let the clover get nitrogen from the air."}], feedback: "Baking removed the living part and with it the benefit."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "baking the soil had left in it a poison that harmed the clover in one pot."}], feedback: "The sand in both pots was baked too, and nothing points to a poison.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "clover cannot be grown in sand unless some old field soil is mixed into it."}], feedback: "Nitrogen was held back here. Sand given nitrogen might grow clover well.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The two spoonfuls held the same soil and differed in whether anything in it was still alive."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s96
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The Moon goes once around Earth in about twenty-seven days, and all that time it keeps the same side turned toward us. A body that did not turn at all would go on pointing each of its sides at the same distant stars, and so, as it circled Earth, would show us one side after another. It follows that the Moon ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "does not turn at all, which is why one side of it is never seen from here."}], feedback: "The second sentence says that a body that did not turn would show all its sides in time.", trap: keeps-old-answer}
+        - {id: b, correct: true, content: [{type: paragraph, text: "turns once on its own axis for each trip that it makes around Earth."}], feedback: "One turn for one circuit is what keeps the same side facing inward."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "turns many times on its axis in the course of each trip that it makes around Earth."}], feedback: "Fast spinning would bring one side after another into view within days.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "takes less time to go around Earth than it takes to turn once on its own axis."}], feedback: "If the two times differed, the side facing us would slowly change.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "Since it does not show us one side after another, it must be turning, and at just the rate at which it circles."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s97
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two hand copies of an old poem survive. In the older one, a passage of four lines sits between two lines that both end with the word “morning.” The younger copy has the first of those two lines and then goes straight on with what follows the second, so that four lines and one “morning” line are missing and the sense breaks off. Nowhere else do the two differ by more than a letter. It is most likely that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "a copyist’s eye slipped from one “morning” to the other and skipped what lay between."}], feedback: "The gap runs exactly from one such line ending to the next and damages the sense."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the four lines were added to the poem after the younger copy had been made."}], feedback: "Without them the sense breaks off, so they belonged there.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the younger copy was made directly from the older copy that still survives."}], feedback: "The slip could have happened in copying from another manuscript that is now lost.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a copyist cut the lines on purpose because they struck him as dull or rude."}], feedback: "A deliberate cut would hardly leave the sense broken and stop exactly at a repeated word.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The gap begins and ends at the same word, the place where an eye returning to the page would go astray."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s98
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In a certain tree frog, females choose mates by their calls. Placed between two speakers that play the same recording at the same volume, a female hops to whichever is nearer, and so sounds louder to her. In a second trial the positions are unchanged, but the call from the farther speaker has been lowered in pitch, as a large male’s would be. She now usually passes the nearer speaker and goes on to the farther one. These results suggest that to a female ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "a low call wins however near or loud the other one may be."}], feedback: "One distance was tried. A much farther or fainter low call might lose.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "a low call is attractive because it carries farther than a high one."}], feedback: "She chose it at a set distance; nothing tests how far it carries.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the size of a male matters more than anything about how he sounds."}], feedback: "Only sounds were played. Pitch stood for size, and no male was seen.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "a deeper pitch can count for more with her than a nearer, louder call."}], feedback: "The same difference in distance was outweighed once the farther call was lower."}
+    explanation: [{type: paragraph, text: "Distance decided between equal calls, and a change of pitch alone reversed the choice."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s99
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The stone road that leads to an old fort carries two deep ruts, worn by cart wheels set about 1.4 meters apart, and no other ruts are on it. The only gate on that side is a passage between stone posts 1.2 meters wide, as old as the road and never widened or narrowed since. A cart cannot draw its wheels closer together, and accounts show that the fort was supplied by this road for years. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "the carts that wore those ruts did not drive in through that gate."}], feedback: "Wheels 1.4 meters apart cannot pass between posts 1.2 meters apart."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "nothing that came along the road by cart was ever taken into the fort."}], feedback: "Goods could be unloaded at the gate and carried in by hand.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the fort was given its supplies by porters who walked the whole road."}], feedback: "The ruts show that carts used the road; only the gate stopped them.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the ruts are later than the gate and were worn after the fort was left."}], feedback: "The accounts and ruts do not show that carts came only after the fort’s time.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The wheels that made the ruts were set wider than the passage, so those carts stayed outside, and supplies must have gone in some other way."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s100
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "At one company, a larger share of women than of men in the sales department were promoted last year, and the same was true in engineering, the only other department. Yet taking the company as a whole, a smaller share of its women than of its men were promoted. No one worked in both departments or moved between them, and all these figures are correct. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the company as a whole tilts its promotions in favor of the men who work there."}], feedback: "In each department women did better; the overall gap comes from where they work.", trap: keeps-old-answer}
+        - {id: b, correct: false, content: [{type: paragraph, text: "bias against women lies hidden inside each of the two departments that it has."}], feedback: "Within each, women were promoted at a higher rate than men.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "a larger share of the women than of the men work where promotions are rarer."}], feedback: "That is how two leads can turn into a shortfall when the departments are added together."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "one of the two departments cannot have promoted any of its women at all."}], feedback: "Both departments promoted a larger share of women than of men, which is above zero.", trap: reverses}
+    explanation: [{type: paragraph, text: "Women can lead in each department and trail overall only if more of them sit where promotion is scarcer for everyone."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s101
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Noor’s sister plays her violin only when she believes that the apartment is empty; if she knows that anyone else is in, the case stays shut. Coming up the stairs early one afternoon, Noor hears the violin through the door, played in her sister’s unmistakable way. Her sister, she can tell, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "has at last grown willing to be heard by the other people at home."}], feedback: "She cannot yet have heard Noor, so the playing shows no new willingness.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "is practicing for a performance that she has not told anyone about."}], feedback: "The sound of the violin does not say why she is playing it.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "believes that for the moment she has the place to herself."}], feedback: "Playing means she believes the apartment is empty, so Noor’s coming is unknown to her."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "heard Noor’s step on the stairs and began to play for her benefit."}], feedback: "If she knew that someone was coming, the case would stay shut.", trap: reverses}
+    explanation: [{type: paragraph, text: "The sister plays only when she thinks herself alone, and she is playing."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s102
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A certain kind of candle burns down half an inch in an hour. Odile lit a new one, 10 inches tall, when the power failed, and blew it out when the power came back. It now stands 8½ inches tall. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "the power was off for about three hours."}], feedback: "One and a half inches at half an inch an hour takes three hours."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the power was off for about an hour and a half."}], feedback: "This reads the inches burned as if they were hours. Each inch takes two.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the power was off for about seventeen hours."}], feedback: "Seventeen hours is how long what is left would burn, not what has burned.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the power was off for about twenty hours."}], feedback: "Twenty hours would use up the whole candle.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "An inch and a half is gone, at half an inch an hour."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s103
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "At a certain café, seven of every ten lunch customers order the set lunch, which costs eight dollars, and nobody who orders it buys anything else. There are no discounts. When the owner added up a month of lunch takings, the set lunch had brought in less than half of all the money, though its sales had been as steady as ever. It follows that the other three in ten ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "come to the café for lunch more often than the set-lunch customers do."}], feedback: "The shares are of customers and money at lunch; nothing tells how often anyone comes.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "each pay at least twice as much as the price of the set lunch."}], feedback: "The figures fix an average, and some of the three may pay little more than eight dollars.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "bring the café more profit on each plate than the set lunch does."}], feedback: "Takings are not profit, and no cost is given.", trap: plausible-guess}
+        - {id: d, correct: true, content: [{type: paragraph, text: "spend more apiece, on average, than those who take the set lunch."}], feedback: "A smaller group that pays a bigger share must pay more per person."}
+    explanation: [{type: paragraph, text: "Seven in ten paying eight dollars supply under half the money, so three in ten supply more than half."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s104
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The nectar of one meadow flower lies at the bottom of a narrow tube 15 millimeters long. A certain bumblebee’s tongue reaches 9 millimeters, and its head and body are far too broad to enter the tube. Yet observers see these bees visit the flowers again and again and leave with nectar, and many of the flowers have a small ragged hole near the base of the tube. The petals cannot be forced apart without tearing, and no torn petals are found. This suggests that the bees ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "can stretch their tongues to fifteen millimeters when they are hungry."}], feedback: "The tongue is stated to reach 9 millimeters.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "visit only those flowers whose tubes are shorter than the others."}], feedback: "Nothing shows that any flower of this kind has a tube short enough.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "are the only animals able to take nectar from these flowers."}], feedback: "Only these bees are described; nothing rules other visitors out.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "get at the nectar through the holes rather than the mouth of the tube."}], feedback: "A short tongue and a broad body rule out the front, and the holes sit where the nectar is."}
+    explanation: [{type: paragraph, text: "The bee cannot reach the nectar from the mouth of the tube, yet gets it, and the holes offer a way in near the bottom."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s105
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A fire last spring destroyed a firm’s head office along with every paper then stored inside it. A signed contract dated two years before the fire has now been produced, on paper that shows no trace of smoke or scorching. If the contract is genuine and is the signed original rather than a copy, it follows that on the day of the fire it ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "had not yet been written out, and was drawn up from memory later."}], feedback: "A genuine original signed two years earlier existed before the fire.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was carried out of the burning office by one of the firm’s staff."}], feedback: "Every paper stored there was destroyed, so none was carried out.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "cannot have been lying in the building that burned."}], feedback: "Everything stored in the office was destroyed, and this was not."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was being kept at home by the person who had signed it for the firm."}], feedback: "It may have been, but the facts only put it somewhere outside the office.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "An original that already existed and was not destroyed cannot have been among the papers in the office."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s106
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Pavel leaves his bicycle at home only on days when he takes the bus, and he takes the bus only when it is raining as he sets out. His mother, away from the house all morning, comes back at noon to find the bicycle in the hall. Pavel left for work at eight, as usual, and has not been back since. She can therefore conclude that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Pavel will need the bus home, as the rain is sure to last."}], feedback: "The facts reach back to eight o’clock and say nothing of the hours since.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Pavel set out in the rain, since the bicycle is still at home."}], feedback: "Each “only” can be read backward: bicycle at home, so bus, so rain at eight."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Pavel takes the bus every time that it is raining as he sets out."}], feedback: "He takes it only in rain, which does not mean in every rain.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Pavel has walked to work because the bicycle needs a repair."}], feedback: "He leaves it only on days when he takes the bus.", trap: reverses}
+    explanation: [{type: paragraph, text: "The bicycle at home means he took the bus, and the bus means rain when he left."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s107
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Two matching glass thermometers, each with a dark liquid in a thin tube, hang side by side in the shade of an open yard and agree all morning. At noon a gardener moves one of them a few steps into full sun, where the same brisk breeze that crosses the shade keeps the air well mixed. Within minutes the moved one reads six degrees higher than the other, which has not changed at all. This suggests that the reading in the sun ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "gives the truer temperature, as it takes in the heat of the sun too."}], feedback: "The question for a thermometer is the air, and the sun adds heat to the instrument itself.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "shows that the air in the sunny spot is six degrees warmer."}], feedback: "The breeze keeps mixing the air between two spots a few steps apart.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "tells more about what sunlight does to the instrument than about the air."}], feedback: "The air is mixed across both spots, and what differs is the sun on the thermometer."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "is off only because moving a thermometer upsets it for a while."}], feedback: "The other never moved and the two matched; nothing shows that a short move disturbs one.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "A breeze that mixes the air leaves little room for the air to differ, so sunlight falling on the instrument explains the rise."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s108
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Last May firefighters pressed the test button on the smoke alarm in every home in a village, and found a working one in four homes out of ten. This May they went back without warning, tested in the same way and found a working one in seven out of ten. No home had been built or pulled down in between. It follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "working smoke alarms really are more common in the village than a year ago."}], feedback: "Every home was tested both times in one way, so the higher figure is a real gain."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the figures cannot show a real change, since people often overstate their care."}], feedback: "No one was asked anything. The firefighters pressed the button themselves.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "every home that had a working alarm last May still has a working one now."}], feedback: "The total rose, but some alarms may have failed while more than as many were added.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "most of the homes that lacked a working alarm last May have one now."}], feedback: "Six in ten lacked one and the total rose by three in ten, so only half of those six need have gained one.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The same homes, tested the same way and without notice, leave no other reading of the rise."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s109
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A novelist told every interviewer that she never read what critics wrote about her. One critic, in a small journal with few readers, complained that the sea captain in her second novel was never once seen at sea. In the revised edition two years later there was one new chapter and no other change: the captain in a gale. Her papers hold no earlier draft of such a scene, and none of her other books was ever altered after it appeared. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the novelist herself read the small journal in which it was printed."}], feedback: "A friend or an editor could have passed the complaint on.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the chapter had been cut from the first edition and was now restored."}], feedback: "There is no earlier draft of such a scene.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "the critic’s complaint probably reached her in one way or another."}], feedback: "The one new chapter supplies just what the critic missed."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the novelist had come to think that the first edition was a failure."}], feedback: "Adding one chapter is no judgment on the whole book.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "An addition that answers the complaint and nothing else is hard to put down to chance, though it does not show how the complaint reached her."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s110
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A community hall has 40 members. Thirty of them sing in its choir, twenty-five act in its plays and five do neither. Everyone who acts is also on the list of people who paint the scenery, and the list is pinned by the door for all to see, though nobody has yet counted the names on it. From these facts it follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "exactly twenty members both sing in the choir and paint the scenery."}], feedback: "Members who sing but do not act may be on the painting list too.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "every member who sings in the choir also helps to paint the scenery."}], feedback: "Ten singers do not act, and nothing puts them on the list.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "at least five members of the hall take no part in painting the scenery."}], feedback: "The list holds all who act and may hold anyone else as well, those five included.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "at least twenty members both sing and help to paint scenery."}], feedback: "Thirty plus twenty-five is twenty more than the thirty-five who do either, and those twenty act, so they paint."}
+    explanation: [{type: paragraph, text: "Thirty-five members sing or act, so at least twenty do both, and all who act paint."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s111
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Water boils at a lower temperature high in the mountains than it does by the sea. How fast an egg cooks depends on how hot the water around it is, and boiling water grows no hotter however fiercely it boils. At a hut far up a mountain, a walker boils an egg for exactly as many minutes as suits her at home on the coast. The egg will therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "be harder than at home, if the flame is high enough to boil it fiercely."}], feedback: "Fiercer boiling makes the water no hotter, and up here it boils cooler.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "cook just as at home, so long as the flame is turned up high enough."}], feedback: "Boiling water grows no hotter however hard it is driven.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "fail to cook at all, however long she leaves it sitting in the pot."}], feedback: "Slower cooking is not no cooking; and nothing here goes that far.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "be less cooked than the eggs that she boils for herself at home."}], feedback: "Cooler boiling water cooks more slowly, and the time is unchanged."}
+    explanation: [{type: paragraph, text: "The mountain water is cooler, so in the same time the egg gets less cooking."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s112
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The town library is locked all day on Mondays, and no one but the librarian has a key. Jun tells his brother that he met the new doctor “at the library, beside the atlases,” and, a moment later, that it was on the day of the great storm. The storm, as his brother remembers very well, struck on a Monday. Unless Jun had some way into a locked library, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "he is mistaken about the place, about the day, or about both."}], feedback: "Either the place or the day must give way, and the facts do not say which."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "he never met the doctor and made up the whole story to impress."}], feedback: "A slip about the day or the place is enough; nothing shows that he made up the meeting.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the library must have been opened specially because of the storm."}], feedback: "No one says that the librarian opened it, and the sentence sets a way in aside.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "he met the doctor beside the atlases on the day after the storm."}], feedback: "The day may be wrong, but so may the place. Nothing picks the day after.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "A locked library on the day of the storm cannot have been the meeting place on that day."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s113
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A certain retreat house allows no one under its roof, staff or guest, to eat meat unless the house nurse has listed that person as needing it for their health. The kitchen’s receipts show meat bought fresh and served at table in every week of last year. The nurse’s own list for the year has been lost. If the rule was obeyed, it follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "one person in poor health stayed at the house for that whole year."}], feedback: "A string of different people would give the same receipts.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the same few people were on the list from January to December."}], feedback: "The receipts show meat each week, not who ate it.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the kitchen bought the meat for guests, whom the rule did not concern."}], feedback: "The rule covers guests as well as staff.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "in every week of that year at least one person was on the nurse’s list."}], feedback: "Each week’s meat needed an eater, and every eater had to be listed."}
+    explanation: [{type: paragraph, text: "Meat served in a week needed at least one person who was allowed to eat it, and only those listed were."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s114
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A small club has eleven members. One of them, Farida, is friends with all the other ten, and those ten have no friendships within the club except the one with her. A newcomer works out, for each member, how many friends that member’s friends have on average, and sets it beside the member’s own number of friends. It follows that, in this club, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "most members have fewer friends than their friends do."}], feedback: "Ten have one friend apiece, and that friend has ten."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "most members have just as many friends as the average member does."}], feedback: "The average is pulled up by Farida to nearly two, while ten of them have one.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Farida is better liked than the others are outside the club too."}], feedback: "The facts stop at friendships inside the club.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Farida’s friends have, on average, as many friends as she has."}], feedback: "Farida has ten friends, and each of hers has only one.", trap: reverses}
+    explanation: [{type: paragraph, text: "Each of the ten has one friend, who has ten, so for ten members out of eleven the friends are better connected than they are."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s115
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In a certain country the number of the year changed not on January 1 but on March 25, so that the day after March 24, 1720, was March 25, 1721. A merchant there, who always dated letters in the usual way of the place, wrote one dated April 3, 1720, and another dated February 10, 1720. Both letters are genuine and correctly dated. It follows that the February letter was ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "written about two months before the one dated in April."}], feedback: "That is the order under a year that begins in January, which was not the rule there.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "misdated, since both letters cannot belong to the year 1720."}], feedback: "Both are stated to be correctly dated, and the year 1720 ran from one March to the next.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "written ten months after the April one, since that year began in March."}], feedback: "The year 1720 ran from March 25 into the following March, so its February came after its April."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "misdated, since February must come before April in any year."}], feedback: "That holds when a year begins in January, but here it began in March.", trap: keeps-old-answer}
+    explanation: [{type: paragraph, text: "In that calendar April 1720 came near the start of the year 1720 and February 1720 near its end."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s116
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Without her glasses Hesper cannot make out the hands of the clock across the room, and her glasses have been lying on the seat of her car since breakfast. From her armchair, where she has sat for an hour without getting up or speaking to anyone, she announces correctly that it is twenty past four. She has no watch, and it is now the afternoon. If her answer was not a lucky guess, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "her eyes are in truth far better than she has been letting on."}], feedback: "The passage states that she cannot make out the hands without glasses.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "something other than reading that clock had given her the time."}], feedback: "Without glasses the clock is unreadable to her, so the knowledge came from elsewhere."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "she must have heard a church bell strike just before she spoke."}], feedback: "A sound could tell her, but so could a radio or a habit of the house. Nothing picks a bell.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "she read the clock carefully just before leaving her glasses in the car."}], feedback: "The glasses have been in the car since breakfast, and a look that long ago cannot give the exact time now.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "She cannot read that clock from the chair, so a correct time must have reached her by another route."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s117
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A researcher keeps lizards of one kind in four tanks: a cool room with pale ground, a cool room with dark ground, a warm room with pale ground and a warm room with dark ground. Each lizard is given several days to settle before its shade is recorded. In the cool room the lizards turn equally dark, whatever lies under them. In the warm room those on pale ground turn pale and those on dark ground stay dark. These results suggest that the color of the ground ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "has a stronger effect on their shade than the warmth of the room."}], feedback: "Each mattered in some tanks, and no measure sets one above the other.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "sways their shade in the warm room but not in the cool one."}], feedback: "The two grounds gave different results only when the lizards were warm."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "does not affect their shade, which warmth alone seems to decide."}], feedback: "In the warm room, pale and dark ground gave different shades.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "matters most to a cool lizard, which has need of the sun’s heat."}], feedback: "In the cool room the ground made no difference at all.", trap: reverses}
+    explanation: [{type: paragraph, text: "Ground made a difference in one room and none in the other, so its effect depends on warmth."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s118
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A survey of one region finds that town households own a piano far more often than farm households do. Town households are also richer on average, and among all households the richer are the likelier to own one. The researcher therefore sets town and farm households of about the same income side by side. The town households still own pianos much more often. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "something about town life besides income bears on who owns a piano."}], feedback: "With income matched, the difference remains."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the gap between town and farm has nothing to do with income at all."}], feedback: "Income may account for part of the whole gap; what remains after matching cannot show that it accounts for none.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "townspeople care more about music than farm families of the same means."}], feedback: "Taste is one possible cause; nothing tests it against space, teachers or custom.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "farm families who could afford a piano have no wish to own one."}], feedback: "Some own them less often, which does not show that they have no wish to.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Holding income about equal leaves a gap, so something else that differs between town and farm has a part in it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s119
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Visitors to an old market town often remark that builders three centuries ago plainly knew their trade, since the houses of that age still standing there are solid and true. The town then had some nine hundred houses, and about sixty of them remain. Houses that sagged or leaked were, as a rule, the first to be pulled down and replaced. The sixty therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "show that builders of that age were less skilled than visitors suppose."}], feedback: "The sample leans toward the good, but that does not measure how skilled the builders were.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "were built by the best masons for the richest families of the town."}], feedback: "Survival may owe something to this, but no fact mentions who built or lived there.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "are poor evidence of how well a typical house of that age was built."}], feedback: "The bad ones were removed first, which leaves the better ones to be admired."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "prove that most houses of the time were badly built and soon fell."}], feedback: "Many were replaced, but not all for faults, and the facts give no share.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "What is left was filtered by quality, so it cannot stand for what was built."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s120
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A grower’s tomatoes split badly in hot summers, which are also the summers when her watering is most uneven, since her tank runs low and she floods the beds after dry gaps. In mild summers it lasts, she waters steadily and only a few fruit split. She holds that the flooding splits the fruit and that heat does nothing to it. If she is right, then in a hot summer when a larger tank lets her water steadily, the fruit should ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "split no more than it has in mild summers."}], feedback: "Steady water is what mild summers had, and on her view the heat adds nothing to that."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "split just as badly as it has in earlier hot summers."}], feedback: "That would happen if heat alone did the damage, which is what she denies.", trap: keeps-old-answer}
+        - {id: c, correct: false, content: [{type: paragraph, text: "split less than before, though more than in mild summers."}], feedback: "Anything above the mild-summer level would have to come from the heat, and she says heat does nothing.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "not split at all, however hot the weather becomes."}], feedback: "She has ruled out heat, not every other cause. Some fruit may split in mild summers too.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "If heat does nothing, a hot summer with steady water is like a mild one as far as splitting goes."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
