@@ -105,7 +105,7 @@ export function createSetController({ log, store, index, fold, clock, random }: 
   }
   async function draftOf(set: string): Promise<SetDraft | null> {
     try {
-      const draft = await drafts.load(log) as SetDraft | null;
+      const draft = await drafts.peek() as SetDraft | null;
       return draft?.set === set && [draft.elapsed, draft.spent, draft.at].every(Number.isFinite) ? draft : null;
     } catch {
       return null;
@@ -184,7 +184,8 @@ export function createSetController({ log, store, index, fold, clock, random }: 
     const { plan, pick: asked, n } = view;
     const item = findItem(index, asked.skill, asked.item);
     if (!item) return;
-    await saveDraft(given ?? undefined);
+    // Not awaited: a slow disk must not hold back the verdict. The draft file writes in the order asked.
+    void saveDraft(given ?? undefined);
     tick();
     pending = {
       type: 'answer', set: plan.set, n, item: asked.item, rev: asked.rev, skill: asked.skill, d: item.d, kind, given, ok,
@@ -234,7 +235,7 @@ export function createSetController({ log, store, index, fold, clock, random }: 
       pending = null;
       done = [...answered];
       elapsed = storedMs(plan.set, draft);
-      // A draft whose question already has an answer is dropped (section 3.6).
+      // A draft whose question already has an answer is dropped (section 3.6); only its time was wanted.
       if (draft && !done.some(a => a.item === draft.item)) {
         known = fold(log.lines(), index);
         const item = known.flagged.has(draft.item) ? undefined : findItem(index, draft.skill, draft.item);

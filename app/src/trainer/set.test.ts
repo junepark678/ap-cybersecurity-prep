@@ -82,7 +82,7 @@ describe('a set', () => {
     expect(at(set, 'checked').last).toBe(false);
     await set.next();
     await set.check(answer);
-    await set.next();
+    await set.end(); // from the last screen, "End" is no leaving early
     expect(at(set, 'ended').reason).toBe('time');
   });
 
@@ -238,6 +238,27 @@ describe('interrupted', () => {
     expect(at(again, 'ended')).toMatchObject({ reason: 'time', ms: 70_000 });
   });
 
+  it('keeps the time read on a feedback screen, so that a set shown as over ends on return', async () => {
+    const { open, of, wait } = device();
+    const set = open();
+    await set.start(quick);
+    for (let n = 1; n <= 5; n++) {
+      if (n > 1) {
+        wait(30_000);
+        await set.next();
+      }
+      wait(45_000);
+      await set.check(answer);
+    }
+    expect(at(set, 'checked').last).toBe(true);
+    wait(30_000);
+    await set.setHidden(true); // and the system closes the app
+    const again = open();
+    expect(await again.resume()).toBe(false);
+    expect(of('set_end')).toMatchObject([{ reason: 'time', ms: 375_000 }]);
+    expect(of('answer')).toHaveLength(5);
+  });
+
   it('is closed as left after 12 hours', async () => {
     const { open, of, wait } = await started();
     wait(12 * HOUR + 1);
@@ -369,9 +390,10 @@ describe('typing', () => {
     await turn();
     // The one under way, then the check's own: the four in between are never written.
     expect(writes.map(write => write.given)).toEqual(['1', '12345']);
+    // The verdict does not wait for that last one.
+    expect([at(set, 'checked').saved, of('answer').length]).toEqual(['saved', 1]);
     writes[1].land();
     await Promise.all(calls);
-    expect(of('answer')).toHaveLength(1);
   });
 
   it('writes no draft for text that arrives as the answer is being checked', async () => {
