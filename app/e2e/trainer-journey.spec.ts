@@ -11,7 +11,7 @@ import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { bandNames, skillsText } from '../src/text/trainer-skills.ts';
 import { startText } from '../src/text/trainer-start.ts';
-import { syncText } from '../src/text/trainer-sync.ts';
+import { syncStates, syncText } from '../src/text/trainer-sync.ts';
 
 /**
  * One made-up learner's way through the whole Trainer (#532), on the built pages as they are and with the questions of
@@ -223,6 +223,29 @@ test('a set started hours after the last one runs, for only time away from it co
   await option(page, right).click();
   await expect(option(page, right)).toHaveAttribute('aria-checked', 'true');
   await expect(heading(page, fill(setText.question, { n: 1 }))).toBeVisible();
+});
+
+test('inside the app an answer saved by the "Try again" on Start is not written again by the set', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await begin(page, appUrl, 'linux');
+  await start(page).click();
+  const { wrong } = await question(page, 1);
+  await option(page, wrong.id).click();
+  // The disk is full.
+  await page.evaluate(() => window.native!.fail('append', 'no-space'));
+  await button(page, setText.check).click();
+  await expect(page.getByRole('alert')).toContainText(setText.unsaved);
+  await button(page, setText.leave).click();
+  await page.getByRole('dialog', { name: setText.leaveUnsaved }).getByRole('button', { name: setText.leave }).click();
+  await expect(page.getByText(syncStates.unsaved.words)).toBeVisible();
+  await page.evaluate(() => window.native!.fail('append', null));
+  await button(page, syncStates.unsaved.action).click();
+  await expect(page.getByText(syncStates.unsaved.words)).toHaveCount(0);
+  await page.getByRole('button', { name: `${startText.resume}, 1 done` }).click();
+  await expect(page.locator('.TrainerChoiceRow--wrong')).toBeVisible();
+  await expect(page.getByText(setText.unsaved)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: trainerText.tryAgain })).toHaveCount(0);
+  expect(await answers(page)).toHaveLength(1);
 });
 
 test('inside the app an answer of another device appears in Skills and Start by itself, and sync goes on at Home', async ({ page, appUrl, shot }) => {

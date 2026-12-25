@@ -2,6 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSync } from '../sync/engine';
 import { fakePrivateStore, fakeSyncFolder, nativeFailure } from '../trainer/fakes';
 import { openEventLog } from '../trainer/log';
+import { foldLearner } from '../trainer/model';
+import { createSetController } from '../trainer/set';
+import { syntheticIndex } from '../trainer/simulate/content';
 import { openSyncSetup } from '../screens/trainer';
 import type { SyncState } from '../sync/state';
 
@@ -52,6 +55,28 @@ describe('the sync setup (#536)', () => {
     await setup.accept();
     expect(log.lines().filter(({ type }) => type === 'answer')).toHaveLength(2);
     expect(shared.size).toBe(2);
+  });
+
+  it.each(['the notice on Start', 'the set'])('writes an answer once when both "Try again" buttons are used, %s first (C4)', async first => {
+    const { store, log, folder } = await device();
+    const setup = openSyncSetup({ log, store, folder, platform: 'linux', clock: () => NOW, createSync });
+    const sets = createSetController({ log: setup.log, store, index: syntheticIndex(), fold: foldLearner, clock: () => NOW, random });
+    await sets.start({ mode: 'quick', minutes: 5, program: null, skills: [] });
+    store.fail('append', 'no-space');
+    await sets.check({ kind: 'choice', given: 'a', ok: true });
+    expect(sets.view()).toMatchObject({ phase: 'checked', saved: 'failed' });
+    expect(setup.view().unsaved).toBe(true);
+    store.fail('append', null);
+    if (first === 'the set') await sets.retry();
+    await setup.retry();
+    // "Continue" puts the set back on screen, where its own button is pressed if it is still there.
+    await sets.resume();
+    expect(sets.view()).toMatchObject({ phase: 'checked', saved: 'saved' });
+    await sets.retry();
+    expect(setup.view().unsaved).toBe(false);
+    const answers = [...store.files].filter(([path]) => path.startsWith('trainer/own/'))
+      .flatMap(([, text]) => text.split('\n')).filter(line => line.includes('"type":"answer"'));
+    expect(answers).toHaveLength(1);
   });
 
   it('does not count a record as in the folder when its file was left for the next pass', async () => {

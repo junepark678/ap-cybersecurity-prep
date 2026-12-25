@@ -230,6 +230,9 @@ export function createSetController({ log, store, index, fold, clock, random }: 
     }),
 
     resume: () => queued(async () => {
+      // "Try again" elsewhere may have saved what is still shown as not saved. Appending it again finds that out (C4),
+      // and what is still not saved is tried once more, as before a new set.
+      if (view.phase === 'checked' && view.saved === 'failed') await save();
       if (running()) return true;
       const found = await openSet();
       if (!found) return false;
