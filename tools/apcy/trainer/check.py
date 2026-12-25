@@ -114,6 +114,7 @@ ALL_OR_NONE = re.compile(
 )
 KEY_IDEA_WORDS = 120
 PLAIN_LENGTH = 16
+PLACES = Fraction(1, 1000)  # how near three decimal places come
 FLOAT_SLACK = Fraction(1, 10**9)  # relative rounding error allowed to a machine check
 # Per-skill limits on hand-written choice questions, read once a skill has enough of them.
 STATS_MINIMUM = 20
@@ -481,12 +482,13 @@ def _answer_rules(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
         tolerance = answer.get("tolerance")
         if answer.get("entry") == "sat" and tolerance is not None:
             yield "answer.tolerance", "the SAT entry rules ignore a tolerance; use null"
-        if answer.get("entry") == "plain" and not review.number(tolerance or "0"):
+        # The answer box asks for three places where the tolerance allows them.
+        if answer.get("entry") == "plain" and (review.number(tolerance or "0") or 0) < PLACES:
             for value in accept:
                 if (key := review.number(value)) is not None and not _terminates(key):
                     yield (
                         "answer.tolerance",
-                        f"{value} has no exact decimal form; give a tolerance such as 0.001",
+                        f"{value} has no exact decimal form; give a tolerance of at least 0.001",
                     )
                     break
         for value in accept:

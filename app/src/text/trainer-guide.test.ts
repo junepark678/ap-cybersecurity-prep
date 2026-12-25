@@ -19,7 +19,7 @@ const EXPLAINS: [text: object, keys: string][] = [
   [syncText, 'programsNote programsAsk datesNote offHow sharedText notSharedText apps linux android refusedText chosen readyMeans writeAllText stopText lead choosing writingAll'],
   [packsText, 'lead'],
   [trainerText, 'opening homeLead'],
-  [setText, 'saving loading formatPlain formatSat chooseFirst typeFirst notANumber tooLong flagged keys keysTyped'],
+  [setText, 'saving loading formatPlain formatPlaces formatSat chooseFirst typeFirst notANumber tooLong flagged keys keysTyped'],
   [sheetText, 'loading tryFirst checksAbout checksDone sessionAbout pausedAbout soFar noMatch about yourTrap starting noSkill'],
   [goalsText, 'lead elsewhereWhy waiting waitingGoOn noneOn placementLead placementCounts placementMeans placementMeansNoMiss '
     + 'starsLead mocksWhy mocksLead mocksSafe mocksFor mocksReading mocksNone mocksUsing mocksDone resetLead resetKeeps '

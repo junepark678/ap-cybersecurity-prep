@@ -80,11 +80,13 @@ describe('SAT entries', () => {
   });
 });
 
-// What `setText.formatPlain` and `formatSat` tell the learner to do with a decimal that does not end. Every built-in key
-// of the first kind has this tolerance, which `apcy trainer check` asks for.
+// What `setText.formatPlaces`, `formatPlain` and `formatSat` tell the learner to do with a decimal that does not end.
 describe('a decimal that does not end', () => {
   const thirds: Partial<Answer<'numeric'>> = { accept: ['2/3'] }, ninths: Partial<Answer<'numeric'>> = { accept: ['200/9'] };
-  it('is right in the plain box with three places, cut off or rounded, or as a fraction', () => {
+  it('is right in the plain box only as a fraction where the key has no tolerance', () => {
+    expect(['2/3', '4/6', '0.667', '0.66666666666667'].map(given => status(numeric(thirds), given))).toEqual(['right', 'right', 'wrong', 'wrong']);
+  });
+  it('is right there with three places, cut off or rounded, or as a fraction, where it has one of 0.001', () => {
     for (const given of ['0.667', '0.666', '.667', '2/3']) expect(status(numeric({ ...thirds, tolerance: '0.001' }), given), given).toBe('right');
     for (const given of ['22.222', '200/9']) expect(status(numeric({ ...ninths, tolerance: '0.001' }), given), given).toBe('right');
     expect(status(numeric({ ...thirds, tolerance: '0.001' }), '0.67')).toBe('wrong');

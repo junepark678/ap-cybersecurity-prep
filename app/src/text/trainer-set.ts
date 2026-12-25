@@ -16,7 +16,9 @@ export const setText = {
 
   missing: 'This question is not in this version of the app. Leave, and start a new set.',
 
-  formatPlain: 'A whole number, a decimal or a fraction, such as 12, -0.5 or 3/4. If a decimal does not end, give three places or a fraction.',
+  formatPlain: 'A whole number, a decimal or a fraction, such as 12, -0.5 or 3/4. If a decimal does not end, give a fraction.',
+  /** For a key that three places come close enough to. */
+  formatPlaces: 'A whole number, a decimal or a fraction, such as 12, -0.5 or 3/4. If a decimal does not end, give three places or a fraction.',
   formatSat: 'A whole number, a decimal or a fraction, such as 12, -0.5 or 3/4. Up to 5 characters, or 6 with a minus sign. If a decimal does not end, use them all or give a fraction.',
   chooseFirst: 'Choose an answer first.',
   typeFirst: 'Type an answer first.',

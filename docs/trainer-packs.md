@@ -65,6 +65,9 @@ What must hold:
   `numeric`: `{"kind": "numeric", "accept": ["3/2"], "tolerance": null, "entry": "plain", "unit": null,
   "near": []}`. `short`: `{"kind": "short", "accept": ["firewall"], "normalize": "case", "format": "One
   word", "keyboard": "text", "near": []}`.
+- **A decimal that does not end**, such as `2/3`: set `"tolerance": "0.001"`. The app then takes three
+  places as well as the fraction. With `null` only the fraction is right. `"entry": "sat"` has rules of
+  its own for this and always takes `null`.
 - **Feedback** never names an option by its letter or place: the order changes.
 - `difficulty` is `easy`, `medium` or `hard`; `est_seconds` is 10 to 300. Raise `rev` when you change
   a question that was already there.

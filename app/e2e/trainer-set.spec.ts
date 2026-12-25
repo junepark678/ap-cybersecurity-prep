@@ -773,8 +773,8 @@ test('text at twice its size, as a phone’s settings can make it, fits both way
   }
 });
 
-test('the number box says what to give for a decimal that does not end', async ({ page, appUrl, shot }) => {
-  for (const [name, item, words] of [['plain', NUMERIC, setText.formatPlain], ['sat', SAT, setText.formatSat]] as const) {
+test('the number box says what to give for a decimal that does not end, as its key takes it', async ({ page, appUrl, shot }) => {
+  for (const [name, item, words] of [['plain', NUMERIC, setText.formatPlain], ['places', 'x-fxtrainer-021', setText.formatPlaces], ['sat', SAT, setText.formatSat]] as const) {
     await page.setViewportSize({ width: 412, height: 915 });
     await open(page, appUrl, [item]);
     await expect(field(page)).toHaveAccessibleDescription(words);
