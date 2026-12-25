@@ -60,6 +60,107 @@ worked:
       - do: [{type: paragraph, text: "The youngest classes left the shared lunch in the same week, which could have quieted the lunchroom by itself."}]
         why: "It offers another cause that arrived along with the tables."
     answer: [{type: paragraph, text: "In the week that the round tables arrived, the youngest classes were given an earlier lunch of their own."}]
+more:
+  - level: easy
+    prompt:
+      - type: paragraph
+        text: "A cinema manager says that of the three new films, only one drew a larger audience in its second week than in its first."
+      - type: table
+        columns: ["Film", "First week", "Second week"]
+        rows:
+          - ["Comedy", "900", "600"]
+          - ["Thriller", "1,200", "850"]
+          - ["Documentary", "400", "700"]
+      - type: paragraph
+        text: "Which choice most effectively uses data from the table to support the manager’s statement?"
+      - type: paragraph
+        text: "1. The documentary’s audience grew from 400 to 700, while the comedy’s fell from 900 to 600 and the thriller’s from 1,200 to 850."
+      - type: paragraph
+        text: "2. The thriller drew more people than the documentary in both weeks, 1,200 and 850 against 400 and 700."
+      - type: paragraph
+        text: "3. The documentary drew 700 people in its second week, up from 400 in its first."
+      - type: paragraph
+        text: "4. The documentary’s audience grew from 400 to 700 and the thriller’s from 850 to 1,200, while the comedy’s fell from 900 to 600."
+    steps:
+      - do: [{type: paragraph, text: "Say what “only one” needs: the direction of change for all three films, not just for the one that rose."}]
+        why: "A statement about one out of three is a statement about the other two as well."
+      - do: [{type: paragraph, text: "Set aside the third choice, which reports the documentary alone, and the second, which compares the sizes of two audiences."}]
+        why: "Both are accurate, and neither shows what happened to all three from one week to the next."
+      - do: [{type: paragraph, text: "Check the two choices that follow every film against the table. The fourth has the thriller rising from 850 to 1,200, but those figures belong the other way round."}]
+        why: "A choice can be laid out as you expect and still swap two cells."
+    answer: [{type: paragraph, text: "The documentary’s audience grew from 400 to 700, while the comedy’s fell from 900 to 600 and the thriller’s from 1,200 to 850."}]
+  - level: medium
+    prompt:
+      - type: paragraph
+        text: "A landlord says that new thermostats, which let tenants choose the hours when their heating runs, cut the amount of gas that one apartment building burned."
+      - type: paragraph
+        text: "Which finding, if true, would most directly weaken the landlord’s explanation?"
+      - type: paragraph
+        text: "1. Several tenants found the new thermostats awkward to set and asked for help with them."
+      - type: paragraph
+        text: "2. The winter after the thermostats were fitted was far milder than the winter before."
+      - type: paragraph
+        text: "3. Most tenants set their heating to switch off during the hours when they were at work."
+      - type: paragraph
+        text: "4. The building still burned more gas than a newer building of the same size next door."
+    steps:
+      - do: [{type: paragraph, text: "Put the explanation as a chain: thermostats, then fewer hours of heating, then less gas. Then ask what else could have lowered the gas used."}]
+        why: "To weaken a cause, look for a rival cause or a broken link in the chain."
+      - do: [{type: paragraph, text: "Test the third choice. Heating that switches off during work hours is exactly how the thermostats would save gas."}]
+        why: "A finding that shows how the cause works supports the claim."
+      - do: [{type: paragraph, text: "Test the first and fourth. Trouble with the settings does not show that the settings went unused, and the newer building says nothing about the change in this one."}]
+        why: "The claim is about a fall in one building, so another building’s level is beside the point."
+      - do: [{type: paragraph, text: "A far milder winter would lower the gas burned with or without new thermostats."}]
+        why: "It offers a second cause that arrived over the same months."
+    answer: [{type: paragraph, text: "The winter after the thermostats were fitted was far milder than the winter before."}]
+  - level: hard
+    prompt:
+      - type: paragraph
+        text: "A dairy farmer fitted fans in one barn before the summer and left a second barn without them. A graph shows the milk given per cow each day in each barn. In the mild weeks of early June the line for the barn with fans stands at 24 liters and the other at 28. In the hot weeks that followed, the first line dips to 23 and the second falls to 22. The farmer concludes that the fans protected the milk yield from the heat."
+      - type: paragraph
+        text: "Which choice most effectively uses data from the graph to support the farmer’s conclusion?"
+      - type: paragraph
+        text: "1. During the hot weeks, cows in the barn with fans gave 23 liters a day and cows in the other barn gave 22."
+      - type: paragraph
+        text: "2. Cows in the barn with fans gave 23 liters a day in the hot weeks, nearly the 24 that they had given in early June."
+      - type: paragraph
+        text: "3. The heat took 6 liters a day from each cow in the barn without fans but only 1 from each cow in the barn with them."
+      - type: paragraph
+        text: "4. In early June the barn without fans was the more productive, with 28 liters a day to the other barn’s 24."
+    steps:
+      - do: [{type: paragraph, text: "Name the two comparisons the conclusion needs: each barn before and during the heat, and the two changes side by side."}]
+        why: "“Protected from the heat” is about how much the heat took away, so a level on one day cannot show it."
+      - do: [{type: paragraph, text: "Test the first choice. It compares the barns only during the heat, and the gap of 1 liter leaves out that the barn with fans began 4 liters behind."}]
+        why: "Groups that start apart have to be compared by their changes."
+      - do: [{type: paragraph, text: "Test the second choice. A small drop in the barn with fans may mean only that the heat was gentle."}]
+        why: "Without the barn that had no fans, nothing shows what the heat would otherwise have done."
+      - do: [{type: paragraph, text: "The fourth describes the start and says nothing about the heat. The third gives both changes: a loss of 1 against a loss of 6."}]
+        why: "It uses all four figures and sets them against the same event."
+    answer: [{type: paragraph, text: "The heat took 6 liters a day from each cow in the barn without fans but only 1 from each cow in the barn with them."}]
+  - level: hard
+    prompt:
+      - type: paragraph
+        text: "A student argues that in one memoir the writer, walking through an old school as an adult, finds that the building is as it was and that she is the one who has changed."
+      - type: paragraph
+        text: "Which quotation from the memoir most effectively illustrates the student’s argument?"
+      - type: paragraph
+        text: "1. They have painted the long hall yellow and taken out the benches, and I walked down it like any stranger."
+      - type: paragraph
+        text: "2. Nothing has been touched, not the smell of chalk, not the clock that still runs four minutes slow."
+      - type: paragraph
+        text: "3. I am not the child who wept in that cloakroom, and I could not tell you where that child has gone."
+      - type: paragraph
+        text: "4. The stairs are as steep as ever and the windows as high. It is I who no longer feel small beneath them."
+    steps:
+      - do: [{type: paragraph, text: "Split the argument into two parts, the building unchanged and the writer changed, and ask each choice for both."}]
+        why: "A quotation that shows one half illustrates a different, smaller claim."
+      - do: [{type: paragraph, text: "Set aside the first. Here the building has changed, which is the reverse of the first part."}]
+        why: "Feeling like a stranger sounds like personal change, but new paint and missing benches explain it."
+      - do: [{type: paragraph, text: "Test the second and third. One lists what has stayed and says nothing of the writer; the other tells how the writer differs and says nothing of the building."}]
+        why: "Each is strong on its own half, which is what makes it tempting."
+      - do: [{type: paragraph, text: "The fourth keeps the stairs and windows as they were and places the difference in the writer."}]
+        why: "Both halves are in the words quoted, with nothing to be assumed."
+    answer: [{type: paragraph, text: "The stairs are as steep as ever and the windows as high. It is I who no longer feel small beneath them."}]
 traps:
   - id: off-claim
     wrong: "Choosing a statement because it is true, or about the same subject, although it does not bear on the claim."
