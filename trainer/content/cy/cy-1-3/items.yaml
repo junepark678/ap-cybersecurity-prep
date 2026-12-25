@@ -458,3 +458,544 @@ items:
   - {type: paragraph, text: A VPN hides traffic from the local network and shows it to whoever runs the VPN. Choose by who may see each task.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-1-3-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'This note is left on the defaced page of a paper mill:'}
+  - {type: paragraph, text: “Your mill turns the river brown each spring. We will keep coming back until
+      the fish do.”}
+  stem:
+  - {type: paragraph, text: 'What motive does the note show?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Dedication to a cause}
+      feedback: The writers want the river restored and say they will keep on until it is.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Greed}
+      feedback: Nothing is asked for that would enrich the writers.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Revenge}
+      feedback: No wrong done to the writers themselves is mentioned.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Recognition}
+      feedback: The note is unsigned by any name and seeks no credit.
+  explanation:
+  - {type: paragraph, text: 'Motive is what the adversary wants to bring about. A wish to protect something
+      beyond themselves, and to keep at it until it is safe, is dedication to a cause.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: A dance studio’s booking software has these four weaknesses.}
+  - type: list
+    style: ordered
+    items: ['A flaw the maker announced last week, with a fix that the studio has not installed.', A flaw
+        fixed two years ago on machines that have the update., A front desk password that is the studio’s
+        own name., A flaw that neither the maker nor anyone else has yet recorded.]
+  stem:
+  - {type: paragraph, text: 'Which one would be a zero day if an intruder found it?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Weakness 1}
+      feedback: The maker has announced it, so it is known. It is only unpatched here.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Weakness 2}
+      feedback: It is recorded and fixed.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Weakness 3}
+      feedback: A weak password is a poor habit, not an unrecorded flaw in software.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Weakness 4}
+      feedback: No record of it exists, which is what the term means.
+  explanation:
+  - {type: paragraph, text: 'A zero day is a flaw that has not been documented. Once a flaw is announced
+      it is known, whether or not a particular office has installed the fix.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Investigators describe four people behind intrusions at car washes.}
+  - type: table
+    columns: [Intruder, What the record shows]
+    rows:
+    - [K, a bought kit; bookings down for three days]
+    - [L, paid a seller to build a tool to order]
+    - [M, edited a free tool to slip past a block]
+    - [N, 'a free tool, unchanged, on 40 websites']
+  stem:
+  - {type: paragraph, text: 'Which intruder has shown the highest skill?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: K}
+      feedback: A bought kit can do great harm in unskilled hands.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: L}
+      feedback: The tool is new, but the seller made it. L only paid.
+      trap: one-clue
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: M}
+      feedback: Changing a tool to get past a defense is M’s own work.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: N}
+      feedback: Reaching many sites with an unchanged tool shows effort, not skill.
+      trap: one-clue
+  explanation:
+  - {type: paragraph, text: 'Skill is judged by what an adversary can do with tools, above all whether
+      they make or change them. Great damage, a tool made to order and a wide spread of targets can all
+      come without it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'After a break-in at a dental office, investigators find these on the intruder’s
+      laptop.'}
+  - type: list
+    style: ordered
+    items: [A receipt for a ready-made attack tool., 'A list of the office’s staff, copied from its website.',
+      'A note: “Stopped working after their update. Waiting for the seller to fix it.”', A diary of the
+        hours when the office is closed.]
+  stem:
+  - {type: paragraph, text: 'Which item is the strongest evidence that the intruder is in the low-skilled
+      group?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Item 1}
+      feedback: A skilled person may also buy a tool. One purchase shows little.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Item 2}
+      feedback: Gathering names says nothing about making or changing tools.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Item 3}
+      feedback: The tool failed and the intruder could only wait for its maker.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Item 4}
+      feedback: Watching the hours is planning, which people of either group do.
+      trap: one-clue
+  explanation:
+  - {type: paragraph, text: 'One purchase says little, since skilled people buy tools too. Being stuck
+      until a seller changes the tool shows that the intruder depends on others to make and adapt it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A report says an intruder began with a free scanning tool that many beginners
+      use. A colleague reads that line and says “Low-skilled, then.” The report goes on: when the tool
+      found nothing, the intruder wrote a program for a flaw no one had recorded.'}
+  stem:
+  - {type: paragraph, text: 'What has the colleague got wrong?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The later program shows high skill, whatever tool they began with'}
+      feedback: Finding an unrecorded flaw and writing for it is what a high-skilled adversary does.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: the intrusion began with a tool that anyone can download'}
+      feedback: The first tool found nothing. The intrusion rests on the program.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The label, since a free tool costs nothing and low skill means buying'}
+      feedback: Price is not the test. What counts is whether the person can make or change tools.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The timing, since skill cannot be judged until the motive is known'}
+      feedback: Skill and motive are judged separately, each from its own evidence.
+  explanation:
+  - {type: paragraph, text: A skilled adversary may use a common tool too. Read to the end of the evidence
+      and judge by the most that the person has shown they can do.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A group posts: “Stop testing on animals, or we publish your files.” Police
+      later find this message from the writer to a friend: “Say it is for the animals, it plays better.
+      Just make sure the money reaches my account. I don’t care what they do in that lab.”'}
+  stem:
+  - {type: paragraph, text: 'What is the writer’s motive?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Greed}
+      feedback: 'The private message says what is wanted: money in the writer’s account.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Dedication to a cause}
+      feedback: The public post claims one, and the writer says it is for show.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Beliefs}
+      feedback: The writer says they do not care what the lab does.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Recognition}
+      feedback: The writer seeks money and no credit.
+  explanation:
+  - {type: paragraph, text: Weigh what an adversary says in private above what they announce. The outcome
+      they want for themselves is the motive.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'An analyst counts an intruder as high-skilled if they wrote a tool, changed
+      one to get round a defense, or found a flaw nobody had recorded. Five intruders this year:'}
+  - type: list
+    style: ordered
+    items: [Ran a bought kit unchanged against a large bank., 'Paid for a tool, then altered it when a
+        filter began stopping it.', Found a flaw nobody had recorded in a ticket machine., Downloaded
+        a free tool and spent a week learning its settings., Wrote their own program to use a flaw published
+        years ago.]
+  stem:
+  - {type: paragraph, text: 'How many of the five does the analyst count as high-skilled?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '2', feedback: 'Writing a tool counts even when the flaw is old, so the fifth intruder is
+        one.'}
+    - {value: '4', feedback: 'Learning a tool’s settings, or aiming at a bank, meets none of the three
+        tests.'}
+    - {value: '1', feedback: 'Changing a tool and writing one count, as well as finding a flaw.'}
+    - {value: '5', feedback: The first and fourth only ran tools that others had made.}
+  explanation:
+  - {type: paragraph, text: 'Each intruder is judged on the three tests. The fame of the target, the time
+      spent and the age of the flaw do not decide it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s18'}
+- id: cy-1-3-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: A clinic has just installed every published fix for its booking system and
+      will keep doing so as fixes appear.}
+  stem:
+  - {type: paragraph, text: 'Which adversary can still be expected to find a way into it through a flaw?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: One who searches the system for flaws nobody has recorded}
+      feedback: No fix exists for a flaw that nobody knows of.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A former worker with a grudge and a kit bought this week}
+      feedback: A grudge adds effort, not skill, and the kit aims at recorded flaws.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A thief after money who runs the newest kit on sale}
+      feedback: A new kit still targets recorded flaws, which the clinic has fixed.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A large group with a cause, each member running a bought tool'}
+      feedback: Numbers do not turn a recorded flaw into an unrecorded one.
+  explanation:
+  - {type: paragraph, text: 'Installing fixes closes what is known. A high-skilled adversary can find
+      a flaw that has no fix yet, while bought tools work on flaws that are already recorded.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Four intruders at a community pool wrote these.}
+  - type: list
+    style: ordered
+    items: [“Now the whole town will know my name.”, “That is for firing my sister.”, “Vote down the new
+        pool tax.”, “Send 500 and you get your members’ list back.”]
+  stem:
+  - {type: paragraph, text: 'Which intruder is acting from greed?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Intruder 1}
+      feedback: This wants to be known, which is recognition.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Intruder 2}
+      feedback: This settles a score, which is revenge.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Intruder 3}
+      feedback: This pushes a political aim.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Intruder 4}
+      feedback: This asks for money.
+  explanation:
+  - {type: paragraph, text: 'Greed seeks a gain, usually money. The other notes want attention, payback
+      or a change in a public rule.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: 'A library’s response rules are read from the top, and the first that fits
+      is followed:'}
+  - type: list
+    style: ordered
+    items: ['A program written for an unrecorded flaw: call in a specialist.', 'A tool the intruder altered
+        to get round a block: cut the system off.', 'A bought tool used on a recorded flaw: install the
+        fix.', 'Anything else: write a note for the director.']
+  - {type: paragraph, text: 'An intruder bought a kit. When the library’s filter stopped it, they bought
+      the seller’s newer kit, which got through by a flaw published in spring.'}
+  stem:
+  - {type: paragraph, text: 'Which rule is followed?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 1}
+      feedback: The flaw was published in spring, and the intruder wrote nothing.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 2}
+      feedback: The kit was replaced by buying another. The intruder altered nothing.
+      trap: one-clue
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Rule 3}
+      feedback: A bought kit against a published flaw.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 4}
+      feedback: Rule 3 fits before this is reached.
+  explanation:
+  - {type: paragraph, text: Buying a newer tool is not the same as changing one. The intruder still depends
+      on what is for sale and on flaws that are already recorded.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s21'}
+- id: cy-1-3-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A florist’s website is defaced through a flaw that was published two years
+      ago, with a fix the florist never installed. The tool is one sold online. A nephew says “A zero
+      day! This must be a top-level attacker.”'}
+  stem:
+  - {type: paragraph, text: 'Does this show a zero day or a top-level attacker?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Neither is shown: the flaw was long recorded and the tool is on sale'}
+      feedback: A published flaw and a tool from a shop are what a low-skilled adversary uses.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Both are shown: the florist had a zero day, and using one takes skill'}
+      feedback: The flaw has been published, so it is not a zero day.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A zero day is shown, since the florist had not fixed the flaw, but not
+          high skill'}
+      feedback: The term turns on whether the flaw is recorded, not on one owner’s updates.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'High skill is shown, since the flaw is old and hard to use, but not a
+          zero day'}
+      feedback: Nothing says that it is hard to use, and the intruder used a tool sold ready-made.
+      trap: one-clue
+  explanation:
+  - {type: paragraph, text: 'A zero day is a flaw nobody has recorded. A flaw with a published fix is
+      known, however new it may seem to the person it hurts.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A week after a restaurant let a cook go, the cook’s old login wiped the booking
+      list. Investigators recover four messages that the cook sent.'}
+  stem:
+  - {type: paragraph, text: 'Which message best shows that the motive was revenge?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'To the owner, on the last day: “You will be sorry you treated me like
+          this.”'}
+      feedback: It ties the harm to a wrong that the cook feels was done to them.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'To a friend, that Friday: “Eighty tables booked tonight. Watch what happens.”'}
+      feedback: It shows that the cook meant harm and picked the night. It gives no reason.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'To a rival, before the wipe: “I can get you their booking list for 200.”'}
+      feedback: That would point to money as the motive.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'To a friend, afterwards: “Everyone in town is talking about it, and about
+          me.”'}
+      feedback: That points to a wish to be noticed.
+      trap: one-clue
+  explanation:
+  - {type: paragraph, text: 'Revenge aims to repay a wrong. Evidence for it ties the act to a grievance,
+      not merely to a chance to do harm or to a gain.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
