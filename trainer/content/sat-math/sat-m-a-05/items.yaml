@@ -541,7 +541,7 @@ items:
       src: figures/under.svg
       sha256: 1dfd36e8d93d402a0d23ef12ba3943e3b6a35934803a9d15d6919ce8847abd95
       alt: A solid line with the region below it shaded.
-      long_description: The horizontal axis runs from −3 to 6 and the vertical axis from −4 to 6. A solid line falls through (0, 4), (2, 2) and (4, 0). The region below and to the left of the line is shaded.
+      long_description: The horizontal x-axis runs from −3 to 6 and the vertical y-axis from −4 to 6. A solid line falls through (0, 4), (2, 2) and (4, 0). The region below and to the left of the line is shaded.
       caption: The shaded region, with its solid boundary line, shows the solutions of an inequality.
     - type: paragraph
       text: Which point is not a solution of the inequality?
@@ -645,7 +645,7 @@ items:
       src: figures/band.svg
       sha256: dee97ce86bbaeb9d7385dd861094d80a50646de28a4fe365b4a8fd51da61d6eb
       alt: A solid horizontal line, a dashed rising line and a shaded region between them.
-      long_description: The horizontal axis runs from −4 to 6 and the vertical axis from −5 to 6. A solid horizontal line passes through (0, 3) and (4, 3). A dashed line rises through (0, −1), (1, 0) and (4, 3). The region below the solid line and above the dashed line, to the left of where they cross, is shaded.
+      long_description: The horizontal x-axis runs from −4 to 6 and the vertical y-axis from −5 to 6. A solid horizontal line passes through (0, 3) and (4, 3). A dashed line rises through (0, −1), (1, 0) and (4, 3). The region below the solid line and above the dashed line, to the left of where they cross, is shaded.
       caption: The shaded region shows the solutions of a system of inequalities.
     - type: paragraph
       text: Which system of inequalities is graphed?
