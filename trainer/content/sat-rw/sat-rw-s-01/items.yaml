@@ -1081,3 +1081,183 @@ items:
     explanation: [{type: paragraph, text: "Each of the four places drags a clause with its own comma, so semicolons divide the list from start to finish."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-01-s61
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A tardigrade is an animal few people ever notice. This eight-legged creature, small enough to live in the film of water on a clump of moss (most are less than a millimeter ______ can lose nearly all the water in its body and survive. As it dries, it pulls in its legs, curls into a little barrel and slows its chemistry until there is hardly anything to measure. Months later, a drop of rain may be enough to set it walking again."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "long) can"}], feedback: "The parenthesis is closed, but the description opened by the comma after “creature” never gets its second comma.", trap: broken-pair}
+        - {id: b, correct: false, content: [{type: paragraph, text: "long, can"}], feedback: "A comma seems to finish the aside, but the parenthesis opened before “most” is left hanging.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "long); can"}], feedback: "The semicolon cuts the subject, “This eight-legged creature,” away from its verb, “can lose.”", trap: false-stop}
+        - {id: d, correct: true, content: [{type: paragraph, text: "long), can"}], feedback: "The parenthesis closes, and then a comma ends the description that began after “creature,” so the subject can meet its verb."}
+    explanation: [{type: paragraph, text: "Two asides are nested here. The inner one needs its closing parenthesis, and the outer one, begun with a comma, needs a matching comma before “can lose.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s62
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In some mangrove swamps, thousands of male fireflies gathered in the same few ______ their lights on and off together, so that whole branches seem to blink."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "trees, flash"}], feedback: "The long subject invites a pause, but a single comma here separates the fireflies from what they do.", trap: stray-mark}
+        - {id: b, correct: true, content: [{type: paragraph, text: "trees flash"}], feedback: "“Thousands of male fireflies ... flash” is subject and verb, and nothing should come between them."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "trees; flash"}], feedback: "The words before the mark have no main verb yet, so a semicolon cannot end a sentence there.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "trees—flash"}], feedback: "A lone dash splits the subject from its verb just as a comma would.", trap: stray-mark}
+    explanation: [{type: paragraph, text: "The subject runs from “thousands” through “trees,” and its verb comes next. A long subject still takes no mark before its verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s63
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Cut a ring of bark from most trees and they die, because the layer that carries sugar down from the leaves comes away with it. A cork oak can have the whole outer coat of its trunk taken off and ______ what the harvester pries away in great curved slabs is a dead, spongy layer that lies outside the living one. Over the next nine years or so the tree grows it back, and the harvester returns."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "live; however, what"}], feedback: "This makes the dead layer a surprise set against the tree’s survival, when it is the reason for the survival."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "live, however, what"}], feedback: "Commas around “however” cannot join two complete sentences.", trap: weak-join}
+        - {id: c, correct: true, content: [{type: paragraph, text: "live, however; what"}], feedback: "The survival is what goes against “most trees,” so “however” stays with it, and the semicolon opens the reason."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "live however, what"}], feedback: "Only one comma stands here, and a comma alone cannot join two complete sentences.", trap: weak-join}
+    explanation: [{type: paragraph, text: "The contrast is between the cork oak and the trees of the first sentence. What follows the blank explains that contrast, so “however” belongs before the break and not after it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s64
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Cloth lifted out of an indigo vat is a dull yellowish green, and a beginner may think the batch has failed. A dyer who knows better waits while the air does its work and the blue creeps over the fabric—from the thin edges, which turn first, through the loose folds, to the doubled hem that soaked up the most ______ only then decides whether it needs another dip."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "liquid—and"}], feedback: "The aside opened by the dash after “fabric” closes with a second dash, and “and” then takes the sentence on to the second verb, “decides.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "liquid, and"}], feedback: "By this point the dash is far behind and a comma feels natural, but an aside opened with a dash must close with one.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "liquid and—"}], feedback: "A second dash is here, but after “and” it shuts the word that joins the two verbs inside the aside.", trap: broken-pair}
+        - {id: d, correct: false, content: [{type: paragraph, text: "liquid; and"}], feedback: "A semicolon leaves the dash unclosed and strands “only then decides,” which has no subject of its own.", trap: false-stop}
+    explanation: [{type: paragraph, text: "Set the aside apart and the sentence reads “A dyer waits while the blue creeps over the fabric and only then decides.” The aside began with a dash, so it ends with one just before “and.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s65
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A rope holds together because of opposing twists. The fibers are first spun in one direction to make ______ the yarns are then laid together in the other direction, so that whatever loosens one twist tightens the other."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "yarn,"}], feedback: "A comma alone cannot join “The fibers are first spun” to “the yarns are then laid.”", trap: weak-join}
+        - {id: b, correct: false, content: [{type: paragraph, text: "yarn"}], feedback: "With no mark or joining word, two complete sentences run into each other.", trap: weak-join}
+        - {id: c, correct: true, content: [{type: paragraph, text: "yarn, and"}], feedback: "A comma followed by “and” joins two complete sentences."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "yarn, then"}], feedback: "“Then” shows the order of the steps, but it is not a word that can join sentences after a comma.", trap: weak-join}
+    explanation: [{type: paragraph, text: "Each side of the blank has its own subject and verb. A comma with “and” can join them; a comma alone or with “then” cannot."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s66
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Sounds in a radio play are seldom made by the things they stand for. At one small station the shelf behind the microphone holds the whole outdoors: two halves of a coconut shell, which become a horse on a hard road; a sheet of thin metal, shaken by one corner, for thunder; a cloth bag of cornstarch, squeezed slowly in the fist, for boots in ______ a tangle of old recording tape, crushed near the floor, for footsteps through dry grass."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "snow, and"}], feedback: "A comma before the last item is what most lists use, but here the commas are already busy inside the items, and the earlier ones are separated by semicolons."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "snow: and"}], feedback: "A colon announces something, but the tape is just one more item on the shelf.", trap: stray-mark}
+        - {id: c, correct: false, content: [{type: paragraph, text: "snow and"}], feedback: "With no mark, the tape reads as one more thing squeezed for boots in snow, not as a fourth item of the list."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "snow; and"}], feedback: "The items in this list carry commas of their own, so a semicolon separates each one from the next, including the last."}
+    explanation: [{type: paragraph, text: "The list after the colon uses semicolons between its items because each item contains commas. The last item is separated from the one before it in the same way."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s67
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A Venus flytrap would waste energy if it shut on every raindrop. On the inner face of each half of its trap stand a few stiff hairs, and they work as a kind of counter. A single touch does nothing. Only ______ twice within about twenty seconds sets the two halves swinging shut."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "an object, that brushes them,"}], feedback: "Fencing off the clause makes it an extra detail, although without it the sentence says that any object, touching once, shuts the trap.", trap: stray-mark}
+        - {id: b, correct: true, content: [{type: paragraph, text: "an object that brushes them"}], feedback: "The clause says which objects count, so it belongs to “object” with no commas."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "an object, that brushes them"}], feedback: "A comma splits “object” from the words that say which object is meant, and nothing closes the aside.", trap: broken-pair}
+        - {id: d, correct: false, content: [{type: paragraph, text: "an object that brushes them,"}], feedback: "A comma after “them” separates the whole subject from “twice” and the verb that follow.", trap: stray-mark}
+    explanation: [{type: paragraph, text: "“That brushes them twice within about twenty seconds” tells which object can shut the trap. Words needed to pick out the thing meant are not set off."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s68
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Certain tall dunes, great heaps of very dry sand whose grains are nearly all the same ______ can give out a deep hum when a layer on their steep face begins to slide. Travelers have likened it to a low-flying propeller plane, and it may go on for a minute or more."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "size, can"}], feedback: "The description that began with a comma after “dunes” ends with a second comma, and then the verb arrives."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "size can"}], feedback: "Without a closing comma, the aside runs into the main verb, and “size” seems to be what can hum.", trap: broken-pair}
+        - {id: c, correct: false, content: [{type: paragraph, text: "size; can"}], feedback: "A semicolon leaves “Certain tall dunes” with no verb and leaves what follows with no subject.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "size—can"}], feedback: "The aside opened with a comma, so a dash cannot close it.", trap: broken-pair}
+    explanation: [{type: paragraph, text: "The subject is “dunes” and the verb is “can give.” Everything between is one description, fenced by a pair of commas."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s69
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Emperor penguins huddle to get through the polar winter, and no bird has to stay on the cold edge for long. One that has taken the wind on its back for a while trudges round the side of the ______ its way in again on the sheltered side."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "huddle and works"}], feedback: "One subject, “One,” has two verbs, “trudges” and “works,” and nothing is needed between them."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "huddle, and works"}], feedback: "No new subject follows “and,” so no comma separates the second verb from the first.", trap: stray-mark}
+        - {id: c, correct: false, content: [{type: paragraph, text: "huddle; and works"}], feedback: "What follows “and” has a verb but no subject, so it cannot stand after a semicolon.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "huddle. And works"}], feedback: "The second sentence would have no subject: nothing says who works back in.", trap: false-stop}
+    explanation: [{type: paragraph, text: "“And” joins two verbs that share a subject, so the sentence runs straight through. A comma or stop would be right only before words with a subject of their own."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s70
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In a few mountain villages, people can hold a conversation by whistling. The whistles are not a private code but follow the sounds of the everyday language, with its rises, falls and breaks. Because a whistle, unlike a shout, stays clear across a deep valley and can be picked out above the noise of goats and running ______ a herder can ask a neighbor on the far slope to bring a rope."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "water. A"}], feedback: "The reason is long and has a subject and verbs, but “Because” holds it open, so a period leaves it a fragment.", trap: false-stop}
+        - {id: b, correct: false, content: [{type: paragraph, text: "water; a"}], feedback: "A semicolon needs a complete sentence before it, and the opening “Because” clause is not one.", trap: false-stop}
+        - {id: c, correct: true, content: [{type: paragraph, text: "water, a"}], feedback: "The words from “Because” to “water” give a reason and cannot stand alone, so a comma leads from them to the main clause."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "water a"}], feedback: "Nothing marks where the long reason ends, so “a herder” seems to be one more thing near the water."}
+    explanation: [{type: paragraph, text: "“Because” at the start makes everything up to “water” lean on the clause after it. The main sentence, “a herder can ask a neighbor,” begins after a comma."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
