@@ -1547,3 +1547,207 @@ items:
     explanation: [{type: paragraph, text: "If the carts drew the pigeons, taking the carts away should thin the flock. It did not."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-i-03-s71
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A farmer grew three kinds of bean side by side in a wet summer and again in a dry one. She concludes that which kind crops best depends on the weather."}
+      - {type: table, columns: ["Kind of bean", "Wet summer (kg)", "Dry summer (kg)"], rows: [["Red", "30", "14"], ["Speckled", "24", "22"], ["White", "27", "18"]]}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the farmer’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Speckled beans gave more than red beans in both summers, by as much as 8 kg in the dry one."}], feedback: "In the wet summer red beans gave 30 kg and speckled beans only 24.", trap: misread}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Every kind gave less in the dry summer than in the wet one, with red beans down by 16 kg."}], feedback: "True, but a drop for all three does not show that the best kind changed.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Red beans gave the most in the wet summer, but speckled beans gave the most in the dry one."}], feedback: "The leader changes when the weather changes."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "White beans came second in both summers, with 27 kg in the wet one and 18 kg in the dry one."}], feedback: "The figures are right, but the kind that never moves says nothing about which kind leads.", trap: off-claim}
+    explanation: [{type: paragraph, text: "“Depends on the weather” needs a different winner in each column: red at 30, then speckled at 22."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s72
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A low earth bank rings the top of a certain hill. An archaeologist thinks that people gathered inside it for only a few weeks each year and did not live there."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the archaeologist’s idea?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "The animal bones inside come almost all from beasts killed in early autumn, and no house floors are found."}], feedback: "Slaughter at one season and no dwellings both suggest short yearly visits."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The bank was repaired at least three times over the two centuries in which the hill was in use."}], feedback: "Repairs show long use of the place, which residents and visitors alike could have given it.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The bank is high enough to hide anyone inside it from a person walking in the valley below."}], feedback: "This says what the bank could conceal, not how long anyone stayed behind it.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Deep grain stores and the post holes of many houses lie close together all across the space inside."}], feedback: "Houses and stored grain point to people living there all year, against the idea.", trap: misread}
+    explanation: [{type: paragraph, text: "The idea has two sides, brief stays and no settled life. Bones from one season, with no floors, answer to both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s73
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A charity mailed two versions of an appeal to 1,000 households each, one built on figures and the other telling a single family’s story. The story letter raised far more money. The charity’s director notes that this was chiefly because ______"}
+      - {type: table, columns: ["Letter", "Households that gave", "Average gift ($)"], rows: [["Figures", "80", "30"], ["Story", "130", "31"]]}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "its average gift was far larger, while about the same number of households gave to each."}], feedback: "This swaps the two: the gifts were nearly equal, and the numbers of givers differed widely.", trap: misread}
+        - {id: b, correct: true, content: [{type: paragraph, text: "more households answered it, 130 against 80, while the typical gift barely changed."}], feedback: "Nearly all of the extra money comes from the 50 extra givers."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "130 of the 1,000 households that received it sent a gift, which is more than one in ten."}], feedback: "This is accurate but has no figure for the other letter, so it explains no difference.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its givers were more generous, with an average gift of $31 against $30 for the other letter."}], feedback: "True, but a difference of $1 a gift accounts for very little of the extra money.", trap: off-claim}
+    explanation: [{type: paragraph, text: "A total is the number of gifts times their average size. One of those hardly moved, from $30 to $31; the other rose from 80 to 130."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s74
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A historian quotes letters that a man wrote to his mother after leaving home to work at a distant sawmill. She argues that he tries to sound content for his mother’s sake, but that his hardship shows through in spite of this."}
+    stem: [{type: paragraph, text: "Which quotation from the letters most effectively illustrates the historian’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "“We are very jolly here, Mother, and the cold is nothing at all once your fingers stop feeling it.”"}], feedback: "The cheerful front is there, and numb fingers slip out through it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“The pay is good and the table is plentiful, and I have put on half a stone since June, Mother.”"}], feedback: "He sounds content, but no hardship shows through.", trap: half-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“I will not hide it from you: I am hungry and frozen, and I wish that I had never come away.”"}], feedback: "The hardship is stated openly, with no effort to sound content.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“Tell Annie that the saws run from first light and that logs come down the river all spring.”"}], feedback: "This reports on the mill and shows neither a brave face nor suffering.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The argument needs a surface and a leak in one remark: “very jolly” on top, fingers that have lost all feeling underneath."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s75
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A pottery town sold its wares up and down its region for a century. Its workshops began to close in the years after a new railway was laid, passing twelve miles away. A historian argues that the town declined because it was left off the line: its goods crawled to market by cart while those of rivals sped there by rail."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the historian’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The railway company had first planned a route through the town and later chose a flatter one."}], feedback: "This explains why the line went elsewhere, not what its absence did.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Pottery made in the towns on the railway was often of poorer quality than the town’s own."}], feedback: "If poorer wares still won, cheap transport would help to explain it, so the argument is not hurt.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A number of the town’s potters moved to places on the line and opened new workshops there."}], feedback: "Potters leaving for the railway is what one would expect if distance from it hurt.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Other pottery towns left just as far from the line went on trading as before for decades."}], feedback: "Being that far from the railway evidently did not have to ruin a pottery trade."}
+    explanation: [{type: paragraph, text: "The argument says that distance from the rail did the harm. Towns at the same distance that came to no harm count against it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s76
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "One school moved its first lesson from 8:00 to 9:00, and a school nearby kept its old time. Pupils at both wore sleep monitors in the spring before the change and again the spring after. A researcher concludes that the later start gave pupils more sleep."}
+      - {type: table, columns: ["School", "Sleep before (hours)", "Sleep after (hours)"], rows: [["Moved to 9:00", "7.1", "7.9"], ["Kept 8:00", "7.2", "7.1"]]}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the researcher’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "After the change, pupils at the later school slept 7.9 hours a night, up from 7.1 before."}], feedback: "The gain is right, but with one school it could reflect anything that changed that year.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Before the change, pupils at the two schools slept about equally long, 7.1 and 7.2 hours."}], feedback: "This shows a fair starting point and nothing about the effect of the change.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Sleep rose by 0.8 hours at the school that started later and did not rise at the other."}], feedback: "A gain appears only where the start time moved."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "After the change, pupils at the school that kept 8:00 slept longer, 7.9 hours to 7.1."}], feedback: "The two rows are swapped: 7.9 belongs to the school that moved to 9:00.", trap: misread}
+    explanation: [{type: paragraph, text: "The conclusion credits the new time. That calls for a rise at the school that changed and none at the one that did not."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s77
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Each spring the toads of one wood walk back to the pond where they hatched, passing other ponds on the way. A biologist suggests that they find it by its smell."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the biologist’s suggestion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Toads whose sense of smell had been briefly blocked often ended up at the wrong pond."}], feedback: "Take away smell and they lose the way."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Toads whose eyes had been briefly covered often ended up at the wrong pond."}], feedback: "This would point to sight as the guide, not smell.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Toads make the journey mostly after dark, and mostly on nights when the ground is damp."}], feedback: "This tells when they travel, not how they find the way.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The home pond is often larger and deeper than the other ponds that the toads walk past."}], feedback: "Size and depth say nothing about smell.", trap: off-claim}
+    explanation: [{type: paragraph, text: "If smell is the guide, a toad that cannot smell should go astray."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s78
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A soil scientist took the temperature just below the surface of two plots, one covered with straw and one bare, through a summer day. On her graph the bare plot’s line starts below the other at dawn, at 14°C against 18°C, crosses it during the morning and peaks in mid-afternoon at 34°C, when the covered plot reads 25°C. She argues that straw evens out the soil’s temperature rather than simply cooling it."}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the scientist’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The covered soil was cooler than the bare soil both at dawn, by 4 degrees, and in mid-afternoon, by 9."}], feedback: "At dawn the covered soil was the warmer one, 18°C against 14°C.", trap: misread}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The covered soil was 9 degrees cooler than the bare soil in mid-afternoon but 4 degrees warmer at dawn."}], feedback: "Cooler at the hot time and warmer at the cold time is evening out."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Between dawn and mid-afternoon the covered soil warmed by only 7 degrees, from 18°C to 25°C."}], feedback: "Without the bare plot’s rise, there is nothing to show that 7 degrees is a small swing or that straw caused it.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "At its warmest the covered soil reached only 25°C, which was 9 degrees below the peak of the bare soil."}], feedback: "True, but a straw cover that only cooled the soil would give this too.", trap: half-claim}
+    explanation: [{type: paragraph, text: "Simple cooling would leave the covered plot lower all day. It is lower at one end of the day and higher at the other."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s79
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A bookshop set handwritten “staff choice” cards under some of its novels in May. The owner claims that the cards raised the sales of those novels."}
+      - {type: table, columns: ["Novels", "April sales", "May sales"], rows: [["Given a card", "60", "84"], ["No card", "200", "280"]]}
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the owner’s claim?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Sales of the novels given cards rose by 40%, but so did sales of the novels without them."}], feedback: "The same rise came to books that no card touched."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Sales of the novels given cards rose by 24 copies, while sales of the other novels fell."}], feedback: "Sales of the other novels rose, from 200 to 280.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "In May the novels without cards sold 280 copies, far more than the 84 sold of those with them."}], feedback: "The two groups differ in size; the claim is about how much each one changed.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The novels that were later given cards had sold only 60 copies in April, before any card went up."}], feedback: "A starting figure by itself says nothing about what the cards did.", trap: off-claim}
+    explanation: [{type: paragraph, text: "Without cards, 200 became 280; with cards, 60 became 84. Both are gains of two fifths, so May itself may explain them."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s80
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a play, two sisters are emptying the house where they grew up before it is sold. A critic argues that the younger sister, Nell, claims to feel nothing for the house while showing in what she does that she cannot let it go."}
+    stem: [{type: paragraph, text: "Which quotation from Nell most effectively illustrates the critic’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“You say you hate it, Jo, yet here you are at midnight, washing curtains that no one will ever hang.”"}], feedback: "This catches her sister’s attachment, not Nell’s own.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“I love every board of this place, and I will not sit in a lawyer’s office and sign it all away.”"}], feedback: "Here she declares her attachment instead of denying it.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“It’s a box with a roof on it. Sell it. But nobody gets that doorpost till I’ve sawn our heights out of it.”"}], feedback: "She shrugs the house off and then insists on taking a piece of it with her."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“It’s a box with a roof on it. I’ve had my coat on for an hour, so hand me the pen and let’s be gone.”"}], feedback: "The words dismiss the house, and nothing that she does says otherwise.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The argument needs a denial and a deed that betrays it, both Nell’s: a “box with a roof” whose doorpost she will not leave behind."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
