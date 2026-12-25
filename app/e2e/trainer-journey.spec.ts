@@ -86,14 +86,16 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     test.setTimeout(90_000);
     const violations = await recordCspViolations(page);
     await page.setViewportSize({ width, height });
-    // In WebKit, Playwright adds a style sheet of its own for each picture, and the page's policy refuses it. Only those refusals are left out.
-    let pictured = 0;
-    const refusals = async () => (await violations()).slice(pictured);
+    // In WebKit, Playwright adds a style sheet of its own for each picture, and the page's policy refuses it. Of what a
+    // picture brings, only refusals of `style-src` are left out.
+    const pictures: unknown[] = [];
+    const refusals = async () => (await violations()).filter(refusal => !pictures.includes(refusal));
     const keep = async (name: string) => {
       await expectNoHorizontalOverflow(page);
       expect(await refusals()).toEqual([]);
+      const before = (await violations()).length;
       await shot(`${host}-${width}x${height}-${name}`, 'viewport');
-      pictured = (await violations()).length;
+      pictures.push(...(await violations()).slice(before).filter(({ directive }) => directive.startsWith('style-src')));
     };
     await begin(page, appUrl, host);
     const native = host !== 'browser';
@@ -197,6 +199,7 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await expect(page.getByRole('button', { name: new RegExp(`^${startText.resume}`) })).toHaveCount(0);
     const stored = await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('trainer/')).length);
     expect(stored > 0, 'the app never writes progress to the storage of the browser').toBe(!native);
+
     // The file of answers is marked for the desktop shell, which names it. The phone app has no such button.
     await way(page, trainerText.skills).click();
     await button(page, skillsText.activity).click();
