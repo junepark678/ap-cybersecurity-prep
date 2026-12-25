@@ -13,6 +13,7 @@ import { programsWithQuestions } from '../trainer/picker';
 import { createSetController, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, OpenSet, Prefs, SetPlan, TrainerIndex } from '../trainer/types';
+import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
@@ -228,9 +229,19 @@ function Start({ backend, index, sets, nav }: { backend: TrainerBackend; index: 
     onMinutes={choose} onStart={() => { void start(); }} onContinue={() => { void resume(); }} onSettings={() => nav.go('settings')} />;
 }
 
-/** Draws the Trainer alone, as the phone app does. The result's `back` is what Android's Back calls (#543). */
-export function mountTrainer(element: HTMLElement): TrainerNav {
+/** Draws the Trainer alone, as the phone app does (#543). */
+export function mountTrainer(element: HTMLElement): void {
   const nav = createTrainerNav();
-  render(<TrainerHost nav={nav} />, element);
-  return nav;
+  const phone = bindPhone(nav);
+  let again = !!phone?.inSet();
+  async function open(): Promise<TrainerBackend> {
+    const backend = await openForWindow();
+    // The system closed the app during a set, which the learner never left. It is on screen again, question and entry.
+    if (again && await backend.sets?.resume()) nav.go('set');
+    again = false;
+    // Start asks for the set to continue, too, and is drawn after that.
+    if (phone) void Promise.resolve(backend.sets?.resumable()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => phone.ready())));
+    return backend;
+  }
+  render(<TrainerHost nav={nav} open={open} />, element);
 }
