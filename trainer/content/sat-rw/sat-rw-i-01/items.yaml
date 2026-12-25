@@ -1441,3 +1441,183 @@ items:
     explanation: [{type: paragraph, text: "Two effects pulled opposite ways and nearly cancelled, which is why both forecasts failed."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-01-s81
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The barometer in my grandfather’s hall has read “Fair” through every storm since before I was born. Each morning he taps the glass on his way to the kettle, looks hard at the needle and says, “Well, well.” My grandmother did exactly this for forty years, while it still worked. He has never, so far as I know, cared what the weather was going to do."}]
+    stem: [{type: paragraph, text: "Based on the text, why does the grandfather still tap the barometer?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "He is carrying on a habit that was once the grandmother’s"}], feedback: "His tap and look repeat what she “did exactly” for forty years."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "He hopes that tapping the glass will set the needle working again"}], feedback: "Tapping is what people do to a stuck needle, but he has no interest in the forecast.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "He likes to know first thing what sort of day is coming for him"}], feedback: "He has “never” cared what the weather was going to do.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "He has not noticed that the needle no longer moves from “Fair”"}], feedback: "He looks hard at it each day, and the text points to another reason for the habit.", trap: outside-text}
+    explanation: [{type: paragraph, text: "He does not care about the weather and the instrument does not work, so the point of the act is that it was hers."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s82
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In some forests, cicadas of one kind spend years underground and then come up all together, in numbers so large that the ground seems to move. Birds and squirrels gorge on them until they can eat no more. Millions of cicadas are still left over to mate and lay eggs. A cicada that came up alone, in some other year, would likely be eaten at once."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Birds and squirrels eat cicadas until they are unable to eat any more."}], feedback: "This is the reason many survive, stated without the result.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Coming up all at once lets great numbers of cicadas escape being eaten."}], feedback: "The hunters are full long before the cicadas are gone."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Cicadas spend years underground so that predators forget what they are."}], feedback: "The long wait is mentioned, but nothing is said about what predators remember.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A cicada that comes up alone in a forest would probably be eaten at once."}], feedback: "This is the comparison at the end, used to show what the crowd achieves.", trap: part-only}
+    explanation: [{type: paragraph, text: "Predators can only eat so much, so a huge crowd leaves many survivors, which a lone insect could not count on."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s83
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Children in village schools once worked their sums and copied their letters on slates, since paper was dear. A slate could be wiped with a sleeve and used again for years. That thrift suited parents and teachers well. It suits historians badly. The neat copybooks that survive were mostly written for show, at the end of a term, and the thousands of crooked, half-right attempts through which the pupils actually learned went back onto the sleeve."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Village schools relied on slates because paper was too costly for daily work."}], feedback: "This is why slates were used. The text goes on to what their use has cost historians.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Because slates were wiped clean, little is left to show how pupils learned."}], feedback: "The learning attempts vanished, and what survives was made for display."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The surviving copybooks were mostly written for show when a term came to its end."}], feedback: "This is one half of the problem and leaves out what was lost.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Historians can learn nothing about how village children were taught to write."}], feedback: "The record is poor, but the text itself says how the children practised.", trap: too-far}
+    explanation: [{type: paragraph, text: "The slate’s advantage then is the historian’s loss now: the working attempts were erased and only show pieces remain."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s84
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Water that seeps into a crack in a rock swells as it freezes and can force the crack wider. One might expect the coldest places to suffer most. But a single freeze does its work once and then merely holds. To do more, the ice must thaw, let fresh water run deeper into the widened gap and freeze again. A cliff that hovers about the freezing point, thawing by day and freezing by night, may therefore shed more stone in a year than one that stays frozen from autumn to spring."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Water that freezes in a crack swells and can force that crack to widen."}], feedback: "This is the first step. The text goes on to what makes it happen again and again.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Repeated freezing and thawing may break more rock than lasting cold does."}], feedback: "The cliff that thaws each day may lose more than the one frozen all winter."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The colder a place stays in winter, the more stone its cliffs are likely to lose."}], feedback: "This is what “One might expect,” and “But” turns against it.", trap: first-view}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Rocks that never freeze are safe from being broken down by water."}], feedback: "Only frost is discussed. Water may harm rock in other ways.", trap: too-far}
+    explanation: [{type: paragraph, text: "Each new freeze needs a thaw before it, so the number of cycles counts for more than how cold it gets."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s85
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "At four, Nilo speaks Spanish to his grandmother and English to the woman next door without any sign of deciding which. He has been caught out only once. A visitor who looked, to him, like the neighbor turned out to speak no English, and he stopped mid-sentence, studied her, and began again in Spanish after hearing her answer his mother. Once he has heard a person speak, it seems, that settles the matter."}]
+    stem: [{type: paragraph, text: "Based on the text, what mainly settles which language Nilo speaks to someone?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "What language he has heard the person in front of him use"}], feedback: "He switched as soon as he heard her, and the last sentence says that settles it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "How closely the person looks like someone he already knows"}], feedback: "Looks led him astray at first, until he heard her answer.", trap: first-view}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Whether he is inside his own home or out next door"}], feedback: "A reader may sort the two languages by place, but no rule about rooms or houses is given.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Which of the two languages his mother would like him to use"}], feedback: "His mother is answered by the visitor; she gives Nilo no instruction.", trap: outside-text}
+    explanation: [{type: paragraph, text: "His one mistake came before he had heard the visitor, and hearing her put it right."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s86
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "When our mother died, my sister wanted the button tin sorted properly: horn in one pile, shell in another, the plastic thrown away. I kept holding up buttons and saying that this one was from the green coat, or that one from a school blazer. She said at that rate we would be there until June. We were there, as it happens, until after midnight, and somewhere in the third hour she picked a cheap red one out of the discard pile, said nothing and put it in her pocket."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The two sisters disagree about whether to sort buttons by their worth or their past."}], feedback: "They do differ at first. The ending shows the sister moving toward the narrator.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The narrator wins the argument, and the sister agrees to keep every button."}], feedback: "One button is saved, and nothing is said about the rest.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Sorting their mother’s buttons took the two sisters far longer than expected."}], feedback: "It did, but the late hours matter for what happened during them.", trap: part-only}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The sister, set on sorting briskly, proves to be attached to a button herself."}], feedback: "A cheap one, due to be thrown away, goes into her pocket."}
+    explanation: [{type: paragraph, text: "The sister who set the rule about plastic breaks it herself, which the story saves for its last words."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s87
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A slime mold, a creeping yellow organism with no brain, can be set in a maze with food at two places. It first spreads through every passage, then shrinks from the dead ends and thickens along a short route between the meals. Researchers have laid food in the pattern of towns on a map and watched it draw a network that resembles the roads. No part of it surveys the whole; tubes that carry more simply grow wider. Run the same layout again, and the mold may settle on a somewhat longer web than before."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "A slime mold can work out the shortest way between meals without any brain."}], feedback: "Its route is short, but another run may give a longer web, so the shortest is not assured.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "A slime mold first spreads everywhere and then withdraws from the dead ends."}], feedback: "This is the first stage of the process, not what the whole text shows.", trap: part-only}
+        - {id: c, correct: true, content: [{type: paragraph, text: "With no brain, a slime mold finds good routes, if not always the best."}], feedback: "It credits the feat and keeps the limit in the last sentence."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A slime mold’s webs show that road planners should copy the way it works."}], feedback: "The likeness to roads is noted, but no advice to planners follows.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The mold’s networks are impressive for something with no brain, but a second run can give a longer web, so it does not always find the best."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s88
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Visitors to the old quarter are told that every blind window, a frame filled with brick, marks a householder who would rather sit in the dark than pay the window tax. Some do. The tax was real, and parish accounts record owners stopping up lights to fall below a higher rate. But builders also put blind windows into new houses where a chimney ran behind the wall, so that the front would stay evenly spaced, and several rows with such windows went up decades after the tax was gone. From the pavement the two kinds look alike."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The tale that bricked windows were made to avoid a tax turns out to be a myth."}], feedback: "The tax was real and the accounts record owners bricking up lights.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Owners bricked up windows in order to pay a lower rate of window tax."}], feedback: "This is the part of the story that holds, with the builders’ windows left out.", trap: part-only}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Not every bricked window is a sign of the tax, though some certainly are."}], feedback: "It denies the guide’s “every” and keeps the text’s “Some do.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Builders left blind windows in new houses to keep their fronts evenly spaced."}], feedback: "This is the other origin only, and drops the windows that the tax did produce.", trap: part-only}
+    explanation: [{type: paragraph, text: "The tax story is true of some windows and false of others that look the same."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s89
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A café set out two tip jars labeled “cats” and “dogs,” so that leaving a coin cast a vote. Tips rose sharply in the first week, as customers campaigned for their side and some came back to check the score. The owner congratulated herself on learning that people like to be asked their opinion. By the sixth week, with the question unchanged, the two jars together held no more than the old single jar had. When she switched the labels to “mountains” and “sea,” the coins came back, for a while."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Customers tip more when a café lets them say what they think."}], feedback: "This is the owner’s first conclusion, and by the sixth week it no longer fits.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Tips rose in the first week as customers voted for cats or for dogs."}], feedback: "True of the first week; the text goes on to show the rise fading.", trap: part-only}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Changing the labels on tip jars is a lasting way for a café to earn more."}], feedback: "The coins came back only “for a while.”", trap: too-far}
+        - {id: d, correct: true, content: [{type: paragraph, text: "A question on the tip jar raised tips only while it was still fresh."}], feedback: "Takings fell back under the old question and rose for a while with a new one."}
+    explanation: [{type: paragraph, text: "The rise faded while the voting stayed, then returned with a new question, so what mattered was newness."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s90
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The timetable gives the last bus no time to wait at the mill gate, and Dorota, who has been written up for it once, does not wait. She does, however, take the bend before the gate very slowly on Wednesdays and Fridays, when the old presser’s shift runs late, and she has been known to find something wrong with her mirror just past the stop. She will tell you that rules are rules, and that she would no more hold a bus for one man than for the mayor. She has not had a clear view in that mirror since April."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Dorota will not wait for any passenger, since she has been written up for it before."}], feedback: "This takes her own words as the whole story and misses the slow bend and the mirror.", trap: first-view}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Dorota slows down on the days when the old presser’s shift is running late."}], feedback: "She does, but this leaves out the rule she claims to be keeping.", trap: part-only}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Dorota keeps to the letter of the rule while quietly making room for one rider."}], feedback: "She never waits at the stop, yet the delays fall where the presser needs them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Dorota openly breaks a rule that she thinks unfair to people who work late."}], feedback: "Nothing she does is open: she says that rules are rules and blames her mirror.", trap: outside-text}
+    explanation: [{type: paragraph, text: "Her words say she follows the rule; the slow bend on the presser’s days and the mirror show how she helps him without stopping to wait."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
