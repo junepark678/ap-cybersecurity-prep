@@ -1,0 +1,83 @@
+schema_version: 1
+skill: bc-u1-limit-algebraic
+items:
+  - id: bc-u1-limit-algebraic-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = \frac{x^{2} - 9}{x - 3}\). Which statement about \(f\) at \(x = 3\) is true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(f(3)\) is undefined, and the limit of \(f\) there is 6.'}], feedback: 'The formula gives no value at 3, but for every other \(x\) it equals \(x + 3\), which approaches 6.'}
+        - {id: b, correct: false, trap: one-side, content: [{type: paragraph, text: '\(f(3) = 6\), and the limit of \(f\) there is 6.'}], feedback: 'Cancelling \(x - 3\) is allowed only where \(x \ne 3\). At 3 the formula divides by 0.'}
+        - {id: c, correct: false, trap: zero-over-zero, content: [{type: paragraph, text: '\(f(3)\) is undefined, so \(f\) has no limit there.'}], feedback: 'A limit looks at the values near 3, not at 3. Those approach 6.'}
+        - {id: d, correct: false, trap: zero-over-zero, content: [{type: paragraph, text: '\(f(3)\) is undefined, and the limit of \(f\) there is 0.'}], feedback: 'The top goes to 0, but so does the bottom. \(\frac{0}{0}\) is not the value 0.'}
+    explanation:
+      - type: paragraph
+        text: 'For \(x \ne 3\), \(f(x) = \frac{(x - 3)(x + 3)}{x - 3} = x + 3\). So \(f\) has a hole at 3: no value there, and a limit of 6.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u1-limit-algebraic-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: math-display
+        tex: '\lim_{x \to 0} \frac{\sqrt{ax + b} - 2}{x} = 1'
+      - type: paragraph
+        text: 'The constants \(a\) and \(b\) make the statement above true.'
+      - type: paragraph
+        text: 'What is the value of \(a + b\)?'
+    answer:
+      kind: numeric
+      accept: ['8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '6', feedback: 'The conjugate is \(\sqrt{ax + 4} + 2\), which is \(2 + 2\) at 0, so \(a\) is divided by 4.'}
+        - {value: '5', feedback: 'The limit is not \(a\) itself. After the conjugate it is \(a\) divided by the sum of the two roots.'}
+        - {value: '4', feedback: 'This is one of the two constants. The question asks for their sum.'}
+    explanation:
+      - type: paragraph
+        text: 'The bottom goes to 0, so a finite limit needs \(\sqrt{b} - 2 = 0\), giving \(b = 4\). Then multiply by the conjugate.'
+      - type: math-display
+        tex: '\frac{\sqrt{ax + 4} - 2}{x} = \frac{a}{\sqrt{ax + 4} + 2} \to \frac{a}{4}'
+      - type: paragraph
+        text: 'So \(\frac{a}{4} = 1\), \(a = 4\) and \(a + b = 8\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_limit_algebraic:s02'}
+  - id: bc-u1-limit-algebraic-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A function \(f\) satisfies \(\lim_{x \to 1} \frac{f(x) - 5}{x - 1} = 3\). What is \(\lim_{x \to 1} f(x)\)?'
+    answer:
+      kind: numeric
+      accept: ['5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '3', feedback: 'This is the limit of the quotient. The question asks what \(f(x)\) itself approaches.'}
+        - {value: '0', trap: zero-over-zero, feedback: 'It is \(f(x) - 5\) that goes to 0, not \(f(x)\).'}
+        - {value: '8', feedback: 'The two numbers are not added. Ask what the top must do when the bottom goes to 0.'}
+    explanation:
+      - type: paragraph
+        text: 'The bottom goes to 0 and the quotient has a finite limit, so the top must go to 0 as well. Then \(f(x) - 5 \to 0\), so \(f(x) \to 5\).'
+      - type: math-display
+        tex: 'f(x) - 5 = \frac{f(x) - 5}{x - 1} \cdot (x - 1) \to 3 \cdot 0 = 0'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_limit_algebraic:s03'}

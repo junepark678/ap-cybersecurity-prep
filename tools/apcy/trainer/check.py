@@ -560,10 +560,14 @@ def _machine(skill: Skill, data: dict[str, Any]) -> str | None:
 
 
 def _item_rules(
-    rules: Rules, skill: Skill, item: Item, traps: set[str]
+    rules: Rules, skill: Skill, item: Item, traps: set[str], pack: str | None = None
 ) -> Iterator[tuple[str, str]]:
+    """`pack` names a dropped pack the item is for, whose ids are its own (ADR 0010 section 3.5)."""
     data = item.data
-    if not re.fullmatch(rf"{re.escape(skill.id)}-{ID_FORMS[item.origin]}", item.id):
+    if pack:
+        if not re.fullmatch(rf"x-{re.escape(pack)}-\d{{3}}", item.id):
+            yield "id", f"an id in the pack {pack} looks like x-{pack}-001"
+    elif not re.fullmatch(rf"{re.escape(skill.id)}-{ID_FORMS[item.origin]}", item.id):
         form = {"authored": "s01", "drill": "d01", "template": "t1m-001"}[item.origin]
         yield "id", f"an id in {skill.id} looks like {skill.id}-{form}"
     tags = data.get("tags") if isinstance(data.get("tags"), dict) else {}

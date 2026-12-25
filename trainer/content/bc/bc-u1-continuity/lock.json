@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u1-continuity-s01": {
+   "hash": "b387dbd5b6ba6cf5ffcf361a71758fdf9eed7676ce9c84b3fd245b82a40996eb",
+   "rev": 1
+  },
+  "bc-u1-continuity-s02": {
+   "hash": "2dd7c2b1adf19cacf419e6486d6f3e1bbc4ed2c026a26c3c1d19ec64e5d31b7a",
+   "rev": 1
+  },
+  "bc-u1-continuity-s03": {
+   "hash": "619085d3a18a12447eab75d0e062118c8f2032bdfab5284233b98d4b6bbfc753",
+   "rev": 1
+  },
+  "bc-u1-continuity-s04": {
+   "hash": "60b2b48a24c0121f54cfc12d95639b2e07311e219adab3e7020dc3e65a068a43",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u1-continuity",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "c484b830e50813f36906c6eabdb8ad815238fe57aaa11596e247faf6c7702414",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "8b402f57fb933d9d52ca7d2c362375c27d038c735574d2ff5a6d57a473eabde3",
+   "version": 1
+  }
+ }
+}

@@ -65,6 +65,12 @@
   .TrainerSync__act:first-of-type { border-top: 1px solid var(--trainer-rule); }
   .TrainerSync__act p { margin-top: var(--trainer-space-1); color: var(--trainer-ink-quiet); }
 
+  /* Packs. A reason takes its own line under the file's name, and may quote a long word of the pack's. */
+  .TrainerPacks__off { display: grid; justify-items: start; gap: var(--trainer-space-2); }
+  .TrainerList > .TrainerPacks__refused { display: block; }
+  .TrainerPacks__refused p { margin-top: 2px; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); overflow-wrap: anywhere; }
+  .TrainerPacks .TrainerList:last-child > li:last-child { border-bottom: 1px solid var(--trainer-rule); }
+
   /* Beside the thumb there is no reach to save: Choose folder follows what is shared, and the steps come below it. */
   @media (min-width: 720px), (max-height: 480px) {
     .TrainerSync--setup .TrainerPage__body { display: contents; }

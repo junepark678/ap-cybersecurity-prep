@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u1-asymptotes-s01": {
+   "hash": "9b89d95c8d258efde6730719222c60542c01bcd2fbc9943b7519521bf3ba8a1c",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s02": {
+   "hash": "c58ac033a612eb2c807e9b7b898f14697fc4576cefb76fd59a9d93c7d6961da1",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s03": {
+   "hash": "ced113789683759fdccfca427513f8bc91a3c5368b51470cbf2c342192114edb",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s04": {
+   "hash": "ff4c1213d08cccdd6a770bce7b789e16a9e4589ea2a4c907bc07414e7ddb669d",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s05": {
+   "hash": "6d0a5fbbdd7653bb093d37267ef5805bfc9909611f1d199ac4c0a84f7695c94d",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u1-asymptotes",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "36eea39b2b174ec795122937f1fe5329caa7845bcbf23ad692413dd55d6eef0f",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "be9f7e1a6f39ed81770faffcef7316e8b434593e236649230000fef75fa40108",
+   "version": 1
+  }
+ }
+}

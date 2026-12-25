@@ -1,0 +1,52 @@
+schema_version: 1
+skill: bc-u1-continuity
+rev: 1
+title: Continuity at a point and on an interval
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Look for the points where something can break: a zero of a bottom, a joint of pieces, the edge of a root or a logarithm.'
+  - type: paragraph
+    text: 'At such a point \(a\) compare three things: the limit from the left, the limit from the right and \(f(a)\). Continuous means all three agree. If the two limits agree but \(f(a)\) is missing or different, the break is removable. If they differ, it is a jump. If the values grow without bound, it is infinite.'
+  - type: paragraph
+    text: 'To find a constant, write that equation at the joint and solve it.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Where is \(f(x) = \frac{x^{2} - 5x + 4}{x^{2} - 16}\) discontinuous, and of which kind?'
+    steps:
+      - do: [{type: paragraph, text: 'Factor: \(f(x) = \frac{(x - 1)(x - 4)}{(x - 4)(x + 4)}\).'}]
+        why: 'The bottom is 0 at 4 and at \(-4\). Only factoring shows what happens there.'
+      - do: [{type: paragraph, text: 'At \(x = 4\) the factor cancels. The limit is \(\frac{3}{8}\), but \(f(4)\) is not defined.'}]
+        why: 'A limit without a value is a removable discontinuity.'
+      - do: [{type: paragraph, text: 'At \(x = -4\) the factor \(x + 4\) stays and the top is not 0.'}]
+        why: 'The values grow without bound, so the discontinuity is infinite.'
+      - do: [{type: paragraph, text: 'At \(x = 1\) the top is 0 and the bottom is not.'}]
+        why: 'That is a zero of \(f\), not a break.'
+    answer: [{type: paragraph, text: 'Removable at \(x = 4\), infinite at \(x = -4\).'}]
+  - prompt:
+      - type: paragraph
+        text: 'For which \(k\) is \(f\) continuous at 2, where \(f(x) = k e^{x - 2} + 1\) for \(x < 2\) and \(f(x) = x^{3} - k\) for \(x \ge 2\)?'
+    steps:
+      - do: [{type: paragraph, text: 'From the left, \(f\) approaches \(k e^{0} + 1 = k + 1\).'}]
+        why: '\(e^{0}\) is 1. Treating it as 0 loses the \(k\).'
+      - do: [{type: paragraph, text: 'At 2 and from the right, \(f\) is \(8 - k\).'}]
+        why: 'Put the joint into every piece, the constant included.'
+      - do: [{type: paragraph, text: 'Set them equal: \(k + 1 = 8 - k\).'}]
+        why: 'Continuity asks for equal values, not equal slopes.'
+    answer: [{type: paragraph, text: '\(k = \frac{7}{2}\)'}]
+traps:
+  - id: match-values
+    wrong: 'At a joint, set the slopes of the two pieces equal, or some other quantity.'
+    right: 'Set the two one-sided limits and \(f(a)\) equal.'
+  - id: zero-of-bottom
+    wrong: 'Treat each zero of a bottom the same way, or forget one.'
+    right: 'Factor first. A factor that cancels leaves a removable gap; one that stays gives an infinite break.'
+  - id: value-not-compared
+    wrong: 'Take an existing limit, or a defined value, as enough.'
+    right: 'Compare the limit with \(f(a)\): both must exist and agree.'
+  - id: jumps-can-cancel
+    wrong: 'Decide a sum or a product from the breaks of its parts.'
+    right: 'Compute the one-sided limits and the value of the sum or product itself.'
+checks: [bc-u1-continuity-s03, bc-u1-continuity-s02]
+see_also: []

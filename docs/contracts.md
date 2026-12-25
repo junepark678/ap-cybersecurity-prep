@@ -1169,6 +1169,17 @@ The Trainer's content has its own schemas, apart from exam records. `schemas/tra
 | `trainer-sheet.schema.json` | a skill's focus sheet, `sheet.yaml` |
 | `trainer-pack.schema.json` | a compiled or dropped pack of items and sheets |
 | `trainer-index.schema.json` | the compiled index the app loads at start |
+| `trainer-report.schema.json` | a device's `reports/<device>.json` in the sync folder |
+
+[Writing a question pack](trainer-packs.md) covers a dropped pack, which the app checks by itself, and `apcy trainer brief` and `pack`.
+
+A report has `format` (1), `content_version` and three parts, and no field for typed text:
+
+| Part | Fields |
+|---|---|
+| `goals` | `programs` (each with `on` and `exam`, a date or null), `minutes`, `stars` |
+| `skills` | each answered skill: `skill`, `n` (answers), `strength` (0 to 1), `band`, `misses`, `last` (epoch milliseconds) |
+| `missed` | at most 50, newest first: `item`, `rev`, `skill`, `t`, `trap` (the trap id of the wrong answer given, or null) |
 
 A skill has `id`, `program`, `group`, `group_title`, `title`, `order` (across its program) and `source` (its id in the framework, strand list or profile).
 

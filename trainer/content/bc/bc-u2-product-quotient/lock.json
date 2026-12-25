@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u2-product-quotient-s01": {
+   "hash": "7effc8d7cf637e8052dd38dfd073519790ca4eec648619f9d72a08133bc2da2a",
+   "rev": 1
+  },
+  "bc-u2-product-quotient-s02": {
+   "hash": "1a16f69944084059df8a14bb4e300dfc3442b64f8398b8a68b9078f8737f0a8b",
+   "rev": 1
+  },
+  "bc-u2-product-quotient-s03": {
+   "hash": "7d42faf4dfcf164be860865538d22041f7dd122abbedda3974ab89c8315fa44c",
+   "rev": 1
+  },
+  "bc-u2-product-quotient-s04": {
+   "hash": "4caf6de43e3500add5a6c003112e908d88963f2d084717b2665c04616e36d5ce",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u2-product-quotient",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "6b4a8c307fa7d9e6dd2a2382589ebb948e6d4d478082b07586c33c292c3625bd",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "93dd80080bbb7d8396526faf904ddad874b6e6760e66f29b2d82fd707406b7a6",
+   "version": 1
+  }
+ }
+}

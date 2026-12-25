@@ -1,0 +1,107 @@
+schema_version: 1
+skill: bc-u2-product-quotient
+reviews:
+- item: bc-u2-product-quotient-t2h-038
+  rev: 1
+  hash: 0ac7e635b24a97bb11c16aed1a906179a3a8a086d639ecf8ef623bc1e0276c8f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; f′=5ln x-20, so the horizontal tangent occurs at x=e⁴.'
+  ruling: null
+- item: bc-u2-product-quotient-t2m-025
+  rev: 1
+  hash: 624359d265fce75d99342663f4b142284988d033c1b63dec34c6834b0f61dc48
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'level: easy; cot′=-csc² and csc′=-csc·cot.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver's note has both rules right, cot' = -csc^2 and csc' = -csc cot, which gives the key.
+      Its letter does not fit its note.
+- item: bc-u2-product-quotient-t2h-017
+  rev: 1
+  hash: 6fd3a81dfa706975593998e26df28f323e6d0baedda2473b5a0b205e9a3ffad3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; quotient rule numerator simplifies to x²-20x+64=(x-4)(x-16), with x≠10.'
+  ruling: null
+- item: bc-u2-product-quotient-t1h-006
+  rev: 1
+  hash: b8444bb8069151ab73c3e2304ab65fce9ac45de1ac06ffe02bd5fe49d109b84a
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: easy; product rule gives -11=2f′(6)-5.'
+  ruling: null
+- item: bc-u2-product-quotient-s02
+  rev: 1
+  hash: 8a5fedf692b18cc72f4bf7d96834054aafa6618077517c27ff342810bc150009
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; in C, both terms f derivative times g and f times g derivative are negative at
+    2.'
+  ruling: null
+- item: bc-u2-product-quotient-t1e-005
+  rev: 1
+  hash: 00fb34101167cca88708fa05c0837caf9a55e563299757868d70e586e6d876c4
+  author: sonnet-5.6
+  solver: luna
+  given: '-22'
+  agrees: true
+  note: 'level: easy; h derivative at 2 is 5(4)+(-7)(6)=-22.'
+  ruling: null
+- item: bc-u2-product-quotient-t1e-037
+  rev: 1
+  hash: 33ef795dea96e2bd03dca63684f221b44ff727c2b1eebd03ea0943423c557426
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: easy; h derivative at -1 is 2(-1)(-6)+(-1)²(-2)=10.'
+  ruling: null
+- item: bc-u2-product-quotient-t1h-025
+  rev: 1
+  hash: fbafb212da50db8fd45d5a6f5ca7ff334df349f7a6eb508ae57ed09e9d6c1671
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: medium; derivative e^x(x²+7x+10) vanishes at -5 and -2, whose sum is -7.'
+  ruling: null
+- item: bc-u2-product-quotient-t1m-036
+  rev: 1
+  hash: 30ed3eba51a697f09d338b078640bac8b621dde92259d3b32d7f6896b60901ee
+  author: sonnet-5.6
+  solver: luna
+  given: 4/9
+  agrees: true
+  note: 'level: medium; at x=3, quotient derivative is (-2·9+9·6)/81=4/9.'
+  ruling: null
+- item: bc-u2-product-quotient-t1m-032
+  rev: 1
+  hash: 439531abd03fb568f33108f7239b2d7a721e14225af6f71af034d7e6ece17bcf
+  author: sonnet-5.6
+  solver: luna
+  given: 11/4
+  agrees: true
+  note: 'level: medium; at x=-2, quotient derivative is [2·4-9(-4)]/16=11/4.'
+  ruling: null
+- item: bc-u2-product-quotient-t2e-033
+  rev: 1
+  hash: 151c768efdc2a850c5487747a1fe23fc9aa3cdd73ea799cc1bcd793ba3e1302b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; for 3x² ln x, derivative is 6x ln x+3x, option D.'
+  ruling: null
