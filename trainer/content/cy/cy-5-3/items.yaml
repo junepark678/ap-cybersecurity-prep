@@ -114,6 +114,7 @@ items:
       - {type: paragraph, text: "Decryption reverses the steps: the newest layer first, each with the same cipher and password that made it."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
   - id: cy-5-3-s04
     rev: 1
     difficulty: hard
@@ -391,5 +392,405 @@ items:
           trap: command-match
     explanation:
       - {type: paragraph, text: "Check what has to agree: the cipher, the password and the direction. Where an option sits in the line changes nothing."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A librarian ran this command and typed a password."}
+      - type: code
+        text: |-
+          openssl enc -aes-256-cbc -e \
+            -in minutes -out kept
+    stem:
+      - {type: paragraph, text: "Which file now holds ciphertext?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Neither until -d is run"}]
+          feedback: "-d would turn ciphertext back into plaintext."
+          trap: command-match
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "kept"}]
+          feedback: "-e encrypts what -in reads and writes the unreadable result to the -out file."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "minutes"}]
+          feedback: "minutes is the input. The command reads it and leaves it as readable as before."
+          trap: command-match
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Both minutes and kept"}]
+          feedback: "Only the output is new. The input file is not rewritten."
+          trap: command-match
+    explanation:
+      - {type: paragraph, text: "Follow the flags: -e for direction, -in for what is read, -out for what is written."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A lab’s ordering system locks each order with one key. It can be opened with a different, related key that the supplier holds."}
+    stem:
+      - {type: paragraph, text: "What kind of encryption is this?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Asymmetric encryption"}]
+          feedback: "Two related keys do the two jobs."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Symmetric encryption"}]
+          feedback: "Symmetric systems use the same key to lock and to open."
+          trap: two-questions
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A block cipher"}]
+          feedback: "That says how data is taken in, not how the keys are related."
+          trap: two-questions
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A stream cipher"}]
+          feedback: "That says how data is taken in, not how the keys are related."
+          trap: two-questions
+    explanation:
+      - {type: paragraph, text: "The question to ask about keys: one shared, or a related pair?"}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A student is writing a flash card for AES."}
+    stem:
+      - {type: paragraph, text: "Which description is correct?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A key pair, 16-byte blocks"}]
+          feedback: "AES does not use a pair. The same key decrypts."
+          trap: two-questions
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "One shared key, one bit at a time"}]
+          feedback: "Working bit by bit describes a stream cipher."
+          trap: two-questions
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A key pair, one bit at a time"}]
+          feedback: "Neither part fits AES."
+          trap: two-questions
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "One shared key, 16-byte blocks"}]
+          feedback: "AES is a symmetric block cipher with a 128-bit block."
+    explanation:
+      - {type: paragraph, text: "AES answers both questions: a shared key, and fixed blocks."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A tax preparer encrypts the Rivera return with one password and the Kim return with a different password. An assistant is given the Rivera password."}
+    stem:
+      - {type: paragraph, text: "What can the assistant read?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The Kim return and not the Rivera return"}]
+          feedback: "The password given was the Rivera one."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Neither return without a second password"}]
+          feedback: "One matching password is enough for its file."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The Rivera return and not the Kim return"}]
+          feedback: "Decryption needs the key that matches that file, and the assistant holds one."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Both returns, since one program made both"}]
+          feedback: "Sharing a program does not mean sharing a key."
+    explanation:
+      - {type: paragraph, text: "An algorithm can be shared by many files. Each one opens with its own key."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A social worker must encrypt a list of clients. A search turns up a website that offers to encrypt any uploaded file for free."}
+    stem:
+      - {type: paragraph, text: "Which choice keeps the list from an unknown party?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Email it to a friend who encrypts files well"}]
+          feedback: "That hands the readable list to another person."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Run an encryption tool on the worker’s computer"}]
+          feedback: "The readable file never leaves the worker’s machine."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Upload the list to the site, then download it"}]
+          feedback: "The site receives the readable list before encrypting it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Upload it to the site and delete it afterward"}]
+          feedback: "By then the site has had the readable list, whatever is deleted."
+    explanation:
+      - {type: paragraph, text: "Encryption protects data from the moment it is applied. Choose a tool that applies it before the data goes anywhere."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "AES protects data in several places."}
+    stem:
+      - {type: paragraph, text: "In which of these is it protecting data that is stored?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The encrypted drive of a parked van’s laptop"}]
+          feedback: "The data sits on a drive and is scrambled there."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The Wi-Fi link between a phone and a router"}]
+          feedback: "That protects data while it moves."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The browser session while a bill is paid"}]
+          feedback: "That protects data while it crosses the network."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The radio link from a headset to an access point"}]
+          feedback: "That is data in transit."
+    explanation:
+      - {type: paragraph, text: "The same cipher serves storage and transmission. Ask where the data is while it is protected."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s17
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "To protect a list of door codes, a clerk renames codes.txt to codes-aes and sets the folder to hide it."}
+    stem:
+      - {type: paragraph, text: "What does a person who finds the file read?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Scrambled bytes, because of its new name"}]
+          feedback: "A name does not run AES on a file."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Scrambled bytes, because the folder is hidden"}]
+          feedback: "Hiding a file does not change what is in it."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Nothing, as the file opens with a password"}]
+          feedback: "No password was ever set."
+          trap: command-match
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "The door codes, in plain form"}]
+          feedback: "No encryption was run. A new name and a hidden setting leave the bytes as they were."
+    explanation:
+      - {type: paragraph, text: "A file is encrypted when an algorithm has transformed it with a key, whatever it is called."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A traveller receives an encrypted bank statement. They can decrypt it on a hotel lobby PC or on their own locked phone, and both have a suitable tool."}
+    stem:
+      - {type: paragraph, text: "Where is decrypting it the safer choice, and why?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "On either, as the statement stays encrypted"}]
+          feedback: "The recovered file is not encrypted. That is the point of decrypting."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "On the lobby PC, as the password is typed once"}]
+          feedback: "A shared PC can also record what is typed there."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "On the phone, as the readable copy stays theirs"}]
+          feedback: "Decryption writes plaintext. On the lobby PC it would be left for whoever comes next."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "On the lobby PC, as it has the faster processor"}]
+          feedback: "Speed does not protect the readable copy."
+    explanation:
+      - {type: paragraph, text: "Where you decrypt is where the plaintext appears."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - type: code
+        text: |-
+          openssl enc -aes-192-cbc -e \
+            -in chart -out chart-aes
+    stem:
+      - {type: paragraph, text: "How long is the key this command uses?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "192 bytes"}]
+          feedback: "Key lengths are counted in bits."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "192 bits"}]
+          feedback: "The number in the cipher’s name is the key length."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "128 bits"}]
+          feedback: "128 bits is the AES block size, which stays the same at every key length."
+          trap: two-questions
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "256 bits"}]
+          feedback: "That would be -aes-256-cbc."
+    explanation:
+      - {type: paragraph, text: "In AES-192 the number is the key length. The block stays at 128 bits."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.B"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A coach is told to keep the secret in this command away from players."}
+      - type: code
+        text: |-
+          openssl enc -aes-128-cbc -e -in lineup \
+            -k Harbor42 -out lineup-aes
+    stem:
+      - {type: paragraph, text: "Which word is the secret?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Harbor42"}]
+          feedback: "It follows -k: the password the key is derived from."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "lineup-aes"}]
+          feedback: "That is the output file, the ciphertext."
+          trap: command-match
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "lineup"}]
+          feedback: "That is the input file."
+          trap: command-match
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "aes-128-cbc"}]
+          feedback: "That names the cipher, which is public knowledge."
+          trap: command-match
+    explanation:
+      - {type: paragraph, text: "The algorithm can be known to all. What has to be guarded is the password."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-3-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.3.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A diarist wants to encrypt their own journal each night and read it again later. Nobody else is to read it."}
+    stem:
+      - {type: paragraph, text: "Which fits this need?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A key pair, so another person can send pages"}]
+          feedback: "Nobody else sends or reads anything here."
+          trap: two-questions
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A digest of each page, saved beside it"}]
+          feedback: "A digest shows change. It does not hide the text."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A setting that stops changes to the file"}]
+          feedback: "That guards against editing and hides nothing."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Symmetric encryption with one secret key"}]
+          feedback: "The same person locks and unlocks, so there is no key to share."
+    explanation:
+      - {type: paragraph, text: "A shared-key cipher suits a file whose writer is also its reader."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
