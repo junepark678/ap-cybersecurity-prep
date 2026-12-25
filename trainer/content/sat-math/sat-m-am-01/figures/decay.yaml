@@ -1,0 +1,8 @@
+schema_version: 1
+id: decay
+kind: function-graph
+title: Graph of an exponential function
+window: {x: [-1, 5], y: [-2, 10]}
+grid: {step: 1}
+curves:
+  - {id: curve, expr: '8*(1/2)^x', domain: [-0.25, 5]}

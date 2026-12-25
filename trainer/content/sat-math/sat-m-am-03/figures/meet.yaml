@@ -1,0 +1,9 @@
+schema_version: 1
+id: meet
+kind: function-graph
+title: Graph of a line and a parabola
+window: {x: [-2, 7], y: [-3, 9]}
+grid: {step: 1}
+curves:
+  - {id: parabola, expr: 'x^2-4*x+3', domain: [-1, 5]}
+  - {id: line, expr: 'x-1', domain: [-2, 7]}

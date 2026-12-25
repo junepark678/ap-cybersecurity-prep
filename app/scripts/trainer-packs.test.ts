@@ -141,7 +141,7 @@ it('gives APCY_TRAINER_BANK no say in a release', () => {
 
 it('names the finished programs to the AppImage pipeline, each with content for all of its skills', () => {
   const run = spawnSync(process.execPath, ['scripts/trainer-packs.mjs', '--release-programs'], { cwd: app, encoding: 'utf8' });
-  expect(run.stdout).toBe('cy sat-rw\n');
+  expect(run.stdout).toBe('cy sat-rw sat-math\n');
   const lacking = skills.filter(({ id, program }) => RELEASE_PROGRAMS.includes(program) && !existsSync(join(repo, 'trainer/content', program, id)));
   expect(lacking).toEqual([]);
 });

@@ -1,0 +1,228 @@
+schema_version: 1
+skill: sat-m-a-05
+reviews:
+- item: sat-m-a-05-t1h-028
+  rev: 1
+  hash: dcdd28824a1ff45e039b2f5a5553f78b511fda5660afc645dee14dac5e4b6efb
+  author: sonnet-5.6
+  solver: luna
+  given: '27'
+  agrees: true
+  note: 'level: medium; x<31/4 makes 2x+12<27.5, and 27 is attainable'
+  ruling: null
+- item: sat-m-a-05-t1h-003
+  rev: 1
+  hash: e98a60ec82b72ffc8566c53bfaee61b7829f2903449c71b14f04d8f439b9eb06
+  author: sonnet-5.6
+  solver: luna
+  given: '19'
+  agrees: true
+  note: 'level: medium; x<=-17/3 gives -5x-10>=55/3, so the least integer value is 19'
+  ruling: null
+- item: sat-m-a-05-t1h-027
+  rev: 1
+  hash: 47cf3cebb8aba92e1101540d890db5efbabe491f1325750ccba77bbf663fab0b
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: medium; x>=-4.5 gives 2x+2>=-7, attained at the boundary'
+  ruling: null
+- item: sat-m-a-05-t1h-036
+  rev: 1
+  hash: 016dc3ecc0ec57dd2c9b1cfd6b222912ff6a02b266bda8988a2af86285667bfe
+  author: sonnet-5.6
+  solver: luna
+  given: '-28'
+  agrees: true
+  note: 'level: medium; x>=20/3 makes -3x-8<=-28, attained at the boundary'
+  ruling: null
+- item: sat-m-a-05-t2h-032
+  rev: 1
+  hash: 2bf122e9314e83c1aa88d24a97ed95d9e51e5356f0c33c9437688375abfc3646
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; at least 4n balls costs 44n, so 74n<=225 gives n<=3'
+  ruling: null
+- item: sat-m-a-05-t2m-020
+  rev: 1
+  hash: cb996b914b8c0b823d5f27b179ce2b2855acb754ea9359259edb70ebd0449423
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: easy; (1785-262)/138=11.04..., so sessions round up to 12'
+  ruling: null
+- item: sat-m-a-05-t2m-013
+  rev: 1
+  hash: 025b3f8c72e9bf3877a01083167bb18f306bf888fe4090bf0946386e7ccde7f3
+  author: sonnet-5.6
+  solver: luna
+  given: '30'
+  agrees: true
+  note: 'level: easy; (760-34)/24=30.25, so at most 30 crates'
+  ruling: null
+- item: sat-m-a-05-t1h-017
+  rev: 1
+  hash: 4d7449c81e225ad66fcc9692e47bb62d41d380f0fe41abc273fd25fc17aaac1f
+  author: sonnet-5.6
+  solver: luna
+  given: '26'
+  agrees: true
+  note: 'level: medium; x>-11/3 bounds -5x+8 below 79/3; integer 26 is attained'
+  ruling: null
+- item: sat-m-a-05-t1h-023
+  rev: 1
+  hash: 785814c6c60f74be5a29bc2be3e42110b0b8ecec93ffaec589ec52f27eed3639
+  author: sonnet-5.6
+  solver: luna
+  given: '0'
+  agrees: true
+  note: 'level: medium; x<=3/2 gives 2x-3<=0, attained at x=3/2'
+  ruling: null
+- item: sat-m-a-05-t1h-040
+  rev: 1
+  hash: 29570f146ccb5c7d3493bac7e04dbd94e83bb1a181f4dda5899de0d75965a46c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; parallel bounds leave a gap exactly when k>=6; D reads k>=6'
+  ruling: null
+- item: sat-m-a-05-t1h-013
+  rev: 1
+  hash: fe84317812ba9eee49262c06ac8f45fadb8fcb0b985a0d9fb231047f94f42163
+  author: sonnet-5.6
+  solver: luna
+  given: '23'
+  agrees: true
+  note: 'level: medium; x>23/2 makes 3x-12>22.5, whose least attainable integer is 23'
+  ruling: null
+- item: sat-m-a-05-t1e-022
+  rev: 1
+  hash: 9707a831e60c6f3cce41bd5b7a84d67bcb083261b6d5cb6a0a09da11476717c4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; solving gives -7<x<=-1, and -5 is in that interval.'
+  ruling: null
+- item: sat-m-a-05-t1h-018
+  rev: 1
+  hash: 7be716b980c83496b27cbd3cf83b009af82be4425ad1800fad75f945305c8298
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: medium; x<=8/3 gives -6x+12>=-4, attained at the endpoint.'
+  ruling: null
+- item: sat-m-a-05-t1m-006
+  rev: 1
+  hash: ae81141bcf53f2f78b3c2018fff178d909daa84453f5615a0e6c3e0761222fdb
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; rearranging gives -4<=x<=7, which contains 12 integers.'
+  ruling: null
+- item: sat-m-a-05-t1m-004
+  rev: 1
+  hash: ea11ee09b2ec9431732420f0b58280354052dde87f4bd1469a3132269ab1df95
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: easy; x<=27/8, so the greatest integer x is 3.'
+  ruling: null
+- item: sat-m-a-05-t1m-033
+  rev: 1
+  hash: 8a452472ed7eef4dbb6f7ed8af320721d0b151b06110bd02434bd439de744067
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; x>23/6, so the least integer solution is 4.'
+  ruling: null
+- item: sat-m-a-05-t1m-013
+  rev: 1
+  hash: fc72c82fc985412aca597c89009f92acaa83b89844d438982f2640499e2ff166
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: medium; threshold -20/(a-7)=-5 with positive coefficient gives a-7=4, hence a=11.'
+  ruling: null
+- item: sat-m-a-05-t1m-014
+  rev: 1
+  hash: 3278f7cbffa615b2b8bd66a433f32eb1d94b93e6108187716b36fbf7fd3221d3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; dividing -4x>28 by -4 reverses the sign, giving x<-7.'
+  ruling: null
+- item: sat-m-a-05-t2e-013
+  rev: 1
+  hash: 9ca66094f88d295a1dad0e8f1fe9ee686539750c02ad192da87e5ac4ff965ee1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; admission plus $3 per ride is 12+3r and spending no more than 70 gives 3r+12<=70.'
+  ruling: null
+- item: sat-m-a-05-t2e-006
+  rev: 1
+  hash: 3f2606069813ebfe294a9cc5ac0bcf7150372977cbf2e468d0342eeaeaae3508
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; (-4,-7) satisfies -7>=3(-4)+4=-8 and -7<2(-4)+2=-6.'
+  ruling: null
+- item: sat-m-a-05-t2h-036
+  rev: 1
+  hash: f9a5962f3125178b0d43f799089d8ecc8a5ece1596942383aabecf42c6d6d5ea
+  author: sonnet-5.6
+  solver: luna
+  given: '28'
+  agrees: true
+  note: 'level: medium; 30>4k+1 gives k<=7 and k+30>9 gives k>=-20, totaling 28 integers.'
+  ruling: null
+- item: sat-m-a-05-t2h-030
+  rev: 1
+  hash: e02f779378fd9ac1473b0bc4fc8784c8d10560041427a89361db0f2e4a98abcc
+  author: sonnet-5.6
+  solver: luna
+  given: '0'
+  agrees: true
+  note: 'level: medium; y=16 gives k<23/2 and k>-1, so the least integer k is 0.'
+  ruling: null
+- item: sat-m-a-05-s01
+  rev: 1
+  hash: e9aa2148516198c7e9c33b124362a1b69fdd36fad6b8e054dddb98d218e7d11d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; m≤15 permits 15 or fewer movies.'
+  ruling: null
+- item: sat-m-a-05-t1e-039
+  rev: 1
+  hash: a94700124f1a647cd857de2a751f3a9fb5555517e445c2582388074453bd959d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; add 20 and divide by 5 to get x≤9.'
+  ruling: null
+- item: sat-m-a-05-t2m-005
+  rev: 1
+  hash: 2adf4ced56344bee2adc0d0e85acaa2c675870e23759d872f8f94a3c1f5f051f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at least 9 bouquets and at most 170 stems give the two inequalities.'
+  ruling: null

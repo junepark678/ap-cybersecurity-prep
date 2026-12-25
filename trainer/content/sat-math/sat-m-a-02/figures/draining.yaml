@@ -1,0 +1,19 @@
+schema_version: 1
+id: draining
+kind: function-graph
+title: Water left in a tank
+window:
+  x:
+  - -1
+  - 7
+  y:
+  - -2
+  - 14
+grid:
+  step: 1
+curves:
+- id: line
+  expr: -2*x+12
+  domain:
+  - 0
+  - 6

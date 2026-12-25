@@ -1,0 +1,44 @@
+schema_version: 1
+skill: sat-m-am-02
+rev: 1
+title: Nonlinear equations in one variable
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look at the shape first. A product equal to zero: each factor can be zero. A square alone: take both roots. A quadratic: bring everything to one side, then factor; b² − 4ac counts the real solutions.'
+  - type: paragraph
+    text: 'After squaring both sides or clearing a denominator, put each root back into the first equation. A square root is never negative and a denominator is never zero.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Solve \(\sqrt{x + 6} = x\).'
+    steps:
+      - do: [{type: paragraph, text: 'Square and collect: \(x^{2} - x - 6 = 0\), with roots 3 and −2.'}]
+        why: 'Squaring can add a root that the first equation does not have.'
+      - do: [{type: paragraph, text: 'Test them: \(\sqrt{9} = 3\), but \(\sqrt{4} = 2\), not −2.'}]
+        why: 'The right side equals a square root, so it cannot be negative.'
+    answer: [{type: paragraph, text: '\(x = 3\) only'}]
+  - prompt:
+      - type: paragraph
+        text: 'For what value of \(k\) does \(x^{2} + 8x + k = 0\) have exactly one solution?'
+    steps:
+      - do: [{type: paragraph, text: 'Set \(b^{2} - 4ac\) to zero: \(64 - 4k = 0\).'}]
+        why: 'One solution means the number under the root is zero.'
+      - do: [{type: paragraph, text: 'Solve: \(k = 16\).'}]
+        why: 'Then the left side is the square of x + 4.'
+    answer: [{type: paragraph, text: '16'}]
+traps:
+  - id: sign
+    wrong: 'Read the signs of the factors as the solutions, or lose a sign when terms move.'
+    right: 'A solution makes its factor zero. Put it back and test it.'
+  - id: check
+    wrong: 'Keep a root that fails the first equation, or lose one of the two.'
+    right: 'Test each root; list both cases of a square or an absolute value.'
+  - id: step
+    wrong: 'Stop one step early or use the formula with a piece missing.'
+    right: 'Write b² − 4ac in full, and finish by solving for what is asked.'
+  - id: asked
+    wrong: 'Give one solution, or a constant, where something else is asked.'
+    right: 'Reread the last line: a sum, a product, a constant or the positive root.'
+checks: [sat-m-am-02-s07, sat-m-am-02-s08]
+see_also: []

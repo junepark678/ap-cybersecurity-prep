@@ -56,7 +56,7 @@ You need Android 8 or newer. You do not need Google services or an app store.
 
 The first page asks which programs you are preparing for. Every program is on.
 Turn off the ones you do not need. You may add an exam date: in the three weeks
-up to it, that program gets twice the share of questions.
+up to it, that program counts double when questions are shared out.
 
 If you already use the Trainer on your other device, do not answer yet. Go to
 [Share progress between the two](#share-progress-between-the-two) first.
@@ -98,7 +98,9 @@ Syncthing first, then point the Trainer at the folder.
   `systemctl --user enable --now syncthing`.
 - **Phone:** install **Syncthing-Fork** (from F-Droid, or from the releases
   page of its project) or **BasicSync** (from its releases page). The older app
-  named only “Syncthing” is no longer maintained.
+  named only “Syncthing” is no longer maintained. Open the one you installed and
+  allow what it asks for: access to all files, notifications and running in the
+  background.
 
 The words on Syncthing's buttons differ a little between these.
 
@@ -132,8 +134,7 @@ On the computer:
 1. Open the Trainer, then **Settings** and **Sync**.
 2. Press **Choose folder**. A window named **Choose the sync folder** opens.
 3. Open `Documents`, select `apcy-sync` and press **Choose**.
-4. You see **Up to date.** It means that the folder has everything from this
-   computer. Under **Devices** is this computer.
+4. You see **Up to date.** Under **Devices** is this computer.
 
 On the phone:
 
@@ -188,16 +189,17 @@ A *pack* is one file of questions that you write. It needs the sync folder.
 
 1. Copy the shortest example from [Writing a question pack](trainer-packs.md)
    into a plain text file.
-2. Name it with small letters and digits only, ending in `.json`, for example
+2. Name it with 1 to 24 small letters and digits, ending in `.json`, for example
    `tonight.json`. Inside, `id` must be the same word, and each question's id
    looks like `x-tonight-001`.
 3. Change the words to your own. Keep to plain characters: no curly quotes.
    `skill` says which skill a question is for; the ids are in
-   [skills.json](../trainer/skills.json).
+   [skills.json](../trainer/skills.json). <!-- trainer-prefixes:start -->In this release they start with `cy-`, `sat-rw-` or `sat-m-`.<!-- trainer-prefixes:end -->
 4. In the sync folder, make a folder named `packs` and put the file there.
 5. Open **Settings** and **Question packs**. Under **Loaded** you see the file
-   and how many questions it has. Under **Not loaded** you see why not. A file
-   that Syncthing is still copying is under **Still arriving**.
+   and how many questions it has. Under **Not loaded** you see why not. It can
+   take a minute. A file that is not whole, or that lacks a comma, quote or
+   bracket, is under **Still arriving** for ten minutes.
 
 Questions from a pack are marked **Extra question**. To remove them, delete the
 file.
@@ -224,6 +226,29 @@ Answers you bring in from a mock exam count half.
 
 ## When something looks wrong
 
+While you use the Trainer, on any of its pages. The rows about losing an answer
+come first.
+
+| The Trainer says | What to do |
+| --- | --- |
+| This answer is not saved yet. Do not close the app. | Free some space on this device, then press **Try again**. If you close the app first, this answer is lost. |
+| Your last answer is not saved. If the app closes before it is, that answer is lost. | Press **Stay**. Free some space, then press **Try again**. |
+| Your last answer or change is not saved yet. Do not close the app. | Free some space, then press **Try again**. |
+| The end of this set is not saved yet. | Free some space, then press **Try again**. Your answers are saved. |
+| This change is not saved yet. | On **Settings**, press **Try again**. |
+| Your progress could not be opened. Nothing was deleted. | Press **Try again**. If it stays, free some space and restart the device. Do not uninstall the app or delete its files: that deletes your progress. |
+| The set did not start, because it could not be saved.<br>The questions did not start. | Free some space, then press **Try again**. |
+| The set length could not be saved. | Free some space, then choose the length again. |
+| This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Leave** and start a new set. |
+| This question is not in this version of the app. Leave, and start a new set. | Do that. The question came from a pack that is gone, or from another version. |
+| No program is switched on. | Turn one on in **Settings**. |
+| There are no questions for the programs that are switched on.<br>There are no sheets for the programs that are switched on. | Turn on another program in **Settings**. |
+| This copy of the app has no Trainer questions. | Ask the person who gave you the file for another one. |
+| The star could not be saved.<br>The flag could not be saved.<br>The reset could not be saved. Everything still counts.<br>Not every question could be saved. | Free some space, then press **Try again**. The last one is about mock exam results. |
+| This sheet could not be loaded.<br>The question could not be opened.<br>The mock exams could not be read. Nothing was changed. | Press **Try again**. If it stays, restart the app. |
+| This sheet is not in this version of the app. | Choose another under **Sheets**. If your other device has it, [update](#update) this one. |
+| Not listed: … that this copy of the app cannot read. | [Update](#update) the app. Those mock exams stay as they are. |
+
 Messages about the folder are on **Settings**, **Sync**. Some also show on
 **Start**, with a button that takes you there.
 
@@ -237,22 +262,20 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | Some progress from … has not arrived (… records). Syncthing may still be copying. | Open Syncthing on both devices and wait. If it stays, press **Write everything I have** on the other device. |
 | Some progress from … has not arrived (1 record). Syncthing may still be copying. | The same as above. |
 | You chose a sync folder. It is not in use yet. | Press **Look at it**, then **Use this folder**, **Choose another** or **Do not sync**. |
-| The sync folder is not there. Your progress is safe on this device. | Press **Choose folder** and pick the folder again. If it was deleted, make it first: the Trainer fills it again. |
+| The sync folder is not there. Your progress is safe on this device. | If the folder still exists, press **Choose folder** and pick it again. If it was deleted, make it again. Then, in Syncthing on this device, remove the folder and accept it again when the other device offers it, with the same path. Until you do, Syncthing says “folder marker missing” and copies nothing. Then press **Choose folder**: the Trainer fills it again. |
 | Android withdrew access to the folder. Your progress is safe on this device. | Press **Allow again** and pick `apcy-sync`. |
 | This app may not open the sync folder. Your progress is safe on this device. | Check that your user may read and change the folder, then press **Choose folder**. |
 | Could not write to the folder. Will try again. | Press **Details** and see the lines below. |
 | Progress from the folder could not be saved on this device. Will try again. | Free some space on this device. Press **Details** for more. |
 | The app can read the folder but may not change it. Check the permissions of the folder. | Let your user change the folder. On the phone, choose the folder again. |
 | The disk is full. Free some space on this device. | Delete files you do not need. |
-| The system reported an error with the disk or the folder. | Choose a folder on the device itself, not on a USB stick or network drive. Restart the app. |
+| The system reported an error with the disk or the folder. | Choose a folder on the device itself, not on a USB stick or network drive. If nothing is waiting to be saved, restart the app. |
 | Your progress is saved on this device in the meantime. | Nothing is lost. |
 | What this device already had is safe, and the new files stay in the folder. | Nothing is lost. Free some space, and the Trainer reads them again. |
 | Last time it worked: …. | For your information. |
 | It has not worked since the app was opened. | Check the folder and its permissions. |
 | Another device uses a newer Trainer. Its new records are kept but not counted here. | [Update](#update) this device. |
 | This device’s clock looks wrong. Review dates may be off. | Set the date and time to automatic in the system's settings. |
-| Your last answer or change is not saved yet. Do not close the app. | Free some space, then press **Try again**. |
-| This change is not saved yet. | On **Settings**, press **Try again**. |
 | This day has passed. | Change or remove that exam date. |
 | No other device has written here yet. If one has, check that you chose the same folder on both, not one above or inside it. | Check that both Trainers use `apcy-sync` and that Syncthing shows the folder as up to date on both. |
 | It already holds progress. If you use it, that progress is added to yours. | Press **Use this folder**. |
@@ -266,6 +289,8 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | The folder chooser did not open. | Press **Try again**. If it fails, restart the app. |
 | Syncing could not be stopped. The folder is still in use. | Press **Try again**. If it fails, restart the app. |
 | This copy of the app runs in a browser, which cannot open a sync folder. Progress stays in this browser. | Use the AppImage or the APK. |
+| This device now has your progress from …. | Nothing. Press **OK**, or start a set. |
+| The licences could not be opened. | Press **Try again**. If it fails, restart the app. |
 | The pack with your last question has not loaded yet. Try Continue later, or start a new set. | Wait for Syncthing, or start a new set. |
 
 On **Settings**, **Question packs**:
@@ -273,14 +298,14 @@ On **Settings**, **Question packs**:
 | The Trainer says | What to do |
 | --- | --- |
 | No packs yet. | Nothing, unless you added one. Then check that it is in `packs` inside the sync folder and that its name is small letters and digits ending in `.json`. |
-| It is not complete yet. The app waits ten minutes for the rest. | Wait. The file then loads, or the app says why not. |
+| It is not complete yet. The app waits ten minutes for the rest. | Wait. The file then loads, or the app says why not. If you wrote it yourself, look for a missing comma, quote or bracket. |
 | It is larger than 1 MB. | Split it into two packs. |
 | Only 20 packs load at once. Remove one to make room. | Delete a pack you no longer need. |
 | It is cut short or not valid JSON. Copy it again. | Copy the file again. If you wrote it yourself, look for a missing comma, quote or bracket. |
 | The file could not be read from the folder. | Check its permissions and copy it again. |
 | It holds letters or symbols that are not plain ASCII. Replace curly quotes and accented letters with plain ones, or write them as `\u` escapes. | Do that, also for long dashes. |
 | The name “…” appears twice in one place. | Remove one of the two. |
-| It is not a question pack that this version of the app reads. | Start from the example: `format` must be `1`. |
+| It is not a question pack that this version of the app reads. | Start from the example. The top of the file has exactly `format`, `id`, `items` and `sheets`; `format` is `1` and `sheets` is `[]`. |
 | The pack calls itself “…” and the file is named “…”. The two must match. | Make `id` and the file name the same. |
 | It holds … questions. A pack holds 500 at most. | Split it. |
 | It holds no questions. | Add at least one under `items`. |
@@ -307,7 +332,9 @@ Other troubles:
   no error. On the phone, check the battery setting above. Then check that both
   Trainers name the same folder under **Location** on **Sync**.
 - **The other device is missing older answers**, or you emptied the folder.
-  Press **Write everything I have** on the device that has them.
+  Press **Write everything I have** on the device that has them. If the folder
+  itself was deleted, first follow the row **The sync folder is not there**
+  above.
 - **The Trainer on the phone says the system WebView is too old.** Update
   Android System WebView, or the phone's system.
 
@@ -324,11 +351,14 @@ flags, and each device's name. It sends none of it anywhere.
 | Phone: the app's private storage | Trainer progress, settings, the chosen folder. It is left out of backups and phone transfers. |
 | Both: the sync folder | `v1/`: answers, results and settings of every device. `reports/`: each device's weak skills, last missed questions and goals. `packs/`: your packs. `app/`: new APK files, if someone puts them there. |
 
-**Settings**, **Reset progress** makes old answers stop counting. It does not
-delete them.
+**Settings**, **Reset progress** makes old answers stop counting, here and on
+every device you sync with. They stay in the files, but you cannot make them
+count again.
 
-To save your Trainer record as a file first, on the computer open **Skills**,
-**Activity** and press **Save to Downloads**.
+To keep a copy of your Trainer record to read, on the computer open **Skills**,
+**Activity** and press **Save to Downloads**. The app cannot load this file
+again, so it is not a backup. To move to a new device, share progress with it
+first.
 
 To remove everything:
 
@@ -342,6 +372,9 @@ To remove everything:
    ```sh
    rm -r ~/.local/share/dev.apcyprep.practice ~/.cache/dev.apcyprep.practice
    ```
+
+   If you started it with `--appimage-extract-and-run`, also delete the folders
+   in `/tmp` whose names start with `appimage_extracted_`.
 
 4. On the phone, uninstall **Trainer**. Delete the APK file.
 5. Delete any files you saved in `Downloads`.

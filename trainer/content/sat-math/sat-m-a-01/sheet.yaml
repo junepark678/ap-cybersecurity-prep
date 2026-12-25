@@ -1,0 +1,48 @@
+schema_version: 1
+skill: sat-m-a-01
+rev: 1
+title: Linear equations in one variable
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First look at what is asked: x, an expression, or a constant. If the expression is a multiple of one side, no solving is needed. Otherwise clear fractions and brackets, gather x on one side and numbers on the other, and divide.'
+  - type: paragraph
+    text: 'For the number of solutions, simplify both sides completely, then compare. Different x terms: one solution. Same x terms, different numbers: none. Both the same: infinitely many.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Solve \(\frac{x + 1}{2} = \frac{2x - 4}{3}\).'
+    steps:
+      - do: [{type: paragraph, text: 'Multiply both sides by 6: \(3(x + 1) = 2(2x - 4)\).'}]
+        why: 'Six clears both denominators at once, and each numerator stays in brackets.'
+      - do: [{type: paragraph, text: 'Multiply out: \(3x + 3 = 4x - 8\).'}]
+        why: 'The number outside reaches every term inside.'
+      - do: [{type: paragraph, text: 'Gather terms: \(11 = x\).'}]
+        why: 'Each term that crosses the equals sign changes its sign.'
+    answer: [{type: paragraph, text: '\(x = 11\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'For which \(k\) does \(k(x + 2) + 3x = 8x + 7\) have no solution?'
+    steps:
+      - do: [{type: paragraph, text: 'Collect the left side: \((k + 3)x + 2k = 8x + 7\).'}]
+        why: 'The x terms can be compared only when each side has one.'
+      - do: [{type: paragraph, text: 'Match the x terms: \(k + 3 = 8\), so \(k = 5\).'}]
+        why: 'Different x terms would give one solution.'
+      - do: [{type: paragraph, text: 'Check the numbers: \(2k = 10\), which is not 7.'}]
+        why: 'If they matched as well, every x would work instead.'
+    answer: [{type: paragraph, text: '\(k = 5\)'}]
+traps:
+  - id: lost-sign
+    wrong: 'Move a term across the equals sign and keep its sign.'
+    right: 'Do the same operation to both sides and write it down.'
+  - id: partial-step
+    wrong: 'Multiply or divide one term and leave the others, or leave a charge out.'
+    right: 'Apply the step to every term, and check each number in the story is used.'
+  - id: other-quantity
+    wrong: 'Give x, or one part of the story, when something else is asked.'
+    right: 'Reread the last sentence before you answer.'
+  - id: early-match
+    wrong: 'Decide from one pair of terms before both sides are simplified, or skip the numbers.'
+    right: 'Simplify first, then compare the x terms and then the numbers.'
+checks: [sat-m-a-01-s03, sat-m-a-01-s04]
+see_also: []
