@@ -712,7 +712,7 @@ def _solve_typed(q: Printed) -> Fraction:
     if found := TERMS_Q.fullmatch(question):
         _, size = _sizes(q)
         tolerance = _number(found[1])
-        return Fraction(next(n for n in range(1, 100000) if size(n + 1) < tolerance))
+        return Fraction(next(n for n in range(1, 2000) if size(n + 1) < tolerance))
     with mpmath.workdps(60):
         coefficients = _coefficients(q, 16)
         if found := DEGREE_Q.fullmatch(question):
