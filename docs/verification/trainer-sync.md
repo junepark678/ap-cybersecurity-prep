@@ -137,14 +137,11 @@ The set-up steps of the Sync page then left out that the offer arrives as an And
 
 Whether Android refuses `Android/data` and `Android/obb` was not checked. BasicSync was not tried. The offer and the picker were looked at once, outside the proof script.
 
-### Messages that differ from the decision record
+### Messages against the decision record
 
-Compared with the table in section 3.7 of `docs/decisions/0010-trainer.md`:
+The words on screen were compared with the table in section 3.7 of `docs/decisions/0010-trainer.md`. The table had one row for no permission on every device, no action beside the wrong clock and one wording for an unsaved answer. It now says what the app says.
 
-- No permission on the desktop: the app says "This app may not open the sync folder. Your progress is safe on this device." with "Choose folder". The table has one row for no permission, with the Android words and "Allow again".
-- Wrong clock: the words are the table's. The line on Start also has a "Look at it" button, where the table gives no action.
-
-No step produced the messages for a gap, a newer version, an unsaved answer or a folder that Syncthing does not sync. For the unsaved answer the app's words also differ from the table's.
+No step produced the messages for a gap, a newer version, an unsaved answer or a folder that Syncthing does not sync.
 
 ## Other things seen
 
