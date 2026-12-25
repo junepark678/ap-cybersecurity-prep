@@ -100,7 +100,7 @@ describe('the sentence above the skills', () => {
 describe('continuing a set', () => {
   it('says how far the set got', () => {
     const open = learner('interrupted').openSets.get(DEVICE)!;
-    expect(resumeWords(open).name).toBe('Continue, 4 done');
-    expect(resumeWords({ ...open, done: [] }).name).toBe('Continue, none done yet');
+    expect(resumeWords(open, index).name).toBe('Continue, 4 done');
+    expect(resumeWords({ ...open, done: [] }, index).name).toBe('Continue, none done yet');
   });
 });

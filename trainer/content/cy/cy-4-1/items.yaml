@@ -1,0 +1,612 @@
+schema_version: 1
+skill: cy-4-1
+items:
+- id: cy-4-1-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A theater’s box office files were erased at 09:00 on opening night. The code that did it had
+      sat on the computer since spring, doing nothing until that date.
+  stem:
+  - type: paragraph
+    text: What kind of malware is this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A worm
+      feedback: A worm spreads from machine to machine on its own. Nothing here says the code spread.
+      trap: one-clue
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A logic bomb
+      feedback: It waited for a set condition, here a date, and then did its damage.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A rootkit
+      feedback: A rootkit controls much of the operating system while hiding. Sitting unnoticed is not
+        enough to make code one.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Ransomware
+      feedback: Ransomware locks files and asks for payment. These were erased, and nothing was demanded.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: 'What names this code is its trigger: it stayed idle until the chosen day.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: Left alone at a law office’s reception, a visitor restarted the computer from their own USB
+      stick and read its files without knowing any password.
+  stem:
+  - type: paragraph
+    text: Which weakness made this possible?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Autorun left on for removable drives
+      feedback: Autorun starts a program when a drive is put into a running computer. Here the computer
+        was restarted from the stick.
+      trap: half-route
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Local account passwords that are too short
+      feedback: No password was guessed. A longer one would not have been asked for.
+      trap: half-route
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Unprotected BIOS or UEFI startup settings
+      feedback: The settings let the machine start from outside media, so the installed system and its
+        sign-in were never in charge.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A host firewall that lacks inbound rules
+      feedback: A firewall filters network traffic. The visitor sat at the machine and used a stick.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: Sign-in protection belongs to the installed operating system. Startup firmware runs before it,
+      so who may change the boot choice matters.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s03
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A full scan of the files on a veterinary clinic’s computer finds nothing. Yet the computer’s
+      own scripting tool is running commands, held in memory, that arrived from a web page and are contacting
+      an outside address.
+  stem:
+  - type: paragraph
+    text: What kind of malware is this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Rootkit
+      feedback: A rootkit takes control of the operating system and hides itself. Here an ordinary tool
+        is being misused in plain sight.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Trojan
+      feedback: A trojan is a program that poses as something useful. Nobody installed a disguised program
+        here.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Virus
+      feedback: A virus rides in a file that someone opens or runs. No infected file is involved here.
+      trap: one-clue
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Fileless malware
+      feedback: It runs in memory and borrows a tool already on the machine, so a scan of saved files
+        has little to find.
+  explanation:
+  - type: paragraph
+    text: 'The two clues go together: nothing saved for the scanner to match, and a built-in tool doing
+      the work from memory.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A parcel depot rates a flaw on its sorting computer High. It can be exploited from the public
+      Wi-Fi, and the computer holds recipients’ addresses and runs the sorting belt. The depot’s rule:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: an attack is likely and could expose private data or stop essential work'
+    - 'Moderate: the same harm, but an attack is unlikely'
+    - 'Low: little harm would follow, even from a successful attack'
+  stem:
+  - type: paragraph
+    text: Which pair of changes would justify rating it Low?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The addresses move elsewhere, and the belt gets its own controller
+      feedback: Both sources of harm are gone, so little would follow even from a successful attack.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The addresses move elsewhere, and using the flaw now takes rare skill
+      feedback: The belt still depends on this computer, so the harm could still be serious. A less likely
+        attack makes this Moderate.
+      trap: half-rating
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The belt gets its own controller, and public Wi-Fi is cut off from the computer
+      feedback: The addresses are still there to be exposed. A less likely attack makes this Moderate,
+        not Low.
+      trap: half-rating
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Public Wi-Fi is cut off from the computer, and using the flaw now takes rare skill
+      feedback: Both changes make an attack less likely, which is Moderate. The harm from a successful
+        one is as serious as before.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: Low asks what would be lost if the attack succeeded. The data and the belt each keep that loss
+      serious, so both have to leave.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A tailor installs a free program for viewing sewing patterns. It shows patterns as promised.
+      The shop later finds that it also sends an outside address whatever is typed, and a picture of the
+      screen each minute.
+  stem:
+  - type: paragraph
+    text: Which description fits the program?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A worm carrying spyware
+      feedback: The watching fits. A worm spreads itself to other machines, and this one was installed
+        by the tailor.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A trojan carrying ransomware
+      feedback: The disguise fits. Ransomware locks files and demands payment, and neither happens here.
+      trap: one-clue
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: A trojan carrying spyware
+      feedback: 'It was installed for a useful purpose it really serves, which hides a second job: reporting
+        what the user does.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A worm carrying ransomware
+      feedback: Nothing here spreads by itself, and nothing is locked for payment.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: 'Two questions name it: how did it get in, and what does it do once there?'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.1.A
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A choir’s office has four computers. Staff read email on a laptop and a desktop. A small old
+      PC under the desk hands each computer its IP address at start-up. A new, fast PC is used for video
+      editing.
+  stem:
+  - type: paragraph
+    text: Which computer is acting as a server to the others?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The small old PC
+      feedback: It answers requests from the other computers by giving out addresses, which is the DHCP
+        service.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The video editing PC
+      feedback: Power does not make a server. Nothing says other computers ask it for anything.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The staff desktop
+      feedback: It is used by a person to read email, which makes it a client of the mail service.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The staff laptop
+      feedback: It asks for an address and for mail, so it is on the asking side.
+  explanation:
+  - type: paragraph
+    text: 'A server is a role in an exchange: the computer that answers. Size and age do not decide it.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: 'An architect’s office was empty overnight. The morning log:'
+  - type: log
+    rows:
+    - n: 1
+      text: 01:00 draft-pc  unknown program starts
+    - n: 2
+      text: 01:12 draft-pc  copies it to plan-pc
+    - n: 3
+      text: 01:20 plan-pc   copies it to desk-pc
+  - type: paragraph
+    text: By morning the files on all three are scrambled, and a note on each screen asks for payment
+      to unlock them.
+  stem:
+  - type: paragraph
+    text: Which description fits?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A virus carrying ransomware
+      feedback: The payment demand fits. A virus waits for someone to run its host file, and nobody was
+        there.
+      trap: one-clue
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A worm carrying ransomware
+      feedback: It moved from machine to machine with nobody acting, then locked files and asked for money.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A worm carrying a logic bomb
+      feedback: The spreading fits. No date or condition is shown setting off the damage, and the note
+        asks for payment.
+      trap: one-clue
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A virus carrying a logic bomb
+      feedback: Nobody ran an infected file, and no waiting trigger is shown.
+      trap: one-clue
+  explanation:
+  - type: paragraph
+    text: How it spread and what it did are separate labels. One incident can need both.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A family computer’s task list and file browser show nothing odd, yet the router records it sending
+      data all night. After a start from a clean USB drive, a scan of the computer’s disk finds a program
+      that the task list and the file browser had not shown.
+  stem:
+  - type: paragraph
+    text: What kind of malware is this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Fileless malware
+      feedback: Fileless malware works from memory with tools already present. This is a program saved
+        on the disk.
+      trap: one-clue
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A trojan
+      feedback: A trojan is named for posing as something useful. Nothing here says how it got in or what
+        it posed as.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A keylogger
+      feedback: A keylogger records keystrokes. Nothing says what is being sent.
+      trap: one-clue
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: A rootkit
+      feedback: It controls what the operating system shows, so the machine’s own tools leave it out.
+  explanation:
+  - type: paragraph
+    text: The deciding clue is that the system’s own view was altered. Looking from outside the system
+      revealed what it left out.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.1.C
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: 'A cinema’s lobby kiosk is on the public Wi-Fi. A check of its services and host firewall shows:'
+  - type: table
+    columns:
+    - Service
+    - State
+    - Firewall
+    rows:
+    - - File sharing
+      - listening
+      - blocks
+    - - Remote help
+      - listening
+      - allows any
+    - - Print sharing
+      - stopped
+      - allows any
+    - - Web preview
+      - stopped
+      - blocks
+  stem:
+  - type: paragraph
+    text: Which service can someone on the public Wi-Fi reach?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: File sharing
+      feedback: It is listening, but the firewall stops the connection before it arrives.
+      trap: half-route
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Remote help
+      feedback: It is running to receive connections, and the firewall lets them in.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Print sharing
+      feedback: The firewall would let traffic in, but no service is running to answer it.
+      trap: half-route
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Web preview
+      feedback: Nothing is listening, and the firewall blocks it too.
+      trap: half-route
+  explanation:
+  - type: paragraph
+    text: Reaching a service takes both a program listening and a path that lets traffic through.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-1-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.1.D
+    code: 1.C
+  passage:
+  - type: paragraph
+    text: 'A recreation center rates each device by this rule:'
+  - type: list
+    style: unordered
+    items:
+    - 'High: an attack is likely and the harm serious'
+    - 'Moderate: one of those two, not both'
+    - 'Low: unlikely, with little harm'
+  - type: list
+    style: ordered
+    items:
+    - 'Booking kiosk: known flaw, on open Wi-Fi, holds card details'
+    - 'Payroll PC: attack takes a key to the office and rare skill'
+    - 'Spare screen: unplugged in a storeroom, shows class times'
+    - 'Pool tablet: locked in a cabinet, holds the public schedule'
+  stem:
+  - type: paragraph
+    text: Which finding rates Moderate?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The booking kiosk
+      feedback: 'Open Wi-Fi with a known flaw is likely, and card details are serious: High.'
+      trap: half-rating
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The payroll PC
+      feedback: 'Payroll data makes the harm serious, while the key and skill make an attack unlikely:
+        one of the two.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The spare screen
+      feedback: It is hard to get at and holds public times, so it is Low.
+      trap: half-rating
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The pool tablet
+      feedback: A locked cabinet and public data give Low on both counts.
+      trap: half-rating
+  explanation:
+  - type: paragraph
+    text: Judge likelihood and harm separately, then combine them. A serious asset that is hard to get
+      at lands in the middle.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

@@ -191,13 +191,16 @@ export async function play(seed: number): Promise<Outcome> {
     }
     if (roll === 1) return { type: 'flag', item, rev: 1, reason: 'wrong', on: random.chance(0.6) };
     if (roll === 2) {
-      const on = () => ({ on: random.chance(0.8), exam: null });
-      return { type: 'prefs', programs: { cy: on(), bc: on(), 'sat-rw': on(), 'sat-math': on() }, minutes: 5, stars: [skill] };
+      const program = random.pick(['cy', 'bc', 'sat-rw', 'sat-math'] as const);
+      return random.pick<NewEvent>([
+        { type: 'prefs', programs: { [program]: { on: random.chance(0.6) } } }, { type: 'prefs', stars: { [skill]: random.chance(0.6) } },
+        { type: 'prefs', minutes: random.pick([5, 10, 20]), programs: { [program]: { exam: random.pick([null, '2027-05-12']) } } }
+      ]);
     }
     // The same few mock questions, so that two devices often import the same one.
     if (roll < 5) {
       const question = random.below(5);
-      return { type: 'evidence', id: `${'e'.repeat(31)}${question}`, attempt: 'mock-1', question: `q${question}`, skill: SKILLS[question], d: 'm', ok: true };
+      return { type: 'evidence', id: `${'e'.repeat(31)}${question}`, attempt: 'mock-1', form: 'mock', question: `q${question}`, skill: SKILLS[question], d: 'm', ok: true, taken: null };
     }
     return {
       type: 'answer', set: (++serial).toString(16).padStart(32, '0'), n: 1, item, rev: 1, skill, d: random.pick(['e', 'm', 'h']),

@@ -27,7 +27,7 @@ export type SittingOptions = {
   intro?: boolean;
 };
 
-function scripted(pack: QuestionPackage, id: string, clock: { now(): number }) {
+export function scripted(pack: QuestionPackage, id: string, clock: { now(): number }) {
   const engine = createEngine({ clock, newId: () => id, getQuestions: exam => (exam === pack.exam ? pack : undefined) });
   const send = (command: Command) => {
     const result = engine.dispatch(command);

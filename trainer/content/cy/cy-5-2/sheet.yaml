@@ -1,0 +1,48 @@
+schema_version: 1
+skill: cy-5-2
+rev: 1
+title: Policies, Access Models and File Permissions
+minutes: 6
+key_idea:
+  - {type: paragraph, text: "Data: is it stored (at rest), moving (in transit) or open (in use)? Why was it collected? For a card payment: PCI (PCI DSS). For care or its bill: PHI (HIPAA). Otherwise, if it identifies someone: PII (Privacy Act; COPPA under 13)."}
+  - {type: paragraph, text: "Policy: algorithms and keys are cryptography; tests and repair deadlines are web application security."}
+  - {type: paragraph, text: "Model: what decided? The job: role-based. The object’s owner: discretionary. Assigned levels: mandatory (Bell-LaPadula: no read up, no write down). A condition: rule-based. Give least privilege."}
+  - {type: paragraph, text: "Linux: one triplet applies to a caller: owner, else group, else others. r=4, w=2, x=1. chmod g+r adds, g-r removes. A listing ending in +: run getfacl; the mask caps named users and groups."}
+worked:
+  - prompt:
+      - {type: paragraph, text: "Three records: a dental office’s bill to a patient for a filling, the card number and expiry date a gift shop took for a sale, and a club’s list of members’ birthdays. Which is PII, which PHI and which PCI?"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Take the bill. It ties a named person to a treatment and its payment."}
+        why: "Data about health care, or payment for it, is PHI, which HIPAA covers."
+      - do:
+          - {type: paragraph, text: "Take the card number and date. They were collected to process a payment."}
+        why: "That is PCI, which the card industry’s standard, PCI DSS, governs."
+      - do:
+          - {type: paragraph, text: "Take the birthdays. They identify members and say nothing about care or cards."}
+        why: "Data that identifies a person, outside those two uses, is plain PII."
+    answer:
+      - {type: paragraph, text: "Bill: PHI. Card details: PCI. Birthdays: PII."}
+  - prompt:
+      - {type: paragraph, text: "A script’s owner must read, edit and run it. Its group must read and run it. Others get nothing. Which is it: chmod 750, 570, 755 or 770?"}
+    steps:
+      - do:
+          - {type: paragraph, text: "Add up each class. Owner: 4 + 2 + 1 = 7. Group: 4 + 1 = 5. Others: 0."}
+        why: "The digits run owner, group, others, with read 4, write 2 and execute 1."
+      - do:
+          - {type: paragraph, text: "Check each rival. 570 swaps owner and group. 755 lets others read and run it. 770 lets the group edit it."}
+        why: "Each differs from the requirement in one class."
+    answer:
+      - {type: paragraph, text: [{code: "chmod 750"}]}
+traps:
+  - id: wrong-triplet
+    wrong: "Judging a file by a triplet that is not the deciding one, or stopping before checking them all."
+    right: "For one caller, one triplet applies: owner, else group, else others. A rule about everyone needs all three checked."
+  - id: model-by-clue
+    wrong: "Naming a model from the role that is mentioned, or from how strict a refusal sounds."
+    right: "Ask what decided: the job, the owner, assigned levels, or a condition checked on the request."
+  - id: gut-over-rule
+    wrong: "Answering from what sounds urgent, weak or harmless before reading the printed rule."
+    right: "Take the rule line by line: the rating before the deadline, everything in the file before its label."
+checks: [cy-5-2-s02, cy-5-2-s03, cy-5-2-s04]
+see_also: []

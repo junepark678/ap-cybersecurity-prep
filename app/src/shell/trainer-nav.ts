@@ -1,10 +1,15 @@
-import type { Destination, ProgressPlace } from '../screens/trainer';
+import type { Destination, GoalsPlace, ProgressPlace, SheetPlace } from '../screens/trainer';
 
-/** Where the Trainer is: one of its destinations, a page opened from one, the Sync page or the running set. */
-export type Place = Destination | ProgressPlace | 'sync' | 'set';
+/** Where the Trainer is: one of its destinations, a page opened from one, the Sync page or the running set. `join` is
+ * the Sync page as a new learner meets it, which leads back to Start once a folder is in use. */
+export type Place = Destination | ProgressPlace | GoalsPlace | SheetPlace | 'sync' | 'join' | 'set';
 const DESTINATIONS: readonly Place[] = ['start', 'skills', 'sheets', 'settings'];
-/** A set and its end are one stop: Back never leads into a set that is over, nor to the end of an earlier one. */
-const isSitting = (place: Place): boolean => place === 'set' || place.startsWith('summary/');
+export const isDestination = (place: Place): boolean => DESTINATIONS.includes(place);
+/**
+ * A set and its end are one stop: Back never leads into a set that is over, nor to the end of an earlier one. The page
+ * that begins a focus session is the same stop, so Back does not offer to begin it again.
+ */
+const isSitting = (place: Place): boolean => place === 'set' || place === 'focus' || place.startsWith('summary/');
 
 /**
  * The Trainer's own history. `back` is the one way back for the browser, Android's Back (#543) and Escape: from the
@@ -31,7 +36,7 @@ export function createTrainerNav(leave?: () => void): TrainerNav {
     place: () => trail[trail.length - 1] ?? 'start',
     go(place) {
       if (place === nav.place()) return;
-      move(place === 'start' ? [] : DESTINATIONS.includes(place) ? [place] : [...isSitting(place) ? trail.filter(at => !isSitting(at)) : trail, place]);
+      move(place === 'start' ? [] : isDestination(place) ? [place] : [...isSitting(place) ? trail.filter(at => !isSitting(at)) : trail, place]);
     },
     back() {
       if (guard?.()) return true;

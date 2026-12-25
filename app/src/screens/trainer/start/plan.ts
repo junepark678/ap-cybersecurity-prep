@@ -1,6 +1,8 @@
+import { placementLength } from '../welcome/placement';
 import type { LearnerState, OpenSet, PoolEntry, Program, Skill, SkillState, TrainerIndex } from '../../../trainer/types';
 import { programsWithQuestions } from '../../../trainer/picker';
 import { fill } from '../../../text/trainer';
+import { goalsText } from '../../../text/trainer-goals';
 import { startText } from '../../../text/trainer-start';
 
 /*
@@ -80,7 +82,11 @@ export function startWords({ due, weak, fresh, stretch }: Outlook, minutes: numb
   return { action, holds, name: `${action}: ${holds}` };
 }
 
-export function resumeWords({ done }: OpenSet): ActionWords {
+export function resumeWords({ done, plan }: OpenSet, index: TrainerIndex): ActionWords {
+  if (plan.mode === 'placement' && plan.program) {
+    const holds = fill(goalsText.placementProgress, { count: done.length, of: placementLength(index, plan.program) });
+    return { action: goalsText.placementResume, holds, name: `${goalsText.placementResume}, ${holds}` };
+  }
   const holds = done.length ? fill(startText.done, { count: done.length }) : startText.noneDone;
   return { action: startText.resume, holds, name: `${startText.resume}, ${holds}` };
 }

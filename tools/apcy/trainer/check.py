@@ -35,7 +35,7 @@ from apcy.dupes import trainer as similar
 from apcy.guard import APP_MARKS
 from apcy.mathtex import check_math_text, check_tex
 from apcy.schemas import format_path, validator
-from apcy.trainer import lock, review
+from apcy.trainer import distract, lock, review
 from apcy.trainer.load import Bank, Item, Report, Skill, load, read_yaml
 from apcy.versioned import MATH_DELIMITER, enterable_numeric_key
 
@@ -119,6 +119,8 @@ STATS_MINIMUM = 20
 RW_TARGET = 60  # hand-written questions for each Reading and Writing skill (ADR 0010 section 2.8)
 LEVEL_SHARE_PERCENT = 25  # of the target, for each level of a skill that has reached it
 LONGEST_KEY_PERCENT = 35
+# A " / " that is not between two digits.
+RUN_IN = re.compile(r"(?<!\d) / | / (?!\d)")
 # The repository's own limit for Cybersecurity keys, counted over a unit as for the drills.
 CYBER_LONGEST_KEY_PERCENT = content_lint.KEY_LONGEST_LIMIT_PERCENT
 NAME_WORD = r"[A-Z][a-zé]+(?:[-’'][A-Z]?[a-zé]+)?"
@@ -650,6 +652,7 @@ def _level_shares(skill: Skill, stats: dict[str, Any], report: Report) -> None:
 
 
 def _balance(bank: Bank, skill: Skill, report: Report) -> None:
+    _shape(skill, report)
     path = f"{skill.path}/items.yaml"
     if skill.program == "cy":
         unit = [
@@ -679,6 +682,45 @@ def _balance(bank: Bank, skill: Skill, report: Report) -> None:
             )
 
 
+def _run_in_choices(lists: Iterator[tuple[str, Any]]) -> Iterator[str]:
+    """The paragraphs of a worked example that hold choices run together with " / "."""
+    for field, value in lists:
+        if field.startswith("worked["):
+            for here, block in blocks.iter_blocks(value, field):
+                text = str(block.get("text", ""))
+                if block.get("type") == "paragraph" and len(RUN_IN.findall(text)) > 1:
+                    yield here
+
+
+def _shape(skill: Skill, report: Report) -> None:
+    """A template's keys win at no rule of shape in ``distract.RULES`` more often than chance
+    explains, at any level or over all of them (ADR 0010, C33): at most n/4 + 3·√(3n)/4 of n."""
+    asked: dict[tuple[str, str], list[list]] = defaultdict(list)
+    for item in skill.of("template"):
+        answer = item.data["answer"]
+        if answer["kind"] != "choice":
+            continue
+        options = sorted(answer["options"], key=lambda option: not option["correct"])
+        template = item.id.rsplit("-", 2)[1][:-1]  # bc-u3-chain-t1e-001 is of t1
+        for level in (item.data["difficulty"], "all levels"):
+            asked[template, level].append([option["content"] for option in options])
+    for (template, level), questions in asked.items():
+        count = len(questions)
+        limit = count / 4 + 3 * (3 * count) ** 0.5 / 4
+        for rule, score in distract.RULES:
+            wins = 0.0
+            for options in questions:
+                scores = score(options)
+                if scores[0] == max(scores):  # the key is first; a tie is shared
+                    wins += 1 / scores.count(scores[0])
+            if wins > limit:
+                report.add(
+                    f"{skill.path}/items.yaml",
+                    f"{template} {level}: picking {rule} finds {wins:.1f} of {count} keys "
+                    f"(limit {limit:.1f})",
+                )
+
+
 def _check_sheet(rules: Rules, bank: Bank, skill: Skill, report: Report) -> None:
     sheet = skill.sheet
     path = f"{skill.path}/sheet.yaml"
@@ -702,6 +744,8 @@ def _check_sheet(rules: Rules, bank: Bank, skill: Skill, report: Report) -> None
     if words > KEY_IDEA_WORDS:
         report.add(path, f"key_idea: {words} words (limit {KEY_IDEA_WORDS})")
     lists, strings = _sheet_parts(sheet)
+    for field in _run_in_choices(iter(lists)):
+        report.add(path, f'{field}: give each choice its own paragraph instead of " / "')
     for field, message in _figures(skill, iter(lists)):
         report.add(path, f"{field}: {message}")
     if skill.program != "cy":

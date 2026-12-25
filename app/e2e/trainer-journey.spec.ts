@@ -5,13 +5,15 @@ import { expect, recordCspViolations, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { RELEASE_PROGRAMS } from '../scripts/trainer-packs.mjs';
 import type {} from './support/trainer-native.ts';
 import type { AnswerEvent, TrainerItem } from '../src/trainer/types.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
+import { sheetText } from '../src/text/trainer-sheets.ts';
 import { bandNames, skillsText } from '../src/text/trainer-skills.ts';
 import { startText } from '../src/text/trainer-start.ts';
-import { syncText } from '../src/text/trainer-sync.ts';
+import { syncStates, syncText } from '../src/text/trainer-sync.ts';
 
 /**
  * One made-up learner's way through the whole Trainer (#532), on the built pages as they are and with the questions of
@@ -86,14 +88,16 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     test.setTimeout(90_000);
     const violations = await recordCspViolations(page);
     await page.setViewportSize({ width, height });
-    // In WebKit, Playwright adds a style sheet of its own for each picture, and the page's policy refuses it. Only those refusals are left out.
-    let pictured = 0;
-    const refusals = async () => (await violations()).slice(pictured);
+    // In WebKit, Playwright adds a style sheet of its own for each picture, and the page's policy refuses it. Of what a
+    // picture brings, only refusals of `style-src` are left out.
+    const pictures: unknown[] = [];
+    const refusals = async () => (await violations()).filter(refusal => !pictures.includes(refusal));
     const keep = async (name: string) => {
       await expectNoHorizontalOverflow(page);
       expect(await refusals()).toEqual([]);
+      const before = (await violations()).length;
       await shot(`${host}-${width}x${height}-${name}`, 'viewport');
-      pictured = (await violations()).length;
+      pictures.push(...(await violations()).slice(before).filter(({ directive }) => directive.startsWith('style-src')));
     };
     await begin(page, appUrl, host);
     const native = host !== 'browser';
@@ -157,9 +161,9 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await expect(end).toBeFocused();
 
     await way(page, trainerText.skills).click();
-    // Only programs with questions are offered, and there is no filter for one.
-    await expect(page.locator('.SkillRow')).toHaveCount(10);
-    await expect(page.getByRole('radio')).toHaveCount(0);
+    // Only programs with questions are offered: a row for each of their skills, and a filter for each beside the one for all.
+    await expect(page.locator('.SkillRow')).toHaveCount(new Set([...items.values()].map(({ skill }) => skill)).size);
+    await expect(page.getByRole('radio')).toHaveCount(RELEASE_PROGRAMS.length + 1);
     await keep('06-skills');
     const titles = await page.locator('.SkillRow__title').allTextContents();
     let missed = '';
@@ -180,26 +184,120 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await expect(heading(page, missed)).toBeFocused();
     await page.goBack();
     await expect(row(page, missed)).toBeFocused();
+
+    // Its focus sheet, read to the end, with its quick checks.
+    await row(page, missed).click();
+    await button(page, skillsText.sheet).click();
+    await expect(heading(page, missed)).toBeFocused();
+    await expect(page.locator('.Sheet')).toBeVisible();
+    await expect.poll(async () => native && await page.evaluate(() => window.native!.awake())).toBe(native);
+    await keep('09-sheet');
+    while (await button(page, sheetText.allSteps).count()) await button(page, sheetText.allSteps).first().click();
+    await page.locator('.Sheet__checks').scrollIntoViewIfNeeded();
+    await expect.poll(() => ownFile(page, 'own/')).toContain('"type":"sheet"');
+    await keep('10-sheet-end');
+    await page.locator('.Sheet__checks').getByRole('button').click();
+    for (let n = 1; ; n += 1) {
+      const { right } = await question(page, n);
+      await option(page, right).click();
+      await button(page, setText.check).click();
+      await expect(page.locator('.TrainerChoiceRow--right')).toContainText(setText.right);
+      await page.waitForTimeout(SETTLED);
+      const last = await button(page, setText.finish).count() > 0;
+      await button(page, last ? setText.finish : setText.next).click();
+      if (!last) continue;
+      await expect(heading(page, fill(skillsText.result, { right: n, count: n }))).toBeFocused();
+      expect((await answers(page)).slice(2).map(({ ok, why }) => [ok, why])).toEqual(Array(n).fill([true, 'chosen']));
+      break;
+    }
+    // Back: the sheet as it was left, the skill, the list, Start.
     await page.goBack();
-    await expect(start(page)).toHaveAccessibleName('Start 5 minutes: 1 due');
-    await keep('09-start-after');
+    await expect(heading(page, missed)).toBeFocused();
+    await expect(page.locator('.SheetExample__answer').first()).toBeAttached();
+    await expect(button(page, sheetText.allSteps)).toHaveCount(0);
+    await page.goBack();
+    await expect(button(page, skillsText.sheet)).toBeVisible();
+    await page.goBack();
+    await expect(row(page, missed)).toBeFocused();
+    await page.goBack();
+    await expect(start(page)).toBeVisible();
+    await expect(start(page), 'the skill that was missed has been dealt with').not.toHaveAccessibleName(/due/);
+    await keep('11-start-after');
 
     await way(page, trainerText.settings).click();
-    await expect(page.getByRole('switch')).toHaveCount(1);
-    await expect(page.getByRole('switch', { name: programNames['sat-rw'] })).toBeChecked();
-    await keep('10-settings');
+    await expect(page.getByRole('switch')).toHaveCount(RELEASE_PROGRAMS.length);
+    for (const program of RELEASE_PROGRAMS) await expect(page.getByRole('switch', { name: programNames[program as keyof typeof programNames] })).toBeChecked();
+    await keep('12-settings');
     await page.getByRole('button', { name: new RegExp(`^${syncText.title}`) }).click();
     await expect(page.getByText(native ? syncText.lastPass : syncText.inBrowser)).toBeVisible();
 
     // It all counts after another start, and a set that is over is not offered again.
     await open(page, appUrl, host);
-    await expect(start(page)).toHaveAccessibleName('Start 5 minutes: 1 due');
+    await expect(start(page)).toBeVisible();
+    await expect(start(page)).not.toHaveAccessibleName(/due/);
     await expect(page.getByRole('button', { name: new RegExp(`^${startText.resume}`) })).toHaveCount(0);
     const stored = await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('trainer/')).length);
     expect(stored > 0, 'the app never writes progress to the storage of the browser').toBe(!native);
+
+    // The file of answers is marked for the desktop shell, which names it. The phone app has no such button.
+    await way(page, trainerText.skills).click();
+    await button(page, skillsText.activity).click();
+    await expect(heading(page, skillsText.activity)).toBeVisible();
+    if (host === 'android') await expect(button(page, skillsText.exportAction)).toHaveCount(0);
+    else {
+      const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);
+      expect(download.url()).toMatch(/#trainer-log-export$/);
+    }
     expect(await refusals()).toEqual([]);
   });
 }
+
+test('a set started hours after the last one runs, for only time away from it counts', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await begin(page, appUrl, 'browser');
+  await start(page).click();
+  for (const n of [1, 2]) {
+    const { right } = await question(page, n);
+    await option(page, right).click();
+    await page.clock.fastForward(5 * MINUTE);
+    await button(page, setText.check).click();
+    await expect(page.locator('.TrainerChoiceRow--right')).toBeVisible();
+    await page.waitForTimeout(SETTLED);
+    await button(page, n === 1 ? setText.next : setText.finish).click();
+  }
+  await expect(heading(page, fill(skillsText.result, { right: 2, count: 2 }))).toBeFocused();
+  // The app stays open overnight.
+  await page.clock.fastForward(13 * 60 * MINUTE);
+  await page.goBack();
+  await start(page).click();
+  const { right } = await question(page, 1);
+  await option(page, right).click();
+  await expect(option(page, right)).toHaveAttribute('aria-checked', 'true');
+  await expect(heading(page, fill(setText.question, { n: 1 }))).toBeVisible();
+});
+
+test('inside the app an answer saved by the "Try again" on Start is not written again by the set', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await begin(page, appUrl, 'linux');
+  await start(page).click();
+  const { wrong } = await question(page, 1);
+  await option(page, wrong.id).click();
+  // The disk is full.
+  await page.evaluate(() => window.native!.fail('append', 'no-space'));
+  await button(page, setText.check).click();
+  await expect(page.getByRole('alert')).toContainText(setText.unsaved);
+  await button(page, setText.leave).click();
+  await page.getByRole('dialog', { name: setText.leaveUnsaved }).getByRole('button', { name: setText.leave }).click();
+  await expect(page.getByText(syncStates.unsaved.words)).toBeVisible();
+  await page.evaluate(() => window.native!.fail('append', null));
+  await button(page, syncStates.unsaved.action).click();
+  await expect(page.getByText(syncStates.unsaved.words)).toHaveCount(0);
+  await page.getByRole('button', { name: `${startText.resume}, 1 done` }).click();
+  await expect(page.locator('.TrainerChoiceRow--wrong')).toBeVisible();
+  await expect(page.getByText(setText.unsaved)).toHaveCount(0);
+  await expect(page.getByRole('button', { name: trainerText.tryAgain })).toHaveCount(0);
+  expect(await answers(page)).toHaveLength(1);
+});
 
 test('inside the app an answer of another device appears in Skills and Start by itself, and sync goes on at Home', async ({ page, appUrl, shot }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

@@ -3,8 +3,9 @@
 // and adds in the order the ADR states, so that every engine rounds alike. The lint rule for this file keeps it so.
 import type { TrainerEvent } from '../content/generated/trainer-event';
 import type {
-  Band, Difficulty, LearnerState, Line, OpenSet, Prefs, Program, SkillState, TrainerIndex
+  Band, Difficulty, LearnerState, Line, OpenSet, Program, SkillState, TrainerIndex
 } from './types';
+import { applyPrefs, defaultPrefs } from './prefs';
 
 /** A day of the ladder: a fixed length, not a calendar day. */
 export const DAY = 86_400_000;
@@ -18,7 +19,8 @@ const READ = new Set(['prefs', 'set_start', 'answer', 'set_end', 'flag', 'eviden
 /** How many of the latest answers `recent` looks at. */
 const RECENT = 50;
 
-export interface Miss { t: number; d: Difficulty; mock: boolean }
+/** `d` is null for a mock question whose level is not known. */
+export interface Miss { t: number; d: Difficulty | null; mock: boolean }
 /** What `explain` needs beyond a `SkillState`. */
 export interface Facts {
   /** The success rate of the skill's group, where a skill without records starts. */
@@ -50,8 +52,8 @@ interface Tally {
   lastMiss: Miss | null;
 }
 
-function count(tally: Tally, t: number, d: Difficulty, ok: boolean, mock: boolean): void {
-  const weight = (ok ? RIGHT : WRONG)[d] * (mock ? 0.5 : 1);
+function count(tally: Tally, t: number, d: Difficulty | null, ok: boolean, mock: boolean): void {
+  const weight = (ok ? RIGHT : WRONG)[d ?? 'm'] * (mock ? 0.5 : 1);
   tally.W = 0.8 * tally.W + weight;
   tally.G = 0.8 * tally.G + (ok ? weight : 0);
   tally.n += 1;
@@ -88,7 +90,7 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
   const resets = new Map<string, Map<string, number>>();
   const ended = new Set<string>();
   const flagged = new Set<string>();
-  let prefs: Prefs | null = null;
+  let prefs = defaultPrefs();
   const ids = new Set<string>();
   for (const line of [...lines].sort(order)) {
     // A record counts once by its id, whatever its type: every line of an id after the first is skipped.
@@ -106,7 +108,7 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
     } else if (record.type === 'flag') {
       if (record.on) flagged.add(record.item); else flagged.delete(record.item);
     } else if (record.type === 'prefs') {
-      prefs = { programs: record.programs, minutes: record.minutes, stars: record.stars };
+      prefs = applyPrefs(prefs, record);
     }
   }
 
@@ -168,14 +170,9 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
     rates.set(group, groupRate);
   }
 
-  const everyProgram = () => ({ on: true, exam: null });
   return {
     skills, facts, groupRate: rates, seen, flagged, openSets,
     recent: recent.slice(-RECENT),
-    prefs: prefs ?? {
-      programs: { cy: everyProgram(), bc: everyProgram(), 'sat-rw': everyProgram(), 'sat-math': everyProgram() },
-      minutes: 5,
-      stars: []
-    }
+    prefs
   };
 }

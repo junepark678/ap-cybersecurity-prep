@@ -119,6 +119,8 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
 
   /** Records that hold progress or settings and are being saved (false) or could not be (true). */
   const open = new Map<NewEvent, boolean>();
+  /** The line each event object was saved as. Both "Try again" buttons hold the same object, and it is written once (C4). */
+  const saved = new WeakMap<NewEvent, Line>();
   /** Records saved here so far; how many there were when the running pass began; how many the folder is known to hold. */
   let written = 0, atStart = 0, mirrored = 0;
   /** A file of ours was left for the next pass, because it had changed. */
@@ -133,20 +135,27 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     const states = [...open.values()];
     return { unsaved: states.includes(true), waiting: states.includes(false) || written > mirrored || skipped };
   };
+  /** The log puts a change of the goals that was lost into the next one, so only that one is left to wait for. */
+  const takenUp = (event: NewEvent): void => {
+    if (event.type === 'prefs') for (const [other, lost] of open) if (lost && other !== event && other.type === 'prefs') open.delete(other);
+  };
   async function append(event: NewEvent): Promise<Line> {
+    const before = saved.get(event);
+    if (before) return before;
     // A set that did not start, or a mock that is imported again next time, is nothing to lose.
     const matters = event.type !== 'set_start' && event.type !== 'evidence';
     if (matters) { open.set(event, false); show(writes()); }
     try {
       const line = await log.append(event);
+      saved.set(event, line);
       written++;
       if (matters) open.delete(event);
-      // Settings are written whole, so newer ones that are saved stand for the ones that were not.
-      if (event.type === 'prefs') for (const [other, lost] of open) if (lost && other.type === 'prefs') open.delete(other);
+      takenUp(event);
       show({ ...writes(), ...(REPLACES.has(line.type) ? {} : { lastOwn: line.t }) });
       engine.answered();
       return line;
     } catch (error) {
+      takenUp(event);
       if (matters) { open.set(event, true); show(writes()); }
       throw error;
     }

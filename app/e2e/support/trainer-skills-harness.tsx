@@ -2,7 +2,7 @@ import { render } from 'preact';
 import { createTrainerPackLoader } from '../../src/content/trainer-packs';
 import { TrainerHost } from '../../src/shell/trainer-host';
 import { createTrainerNav } from '../../src/shell/trainer-nav';
-import { downloadAttempt } from '../../src/storage/files';
+import { downloadTrainerLog } from '../../src/storage/files';
 import { DEVICE, NOW } from '../../src/testing/trainer-learners';
 import { lineWriter, syntheticLog } from '../../src/testing/trainer-log';
 import { explain } from '../../src/trainer/explain';
@@ -36,9 +36,8 @@ async function start() {
   if (answers) await log.importLines(syntheticLog(index, { answers, days: Number(params.get('days') ?? 365), items: packs.flatMap(pack => pack.items) }));
   const programs = params.get('programs');
   if (programs !== null) {
-    const { prefs } = foldLearner(log.lines(), index);
-    for (const [id, setting] of Object.entries(prefs.programs) as [Program, { on: boolean }][]) setting.on = programs.split(',').includes(id);
-    await log.append({ type: 'prefs', ...prefs });
+    const on = (id: Program) => ({ on: programs.split(',').includes(id) });
+    await log.append({ type: 'prefs', programs: { cy: on('cy'), bc: on('bc'), 'sat-rw': on('sat-rw'), 'sat-math': on('sat-math') } });
   }
   const write = lineWriter(1_000_000);
   const onHome = params.has('home') ? () => {} : undefined;
@@ -59,6 +58,6 @@ async function start() {
   };
   const sets = createSetController({ log, store, index, fold: foldLearner, clock, random });
   const { pack } = createTrainerPackLoader();
-  render(<TrainerHost nav={nav} onHome={onHome} saveFile={onHome && downloadAttempt} open={async () => ({ index, sets, pack, log, clock, fold: foldLearner })} />, document.getElementById('app')!);
+  render(<TrainerHost nav={nav} onHome={onHome} saveFile={onHome && downloadTrainerLog} open={async () => ({ index, sets, pack, log, clock, fold: foldLearner })} />, document.getElementById('app')!);
 }
 void start();

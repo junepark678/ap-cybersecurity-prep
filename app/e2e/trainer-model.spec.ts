@@ -23,7 +23,7 @@ function history(): Line[] {
     const skill = skills[(i * 5 + (i >> 4)) % skills.length].id, d = (['e', 'm', 'h'] as const)[(i * 7) % 3], ok = (i * 11) % 8 > 2;
     const record = i % 17
       ? { ...envelope, type: 'answer', set: hex(i >> 3), n: 1 + (i % 8), item: `${skill}-s${10 + (i % 30)}`, rev: 1, skill, d, kind: 'choice', given: 'a', ok, ms: 1, why: 'weak' }
-      : { ...envelope, type: 'evidence', attempt: 'mock', question: `q${i}`, skill, d, ok };
+      : { ...envelope, type: 'evidence', attempt: 'mock', form: 'mock', question: `q${i}`, skill, d: i % 2 ? d : null, ok, taken: null };
     return { v: 1, id: record.id, dev, seq: record.seq, t: record.t, type: record.type, raw: JSON.stringify(record) };
   });
 }

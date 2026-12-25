@@ -255,7 +255,7 @@ async function checkRelease(dist, main, options, holds) {
 }
 
 // The exam engine, its storage, content and screens: none of it belongs in the Trainer alone.
-const EXAM_CODE = /^src\/(?:engine|storage|annotations|shell\/app|content\/(?:exam-catalogue|semantic|plan-catalogue|generated\/profiles)|screens\/(?!trainer\/))/;
+const EXAM_CODE = /^src\/(?:engine|storage|annotations|shell\/(?:app|trainer-mocks)|content\/(?:exam-catalogue|semantic|plan-catalogue|generated\/profiles)|screens\/(?!trainer\/))/;
 
 // `--trainer-only` (#526): the Android build's content. No exam code, form, answer file, figure or catalogue.
 async function buildTrainer({ release, releasePrograms, bank, fonts, dist }) {

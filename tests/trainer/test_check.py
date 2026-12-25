@@ -16,7 +16,8 @@ import pytest
 from apcy.content_lint import check_registry, safety
 from apcy.dupes import trainer as similar
 from apcy.trainer import template, templates
-from apcy.trainer.check import check
+from apcy.trainer.check import _shape, check
+from apcy.trainer.load import Report
 from apcy.yamlio import load_yaml
 from conftest import ROOT, Tree, make_item, paragraph, words
 
@@ -446,6 +447,20 @@ def test_sheet_checks_word_limit_and_traps(tree: Tree) -> None:
     assert "key_idea: 121 words (limit 120)" in text
 
 
+def test_a_worked_example_gives_each_choice_its_own_paragraph(tree: Tree) -> None:
+    tree.items(SAT, [make_item(SAT), make_item(SAT, 2)])
+    value = sheet()
+    example = value["worked"][0]
+    example["prompt"] = paragraph("Is 3 / 4 of it due on 3/4/2026 and/or later? 1 / 2 / 3")
+    tree.write(SAT, "sheet.yaml", value)
+    tree.finish(SAT)
+    assert tree.problems(SAT) == []
+    example["prompt"] += paragraph("Which word fits? calm / quiet / still")
+    tree.write(SAT, "sheet.yaml", value)
+    (problem,) = tree.problems(SAT)
+    assert "worked[0].prompt[1]: give each choice its own paragraph" in problem
+
+
 def test_reading_and_writing_balance_and_repeats(tree: Tree) -> None:
     skill = "sat-rw-i-01"
     items = []
@@ -635,3 +650,22 @@ def test_short_generic_calculus_stems_pass(mocked: Tree) -> None:
     items[-1]["stem"] = paragraph(r"Evaluate \(\int_0^3 2x^2\,dx\).")
     mocked.items(skill, items)
     assert not [line for line in mocked.problems(skill) if "near-duplicate" in line]
+
+
+@pytest.mark.parametrize(("longest_of_forty", "refused"), [(18, False), (19, True)])
+def test_a_template_whose_key_shows_by_its_shape_is_refused(longest_of_forty, refused) -> None:
+    def variant(number: int) -> SimpleNamespace:
+        key = "a" * (9 if number <= longest_of_forty else 3)
+        options = [
+            {"correct": text == key, "content": paragraph(text)}
+            for text in (key, "b" * 2, "c" * 5, "d" * 6)
+        ]
+        data = {"difficulty": "easy", "answer": {"kind": "choice", "options": options}}
+        return SimpleNamespace(id=f"bc-u3-chain-t1e-{number:03d}", data=data)
+
+    items = [variant(number) for number in range(1, 41)]
+    report = Report()
+    _shape(SimpleNamespace(path="x", of=lambda origin: items), report)
+    found = "\n".join(map(str, report.problems))
+    assert ("picking the longest finds 19.0 of 40 keys (limit 18.2)" in found) is refused
+    assert "shortest" not in found
