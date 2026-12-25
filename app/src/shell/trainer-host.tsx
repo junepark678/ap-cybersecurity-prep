@@ -10,6 +10,7 @@ import { trainerText } from '../text/trainer';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
+import { programsWithQuestions } from '../trainer/picker';
 import { createSetController, type SetController } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, OpenSet, Prefs, SetPlan, TrainerIndex } from '../trainer/types';
@@ -124,7 +125,7 @@ export function TrainerHost({ onHome, open = openForWindow, nav: given }: { onHo
           <SetScreen key={place} sets={backend.sets} index={backend.index} pack={backend.pack} onFlag={record => backend.log.append(record)}
             onEnd={set => nav.go(`summary/${set}`)} onLeave={() => { nav.back(); }} intercept={nav.intercept} />
         </>
-      : place === 'settings' ? <SettingsScreen log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
+      : place === 'settings' ? <SettingsScreen programs={backend.index ? programsWithQuestions(backend.index) : []} log={backend.log} sync={backend.sync ?? null} clock={backend.clock} onSync={() => nav.go('sync')} />
       : place === 'sync' ? <SyncScreen sync={backend.sync ?? null} clock={backend.clock} onBack={nav.back} />
       : isProgress(place) ? !backend.index || !backend.sets ? message(trainerText.noQuestions)
         : <Progress place={place} index={backend.index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}

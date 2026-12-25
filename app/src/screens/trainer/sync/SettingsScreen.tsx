@@ -9,7 +9,6 @@ import type { SyncSetup } from './setup';
 import { useSync } from './SyncNotice';
 import './Sync.css';
 
-const PROGRAMS = Object.keys(programNames) as Program[];
 const YEARS_AHEAD = 5;
 
 /** The preferences the log holds, which are there even in a build without questions. */
@@ -30,7 +29,12 @@ const dayOf = (now: number, years = 0): string => {
 };
 
 /** Settings: the programs, their exam dates and the way to Sync. Each change is saved as it is made. */
-export function SettingsScreen({ log, sync, clock, onSync }: { log: EventLog; sync: SyncSetup | null; clock: () => number; onSync: () => void }) {
+export function SettingsScreen({ log, sync, clock, programs, onSync }: {
+  log: EventLog; sync: SyncSetup | null; clock: () => number;
+  /** The programs this copy of the app has questions for. */
+  programs: readonly Program[];
+  onSync: () => void;
+}) {
   const [, redraw] = useState(0);
   useLayoutEffect(() => log.subscribe(() => redraw(value => value + 1)), [log]);
   const view = useSync(sync);
@@ -58,10 +62,10 @@ export function SettingsScreen({ log, sync, clock, onSync }: { log: EventLog; sy
   const state = sync && view ? messages(view, sync.platform, now)[0].short : null;
   return <Page title={trainerText.settings} class="TrainerSettings"
     notice={failed && chosen ? <Notice action={trainerText.tryAgain} onAction={() => save(chosen)}>{syncText.unsavedChange}</Notice> : null}>
-    <section aria-labelledby="trainer-programs">
+    {programs.length ? <section aria-labelledby="trainer-programs">
       <h2 id="trainer-programs">{syncText.programs}</h2>
       <ul class="TrainerList">
-        {PROGRAMS.map(program => <li key={program} class="Program">
+        {programs.map(program => <li key={program} class="Program">
           <label class="Program__switch">
             <span>{programNames[program]}</span>
             <input type="checkbox" role="switch" class="Switch" checked={prefs.programs[program].on} onChange={event => change(program, { on: event.currentTarget.checked })} />
@@ -69,8 +73,8 @@ export function SettingsScreen({ log, sync, clock, onSync }: { log: EventLog; sy
           {prefs.programs[program].on ? <ExamDate saved={prefs.programs[program].exam} program={program} now={now} onSave={exam => change(program, { exam })} /> : null}
         </li>)}
       </ul>
-      <p class="TrainerSync__quiet">{syncText.programsNote}</p>
-    </section>
+      <p class="TrainerSync__quiet">{programs.length > 1 ? syncText.programsNote : syncText.datesNote}</p>
+    </section> : null}
     <ul class="TrainerList">
       <li class="SettingsRow"><button type="button" onClick={onSync}>
         <span>{syncText.title}</span>

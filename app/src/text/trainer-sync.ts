@@ -6,6 +6,7 @@ export const syncText = {
   // Settings
   programs: 'Programs',
   programsNote: 'The more programs are on, the less time each one gets. Exam dates are optional.',
+  datesNote: 'The exam date is optional.',
   examDate: 'Exam date',
   addDate: 'Add',
   removeDate: 'Remove the exam date of',

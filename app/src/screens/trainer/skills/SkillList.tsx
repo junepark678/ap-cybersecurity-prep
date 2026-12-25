@@ -6,13 +6,13 @@ import { programNames, trainerText } from '../../../text/trainer';
 import { startText } from '../../../text/trainer-start';
 import { bandNames, skillsText } from '../../../text/trainer-skills';
 import type { Band, LearnerState, Program, Skill, TrainerIndex } from '../../../trainer/types';
+import { programsWithQuestions } from '../../../trainer/picker';
 import { Button, Page } from '../layout';
 import { BandMark } from './BandMark';
 import { arrange, dueWords } from './model';
 import { inView } from './view';
 
 const BANDS: readonly Band[] = ['shaky', 'building', 'solid', 'new'];
-const PROGRAMS = Object.keys(programNames) as Program[];
 const FILTER_GROUP = 'trainer-skill-program';
 
 /** How the list was last left: by which row, or null for Activity, and scrolled how far. */
@@ -47,7 +47,7 @@ export function SkillList({ state, index, now, program, left, onProgram, onLeave
   }, []);
   const leave = (skill: string | null) => onLeave(skill, page()?.scrollTop ?? 0);
 
-  const on = PROGRAMS.filter(id => state.prefs.programs[id].on);
+  const on = programsWithQuestions(index).filter(id => state.prefs.programs[id].on);
   const chosen = program && on.includes(program) && on.length > 1 ? program : null;
   const shown = groups.filter(group => chosen ? group.program === chosen : on.includes(group.program));
   const counts: Record<Band, number> = { shaky: 0, building: 0, solid: 0, new: 0 };

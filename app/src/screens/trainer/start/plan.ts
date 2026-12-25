@@ -1,4 +1,5 @@
 import type { LearnerState, OpenSet, PoolEntry, Program, Skill, SkillState, TrainerIndex } from '../../../trainer/types';
+import { programsWithQuestions } from '../../../trainer/picker';
 import { fill } from '../../../text/trainer';
 import { startText } from '../../../text/trainer-start';
 
@@ -85,8 +86,8 @@ export function resumeWords({ done }: OpenSet): ActionWords {
 }
 
 /** What is said in place of the Start button's words when there is nothing to ask. */
-export const emptyWords = ({ prefs }: LearnerState): string =>
-  Object.values(prefs.programs).some(({ on }) => on) ? startText.nothingToAsk : startText.noProgram;
+export const emptyWords = ({ prefs }: LearnerState, index: TrainerIndex): string =>
+  programsWithQuestions(index).some(id => prefs.programs[id].on) ? startText.nothingToAsk : startText.noProgram;
 
 /** What is said when nothing is due, or nothing has been answered. Null when skills are due: the list says it. */
 export function leadWords({ due, weak, untouched, nextDue }: Outlook, now: number): string | null {
