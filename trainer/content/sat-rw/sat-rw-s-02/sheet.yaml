@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-s-02
-rev: 1
+rev: 2
 title: Form, Structure, and Sense
 minutes: 5
 key_idea:
@@ -15,7 +15,15 @@ worked:
       - type: paragraph
         text: "The crate of glass jars that arrived on Monday with two cracked lids ______ still waiting to be opened."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English? is / are / were / being"
+        text: "Which choice completes the text so that it follows the conventions of standard English?"
+      - type: paragraph
+        text: "1. is"
+      - type: paragraph
+        text: "2. are"
+      - type: paragraph
+        text: "3. were"
+      - type: paragraph
+        text: "4. being"
     steps:
       - do: [{type: paragraph, text: "Strip the sentence: “The crate ... is waiting.” The words from “of glass jars” to “lids” only describe the crate."}]
         why: "The verb answers to the crate, not to the jars or lids beside the blank."
@@ -28,7 +36,15 @@ worked:
       - type: paragraph
         text: "Both of my neighbors keep bees, and in June the two ______ hives hum loudly enough to hear from the street."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English? neighbors’ / neighbor’s / neighbors / neighbors’s"
+        text: "Which choice completes the text so that it follows the conventions of standard English?"
+      - type: paragraph
+        text: "1. neighbors’"
+      - type: paragraph
+        text: "2. neighbor’s"
+      - type: paragraph
+        text: "3. neighbors"
+      - type: paragraph
+        text: "4. neighbors’s"
     steps:
       - do: [{type: paragraph, text: "Ask whether the noun owns the next one. The hives belong to the neighbors, so an apostrophe is needed."}]
         why: "That rules out the bare plural, “neighbors.”"

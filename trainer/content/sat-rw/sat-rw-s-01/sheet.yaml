@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-s-01
-rev: 1
+rev: 2
 title: Boundaries
 minutes: 5
 key_idea:
@@ -15,7 +15,15 @@ worked:
       - type: paragraph
         text: "The clock in the station hall, which was stopped for repairs most of last ______ keeps better time than any phone."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English? winter, now / winter now / winter; now / winter. Now"
+        text: "Which choice completes the text so that it follows the conventions of standard English?"
+      - type: paragraph
+        text: "1. winter, now"
+      - type: paragraph
+        text: "2. winter now"
+      - type: paragraph
+        text: "3. winter; now"
+      - type: paragraph
+        text: "4. winter. Now"
     steps:
       - do: [{type: paragraph, text: "Find the main subject and verb: “The clock ... keeps.”"}]
         why: "Everything from “which” to “winter” is an aside dropped between them."
@@ -28,7 +36,15 @@ worked:
       - type: paragraph
         text: "Many people water their houseplants on a fixed day. A fern does not follow a ______ it dries out faster in a warm week than in a cool one."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English? schedule, however; / schedule; however, / schedule, however, / schedule however,"
+        text: "Which choice completes the text so that it follows the conventions of standard English?"
+      - type: paragraph
+        text: "1. schedule, however;"
+      - type: paragraph
+        text: "2. schedule; however,"
+      - type: paragraph
+        text: "3. schedule, however,"
+      - type: paragraph
+        text: "4. schedule however,"
     steps:
       - do: [{type: paragraph, text: "Split the sentence: “A fern does not follow a schedule” and “it dries out faster ...” can each stand alone."}]
         why: "So a comma, with or without “however” beside it, cannot join them. That removes the last two choices."
