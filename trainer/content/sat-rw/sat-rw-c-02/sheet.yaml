@@ -43,10 +43,10 @@ worked:
     answer: [{type: paragraph, text: "A problem, a remedy with a cost, and another remedy where that cost is too high."}]
 traps:
   - id: topic-echo
-    wrong: "Picking a choice because it uses the text’s own words, though it misreports what the text does with them."
+    wrong: "Picking a choice because it is about the right things, though the text does not do with them what the choice says."
     right: "Say the job in your own verb first, then look for that job, not for familiar words."
   - id: wrong-step
-    wrong: "Accepting a choice because it starts well, when one later step is something the text never does."
+    wrong: "Accepting a choice because most of it fits, when one step is something the text never does."
     right: "Check each move or clause against the text, in order. One false step rules the choice out."
   - id: overreach
     wrong: "Choosing a claim stronger or weaker than the text’s: rejects for limits, proves for suggests, or a draw where the author takes a side."
