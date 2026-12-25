@@ -1632,9 +1632,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "varied"}], feedback: "This describes the stream sand, which the second sentence sets against the dune.", trap: half-read}
+      - {id: a, correct: false, content: [{type: paragraph, text: "ancient"}], feedback: "Sand can be very old, but nothing in the passage deals with age.", trap: topic-match}
       - {id: b, correct: true, content: [{type: paragraph, text: "uniform"}], feedback: "The grains are all about one size, “as if” sieved."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "ancient"}], feedback: "Sand can be very old, but nothing in the passage deals with age.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "varied"}], feedback: "This describes the stream sand, which the second sentence sets against the dune.", trap: half-read}
       - {id: d, correct: false, content: [{type: paragraph, text: "coarse"}], feedback: "A quarter of a millimeter is a fine grain, and the point of the colon is that the grains match one another, not that they are large.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "The colon spells out the blank: grain after grain is the same size. The stream sand, with its wide spread of sizes, gives the contrast."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1650,10 +1650,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "careless"}], feedback: "He did not know the answer and finally said so. That shows he is new, not that he took no trouble.", trap: wrong-shade}
+      - {id: a, correct: false, content: [{type: paragraph, text: "envious"}], feedback: "“Green” can suggest envy, yet the guide wants nothing that anyone else has.", trap: usual-meaning}
       - {id: b, correct: false, content: [{type: paragraph, text: "unripe"}], feedback: "Fruit that is not ready can be called green, but this sentence is about how well a person knows a job.", trap: usual-meaning}
       - {id: c, correct: true, content: [{type: paragraph, text: "inexperienced"}], feedback: "He is the newest guide and does not yet know where things are."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "envious"}], feedback: "“Green” can suggest envy, yet the guide wants nothing that anyone else has.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "careless"}], feedback: "He did not know the answer and finally said so. That shows he is new, not that he took no trouble.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "“Newest” and the hunt through the wrong cases show someone who has not yet learned the job, which is one sense of “green”."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1669,8 +1669,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "lull"}], feedback: "A quiet stretch between two busy ones is when the cooks can sit."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "surge"}], feedback: "A surge is a sudden rise, like the two waves themselves, and the blank names what lies between them.", trap: half-read}
-      - {id: c, correct: false, content: [{type: paragraph, text: "shift"}], feedback: "Kitchens do run on shifts, but the cooks do not work during this half hour. They sit and eat.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "shift"}], feedback: "Kitchens do run on shifts, but the cooks do not work during this half hour. They sit and eat.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "surge"}], feedback: "A surge is a sudden rise, like the two waves themselves, and the blank names what lies between them.", trap: half-read}
       - {id: d, correct: false, content: [{type: paragraph, text: "delay"}], feedback: "A delay means that something expected is late. Nothing here is running behind.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "The blank sits “between” two waves, and the cooks use it to rest and eat, so it is a quiet spell."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1686,8 +1686,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "justify"}], feedback: "The scarcity might excuse the practice, but a dark color cannot give anyone a reason for it.", trap: topic-match}
-      - {id: b, correct: false, content: [{type: paragraph, text: "dilute"}], feedback: "Chicory does thin the coffee. But what the color affects is whether anyone notices the chicory.", trap: wrong-shade}
+      - {id: a, correct: false, content: [{type: paragraph, text: "dilute"}], feedback: "Chicory does thin the coffee. But what the color affects is whether anyone notices the chicory.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "justify"}], feedback: "The scarcity might excuse the practice, but a dark color cannot give anyone a reason for it.", trap: topic-match}
       - {id: c, correct: false, content: [{type: paragraph, text: "advertise"}], feedback: "The grocers “said nothing”, and the color made the chicory harder to notice, not easier.", trap: half-read}
       - {id: d, correct: true, content: [{type: paragraph, text: "disguise"}], feedback: "The matching color kept customers from noticing that anything had been added."}
   explanation: [{type: paragraph, text: "Customers judged by color, and the color matched. The quality therefore hid the filler."}]
@@ -1704,10 +1704,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "motive"}], feedback: "This would make the count a reason for earning. The team uses it to estimate earnings it cannot ask about.", trap: half-read}
+      - {id: a, correct: false, content: [{type: paragraph, text: "source"}], feedback: "Sources of income are things like wages and rents. Heating a room brings in no money.", trap: topic-match}
       - {id: b, correct: false, content: [{type: paragraph, text: "ceiling"}], feedback: "A ceiling is an upper limit, and nothing suggests that income can be no higher than the count.", trap: wrong-shade}
       - {id: c, correct: true, content: [{type: paragraph, text: "proxy"}], feedback: "The room count stands in for a figure that the team cannot get directly."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "source"}], feedback: "Sources of income are things like wages and rents. Heating a room brings in no money.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "motive"}], feedback: "This would make the count a reason for earning. The team uses it to estimate earnings it cannot ask about.", trap: half-read}
   explanation: [{type: paragraph, text: "The team wants income, cannot get it and counts rooms instead. The last clause shows why that stand-in is rough."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1722,9 +1722,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "fee"}], feedback: "“Interest” can be money paid on a loan, and no loan or payment comes into the matter.", trap: usual-meaning}
-      - {id: b, correct: false, content: [{type: paragraph, text: "curiosity"}], feedback: "This is the usual meaning, but she is bored and still counts as having an interest.", trap: usual-meaning}
-      - {id: c, correct: false, content: [{type: paragraph, text: "hobby"}], feedback: "Someone’s interests can be pastimes, but a pastime “in” a building site would not bar anyone from a vote.", trap: usual-meaning}
+      - {id: a, correct: false, content: [{type: paragraph, text: "hobby"}], feedback: "Someone’s interests can be pastimes, but a pastime “in” a building site would not bar anyone from a vote.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "fee"}], feedback: "“Interest” can be money paid on a loan, and no loan or payment comes into the matter.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "curiosity"}], feedback: "This is the usual meaning, but she is bored and still counts as having an interest.", trap: usual-meaning}
       - {id: d, correct: true, content: [{type: paragraph, text: "stake"}], feedback: "Her shop stands by one site, so she may gain or lose by the choice."}
   explanation: [{type: paragraph, text: "The member who steps out is the one whose shop is affected, although the question bores her. An interest here is something one stands to gain or lose."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1741,9 +1741,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "wary"}], feedback: "Watching hands and keeping her distance show that she is on her guard."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "fierce"}], feedback: "A fierce dog would threaten, and this one does not even growl.", trap: wrong-shade}
-      - {id: c, correct: false, content: [{type: paragraph, text: "affectionate"}], feedback: "That fits how she treats the daughter. “With the rest of us” turns away from that.", trap: half-read}
-      - {id: d, correct: false, content: [{type: paragraph, text: "jealous"}], feedback: "Pets can guard a favorite person, but what she watches is the others’ hands, not their attention to the daughter.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "affectionate"}], feedback: "That fits how she treats the daughter. “With the rest of us” turns away from that.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "jealous"}], feedback: "Pets can guard a favorite person, but what she watches is the others’ hands, not their attention to the daughter.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "fierce"}], feedback: "A fierce dog would threaten, and this one does not even growl.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "The colon shows the blank in action: no attack, no approach and close watch on hands, which is caution."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1758,10 +1758,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "precious"}], feedback: "People do value a free choice, yet nothing here weighs how much it matters to them.", trap: topic-match}
+      - {id: a, correct: false, content: [{type: paragraph, text: "limited"}], feedback: "A limited freedom would sometimes end in another card. It never did, so “limited” says too little.", trap: wrong-shade}
       - {id: b, correct: true, content: [{type: paragraph, text: "illusory"}], feedback: "In three hundred tries the card was never anything but the one she pushed forward, so the sense of choosing was false."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "brief"}], feedback: "The choice takes only a moment, but how long the feeling lasted is not what the thumb and the three hundred trials bear on.", trap: half-read}
-      - {id: d, correct: false, content: [{type: paragraph, text: "limited"}], feedback: "A limited freedom would sometimes end in another card. It never did, so “limited” says too little.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "precious"}], feedback: "People do value a free choice, yet nothing here weighs how much it matters to them.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "brief"}], feedback: "The choice takes only a moment, but how long the feeling lasted is not what the thumb and the three hundred trials bear on.", trap: half-read}
   explanation: [{type: paragraph, text: "The volunteers feel free, but the same card is taken every time. A feeling with nothing real behind it is illusory, and here the stronger word is the accurate one."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1776,10 +1776,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "condition"}], feedback: "A condition would have to be met before or during the work. The work goes ahead unchanged, with nothing required.", trap: wrong-shade}
+      - {id: a, correct: false, content: [{type: paragraph, text: "objection"}], feedback: "“Would have liked” can sound like protest, yet she passes the plans and asks for no change.", trap: half-read}
       - {id: b, correct: false, content: [{type: paragraph, text: "booking"}], feedback: "A table or a seat can be reserved, but nothing is being held for anyone.", trap: usual-meaning}
       - {id: c, correct: true, content: [{type: paragraph, text: "doubt"}], feedback: "She lets everything go ahead but records that something leaves her not wholly sure."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "objection"}], feedback: "“Would have liked” can sound like protest, yet she passes the plans and asks for no change.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "condition"}], feedback: "A condition would have to be met before or during the work. The work goes ahead unchanged, with nothing required.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "Alone, “with one reservation” could mean a condition. The next sentences show that nothing has to be done, so what remains is a doubt she has noted."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1795,9 +1795,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "placate"}], feedback: "Her stated aim was that they leave less angry."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "inform"}], feedback: "Meetings often pass on facts, but nothing says she had any to give, and her own note is about mood.", trap: topic-match}
-      - {id: c, correct: false, content: [{type: paragraph, text: "persuade"}], feedback: "Persuading would change what parents thought about the new hour. She hoped only to lower their anger.", trap: wrong-shade}
-      - {id: d, correct: false, content: [{type: paragraph, text: "consult"}], feedback: "The thanks and the promise of another look sound like seeking views, but the decision was already made.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "consult"}], feedback: "The thanks and the promise of another look sound like seeking views, but the decision was already made.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "inform"}], feedback: "Meetings often pass on facts, but nothing says she had any to give, and her own note is about mood.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "persuade"}], feedback: "Persuading would change what parents thought about the new hour. She hoped only to lower their anger.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "The sentence alone allows consulting or persuading. The diary rules on both: nothing was open to change, and calm was enough."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1812,10 +1812,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "quarrel"}], feedback: "Neighbors can fall out, but the passage describes curiosity, with no disagreement.", trap: topic-match}
+      - {id: a, correct: false, content: [{type: paragraph, text: "expense"}], feedback: "Cheaper kettles may explain how so many bought one, yet the blank names what had brought people to look.", trap: wrong-shade}
       - {id: b, correct: true, content: [{type: paragraph, text: "novelty"}], feedback: "What drew the neighbors was that the thing was new, and that ends once many houses have one."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "expense"}], feedback: "Cheaper kettles may explain how so many bought one, yet the blank names what had brought people to look.", trap: wrong-shade}
-      - {id: d, correct: false, content: [{type: paragraph, text: "shortage"}], feedback: "Kettles were scarce at first, but a shortage is not what would send people across the road to watch.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "shortage"}], feedback: "Kettles were scarce at first, but a shortage is not what would send people across the road to watch.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "quarrel"}], feedback: "Neighbors can fall out, but the passage describes curiosity, with no disagreement.", trap: topic-match}
   explanation: [{type: paragraph, text: "People came to watch something new. Once kettles were common, there was nothing new to see."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1830,8 +1830,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "publishes"}], feedback: "A paper can carry a story, but Yusuf is moving copies that are already printed.", trap: usual-meaning}
-      - {id: b, correct: false, content: [{type: paragraph, text: "approves"}], feedback: "A motion that carries has passed, and the mention of the council does not reach this sentence’s action.", trap: usual-meaning}
+      - {id: a, correct: false, content: [{type: paragraph, text: "approves"}], feedback: "A motion that carries has passed, and the mention of the council does not reach this sentence’s action.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "publishes"}], feedback: "A paper can carry a story, but Yusuf is moving copies that are already printed.", trap: usual-meaning}
       - {id: c, correct: false, content: [{type: paragraph, text: "stocks"}], feedback: "A shop carries the goods it keeps for sale. Yusuf is on the move with a bag.", trap: usual-meaning}
       - {id: d, correct: true, content: [{type: paragraph, text: "transports"}], feedback: "He takes the copies up the hill, and their weight is on his shoulder."}
   explanation: [{type: paragraph, text: "The shoulder gives it away: he bears the copies from one place to another."}]
@@ -1848,8 +1848,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "conceals"}], feedback: "The records show more than the plaque does, but the plaque announces the volunteers’ deed and hides none of it.", trap: topic-match}
-      - {id: b, correct: false, content: [{type: paragraph, text: "undervalues"}], feedback: "The plaque praises them as highly as it could, and the losses on the west side show that it goes too far.", trap: half-read}
+      - {id: a, correct: false, content: [{type: paragraph, text: "undervalues"}], feedback: "The plaque praises them as highly as it could, and the losses on the west side show that it goes too far.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "conceals"}], feedback: "The records show more than the plaque does, but the plaque announces the volunteers’ deed and hides none of it.", trap: topic-match}
       - {id: c, correct: true, content: [{type: paragraph, text: "overstates"}], feedback: "They saved part of the city, and the plaque says they saved it all."}
       - {id: d, correct: false, content: [{type: paragraph, text: "invents"}], feedback: "The records show that the volunteers really did hold back the flames. The claim is too big, not made up.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "Set the claim, “saved the city”, beside the record: one side was held and the other was lost. The claim is larger than the deed."}]
@@ -1866,10 +1866,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "value"}], feedback: "A currency can be worth much or little, but the experiments give the idea no worth.", trap: usual-meaning}
+      - {id: a, correct: false, content: [{type: paragraph, text: "money"}], feedback: "This is the usual meaning, and nothing is being paid or spent.", trap: usual-meaning}
       - {id: b, correct: true, content: [{type: paragraph, text: "acceptance"}], feedback: "Parents, advertisers and others all pass it on as something known."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "timeliness"}], feedback: "Currency can mean being up to date, yet the passage is about how many people repeat the idea, not how new it is.", trap: usual-meaning}
-      - {id: d, correct: false, content: [{type: paragraph, text: "money"}], feedback: "This is the usual meaning, and nothing is being paid or spent.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "value"}], feedback: "A currency can be worth much or little, but the experiments give the idea no worth.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "timeliness"}], feedback: "Currency can mean being up to date, yet the passage is about how many people repeat the idea, not how new it is.", trap: usual-meaning}
   explanation: [{type: paragraph, text: "The second sentence lists the many people who take the idea as true. That is what a wide currency is."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1885,8 +1885,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "nourish"}], feedback: "The fruit does feed the birds, but the blank concerns the animals that would harm the seeds.", trap: half-read}
-      - {id: b, correct: false, content: [{type: paragraph, text: "poison"}], feedback: "The mammals drop the fruit. Nothing says that it makes them ill or kills them.", trap: wrong-shade}
-      - {id: c, correct: false, content: [{type: paragraph, text: "deceive"}], feedback: "Nothing is made to look or taste like something else. The burn is a plain warning.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "deceive"}], feedback: "Nothing is made to look or taste like something else. The burn is a plain warning.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "poison"}], feedback: "The mammals drop the fruit. Nothing says that it makes them ill or kills them.", trap: wrong-shade}
       - {id: d, correct: true, content: [{type: paragraph, text: "deter"}], feedback: "Mammals taste the fruit and drop it, so the heat keeps them off."}
   explanation: [{type: paragraph, text: "The second sentence shows what happens to the harmful eaters: they leave the fruit. Keeping an animal away is deterring it."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1938,9 +1938,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "survivor"}], feedback: "The flowers do live through two cuts a year, yet the passage says the cutting is what makes room for them.", trap: topic-match}
-      - {id: b, correct: false, content: [{type: paragraph, text: "purpose"}], feedback: "The crews now look after the seed heads, but the meadow began while the work was only about the wires.", trap: half-read}
-      - {id: c, correct: false, content: [{type: paragraph, text: "remnant"}], feedback: "A remnant is what is left of something larger that has gone, and nothing says an older meadow was here.", trap: wrong-shade}
+      - {id: a, correct: false, content: [{type: paragraph, text: "purpose"}], feedback: "The crews now look after the seed heads, but the meadow began while the work was only about the wires.", trap: half-read}
+      - {id: b, correct: false, content: [{type: paragraph, text: "remnant"}], feedback: "A remnant is what is left of something larger that has gone, and nothing says an older meadow was here.", trap: wrong-shade}
+      - {id: c, correct: false, content: [{type: paragraph, text: "survivor"}], feedback: "The flowers do live through two cuts a year, yet the passage says the cutting is what makes room for them.", trap: topic-match}
       - {id: d, correct: true, content: [{type: paragraph, text: "byproduct"}], feedback: "The cutting was done for the wires, and the flowers came of it without anyone aiming at them."}
   explanation: [{type: paragraph, text: "“Began as” asks about the start. Then the work had one aim, the wires, and the flowers were a side result, whatever the crews do today."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1956,10 +1956,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "flattered"}], feedback: "Courting a person can mean flattering them, and what she courted here was anger, by moving stalls.", trap: usual-meaning}
+      - {id: a, correct: false, content: [{type: paragraph, text: "sought"}], feedback: "To court can mean to try to win something, but her visits and the new pitches were efforts to have less anger, not more.", trap: usual-meaning}
       - {id: b, correct: true, content: [{type: paragraph, text: "risked"}], feedback: "She went ahead knowing that anger was likely, while trying to keep it down."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "sought"}], feedback: "To court can mean to try to win something, but her visits and the new pitches were efforts to have less anger, not more.", trap: usual-meaning}
-      - {id: d, correct: false, content: [{type: paragraph, text: "soothed"}], feedback: "She did try to calm the traders, yet the anger here is what the moving of the stalls brought on.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "soothed"}], feedback: "She did try to calm the traders, yet the anger here is what the moving of the stalls brought on.", trap: half-read}
+      - {id: d, correct: false, content: [{type: paragraph, text: "flattered"}], feedback: "Courting a person can mean flattering them, and what she courted here was anger, by moving stalls.", trap: usual-meaning}
   explanation: [{type: paragraph, text: "She did something that she knew might anger people and took pains to limit it. She accepted a danger; she did not go looking for it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1979,5 +1979,185 @@ items:
       - {id: c, correct: true, content: [{type: paragraph, text: "perfunctory"}], feedback: "The members voted without reading, going through the motion of approving."}
       - {id: d, correct: false, content: [{type: paragraph, text: "fraudulent"}], feedback: "A wrongly copied total is a mistake, and nothing suggests that anyone meant to mislead.", trap: wrong-shade}
   explanation: [{type: paragraph, text: "The first account of the meeting sounds like praise for its pace. The unread pages and the missed error show an approval given as a mere formality."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s111
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The index at the back of my camping cookbook is ______. It lists every ingredient, every dish and even the kind of pot each recipe calls for, so that a hiker with one leek and a small lidded pan can find something to do with both."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "alphabetical"}], feedback: "Indexes usually are, but the sentence that explains the blank is about how much is listed, not in what order.", trap: topic-match}
+      - {id: b, correct: true, content: [{type: paragraph, text: "exhaustive"}], feedback: "“Every ingredient, every dish” and even the pots: nothing has been left out."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "confusing"}], feedback: "A long index could be hard to use, yet this one lets a hiker find what is needed.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "selective"}], feedback: "A selective index would leave things out, and this one lists every item of each kind.", trap: half-read}
+  explanation: [{type: paragraph, text: "The second sentence explains the first: everything is in it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s112
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "My grandfather’s letters from that first winter away are full of affection for everyone at home, but what he writes about most is where to sit. Only one room in his lodging house was warm, he says, the one above the baker’s ovens, and seven lodgers wanted the chair by its window."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “warm” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "lively"}], feedback: "With seven lodgers it may well have been lively, but the ovens below explain a matter of temperature.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "affectionate"}], feedback: "The letters are affectionate. The word here describes a room and what the ovens do to it.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "recent"}], feedback: "A trail can be warm when it is fresh, and nothing about the room is being dated.", trap: usual-meaning}
+      - {id: d, correct: true, content: [{type: paragraph, text: "heated"}], feedback: "The room lies over ovens, which is why all the lodgers want to be in it."}
+  explanation: [{type: paragraph, text: "The room sits above the ovens in winter. Here the everyday sense, not cold, is the one meant."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s113
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "For a week after the barge sank at its mooring, volunteers waded out at low water to ______ what they could. They came back with two anchors, a chest of tools and most of the brass fittings. The hull stayed in the mud."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "inspect"}], feedback: "They may have looked things over, yet they came back with the objects themselves.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "bury"}], feedback: "The mud does cover the hull, while the volunteers are bringing things out of it.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "salvage"}], feedback: "To salvage is to save things from a wreck, and the list shows what they saved."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "replace"}], feedback: "Lost fittings might one day be replaced, but the volunteers are carrying the old ones ashore.", trap: topic-match}
+  explanation: [{type: paragraph, text: "What they “came back with” is what they rescued from the wreck."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s114
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The mechanic told me that my old van would certainly pass its yearly test, and then she added a single ______. She had not been able to see the top of the fuel tank, where rust likes to begin, and no inspector would see it either unless he took the tank out."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "caveat"}], feedback: "It is a limit on her confident answer: one thing she could not check."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "boast"}], feedback: "“Certainly” sounds sure of itself, but what she adds admits something she could not do.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "estimate"}], feedback: "Mechanics often give estimates of cost, and no price is mentioned.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "complaint"}], feedback: "She mentions a difficulty without grumbling about the van, the owner or the test.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "A firm statement followed by the one thing not checked is a statement with a caveat."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s115
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "When a new bakery opened by the river, the millers’ guild told the magistrates that its oven was a danger to the whole street, and asked for the fire to be put out. The complaint was a ______. Three older ovens stood closer to timber houses than this one did, and the guild had never objected to any of them. It dropped the matter in the week that the baker agreed to buy his flour from guild mills."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "petition"}], feedback: "It may well have taken that form, but the next sentences test whether the stated reason was the real one.", trap: topic-match}
+      - {id: b, correct: false, content: [{type: paragraph, text: "blunder"}], feedback: "The guild got what it wanted, so the complaint was no mistake.", trap: wrong-shade}
+      - {id: c, correct: true, content: [{type: paragraph, text: "pretext"}], feedback: "Fire was the reason given, and the real concern was who sold the baker his flour."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "precaution"}], feedback: "It reads like care for safety until one sees which ovens the guild ignored.", trap: half-read}
+  explanation: [{type: paragraph, text: "The guild ignored worse dangers and lost interest once the flour was settled. The fire was a cover for another aim."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s116
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "When Rana said that she could not stay late again on Thursday, Mr. Hale made a pointed remark about how pleasant it must be to have evenings. Nobody else at the table looked up, and nobody needed to ask whom he meant."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “pointed” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "idle"}], feedback: "An idle remark is made for no reason, and this one plainly had a target.", trap: wrong-shade}
+      - {id: b, correct: true, content: [{type: paragraph, text: "barbed"}], feedback: "The remark about “evenings” is aimed at Rana and meant to sting."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "tapered"}], feedback: "A stick can be pointed in shape, and a remark has no tip.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "precise"}], feedback: "“To the point” can mean exact, but the remark hints at its target and never states it.", trap: usual-meaning}
+  explanation: [{type: paragraph, text: "Everyone knows who is meant, and the sweetness about evenings is a complaint. A pointed remark here is one with a sting."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s117
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "The town describes its new pool as open to all, and it is true that the doors are never locked against anyone. An hour’s swim, however, costs what a cleaner earns in half a morning. For a family of five from the flats across the road the price is ______, and their children still swim in the canal."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "prohibitive"}], feedback: "The cost is so high that it keeps them out, as the canal swimming shows."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "negotiable"}], feedback: "“Open to all” may suggest some give, but nothing says the price can be bargained.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "deceptive"}], feedback: "The town’s slogan might mislead, yet the price itself is stated plainly: half a morning’s pay.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "modest"}], feedback: "A modest price would not send the children back to the canal.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The doors are open and the price closes them. A price that stops people from buying is prohibitive."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s118
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A town council can sometimes ______ an objection by granting it. In one case the council announced in March that it had listened carefully to worries about cost and would excuse pensioners from the new parking charge. The charge itself was not made public until late April, and in March the residents’ letters were all about the library roof."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "dismiss"}], feedback: "Dismissing an objection turns it down, and here the council gives way on it.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "provoke"}], feedback: "Parking charges do stir protest, yet a concession to pensioners is a move to reduce it.", trap: topic-match}
+      - {id: c, correct: false, content: [{type: paragraph, text: "answer"}], feedback: "The council says it “listened”, but nobody could yet have written about a charge that had not been announced.", trap: half-read}
+      - {id: d, correct: true, content: [{type: paragraph, text: "forestall"}], feedback: "Pensioners were excused before anyone could have known of the charge, so the gift came ahead of any protest."}
+  explanation: [{type: paragraph, text: "The first sentence alone could mean answering. The dates show that there was nothing yet to answer: the council acted in advance."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s119
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Our only ground for saying that the two valley villages traded with each other is a single shard, found in the upper one, from a pot made in the lower. The shard is genuine, and the source of its clay is not in doubt. Yet a pot can cross a ridge in a bride’s baggage as easily as in a peddler’s pack. As proof of trade, then, the shard is ______."}]
+  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "irrelevant"}], feedback: "A pot from the other village bears on the question; it simply cannot carry the point alone.", trap: wrong-shade}
+      - {id: b, correct: false, content: [{type: paragraph, text: "decisive"}], feedback: "The shard’s origin is certain, but how it travelled is not.", trap: half-read}
+      - {id: c, correct: false, content: [{type: paragraph, text: "spurious"}], feedback: "The shard is genuine. What is weak is the step from a pot that moved to goods that were sold.", trap: wrong-shade}
+      - {id: d, correct: true, content: [{type: paragraph, text: "tenuous"}], feedback: "It allows trade but fits other journeys just as well, so it supports the claim only weakly."}
+  explanation: [{type: paragraph, text: "A sure fact can be thin support. The pot moved, but a bride could have moved it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-01-s120
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "At the end of a long staff meeting Delia floated the notion of closing the branch library on Mondays. She said it lightly, watched the faces, and by the second frown had moved on to the matter of the broken radiator. She has been surprised since to hear colleagues say that she wants the Monday closing, and has told two of them that she does not yet know what she thinks."}]
+  stem: [{type: paragraph, text: "As used in the text, what does the word “floated” most nearly mean?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "suggested"}], feedback: "She put the idea out to see how it would be received, without committing to it."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "suspended"}], feedback: "A thing that floats hangs in place, but she is bringing an idea up, not holding it back.", trap: usual-meaning}
+      - {id: c, correct: false, content: [{type: paragraph, text: "financed"}], feedback: "One can float a company or a loan to raise money, and no money is involved.", trap: usual-meaning}
+      - {id: d, correct: false, content: [{type: paragraph, text: "championed"}], feedback: "To champion an idea is to fight for it. She dropped it at the second frown and has not made up her mind.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "Her light tone, quick retreat and later doubt show a trial suggestion, though her colleagues took it for more."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
