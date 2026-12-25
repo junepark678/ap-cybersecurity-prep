@@ -1081,3 +1081,183 @@ items:
   explanation: [{type: paragraph, text: "The author still holds that a rest is part of the music and objects to how heavily some students play it. Ordinary talk supplies a pause that belongs where it is and asks for no special weight."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-c-02-s61
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A hummingbird burns its food so fast that in daylight it must feed several times an hour. How, then, does it get through a long, cold night with nothing to eat? It lets its body cool, sometimes to less than half its daytime temperature, and its heart slows to match. By morning it has spent only a small part of what staying warm would have cost."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “How, then” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It questions whether the bird really needs to feed as often as the text has said."}], feedback: "The question takes the frequent feeding as true and asks what follows from it.", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It describes what happens to the bird’s body and heart during a cold night."}], feedback: "That is the work of the sentence after this one.", trap: wrong-part}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It raises a puzzle that the first fact creates and that the rest of the text solves."}], feedback: "A bird that must feed so often should not last the night, and the next sentences say how it does."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It gives the solution that the two sentences after it then go on to support."}], feedback: "A question gives no solution. The solution is the cooling, which comes next.", trap: wrong-part}
+  explanation: [{type: paragraph, text: "“How, then” turns the first fact into a difficulty. The last two sentences answer it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s62
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "I learned to swim at fifty-two, in a class made up of five children of six and me. They went under without a thought and came up spluttering and delighted. I spent a month negotiating with the water. By spring I could cross the pool, and the smallest of them, who had taken charge of me, clapped from the side."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To describe how a child of six taught a grown beginner to cross the whole pool"}], feedback: "The smallest child takes charge and claps, but the text never says that the child did the teaching.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To complain that an adult was made to share a swimming class with small children"}], feedback: "The class is described with good humor, and no complaint is made about it.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To argue that children learn to swim faster than adults because they are fearless"}], feedback: "The contrast is there, but the text tells one person’s story and draws no rule from it.", trap: topic-echo}
+      - {id: d, correct: true, content: [{type: paragraph, text: "To recount how an adult slowly learned what the children nearby took to with ease"}], feedback: "The narrator’s month of hesitation is set beside the children’s ease, and ends with a crossing."}
+  explanation: [{type: paragraph, text: "The text follows one learner from the first lesson to the first crossing, with the quick children as a foil."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s63
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "In one old city the houses had no numbers. A letter might be addressed to “the green door, two down from the well,” and a fresh coat of paint could send it astray. The council then numbered every door, chiefly so that its tax collectors could be sure that no household had been missed. Within a year, though, the people who praised the numbers most warmly were those who carried the letters."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A difficulty is shown, a change made for another reason is reported, and a welcome use of it follows"}], feedback: "Lost letters, numbers for the sake of taxes, then happy letter carriers."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A difficulty is shown, a change made to solve it is reported, and a fault in the change follows"}], feedback: "The numbers were put up “chiefly” for tax collectors, and no fault in them is mentioned.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A tax is described, the trouble of collecting it is reported, and a gentler tax replaces it"}], feedback: "Taxes explain why the doors were numbered. No tax is changed.", trap: topic-echo}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A custom is shown, a change made for another reason is reported, and the change is then undone"}], feedback: "The first two moves fit, but nothing says that the numbers were taken down.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "The word “chiefly” marks the reason for the numbers, and “though” turns to a benefit that was not that reason."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s64
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A jar of honey that has turned cloudy and stiff is often thrown out as spoiled. It has not spoiled. Honey holds more sugar than its small share of water can keep dissolved for long, and in time some of the sugar settles out as fine crystals. Standing the jar in warm water will bring them back into solution. Fierce heat does the job faster, but it also drives off much of the flavor, so the slow way is the one to take."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A mistake is corrected, two causes of the change are compared, and one of them is preferred"}], feedback: "Only one cause is given. What the text compares is two remedies.", trap: wrong-step}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A mistake is corrected, the change is explained, and one of two ways to reverse it is preferred"}], feedback: "“It has not spoiled”, then why honey stiffens, then warm water over fierce heat."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A warning is given, the danger is explained, and the harm is then shown to be past repair"}], feedback: "The text reassures the reader, and the crystals can be dissolved again.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A mistake is corrected, the change is explained, and two ways to reverse it are rated as equals"}], feedback: "The last sentence chooses the slow way, because heat costs flavor.", trap: wrong-step}
+  explanation: [{type: paragraph, text: "Track the three moves. The last one sets a slow remedy beside a fast one and picks the slow."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s65
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A café put one of two cards beside the jar on its counter, changing them each Monday. One card said only “Tips.” The other said that the money would buy rain gear for the delivery riders. The jar filled faster in the rain-gear weeks, and the owner was delighted, perhaps rightly. Four weeks is a short run, however, and both of the rain-gear weeks were the wettest of the autumn, when riders came in streaming water in full view of the line."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "To report a hopeful result and warn that the weather may account for part of it"}], feedback: "The fuller jar is granted, and then the short run and the soaked riders are set against it."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To show that the owner had no good reason to be pleased with the second card"}], feedback: "“Perhaps rightly” leaves the owner room to be right.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To argue that customers give more when they are told just what their tips will buy"}], feedback: "That is the owner’s happy reading, which the last sentence puts in doubt.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To explain why the café’s delivery riders came to need new rain gear that autumn"}], feedback: "The wet autumn is in the text as a reason for doubt about the jar, not as the subject.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The result comes first and the reservation after “however”. The purpose has to hold both."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s66
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Snow is cold, and it seems the last thing that an animal would choose to burrow into on a winter night. Yet a grouse may dive into a deep drift at dusk and stay there until morning. Fresh snow is mostly trapped air, which passes heat very slowly, so the warmth of the bird’s body is held close around it. The air above the drift may be far colder than the air in the small hollow where the grouse sits."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Snow is cold” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "It states the main point that the grouse’s behavior is then brought in to prove"}], feedback: "The text goes on to show that this first impression misleads.", trap: overreach}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It describes the danger that the grouse runs by staying in a drift until morning"}], feedback: "The cold of snow suggests danger, but the text reports none.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It explains why the hollow in a drift stays warmer than the air above the snow"}], feedback: "The explanation is the trapped air, two sentences later.", trap: wrong-part}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It states a natural expectation that the grouse’s behavior then appears to defy"}], feedback: "“It seems” sets up what one would expect, and “Yet” brings the bird that does otherwise."}
+  explanation: [{type: paragraph, text: "The sentence is what a reader might suppose. Everything after “Yet” shows why the supposition is wrong for the grouse."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s67
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "My father’s watch loses four minutes a day. I have had it looked at twice, and twice the man behind the counter has offered to fit a new works that would keep perfect time. Both times I very nearly agreed. Then I thought of my father winding it at breakfast and putting it right by the radio, four minutes’ worth, every morning of my childhood, and I took it home as it was."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A fault is reported, a cure for it is tried and fails, and a memory makes up for the failure"}], feedback: "No new works is ever fitted, so nothing fails.", trap: wrong-step}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A fault is reported, a cure for it is accepted, and a memory brings regret at having accepted it"}], feedback: "“I took it home as it was” shows that the offer was turned down.", trap: wrong-step}
+      - {id: c, correct: true, content: [{type: paragraph, text: "A fault is reported, a cure for it is declined, and a memory shows why the fault is worth keeping"}], feedback: "The slow watch, the offer of a new works, then the morning ritual that the fault made."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A memory is recalled, the fault is traced back to it, and a cure is found that spares them both"}], feedback: "The father’s habit answers the fault each day; it does not cause it, and no cure is found.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The narrator nearly agrees, then remembers. The memory is the reason for leaving the watch slow."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s68
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "A box of recipes handed down in one family is nearly all cakes, preserves and dishes for feast days. It would be a mistake to suppose that these people lived on sponge. Nobody writes out how to boil a potato. The cards themselves help a little. The few that do give a plain broth or a weekday loaf are brown and soft with handling, while several of the grandest cakes are as white and stiff as the day they were copied."}]
+  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "To prove from the stains on a few cards that the family ate little besides broth and bread"}], feedback: "The wear shows that these cards were used often, which is much less than proof of a whole diet.", trap: overreach}
+      - {id: b, correct: true, content: [{type: paragraph, text: "To show how a set of recipes can mislead about daily meals and how its wear partly corrects this"}], feedback: "The box is full of rare dishes, and the stains on the few plain cards point to what was really made."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To argue that a family’s recipe cards can tell us nothing about what its members ate each day"}], feedback: "“The cards themselves help a little” says that they tell us something.", trap: overreach}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To explain why the family copied out its cake recipes with more care than its plain ones"}], feedback: "Why cakes get written down is touched on, but no care in copying is compared.", trap: topic-echo}
+  explanation: [{type: paragraph, text: "The text makes two moves: what is written is not what was usual, and the marks of use give a modest clue back. The purpose covers both."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s69
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "Ants are often said to keep aphids as farmers keep cows. The likeness is fair as far as it goes: the ants drive off beetles that would eat the aphids, they collect the sweet drops that the aphids give out, and some even carry their charges to a fresh stem. But a farmer plans. A farmer picks which animals to breed and lays up hay for a winter that has not yet come. Nothing of that kind has to happen on a bean plant. Each side need only do what pays it at the moment."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Each side need only” in the text as a whole?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "It offers an account of the partnership that requires none of the planning a farm does"}], feedback: "Gain at the moment is enough to keep it going, with no foresight on either side."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It suggests that the aphids get less out of the arrangement than the ants do"}], feedback: "“Each side” is said to gain, and the two gains are not compared.", trap: topic-echo}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It gives the clearest case of something that ants do and that farmers also do"}], feedback: "The cases of shared behavior come earlier: guarding, collecting and carrying.", trap: wrong-part}
+      - {id: d, correct: false, content: [{type: paragraph, text: "It withdraws the likeness to farming that the sentences before it had accepted"}], feedback: "The likeness is called fair “as far as it goes”. The sentence marks where it stops.", trap: overreach}
+  explanation: [{type: paragraph, text: "The text grants the likeness, names what a farm has that this does not, and then says how the pairing can work without it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-c-02-s70
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: [{type: paragraph, text: "When pipes reached the old quarter, people expected its water carriers to be gone within the year. Many of them were. The pipes, however, stopped in the ground-floor halls, and the houses were six stories high. The carriers who stayed on gave up the long walk to the river, filled their pails at the new tap by the stairs and sold the climb. The trade that the pipes were supposed to finish lasted another twenty years, until the landlords put in pumps."}]
+  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A new convenience is described, its gains are listed, and the loss to one group is lamented"}], feedback: "Pipes and lost work are both here, but the text mourns neither and lists no gains.", trap: topic-echo}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A forecast is given, wholly overturned, and then replaced by an account of how the trade grew"}], feedback: "“Many of them were” gone, and nothing says that the trade grew.", trap: overreach}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A forecast is given, borne out in full, and then explained by the arrival of a second invention"}], feedback: "Pumps end the trade only after twenty years that the forecast had not allowed for.", trap: wrong-step}
+      - {id: d, correct: true, content: [{type: paragraph, text: "A forecast is given, borne out in part, and then qualified by a change that kept the work alive"}], feedback: "Many carriers left, and the rest turned to climbing stairs for two more decades."}
+  explanation: [{type: paragraph, text: "Weigh each step: “Many of them were” grants part of the forecast, and “however” begins the part it missed."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
