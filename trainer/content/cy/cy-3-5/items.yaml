@@ -814,14 +814,14 @@ items:
     code: 3.A
   passage:
   - type: paragraph
-    text: 'A dental practice wants to hear within an hour if one office PC starts probing another. The PCs reach
-      each other through the office switch. The plan:'
+    text: 'A dental practice wants an analyst to hear within an hour, at any time, if one office PC starts probing
+      another. The plan:'
   - type: list
     style: ordered
     items:
-    - Put a NIDS on a copy of the internet link
-    - Send the NIDS alerts to the SIEM
-    - Have the SIEM text the on-call analyst
+    - Copy the office switch’s traffic to a NIDS
+    - Load the NIDS alerts into the SIEM each night
+    - Have the SIEM text the analyst at once
     - Have the analyst answer within 30 minutes
   stem:
   - type: paragraph
@@ -831,24 +831,23 @@ items:
     order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - type: paragraph
-        text: Step 1
-      feedback: Traffic between two PCs stays on the office switch and never crosses the internet link, so the
-        NIDS does not see it.
-    - id: b
       correct: false
       content:
       - type: paragraph
+        text: Step 1
+      feedback: A copy of the office switch’s traffic includes what one PC sends another.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
         text: Step 2
-      feedback: Passing alerts on to the SIEM is how they reach one place. It loses nothing.
+      feedback: An alert raised in the morning waits until night before the SIEM has it, far past an hour.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Step 3
-      feedback: A text reaches the analyst quickly, which suits a one-hour aim.
+      feedback: The text goes out as soon as the SIEM has the alert.
     - id: d
       correct: false
       content:
@@ -857,8 +856,8 @@ items:
       feedback: Thirty minutes leaves time inside the hour.
   explanation:
   - type: paragraph
-    text: Follow the traffic you care about. A sensor helps with what passes it, and PC-to-PC traffic does not
-      pass the internet link.
+    text: Add up the delays along the path. One step holds each alert for up to a day, so the quick steps after
+      it cannot help.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -874,14 +873,10 @@ items:
     code: 3.A
   passage:
   - type: paragraph
-    text: 'A furniture store’s SIEM is set up like this:'
-  - type: code
-    variant: code
-    text: "collects: firewall log, server log\nalert when both occur within 10 min:\n  a new device on a switch\
-      \ port\n  5 failed sign-ins on the server"
-  - type: paragraph
-    text: At 14:02 a new device joined port 6, and by 14:05 the server had logged 9 failed sign-ins from it. A
-      colleague says the SIEM’s silence shows that nothing unusual happened.
+    text: 'A school’s SIEM links three events at 18:00: an account named audit is created, it signs in, and it
+      copies the grade files to a USB drive. Change record, 17:30: “Technician to create account audit, sign in
+      with it and copy the grade files to the office file server.” A colleague says, “That explains it. Close
+      the alert.”'
   stem:
   - type: paragraph
     text: What is wrong with that?
@@ -893,31 +888,32 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The SIEM gets no switch log, so this rule cannot fire
-      feedback: The new port is recorded by the switch, and the switch log is not among the sources.
+        text: The record sends the files to the server, not to a USB drive
+      feedback: The account and the sign-in were planned. A copy to a removable drive was not.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The failed sign-ins were too few for the rule to count
-      feedback: There were nine, and the rule asks for five.
+        text: The record does not cover creating an administrator account
+      feedback: It says the technician is to create the account named audit.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The two events fell outside the rule’s ten minutes
-      feedback: They were three minutes apart.
+        text: The record does not cover signing in with the new account
+      feedback: It says to sign in with the account once it is made.
+      trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: 'Nothing: the SIEM leaves the decision to an analyst'
-      feedback: An analyst decides what an alert means. Here no alert was raised for anyone to decide on.
+        text: 'Nothing: the record plans each of the three events'
+      feedback: It plans a copy, but to the office file server. The files went to a USB drive.
       trap: half-record
   explanation:
   - type: paragraph
-    text: 'A SIEM can link just the records it receives. Set the rule’s events against the sources: one of them
-      never arrives.'
+    text: Match each event to the record in full, the destination included. Two events agree and the third goes
+      somewhere else.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -934,21 +930,15 @@ items:
   passage:
   - type: paragraph
     text: 'A physiotherapy practice’s rule: “Take first what is still going on. If two things are, client files
-      come first.” The morning’s records:'
-  - type: log
-    rows:
-    - n: 1
-      text: '09:05 NIPS: client files leaving'
-    - n: 2
-      text: '09:05 NIPS: that connection closed'
-    - n: 3
-      text: '09:08 NIDS: flood on booking page'
-    - n: 4
-      text: '09:12 NIDS: scan from lobby-kiosk'
-    - n: 5
-      text: '09:15 NIDS: lobby-kiosk scan ended'
-    - n: 6
-      text: '09:20 NIDS: flood still arriving'
+      come first.” The morning’s alerts:'
+  - type: list
+    style: unordered
+    items:
+    - '09:05 NIPS: client files leaving; connection closed'
+    - '09:08 NIDS: flood on the booking page'
+    - '09:12 NIDS: scan from the lobby kiosk'
+    - '09:15 NIDS: the kiosk’s scan has ended'
+    - '09:20 NIDS: flood still arriving'
   stem:
   - type: paragraph
     text: Which should the analyst take first?
@@ -961,26 +951,26 @@ items:
       content:
       - type: paragraph
         text: The flood on the booking page
-      feedback: A NIDS only reports, and row 6 shows the flood still arriving.
+      feedback: A NIDS only reports, and the 09:20 alert shows the flood still arriving.
     - id: b
       correct: false
       content:
       - type: paragraph
         text: The client files that were leaving
-      feedback: They matter most, but the NIPS closed that connection at 09:05, so it is not still going on.
+      feedback: They matter most, but the NIPS closed that connection, so it is not still going on.
       trap: loud-not-odd
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The scan from the lobby kiosk
-      feedback: Row 5 says it ended at 09:15.
+      feedback: The 09:15 alert says it ended.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Not one of them, as each has ended
-      feedback: Row 6 shows the booking page flood still arriving.
+      feedback: The booking page flood is still arriving at 09:20.
       trap: half-record
   explanation:
   - type: paragraph
@@ -1165,65 +1155,50 @@ items:
     code: 3.C
   passage:
   - type: paragraph
-    text: 'A law office’s AI detector raises an alert when a score is at or above the threshold for that system:'
-  - type: code
-    variant: code
-    text: 'payroll server     40%
-
-      staff PCs          65%
-
-      guest Wi-Fi        90%
-
-      any other system   75%'
-  - type: list
-    style: unordered
-    items:
-    - 'Event A: 60% on a staff PC'
-    - 'Event B: 45% on the payroll server'
-    - 'Event C: 85% on the guest Wi-Fi'
-    - 'Event D: 70% on a door badge reader'
+    text: A detection team trains its AI model on last year’s sign-ins. To save time, they label each failed sign-in
+      as malicious. At this office, staff often mistype their passwords and try again.
   stem:
   - type: paragraph
-    text: Which event raises an alert?
+    text: What will the model most likely do once it is running?
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: Event A
-      feedback: A staff PC needs 65%, and this score is 60%.
-    - id: b
       correct: true
       content:
       - type: paragraph
-        text: Event B
-      feedback: The payroll server’s threshold is 40%, so 45% reaches it.
+        text: Score ordinary mistyped passwords as likely attacks
+      feedback: It was taught that a failure means harm, and staff produce harmless failures often.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Score real password guessing as ordinary activity
+      feedback: That would follow from labeling failures as normal. They were labeled malicious.
+      trap: wrong-method
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Event C
-      feedback: The score is the highest, but the guest Wi-Fi needs 90%.
-      trap: loud-not-odd
+        text: Leave failed sign-ins out of what it scores
+      feedback: A label teaches the model what a pattern means. It does not remove the pattern.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Event D
-      feedback: A badge reader is not listed, so it needs 75%.
+        text: Wait for a signature before it flags a failed sign-in
+      feedback: A trained model judges patterns by what it learned, not by a list of signatures.
+      trap: wrong-method
   explanation:
   - type: paragraph
-    text: Look up the threshold for each event’s system before comparing. A low score on a sensitive system can
-      alert where a high one elsewhere does not.
+    text: A model learns the meaning its labels give. Ordinary mistakes labeled as attacks come back as false
+      alarms.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: machine
-    hook: cy.topic_3_5:s20
+    kind: blind
 - id: cy-3-5-s21
   rev: 1
   difficulty: medium
@@ -1322,7 +1297,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: More volume and a lower bar raised alerts; found attacks did not
+        text: More records and a lower threshold add alerts; found attacks held
       feedback: Twice the records and a lower threshold account for more alerts, and the confirmed attacks stayed
         at two.
     - id: b
@@ -1342,8 +1317,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The threshold change explains the whole rise, and the new office adds no alerts
-      feedback: The records doubled, so the same share of them already gives twice the alerts.
+        text: More records and a lower threshold add alerts, so attacks rose too
+      feedback: The first part fits, but analysts confirmed two attacks in each week.
   explanation:
   - type: paragraph
     text: An alert count moves with the volume and with the threshold, so it is not a count of attacks. Check
@@ -1732,51 +1707,51 @@ items:
     code: 3.B
   passage:
   - type: paragraph
-    text: A community center’s new network opened this morning. Visitors’ laptops carrying known malware have
-      already joined it, and no normal traffic has been recorded. Staff want useful alerts from today.
+    text: A sailing school’s anomaly detector alerts when an hour’s requests differ from the usual 500 by more
+      than a set percentage. Harmless days, all checked, run from 400 to 600 an hour. Last month’s flood reached
+      800.
   stem:
   - type: paragraph
-    text: Which detection suits the center today?
+    text: Which setting stays quiet on those days and would still have flagged the flood?
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Signature-based detection, with a current list
-      feedback: Known malware has known signs, and matching them needs no record of normal traffic.
+        text: 10%
+      feedback: 400 and 600 are 20% from the usual figure, so ordinary days would raise alerts.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Anomaly-based detection, learning from today
-      feedback: Today’s traffic already holds the infected laptops, so they would be learned as normal.
-      trap: wrong-method
+        text: 15%
+      feedback: Ordinary days reach 20% either way, which is over 15%.
+      trap: loud-not-odd
     - id: c
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Anomaly-based detection with another site’s record
-      feedback: Another network’s normal is not this one’s, so ordinary use here would look odd.
-      trap: wrong-method
+        text: 25%
+      feedback: The ordinary 20% stays inside it, and the flood’s 60% is well outside.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Hybrid detection, learning from today
-      feedback: Its anomaly half would take today’s infected traffic as the baseline.
-      trap: wrong-method
+        text: 70%
+      feedback: The flood was 60% over, so it would have passed.
   explanation:
   - type: paragraph
-    text: Anomaly detection needs a clean record of this network first. Without one, the known signs are what
-      can be matched now.
+    text: Work out how far the harmless days and the flood each are from 500. The range has to hold the first
+      and leave out the second.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: blind
+    kind: machine
+    hook: cy.topic_3_5:s29
 - id: cy-3-5-s30
   rev: 1
   difficulty: easy
@@ -1855,8 +1830,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: That its list went stale when the cable moved
-      feedback: The list updates weekly, and a stale list would not explain seeing nothing at all.
+        text: Little, as its list went stale when the cable moved
+      feedback: The list updates weekly, and moving the cable did not change that.
       trap: half-record
     - id: d
       correct: false
@@ -1884,11 +1859,12 @@ items:
     code: 3.B
   passage:
   - type: paragraph
-    text: A newspaper’s link carries 900 records a second at press time. Its detector can check 1,200 a second
-      by signature and 500 a second by anomaly. An editor wants it switched to anomaly checking to catch new attacks.
+    text: A newspaper’s link carries 900 records a second all through press night. Its detector can check 1,200
+      a second by signature and 500 a second by anomaly. An editor wants it switched to anomaly checking to catch
+      new attacks.
   stem:
   - type: paragraph
-    text: What happens at press time after the switch?
+    text: What happens on press night after the switch?
   answer:
     kind: choice
     order: shuffle
@@ -1897,26 +1873,27 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: It cannot keep up, so alerts come late or get missed
-      feedback: 900 records arrive each second and 500 can be checked, so the backlog grows.
+        text: Alerts fall further and further behind the traffic
+      feedback: 900 records arrive each second and 500 can be checked, so the backlog keeps growing.
     - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Alerts lag for a few minutes and then catch up
+      feedback: Catching up needs spare capacity, and the traffic stays at 900 all night.
+      trap: half-record
+    - id: c
       correct: false
       content:
       - type: paragraph
         text: Alerts arrive on time, with more false ones among them
       feedback: More false alarms are expected with anomaly checking, but this detector cannot check in time.
-    - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: Alerts arrive on time, but new attacks still slip past
-      feedback: Anomaly checking is meant for new attacks. The trouble is its speed here.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Alerts arrive sooner, with fewer false ones among them
-      feedback: Anomaly checking is slower and raises more false alarms.
+        text: Alerts arrive on time, and new attacks are now flagged
+      feedback: Anomaly checking can flag new attacks, but not on time at 500 a second.
       trap: wrong-method
   explanation:
   - type: paragraph
@@ -2049,16 +2026,17 @@ items:
   passage:
   - type: paragraph
     text: 'A hotel’s two access points have radio addresses ending a1 and b2. A walk-through finds these networks:'
-  - type: log
-    rows:
-    - n: 1
-      text: Sablecroft-Staff   radio ...a1
-    - n: 2
-      text: Sablecroft-Guest   radio ...b2
-    - n: 3
-      text: Cafe-Free          radio ...77
-    - n: 4
-      text: Sablecroft-Staff   radio ...f9
+  - type: code
+    variant: terminal
+    text: 'row  network name      radio
+
+      1    Sablecroft-Staff  ...a1
+
+      2    Sablecroft-Guest  ...b2
+
+      3    Cafe-Free         ...77
+
+      4    Sablecroft-Staff  ...f9'
   stem:
   - type: paragraph
     text: Which row should be followed up as an evil twin?
@@ -2135,7 +2113,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Leave it, since the inventory accounts for both lines
+        text: 'Leave it: the inventory accounts for both lines'
       feedback: One card holding two addresses on purpose looks just like this, and the record says so.
     - id: b
       correct: false
@@ -2180,11 +2158,11 @@ items:
       an old answer for up to 24 hours. Visits are down, so the winery looks the name up on Monday at 15:00:'
   - type: code
     variant: terminal
-    text: 'resolver P:  10.63.6.52
+    text: 'resolver P:  10.63.7.18
 
       resolver Q:  10.63.6.40
 
-      resolver R:  10.63.7.18'
+      resolver R:  10.63.6.52'
   stem:
   - type: paragraph
     text: Which answer needs looking into as possible poisoning?
@@ -2193,11 +2171,11 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
         text: P’s answer
-      feedback: This is the new address in the change record.
+      feedback: This address is neither the old one nor the new one, so no kept answer explains it.
     - id: b
       correct: false
       content:
@@ -2206,17 +2184,17 @@ items:
       feedback: This is the old address, six hours after the move. A resolver may still hold it.
       trap: half-record
     - id: c
-      correct: true
+      correct: false
       content:
       - type: paragraph
         text: R’s answer
-      feedback: This address is neither the old one nor the new one, so no kept answer explains it.
+      feedback: This is the new address in the change record.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: No answer here
-      feedback: R gives an address that was never the site’s.
+      feedback: P gives an address that was never the site’s.
   explanation:
   - type: paragraph
     text: Compare each answer with what the record allows today. An old address can be a kept answer; an address
@@ -2237,12 +2215,20 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: A museum’s catalog server is swamped with echo replies it did not request. A colleague reads a capture
-      taken on the server’s own segment, finds no echo requests to a broadcast address there, and says, “So it
-      is not a smurf attack.”
+    text: '203.0.113.70 is on a list of bad addresses. A museum’s firewall log shows it several times overnight:'
+  - type: log
+    rows:
+    - n: 1
+      text: 01:12 203.0.113.70 > 10.63.6.20 deny
+    - n: 2
+      text: 01:12 203.0.113.70 > 10.63.6.21 deny
+    - n: 3
+      text: 01:13 203.0.113.70 > 10.63.6.31 deny
+    - n: 4
+      text: 01:13 10.63.6.20 > int-dns allow
   stem:
   - type: paragraph
-    text: What is wrong with that?
+    text: What do these lines support?
   answer:
     kind: choice
     order: shuffle
@@ -2251,30 +2237,32 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The requests may hit a broadcast address on another segment
-      feedback: The forged requests go to the group that replies, which need not be where the victim sits.
+        text: An outside address is trying to get in and being refused
+      feedback: Each line with the listed address starts outside, and each was denied.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Nothing, as a capture shows what crossed the segment it watched
-      feedback: It does show that segment. The requests can be sent to a different one.
-      trap: half-record
+        text: A PC inside has been taken over and is calling out
+      feedback: No line goes from an inside address to the listed one.
+      trap: loud-not-odd
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The replies may answer requests the server sent earlier on
-      feedback: The server did not request them.
+        text: An outside address got in and is moving between PCs
+      feedback: Three addresses were tried, and the firewall denied each try.
+      trap: loud-not-odd
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: A NIPS would have blocked a smurf, so the replies are harmless
-      feedback: Nothing here says a NIPS is in place, and the replies are swamping the server.
+        text: A PC inside is using name lookups to send data out
+      feedback: One lookup to the internal name server is ordinary and shows nothing of the kind.
   explanation:
   - type: paragraph
-    text: In a smurf attack the victim sees the replies. Look for the requests where the broadcast was sent.
+    text: Read the direction and the verdict. A refused try from outside is not the same sign as a PC of yours
+      reaching out.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2290,11 +2278,11 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: A NIPS saw MAC flooding on port 5 of a ski lodge’s switch. It blocked the first hardware address it
-      noticed, ending 3c, and did nothing else.
+    text: A NIPS saw MAC flooding from a laptop on port 5 of a ski lodge’s switch and shut that port. The laptop
+      is still plugged into it.
   stem:
   - type: paragraph
-    text: What can the device on port 5 still do?
+    text: What can the laptop still do through that port?
   answer:
     kind: choice
     order: shuffle
@@ -2303,32 +2291,31 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Go on flooding with frames that claim other addresses
-      feedback: A flood uses endless made-up addresses, and one of them is blocked. The port is still open.
+        text: Nothing on the network while the port stays shut
+      feedback: A shut port passes no frames, whatever addresses they claim.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Send more frames that claim the address ending 3c
-      feedback: That is the one address the NIPS blocked.
+        text: Go on flooding with frames that claim other addresses
+      feedback: That would be left if one address had been blocked. The whole port is shut.
       trap: half-record
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Move to another port, since port 5 has been shut
-      feedback: Port 5 was not shut. The NIPS blocked one address and did nothing else.
+        text: Send frames that claim a trusted device’s address
+      feedback: The port passes nothing, so a copied address does not get through either.
+      trap: half-record
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Nothing, as blocking an address silences its device
-      feedback: A device can claim any hardware address, so blocking one does not stop it.
-      trap: half-record
+        text: Read the frames that other ports send to each other
+      feedback: A shut port is not sent frames. Flooding would have been needed, and it has stopped.
   explanation:
   - type: paragraph
-    text: The fix has to match the method. Flooding changes its address with each frame, so the port is the thing
-      to act on.
+    text: 'Ask what exactly was stopped: one address, or the whole port. Here nothing gets through the port.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2353,11 +2340,11 @@ items:
     - n: 2
       text: switch  09:58 new device on port 9
     - n: 3
-      text: gateway 10:05 .14 gets a new address
+      text: gateway 10:05 .14 moved to new MAC
     - n: 4
       text: nids    10:09 ARP claim for .14
   - type: paragraph
-    text: Call them trouble, join, table and claim.
+    text: Call the four events, as listed, trouble, join, table and claim.
   stem:
   - type: paragraph
     text: In what order did these really happen?
@@ -2468,8 +2455,8 @@ items:
     items:
     - 'Close: an approved test sent the requests'
     - 'Urgent: replies are reaching a server'
-    - 'Log: the gateway dropped the requests'
-    - 'Today: anything else'
+    - 'Today: the gateway passed the requests on'
+    - 'Log: anything else'
   - type: paragraph
     text: Some 40,000 echo requests arrived for 10.63.6.255, claiming to come from the booking server. The gateway
       drops requests to broadcast addresses, and the server got no replies. No test was booked.
@@ -2494,17 +2481,18 @@ items:
       feedback: No reply reached the server, however large the count of requests.
       trap: loud-not-odd
     - id: c
-      correct: true
-      content:
-      - type: paragraph
-        text: Log
-      feedback: 'The first line that fits: the gateway dropped the requests.'
-    - id: d
       correct: false
       content:
       - type: paragraph
         text: Today
-      feedback: An earlier line fits, so the list stops before this one.
+      feedback: The requests stopped at the gateway, so it did not pass them on.
+      trap: half-record
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Log
+      feedback: None of the first three lines fits, so the last one takes it.
   explanation:
   - type: paragraph
     text: Read from the top and stop at the first line that fits. The size of the burst matters less than where

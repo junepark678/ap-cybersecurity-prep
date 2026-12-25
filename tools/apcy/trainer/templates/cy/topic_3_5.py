@@ -624,21 +624,6 @@ def _sites(printed):
     return _option(printed, words[alerts])
 
 
-def _by_system(printed):
-    """The one event that reaches its own system's threshold."""
-    lines = _text(printed, "code").splitlines()
-    rules = dict(re.fullmatch(r"(.+?)\s+(\d+)%", line).groups() for line in lines)
-    other = rules.pop("any other system")
-    reached = []
-    for line in _items(printed):
-        event, score, target = re.fullmatch(r"(Event \w): (\d+)% on (?:a|the) (.+)", line).groups()
-        named = [limit for name, limit in rules.items() if name.rstrip("s") in target]
-        if int(score) >= int(named[0] if named else other):
-            reached.append(event)
-    (event,) = reached
-    return _option(printed, event)
-
-
 def _rating(printed):
     """The line of the rating list that the score and the system fall under."""
     text = _text(printed, "paragraph")
@@ -678,6 +663,22 @@ def _off_usual(printed):
         if abs(int(today) - int(usual)) * 100 > limit * int(usual)
     ]
     words = "Each of the three" if len(hours) == len(table_["rows"]) else " and ".join(hours)
+    return _option(printed, words)
+
+
+def _quiet_and_catching(printed):
+    """The setting that holds every harmless reading and leaves out the flood."""
+    text = _text(printed, "paragraph")
+    usual = int(re.search(r"from the usual (\d+) by more than", text).group(1))
+    low, high = map(int, re.search(r"run from (\d+) to (\d+) an hour", text).groups())
+    flood = int(re.search(r"flood reached (\d+)", text).group(1))
+    fits = []
+    for content in printed.options.values():
+        percent = int(content[0]["text"].rstrip("%"))
+        within = [abs(value - usual) * 100 <= percent * usual for value in (low, high, flood)]
+        if within == [True, True, False]:
+            fits.append(f"{percent}%")
+    (words,) = fits
     return _option(printed, words)
 
 
@@ -746,7 +747,7 @@ def _first_line_that_fits(printed):
     holds = {
         "an approved test sent the requests": "No test was booked" not in text,
         "replies are reaching a server": "the server got no replies" not in text,
-        "the gateway dropped the requests": "gateway drops requests to broadcast addresses" in text,
+        "the gateway passed the requests on": "gateway drops requests to broadcast" not in text,
         "anything else": True,
     }
     for line in _items(printed):
@@ -766,9 +767,9 @@ def _port_in_use(printed):
 
 CHECKS = {
     "s19": _sites,
-    "s20": _by_system,
     "s21": _rating,
     "s27": _off_usual,
+    "s29": _quiet_and_catching,
     "s30": _checking_hours,
     "s33": _fewest_missed,
     "s37": _unexplained_answer,
