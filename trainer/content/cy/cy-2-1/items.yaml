@@ -543,9 +543,9 @@ items:
     - {name: Subject, value: 'Shift system passwords'}
     body:
     - {type: paragraph, text: 'I am writing for the head brewer. I need your shift system password by Friday noon. The rest of the cellar team have sent theirs.'}
-  - {type: paragraph, text: 'The worker who replied said later: “I had days to spare, and I would have turned the head brewer down. What got me was being the one person on the team holding things up.”'}
+  - {type: paragraph, text: 'The worker who replied said later: “I had days to spare, and I have turned the head brewer down before.”'}
   stem:
-  - {type: paragraph, text: 'Which tactic worked on this worker?'}
+  - {type: paragraph, text: 'Which tactic most likely worked on this worker?'}
   answer:
     kind: choice
     order: shuffle
@@ -554,7 +554,7 @@ items:
       correct: true
       content:
       - {type: paragraph, text: 'Consensus'}
-      feedback: 'The worker’s own reason is what the others had supposedly done.'
+      feedback: 'The worker sets the deadline and the head brewer aside. What is left in the message is what the rest of the team had done.'
     - id: b
       correct: false
       content:
@@ -565,7 +565,7 @@ items:
       correct: false
       content:
       - {type: paragraph, text: 'Authority'}
-      feedback: 'The head brewer is named, but the worker says that name would not have been enough.'
+      feedback: 'The head brewer is named, but the worker has turned that name down before.'
       trap: surface-label
     - id: d
       correct: false
@@ -640,7 +640,7 @@ items:
     - '“This will take about a minute of your time.”'
     - '“Read me the code printed under your handset.”'
   stem:
-  - {type: paragraph, text: 'Which sentence is the pretext?'}
+  - {type: paragraph, text: 'Pretexting gives a made-up reason for the approach. Which sentence does that?'}
   answer:
     kind: choice
     order: fixed
@@ -923,8 +923,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'File it under hacktivist: one person is doing this work alone'}
-      feedback: 'A cyberterrorist may also act alone. The number of people does not decide it.'
+      - {type: paragraph, text: 'File it under hacktivist: the attack serves a political aim by illegal means'}
+      feedback: 'A political aim fits both labels. Stopping a service that a whole city depends on is what marks a cyberterrorist.'
       trap: surface-label
   explanation:
   - {type: paragraph, text: 'A cyberterrorist aims at widespread disruption of essentials and may work for a government or a criminal group.'}
@@ -1035,7 +1035,7 @@ items:
     rows:
     - {n: 1, text: '14:02 clerk’s password phished'}
     - {n: 2, text: '14:30 sign-in as clerk on desk PC'}
-    - {n: 3, text: '14:41 remote tool put on print server'}
+    - {n: 3, text: '14:41 remote tool on print server'}
   - {type: paragraph, text: 'On Tuesday IT changes the clerk’s password and rebuilds the desk PC from a clean copy.'}
   stem:
   - {type: paragraph, text: 'If nothing else changes, what can the intruder still do?'}
@@ -1146,7 +1146,7 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Phoning the bakery as a till firm to ask who supplies it'}
+      - {type: paragraph, text: 'Phoning the bakery as a register firm to ask who supplies it'}
       feedback: 'Getting staff to tell is social engineering. Nothing public is being read.'
       trap: surface-label
     - id: d
@@ -1166,9 +1166,9 @@ items:
     lo: [2.1.D]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A risk note reads: “A former contractor who still has a key could walk into the file room and take clients’ paper records.”'}
+  - {type: paragraph, text: 'A risk note reads: “A former contractor could get into the file room and take clients’ records. The contractor still has a key, but the door has a new lock. The room’s window does not latch.”'}
   stem:
-  - {type: paragraph, text: 'Which part of the note is the vulnerability?'}
+  - {type: paragraph, text: 'Which part of the note is a vulnerability the contractor could use?'}
   answer:
     kind: choice
     order: shuffle
@@ -1176,27 +1176,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The key the contractor still has'}
-      feedback: 'It is the weakness that the threat can exploit.'
+      - {type: paragraph, text: 'The window, which does not latch'}
+      feedback: 'It is a weakness that is open to the threat as things stand.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The former contractor'}
-      feedback: 'That is the source of harm, which is the threat.'
+      - {type: paragraph, text: 'The key that the contractor did not hand back'}
+      feedback: 'The door has a new lock, so the old key opens nothing named here.'
       trap: surface-label
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The clients’ paper records'}
-      feedback: 'Those are the asset to protect.'
+      - {type: paragraph, text: 'The door that the old key once opened'}
+      feedback: 'Its new lock closed that way in.'
       trap: surface-label
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The file room that holds them'}
-      feedback: 'A room that stores records is no weakness by itself.'
+      - {type: paragraph, text: 'The contractor, who could take the records'}
+      feedback: 'That is the source of harm, which is the threat.'
   explanation:
-  - {type: paragraph, text: 'A risk joins a threat, a vulnerability it can exploit and an asset that would be harmed.'}
+  - {type: paragraph, text: 'A risk joins a threat, a vulnerability it can exploit and an asset that would be harmed. A weakness that has been closed is one no longer.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s28
@@ -1214,7 +1214,7 @@ items:
     - ['Asset and value', 'Member list, worth $4,000']
     - ['Threat', 'A rival club’s agent']
     - ['Weakness', 'Guest wifi reaches the files']
-    - ['How used', 'Agent copies the list in the lobby']
+    - ['How used', 'Agent copies it in the lobby']
     - ['Likelihood', 'Possible']
     - ['Final rating', 'High']
   stem:
@@ -1340,35 +1340,19 @@ items:
     rows:
     - ['Laptop theft', 'High']
     - ['Card fraud', '$900 a year']
-    - ['Power cut', '6 of 10']
+    - ['Outage', '6 of 10']
     - ['Defaced web page', '3 a year']
   stem:
-  - {type: paragraph, text: 'Which row holds a qualitative rating?'}
+  - {type: paragraph, text: 'How many of the four ratings are quantitative?'}
   answer:
-    kind: choice
-    order: fixed
-    options:
-    - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: 'Row 1'}
-      feedback: 'An ordered word such as high is a qualitative rating.'
-    - id: b
-      correct: false
-      content:
-      - {type: paragraph, text: 'Row 2'}
-      feedback: 'Money lost a year is a number.'
-    - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: 'Row 3'}
-      feedback: 'A score on a fixed scale counts as quantitative.'
-      trap: surface-label
-    - id: d
-      correct: false
-      content:
-      - {type: paragraph, text: 'Row 4'}
-      feedback: 'A count of events a year is a number.'
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '1', feedback: 'That is the count of qualitative ratings.'}
+    - {value: '2', feedback: 'A score on a fixed scale and a count a year are numbers too.'}
   explanation:
   - {type: paragraph, text: 'Qualitative results use ranked words. Quantitative results attach numbers.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1427,9 +1411,9 @@ items:
     lo: [2.1.E]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A charity’s whole purpose is to run a chat board where carers swap advice. It also sells mugs on its website. Each brings some risk.'}
+  - {type: paragraph, text: 'A scout troop’s risk list has this entry: “Chalk and tape go missing from the hall, about $15 a year. Decision: no change. Look again next spring.”'}
   stem:
-  - {type: paragraph, text: 'Which could it end to avoid a risk without giving up its mission?'}
+  - {type: paragraph, text: 'Which response to the risk is this?'}
   answer:
     kind: choice
     order: shuffle
@@ -1437,27 +1421,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Selling mugs on its website'}
-      feedback: 'The shop is a side line, so ending it removes its risk and leaves the mission.'
+      - {type: paragraph, text: 'Accept'}
+      feedback: 'The troop knows the loss, judges it small and chooses to live with it.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Running its chat board for carers'}
-      feedback: 'The board is the reason the charity exists.'
-      trap: surface-label
+      - {type: paragraph, text: 'Avoid'}
+      feedback: 'Avoiding would mean ending the activity, such as giving up the hall.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Letting carers post their questions'}
-      feedback: 'A board without posts cannot serve carers.'
-      trap: one-factor
+      - {type: paragraph, text: 'Mitigate'}
+      feedback: 'Mitigating would add a control, such as a locked box. The entry changes nothing.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Signing carers in to the chat board'}
-      feedback: 'Carers reach the board that way, so it is part of the mission.'
+      - {type: paragraph, text: 'Transfer'}
+      feedback: 'Transferring would have another party carry the loss. The troop still pays for the chalk.'
+      trap: surface-label
   explanation:
-  - {type: paragraph, text: 'Avoidance ends the activity that creates the risk, so it is not open for work central to the mission.'}
+  - {type: paragraph, text: 'Acceptance is a decision, made with the size of the loss in view, to live with a risk.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s34
@@ -1470,36 +1453,18 @@ items:
   passage:
   - {type: paragraph, text: 'A server worth $8,000 is broken into about three times a year, at about $400 a time. An alarm that would stop this costs $600 a year. A colleague says it is not worth buying, since $600 is more than a break-in costs.'}
   stem:
-  - {type: paragraph, text: 'What is wrong with the colleague’s reasoning?'}
+  - {type: paragraph, text: 'By how many dollars a year does buying the alarm come out ahead?'}
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: 'It sets a year’s price against one break-in, not a year of them'}
-      feedback: 'A year of break-ins is expected to cost $1,200, twice the alarm’s price.'
-    - id: b
-      correct: false
-      content:
-      - {type: paragraph, text: 'It should set the price against the $8,000 the server is worth'}
-      feedback: 'The server is not what is lost each time. The expected loss is the figure to use.'
-      trap: surface-label
-    - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: 'It should spread the $600 over the years the server will last'}
-      feedback: 'The $600 is already a price for one year.'
-      trap: surface-label
-    - id: d
-      correct: false
-      content:
-      - {type: paragraph, text: 'Nothing: $600 is more than the $400 that a break-in costs'}
-      feedback: 'The alarm runs all year, so it is weighed against a year’s break-ins.'
-      trap: one-factor
+    kind: numeric
+    accept: ['600']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '200', feedback: 'That sets the price against one break-in. The alarm is paid by the year and covers a year of them.'}
+    - {value: '1200', feedback: 'That is the loss the alarm prevents in a year, before its price is taken off.'}
   explanation:
-  - {type: paragraph, text: 'A control is cost-effective when it costs less than the loss expected over the same period.'}
+  - {type: paragraph, text: 'A year of break-ins is expected to cost $1,200 and the alarm $600. A control is cost-effective when it costs less than the loss expected over the same period.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s35
@@ -1516,7 +1481,7 @@ items:
     - {type: paragraph, text: 'A risk with an expected loss under $200 a year is accepted and looked at again each spring.'}
   - {type: paragraph, text: 'After new locks, the expected loss from locker theft is $250 a year. Cameras costing $90 a year would bring it to $100.'}
   stem:
-  - {type: paragraph, text: 'What does the club’s rule call for?'}
+  - {type: paragraph, text: 'What should the club do under its rule?'}
   answer:
     kind: choice
     order: shuffle
@@ -1600,12 +1565,12 @@ items:
   - type: table
     columns: ['Day', 'What happened']
     rows:
-    - ['Monday', 'A visitor read owners’ numbers']
-    - ['Tuesday', 'A pickup name was changed']
-    - ['Wednesday', 'A power cut hid the pickup list']
-    - ['Thursday', 'A stranger copied medical notes']
+    - ['Monday', 'A pickup name was changed']
+    - ['Tuesday', 'An outage hid the pickup list']
+    - ['Wednesday', 'A visitor read owners’ numbers']
+    - ['Thursday', 'Medical notes were wiped']
   stem:
-  - {type: paragraph, text: 'Which day’s event harmed availability?'}
+  - {type: paragraph, text: 'Which day’s event harmed confidentiality?'}
   answer:
     kind: choice
     order: fixed
@@ -1614,26 +1579,26 @@ items:
       correct: false
       content:
       - {type: paragraph, text: 'Monday'}
-      feedback: 'Information reached someone who should not have it, which harms confidentiality.'
+      feedback: 'The record was no longer accurate, which harms integrity.'
       trap: surface-label
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'Tuesday'}
-      feedback: 'The record was no longer accurate, which harms integrity.'
+      feedback: 'Staff could not get the list when they needed it, which harms availability.'
       trap: surface-label
     - id: c
       correct: true
       content:
       - {type: paragraph, text: 'Wednesday'}
-      feedback: 'Staff could not get the list when they needed it.'
+      feedback: 'Information reached someone who should not have it.'
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Thursday'}
-      feedback: 'That exposed private information.'
+      feedback: 'The notes are lost to those who need them. Nobody was shown them.'
   explanation:
-  - {type: paragraph, text: 'Availability lets authorized users get information or a service when they need it.'}
+  - {type: paragraph, text: 'Confidentiality keeps information from people who are not allowed to see it.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s38
@@ -1647,10 +1612,10 @@ items:
   - type: excerpt
     title: 'Office policy, part 4'
     body:
-    - {type: paragraph, text: 'Laptop disks are to be encrypted.'}
-  - {type: paragraph, text: 'Following the policy, a technician then turns encryption on for each laptop.'}
+    - {type: paragraph, text: 'Laptop disks are to be encrypted. Laptops are to be locked in a cabinet overnight.'}
+  - {type: paragraph, text: 'A check finds the laptops locked in the cabinet each night and encryption off on their disks.'}
   stem:
-  - {type: paragraph, text: 'Which types are the written rule and the encryption?'}
+  - {type: paragraph, text: 'Which type of control that the policy asks for is still not in place?'}
   answer:
     kind: choice
     order: shuffle
@@ -1658,27 +1623,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The rule is managerial and the encryption is technical'}
-      feedback: 'A written rule directs people. Encryption protects the digital side.'
+      - {type: paragraph, text: 'Technical: the protection on the disks themselves'}
+      feedback: 'Encryption acts on the digital side, and it has not been turned on.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The rule and the encryption are both technical controls'}
-      feedback: 'The rule is about technology, but it is still a written direction to people.'
-      trap: type-for-function
+      - {type: paragraph, text: 'Physical: the protection against laptops being taken'}
+      feedback: 'The cabinet is in use, so this one is in place.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The rule and the encryption are both managerial controls'}
-      feedback: 'Carrying out a rule does not turn the protection into a rule.'
+      - {type: paragraph, text: 'Managerial: the written direction to staff'}
+      feedback: 'The policy is that direction, and it exists.'
+      trap: type-for-function
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The rule is technical and the encryption is managerial'}
-      feedback: 'Encryption scrambles data. It states no rule.'
+      - {type: paragraph, text: 'Nothing is missing: writing the rules down has met the policy'}
+      feedback: 'A rule says what must exist. Someone still has to carry it out.'
       trap: surface-label
   explanation:
-  - {type: paragraph, text: 'A managerial control states what protection must exist. A technical control protects the digital space.'}
+  - {type: paragraph, text: 'A managerial control states what protection must exist. The protection exists only when the technical or physical measure is put in place.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s39
@@ -1704,8 +1669,8 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A camera over the computer at the front desk'}
-      feedback: 'A camera is physical, and a sign-in from elsewhere never passes it.'
+      - {type: paragraph, text: 'A tool that alerts staff when the booking system goes offline'}
+      feedback: 'It is technical and detective, but it watches for an outage. The system was up when the stranger signed in.'
       trap: type-for-function
     - id: c
       correct: false
@@ -1776,7 +1741,7 @@ items:
     rows:
     - ['Password policy', 'Policy/governance']
     - ['Network segmentation', 'Physical perimeter']
-    - ['Data loss prevention', 'Data and applications']
+    - ['Data loss prevention', 'Data and apps']
     - ['Laptop’s own firewall', 'Device']
   stem:
   - {type: paragraph, text: 'Which row is filed in the wrong group?'}
@@ -1871,9 +1836,9 @@ items:
     style: ordered
     items:
     - 'A locked office door, and a camera inside the office'
-    - 'Staff training on phishing, and a second code at sign-in'
+    - 'A password on the payroll files, and the same password on their backup copy'
     - 'A firewall, and anti-malware on each computer'
-    - 'Disk encryption, and the password that unlocks it, written on the laptop’s lid'
+    - 'Staff training on phishing, and a second code at sign-in'
   stem:
   - {type: paragraph, text: 'In which pair does a single loss take away both safeguards?'}
   answer:
@@ -1886,21 +1851,21 @@ items:
       - {type: paragraph, text: 'Pair 1'}
       feedback: 'If the lock fails the camera still records what happens.'
     - id: b
-      correct: false
+      correct: true
       content:
       - {type: paragraph, text: 'Pair 2'}
-      feedback: 'If a worker is fooled, the second code still stands.'
-      trap: one-factor
+      feedback: 'One stolen password opens the files and the backup alike.'
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Pair 3'}
       feedback: 'Each can stop something the other lets through.'
     - id: d
-      correct: true
+      correct: false
       content:
       - {type: paragraph, text: 'Pair 4'}
-      feedback: 'Whoever has the laptop has the password, so both protections fail at once.'
+      feedback: 'If a worker is fooled, the second code still stands.'
+      trap: one-factor
   explanation:
   - {type: paragraph, text: 'Layers help when one can still work after another is bypassed.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1918,7 +1883,7 @@ items:
     rows:
     - {n: 1, text: '09:02 clerk opens link in fake email'}
     - {n: 2, text: '09:03 clerk types password on page'}
-    - {n: 3, text: '09:40 outside sign-in refused: no code'}
+    - {n: 3, text: '09:40 outside login refused: no code'}
     - {n: 4, text: '09:41 IT is sent an alert about it'}
   stem:
   - {type: paragraph, text: 'Which row shows a second safeguard holding after one failed?'}

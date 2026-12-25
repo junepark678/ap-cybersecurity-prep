@@ -1,6 +1,6 @@
 schema_version: 1
 skill: cy-2-3
-rev: 1
+rev: 2
 title: Protecting Physical Spaces
 minutes: 5
 key_idea:
@@ -10,7 +10,7 @@ key_idea:
 - {type: paragraph, text: 'A UPS covers short gaps for equipment plugged into it; a generator runs long. Rank fixes by severity against cost.'}
 worked:
 - prompt:
-  - {type: paragraph, text: 'A clinic wants strangers kept out of its drug store and wants to know who opened it. Which single control does both?'}
+  - {type: paragraph, text: 'A clinic wants strangers kept out of its medicine storeroom and wants to know who opened it. Which single control does both?'}
   steps:
   - do:
     - {type: paragraph, text: 'Split the need in two: refuse some people, and record entries.'}
@@ -38,9 +38,9 @@ more:
 - level: easy
   prompt:
   - {type: paragraph, text: 'A hotel lets guests use two computers in an open lounge. One was carried off last week. Which change answers that loss?'}
-  - {type: paragraph, text: 1. Fasten each computer to its desk with a cable lock}
-  - {type: paragraph, text: 2. Lock each screen after a few idle minutes}
-  - {type: paragraph, text: 3. Plug each computer into a surge protector}
+  - {type: paragraph, text: 1. Lock each screen after a few idle minutes}
+  - {type: paragraph, text: 2. Plug each computer into a surge protector}
+  - {type: paragraph, text: 3. Fasten each computer to its desk with a cable lock}
   - {type: paragraph, text: 4. Disable the computers’ USB storage ports}
   steps:
   - do:
@@ -50,7 +50,7 @@ more:
     - {type: paragraph, text: Ask what each other change acts on.}
     why: A screen lock guards the session, a surge protector the power and disabled ports the data route. None holds the computer.
   answer:
-  - {type: paragraph, text: 1. Fasten each computer to its desk with a cable lock}
+  - {type: paragraph, text: 3. Fasten each computer to its desk with a cable lock}
 - level: medium
   prompt:
   - {type: paragraph, text: 'A hotel’s night desk handles guests’ passport numbers. Its policy asks such a desk to lock the screen, put papers in a drawer, use a privacy filter and plug into a surge protector. The clerk locks the screen, the forms are in the drawer and the plugs are in a protected strip. What is left to do?'}
@@ -69,25 +69,28 @@ more:
   - {type: paragraph, text: 1. Fit the privacy filter to the screen}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'A school office has $400 for one term. A cabinet of pupils’ health forms has no lock, a high risk, and a lock costs $150. Lobby laptops are loose, a moderate risk, and cable locks cost $120. A drinks cooler loses power now and then, a low risk, and a battery unit for it costs $300. What should it buy?'}
-  - {type: paragraph, text: 1. The cabinet lock and the cable locks}
-  - {type: paragraph, text: 2. The battery unit and nothing else}
-  - {type: paragraph, text: 3. The cable locks and the battery unit}
-  - {type: paragraph, text: 4. The cabinet lock and the battery unit}
+  - {type: paragraph, text: 'An aquarium shop’s fish are safe for 30 minutes without the pumps. Outages there last two to three hours. Which is the cheapest purchase that keeps the fish safe through one?'}
+  - {type: paragraph, text: '1. A generator that starts within a minute, plus a UPS for the pumps, $1,100'}
+  - {type: paragraph, text: '2. A UPS that runs the pumps for 45 minutes, $350'}
+  - {type: paragraph, text: '3. A UPS that runs the pumps for 20 minutes, $200'}
+  - {type: paragraph, text: '4. A generator that starts by itself within a minute, $900'}
   steps:
   - do:
-    - {type: paragraph, text: Order the risks by severity.}
-    why: Health forms come first, then the laptops, then the cooler.
+    - {type: paragraph, text: 'Work out how long each choice keeps the fish safe.'}
+    why: 'A UPS adds its running time to the 30 minutes: 50 or 75 minutes, short of two hours. The generator runs for as long as the outage lasts.'
   - do:
-    - {type: paragraph, text: Spend down the list while the money lasts.}
-    why: The two locks come to $270. The $130 left does not cover the battery unit, which guards the smallest harm.
+    - {type: paragraph, text: 'Check the generator’s gap.'}
+    why: 'One minute without the pumps is well inside the 30 that the fish can stand, so nothing has to bridge it.'
+  - do:
+    - {type: paragraph, text: 'Take the cheapest choice that works.'}
+    why: 'The UPS beside the generator buys nothing here and costs $200 more.'
   answer:
-  - {type: paragraph, text: 1. The cabinet lock and the cable locks}
+  - {type: paragraph, text: '4. A generator that starts by itself within a minute, $900'}
 - level: hard
   prompt:
   - {type: paragraph, text: 'A gym fits a card reader to its staff door, and only staff badges open it. A week later a stranger is found inside, and the log shows nothing but staff badges. Which explanation fits both facts?'}
-  - {type: paragraph, text: 1. The stranger came through behind someone who badged in}
-  - {type: paragraph, text: 2. The reader accepted a badge that was not on its list}
+  - {type: paragraph, text: 1. The reader accepted a badge that was not on its list}
+  - {type: paragraph, text: 2. The stranger came through behind someone who badged in}
   - {type: paragraph, text: 3. The stranger could not have used the staff door}
   - {type: paragraph, text: 4. The reader was switched off for the whole week}
   steps:
@@ -101,7 +104,7 @@ more:
     - {type: paragraph, text: Keep what still fits.}
     why: A stranger can follow a badge holder through. That calls for staff training or a vestibule, not a second reader.
   answer:
-  - {type: paragraph, text: 1. The stranger came through behind someone who badged in}
+  - {type: paragraph, text: 2. The stranger came through behind someone who badged in}
 traps:
 - {id: misses-the-fault, wrong: Choosing a good habit that does not touch the problem seen., right: 'Name what went wrong, such as onlookers, papers or theft, then pick the measure that acts on it.'}
 - {id: power-kit, wrong: Mixing up what power equipment does., right: A surge protector limits spikes and stores nothing. A UPS supplies stored power at once. A generator runs long but takes time to start.}

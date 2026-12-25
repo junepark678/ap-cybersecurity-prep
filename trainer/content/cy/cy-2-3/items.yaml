@@ -557,38 +557,25 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A worker locks their laptop screen, leaves it on a café table and queues at the counter. Later the worker says, “It was locked, so it was safe.”'}
+  - {type: paragraph, text: 'A clinic’s screens lock by themselves after 15 idle minutes. Its rule also says to lock the screen on leaving the desk. One noon a worker forgets:'}
+  - type: log
+    rows:
+    - {n: 1, text: '12:02 worker leaves the desk'}
+    - {n: 2, text: '12:09 stranger seen at the desk'}
+    - {n: 3, text: '12:17 screen locks by itself'}
   stem:
-  - {type: paragraph, text: 'What is the best answer to the worker?'}
+  - {type: paragraph, text: 'For how many minutes was the screen open after the worker had left?'}
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: 'The lock guards the session, but the laptop can be carried off'}
-      feedback: 'A screen lock does nothing to hold the machine in place.'
-    - id: b
-      correct: false
-      content:
-      - {type: paragraph, text: 'The lock was enough, because a thief could not open the files'}
-      feedback: 'The laptop itself can still be taken, with whatever is on it.'
-      trap: stop-or-spot
-    - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: 'A privacy filter on the screen would have covered the gap'}
-      feedback: 'A filter limits side views. It does not hold a laptop.'
-      trap: misses-the-fault
-    - id: d
-      correct: false
-      content:
-      - {type: paragraph, text: 'Shutting it down instead would have made it safe to leave'}
-      feedback: 'A machine that is off is just as easy to pick up.'
-      trap: misses-the-fault
+    kind: numeric
+    accept: ['15']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '7', feedback: 'That is how long the desk was empty before the stranger came. The screen stayed open until 12:17.'}
+    - {value: '8', feedback: 'That counts from the stranger’s arrival. The screen was open from 12:02, when the worker left.'}
   explanation:
-  - {type: paragraph, text: 'Preventing device theft means keeping hold of the device or securing it, as well as locking the screen.'}
+  - {type: paragraph, text: 'A timer leaves the session open for its whole run. Locking on leaving closes that gap at once.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s15
@@ -689,7 +676,7 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'Brief power spikes have burned out two till screens at a garden center. The power itself has not gone off in years.'}
+  - {type: paragraph, text: 'Brief power spikes have burned out two register screens at a garden center. The power itself has not gone off in years.'}
   stem:
   - {type: paragraph, text: 'Which purchase meets this harm at the lowest cost?'}
   answer:
@@ -699,7 +686,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'A surge protector on each till’s power lead'}
+      - {type: paragraph, text: 'A surge protector on each register’s power cord'}
       feedback: 'It limits spikes, which is the harm seen.'
     - id: b
       correct: false
@@ -710,13 +697,13 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A UPS that can run each till for an hour'}
+      - {type: paragraph, text: 'A UPS that can run each register for an hour'}
       feedback: 'Long battery time answers an outage that has not been seen.'
       trap: power-kit
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A privacy filter for each till screen'}
+      - {type: paragraph, text: 'A privacy filter for each register screen'}
       feedback: 'A filter narrows who can read the screen.'
       trap: misses-the-fault
   explanation:
@@ -771,8 +758,8 @@ items:
   check: {kind: blind}
 - id: cy-2-3-s19
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [2.3.A]
     code: 2.A
@@ -883,25 +870,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'It can carry on, for the guides are public handouts'}
+      - {type: paragraph, text: 'Nothing: the guides are handed to any customer'}
       feedback: 'They hold nothing sensitive, so the rule does not reach them.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Lock the guides in a drawer at closing time'}
-      feedback: 'The rule covers sensitive papers, and these are given away.'
+      - {type: paragraph, text: 'Lock the guides away at closing: they lie out overnight'}
+      feedback: 'They do lie out, but the rule covers sensitive papers, and these are given away.'
       trap: misses-the-fault
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Fit a privacy filter to the desk’s screen'}
+      - {type: paragraph, text: 'Fit a privacy filter: customers stand at that desk through the day'}
       feedback: 'The finding is about printed guides, and no screen problem is reported.'
       trap: misses-the-fault
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Retrain the desk staff on the clean desk rule'}
-      feedback: 'Staff did not break the rule.'
+      - {type: paragraph, text: 'Retrain the desk staff: the rule says to clear papers'}
+      feedback: 'The rule says sensitive papers. Staff did not break it.'
   explanation:
   - {type: paragraph, text: 'Check what a rule actually covers before acting on a finding.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1154,8 +1141,8 @@ items:
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Ask coworkers if the face seemed familiar'}
-      feedback: 'Coworkers cannot confirm that the person was allowed in.'
+      - {type: paragraph, text: 'Ask coworkers first, and tell security if nobody knew the face'}
+      feedback: 'Coworkers cannot confirm that the person was allowed in, and asking around costs time.'
     - id: d
       correct: false
       content:
@@ -1219,13 +1206,13 @@ items:
     lo: [2.3.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'Badge 118 is Lior Amsel’s and badge 233 is Farah Qureshi’s.'}
+  - {type: paragraph, text: 'Badge 118 is Lior Amsel’s and badge 233 is Farah Qureshi’s. A guard who knows both of them sat facing the records room door and wrote: “22:05, Farah Qureshi went in alone.”'}
   - type: log
     rows:
     - {n: 1, text: '22:04 deny badge 118 records room'}
     - {n: 2, text: '22:05 grant badge 233 records room'}
   stem:
-  - {type: paragraph, text: 'What does this reader log show?'}
+  - {type: paragraph, text: 'What do the log and the guard’s note show together?'}
   answer:
     kind: choice
     order: shuffle
@@ -1233,27 +1220,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Badge 233 was accepted a minute after badge 118 was refused'}
-      feedback: 'The log records which badge was read, where, when and what the reader decided.'
+      - {type: paragraph, text: 'Farah Qureshi went into the records room at 22:05, alone'}
+      feedback: 'The log gives the badge and the time. The guard supplies what a log cannot: who walked through.'
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'Lior Amsel got into the records room on Farah Qureshi’s badge'}
-      feedback: 'Nothing shows who held badge 233 or who passed through.'
+      feedback: 'The guard saw Farah Qureshi go in alone, a minute after badge 118 was refused.'
       trap: stop-or-spot
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Farah Qureshi walked into the records room at 22:05'}
-      feedback: 'A grant releases the lock. The log does not show who held the badge or whether the door opened.'
+      - {type: paragraph, text: 'Badge 233 was accepted, but who went in cannot be said'}
+      feedback: 'From the log alone that would be right. The guard’s note says who went in.'
       trap: stop-or-spot
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Badge 118 was accepted a minute before badge 233 was refused'}
-      feedback: 'It is the other way around: 118 was refused first and 233 accepted.'
+      - {type: paragraph, text: 'Lior Amsel went in at 22:04 and Farah Qureshi a minute later'}
+      feedback: 'Deny means the reader refused badge 118, so the door stayed locked at 22:04.'
   explanation:
-  - {type: paragraph, text: 'A reader log shows badge decisions. It does not show faces or crossings.'}
+  - {type: paragraph, text: 'A reader log shows badge decisions. Who crossed takes a second source, and here there is one.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s30
@@ -1349,7 +1336,7 @@ items:
     lo: [2.3.B]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'After mains power fails, a generator takes 5 minutes to feed these stations. UPS run times are given for full load and for half load.'}
+  - {type: paragraph, text: 'After utility power fails, a generator takes 5 minutes to feed these stations. UPS run times are given for full load and for half load.'}
   - type: table
     columns: ['Station', 'Full / half', 'Draws']
     rows:
@@ -1485,14 +1472,15 @@ items:
     lo: [2.3.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A door controller applies the first rule that fits. hours=07-19 means from 07:00 up to 19:00.'}
+  - {type: paragraph, text: 'A door controller applies the first rule that fits. A range such as hours=07-19 runs from 07:00 up to 19:00.'}
   - type: code
     text: |-
       1 group=visitor deny
       2 door=server group!=it deny
-      3 hours=07-19 allow
-      4 any deny
-  - {type: paragraph, text: 'At 20:10 a cleaner’s badge is presented at the office door.'}
+      3 group=cleaner hours=18-20 allow
+      4 hours=07-19 allow
+      5 any deny
+  - {type: paragraph, text: 'At 20:10 a cleaner’s badge is presented at the office door. The badge is in the cleaner group.'}
   stem:
   - {type: paragraph, text: 'What happens?'}
   answer:
@@ -1502,32 +1490,32 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'It is refused, under rule 4'}
-      feedback: 'Rules 1 and 2 do not fit, and 20:10 is outside rule 3’s hours.'
+      - {type: paragraph, text: 'It is refused, under rule 5'}
+      feedback: 'Rules 1 and 2 do not fit, and 20:10 is past the hours in rules 3 and 4.'
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'It opens, under rule 3'}
-      feedback: 'Rule 3 ends at 19:00.'
+      feedback: 'The group fits, but the hours in rule 3 end at 20:00.'
     - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It opens, under rule 4'}
+      feedback: 'Rule 4 ends at 19:00.'
+    - id: d
       correct: false
       content:
       - {type: paragraph, text: 'It is refused, under rule 2'}
       feedback: 'Rule 2 is about the server door.'
       trap: misses-the-fault
-    - id: d
-      correct: false
-      content:
-      - {type: paragraph, text: 'It is refused, under rule 1'}
-      feedback: 'A cleaner is not in the visitor group.'
   explanation:
   - {type: paragraph, text: 'Read rules from the top and stop at the first that fits.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_2_3:s35'}
 - id: cy-2-3-s36
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [2.3.B]
     code: 2.A
@@ -1552,8 +1540,8 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Nothing: the reader turns away people who have left'}
-      feedback: 'The reader checks badges against permissions. It does not know who has left.'
+      - {type: paragraph, text: 'Nothing: badge 14 is refused at each of the firm’s doors'}
+      feedback: 'It would be, once the badge is taken off the list. The table shows it is still on.'
       trap: stop-or-spot
     - id: c
       correct: false
@@ -1668,10 +1656,10 @@ items:
   - type: list
     style: ordered
     items:
+    - 'Wedge the closet door open on hot days to cool the room'
     - 'Lock the closet door'
     - 'Put the server in a locked cabinet'
     - 'Fit a camera that records the closet door'
-    - 'Hang the cabinet key on a hook inside the closet'
   stem:
   - {type: paragraph, text: 'Which step undoes another?'}
   answer:
@@ -1679,27 +1667,27 @@ items:
     order: fixed
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - {type: paragraph, text: 'Step 1'}
-      feedback: 'A locked door does not weaken any other step.'
+      feedback: 'A wedged door is not locked, so on those days step 2 does nothing.'
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'Step 2'}
-      feedback: 'The cabinet adds a second barrier.'
+      feedback: 'A lock is a sound first barrier. Another step defeats it.'
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Step 3'}
-      feedback: 'Recording the door takes nothing away from the locks.'
+      feedback: 'The cabinet adds a second barrier.'
     - id: d
-      correct: true
+      correct: false
       content:
       - {type: paragraph, text: 'Step 4'}
-      feedback: 'Whoever gets through the door finds the key, so the cabinet lock adds nothing.'
+      feedback: 'Recording the door takes nothing away from the locks.'
   explanation:
-  - {type: paragraph, text: 'A second lock helps only if getting past the first does not also open it.'}
+  - {type: paragraph, text: 'A lock protects while its door is shut. A habit that holds the door open cancels it.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s40
@@ -1755,12 +1743,12 @@ items:
   passage:
   - {type: paragraph, text: 'A firm can fit one lock this week and the other next month.'}
   - type: table
-    columns: ['Cupboard', 'Lock cost', 'Holds']
+    columns: ['Cabinet', 'Lock cost', 'Holds']
     rows:
     - ['1', '$100', 'spare mugs']
     - ['2', '$100', 'staff medical files']
   stem:
-  - {type: paragraph, text: 'Which cupboard gets its lock first?'}
+  - {type: paragraph, text: 'Which cabinet gets its lock first?'}
   answer:
     kind: choice
     order: fixed
@@ -1768,13 +1756,13 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'Cupboard 1'}
+      - {type: paragraph, text: 'Cabinet 1'}
       feedback: 'Spare mugs would be a small loss.'
       trap: misses-the-fault
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Cupboard 2'}
+      - {type: paragraph, text: 'Cabinet 2'}
       feedback: 'The costs are equal, so the severity of a loss decides.'
     - id: c
       correct: false
@@ -1850,7 +1838,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'It does the job: drives are blocked and work goes on'}
+      - {type: paragraph, text: 'Nothing: drives are blocked and the desk devices keep working'}
       feedback: 'Only storage is switched off, which is the route the clinic wants closed.'
     - id: b
       correct: false
@@ -1869,7 +1857,7 @@ items:
       - {type: paragraph, text: 'It would make the PCs easier for a visitor to carry off'}
       feedback: 'The setting does not change how the PCs are held down.'
   explanation:
-  - {type: paragraph, text: 'Disabling USB storage closes the route from a drive to the machine.'}
+  - {type: paragraph, text: 'Disabling USB storage closes the route from a drive to the machine. The fix is narrow: a device that poses as a keyboard would need another control.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s44

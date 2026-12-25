@@ -58,12 +58,19 @@ def _unaccounted(printed):
     return _option(printed, f"Row {number}")
 
 
-def _long_single(printed):
-    """The opening over the limit with a single badge read."""
-    limit = int(re.search(r"longer than (\d+) seconds", printed.passage[0]["text"]).group(1))
-    rows = _rows(printed, r"open (\d+)s, (\d+) read")
-    (number,) = [n for n, row in rows if int(row.group(1)) > limit and row.group(2) == "1"]
+def _long_for_its_door(printed):
+    """The one opening over the stated multiple of that door's usual time."""
+    rule = printed.passage[0]["text"]
+    factor = {"twice": 2, "three times": 3}[
+        re.search(r"more than (twice|three times) the door’s usual time", rule).group(1)
+    ]
+    first, seconds, second, other = re.search(
+        r"The (\w+) door usually takes (\d+) seconds and the (\w+) door (\d+)", rule
+    ).groups()
+    usual = {first: int(seconds), second: int(other)}
+    rows = _rows(printed, r"(\w+) door open (\d+)s")
+    (number,) = [n for n, row in rows if int(row.group(2)) > factor * usual[row.group(1)]]
     return _option(printed, f"Row {number}")
 
 
-CHECKS = {"s33": _no_read, "s34": _true_order, "s39": _unaccounted, "s44": _long_single}
+CHECKS = {"s33": _no_read, "s34": _true_order, "s39": _unaccounted, "s44": _long_for_its_door}

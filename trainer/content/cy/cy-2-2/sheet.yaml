@@ -70,10 +70,10 @@ more:
 - level: hard
   prompt:
   - {type: paragraph, text: 'An architect keeps drives holding clients’ files in a room with a locked door. The room’s ground-floor window onto a public alley stands open all day. How does this rate?'}
-  - {type: paragraph, text: '1. High, because the files can be reached without passing the lock'}
-  - {type: paragraph, text: '2. Moderate, because the window is a way further in'}
-  - {type: paragraph, text: '3. Low, because the door is locked and the key is kept safe'}
-  - {type: paragraph, text: '4. Low, because the drives are small and cheap to replace'}
+  - {type: paragraph, text: '1. Moderate, because the window is a way further in'}
+  - {type: paragraph, text: '2. Low, because the door is locked and the key is kept safe'}
+  - {type: paragraph, text: '3. Low, because the drives are small and cheap to replace'}
+  - {type: paragraph, text: '4. High, because the files can be reached without passing the lock'}
   steps:
   - do:
     - {type: paragraph, text: Ask what is exposed.}
@@ -85,7 +85,7 @@ more:
     - {type: paragraph, text: Test the moderate level.}
     why: It is for a thing of little worth that leads elsewhere. This window leads straight to the files.
   answer:
-  - {type: paragraph, text: '1. High, because the files can be reached without passing the lock'}
+  - {type: paragraph, text: '4. High, because the files can be reached without passing the lock'}
 - level: hard
   prompt:
   - {type: paragraph, text: 'At a film studio a worker holds the outer door for a person who claims to be the new cleaner without a badge yet. The person later slips through the edit room door behind a second worker, who does not notice. No new cleaner was hired. What happened at the two doors, in order?'}

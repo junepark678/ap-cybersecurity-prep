@@ -513,7 +513,7 @@ items:
       - {type: paragraph, text: 'Line 4'}
       feedback: 'It asks a worker to admit the sender on purpose, with the usual check set aside.'
   explanation:
-  - {type: paragraph, text: 'Piggybacking needs an authorized person who opens the way on purpose. Line 2 asks for that and removes the check that would stop a stranger.'}
+  - {type: paragraph, text: 'Piggybacking needs an authorized person who opens the way on purpose. Line 4 asks for that and removes the check that would stop a stranger.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s13
@@ -958,7 +958,7 @@ items:
     lo: [2.2.A]
     code: 1.C
   passage:
-  - {type: paragraph, text: 'A man was seen searching a café’s trash. It held these things.'}
+  - {type: paragraph, text: 'A man was seen searching a café’s trash, which held the things listed below. The café’s rule: lock the dumpster only if what is thrown out could help someone get data or get in.'}
   - type: list
     style: unordered
     items:
@@ -967,7 +967,7 @@ items:
     - 'Waste from a cross-cut shredder'
     - 'Coffee grounds and napkins'
   stem:
-  - {type: paragraph, text: 'What, if anything, should change?'}
+  - {type: paragraph, text: 'What does the rule call for?'}
   answer:
     kind: choice
     order: shuffle
@@ -975,23 +975,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Nothing: what was there gives a searcher no help'}
-      feedback: 'Public menus, boxes and finely cut paper give an intruder nothing toward a goal.'
+      - {type: paragraph, text: 'Leave it open: nothing listed would help with data or entry'}
+      feedback: 'Public menus, boxes and finely cut paper give an intruder neither.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Nothing: trash is the waste hauler’s concern'}
-      feedback: 'The right choice for the wrong reason. What a business throws out can still be used against it.'
+      - {type: paragraph, text: 'Lock it: a stranger has been seen going through it'}
+      feedback: 'The rule turns on what can be found, not on whether someone looked.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Lock up the dumpster: a search shows it holds something useful'}
-      feedback: 'A search shows that someone looked, not that there was anything to find.'
+      - {type: paragraph, text: 'Lock it: shredder waste shows that the café’s records go in there'}
+      feedback: 'Cross-cut waste gives a searcher nothing to read.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Stop printing menus: they tell a searcher about the café'}
-      feedback: 'Menus are made to be read by the public.'
+      - {type: paragraph, text: 'Lock it: yesterday’s menus tell a searcher what the café sells'}
+      feedback: 'Menus are made to be read by the public, and knowing them opens nothing.'
   explanation:
   - {type: paragraph, text: 'Dumpster diving pays off when discarded material helps an adversary. Nothing on this list does, and the paper that mattered was already cut.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1050,7 +1050,7 @@ items:
     lo: [2.2.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A community center’s booking server and its backup battery unit (UPS) stand in a locked office. The UPS lasts 10 minutes, and its cord runs under the door to an outlet in the public hall.'}
+  - {type: paragraph, text: 'A community center’s booking server and its backup battery unit (UPS) stand in a locked office. The UPS lasts 10 minutes, and its cord runs under the door and along the public hall to an outlet.'}
   stem:
   - {type: paragraph, text: 'Which change removes the weakness?'}
   answer:
@@ -1065,18 +1065,18 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Swap the UPS for a larger one that lasts a full hour'}
-      feedback: 'It buys time, but a pulled plug that nobody notices still ends with a dead server.'
+      - {type: paragraph, text: 'Lock a cover over the hall outlet to hold the plug'}
+      feedback: 'The cord itself still lies in the hall, where it can be pulled or cut.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Tape a sign over the hall outlet saying not to unplug it'}
-      feedback: 'A sign asks. It does not stop anyone, least of all someone who means harm.'
+      - {type: paragraph, text: 'Fit a better lock on the office door and log who goes in'}
+      feedback: 'The weakness is outside that door, where the supply runs.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Leave it: the server and its UPS are already locked away'}
-      feedback: 'The machines are locked away, but the plug that feeds them is out in the hall.'
+      - {type: paragraph, text: 'Use a UPS that lasts an hour and emails staff when power drops'}
+      feedback: 'Staff would hear of it sooner, but the cord is still there to cut.'
   explanation:
   - {type: paragraph, text: 'Pulling a plug is a power attack. The lock protects the server but not its supply, so bring the supply inside the lock.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1189,7 +1189,7 @@ items:
     - 'Move the server off the floor onto a shelf'
     - 'Keep the server room door locked'
     - 'Copy the catalog nightly to a drive on the next shelf'
-    - 'Add a backup battery for short power cuts'
+    - 'Add a backup battery for short outages'
   stem:
   - {type: paragraph, text: 'A fire burns out the server room. Which step was meant to save the catalog if the server were lost, and does not?'}
   answer:
@@ -1215,7 +1215,7 @@ items:
       correct: false
       content:
       - {type: paragraph, text: 'Step 4'}
-      feedback: 'A battery carries the server through a short cut in power. It holds no copy of the catalog.'
+      feedback: 'A battery carries the server through a short outage. It holds no copy of the catalog.'
   explanation:
   - {type: paragraph, text: 'A spare copy helps when what destroys the first cannot reach it too. A drive on the next shelf shares the room’s fate.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1278,8 +1278,8 @@ items:
   - type: list
     style: ordered
     items:
-    - 'An unfamiliar USB stick is plugged into the back of the sales computer'
-    - 'The latch on the seed store window is broken'
+    - 'A USB stick, still sealed in its packet, lies beside the sales computer'
+    - 'The latch on the seed store window is broken, with fresh mud on the sill'
   stem:
   - {type: paragraph, text: 'Which should be dealt with first, and why?'}
   answer:
@@ -1289,26 +1289,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The stick: it may be running software on that computer now'}
-      feedback: 'A drive in a port can carry malware, so harm may be going on with each sale.'
+      - {type: paragraph, text: 'The latch: the mud suggests someone has come in that way'}
+      feedback: 'A sign that it has been used puts it first under the rule.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The latch: an intruder could climb in through it tonight'}
-      feedback: 'A broken latch is a chance to fix soon. Nothing shows that it has been used.'
+      - {type: paragraph, text: 'The stick: it may be running software on that computer now'}
+      feedback: 'It is still sealed in its packet, so it has not been in any computer.'
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'The stick: the computer costs more than the seed in store'}
-      feedback: 'The right finding for the wrong reason. The risk is what the stick may do, not what the machine costs.'
+      feedback: 'Price does not settle the order. The rule asks what may already be in use.'
       trap: price-is-risk
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Neither: the nightly anti-malware scan will report on the stick'}
-      feedback: 'A scan can miss things, and waiting until night leaves whatever the stick does running all day.'
+      - {type: paragraph, text: 'Neither: the nightly scan and morning rounds cover both'}
+      feedback: 'Waiting leaves a way in open that someone may already have used.'
   explanation:
-  - {type: paragraph, text: 'A sign that a weakness is being used ranks above a weakness that could be used. Have the stick dealt with by whoever handles security, then fix the latch.'}
+  - {type: paragraph, text: 'A sign that a weakness is being used ranks above a weakness that could be used. Have the window seen to, and find out who came through it, before the stick.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s31
@@ -1774,18 +1774,18 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'High: those defenses count for less once someone can handle it'}
-      feedback: 'Someone at the machine can plug things into it or carry it off, which those three do little to stop.'
+      - {type: paragraph, text: 'High: a visitor could carry it off or plug something into it'}
+      feedback: 'Someone at the machine can do either, and those three defenses do little to stop it.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Moderate: the computer is a route, and the files live elsewhere'}
-      feedback: 'The files are saved on that computer. Whoever handles it is at the files, not on the way to them.'
+      - {type: paragraph, text: 'High: a visitor could read the files on a screen left unlocked'}
+      feedback: 'It asks for a password, and nothing says it is left signed in.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Low, provided the password is too long for anyone to guess'}
-      feedback: 'A long password leaves the ports and the machine within reach, and it can be watched as it is typed.'
+      - {type: paragraph, text: 'High: its old anti-malware leaves the files open'}
+      feedback: 'The finding says the anti-malware is current.'
     - id: d
       correct: false
       content:
