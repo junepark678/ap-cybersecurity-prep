@@ -1,0 +1,44 @@
+schema_version: 1
+skill: sat-m-a-02
+rev: 1
+title: Linear functions
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First look at what you are given: a rule, two values, a table, a graph or a story. A linear function needs two things, the change for each step of 1 and the value at 0. Find the change as change in output over change in input.'
+  - type: paragraph
+    text: 'Whatever stands inside f( ) is the input. In a story, the number beside the variable is the rate and the constant is the starting amount.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For the linear function \(g\), \(g(4) = 11\) and \(g(10) = 29\). Find \(g(0)\).'
+    steps:
+      - do: [{type: paragraph, text: 'Change in output over change in input: \(\frac{29 - 11}{10 - 4} = 3\).'}]
+        why: 'The 18 is spread over 6 steps of x.'
+      - do: [{type: paragraph, text: 'Go back 4 steps from \(x = 4\): \(11 - 4 \cdot 3 = -1\).'}]
+        why: '11 is the value at 4, not the value at 0.'
+    answer: [{type: paragraph, text: '\(g(0) = -1\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'The linear function \(h\) satisfies \(h(x + 2) = 5x + 1\). Find \(h(x)\).'
+    steps:
+      - do: [{type: paragraph, text: 'Call the input \(t = x + 2\), so \(x = t - 2\).'}]
+        why: 'The rule is wanted for the input itself.'
+      - do: [{type: paragraph, text: 'Replace x: \(h(t) = 5(t - 2) + 1 = 5t - 9\).'}]
+        why: 'The shift goes inside the bracket, so the 5 multiplies it too.'
+    answer: [{type: paragraph, text: '\(h(x) = 5x - 9\)'}]
+traps:
+  - id: rate-start
+    wrong: 'Use a value as if it were the value at 0, or exchange the rate and the starting amount.'
+    right: 'The start is the value at 0. The rate is what one step adds.'
+  - id: input-output
+    wrong: 'Put an output in as the input, or divide the change in x by the change in f.'
+    right: 'Inside f( ) is the input. Slope is output change over input change.'
+  - id: lost-sign
+    wrong: 'Drop a minus sign, or move a shift the wrong way.'
+    right: 'Check the sign against the picture or the story: rising or falling.'
+  - id: partial-step
+    wrong: 'Stop early: forget to divide, to add the constant or to count every step.'
+    right: 'Say what the number you have means before you answer with it.'
+checks: [sat-m-a-02-s02, sat-m-a-02-s04]
+see_also: []
