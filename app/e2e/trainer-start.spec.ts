@@ -246,7 +246,7 @@ test('works at 200% zoom, with forced colours and with reduced motion', async ({
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
-test('from Home two activations begin a set, and coming back puts focus on the button that opened it', { tag: '@file' }, async ({ page, appUrl, shot }) => {
+test('from Home two activations begin a set, and coming back puts focus on the button that opened it', async ({ page, appUrl, shot }) => {
   await page.setViewportSize({ width: 960, height: 540 });
   await openFromHome(page, appUrl);
   await shot('from-home-960x540', 'viewport');
@@ -277,6 +277,14 @@ test('Home shows the way in at every size, and a build without questions says so
     await page.goto(appUrl);
     await expect(button(page, trainerText.homeOpen)).toBeInViewport({ ratio: 1 });
     await expectNoHorizontalOverflow(page);
+    // The entry sits beside the introduction on a wide window: neither may run into the other.
+    expect(await page.evaluate(() => {
+      const entry = document.querySelector('.Home__trainer')!.getBoundingClientRect();
+      return [...document.querySelectorAll('.Home__lead')].filter(lead => {
+        const box = lead.getBoundingClientRect();
+        return box.left < entry.right && entry.left < box.right && box.top < entry.bottom && entry.top < box.bottom;
+      }).length;
+    })).toBe(0);
     await shot(`home-${width}x${height}`, 'viewport');
   }
   await page.setViewportSize({ width: 360, height: 800 });
