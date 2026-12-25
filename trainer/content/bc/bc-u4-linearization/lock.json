@@ -1,0 +1,42 @@
+{
+ "items": {
+  "bc-u4-linearization-s01": {
+   "hash": "bdbeebcfb6a035b388d9ed1b46111eae55443acc54ca9a01f1613d36f274d643",
+   "rev": 1
+  },
+  "bc-u4-linearization-s02": {
+   "hash": "921bf8c1b8cb510e4f9cda8636a499a20a3fd703f7f42d94e1fd3a639272f5df",
+   "rev": 1
+  },
+  "bc-u4-linearization-s03": {
+   "hash": "3612932bcf19a7bda65598c181e56b24019e3ada77f37fc810c836464ceb8ef0",
+   "rev": 1
+  },
+  "bc-u4-linearization-s04": {
+   "hash": "3cdd8e7293ddeea8dd6676dc837a2d916212a690833b6c82fa982166f1b65f81",
+   "rev": 1
+  },
+  "bc-u4-linearization-s05": {
+   "hash": "c40d8f64452cb6e88470e8f2600f1fd172b25de66a39ccc20cd576997aeeb4e5",
+   "rev": 1
+  },
+  "bc-u4-linearization-s06": {
+   "hash": "d80e0b03d30fdf6f93c93f4c608820fc5b19e96342584792e474576c95168061",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u4-linearization",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "dbba2a020be96fc697fb76f199b7941f8888be872e5935816ff162b725976e5d",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "6e69a525f182df8e9f53930604229795c1584aa43d73dab919a9bc21e9f88a21",
+   "version": 1
+  }
+ }
+}
