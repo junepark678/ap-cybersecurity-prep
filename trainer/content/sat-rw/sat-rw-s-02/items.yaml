@@ -1491,7 +1491,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "scribes found that the ink darkened to black as it dried on the page."}], feedback: "The scribes were not made from swellings on oak twigs.", trap: lost-subject}
         - {id: b, correct: false, content: [{type: paragraph, text: "the page slowly showed a deep black as the ink dried."}], feedback: "The page was not made from the swellings; the ink was.", trap: lost-subject}
         - {id: c, correct: false, content: [{type: paragraph, text: "it took the ink a few minutes to darken from pale to black."}], feedback: "Here “it” stands for the time taken, not for anything that could be made or mixed.", trap: lost-subject}
-        - {id: d, correct: true, content: [{type: paragraph, text: "the ink went onto the page pale and darkened to black as it dried."}], feedback: "The ink is what was made from the swellings and iron, and it is named right after the comma."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "it went onto the page pale and darkened to black as it dried."}], feedback: "“It” is the ink of the sentence before, and the ink is what was made from the swellings and iron."}
     explanation: [{type: paragraph, text: "The opening says what something was made from and mixed with. Only the ink fits, so it must be the subject that follows."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1563,7 +1563,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "gives"}], feedback: "The verb seems to follow “pellet” or “powder,” but both sit inside the clause that says which salts.", trap: nearest-noun}
         - {id: b, correct: true, content: [{type: paragraph, text: "give"}], feedback: "The subject is “The salts,” which is plural."}
         - {id: c, correct: false, content: [{type: paragraph, text: "giving"}], feedback: "An “-ing” form leaves “The salts” without a main verb.", trap: missing-verb}
-        - {id: d, correct: false, content: [{type: paragraph, text: "has given"}], feedback: "This is singular, and it also turns a general fact into something finished just now.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "gave"}], feedback: "A past verb clashes with “depends”: this is something the salts do, not something they once did.", trap: wrong-time}
     explanation: [{type: paragraph, text: "Set aside “that a maker presses into each small pellet of powder.” What remains is “The salts give off light.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1743,7 +1743,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "sends"}], feedback: "The verb seems to follow “hall” or “stage,” but what hangs and sends sound is the panels.", trap: nearest-noun}
         - {id: b, correct: false, content: [{type: paragraph, text: "sending"}], feedback: "An “-ing” form leaves the sentence with no main verb.", trap: missing-verb}
         - {id: c, correct: true, content: [{type: paragraph, text: "send"}], feedback: "The subject is “panels,” which is plural."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "has sent"}], feedback: "This is singular, and it speaks of one past act rather than what the panels always do.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "sent"}], feedback: "A past verb speaks of one occasion, while the panels “hang” there and players “can hear” now.", trap: wrong-time}
     explanation: [{type: paragraph, text: "“That hang above the stage of the concert hall” only says which panels. The panels send."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1759,7 +1759,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "drove"}], feedback: "A simple past treats the habit as finished, though it has gone on from the founding until now.", trap: wrong-time}
-        - {id: b, correct: false, content: [{type: paragraph, text: "had driven"}], feedback: "“Had” places the habit before some past moment, and none is given.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "are driving"}], feedback: "“Are driving” covers only the present, not the years since the founding.", trap: wrong-time}
         - {id: c, correct: false, content: [{type: paragraph, text: "will drive"}], feedback: "The future cannot go with “since it was founded.”", trap: wrong-time}
         - {id: d, correct: true, content: [{type: paragraph, text: "have driven"}], feedback: "“Since it was founded” covers a span that reaches to the present, which calls for “have.”"}
     explanation: [{type: paragraph, text: "A habit that began at the founding and still goes on takes “have” with the past participle."}]
@@ -2029,7 +2029,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "the smith gets a chisel that is tough as well as very hard."}], feedback: "The smith is not heated until a color creeps down or plunged into water.", trap: lost-subject}
-        - {id: b, correct: true, content: [{type: paragraph, text: "the chisel keeps most of its hardness but loses much of its brittleness."}], feedback: "The chisel is what is heated and plunged, and it is named first."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "it keeps most of its hardness but loses much of its brittleness."}], feedback: "“It” is the chisel of the sentences before, the thing that is heated and plunged."}
         - {id: c, correct: false, content: [{type: paragraph, text: "a smith can make the hard chisel far less brittle than before."}], feedback: "“A smith” seems a natural actor, but the opening tells what is done to the steel.", trap: lost-subject}
         - {id: d, correct: false, content: [{type: paragraph, text: "it is possible to stop a hard chisel from being so brittle."}], feedback: "“It” names nothing that can be heated or plunged.", trap: lost-subject}
     explanation: [{type: paragraph, text: "The opening describes what happens to an object: it is heated and then cooled. That object, the chisel, must be the subject."}]
