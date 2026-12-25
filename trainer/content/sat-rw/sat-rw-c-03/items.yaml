@@ -1680,3 +1680,213 @@ items:
     explanation: [{type: paragraph, text: "“Sensible” gives agreement, and “as well” shows an addition to the ban, not a substitute for it."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-c-03-s81
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Free parking is what keeps a main street alive. Charge for the spaces and shoppers will drive to the mall, where parking costs nothing."}
+      - {type: paragraph, text: "Text 2: I want our main street full too, so one Saturday I wrote down the plates in the free spaces every hour. More than half the cars sat there from nine to five. Most belonged to people who work in the shops. A small charge after the first hour would turn those spaces over to customers."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It has the wrong goal, since a main street is better with fewer cars and fewer shoppers."}], feedback: "Text 2 says that it wants the main street full.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right about charges, but shop staff should be made to park at the mall instead."}], feedback: "Text 2 proposes a charge after an hour and says nothing about sending staff to the mall.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is sound, since my count shows that shoppers fill the free spaces from nine to five."}], feedback: "Text 2 found that most of the all-day cars belonged to people who work in the shops.", trap: turned-around}
+        - {id: d, correct: true, content: [{type: paragraph, text: "It has the right goal, but free spaces can end up shutting out the shoppers it means to draw."}], feedback: "Text 2 wants a busy street too and finds the free spaces filled all day by staff."}
+    explanation: [{type: paragraph, text: "The goal is shared: customers on the main street. Text 2 argues that free parking works against it, because the spaces never come free."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s82
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Our team has worked from home for two years, and the fears were unfounded. Projects finish on time and clients are content. Whatever the office was for, we have shown that we can do without it."}
+      - {type: paragraph, text: "Text 2: The dates are met; I have the charts. What the charts cannot show is how Priya and the two others who joined last spring are coming along. In the office they would have overheard a hundred awkward calls by now. At home they have heard none, and it will be years before a finished project reveals the gap."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It rests on a measure that would not yet register what newer staff are missing."}], feedback: "Text 2 accepts the on-time record and says that it cannot show a loss in learning."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is wrong, since clients have begun to notice that the newer staff are unprepared."}], feedback: "Text 2 reports no complaint from clients and says the gap will take years to show.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It rests on false figures, since projects have been slipping since the newer staff joined."}], feedback: "Text 2 confirms that the dates are met.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is right for now, since newer staff learn as much from charts as from overheard calls."}], feedback: "Text 2 says that the newer staff have missed what calls would have taught them.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 2 does not quarrel with the numbers. It points to something they are not built to measure and will reveal only much later."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s83
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Teenagers will not read novels from two centuries ago. The long sentences defeat them by the second page, so schools should assign books written in their own lifetime."}
+      - {type: paragraph, text: "Text 2: My fifteen-year-olds groaned at the first chapter of a very old novel about an orphan. We read it aloud together for a week. By the third week three of them had gone ahead without being asked."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim in the first sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It is mistaken, at least when students are helped through the opening."}], feedback: "Text 2’s students read on by themselves after a week of reading aloud."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is mistaken, since teenagers prefer very old novels to new ones."}], feedback: "Text 2 reports one old novel and compares it with no new book.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is correct unless the novel happens to be about someone young."}], feedback: "Text 2 mentions that the hero is an orphan and draws no rule from it.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is correct, as my students groaned and soon gave up."}], feedback: "Text 2 says that three of them went ahead unasked.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 says that teenagers will not read such books. Text 2 has a class in which, after some help, they did."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s84
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The hill city was emptied by drought. Its stone reservoirs could hold only a few months of water, and tree rings from the region show a run of very dry years. No city could have lasted through them."}
+      - {type: paragraph, text: "Text 2: The dry years are clear in the rings, and I do not question them. They fall, however, nearly two centuries after the youngest pottery and the latest hearth in the city. By then there was no one left in it to be thirsty."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the explanation in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The drought was real, and it emptied the city nearly two centuries after it was built."}], feedback: "The two centuries in Text 2 run from the last signs of life to the drought, not from the founding.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The drought is doubtful, since the tree rings have been misread by nearly two centuries."}], feedback: "Text 2 says that it does not question the dry years.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The drought was one cause among several, the others being visible in the pottery."}], feedback: "Text 2 uses the pottery only for dating and names no causes.", trap: not-said}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The drought happened, but too late to be what drove the people out."}], feedback: "Text 2 accepts the rings and shows that the city was already empty when the dry years came."}
+    explanation: [{type: paragraph, text: "A cause must come before its effect. Text 2 keeps the drought and moves it to long after the last hearth went cold."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s85
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A white roof turns sunlight back into the sky before it can warm the rooms below. In a summer of heat waves, painting roofs white is about the cheapest relief a city can buy, and every roof should get a coat."}
+      - {type: paragraph, text: "Text 2: The summer savings are real. In our northern town, though, heating runs for seven months and cooling for scarcely three weeks. A dark roof collects warmth all winter that a white one throws away. For most houses here, the yearly bill would go up."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the point made in Text 2?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Dark roofs should be preferred everywhere, since winter warmth outweighs summer cooling."}], feedback: "Text 2 speaks of one northern town, and Text 1’s author would hardly drop the case for cooling.", trap: too-far}
+        - {id: b, correct: false, content: [{type: paragraph, text: "White roofs do not in fact keep rooms cooler in summer, so the plan should be dropped."}], feedback: "Neither writer doubts the summer cooling.", trap: turned-around}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A white roof’s value may depend on the climate more than a rule for every roof allows."}], feedback: "Text 1’s case is about heat, and Text 2 describes a place where cold matters far more."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A northern town gains most from white roofs, since it pays more for heating than cooling."}], feedback: "Text 2 says that white roofs would raise the bill there.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 ends with “every roof.” Text 2 leaves the physics alone and shows a place where the gain in summer is smaller than the loss in winter."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s86
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Publishing the drafts that a dead poet never released is a betrayal. She chose what the world should see. To print the rest is to overrule someone who can no longer object."}
+      - {type: paragraph, text: "Text 2: A poet’s wishes should carry great weight. In this case, though, we know them. She dated each notebook and left them to the college library with a note asking that “some patient reader” make what use of them they could."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the objection in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is beside the point, since the drafts are better than the printed poems."}], feedback: "Text 2 makes no judgment of the drafts’ quality.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Its principle is wrong, since a dead poet’s wishes should count for nothing."}], feedback: "Text 2 says that a poet’s wishes should carry great weight.", trap: turned-around}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Its principle is sound, but it assumes a wish that this poet did not have."}], feedback: "Text 2 agrees that wishes matter and offers evidence that she invited readers in."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is right about the notebooks, which she plainly meant no one to read."}], feedback: "Her note asks for a patient reader to use them.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Both writers would honor what the poet wanted. They differ over what that was, and Text 2 has her note."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s87
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Gym class should not be graded. A mark for running a mile slowly teaches a child only that exercise is one more thing to fail at."}
+      - {type: paragraph, text: "Text 2: I agree that nobody should be marked on how fast they run. But turning up, changing and trying are within every child’s power, and a grade for those tells them that the class is not just a break."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the position in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is right about young children, though older ones should be marked on speed."}], feedback: "Neither text separates children by age.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is right, so gym classes should carry no grade of any kind."}], feedback: "Text 2 supports a grade for turning up and trying.", trap: too-far}
+        - {id: c, correct: true, content: [{type: paragraph, text: "It is right about marking speed, though effort and attendance could fairly be graded."}], feedback: "Text 2 agrees about running times and defends grades for what every child can do."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is wrong, since timing a mile shows children how much they need to exercise."}], feedback: "Text 2 agrees that speed should not be marked.", trap: turned-around}
+    explanation: [{type: paragraph, text: "“I agree” covers speed only. The sentence after “But” keeps a place for grades."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s88
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Some doubted that the old mare could count, so her owner let a stranger ask the questions. Asked for three and four, she struck the ground seven times and stopped. With the owner out of the stable, no one could have been signaling her. The horse can add."}
+      - {type: paragraph, text: "Text 2: Sending the owner away was a sensible step, but the stranger knew the answer too. A person who is waiting for the seventh tap tends to lift the head or draw a breath when it comes, without meaning to. I would be persuaded by one trial in which nobody present knew the sum."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The test was sound, though one more stranger should repeat it before anyone is sure."}], feedback: "Another stranger who knew the sum would leave the same gap.", trap: not-said}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The test left a possible cue in place, because the questioner knew when she should stop."}], feedback: "Text 2 says that the stranger could have given the signal without meaning to."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The test shows that the stranger deliberately signaled the mare when to stop tapping."}], feedback: "Text 2 speaks of movements made without meaning to.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The test was worthless, because the owner stayed nearby and went on signaling the horse."}], feedback: "Text 2 accepts that the owner was sent away.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 rules out one source of signals. Text 2 points to another that survived: anyone who knows the answer may show it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s89
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Fines are how a library teaches people to return things. Abolish them and books will sit on kitchen tables for months, since there is no longer any reason to hurry."}
+      - {type: paragraph, text: "Text 2: Our library dropped fines two years ago. The share of books back within a week of the due date is almost what it was, and several hundred people who had stopped coming, owing a few dollars, have taken out cards again."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the prediction in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It has not come true here, and ending fines has brought a further benefit."}], feedback: "Text 2 reports that returns held steady and that former borrowers came back."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It will come true in time, once the returning borrowers learn that nothing is charged."}], feedback: "Text 2 makes no such forecast.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It has not come true here, since books now come back much faster than before."}], feedback: "Text 2 says the share is almost what it was, not much better.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It has come true here, since books are now kept far longer than they used to be."}], feedback: "The share returned on time is almost unchanged.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 predicts late books. Two years of figures in Text 2 show little change in returns, along with borrowers regained."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s90
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The new touch screens in the pottery gallery are a triumph. Children who used to race through now stop there for ten minutes at a time."}
+      - {type: paragraph, text: "Text 2: They do stop. I watched for an afternoon from my stool by the door. They stood with their backs to the cases, matching cartoon pots on the screen, and left without once turning around."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the praise in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The praise is mistaken, since children still race through the gallery without stopping."}], feedback: "Text 2 says that they do stop.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The praise is deserved, since the game sends the children back to look at the real pots."}], feedback: "They left without once turning around.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The screens should be moved next to the cases so that the children can see both."}], feedback: "Text 2 describes what happened and proposes no change.", trap: not-said}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The long stops show the pull of the screens rather than any new interest in the pots."}], feedback: "Text 2 confirms the stopping and reports that the children never looked at the cases."}
+    explanation: [{type: paragraph, text: "One fact, two readings. Time at the screens counts as success for Text 1; Text 2 asks what the children were looking at."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
