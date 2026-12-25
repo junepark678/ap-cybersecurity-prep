@@ -82,7 +82,7 @@ more:
   - {type: paragraph, text: 1. The holder of badge 9 left at 17:10 without a read}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'A depot is shut from 20:00 to 06:00, and its gate is locked. It has one night guard, one motion sensor and one recording camera for three places: the locked gate, the empty parts room and the long back fence. Which plan follows the course’s advice on placement?'}
+  - {type: paragraph, text: 'A depot is shut from 20:00 to 06:00. Its gate is locked then, and nobody passes it. It has one night guard, one motion sensor and one recording camera for three places: the gate, the empty parts room and the long back fence. The camera can take in the whole gate, but not the length of the fence. Which plan follows the course’s advice on placement?'}
   - {type: paragraph, text: '1. Guard at the gate, sensor along the fence, camera in the parts room'}
   - {type: paragraph, text: '2. Guard in the parts room, sensor at the gate, camera along the fence'}
   - {type: paragraph, text: '3. Guard on rounds along the fence, sensor in the parts room, camera at the gate'}
@@ -93,10 +93,10 @@ more:
     why: 'The parts room is empty all night, so any movement there matters. Along the fence, animals and weather would set off false alarms.'
   - do:
     - {type: paragraph, text: 'Put the guard on a round along the long boundary.'}
-    why: 'A fixed post suits a spot that people have to pass through. Nobody passes a locked gate at night, and a fence is long.'
+    why: 'A fixed post suits a spot that people have to pass through. Nobody passes the gate at night, and the camera cannot cover the fence.'
   - do:
-    - {type: paragraph, text: 'Give the camera what is left.'}
-    why: 'One camera cannot take in a long fence, and a gate, as the site’s entry and exit, is the usual place for one.'
+    - {type: paragraph, text: 'Give the camera what it can take in.'}
+    why: 'Its view holds the whole gate and not the length of the fence, and a gate, as the site’s entry and exit, is the usual place for one.'
   answer:
   - {type: paragraph, text: '3. Guard on rounds along the fence, sensor in the parts room, camera at the gate'}
 traps:

@@ -653,7 +653,6 @@ items:
       content:
       - {type: paragraph, text: 'The client file in an unlocked drawer'}
       feedback: 'The rule for papers asks for a drawer, and the file is in one.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
@@ -788,7 +787,6 @@ items:
       content:
       - {type: paragraph, text: 'Email 2'}
       feedback: 'It is from outside, but a visitor sending a list under their own firm’s name is ordinary.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
@@ -837,7 +835,6 @@ items:
       content:
       - {type: paragraph, text: 'Keeping hold of portable devices'}
       feedback: 'Two thefts came from that habit. The tablet in the locked storeroom had been put away properly.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
@@ -935,7 +932,6 @@ items:
       content:
       - {type: paragraph, text: 'Desk 4'}
       feedback: 'A screen that is switched off shows nothing, and no paper is out.'
-      trap: misses-the-fault
   explanation:
   - {type: paragraph, text: 'Lock devices whenever they are left unattended and clear sensitive papers.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1011,13 +1007,11 @@ items:
       content:
       - {type: paragraph, text: 'Work keeps stopping while someone signs in once again'}
       feedback: 'A filter does not lock anything.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'The computer is no longer protected from power spikes'}
       feedback: 'A filter has nothing to do with the power supply.'
-      trap: misses-the-fault
     - id: d
       correct: false
       content:
@@ -1052,13 +1046,11 @@ items:
       content:
       - {type: paragraph, text: 'Report the email and say the password was typed in'}
       feedback: 'Nothing was typed, and a wrong report sends IT after the wrong problem.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Keep quiet, because nothing was typed into the page'}
       feedback: 'Others may get the same email, and IT does not know about it.'
-      trap: misses-the-fault
     - id: d
       correct: false
       content:
@@ -1097,13 +1089,11 @@ items:
       content:
       - {type: paragraph, text: 'Tier 3, for the swimmers’ medical notes'}
       feedback: 'The notes are handled in the nurse’s room, so they set that station’s tier.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Tier 1, for the lane times it mostly shows'}
       feedback: 'The policy goes by the most sensitive data, not the most common.'
-      trap: misses-the-fault
     - id: d
       correct: false
       content:
@@ -1227,13 +1217,11 @@ items:
       content:
       - {type: paragraph, text: 'Lior Amsel got into the records room on Farah Qureshi’s badge'}
       feedback: 'The guard saw Farah Qureshi go in alone, a minute after badge 118 was refused.'
-      trap: stop-or-spot
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Badge 233 was accepted, but who went in cannot be said'}
       feedback: 'From the log alone that would be right. The guard’s note says who went in.'
-      trap: stop-or-spot
     - id: d
       correct: false
       content:
@@ -1313,7 +1301,6 @@ items:
       content:
       - {type: paragraph, text: 'The server'}
       feedback: 'Its ports work, but the locked cabinet keeps visitors from them.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
@@ -1360,7 +1347,6 @@ items:
       content:
       - {type: paragraph, text: 'Lab bench'}
       feedback: 'It draws half load, so its battery lasts 9 minutes.'
-      trap: power-kit
     - id: c
       correct: false
       content:
@@ -1507,7 +1493,6 @@ items:
       content:
       - {type: paragraph, text: 'It is refused, under rule 2'}
       feedback: 'Rule 2 is about the server door.'
-      trap: misses-the-fault
   explanation:
   - {type: paragraph, text: 'Read rules from the top and stop at the first that fits.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1542,7 +1527,6 @@ items:
       content:
       - {type: paragraph, text: 'Nothing: badge 14 is refused at each of the firm’s doors'}
       feedback: 'It would be, once the badge is taken off the list. The table shows it is still on.'
-      trap: stop-or-spot
     - id: c
       correct: false
       content:
@@ -1582,19 +1566,16 @@ items:
       content:
       - {type: paragraph, text: 'Bollards stop people walking but still let vans reach the door'}
       feedback: 'It is the other way around.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Bollards would record the thief without stopping the theft'}
       feedback: 'A bollard records nothing.'
-      trap: stop-or-spot
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Nothing: a barrier at the property line keeps people out'}
       feedback: 'A row of posts leaves gaps that people walk through.'
-      trap: misses-the-fault
   explanation:
   - {type: paragraph, text: 'Match the barrier to who is getting in. A lock on the back room answers a thief on foot.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1627,13 +1608,11 @@ items:
       content:
       - {type: paragraph, text: 'Buy it, so that labels keep printing in an outage'}
       feedback: 'Handwritten labels already cover the gap at no loss.'
-      trap: power-kit
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Buy a generator instead to keep the whole shop lit'}
       feedback: 'That spends far more on the same harmless gap.'
-      trap: power-kit
     - id: d
       correct: false
       content:
@@ -1758,7 +1737,6 @@ items:
       content:
       - {type: paragraph, text: 'Cabinet 1'}
       feedback: 'Spare mugs would be a small loss.'
-      trap: misses-the-fault
     - id: b
       correct: true
       content:
@@ -1803,13 +1781,11 @@ items:
       content:
       - {type: paragraph, text: 'A row of fixed bollards'}
       feedback: 'Fixed posts would keep out the trucks with passes too.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'A turnstile'}
       feedback: 'A turnstile suits the walkers. A truck cannot pass it.'
-      trap: misses-the-fault
     - id: d
       correct: false
       content:
@@ -1845,7 +1821,6 @@ items:
       content:
       - {type: paragraph, text: 'It would cut off the keyboards and scanners at the desk'}
       feedback: 'They are said to keep working.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:
@@ -1932,7 +1907,6 @@ items:
       content:
       - {type: paragraph, text: 'Nothing: the PC is cabled down and its ports are off'}
       feedback: 'Neither step keeps a hand out of the case.'
-      trap: misses-the-fault
     - id: c
       correct: false
       content:

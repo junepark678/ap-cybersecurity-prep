@@ -581,13 +581,11 @@ items:
       content:
       - {type: paragraph, text: 'Tailgating: the person said nothing to persuade the worker'}
       feedback: 'Social engineering need not be spoken. The jacket did the persuading.'
-      trap: name-by-scene
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Tailgating: the worker did not know who the person was'}
       feedback: 'The worker was wrong about who it was but knew someone was coming through, which is what counts here.'
-      trap: name-by-scene
     - id: d
       correct: false
       content:

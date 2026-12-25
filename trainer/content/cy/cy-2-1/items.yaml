@@ -706,13 +706,11 @@ items:
       content:
       - {type: paragraph, text: 'The second is one: it asks the reader to come somewhere in person'}
       feedback: 'A visit to the front desk for a photo gives no stranger anything.'
-      trap: surface-label
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Both are: each one tells staff what to do and when to do it'}
       feedback: 'Instructions are ordinary at work. Manipulation steers someone toward what an adversary wants.'
-      trap: one-factor
   explanation:
   - {type: paragraph, text: 'A deadline or an instruction does not by itself make an attack. Social engineering steers a person toward an action that helps an adversary.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -747,7 +745,6 @@ items:
       content:
       - {type: paragraph, text: 'Scarcity'}
       feedback: 'Nothing is said to be in short supply.'
-      trap: surface-label
     - id: c
       correct: false
       content:
@@ -796,13 +793,11 @@ items:
       content:
       - {type: paragraph, text: 'A member of staff misused access that was given for work'}
       feedback: 'The way in is unknown, so nothing ties it to anyone on the staff.'
-      trap: one-factor
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Someone outside the firm did it, and the motive remains open'}
       feedback: 'The demand for payment shows the motive, and nothing yet shows where the person stands.'
-      trap: surface-label
   explanation:
   - {type: paragraph, text: 'A ransom note shows what is wanted. Who the adversary is takes evidence about skill, access and reach.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -838,7 +833,6 @@ items:
       content:
       - {type: paragraph, text: 'Stellan Berg got the password by phoning as the zoo’s IT desk'}
       feedback: 'Tricking someone out of a password does not grant access for work.'
-      trap: one-factor
     - id: d
       correct: false
       content:
@@ -878,7 +872,6 @@ items:
       content:
       - {type: paragraph, text: 'Script kiddie'}
       feedback: 'The person is described as skilled, and the aim is not to show off.'
-      trap: surface-label
     - id: d
       correct: false
       content:
@@ -913,18 +906,17 @@ items:
       content:
       - {type: paragraph, text: 'Keep the label: a paid job shows that profit is what drives the attack'}
       feedback: 'The pay goes to the specialist. The attack itself is meant to disrupt, not to earn.'
-      trap: one-factor
+      trap: surface-label
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'File it under insider: a government handed the specialist the job'}
       feedback: 'An insider has access granted by the target. A sponsor’s order gives none.'
-      trap: surface-label
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'File it under hacktivist: the attack serves a political aim by illegal means'}
-      feedback: 'A political aim fits both labels. Stopping a service that a whole city depends on is what marks a cyberterrorist.'
+      - {type: paragraph, text: 'File it under hacktivist: the specialist is acting out of conviction'}
+      feedback: 'The specialist was paid for the job, and nothing shows a belief of their own behind it.'
       trap: surface-label
   explanation:
   - {type: paragraph, text: 'A cyberterrorist aims at widespread disruption of essentials and may work for a government or a criminal group.'}
@@ -1002,7 +994,6 @@ items:
       content:
       - {type: paragraph, text: 'Row 1'}
       feedback: 'That is the sign-in itself, the first way onto the server.'
-      trap: surface-label
     - id: b
       correct: false
       content:
@@ -1058,13 +1049,11 @@ items:
       content:
       - {type: paragraph, text: 'Control the desk PC through the remote tool installed on it'}
       feedback: 'The tool went on the print server, and the desk PC has been rebuilt.'
-      trap: surface-label
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Nothing: the stolen password and the machine used are dealt with'}
       feedback: 'Both fixes miss the print server, where the intruder set up persistence.'
-      trap: one-factor
   explanation:
   - {type: paragraph, text: 'Persistence gives a way back that does not depend on the first password or the first machine.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1106,13 +1095,11 @@ items:
       content:
       - {type: paragraph, text: 'Rows 1, 3 and 4'}
       feedback: 'The nightly job is the laboratory’s own housekeeping.'
-      trap: surface-label
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Row 4'}
       feedback: 'The uploaded tool is a trace too, and removing it hides the visit.'
-      trap: one-factor
   explanation:
   - {type: paragraph, text: 'A deletion is evading detection when it removes traces of the intruder. Destroying the data the intruder came for is taking action.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1142,13 +1129,11 @@ items:
       content:
       - {type: paragraph, text: 'Copying the staff list with a sign-in bought from a thief'}
       feedback: 'A list behind a sign-in is not public.'
-      trap: surface-label
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Phoning the bakery as a register firm to ask who supplies it'}
       feedback: 'Getting staff to tell is social engineering. Nothing public is being read.'
-      trap: surface-label
     - id: d
       correct: false
       content:
@@ -1183,13 +1168,11 @@ items:
       content:
       - {type: paragraph, text: 'The key that the contractor did not hand back'}
       feedback: 'The door has a new lock, so the old key opens nothing named here.'
-      trap: surface-label
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'The door that the old key once opened'}
       feedback: 'Its new lock closed that way in.'
-      trap: surface-label
     - id: d
       correct: false
       content:
@@ -1238,7 +1221,6 @@ items:
       content:
       - {type: paragraph, text: 'What the asset is worth to the club'}
       feedback: 'The first field puts it at $4,000.'
-      trap: surface-label
     - id: d
       correct: false
       content:
@@ -1278,7 +1260,6 @@ items:
       content:
       - {type: paragraph, text: 'North: the people interested there have the skill it takes'}
       feedback: 'The only interest at the north clinic is from students with low skill.'
-      trap: surface-label
     - id: c
       correct: false
       content:
@@ -1341,7 +1322,7 @@ items:
     - ['Laptop theft', 'High']
     - ['Card fraud', '$900 a year']
     - ['Outage', '6 of 10']
-    - ['Defaced web page', '3 a year']
+    - ['Defaced web page', '5 a year']
   stem:
   - {type: paragraph, text: 'How many of the four ratings are quantitative?'}
   answer:
@@ -1386,19 +1367,16 @@ items:
       content:
       - {type: paragraph, text: 'Stock taken at night after the back door is forced'}
       feedback: 'That is a forced entry, so the insurer pays even if the lock fails.'
-      trap: one-factor
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Card numbers copied from the shop’s stored records'}
       feedback: 'The shop no longer stores them, so that exposure was avoided.'
-      trap: surface-label
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Stock taken after the front window is smashed at noon'}
       feedback: 'Smashing a window is a forced entry, which the policy covers at any hour.'
-      trap: one-factor
   explanation:
   - {type: paragraph, text: 'Residual risk is what survives after avoiding, mitigating and transferring. Here the unforced theft is left.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1438,7 +1416,6 @@ items:
       content:
       - {type: paragraph, text: 'Transfer'}
       feedback: 'Transferring would have another party carry the loss. The troop still pays for the chalk.'
-      trap: surface-label
   explanation:
   - {type: paragraph, text: 'Acceptance is a decision, made with the size of the loss in view, to live with a risk.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1496,13 +1473,11 @@ items:
       content:
       - {type: paragraph, text: 'Accept it as it stands and look at it again in spring'}
       feedback: '$250 is above the limit the rule sets for accepting.'
-      trap: surface-label
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Transfer it with locker insurance at $300 a year'}
       feedback: 'The cover costs more than the loss it would take on.'
-      trap: one-factor
     - id: d
       correct: false
       content:
@@ -1537,13 +1512,11 @@ items:
       content:
       - {type: paragraph, text: 'Accept'}
       feedback: 'Accepting would leave the firm paying the loss out of its own funds.'
-      trap: surface-label
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Mitigate'}
       feedback: 'The extra 10 cents makes fraud no less likely and no smaller.'
-      trap: one-factor
     - id: d
       correct: false
       content:
@@ -1580,13 +1553,11 @@ items:
       content:
       - {type: paragraph, text: 'Monday'}
       feedback: 'The record was no longer accurate, which harms integrity.'
-      trap: surface-label
     - id: b
       correct: false
       content:
       - {type: paragraph, text: 'Tuesday'}
       feedback: 'Staff could not get the list when they needed it, which harms availability.'
-      trap: surface-label
     - id: c
       correct: true
       content:
@@ -1635,13 +1606,11 @@ items:
       content:
       - {type: paragraph, text: 'Managerial: the written direction to staff'}
       feedback: 'The policy is that direction, and it exists.'
-      trap: type-for-function
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Nothing is missing: writing the rules down has met the policy'}
       feedback: 'A rule says what must exist. Someone still has to carry it out.'
-      trap: surface-label
   explanation:
   - {type: paragraph, text: 'A managerial control states what protection must exist. The protection exists only when the technical or physical measure is put in place.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1671,7 +1640,6 @@ items:
       content:
       - {type: paragraph, text: 'A tool that alerts staff when the booking system goes offline'}
       feedback: 'It is technical and detective, but it watches for an outage. The system was up when the stranger signed in.'
-      trap: type-for-function
     - id: c
       correct: false
       content:
@@ -1712,7 +1680,6 @@ items:
       content:
       - {type: paragraph, text: 'Keeping people outside the staff from reading the files'}
       feedback: 'The extra step makes it harder for outsiders to get in.'
-      trap: surface-label
     - id: c
       correct: false
       content:
@@ -1769,7 +1736,6 @@ items:
       content:
       - {type: paragraph, text: 'Row 4'}
       feedback: 'A firewall on the machine itself belongs to the device group.'
-      trap: surface-label
   explanation:
   - {type: paragraph, text: 'The physical perimeter group covers protected boundaries such as fences and doors.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1807,13 +1773,11 @@ items:
       content:
       - {type: paragraph, text: 'No files in readable form: the disk holds them encrypted'}
       feedback: 'Encryption protects a taken disk. A signed-in account is served readable files.'
-      trap: surface-label
     - id: c
       correct: false
       content:
       - {type: paragraph, text: 'Nothing: the locked room keeps the files out of reach'}
       feedback: 'The sign-in page reaches the server without anyone entering the room.'
-      trap: one-factor
     - id: d
       correct: false
       content:
@@ -1865,7 +1829,6 @@ items:
       content:
       - {type: paragraph, text: 'Pair 4'}
       feedback: 'If a worker is fooled, the second code still stands.'
-      trap: one-factor
   explanation:
   - {type: paragraph, text: 'Layers help when one can still work after another is bypassed.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1901,7 +1864,6 @@ items:
       content:
       - {type: paragraph, text: 'Row 2'}
       feedback: 'Here the password is given away, so a safeguard has failed.'
-      trap: surface-label
     - id: c
       correct: true
       content:
@@ -1912,7 +1874,6 @@ items:
       content:
       - {type: paragraph, text: 'Row 4'}
       feedback: 'The alert reports the attempt. It is not what keeps the outsider out.'
-      trap: surface-label
   explanation:
   - {type: paragraph, text: 'Layered defense gives resilience: another control still limits the harm after one is bypassed.'}
   origin: {kind: authored, author: sonnet-5.6}
