@@ -264,8 +264,8 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Ants were common on the shrubs where these caterpillars feed, and many were seen walking close to them."}], feedback: "Ants are a real presence, but nothing here shows that the hairs hold them off.", trap: off-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Trimmed caterpillars of this species were carried off by ants more often than a larger hairy species was."}], feedback: "The two kinds differ in size and much else, so the hairs cannot be singled out.", trap: rival-open}
+        - {id: a, correct: false, content: [{type: paragraph, text: "A larger and hairier species on the same shrubs was seldom attacked by the ants that walked there."}], feedback: "Another species differs in more than its hairs, so this cannot show what the hairs of this one do.", trap: rival-open}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Trimmed caterpillars of this species were attacked more often than a larger hairy species was."}], feedback: "The two kinds differ in size and much else, so the hairs cannot be singled out.", trap: rival-open}
         - {id: c, correct: false, content: [{type: paragraph, text: "Birds found trimmed caterpillars far more often than hairy ones, though ants took equal numbers of each."}], feedback: "This shows the hairs doing the reverse of what is proposed: helping against birds, not ants."}
         - {id: d, correct: true, content: [{type: paragraph, text: "Ants carried off trimmed caterpillars far more often than hairy ones, while birds took both about equally."}], feedback: "Removing the hairs changed what ants could do and made no difference with birds."}
     explanation: [{type: paragraph, text: "The proposal has two parts, a large effect on ants and little on birds. Only a comparison of the same species with and without hairs, scored against both enemies, reaches both."}]
@@ -378,10 +378,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Before the wall went up, noise already faded with distance, from 74 decibels at 10 m to 55."}], feedback: "True, but it describes the fields without the wall and so shows nothing the wall did.", trap: off-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Before the wall went up, noise already faded with distance, from 74 decibels at 10 m to 55 at 250 m."}], feedback: "True, but it describes the fields without the wall and so shows nothing the wall did.", trap: off-claim}
         - {id: b, correct: true, content: [{type: paragraph, text: "Noise fell 12 decibels at 10 m from the wall, 8 at 40 m, 4 at 100 m and not at all at 250 m."}], feedback: "The drop is large close by and shrinks steadily to nothing farther out."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Noise fell 14 decibels at 10 m from the wall but only 4 at 100 m and not at all at 250 m."}], feedback: "The pattern sounds right, but at 10 m the noise went from 74 to 62, a drop of 12.", trap: misread}
-        - {id: d, correct: false, content: [{type: paragraph, text: "After the wall went up, the noise was 62 decibels at 10 m from it and 55 decibels at 250 m."}], feedback: "Without the earlier readings this shows no drop at all; it was quieter farther off even before.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Near the wall the noise fell from 74 decibels to 60, while at 250 m from it the noise stayed at 55."}], feedback: "The shape is right, but at 10 m the noise fell to 62; 60 is the later reading at 40 m.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "After the wall went up, noise still faded with distance, from 62 decibels at 10 m to 55 at 250 m."}], feedback: "Without the earlier readings this shows no drop at all; it was quieter farther off even before.", trap: rival-open}
     explanation: [{type: paragraph, text: "The argument is about change and how the change shrinks. Subtracting each later reading from the earlier one gives 12, 8, 4 and 0."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -446,8 +446,8 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "was 7 degrees cooler than the window hut at 3 p.m. but 3 degrees warmer than it at 6 a.m."}], feedback: "The order of the two huts reverses between early morning and afternoon."}
         - {id: b, correct: false, content: [{type: paragraph, text: "was 6 degrees cooler than the air outside at 3 p.m., while the window hut was 1 degree warmer."}], feedback: "True, but it takes a single time of day and so cannot show that the answer changes.", trap: off-claim}
-        - {id: c, correct: false, content: [{type: paragraph, text: "warmed by 7 degrees between 6 a.m. and 3 p.m., while the window hut warmed by 17 degrees."}], feedback: "True, and it shows a steadier hut, but not which hut was cooler at either time.", trap: off-claim}
-        - {id: d, correct: false, content: [{type: paragraph, text: "was 7 degrees cooler than the window hut at 3 p.m. but 6 degrees warmer than it at 6 a.m."}], feedback: "This has the right shape, but 6 degrees is the gap from the outside air; the huts differed by 3.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "warmed by just 7 degrees from 6 a.m. to 3 p.m., but the window hut warmed by 17 degrees."}], feedback: "True, and it shows a steadier hut, but not which hut was cooler at either time.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was 6 degrees warmer than the air outside at 6 a.m. but 6 degrees cooler than it at 3 p.m."}], feedback: "True, but it sets the chimney hut against the outside air, and the statement is about which hut is cooler.", trap: off-claim}
     explanation: [{type: paragraph, text: "The statement promises a reversal. The huts must be compared with each other at two times: 29 against 36 in the afternoon and 22 against 19 at dawn."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -541,7 +541,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "The oldest tree at site A, which the ice left first, is 67 years older than the oldest at site C."}], feedback: "True, but two sites cannot show that the pattern runs through all four.", trap: half-claim}
         - {id: b, correct: true, content: [{type: paragraph, text: "The earlier the ice left a site, the older its oldest tree, falling from 105 years at A to 12 at D."}], feedback: "All four sites line up in the order the argument requires."}
         - {id: c, correct: false, content: [{type: paragraph, text: "The oldest tree at each site is younger than the number of years that have passed since the ice left."}], feedback: "That is expected of any tree on new ground and does not compare one site with another.", trap: off-claim}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Every site the ice left before 1980 has a tree over 50 years old, and the site it left later does not."}], feedback: "This would suit the argument, but site C lost its ice in 1975 and its oldest tree is 38.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Every site the ice left before 1980 has a tree over 50 years old, but the site it left later does not."}], feedback: "This would suit the argument, but site C lost its ice in 1975 and its oldest tree is 38.", trap: misread}
     explanation: [{type: paragraph, text: "The argument is a trend across sites, so the support has to follow all of them from the longest exposed to the most recent."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -586,8 +586,8 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Each of the three sizes of type was tried on the same number of builders, 30 in every group."}], feedback: "Equal groups make the test fairer but say nothing about its result.", trap: off-claim}
         - {id: b, correct: true, content: [{type: paragraph, text: "Builders reading large type averaged 2.1 mistakes, the same as builders reading small type."}], feedback: "Going from the smallest type to the largest changed nothing."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Builders reading large type averaged 2.1 mistakes, more than those reading either smaller size."}], feedback: "This would count against the claim, but the small-type group also averaged 2.1.", trap: misread}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Even the builders who read the large type still averaged more than 2 mistakes on the shelf."}], feedback: "The claim is that large type brings fewer mistakes, not none.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Every group averaged at least 2 mistakes, and the large-type group averaged more than either other."}], feedback: "This would count against the claim, but the small-type group also averaged 2.1.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Every group still averaged at least 2 mistakes, even the one that was given the large type."}], feedback: "The claim is that large type brings fewer mistakes, not none.", trap: off-claim}
     explanation: [{type: paragraph, text: "A claim that bigger type helps predicts a lower figure in the bottom row than in the top one. The two are identical."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -671,7 +671,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Between June 1 and June 30, sugar rose from 8% to 13% while acid fell from 1.8% to 1.1%."}], feedback: "Both directions are right, but 1.8% is the acid level on June 10; on June 1 it was 2.2%.", trap: misread}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Sugar rose at every picking, from 8% to 13%, but acid rose over the same weeks, from 1.1% to 2.2%."}], feedback: "The sugar figures are right, but acid is turned around: it fell from 2.2% to 1.1%.", trap: misread}
         - {id: b, correct: true, content: [{type: paragraph, text: "Between June 1 and June 30, sugar rose from 8% to 13% while acid fell from 2.2% to 1.1%."}], feedback: "One measure goes up and the other down over the same weeks."}
         - {id: c, correct: false, content: [{type: paragraph, text: "On June 1 the fruit already held 8% sugar and 2.2% acid, so it had more sugar than acid."}], feedback: "A comparison on one day cannot show how either changed as the fruit ripened.", trap: off-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "Sugar rose at every picking, going from 8% on June 1 to 10%, then 12% and finally 13%."}], feedback: "This shows the fruit growing sweeter and leaves out sourness.", trap: half-claim}
@@ -697,10 +697,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Workers who took no classes got raises of 3% whether their commutes were short, middling or long."}], feedback: "True, but it concerns only those without classes, so it cannot show what classes did.", trap: off-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Among those who took no classes, the shortest and the longest commutes both went with raises of 3%."}], feedback: "True, but it concerns only those without classes, so it cannot show what classes did.", trap: off-claim}
         - {id: b, correct: true, content: [{type: paragraph, text: "Workers with commutes over 40 minutes got raises of 3% whether or not they took the classes."}], feedback: "For the longest commutes, taking the classes made no difference."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Workers with commutes over 40 minutes who took classes got raises of 3%, half what the others got."}], feedback: "This misreads the bottom row, where both groups got 3%.", trap: misread}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Among those who took classes, the shortest commutes went with raises of 9% and the longest with 3%."}], feedback: "The fall is real, but without the other workers it cannot show that the benefit reached zero.", trap: half-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Among those who took classes, commutes over 40 minutes went with raises half as large as the rest."}], feedback: "Only the middle group’s 6% is twice 3%, the shortest got 9%, and workers without classes are left out.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Among those who took classes, the shortest commutes went with raises of 9%, but the longest with only 3%."}], feedback: "The fall is real, but without the other workers it cannot show that the benefit reached zero.", trap: half-claim}
     explanation: [{type: paragraph, text: "That a benefit vanished means the two groups came out level. They do so only in the row for commutes over 40 minutes."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -782,7 +782,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Mistakes fell 22 points where labels were added and 8 points where nothing had changed."}], feedback: "The reasoning would work, but Ward A fell from 40 to 22, a drop of 18; 22 is the figure afterward.", trap: misread}
+        - {id: a, correct: false, content: [{type: paragraph, text: "After the change, fewer items were wrong in Ward A than in Ward B, 22% compared with 38%."}], feedback: "38% was Ward B’s figure before the change; afterward it was 30%, and one later figure shows no fall.", trap: misread}
         - {id: b, correct: false, content: [{type: paragraph, text: "Before the change, the two wards restocked much alike, with 40% and 38% of items wrong."}], feedback: "This shows a fair starting point but nothing about the effect of the labels.", trap: off-claim}
         - {id: c, correct: false, content: [{type: paragraph, text: "After the change, 22% of items were wrongly shelved in Ward A, compared with 30% in Ward B."}], feedback: "One later snapshot cannot show how much either ward changed.", trap: rival-open}
         - {id: d, correct: true, content: [{type: paragraph, text: "Mistakes fell 18 points where labels were added but 8 points even where nothing had changed."}], feedback: "Part of the fall in Ward A happened anyway; the extra 10 points can be put down to the labels."}
@@ -822,8 +822,8 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "“I told him on my very first morning that I would be the better clockmaker, and I have not wavered.”"}], feedback: "The rivalry is there from the start, so nothing turns.", trap: half-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "“I never tired of watching his hands, and I hoped that mine might some day be half as sure as they were.”"}], feedback: "This is admiration still, with no wish to do better than the master.", trap: half-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "“I told him on my first morning that I would make a finer clock than his, and I have not wavered.”"}], feedback: "The rivalry is there from the start, so nothing turns.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“I never tired of watching him set a clock going, and I hoped that I might some day do it half as well.”"}], feedback: "This is admiration still, with no wish to do better than the master.", trap: half-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "“Once I only watched his hands; now I caught myself thinking how much sooner mine would have finished.”"}], feedback: "“Once” and “now” mark the change from watching in wonder to measuring against him."}
         - {id: d, correct: false, content: [{type: paragraph, text: "“He was growing slow, and some days I had the clock running before he had so much as found his glasses.”"}], feedback: "The apprentice does outpace him, but no earlier admiration or new wish appears.", trap: half-claim}
     explanation: [{type: paragraph, text: "The argument describes a change, so the quotation needs both the earlier feeling and the later one."}]
@@ -842,7 +842,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "In trays in a laboratory, thicker mud split into larger pieces than thinner mud of the same kind."}], feedback: "This confirms the rule the geologist relies on.", trap: off-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "In laboratory trays, the cracks in thicker mud marked out larger pieces than those in thinner mud."}], feedback: "This confirms the rule the geologist relies on.", trap: off-claim}
         - {id: b, correct: true, content: [{type: paragraph, text: "The layer is rich in a swelling clay that makes even thin mud split into pieces just as large."}], feedback: "Something in this layer could have produced large pieces without any great thickness."}
         - {id: c, correct: false, content: [{type: paragraph, text: "In places the large pieces are crossed by finer cracks that must have formed at a later time."}], feedback: "Later cracks do not change what set the size of the first pieces.", trap: off-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "In some clay soils today, the cracks gape very wide even where the layer of mud is thin."}], feedback: "How wide a crack opens is not how large the pieces between cracks are."}
@@ -870,7 +870,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The number of servings offered differed widely, from 20 servings of beans to 120 servings of peas."}], feedback: "This explains why raw counts mislead but says nothing about what was eaten.", trap: off-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "More servings of peas were eaten, 60, than of any other vegetable, although no class had grown them."}], feedback: "A large count reflects the large number offered, not how ready students were to eat each serving.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "More servings of peas were eaten, 60, than of any other vegetable, but no class had grown them."}], feedback: "A large count reflects the large number offered, not how ready students were to eat each serving.", trap: off-claim}
         - {id: c, correct: false, content: [{type: paragraph, text: "Fewer servings of peas and of peppers were eaten than of either vegetable that a class had grown."}], feedback: "This would suit the conclusion, but 40 peppers and 60 peas exceed 30 carrots and 14 beans.", trap: misread}
         - {id: d, correct: true, content: [{type: paragraph, text: "At least 70% of servings of class-grown vegetables were eaten, against 50% or less of the others."}], feedback: "Shares of what was offered put the four vegetables on the same footing, and the grown ones lead."}
     explanation: [{type: paragraph, text: "Readiness to eat is a share, eaten out of offered: 75% and 70% for the grown vegetables, 40% and 50% for the rest."}]
@@ -917,7 +917,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Regrowth fell from 3.4 mm a year at age 60 to 3.1 mm at age 90 and 2.0 mm at age 150."}], feedback: "True, but it leaves out the youngest trees, which are what the report is about.", trap: off-claim}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Trees aged 30 regrew 2.6 mm a year, less than the trees of any of the three older ages."}], feedback: "This would suit the report, but the trees aged 150 regrew only 2.0 mm, less than the youngest.", trap: misread}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Trees aged 150 regrew 2.0 mm a year, more than trees aged 30 but less than trees aged 60 or 90."}], feedback: "Trees aged 150 regrew less than the 2.6 mm of the youngest, not more.", trap: misread}
         - {id: c, correct: true, content: [{type: paragraph, text: "Trees aged 30 regrew 2.6 mm a year, while trees aged 60 and 90 each regrew more than 3 mm."}], feedback: "Two older groups outpaced the youngest one."}
         - {id: d, correct: false, content: [{type: paragraph, text: "Trees aged 90 regrew 3.1 mm a year, over one and a half times as much as trees aged 150."}], feedback: "True, but it compares two groups of old trees and says nothing about young ones.", trap: off-claim}
     explanation: [{type: paragraph, text: "The report is about the youngest trees, so their figure must be set against older ones that did better: those aged 60 and 90."}]
@@ -986,7 +986,7 @@ items:
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "In 2022, after the deepest snow of all, the first lily opened 16 days earlier than in 2020."}], feedback: "The winter with most snow should have had the latest bloom, and it did not come close."}
         - {id: b, correct: false, content: [{type: paragraph, text: "In 2020, after 140 cm of snow, the first lily did not open until June 20, the latest date listed."}], feedback: "A late bloom after deep snow agrees with the proposal.", trap: off-claim}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Across the five years, snow depth ran from 60 to 150 cm and first blooms from May 28 to June 20."}], feedback: "The two ranges do not show which depths went with which dates.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Across the five years, snow depth ran from 60 to 150 cm, while first blooms ran from May 28 to June 20."}], feedback: "The two ranges do not show which depths went with which dates.", trap: off-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "In 2021, after the shallowest snow of all, the first lily opened later than it did in 2019."}], feedback: "This would count against him, but the 2021 bloom, May 28, came before the 2019 one.", trap: misread}
     explanation: [{type: paragraph, text: "A rule of deeper snow, later bloom is tested year against year. The year 2022 breaks it: more snow than 2020, yet a much earlier flower."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1030,7 +1030,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "With footprints, 150 visitors entered the room, over three times as many as in either earlier week."}], feedback: "This would support the report, but three times 65 is 195, well above 150.", trap: misread}
+        - {id: a, correct: false, content: [{type: paragraph, text: "In week 3, 150 people entered the room, over three times as many as in week 1 or in week 2."}], feedback: "This would support the report, but three times 65 is 195, well above 150.", trap: misread}
         - {id: b, correct: false, content: [{type: paragraph, text: "In week 2, before any footprints, 65 people entered the room, 5 more than had done so in week 1."}], feedback: "Both weeks came before the footprints, so they cannot show an effect.", trap: off-claim}
         - {id: c, correct: false, content: [{type: paragraph, text: "The number of visitors to the museum stayed close in all three weeks, running from 500 to 520."}], feedback: "Steady attendance matters, but by itself says nothing about who entered the room.", trap: half-claim}
         - {id: d, correct: true, content: [{type: paragraph, text: "With footprints, 150 of 510 visitors entered the room; without them, no more than 65 did in a week."}], feedback: "Attendance was about the same, but far more people went in."}
@@ -1077,10 +1077,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "At 50 °C the milk took 9 hours to set, only 1 hour less than it had taken at 30 °C."}], feedback: "Without the faster middle temperatures, this looks like slight but steady speeding.", trap: half-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "At 50 °C the milk still set, but it took 9 hours, only 1 hour less than at 30 °C."}], feedback: "Without the faster middle temperatures, this looks like slight but steady speeding.", trap: half-claim}
         - {id: b, correct: false, content: [{type: paragraph, text: "At 43 °C the milk set in 4 hours, less than half of the 10 hours that it needed at 30 °C."}], feedback: "This shows warmth speeding things but not where it stops.", trap: half-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "Setting time dropped from 10 hours at 30 °C to 4 hours at 43 °C, but at 50 °C it was 9 hours."}], feedback: "Warmer meant faster up to 43 °C and then much slower."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Setting time dropped from 10 hours at 30 °C to 6 hours at 36 °C and fell no further above that."}], feedback: "This has a stopping point, but at 43 °C the time fell again, to 4 hours.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "At 36 °C the milk set in 6 hours, and at every temperature above that it took just as long."}], feedback: "This has a stopping point, but at 43 °C the milk set in 4 hours, so the time went on changing.", trap: misread}
     explanation: [{type: paragraph, text: "The conclusion has two halves, a gain and its end. The table shows the gain through 43 °C and the reversal at 50 °C."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1143,7 +1143,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "Young horses lay down about equally long on either bedding, but old ones went from 1.0 to 2.3 hours."}], feedback: "One group barely changed and the other more than doubled its time."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Young horses lay down about equally long on either bedding, but old ones went from 1.0 to 2.5 hours."}], feedback: "The pattern is right, but 2.5 hours is the figure for young horses; old ones reached 2.3.", trap: misread}
+        - {id: b, correct: false, content: [{type: paragraph, text: "On deep bedding, old horses lay down for 2.5 hours a night, just as long as young horses did."}], feedback: "2.5 hours is the figure for young horses; old ones reached 2.3, and nothing here shows a change.", trap: misread}
         - {id: c, correct: false, content: [{type: paragraph, text: "On deep bedding, old horses lay down for 2.3 hours a night, nearly as long as young horses did."}], feedback: "True, but without thin bedding it cannot show that the bedding changed anything.", trap: half-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "On thin bedding and on deep alike, young horses lay down for longer than old horses did."}], feedback: "True, but it compares ages and not what the deeper bedding did for each.", trap: off-claim}
     explanation: [{type: paragraph, text: "A difference made only to old horses needs both rows: almost no change for the young and a large one for the old."}]
@@ -1191,7 +1191,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The crowd of 360 on the still day in 2024 was slightly larger than the 350 of the still day in 2022."}], feedback: "True, but two still days cannot show how people turn out when the weather is good.", trap: half-claim}
         - {id: b, correct: false, content: [{type: paragraph, text: "The festival drew 900 visitors in 2021 and then only 350 the next year, when the air was still."}], feedback: "True, but it stops before the later years that show whether interest returned.", trap: half-claim}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Each windy day drew more than 1,000 people, about three times the crowd on either still day."}], feedback: "This would help the case, but the windy days drew 900 and 950, not over 1,000.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "In 2021 and 2023 the windy days drew over 1,000 people each, but the still day between drew only 350."}], feedback: "This would help the case, but the windy days drew 900 and 950, not over 1,000.", trap: misread}
         - {id: d, correct: true, content: [{type: paragraph, text: "Both still days drew about 350 people, yet the windy day between them, in 2023, drew 950."}], feedback: "Crowds came back as soon as there was wind, so interest had not faded."}
     explanation: [{type: paragraph, text: "The statement needs small crowds tied to still air and no lasting decline. The strong turnout in 2023, between two still years, supplies both."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1296,10 +1296,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "In cool baths, wool treated with alum kept 45% of its color and untreated wool kept 30%."}], feedback: "True, but with no hot bath it cannot show what heating does.", trap: off-claim}
+        - {id: a, correct: false, content: [{type: paragraph, text: "In cool baths, wool treated with alum kept 45% of its color, while untreated wool kept 30%."}], feedback: "True, but with no hot bath it cannot show what heating does.", trap: off-claim}
         - {id: b, correct: false, content: [{type: paragraph, text: "In hot baths, wool treated with alum kept 80% of its color, more than twice the 31% without it."}], feedback: "This shows what alum does in heat, not whether heat helps when alum is absent.", trap: half-claim}
         - {id: c, correct: true, content: [{type: paragraph, text: "Heat raised the color left from 45% to 80% with alum, but only from 30% to 31% without it."}], feedback: "Heating made a large difference with alum and almost none without."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "Heat raised the color left from 30% to 80% with alum, but only from 30% to 31% without it."}], feedback: "This would fit, but 30% is the cool bath without alum; with alum the cool bath kept 45%.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In hot baths alum made a great difference, 80% against 31%, but in cool baths it made none."}], feedback: "Alum mattered in cool baths too, 45% against 30%, and the conclusion is about what heat does.", trap: misread}
     explanation: [{type: paragraph, text: "The conclusion is about heat under two conditions. Each condition needs its own cool and hot figures."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
