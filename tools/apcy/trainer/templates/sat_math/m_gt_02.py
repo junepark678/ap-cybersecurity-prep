@@ -879,8 +879,8 @@ def _proportion(rng: Random) -> Draft:
     ad, db = rng.choice(
         [
             (a, b)
-            for a in range(2, 14)
-            for b in range(2, 14)
+            for a in range(10, 32)
+            for b in range(10, 32)
             if a != b and math.gcd(a, b) == 1 and (b * (a + b) < a * a) == short
         ]
     )

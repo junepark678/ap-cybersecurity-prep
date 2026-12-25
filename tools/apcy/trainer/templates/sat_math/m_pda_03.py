@@ -30,7 +30,7 @@ from apcy.trainer.template import (
     plain_text,
     table,
 )
-from apcy.trainer.templates.sat_math._measure import SECONDS, drawn, exact, typed, walk
+from apcy.trainer.templates.sat_math._measure import SECONDS, drawn, exact, picks, typed, walk
 from apcy.trainer.templates.sat_math._measure import match as _match
 from apcy.trainer.templates.sat_math._measure import number as _f
 from apcy.trainer.templates.sat_math._measure import tex as _d
@@ -120,6 +120,7 @@ def _mean_list(rng: Random) -> Draft:
     )
 
 
+@picks
 def _median_list(rng: Random) -> Draft:
     count = rng.choice((5, 6, 7, 8))
     story, noun, values = _list(rng, count)
@@ -429,6 +430,7 @@ def _expand(rows) -> list[int]:
     return [v for v, c in rows for _ in range(c)]
 
 
+@picks
 def _mode_or_range(rng: Random) -> Draft:
     text, values, counts, noun = rng.choice(COUNTED)
     rows = _rows(rng, 5, rng.choice((0, 1)))
@@ -517,6 +519,7 @@ def _total(rng: Random) -> Draft:
 # -- t2, medium: a center from a table, a changed mean, two lists --------------------
 
 
+@picks
 def _center(rng: Random) -> Draft:
     text, values, counts, noun = rng.choice(COUNTED)
     rows = _rows(rng, 5, rng.choice((0, 1)))

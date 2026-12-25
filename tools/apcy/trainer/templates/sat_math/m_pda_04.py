@@ -260,50 +260,58 @@ def _table_model(rng: Random) -> Draft:
         raise Reject("a start that differs from the change")
     story = "The table shows four values of \\(x\\) and \\(y\\)."
     question = "Which equation fits all four rows?"
+    # A fixed 2 by 2: a sum or a power, with the two numbers in their places or swapped. The
+    # table decides both, and the other kind of model is the one that fits its first two rows.
+    jump = values[1] - values[0]
+    ratio = Fraction(values[1], values[0])
+    if jump == 0 or abs(jump) == start or ratio.denominator > 100:
+        raise Reject("four different equations")
+    factor, size = _d(ratio), abs(int(jump))
+    if factor == str(start):
+        raise Reject("a start that differs from the factor")
+    sign = "+" if jump > 0 else "-"
+    total = rf"y = {start} {sign} {size}x"
+    total_swapped = rf"y = {size} {sign} {start}x"
+    power = rf"y = {start}\left({factor}\right)^x"
+    power_swapped = rf"y = {factor}({start})^x"
+    round_note = f"At x = 0 the value is {start}."
     if shape == "linear":
-        sign = "+" if change > 0 else "-"
-        size = abs(int(change))
-        key = rf"y = {start} {sign} {size}x"
-        ratio = Fraction(values[1], values[0])
-        if ratio == 1 or ratio.denominator > 100:
-            raise Reject("a factor to print")
+        key = total
         wrong = [
             (
-                rf"y = {start}\left({_d(ratio)}\right)^x",
+                power,
                 "This fits the first two rows only. The differences are equal, not the ratios.",
                 "kind-mixed",
             ),
             (
-                rf"y = {size} {sign} {start}x",
-                f"The start and the change are the other way round. At x = 0 the value is {start}.",
+                total_swapped,
+                f"The start and the change are the other way round. {round_note}",
                 "start-and-rate",
             ),
             (
-                rf"y = {start}({size})^x",
-                "The change is added each time, not multiplied.",
+                power_swapped,
+                "The differences are equal, so this is not a power. The start is also out of "
+                "place.",
                 "kind-mixed",
             ),
         ]
     else:
-        base = _d(change)
-        key = rf"y = {start}\left({base}\right)^x"
-        jump = values[1] - values[0]
-        sign = "+" if jump > 0 else "-"
+        key = power
         wrong = [
             (
-                rf"y = {start} {sign} {abs(jump)}x",
+                total,
                 "This fits the first two rows only. The ratios are equal, not the differences.",
                 "kind-mixed",
             ),
             (
-                rf"y = {base}({start})^x",
-                f"The start and the factor are the other way round. At x = 0 the value is {start}.",
+                power_swapped,
+                f"The start and the factor are the other way round. {round_note}",
                 "start-and-rate",
             ),
             (
-                rf"y = {start} {sign} {abs(int(jump * 2))}x",
-                "Check the third row: this line does not pass through it.",
-                "per-step",
+                total_swapped,
+                "The ratios are equal, so this is not a sum. The start is also out of place.",
+                "start-and-rate",
             ),
         ]
     return Draft(

@@ -411,7 +411,7 @@ def _box(rng: Random) -> Draft:
 
 
 def _cylinder(rng: Random) -> Draft:
-    thing = rng.choice(("can", "water tank", "candle", "drum"))
+    thing = rng.choice(("can", "grain silo", "vase", "drum"))
     unit = rng.choice(("inches", "centimeters", "feet"))
     r, h = rng.randint(2, 9), rng.randint(3, 20)
     wide = rng.random() < 0.5
@@ -909,7 +909,7 @@ def _solve_box(story: str, question: str) -> Fraction:
 
 def _solve_cylinder(story: str, question: str) -> Fraction:
     kind, size, unit, high, again, last = _match(
-        r"A (?:can|water tank|candle|drum) shaped like a cylinder has a (diameter|radius) of N "
+        r"A (?:can|grain silo|vase|drum) shaped like a cylinder has a (diameter|radius) of N "
         r"(\w+) and a height of N (\w+)\. Its volume is \\\(k\\pi\\\) cubic (\w+)\.",
         story,
     ).groups()

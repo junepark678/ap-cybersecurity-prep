@@ -31,9 +31,17 @@ def drawn(families: Sequence[Callable], rng: Random) -> Draft:
             draft = family(rng)
         except Reject:
             continue
-        if not (isinstance(draft.answer, Numeric) and _printed(draft.answer.accept, draft.stem)):
+        copied = isinstance(draft.answer, Numeric) and _printed(draft.answer.accept, draft.stem)
+        if not copied or getattr(family, "picks", False):
             return draft
     raise Reject(f"{family} gives nothing")
+
+
+def picks(family: Callable) -> Callable:
+    """Marks a family whose answer is one of the listed data by nature, as a median or a mode is.
+    Any other typed answer that the question already prints is drawn again: it can be copied."""
+    family.picks = True
+    return family
 
 
 def _printed(key, stem) -> bool:

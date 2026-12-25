@@ -545,7 +545,7 @@ SPANS = (("seconds", "minutes", "m"), ("minutes", "hours", "h"))
 
 def _letters(rng: Random) -> Draft:
     """A rate with a letter in it, asked in another unit of time: the count after a time, or the
-    time for a count. The four options are the rate either way up, converted or not."""
+    time for a count. The four options are the rate either way up, times 60 or over 60."""
     small, big, letter = rng.choice(SPANS)
     every = rng.choice((7, 11, 13, 17, 19, 23))  # shares no factor with 60
     one = small.removesuffix("s")
@@ -559,8 +559,9 @@ def _letters(rng: Random) -> Draft:
         right = f"There are 60 {small} in each of the {letter} {big}."
         wrong = [
             (
-                rf"\frac{{p}}{{{every}}} \cdot {letter}",
-                f"This takes {letter} as a number of {small}. It is a number of {big}.",
+                rf"\frac{{p}}{{{every}}} \cdot \frac{{{letter}}}{{60}}",
+                f"The time was converted the wrong way: {letter} {big} are more {small}, not "
+                "fewer.",
                 "one-unit",
             ),
             (
@@ -569,8 +570,8 @@ def _letters(rng: Random) -> Draft:
                 "wrong-way",
             ),
             (
-                rf"\frac{{{every}}}{{p}} \cdot {letter}",
-                f"The rate is upside down, and the {big} were not changed into {small}.",
+                rf"\frac{{{every}}}{{p}} \cdot \frac{{{letter}}}{{60}}",
+                f"The rate is upside down, and the {big} were converted the wrong way.",
                 "wrong-way",
             ),
         ]
@@ -591,8 +592,8 @@ def _letters(rng: Random) -> Draft:
         right = f"It takes {every}k over p {small}, and 60 {small} make one of the {big}."
         wrong = [
             (
-                rf"\frac{{{every}}}{{p}} \cdot k",
-                f"This is the number of {small}. The question asks for {big}.",
+                rf"\frac{{{every}}}{{p}} \cdot 60k",
+                f"This multiplies by 60. {small.capitalize()} are turned into {big} by dividing.",
                 "one-unit",
             ),
             (
@@ -602,8 +603,8 @@ def _letters(rng: Random) -> Draft:
                 "wrong-way",
             ),
             (
-                rf"\frac{{p}}{{{every}}} \cdot k",
-                f"The rate is upside down, and the {small} were not changed into {big}.",
+                rf"\frac{{p}}{{{every}}} \cdot 60k",
+                f"The rate is upside down, and the {small} were converted the wrong way.",
                 "wrong-way",
             ),
         ]
@@ -647,7 +648,7 @@ SINGLE = (
     ("A shelf is {} long.", "foot", "feet", "inches", 12),
     ("A parcel has a mass of {}.", "kilogram", "kilograms", "grams", 1000),
     ("A sack of flour weighs {}.", "pound", "pounds", "ounces", 16),
-    ("A barrel holds {} of cider.", "gallon", "gallons", "cups", 16),
+    ("A keg holds {} of cider.", "gallon", "gallons", "cups", 16),
 )
 
 
