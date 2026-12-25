@@ -388,8 +388,8 @@ def _bad_square(rng: Random, slope: int, height: int) -> tuple:
     if rng.random() < 0.5:
         return mathwrite.linear(slope, height), "The bottom is squared.", SQUARE
     return (
-        mathwrite.polynomial({2: slope * slope, 0: height * height}),
-        "A sum is not squared term by term: keep the bottom in brackets.",
+        mathwrite.polynomial({2: slope * slope, 1: slope * height, 0: height * height}),
+        "The middle term of a square is doubled: keep the bottom in brackets.",
         SQUARE,
     )
 
@@ -464,7 +464,7 @@ def _trig_sum(rng: Random) -> Draft:
 
 
 def _exp_quotient(rng: Random) -> Draft:
-    a = nonzero(rng, -7, 7)
+    a = rng.choice((-7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7))
     k = rng.choice((1, 2, 3, 5))
     bottom = mathwrite.linear(1, a)
     good = mathwrite.linear(1, a - 1)

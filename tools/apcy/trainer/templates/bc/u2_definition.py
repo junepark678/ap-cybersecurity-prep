@@ -360,15 +360,15 @@ def _which_limit(rng: Random, names: tuple) -> Draft:
         target_said = r"The moving point \(x\) goes to \(a\)."
     options = []
     for i, target in enumerate(targets):
-        for j, subtracted in enumerate((value, str(a))):
+        for j, swapped in enumerate((False, True)):
             said, traps = [], []
             if i:
                 said.append(target_said)
                 traps.append(PLACE)
             if j:
-                said.append(r"Subtract \(f(a)\), not \(a\).")
-                traps.append(VALUE_ONLY)
-            body = frac(f"{top} - {subtracted}", bottom)
+                said.append(r"Start from the nearby value and subtract \(f(a)\), not the reverse.")
+                traps.append(SIGN)
+            body = frac(f"{value} - {top}" if swapped else f"{top} - {value}", bottom)
             tex = lim(target, body)
             if form == "h":
                 tex = tex.replace(r"x \to", r"h \to")
@@ -397,7 +397,8 @@ def _limit_easy(rng: Random) -> Draft:
 
 
 def _limit_medium(rng: Random) -> Draft:
-    return _which_limit(rng, ("log", "sin", "cos", "exp"))
+    # not cosine: at pi its slope is 0, and the reversed difference would be right too
+    return _which_limit(rng, ("log", "sin", "exp"))
 
 
 def _times(value: Fraction) -> str:

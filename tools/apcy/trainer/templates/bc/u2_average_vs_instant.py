@@ -385,18 +385,22 @@ def _means(rng: Random) -> Draft:
     what, name, unit, per = HIKER
     a = rng.randint(0, 6)
     gap = rng.choice((2, 3, 4, 5, 6))
-    rate = rng.choice((2, 3, 4, 5, 6, 7, 8, 9))
+    rate = rng.randint(11, 19)
     up = rng.random() < 0.5
     first = rng.randint(20, 40) + (0 if up else rate * gap)
     second = first + (rate * gap if up else -rate * gap)
     change = rate * gap
 
-    # The wrong amount is larger or smaller than the rate, at random.
+    # The wrong amount is larger or smaller than the rate, at random, and as long in print.
     other = Fraction(change, a + gap)
-    if rng.random() < 0.5 or a == 0 or (other * 10).denominator != 1:
+    if rng.random() < 0.5:
         slip = (str(change), "That is the whole change, not the change per unit of time.")
+    elif a and other.denominator == 1 and other >= 10:
+        slip = (str(other), "Divide by the time that passed, not by the later time.")
     else:
-        slip = (decimal(other), "Divide by the time that passed, not by the later time.")
+        raise Reject("no slip of the right length")
+    if len(slip[0]) != len(str(rate)):
+        raise Reject("the length would tell")
 
     def show(direction: str, amount: str) -> dict:
         return paragraph(f"It {direction} by {amount} {unit} per {per}.")
