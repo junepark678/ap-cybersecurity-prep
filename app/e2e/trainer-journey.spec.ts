@@ -197,6 +197,15 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     await expect(page.getByRole('button', { name: new RegExp(`^${startText.resume}`) })).toHaveCount(0);
     const stored = await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes('trainer/')).length);
     expect(stored > 0, 'the app never writes progress to the storage of the browser').toBe(!native);
+    // The file of answers is marked for the desktop shell, which names it. The phone app has no such button.
+    await way(page, trainerText.skills).click();
+    await button(page, skillsText.activity).click();
+    await expect(heading(page, skillsText.activity)).toBeVisible();
+    if (host === 'android') await expect(button(page, skillsText.exportAction)).toHaveCount(0);
+    else {
+      const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);
+      expect(download.url()).toMatch(/#trainer-log-export$/);
+    }
     expect(await refusals()).toEqual([]);
   });
 }

@@ -101,12 +101,12 @@ pub fn print_to_downloads(window: &WebviewWindow) {
     });
 }
 
-/// The print dialog's message for an attempt export that finished but could
+/// The print dialog's message for an export that finished but could
 /// not be published (export.rs). The webview runs it on the GTK main thread.
 pub fn tell_export_kept<R: Runtime>(webview: &Webview<R>, folder: &Path) {
     let folder = folder.to_owned();
     let _ = webview.with_webview(move |webview| {
-        tell_kept(&webview.inner(), "The exported attempt", &folder);
+        tell_kept(&webview.inner(), "The exported file", &folder);
     });
 }
 
