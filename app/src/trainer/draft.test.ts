@@ -38,6 +38,24 @@ describe('the draft', () => {
     expect(store.files.get('trainer/draft.json')).toBe('');
   });
 
+  it('saved just after an answered one is loaded is not erased with it', async () => {
+    const { store, log: opening } = open(), log = await opening, file = draftFile(store);
+    await file.save(draft);
+    await log.append({ type: 'answer', set: draft.set, n: 1, item: draft.item, rev: 1, skill: draft.skill, d: 'm', kind: 'numeric', given: '1', ok: false, ms: 1, why: 'due' });
+    const next: Draft = { ...draft, item: 'bc-u3-chain-s02', given: null };
+    const [loaded] = await Promise.all([file.load(log), file.save(next)]);
+    expect(loaded).toBeNull();
+    expect(await file.load(log)).toEqual(next);
+  });
+
+  it('keeps the text it was saved with, whatever happens to the object afterwards', async () => {
+    const { store, log } = open(), file = draftFile(store), typed = { ...draft };
+    const saved = file.save(typed);
+    typed.given = 'more';
+    await saved;
+    expect(await file.load(await log)).toEqual(draft);
+  });
+
   it('is ignored when a kill cut it off', async () => {
     const { store, log } = open();
     store.files.set('trainer/draft.json', '{"set":"5e7');

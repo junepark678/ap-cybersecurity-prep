@@ -32,23 +32,25 @@ const answered = (log: EventLog, draft: Draft): boolean => log.lines().some(line
 
 export function draftFile(store: PrivateStore) {
   let tail: Promise<unknown> = Promise.resolve();
-  /** In the order asked for, so a slow write of older text cannot land after a newer one. */
-  const save = (draft: Draft | null): Promise<void> => {
-    const run = tail.then(() => store.replace(PATH, draft ? `${asciiJson(draft)}\n` : ''));
+  /** One at a time, in the order asked for: a slow write cannot land after a newer one, nor a clear after a later save. */
+  const queue = <T>(job: () => Promise<T>): Promise<T> => {
+    const run = tail.then(job);
     tail = run.catch(() => {});
     return run;
   };
   return {
-    /** Null clears it. */
-    save,
+    /** Null clears it. The text is taken now, not when its turn comes. */
+    save(draft: Draft | null): Promise<void> {
+      const text = draft ? `${asciiJson(draft)}\n` : '';
+      return queue(() => store.replace(PATH, text));
+    },
     /** The draft to come back to, or null. One whose question was answered is cleared. */
-    async load(log: EventLog): Promise<Draft | null> {
-      await tail;
+    load: (log: EventLog): Promise<Draft | null> => queue(async () => {
       const draft = parse(await readPrivate(store, PATH));
       if (!draft || !answered(log, draft)) return draft;
       // If this fails the next start drops it again.
-      await save(null).catch(() => {});
+      await store.replace(PATH, '').catch(() => {});
       return null;
-    }
+    })
   };
 }

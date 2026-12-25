@@ -101,8 +101,9 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   const sizes = new Map<string, number>();
   // Files that have to be read again before they are written.
   const dirty = new Set<string>();
-  // The line of an append that rejected, and the append now running, by the caller's event object.
-  const failed = new WeakMap<NewEvent, Line>();
+  // Both by the caller's event object, which only says which write is meant: what was submitted and is not yet saved
+  // (the body as it was then, and its line once built), and the append now running.
+  const unsaved = new WeakMap<NewEvent, { body: NewEvent; line?: Line }>();
   const running = new Map<NewEvent, Promise<Line>>();
   const listeners = new Set<() => void>();
   let merged: Line[] | null = null, all: Line[] | null = null;
@@ -136,7 +137,8 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     try {
       sizes.set(path, await store.append(path, text, sizes.get(path) ?? 0));
     } catch (error) {
-      dirty.add(path);
+      // `bad-path` wrote nothing, and reading such a path would be refused as well.
+      if ((error as { code?: unknown }).code !== 'bad-path') dirty.add(path);
       throw error;
     }
   }
@@ -206,30 +208,37 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     return run;
   }
 
-  async function appendNow(event: NewEvent): Promise<Line> {
-    await settle('trainer/own/');
-    const prior = failed.get(event);
-    if (prior && held.has(prior.raw)) {
-      failed.delete(event);
-      return best.get(prior.id)!;
-    }
-    if (event.type === 'evidence') {
-      const same = best.get(event.id);
+  async function appendNow(event: NewEvent, write: { body: NewEvent; line?: Line }): Promise<Line> {
+    const { body, line: prior } = write;
+    // Preferences and flags are stamped after what they replace, which a failed import may have left in its file.
+    await settle(body.type === 'prefs' || body.type === 'flag' ? 'trainer/' : 'trainer/own/');
+    if (prior && held.has(prior.raw)) return best.get(prior.id)!;
+    if (body.type === 'evidence') {
+      const same = best.get(body.id);
       if (same) return same;
     }
     if (!described) await announce();
     // The same line again, unless its seq has been used since, the device has a new id, or newer preferences or a newer
     // flag have been imported since.
-    const line = prior && prior.dev === dev && prior.seq > (topSeq.get(dev) ?? 0) && prior.t > replaced(event)
-      ? prior : build(event, prior?.id);
-    failed.set(event, line);
+    let line = prior;
+    if (!line || line.dev !== dev || line.seq <= (topSeq.get(dev) ?? 0) || line.t <= replaced(body)) {
+      try {
+        line = build(body, prior?.id);
+      } catch (error) {
+        // A refused record is not one to try again: the caller may correct the object and append it.
+        unsaved.delete(event);
+        throw error;
+      }
+    }
+    write.line = line;
     await put(line);
-    failed.delete(event);
     return line;
   }
 
   for (const { path } of await store.list()) if (/^trainer\/(?:own|seen)\//.test(path)) dirty.add(path);
-  for (const path of dirty) await refresh(path, false);
+  // A line the app wrote just before it was killed may not be on the disk yet. Every own file is synced before its lines
+  // count: the newest name need not be the one written last.
+  for (const path of dirty) await refresh(path, path.startsWith('trainer/own/'));
   try {
     const saved = JSON.parse(await readPrivate(store, DEVICE_PATH)) as { v?: unknown; dev?: unknown };
     if (saved.v === 1 && typeof saved.dev === 'string' && HEX16.test(saved.dev)) dev = saved.dev;
@@ -245,29 +254,38 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     append(event) {
       let run = running.get(event);
       if (!run) {
-        run = queue(() => appendNow(event)).finally(() => running.delete(event));
+        const pending = unsaved.get(event) ?? { body: JSON.parse(JSON.stringify(event)) as NewEvent };
+        unsaved.set(event, pending);
+        run = queue(async () => {
+          const line = await appendNow(event, pending);
+          unsaved.delete(event);
+          return line;
+        }).finally(() => running.delete(event));
         running.set(event, run);
       }
       return run;
     },
-    importLines: lines => queue(async () => {
-      await settle('trainer/');
-      const byDevice = new Map<string, Map<string, Line>>();
-      for (const { raw } of lines) {
-        // Read again from the bytes, so nothing unreadable can get into the private files.
-        const line = held.has(raw) ? null : readLine(raw);
-        if (!line) continue;
-        const group = byDevice.get(line.dev) ?? new Map<string, Line>();
-        byDevice.set(line.dev, group.set(raw, line));
-      }
-      let count = 0;
-      for (const [from, group] of byDevice) {
-        await write(`trainer/seen/${from}.jsonl`, [...group.keys()].map(raw => `${raw}\n`).join(''));
-        for (const line of group.values()) hold(line);
-        count += group.size;
-      }
-      return count;
-    }),
+    importLines(lines) {
+      const raws = lines.map(line => line.raw);
+      return queue(async () => {
+        await settle('trainer/');
+        const byDevice = new Map<string, Map<string, Line>>();
+        for (const raw of raws) {
+          // Read again from the bytes, so nothing unreadable can get into the private files.
+          const line = held.has(raw) ? null : readLine(raw);
+          if (!line) continue;
+          const group = byDevice.get(line.dev) ?? new Map<string, Line>();
+          byDevice.set(line.dev, group.set(raw, line));
+        }
+        let count = 0;
+        for (const [from, group] of byDevice) {
+          await write(`trainer/seen/${from}.jsonl`, [...group.keys()].map(raw => `${raw}\n`).join(''));
+          for (const line of group.values()) hold(line);
+          count += group.size;
+        }
+        return count;
+      });
+    },
     rotateDevice: () => queue(async () => {
       await settle('trainer/');
       await takeNewId();

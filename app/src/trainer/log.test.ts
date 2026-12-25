@@ -297,7 +297,8 @@ describe('append', () => {
     sound(files, 2);
   });
 
-  it.each(NATIVE_ERRORS)('rejects with %s and saves the record on a later try', async code => {
+  // `bad-path` writes nothing and leaves nothing to read again; it has its own test below.
+  it.each(NATIVE_ERRORS.filter(code => code !== 'bad-path'))('rejects with %s and saves the record on a later try', async code => {
     // `size-mismatch` writes nothing by contract; the others may leave part or all of the line.
     for (const cut of code === 'size-mismatch' ? [0] : [0, 50, 10_000]) {
       const { store, base, files, tear } = faulty();
@@ -410,6 +411,81 @@ describe('append', () => {
   });
 });
 
+// ---- What a queued or interrupted write must not lose ---------------------------------------------------------------
+
+describe('a write', () => {
+  it('that was never synced is confirmed on start, before its lines count', async () => {
+    const { store, base, files } = faulty();
+    const log = await open(store);
+    await log.append(sheet());
+    const own = 'trainer/own/2026-12.jsonl';
+    // A later month, as a record that replaced a far-ahead one leaves behind: the newest name is not the last written.
+    files.set('trainer/own/2028-01.jsonl', '');
+    const durable = new Map(files);
+    // The app is killed between the write and the fsync: the line is there, but a power cut would still take it.
+    const unsynced = `${asciiJson({ v: 1, id: 'd'.repeat(32), dev: log.dev, seq: 3, t: NOW + 5, ...answer() })}\n`;
+    files.set(own, files.get(own) + unsynced);
+    const disk: PrivateStore = {
+      ...store,
+      async append(path, text, size) {
+        const next = await store.append(path, text, size);
+        durable.set(path, files.get(path) as string);
+        return next;
+      }
+    };
+    base.fail('append', 'io');
+    await expect(open(disk)).rejects.toMatchObject({ code: 'io' });
+    base.fail('append', null);
+    expect(ofType(await open(disk), 'answer')).toHaveLength(1);
+    // Power cut.
+    files.clear();
+    for (const [path, text] of durable) files.set(path, text);
+    expect(ofType(await open(disk), 'answer')).toHaveLength(1);
+  });
+
+  it('holds what was submitted, whatever the caller does with the object afterwards', async () => {
+    const { store, tear } = faulty();
+    const log = await open(store);
+    const queued = { ...answer(1) } as Extract<NewEvent, { type: 'answer' }>;
+    const first = log.append(queued);
+    queued.given = 'b';
+    expect((await first).raw).toContain('"given":"a"');
+
+    const retried = { ...answer(2) } as Extract<NewEvent, { type: 'answer' }>;
+    tear(0);
+    await expect(log.append(retried)).rejects.toMatchObject({ code: 'io' });
+    retried.given = 'c';
+    // Its seq goes to another record, so the line is built again.
+    await log.append(sheet());
+    expect((await log.append(retried)).raw).toContain('"given":"a"');
+    // Once saved, the object is free to be appended as a new record.
+    expect((await log.append(retried)).raw).toContain('"given":"c"');
+
+    const lines = parseSegment(`${asciiJson({ v: 1, id: 'c'.repeat(32), dev: 'b2b2b2b2b2b2b2b2', seq: 1, t: NOW, ...sheet() })}\n`).lines;
+    const imported = log.importLines(lines);
+    lines.length = 0;
+    expect(await imported).toBe(1);
+  });
+
+  it('that was refused can be corrected and appended with the same object', async () => {
+    const log = await open(fakePrivateStore()), event = { ...sheet(), rev: 0 } as Extract<NewEvent, { type: 'sheet' }>;
+    await expect(log.append(event)).rejects.toThrow('invalid trainer event');
+    event.rev = 1;
+    await expect(log.append(event)).resolves.toMatchObject({ type: 'sheet' });
+  });
+
+  it('refused with bad-path leaves nothing to read again', async () => {
+    const { store, base, tear } = faulty();
+    const log = await open(store), event = answer();
+    tear(0, 'bad-path');
+    await expect(log.append(event)).rejects.toMatchObject({ code: 'bad-path' });
+    base.fail('read', 'io');
+    await log.append(sheet());
+    await log.append(event);
+    expect(ofType(log, 'answer')).toHaveLength(1);
+  });
+});
+
 // ---- Clocks -------------------------------------------------------------------------------------------------------
 
 describe('stamps', () => {
@@ -437,6 +513,17 @@ describe('stamps', () => {
     expect((await log.append({ ...flag, on: false })).t).toBe(far + 11);
     expect((await log.append({ ...flag, item: 'bc-u3-chain-s02' })).t).toBeLessThan(NOW + 300_000);
     expect((await log.append(sheet())).t).toBeLessThan(NOW + 300_000);
+  });
+
+  it('stamp preferences and flags after imported ones that reached the file although the import failed', async () => {
+    const flag = { type: 'flag', item: 'bc-u3-chain-s01', rev: 1, reason: 'hide', on: true } as const;
+    for (const [imported, mine] of [[prefs, { ...prefs, minutes: 10 }], [flag, { ...flag, on: false }]] as const) {
+      const { store, tear } = faulty();
+      const log = await open(store);
+      tear(10_000);
+      await expect(log.importLines([line(imported)])).rejects.toMatchObject({ code: 'io' });
+      expect((await log.append(mine)).t, mine.type).toBe(far + 1);
+    }
   });
 
   it('stamp a retried preference after one that was imported since it failed', async () => {
