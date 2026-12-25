@@ -1441,3 +1441,183 @@ items:
     explanation: [{type: paragraph, text: "Complaints per parcel fell sharply even though complaining became easier, which should have pushed them up."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-02-s81
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Grandfather will not unlock the shop until he has read the morning paper from the front page to the back, and in thirty years, Anouk says, he has not once made an exception. Passing at nine, she sees the door standing open and him serving a customer. If she is right about him, then this morning he ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "has already read the paper from the first page to the last."}], feedback: "An open shop means the reading is done, since he makes no exceptions."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "skimmed part of the paper so that he could open for a customer."}], feedback: "He has not once opened before reading it all.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had his paper delivered much earlier than it usually comes."}], feedback: "An early delivery would fit, but so would a thin paper or a fast reader. Nothing leads there.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "means to close early and finish the paper in the afternoon."}], feedback: "The shop does not open with any of the paper unread.", trap: reverses}
+    explanation: [{type: paragraph, text: "The door opens only after the paper is read, and the door is open."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s82
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A library counts visits with a beam across its only doorway. The counter adds one each time a person passes through, in either direction, and it misses nobody. Everyone who comes in leaves again before closing. On Tuesday the counter stood at 600 at the end of the day. That day, therefore, the library had ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "600 different people through its doors in the course of the day."}], feedback: "Each person is counted going in and again going out, so 600 is twice the visits.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "300 different people, each of whom came in only one time."}], feedback: "The count gives 300 visits; nothing takes the step to no one having come back.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "more people inside it at closing than at any other time of day."}], feedback: "Everyone leaves before closing.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "300 visits in all, though perhaps not 300 different people."}], feedback: "Each visit adds two, and one person may have visited more than once."}
+    explanation: [{type: paragraph, text: "Each visit passes the beam twice, so the count is double the number of visits."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s83
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A list of the adults of one old town gives an age beside every name. Far more of them are set down as 30, 40 or 50 than as 29, 31, 39 or 41. The church books, which record every baptism, show about the same number of births from one year to the next, with no rush every tenth year. Few people moved into the town from outside, and deaths could hardly have picked out those born in the years between. This suggests that many of the people on the list ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "were born in years when the church books were poorly kept."}], feedback: "The books show steady numbers, and nothing marks any years as poorly kept.", trap: plausible-guess}
+        - {id: b, correct: true, content: [{type: paragraph, text: "gave a rounded figure in place of their exact age."}], feedback: "Steady births and little movement leave the way of answering as the source of the round numbers."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had moved in from places where more children were born every tenth year."}], feedback: "Few people moved into the town.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "lied about their age so as to escape a tax that fell on the young."}], feedback: "Round figures suggest rough answers. No fact mentions a tax or a motive.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The births do not bunch every ten years, so the bunching in the list comes from how ages were reported."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s84
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A young trout adds one fine ring a day to a small stone in its ear, beginning on the day it hatches. A biologist netted such a fish on June 20 and counted sixty rings on the stone. The eggs of this trout do not hatch in water below a certain warmth, which the stream first reached that year on April 1 and did not fall below again. The rings therefore show that the fish ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "hatched on April 1, the very first day that the water was warm enough."}], feedback: "Warm water allows hatching from April 1; the rings put this fish’s hatching later.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "hatched before the stream had grown warm enough for its eggs."}], feedback: "Sixty days before June 20 falls after April 1.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "hatched about three weeks after the stream first grew warm enough."}], feedback: "Sixty rings reach back to about April 21, well after April 1."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was older than sixty days, as some rings form before it hatches."}], feedback: "The first ring is added on the day of hatching.", trap: reverses}
+    explanation: [{type: paragraph, text: "Counting sixty days back from June 20 gives late April, some three weeks after the water was warm enough."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s85
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A city counts a boarding every time a passenger steps onto any of its buses. Last spring it replaced many long routes with short ones that meet at hubs, so that a journey once made on one bus now often takes two. Since then boardings are up by a quarter. A large survey of households, taken before and after, finds that residents make about as many journeys by bus as they did. These facts suggest that the rise in boardings ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "comes from riders changing buses more than from riding more."}], feedback: "Splitting routes adds boardings without adding journeys, and the survey finds no more journeys."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "shows that the new routes have drawn many new riders to the buses."}], feedback: "Residents make about as many journeys as before.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is due to hubs that make each journey quicker than it was before."}], feedback: "Nothing gives a step to speed, and a change of bus may well add time.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "means that the survey must have missed a large number of journeys."}], feedback: "The split routes account for the extra boardings without any fault in the survey.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Journeys are level while boardings rose, and the new routes make one journey count twice."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s86
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In one written version of a folktale, a queen gives the hero two feathers, one white and one black, and sends him off. He uses the white one at the river and the black one at the gate. Near the end, without any warning, he is said to reach into his coat for the red one. Nowhere earlier is a red feather so much as mentioned, and the teller does not stop to explain it. This suggests that the version ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "descends from a fuller telling in which he had three feathers."}], feedback: "“The red one” points back to a gift that this version no longer contains."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was made up by a teller who added the red feather to surprise listeners."}], feedback: "A feather meant as a surprise would hardly be brought in as “the red one,” as if already known.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is the oldest form of the tale, from which the other forms grew."}], feedback: "A loose end points away from an original, and nothing compares ages.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "ended at first with the hero using the black feather to win the prize."}], feedback: "The black feather is already used at the gate, and nothing shows a different ending.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "A thing spoken of as already known, but never introduced, was probably introduced in an earlier telling."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s87
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "All the trout in a farm pond were found dead one August morning. Three causes were proposed: a poison washed in from a neighbor’s field, water too warm for trout, and a night-time shortage of oxygen, which can occur when thick weed uses it up after dark. No rain had fallen for weeks, and nothing reaches the pond from the field except in rain. The water, probed each afternoon at its warmest, had stayed cool enough for trout all summer. The pond was choked with weed. Of the three causes, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the shortage of oxygen is the one now shown to have killed the fish."}], feedback: "Ruling out two does not measure the third, and there could be a cause that nobody proposed.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "only the shortage of oxygen is left open by these facts."}], feedback: "The other two are ruled out, and the thick weed makes the third possible."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the poison is the likeliest, as it would kill every fish at once."}], feedback: "With no rain there was no way for anything to come from the field.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the warm water is the likeliest, as the fish died in August."}], feedback: "The water stayed cool enough even at its warmest.", trap: reverses}
+    explanation: [{type: paragraph, text: "Poison had no way in and the water never grew too warm, which leaves the oxygen. No measurement of the oxygen is reported."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s88
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A chronicle says that a town finished its wall in 1190 and never had cause to extend it. Masons repairing the north side last century found a gravestone built into the lowest course, bearing the date 1212. The stones around it are bonded with the same mortar as the rest of that side, from foot to top, and there is no sign that any part there was later opened or patched. If the date on the gravestone was cut at about the time it names, then ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "the north side as it now stands was not built before 1212."}], feedback: "The stone is under the whole side and was not slipped in later."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the whole circuit of the town’s wall went up some time after 1212."}], feedback: "Only the north side was examined; the other sides may well be of 1190.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the gravestone was fitted into the old wall during some later repair."}], feedback: "No part there shows any sign of having been opened or patched.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the chronicle’s writer had never set eyes on the town that is described."}], feedback: "A wall can be rebuilt, or a date can be wrong. Nothing leads to where the writer had been.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "A stone cannot be laid before it is carved, and this one is part of the original build of the north side."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s89
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "After speed bumps were laid on a certain street, the number of collisions there fell from twelve in one year to five in the next. The council announced that the bumps had made each journey along the street safer. Some residents point out that the street is used differently now, and that certain drivers go round by another road to avoid the bumps. The council’s conclusion can stand only if ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "no driver at all now keeps away from the street because of the bumps."}], feedback: "Some drivers can go elsewhere and each remaining journey still be safer, if not too many leave.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "collisions on the neighboring roads also fell during the same year."}], feedback: "A fall all round would suggest some other cause and would not help the bumps.", trap: reverses}
+        - {id: c, correct: true, content: [{type: paragraph, text: "traffic there did not fall as sharply as the collisions did."}], feedback: "If journeys had fallen as far as collisions, each one would be no safer than before."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the drivers who still use the street slow down only at the bumps."}], feedback: "Where drivers slow is not needed for the step from fewer collisions to safer journeys.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The claim is about the risk per journey, so collisions must have fallen by more than the number of journeys did."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s90
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The line “the river keeps its own accounts” appears in a book of poems that Hallam published in 1888. The same words stand, undated, on a page of a notebook kept by Hallam’s friend Ruta. Ruta filled that notebook strictly from front to back, and a page well before the one with the line is dated March 1890. The two had exchanged verses since they were students. Whatever else passed between them, it follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Ruta copied the line onto that page out of Hallam’s printed book."}], feedback: "Ruta could have had the words by heart or made them first. The dates do not show a source.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Ruta had made up the line before Hallam ever thought of using it."}], feedback: "Nothing about the notebook or their habit of exchange shows who was first.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "that page of the notebook was not where Hallam found the line."}], feedback: "The page did not yet have the words on it when Hallam’s book appeared."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "each of the two friends arrived at the line without the other."}], feedback: "They exchanged verses, and a later copy gives no step to two separate inventions.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "The notebook page was written after March 1890, two years after the book was out."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
