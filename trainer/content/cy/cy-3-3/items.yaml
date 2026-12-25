@@ -1957,3 +1957,599 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-3-s35
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A council moves its forms website into a screened subnet that may open no connection inward. The site
+      has a flaw in its upload form.
+  stem:
+  - type: paragraph
+    text: What can an attacker on the internet still do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Use the flaw to take over the web server itself
+      feedback: The public still reaches the site, so the flaw is still reachable.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Use the flaw to reach the staff PCs from the server
+      feedback: The server may open no connection inward.
+      trap: wrong-crossing
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, as the website is now behind firewall rules
+      feedback: The rules let the public reach the site, which is where the flaw is.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, as the server now has no path inward
+      feedback: That limits where a takeover leads. It does not stop the takeover.
+  explanation:
+  - type: paragraph
+    text: A screened subnet contains what happens after a break-in. It does not mend the service.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: Cameras send their picture to a recorder, both in the camera zone. A guard’s PC in the office zone views
+      the recorder on TCP 443. Connections between zones are denied unless a rule allows them, and replies pass.
+  stem:
+  - type: paragraph
+    text: Which new rule gives the guard the view and no more?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Guard’s PC to the recorder, TCP 443
+      feedback: It names the one machine that opens the connection, the one it reaches and the port.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Recorder to the guard’s PC, TCP 443
+      feedback: The guard’s PC opens the connection, so this rule does not let it begin.
+      trap: wrong-crossing
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Office zone to the camera zone, TCP 443
+      feedback: This works but lets every office machine reach every camera.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Guard’s PC to the camera zone, any port
+      feedback: This works but opens all ports on all the cameras.
+  explanation:
+  - type: paragraph
+    text: Write the rule in the direction the connection is opened, naming no more than is needed.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A garden club’s shop: the public orders on a web page, the page reads stock levels from a database,
+      and two staff edit that database from the office.'
+  stem:
+  - type: paragraph
+    text: Which layout fits?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Web page in the screened subnet, database inside
+      feedback: Outsiders reach the page alone, and the database stays where the public does not connect.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Web page and database both in the screened subnet
+      feedback: The public does not connect to the database, so it need not be exposed.
+      trap: public-need
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Database in the screened subnet, web page inside
+      feedback: That exposes the database and hides the service the public needs.
+      trap: public-need
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Web page and database both in the office VLAN
+      feedback: It places a public service among the staff machines.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: Place each system by who has to reach it, even when two of them work together.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s38
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A café’s guest Wi-Fi is VLAN 40 with 10.63.40.0/24. Its tills are VLAN 30 with 10.63.30.0/24. A guest
+      gives their phone the address 10.63.30.250. The port and VLAN stay as they were.
+  stem:
+  - type: paragraph
+    text: Can the phone now talk to a till directly?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'No: its frames still stay inside VLAN 40'
+      feedback: The switch groups by port setting, not by the address a device claims.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Yes: it now shares the tills’ address range'
+      feedback: Sharing a range does not put it on the tills’ VLAN.
+      trap: mixed-tools
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Yes: the switch moves it to VLAN 30 for the address'
+      feedback: A port’s VLAN is set on the switch. A device’s address does not change it.
+      trap: mixed-tools
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'No: the switch puts its old address back'
+      feedback: A switch does not rewrite the address a device gives itself.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: Addresses group by range and VLANs by switch port. Changing one does not change the other.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A museum’s gallery PCs, guides’ tablets and till sit on two floors. The tills handle cards. Guides’
+      tablets and gallery PCs need the exhibit server. One switch serves both floors.
+  - type: list
+    style: unordered
+    items:
+    - 'Ground floor: 2 gallery PCs, 1 till'
+    - 'First floor: 2 gallery PCs, 1 till, 4 tablets'
+  stem:
+  - type: paragraph
+    text: Which grouping into VLANs fits?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Tills in one, gallery PCs and tablets in another
+      feedback: Devices that need the same things and carry the same risk go together.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Ground floor in one, first floor in another
+      feedback: Each floor would still put a till beside the gallery PCs.
+      trap: public-need
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Tills and gallery PCs in one, tablets in another
+      feedback: The tills would share a segment with machines that have no need of them.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: PCs in one, tablets in a second, one till with each
+      feedback: That splits the tills and leaves card data beside other devices.
+  explanation:
+  - type: paragraph
+    text: Group by what devices need to reach and what would follow if one were taken, not by where they sit.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A studio splits 10.63.20.0/24 into ranges of 64: .0 to .63, .64 to .127, and so on. Traffic between
+      ranges is filtered. An intruder holds the device at .70.'
+  - type: table
+    columns:
+    - Device
+    - Last number
+    rows:
+    - - editing PC
+      - '.66'
+    - - scanner
+      - '.100'
+    - - backup box
+      - '.127'
+    - - payroll PC
+      - '.128'
+    - - router port
+      - '.20'
+    - - printer
+      - '.200'
+  stem:
+  - type: paragraph
+    text: How many of these listed devices share the intruder’s range?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: .127 is the last address of the range, so the backup box is in it.
+    - value: '4'
+      feedback: .128 starts the next range.
+    - value: '6'
+      feedback: Traffic between ranges is filtered. Count the range that holds .70.
+  explanation:
+  - type: paragraph
+    text: .70 is in .64 to .127, and so are .66, .100 and .127.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_3:s40
+- id: cy-3-3-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A clinic’s DMZ sits behind a firewall that lets the internet reach its appointment page. A colleague
+      says, “It is behind a firewall, so it is as safe as the internal network.”
+  stem:
+  - type: paragraph
+    text: What is wrong with that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: That firewall lets the public connect to the DMZ
+      feedback: Rules that admit outsiders leave the zone more exposed than the inside.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: That firewall cannot filter traffic for a DMZ
+      feedback: A DMZ is built with firewall zones and rules.
+      trap: mixed-tools
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The DMZ is left unfiltered so that pages load
+      feedback: The DMZ still filters entry and exit.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The internal network has no firewall in front of it
+      feedback: Nothing says so, and the inside does not take public connections.
+      trap: wrong-crossing
+  explanation:
+  - type: paragraph
+    text: Being behind a firewall says little until you read what the firewall lets through.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s42
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A shop’s rules allow these new connections and deny others: any host to dmz-web on 443; dmz-web to
+      the database on 5432; staff to the database on 443. A log of accepted connections:'
+  - type: log
+    rows:
+    - n: 1
+      text: guest PC > dmz-web 443
+    - n: 2
+      text: dmz-web > database 5432
+    - n: 3
+      text: staff PC > database 443
+    - n: 4
+      text: dmz-web > database 22
+  stem:
+  - type: paragraph
+    text: Which entry shows the segmentation not working as written?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 1
+      feedback: Any host may reach dmz-web on 443, guests included.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 2
+      feedback: The website’s own database connection is allowed.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 3
+      feedback: Staff may reach the database on 443.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Entry 4
+      feedback: No rule lets dmz-web reach the database on 22.
+  explanation:
+  - type: paragraph
+    text: 'Check each entry against the rules in full: source, target and port.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_3:s42
+- id: cy-3-3-s43
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A rule should let dmz-web reach only TCP 5432 on the database. A tester on dmz-web connects to port
+      5432 and it works.
+  stem:
+  - type: paragraph
+    text: Which part of the rule does this test leave unshown?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: That dmz-web is refused on the other ports
+      feedback: A rule open to every port would pass the same test.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: That dmz-web is allowed on port 5432
+      feedback: The test connected to it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: That dmz-web can send to the database
+      feedback: A working connection shows that it can.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: That the database answers dmz-web
+      feedback: The connection worked, so it answered.
+  explanation:
+  - type: paragraph
+    text: A rule that should be narrow is tested by trying what it should refuse.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A surveying firm has guest, office and server segments. Guests reach the internet alone. Office PCs
+      reach the internet and the file server.
+  stem:
+  - type: paragraph
+    text: Which incident would this division do least to stop?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: An office worker’s PC runs a bad file and damages shared files
+      feedback: The PC is allowed to reach the file server, so the harm follows a permitted path.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A guest phone’s worm scans for the office PCs
+      feedback: Guests reach the internet alone, so the scan does not cross.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A visitor’s laptop copies files off the file server
+      feedback: No path leads from the guest segment to the server.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: An infected guest tablet tries to sign in to an office PC
+      feedback: The attempt has to cross from guest to office, which is not allowed.
+  explanation:
+  - type: paragraph
+    text: A boundary stops traffic that has to cross it. It does little against harm along a path the rules allow.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s45
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: 'A marina can make one change this week. Its network is flat: boaters’ Wi-Fi, two office PCs, the fuel
+      pump controller and the gate controller. Malware has been found on boaters’ devices before, and has never
+      been seen on office machines.'
+  stem:
+  - type: paragraph
+    text: Which change limits the likeliest spread?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Put the boaters’ Wi-Fi in its own filtered segment
+      feedback: It parts the devices most often infected from everything else.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Put the two office PCs in their own filtered segment
+      feedback: The controllers would stay beside the boaters’ devices.
+      trap: wrong-crossing
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Put the two controllers in one segment with the Wi-Fi
+      feedback: That keeps them beside the source of the infections.
+      trap: wrong-crossing
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Limit the boaters’ Wi-Fi port to one hardware address
+      feedback: All boaters arrive through one port, so this cuts off the Wi-Fi’s users and parts nothing.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: Put the boundary around the likeliest source, between it and all that matters.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
