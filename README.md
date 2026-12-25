@@ -97,11 +97,44 @@ private. Use **Import an attempt file** to restore an export made for the same
 form version. Malformed or unsupported files cannot be restored. If a saved attempt belongs to a changed or unavailable form, export it
 for recovery. Resuming requires the original form version.
 
+## The Trainer
+
+The Trainer is short daily practice: sets of questions on the skills that need
+work, and a focus sheet for each skill. Every answer is explained. It opens
+from **Open the Trainer** in the desktop app, and it is also a separate Android
+app. Each works on its own. To share progress between the two, Syncthing, a
+separate program, copies a folder between your computer and your phone.
+
+[The Trainer guide](docs/trainer.md) covers installing both, sharing progress,
+updating, adding your own questions and removing everything.
+
+A release holds these questions:
+
+<!-- trainer-counts:start -->
+
+| Program | Questions written one by one | Questions made from templates | Focus sheets |
+| --- | ---: | ---: | ---: |
+| Cybersecurity | 342 | 1466 | 24 |
+| SAT Reading and Writing | 630 | 0 | 10 |
+| SAT Math | 179 | 4320 | 20 |
+
+<!-- trainer-counts:end -->
+
+A question made from a template comes in many versions with different values,
+and each version counts here.
+
 ## Limitations
 
-- **Platform.** The desktop app runs only on Linux x86-64 as an AppImage. The
-  repository also has a static development build, but it is not the production
-  app.
+- **Platform.** The desktop app, which holds the mock exams and the Trainer,
+  runs only on Linux x86-64 as an AppImage. The repository also has a static
+  development build, but it is not the production app.
+- **Android.** The Android app holds the Trainer only. It is for practice:
+  mock exams stay on the desktop.
+- **Sharing progress.** The apps open no network connection. Syncthing is a
+  separate program that you install and set up yourself. Without it, each
+  device keeps its own progress.
+- **No predicted score.** The Trainer shows which skills need work. It does
+  not say what you would get in an exam.
 - **Limited calibration.** We had a small published sample and no released
   exam forms to draw on. Difficulty and pacing are estimates.
 - **Blueprint assumptions (R6).** Unit weights, skill mix, question grouping,
@@ -179,7 +212,8 @@ separately from the default suite because they invoke that suite themselves.
 
 This project is not affiliated with or endorsed by College Board.
 See the [clean-room protocol](docs/clean-room/protocol.md) for how we develop
-the material, [NOTICE.md](NOTICE.md) for project and third-party notices, and
-the app's **Help** screen for bundled library notices.
+the material, [NOTICE.md](NOTICE.md) for project and third-party notices,
+including what the Android app ships, and the desktop app's **Help** screen for
+its bundled library notices.
 
 All rights reserved.

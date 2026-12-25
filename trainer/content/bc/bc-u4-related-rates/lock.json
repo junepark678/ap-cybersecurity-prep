@@ -1,0 +1,30 @@
+{
+ "items": {
+  "bc-u4-related-rates-s01": {
+   "hash": "9f45f64f47c47309b28cfe1410651ece960cea5fa36185471936ba720acfc6b0",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s02": {
+   "hash": "8277d67973b6d7d2c61f31a94ada47862a33b8396dc3bc7ea068a415274e6af0",
+   "rev": 2
+  },
+  "bc-u4-related-rates-s03": {
+   "hash": "2359e1b8b8ccbe9ad669ac3d09f71e0b4afcb219d4578ff6133d6e943dee1d35",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u4-related-rates",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "2724ed948668ee5661058faf1bc0358c89ab7a8a1c3d5d188667f5d549b88a4a",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "c805cc45a1d07b00a56860e8cf26e50fc18857acfce59a8f7eb642526dbd1a6f",
+   "version": 1
+  }
+ }
+}

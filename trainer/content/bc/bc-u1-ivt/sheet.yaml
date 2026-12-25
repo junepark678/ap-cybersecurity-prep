@@ -1,0 +1,60 @@
+schema_version: 1
+skill: bc-u1-ivt
+rev: 1
+title: Intermediate Value Theorem
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First check that \(f\) is continuous on the whole closed interval \([a, b]\), ends included. Differentiable there is enough. Continuous only inside is not. The function needing continuity is the one whose values are used: for \(f''\), know that \(f''''\) exists.'
+  - type: paragraph
+    text: 'Then look at the value \(k\) that is wanted. If \(k\) is strictly between \(f(a)\) and \(f(b)\), then \(f(c) = k\) for at least one \(c\) in \((a, b)\). For \(f(x) = g(x)\), use \(h = f - g\) and the value 0.'
+  - type: paragraph
+    text: 'The theorem promises that a solution exists. It never says how many, or where, or that there is none.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Show that \(\cos x = x\) has a solution in \(\left(0, \frac{\pi}{2}\right)\).'
+    steps:
+      - do: [{type: paragraph, text: 'Write it as one function: \(h(x) = \cos x - x\).'}]
+        why: 'A solution of the equation is a zero of the difference.'
+      - do: [{type: paragraph, text: 'State that \(h\) is continuous on \(\left[0, \frac{\pi}{2}\right]\).'}]
+        why: 'Cosine and \(x\) are continuous everywhere, so their difference is too.'
+      - do: [{type: paragraph, text: 'Test the ends: \(h(0) = 1\) and \(h\left(\frac{\pi}{2}\right) = -\frac{\pi}{2}\).'}]
+        why: '0 lies between a positive value and a negative one.'
+      - do: [{type: paragraph, text: 'Name the theorem and conclude: \(h(c) = 0\) for some \(c\) in \(\left(0, \frac{\pi}{2}\right)\).'}]
+        why: 'A justification names the conditions first and the theorem second.'
+    answer: [{type: paragraph, text: 'By the Intermediate Value Theorem, \(\cos c = c\) for some \(c\) in the interval.'}]
+  - prompt:
+      - type: paragraph
+        text: 'Let \(p(x) = x + 1\) for \(x \ne 1\), and \(p(1) = 5\). Then \(p(0) = 1\) and \(p(2) = 3\). Which statement is true?'
+      - type: paragraph
+        text: '1. The theorem gives a \(c\) in \((0, 2)\) with \(p(c) = 2\).'
+      - type: paragraph
+        text: '2. No \(c\) in \((0, 2)\) has \(p(c) = 2\).'
+      - type: paragraph
+        text: '3. The theorem gives a \(c\) in \((0, 2)\) with \(p(c) = 5\).'
+      - type: paragraph
+        text: '4. No \(c\) in \((0, 2)\) has \(p(c) = 2.5\), since \(p\) is not continuous.'
+    steps:
+      - do: [{type: paragraph, text: 'Check continuity: \(p(x)\) approaches 2 at 1, but \(p(1) = 5\).'}]
+        why: 'So the theorem says nothing here, and statements 1 and 3 cannot rest on it. 5 is not even between 1 and 3.'
+      - do: [{type: paragraph, text: 'Solve \(p(c) = 2\) directly: \(c + 1 = 2\) gives \(c = 1\), where \(p\) is 5.'}]
+        why: 'The value 2 is skipped, so statement 2 is true.'
+      - do: [{type: paragraph, text: 'Solve \(p(c) = 2.5\): \(c = 1.5\) works.'}]
+        why: 'A function that is not continuous may still take a value, so statement 4 is false.'
+    answer: [{type: paragraph, text: 'Statement 2.'}]
+traps:
+  - id: skipped-continuity
+    wrong: 'Compare the end values without checking continuity on the whole closed interval.'
+    right: 'State that the function is continuous on \([a, b]\), ends included.'
+  - id: outside-range
+    wrong: 'Use the theorem for a value that is not between \(f(a)\) and \(f(b)\), or take those two as bounds.'
+    right: 'It forces only the values in between. About other values it says nothing either way.'
+  - id: more-than-promised
+    wrong: 'Read into the theorem exactly one solution, no solution, or a count it does not give.'
+    right: 'It gives at least one solution for each crossing that the facts force, and rules none out.'
+  - id: wrong-level
+    wrong: 'Look for a change of sign of \(f\) when the question is about \(f(x) = k\) or \(f(x) = g(x)\).'
+    right: 'Compare with \(k\), or test the difference of the two sides.'
+checks: [bc-u1-ivt-s05, bc-u1-ivt-s13]
+see_also: []

@@ -1,0 +1,247 @@
+schema_version: 1
+skill: sat-m-a-01
+reviews:
+- item: sat-m-a-01-t2e-038
+  rev: 1
+  hash: 3ea1bcb0234b3934bdbcc96953a7c27dff5ccdeb7ecd8da0ce35a0c31ce10334
+  author: sonnet-5.6
+  solver: luna
+  given: '-8'
+  agrees: true
+  note: 'level: easy; substitute x=-6, giving k=-8'
+  ruling: null
+- item: sat-m-a-01-t1m-035
+  rev: 1
+  hash: 944bb50009595ef3a0f97eff4e16928850d027a8ad09cb22b3e7ae6d95716f20
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: easy; s+(2s+6)=42 gives shorter length 12 yards'
+  ruling: null
+- item: sat-m-a-01-t1h-033
+  rev: 1
+  hash: 461351ab62e03db6e21c75bdf9bf26bc43217c6446d83320c3c48476d8305707
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: medium; x=(35-2a)/(a-8)<0 requires a>17.5, so least integer is 18'
+  ruling: null
+- item: sat-m-a-01-t1h-025
+  rev: 1
+  hash: 5ec75acb9d8d3e04a6f302b674e6fca6f27f7d7ff39c3e1623f486678744b2d4
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; x=(41-7a)/(a-2)>0 requires a<41/7, so greatest integer is 5'
+  ruling: null
+- item: sat-m-a-01-t1e-016
+  rev: 1
+  hash: acb2348aa402b1fbd0f0ea79b86fd4db2eb9e7971c6cd31929091a3c96d61afe
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; jacket cost 8j minus the 11 dollar coupon equals 29.'
+  ruling: null
+- item: sat-m-a-01-t1h-003
+  rev: 1
+  hash: 518d57097ff6f9b7428168454f84ec08cc19c688426726781bf93a427b3bed27
+  author: sonnet-5.6
+  solver: luna
+  given: '7.2'
+  agrees: true
+  note: 'level: medium; set 9t=24(t-0.5), giving t=0.8 hours and distance 7.2 km.'
+  ruling: null
+- item: sat-m-a-01-t1h-007
+  rev: 1
+  hash: 2ef90de3a77ae874f8bc4636594ce6f246c010c21a3cd46fab7cd1f722fb99c5
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; 4t=8(t-0.75) gives 1.5 hours from the hiker start, so the meeting point is 6 miles
+    out.'
+  ruling: null
+- item: sat-m-a-01-t1h-015
+  rev: 1
+  hash: 6dc5cfe68f9f3f42b85b7c3d1f9aca44d73c63f8d6ec5aa9bb039d3bb70194d2
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: medium; runner time t satisfies 2(t+0.75)=8t, so t=0.25 hour = 15 minutes.'
+  ruling: null
+- item: sat-m-a-01-t1m-002
+  rev: 1
+  hash: a1242c4d2fe2fce4b906b4ff70748217a391468701b6b32a384c958933b69271
+  author: sonnet-5.6
+  solver: luna
+  given: '22'
+  agrees: true
+  note: 'level: medium; 6n=(n+1)+(n+2)+77 gives n=20, making the largest integer 22.'
+  ruling: null
+- item: sat-m-a-01-t1m-024
+  rev: 1
+  hash: fc7a6483db29d3710526717e5d6493755b029875e19bb628273fcbee84bd3bb0
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: medium; 3n=(n+2)+(n+4)+9 gives smallest n=15 and middle 17.'
+  ruling: null
+- item: sat-m-a-01-t1m-005
+  rev: 1
+  hash: fc68e3036b4ea50b135085dc102a533f118f9ae4380605cc0dbff1ba39ceb1d2
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: medium; first solution is x=5, so second solution is 7; 7k-3=46 yields k=7.'
+  ruling: null
+- item: sat-m-a-01-t1m-017
+  rev: 1
+  hash: 60bd9906e6f22661dd9aa175d8168a31d4d91d79f221e08f3856fc8e21fe00fe
+  author: sonnet-5.6
+  solver: luna
+  given: '-5'
+  agrees: true
+  note: 'level: easy; combine the coefficients to get 11(x+2)=-55, so x+2=-5.'
+  ruling: null
+- item: sat-m-a-01-t1m-026
+  rev: 1
+  hash: ceacaab197e756c84605b2099f0efd092f96631c72b160a3f393fc91224b363f
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: easy; 8(x-8)=32, so the requested expression x-8 is 4.'
+  ruling: null
+- item: sat-m-a-01-t2e-024
+  rev: 1
+  hash: 349dd1e7291cd75063566dd3a17541ac96ae69e596d655b841b4c7d28a07e794
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; subtracting 12x leaves -9=9, a contradiction, so there are zero solutions.'
+  ruling: null
+- item: sat-m-a-01-t2e-011
+  rev: 1
+  hash: c9cfb3c2aa6a336ffcb457bea7c63d83d305e23c2389caf436880b75c5f309c6
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: easy; substitute x=5: 15+k=21, hence k=6.'
+  ruling: null
+- item: sat-m-a-01-t2m-031
+  rev: 1
+  hash: 6ed23814b74a9706fabf5da47c0641774631e8944a813f22c202110a5f8914a7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; simplifying gives 8x+43=8x+42, a contradiction and zero solutions.'
+  ruling: null
+- item: sat-m-a-01-t2m-002
+  rev: 1
+  hash: 7c36a3a0b94b8398f49de436397932e278a0c2d1db5bacf7787e3a48783b2048
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: easy; the left side simplifies to 3x+17, so identity requires k=17.'
+  ruling: null
+- item: sat-m-a-01-t2m-017
+  rev: 1
+  hash: 6c841ba7dca8d65d23066080aacb5ab5227832a3ce1afcee9bcf6fc2836f33fe
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; matching x coefficients at k=12 leaves -18=-11, a contradiction for every x.'
+  ruling: null
+- item: sat-m-a-01-s01
+  rev: 1
+  hash: a778ae60529425d606103d63d16797bb76e56182499163a79b6920502b727227
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; 12 liters per minute times t is total liters drained.'
+  ruling: null
+- item: sat-m-a-01-t1e-014
+  rev: 1
+  hash: ad8d74c93a7613a05154cc8f343417f1ba2f65962f575e4c2f89ea414cd2e410
+  author: sonnet-5.6
+  solver: luna
+  given: '96'
+  agrees: true
+  note: 'level: easy; x = 2.5, so 24x + 36 = 96.'
+  ruling: null
+- item: sat-m-a-01-t1e-025
+  rev: 1
+  hash: e0bb4ed9928a2908136e706804835012a0412792f8f473224cc267a95fdcfa49
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: easy; x = 1.5, so 4x - 9 = -3.'
+  ruling: null
+- item: sat-m-a-01-t1e-011
+  rev: 1
+  hash: df537a7b8958e40680a9af18538a87c423d1d2918280e6a57b0ce67f48bc1d10
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: easy; add 2 and divide by 2.'
+  ruling: null
+- item: sat-m-a-01-t1m-018
+  rev: 1
+  hash: ea93d56fffe99072a6d698e8658d94ab657eab15e339d6f3c6f32b7056a1805e
+  author: sonnet-5.6
+  solver: luna
+  given: '-8'
+  agrees: true
+  note: 'level: easy; rearrange 3x + 27 = 5x + 43.'
+  ruling: null
+- item: sat-m-a-01-t2h-024
+  rev: 1
+  hash: 157469e8adbe186d9fe1bdada02bf3bc1a28722140029b7f5f0bc0d39c47a98d
+  author: sonnet-5.6
+  solver: luna
+  given: '-5'
+  agrees: true
+  note: 'level: medium; matching coefficients and constants requires k + 5 = 0 and -4k = 20.'
+  ruling: null
+- item: sat-m-a-01-t2h-036
+  rev: 1
+  hash: cb1de0becb8708f84481e0e995447048360f4d2e7c4aba3b715951f554ed86a7
+  author: sonnet-5.6
+  solver: luna
+  given: '-10'
+  agrees: true
+  note: 'level: medium; equal x coefficients require k = -10, leaving unequal constants.'
+  ruling: null
+- item: sat-m-a-01-t2h-019
+  rev: 1
+  hash: 8908f03f8a23adc4f1c7f2f02bcd0f878fc2e436254e3edeac0a041445754107
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; identical equations require a = 3 and 4b = -20.'
+  ruling: null
+- item: sat-m-a-01-t2h-010
+  rev: 1
+  hash: c9b759691a2a1644e68d2ec35324d6334fbabc7465b3088a3d23b1c44268c0bc
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; no solution requires a = 6 and 20 != 4b.'
+  ruling: null

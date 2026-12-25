@@ -1,0 +1,107 @@
+schema_version: 1
+skill: bc-u1-continuity
+items:
+  - id: bc-u1-continuity-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is continuous at \(x = 2\), and \(\lim_{x \to 2} (3f(x) + x) = 14\).'
+      - type: paragraph
+        text: 'What is \(f(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '14/3', feedback: 'The limit of \(x\) is 2, not 0: subtract it before you divide by 3.', trap: value-not-compared}
+        - {value: '12', feedback: 'That is \(3f(2)\). Divide by 3.', trap: value-not-compared}
+        - {value: '16/3', feedback: 'The 2 comes off the 14; it is not added.'}
+    explanation:
+      - type: paragraph
+        text: 'Continuity at 2 means \(\lim_{x \to 2} f(x) = f(2)\). So the limit of \(3f(x) + x\) is \(3f(2) + 2\).'
+      - type: math-display
+        tex: '3f(2) + 2 = 14 \quad \Rightarrow \quad f(2) = 4'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_continuity:s01'}
+  - id: bc-u1-continuity-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: math-display
+        tex: 'f(x) = \frac{x - 1}{(x^{2} - 1)(x^{2} + 4)}'
+      - type: paragraph
+        text: 'At how many real numbers \(x\) is \(f\) discontinuous?'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1', feedback: '\(x - 1\) cancels, but \(f\) is still undefined at 1. A removable discontinuity is a discontinuity.', trap: zero-of-bottom}
+        - {value: '4', feedback: '\(x^{2} + 4\) is never 0 for a real \(x\).', trap: zero-of-bottom}
+        - {value: '3', feedback: 'Count the real zeros of the bottom: \(x^{2} + 4\) has none, and \(x^{2} - 1\) has two.', trap: zero-of-bottom}
+    explanation:
+      - type: paragraph
+        text: 'A quotient of polynomials is discontinuous exactly where its bottom is 0: here at \(x = 1\) and \(x = -1\). At 1 the discontinuity is removable and at \(-1\) it is infinite.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_continuity:s02'}
+  - id: bc-u1-continuity-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/jumps.svg
+        sha256: 77f2d86dfa3244291c14c8b1acb9ea581570d0ec9f9ed88d00ab3361c418c06f
+        alt: 'Graph of f in three straight segments for x from -3 to 4, with jumps at x = -1 and x = 2.'
+        long_description: 'The graph of f is made of straight segments: from (−3, 1) to (−1, 3), closed at its left end and open at its right end; from (−1, −1) to (2, 2), closed at its left end and open at its right end; from (2, −2) to (4, 0), closed at its left end and closed at its right end.'
+        caption: 'The graph of f.'
+      - type: paragraph
+        text: 'Let \(g(x) = (x - 2)f(x)\). At which of the points \(x = -1\) and \(x = 2\) is \(g\) continuous?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'At \(x = 2\) only.'}], feedback: 'At 2 the factor \(x - 2\) goes to 0, so both sides of \(g\) go to \(g(2) = 0\). At \(-1\) the factor is \(-3\) and the jump remains.'}
+        - {id: b, correct: false, trap: jumps-can-cancel, content: [{type: paragraph, text: 'At neither point.'}], feedback: 'A jump of \(f\) need not survive: at 2 it is multiplied by a factor that goes to 0.'}
+        - {id: c, correct: false, trap: jumps-can-cancel, content: [{type: paragraph, text: 'At both points.'}], feedback: 'At \(-1\) the factor is \(-3\), so \(g\) approaches \(-9\) from the left and 3 from the right.'}
+        - {id: d, correct: false, trap: value-not-compared, content: [{type: paragraph, text: 'At \(x = -1\) only.'}], feedback: 'Check the product at each point. At \(-1\) the sides are \(-9\) and 3; at 2 both are 0.'}
+    explanation:
+      - type: paragraph
+        text: 'At \(x = -1\): \(g\) approaches \((-3)(3) = -9\) from the left and is \((-3)(-1) = 3\) on the right. At \(x = 2\): \(x - 2\) goes to 0 while \(f\) stays bounded, and \(g(2) = 0\). So \(g\) is continuous at 2 only.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u1_continuity:s03'}
+  - id: bc-u1-continuity-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these, on its own, is enough to make \(f\) continuous at \(x = 5\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '\(\lim_{x \to 5} f(x) = f(5)\)'}], feedback: 'The equation says that the limit exists, that \(f(5)\) exists and that the two are equal.'}
+        - {id: b, correct: false, trap: value-not-compared, content: [{type: paragraph, text: '\(f(5)\) is defined and \(\lim_{x \to 5} f(x)\) exists.'}], feedback: 'The two numbers may differ.'}
+        - {id: c, correct: false, trap: value-not-compared, content: [{type: paragraph, text: '\(\lim_{x \to 5^{-}} f(x) = \lim_{x \to 5^{+}} f(x)\)'}], feedback: 'Agreeing sides give a limit. \(f(5)\) may be missing or different.'}
+        - {id: d, correct: false, trap: value-not-compared, content: [{type: paragraph, text: '\(\lim_{x \to 5^{+}} f(x) = f(5)\)'}], feedback: 'This is continuity from the right only. The left side may go elsewhere.'}
+    explanation:
+      - type: paragraph
+        text: 'Continuity at 5 is the single equation \(\lim_{x \to 5} f(x) = f(5)\). Each other statement leaves one of its parts open.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

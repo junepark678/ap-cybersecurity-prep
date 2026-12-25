@@ -773,6 +773,21 @@ test('text at twice its size, as a phone’s settings can make it, fits both way
   }
 });
 
+test('the number box says what to give for a decimal that does not end, as its key takes it', async ({ page, appUrl, shot }) => {
+  for (const [name, item, words] of [['plain', NUMERIC, setText.formatPlain], ['places', 'x-fxtrainer-021', setText.formatPlaces], ['sat', SAT, setText.formatSat]] as const) {
+    await page.setViewportSize({ width: 412, height: 915 });
+    await open(page, appUrl, [item]);
+    await expect(field(page)).toHaveAccessibleDescription(words);
+    for (const [width, height, large] of [[360, 800, false], [360, 800, true], [412, 915, false], [412, 915, true], [1440, 900, false]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(on => { document.documentElement.style.fontSize = on ? '200%' : ''; }, large);
+      await page.getByText(words).evaluate(element => element.scrollIntoView({ block: 'center' }));
+      await expectFits(page);
+      await shot(`number-${name}-${width}x${height}${large ? '-large' : ''}`, 'viewport');
+    }
+  }
+});
+
 test('a set that the phone closed with nothing left to ask opens at its end, not at Start', async ({ page, appUrl }) => {
   await page.clock.install();
   await page.goto(new URL('gallery-trainer.html', appUrl).href);

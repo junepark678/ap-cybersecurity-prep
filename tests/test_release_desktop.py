@@ -223,7 +223,7 @@ def desktop(tmp_path: Path) -> Path:
     folder = root / LINUX
     (folder / "evidence").mkdir(parents=True)
     rust = b"RUST CRATES LINKED INTO THE DESKTOP SHELL\nexample 1\n"
-    (folder / NOTICES).write_bytes(b"Third-party software included in app.js.\nweb\n" + rust)
+    (folder / NOTICES).write_bytes(b"Third-party software in this program.\nweb\n" + rust)
     catalogue = {"schema_version": 1, "exams": []}
     expected = {
         "title": "Practice Exam",

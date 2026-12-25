@@ -1,0 +1,273 @@
+schema_version: 1
+skill: sat-m-am-01
+reviews:
+- item: sat-m-am-01-t2m-005
+  rev: 1
+  hash: d05391ae1eeb97cb0d67224b24df4fa5e1a807b3302890a7f5af175a366f10d8
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; vertex time is 1 and h(1)=9 meters'
+  ruling: null
+- item: sat-m-am-01-t2e-036
+  rev: 1
+  hash: 42d9a69036788a147d2f21026dcc2649b7d39763f01f1e389a2202291256dd3a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; 16% weekly growth uses factor 1.16; D reads 2300(1.16)^t'
+  ruling: null
+- item: sat-m-am-01-t2m-011
+  rev: 1
+  hash: 5ab67f13f63669e91b108afd3fbec98e9faf24cd8090c39d6206c626f9760c46
+  author: sonnet-5.6
+  solver: luna
+  given: '24'
+  agrees: true
+  note: 'level: easy; vertex occurs at t=2 and h(2)=24 meters'
+  ruling: null
+- item: sat-m-am-01-t2m-040
+  rev: 1
+  hash: 89f77e317b3209077f7e707b18a4a4e6e1f47dc5626b9540b50988ae70ba2a05
+  author: sonnet-5.6
+  solver: luna
+  given: '97'
+  agrees: true
+  note: 'level: easy; vertex occurs at t=4 and h(4)=97 meters'
+  ruling: null
+- item: sat-m-am-01-t2h-027
+  rev: 1
+  hash: a3f7aa25e04dbd7aa27d48d7829750c5b0bf0ec38c77e4808792eb3a8b4c32e7
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; tripling needs 3t to rise by 1, so 1/3 year equals 4 months'
+  ruling: null
+- item: sat-m-am-01-t2m-032
+  rev: 1
+  hash: d0c92f34927562d087665b8107085b90cbfa542c0550d6d87a061be91355ca49
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; the vertex time -b/(2a) is 1 second'
+  ruling: null
+- item: sat-m-am-01-t1h-018
+  rev: 1
+  hash: b6ba68650db8be6736eacc05c8bca4ac4f653c50783ec33668ee7f6a4b8ef2f6
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: medium; f=-2(x-3)(x-7), whose vertex at x=5 has value 8'
+  ruling: null
+- item: sat-m-am-01-t2m-004
+  rev: 1
+  hash: 9ed77aedc63c843705880a2dfbe351967617086f9eb1e95d1bf8c33594aef635
+  author: sonnet-5.6
+  solver: luna
+  given: '22'
+  agrees: true
+  note: 'level: easy; vertex time is 2 and h(2)=22 meters'
+  ruling: null
+- item: sat-m-am-01-t2m-031
+  rev: 1
+  hash: 67d0eda9bd972a1d4eebc763d802ec6624d5cf42ab27e3bcda21fca82bdaa228
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; vertex time -b/(2a)=1 second'
+  ruling: null
+- item: sat-m-am-01-t2m-038
+  rev: 1
+  hash: 76db2efab333046c0733c42ee4daa472b3b4a235f42db607b50c4cb4a70adaa5
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; vertex time -b/(2a)=1 second'
+  ruling: null
+- item: sat-m-am-01-s02
+  rev: 1
+  hash: 6d1e440e7669b0a7150fa2b3ee6a85c13fcf622dc6a026d2a0daa5d1e038bf47
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; 0.85 is the year-to-year multiplier, so the value remains 85%.'
+  ruling: null
+- item: sat-m-am-01-s05
+  rev: 1
+  hash: 20f6322e3d9ac3c208f2009397aaf2c3f988c543dcb0d3f72bba49200f79f2fb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; exponential change uses a fixed percent of the current number each month.'
+  ruling: null
+- item: sat-m-am-01-s06
+  rev: 1
+  hash: 8f1c47717a1ce28a8374eb3d1f940c830dadf0d6a6e3c25ca1d2955a12910601
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; vertex (6,20), and the negative leading coefficient makes it a maximum.'
+  ruling: null
+- item: sat-m-am-01-t1e-023
+  rev: 1
+  hash: e7bbfbd504f0b6878e1408b2390a724217c2f9932525ac819a1032718d451279
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; substitute -2: 4(4)-5(-2)-11=15.'
+  ruling: null
+- item: sat-m-am-01-t1e-014
+  rev: 1
+  hash: 35f2570594627897366125805f964e2ed69ccd6692daec91dd4d8bd9389a49b6
+  author: sonnet-5.6
+  solver: luna
+  given: '750'
+  agrees: true
+  note: 'level: easy; g(3)=6 times 5 cubed=750.'
+  ruling: null
+- item: sat-m-am-01-t1e-034
+  rev: 1
+  hash: f7f17195bc6026dec6823d053e9232d36ffdac58da6d1f0e910f7f7d83599fe7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; vertex form gives (1,5).'
+  ruling: null
+- item: sat-m-am-01-t1h-021
+  rev: 1
+  hash: e704498f912c2681c2663fcce39afecbd371b53c1896296161f43711b2e672a0
+  author: sonnet-5.6
+  solver: luna
+  given: '-8'
+  agrees: true
+  note: 'level: medium; roots give f=2(x+3)(x-1); vertex is at x=-1 and f=-8.'
+  ruling: null
+- item: sat-m-am-01-t1h-012
+  rev: 1
+  hash: 24b5c9ec529c41527b0e5dbd77f87037b3275e6306570b374470c057651a4797
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: medium; equal outputs at -7 and 3 imply axis -2, hence b=4; f(-2)=-5 gives c=-1=f(0).'
+  ruling: null
+- item: sat-m-am-01-t1h-003
+  rev: 1
+  hash: 034b35611241332afb2ad4f693dc7dab84d7ec55b7acd2e2154191cc5d0702da
+  author: sonnet-5.6
+  solver: luna
+  given: '50'
+  agrees: true
+  note: 'level: medium; symmetry at 2 gives b=-4; f(2)=-14 gives c=-10, so f(-6)=50.'
+  ruling: null
+- item: sat-m-am-01-t1m-007
+  rev: 1
+  hash: f1f8bddaa56ca00e34a2e120e5e310dba9e423c6a309b4085b69f12ae65ef789
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: easy; vertex at x=4 gives -16+32-10=6.'
+  ruling: null
+- item: sat-m-am-01-t1m-005
+  rev: 1
+  hash: 95bf644672789d24d54111611b5e8d844aff873aa8f144d04c43c7d764fe9c81
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: easy; vertex at x=-2 gives 4-8-3=-7.'
+  ruling: null
+- item: sat-m-am-01-t1m-034
+  rev: 1
+  hash: c5ab87ffd07c1b0a63e6c066d1fbc1bb4aca64267d4172ad37733c093bea27ad
+  author: sonnet-5.6
+  solver: luna
+  given: '-14'
+  agrees: true
+  note: 'level: easy; 36+6k+48=0, so k=-14.'
+  ruling: null
+- item: sat-m-am-01-t1m-003
+  rev: 1
+  hash: 48d22f3482a334f84e3d16d687ddbdb16b837ac1e43a2ea336bd4583e3c33474
+  author: sonnet-5.6
+  solver: luna
+  given: '-9'
+  agrees: true
+  note: 'level: medium; f vertex is at -5, and x+4=-5 places g vertex at x=-9.'
+  ruling: null
+- item: sat-m-am-01-t1m-022
+  rev: 1
+  hash: 1827808d0e510924e03dec23197bb1b381c497d7d0a0b54ef343fa53d0570923
+  author: sonnet-5.6
+  solver: luna
+  given: '11'
+  agrees: true
+  note: 'level: medium; f vertex has y=9; the +2 vertical shift makes g vertex y=11.'
+  ruling: null
+- item: sat-m-am-01-t2e-037
+  rev: 1
+  hash: ae6c1599a9f34441207217cc75bc8945543f815b0f535ed6985527147cd63e7b
+  author: sonnet-5.6
+  solver: luna
+  given: '112'
+  agrees: true
+  note: 'level: easy; 896 halves three times: 896/8=112 milligrams.'
+  ruling: null
+- item: sat-m-am-01-t2e-039
+  rev: 1
+  hash: b44ab1e756aeabd5b51da6d3784df4f2d3aed5d786d1ecabb02d84ffe9a6747a
+  author: sonnet-5.6
+  solver: luna
+  given: '2160'
+  agrees: true
+  note: 'level: easy; 80 times 3 cubed=2160 shares.'
+  ruling: null
+- item: sat-m-am-01-t2e-003
+  rev: 1
+  hash: 5fab524ff721ea586e9f43448144cf3fa7c1d1cb6767647bfac5f1035f3a0dc7
+  author: sonnet-5.6
+  solver: luna
+  given: '2560'
+  agrees: true
+  note: 'level: easy; 80 times 2 to the fifth=2560 cells.'
+  ruling: null
+- item: sat-m-am-01-t2e-016
+  rev: 1
+  hash: 7fb4a65a9c6db17226cfbe54beec1ab3bb00b50b08e7b5abf1617cac6cb2beba
+  author: sonnet-5.6
+  solver: luna
+  given: '2320'
+  agrees: true
+  note: 'level: easy; 145 times 2 to the fourth=2320 members.'
+  ruling: null
+- item: sat-m-am-01-t2h-036
+  rev: 1
+  hash: b25ab0c6708cabc7848a039cb8aabac91b782ff8087d8cd4cdd399ca64d43194
+  author: sonnet-5.6
+  solver: luna
+  given: '768'
+  agrees: true
+  note: 'level: medium; f(3)/f(1)=b squared=16, so b=4 and f(4)=f(3)b=768.'
+  ruling: null
+- item: sat-m-am-01-t2m-035
+  rev: 1
+  hash: 6603a7a0d8dcc771d30c8636365d9808a54592d0b6e4db78a56ef75de97aa64b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the outputs increase by 8 each step from f(0)=8, matching 8x+8.'
+  ruling: null

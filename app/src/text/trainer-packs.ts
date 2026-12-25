@@ -3,7 +3,7 @@
  * Text between backticks is drawn as a name to look for. `{where}` is a question, as `question` words it.
  */
 export const refusalText = {
-  notAscii: 'It holds letters or symbols that are not plain ASCII. Build it with `apcy trainer pack`, or write them as `\\u` escapes.',
+  notAscii: 'It holds letters or symbols that are not plain ASCII. Replace curly quotes and accented letters with plain ones, or write them as `\\u` escapes.',
   duplicateKey: 'The name “{key}” appears twice in one place.',
   notPack: 'It is not a question pack that this version of the app reads.',
   wrongName: 'The pack calls itself “{id}” and the file is named “{name}”. The two must match.',
@@ -38,12 +38,15 @@ export const packsText = {
   none: 'No packs yet.',
   loaded: 'Loaded',
   refused: 'Not loaded',
+  arriving: 'Still arriving',
+  arrivingText: 'It is not complete yet. The app waits ten minutes for the rest.',
   questions: '{count} questions',
   oneQuestion: '1 question',
   /** Settings' row. */
   rowNone: 'None',
   rowLoaded: '{count} loaded',
   rowRefused: '{count} not loaded',
+  rowArriving: '{count} arriving',
   tooBig: 'It is larger than 1 MB.',
   overCount: 'Only 20 packs load at once. Remove one to make room.',
   cutShort: 'It is cut short or not valid JSON. Copy it again.',

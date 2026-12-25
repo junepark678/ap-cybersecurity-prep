@@ -71,6 +71,13 @@ test('the Trainer bank is part of the embedded inventory where the tree carries 
   assert.ok((await check()).hashes['trainer/packs/bc-u3.js']);
 });
 
+test('the scripts of the Licences page are part of the embedded inventory', async context => {
+  const { dist, check } = fixture(context, []);
+  mkdirSync(join(dist, 'licences'));
+  writeFileSync(join(dist, 'licences/index.js'), '/* synthetic list */');
+  assert.deepEqual(Object.keys((await check()).hashes), ['app.js', 'exams/catalog.js', 'licences/index.js']);
+});
+
 test('manifest order, package metadata and both data scripts must agree exactly', async context => {
   const { dist, file, manifest, catalogue, check } = fixture(context, ids);
   assert.deepEqual((await check()).catalogue, catalogue);

@@ -1,0 +1,107 @@
+schema_version: 1
+skill: bc-u1-asymptotes
+reviews:
+- item: bc-u1-asymptotes-t2h-021
+  rev: 1
+  hash: 3b3a39657d76ff48766574c21396c49492483370781ec0038b4d863865358b48
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; use leading behavior of the square root separately at each end.'
+  ruling: null
+- item: bc-u1-asymptotes-s01
+  rev: 1
+  hash: 3b9d509eeba8da9fd4652da3aee2b9ec899d756adb554223542d297971bce3a7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the definition of a limit guarantees eventual distance less than 0.01.'
+  ruling: null
+- item: bc-u1-asymptotes-t2h-015
+  rev: 1
+  hash: c947c9f65fc01373c36fec730efaf81305ac4083cfc3aa50a1cc3c1da34a98bc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; ln x vanishes at 1 while 2x/ln x diverges, and the large-x quotient diverges.'
+  ruling: null
+- item: bc-u1-asymptotes-t1e-038
+  rev: 1
+  hash: 620cde4aeaaa3415de9b012b671951e6ccf678ced6f10baf4740d4d4fd53f634
+  author: sonnet-5.6
+  solver: luna
+  given: -7/4
+  agrees: true
+  note: 'level: easy; compare the cubic leading coefficients, -7 and 4.'
+  ruling: null
+- item: bc-u1-asymptotes-t1h-011
+  rev: 1
+  hash: 2698bbcfe883329089b04b37e7bfbe1c3fbbc76fc764a6ddbb6aee7349545bc5
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; At negative infinity the denominator is asymptotic to -4x, so -k/4=-3. Question
+    values: kx+2, sqrt(16x^2+1), y=-3.'
+  ruling: null
+- item: bc-u1-asymptotes-t1h-022
+  rev: 1
+  hash: 407ff6f6b1407505f04f54916b845c2ca027b0fe9e3caf729df24c0c50838cef
+  author: sonnet-5.6
+  solver: luna
+  given: -9/4
+  agrees: true
+  note: 'level: easy; Divide numerator and denominator by x^2. Question values: -9x^2, sqrt(16x^4+4).'
+  ruling: null
+- item: bc-u1-asymptotes-t1m-001
+  rev: 1
+  hash: ddb9cae0731a9845e84db1d52153b423df3ed06924bc780c2b071b1a12e55c22
+  author: sonnet-5.6
+  solver: luna
+  given: -2/5
+  agrees: true
+  note: 'level: easy; As e^{-x} tends to zero, take the ratio of constants. Question values: 7e^-x-2,
+    5e^-x+5.'
+  ruling: null
+- item: bc-u1-asymptotes-t2e-019
+  rev: 1
+  hash: 001d0354877c20ecf030d68e8151beb6e27f5cc585f631ae24276fe8ba96b724
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Leading coefficient ratio; reread: C is y=-5/3 only. Question values: -5x^2+9, 3x^2+7.'
+  ruling: null
+- item: bc-u1-asymptotes-t2e-027
+  rev: 1
+  hash: 1e5be867628aa87d2972cce8560f3ed066ed67493be6725e34498410995ca56c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Denominator zeros are -7 and -1 with no cancellation; reread B. Question values:
+    x+3, x-2, x+7, x+1.'
+  ruling: null
+- item: bc-u1-asymptotes-t2m-017
+  rev: 1
+  hash: 96f9824f72ce6f16e4e5182cae5c5d0cee26c1524bdbb55c21beb12ec00ea49b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Leading quotient is -x/2, which tends to positive infinity at negative infinity;
+    reread D. Question values: -x^2-3, 2x+3.'
+  ruling: null
+- item: bc-u1-asymptotes-t2m-030
+  rev: 1
+  hash: c1c32a58265b062304d3aca8bf051f93fd7b0c82b33f26df6300e08c411ce168
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; Cancel x+1 for the hole; x=7 remains and leading ratio is 5/3; reread B. Question
+    values: 5x^2-5x-10, 3x^2-18x-21.'
+  ruling: null

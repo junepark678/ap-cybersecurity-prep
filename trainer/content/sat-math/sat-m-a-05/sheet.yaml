@@ -1,0 +1,48 @@
+schema_version: 1
+skill: sat-m-a-05
+rev: 1
+title: Linear inequalities
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First look at what is asked: a solution set, a number or a model. Solve as you would an equation, but turn the sign when you multiply or divide by a negative number.'
+  - type: paragraph
+    text: 'For a number, find the edge, then ask whether it counts and which way to round. In words, at most means less than or equal, at least means greater than or equal. A point solves a system only if every inequality is true.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'What is the greatest integer \(x\) with \(7 - 3x > -8\)?'
+    steps:
+      - do: [{type: paragraph, text: 'Take 7 from both sides: \(-3x > -15\).'}]
+        why: 'Adding or subtracting never turns the sign.'
+      - do: [{type: paragraph, text: 'Divide by -3: \(x < 5\).'}]
+        why: 'Dividing by a negative number turns it.'
+      - do: [{type: paragraph, text: 'Choose the integer: 4.'}]
+        why: 'The sign is strict, so 5 itself does not count.'
+    answer: [{type: paragraph, text: '4'}]
+  - prompt:
+      - type: paragraph
+        text: 'A hall seats at most 200. There are 35 chairs out, and rows of 12 can be added. How many rows fit?'
+    steps:
+      - do: [{type: paragraph, text: 'Write \(35 + 12r \le 200\).'}]
+        why: 'At most means the total may equal 200 but not pass it.'
+      - do: [{type: paragraph, text: 'Solve: \(r \le 13.75\).'}]
+        why: 'This is the edge, not yet a number of rows.'
+      - do: [{type: paragraph, text: 'Round down to 13.'}]
+        why: '14 rows would seat 203.'
+    answer: [{type: paragraph, text: '13 rows'}]
+traps:
+  - id: no-flip
+    wrong: 'Divide by a negative number and keep the direction of the sign.'
+    right: 'Turn the sign, then test one value in the original.'
+  - id: boundary
+    wrong: 'Count an edge the sign leaves out, drop one it allows, or round the wrong way.'
+    right: 'Put the edge itself into the inequality and see.'
+  - id: direction
+    wrong: 'Read at most as at least, or shade the wrong side of a line.'
+    right: 'Test one easy point or number against the story or the graph.'
+  - id: partial-step
+    wrong: 'Leave out a fixed amount, use one condition of two or exchange two rates.'
+    right: 'Check every number and every condition in the story.'
+checks: [sat-m-a-05-s02, sat-m-a-05-s04]
+see_also: []

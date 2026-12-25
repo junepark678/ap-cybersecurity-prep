@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u2-differentiability
+rev: 1
+title: Differentiability and continuity
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'Look first for a break: where \(f\) is not continuous, it is not differentiable. Where it is continuous, compare the slopes from the two sides. A derivative needs both to settle on the same number.'
+  - type: paragraph
+    text: 'Differentiable implies continuous. Continuous does not imply differentiable: a corner, a cusp or a vertical tangent line can stop it.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Is \(f(x) = \begin{cases} x^{2} + 1 & x \le 2 \\ 4x - 3 & x > 2 \end{cases}\) differentiable at 2?'
+    steps:
+      - do: [{type: paragraph, text: 'Both pieces give 5 at \(x = 2\).'}]
+        why: 'So there is no break.'
+      - do: [{type: paragraph, text: 'The slopes are \(2x = 4\) on the left and 4 on the right.'}]
+        why: 'The two sides have to agree.'
+      - do: [{type: paragraph, text: 'So \(f''(2) = 4\).'}]
+        why: 'Continuous, with equal one-sided slopes.'
+    answer: [{type: paragraph, text: 'Yes, and \(f''(2) = 4\).'}]
+  - prompt:
+      - type: paragraph
+        text: 'Let \(g(x) = \frac{x^{2} - 4}{x - 2}\) for \(x \ne 2\), and \(g(2) = 5\). Is \(g\) differentiable at 2?'
+    steps:
+      - do: [{type: paragraph, text: 'For \(x \ne 2\), \(g(x) = x + 2\), which approaches 4.'}]
+        why: 'The factor \(x - 2\) cancels away from the point.'
+      - do: [{type: paragraph, text: 'But \(g(2) = 5\), so \(g\) is not continuous at 2.'}]
+        why: 'The value does not match the limit.'
+      - do: [{type: paragraph, text: 'So \(g''(2)\) does not exist, although the slope is 1 everywhere nearby.'}]
+        why: 'The quotient \(\frac{g(2 + h) - 5}{h}\) grows without bound.'
+    answer: [{type: paragraph, text: 'No.'}]
+traps:
+  - id: assumed-more
+    wrong: 'Take more from a fact than it gives, such as a continuous derivative, or a limit from one table entry.'
+    right: 'A derivative at a point gives continuity at that point, and no more.'
+  - id: continuity-skipped
+    wrong: 'Compare the slopes and never check that the graph has no break there.'
+    right: 'First compare the values from both sides with the value at the point.'
+  - id: one-side
+    wrong: 'Judge from one side of the point, or take the middle of two different slopes.'
+    right: 'Find the slope on each side. They must be the same number.'
+  - id: by-appearance
+    wrong: 'Decide from the look of the formula: an absolute value, a power or two pieces.'
+    right: 'Test the point itself: an absolute value can be smooth, and a smooth piece can meet badly.'
+checks: [bc-u2-differentiability-s05, bc-u2-differentiability-s09]
+see_also: []
