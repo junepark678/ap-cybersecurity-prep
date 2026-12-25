@@ -1,0 +1,67 @@
+schema_version: 1
+skill: bc-u8-arc-length
+rev: 1
+title: Arc length
+minutes: 4
+key_idea:
+- type: paragraph
+  text: The length of \(y = f(x)\) from \(a\) to \(b\) is \(\int_{a}^{b} \sqrt{1 + \left(f'(x)\right)^{2}}\,dx\); with \(x = g(y)\) the integral is in \(y\).
+- type: paragraph
+  text: Differentiate first, square the derivative, add 1 and take the root. See whether what stands under the root is a square before you integrate.
+worked:
+- prompt:
+  - type: paragraph
+    text: Which integral gives the length of \(y = x^{3}\) from 0 to 1?
+  - type: paragraph
+    text: 1. \(\int_{0}^{1} \sqrt{1 + x^{6}}\,dx\)
+  - type: paragraph
+    text: 2. \(\int_{0}^{1} \sqrt{1 + 9x^{4}}\,dx\)
+  - type: paragraph
+    text: 3. \(\int_{0}^{1} \sqrt{1 + 3x^{2}}\,dx\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The derivative is \(3x^{2}\).
+    why: Choice 1 puts the function where the derivative belongs.
+  - do:
+    - type: paragraph
+      text: Its square is \(9x^{4}\).
+    why: Choice 3 does not square it, so the answer is choice 2.
+  answer:
+  - type: paragraph
+    text: Choice 2.
+- prompt:
+  - type: paragraph
+    text: What is the length of \(y = \frac{3}{4}x\) from 0 to 8?
+  - type: paragraph
+    text: 1. 14
+  - type: paragraph
+    text: 2. 10
+  - type: paragraph
+    text: 3. 12.5
+  steps:
+  - do:
+    - type: paragraph
+      text: The integrand is \(\sqrt{1 + \frac{9}{16}} = \frac{5}{4}\).
+    why: Choice 1 adds the run and the rise, and choice 3 drops the root.
+  - do:
+    - type: paragraph
+      text: \(\frac{5}{4} \cdot 8 = 10\).
+    why: That is choice 2.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: 10.'
+traps:
+- id: derivative-not-squared
+  wrong: Leaving out the square or the root.
+  right: Square the derivative, add 1, then take the root.
+- id: function-for-derivative
+  wrong: Putting the function, or its change, where the derivative belongs.
+  right: The integrand holds the derivative.
+- id: wrong-curve
+  wrong: Confusing length with area, a straight distance, or another curve.
+  right: Length follows the curve itself.
+checks:
+- bc-u8-arc-length-s02
+- bc-u8-arc-length-s06
+see_also: []
