@@ -1,0 +1,21 @@
+schema_version: 1
+id: straight
+kind: geometry
+title: Three angles on line AC
+scale: 40
+to_scale: false
+points:
+  - {id: A, x: -5, y: 0, label: A}
+  - {id: O, x: 0, y: 0, label: O}
+  - {id: C, x: 5, y: 0, label: C}
+  - {id: D, x: "-3", y: "3", label: D}
+  - {id: E, x: "3", y: "3", label: E}
+segments:
+  - {from: A, to: O}
+  - {from: O, to: C}
+  - {from: O, to: D}
+  - {from: O, to: E}
+angles:
+  - {at: O, from: D, to: A, label: "2x°"}
+  - {at: O, from: E, to: D, label: "(x + 30)°"}
+  - {at: O, from: C, to: E, label: "45°"}

@@ -41,6 +41,7 @@ from apcy.trainer.template import (
     formulas,
     math,
     paragraph,
+    plain_text,
     table,
 )
 from apcy.trainer.templates.sat_math import _common as c
@@ -1328,6 +1329,465 @@ def _table_rule(q) -> str:
     return found
 
 
+def _drawn_line(q) -> Callable:
+    """The line through the first two points the description names, checked against the rest."""
+    points = c.drawn_points(q)
+    rule = _line_through(points[0], points[1])
+    if any(rule(x) != y for x, y in points):
+        raise ValueError("the described points are not on one line")
+    return rule
+
+
+def _series(q) -> dict[str, list[tuple[Fraction, Fraction]]]:
+    """A line graph's series: the value at each category."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    found = {}
+    for name, listed in re.findall(
+        r"([A-Z][A-Za-z ]+) by [a-z]+ \([a-z]+\): ([^.]+)\.", figure["long_description"]
+    ):
+        found[name] = [(Fraction(x), Fraction(y)) for x, y in re.findall(r"(\d+): (\d+)", listed)]
+    return found
+
+
+def _steady(points: list) -> Fraction:
+    """The change in the value for each step of 1, which must be the same along the whole series."""
+    rates = {Fraction(v - u, b - a) for (a, u), (b, v) in zip(points, points[1:])}
+    (rate,) = rates
+    return rate
+
+
+def _judged(q, fits: Callable[[str], bool]) -> str:
+    (found,) = [ident for ident, content in q.options.items() if fits(formulas(content)[0])]
+    return found
+
+
+def _fare(q) -> str:
+    c.page(q, r"Which statement about the fare is supported by the graph\?")
+    ((_, points),) = _series(q).items()
+    start, rate = points[0][1], _steady(points)
+
+    def true(words: str) -> bool:
+        if found := re.fullmatch(r"Each additional mile adds \$(\d+) to the fare\.", words):
+            return rate == int(found[1])
+        if found := re.fullmatch(r"Before the taxi moves, the fare is \$(\d+)\.", words):
+            return start == int(found[1])
+        raise ValueError(f"unknown statement: {words}")
+
+    (right,) = [ident for ident, content in q.options.items() if true(plain_text(content))]
+    return right
+
+
+def _phone(q) -> str:
+    said, _ = c.page(
+        q,
+        r"A phone is fully charged\. While it plays a video, the percent of its charge that is "
+        r"left after \\\(t\\\) hours is modeled by \\\(B\(t\) = .+\\\)\. The phone shuts itself "
+        r"off when the charge falls to (\d+) percent\.",
+        r"Which inequality gives all values of \\\(t\\\) for which the model describes the phone "
+        r"as it plays the video\?",
+    )
+    floor = int(said[1])
+    (left,) = [tex for tex in formulas(q.stem[:1]) if tex.startswith("B(t) =")]
+    charge = _function(left, "t")
+    times = [Fraction(n, 64) for n in range(-640, 7041)]
+    plays = [t >= 0 and charge(t) >= floor for t in times]
+    return _judged(q, lambda tex: [c.holds(tex, t=t) for t in times] == plays)
+
+
+def _quilt(q) -> Fraction:
+    first, second = c.page(
+        q,
+        r"A quilter has (\d+) squares still to sew and sews (\d+) squares each day\.",
+        r"Suppose the quilter had (\d+) squares still to sew instead and sewed the same number "
+        r"each day\. How many more days would it take to finish\?",
+    )
+
+    def days(squares: int, daily: int) -> int:
+        count = 0
+        while squares > 0:
+            squares, count = squares - daily, count + 1
+        if squares:
+            raise ValueError("a part of a day is left over")
+        return count
+
+    daily = int(first[2])
+    return Fraction(days(int(second[1]), daily) - days(int(first[1]), daily))
+
+
+def _glacier(q) -> str:
+    said, _ = c.page(
+        q,
+        r"A glacier is shrinking: its lower edge moves back, away from a marker post, by (\d+) "
+        r"meters every (\d+) days\. Today the edge is (\d+) meters from the post\.",
+        r"Which function gives the distance \\\(s\(d\)\\\), in meters, from the post to the edge "
+        r"\\\(d\\\) days from now\?",
+    )
+    back, days, start = map(int, said.groups())
+
+    def fits(tex: str) -> bool:
+        rule = _function(tex, "d")
+        return all(rule(n * days) == start + n * back for n in range(4))
+
+    return _judged(q, fits)
+
+
+def _bamboo(q) -> str:
+    said, _ = c.page(
+        q,
+        r"A bamboo shoot was (\d+) centimeters tall when it was first measured, and it grows "
+        r"(\d+) centimeters every (\d+) weeks at a constant rate\.",
+        r"Which table could give its height \\\(h\(w\)\\\), in centimeters, \\\(w\\\) weeks after "
+        r"it was first measured\?",
+    )
+    start, grown, weeks = map(int, said.groups())
+
+    def true(content) -> bool:
+        ((_, *head), rows) = content[0]["columns"], content[0]["rows"]
+        if head != [r"\(h(w)\)"]:
+            raise ValueError("another table")
+        pairs = [[int(cell[2:-2]) for cell in row] for row in rows]
+        return all(height == start + Fraction(grown * w, weeks) for w, height in pairs)
+
+    (right,) = [ident for ident, content in q.options.items() if true(content)]
+    return right
+
+
+def _twice_applied(q) -> Fraction:
+    (asked,) = c.page(q, r"What is the value of \\\(f\(f\((-?\d+)\)\)\\\)\?")
+    line = _drawn_line(q)
+    return line(line(Fraction(asked[1])))
+
+
+def _session(q) -> str:
+    said, _ = c.page(
+        q,
+        r"A recording studio charges \$(\d+) for a session, which covers the first hour, and "
+        r"\$(\d+) for each half hour after the first hour\.",
+        r"Which function gives the charge \\\(C\(h\)\\\), in dollars, for a session of \\\(h\\\) "
+        r"hours, where \\\(h\\\) is a positive whole number\?",
+    )
+    first, later = map(int, said.groups())
+
+    def bill(hours: int) -> int:
+        total = first
+        for _ in range(2 * (hours - 1)):
+            total += later
+        return total
+
+    def fits(tex: str) -> bool:
+        rule = _function(tex, "h")
+        return all(rule(h) == bill(h) for h in range(1, 7))
+
+    return _judged(q, fits)
+
+
+def _mural(q) -> str:
+    said, _ = c.page(
+        q,
+        r"An artist has covered (\d+) square feet of a mural and covers (\d+) more square feet "
+        r"each day\. The function \\\(f\(t\) = .+\\\) gives the number of square feet covered "
+        r"after \\\(t\\\) more days\.",
+        r"Which function \\\(g\\\) gives the number of square feet covered after \\\(w\\\) more "
+        r"weeks\?",
+    )
+    start, daily = map(int, said.groups())
+
+    (given,) = [tex for tex in formulas(q.stem[:1]) if tex.startswith("f(t) =")]
+    if any(_function(given, "t")(t) != start + daily * t for t in (0, 1, 7)):
+        raise ValueError("the function and the words disagree")
+
+    def covered(weeks: int) -> int:
+        total = start
+        for _ in range(weeks):
+            for _ in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"):
+                total += daily
+        return total
+
+    def fits(tex: str) -> bool:
+        rule = _function(tex, "w")
+        return all(rule(w) == covered(w) for w in range(4))
+
+    return _judged(q, fits)
+
+
+def _wrong_entry(q) -> Fraction:
+    """Leave out one row at a time: only without the wrong one do the rest lie on a line."""
+    c.page(
+        q,
+        r"The function \\\(f\\\) is linear\. Exactly one value of \\\(f\(x\)\\\) in the table was "
+        r"copied wrongly\.",
+        r"What value should stand in the place of the wrong one\?",
+    )
+    points = [(Fraction(x), Fraction(y)) for x, y in c.cells(q)]
+    mended = []
+    for at, _ in points:
+        rest = [point for point in points if point[0] != at]
+        rule = _line_through(rest[0], rest[1])
+        if all(rule(x) == y for x, y in rest):
+            mended.append(rule(at))
+    (value,) = mended
+    return value
+
+
+def _snow(q) -> Fraction:
+    c.page(
+        q,
+        r"The graph shows the snow depth at two weather stations during a warm spell\. At each "
+        r"station the depth fell at a constant rate\.",
+        r"How many more centimeters of depth did the Ridge station lose each day than the Valley "
+        r"station\?",
+    )
+    depths = _series(q)
+    return _steady(depths["Valley station"]) - _steady(depths["Ridge station"])
+
+
+def _borrowed(q) -> Fraction:
+    _, asked = c.page(
+        q,
+        r"The graph shows the linear function \\\(f\\\), and the table gives values of the linear "
+        r"function \\\(g\\\)\. The linear function \\\(h\\\) has the same rate of change as "
+        r"\\\(g\\\), and its graph has the same y-intercept as the graph of \\\(f\\\)\.",
+        r"What is the value of \\\(h\((-?\d+)\)\\\)\?",
+    )
+    rate = _steady([(Fraction(x), Fraction(y)) for x, y in c.cells(q)])
+    return _drawn_line(q)(Fraction(0)) + rate * int(asked[1])
+
+
+def _steeper(q) -> Fraction:
+    c.page(
+        q,
+        r"The function \\\(f\\\) is linear\. The graph of \\\(y = g\(x\)\\\) is a line with the "
+        r"same y-intercept as the graph of \\\(y = f\(x\)\\\) and twice its slope\.",
+        r"At what value of \\\(x\\\) does the graph of \\\(y = g\(x\)\\\) cross the x-axis\?",
+    )
+    f = _drawn_line(q)
+    return c.only([c.root(lambda x: f(0) + 2 * (f(x) - f(0)))])
+
+
+def _cistern(q) -> str:
+    (said,) = c.page(
+        q,
+        r"The graph reaches the horizontal axis at the point \\\(\((\d+), 0\)\\\)\. What does "
+        r"this point mean\?",
+    )
+    ((_, points),) = _series(q).items()
+    level, rate = dict(points), -_steady(points)
+    if level[Fraction(int(said[1]))] != 0:
+        raise ValueError("the graph is not at 0 there")
+
+    def true(words: str) -> bool:
+        if found := re.fullmatch(
+            r"The cistern is (full|empty) (\d+) minutes after the pump is turned on\.", words
+        ):
+            needed = level[Fraction(int(found[2]))]
+            # an empty cistern needs all it holds, at least as much as was needed at the start
+            return needed == 0 if found[1] == "full" else needed >= level[0]
+        if found := re.fullmatch(
+            r"The cistern needs (\d+) more gallons when the pump is turned on\.", words
+        ):
+            return level[0] == int(found[1])
+        if found := re.fullmatch(r"The pump adds (\d+) gallons of water each minute\.", words):
+            return rate == int(found[1])
+        raise ValueError(f"unknown statement: {words}")
+
+    (right,) = [ident for ident, content in q.options.items() if true(plain_text(content))]
+    return right
+
+
+def _first_wrong(q) -> str:
+    """Each step against the two given values: the first that states something false."""
+    given, slope_step, form_step, constant_step, last_step, _ = c.page(
+        q,
+        r"A student is asked for \\\(f\((\d+)\)\\\), where \\\(f\\\) is a linear function with "
+        r"\\\(f\((\d+)\) = (-?\d+)\\\) and \\\(f\((\d+)\) = (-?\d+)\\\)\. The student writes these "
+        r"steps\.",
+        r"Step 1: The slope is \\\(\\frac\{(-?\d+) - (-?\d+)\}\{(\d+) - (\d+)\} = (-?\d+)\\\)\.",
+        r"Step 2: So \\\(f\(x\) = (-?\d+)x \+ b\\\) for a constant \\\(b\\\)\.",
+        r"Step 3: Since \\\(f\((\d+)\) = (-?\d+)\\\), \\\(b = (-?\d+) - (\d+) = (-?\d+)\\\)\.",
+        r"Step 4: \\\(f\((\d+)\) = (-?\d+)\((\d+)\) \+ (-?\d+) = (-?\d+)\\\)\.",
+        r"In which step does the first mistake appear\?",
+    )
+    wanted, p, u, r, v = map(int, given.groups())
+    slope = Fraction(v - u, r - p)
+    a, b, hi, lo, stated = map(int, slope_step.groups())
+    steps = [
+        (a, b, hi, lo) == (v, u, r, p) and stated == slope,
+        int(form_step[1]) == slope,
+    ]
+    at, value, left, right, constant = map(int, constant_step.groups())
+    steps.append(left - right == constant and slope * at + constant == value)
+    x, m, inside, added, result = map(int, last_step.groups())
+    steps.append(x == wanted and m == slope and inside == wanted and m * inside + added == result)
+    number = steps.index(False) + 1
+    (found,) = [i for i, content in q.options.items() if plain_text(content) == f"Step {number}"]
+    return found
+
+
+def _wall(q) -> Fraction:
+    _, asked = c.page(
+        q,
+        r"A mason is building a wall that already had some height at day 0\. The mason goes on "
+        r"building at the same rate as in the graph\.",
+        r"At the end of which day of work is the wall first at least (\d+) centimeters high\?",
+    )
+    ((_, points),) = _series(q).items()
+    day, height = points[0]
+    rate = _steady(points)
+    while height < int(asked[1]):
+        day, height = day + 1, height + rate
+    return day
+
+
+def _must(q) -> str:
+    """Each claim against many linear functions that fall between 2 and 5."""
+    said, _ = c.page(
+        q,
+        r"The function \\\(f\\\) is linear, and \\\(f\((\d+)\) > f\((\d+)\)\\\)\.",
+        r"Which of these must be true\?",
+    )
+    p, r = map(int, said.groups())
+    lines = [(m, b) for m in range(-6, 7) for b in range(-40, 41, 2) if m * p + b > m * r + b]
+
+    def holds(tex: str, m: int, b: int) -> bool:
+        filled = re.sub(r"f\((\d+)\)", lambda found: f"({m * int(found[1]) + b})", tex)
+        if "=" in filled:
+            left, right = (mathread.read_expr(part.strip()) for part in filled.split("="))
+            return c.value(left) == c.value(right)
+        return c.holds(filled)
+
+    return _judged(q, lambda tex: all(holds(tex, m, b) for m, b in lines))
+
+
+def _through_own_slope(q) -> Fraction:
+    said, asked = c.page(
+        q,
+        r"In the xy-plane, the graph of \\\(f\(x\) = kx \+ (\d+)\\\), where \\\(k\\\) is a "
+        r"positive constant, passes through the point \\\(\(k, (\d+)\)\\\)\.",
+        r"What is the value of \\\(f\((\d+)k\)\\\)\?",
+    )
+    constant, height = map(int, said.groups())
+    (k,) = [k for k in range(1, 200) if k * k + constant == height]
+    return Fraction(k * (int(asked[1]) * k) + constant)
+
+
+def _cricket(q) -> Fraction:
+    """The estimate before and after the extra chirps, from two different starting counts."""
+    _, asked = c.page(
+        q,
+        r"The number of times \\\(n\\\) that a cricket chirps in a minute is used to estimate the "
+        r"temperature\. The estimate is \\\(F\\\) degrees Fahrenheit, and \\\(C\\\) is the same "
+        r"temperature in degrees Celsius\.",
+        r"By how many degrees Celsius does the estimate rise when the cricket chirps (\d+) more "
+        r"times in a minute\?",
+    )
+    first, second = [block["tex"] for block in q.stem if block["type"] == "math-display"]
+    per, base = map(int, re.fullmatch(r"F = \\frac\{n\}\{(\d+)\} \+ (\d+)", first).groups())
+    top, under, off = map(
+        int, re.fullmatch(r"C = \\frac\{(\d+)\}\{(\d+)\}\(F - (\d+)\)", second).groups()
+    )
+
+    def celsius(n: int) -> Fraction:
+        return Fraction(top, under) * (Fraction(n, per) + base - off)
+
+    (rise,) = {celsius(n + int(asked[1])) - celsius(n) for n in (0, 140)}
+    return rise
+
+
+def _summed(q) -> Fraction:
+    """The slope and the value at 0 from the two printed facts, by elimination."""
+    said, asked = c.page(
+        q,
+        r"The function \\\(f\\\) is linear, \\\(f\((\d+)\) \+ f\((\d+)\) \+ f\((\d+)\) = "
+        r"(\d+)\\\) and \\\(f\((\d+)\) = (\d+)\\\)\.",
+        r"What is the value of \\\(f\((\d+)\)\\\)\?",
+    )
+    *inputs, total, at, value = map(int, said.groups())
+    # total = sum(inputs) m + 3 b  and  value = at m + b
+    slope = Fraction(3 * value - total, 3 * at - sum(inputs))
+    return value + slope * (int(asked[1]) - at)
+
+
+def _overtakes(q) -> Fraction:
+    _, asked = c.page(
+        q,
+        r"The graph shows the lengths of two scarves that are being knitted\. Each scarf keeps "
+        r"growing at the same rate\.",
+        r"At the end of which day is the gray scarf (\d+) centimeters longer than the blue scarf\?",
+    )
+    lengths = _series(q)
+    blue, gray = lengths["Blue scarf"], lengths["Gray scarf"]
+    rates = _steady(blue), _steady(gray)
+    day, low, high = blue[0][0], blue[0][1], gray[0][1]
+    while high - low != int(asked[1]):
+        day, low, high = day + 1, low + rates[0], high + rates[1]
+        if day > 500:
+            raise ValueError("never that far apart")
+    return day
+
+
+def _intercept_sum(q) -> Fraction:
+    said, asked = c.page(
+        q,
+        r"The graph of the linear function \\\(f\\\) has slope \\\((-\d+)\\\), crosses the x-axis "
+        r"at \\\(\(a, 0\)\\\) and crosses the y-axis at \\\(\(0, b\)\\\)\. The sum \\\(a \+ b\\\) "
+        r"is (\d+)\.",
+        r"What is the value of \\\(f\((\d+)\)\\\)\?",
+    )
+    slope, total = int(said[1]), int(said[2])
+
+    def over(a: Fraction) -> Fraction:
+        b = total - a
+        return b + slope * a  # f(a) = 0
+
+    a = c.only([c.root(over)])
+    return total - a + slope * int(asked[1])
+
+
+def _above_until(q) -> Fraction:
+    said, asked = c.page(
+        q,
+        r"For the linear function \\\(f\\\), the solutions of \\\(f\(x\) > 0\\\) are exactly the "
+        r"values of \\\(x\\\) with \\\(x < (\d+)\\\)\. Also, \\\(f\((\d+)\) = (\d+)\\\)\.",
+        r"What is the value of \\\(f\((\d+)\)\\\)\?",
+    )
+    zero, at, value = map(int, (said[1], said[2], said[3]))
+    f = _line_through((zero, 0), (at, value))
+    if not all((f(x) > 0) == (x < zero) for x in range(-20, 40)):
+        raise ValueError("the sign does not change that way")
+    return f(int(asked[1]))
+
+
+def _table_constant(q) -> Fraction:
+    """The third value for two unrelated values of the constant, which must agree."""
+    c.page(
+        q,
+        r"The table gives values of the linear function \\\(f\\\), where \\\(k\\\) is a constant\.",
+        r"What is the value of \\\(m\\\)\?",
+    )
+    (first, u), (second, v), (third, name) = c.cells(q)
+    if name != "m":
+        raise ValueError("another unknown")
+    values = set()
+    for k in (Fraction(5), Fraction(-13, 3)):
+        p, r, s = (c.value(mathread.read_expr(tex), k=k) for tex in (first, second, third))
+        values.add(_line_through((p, int(u)), (r, int(v)))(s))
+    (value,) = values
+    return value
+
+
+def _ice(q) -> Fraction:
+    said, asked = c.page(
+        q,
+        r"A block of ice in a cooler weighed (\d+) pounds (\d+) minutes after it was put in, and "
+        r"(\d+) pounds (\d+) hours after it was put in\. The block loses weight at a constant "
+        r"rate\.",
+        r"How many hours after it was put in does the block weigh (\d+\.\d+) pounds\?",
+    )
+    early, minutes, late, hours = map(int, said.groups())
+    weight = _line_through((Fraction(minutes), early), (Fraction(60 * hours), late))
+    return c.only([c.root(lambda t: weight(t) - Fraction(asked[1]))]) / 60
+
+
 CHECKS = {
     "s02": _graph,
     "s03": _stack,
@@ -1336,4 +1796,28 @@ CHECKS = {
     "s06": _shifted_figure,
     "s07": _drawn_start,
     "s08": _table_rule,
+    "s09": _fare,
+    "s10": _phone,
+    "s11": _quilt,
+    "s12": _glacier,
+    "s13": _bamboo,
+    "s14": _twice_applied,
+    "s15": _session,
+    "s16": _mural,
+    "s17": _wrong_entry,
+    "s18": _snow,
+    "s19": _borrowed,
+    "s20": _steeper,
+    "s21": _cistern,
+    "s22": _first_wrong,
+    "s23": _wall,
+    "s24": _must,
+    "s25": _through_own_slope,
+    "s26": _cricket,
+    "s27": _summed,
+    "s28": _overtakes,
+    "s29": _intercept_sum,
+    "s30": _above_until,
+    "s31": _table_constant,
+    "s32": _ice,
 }

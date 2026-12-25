@@ -1,0 +1,16 @@
+schema_version: 1
+id: corner
+kind: geometry
+title: A right triangle
+scale: 24
+to_scale: false
+points:
+  - {id: A, x: 0, y: 0}
+  - {id: B, x: 11, y: 0}
+  - {id: C, x: 0, y: 6}
+segments:
+  - {from: A, to: B, label: x + 7}
+  - {from: B, to: C, label: "17"}
+  - {from: C, to: A, label: x}
+angles:
+  - {at: A, from: B, to: C, right: true}

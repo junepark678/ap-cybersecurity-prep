@@ -273,3 +273,1212 @@ items:
     check:
       kind: machine
       hook: sat_math.m_a_02:s08
+  - id: sat-m-a-02-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/fare.svg
+      sha256: fd8ded80f47d1347b8c5aae23a42512f8e9e64111680123f90af5108f772183d
+      alt: A line graph of the fare for a taxi ride against the distance of the ride.
+      long_description: 'The horizontal axis shows distance (miles) and the vertical axis fare (dollars), from 0 to 20. Fare by distance (miles): 0: 4; 1: 7; 2: 10; 3: 13; 4: 16; 5: 19.'
+      caption: The fare, in dollars, for a taxi ride of each distance.
+    - type: paragraph
+      text: Which statement about the fare is supported by the graph?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Each additional mile adds $3 to the fare.
+        feedback: From one mile mark to the next the graph goes up by the same $3.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Each additional mile adds $7 to the fare.
+        feedback: $7 is the whole fare for 1 mile, and part of it is charged before the taxi moves.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Before the taxi moves, the fare is $7.
+        feedback: $7 is the fare at the 1-mile mark. The graph starts lower, at the 0-mile mark.
+        trap: rate-start
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Before the taxi moves, the fare is $3.
+        feedback: $3 is what each mile adds. At 0 miles the graph reads higher than that.
+        trap: rate-start
+    explanation:
+    - type: paragraph
+      text: At 0 miles the fare is $4, and each mile after that raises it from 4 to 7 to 10, so by $3.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s09
+  - id: sat-m-a-02-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A phone is fully charged. While it plays a video, the percent of its charge that is left after \(t\) hours is modeled by \(B(t) = 100 - 8t\). The phone shuts itself off when the charge falls to 4 percent.
+    - type: paragraph
+      text: Which inequality gives all values of \(t\) for which the model describes the phone as it plays the video?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 0 \le t \le 12
+        feedback: The video starts at t = 0, and the charge reaches 4 percent when 100 − 8t = 4, at t = 12.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 0 \le t \le 12.5
+        feedback: At 12.5 hours the model reaches 0 percent, but the phone is already off from 4 percent on.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 4 \le t \le 100
+        feedback: 4 and 100 are percents, the values of B. The question asks for the times t.
+        trap: input-output
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 0 \le t \le 100
+        feedback: 100 is the percent at the start, not a number of hours.
+        trap: input-output
+    explanation:
+    - type: paragraph
+      text: The time runs from 0 until the charge is 4 percent.
+    - type: math-display
+      tex: 100 - 8t = 4, \quad t = 12
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s10
+  - id: sat-m-a-02-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A quilter has 92 squares still to sew and sews 4 squares each day.
+    - type: paragraph
+      text: Suppose the quilter had 104 squares still to sew instead and sewed the same number each day. How many more days would it take to finish?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '12'
+        trap: partial-step
+        feedback: 12 is how many more squares there are. Each day takes care of 4 of them.
+      - value: '26'
+        trap: partial-step
+        feedback: This is the whole time for 104 squares. The question asks how much longer that is than for 92.
+      - value: '23'
+        feedback: This is the time for 92 squares, not the extra time.
+    explanation:
+    - type: paragraph
+      text: Only the extra squares take extra days.
+    - type: math-display
+      tex: \frac{104 - 92}{4} = 3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s11
+  - id: sat-m-a-02-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: 'A glacier is shrinking: its lower edge moves back, away from a marker post, by 3 meters every 5 days. Today the edge is 40 meters from the post.'
+    - type: paragraph
+      text: Which function gives the distance \(s(d)\), in meters, from the post to the edge \(d\) days from now?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: s(d) = 40 + \frac{3}{5}d
+        feedback: 3 meters in 5 days is three fifths of a meter each day, added to the 40 meters there now.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: s(d) = 40 + 3d
+        feedback: 3 meters is the change over 5 days, not over 1.
+        trap: partial-step
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: s(d) = 40 - \frac{3}{5}d
+        feedback: The rate is right, but the edge moves away from the post, so the distance grows.
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: s(d) = 40 - 3d
+        feedback: The distance grows because the edge moves away, and the 3 meters take 5 days.
+        trap: lost-sign
+    explanation:
+    - type: paragraph
+      text: The distance starts at 40 meters and gains \(\frac{3}{5}\) meter a day, because the edge moves away from the post.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s12
+  - id: sat-m-a-02-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A bamboo shoot was 14 centimeters tall when it was first measured, and it grows 3 centimeters every 2 weeks at a constant rate.
+    - type: paragraph
+      text: Which table could give its height \(h(w)\), in centimeters, \(w\) weeks after it was first measured?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: table
+          columns:
+          - \(w\)
+          - \(h(w)\)
+          rows:
+          - - \(0\)
+            - \(14\)
+          - - \(4\)
+            - \(20\)
+          - - \(10\)
+            - \(29\)
+        feedback: 'The shoot gains 1.5 centimeters a week: 6 in the first 4 weeks and 9 in the next 6.'
+      - id: b
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(w\)
+          - \(h(w)\)
+          rows:
+          - - \(0\)
+            - \(14\)
+          - - \(4\)
+            - \(26\)
+          - - \(10\)
+            - \(44\)
+        feedback: This adds 3 centimeters every week, but 3 centimeters take 2 weeks.
+        trap: partial-step
+      - id: c
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(w\)
+          - \(h(w)\)
+          rows:
+          - - \(0\)
+            - \(14\)
+          - - \(4\)
+            - \(17\)
+          - - \(10\)
+            - \(20\)
+        feedback: The rows are 4 weeks and then 6 weeks apart, so each gap holds more than one 2-week step.
+        trap: partial-step
+      - id: d
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(w\)
+          - \(h(w)\)
+          rows:
+          - - \(0\)
+            - \(17\)
+          - - \(4\)
+            - \(23\)
+          - - \(10\)
+            - \(32\)
+        feedback: Week 0 is the first measurement, when the shoot was 14 centimeters tall. These heights all start 3 too high.
+        trap: rate-start
+    explanation:
+    - type: paragraph
+      text: 3 centimeters every 2 weeks is 1.5 centimeters a week, so \(h(w) = 14 + 1.5w\).
+    - type: math-display
+      tex: h(4) = 20, \quad h(10) = 29
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s13
+  - id: sat-m-a-02-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/twice-f.svg
+      sha256: d8361bdfb9c3459b9b21e242d11cdb2929da0e4cd5c6fd5dbc88fedfaf0b93c0
+      alt: A straight line in the xy-plane, labeled y = f(x), that rises from left to right.
+      long_description: The horizontal x-axis runs from −2 to 8 and the vertical y-axis from −1 to 8. A straight line labeled y = f(x) rises through (0, 3), (2, 4), (4, 5), (6, 6) and (8, 7).
+      caption: The graph of y = f(x).
+    - type: paragraph
+      text: What is the value of \(f(f(2))\)?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4'
+        trap: partial-step
+        feedback: This is f(2). The function is applied once more, with that number as its input.
+      - value: '8'
+        feedback: This doubles f(2). The second f reads the graph again, at that value.
+    explanation:
+    - type: paragraph
+      text: 'Read the graph twice: f(2) = 4, and then f(4) = 5.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s14
+  - id: sat-m-a-02-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A recording studio charges $85 for a session, which covers the first hour, and $30 for each half hour after the first hour.
+    - type: paragraph
+      text: Which function gives the charge \(C(h)\), in dollars, for a session of \(h\) hours, where \(h\) is a positive whole number?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: C(h) = 85 + 60(h - 1)
+        feedback: The first hour is inside the 85, and each of the other h − 1 hours holds two half hours at $30.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: C(h) = 85 + 60h
+        feedback: 'This charges the first hour twice: the 85 already covers it.'
+        trap: rate-start
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: C(h) = 85 + 30(h - 1)
+        feedback: $30 pays for a half hour, so a whole hour after the first costs two of those.
+        trap: partial-step
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: C(h) = 85 + 30h
+        feedback: 85 already covers the first hour, and an hour holds two half hours.
+        trap: rate-start
+    explanation:
+    - type: paragraph
+      text: 'Count the hours that are not yet paid for: h − 1. Each costs $60.'
+    - type: math-display
+      tex: C(h) = 85 + 60(h - 1)
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s15
+  - id: sat-m-a-02-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: An artist has covered 40 square feet of a mural and covers 6 more square feet each day. The function \(f(t) = 40 + 6t\) gives the number of square feet covered after \(t\) more days.
+    - type: paragraph
+      text: Which function \(g\) gives the number of square feet covered after \(w\) more weeks?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: g(w) = 40 + 42w
+        feedback: w weeks are 7w days, so the artist adds 42 square feet a week to the 40 already covered.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: g(w) = 280 + 42w
+        feedback: The 40 square feet are there at the start. Changing days to weeks does not multiply them.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: g(w) = 40 + 6w
+        feedback: This adds only 6 square feet for each week, but a week holds 7 days of work.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: g(w) = 280 + 6w
+        feedback: The factor of 7 belongs to the daily rate, not to the 40 square feet already covered.
+    explanation:
+    - type: paragraph
+      text: Put 7w in place of t.
+    - type: math-display
+      tex: g(w) = f(7w) = 40 + 42w
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s16
+  - id: sat-m-a-02-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is linear. Exactly one value of \(f(x)\) in the table was copied wrongly.
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      rows:
+      - - \(1\)
+        - \(3\)
+      - - \(2\)
+        - \(10\)
+      - - \(3\)
+        - \(13\)
+      - - \(4\)
+        - \(18\)
+      - - \(5\)
+        - \(23\)
+    - type: paragraph
+      text: What value should stand in the place of the wrong one?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '10'
+        feedback: This is the wrong entry itself. Work out what belongs in its place.
+      - value: '5'
+        trap: partial-step
+        feedback: This is the change from one row to the next, not the missing value.
+      - value: '17'
+        feedback: This takes the first change, 7, as the rate, but the later changes agree on 5. The wrong value is near the start.
+    explanation:
+    - type: paragraph
+      text: From x = 3 on, each row adds 5. That gives f(2) = 13 − 5 = 8, and f(1) = 3 agrees.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s17
+  - id: sat-m-a-02-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/snow.svg
+      sha256: 3815fa2337fb52dd38c821938dc5d64ee7607a47d67b47e17e8073eceab2f830
+      alt: A line graph of the snow depth at two weather stations over eight days.
+      long_description: 'The horizontal axis shows time (days) and the vertical axis snow depth (centimeters), from 0 to 48. Ridge station by time (days): 0: 44; 2: 36; 4: 28; 6: 20; 8: 12. Valley station by time (days): 0: 30; 2: 28; 4: 26; 6: 24; 8: 22.'
+      caption: Snow depth, in centimeters, at two weather stations.
+    - type: paragraph
+      text: The graph shows the snow depth at two weather stations during a warm spell. At each station the depth fell at a constant rate.
+    - type: paragraph
+      text: How many more centimeters of depth did the Ridge station lose each day than the Valley station?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        trap: partial-step
+        feedback: The points are 2 days apart, so this is the difference over 2 days.
+      - value: '4'
+        trap: partial-step
+        feedback: This is the loss each day at the Ridge station alone.
+      - value: '14'
+        feedback: This is how much deeper the snow was at the Ridge station on day 0, not a difference of daily losses.
+    explanation:
+    - type: paragraph
+      text: The Ridge station loses 8 centimeters in 2 days, so 4 a day. The Valley station loses 2 in 2 days, so 1 a day.
+    - type: math-display
+      tex: 4 - 1 = 3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s18
+  - id: sat-m-a-02-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/rate-f.svg
+      sha256: 8dd1ceea214c88782a526aa6dd327761a29e6d0b24ddb656dfffaa06bd5fc452
+      alt: A straight line in the xy-plane, labeled y = f(x), that rises from left to right.
+      long_description: The horizontal x-axis runs from −2 to 6 and the vertical y-axis from −3 to 9. A straight line labeled y = f(x) rises through (−2, −2), (0, 1), (2, 4) and (4, 7).
+      caption: The graph of y = f(x).
+    - type: table
+      columns:
+      - \(x\)
+      - \(g(x)\)
+      rows:
+      - - \(2\)
+        - \(3\)
+      - - \(5\)
+        - \(15\)
+      - - \(8\)
+        - \(27\)
+    - type: paragraph
+      text: The graph shows the linear function \(f\), and the table gives values of the linear function \(g\). The linear function \(h\) has the same rate of change as \(g\), and its graph has the same y-intercept as the graph of \(f\).
+    - type: paragraph
+      text: What is the value of \(h(6)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '25'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4'
+        feedback: This takes the rate from f and the y-intercept from g, the other way round.
+      - value: '19'
+        feedback: This is g(6). The y-intercept of h is the one of f, not of g.
+      - value: '10'
+        feedback: This is f(6). The rate of h is the rate of g, not of f.
+      - value: '73'
+        trap: partial-step
+        feedback: The change of 12 in g is over 3 units of x, so divide by 3.
+    explanation:
+    - type: paragraph
+      text: g gains 12 for every 3 units of x, a rate of 4. The graph of f meets the y-axis at 1. So h(x) = 4x + 1.
+    - type: math-display
+      tex: h(6) = 4(6) + 1 = 25
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s19
+  - id: sat-m-a-02-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/doubled.svg
+      sha256: f5d908ce0778b2a21b83401b1dc3b80d6924444cf1a4f07ad1ad802bfd8a3c77
+      alt: A straight line in the xy-plane, labeled y = f(x), that falls from left to right.
+      long_description: The horizontal x-axis runs from −1 to 8 and the vertical y-axis from −1 to 8. A straight line labeled y = f(x) falls from upper left to lower right through (0, 6), (3, 4) and (6, 2).
+      caption: The graph of y = f(x).
+    - type: paragraph
+      text: The function \(f\) is linear. The graph of \(y = g(x)\) is a line with the same y-intercept as the graph of \(y = f(x)\) and twice its slope.
+    - type: paragraph
+      text: At what value of \(x\) does the graph of \(y = g(x)\) cross the x-axis?
+    answer:
+      kind: numeric
+      accept:
+      - '4.5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '9'
+        trap: partial-step
+        feedback: This is where f itself would cross. g falls twice as fast.
+      - value: '18'
+        feedback: Twice the slope brings the line to zero in half the distance, not in twice the distance.
+      - value: '-4.5'
+        trap: lost-sign
+        feedback: The line falls from a positive height, so it reaches the x-axis to the right of the y-axis.
+    explanation:
+    - type: paragraph
+      text: f drops 2 for every 3 steps, so g drops 4 for every 3 steps, from the same point (0, 6).
+    - type: math-display
+      tex: 6 - \frac{4}{3}x = 0, \quad x = \frac{9}{2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s20
+  - id: sat-m-a-02-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/topup.svg
+      sha256: 6d8ea09605638cfc4a45c181b1d67bcc1a6086e2eb0f74078d17d9982a323974
+      alt: A line graph of the water a cistern still needs against time.
+      long_description: 'The horizontal axis shows time in minutes and the vertical axis water needed in gallons, from 0 to 52. Water needed by time (minutes): 0: 48; 4: 36; 8: 24; 12: 12; 16: 0.'
+      caption: The number of gallons of water that a cistern still needs to be full, t minutes after a pump is turned on.
+    - type: paragraph
+      text: The graph reaches the horizontal axis at the point \((16, 0)\). What does this point mean?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The cistern is full 16 minutes after the pump is turned on.
+        feedback: A height of 0 means that no more water is needed.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The cistern is empty 16 minutes after the pump is turned on.
+        feedback: The height is the water still needed, not the water inside, so 0 means that the cistern is full.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The cistern needs 16 more gallons when the pump is turned on.
+        feedback: 16 is a number of minutes, read along the bottom. At 0 minutes the graph is at 48 gallons.
+        trap: input-output
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The pump adds 16 gallons of water each minute.
+        feedback: 16 is when the line reaches 0. The amount needed drops by 12 gallons every 4 minutes.
+    explanation:
+    - type: paragraph
+      text: The point says that after 16 minutes the cistern needs 0 more gallons, so it is full.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s21
+  - id: sat-m-a-02-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A student is asked for \(f(10)\), where \(f\) is a linear function with \(f(2) = 15\) and \(f(6) = 7\). The student writes these steps.
+    - type: paragraph
+      text: 'Step 1: The slope is \(\frac{7 - 15}{6 - 2} = -2\).'
+    - type: paragraph
+      text: 'Step 2: So \(f(x) = -2x + b\) for a constant \(b\).'
+    - type: paragraph
+      text: 'Step 3: Since \(f(2) = 15\), \(b = 15 - 4 = 11\).'
+    - type: paragraph
+      text: 'Step 4: \(f(10) = -2(10) + 11 = -9\).'
+    - type: paragraph
+      text: In which step does the first mistake appear?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 1
+        feedback: The change in f, −8, over the change in x, 4, is −2, so this step is right.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 2
+        feedback: A slope of −2 does give a rule of this form, so this step is right.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: Step 3
+        feedback: 15 = −2(2) + b gives b = 19, so 4 should have been added, not taken away.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 4
+        feedback: This step is worked correctly from 11. The 11 is already wrong.
+    explanation:
+    - type: paragraph
+      text: From \(15 = -4 + b\) the constant is 19. Then \(f(10) = -20 + 19 = -1\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s22
+  - id: sat-m-a-02-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/wall.svg
+      sha256: 51e6f331ca0508b9cd711338c4a8c49995c7ac3c49399f19497231d7d91f897f
+      alt: A line graph of the height of a wall against the number of days of work.
+      long_description: 'The horizontal axis shows time (days) and the vertical axis height (centimeters), from 0 to 100. Height by time (days): 0: 20; 1: 32; 2: 44; 3: 56; 4: 68; 5: 80.'
+      caption: The height, in centimeters, of a wall at the end of each day of work.
+    - type: paragraph
+      text: A mason is building a wall that already had some height at day 0. The mason goes on building at the same rate as in the graph.
+    - type: paragraph
+      text: At the end of which day of work is the wall first at least 150 centimeters high?
+    answer:
+      kind: numeric
+      accept:
+      - '11'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '10'
+        trap: partial-step
+        feedback: At the end of this day the wall is still short of 150 centimeters, so one more day is needed.
+      - value: '13'
+        trap: partial-step
+        feedback: This divides the whole 150 by the daily gain and leaves out the height already there at day 0.
+      - value: '12.5'
+        trap: partial-step
+        feedback: This leaves out the height at day 0, and the answer is a whole number of days.
+    explanation:
+    - type: paragraph
+      text: The wall starts at 20 and gains 12 a day.
+    - type: math-display
+      tex: \frac{150 - 20}{12} \approx 10.8
+    - type: paragraph
+      text: Ten days are not enough, so the answer is day 11.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s23
+  - id: sat-m-a-02-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is linear, and \(f(2) > f(5)\).
+    - type: paragraph
+      text: Which of these must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: f(0) > f(3)
+        feedback: The function falls everywhere, so the smaller input gives the larger value.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(1) < f(6)
+        feedback: This has the function rising. f(2) > f(5) says it falls as x grows.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(3) - f(4) = 1
+        feedback: f(3) is larger than f(4), but nothing fixes how much the value drops in one step.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: f(8) < 0
+        feedback: A falling line crosses zero somewhere, but nothing says it has done so by x = 8.
+    explanation:
+    - type: paragraph
+      text: A linear function that drops between 2 and 5 drops everywhere, so every step to the right lowers it. Its size and its height are free.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s24
+  - id: sat-m-a-02-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, the graph of \(f(x) = kx + 7\), where \(k\) is a positive constant, passes through the point \((k, 32)\).
+    - type: paragraph
+      text: What is the value of \(f(2k)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '57'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '64'
+        feedback: 'Twice the input does not give twice the output: the 7 is added only once.'
+      - value: '5'
+        trap: partial-step
+        feedback: This is k. The question asks for the value of f at 2k.
+      - value: '17'
+        feedback: 'f(2k) is k times 2k, plus 7: the slope k is still a factor.'
+    explanation:
+    - type: paragraph
+      text: The point gives an equation for k.
+    - type: math-display
+      tex: k^{2} + 7 = 32, \quad k = 5
+    - type: math-display
+      tex: f(10) = 5(10) + 7 = 57
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s25
+  - id: sat-m-a-02-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The number of times \(n\) that a cricket chirps in a minute is used to estimate the temperature. The estimate is \(F\) degrees Fahrenheit, and \(C\) is the same temperature in degrees Celsius.
+    - type: math-display
+      tex: F = \frac{n}{4} + 40
+    - type: math-display
+      tex: C = \frac{5}{9}(F - 32)
+    - type: paragraph
+      text: By how many degrees Celsius does the estimate rise when the cricket chirps 72 more times in a minute?
+    answer:
+      kind: numeric
+      accept:
+      - '10'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '18'
+        trap: partial-step
+        feedback: This is the rise in degrees Fahrenheit. The second equation turns it into Celsius.
+      - value: 130/9
+        feedback: This puts 72 in as the number of chirps, but 72 is how many more there are. The 40 and the 32 drop out of a change.
+      - value: '40'
+        trap: partial-step
+        feedback: This treats 72 as a rise in degrees Fahrenheit, but it is a rise in chirps.
+      - value: '32.4'
+        trap: input-output
+        feedback: This multiplies the Fahrenheit rise by 9 over 5. A rise in Celsius is 5 ninths of the rise in Fahrenheit.
+    explanation:
+    - type: paragraph
+      text: 'Only the rates matter for a change. 72 more chirps raise \(F\) by \(\frac{72}{4} = 18\), and then \(C\) rises by:'
+    - type: math-display
+      tex: \frac{5}{9}(18) = 10
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s26
+  - id: sat-m-a-02-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is linear, \(f(2) + f(4) + f(12) = 48\) and \(f(10) = 28\).
+    - type: paragraph
+      text: What is the value of \(f(0)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '16'
+        trap: partial-step
+        feedback: This is f(6), the value at the mean of the inputs 2, 4 and 12. Go on to x = 0.
+      - value: '34'
+        trap: lost-sign
+        feedback: f rises by 3 for each step of 1, so going left from 6 to 0 takes 18 away.
+      - value: '3'
+        trap: partial-step
+        feedback: This is the slope. The question asks for the value of f at 0.
+    explanation:
+    - type: paragraph
+      text: For a line, the three values add to three times the value at the mean input, 6. So \(f(6) = 16\).
+    - type: paragraph
+      text: From \(x = 6\) to \(x = 10\) the value rises by 12, so the slope is 3.
+    - type: math-display
+      tex: f(0) = 16 - 6 \cdot 3 = -2
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s27
+  - id: sat-m-a-02-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/scarves.svg
+      sha256: b81625e5c398126011cef260466cb2a39f15cf9c65176a544f876dd4a0bdf011
+      alt: A line graph of the length of two scarves over four days of knitting.
+      long_description: 'The horizontal axis shows time (days) and the vertical axis length (centimeters), from 0 to 60. Blue scarf by time (days): 0: 30; 1: 35; 2: 40; 3: 45; 4: 50. Gray scarf by time (days): 0: 10; 1: 20; 2: 30; 3: 40; 4: 50.'
+      caption: The length, in centimeters, of two scarves at the end of each day.
+    - type: paragraph
+      text: The graph shows the lengths of two scarves that are being knitted. Each scarf keeps growing at the same rate.
+    - type: paragraph
+      text: At the end of which day is the gray scarf 45 centimeters longer than the blue scarf?
+    answer:
+      kind: numeric
+      accept:
+      - '13'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '9'
+        trap: partial-step
+        feedback: This gains 45 centimeters from nothing, but the gray scarf starts shorter and has to catch up first.
+      - value: '5'
+        trap: lost-sign
+        feedback: This takes the gray scarf to start longer than the blue one. It starts shorter.
+      - value: '4'
+        feedback: This is when the two are equally long. The gray scarf is 45 centimeters ahead later.
+    explanation:
+    - type: paragraph
+      text: Gray minus blue starts at −20 and grows by 5 each day.
+    - type: math-display
+      tex: 5d - 20 = 45, \quad d = 13
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s28
+  - id: sat-m-a-02-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of the linear function \(f\) has slope \(-4\), crosses the x-axis at \((a, 0)\) and crosses the y-axis at \((0, b)\). The sum \(a + b\) is 35.
+    - type: paragraph
+      text: What is the value of \(f(2)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '27'
+        trap: rate-start
+        feedback: 35 was used as b, but 35 is the sum of a and b.
+      - value: '7'
+        trap: partial-step
+        feedback: This is a, where the graph crosses the x-axis. The question asks for f(2).
+      - value: '-1'
+        trap: input-output
+        feedback: This has a four times b. A slope of −4 makes the height b four times the distance a.
+    explanation:
+    - type: paragraph
+      text: A slope of −4 means the line falls b units while it moves a units, so b = 4a.
+    - type: math-display
+      tex: a + 4a = 35, \quad a = 7, \quad b = 28
+    - type: math-display
+      tex: f(2) = -4(2) + 28 = 20
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s29
+  - id: sat-m-a-02-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For the linear function \(f\), the solutions of \(f(x) > 0\) are exactly the values of \(x\) with \(x < 8\). Also, \(f(2) = 9\).
+    - type: paragraph
+      text: What is the value of \(f(0)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '8'
+        trap: input-output
+        feedback: 8 is the input where f is 0. f(0) is the value at the input 0.
+      - value: '6'
+        trap: lost-sign
+        feedback: The function falls as x grows, so going back from 2 to 0 raises the value.
+      - value: '11.25'
+        feedback: The drop of 9 happens between x = 2 and x = 8, which is 6 units, not 8.
+    explanation:
+    - type: paragraph
+      text: The sign changes at 8, so \(f(8) = 0\). The slope is \(\frac{0 - 9}{8 - 2} = -\frac{3}{2}\).
+    - type: math-display
+      tex: f(0) = 9 + 2 \cdot \frac{3}{2} = 12
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s30
+  - id: sat-m-a-02-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives values of the linear function \(f\), where \(k\) is a constant.
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      rows:
+      - - \(k\)
+        - \(11\)
+      - - \(k + 4\)
+        - \(23\)
+      - - \(k + 10\)
+        - \(m\)
+    - type: paragraph
+      text: What is the value of \(m\)?
+    answer:
+      kind: numeric
+      accept:
+      - '41'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '35'
+        trap: partial-step
+        feedback: This repeats the change of the first step, but the second step is 6 units of x, not 4.
+      - value: '29'
+        trap: partial-step
+        feedback: f changes by 3 for each unit of x, so 6 units add more than 6.
+      - value: '53'
+        feedback: The 10 is counted from k, where f is 11, not from k + 4.
+    explanation:
+    - type: paragraph
+      text: Over 4 units the value rises by 12, a rate of 3. The constant k never matters.
+    - type: math-display
+      tex: m = 23 + 6 \cdot 3 = 41
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s31
+  - id: sat-m-a-02-s32
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A block of ice in a cooler weighed 18 pounds 45 minutes after it was put in, and 16 pounds 2 hours after it was put in. The block loses weight at a constant rate.
+    - type: paragraph
+      text: How many hours after it was put in does the block weigh 13.2 pounds?
+    answer:
+      kind: numeric
+      accept:
+      - '3.75'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        trap: rate-start
+        feedback: This takes 18 pounds as the weight when the block was put in. It weighed 18 pounds 45 minutes later.
+      - value: '1.75'
+        trap: partial-step
+        feedback: This is the time after the 2-hour mark. Add the 2 hours.
+      - value: '225'
+        trap: partial-step
+        feedback: This is the time in minutes. The question asks for hours.
+    explanation:
+    - type: paragraph
+      text: The two weights are \(1.25\) hours apart, so the block loses \(\frac{2}{1.25} = 1.6\) pounds an hour.
+    - type: paragraph
+      text: From 16 pounds it has 2.8 pounds more to lose.
+    - type: math-display
+      tex: 2 + \frac{2.8}{1.6} = 3.75
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_02:s32

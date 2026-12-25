@@ -191,3 +191,27 @@ def words(q: Printed, index: int, pattern: str) -> tuple[str, ...]:
     if not found:
         raise ValueError(f"unexpected text: {q.stem[index]['text']!r}")
     return found.groups()
+
+
+def page(q, *patterns: str) -> list[re.Match]:
+    """For a machine check of a hand-written item: each paragraph of the stem, whole, against its
+    pattern. A pattern leaves open only the numbers the check reads, so a question that asks
+    something else is refused."""
+    texts = [block["text"] for block in q.stem if block["type"] == "paragraph"]
+    found = [re.fullmatch(pattern, text) for pattern, text in zip(patterns, texts)]
+    if len(texts) != len(patterns) or not all(found):
+        raise ValueError(f"unknown question: {texts}")
+    return found
+
+
+def drawn_points(q) -> list[tuple[Fraction, Fraction]]:
+    """The points a figure's long description names, in its order."""
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    words = figure["long_description"].replace("\u2212", "-")
+    return [(Fraction(x), Fraction(y)) for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", words)]
+
+
+def cells(q) -> list[list[str]]:
+    """A table's rows, each cell without its \\( and \\)."""
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    return [[cell[2:-2] for cell in row] for row in rows]

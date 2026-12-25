@@ -1406,6 +1406,416 @@ def _crossing(q) -> str:
     return found
 
 
+def _meet(first, second) -> tuple[Fraction, Fraction]:
+    """Where two lines a x + b y = c cross, by determinants."""
+    (a, b, c), (d, e, f) = first, second
+    det = a * e - d * b
+    if not det:
+        raise ValueError("the two lines do not cross at one point")
+    return (c * e - f * b) / det, (a * f - d * c) / det
+
+
+def _drawn(figure_words: str) -> list[tuple[Fraction, Fraction]]:
+    """(slope, intercept) of each line a long description names, a sentence to a line."""
+    found = []
+    for sentence in figure_words.replace("−", "-").split(". "):
+        points = [(int(x), int(y)) for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", sentence)]
+        if len(points) < 3:
+            continue
+        (x0, y0), (x1, y1) = points[:2]
+        if x1 == x0:
+            raise ValueError("an upright line")
+        slope = Fraction(y1 - y0, x1 - x0)
+        if any(y - y0 != slope * (x - x0) for x, y in points):
+            raise ValueError("the points named are not on one line")
+        found.append((slope, y0 - slope * x0))
+    return found
+
+
+def _lines_of(q, count: int) -> list[tuple[Fraction, Fraction]]:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    lines = _drawn(figure["long_description"])
+    if len(lines) != count:
+        raise ValueError(f"{count} lines are expected")
+    return lines
+
+
+def _verdict(q) -> str:
+    """s09: slopes and intercepts of the two drawn lines."""
+    common.page(
+        q,
+        r"The two lines go on without end in the same directions\. How many solutions "
+        r"does the system have\?",
+    )
+    (m, k), (n, j) = _lines_of(q, 2)
+    verdict = "Exactly one" if m != n else "Zero" if k != j else "Infinitely many"
+    (found,) = [i for i, content in q.options.items() if plain_text(content) == verdict]
+    return found
+
+
+def _two_columns(q) -> Fraction:
+    """s10: each column of the table is fitted as a line, and the two lines are crossed."""
+    common.page(
+        q,
+        r"The table gives points on the two lines of a system of linear equations\.",
+        r"What is the value of \\\(y\\\) in the solution to the system\?",
+    )
+    rows = [[Fraction(cell) for cell in row] for row in common.cells(q)]
+    lines = []
+    for column in (1, 2):
+        (x0, y0), (x1, y1) = [(row[0], row[column]) for row in rows[:2]]
+        slope = (y1 - y0) / (x1 - x0)
+        if any(row[column] != y0 + slope * (row[0] - x0) for row in rows):
+            raise ValueError("a column is not a line")
+        lines.append((-slope, Fraction(1), y0 - slope * x0))
+    return _meet(*lines)[1]
+
+
+def _holds_point(q) -> str:
+    """s11: the option whose two equations cross at the printed point."""
+    (match,) = common.page(
+        q,
+        r"Which system of equations has \\\(\(x, y\) = \((-?\d+), (-?\d+)\)\\\) as its "
+        r"solution\?",
+    )
+    point = (Fraction(match[1]), Fraction(match[2]))
+    (found,) = [
+        ident
+        for ident, content in q.options.items()
+        if _meet(*(_coefficients(tex) for tex in formulas(content))) == point
+    ]
+    return found
+
+
+def _songs(q) -> str:
+    """s12: the two counts by trial, then the option that gives that pair and no other."""
+    (first, _) = common.page(
+        q,
+        r"Lena has (\d+) more songs on a playlist than Marco has on his, and the two playlists "
+        r"have \d+ songs in all\.",
+        r"Which system gives Lena's number of songs, \\\(L\\\), and Marco's, \\\(M\\\)\?",
+    )
+    total = int(re.search(r"have (\d+) songs", first[0])[1])
+    (counts,) = [
+        (lena, total - lena) for lena in range(total + 1) if lena - (total - lena) == int(first[1])
+    ]
+
+    def gives(tex: str) -> tuple[Fraction, Fraction, Fraction]:
+        left, right = mathread.read_equation(tex)
+
+        def gap(lena: int, marco: int) -> Fraction:
+            return common.value(left, L=lena, M=marco) - common.value(right, L=lena, M=marco)
+
+        base = gap(0, 0)
+        return gap(1, 0) - base, gap(0, 1) - base, -base
+
+    def crosses_there(content) -> bool:
+        (a, b, c), (d, e, f) = (gives(tex) for tex in formulas(content))
+        return a * e != d * b and _meet((a, b, c), (d, e, f)) == counts
+
+    (found,) = [ident for ident, content in q.options.items() if crosses_there(content)]
+    return found
+
+
+def _greater(q) -> Fraction:
+    """s13: every pair of whole numbers with the sum."""
+    (match,) = common.page(
+        q,
+        r"The sum of two numbers is (\d+), and their difference is (\d+)\. What is the greater "
+        r"number\?",
+    )
+    total, apart = int(match[1]), int(match[2])
+    return common.only({Fraction(a) for a in range(-200, 201) if a - (total - a) == apart})
+
+
+def _loads(q) -> Fraction:
+    """s14: every weight of a box in half pounds, against the two bars."""
+    (made, _) = common.page(
+        q,
+        r"Load A is (\d+) small boxes and 1 large box\. Load B is 1 small box and 1 large box\. "
+        r"Every small box weighs the same, and so does every large box\.",
+        r"How many pounds does a small box weigh\?",
+    )
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    heavy, light = map(int, re.search(r"A: (\d+); B: (\d+)\.", figure["long_description"]).groups())
+    halves = [Fraction(k, 2) for k in range(2 * light + 1)]
+    return common.only({s for s in halves if int(made[1]) * s + (light - s) == heavy})
+
+
+def _put_in(q) -> str:
+    """s15: the option that is the second equation with the first put for y, term for term."""
+    common.page(q, r"Which equation results from putting the first equation into the second\?")
+    first, second = formulas(q.stem[:2])
+    _, rule = mathread.read_equation(first)
+    left, right = mathread.read_equation(second)
+
+    def wanted(x: int) -> Fraction:
+        y = common.value(rule, x=x)
+        return common.value(left, x=x, y=y) - common.value(right, x=x, y=y)
+
+    def made(tex: str) -> bool:
+        if "y" in tex:
+            return False
+        one, two = mathread.read_equation(tex)
+        return all(common.value(one, x=x) - common.value(two, x=x) == wanted(x) for x in (0, 1, 7))
+
+    (found,) = [i for i, content in q.options.items() if made(formulas(content)[0])]
+    return found
+
+
+def _one_change(q) -> Fraction:
+    """s16: the system is solved before and after the change."""
+    (said,) = common.page(
+        q,
+        r"In this system, the number (\d+) is changed to (\d+), and nothing else is changed\. "
+        r"By how much does the value of \\\(y\\\) in the solution decrease\?",
+    )
+    first, second = (
+        _coefficients(block["tex"]) for block in q.stem if block["type"] == "math-display"
+    )
+    if first[2] != int(said[1]):
+        raise ValueError("the number changed is not in the first equation")
+    before = _meet(first, second)[1]
+    return before - _meet((first[0], first[1], Fraction(int(said[2]))), second)[1]
+
+
+def _drawn_and_written(q) -> Fraction:
+    """s17: the drawn line crossed with the printed one."""
+    (match,) = common.page(
+        q,
+        r"The graph shows one equation of a system\. The other equation is \\\((.+?)\\\)\. What "
+        r"is the value of \\\(y\\\) in the solution\?",
+    )
+    ((slope, start),) = _lines_of(q, 1)
+    return _meet((-slope, Fraction(1), start), _coefficients(match[1]))[1]
+
+
+def _first_slip(q) -> str:
+    """s18: the first written step that is false at the solution of the system."""
+    texts = [block["text"] for block in q.stem]
+    opening = re.fullmatch(
+        r"A student solves the system \\\((.+?)\\\) and \\\((.+?)\\\) and writes these steps\.",
+        texts[0],
+    )
+    if not opening or texts[-1] != "In which step does the first mistake appear?":
+        raise ValueError("another question than the one this check answers")
+    x, y = _meet(_coefficients(opening[1]), _coefficients(opening[2]))
+    for number, text in enumerate(texts[1:-1], 1):
+        if not text.startswith(f"Step {number}: "):
+            raise ValueError("the steps are not in order")
+        for tex in re.findall(r"\\\((.+?)\\\)", text):
+            left, right = mathread.read_equation(tex)
+            if common.value(left, x=x, y=y) != common.value(right, x=x, y=y):
+                (found,) = [i for i, c in q.options.items() if plain_text(c) == f"Step {number}"]
+                return found
+    raise ValueError("no step is false")
+
+
+def _which_drawn(q) -> str:
+    """s19: the option whose two lines are the two drawn ones."""
+    common.page(q, r"Which system of equations is graphed\?")
+    drawn = sorted(_lines_of(q, 2))
+
+    def written(content) -> list[tuple[Fraction, Fraction]]:
+        equations = re.fullmatch(r"\\\((.+?)\\\) and \\\((.+?)\\\)", content[0]["text"]).groups()
+        return sorted((-a / b, c / b) for a, b, c in map(_coefficients, equations))
+
+    (found,) = [ident for ident, content in q.options.items() if written(content) == drawn]
+    return found
+
+
+def _rods(q) -> Fraction:
+    """s20: the rods of each row are counted from the description, then every length tried."""
+    (match,) = common.page(
+        q,
+        r"Row AB is (\d+) centimeters long and row CD is (\d+) centimeters long\. What is the "
+        r"value of \\\(a\\\)\?",
+    )
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    top, bottom = figure["long_description"].split("Row CD")
+    rows = [
+        (len(re.findall(r"rod of length a\b", part)), len(re.findall(r"rod of length b\b", part)))
+        for part in (top, bottom)
+    ]
+    lengths = [Fraction(k, 2) for k in range(1, 80)]
+    return common.only(
+        {
+            a
+            for a in lengths
+            for b in lengths
+            if all(n * a + m * b == int(match[i]) for i, (n, m) in enumerate(rows, 1))
+        }
+    )
+
+
+def _fractions(q) -> Fraction:
+    """s21: determinants of the two printed equations."""
+    common.page(q, r"What is the value of \\\(y\\\) in the solution to this system\?")
+    return _meet(*(_coefficients(tex) for tex in formulas(q.stem[:2])))[1]
+
+
+def _pens(q) -> Fraction:
+    """s22: every whole price of a pen."""
+    (made, _) = common.page(
+        q,
+        r"A notebook costs \$(\d+) more than a pen\. Ivan paid \$(\d+) for (\d+) pens and "
+        r"(\d+) notebooks\.",
+        r"What is the price, in dollars, of a notebook\?",
+    )
+    more, paid, pens, books = (int(made[i]) for i in range(1, 5))
+    return common.only(
+        {Fraction(p + more) for p in range(paid) if pens * p + books * (p + more) == paid}
+    )
+
+
+def _exact_crossing(q) -> Fraction:
+    """s23: the two drawn lines crossed by determinants."""
+    common.page(
+        q,
+        r"What is the value of \\\(x\\\) in the solution to the system\? Give it "
+        r"exactly\.",
+    )
+    return _meet(*((-m, Fraction(1), k) for m, k in _lines_of(q, 2)))[0]
+
+
+def _both_positive(q) -> str:
+    """s24: the system is solved at each quarter of k, and each option is tried there."""
+    common.page(
+        q,
+        r"In this system, \\\(k\\\) is a constant\. In its solution both \\\(x\\\) and \\\(y\\\) "
+        r"are positive\. Which describes all possible values of \\\(k\\\)\?",
+    )
+    values = [Fraction(n, 4) for n in range(-80, 81)]
+    positive = [
+        all(v > 0 for v in _meet(*(_coefficients(tex, k=k) for tex in formulas(q.stem[:2]))))
+        for k in values
+    ]
+
+    (found,) = [
+        ident
+        for ident, content in q.options.items()
+        if [common.holds(formulas(content)[0], k=k) for k in values] == positive
+    ]
+    return found
+
+
+def _wind(q) -> Fraction:
+    """s25: every whole speed of the airplane and of the wind."""
+    (trip, _) = common.page(
+        q,
+        r"An airplane flies (\d+) miles with the wind behind it in (\d+) hours\. It flies the "
+        r"same \1 miles back against the wind in (\d+) hours\.",
+        r"The wind adds its speed to the airplane's own speed on the way there and takes it "
+        r"away on the way back\. Both speeds are constant\. What is the speed of the wind, in "
+        r"miles per hour\?",
+    )
+    miles, there, back = (int(trip[i]) for i in (1, 2, 3))
+    return common.only(
+        {
+            Fraction(wind)
+            for plane in range(1, 601)
+            for wind in range(plane)
+            if (plane + wind) * there == miles == (plane - wind) * back
+        }
+    )
+
+
+def _contest(q) -> Fraction:
+    """s26: every number of right answers among the ones that were answered."""
+    (rules, scored) = common.page(
+        q,
+        r"A contest has (\d+) questions\. A right answer earns (\d+) points, a wrong answer "
+        r"loses (\d+) point and a blank earns nothing\.",
+        r"Jo left (\d+) questions blank and scored (\d+) points\. How many questions did Jo "
+        r"answer right\?",
+    )
+    answered = int(rules[1]) - int(scored[1])
+    return common.only(
+        {
+            Fraction(right)
+            for right in range(answered + 1)
+            if int(rules[2]) * right - int(rules[3]) * (answered - right) == int(scored[2])
+        }
+    )
+
+
+def _always(q) -> str:
+    """s27: the system is solved at several k, and each statement is tried at every one."""
+    common.page(
+        q,
+        r"In this system, \\\(k\\\) is a constant\. Which statement about the solution "
+        r"\\\(\(x, y\)\\\) is true for every value of \\\(k\\\)\?",
+    )
+    solved = [
+        (k, *_meet(*(_coefficients(tex, k=Fraction(k)) for tex in formulas(q.stem[:2]))))
+        for k in range(-5, 6)
+    ]
+
+    def always(tex: str) -> bool:
+        left, right = mathread.read_equation(tex)
+        return all(
+            common.value(left, x=x, y=y, k=k) == common.value(right, x=x, y=y, k=k)
+            for k, x, y in solved
+        )
+
+    (found,) = [i for i, content in q.options.items() if always(formulas(content)[0])]
+    return found
+
+
+def _roof(q) -> Fraction:
+    """s28: the three corners of the triangle, and the area from their coordinates."""
+    common.page(
+        q,
+        r"The two lines and the x-axis make a triangle\. The area of a triangle is half its base "
+        r"times its height\. What is the area of this triangle\?",
+    )
+    lines = [(-m, Fraction(1), k) for m, k in _lines_of(q, 2)]
+    ground = (Fraction(0), Fraction(1), Fraction(0))
+    (ax, ay), (bx, by), (cx, cy) = (
+        _meet(lines[0], ground),
+        _meet(lines[1], ground),
+        _meet(*lines),
+    )
+    return abs(ax * (by - cy) + bx * (cy - ay) + cx * (ay - by)) / 2
+
+
+def _nuts(q) -> Fraction:
+    """s29: every weight of cashews in quarter pounds against the worth of the mix."""
+    (made, _) = common.page(
+        q,
+        r"A shop mixes cashews and raisins at these prices to make (\d+) pounds of a mix\. The "
+        r"whole mix is worth as much as the cashews and raisins in it, and that comes to "
+        r"\$(\d+) for each pound of mix\.",
+        r"How many pounds of cashews are in the mix\?",
+    )
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    prices = {kind: int(price.lstrip("$")) for kind, price in table["rows"]}
+    pounds, worth = int(made[1]), int(made[2])
+    return common.only(
+        {
+            c
+            for c in (Fraction(n, 4) for n in range(4 * pounds + 1))
+            if prices["Cashews"] * c + prices["Raisins"] * (pounds - c) == worth * pounds
+        }
+    )
+
+
+def _lowered(q) -> Fraction:
+    """s30: how far down line m goes before it crosses line n on the x-axis."""
+    common.page(
+        q,
+        r"Line \\\(m\\\) is moved straight down until it crosses line \\\(n\\\) on the x-axis\. "
+        r"How many units down is it moved\?",
+    )
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    words = figure["long_description"]
+    if not 0 < words.find("line m passes") < words.find("line n passes"):
+        raise ValueError("the lines are not named in this order")
+    (m, k), (n, j) = _lines_of(q, 2)
+    ground = -j / n
+    return common.only({d for d in (Fraction(i, 4) for i in range(65)) if m * ground + k - d == 0})
+
+
 CHECKS = {
     "s02": _completes,
     "s03": _rental,
@@ -1414,6 +1824,28 @@ CHECKS = {
     "s05": _one_line,
     "s06": _table_line,
     "s08": _constants_from_solution,
+    "s09": _verdict,
+    "s10": _two_columns,
+    "s11": _holds_point,
+    "s12": _songs,
+    "s13": _greater,
+    "s14": _loads,
+    "s15": _put_in,
+    "s16": _one_change,
+    "s17": _drawn_and_written,
+    "s18": _first_slip,
+    "s19": _which_drawn,
+    "s20": _rods,
+    "s21": _fractions,
+    "s22": _pens,
+    "s23": _exact_crossing,
+    "s24": _both_positive,
+    "s25": _wind,
+    "s26": _contest,
+    "s27": _always,
+    "s28": _roof,
+    "s29": _nuts,
+    "s30": _lowered,
 }
 
 

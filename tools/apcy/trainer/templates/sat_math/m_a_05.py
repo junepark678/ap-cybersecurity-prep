@@ -1314,6 +1314,412 @@ def _between_lines(q) -> Fraction:
     return Fraction(sum(1 for k in range(-200, 201) if min(ends) <= k <= max(ends)))
 
 
+_GRID = [Fraction(n, 4) for n in range(-200, 201)]
+
+
+def _figure(q) -> str:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    return figure["long_description"].replace("−", "-")
+
+
+def _named(words: str) -> list[list[tuple[int, int]]]:
+    """The points of each sentence of a long description that names a line."""
+    found = [
+        [(int(x), int(y)) for x, y in re.findall(r"\((-?\d+), (-?\d+)\)", sentence)]
+        for sentence in words.split(". ")
+    ]
+    return [points for points in found if points]
+
+
+def _through(points: list[tuple[int, int]]) -> tuple[Fraction, Fraction]:
+    (x0, y0), (x1, y1) = points[0], points[-1]
+    slope = Fraction(y1 - y0, x1 - x0)
+    if any(y - y0 != slope * (x - x0) for x, y in points):
+        raise ValueError("the points named are not on one line")
+    return slope, y0 - slope * x0
+
+
+def _text(content) -> str:
+    (block,) = content
+    return block.get("tex", block.get("text"))
+
+
+def _tables(q) -> str:
+    """s08: every row of each table is put into the inequality."""
+    (asked,) = c.page(
+        q,
+        r"Which table gives three pairs \\\(\(x, y\)\\\) that are all solutions of "
+        r"\\\((.+?)\\\)\?",
+    )
+
+    def all_hold(content) -> bool:
+        (table,) = content
+        return len(table["rows"]) == 3 and all(
+            c.holds(asked[1], x=Fraction(x[2:-2]), y=Fraction(y[2:-2])) for x, y in table["rows"]
+        )
+
+    (found,) = [ident for ident, content in q.options.items() if all_hold(content)]
+    return found
+
+
+def _all_positive(q) -> str:
+    """s09: each inequality is tried at small, middle and large positive numbers."""
+    c.page(q, r"Which inequality is true for every positive number \\\(x\\\)\?")
+    values = [Fraction(1, 1000), *(x for x in _GRID if x > 0), Fraction(10**6)]
+    return _one_option(q, lambda tex: all(c.holds(tex, x=x) for x in values))
+
+
+def _canvases(q) -> str:
+    """s10: the statement that reads the printed pair, small first, and spends the hours."""
+    (story, asked) = c.page(
+        q,
+        r"Painting a small canvas takes Noor (\d+) hours, and painting a large one takes (\d+) "
+        r"hours\. She has at most (\d+) hours, so \\\(\1s \+ \2g \\le \3\\\), where \\\(s\\\) "
+        r"and \\\(g\\\) are the numbers of small and large canvases\.",
+        r"What does the solution \\\(\(s, g\) = \((\d+), (\d+)\)\\\) mean\?",
+    )
+    small, large, hours = (int(story[i]) for i in (1, 2, 3))
+    s, g = int(asked[1]), int(asked[2])
+    if g or small * s + large * g != hours:
+        raise ValueError("the pair does not use all the hours on small canvases")
+    wanted = f"Noor can paint {s} small canvases and no large ones, using all {hours} hours."
+    (found,) = [ident for ident, content in q.options.items() if _text(content) == wanted]
+    return found
+
+
+def _wrong_step(q) -> str:
+    """s11: each step is compared with the printed inequality at many numbers."""
+    texts = [block["text"] for block in q.stem]
+    opening = re.fullmatch(r"A student solves \\\((.+?)\\\) and writes these steps\.", texts[0])
+    if not opening or texts[-1] != "Which step is the first mistake?":
+        raise ValueError("another question than the one this check answers")
+    truth = [c.holds(opening[1], x=x) for x in _GRID]
+    for number, text in enumerate(texts[1:-1], 1):
+        claim = re.fullmatch(rf"Step {number}: So \\\((-?\d+)\\\) is a solution\.", text)
+        if claim:
+            right = c.holds(opening[1], x=int(claim[1]))
+        else:
+            (tex,) = re.fullmatch(rf"Step {number}: \\\((.+?)\\\)", text).groups()
+            right = [c.holds(tex, x=x) for x in _GRID] == truth
+        if not right:
+            (found,) = [i for i, k in q.options.items() if _text(k) == f"Step {number}"]
+            return found
+    raise ValueError("no step is wrong")
+
+
+def _greatest_y(q) -> Fraction:
+    """s12: every whole y at the printed x."""
+    (asked,) = c.page(
+        q,
+        r"For the inequality \\\((.+?)\\\), what is the greatest integer value of \\\(y\\\) for "
+        r"which \\\(\((-?\d+), y\)\\\) is a solution\?",
+    )
+    x = int(asked[2])
+    return Fraction(max(y for y in range(-200, 201) if c.holds(asked[1], x=x, y=y)))
+
+
+def _outside(q) -> str:
+    """s13: the one point that is not on the shaded side of the described solid line."""
+    c.page(q, r"Which point is not a solution of the inequality\?")
+    words = _figure(q)
+    if "solid line" not in words or "region below" not in words:
+        raise ValueError("another figure than the one this check reads")
+    ((slope, start),) = (_through(points) for points in _named(words))
+
+    def outside(tex: str) -> bool:
+        x, y = map(int, re.fullmatch(r"\((-?\d+), (-?\d+)\)", tex).groups())
+        return y > slope * x + start
+
+    return _one_option(q, outside)
+
+
+def _length(q) -> Fraction:
+    """s14: every length in half centimeters against the perimeter."""
+    (limit, _) = c.page(
+        q,
+        r"The perimeter of the rectangle is at most (\d+) centimeters\.",
+        r"What is the greatest possible value of \\\(L\\\)\?",
+    )
+    side = int(re.search(r"right side is labeled (\d+)", _figure(q))[1])
+    return max(
+        length
+        for length in (Fraction(n, 2) for n in range(1, 400))
+        if 2 * length + 2 * side <= int(limit[1])
+    )
+
+
+def _strip_graph(q) -> str:
+    """s15: the system that holds at exactly the points between the two described lines."""
+    c.page(q, r"Which system of inequalities is graphed\?")
+    words = _figure(q)
+    if "below the solid line and above the dashed line" not in words:
+        raise ValueError("another figure than the one this check reads")
+    flat, slanted = (_through(points) for points in _named(words))
+    values = [Fraction(n, 2) for n in range(-10, 13)]
+
+    def shaded(x, y) -> bool:
+        return y <= flat[1] and y > slanted[0] * x + slanted[1]
+
+    def fits(first: str, second: str) -> bool:
+        return all(
+            (c.holds(first, x=x, y=y) and c.holds(second, x=x, y=y)) == shaded(x, y)
+            for x in values
+            for y in values
+        )
+
+    return _one_option(q, fits)
+
+
+def _doubled_point(q) -> str:
+    """s16: each value is put into both inequalities."""
+    (asked, _) = c.page(
+        q,
+        r"The point \\\(\(a, 2a\)\\\) is a solution of the system \\\((.+?)\\\) and "
+        r"\\\((.+?)\\\)\.",
+        r"Which could be the value of \\\(a\\\)\?",
+    )
+
+    def fits(tex: str) -> bool:
+        a = Fraction(tex)
+        return all(c.holds(asked[i], x=a, y=2 * a) for i in (1, 2))
+
+    return _one_option(q, fits)
+
+
+def _seats(q) -> Fraction:
+    """s17: tables are added one at a time until everyone has a seat."""
+    (story, _) = c.page(
+        q,
+        r"A club has to seat (\d+) people at a dinner\. Two head tables seat (\d+) people each, "
+        r"and every other table seats (\d+)\.",
+        r"What is the least number of other tables the club needs\?",
+    )
+    people, head, each = (int(story[i]) for i in (1, 2, 3))
+    return Fraction(next(n for n in range(people) if 2 * head + each * n >= people))
+
+
+def _copies(q) -> Fraction:
+    """s18: both bills are worked out for one number of copies after another."""
+    c.page(
+        q,
+        r"Two companies print a yearbook\. The table shows what each one charges\.",
+        r"What is the least number of copies for which company B costs less than company A\?",
+    )
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    if table["columns"] != ["Company", "Set-up fee", "Price of each copy"]:
+        raise ValueError("another table")
+    bill = {name: (Fraction(fee[1:]), Fraction(price[1:])) for name, fee, price in table["rows"]}
+    (fee_a, each_a), (fee_b, each_b) = bill["A"], bill["B"]
+    return Fraction(next(n for n in range(10000) if fee_b + each_b * n < fee_a + each_a * n))
+
+
+def _trees(q) -> str:
+    """s19: each system against the two sentences at every pair of counts."""
+    (story, _) = c.page(
+        q,
+        r"A farmer will plant \\\(r\\\) apple trees and \\\(t\\\) pear trees: no more than (\d+) "
+        r"trees in all, and at least twice as many pear trees as apple trees\.",
+        r"Which system of inequalities describes this\?",
+    )
+    total = int(story[1])
+    counts = [(r, t) for r in range(total + 6) for t in range(total + 6)]
+
+    def fits(first: str, second: str) -> bool:
+        return all(
+            (c.holds(first, r=r, t=t) and c.holds(second, r=r, t=t))
+            == (r + t <= total and t >= 2 * r)
+            for r, t in counts
+        )
+
+    return _one_option(q, fits)
+
+
+def _fourth_month(q) -> Fraction:
+    """s20: the mean of the four months for one April after another."""
+    (wish, _) = c.page(
+        q,
+        r"Ravi wants the mean amount saved over the four months from January through April to "
+        r"be at least \$(\d+)\.",
+        r"What is the least amount, in dollars, that Ravi can save in April\?",
+    )
+    saved = re.search(r"Saved: Jan: (\d+); Feb: (\d+); Mar: (\d+)\.", _figure(q))
+    months = [int(value) for value in saved.groups()]
+    return Fraction(next(a for a in range(1000) if Fraction(sum(months) + a, 4) >= int(wish[1])))
+
+
+def _setting(q) -> Fraction:
+    """s21: every whole setting is tried against every plant."""
+    (_, story) = c.page(
+        q,
+        r"The table shows the lowest and highest air temperatures that three plants in a "
+        r"greenhouse can stand\.",
+        r"The thermostat of the greenhouse takes whole degrees only, and the air can be up to "
+        r"([\d.]+) degrees above or below the setting\. What is the greatest setting, in degrees "
+        r"Celsius, at which the air always suits all three plants\?",
+    )
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    if table["columns"] != ["Plant", "Lowest (°C)", "Highest (°C)"]:
+        raise ValueError("another table")
+    swing = Fraction(story[1])
+    limits = [(int(low), int(high)) for _, low, high in table["rows"]]
+    return Fraction(
+        max(
+            n
+            for n in range(100)
+            if all(low <= n - swing and n + swing <= high for low, high in limits)
+        )
+    )
+
+
+def _negative_factor(q) -> str:
+    """s22: each option against the inequality at several negative k."""
+    (given, _) = c.page(
+        q,
+        r"In the inequality \\\((.+?)\\\), \\\(k\\\) is a constant and \\\(k < 0\\\)\.",
+        r"Which describes all solutions of the inequality\?",
+    )
+    pairs = [(x, Fraction(k, 2)) for k in range(-9, 0) for x in _GRID]
+    truth = [c.holds(given[1], x=x, k=k) for x, k in pairs]
+    return _one_option(q, lambda tex: [c.holds(tex, x=x, k=k) for x, k in pairs] == truth)
+
+
+def _never_true(q) -> Fraction:
+    """s23: quarters are tried for k, each against values of x far apart."""
+    (given, _) = c.page(
+        q,
+        r"In the inequality \\\((.+?)\\\), \\\(k\\\) is a constant\.",
+        r"What is the greatest value of \\\(k\\\) for which the inequality has no solution\?",
+    )
+    values = (-1000, -7, 0, 7, 1000)
+    found = max(
+        Fraction(n, 4)
+        for n in range(-400, 401)
+        if not any(c.holds(given[1], x=Fraction(x), k=Fraction(n, 4)) for x in values)
+    )
+    if not all(c.holds(given[1], x=Fraction(x), k=found + Fraction(1, 4)) for x in values):
+        raise ValueError("the inequality does not turn on k alone")
+    return found
+
+
+def _stretch(q) -> Fraction:
+    """s24: the whole x between the two described lines at the printed height."""
+    (_, asked) = c.page(
+        q,
+        r"Dana earns money babysitting, \\\(x\\\) hours, and walking dogs, \\\(y\\\) hours, and "
+        r"has two goals\. The shaded region, with its boundary lines, shows all pairs "
+        r"\\\(\(x, y\)\\\) that meet both goals\.",
+        r"Dana walks dogs for exactly (\d+) hours\. How many different whole numbers of hours "
+        r"of babysitting meet both goals\?",
+    )
+    words = _figure(q)
+    if "between the two lines, to the right of where they cross" not in words:
+        raise ValueError("another figure than the one this check reads")
+    y = int(asked[1])
+    ends = sorted((y - start) / slope for slope, start in map(_through, _named(words)))
+    return Fraction(sum(ends[0] <= x <= ends[1] for x in range(0, 30)))
+
+
+def _paired_values(q) -> Fraction:
+    """s25: every whole k is put into both inequalities."""
+    (given, _) = c.page(
+        q,
+        r"The point \\\(\(k, k \+ 4\)\\\) is a solution of the system \\\((.+?)\\\) and "
+        r"\\\((.+?)\\\), and \\\(k\\\) is an integer\.",
+        r"How many values can \\\(k\\\) have\?",
+    )
+    return Fraction(
+        sum(all(c.holds(given[i], x=k, y=k + 4) for i in (1, 2)) for k in range(-200, 201))
+    )
+
+
+def _blocks(q) -> Fraction:
+    """s26: every pair of counts of at least one each."""
+    (story, _) = c.page(
+        q,
+        r"A toy maker builds cars, each from (\d+) blocks, and trains, each from (\d+) blocks\. "
+        r"There are (\d+) blocks, and at least one car and at least one train will be built\. "
+        r"Blocks may be left over\.",
+        r"How many different pairs \(number of cars, number of trains\) can be built\?",
+    )
+    car, train, stock = (int(story[i]) for i in (1, 2, 3))
+    return Fraction(
+        sum(car * m + train * n <= stock for m in range(1, stock + 1) for n in range(1, stock + 1))
+    )
+
+
+def _caterer(q) -> Fraction:
+    """s27: the whole bill in cents for one price after another."""
+    (story, _) = c.page(
+        q,
+        r"A caterer charges \\\(p\\\) dollars for food, then adds a service charge of (\d+)% of "
+        r"\\\(p\\\) and a \$(\d+) setup fee\. A customer can spend at most \$(\d+) in all\.",
+        r"What is the greatest possible value of \\\(p\\\)\?",
+    )
+    rate, fee, most = Fraction(int(story[1]), 100), int(story[2]), int(story[3])
+    return max(
+        p for p in (Fraction(n, 100) for n in range(100 * most)) if p * (1 + rate) + fee <= most
+    )
+
+
+def _three_between(q) -> str:
+    """s28: the whole numbers between k and the bound are counted at each quarter of k."""
+    (given, _) = c.page(
+        q,
+        r"In the system \\\((.+?)\\\) and \\\((.+?)\\\), \\\(k\\\) is a constant\. The system "
+        r"has exactly three integer solutions\.",
+        r"Which describes all possible values of \\\(k\\\)\?",
+    )
+    values = [Fraction(n, 4) for n in range(-12, 33)]
+    truth = [
+        sum(c.holds(given[1], x=x, k=k) and c.holds(given[2], x=x) for x in range(-50, 51)) == 3
+        for k in values
+    ]
+
+    def fits(tex: str) -> bool:
+        if "=" in tex and "\\le" not in tex:
+            left, right = mathread.read_equation(tex)
+            return [c.value(left, k=k) == c.value(right, k=k) for k in values] == truth
+        return [c.holds(tex, k=k) for k in values] == truth
+
+    return _one_option(q, fits)
+
+
+def _some_height(q) -> Fraction:
+    """s29: the whole x at which a height still fits between the two bounds."""
+    c.page(
+        q,
+        r"What is the greatest integer value of \\\(x\\\) in any solution \\\(\(x, y\)\\\) of "
+        r"this system\?",
+    )
+    first, second = formulas(q.stem[:2])
+    heights = [Fraction(n, 2) for n in range(-200, 201)]
+    return Fraction(
+        max(
+            x
+            for x in range(-20, 21)
+            if any(c.holds(first, x=x, y=y) and c.holds(second, x=x, y=y) for y in heights)
+        )
+    )
+
+
+def _corner(q) -> Fraction:
+    """s30: the expression at every half step of the two ranges."""
+    (given, asked) = c.page(
+        q,
+        r"The numbers \\\(x\\\) and \\\(y\\\) satisfy \\\((.+?)\\\) and \\\((.+?)\\\)\.",
+        r"What is the greatest possible value of \\\((.+?)\\\)\?",
+    )
+    expression = mathread.read_expr(asked[1])
+    values = [Fraction(n, 2) for n in range(-40, 41)]
+    return max(
+        c.value(expression, x=x, y=y)
+        for x in values
+        if c.holds(given[1], x=x)
+        for y in values
+        if c.holds(given[2], y=y)
+    )
+
+
 CHECKS = {
     "s02": _region,
     "s03": _table_count,
@@ -1321,4 +1727,27 @@ CHECKS = {
     "s05": _property,
     "s06": _shaded_point,
     "s07": _between_lines,
+    "s08": _tables,
+    "s09": _all_positive,
+    "s10": _canvases,
+    "s11": _wrong_step,
+    "s12": _greatest_y,
+    "s13": _outside,
+    "s14": _length,
+    "s15": _strip_graph,
+    "s16": _doubled_point,
+    "s17": _seats,
+    "s18": _copies,
+    "s19": _trees,
+    "s20": _fourth_month,
+    "s21": _setting,
+    "s22": _negative_factor,
+    "s23": _never_true,
+    "s24": _stretch,
+    "s25": _paired_values,
+    "s26": _blocks,
+    "s27": _caterer,
+    "s28": _three_between,
+    "s29": _some_height,
+    "s30": _corner,
 }

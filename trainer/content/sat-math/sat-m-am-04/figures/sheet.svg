@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="314" viewBox="0 0 400 314" role="img" font-family="sans-serif" font-size="14">
+<title>A sheet of cardboard</title>
+<rect width="400" height="314" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="26" data-xmin="0" data-ymax="8">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A sheet of cardboard</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="P" data-to="A" x1="44" y1="256" x2="96" y2="256"/>
+<line class="segment" data-from="A" data-to="B" x1="96" y1="256" x2="304" y2="256"/>
+<line class="segment" data-from="B" data-to="Q" x1="304" y1="256" x2="356" y2="256"/>
+<line class="segment" data-from="Q" data-to="R" x1="356" y1="256" x2="356" y2="48"/>
+<line class="segment" data-from="R" data-to="S" x1="356" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="S" data-to="P" x1="44" y1="48" x2="44" y2="256"/>
+<line class="segment" data-from="A" data-to="L" x1="96" y1="256" x2="96" y2="204" stroke-dasharray="6 4"/>
+<line class="segment" data-from="L" data-to="K" x1="96" y1="204" x2="44" y2="204" stroke-dasharray="6 4"/>
+<line class="segment" data-from="B" data-to="C" x1="304" y1="256" x2="304" y2="204" stroke-dasharray="6 4"/>
+<line class="segment" data-from="C" data-to="D" x1="304" y1="204" x2="356" y2="204" stroke-dasharray="6 4"/>
+<line class="segment" data-from="E" data-to="F" x1="356" y1="100" x2="304" y2="100" stroke-dasharray="6 4"/>
+<line class="segment" data-from="F" data-to="G" x1="304" y1="100" x2="304" y2="48" stroke-dasharray="6 4"/>
+<line class="segment" data-from="H" data-to="I" x1="96" y1="48" x2="96" y2="100" stroke-dasharray="6 4"/>
+<line class="segment" data-from="I" data-to="J" x1="96" y1="100" x2="44" y2="100" stroke-dasharray="6 4"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<text class="segment-label" data-from="P" data-to="A" x="70" y="274">x</text>
+<text class="segment-label" data-from="B" data-to="Q" x="330" y="274">x</text>
+<text class="segment-label" data-from="Q" data-to="R" x="370" y="156">14</text>
+<text class="segment-label" data-from="R" data-to="S" x="200" y="38">20</text>
+</g>
+<text class="note" x="12" y="304" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>

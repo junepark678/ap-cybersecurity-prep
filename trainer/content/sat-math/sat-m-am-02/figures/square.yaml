@@ -1,0 +1,16 @@
+schema_version: 1
+id: square
+kind: geometry
+title: A square
+scale: 30
+to_scale: false
+points:
+  - {id: A, x: 0, y: 0}
+  - {id: B, x: 5, y: 0}
+  - {id: C, x: 5, y: 5}
+  - {id: D, x: 0, y: 5}
+segments:
+  - {from: A, to: B, label: "√x"}
+  - {from: B, to: C}
+  - {from: C, to: D}
+  - {from: D, to: A}

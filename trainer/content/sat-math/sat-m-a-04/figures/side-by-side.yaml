@@ -1,0 +1,9 @@
+schema_version: 1
+id: side-by-side
+kind: function-graph
+title: Graphs of two equations
+window: {x: [-3, 4], y: [-5, 6]}
+grid: {step: 1}
+curves:
+  - {id: one, expr: '2*x+1', domain: [-3, 2.5]}
+  - {id: two, expr: '2*x-3', domain: [-1, 4]}

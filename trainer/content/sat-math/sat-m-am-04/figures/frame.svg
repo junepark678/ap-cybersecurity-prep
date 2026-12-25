@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="374" height="340" viewBox="0 0 374 340" role="img" font-family="sans-serif" font-size="14">
+<title>A painting in a frame</title>
+<rect width="374" height="340" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="26" data-xmin="0" data-ymax="9">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A painting in a frame</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="I" x1="44" y1="282" x2="187" y2="282"/>
+<line class="segment" data-from="I" data-to="B" x1="187" y1="282" x2="330" y2="282"/>
+<line class="segment" data-from="B" data-to="C" x1="330" y1="282" x2="330" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="330" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="D" data-to="K" x1="44" y1="48" x2="44" y2="165"/>
+<line class="segment" data-from="K" data-to="A" x1="44" y1="165" x2="44" y2="282"/>
+<line class="segment" data-from="E" data-to="J" x1="83" y1="243" x2="187" y2="243"/>
+<line class="segment" data-from="J" data-to="F" x1="187" y1="243" x2="291" y2="243"/>
+<line class="segment" data-from="F" data-to="G" x1="291" y1="243" x2="291" y2="87"/>
+<line class="segment" data-from="G" data-to="H" x1="291" y1="87" x2="83" y2="87"/>
+<line class="segment" data-from="H" data-to="L" x1="83" y1="87" x2="83" y2="165"/>
+<line class="segment" data-from="L" data-to="E" x1="83" y1="165" x2="83" y2="243"/>
+<line class="segment" data-from="I" data-to="J" x1="187" y1="282" x2="187" y2="243" stroke-dasharray="6 4"/>
+<line class="segment" data-from="K" data-to="L" x1="44" y1="165" x2="83" y2="165" stroke-dasharray="6 4"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<text class="segment-label" data-from="J" data-to="F" x="239" y="261">10</text>
+<text class="segment-label" data-from="F" data-to="G" x="305" y="169">8</text>
+<text class="segment-label" data-from="I" data-to="J" x="201" y="266.5">x</text>
+<text class="segment-label" data-from="K" data-to="L" x="63.5" y="155">x</text>
+</g>
+<text class="note" x="12" y="330" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>
