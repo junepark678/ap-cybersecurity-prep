@@ -616,10 +616,10 @@ items:
   passage:
   - type: paragraph
     text: A cinema’s acceptable use policy says that work computers are not used for streaming. During
-      a lunch break a worker streams a match on the box office PC and says that breaks are their own time.
+      a lunch break a worker streams a game on the box office PC and says that breaks are their own time.
   stem:
   - type: paragraph
-    text: How does the policy apply?
+    text: How does the policy apply, and why?
   answer:
     kind: choice
     order: shuffle
@@ -634,14 +634,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: 'Allowed: the rule bars streaming sites, not matches'
-      feedback: Streaming a match is streaming.
+        text: 'Allowed: the rule bars streaming sites, not games'
+      feedback: Streaming a game is streaming.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: 'Forbidden: that PC is kept for selling tickets'
-      feedback: The rule given is about streaming. It does not reserve the PC.
+        text: 'Forbidden: the worker’s break had ended by then'
+      feedback: The passage puts the stream inside the lunch break. The rule bars it there too.
     - id: d
       correct: true
       content:
@@ -658,6 +658,66 @@ items:
     kind: blind
 - id: cy-4-3-s12
   rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.3.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'Support installs a program without a request form when the approved list allows it on that
+      computer. Anything else goes on the form. The list:'
+  - type: list
+    style: unordered
+    items:
+    - 'chart program, version 3 or later: ward PCs'
+    - 'PDF reader, version 8: each PC'
+    - 'label maker, version 2: front desk PC'
+  stem:
+  - type: paragraph
+    text: Which can support install today without a form?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Chart program 4 on a ward PC
+      feedback: The line says 3 or later, and the computer is a ward PC.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: PDF reader 9 on a ward PC
+      feedback: That line names version 8 and no later one.
+      trap: half-rule
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Label maker 2 on a ward PC
+      feedback: The version is listed, for the front desk PC.
+      trap: half-rule
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Chart program 3 on the front desk PC
+      feedback: The version is listed, for ward PCs.
+      trap: half-rule
+  explanation:
+  - type: paragraph
+    text: Each line allows a version, sometimes with later ones, on named computers. Test both.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s13
+  rev: 1
   difficulty: easy
   est_seconds: 40
   tags:
@@ -666,95 +726,45 @@ items:
     code: 2.A
   passage:
   - type: paragraph
-    text: A nurse needs a charting program that is not on the approved list. By policy, staff install
-      nothing themselves, support installs listed programs, and others are asked for on a form. A program
-      run from a drive counts as installed.
+    text: A password policy says that each service gets its own password and that passwords are kept in
+      the approved manager. A worker keeps each of theirs in that manager, and uses one of them for both
+      payroll and email.
   stem:
   - type: paragraph
-    text: What should the nurse do?
+    text: Which part of the policy does the worker break?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Run the program from a drive, with no install
-      feedback: The policy counts that as installing it.
+        text: The rule on a password for each service
+      feedback: Payroll and email are two services with one password.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Ask a colleague who has admin rights to set it up
-      feedback: Admin rights do not make a colleague support, and the program is not listed.
+        text: The rule on where passwords are kept
+      feedback: Each password is in the approved manager.
+      trap: half-rule
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Ask support to install it today, as support may
-      feedback: Support installs listed programs. This one is not listed.
+        text: Both of the two rules that are stated
+      feedback: The storage rule is met.
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Send the request form, and use listed tools meanwhile
-      feedback: That is the route the policy gives for a program that is not listed.
+        text: Neither of the two rules that are stated
+      feedback: Keeping a password in the manager does not make it unique.
+      trap: half-rule
   explanation:
   - type: paragraph
-    text: An installation policy says which programs, who installs them and how to ask for another.
-  origin:
-    kind: authored
-    author: sonnet-5.6
-  check:
-    kind: blind
-- id: cy-4-3-s13
-  rev: 1
-  difficulty: medium
-  est_seconds: 65
-  tags:
-    lo:
-    - 4.3.A
-    code: 2.A
-  passage:
-  - type: paragraph
-    text: A firm’s policy says passwords are kept in its approved password manager. A worker keeps theirs
-      in a spreadsheet on their desktop PC, which asks for a sign-in. A colleague says this is fine, since
-      nothing is on paper.
-  stem:
-  - type: paragraph
-    text: What decides whether the worker follows the policy?
-  answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: Whether the copy is kept on paper or on a screen
-      feedback: The policy does not turn on paper. It names where passwords go.
-    - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: Whether the desktop PC asks for a sign-in
-      feedback: A locked PC does not turn a spreadsheet into the approved manager.
-    - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: Whether the spreadsheet has a password of its own
-      feedback: A protected spreadsheet is still not the manager.
-    - id: d
-      correct: true
-      content:
-      - type: paragraph
-        text: Whether it is the manager that the policy names
-      feedback: The policy names one place, and a spreadsheet is not it.
-  explanation:
-  - type: paragraph
-    text: A password policy can say how secrets are stored as well as what they look like.
+    text: A policy can set more than one condition. Check each against what the worker does.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -801,8 +811,8 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The seen password stays in use until a change is allowed
-      feedback: The worker cannot replace it for a day under the rule.
+        text: The worker cannot replace the seen password themselves for a day
+      feedback: Under the rule their own next change has to wait until 10:00 tomorrow.
   explanation:
   - type: paragraph
     text: A rule that stops quick changes also stops a quick change that is wanted.
@@ -813,8 +823,8 @@ items:
     kind: blind
 - id: cy-4-3-s15
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.3.A
@@ -883,25 +893,25 @@ items:
     hook: cy._topic_4_3:s15
 - id: cy-4-3-s16
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 4.3.A
     code: 2.A
   passage:
   - type: paragraph
-    text: 'A school drafts a plan so that staff computers run approved programs:'
+    text: 'A school wants staff computers to run approved programs. Its plan:'
   - type: list
     style: ordered
     items:
     - Publish a list of the approved programs
-    - Let staff install anything that passes a scan
-    - Have support staff install the listed programs
+    - Let staff install from a school app page that offers listed programs alone
+    - Remove programs that are not on the list
     - Give staff a form for asking for other programs
   stem:
   - type: paragraph
-    text: Which step undoes the rest of the plan?
+    text: Which step, if any, undoes the plan?
   answer:
     kind: choice
     order: fixed
@@ -910,29 +920,30 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Step 1
-      feedback: A list is what the other steps work from.
+        text: Step 2 undoes it
+      feedback: Staff do the installing, and the page offers nothing that is not listed.
     - id: b
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Step 2
-      feedback: A scan finds known malware. It does not limit programs to the list.
+        text: Step 3 undoes it
+      feedback: It takes away what the list has not approved.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Step 3
-      feedback: This keeps installing with people who follow the list.
+        text: Step 4 undoes it
+      feedback: A request route lets the list grow without staff adding programs.
     - id: d
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Step 4
-      feedback: A request route lets the list grow without users installing.
+        text: No step undoes it
+      feedback: Each step keeps installs to the list or changes the list by request.
   explanation:
   - type: paragraph
-    text: A program can be harmless to a scanner and still be unapproved.
+    text: The aim is what runs, not who clicks install. A step undoes the plan when it lets an unlisted
+      program in.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -949,7 +960,7 @@ items:
   passage:
   - type: paragraph
     text: An acceptable use policy bars gaming sites on work computers, unless a manager has given a written
-      note for a work task. A reviewer at a school visited one during lessons, to judge whether students
+      note for a work task. A reviewer at a school visited one during classes, to judge whether students
       could be sent to it.
   stem:
   - type: paragraph
@@ -994,8 +1005,8 @@ items:
     kind: blind
 - id: cy-4-3-s18
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.3.A
@@ -1112,54 +1123,56 @@ items:
     kind: blind
 - id: cy-4-3-s20
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.3.B
     code: 2.B
   passage:
   - type: paragraph
-    text: A clerk opened an infected attachment at 09:00 on Monday. The scanner knows this malware, updates
-      its signatures each hour and runs a full scan on Sunday nights.
+    text: A clerk opened an infected attachment at 09:00 on Monday, straight from the Downloads folder.
+      The scanner knows this malware, updates each hour, scans fully on Sunday nights and checks each
+      file as it is opened, outside excluded folders.
+  - type: code
+    text: 'excluded: Downloads, Scans'
   stem:
   - type: paragraph
-    text: Which setting would have stopped it at 09:00?
+    text: Which change would have stopped it at 09:00?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Update the signatures each minute instead of hourly
-      feedback: The signature was already there.
-      trap: wrong-fix
+        text: Take Downloads off the exclusion list
+      feedback: The file would then be checked as it was opened.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Run the Sunday night scan twice over
-      feedback: Monday’s file arrives after both runs.
+        text: Take Scans off the exclusion list
+      feedback: The attachment was opened from Downloads.
       trap: wrong-fix
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Keep quarantined files for a year before removal
-      feedback: That concerns files already caught.
+        text: Run the full scan each night instead
+      feedback: A night scan comes after a 09:00 opening.
       trap: wrong-fix
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Check each file against signatures as it is opened
-      feedback: The match would be made before the file could run.
+        text: Update the signatures each minute
+      feedback: The signature was there. The file was not checked.
+      trap: wrong-fix
   explanation:
   - type: paragraph
-    text: A scheduled scan finds what is already there at its hour. A check on opening acts at the moment
-      of use.
+    text: A check on opening protects the folders it looks in. An exclusion removes that protection.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1175,42 +1188,42 @@ items:
     code: 2.B
   passage:
   - type: paragraph
-    text: A finance office sets its scanner to delete each match at once, with no quarantine. A signature
-      update elsewhere once matched a genuine payroll program by mistake.
+    text: A finance office’s scanner quarantines each match and empties the quarantine at 23:00 each night.
+      Staff look through it on Mondays. On Tuesday at 10:00 it wrongly matches the payroll program.
   stem:
   - type: paragraph
-    text: What does this setting risk for the office?
+    text: Until when can the program be restored from quarantine?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Matched malware keeps running while staff look at it
-      feedback: A match is deleted at once.
+        text: Until 23:00 that Tuesday
+      feedback: The nightly emptying removes it at that time.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Matched files pile up in quarantine and fill the disk
-      feedback: Nothing is quarantined here.
+        text: Until the look on Monday
+      feedback: The quarantine is emptied several times before Monday.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The scanner stops taking updates after a deletion
-      feedback: Deleting a match does not switch off updates.
+        text: Until 10:00 on Wednesday
+      feedback: No rule here keeps a file for a full day.
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: A wrong match destroys a genuine file for good
-      feedback: With no quarantine there is nothing to restore after a false alarm.
+        text: It cannot be restored from there
+      feedback: A quarantined file can be restored while it is held.
   explanation:
   - type: paragraph
-    text: Quarantine keeps a way back. Deleting at once trades that for speed.
+    text: Quarantine keeps a way back for as long as it keeps the file, so its emptying time matters.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1227,7 +1240,8 @@ items:
   passage:
   - type: paragraph
     text: On the morning after a signature update, a lab’s scanner quarantines a measuring program that
-      the lab has used for two years. The lab needs it today, and no newer set of signatures is out yet.
+      the lab has used for two years. The lab needs it today. No newer set of signatures is out yet. The
+      scanner’s maker checks reported matches within the hour.
   stem:
   - type: paragraph
     text: Which check should come before restoring it?
@@ -1245,7 +1259,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Fetch newer signatures and scan the program once more
+        text: Fetch newer signatures and scan the program a second time
       feedback: No newer set is out yet, so there is nothing to fetch.
     - id: c
       correct: false
@@ -1257,12 +1271,13 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Ask the program’s maker whether the match is an error
-      feedback: Someone who knows the genuine file can say whether this is it.
+        text: Report it to the scanner’s maker and wait for its answer
+      feedback: The maker of the signatures can say whether last night’s one is wrong about this file,
+        and it answers within the hour.
   explanation:
   - type: paragraph
-    text: A long history of use does not show that today’s file is unchanged. Confirm before putting it
-      back.
+    text: A long history of use does not show that today’s file is harmless or unchanged. Whoever wrote
+      the signature can say whether it erred.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1278,26 +1293,27 @@ items:
     code: 2.B
   passage:
   - type: paragraph
-    text: A standard asks for signature updates at least daily, a full scan at least weekly and quarantine
-      for each match.
+    text: A standard asks for signature updates at least daily and a full scan at least weekly. A computer
+      with no network link may take updates by drive each week instead. Each computer below quarantines
+      its matches.
   - type: table
     columns:
     - Computer
     - Updates, scan
-    - On a match
+    - Network link
     rows:
     - - pos-07
       - daily, weekly
-      - quarantine
+      - 'yes'
     - - vet-db
       - hourly, weekly
-      - quarantine
+      - 'yes'
     - - print-srv
       - weekly, daily
-      - quarantine
+      - 'no'
     - - nas-64
       - daily, daily
-      - quarantine
+      - 'yes'
   stem:
   - type: paragraph
     text: Which computer falls short?
@@ -1306,33 +1322,33 @@ items:
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: pos-07
-      feedback: Daily updates and a weekly scan meet both minimums.
+        text: No computer falls short
+      feedback: Each row meets the standard, print-srv by the exception.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: vet-db
-      feedback: Hourly updates are more often than daily, which is allowed.
+        text: pos-07, on its scan
+      feedback: A weekly scan meets the minimum.
     - id: c
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: print-srv
-      feedback: Its signatures are updated weekly, however often it scans.
+        text: vet-db, on its updates
+      feedback: Hourly is more often than daily, which is allowed.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: nas-64
-      feedback: Daily updates and daily scans are both inside the standard.
+        text: print-srv, on its updates
+      feedback: It has no network link, so weekly updates by drive are allowed.
+      trap: half-rule
   explanation:
   - type: paragraph
-    text: Frequent scanning with old signatures repeats the same blind check. Each line of the standard
-      is tested on its own.
+    text: Read the exception as well as the rule. A table with no breach is a possible answer.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1351,20 +1367,20 @@ items:
   - type: paragraph
     text: 'A scanner holds one signature, a run of bytes found in a certain trojan:'
   - type: code
-    text: 'signature: 7c3b11'
+    text: 'signature: 7c 3b 11'
   - type: table
     columns:
     - File
     - Holds the bytes
     rows:
     - - invoice.pdf
-      - '...4d 7c3b11 90...'
+      - '...4d 7c 3b 11 90...'
     - - trojan.exe
-      - '...7c 3a11 02...'
+      - '...7c 3a 11 02...'
     - - photo.jpg
-      - '...91 d0aa 7c...'
+      - '...91 d0 aa 7c...'
     - - notes.docx
-      - '...7c 3b10 11...'
+      - '...7c 3b 10 11...'
   stem:
   - type: paragraph
     text: Which file does the signature flag?
@@ -1377,7 +1393,7 @@ items:
       content:
       - type: paragraph
         text: invoice.pdf
-      feedback: The run 7c3b11 appears inside it, whatever the file is called.
+      feedback: The run 7c 3b 11 appears inside it, whatever the file is called.
     - id: b
       correct: false
       content:
@@ -1415,40 +1431,40 @@ items:
     code: 2.B
   passage:
   - type: paragraph
-    text: A maker says one signature was wrong and matched its printing program. A technician’s quarantine
-      holds that program and three other files, matched by other signatures. A colleague restores the
-      whole quarantine.
+    text: 'A scanner’s maker withdraws signature 4471, which matched harmless programs by mistake, and
+      the corrected set is installed. A technician’s quarantine holds five files: four matched by 4471
+      and one by another signature. A colleague restores the four and leaves the fifth.'
   stem:
   - type: paragraph
-    text: What is wrong with restoring the lot?
+    text: What should the technician say?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: The printing program needs deleting, once it is matched
-      feedback: Its maker says that match was an error.
+        text: 'That is right: the four were held by the signature that was withdrawn'
+      feedback: Their one match came from a signature its maker has taken back.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Restoring should wait until the next weekly scan ends
-      feedback: A scan does not show which matches were errors.
+        text: Restore the fifth as well, since the scanner has been shown to err
+      feedback: One wrong signature says nothing about a match made by another.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The quarantine record is lost, so the program may return
-      feedback: The harm is in the files put back, not in a record.
+        text: Hold the four until the next weekly scan has passed them
+      feedback: The corrected set is installed and the maker has said what was wrong. Waiting adds nothing.
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: The other three matches have not been shown to be wrong
-      feedback: Only the matches from the bad signature were in error.
+        text: 'Delete the four: a file that has matched stays suspect'
+      feedback: Their match came from a signature that was withdrawn as a mistake.
   explanation:
   - type: paragraph
     text: A false alarm clears the files that the wrong signature caught and no others.
@@ -1459,8 +1475,8 @@ items:
     kind: blind
 - id: cy-4-3-s26
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.3.B
@@ -1577,8 +1593,8 @@ items:
     kind: blind
 - id: cy-4-3-s28
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.3.C
@@ -1693,55 +1709,42 @@ items:
     kind: blind
 - id: cy-4-3-s30
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.3.C
     code: 2.C
   passage:
   - type: paragraph
-    text: A records server has an unpatched flaw in its web admin page, which needs no password to use.
-      Its firewall now blocks the page from the internet. The staff network can still open it.
+    text: A flaw in a library’s records server was announced on March 1. The maker released the fix on
+      March 8. The help desk downloaded it on March 9 and installed it on March 20.
   stem:
   - type: paragraph
-    text: Who can still use the flaw?
+    text: For how many days after its release was the fix missing from the server?
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: 'No one: the way in from the internet is closed'
-      feedback: The staff network is another way to the page.
-    - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: Anyone on the internet who already knows of the flaw
-      feedback: The firewall blocks the page from there.
-    - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: Just the staff who hold the admin password
-      feedback: The flaw needs no password.
-    - id: d
-      correct: true
-      content:
-      - type: paragraph
-        text: Anyone able to act from a computer on the staff network
-      feedback: The page is reachable there and the flaw is still in it.
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '19'
+      feedback: That counts from the announcement, before any fix existed.
+    - value: '11'
+      feedback: That counts from the download. The fix was out a day earlier.
+    - value: '1'
+      feedback: That is the wait before the download, not before the install.
   explanation:
   - type: paragraph
-    text: Blocking a route narrows who can reach a flaw. Patching removes the flaw.
+    text: A fix protects from the day it is installed, so count from release to install.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: blind
+    kind: machine
+    hook: cy._topic_4_3:s30
 - id: cy-4-3-s31
   rev: 1
   difficulty: medium
@@ -1811,10 +1814,10 @@ items:
     - Version
     - Hotfixes
     rows:
-    - - pos-07
+    - - dc-64
       - '3.2'
       - H2
-    - - print-srv
+    - - fs-records
       - '3.6'
       - none
     - - vet-db
@@ -1825,7 +1828,7 @@ items:
       - none
   stem:
   - type: paragraph
-    text: Which computer still has the flaw?
+    text: Where is the flaw still present?
   answer:
     kind: choice
     order: shuffle
@@ -1834,14 +1837,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: pos-07
+        text: dc-64
       feedback: Version 3.2 is in the range, and H2 closes the flaw.
       trap: half-rule
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: print-srv
+        text: fs-records
       feedback: 3.6 is past the range and needs no hotfix.
       trap: half-rule
     - id: c
@@ -1868,52 +1871,53 @@ items:
     hook: cy._topic_4_3:s32
 - id: cy-4-3-s33
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.3.C
     code: 2.C
   passage:
   - type: paragraph
-    text: A print shop runs a label program whose maker stopped releasing updates two years ago. A flaw
-      in it is now public. A colleague says they will check for an update each week until one appears.
+    text: 'A print shop runs a label program whose maker stopped releasing fixes. A flaw in it is now
+      public: anyone who can reach the program’s network port can use it. The maker’s newer program cannot
+      open the shop’s label files, and the shop prints by cable from that one PC.'
   stem:
   - type: paragraph
-    text: What is wrong with that plan?
+    text: What should the shop do now?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: A weekly check is too slow and should run each day
-      feedback: Checking more often does not create a fix.
-      trap: wrong-fix
+        text: Cut that PC off from the network and keep printing
+      feedback: Printing goes by cable, so the port can be taken out of reach at no cost to the work.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The operating system’s updates will repair the program
-      feedback: Those update the system, not this program.
-      trap: wrong-fix
+        text: Move to the maker’s newer program within this week
+      feedback: It cannot open the shop’s label files, so the work would stop.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The flaw matters once somebody has used it at the shop
-      feedback: A public flaw is a risk before anyone has used it here.
+        text: Check each week for a fix and install it that day
+      feedback: The maker releases no more fixes.
+      trap: wrong-fix
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: No fix is coming, so it needs replacing or cutting off
-      feedback: The maker releases nothing more for it.
+        text: Let staff open label files that they made themselves
+      feedback: The flaw is used through the network port, not through a file.
+      trap: wrong-fix
   explanation:
   - type: paragraph
-    text: Updating protects when a maker still issues fixes. Without that, remove the program or its exposure.
+    text: With no fix coming, remove the way to the flaw when the program cannot be replaced.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1921,63 +1925,55 @@ items:
     kind: blind
 - id: cy-4-3-s34
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.3.C
     code: 2.C
   passage:
   - type: paragraph
-    text: 'A flaw lets a stranger sign in to a library’s server with no password. Version 4.2 fixes it.
-      The server’s records:'
+    text: 'A flaw lets a stranger sign in to a library’s server with no password, and no account there
+      may sign in that way. Version 4.2 fixes it. The server’s records:'
   - type: log
     rows:
     - n: 1
       text: Mar 05 02:10 .73 in, no password
     - n: 2
-      text: Mar 09 11:00 update 4.1 to 4.2
+      text: Mar 06 08:00 clund in, password
     - n: 3
-      text: 'Mar 10 04:00 scan: no match'
+      text: Mar 07 03:15 .72 in, no password
+    - n: 4
+      text: Mar 09 11:00 update 4.1 to 4.2
+    - n: 5
+      text: Mar 10 02:12 .73 in, password
   stem:
   - type: paragraph
-    text: What can be said?
+    text: How many of these sign-ins used the flaw?
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: The update undid whatever .73 did on March 5
-      feedback: A patch removes the flaw. It does not reverse earlier actions.
-    - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: The clean scan shows that .73 changed nothing
-      feedback: A scan looks for known files, not at what a visitor did.
-    - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: The update came after the entry, so it can be skipped
-      feedback: It still closes the flaw for later visitors.
-    - id: d
-      correct: true
-      content:
-      - type: paragraph
-        text: The server still had the flaw on the day of that sign-in
-      feedback: 4.2 was installed four days after it.
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      feedback: The .73 sign-in on March 10 gave a password, after the flaw was fixed.
+    - value: '4'
+      feedback: That counts each sign-in. One that gave a password did not use the flaw.
+    - value: '1'
+      feedback: Two sources came in with no password before the update.
   explanation:
   - type: paragraph
-    text: A patch protects from the moment it is in place. What happened before has to be checked separately.
+    text: The update stops new use of the flaw. It does not undo two earlier sign-ins, and the later one
+      with a password shows there is more to check.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: blind
+    kind: machine
+    hook: cy._topic_4_3:s34
 - id: cy-4-3-s35
   rev: 1
   difficulty: hard
@@ -2039,55 +2035,57 @@ items:
     hook: cy._topic_4_3:s35
 - id: cy-4-3-s36
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.3.D
     code: 2.C
   passage:
   - type: paragraph
-    text: A clinic’s PC may send mail to the mail server 10.64.5.25 on TCP 587. No other computer may
-      be sent anything on 587. The last rule in its list allows each outbound connection that reaches
-      it.
+    text: A clinic’s mail relay takes mail from office PCs, 10.64.5.0/24, on TCP 25 and sends it out to
+      the internet on TCP 25. It is to take no new connection on 25 from outside the office, and keep
+      sending. The first match decides, and unmatched connections are denied.
+  - type: code
+    text: '1 allow in  tcp 25 from any
+
+      2 allow out tcp 25 to   any'
   stem:
   - type: paragraph
-    text: Which rules, placed above that last one, do this?
+    text: Which change does this?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Deny 587 to any, then allow 587 to .25
-      feedback: The deny matches the mail server too, so the allow is not reached.
-      trap: first-match
+        text: Change rule 1 to take mail from 10.64.5.0/24 alone
+      feedback: Office PCs still get in, others fall to the default deny, and rule 2 still sends.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Allow 587 to any, then deny 587 to .25
-      feedback: Other computers are then allowed on 587 and the server is too.
-      trap: first-match
+        text: Change rule 2 to send mail to 10.64.5.0/24 alone
+      feedback: That limits sending. Anyone can still connect in by rule 1.
+      trap: wrong-fix
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Allow 587 to .25, and add no deny rule
-      feedback: Other 587 traffic reaches the last rule, which allows it.
-      trap: half-rule
+        text: Delete rule 1 and leave rule 2 as it now stands
+      feedback: Then the office PCs cannot hand mail to the relay.
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: Allow 587 to .25, then deny 587 to any
-      feedback: The server matches the allow. Each other 587 connection stops at the deny.
+        text: Add below rule 2 a deny in on TCP 25 from any
+      feedback: Rule 1 matches each inbound connection first, so the new rule is not reached.
+      trap: first-match
   explanation:
   - type: paragraph
-    text: Put the narrow exception first and the broad block under it. Without the block, the closing
-      allow takes the rest.
+    text: Inbound and outbound are separate. Narrow the rule for the direction that is to change.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2161,8 +2159,8 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: The help desk PC, 10.64.5.10, may use SSH to a server. The rest of its office, 10.64.5.0/24,
-      may not. Other staff in 10.64.0.0/16 may. The first matching rule decides.
+    text: The help desk PC, 10.64.5.10, may use remote sign-in (SSH) to a server. The rest of its office,
+      10.64.5.0/24, may not. Other staff in 10.64.0.0/16 may. The first matching rule decides.
   - type: list
     style: ordered
     items:
@@ -2271,59 +2269,6 @@ items:
     hook: cy._topic_4_3:s39
 - id: cy-4-3-s40
   rev: 1
-  difficulty: easy
-  est_seconds: 40
-  tags:
-    lo:
-    - 4.3.D
-    code: 2.C
-  passage:
-  - type: paragraph
-    text: A guide tells a museum to deny each new outbound connection from its ticket kiosk. The kiosk
-      fetches its own software updates and signatures from the internet. It sells tickets without going
-      online.
-  stem:
-  - type: paragraph
-    text: What would the rule break?
-  answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: false
-      content:
-      - type: paragraph
-        text: Visitors could no longer buy tickets at the screen
-      feedback: Selling does not use the network.
-    - id: b
-      correct: false
-      content:
-      - type: paragraph
-        text: Staff could no longer connect to the kiosk from inside
-      feedback: That connection is inbound, and the rule is about outbound.
-    - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: Quarantine could no longer hold a matched file
-      feedback: Quarantine works on the kiosk itself.
-    - id: d
-      correct: true
-      content:
-      - type: paragraph
-        text: Its updates and signatures would stop arriving
-      feedback: Both are fetched by connections that the kiosk opens.
-  explanation:
-  - type: paragraph
-    text: Outbound filtering limits what leaves, including requests the device needs to make. Allow those
-      before denying the rest.
-  origin:
-    kind: authored
-    author: sonnet-5.6
-  check:
-    kind: blind
-- id: cy-4-3-s41
-  rev: 1
   difficulty: medium
   est_seconds: 65
   tags:
@@ -2332,50 +2277,105 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: 'A payroll PC’s host firewall log, overnight:'
-  - type: log
-    rows:
-    - n: 1
-      text: 01:00 deny out tcp 21 .73 sync.exe
-    - n: 2
-      text: 01:05 deny out tcp 21 .73 sync.exe
-    - n: 3
-      text: 01:10 deny out tcp 21 .73 sync.exe
+    text: A museum’s ticket kiosk takes software updates from a server inside the building, 10.64.5.40,
+      and anti-malware signatures from their maker on the internet. A new rule denies each new outbound
+      connection to an address outside 10.64.0.0/16.
   stem:
   - type: paragraph
-    text: What do these entries show?
+    text: Which updates would stop arriving?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: Files left the PC by FTP before the rule applied
-      feedback: Each entry is a refusal.
+        text: The signature updates
+      feedback: Their source is on the internet, outside the range.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Someone at .73 tried to reach the PC by FTP
-      feedback: The connections are outbound, opened by a program on the PC.
+        text: The software updates
+      feedback: Their server, 10.64.5.40, is inside the range.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: sync.exe is malware, and the firewall removed it
-      feedback: A firewall filters connections. It does not judge or remove programs.
+        text: Both kinds of update
+      feedback: The software server is inside the range.
     - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Neither kind of update
+      feedback: The signature maker is on the internet, which the rule denies.
+  explanation:
+  - type: paragraph
+    text: An outbound rule stops connections by where they go. Check each source against the range.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-3-s41
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.3.D
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A payroll PC’s firewall log, overnight. .73 is an address the office does not know, and .20
+      is its own server.
+  - type: log
+    rows:
+    - n: 1
+      text: 01:00 deny out tcp 21 .73 sync.exe
+    - n: 2
+      text: 01:05 allow out tcp 443 .73 sync.exe
+    - n: 3
+      text: 01:10 deny out tcp 21 .73 sync.exe
+    - n: 4
+      text: 01:20 allow out tcp 443 .20 backup.exe
+  stem:
+  - type: paragraph
+    text: Which entry shows sync.exe getting through to .73?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 1
+      feedback: It was refused on port 21.
+    - id: b
       correct: true
       content:
       - type: paragraph
-        text: sync.exe tried FTP three times and was refused
-      feedback: Outbound, port 21, denied, each time.
+        text: Entry 2
+      feedback: 'Allowed, outbound, to .73: that connection went through.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 3
+      feedback: It was refused on port 21.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Entry 4
+      feedback: That is another program reaching the office’s own server.
   explanation:
   - type: paragraph
-    text: A deny entry records an attempt that was stopped. Why the program tried is the next thing to
-      find out.
+    text: An allow entry is a connection that went through. A refusal on one port does not stop the same
+      program on another.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2417,8 +2417,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Allow in, application mailer.exe, from 10.64.0.0/16
-      feedback: It names another program.
+        text: Allow in, TCP 8080, from 10.64.0.0/16
+      feedback: It matches nothing until the move, so staff are shut out this week.
+      trap: half-rule
     - id: d
       correct: true
       content:
@@ -2436,8 +2437,8 @@ items:
     kind: blind
 - id: cy-4-3-s43
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.3.D
