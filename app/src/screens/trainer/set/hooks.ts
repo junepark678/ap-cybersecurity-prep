@@ -24,17 +24,18 @@ export function useLate(active: boolean, after = 400): boolean {
   return active && late;
 }
 
-/** The set's clock runs only while its questions are on screen. */
-export function useSetClock(sets: SetController): void {
+/** The set's clock runs only while the set is on screen and `runs` is true. With null, someone else keeps it. */
+export function useSetClock(sets: SetController, runs: boolean | null = true): void {
   useEffect(() => {
-    const read = () => { void sets.setHidden(document.hidden); };
+    if (runs === null) return undefined;
+    const read = () => { void sets.setHidden(document.hidden || !runs); };
     read();
     document.addEventListener('visibilitychange', read);
     return () => {
       document.removeEventListener('visibilitychange', read);
       void sets.setHidden(true);
     };
-  }, [sets]);
+  }, [sets, runs]);
 }
 
 const pageOf = (inside: Element | null | undefined): HTMLElement | null => inside?.closest<HTMLElement>('.TrainerPage') ?? null;

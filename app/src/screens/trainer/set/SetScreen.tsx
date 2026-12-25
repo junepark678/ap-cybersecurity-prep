@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Dialog } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
@@ -25,22 +26,25 @@ export interface SetScreenProps {
   intercept: (handler: () => boolean) => () => void;
   /** Opens the focus sheet at a trap. Without it there is no link (#533). */
   onTrap?: (skill: string, trap: string) => void;
+  /** What a focus session (#533) puts in the place of Leave. The session then keeps the set's clock itself. */
+  corner?: ComponentChildren;
 }
 
 type Running = Extract<SetView, { phase: 'question' | 'checked' }>;
 
 /** The running set (#532): one question at a time with its feedback, then how it went. */
-export function SetScreen({ sets, index, pack, onFlag, onLeave, intercept, onTrap }: SetScreenProps) {
+export function SetScreen({ sets, index, pack, onFlag, onLeave, intercept, onTrap, corner }: SetScreenProps) {
   const view = useSetView(sets);
   const [items] = useState(() => createItems(index, pack));
-  useSetClock(sets);
+  useSetClock(sets, corner === undefined ? true : null);
   const guard = useLeaveGuard(view.phase === 'checked' ? view.saved : 'saved', intercept, onLeave);
-  if (view.phase === 'idle') return <Page title={trainerText.area} />;
+  // A sheet and the choice at the end are the session's own.
+  if (view.phase === 'idle' || view.phase === 'reading' || view.phase === 'timeup') return <Page title={trainerText.area} />;
   if (view.phase === 'ended') return <Ended view={view} onDone={onLeave} onRetry={() => { void sets.retry(); }} />;
   const skill = index.skills.find(({ id }) => id === view.pick.skill)?.title ?? '';
   return <>
     <Question key={`${view.plan.set} ${view.n}`} view={view} sets={sets} items={items} skill={skill} keys={!guard.asking}
-      onFlag={onFlag} onLeave={onLeave} onTrap={onTrap} />
+      onFlag={onFlag} onLeave={onLeave} onTrap={onTrap} corner={corner} />
     {guard.asking ? <Dialog class="TrainerAsk" title={setText.leaveUnsaved} closeLabel={setText.stay} onClose={guard.stay}
       actions={<><Button onClick={guard.leave}>{setText.leave}</Button><Button onClick={guard.stay}>{setText.stay}</Button></>}>
       <p>{setText.leaveUnsavedWhy}</p>
@@ -67,11 +71,11 @@ function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: 
 /** A second tap or key press so soon after the page changed was meant for the page before. */
 const SETTLE_MS = 350;
 
-function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap }: {
+function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap, corner }: {
   view: Running; sets: SetController; items: Items; skill: string;
   /** False while a dialog takes the keys. */
   keys: boolean;
-  onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap'];
+  onFlag: SetScreenProps['onFlag']; onLeave: () => void; onTrap: SetScreenProps['onTrap']; corner: ComponentChildren;
 }) {
   const { plan, pick, n } = view;
   const { item, failed, missing, retry } = useItem(items, pick);
@@ -178,7 +182,7 @@ function Question({ view, sets, items, skill, keys, onFlag, onLeave, onTrap }: {
   const finish = view.phase === 'checked' && view.last;
 
   return <Page title={fill(setText.question, { n })} class={`TrainerSet${item?.passage ? ' TrainerSet--split' : ''}`}
-    trailing={<><span class="TrainerSet__reason">{reasonText[pick.why]}</span><Button onClick={onLeave}>{setText.leave}</Button></>}
+    trailing={<><span class="TrainerSet__reason">{reasonText[pick.why]}</span>{corner ?? <Button onClick={onLeave}>{setText.leave}</Button>}</>}
     action={<>
       <div role="alert">{unsaved ? <Notice action={trainerText.tryAgain} onAction={() => { void sets.retry(); }}>{setText.unsaved}</Notice> : null}</div>
       {item?.answer.kind === 'choice' ? <p class="TrainerSet__problem" role="status">{problem?.words}</p> : null}
