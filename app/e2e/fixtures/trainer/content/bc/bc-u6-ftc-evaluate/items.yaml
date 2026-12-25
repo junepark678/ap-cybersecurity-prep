@@ -1,0 +1,264 @@
+schema_version: 1
+skill: bc-u6-ftc-evaluate
+items:
+- id: x-fxtrainer-031
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Evaluate the definite integral.
+  - type: math-display
+    tex: \int_0^{2} 3x^{2}\,dx
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: '8'
+      feedback: This is the antiderivative at the upper limit minus its value at zero.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: '24'
+      feedback: The antiderivative must divide by the new power.
+      trap: no-division
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: '12'
+      feedback: That differentiates the integrand instead.
+      trap: differentiated
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: '10'
+      feedback: The lower limit contributes nothing here.
+  explanation:
+  - type: paragraph
+    text: Raise the power by one, divide by it, then subtract the values at the limits.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-032
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows the line \(y=x\). Find the area under it from 0 to 4.
+  - type: figure
+    src: figures/fxtrainer-line.svg
+    alt: The line y equals x from the origin
+    long_description: Horizontal and vertical axes with a straight line rising from the origin at 45 degrees.
+    sha256: 7d2d95b3853ad2581dc78fe734b6c66f8c04a968ee9282229721f7ab4d51932f
+  answer:
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '16'
+      feedback: A triangle has half the area of the square.
+      trap: no-division
+  explanation:
+  - type: paragraph
+    text: The region is a triangle with equal base and height.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.area:4
+- id: x-fxtrainer-033
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Evaluate the definite integral.
+  - type: math-display
+    tex: \int_0^{2} 4x^{3}\,dx
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: '16'
+      feedback: This is the antiderivative at the upper limit minus its value at zero.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: '64'
+      feedback: The antiderivative must divide by the new power.
+      trap: no-division
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: '48'
+      feedback: That differentiates the integrand instead.
+      trap: differentiated
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: '18'
+      feedback: The lower limit contributes nothing here.
+  explanation:
+  - type: paragraph
+    text: Raise the power by one, divide by it, then subtract the values at the limits.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-034
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows the line \(y=x\). Find the area under it from 0 to 6.
+  - type: figure
+    src: figures/fxtrainer-line.svg
+    alt: The line y equals x from the origin
+    long_description: Horizontal and vertical axes with a straight line rising from the origin at 45 degrees.
+    sha256: 7d2d95b3853ad2581dc78fe734b6c66f8c04a968ee9282229721f7ab4d51932f
+  answer:
+    kind: numeric
+    accept:
+    - '18'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '36'
+      feedback: A triangle has half the area of the square.
+      trap: no-division
+  explanation:
+  - type: paragraph
+    text: The region is a triangle with equal base and height.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.area:6
+- id: x-fxtrainer-035
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Evaluate the definite integral.
+  - type: math-display
+    tex: \int_0^{1} 5x^{4}\,dx
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: '1'
+      feedback: This is the antiderivative at the upper limit minus its value at zero.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: '5'
+      feedback: The antiderivative must divide by the new power.
+      trap: no-division
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: '20'
+      feedback: That differentiates the integrand instead.
+      trap: differentiated
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: '2'
+      feedback: The lower limit contributes nothing here.
+  explanation:
+  - type: paragraph
+    text: Raise the power by one, divide by it, then subtract the values at the limits.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-036
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows the line \(y=x\). Find the area under it from 0 to 5.
+  - type: figure
+    src: figures/fxtrainer-line.svg
+    alt: The line y equals x from the origin
+    long_description: Horizontal and vertical axes with a straight line rising from the origin at 45 degrees.
+    sha256: 7d2d95b3853ad2581dc78fe734b6c66f8c04a968ee9282229721f7ab4d51932f
+  answer:
+    kind: numeric
+    accept:
+    - 25/2
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '25'
+      feedback: A triangle has half the area of the square.
+      trap: no-division
+  explanation:
+  - type: paragraph
+    text: The region is a triangle with equal base and height.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: machine
+    hook: fxtrainer.area:5

@@ -52,7 +52,7 @@
       "group": "cy-u2",
       "group_title": "Securing Spaces",
       "title": "Cyber Foundations",
-      "order": 1,
+      "order": 6,
       "source": "2.1"
     },
     {
@@ -61,7 +61,7 @@
       "group": "cy-u2",
       "group_title": "Securing Spaces",
       "title": "Physical Vulnerabilities and Attacks",
-      "order": 2,
+      "order": 7,
       "source": "2.2"
     },
     {
@@ -70,7 +70,7 @@
       "group": "cy-u2",
       "group_title": "Securing Spaces",
       "title": "Protecting Physical Spaces",
-      "order": 3,
+      "order": 8,
       "source": "2.3"
     },
     {
@@ -79,7 +79,7 @@
       "group": "cy-u2",
       "group_title": "Securing Spaces",
       "title": "Detecting Physical Attacks",
-      "order": 4,
+      "order": 9,
       "source": "2.4"
     },
     {
@@ -88,7 +88,7 @@
       "group": "cy-u3",
       "group_title": "Securing Networks",
       "title": "Network Vulnerabilities and Attacks",
-      "order": 1,
+      "order": 10,
       "source": "3.1"
     },
     {
@@ -97,7 +97,7 @@
       "group": "cy-u3",
       "group_title": "Securing Networks",
       "title": "Protecting Networks: Managerial Controls and Wireless Security",
-      "order": 2,
+      "order": 11,
       "source": "3.2"
     },
     {
@@ -106,7 +106,7 @@
       "group": "cy-u3",
       "group_title": "Securing Networks",
       "title": "Protecting Networks: Segmentation",
-      "order": 3,
+      "order": 12,
       "source": "3.3"
     },
     {
@@ -115,7 +115,7 @@
       "group": "cy-u3",
       "group_title": "Securing Networks",
       "title": "Protecting Networks: Firewalls",
-      "order": 4,
+      "order": 13,
       "source": "3.4"
     },
     {
@@ -124,7 +124,7 @@
       "group": "cy-u3",
       "group_title": "Securing Networks",
       "title": "Detecting Network Attacks",
-      "order": 5,
+      "order": 14,
       "source": "3.5"
     },
     {
@@ -133,7 +133,7 @@
       "group": "cy-u4",
       "group_title": "Securing Devices",
       "title": "Device Vulnerabilities and Attacks",
-      "order": 1,
+      "order": 15,
       "source": "4.1"
     },
     {
@@ -142,7 +142,7 @@
       "group": "cy-u4",
       "group_title": "Securing Devices",
       "title": "Authentication",
-      "order": 2,
+      "order": 16,
       "source": "4.2"
     },
     {
@@ -151,7 +151,7 @@
       "group": "cy-u4",
       "group_title": "Securing Devices",
       "title": "Protecting Devices",
-      "order": 3,
+      "order": 17,
       "source": "4.3"
     },
     {
@@ -160,7 +160,7 @@
       "group": "cy-u4",
       "group_title": "Securing Devices",
       "title": "Detecting Attacks on Devices",
-      "order": 4,
+      "order": 18,
       "source": "4.4"
     },
     {
@@ -169,7 +169,7 @@
       "group": "cy-u5",
       "group_title": "Securing Applications and Data",
       "title": "Application and Data Vulnerabilities and Attacks",
-      "order": 1,
+      "order": 19,
       "source": "5.1"
     },
     {
@@ -178,7 +178,7 @@
       "group": "cy-u5",
       "group_title": "Securing Applications and Data",
       "title": "Protecting Applications and Data: Managerial Controls and Access Controls",
-      "order": 2,
+      "order": 20,
       "source": "5.2"
     },
     {
@@ -187,7 +187,7 @@
       "group": "cy-u5",
       "group_title": "Securing Applications and Data",
       "title": "Protecting Stored Data with Cryptography",
-      "order": 3,
+      "order": 21,
       "source": "5.3"
     },
     {
@@ -196,7 +196,7 @@
       "group": "cy-u5",
       "group_title": "Securing Applications and Data",
       "title": "Asymmetric Cryptography",
-      "order": 4,
+      "order": 22,
       "source": "5.4"
     },
     {
@@ -205,7 +205,7 @@
       "group": "cy-u5",
       "group_title": "Securing Applications and Data",
       "title": "Protecting Applications",
-      "order": 5,
+      "order": 23,
       "source": "5.5"
     },
     {
@@ -214,7 +214,7 @@
       "group": "cy-u5",
       "group_title": "Securing Applications and Data",
       "title": "Detecting Attacks on Data and Applications",
-      "order": 6,
+      "order": 24,
       "source": "5.6"
     },
     {
@@ -886,8 +886,8 @@
     {
       "id": "sat-rw-i-01",
       "program": "sat-rw",
-      "group": "sat-rw-reading",
-      "group_title": "Reading",
+      "group": "sat-rw-i",
+      "group_title": "Information and Ideas",
       "title": "Central Ideas and Details",
       "order": 1,
       "source": "RW-I-01"
@@ -895,8 +895,8 @@
     {
       "id": "sat-rw-i-02",
       "program": "sat-rw",
-      "group": "sat-rw-reading",
-      "group_title": "Reading",
+      "group": "sat-rw-i",
+      "group_title": "Information and Ideas",
       "title": "Inferences",
       "order": 2,
       "source": "RW-I-02"
@@ -904,8 +904,8 @@
     {
       "id": "sat-rw-i-03",
       "program": "sat-rw",
-      "group": "sat-rw-evidence",
-      "group_title": "Evidence",
+      "group": "sat-rw-i",
+      "group_title": "Information and Ideas",
       "title": "Command of Evidence",
       "order": 3,
       "source": "RW-I-03"
@@ -913,8 +913,8 @@
     {
       "id": "sat-rw-c-01",
       "program": "sat-rw",
-      "group": "sat-rw-craft",
-      "group_title": "Craft and structure",
+      "group": "sat-rw-c",
+      "group_title": "Craft and Structure",
       "title": "Words in Context",
       "order": 4,
       "source": "RW-C-01"
@@ -922,8 +922,8 @@
     {
       "id": "sat-rw-c-02",
       "program": "sat-rw",
-      "group": "sat-rw-craft",
-      "group_title": "Craft and structure",
+      "group": "sat-rw-c",
+      "group_title": "Craft and Structure",
       "title": "Text Structure and Purpose",
       "order": 5,
       "source": "RW-C-02"
@@ -931,8 +931,8 @@
     {
       "id": "sat-rw-c-03",
       "program": "sat-rw",
-      "group": "sat-rw-craft",
-      "group_title": "Craft and structure",
+      "group": "sat-rw-c",
+      "group_title": "Craft and Structure",
       "title": "Cross-Text Connections",
       "order": 6,
       "source": "RW-C-03"
@@ -940,8 +940,8 @@
     {
       "id": "sat-rw-e-01",
       "program": "sat-rw",
-      "group": "sat-rw-expression",
-      "group_title": "Expression",
+      "group": "sat-rw-e",
+      "group_title": "Expression of Ideas",
       "title": "Rhetorical Synthesis",
       "order": 7,
       "source": "RW-E-01"
@@ -949,8 +949,8 @@
     {
       "id": "sat-rw-e-02",
       "program": "sat-rw",
-      "group": "sat-rw-expression",
-      "group_title": "Expression",
+      "group": "sat-rw-e",
+      "group_title": "Expression of Ideas",
       "title": "Transitions",
       "order": 8,
       "source": "RW-E-02"
@@ -958,8 +958,8 @@
     {
       "id": "sat-rw-s-01",
       "program": "sat-rw",
-      "group": "sat-rw-conventions",
-      "group_title": "Conventions",
+      "group": "sat-rw-s",
+      "group_title": "Standard English Conventions",
       "title": "Boundaries",
       "order": 9,
       "source": "RW-S-01"
@@ -967,8 +967,8 @@
     {
       "id": "sat-rw-s-02",
       "program": "sat-rw",
-      "group": "sat-rw-conventions",
-      "group_title": "Conventions",
+      "group": "sat-rw-s",
+      "group_title": "Standard English Conventions",
       "title": "Form, Structure, and Sense",
       "order": 10,
       "source": "RW-S-02"
@@ -976,8 +976,8 @@
     {
       "id": "sat-m-a-01",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-a",
+      "group_title": "Algebra",
       "title": "Linear equations in one variable",
       "order": 1,
       "source": "M-A-01"
@@ -985,8 +985,8 @@
     {
       "id": "sat-m-a-02",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-a",
+      "group_title": "Algebra",
       "title": "Linear functions",
       "order": 2,
       "source": "M-A-02"
@@ -994,8 +994,8 @@
     {
       "id": "sat-m-a-03",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-a",
+      "group_title": "Algebra",
       "title": "Linear equations in two variables",
       "order": 3,
       "source": "M-A-03"
@@ -1003,8 +1003,8 @@
     {
       "id": "sat-m-a-04",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-a",
+      "group_title": "Algebra",
       "title": "Systems of two linear equations in two variables",
       "order": 4,
       "source": "M-A-04"
@@ -1012,8 +1012,8 @@
     {
       "id": "sat-m-a-05",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-a",
+      "group_title": "Algebra",
       "title": "Linear inequalities in one or two variables",
       "order": 5,
       "source": "M-A-05"
@@ -1021,8 +1021,8 @@
     {
       "id": "sat-m-am-01",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-am",
+      "group_title": "Advanced Math",
       "title": "Nonlinear functions",
       "order": 6,
       "source": "M-AM-01"
@@ -1030,8 +1030,8 @@
     {
       "id": "sat-m-am-02",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-am",
+      "group_title": "Advanced Math",
       "title": "Nonlinear equations in one variable",
       "order": 7,
       "source": "M-AM-02"
@@ -1039,8 +1039,8 @@
     {
       "id": "sat-m-am-03",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-am",
+      "group_title": "Advanced Math",
       "title": "Systems of equations in two variables",
       "order": 8,
       "source": "M-AM-03"
@@ -1048,8 +1048,8 @@
     {
       "id": "sat-m-am-04",
       "program": "sat-math",
-      "group": "sat-m-algebra",
-      "group_title": "Algebra and advanced math",
+      "group": "sat-m-am",
+      "group_title": "Advanced Math",
       "title": "Equivalent expressions",
       "order": 9,
       "source": "M-AM-04"
@@ -1058,7 +1058,7 @@
       "id": "sat-m-pda-01",
       "program": "sat-math",
       "group": "sat-m-pda",
-      "group_title": "Problem solving and data analysis",
+      "group_title": "Problem-Solving and Data Analysis",
       "title": "Ratios, rates, proportional relationships, and units",
       "order": 10,
       "source": "M-PDA-01"
@@ -1067,7 +1067,7 @@
       "id": "sat-m-pda-02",
       "program": "sat-math",
       "group": "sat-m-pda",
-      "group_title": "Problem solving and data analysis",
+      "group_title": "Problem-Solving and Data Analysis",
       "title": "Percentages",
       "order": 11,
       "source": "M-PDA-02"
@@ -1076,7 +1076,7 @@
       "id": "sat-m-pda-03",
       "program": "sat-math",
       "group": "sat-m-pda",
-      "group_title": "Problem solving and data analysis",
+      "group_title": "Problem-Solving and Data Analysis",
       "title": "One-variable data (distributions and measures of center and spread)",
       "order": 12,
       "source": "M-PDA-03"
@@ -1085,7 +1085,7 @@
       "id": "sat-m-pda-04",
       "program": "sat-math",
       "group": "sat-m-pda",
-      "group_title": "Problem solving and data analysis",
+      "group_title": "Problem-Solving and Data Analysis",
       "title": "Two-variable data (models and scatterplots)",
       "order": 13,
       "source": "M-PDA-04"
@@ -1094,7 +1094,7 @@
       "id": "sat-m-pda-05",
       "program": "sat-math",
       "group": "sat-m-pda",
-      "group_title": "Problem solving and data analysis",
+      "group_title": "Problem-Solving and Data Analysis",
       "title": "Probability and conditional probability",
       "order": 14,
       "source": "M-PDA-05"
@@ -1103,7 +1103,7 @@
       "id": "sat-m-pda-06",
       "program": "sat-math",
       "group": "sat-m-pda",
-      "group_title": "Problem solving and data analysis",
+      "group_title": "Problem-Solving and Data Analysis",
       "title": "Inference from sample statistics and margin of error",
       "order": 15,
       "source": "M-PDA-06"
@@ -1112,7 +1112,7 @@
       "id": "sat-m-pda-07",
       "program": "sat-math",
       "group": "sat-m-pda",
-      "group_title": "Problem solving and data analysis",
+      "group_title": "Problem-Solving and Data Analysis",
       "title": "Evaluating statistical claims (observational studies and experiments)",
       "order": 16,
       "source": "M-PDA-07"
@@ -1121,7 +1121,7 @@
       "id": "sat-m-gt-01",
       "program": "sat-math",
       "group": "sat-m-gt",
-      "group_title": "Geometry and trigonometry",
+      "group_title": "Geometry and Trigonometry",
       "title": "Area and volume",
       "order": 17,
       "source": "M-GT-01"
@@ -1130,7 +1130,7 @@
       "id": "sat-m-gt-02",
       "program": "sat-math",
       "group": "sat-m-gt",
-      "group_title": "Geometry and trigonometry",
+      "group_title": "Geometry and Trigonometry",
       "title": "Lines, angles, and triangles",
       "order": 18,
       "source": "M-GT-02"
@@ -1139,7 +1139,7 @@
       "id": "sat-m-gt-03",
       "program": "sat-math",
       "group": "sat-m-gt",
-      "group_title": "Geometry and trigonometry",
+      "group_title": "Geometry and Trigonometry",
       "title": "Right triangles and trigonometry",
       "order": 19,
       "source": "M-GT-03"
@@ -1148,7 +1148,7 @@
       "id": "sat-m-gt-04",
       "program": "sat-math",
       "group": "sat-m-gt",
-      "group_title": "Geometry and trigonometry",
+      "group_title": "Geometry and Trigonometry",
       "title": "Circles",
       "order": 20,
       "source": "M-GT-04"

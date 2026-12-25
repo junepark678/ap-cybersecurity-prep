@@ -1,5 +1,71 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "https://apcy.invalid/schemas/trainer-pack.schema.json", "title": "Compiled Trainer content pack",
-  "type": "object", "additionalProperties": false, "required": ["format", "id", "items", "sheets"],
-  "properties": {"format": {"const": 1}, "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}, "items": {"type": "array", "minItems": 1, "items": {"$ref": "trainer-item.schema.json#/$defs/item"}}, "sheets": {"type": "array", "items": {"$ref": "trainer-sheet.schema.json"}}}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/trainer-pack.schema.json",
+  "title": "TrainerPack",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "items", "sheets"],
+  "properties": {
+    "format": {"const": 1},
+    "id": {"$ref": "#/$defs/pack_id"},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}, "minItems": 1},
+    "sheets": {"type": "array", "items": {"$ref": "trainer-sheet.schema.json#/$defs/sheet"}}
+  },
+  "if": {"type": "object"},
+  "then": {
+    "type": "object",
+    "properties": {"sheets": {"type": "array", "items": {"$ref": "trainer-item.schema.json#/$defs/compiled_src"}}}
+  },
+  "$defs": {
+    "pack_id": {
+      "type": "string",
+      "pattern": "^(?:[a-z0-9]{1,24}|cy-u[1-5]|bc-u(?:[1-9]|10)|sat-rw-[a-z]|sat-m-[a-z]+)(?![\\s\\S])"
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill",
+        "id",
+        "rev",
+        "difficulty",
+        "est_seconds",
+        "tags",
+        "passage",
+        "stem",
+        "answer",
+        "explanation",
+        "origin",
+        "check"
+      ],
+      "properties": {
+        "skill": {"$ref": "trainer-skills.schema.json#/$defs/skill_id"},
+        "id": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/id"},
+        "rev": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/rev"},
+        "difficulty": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/difficulty"},
+        "est_seconds": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/est_seconds"},
+        "tags": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/tags"},
+        "passage": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/passage"},
+        "stem": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/stem"},
+        "answer": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/answer"},
+        "explanation": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/explanation"},
+        "origin": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/origin"},
+        "check": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/check"}
+      },
+      "title": "TrainerItem",
+      "if": {"type": "object", "properties": {"skill": {"type": "string", "pattern": "^cy-"}}, "required": ["skill"]},
+      "then": {
+        "allOf": [
+          {"$ref": "trainer-item.schema.json#/$defs/cy_content"},
+          {"$ref": "trainer-item.schema.json#/$defs/compiled_src"}
+        ]
+      },
+      "else": {
+        "allOf": [
+          {"$ref": "trainer-item.schema.json#/$defs/other_content"},
+          {"$ref": "trainer-item.schema.json#/$defs/compiled_src"}
+        ]
+      }
+    }
+  }
 }

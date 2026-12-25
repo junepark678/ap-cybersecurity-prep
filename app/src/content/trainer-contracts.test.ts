@@ -1,6 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs';
+// The Trainer's content schemas (ADR 0010 sections 3.1 to 3.5): the generated app validators give each shared sample
+// the verdict tests/trainer/test_schemas.py asks Python for, and accept the compiled fxtrainer fixture.
+import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
+import type { TrainerIndex, TrainerPack } from './generated/trainer';
 import {
   validateTrainerIndexShape,
   validateTrainerItemShape,
@@ -8,50 +11,53 @@ import {
   validateTrainerSheetShape,
   validateTrainerSkillsShape
 } from './generated/validators';
+import { checkMathText, checkTex } from './math';
 
 const root = new URL('../../../', import.meta.url);
-const read = (path: string) => JSON.parse(readFileSync(new URL(path, root), 'utf8')) as unknown;
+const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 const validators = {
-  'trainer-index': validateTrainerIndexShape,
-  'trainer-item': validateTrainerItemShape,
-  'trainer-pack': validateTrainerPackShape,
-  'trainer-sheet': validateTrainerSheetShape,
-  'trainer-skills': validateTrainerSkillsShape
+  item: validateTrainerItemShape,
+  sheet: validateTrainerSheetShape,
+  skills: validateTrainerSkillsShape,
+  pack: validateTrainerPackShape,
+  index: validateTrainerIndexShape
 };
 
-describe('Trainer schema samples match Python verdict fixtures', () => {
-  for (const [schema, validate] of Object.entries(validators)) {
-    it(`${schema} valid and invalid samples`, () => {
-      expect(validate(read(`schemas/samples/trainer/${schema}.valid.json`))).toBe(true);
-      const invalidSamples = readdirSync(new URL('../../../schemas/samples/trainer/', import.meta.url))
-        .filter(name => name.startsWith(`${schema}.invalid`));
-      expect(invalidSamples.length).toBeGreaterThan(0);
-      for (const sample of invalidSamples)
-        expect(validate(read(`schemas/samples/trainer/${sample}`)), sample).toBe(false);
-    });
-  }
-
-  it('uses the contract item id examples consistently', () => {
-    const file = read('schemas/samples/trainer/trainer-item.valid.json') as { items: { id: string }[] };
-    for (const id of ['cy-3-4-s01', 'bc-u3-chain-t1m-017', 'sat-rw-i-01-s01', 'sat-m-a-01-d01', 'x-fx-trainer-001']) {
-      file.items[0].id = id;
-      expect(validateTrainerItemShape(file), id).toBe(true);
-    }
-    for (const id of ['cy-3-4-s1', 'bc-u3-chain-t1m-17', 'x-fx-trainer-01', 'x-fx-trainer-001-extra']) {
-      file.items[0].id = id;
-      expect(validateTrainerItemShape(file), id).toBe(false);
-    }
+describe.each(Object.entries(validators))('trainer-%s samples', (schema, validate) => {
+  const { samples } = JSON.parse(read(`schemas/trainer-samples/trainer-${schema}.json`)) as
+    { samples: { name: string; valid: boolean; value: unknown }[] };
+  it.each(samples)('$name: $valid', ({ valid, value }) => {
+    expect(validate(value)).toBe(valid);
   });
+});
 
-  it('registers compiled index and pack data under the existing CSP-safe APCY_DATA mechanism', () => {
-    const registry: Record<string, unknown> = {};
-    const context = createContext({ self: { APCY_DATA: registry } },
-      { codeGeneration: { strings: false, wasm: false } } as never);
-    runInContext(readFileSync(new URL('../../e2e/fixtures/trainer/index.js', import.meta.url), 'utf8'), context);
-    expect(validateTrainerIndexShape(registry['trainer/index'])).toBe(true);
-    for (const program of ['cy', 'bc', 'sat-rw', 'sat-math']) {
-      runInContext(readFileSync(new URL(`../../e2e/fixtures/trainer/packs/fx-trainer-${program}.js`, import.meta.url), 'utf8'), context);
-      expect(validateTrainerPackShape(registry[`trainer/pack/fx-trainer-${program}`])).toBe(true);
+describe('the compiled fxtrainer fixture', () => {
+  // As the app loads content: a classic script that only assigns into APCY_DATA, under a CSP without eval.
+  const context = createContext({ self: {} }, { codeGeneration: { strings: false, wasm: false } });
+  const run = (file: string) => runInContext(read(`app/e2e/fixtures/trainer/compiled/${file}`), context);
+  run('index.js');
+  const data = (context as { self: { APCY_DATA: Record<string, unknown> } }).self.APCY_DATA;
+  const index = data['trainer/index'] as TrainerIndex;
+
+  it('registers an index and packs the validators accept, with TeX the app can draw', () => {
+    expect(validateTrainerSkillsShape(JSON.parse(read('trainer/skills.json')))).toBe(true);
+    expect(validateTrainerIndexShape(index)).toBe(true);
+    let formulas = 0;
+    const visit = (value: unknown): void => {
+      if (typeof value === 'string') expect(checkMathText(value), value).toBeNull();
+      if (typeof value !== 'object' || value === null) return;
+      if ('tex' in value) {
+        formulas += 1;
+        expect(checkTex(value.tex as string), value.tex as string).toBeNull();
+      }
+      Object.values(value).forEach(visit);
+    };
+    for (const { id, file } of index.packs) {
+      run(file);
+      const pack = data[`trainer/pack/${id}`] as TrainerPack;
+      expect(validateTrainerPackShape(pack), id).toBe(true);
+      visit(pack);
     }
+    expect(formulas).toBeGreaterThan(0);
   });
 });

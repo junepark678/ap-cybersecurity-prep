@@ -14,11 +14,13 @@ OUTPUT = ROOT / "trainer" / "skills.json"
 
 def build_skills() -> dict[str, Any]:
     skills: list[dict[str, Any]] = []
+    order = 0
     for unit_path in sorted((ROOT / "specs/framework").glob("unit-*.yaml")):
         unit = yaml.safe_load(unit_path.read_text(encoding="utf-8"))
         title = unit["unit"]["title"]
         unit_id = str(unit["unit"]["id"])
-        for order, topic in enumerate(unit["topics"], 1):
+        for topic in unit["topics"]:
+            order += 1
             topic_id = topic["id"]
             skills.append(
                 {
@@ -50,64 +52,19 @@ def build_skills() -> dict[str, Any]:
         )
 
     profile = json.loads((ROOT / "profiles/sat/1.json").read_text(encoding="utf-8"))
-    domains = [domain for domain in profile["domains"] if domain["id"].startswith("RW-")]
-    # Source-domain membership remains in `source`; display groups are stable.
-    rw_groups = [
-        "rw-reading",
-        "rw-reading",
-        "rw-evidence",
-        "rw-craft",
-        "rw-craft",
-        "rw-craft",
-        "rw-expression",
-        "rw-expression",
-        "rw-conventions",
-        "rw-conventions",
-    ]
-    rw_group_titles = {
-        "rw-reading": "Reading",
-        "rw-evidence": "Evidence",
-        "rw-craft": "Craft and structure",
-        "rw-expression": "Expression",
-        "rw-conventions": "Conventions",
-    }
-    rw_order = 0
-    for domain in domains:
+    sat_order = {"sat-rw": 0, "sat-math": 0}
+    for domain in profile["domains"]:
+        program = "sat-rw" if domain["id"].startswith("RW-") else "sat-math"
         for item in domain["skills"]:
-            rw_order += 1
-            group = rw_groups[rw_order - 1]
+            sat_order[program] += 1
             skills.append(
                 {
-                    "id": f"sat-rw-{item['id'][3:].lower()}",
-                    "program": "sat-rw",
-                    "group": f"sat-{group}",
-                    "group_title": rw_group_titles[group],
+                    "id": f"sat-{item['id'].lower()}",
+                    "program": program,
+                    "group": f"sat-{domain['id'].lower()}",
+                    "group_title": domain["label"],
                     "title": item["label"],
-                    "order": rw_order,
-                    "source": item["id"],
-                }
-            )
-
-    math_domains = [domain for domain in profile["domains"] if domain["id"].startswith("M-")]
-    math_group_map = {
-        "M-A": ("sat-m-algebra", "Algebra and advanced math"),
-        "M-AM": ("sat-m-algebra", "Algebra and advanced math"),
-        "M-PDA": ("sat-m-pda", "Problem solving and data analysis"),
-        "M-GT": ("sat-m-gt", "Geometry and trigonometry"),
-    }
-    math_order = 0
-    for domain in math_domains:
-        group, group_title = math_group_map[domain["id"]]
-        for item in domain["skills"]:
-            math_order += 1
-            skills.append(
-                {
-                    "id": f"sat-m-{item['id'][2:].lower()}",
-                    "program": "sat-math",
-                    "group": group,
-                    "group_title": group_title,
-                    "title": item["label"],
-                    "order": math_order,
+                    "order": sat_order[program],
                     "source": item["id"],
                 }
             )
@@ -123,7 +80,7 @@ def build_skills() -> dict[str, Any]:
     }
     if counts != {"cy": 24, "bc": 74, "sat-rw": 10, "sat-math": 20}:
         raise ValueError(f"Trainer taxonomy counts changed: {counts}")
-    if groups != {"cy": 5, "bc": 10, "sat-rw": 5, "sat-math": 3}:
+    if groups != {"cy": 5, "bc": 10, "sat-rw": 4, "sat-math": 4}:
         raise ValueError(f"Trainer taxonomy groups changed: {groups}")
     return result
 

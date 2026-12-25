@@ -41,17 +41,17 @@ SCHEMA_NAMES = (
     "exam-package",
     "exam-package-questions",
     "registry",
+    "trainer-item",
+    "trainer-sheet",
+    "trainer-skills",
+    "trainer-pack",
+    "trainer-index",
     "versioned-plan",
     "versioned-profile",
     "versioned-manifest",
     "versioned-questions",
     "versioned-answers",
     "versioned-route-keys",
-    "trainer-item",
-    "trainer-sheet",
-    "trainer-skills",
-    "trainer-pack",
-    "trainer-index",
 )
 
 

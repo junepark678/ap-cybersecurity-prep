@@ -1,0 +1,40 @@
+schema_version: 1
+skill: bc-u3-chain
+rev: 1
+title: Chain rule
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Differentiate the outer function, keep the inside, then multiply by the derivative of the inside.
+worked:
+- prompt:
+  - type: paragraph
+    text: Differentiate this.
+  - type: math-display
+    tex: y=(2x+1)^3
+  steps:
+  - do:
+    - type: paragraph
+      text: Differentiate the cube.
+    why: It gives three times the square.
+  - do:
+    - type: paragraph
+      text: Multiply by 2.
+    why: The inside changes at rate 2.
+  answer:
+  - type: math-display
+    tex: \frac{dy}{dx}=6(2x+1)^2
+traps:
+- id: outer-only
+  wrong: Stop after the outer derivative.
+  right: Multiply by the inner derivative.
+- id: sign-slip
+  wrong: The derivative of sine is negative cosine.
+  right: It is cosine.
+- id: inside-replaced
+  wrong: Put the inner derivative inside the cosine.
+  right: Keep the inside and multiply.
+checks:
+- x-fxtrainer-019
+- x-fxtrainer-020
+see_also: []

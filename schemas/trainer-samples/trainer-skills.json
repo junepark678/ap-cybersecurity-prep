@@ -1,0 +1,11 @@
+{
+  "schema": "trainer-skills",
+  "samples": [
+    {"name": "two skills", "valid": true, "value": {"schema_version": 1, "skills": [{"id": "cy-3-4", "program": "cy", "group": "cy-u3", "group_title": "Securing Networks", "title": "Firewalls", "order": 13, "source": "3.4"}, {"id": "sat-rw-c-01", "program": "sat-rw", "group": "sat-rw-c", "group_title": "Craft and Structure", "title": "Words in Context", "order": 4, "source": "RW-C-01"}]}},
+    {"name": "program sat", "valid": false, "value": {"schema_version": 1, "skills": [{"id": "cy-3-4", "program": "sat", "group": "cy-u3", "group_title": "Securing Networks", "title": "Firewalls", "order": 13, "source": "3.4"}]}},
+    {"name": "id outside the programs", "valid": false, "value": {"schema_version": 1, "skills": [{"id": "ab-3-4", "program": "cy", "group": "cy-u3", "group_title": "Securing Networks", "title": "Firewalls", "order": 13, "source": "3.4"}]}},
+    {"name": "id with a newline", "valid": false, "value": {"schema_version": 1, "skills": [{"id": "cy-3-4\n", "program": "cy", "group": "cy-u3", "group_title": "Securing Networks", "title": "Firewalls", "order": 13, "source": "3.4"}]}},
+    {"name": "group with a newline", "valid": false, "value": {"schema_version": 1, "skills": [{"id": "cy-3-4", "program": "cy", "group": "cy-u3\n", "group_title": "Securing Networks", "title": "Firewalls", "order": 13, "source": "3.4"}]}},
+    {"name": "missing source", "valid": false, "value": {"schema_version": 1, "skills": [{"id": "cy-3-4", "program": "cy", "group": "cy-u3", "group_title": "Securing Networks", "title": "Firewalls", "order": 13}]}}
+  ]
+}

@@ -1,0 +1,300 @@
+schema_version: 1
+skill: cy-1-1
+items:
+- id: x-fxtrainer-001
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo:
+    - 1.1.A
+    code: 1.A
+  passage: null
+  stem:
+  - type: paragraph
+    text: 'A message reads: “Your parcel is destroyed in 2 hours unless you pay the fee now.” Which pressure tactic
+      does it rely on most?'
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Urgency
+      feedback: The wording “in 2 hours” leaves no time to check the request.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Flattery
+      feedback: Nothing in the message praises the reader.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A promised reward
+      feedback: The message offers nothing to gain.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Familiarity
+      feedback: The sender never claims to know the reader.
+      trap: known-name
+  explanation:
+  - type: paragraph
+    text: A short deadline pushes the reader to act before checking.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-002
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo:
+    - 1.1.C
+    code: 1.B
+  passage: null
+  stem:
+  - type: paragraph
+    text: A form on an unfamiliar site asks for the name of your first pet. What could an adversary most directly
+      do with the answer?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Answer a security question for one of your accounts
+      feedback: Sites often use this fact to confirm who a person is.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Speed up the victim's Wi-Fi connection
+      feedback: A personal fact has no effect on a radio link.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Read the victim's screen from across the room
+      feedback: Seeing a screen needs a view of it, not a fact.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Repair a damaged file on the victim's laptop
+      feedback: The fact holds no file contents.
+  explanation:
+  - type: paragraph
+    text: Identifying details help an adversary pose as the victim.
+  origin:
+    kind: drill
+    from: fxtrainer-drill-q01
+  check:
+    kind: blind
+- id: x-fxtrainer-003
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 1.1.A
+    code: 1.A
+  passage: null
+  stem:
+  - type: paragraph
+    text: 'A message reads: “Final notice: confirm your locker code before noon or lose your belongings.” Which
+      pressure tactic does it rely on most?'
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Urgency
+      feedback: The wording “before noon” leaves no time to check the request.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Flattery
+      feedback: Nothing in the message praises the reader.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A promised reward
+      feedback: The message offers nothing to gain.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Familiarity
+      feedback: The sender never claims to know the reader.
+      trap: known-name
+  explanation:
+  - type: paragraph
+    text: A short deadline pushes the reader to act before checking.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-004
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo:
+    - 1.1.C
+    code: 1.B
+  passage: null
+  stem:
+  - type: paragraph
+    text: A form on an unfamiliar site asks for your date of birth and home street. What could an adversary most
+      directly do with the answer?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Pose as you when a help desk checks identity
+      feedback: Sites often use this fact to confirm who a person is.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Speed up the victim's Wi-Fi connection
+      feedback: A personal fact has no effect on a radio link.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Read the victim's screen from across the room
+      feedback: Seeing a screen needs a view of it, not a fact.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Repair a damaged file on the victim's laptop
+      feedback: The fact holds no file contents.
+  explanation:
+  - type: paragraph
+    text: Identifying details help an adversary pose as the victim.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-005
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo:
+    - 1.1.A
+    code: 1.A
+  passage: null
+  stem:
+  - type: paragraph
+    text: 'A message reads: “Only ten minutes left to stop the transfer. Reply with your one-time code.” Which pressure
+      tactic does it rely on most?'
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Urgency
+      feedback: The wording “ten minutes left” leaves no time to check the request.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Flattery
+      feedback: Nothing in the message praises the reader.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A promised reward
+      feedback: The message offers nothing to gain.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Familiarity
+      feedback: The sender never claims to know the reader.
+      trap: known-name
+  explanation:
+  - type: paragraph
+    text: A short deadline pushes the reader to act before checking.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-006
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 1.1.C
+    code: 1.B
+  passage: null
+  stem:
+  - type: paragraph
+    text: A form on an unfamiliar site asks for your employer and phone number. What could an adversary most directly
+      do with the answer?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Pose as a colleague of yours in a later call
+      feedback: Sites often use this fact to confirm who a person is.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Speed up the victim's Wi-Fi connection
+      feedback: A personal fact has no effect on a radio link.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Read the victim's screen from across the room
+      feedback: Seeing a screen needs a view of it, not a fact.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Repair a damaged file on the victim's laptop
+      feedback: The fact holds no file contents.
+  explanation:
+  - type: paragraph
+    text: Identifying details help an adversary pose as the victim.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind

@@ -1,10 +1,2 @@
 schema_version: 1
-withdrawn:
-  - id: x-fx-trainer-061
-    revs: [1]
-    reason: unclear
-    void: false
-  - id: x-fx-trainer-062
-    revs: all
-    reason: wrong-key
-    void: true
+withdrawn: []

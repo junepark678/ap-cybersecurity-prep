@@ -1,0 +1,46 @@
+schema_version: 1
+skill: cy-3-4
+rev: 1
+title: Reading a rule list
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Rules are read from the top. The first match decides, and later rules are not read.
+worked:
+- prompt:
+  - type: paragraph
+    text: Which rule decides a packet to port 443?
+  - type: list
+    style: ordered
+    items:
+    - deny in tcp 23
+    - allow in tcp 443
+  - type: figure
+    src: figures/fxtrainer-network.svg
+    alt: A firewall between an outside network and an office network
+  steps:
+  - do:
+    - type: paragraph
+      text: Compare the port with rule 1.
+    why: It does not match.
+  - do:
+    - type: paragraph
+      text: Compare it with rule 2.
+    why: It matches, so reading stops.
+  answer:
+  - type: paragraph
+    text: Rule 2 allows the packet.
+traps:
+- id: last-rule
+  wrong: The last rule wins.
+  right: The first matching rule wins.
+- id: wrong-port
+  wrong: Any web port will do.
+  right: Each service has its own port.
+- id: wrong-action
+  wrong: A rule that names the port blocks it.
+  right: Read the action first.
+checks:
+- x-fxtrainer-013
+- x-fxtrainer-014
+see_also: []
