@@ -1392,7 +1392,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Some of the pines on a certain dry, windy ridge are older than any written history of the valley below. When a researcher first drew a thin core from the largest trunk, the tree ______ there for more than four thousand years."}]
+    passage: [{type: paragraph, text: "Some of the pines on a certain dry, windy ridge are older than any written history of the valley below. Their trunks are squat and twisted, often with only a strip of living bark down one side, and they look more dead than alive. When a researcher first drew a thin core from the largest trunk, the tree ______ there for more than four thousand years. Cold, drought, and poor soil, which keep it small, also keep away much of the rot and fire that end the lives of faster trees."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
@@ -2094,7 +2094,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A heap of grass cuttings and kitchen scraps can grow hot enough inside to steam on a cold morning. The heat is the work of bacteria, and it is also their undoing: as the temperature climbs, the first kinds to arrive are killed off by the warmth that ______ themselves produced. Hardier kinds then take over. A gardener who turns the pile lets in air and moves fresh scraps to the middle, which often sets the heap steaming again."}]
+    passage: [{type: paragraph, text: "A heap of grass cuttings and kitchen scraps can grow hot enough inside to steam on a cold morning. The heat is the work of bacteria, and it is also their undoing: as the temperature climbs, the first kinds to arrive are killed off by the warmth that ______ themselves produced. Hardier kinds then take over. A gardener who turns the pile lets in air and moves fresh scraps to the middle, which very often sets the whole heap steaming again."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
