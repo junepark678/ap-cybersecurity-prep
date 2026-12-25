@@ -184,3 +184,28 @@ items:
         text: 'So \(k^{3} = 216\) and \(k = 6\), which is less than \(2\pi\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_polar_area:s05'}
+  - id: bc-u9-polar-area-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The region \(R\) lies in the first quadrant and is bounded by the curve \(r = \sqrt{\cos\theta}\) and the \(x\)-axis. The ray \(\theta = k\), where \(0 < k < \frac{\pi}{2}\), cuts \(R\) into two regions of equal area.'
+      - type: paragraph
+        text: 'What is \(\sin k\)?'
+    answer:
+      kind: numeric
+      accept: ['1/2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '0.707', trap: wrong-limits, feedback: 'This takes half the angle. Equal angles do not cut off equal areas, because \(r\) changes.'}
+        - {value: '1/4', trap: one-half, feedback: 'The area up to the ray is \(\frac{1}{2}\sin k\), with the \(\frac{1}{2}\) on this side too.'}
+    explanation:
+      - type: paragraph
+        text: 'All of \(R\) has area \(\frac{1}{2}\int_{0}^{\frac{\pi}{2}} \cos\theta \, d\theta = \frac{1}{2}\). The part up to the ray has area \(\frac{1}{2}\sin k\), and it must be \(\frac{1}{4}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_polar_area:s06'}

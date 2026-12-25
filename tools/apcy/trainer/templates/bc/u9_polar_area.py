@@ -1,14 +1,13 @@
 r"""Variants for Calculus BC, ``bc-u9-polar-area``: the area inside one polar curve.
 
-Every question names its region: the inside of a curve without loops, the sector between two
-rays, one petal or all of them, the inner or the outer loop of a limaçon, the part between the two
-loops, one loop of r^2 = ... or both. ``t1`` asks which integral gives the area: a circle through
-the pole or a curve without a loop (easy), one petal or a whole rose (medium), a loop of a limaçon
-(hard). ``t2`` asks for the area: a circle or a sector (easy), a petal or a whole limaçon
-(medium), and r^2 = ... or the loops of a limaçon (hard). ``draw`` uses the antiderivative of
-r^2/2.
+``t1`` asks which integral gives an area. Each set holds the integrals for four regions of one
+curve, one of them asked: the whole, a half or a quarter of a curve without loops, and half a petal
+up to all the petals of a rose (medium); the loops of a limaçon, halves of them, the part between
+and their sum (hard). ``t2`` asks for the area: a circle or a sector (easy), a petal, a whole
+limaçon or a piece of one (medium), and r^2 = ... or the loops of a limaçon (hard). ``draw`` uses
+the antiderivative of r^2/2.
 
-The solvers read only the printed curve and region. They find where r is 0 and how far round the
+The solvers read only the printed curve and question. They find where r is 0 and how far round the
 curve closes, numerically, choose the arc the words describe, and integrate r^2/2 over it by
 quadrature. ``t1`` also evaluates each printed integral by quadrature over its printed limits.
 """
@@ -23,23 +22,22 @@ from random import Random
 
 import mpmath
 
-from apcy.trainer import distract, mathread, mathwrite
+from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
     Draft,
     Printed,
     Reject,
     Template,
-    math,
-    paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc._b549_draw import Asked, Row, asked, shown, square
+from apcy.trainer.templates.bc._b549_read import fit
 from apcy.trainer.templates.bc._shared import drawn, tidy, typed, work
 
 SKILL = "bc-u9-polar-area"
 AUTHOR = "sonnet-5.6"
 
 HALF = r"\frac{1}{2}"
-WHICH = "Which integral gives the area of this region?"
 
 
 # -- printing -----------------------------------------------------------------
@@ -89,241 +87,11 @@ def _value(tex: str) -> str:
 
 # -- t1: which integral ----------------------------------------------------------
 
-# The four options are always two pairs of limits, each with and without the one half. The
-# question decides which limits are right and whether the half belongs, and the wrong limits are
-# the shorter pair about as often as the longer one, so the options alone do not give the key.
-
-
-def _asked(
-    rng: Random,
-    words: str,
-    curve: Curve,
-    key: tuple,
-    wrong: list[tuple],
-    note: str,
-    identity: str,
-    square: bool = True,
-    short_share: float = 0.5,
-) -> Draft:
-    """``key``: ``(low, high, half)``. ``wrong``: other limits ``(low, high, why, trap)``."""
-    low, high, half = key
-    right = integral(curve, low, high, half, square)
-    unhalved = integral(curve, low, high, not half, square)
-    taken = [mpmath.mpf(_value(right)), mpmath.mpf(_value(unhalved))]
-    usable = []
-    for a, b, feedback, trap, *other in wrong:
-        # ``other`` is an integrand of its own: the given r^2, squared again.
-        squared = other[0] if other else square
-        values = [mpmath.mpf(_value(integral(curve, a, b, h, squared))) for h in (True, False)]
-        if abs(values[0]) < mpmath.mpf("1e-9"):
-            continue
-        if any(abs(v - t) < mpmath.mpf("1e-9") for v in values for t in taken):
-            continue  # an equal value would be a second right answer
-        usable.append((a, b, feedback, trap, squared))
-    shorter = [row for row in usable if row[1] - row[0] < high - low]
-    others = [row for row in usable if row not in shorter]
-    group = shorter if shorter and (not others or rng.random() < short_share) else others
-    if not group:
-        raise Reject("no other limits")
-    a, b, feedback, trap, squared = rng.choice(group)
-    factor = (
-        r"The \(\frac{1}{2}\) is missing: these limits already sweep the whole region."
-        if half
-        else "These limits cover one of two matching halves, so halving again gives half the area."
-    )
-    pool = [
-        (unhalved, factor, "one-half"),
-        (integral(curve, a, b, half, squared), feedback, trap),
-        (
-            integral(curve, a, b, not half, squared),
-            f"{feedback} The factor in front is wrong as well.",
-            trap,
-        ),
-    ]
-    for tex in (right, *(row[0] for row in pool)):
-        tidy(tex)
-    if half:
-        why = "Half the integral of r squared, over limits that sweep the region exactly once."
-    else:
-        why = (
-            "Half the integral of r squared over one of two matching halves, then doubled: the "
-            "2 and the one half cancel."
-        )
-    return Draft(
-        stem=[paragraph(words), paragraph(WHICH)],
-        answer=distract.choices(right, pool, why=why, show=math, rng=rng),
-        explanation=[
-            paragraph(note),
-            *([] if half else [paragraph(DOUBLED)]),
-            math(right, display=True),
-        ],
-        identity=identity,
-    )
-
+# Each set holds the integrals for four regions of one curve, and one of the four is asked, drawn
+# evenly. So every option is the right answer to a question about that curve, and the options alone
+# do not say which was asked.
 
 F = Fraction
-SHORT = r"These limits stop short: \(r\) is not back to 0 at the upper limit."
-TWICE = "These limits take the curve round twice."
-DOUBLED = (
-    r"The limits here cover one of two matching halves of the region. Doubling that half cancels "
-    r"the \(\frac{1}{2}\)."
-)
-PAST_CLOSED = "These limits run on after the curve has closed, so part of it is counted twice."
-
-
-def _e_circle(rng: Random) -> Draft:
-    a = rng.randint(2, 30)
-    name = rng.choice(("cos", "sin"))
-    if (a, name) == (5, "sin"):
-        raise Reject("the sheet's worked example")
-    curve = Curve(mathwrite.term(a, trig(name)))
-    if name == "cos":
-        full, side = (F(-1, 2), F(1, 2), True), (F(0), F(1, 2), False)
-        short = [(F(-1, 4), F(1, 4)), (F(0), F(1, 4))]
-    else:
-        full, side = (F(0), F(1), True), (F(0), F(1, 2), False)
-        short = [(F(1, 4), F(3, 4)), (F(0), F(1, 4))]
-    wrong = [(a_, b_, SHORT, "wrong-limits") for a_, b_ in short]
-    wrong.append((F(0), F(3, 2), PAST_CLOSED, "wrong-limits"))
-    wrong.append((F(0), F(2), TWICE, "wrong-limits"))
-    return _asked(
-        rng,
-        rf"Let \(R\) be the region inside the curve \(r = {curve.tex}\).",
-        curve,
-        rng.choice((full, side)),
-        wrong,
-        r"The curve is a circle through the pole, traced once as \(\theta\) runs over half a "
-        "turn, not a whole one.",
-        f"circle {a} {name}",
-    )
-
-
-def _e_loopless(rng: Random) -> Draft:
-    a = rng.randint(2, 9)
-    b = rng.randint(1, a)
-    name, sign = rng.choice(("cos", "sin")), rng.choice((1, -1))
-    curve = limacon(a, b, name, sign)
-    full = (F(0), F(2), True)
-    if name == "cos":
-        side = (F(0), F(1), False)
-        wrong = [
-            (
-                F(0),
-                F(1, 2),
-                "These limits take only the part in the first quadrant.",
-                "wrong-limits",
-            ),
-            (
-                F(-1, 2),
-                F(1, 2),
-                "These limits take only the part to the right of the y-axis, and the curve is "
-                "not the same on the two sides.",
-                "wrong-limits",
-            ),
-        ]
-    else:
-        side = (F(-1, 2), F(1, 2), False)
-        wrong = [
-            (
-                F(0),
-                F(1, 2),
-                "These limits take only the part in the first quadrant.",
-                "wrong-limits",
-            ),
-            (
-                F(0),
-                F(1),
-                "These limits take only the part above the x-axis, and the curve is not the "
-                "same above and below.",
-                "wrong-limits",
-            ),
-        ]
-    wrong.append((F(0), F(3), PAST_CLOSED, "wrong-limits"))
-    wrong.append((F(0), F(4), TWICE, "wrong-limits"))
-    return _asked(
-        rng,
-        rf"Let \(R\) be the region inside the curve \(r = {curve.tex}\).",
-        curve,
-        rng.choice((full, side)),
-        wrong,
-        r"Here \(r\) is never negative, so the curve goes round the pole once from 0 to \(2\pi\).",
-        f"loopless {a} {b} {name} {sign}",
-    )
-
-
-NEXT = "These limits run past the petal into the next one."
-
-
-def _m_petal(rng: Random) -> Draft:
-    a = rng.randint(2, 12)
-    name = rng.choice(("cos", "sin"))
-    n = rng.choice((2, 3, 4) if name == "cos" else (2, 3))
-    curve = Curve(mathwrite.term(a, trig(name, n)))
-    step = F(1, 2 * n)
-    if name == "cos":
-        which = r"the petal that lies along the positive \(x\)-axis"
-        full, side = (-step, step, True), (F(0), step, False)
-        wrong = [
-            (-step / 2, step / 2, SHORT, "wrong-limits"),
-            (F(0), step / 2, SHORT, "wrong-limits"),
-            (-2 * step, 2 * step, NEXT, "wrong-limits"),
-        ]
-    else:
-        which = "the petal in the first quadrant"
-        full, side = (F(0), 2 * step, True), (F(0), step, False)
-        wrong = [
-            (F(0), step / 2, SHORT, "wrong-limits"),
-            (step / 2, 3 * step / 2, SHORT, "wrong-limits"),
-            (F(0), 4 * step, NEXT, "wrong-limits"),
-        ]
-    wrong += [
-        (F(0), F(2), "These limits take in every petal.", "wrong-limits"),
-        (F(0), F(1), "These limits take in more than one petal.", "wrong-limits"),
-    ]
-    low, high = full[:2]
-    return _asked(
-        rng,
-        rf"Let \(R\) be the region inside one petal of the curve \(r = {curve.tex}\): {which}.",
-        curve,
-        rng.choice((full, side)),
-        wrong,
-        rf"A petal starts and ends at the pole, where \(r = 0\): here at \(\theta = {angle(low)}\) "
-        rf"and \(\theta = {angle(high)}\).",
-        f"petal {a} {n} {name}",
-    )
-
-
-def _m_rose(rng: Random) -> Draft:
-    a = rng.randint(2, 12)
-    name = rng.choice(("cos", "sin"))
-    n = rng.choice((2, 3, 4, 5))
-    curve = Curve(mathwrite.term(a, trig(name, n)))
-    once = F(1) if n % 2 else F(2)
-    petals = n if n % 2 else 2 * n
-    some = "These limits stop before all the petals are drawn."
-    wrong = [
-        (
-            F(0),
-            F(1, n),
-            "An interval of this width sweeps the area of one petal only.",
-            "wrong-limits",
-        ),
-        (F(0), once / 4, some, "wrong-limits"),
-        (F(0), F(1, 2), some, "wrong-limits"),
-        (F(0), 3 * once / 2, PAST_CLOSED, "wrong-limits"),
-        (F(0), 2 * once, TWICE, "wrong-limits"),
-    ]
-    return _asked(
-        rng,
-        rf"Let \(R\) be the region inside all the petals of the curve \(r = {curve.tex}\).",
-        curve,
-        rng.choice(((F(0), once, True), (F(0), once / 2, False))),
-        wrong,
-        rf"With \(n = {n}\) the rose has {petals} petals, traced once as \(\theta\) runs from "
-        rf"0 to \({angle(once)}\).",
-        f"rose {a} {n} {name}",
-    )
-
 
 # The four limacons a(1 + 2 cos) and so on: each loop's limits in turns of pi with the angle of
 # its axis, and the limits where the sine or cosine changes sign.
@@ -349,108 +117,218 @@ LOOPS = {
         "trap": (F(0), F(1)),
     },
 }
-LOOP_WORDS = {
-    "inner": r"Let \(R\) be the region inside the inner loop of the curve \(r = {}\).",
-    "outer": (
-        r"Let \(R\) be the region inside the outer loop of the curve \(r = {}\), the area of the "
-        "inner loop included."
+
+
+def _which(rng: Random, curve: Curve, lead: str, rows: list, note: str, square: bool = True):
+    """``rows``: ``(question, low, high, halved, said, trap)``, the limits in turns of pi or a
+    list of ``(sign, low, high)`` for a sum of two integrals."""
+    made = []
+    for question, parts, halved, said, trap in rows:
+        tex = ""
+        for sign, low, high in parts:
+            term = integral(curve, low, high, halved, square)
+            tex += term if not tex else f" {sign} {term}"
+        tidy(tex)
+        made.append(
+            Asked(
+                [lead, question],
+                tex,
+                said,
+                trap,
+                [note, shown(tex)],
+            )
+        )
+    values = [sum_of(row.option) for row in made]
+    if any(abs(a - b) < mpmath.mpf("1e-9") for i, a in enumerate(values) for b in values[:i]):
+        raise Reject("two integrals are equal")
+    return asked(
+        rng,
+        made,
+        "This integrand, these limits and this factor give the area asked for.",
+    )
+
+
+def sum_of(tex: str):
+    """The value of one integral or of two joined by a sign."""
+    return mpmath.mpf(_value(tex))
+
+
+def one(low, high) -> list:
+    return [("+", F(low), F(high))]
+
+
+# For a curve symmetric about one axis: the turns of pi for the whole region (two matching halves,
+# so no one half in front), and the four regions as (words, limits, whether halved).
+REGIONS = {
+    "cos": (
+        ("the whole region inside the curve", one(0, 1), False),
+        ("the part above the x-axis", one(0, 1), True),
+        ("the part to the right of the y-axis", one(0, F(1, 2)), False),
+        ("the part in the first quadrant", one(0, F(1, 2)), True),
+    ),
+    "sin": (
+        ("the whole region inside the curve", one(F(-1, 2), F(1, 2)), False),
+        ("the part to the right of the y-axis", one(F(-1, 2), F(1, 2)), True),
+        ("the part above the x-axis", one(0, F(1, 2)), False),
+        ("the part in the first quadrant", one(0, F(1, 2)), True),
     ),
 }
 
 
-def _h_loop(rng: Random) -> Draft:
-    which = rng.choice(("inner", "outer"))
-    c = rng.randint(1, 8)
+def _m_part(rng: Random) -> Draft:
+    """The whole region, a half or the quarter in the first quadrant, for r = a + b trig and for
+    r^2 = a + b trig without loops."""
     name, sign = rng.choice(("cos", "sin")), rng.choice((1, -1))
-    if (which, c, name, sign) == ("inner", 2, "sin", -1):
+    a = rng.randint(2, 12)
+    b = rng.randint(1, a)
+    squared = rng.random() < 0.4
+    if squared and a == b:
+        raise Reject("r is 0 at one angle of a curve given by its square")
+    curve = Curve(limacon(a, b, name, sign).tex, squared=squared)
+    rows = []
+    for words, limits, halved in REGIONS[name]:
+        rows.append(
+            (
+                f"Which integral gives the area of {words}?",
+                limits,
+                halved,
+                f"This is the area of {words}.",
+                "wrong-limits",
+            )
+        )
+    note = (
+        ("\\(r^{2}\\) is given, so it goes in as it stands. " if squared else "")
+        + "Where the limits cover one of two matching halves of the region asked for, doubling "
+        r"cancels the \(\frac{1}{2}\)."
+    )
+    return _which(
+        rng,
+        curve,
+        rf"Consider the curve \({curve.printed()}\).",
+        rows,
+        note,
+        square=not squared,
+    )
+
+
+def _m_rose(rng: Random) -> Draft:
+    """Half a petal, one petal, half of all the petals or all of them."""
+    a = rng.randint(2, 12)
+    name = rng.choice(("cos", "sin"))
+    n = rng.choice((2, 3, 4, 5))
+    curve = Curve(mathwrite.term(a, trig(name, n)))
+    petal, half = F(1, 2 * n), F(1, 2) if n % 2 else F(1)
+    petals = n if n % 2 else 2 * n
+    rows = [
+        (question, one(0, high), halved, f"This is {words}.", trap)
+        for question, high, halved, words, trap in (
+            (
+                "Which integral gives half the area of one petal?",
+                petal,
+                True,
+                "half the area of one petal",
+                "one-half",
+            ),
+            (
+                "Which integral gives the area inside one petal?",
+                petal,
+                False,
+                "the area of one petal",
+                "wrong-limits",
+            ),
+            (
+                "Which integral gives half the total area inside all the petals?",
+                half,
+                True,
+                "half the total area of the petals",
+                "one-half",
+            ),
+            (
+                "Which integral gives the total area inside all the petals?",
+                half,
+                False,
+                "the total area of all the petals",
+                "wrong-limits",
+            ),
+        )
+    ]
+    note = (
+        rf"The rose has {petals} equal petals. Half of one petal lies between its axis and "
+        rf"\(r = 0\), an angle of \({angle(petal)}\), and \(\theta\) from 0 to \({angle(half)}\) "
+        "sweeps half of the total area."
+    )
+    return _which(rng, curve, rf"Consider the rose \(r = {curve.tex}\).", rows, note)
+
+
+def _loop_curve(rng: Random) -> tuple:
+    c = rng.randint(1, 9)
+    name, sign = rng.choice(("cos", "sin")), rng.choice((1, -1))
+    if (c, name, sign) == (2, "sin", -1):
         raise Reject("the sheet's worked example")
     curve = limacon(c, 2 * c, name, sign)
-    row = LOOPS[name, sign]
-    low, high, centre = row[which]
-    other = row["outer" if which == "inner" else "inner"]
-    wrong = [
-        (*other[:2], "These limits trace the other loop.", "loop-mix"),
-        (
-            *row["trap"],
-            r"These limits end where the sine or cosine is 0, not where \(r\) is 0.",
-            "loop-mix",
-        ),
-        (
-            F(0),
-            F(2),
-            "These limits go round both loops, so the small loop is counted again.",
-            "loop-mix",
-        ),
-    ]
-    key = rng.choice(((low, high, True), (centre, high, False)))
-    # Half as wide as the key's limits, so that every key has a shorter rival.
-    start, end = key[:2]
-    step = (end - start) / 4
-    short = (start + step, end - step) if key[2] else (start, (start + end) / 2)
-    wrong.append((*short, SHORT, "wrong-limits"))
-    zeros = row["inner"][:2]
+    lead = rf"Consider the curve \(r = {curve.tex}\), which has an inner loop."
+    zeros = LOOPS[name, sign]["inner"][:2]
     note = (
-        rf"The loops meet at the pole, where \(r = 0\): at \(\theta = {angle(zeros[0])}\) and "
-        rf"\(\theta = {angle(zeros[1])}\). "
-        + (
-            r"Between them \(r\) is negative, which draws the inner loop."
-            if which == "inner"
-            else r"The outer loop is drawn where \(r\) is positive."
+        rf"\(r = 0\) at \(\theta = {angle(zeros[0])}\) and \(\theta = {angle(zeros[1])}\): the "
+        "inner loop lies between them and the outer loop over the rest of the turn. Each loop is "
+        "symmetric, so half of its angles, without the "
+        r"\(\frac{1}{2}\), gives its whole area."
+    )
+    return curve, LOOPS[name, sign], lead, note
+
+
+def _loop_half(row: dict, which: str) -> list:
+    _, high, centre = row[which]
+    return one(centre, high)
+
+
+def _h_loop(rng: Random) -> Draft:
+    """A loop or half of a loop."""
+    curve, row, lead, note = _loop_curve(rng)
+    rows = []
+    for which, words in (("inner", "the inner loop"), ("outer", "the outer loop")):
+        for halved, share in ((False, ""), (True, "half of ")):
+            tail = ", the inner loop included" if which == "outer" else ""
+            asked_words = f"{share}the area inside {words}{tail}"
+            rows.append(
+                (
+                    f"Which integral gives {asked_words}?",
+                    _loop_half(row, which),
+                    halved,
+                    f"This is {asked_words}.",
+                    "one-half" if halved else "loop-mix",
+                )
+            )
+    return _which(rng, curve, lead, rows, note)
+
+
+def _h_parts(rng: Random) -> Draft:
+    """The two loops, the part between them or the sum of their areas."""
+    curve, row, lead, note = _loop_curve(rng)
+    inner, outer = _loop_half(row, "inner"), _loop_half(row, "outer")
+    less = [outer[0], ("-", *inner[0][1:])]
+    more = [outer[0], ("+", *inner[0][1:])]
+    rows = [
+        (
+            f"Which integral gives {words}?",
+            parts,
+            False,
+            f"This is {words}.",
+            "loop-mix",
         )
-    )
-    return _asked(
-        rng,
-        LOOP_WORDS[which].format(curve.tex),
-        curve,
-        key,
-        wrong,
-        note,
-        f"{which} {c} {name} {sign}",
-    )
-
-
-def _h_lemniscate(rng: Random) -> Draft:
-    a = rng.randint(2, 30)
-    name = rng.choice(("cos", "sin"))
-    both = rng.random() < 0.5
-    curve = Curve(mathwrite.term(a, trig(name, 2)), squared=True)
-    past = (
-        r"These limits run past \(r = 0\) into angles where \(r^{2}\) would be negative, and "
-        "there is no curve there."
-    )
-    if name == "cos":
-        low, high = F(-1, 4), F(1, 4)
-        wrong = [
-            (F(-1, 8), F(1, 8), SHORT, "wrong-limits"),
-            (F(-1, 3), F(1, 3), past, "wrong-limits"),
-        ]
-    else:
-        low, high = F(0), F(1, 2)
-        wrong = [(F(0), F(1, 3), SHORT, "wrong-limits"), (F(0), F(2, 3), past, "wrong-limits")]
-    words = "both loops" if both else "one loop"
-    # No limits give more than a whole loop. A rival that squares the given r^2 again is larger,
-    # and how often it is used keeps the key off any one place in the order of the values: with
-    # one loop it makes the key smallest, with both it makes the key second smallest.
-    if rng.random() < (0.35 if both else 0.7):
-        again = r"\(r^{2}\) is given already, and here it is squared again."
-        wrong = [(low, high, again, "r-not-squared", True)]
-    return _asked(
-        rng,
-        rf"Let \(R\) be the region inside {words} of the curve \(r^{{2}} = {curve.tex}\).",
-        curve,
-        (low, high, not both),
-        wrong,
-        r"\(r^{2}\) is given, so it goes into the formula as it stands. One loop lies between "
-        rf"\(\theta = {angle(low)}\) and \(\theta = {angle(high)}\), and there are two loops.",
-        f"lemniscate {a} {name} {both}",
-        square=False,
-    )
+        for words, parts in (
+            ("the area inside the inner loop", inner),
+            ("the area inside the outer loop, the inner loop included", outer),
+            ("the area inside the outer loop and outside the inner loop", less),
+            ("the sum of the areas inside the two loops", more),
+        )
+    ]
+    return _which(rng, curve, lead, rows, note)
 
 
 INTEGRAL_FORMS = {
-    "easy": (_e_circle, _e_loopless),
-    "medium": (_m_petal, _m_rose),
-    "hard": (_h_loop, _h_lemniscate),
+    "medium": (_m_part, _m_rose),
+    "hard": (_h_loop, _h_parts),
 }
 
 
@@ -464,7 +342,6 @@ K_PI = r"The area of \(R\) is \(k\pi\). What is \(k\)?"
 K_PI2 = r"The area of \(R\) is \(k\pi^{2}\). What is \(k\)?"
 K_PI3 = r"The area of \(R\) is \(k\pi^{3}\). What is \(k\)?"
 AREA = r"What is the area of \(R\)?"
-LOOPS_ASKED = r"What is the area of \(R\)?"
 
 HALVED = "This is twice the area: the one half is missing, or the curve was swept twice."
 ONE_HALF = "This is half the area."
@@ -507,84 +384,86 @@ def _e_area_circle(rng: Random) -> Draft:
             rf"\frac{{1}}{{2}}\int_{{0}}^{{\pi}} {a * a}\{name}^{{2}}\theta \, d\theta = "
             + mathwrite.term(k, r"\pi"),
         ),
-        identity=f"circle {a} {name}",
+        identity=f"circle area {name}",
     )
 
 
 def _e_area_sector(rng: Random) -> Draft:
-    """A sector: r = c theta, r = c sqrt(theta) or r = c sqrt(sin theta) between two rays."""
+    """A region between two rays: r = c theta, r = c sqrt(theta) or r = c sqrt(sin theta)."""
     kind = rng.choice(("line", "root", "sine"))
     c = rng.randint(1, 12)
+    turns = (Fraction(0), Fraction(1, 2), Fraction(1), Fraction(3, 2), Fraction(2))
+    if kind == "sine":
+        start, end = rng.choice(((F(0), F(1, 2)), (F(0), F(1)), (F(1, 2), F(1))))
+    else:
+        start, end = sorted(rng.sample(turns, 2))
     if kind == "line":
-        end = rng.choice((Fraction(1), Fraction(1, 2)))
         curve, power = mathwrite.term(c, r"\theta"), 3
-        k = Fraction(c * c, 6) * end**3
+        k = Fraction(c * c, 6) * (end**3 - start**3)
         wrong = [
             (2 * k, r"The factor \(\frac{1}{2}\) is missing.", "one-half"),
             (
-                Fraction(c, 4) * end**2,
-                r"The area formula has \(r^{2}\), not \(r\).",
-                "r-not-squared",
-            ),
-            (
-                Fraction(c * c, 2) * end**3,
+                Fraction(c * c, 2) * (end**3 - start**3),
                 r"The integral of \(\theta^{2}\) is \(\frac{\theta^{3}}{3}\).",
                 None,
             ),
+            (
+                Fraction(c * c, 6) * (end - start) ** 3,
+                "The cubes of the two limits are subtracted, not the limits before cubing.",
+                None,
+            ),
         ]
-        ask = K_PI3
-        square = mathwrite.term(c * c, r"\theta^{2}")
-        steps = rf"\frac{{1}}{{2}}\int_{{0}}^{{{angle(end)}}} {square} \, d\theta"
+        ask, inside = K_PI3, mathwrite.term(c * c, r"\theta^{2}")
     elif kind == "root":
-        end = rng.choice((Fraction(1), Fraction(1, 2), Fraction(2)))
         curve, power = mathwrite.term(c, r"\sqrt{\theta}"), 2
-        k = Fraction(c * c, 4) * end**2
+        k = Fraction(c * c, 4) * (end**2 - start**2)
         wrong = [
             (2 * k, r"The factor \(\frac{1}{2}\) is missing.", "one-half"),
             (
                 k / 2,
-                r"One \(\frac{1}{2}\) comes from the formula and one from the integral. There is "
-                "no third.",
+                r"One \(\frac{1}{2}\) comes from the formula and one from the integral. There "
+                "is no third.",
                 "one-half",
             ),
-            (Fraction(c, 4) * end**2, r"The \(c\) in front is squared as well.", "r-not-squared"),
-        ]
-        ask = K_PI2
-        square = mathwrite.term(c * c, r"\theta")
-        steps = rf"\frac{{1}}{{2}}\int_{{0}}^{{{angle(end)}}} {square} \, d\theta"
-    else:
-        end = rng.choice((Fraction(1), Fraction(1, 2)))
-        curve, power = mathwrite.term(c, r"\sqrt{\sin\theta}"), 0
-        k = Fraction(c * c, 1 if end == 1 else 2)
-        wrong = [
-            (2 * k, r"The factor \(\frac{1}{2}\) is missing.", "one-half"),
-            (k / 2, "This is halved twice. The formula has one half only.", "one-half"),
             (
-                Fraction(c, 1 if end == 1 else 2),
+                Fraction(c, 4) * (end**2 - start**2),
                 r"The \(c\) in front is squared as well.",
                 "r-not-squared",
             ),
+            (
+                Fraction(c * c, 4) * (end - start) ** 2,
+                "The squares of the two limits are subtracted, not the limits before squaring.",
+                None,
+            ),
         ]
-        ask = AREA
-        square = mathwrite.term(c * c, r"\sin\theta")
-        steps = rf"\frac{{1}}{{2}}\int_{{0}}^{{{angle(end)}}} {square} \, d\theta"
-    _fresh(k, c, 2, 3, end.numerator, end.denominator)
-    tex = rf"\frac{{1}}{{2}}\int_{{0}}^{{{angle(end)}}} \left({curve}\right)^{{2}} \, d\theta"
+        ask, inside = K_PI2, mathwrite.term(c * c, r"\theta")
+    else:
+        curve, power = mathwrite.term(c, r"\sqrt{\sin\theta}"), 0
+        k = Fraction(c * c, 1 if (start, end) == (0, 1) else 2)
+        wrong = [
+            (2 * k, r"The factor \(\frac{1}{2}\) is missing.", "one-half"),
+            (k / 2, "This is halved once too often.", "one-half"),
+            (k / c, r"The \(c\) in front is squared as well.", "r-not-squared"),
+        ]
+        ask, inside = AREA, mathwrite.term(c * c, r"\sin\theta")
+    _fresh(k, c, 2, 3, end.numerator, end.denominator, start.numerator, start.denominator)
+    limits = rf"\int_{{{angle(start)}}}^{{{angle(end)}}}"
+    tex = rf"\frac{{1}}{{2}}{limits} \left({curve}\right)^{{2}} \, d\theta"
     powers = {0: "", 2: r"\pi^{2}", 3: r"\pi^{3}"}
     result = mathwrite.term(k, powers[power]) if power else mathwrite.number(k)
     return typed(
         [
             rf"Let \(R\) be the region bounded by the curve \(r = {curve}\) and the rays "
-            rf"\(\theta = 0\) and \(\theta = {angle(end)}\).",
+            rf"\(\theta = {angle(start)}\) and \(\theta = {angle(end)}\).",
             ask,
         ],
         k,
         _numbers(wrong),
         work(
             r"Square \(r\), then integrate half of it from one ray to the other.",
-            f"{tex} = {steps} = {result}",
+            rf"{tex} = \frac{{1}}{{2}}{limits} {inside} \, d\theta = {result}",
         ),
-        identity=f"sector {kind} {c} {end}",
+        identity=f"sector {kind} {start} {end}",
     )
 
 
@@ -620,7 +499,7 @@ def _m_area_petal(rng: Random) -> Draft:
             rf"\frac{{1}}{{2}} \cdot {a * a} \cdot \frac{{1}}{{2}} \cdot \frac{{\pi}}{{{n}}} = "
             + mathwrite.term(k, r"\pi"),
         ),
-        identity=f"petal {a} {n}",
+        identity=f"petal area {n}",
     )
 
 
@@ -660,32 +539,34 @@ def _m_area_loopless(rng: Random) -> Draft:
             rf"\frac{{1}}{{2}}\int_{{0}}^{{2\pi}} \left({curve.tex}\right)^{{2}} \, d\theta = "
             rf"\left({a * a} + \frac{{{b * b}}}{{2}}\right)\pi = " + mathwrite.term(k, r"\pi"),
         ),
-        identity=f"loopless {a} {b}",
+        identity=f"loopless area {F(a, b)}",
     )
 
 
 def _h_area_lemniscate(rng: Random) -> Draft:
-    a = rng.randint(2, 60)
+    a = rng.randint(3, 60)
     name = rng.choice(("cos", "sin"))
-    curve = mathwrite.term(a, trig(name, 2))
-    k = Fraction(a, 2)
-    _fresh(k, a, 2)
-    low, high = (F(-1, 4), F(1, 4)) if name == "cos" else (F(0), F(1, 2))
+    n = rng.choice((1, 2, 3, 4, 5, 6))
+    curve = mathwrite.term(a, trig(name, n))
+    k = Fraction(a, n)
+    _fresh(k, a, n, 2)
+    low, high = (F(-1, 2 * n), F(1, 2 * n)) if name == "cos" else (F(0), F(1, n))
     mistakes = _numbers(
         [
             (
-                a,
-                r"This is twice the area: both loops were taken, or the \(\frac{1}{2}\) is "
-                "missing.",
+                2 * k,
+                r"This is twice the area of one loop: a second loop was added, or the "
+                r"\(\frac{1}{2}\) is missing.",
                 "one-half",
             ),
-            (Fraction(a, 4), "This is half of one loop.", "wrong-limits"),
+            (k / 2, "This is half of one loop.", "wrong-limits"),
             (
                 0,
                 r"A whole turn adds up a full wave of \(r^{2}\), which gives 0. There is no curve "
                 r"where \(r^{2}\) would be negative.",
                 "wrong-limits",
             ),
+            (a, r"The integral of the wave also divides by the number inside it.", None),
         ]
     )
     return typed(
@@ -698,7 +579,82 @@ def _h_area_lemniscate(rng: Random) -> Draft:
             rf"\frac{{1}}{{2}}\int_{{{angle(low)}}}^{{{angle(high)}}} {curve} \, d\theta = "
             rf"{mathwrite.number(k)}",
         ),
-        identity=f"lemniscate value {a} {name}",
+        identity=f"r squared area {n} {name}",
+    )
+
+
+# Regions inside r = a + b trig cut off by the axis that the curve is not symmetric about, for
+# each function: (words, turns of pi, the sign of the middle term, a quarter of the turn).
+PIECES = {
+    "sin": (
+        ("that lies above the x-axis", (F(0), F(1)), 1, False),
+        ("that lies below the x-axis", (F(1), F(2)), -1, False),
+        ("that lies in the first quadrant", (F(0), F(1, 2)), 1, True),
+        ("that lies in the fourth quadrant", (F(3, 2), F(2)), -1, True),
+    ),
+    "cos": (
+        ("that lies to the right of the y-axis", (F(-1, 2), F(1, 2)), 1, False),
+        ("that lies to the left of the y-axis", (F(1, 2), F(3, 2)), -1, False),
+        ("that lies in the first quadrant", (F(0), F(1, 2)), 1, True),
+        ("that lies in the second quadrant", (F(1, 2), F(1)), -1, True),
+    ),
+}
+
+
+def _part_value(a: int, b: int, sign: int, quarter: bool) -> str:
+    """(a^2/2 + b^2/4) pi + sign 2ab, or half of that, as TeX."""
+    share = Fraction(1, 2) if quarter else 1
+    pi = (Fraction(a * a, 2) + Fraction(b * b, 4)) * share
+    head = mathwrite.term(pi.numerator, r"\pi")
+    head = head if pi.denominator == 1 else rf"\frac{{{head}}}{{{pi.denominator}}}"
+    rest = mathwrite.number(2 * a * b * share)
+    return f"{head} {'+' if sign > 0 else '-'} {rest}"
+
+
+def _m_area_part(rng: Random) -> Draft:
+    """A half or a quadrant of a limaçon without a loop, on the side where r is larger or
+    smaller."""
+    name, plus = rng.choice(("cos", "sin")), rng.choice((1, -1))
+    a = rng.randint(2, 12)
+    b = rng.randint(1, a)
+    curve = limacon(a, b, name, plus)
+    rows = []
+    for where, (low, high), middle, quarter in PIECES[name]:
+        value = _part_value(a, b, middle * plus, quarter)
+        tidy(value)
+        rows.append(
+            Row(
+                (int(quarter), int(middle < 0)),
+                [
+                    rf"Let \(R\) be the part of the region inside the curve \(r = {curve.tex}\) "
+                    f"{where}.",
+                    AREA,
+                ],
+                value,
+                [
+                    rf"Integrate half of \(r^{{2}}\) from \(\theta = {angle(low)}\) to "
+                    rf"\(\theta = {angle(high)}\).",
+                    shown(
+                        rf"\frac{{1}}{{2}}\int_{{{angle(low)}}}^{{{angle(high)}}} "
+                        rf"\left({curve.tex}\right)^{{2}} \, d\theta = {value}"
+                    ),
+                ],
+            )
+        )
+    other = "This is the area of the matching piece on the other side of the axis."
+    words = [
+        (
+            "This is the area of a half, and one quadrant is asked.",
+            "This is the area of one quadrant, and a half is asked.",
+            "wrong-limits",
+        ),
+        (other, other, "wrong-limits"),
+    ]
+    return square(
+        rng,
+        rows,
+        words,
+        "Half the integral of r squared over the turns that draw the part asked for.",
     )
 
 
@@ -718,83 +674,52 @@ def _surd(pi: Fraction, root: Fraction) -> str:
     return text
 
 
-# (times pi, times the root of 3), for a = 1.
+# (times pi, times the root of 3), for c = 1.
 PARTS = {
-    "inner": (Fraction(1), Fraction(-3, 2)),
-    "outer": (Fraction(2), Fraction(3, 2)),
-    "between": (Fraction(1), Fraction(3)),
-}
-PART_WORDS = {
-    "inner": LOOP_WORDS["inner"],
-    "outer": LOOP_WORDS["outer"],
-    "between": (
-        r"Let \(R\) be the region inside the outer loop and outside the inner loop of the curve "
-        r"\(r = {}\)."
-    ),
+    "the area inside the inner loop": (Fraction(1), Fraction(-3, 2)),
+    "the area inside the outer loop, the inner loop included": (Fraction(2), Fraction(3, 2)),
+    "the area inside the outer loop and outside the inner loop": (Fraction(1), Fraction(3)),
+    "the sum of the areas inside the two loops": (Fraction(3), Fraction(0)),
 }
 
 
 def _h_area_loops(rng: Random) -> Draft:
-    """The key and another of the three parts, each with and without a factor of 2 or of one
-    half, so the options alone do not say which part or which factor."""
-    c = rng.randint(1, 6)
-    name, sign = rng.choice(("cos", "sin")), rng.choice((1, -1))
-    part = rng.choice(("inner", "outer", "between"))
-    if (part, c, name, sign) == ("inner", 2, "sin", -1):
-        raise Reject("the sheet's worked example")
-    other = rng.choice([p for p in PARTS if p != part])
-    factor = rng.choice((Fraction(2), Fraction(1, 2)))
-    curve = limacon(c, 2 * c, name, sign)
-
-    def value(which, times=1) -> str:
-        p, q = PARTS[which]
-        return _surd(c * c * p * times, c * c * q * times)
-
-    said = {
-        "inner": "This is the area inside the inner loop.",
-        "outer": "This is the area inside the whole outer loop.",
-        "between": "This is the area between the two loops.",
-    }
-    wrong_factor = (
-        r"The \(\frac{1}{2}\) in the area formula is missing, so this is twice too large."
-        if factor == 2
-        else "This is halved once too often."
+    """The area of one of the loops, of the part between them or of both added."""
+    curve, row, lead, _ = _loop_curve(rng)
+    c = int(re.match(r"\d+", curve.tex)[0])
+    values = {words: _surd(c * c * p, c * c * q) for words, (p, q) in PARTS.items()}
+    zeros = row["inner"][:2]
+    note = (
+        rf"\(r = 0\) at \(\theta = {angle(zeros[0])}\) and \(\theta = {angle(zeros[1])}\). The "
+        "inner loop is drawn between them and the outer loop over the rest of the turn. Half the "
+        r"integral of \(r^{2}\) gives each."
     )
-    mistakes = [
-        (value(part, factor), wrong_factor, "one-half"),
-        (value(other), said[other], "loop-mix"),
-        (value(other, factor), f"{said[other]} The factor is wrong as well.", "loop-mix"),
-    ]
-    key = value(part)
-    for tex in (key, *(row[0] for row in mistakes)):
-        tidy(tex)
-    zeros = LOOPS[name, sign]["inner"][:2]
-    stem = [PART_WORDS[part].format(curve.tex), AREA]
-    return Draft(
-        stem=[paragraph(block) for block in stem],
-        answer=distract.choices(
-            key,
-            mistakes,
-            why=r"The zeros of \(r\) give the limits of each loop.",
-            show=math,
-            rng=rng,
-        ),
-        explanation=work(
-            rf"\(r = 0\) at \(\theta = {angle(zeros[0])}\) and \(\theta = {angle(zeros[1])}\). "
-            "The inner loop is drawn between them, the outer loop over the rest of the turn. "
-            r"Half the integral of \(r^{2}\) gives each, and the part between is their "
-            "difference.",
-            rf"\text{{inner}} = {value('inner')}",
-            rf"\text{{outer}} = {value('outer')}",
-            *([rf"\text{{between}} = {value('between')}"] if part == "between" else []),
-        ),
-        identity=f"loops {part} {c} {name} {sign}",
-    )
+    rows = []
+    for words, value in values.items():
+        tidy(value)
+        rows.append(
+            Asked(
+                [lead, f"What is {words}?"],
+                value,
+                f"This is {words}.",
+                "loop-mix",
+                [
+                    note,
+                    shown(
+                        rf"\text{{inner}} = {values['the area inside the inner loop']}, \quad "
+                        r"\text{outer} = "
+                        + values["the area inside the outer loop, the inner loop included"]
+                    ),
+                    shown(value),
+                ],
+            )
+        )
+    return asked(rng, rows, "This is the area asked for.")
 
 
 AREA_FORMS = {
     "easy": (_e_area_circle, _e_area_sector),
-    "medium": (_m_area_petal, _m_area_loopless),
+    "medium": (_m_area_petal, _m_area_loopless, _m_area_part),
     "hard": (_h_area_lemniscate, _h_area_loops),
 }
 
@@ -882,8 +807,43 @@ def _angle_value(tex: str):
     return mathread.read_expr(tex)()
 
 
+# For each part of a curve: the turns of pi that draw it, and the signs of x and y there.
+SIDE_TURNS = {
+    "above the x-axis": ((0, 1), 0, 1),
+    "below the x-axis": ((1, 2), 0, -1),
+    "to the right of the y-axis": ((-0.5, 0.5), 1, 0),
+    "to the left of the y-axis": ((0.5, 1.5), -1, 0),
+    "in the first quadrant": ((0, 0.5), 1, 1),
+    "in the second quadrant": ((0.5, 1), -1, 1),
+    "in the fourth quadrant": ((1.5, 2), 1, -1),
+}
+
+
+def _side_area(tex: str, squared: bool, words: str):
+    """The area of a part cut off by the axes: the radius is checked to draw that part."""
+    r = _radius(tex)
+    (low, high), x, y = SIDE_TURNS[words]
+    low, high = low * mpmath.pi, high * mpmath.pi
+    for i in range(1, 12):
+        t = low + (high - low) * i / 12
+        radius = mpmath.sqrt(r(t)) if squared else r(t)
+        across, up = radius * mpmath.cos(t), radius * mpmath.sin(t)
+        if radius < 0 or x * across < -1e-30 or y * up < -1e-30:
+            raise ValueError("these turns do not draw that part")
+    if squared:
+        return mpmath.quad(lambda t: r(t) / 2, [low, high])
+    return mpmath.quad(lambda t: r(t) ** 2 / 2, [low, high])
+
+
 def _region(words: str):
     """The area of the region that a printed sentence describes."""
+    if found := re.fullmatch(
+        r"Let \\\(R\\\) be the part of the region inside the curve \\\(r(\^\{2\})? = (.*)\\\) "
+        r"that lies (above the x-axis|below the x-axis|to the right of the y-axis|to the left of "
+        r"the y-axis|in the first quadrant|in the second quadrant|in the fourth quadrant)\.",
+        words,
+    ):
+        return _side_area(found[2], bool(found[1]), found[3])
     if found := re.fullmatch(
         r"Let \\\(R\\\) be the region inside the curve \\\(r = (.*)\\\)\.", words
     ):
@@ -891,12 +851,16 @@ def _region(words: str):
         return _half_square(r, 0, _period(r))
     if found := re.fullmatch(
         r"Let \\\(R\\\) be the region bounded by the curve \\\(r = (.*)\\\) and the rays "
-        r"\\\(\\theta = 0\\\) and \\\(\\theta = (.*)\\\)\.",
+        r"\\\(\\theta = (.*)\\\) and \\\(\\theta = (.*)\\\)\.",
         words,
     ):
         r = _radius(found[1])
-        # Just inside the upper ray: a root such as sqrt(sin) is not real a rounding error past pi.
-        return _half_square(r, 0, _angle_value(found[2]) * (1 - mpmath.mpf(10) ** -30))
+        low, high = _angle_value(found[2]), _angle_value(found[3])
+        if not low < high:
+            raise ValueError("the rays are not in order")
+        # Just inside the rays: a root such as sqrt(sin) is not real a rounding error past pi.
+        nudge = mpmath.mpf(10) ** -30
+        return _half_square(r, low + nudge, high - nudge)
     if found := re.fullmatch(
         r"Let \\\(R\\\) be the region inside one petal of the curve \\\(r = (.*?)\\\)"
         r"(?:: (the petal that lies along the positive \\\(x\\\)-axis|the petal in the first "
@@ -953,28 +917,93 @@ def _region(words: str):
             for low, high in zip(zeros, zeros[1:])
             if square((low + high) / 2) > 0
         ]
-        if len(loops) != 2 or not mathread.close(*loops):
-            raise ValueError("not two equal loops")
-        return loops[0] if found[1] == "one loop" else loops[0] + loops[1]
+        if not loops or not all(mathread.close(a, loops[0]) for a in loops):
+            raise ValueError("the loops are not equal")
+        if found[1] == "one loop":
+            return loops[0]
+        if len(loops) != 2:
+            raise ValueError("not two loops")
+        return loops[0] + loops[1]
     raise ValueError(f"a region this does not know: {words!r}")
 
 
+def _rose_share(r, words: str):
+    areas = [_half_square(r, *arc) for _, arc in _petals(r)]
+    if not all(mathread.close(a, areas[0]) for a in areas):
+        raise ValueError("the petals differ")
+    return {
+        "half the area of one petal": areas[0] / 2,
+        "the area inside one petal": areas[0],
+        "half the total area inside all the petals": mpmath.fsum(areas) / 2,
+        "the total area inside all the petals": mpmath.fsum(areas),
+    }[words]
+
+
+def _loop_share(r, words: str):
+    found = (
+        fit(
+            r"(half of )?the area inside the (inner loop|outer loop, the inner loop included)",
+            words,
+        )
+        if not words.startswith(("the area inside the outer loop and", "the sum"))
+        else None
+    )
+    areas = _loop_areas(r)
+    if found:
+        area = areas["inner" if found[2] == "inner loop" else "outer"]
+        return area / 2 if found[1] else area
+    if words == "the area inside the outer loop and outside the inner loop":
+        return areas["between"]
+    if words == "the sum of the areas inside the two loops":
+        return areas["inner"] + areas["outer"]
+    raise ValueError(f"a part this does not know: {words!r}")
+
+
+PART_SIDES = {
+    "the part above the x-axis": "above the x-axis",
+    "the part to the right of the y-axis": "to the right of the y-axis",
+    "the part in the first quadrant": "in the first quadrant",
+}
+
+
+def _solved(lead: str, question: str):
+    """The area that a lead sentence and a question ask for."""
+    if found := re.fullmatch(r"Consider the curve \\\(r(\^\{2\})? = (.*)\\\)\.", lead):
+        words = fit(r"Which integral gives the area of (.*)\?", question)[1]
+        squared, tex = bool(found[1]), found[2]
+        if words == "the whole region inside the curve":
+            r = _radius(tex)
+            if squared:
+                return mpmath.quad(lambda t: r(t) / 2, [0, mpmath.pi, TAU])
+            return _half_square(r, 0, _period(r))
+        return _side_area(tex, squared, PART_SIDES[words])
+    if found := re.fullmatch(r"Consider the rose \\\(r = (.*)\\\)\.", lead):
+        words = fit(r"Which integral gives (.*)\?", question)[1]
+        return _rose_share(_radius(found[1]), words)
+    found = fit(r"Consider the curve \\\(r = (.*)\\\), which has an inner loop\.", lead)
+    words = fit(r"(?:Which integral gives|What is) (.*)\?", question)[1]
+    return _loop_share(_radius(found[1]), words)
+
+
 def _solve_integral(q: Printed) -> list[str]:
-    words, asked = q.stem
-    if plain_text([asked]) != WHICH:
-        raise ValueError("a question this does not know")
-    area = _region(plain_text([words]))
-    return [
-        identifier
-        for identifier, content in q.options
-        if mathread.close(mathread.read_expr(content[0]["tex"])(), area)
-    ]
+    lead, question = (plain_text([block]) for block in q.stem)
+    area = _solved(lead, question)
+    right = []
+    for identifier, content in q.options:
+        tex = content[0]["tex"]
+        if mathread.close(mathread.read_expr(tex)(), area):
+            right.append(identifier)
+    return right
 
 
 def _solve_area(q: Printed):
     words, asked = (plain_text([block]) for block in q.stem)
-    area = _region(words)
     scale = {K_PI: mpmath.pi, K_PI2: mpmath.pi**2, K_PI3: mpmath.pi**3, AREA: 1}
+    if words.startswith("Consider the curve"):
+        area = _solved(words, asked)
+        scale[asked] = 1
+    else:
+        area = _region(words)
     if asked not in scale:
         raise ValueError("a question this does not know")
     if q.options:
@@ -991,14 +1020,27 @@ TEMPLATES = [
     Template(
         key,
         1,
-        ("easy", "medium", "hard"),
+        tuple(count),
         draw,
         solve,
         est_seconds=seconds,
         author=AUTHOR,
+        count=count,
     )
-    for key, draw, solve, seconds in (
-        ("t1", _which_integral, _solve_integral, {"easy": 45, "medium": 70, "hard": 90}),
-        ("t2", _area, _solve_area, {"easy": 50, "medium": 80, "hard": 150}),
+    for key, draw, solve, seconds, count in (
+        (
+            "t1",
+            _which_integral,
+            _solve_integral,
+            {"medium": 75, "hard": 100},
+            {"medium": 40, "hard": 32},
+        ),
+        (
+            "t2",
+            _area,
+            _solve_area,
+            {"easy": 60, "medium": 100, "hard": 150},
+            {"easy": 20, "medium": 32, "hard": 20},
+        ),
     )
 ]

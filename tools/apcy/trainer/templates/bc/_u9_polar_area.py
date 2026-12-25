@@ -15,6 +15,7 @@ import mpmath
 
 from apcy.trainer import mathread
 from apcy.trainer.template import plain_text
+from apcy.trainer.templates.bc._b549_read import when_asked
 
 SAMPLES = 4000
 
@@ -68,11 +69,6 @@ def _runs(r, keep) -> list[list[tuple]]:
 def _check_s01(q) -> str:
     """Each option is an interval of theta: the right one draws points only below the pole, within
     45 degrees of straight down, and ends at the pole."""
-    if plain_text([q.stem[-1]]) != (
-        r"The area of the shaded petal is found from \(\frac{1}{2}\int r^{2} \, d\theta\). Which "
-        r"values of \(\theta\) trace that petal exactly once?"
-    ):
-        raise ValueError("another question")
     figure = q.stem[0]
     if "r = 3 cos 2θ" not in figure["caption"] or "negative y-axis" not in figure["alt"]:
         raise ValueError("another figure")
@@ -92,11 +88,6 @@ def _check_s01(q) -> str:
 
 def _check_s02(q) -> str:
     """The shaded area as the upper part under the outer loop less that under the inner loop."""
-    if plain_text([q.stem[-1]]) != (
-        r"For the curve shown, \(r = 1 + 2\cos\theta\). Which expression gives the area of the "
-        "shaded region?"
-    ):
-        raise ValueError("another question")
     r = _cosine(r"1 + 2\cos\theta")
     upper = _runs(r, lambda value, x, y: y > 0)
     sizes = sorted(_enclosed(run) for run in upper)
@@ -113,8 +104,6 @@ def _check_s02(q) -> str:
 
 
 def _check_s03(q) -> str:
-    if plain_text([q.stem[-1]]) != "Which of these is equal to the integral shown?":
-        raise ValueError("another question")
     (tex,) = [block["tex"] for block in q.stem if block["type"] == "math-display"]
     curve = re.match(
         r"The curve \\\(r = (.*?)\\\) has an outer loop and an inner loop\.", plain_text(q.stem[:1])
@@ -139,15 +128,8 @@ def _check_s03(q) -> str:
 
 def _check_s04(q) -> int:
     """Builds a positive function with the two printed integrals and measures its region."""
-    text = plain_text(q.stem[:1])
     (block,) = [b for b in q.stem if b["type"] == "math-display"]
     first, second = (int(n) for n in re.findall(r"d\\theta = (\d+)", block["tex"]))
-    asked = (
-        r"What is the area of the region bounded by \(r = f(\theta)\) and the rays "
-        r"\(\theta = 0\) and \(\theta = \frac{\pi}{2}\)?"
-    )
-    if plain_text([q.stem[-1]]) != asked or r"f(\theta) \ge 0" not in text:
-        raise ValueError("another question")
     end = math.pi / 2
     mean = first / end
     swing = math.sqrt(2 * (second / end - mean**2))
@@ -161,30 +143,90 @@ def _check_s04(q) -> int:
     return Fraction(area).limit_denominator(100)
 
 
-def _check_s05(q) -> Fraction:
-    if (
-        plain_text(q.stem[:1])
-        != (
-            r"A region is bounded by the curve \(r = \theta\) and the rays \(\theta = 0\) and "
-            r"\(\theta = k\), where \(0 < k < 2\pi\)."
-        )
-        or plain_text([q.stem[-1]]) != r"The area of the region is 36. What is \(k\)?"
-    ):
-        raise ValueError("another question")
-    low, high = 0.1, 2 * math.pi
+def _ray(r, low: float, high: float, share: float) -> float:
+    """The angle at which the area from ``low`` reaches ``share``."""
+    start = low
     for _ in range(40):
         middle = (low + high) / 2
-        if _enclosed(_points(lambda t: t, 0, middle)) < 36:
+        if _enclosed(_points(r, start, middle)) < share:
             low = middle
         else:
             high = middle
-    return Fraction(low).limit_denominator(100)
+    return low
+
+
+def _check_s05(q) -> Fraction:
+    wanted = int(re.match(r"The area of the region is (\d+)\.", plain_text([q.stem[-1]]))[1])
+    end = _ray(lambda t: t, 0, 2 * math.pi, wanted)
+    return Fraction(end).limit_denominator(100)
+
+
+def _check_s06(q) -> Fraction:
+    def r(t: float) -> float:
+        return math.sqrt(max(math.cos(t), 0.0))
+
+    quarter = math.pi / 2
+    k = _ray(r, 0, quarter, _enclosed(_points(r, 0, quarter)) / 2)
+    return Fraction(math.sin(k)).limit_denominator(100)
 
 
 CHECKS = {
-    "s01": _check_s01,
-    "s02": _check_s02,
-    "s03": _check_s03,
-    "s04": _check_s04,
-    "s05": _check_s05,
+    "s01": when_asked(
+        [
+            r"Polar graph of r = 3 cos 2θ, a rose with four petals\. The petal along the negative "
+            r"y\-axis is shaded\.",
+            r"The area of the shaded petal is found from \\\(\\frac\{1\}\{2\}\\int r\^\{2\} \\, "
+            r"d\\theta\\\)\. Which values of \\\(\\theta\\\) trace that petal exactly once\?",
+        ],
+        _check_s01,
+    ),
+    "s02": when_asked(
+        [
+            r"Polar graph of r = 1 \+ 2 cos θ with an inner loop\. The part above the x\-axis "
+            r"that lies inside the outer loop and outside the inner loop is shaded\.",
+            r"For the curve shown, \\\(r = 1 \+ 2\\cos\\theta\\\)\. Which expression gives the "
+            r"area of the shaded region\?",
+        ],
+        _check_s02,
+    ),
+    "s03": when_asked(
+        [
+            r"The curve \\\(r = [^)]*\\\) has an outer loop and an inner loop\. Let \\\(A\\\) be "
+            r"the area inside the outer loop and \\\(B\\\) the area inside the inner loop\.",
+            r"\\frac\{1\}\{2\}\\int_\{0\}\^\{2\\pi\} \\left\(1 \+ 2\\cos\\theta\\right\)\^\{2\} "
+            r"\\, d\\theta",
+            r"Which of these is equal to the integral shown\?",
+        ],
+        _check_s03,
+    ),
+    "s04": when_asked(
+        [
+            r"The function \\\(f\\\) is continuous and \\\(f\(\\theta\) \\ge 0\\\) for \\\(0 \\le "
+            r"\\theta \\le \\frac\{\\pi\}\{2\}\\\)\. Two of its integrals are given below\.",
+            r"\\int_\{0\}\^\{\\frac\{\\pi\}\{2\}\} f\(\\theta\) \\, d\\theta = \d+, \\quad "
+            r"\\int_\{0\}\^\{\\frac\{\\pi\}\{2\}\} \\left\(f\(\\theta\)\\right\)\^\{2\} \\, "
+            r"d\\theta = \d+",
+            r"What is the area of the region bounded by \\\(r = f\(\\theta\)\\\) and the rays "
+            r"\\\(\\theta = 0\\\) and \\\(\\theta = \\frac\{\\pi\}\{2\}\\\)\?",
+        ],
+        _check_s04,
+    ),
+    "s05": when_asked(
+        [
+            r"A region is bounded by the curve \\\(r = \\theta\\\) and the rays \\\(\\theta = "
+            r"0\\\) and \\\(\\theta = k\\\), where \\\(0 < k < 2\\pi\\\)\.",
+            r"The area of the region is \d+\. What is \\\(k\\\)\?",
+        ],
+        _check_s05,
+    ),
+    "s06": when_asked(
+        [
+            r"The region \\\(R\\\) lies in the first quadrant and is bounded by the curve \\\(r = "
+            r"\\sqrt\{\\cos\\theta\}\\\) and the \\\(x\\\)\-axis\. The ray \\\(\\theta = k\\\), "
+            r"where \\\(0 < k < \\frac\{\\pi\}\{2\}\\\), cuts \\\(R\\\) into two regions of equal "
+            r"area\.",
+            r"What is \\\(\\sin k\\\)\?",
+        ],
+        _check_s06,
+    ),
 }
