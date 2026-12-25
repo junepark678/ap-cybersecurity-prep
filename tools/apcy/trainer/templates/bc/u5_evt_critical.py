@@ -313,6 +313,11 @@ def _h_constant(rng: Random) -> Draft:
     )
 
 
+def _taken(value) -> str:
+    """A number that is subtracted, in parentheses where it has a sign."""
+    return f"({value})" if value < 0 else str(value)
+
+
 def _h_range(rng: Random) -> Draft:
     coefficients, points = _cubic(rng)
     low, high = _interval(rng, points)
@@ -345,7 +350,7 @@ def _h_range(rng: Random) -> Draft:
         slips,
         [
             "Compare the values at the critical points inside the interval and at the two ends.",
-            rf"\({listed}\), so \(M - m = {top} - ({bottom}) = {key}\).",
+            rf"\({listed}\), so \(M - m = {top} - {_taken(bottom)} = {key}\).",
         ],
         identity=f"range {coefficients} {low} {high}",
     )
