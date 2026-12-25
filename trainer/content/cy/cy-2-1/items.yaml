@@ -513,7 +513,7 @@ items:
     - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'A log of who opens the cabinet, checked weekly'}
+      - {type: paragraph, text: 'A cabinet lock that records openings, checked weekly'}
       feedback: Both locks were made to admit this person. A check on what keyholders do can catch misuse that the locks let through.
     - id: c
       correct: false
