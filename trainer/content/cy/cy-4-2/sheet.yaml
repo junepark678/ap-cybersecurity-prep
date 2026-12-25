@@ -1,0 +1,74 @@
+schema_version: 1
+skill: cy-4-2
+rev: 1
+title: Passwords, Hashes and Factors
+minutes: 6
+key_idea:
+- type: paragraph
+  text: Ask where a guess is checked and what the intruder already holds. A live service can count and
+    lock; a copy cannot. A second factor helps when it is one the intruder lacks.
+- type: paragraph
+  text: 'Hashes are repeatable, fixed in length, and hard to collide or reverse. SHA-1 and MD5 are deprecated.
+    A salt for each account defeats shared tables. Attacks: spraying, stuffing, dictionary, brute force,
+    rainbow table. Factors: knowledge, possession, biometric, location. Apply length, history, lockout
+    and age rules as written.'
+worked:
+- prompt:
+  - type: paragraph
+    text: A pet groomer’s booking service logs tries on 30 accounts from one address. Each try uses the
+      exact email and password pair listed for that account in a leak from another site. Spraying, stuffing,
+      brute force or a rainbow table?
+  steps:
+  - do:
+    - type: paragraph
+      text: The tries reach the live service.
+    why: So this is online, which rules out a table lookup.
+  - do:
+    - type: paragraph
+      text: Each account gets its own known pair.
+    why: Spraying would give the accounts one shared guess.
+  - do:
+    - type: paragraph
+      text: Nothing tries each possible value.
+    why: That rules out brute force.
+  answer:
+  - type: paragraph
+    text: Credential stuffing
+- prompt:
+  - type: paragraph
+    text: A dance school downloads a form template. The publisher lists its SHA-256 digest. The school
+      computes the digest of its download, and one character differs. What can it conclude?
+  steps:
+  - do:
+    - type: paragraph
+      text: The same file gives the same digest each time.
+    why: So a difference is not chance in the function.
+  - do:
+    - type: paragraph
+      text: One differing character means the inputs differ.
+    why: Compare the whole value, not the start.
+  - do:
+    - type: paragraph
+      text: It cannot tell who changed it or why.
+    why: A damaged download and tampering look alike here.
+  answer:
+  - type: paragraph
+    text: The download is not the file the publisher hashed, so do not use it
+traps:
+- id: where-checked
+  wrong: Forgetting where a guess is tested.
+  right: Lockout and sign-in logs see the live service, not guesses against a copy.
+- id: count-prompts
+  wrong: Counting steps instead of what the intruder lacks.
+  right: Name what the intruder holds, then see which check still asks for more.
+- id: salt-mix
+  wrong: Expecting a salt to do something it does not.
+  right: A per-account salt stops shared work. It barely slows one guess.
+- id: wrong-setting
+  wrong: Changing a setting that does not touch the problem.
+  right: Match each setting to what it limits and to the written rule.
+checks:
+- cy-4-2-s07
+- cy-4-2-s08
+- cy-4-2-s09
+see_also: []

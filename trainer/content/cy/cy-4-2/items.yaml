@@ -26,6 +26,7 @@ items:
       - type: paragraph
         text: Minimum length
       feedback: A longer PIN takes more guesses to find, but the till would still accept try after try.
+      trap: wrong-setting
     - id: b
       correct: false
       content:
@@ -33,12 +34,14 @@ items:
         text: Maximum age
       feedback: This makes people change the PIN after some months. It does nothing during an afternoon
         of guessing.
+      trap: wrong-setting
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Password history
       feedback: This stops people from reusing old secrets. It does not count failed attempts.
+      trap: wrong-setting
     - id: d
       correct: true
       content:
@@ -79,6 +82,7 @@ items:
       - type: paragraph
         text: Salted SHA-256 hashes
       feedback: The salt went into each hash, so a hash of the password alone does not match what is stored.
+      trap: salt-mix
     - id: b
       correct: true
       content:
@@ -97,6 +101,7 @@ items:
       - type: paragraph
         text: Salted SHA-512 hashes
       feedback: Both the function and the salt differ from what the table was built with.
+      trap: salt-mix
   explanation:
   - type: paragraph
     text: 'A precomputed table works when the database was hashed the way the table was: same function,
@@ -186,6 +191,7 @@ items:
       - type: paragraph
         text: A lockout after 3 failed sign-ins
       feedback: Lockout works at the station’s sign-in. Guesses on the thief’s computer never reach it.
+      trap: where-checked
     - id: b
       correct: false
       content:
@@ -193,6 +199,7 @@ items:
         text: A longer random salt on each hash
       feedback: Salts stop shared work and ready-made tables. Against one hash, the thief includes the
         salt and guesses as before.
+      trap: salt-mix
     - id: c
       correct: true
       content:
@@ -210,6 +217,364 @@ items:
   - type: paragraph
     text: Brute force has to cover the whole space of possible passwords. Eight more characters enlarge
       that space far more than a move from one fast hash to another slows each guess.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.A
+  passage:
+  - type: paragraph
+    text: A thief has copied a running club’s password hashes. On their own computer, a program hashes
+      50,000 common passwords and pet names, one after another, and compares each result with the copy.
+  stem:
+  - type: paragraph
+    text: What is this attack?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: An offline brute force attack
+      feedback: The copy makes it offline. Brute force tries every combination in a range, not a list
+        of likely words.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An online dictionary attack
+      feedback: The list makes it a dictionary attack. An online one would send each guess to the live
+        sign-in.
+      trap: where-checked
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: An online brute force attack
+      feedback: The guesses come from a list and never reach the live service.
+      trap: where-checked
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: An offline dictionary attack
+      feedback: The guesses come from a list of likely words, and they are tested against a copy, away
+        from the service.
+  explanation:
+  - type: paragraph
+    text: 'Ask two things: what is tried, and where it is checked.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A worker at a swimming pool loses a bag holding their door badge and a slip with the badge’s
+      PIN written on it.
+  stem:
+  - type: paragraph
+    text: Which door check would still stop someone who has the bag?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Badge, then the PIN
+      feedback: Both are in the bag. Two kinds of evidence help while the intruder lacks one of them.
+      trap: count-prompts
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Badge, then a fingerprint
+      feedback: The finder has the badge and the PIN but not the worker’s finger.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Badge at two readers in turn
+      feedback: The same badge passes both readers.
+      trap: count-prompts
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: PIN first, then the badge
+      feedback: Changing the order does not change what the finder holds.
+      trap: count-prompts
+  explanation:
+  - type: paragraph
+    text: Count what the intruder lacks, not how many steps the door asks for.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 4.2.B
+    code: 1.B
+  passage:
+  - type: paragraph
+    text: A college’s mail service locks an account on its fourth failed sign-in. Overnight, 200 accounts
+      each got one try with the same season-and-year password. No account locked.
+  stem:
+  - type: paragraph
+    text: Why did the lockout not trip?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The guesses were checked against a copied file
+      feedback: They were tried at the mail service, where failures are recorded.
+      trap: where-checked
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The password tried was correct for each account
+      feedback: The passage does not say any try succeeded, and one season-and-year word is unlikely to
+        fit all 200.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Each account saw fewer failures than the limit
+      feedback: One failure per account is well short of four, however many accounts there are.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Lockout is meant for offline guessing
+      feedback: 'It is the other way round: lockout acts at the live sign-in and cannot reach a copy.'
+      trap: where-checked
+  explanation:
+  - type: paragraph
+    text: Password spraying spreads one common guess across many accounts to stay under a per-account
+      limit. Watching failures across accounts would show it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.C
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A surveying firm’s web portal can be reached from anywhere and reads badges through any USB
+      card reader. An intruder in another country has a worker’s password and a working copy of their
+      badge.
+  stem:
+  - type: paragraph
+    text: Which sign-in setup still stops the intruder?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Password, accepted from office addresses
+      feedback: The intruder is not at the office, so the location check fails although the password is
+        right.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Password, then a badge tap
+      feedback: The intruder holds both the password and a working badge.
+      trap: count-prompts
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Password, with the source address logged
+      feedback: The address is written down and the sign-in still goes through. A log is not a check.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Badge tap, then the password again
+      feedback: Asking twice adds nothing the intruder lacks.
+      trap: count-prompts
+  explanation:
+  - type: paragraph
+    text: Location counts as a factor when access depends on it. Here it is the one kind of evidence the
+      intruder does not have.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A chess federation’s account table:'
+  - type: table
+    columns:
+    - User
+    - Salt
+    - SHA-256 starts
+    rows:
+    - - abanks
+      - 7f3a
+      - 9c1e
+    - - blohse
+      - 7f3a
+      - 4b22
+    - - clund
+      - 7f3a
+      - 9c1e
+  stem:
+  - type: paragraph
+    text: What explains the matching digests for abanks and clund?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The same password, hashed with no salt
+      feedback: 'There is a salt: the column shows 7f3a. The trouble is that it is the same for each account.'
+      trap: salt-mix
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Different passwords that SHA-256 collided
+      feedback: Finding a collision in SHA-256 is impractical. Two users choosing one password is ordinary.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Different passwords, made alike by the salt
+      feedback: A salt goes into the input. It does not make different passwords hash alike.
+      trap: salt-mix
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The same password, hashed with the same salt
+      feedback: A hash is repeatable, so one password and one shared salt give one digest.
+  explanation:
+  - type: paragraph
+    text: Each account should get its own random salt. Then equal passwords give unequal digests.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-4-2-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 4.2.D
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A housing charity’s password standard asks for at least 14 characters, rejection of the last
+      6 passwords, lockout on the fifth failure, and a change when there is evidence of exposure, not
+      on a schedule. Last month one password leaked and was replaced that day. Settings:'
+  - type: table
+    columns:
+    - Setting
+    - Value
+    rows:
+    - - Minimum length
+      - '16'
+    - - Password history
+      - '8'
+    - - Lockout on failure
+      - fifth
+    - - Maximum age
+      - no limit
+  stem:
+  - type: paragraph
+    text: Which change does the standard call for?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Expire passwords after 90 days
+      feedback: The standard says changes follow evidence of exposure, not a calendar.
+      trap: wrong-setting
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Lower the minimum length to 14
+      feedback: The standard sets a floor. A longer minimum meets it.
+      trap: wrong-setting
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: No change, since each line is met
+      feedback: Sixteen exceeds 14, eight covers six, lockout matches, there is no schedule and the leak
+        was handled.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Cut the password history to 6
+      feedback: Remembering eight still rejects the last six.
+      trap: wrong-setting
+  explanation:
+  - type: paragraph
+    text: A minimum is met by anything stricter. Read each setting against the wording before proposing
+      a change.
   origin:
     kind: authored
     author: sonnet-5.6
