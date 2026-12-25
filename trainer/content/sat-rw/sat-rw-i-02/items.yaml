@@ -1,0 +1,183 @@
+schema_version: 1
+skill: sat-rw-i-02
+items:
+  - id: sat-rw-i-02-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A ferry company carries bicycles free on every sailing that leaves before seven in the morning and charges for them on all later ones. Each weekday morning Ferran rides to the dock and takes the quarter past six boat to work, wheeling his bicycle aboard. His trip to work therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "includes no charge for taking his bicycle across."}], feedback: "His boat leaves before seven, so the bicycle travels free."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "costs him nothing, either for himself or for the bicycle."}], feedback: "The word “free” can spread to the whole trip, but the rule covers bicycles only."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is cheaper than the trip he takes home in the evening."}], feedback: "A later trip home with the bicycle would add a charge, but the text never says how or when he gets home."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "is made on the one daily sailing that accepts bicycles."}], feedback: "Later sailings take bicycles too. They charge for them."}
+    explanation: [{type: paragraph, text: "A quarter past six is before seven. The rule for those sailings is that bicycles go free, and it says nothing about passengers’ own fares."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A cut onion stings the eyes, and a natural guess is that its sharp smell does the harm, reaching the eyes by way of the nose. But a cook who wears a swimmer’s nose clip and breathes through the mouth weeps over a fresh onion as freely as ever. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "an onion gives off nothing that can travel through the air."}], feedback: "Rejecting the smell is not rejecting everything in the air. Something from the onion still reaches the eyes."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the mouth can carry an onion’s fumes up to the eyes instead."}], feedback: "This keeps the idea of an indoor route by swapping the nose for the mouth, but nothing shows the fumes go that way."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "a cook weeps only when onion juice splashes into the eyes."}], feedback: "Splashes could sting, but the text gives no sign that juice reached the cook’s eyes, let alone that it is the only cause."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "an onion can irritate the eyes without first being smelled."}], feedback: "With smell shut out, the eyes still water, so smelling the onion is not needed."}
+    explanation: [{type: paragraph, text: "The guess needs the nose. The cook takes the nose out of it and weeps anyway, which shows only that the stinging does not depend on smelling."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Friday soup sales at a café rose after a new recipe went on the menu. On two later Fridays a missing ingredient forced the kitchen back to the old recipe, as a sign by the door announced, and sales were just as high as on the other Fridays since the change. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "customers like the old recipe better than they like the new one."}], feedback: "Sales with the old recipe were just as high, not higher."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the higher sales do not depend on the new recipe being served."}], feedback: "On two days the new recipe was not on offer, and people bought as much soup as before."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the new recipe has never brought the café a single extra buyer."}], feedback: "The two Fridays show sales can stay high without it. They cannot show that it never drew anyone."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "customers are unable to tell the two recipes apart by taste."}], feedback: "Equal sales might suggest this, but the sign told customers which soup it was before they could taste it."}
+    explanation: [{type: paragraph, text: "If the new recipe were what kept sales up, taking it away openly should have lowered them. It did not, so the higher sales do not rest on serving it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Everything on show in one small museum either belongs to it or is on loan. Visitors may photograph what the museum owns but nothing lent to it. Every lent object has a green card beside it, and so, confusingly, do a few of the museum’s own newest purchases. A visitor stops before a bronze lamp that has no card. The visitor may therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "conclude that the museum acquired the lamp long ago."}], feedback: "Some new purchases have cards, but only “a few.” A new one could easily stand without a card."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "expect that any object with a card is barred to cameras."}], feedback: "All lent objects have cards, but not all objects with cards are lent: some belong to the museum."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "photograph the lamp without breaking the museum’s rule."}], feedback: "No card means the lamp is not lent, so the museum owns it."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "assume that the lamp is on loan and put the camera away."}], feedback: "Every lent object has a card, so an object without one cannot be on loan."}
+    explanation: [{type: paragraph, text: "Lent objects always carry a card. This lamp carries none, so it is not lent; everything else on show is the museum’s own and may be photographed."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On the cliffs of one gorge, a small fern grows on every ledge that is both shaded and damp all year, and on no ledge that lacks either condition. One ledge, tucked under an overhang on the north face, never receives any direct sun, yet it carries no fern at all. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "the ledge does not stay damp through the whole year."}], feedback: "It is shaded and has no fern, so the other condition must be missing."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "water never reaches the ledge at any time of the year."}], feedback: "The ledge fails to stay damp all year, which still allows it to be wet for part of the year."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the ledge gets too little light for the fern to survive."}], feedback: "No direct sun can sound like a problem for a plant, but shade is one of the things this fern has wherever it grows."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the fern has not yet had enough time to spread to the ledge."}], feedback: "The fern grows on every ledge that meets both conditions, so delay is not offered as a reason for a gap."}
+    explanation: [{type: paragraph, text: "Any ledge that is both shaded and damp all year has the fern. This one is shaded and bare, so it cannot also be damp all year."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A chronicle written long after the event reports that floods swept away a town’s only bridge one April. The town’s toll book, however, was filled in day by day and was checked every quarter by two of its officials. It shows carts paying the bridge toll, due only from those that crossed on the bridge itself, all through May and June of that same year, in about the numbers usual for late spring. If the toll book is accurate, it suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the flood that the chronicle describes never took place."}], feedback: "A flood could have taken the bridge and the town could have put up another within weeks."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the chronicle is wrong or a bridge was soon in use again."}], feedback: "Carts crossed by a bridge in May, so either none was lost as reported or one was quickly provided."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the chronicle has given the wrong year for the flood."}], feedback: "A wrong date would explain the entries, but so would a quick repair. The book cannot choose between them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the town had a new bridge of stone or brick ready by May."}], feedback: "Some crossing by bridge is needed, but nothing tells us that it was new or what it was made of."}
+    explanation: [{type: paragraph, text: "Tolls in May and June require a bridge in use then. Two histories allow that, a mistaken chronicle or a fast replacement, and the figures do not pick one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Wind turbines went up along one valley in 2019, and the lapwings that nest in the fields below are now few. Pupils at the village school have counted the nests in those fields every spring for thirty years, walking the same lines in the same week each time. Their records show that the number of nests had already fallen to its present low level by 2015 and has stayed about there ever since. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the turbines pose no danger to the lapwings that still nest there."}], feedback: "They did not cause the earlier drop, but that says nothing about whether they could harm the birds now."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "whatever reduced the lapwings ceased to act after the year 2015."}], feedback: "The number stopped falling, but the cause may still be at work and keeping it low."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "people in the valley noticed the loss of birds only after 2019."}], feedback: "This would explain blaming the turbines, but the text says nothing about when anyone noticed."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "the turbines did not cause the drop in the number of nests."}], feedback: "The drop was complete four years before the turbines arrived."}
+    explanation: [{type: paragraph, text: "A cause cannot come after its effect. The nests were already scarce by 2015, so turbines put up in 2019 did not make them scarce."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On a bare, windswept ridge the pines rarely grow taller than a person, while pines of the same species in the valley below reach many times that height. The ridge trees might belong to a stunted strain. To find out, a forester raised seedlings from ridge seed and from valley seed side by side in a sheltered nursery. After fifteen years the two groups stood equally tall, and both already towered over the grown trees on the ridge. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "wind is what stops the ridge pines from growing as tall as the valley pines."}], feedback: "The ridge is windswept, but the nursery changed everything about the site at once. Cold, thin soil or dryness could be the cause."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "ridge and valley pines do not differ in anything that they inherit."}], feedback: "The two groups matched in height, under shelter, for fifteen years. They could still differ in other traits."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "the ridge pines are held down by where they grow, not by what they inherit."}], feedback: "Their seed grew as tall as valley seed once it was raised away from the ridge."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "valley seed sown on the ridge would grow as tall as it does in the valley."}], feedback: "This turns the result round. If the site holds pines down, valley seed sown there should be held down too."}
+    explanation: [{type: paragraph, text: "Sheltered, the ridge seed kept pace with the valley seed, so it has no built-in limit at the ridge height. Something about the ridge does the limiting, though the test does not say what."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A village council has nine members. It may not vote unless at least six are present, and a proposal passes when more than half of those present vote for it. Tea spilled on the minutes of one meeting has hidden the count of votes. The page still shows that a proposal to close the old ford to carts was passed, and a letter written that week makes clear that at least three members were away. It follows, therefore, that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "at least four members of the council voted to close the ford."}], feedback: "Exactly six can have been present, and passing needs more than three of them."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "most of the council’s nine members voted to close the ford."}], feedback: "A majority is needed only among those present. Four of six is enough, and four is fewer than half of nine."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "every member at the meeting voted to close the ford."}], feedback: "Passing needs more than half of those present, not all of them."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the members who were away would have voted against closing it."}], feedback: "Absence may look like opposition, but the text gives no view for anyone who missed the meeting."}
+    explanation: [{type: paragraph, text: "At least three away leaves at most six. A vote needs at least six, so six attended. More than half of six is at least four."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In one town, homes with water meters use less water, on average, than homes without them, and the town’s water company offers this difference as proof that meters save water. A meter is fitted only when a household asks for one, and over five years hundreds of households have asked. Yet the total amount of water used in the town’s homes has not fallen at all, and the number of homes is unchanged. Taken together, these facts suggest that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the households that asked for meters had always used less water than most."}], feedback: "This could explain the gap between averages, but so could real savings offset by others. The text does not decide it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "having a meter fitted does nothing to change how a household uses water."}], feedback: "A flat total is consistent with this, but also with metered homes saving water while other homes used more."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "homes without meters have begun to use more water than they once did."}], feedback: "This assumes that the metered homes did save water, which is the very claim the figures leave open."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "any savings in newly metered homes have been offset by rises elsewhere."}], feedback: "With the same number of homes and the same total, a fall in some homes needs a rise in others."}
+    explanation: [{type: paragraph, text: "A total that does not move means that every drop in one place is balanced by a rise in another. The facts do not show whether there was any drop, only that it could not have gone unmatched."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
