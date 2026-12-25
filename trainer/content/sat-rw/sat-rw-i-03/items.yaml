@@ -1,0 +1,1345 @@
+schema_version: 1
+skill: sat-rw-i-03
+items:
+  - id: sat-rw-i-03-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A neighborhood seed exchange hands out packets each spring and asks members to bring seed back in autumn. Its organizer believes that members who attend the free seed-saving lesson are more likely to bring some back."}
+      - type: table
+        columns: ["Year", "Attended lesson (% returned)", "No lesson (% returned)"]
+        rows:
+          - ["2021", "64", "31"]
+          - ["2022", "70", "28"]
+          - ["2023", "68", "35"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the organizer’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "In each year, the share returning seed was at least 33 points higher for members who had the lesson than for the rest."}], feedback: "The gaps are 33, 42 and 33 points, so attending members came out well ahead every time."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "In each year, the share returning seed was more than twice as high for members who had the lesson as for the rest."}], feedback: "This would favor the belief, but it misreads 2023: twice 35 is 70, and attending members reached only 68.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "For members who had the lesson, the share returning seed rose from 64% in 2021 to 70% in 2022 and was 68% in 2023."}], feedback: "The figures are right, but with no figure for other members they cannot show that the lesson made a return more likely.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Members who had the lesson returned seed most often in 2022, while the rest did so most often in 2023."}], feedback: "True, but it picks out each group’s best year and never sets one group’s figure against the other’s.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The belief compares two groups, so the support must set them side by side and report the figures correctly. In every row the first column beats the second by at least 33 points."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s02
+    rev: 2
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Hermit crabs live in empty snail shells and move to new ones as they grow. A biologist knows that a crab will turn down a shell whose opening is the wrong size. He proposes that weight also enters into the choice, since a crab must drag its home wherever it goes."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the biologist’s proposal?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The largest crabs on a beach were usually found living in much heavier shells than the smallest crabs were."}], feedback: "This links crabs and weight, but big crabs need big openings, and shells with big openings are heavy anyway.", trap: rival-open}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Given two shells of equal weight but different colors, crabs usually moved into the one that matched the sand."}], feedback: "Weight is the same in both shells, so this shows a choice by color and nothing about weight.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Given two shells alike except that one had been made heavier with resin, crabs usually moved into the lighter one."}], feedback: "Only weight differs between the two shells, so the preference shows that weight affects the choice."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Given two shells of equal weight whose openings differed in size, crabs usually moved into the one that suited their bodies."}], feedback: "This is a test of choice, but of opening size, which was already known to matter; weight is the same in both shells.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The proposal is about weight as something separate from fit. A test that changes weight and nothing else, and sees the choice follow it, speaks to exactly that."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a short story, the narrator remembers the stepfather who joined the household when the narrator was nine. A reader argues that the man showed his care for the child through what he did rather than what he said."}
+    stem: [{type: paragraph, text: "Which quotation from the story most effectively illustrates the reader’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“‘You know I think the world of you,’ he told me at breakfast, and then he told me again.”"}], feedback: "The man’s care is plain here, but it comes entirely through words.", trap: half-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "“He never spoke of my fear of the dark stairs; he simply fixed a lamp halfway up and left it burning.”"}], feedback: "He says nothing and acts, and the act answers the child’s fear."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“He never once asked how I was getting on at school; he simply talked, all through supper, about his bees.”"}], feedback: "He talks instead of asking, but nothing he does here is for the child.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“My mother always said that he was very fond of me, though I cannot now recall a thing he did to show it.”"}], feedback: "This mentions fondness but says the narrator remembers no act that showed it.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The argument needs two things at once: care for the child, and care shown by action. Fixing a lamp on the stairs without a word has both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "One spring, the weekly market in a river town moved from the quay to a square up the hill. A local historian blames the water. The quay, she argues, had begun to flood so often that traders would no longer risk their goods there. Stallholders, in her account, had grown tired of spoiled stock. As evidence she points to the town’s account books, which record payment after payment for repairing flood damage at the quay. She adds that the hill square, far above the river, has never been flooded."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the historian’s explanation?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Fishing boats went on tying up at the quay overnight for many years after the market had left it."}], feedback: "The quay stayed in use, but a moored boat rides out a flood that would ruin a stall’s stock, so this says nothing about the risk to goods.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Some traders complained that fewer customers were willing to climb the hill than had once strolled along the quay."}], feedback: "A drawback of the new site does not show the flooding was not the reason; people accept costs to escape a worse one.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The account books record no payments for flood repairs to the hill square in the years after the market moved there."}], feedback: "A lack of payments sounds like missing evidence, but it agrees with the historian that the square does not flood.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Every payment for flood repairs that she found in the account books was made some years after the market had left the quay."}], feedback: "Repairs made later cannot show that floods were already frequent when the traders decided to leave."}
+    explanation: [{type: paragraph, text: "A cause has to be in place before its effect. The historian’s evidence of frequent flooding is the repair payments, and if they all come after the move, nothing shows the floods that are meant to have driven the traders away."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "An ecologist counted mayfly larvae in stretches of a stream shaded by overhanging trees and in stretches open to the sky. She concludes that the shade matters to the larvae mainly in hot weather."}
+      - type: table
+        columns: ["Season", "Shaded (larvae per sample)", "Open (larvae per sample)"]
+        rows:
+          - ["Spring", "42", "45"]
+          - ["Summer", "38", "14"]
+          - ["Autumn", "30", "27"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the ecologist’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Shaded stretches held more larvae than open ones in all three seasons, and the gap was widest in summer, when the counts were 38 and 14."}], feedback: "The summer figures are right, but spring is not: shaded stretches held 42 to the open stretches’ 45.", trap: misread}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The two kinds of stretch held similar numbers in spring and autumn, but in summer shaded ones held 38 per sample and open ones 14."}], feedback: "Shade goes with a large difference in the hot season and only small ones outside it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Open stretches held 45 larvae per sample in spring, the highest figure anywhere in the table, but only 14 in summer, the lowest."}], feedback: "The fall is striking, but without the shaded figure for summer it could be a seasonal drop that happens with or without shade.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "From spring to autumn, counts fell from 42 to 30 in shaded stretches and from 45 to 27 in open ones."}], feedback: "True, but it follows the change across the year and says nothing about what shade does in the heat.", trap: off-claim}
+    explanation: [{type: paragraph, text: "To say shade matters mainly in heat, one needs the gap between shaded and open water in each season. It is 3 larvae in spring and autumn but 24 in summer."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "At an ancient hillside settlement, archaeologists have uncovered a row of deep, stone-lined pits beside the houses. They think the pits were used to store grain through the winter."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the archaeologists’ idea?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Soil from the floors of the pits turns out to hold large numbers of charred barley grains mixed with bits of straw."}], feedback: "Grain left inside the pits is direct evidence of what they held."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The fields on the valley floor below the settlement show signs of having once been planted with barley."}], feedback: "Grain was grown nearby, but nothing here shows that it ever went into these pits.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The pits are all of roughly the same depth, and each is lined with flat stones taken from the same outcrop."}], feedback: "Careful building suggests the pits had a purpose, but it does not say which.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A worn stone for grinding grain was found inside one of the houses that stand closest to the row of pits."}], feedback: "This shows that people ground grain at home, not that they kept it in the pits.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The idea is about what the pits contained. Barley grains and straw on their floors point to that directly, while the other finds concern only the surroundings or the construction."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A chess coach trained three groups of young players in different ways for a season. Each group mixed beginners with experienced players and spent the same number of hours at it, in two meetings each week after school. He then tested everyone on positions like those met in training and on positions unlike any they had seen. He concludes that what solving puzzles offers, compared with replaying old games, lies mainly in handling the unfamiliar rather than the familiar."}
+      - type: table
+        columns: ["Training", "Familiar positions (% solved)", "Unfamiliar positions (% solved)"]
+        rows:
+          - ["Replaying games", "71", "48"]
+          - ["Solving puzzles", "74", "66"]
+          - ["Practice matches", "80", "50"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the coach’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The puzzle group solved 66% of the unfamiliar positions, well ahead of the 48% and 50% reached by the other two groups."}], feedback: "This shows a lead on unfamiliar positions, but with no familiar scores it cannot show that the advantage lies mainly there.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The puzzle group trailed the replaying group by 6 points on familiar positions but led it by 18 points on unfamiliar ones."}], feedback: "The 6-point difference is between the puzzle and match groups; against the replaying group the puzzle group was 3 points ahead.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The puzzle group solved 74% of familiar positions but only 66% of unfamiliar ones, so familiar ones stayed easier."}], feedback: "This compares one group with itself, while the conclusion is about what puzzles add over replaying games.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The puzzle group led the replaying group by only 3 points on familiar positions but by 18 on unfamiliar ones."}], feedback: "Setting the two gaps side by side shows that nearly all of the extra gain is on unfamiliar positions."}
+    explanation: [{type: paragraph, text: "The word “mainly” asks for two comparisons with replaying games, one for each kind of position. Those gaps are 74 minus 71 and 66 minus 48, and the second is far larger."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A student is writing about a poem set in a field in January. The student argues that its speaker treats winter not as a time when life stops but as a time when life works on out of sight."}
+    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“The snow has shut its ledger on the field; / no green thing there has anything to add.”"}], feedback: "A closed ledger says that everything has stopped, which is the view the student says the speaker does not take.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“Come April, how the whole slope hurries, / its hedges loud, its furrows flecked with green.”"}], feedback: "Life is busy here, but in spring and in plain view, not hidden in winter.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“Down under all that white the roots are counting, / as patient as a clerk who stays up late.”"}], feedback: "Under the snow the roots are at work like someone busy after others have stopped."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“You would swear the field is only sleeping. So it is, / and it will neither stir nor dream until the thaw.”"}], feedback: "The second line takes back any hint of hidden life: nothing goes on until the thaw.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The argument needs activity, concealment and winter. Only the roots counting beneath the snow supply all three."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A town added a bus lane to one of its three main bus routes, and trips on that route then became shorter. A council member claims that the lane is what made them shorter."}
+      - type: table
+        columns: ["Route", "Before (minutes)", "After (minutes)"]
+        rows:
+          - ["A (lane added)", "34", "29"]
+          - ["B (no lane)", "31", "26"]
+          - ["C (no lane)", "40", "35"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the council member’s claim?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Trips on Route A became 5 minutes shorter, but so did trips on Routes B and C, neither of which got a lane."}], feedback: "The same saving appeared without a lane, so something else may explain all three."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Trips on Route A became 5 minutes shorter, but trips on Routes B and C, with no lane, shortened by even more."}], feedback: "This would count against the claim, but each of Routes B and C also saved exactly 5 minutes, not more.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Trips on Route A still took 29 minutes after the lane was added, which was 3 minutes longer than trips on Route B."}], feedback: "Routes can differ in length for many reasons; the claim is about how much Route A changed.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Trips on Route C took longer than trips on the other two routes both before the lane was added and afterward."}], feedback: "This is true, but it says which route is slowest and nothing about what the lane did.", trap: off-claim}
+    explanation: [{type: paragraph, text: "If the lane were the reason, Route A should have improved more than routes without one. All three dropped by 5 minutes."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Late each summer, dead fish wash up on the shore of a shallow lake, showing no sign of injury or disease. Visitors blame boat fuel or a new drain, but tests of the water have found no trace of either. The lake’s manager points instead to the thick mats of algae that spread over parts of the surface. By day, algae give off more oxygen than they use, but after dark they only use it. The manager proposes that on warm, still nights the mats drain so much oxygen from the water that the fish beneath them suffocate."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the manager’s proposal?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Over ten years, the hottest summers were the ones in which the mats spread widest and also the ones in which the most dead fish washed up."}], feedback: "Mats and deaths rise together here, but both follow the heat, which could kill fish in other ways; nothing shows oxygen running out.", trap: rival-open}
+        - {id: b, correct: true, content: [{type: paragraph, text: "On the nights before fish were found dead, oxygen under the mats fell almost to nothing but stayed far higher in open water."}], feedback: "It catches the proposed step: a night-time shortage, under the mats, just before the deaths."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "On sunny summer afternoons, the water just beneath the mats holds more oxygen than the water anywhere else in the lake."}], feedback: "This fits what algae do by day, but the proposal turns on what happens after dark.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In tanks, fish of the kinds found dead soon suffocated when nearly all of the oxygen was taken out of their water."}], feedback: "Lack of oxygen can kill these fish, as expected, but this does not show that the mats cause any such lack in the lake.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The proposal is a chain: mats, then a drop in oxygen at night, then dead fish. The strongest support observes the middle link where and when the chain says it should occur."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A tool library began opening on weekday evenings this year. Its coordinator reports that borrowing went up for every kind of tool except one: ______"}
+      - type: table
+        columns: ["Tool", "Loans last year", "Loans this year"]
+        rows:
+          - ["Drills", "120", "165"]
+          - ["Ladders", "80", "104"]
+          - ["Saws", "95", "118"]
+          - ["Sewing machines", "60", "52"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "drills, which went out 165 times this year, more than any kind of tool did in either year."}], feedback: "True, and drills stand out, but by rising; the sentence needs the kind that did not rise.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "ladders, which went out 80 times this year after going out 104 times last year."}], feedback: "This would be an exception, but it swaps the two years: ladder loans rose from 80 to 104.", trap: misread}
+        - {id: c, correct: true, content: [{type: paragraph, text: "sewing machines, which went out 52 times this year after going out 60 times last year."}], feedback: "Theirs is the only count that fell."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "saws, which went out 23 more times this year than last, the smallest rise of any tool."}], feedback: "A small rise is still a rise, so saws are not the exception to borrowing going up.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The sentence asks for the one kind of tool whose loans did not go up. Reading across each row, only sewing machines have a lower figure this year."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s12
+    rev: 2
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Many caterpillars are covered in long, stiff hairs. An entomologist proposes that in one species the hairs matter mainly as a defense against ants, which cannot easily get a grip through them, and do little to protect against birds."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the entomologist’s proposal?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Birds and ants alike took trimmed caterpillars far more often than hairy ones."}], feedback: "The hairs help against ants here, but against birds as well, which the proposal denies.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Trimmed caterpillars of this species were attacked more often than a larger hairy species was."}], feedback: "The two kinds differ in size and much else, so the hairs cannot be singled out.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Birds found trimmed caterpillars far more often than hairy ones, though ants took equal numbers of each."}], feedback: "This shows the hairs doing the reverse of what is proposed: helping against birds, not ants."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Ants carried off trimmed caterpillars far more often than hairy ones, while birds took both about equally."}], feedback: "Removing the hairs changed what ants could do and made no difference with birds."}
+    explanation: [{type: paragraph, text: "The proposal has two parts, a large effect on ants and little on birds. Only a comparison of the same species with and without hairs, scored against both enemies, reaches both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "An old stone bridge and a village church tower stand twelve miles apart. Both went up at some time in the same century, but the parish papers of those years are lost, and no record says who built either one. Masons often cut a personal mark into the stones they had shaped, so that their work could be counted for pay. Some chose a plain cross or arrow; others devised shapes of their own. A local historian argues that the same team of masons worked on both."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Stones in both carry the same three elaborate marks, which appear on no other building in the region."}], feedback: "Shapes that are complicated, shared and found nowhere else point to particular people who worked at both."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Stones in both carry crosses, and crosses make up about the same share of the marks at each site."}], feedback: "The match looks exact, but a cross is a mark any mason might choose, so the match cannot pick out one team.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Dozens of stones in the tower carry an elaborate mark that appears on no other building in the region."}], feedback: "A rare mark could identify a mason, but this one is at only one of the two sites.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Both are built of grey limestone from the one large quarry that supplied builders across the district."}], feedback: "Shared stone is expected when everyone nearby used the same quarry, whoever the masons were.", trap: rival-open}
+    explanation: [{type: paragraph, text: "To show one team, the evidence must be shared by both structures and rare enough that sharing it is unlikely otherwise. Only the three elaborate marks are both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s14
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a novel, Wen wins a village race that he had entered for the first time. A student claims that Wen talks the victory down although he is in fact very proud of it."}
+    stem: [{type: paragraph, text: "Which quotation from the novel most effectively illustrates the student’s claim?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“‘It was nothing,’ he said, and he left the medal in the pocket of a coat that he later gave away.”"}], feedback: "He plays it down, but giving away the coat with the medal in it shows no hidden pride.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“He had trained before light all winter and spoken of the race to no one, not even on the morning itself.”"}], feedback: "This concerns his quiet before the race, not how he treats having won it.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“‘I ran beautifully,’ he announced to the whole kitchen, ‘and I want that written down somewhere.’”"}], feedback: "The pride is obvious, but nothing here plays the win down.", trap: half-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "“‘It was a slow field,’ he said with a shrug, and then asked whether we had seen his time on the board.”"}], feedback: "The shrug and the excuse play the win down; the question about the board gives the pride away."}
+    explanation: [{type: paragraph, text: "The claim needs modest words and a sign of pride in the same moment. The remark about a slow field supplies the first and the question about his time the second."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A caretaker spread rock salt on patches of ice in a yard and left matching patches bare. He concludes that salt stops being much use once the air is far below freezing."}
+      - type: table
+        columns: ["Air (°C)", "Salted: ice gone (%)", "Bare: ice gone (%)"]
+        rows:
+          - ["−2", "90", "15"]
+          - ["−6", "70", "5"]
+          - ["−10", "35", "0"]
+          - ["−16", "4", "0"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the caretaker’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "At −16 °C the salted patches lost only 4% of their ice, scarcely more than the bare ones did."}], feedback: "At the coldest temperature salt made almost no difference."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "On bare patches, the share of ice lost fell from 15% at −2 °C to nothing at −10 °C and below."}], feedback: "True, but it describes ice without salt, so it cannot show what salt stops doing.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "At −2 °C the salted patches lost 90% of their ice, six times the share that bare patches lost."}], feedback: "True, but it shows salt working well just below freezing, not failing in deep cold.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "At −10 °C and below, the salted patches lost no more of their ice than the bare patches did."}], feedback: "This would suit the conclusion, but at −10 °C salted patches lost 35% and bare ones nothing.", trap: misread}
+    explanation: [{type: paragraph, text: "A claim about deep cold turns on the lowest row. There the salted figure has fallen from 90 to 4, nearly the same as doing nothing."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A music director compared the choirs in her region, all of which meet once a week. Those that rehearse for two hours at a time score higher at the spring festival than those that rehearse for one. She concludes that longer rehearsals make choirs sing better, and she advises weaker choirs to lengthen theirs."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the director’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Singers in two-hour choirs more often say that they are worn out by the time each rehearsal ends."}], feedback: "Tiredness is a drawback, but it does not show that the extra hour fails to raise scores.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The choirs that now meet for two hours were already the top scorers back when they met for one."}], feedback: "The difference in scores came before the difference in length, so length did not create it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Scores of two-hour choirs vary more from one year to the next than scores of one-hour choirs."}], feedback: "Uneven results can seem to undercut the advice, but they say nothing about why the long choirs score higher.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A few choirs that meet for only one hour score higher than some choirs that meet for two."}], feedback: "Exceptions are compatible with longer rehearsals helping on the whole."}
+    explanation: [{type: paragraph, text: "The director reads a difference between choirs as an effect of rehearsal length. If the same choirs already led before they lengthened anything, the lead must have another source."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "After a tall wall was built beside a highway, an engineer compared the noise at four spots in the fields behind it with readings she had taken at the same spots a year earlier. She argues that the wall made those spots quieter, and that the effect fades with distance from the wall."}
+      - type: table
+        columns: ["Distance (m)", "Noise before (dB)", "Noise after (dB)"]
+        rows:
+          - ["10", "74", "62"]
+          - ["40", "68", "60"]
+          - ["100", "62", "58"]
+          - ["250", "55", "55"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the engineer’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Both before the wall went up and after, each spot farther off was quieter than the one nearer in."}], feedback: "True, but it compares the spots with one another and never says what the wall changed at any of them.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Noise fell 12 decibels at 10 m from the wall, 8 at 40 m, 4 at 100 m and not at all at 250 m."}], feedback: "The drop is large close by and shrinks steadily to nothing farther out."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Near the wall the noise fell from 74 decibels to 60, while at 250 m from it the noise stayed at 55."}], feedback: "The shape is right, but at 10 m the noise fell to 62; 60 is the later reading at 40 m.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "After the wall went up, noise still faded with distance, from 62 decibels at 10 m to 55 at 250 m."}], feedback: "Without the earlier readings this shows no drop at all; it was quieter farther off even before.", trap: rival-open}
+    explanation: [{type: paragraph, text: "The argument is about change and how the change shrinks. Subtracting each later reading from the earlier one gives 12, 8, 4 and 0."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "The coordinator of a food pantry believes that giving new helpers a name tag on their first day makes them more likely to come back."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the coordinator’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Helpers who have volunteered at the pantry for many years nearly all wear name tags on their shirts."}], feedback: "Long-serving helpers may simply have collected tags over time, not stayed because of them.", trap: rival-open}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Tags went out every other Saturday; 70% who started on those days returned, against 45% on the rest."}], feedback: "Similar starting days, differing in the tags, produced very different rates of return."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Helpers who come back to the pantry often go on to take a second shift later in the week."}], feedback: "This describes helpers after they have returned and says nothing about whether a tag brought them back.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The number of people arriving to help for the first time has risen since the tags were introduced."}], feedback: "More newcomers are not the same as more of them coming back.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The belief concerns whether a tag changes who returns. Comparing return rates for days with and without tags tests exactly that."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A writer on the history of crafts states that, until traders arrived with new recipes, scribes in one mountain kingdom could make black ink only from oak galls, the small growths found on oak leaves and twigs."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the writer’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Some scribes went on making their ink from oak galls for many years after the traders had come."}], feedback: "Keeping an old recipe later says nothing about what was possible before.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Oak trees grew thickly across the kingdom, and their galls could easily be gathered there every autumn."}], feedback: "Plentiful galls fit the statement; they do not show that anything else was used.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A page written there long before the traders came is inked in soot and gum, with no trace of galls."}], feedback: "One early black ink made without galls is enough to defeat “only.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Several books kept by the kingdom’s scribes include a recipe for making black ink from oak galls."}], feedback: "This confirms that gall ink was made, which the statement already says.", trap: off-claim}
+    explanation: [{type: paragraph, text: "A statement that something was done only one way is weakened by a single case of another way at the right time. The soot ink is such a case."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s20
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "An architect is testing two small huts that have no fans or coolers. One has a window in each side wall. The other has openings low in its walls and a tall chimney, an arrangement modeled on the mounds that some termites build. She reports that which hut is cooler depends on the time of day: the chimney hut ______"}
+      - type: table
+        columns: ["Time", "Outside (°C)", "Window hut (°C)", "Chimney hut (°C)"]
+        rows:
+          - ["6 a.m.", "16", "19", "22"]
+          - ["Noon", "30", "31", "27"]
+          - ["3 p.m.", "35", "36", "29"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "was 7 degrees cooler than the window hut at 3 p.m. but 3 degrees warmer than it at 6 a.m."}], feedback: "The order of the two huts reverses between early morning and afternoon."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was 6 degrees cooler than the air outside at 3 p.m., while the window hut was 1 degree warmer."}], feedback: "True, but it takes a single time of day and so cannot show that the answer changes.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "warmed by just 7 degrees from 6 a.m. to 3 p.m., but the window hut warmed by 17 degrees."}], feedback: "True, and it shows a steadier hut, but not which hut was cooler at either time.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "was 6 degrees warmer than the air outside at 6 a.m. but 6 degrees cooler than it at 3 p.m."}], feedback: "True, but it sets the chimney hut against the outside air, and the statement is about which hut is cooler.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The statement promises a reversal. The huts must be compared with each other at two times: 29 against 36 in the afternoon and 22 against 19 at dawn."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Most people who walk dogs on a certain town path clean up after them. A park warden believes that they do so chiefly because someone might be watching, rather than out of concern for how the path is left."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the warden’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Walkers who said that they cared about the path cleaned up after their dogs more often than others."}], feedback: "This points to concern for the path, the motive that the warden plays down."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The share of walkers who cleaned up was the same after dark, when few could see them, as it was by day."}], feedback: "Here the chance of being seen changed and the behavior did not, which counts against the warden."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Cleaning up was more common along stretches with a bin every few meters than along stretches with none."}], feedback: "Convenience makes a difference, but it has nothing to do with being watched.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Cleaning up fell sharply in the weeks when scaffolding hid the path from the houses that overlook it."}], feedback: "The path and the need to keep it clean stayed the same; only the chance of being seen changed."}
+    explanation: [{type: paragraph, text: "The belief is that an audience is what matters. The clearest test takes the audience away from the same path and sees the behaviour change."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A trainer had four equal groups of new typists practice for different lengths of time each day for a month. She reports that longer practice raised their gains only up to a point."}
+      - type: table
+        columns: ["Daily practice (min)", "Gain (words per minute)"]
+        rows:
+          - ["0", "1"]
+          - ["15", "9"]
+          - ["30", "15"]
+          - ["60", "14"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the trainer’s report?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "The gain climbed from 1 word to 15 as practice rose to 30 minutes, but at 60 minutes it was 14."}], feedback: "The gain grows up to 30 minutes and then stops growing, which is the limit."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The group that practiced for 15 minutes gained 9 words a minute, which was 8 more than with no practice."}], feedback: "True, but two short practice times cannot show what happens with longer ones.", trap: half-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The group that practiced for 30 minutes gained 15 words a minute, far more than the 1 gained with none."}], feedback: "True, but it shows only that practice helped, not that the help stopped.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The gain climbed from 1 word to 9 with 15 minutes of practice and did not rise at all beyond that."}], feedback: "This has a limit in it, but the wrong one: the group practicing 30 minutes gained 15.", trap: misread}
+    explanation: [{type: paragraph, text: "A report of a limit needs both the rise and the place where it ends. The last row shows that doubling practice from 30 to 60 minutes brought nothing more."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s23
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In the first act of a play, a lodger named Harriet announces that she will move out at the end of the month. She is still there in the third act. A critic argues that Harriet has no real doubt about leaving, and that what holds her is a habit of finding one more small thing to do first."}
+    stem: [{type: paragraph, text: "Which quotation from the play most effectively illustrates the critic’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“My trunk has stood strapped by the door since Monday. Call a cab; there is nothing here that needs me.”"}], feedback: "Her mind is made up, but nothing is being allowed to delay her.", trap: half-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "“Of course I’m going. I’ll just see the beans come up first, and someone has to wind the clock on Sunday.”"}], feedback: "She is certain she will go, and two trifles are already standing in the way."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“I can’t possibly go while she is so ill. Who would carry up her coals and read her the paper?”"}], feedback: "Something holds her here, but a sick woman’s care is no small task, and she calls leaving impossible.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“Some days I mean to go, and some days I can’t think why anyone would leave a room with such a window.”"}], feedback: "This is wavering about whether to leave, which the critic says she does not do.", trap: half-claim}
+    explanation: [{type: paragraph, text: "Two things must show: that she does mean to go and that little jobs keep getting in front of going. The remark about beans and the clock does both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A glacier in a mountain valley has been shrinking for more than a century, leaving bare gravel behind it. Old photographs and survey maps show roughly when the ice drew back from each spot, and counting the rings in a thin core gives a living tree’s age. A botanist argues that the longer a patch of that ground has been free of ice, the older the oldest tree growing there."}
+      - type: table
+        columns: ["Site", "Ice left it in", "Oldest tree (years)"]
+        rows:
+          - ["A", "1900", "105"]
+          - ["B", "1940", "70"]
+          - ["C", "1975", "38"]
+          - ["D", "2005", "12"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the botanist’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The oldest tree at site A, which the ice left first, is 67 years older than the oldest at site C."}], feedback: "True, but two sites cannot show that the pattern runs through all four.", trap: half-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The earlier the ice left a site, the older its oldest tree, falling from 105 years at A to 12 at D."}], feedback: "All four sites line up in the order the argument requires."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The ice left sites A and B 40 years apart, and it left sites C and D 30 years apart."}], feedback: "True, but it compares dates with dates and says nothing about the trees.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Every site the ice left before 1980 has a tree over 50 years old, but the site it left later does not."}], feedback: "This would suit the argument, but site C lost its ice in 1975 and its oldest tree is 38.", trap: misread}
+    explanation: [{type: paragraph, text: "The argument is a trend across sites, so the support has to follow all of them from the longest exposed to the most recent."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Farmers long ago cut stone-walled terraces into the hillsides of one mountain region. A geographer argues that the main purpose of the terraces was to carry off heavy rain before it could strip away the soil."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the geographer’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "After the fiercest storms, some of the terraces still lose a little soil over the tops of their walls."}], feedback: "A design can fail now and then and still have been built for that purpose."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Terraces of the same design were built just as often far from any village as close beside one."}], feedback: "The comparison is fair, but distance from a village has no bearing on what the walls did with rain.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Terraces of the same design were built just as often on slopes where heavy rain almost never falls."}], feedback: "A feature meant to handle downpours should not be equally common where there are none."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Many of the terrace walls have small openings near their bases through which water can still run out."}], feedback: "Drains are what the argument would lead one to expect, so this supports it."}
+    explanation: [{type: paragraph, text: "If draining heavy rain were the main aim, builders would have had little reason to make the same structures where such rain is rare."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s26
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A maker of flat-packed shelves claims that printing the instructions in larger type leads people to make fewer mistakes when building them. To test this, it gave the same shelf to three groups."}
+      - type: table
+        columns: ["Type size", "Builders", "Average mistakes"]
+        rows:
+          - ["Small", "30", "2.1"]
+          - ["Medium", "30", "2.0"]
+          - ["Large", "30", "2.1"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the maker’s claim?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Each of the three sizes of type was tried on the same number of builders, 30 in every group."}], feedback: "Equal groups make the test fairer but say nothing about its result.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Builders reading large type averaged 2.1 mistakes, the same as builders reading small type."}], feedback: "Going from the smallest type to the largest changed nothing."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Every group averaged at least 2 mistakes, and the large-type group averaged more than either other."}], feedback: "This would count against the claim, but the small-type group also averaged 2.1.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Every group still averaged at least 2 mistakes, even the one that was given the large type."}], feedback: "The claim is that large type brings fewer mistakes, not none.", trap: off-claim}
+    explanation: [{type: paragraph, text: "A claim that bigger type helps predicts a lower figure in the bottom row than in the top one. The two are identical."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s27
+    rev: 2
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "On some spring evenings, all the frogs of one pond start calling within a few minutes of one another, after hours in which hardly a sound has come from the reeds. Light rain is often falling when this happens, and people who live nearby say that the rain wakes the frogs. A zoologist doubts that the rain is what sets them off. In her view each frog is prompted by the calls of others, so that once a handful begin, the rest join in."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the zoologist’s view?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "On nights when the whole pond called, a few frogs could always be heard before most of the others."}], feedback: "Someone has to be first; this order would occur even if each frog answered the weather in its own time.", trap: rival-open}
+        - {id: b, correct: false, content: [{type: paragraph, text: "On a still, dry night, water sprinkled over the reeds from a hose soon had the whole pond calling."}], feedback: "No calls were played here; water alone set the frogs off, which favors the rain she doubts."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "On a still, dry night, a recording of a few frogs played beside the pond soon had the whole pond calling."}], feedback: "Calls alone, with no rain, brought on the chorus."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "On a still, dry night, a recording of falling rain played beside the pond soon had the whole pond calling."}], feedback: "The test is a clean one, but here the sound of rain set the frogs off, which counts against her view."}
+    explanation: [{type: paragraph, text: "The view is that hearing calls causes calling. The test that isolates it supplies the calls and leaves out the rain."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A student is writing about a novel narrated by a woman who ran a village bakery for thirty years and has since retired. The student argues that she still measures time by the work of baking, even where the occasion has nothing to do with bread."}
+    stem: [{type: paragraph, text: "Which quotation from the novel most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“I woke at four, as I had for thirty years, and lay listening for a flour cart that would not be coming.”"}], feedback: "The habit of early rising lingers, but no stretch of time is measured by baking.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“The doctor gave my knee six weeks, and I crossed them off on the calendar that hangs beside the old oven.”"}], feedback: "The oven is only where the calendar hangs; the time is counted in weeks.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“We stood on the platform for two risings and a bake, and still the train from the coast had not come in.”"}], feedback: "A wait at a station is counted in the stages of making bread."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“My grandson’s cheeks are like two new rolls, round and warm, and I can hardly leave them alone a minute.”"}], feedback: "Bread serves here as a picture of a face, not as a measure of time.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The claim needs a span of time and a unit taken from baking, in a setting away from the bakery. Only the wait on the platform has all of that."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Before a town set benches along its main street, each with a small shelf of free books, people who liked to read outdoors had two places to go, the library steps and the park. Now reading on the street is a common sight, especially in the late afternoon. A council officer argues that the benches have created outdoor readers and not simply moved them from one spot to another."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the officer’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Most people who read on the benches say that they find it pleasanter than reading on the library steps."}], feedback: "This suggests that bench readers have come from the steps, which is the movement the officer denies.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The number of people reading on the street has risen in every month since the benches were put out."}], feedback: "A steady rise could come from more and more people leaving the steps and the park for the benches.", trap: rival-open}
+        - {id: c, correct: true, content: [{type: paragraph, text: "As many people read on the library steps and in the park now as did so before the benches arrived."}], feedback: "The old places lost no one, so those now reading on the street are additional."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "On days when the shelves stand empty, as many people read on the benches as on other days."}], feedback: "This tests whether the free books matter, not whether the readers are new to reading outdoors.", trap: off-claim}
+    explanation: [{type: paragraph, text: "Readers who had merely moved would leave a gap behind them. Unchanged numbers at the old spots show that no gap appeared."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s30
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A grower picked apricots from one tree on four dates and tested them. She reports that as the fruit ripened, it grew sweeter and less sour at the same time."}
+      - type: table
+        columns: ["Picked", "Sugar (%)", "Acid (%)"]
+        rows:
+          - ["June 1", "8", "2.2"]
+          - ["June 10", "10", "1.8"]
+          - ["June 20", "12", "1.4"]
+          - ["June 30", "13", "1.1"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the grower’s report?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Sugar rose at every picking, from 8% to 13%, but acid rose over the same weeks, from 1.1% to 2.2%."}], feedback: "The sugar figures are right, but acid is turned around: it fell from 2.2% to 1.1%.", trap: misread}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Between June 1 and June 30, sugar rose from 8% to 13% while acid fell from 2.2% to 1.1%."}], feedback: "One measure goes up and the other down over the same weeks."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "On June 1 the fruit already held 8% sugar and 2.2% acid, so it had more sugar than acid."}], feedback: "A comparison on one day cannot show how either changed as the fruit ripened.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Sugar rose at every picking, going from 8% on June 1 to 10%, then 12% and finally 13%."}], feedback: "This shows the fruit growing sweeter and leaves out sourness.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The report makes two claims about change, so the support must follow both columns from the first date to the last."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A firm offered free evening classes to its workers. An economist compared raises a year later for those who took the classes and those who did not. She concludes that whatever the classes did for pay, that benefit vanished for workers with long commutes."}
+      - type: table
+        columns: ["Commute (min)", "Took classes: raise (%)", "No classes: raise (%)"]
+        rows:
+          - ["Under 20", "9", "3"]
+          - ["20 to 40", "6", "3"]
+          - ["Over 40", "3", "3"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the economist’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Among those who took no classes, the shortest and the longest commutes both went with raises of 3%."}], feedback: "True, but it concerns only those without classes, so it cannot show what classes did.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Workers with commutes over 40 minutes got raises of 3% whether or not they took the classes."}], feedback: "For the longest commutes, taking the classes made no difference."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Among those who took classes, commutes over 40 minutes went with raises half as large as the rest."}], feedback: "Only the middle group’s 6% is twice 3%, the shortest got 9%, and workers without classes are left out.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Among those who took classes, the shortest commutes went with raises of 9%, but the longest with only 3%."}], feedback: "The fall is real, but without the other workers it cannot show that the benefit reached zero.", trap: half-claim}
+    explanation: [{type: paragraph, text: "That a benefit vanished means the two groups came out level. They do so only in the row for commutes over 40 minutes."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s32
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "The young of one kind of caddisfly live in streams and build protective tubes around themselves from whatever lies nearby. A biologist says that, given a choice, they prefer light materials to heavy ones."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the biologist’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "In streams where no leaves fall, the young of this kind build their tubes entirely from sand."}], feedback: "Where only one material is available, using it shows no preference.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Tubes made of sand grains are far harder for hungry fish to crush than tubes made of leaf scraps."}], feedback: "This compares how well the tubes protect, not which material the builders choose.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Offered sand grains and leaf scraps of the same size, most of the young built with the leaf scraps."}], feedback: "With size held equal, they picked the lighter material."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Young that were taken out of their tubes built new ones within a day from either material."}], feedback: "Speed of rebuilding says nothing about which material is preferred.", trap: off-claim}
+    explanation: [{type: paragraph, text: "A preference shows when both materials are on offer and alike in other ways. There the lighter one was taken."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A great horse cut into a chalk hillside stays white only if people clear away the creeping grass every few years. A guide tells visitors that the villagers below have cleared it without a long break ever since it was first cut."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the guide’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Old accounts show that each clearing was once followed by a feast paid for by a landowner."}], feedback: "A reward for clearing fits with the work having gone on regularly.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Layers of soil over the chalk show that turf hid the whole figure for several decades long ago."}], feedback: "Decades under turf mean that for a long stretch no one was clearing it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "No surviving record says who first cut the figure or what the horse was meant to stand for."}], feedback: "The statement is about clearing, not about who made the figure or why.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The outline of the horse has shifted slightly over the centuries as the grass was cut back."}], feedback: "A shifting edge is what repeated clearing might produce.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The guide claims continuity. A layer of soil that took decades of turf to form is a break in it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s34
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a ballad, a miller hands out flour to his neighbors through a hard winter and will not hear of a price. A student argues that these gifts are nevertheless loans, ones that he fully expects to see repaid."}
+    stem: [{type: paragraph, text: "Which quotation from the ballad most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“‘A penny now,’ the cobbler begged, / ‘and two pennies more on the day the harvest’s in.’”"}], feedback: "Repayment is spoken of, but by a neighbor who offers it; nothing here shows what the miller himself expects.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“He filled their sacks and shut his book, / and never asked a man his name.”"}], feedback: "A man who records nothing and asks no names does not seem to expect anything back.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“‘Take it and welcome,’ the miller said, / ‘and when my roof wants thatching, I know your door.’”"}], feedback: "He presents it as a welcome gift and in the same breath names the labor he will look for."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“The miller’s loft was full that year, / and every other loft was bare.”"}], feedback: "This shows why he could give, not what he wanted in return.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The argument has a gift on the surface, an expectation beneath it and a repayment that is not money. The thatching remark has all three."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s35
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A hospital put picture labels on the supply drawers in one ward and changed nothing in another. A nurse in charge says that the labels cut restocking mistakes, though not by as much as the fall in the first ward suggests."}
+      - type: table
+        columns: ["Ward", "Wrong before (%)", "Wrong after (%)"]
+        rows:
+          - ["A (labels added)", "40", "22"]
+          - ["B (no change)", "38", "30"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the nurse’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "After the change, fewer items were wrong in Ward A than in Ward B, 22% compared with 38%."}], feedback: "38% was Ward B’s figure before the change; afterward it was 30%, and one later figure shows no fall.", trap: misread}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Before the change, the two wards restocked much alike, with 40% and 38% of items wrong."}], feedback: "This shows a fair starting point but nothing about the effect of the labels.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "After the change, 22% of items were wrongly shelved in Ward A, compared with 30% in Ward B."}], feedback: "One later snapshot cannot show how much either ward changed.", trap: rival-open}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Mistakes fell 18 points where labels were added but 8 points even where nothing changed."}], feedback: "Part of the fall in Ward A happened anyway; the extra 10 points can be put down to the labels."}
+    explanation: [{type: paragraph, text: "The statement says there was an effect smaller than the raw fall. That requires the fall in the untouched ward to set against the fall in the labeled one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s36
+    rev: 2
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "On some days many of the foraging bees in a hive stay indoors. A beekeeper suspects that a narrow, crowded entrance is what holds them back, and not any shortage of flowers outside."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the beekeeper’s suspicion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "At narrow entrances, bees on their way out often collided with bees that were on their way in."}], feedback: "Crowding is visible here, but not that it keeps any bee at home.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Marked foragers moved to a second narrow-doored hive beside more flowers soon flew far more often."}], feedback: "The door stayed narrow and the flowers changed, so this points toward the flowers."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Marked foragers fed sugar water inside their narrow-doored hive soon flew far more often."}], feedback: "The door stayed as it was and the bees still flew more, so something other than the door had kept them in."}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Marked foragers moved from a narrow-doored hive to a wide-doored one nearby soon flew far more often."}], feedback: "The same bees, with the same flowers around them, went out once the door was wider."}
+    explanation: [{type: paragraph, text: "Moving the same bees to a different door changes the suspected cause and little else."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a story, a young apprentice goes to work for an old clockmaker. A student argues that the apprentice’s admiration for the master turns, by degrees, into a wish to outdo him."}
+    stem: [{type: paragraph, text: "Which quotation from the story most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“I told him on my first morning that I would make a finer clock than his, and I have not wavered.”"}], feedback: "The rivalry is there from the start, so nothing turns.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“I never tired of watching him set a clock going, and I hoped that I might some day do it half as well.”"}], feedback: "This is admiration still, with no wish to do better than the master.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“Once I only watched his hands; now I caught myself thinking how much sooner mine would have finished.”"}], feedback: "“Once” and “now” mark the change from watching in wonder to measuring against him."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“He was growing slow, and some days I had the clock running before he had so much as found his glasses.”"}], feedback: "The apprentice does outpace him, but no earlier admiration or new wish appears.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The argument describes a change, so the quotation needs both the earlier feeling and the later one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s38
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "When wet mud dries in the sun, it shrinks and splits into many-sided pieces, and, other things being equal, a thicker layer of mud splits into larger pieces. Such patterns are sometimes preserved when a later flood buries them and the whole slowly turns to stone. A geologist finds unusually large pieces preserved in one layer of rock and infers that the mud there must have been unusually thick."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the geologist’s inference?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "In laboratory trays, the cracks in thicker mud marked out larger pieces than those in thinner mud."}], feedback: "This confirms the rule the geologist relies on.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The layer is rich in a swelling clay that makes even thin mud split into pieces just as large."}], feedback: "Something in this layer could have produced large pieces without any great thickness."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "In places the large pieces are crossed by finer cracks that must have formed at a later time."}], feedback: "Later cracks do not change what set the size of the first pieces.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In some clay soils today, the cracks gape very wide even where the layer of mud is thin."}], feedback: "How wide a crack opens is not how large the pieces between cracks are."}
+    explanation: [{type: paragraph, text: "The inference runs from size back to thickness, which is safe only if nothing else could give that size. A clay that does so in this very layer removes the safety."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s39
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A school cook counted what students ate at lunch over a week. She concludes that students are readier to eat a vegetable when their own class has grown it."}
+      - type: table
+        columns: ["Vegetable", "Grown by class?", "Offered", "Eaten"]
+        rows:
+          - ["Carrots", "Yes", "40", "30"]
+          - ["Beans", "Yes", "20", "14"]
+          - ["Peppers", "No", "100", "40"]
+          - ["Peas", "No", "120", "60"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the cook’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Fewer servings were offered of carrots and beans, which classes grew, than of peppers or peas."}], feedback: "True, but how much was offered says nothing about how ready students were to eat it.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "More servings of peas were eaten, 60, than of any other vegetable, but no class had grown them."}], feedback: "A large count reflects the large number offered, not how ready students were to eat each serving.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Fewer servings of peas and of peppers were eaten than of either vegetable that a class had grown."}], feedback: "This would suit the conclusion, but 40 peppers and 60 peas exceed 30 carrots and 14 beans.", trap: misread}
+        - {id: d, correct: true, content: [{type: paragraph, text: "At least 70% of servings of class-grown vegetables were eaten, against 50% or less of the others."}], feedback: "Shares of what was offered put the four vegetables on the same footing, and the grown ones lead."}
+    explanation: [{type: paragraph, text: "Readiness to eat is a share, eaten out of offered: 75% and 70% for the grown vegetables, 40% and 50% for the rest."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s40
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A café keeps a stand of umbrellas that anyone may borrow without giving a name. The owner believes that most borrowers bring them back even when nobody would ever know if they did not."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the owner’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Of 60 umbrellas taken while the stand was out of the staff’s sight, 52 were later returned."}], feedback: "Most came back although no one could tell who had them."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Far more umbrellas are borrowed from the stand on rainy afternoons than at any other time of day."}], feedback: "This says when umbrellas leave the stand, not whether they come back.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Regular customers borrow from the stand more often than people who are only passing through."}], feedback: "Who borrows says nothing about whether the umbrellas come back.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Umbrellas printed with the café’s name are returned more often than plain black umbrellas are."}], feedback: "This compares two kinds of umbrella and gives no overall share returned.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The belief concerns returns that no one can check. A high rate of return from an unwatched stand shows exactly that."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s41
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Cork oaks can be stripped of their bark again and again, growing a new layer each time. The owners of one grove sell the cork for bottle stoppers, which need a thick layer, so a forester measured how fast it grew back on trees of several ages, all on the same soil. She reports that the youngest trees are not the ones that regrow it fastest."}
+      - type: table
+        columns: ["Tree age (years)", "Cork regrown per year (mm)"]
+        rows:
+          - ["30", "2.6"]
+          - ["60", "3.4"]
+          - ["90", "3.1"]
+          - ["150", "2.0"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the forester’s report?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Regrowth fell from 3.4 mm a year at age 60 to 3.1 mm at age 90 and 2.0 mm at age 150."}], feedback: "True, but it leaves out the youngest trees, which are what the report is about.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Trees aged 150 regrew 2.0 mm a year, more than trees aged 30 but less than trees aged 60 or 90."}], feedback: "Trees aged 150 regrew less than the 2.6 mm of the youngest, not more.", trap: misread}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Trees aged 30 regrew 2.6 mm a year, while trees aged 60 and 90 each regrew more than 3 mm."}], feedback: "Two older groups outpaced the youngest one."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Trees aged 90 regrew 3.1 mm a year, over one and a half times as much as trees aged 150."}], feedback: "True, but it compares two groups of old trees and says nothing about young ones.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The report is about the youngest trees, so their figure must be set against older ones that did better: those aged 60 and 90."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s42
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Some of the students in a language class follow fast speech far better than others. Their teacher believes that listening to radio plays at home is what helps them learn to do it."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the teacher’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Among students who began at the same level, those who heard more plays gained more on fast speech."}], feedback: "Equal starting points and larger gains with more listening point to the plays."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The radio plays run far longer than any recording that the teacher uses in class."}], feedback: "Length is a feature of the plays and does not show that anyone learned from them.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The actors in the radio plays speak a good deal faster than the teacher usually does in class."}], feedback: "This shows that the plays contain fast speech, not that students learn from it.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Students who could already follow fast speech well chose to listen to far more plays than others."}], feedback: "Here the skill came first and may explain the listening.", trap: rival-open}
+    explanation: [{type: paragraph, text: "The belief is that listening produces a gain. The support needs more listening to go with more gain among students who were level to begin with."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s43
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Weavers in two valleys, divided by high mountains, weave a heavy wool cloth with the same pattern of stepped diamonds, in which each row is offset from the one below by a few threads. No one knows when weavers in either valley first produced it. An anthropologist argues that the pattern must have passed from one to the other, probably with the salt traders who crossed between them for centuries, because a design so intricate is unlikely to have been devised twice."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the anthropologist’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Weavers with the same kind of loom, in places with no contact, have often hit on these diamonds."}], feedback: "If the loom leads weavers to this design, two valleys could easily have found it separately."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "No record of the salt traders mentions that they ever carried any woven cloth across the mountains."}], feedback: "A pattern can travel in people’s memory or clothing even if cloth was never traded."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Weavers in the two valleys color their stepped diamonds with dyes made from different plants."}], feedback: "Borrowers would use whatever dyes grew nearby, so this is compatible with borrowing.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In each valley, people tell of an ancestor of their own who was the first to weave the pattern."}], feedback: "Such stories are common even for borrowed things and are weak evidence of invention.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The argument rests on the design being hard to arrive at. Repeated independent discovery on the same kind of loom removes that support."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s44
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "For five years an ecologist has measured the snow lying on one mountain meadow at the end of each winter and noted the day when its first lily opens. Having watched the plants seem to wait for the last drifts to melt, he proposes that the date is set by the winter’s snow: the deeper the snow, the later the first bloom."}
+      - type: table
+        columns: ["Year", "Snow depth (cm)", "First bloom"]
+        rows:
+          - ["2019", "80", "June 2"]
+          - ["2020", "140", "June 20"]
+          - ["2021", "60", "May 28"]
+          - ["2022", "150", "June 4"]
+          - ["2023", "100", "June 10"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the ecologist’s proposal?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "In 2022, after the deepest snow of all, the first lily opened 16 days earlier than in 2020."}], feedback: "The winter with most snow should have had the latest bloom, and it did not come close."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "In 2020, after 140 cm of snow, the first lily did not open until June 20, the latest date listed."}], feedback: "A late bloom after deep snow agrees with the proposal.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Across the five years, snow depth ran from 60 to 150 cm, while first blooms ran from May 28 to June 20."}], feedback: "The two ranges do not show which depths went with which dates.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In 2021, after the shallowest snow of all, the first lily opened later than it did in 2019."}], feedback: "This would count against him, but the 2021 bloom, May 28, came before the 2019 one.", trap: misread}
+    explanation: [{type: paragraph, text: "A rule of deeper snow, later bloom is tested year against year. The year 2022 breaks it: more snow than 2020, yet a much earlier flower."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s45
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a long poem, a woman looks back on the spring when she went away to nurse her sister and her two grown sons sold the family orchard. A student argues that the speaker takes on herself the blame for what others did."}
+    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“I let the canker creep along the wall. / I saw it in the bark, and I would not use the knife.”"}], feedback: "She blames herself, but for her own neglect and not for anything her sons did.", trap: half-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "“Had I stayed home that spring, they never would have signed. / It was my empty chair that sold those trees.”"}], feedback: "The signing was theirs, and she lays it on her own absence."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“They waited till my back was turned to sell, those two, / and I shall count the pears they owe me.”"}], feedback: "The sale is theirs here, and so is all the blame.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“The orchard went, as orchards go, to strangers. / No one could have held on to it in such a year.”"}], feedback: "She lifts the blame from everyone, herself included.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The argument needs a deed that is someone else’s and a fault that the speaker claims. The empty chair lays her sons’ sale at her own door."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s46
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A science center painted footprints on its floor leading to a room that few people found. It reports that the footprints have drawn visitors into the room."}
+      - type: table
+        columns: ["Week", "Footprints?", "Visitors", "Entered the room"]
+        rows:
+          - ["1", "No", "500", "60"]
+          - ["2", "No", "520", "65"]
+          - ["3", "Yes", "510", "150"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the center’s report?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "In week 3, 150 people entered the room, over three times as many as in week 1 or in week 2."}], feedback: "This would support the report, but three times 65 is 195, well above 150.", trap: misread}
+        - {id: b, correct: false, content: [{type: paragraph, text: "In week 2, before any footprints, 65 people entered the room, 5 more than had done so in week 1."}], feedback: "Both weeks came before the footprints, so they cannot show an effect.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The number of visitors to the center stayed close in all three weeks, running from 500 to 520."}], feedback: "Steady attendance matters, but by itself says nothing about who entered the room.", trap: half-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "With footprints, 150 of 510 visitors entered the room; without them, no more than 65 did in a week."}], feedback: "Attendance was about the same, but far more people went in."}
+    explanation: [{type: paragraph, text: "The footprints appear only in week 3. Entries leap from about 60 to 150 while the number of visitors barely moves."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s47
+    rev: 2
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A gardener grows lettuces in several beds and waters some far more than others. Slugs feed on the leaves at night. She suspects that the damper a bed is, the more its lettuces will suffer."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the gardener’s suspicion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Of three like beds watered alike, the one nearest the compost lost the most leaves and the one farthest the fewest."}], feedback: "The beds were watered alike, so this points to the compost and not to damp.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Of three like beds, the one watered most lost the most leaves and the one watered least the fewest."}], feedback: "Damage rose step by step with water while the beds were otherwise alike."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Of three like beds watered alike, the one sown first lost the most leaves and the one sown last the fewest."}], feedback: "The beds were watered alike, so this shows something about sowing date and nothing about damp.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A heavily watered bed grew larger lettuces than a lightly watered bed of exactly the same size."}], feedback: "Bigger lettuces say nothing about how much slugs ate.", trap: off-claim}
+    explanation: [{type: paragraph, text: "A claim of “the damper, the more” is best met by several levels of water, everything else alike, with damage rising at each step."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s48
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A cook filled jars with the same milk and the same spoonful of starter, held each at its own temperature, and tipped them every half hour to see which had set into yogurt. She concludes that warmth speeds the setting only up to a point."}
+      - type: table
+        columns: ["Temperature (°C)", "Hours to set"]
+        rows:
+          - ["30", "10"]
+          - ["36", "6"]
+          - ["43", "4"]
+          - ["50", "9"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the cook’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "At 50 °C the milk still set, but it took 9 hours, only 1 hour less than at 30 °C."}], feedback: "Without the faster middle temperatures, this looks like slight but steady speeding.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "At 43 °C the milk set in 4 hours, less than half of the 10 hours that it needed at 30 °C."}], feedback: "This shows warmth speeding things but not where it stops.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Setting time fell from 10 hours at 30 °C to 4 hours at 43 °C, but at 50 °C it was 9 hours."}], feedback: "Warmer meant faster up to 43 °C and then much slower."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "At 36 °C the milk set in 6 hours, and at every temperature above that it took just as long."}], feedback: "This has a stopping point, but at 43 °C the milk set in 4 hours, so the time went on changing.", trap: misread}
+    explanation: [{type: paragraph, text: "The conclusion has two halves, a gain and its end. The table shows the gain through 43 °C and the reversal at 50 °C."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s49
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A lecture hall that holds talks every week installed a loop that sends a speaker’s voice straight into hearing aids, though only into aids with a certain setting. That summer it also put in new loudspeakers. On the short forms handed out after each talk since then, people who wear hearing aids have more often reported that they can follow the talks. The manager believes that the loop, not the new loudspeakers, is responsible."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the manager’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "People with hearing aids who sit near the new loudspeakers now follow better than those far off."}], feedback: "Nearness to a loudspeaker matters here, which points toward the speakers as much as anything.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Those whose aids have the setting go to more talks each year than those whose aids lack it."}], feedback: "How often people attend could itself make talks easier to follow, and no change is measured.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Reports improved among those whose aids have the setting, at morning talks and evening ones alike."}], feedback: "Morning and evening talks both had the loop and the new loudspeakers, so this cannot tell the two apart.", trap: rival-open}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Reports improved among those whose aids have the setting but not among those whose aids lack it."}], feedback: "Both groups heard the new loudspeakers; only the group the loop reaches got better."}
+    explanation: [{type: paragraph, text: "Two changes came at once. Only one of them depends on the setting, so an improvement confined to aids that have it belongs to the loop."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s50
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A sign in a hill village says that its oldest footpath was worn by shepherds, who drove their flocks up it to summer pasture long before the church was built."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the sign’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Shepherds were still driving their sheep along the path when the oldest villagers were children."}], feedback: "Later use fits with the path being old.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "No written record from before the church was built mentions the path or the shepherds’ drives."}], feedback: "Few humble paths would be written down, so silence is weak evidence."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A trench across the path shows that it was first laid over rubble left from building the church."}], feedback: "A path resting on the builders’ rubble cannot be older than the church."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The path is far too narrow for a cart, though it is wide enough for sheep to pass in a line."}], feedback: "A width suited to sheep agrees with the story and gives no date.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The statement is about which came first. Rubble under the path puts the building of the church before it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s51
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Horses can doze on their feet, but for their deepest sleep they have to lie down. To learn what keeps them from doing so, a stable owner gave each of her horses thin bedding for a month and deep bedding for another, and timed how long each lay down at night. She concludes that deeper bedding made a real difference only to her old horses."}
+      - type: table
+        columns: ["Horses", "Thin bedding: hours lying", "Deep bedding: hours lying"]
+        rows:
+          - ["Young", "2.4", "2.5"]
+          - ["Old", "1.0", "2.3"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the owner’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Young horses lay down about equally long on either bedding, but old ones went from 1.0 to 2.3 hours."}], feedback: "One group barely changed and the other more than doubled its time."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "On deep bedding, old horses lay down for 2.5 hours a night, just as long as young horses did."}], feedback: "2.5 hours is the figure for young horses; old ones reached 2.3, and nothing here shows a change.", trap: misread}
+        - {id: c, correct: false, content: [{type: paragraph, text: "On deep bedding, old horses lay down for 2.3 hours a night, nearly as long as young horses did."}], feedback: "True, but without thin bedding it cannot show that the bedding changed anything.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "On thin bedding and on deep alike, young horses lay down for longer than old horses did."}], feedback: "True, but it compares ages and not what the deeper bedding did for each.", trap: off-claim}
+    explanation: [{type: paragraph, text: "A difference made only to old horses needs both rows: almost no change for the young and a large one for the old."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s52
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a story, Mr. Abel likes to tell people that his garden needs no work from him. A student argues that the story exposes this boast as false without having anyone in it dispute what he says."}
+    stem: [{type: paragraph, text: "Which quotation from the story most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "“‘It grows itself,’ said Mr. Abel, and lowered himself into his chair, both knees still black with soil.”"}], feedback: "No one answers him, yet the soil on his knees gives him away."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“‘It grows itself,’ said Mr. Abel, and he dozed all afternoon while the beans climbed without him.”"}], feedback: "Here events seem to bear the boast out.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“‘You’re out there with a lamp till midnight,’ said his wife. ‘Grows itself, does it? Indeed it does!’”"}], feedback: "The boast is shown to be false, but by someone who disputes it aloud.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“Mr. Abel’s roses were the largest in the street, and people stopped at his gate to stare at them.”"}], feedback: "Fine roses do not show whether he worked for them.", trap: off-claim}
+    explanation: [{type: paragraph, text: "Two conditions have to hold: the boast is shown to be untrue, and no character says so. A detail of his appearance does both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s53
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A town’s kite festival drew a small crowd in 2024. The organizer says that the still air that day was to blame, and that people have not lost interest in the event."}
+      - type: table
+        columns: ["Year", "Weather that day", "Visitors"]
+        rows:
+          - ["2021", "Windy", "900"]
+          - ["2022", "Still", "350"]
+          - ["2023", "Windy", "950"]
+          - ["2024", "Still", "360"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the organizer’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The crowd of 360 on the still day in 2024 was slightly larger than the 350 of the still day in 2022."}], feedback: "True, but two still days cannot show how people turn out when the weather is good.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The festival drew 900 visitors in 2021 and then only 350 the next year, when the air was still."}], feedback: "True, but it stops before the later years that show whether interest returned.", trap: half-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "In 2021 and 2023 the windy days drew over 1,000 people each, but the still day between drew only 350."}], feedback: "This would help the case, but the windy days drew 900 and 950, not over 1,000.", trap: misread}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Both still days drew about 350 people, yet the windy day between them, in 2023, drew 950."}], feedback: "Crowds came back as soon as there was wind, so interest had not faded."}
+    explanation: [{type: paragraph, text: "The statement needs small crowds tied to still air and no lasting decline. The strong turnout in 2023, between two still years, supplies both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s54
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A geologist wants to date the boulders dropped by an old rockfall that no written record mentions. One kind of lichen spreads outward in a rough circle from wherever it settles, so a wider patch should mean a surface that has been exposed for longer. The rate of spread is known to differ from place to place. Before relying on the method to put an age on the fall, she needs to know that in this valley the patches widen steadily with time."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly give the geologist grounds to rely on the method here?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The boulders at the foot of the rockfall all carry patches that are of nearly the same width."}], feedback: "This suggests they fell together, but not how fast the patches grew.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Patches of this lichen can be found on nearly every boulder and old stone wall in the valley."}], feedback: "Being common makes the method possible to try, not safe to trust.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The same kind of lichen spreads much faster on a rainy seaward slope than in a dry mountain valley."}], feedback: "This confirms that rates vary by place without giving the rate here.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "On dated gravestones in the valley, the widest patches are wider in step with the age of the stone."}], feedback: "Surfaces of known age let the growth be checked against time in this very place."}
+    explanation: [{type: paragraph, text: "A clock is checked against times already known. Dated stones in the same valley show whether width keeps pace with age."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s55
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A worker at a café believes that customers put more in the tip jar when it already holds coins, because the coins show them that other people tip."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the worker’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "On mornings when the jar started empty, tips came to as much as when it started half full."}], feedback: "The sight of others’ coins was removed and the tips did not drop."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Most of the money that customers left in the jar was in coins rather than in paper bills."}], feedback: "What tips are paid in says nothing about why people leave them.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Customers at the café left larger tips on weekends than they did on any weekday morning."}], feedback: "Days of the week differ for many reasons unrelated to coins in the jar.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "On days when the jar held many coins at noon, it had usually held many coins at opening too."}], feedback: "This fits with early coins drawing more, so it does not count against the belief."}
+    explanation: [{type: paragraph, text: "If seeing coins prompted tipping, an empty jar should collect less. It collected the same."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s56
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "On many afternoons a family of river otters slides down one muddy bank, climbs back to the top and slides again, sometimes a dozen times in a row. A zoologist who has followed the family through a whole year proposes that the sliding is play and not some form of practice for getting food. As she uses the word, play is what an animal does only when nothing more pressing claims its time."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the zoologist’s proposal?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Otters have been seen sliding down banks on many rivers, including rivers where fish are plentiful."}], feedback: "Sliding where food is easy is allowed by her account, but nothing shows it stopping where food is hard.", trap: half-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "When fish were scarce and hunting took longer, the sliding all but stopped, slick as the bank was."}], feedback: "Longer hunting claimed their time and the sliding gave way, as her account of play requires."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "When the bank was dry and slow to slide on, the sliding all but stopped, plentiful as the fish were."}], feedback: "Here the chance to slide was taken away and nothing more pressing arose, so her account is not tested.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Young otters slid far more often than the adults did, and they also caught fewer fish than adults."}], feedback: "This is what one would see if the young were practicing a skill they still lack.", trap: rival-open}
+    explanation: [{type: paragraph, text: "Her definition makes a prediction: when something pressing takes up the otters’ time, the sliding should stop although the bank is still there. It did."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s57
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Before machines set type, a printer’s compositor placed every letter and space by hand, and many fell into small habits that readers hardly notice. Two posters printed in one town carry no printer’s name. The town then had several print shops, which competed for notices from the public hall, the market and the churches. A historian suspects that one compositor set both posters."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s suspicion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Both announce events that were due to be held in the town’s public hall in the same month of spring."}], feedback: "Customers of the hall could have gone to any of the shops.", trap: rival-open}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Both are printed on the same thin yellowish paper that was sold to shops all over the town."}], feedback: "Every shop could buy it, so it cannot tell one compositor from another.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Both print the date of the event in larger letters than the price of admission to the hall."}], feedback: "This is an ordinary way to lay out a notice and marks out no one.", trap: rival-open}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Both leave a wide space before every question mark, a habit not seen in other printing from the town."}], feedback: "A personal quirk shared by both, and by nothing else, points to one pair of hands."}
+    explanation: [{type: paragraph, text: "Only a habit that is unusual can identify a person. The other likenesses are ones that any shop in the town might share."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s58
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A dyer wants to know what makes a yellow plant dye stay in wool. She soaked matching skeins in cool or hot dye baths, some after treating the wool with alum and some without, then washed them all and measured the color left. She concludes that heating the bath helped the color to stay only when alum had been used."}
+      - type: table
+        columns: ["Alum used?", "Bath", "Color left after washing (%)"]
+        rows:
+          - ["No", "Cool", "30"]
+          - ["No", "Hot", "31"]
+          - ["Yes", "Cool", "45"]
+          - ["Yes", "Hot", "80"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the dyer’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Wool treated with alum kept more color than untreated wool, in cool baths and in hot ones alike."}], feedback: "True, but it compares alum with no alum and never says what heating the bath changed.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "In hot baths, wool treated with alum kept 80% of its color, more than twice the 31% without it."}], feedback: "This shows what alum does in heat, not whether heat helps when alum is absent.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Heat raised the color left from 45% to 80% with alum, but only from 30% to 31% without it."}], feedback: "Heating made a large difference with alum and almost none without."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In hot baths alum made a great difference, 80% against 31%, but in cool baths it made none."}], feedback: "Alum mattered in cool baths too, 45% against 30%, and the conclusion is about what heat does.", trap: misread}
+    explanation: [{type: paragraph, text: "The conclusion is about heat under two conditions. Each condition needs its own cool and hot figures."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s59
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A student writes that in a poem about a cook working far from home, it is through taste that the cook feels the loss of home most sharply."}
+    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“I salt the pot, I taste, I salt again; / the lunch crowd will be here within the hour.”"}], feedback: "There is tasting, but no thought of home.", trap: half-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "“No plum here is sour enough. I bite one / and miss my mother’s yard until my jaw aches.”"}], feedback: "A flavor that falls short sets off the longing."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "“The buses here run late, the sky sits low, / and no one on my stair can say my name.”"}], feedback: "The cook is lonely and out of place, but taste plays no part.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“At home the bells rang five. I still wake then / and lie there listening to the pipes.”"}], feedback: "Home is missed here through sound and habit, not through taste.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The statement joins taste to the ache for home, and only the lines about the plum have both."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s60
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A volunteer fire brigade that covers a scattered farming district began holding weekly drills in the spring of one year, practicing how to load the trucks and who should drive them. Over the next three years its crews, all of them people with other jobs, reached fires noticeably faster than they had in the year before the drills, and the chief gives the drills the credit. She has told the town that they were the best change made to the brigade in her time, and she wants money to run them twice a week."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the chief’s view?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "A few volunteers who attended hardly any drills were among the quickest to reach the fires."}], feedback: "Some people can be quick without drills while drills still make crews quicker overall."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The town had somewhat more fires to attend in the years after the drills began than before."}], feedback: "The number of calls does not show what made each response faster.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The crews were quicker still in the third year after drills began than they had been in the first."}], feedback: "Continued gains are what the chief would expect from continued drilling.", trap: off-claim}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The logs show times falling steadily for five years before the drills, and no faster after."}], feedback: "The improvement was already under way and did not speed up when drills began."}
+    explanation: [{type: paragraph, text: "To credit the drills, the times should bend when the drills start. A trend that runs straight through that date needs no help from them."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
