@@ -1842,7 +1842,7 @@ items:
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A brass plaque outside the town hall says that the town’s volunteer firemen “saved the city” on the night of the great blaze. The volunteers deserve a plaque, but this one ______ what they did. The records show that they held the flames back from the east side until dawn, at real risk to themselves. The west side, where the wind drove the fire, burned to the ground, and the old market and both schools burned with it."}]
+  passage: [{type: paragraph, text: "A brass plaque outside the town hall says that the town’s volunteer firemen “saved the city” on the night of the great blaze. The volunteers deserve a plaque, but this one ______ what they did. The records show that they held the flames back from the east side until dawn, at real risk to themselves. The west side, where a strong wind drove the fire all that night, burned to the ground, and the old market and both schools burned with it."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2112,7 +2112,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A town council can sometimes ______ an objection by granting it. In one market town, for instance, the council announced early in March that it had listened very carefully to worries about cost and would therefore excuse all pensioners from its new charge for parking near the market. Nothing about the charge was made public until the last week of April, and the letters that residents sent in during March were almost all about the leaking library roof."}]
+  passage: [{type: paragraph, text: "A town council can sometimes ______ an objection by granting it. In one market town, for instance, the council announced early in March that it had listened very carefully to worries about cost and would therefore excuse all pensioners from its new charge for parking near the market. Nothing about the charge was made public until the last week of April, and the many letters that residents sent to the town hall during March were almost all about the leaking library roof."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2580,7 +2580,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Those who wish to stop a rumor usually go looking for whoever began it. That person is seldom what ______ it. In our town the story that the mill was about to close was started by a tired bookkeeper on a Friday, and by Monday she had forgotten saying it. It ran on for a year. Each shopkeeper who trimmed an order gave the closure as the reason, each customer who saw the thin shelves took them for proof, and the story needed no further help from anyone."}]
+  passage: [{type: paragraph, text: "Those who wish to stop a rumor usually go looking for whoever began it. That person is seldom what ______ it, and finding the culprit rarely does much good. In our town the story that the mill was about to close was started by a tired bookkeeper on a Friday, and by Monday she had forgotten saying it. It ran on for a year, outlasting two denials from the manager. Each shopkeeper who trimmed an order gave the closure as the reason, each customer who saw the thin shelves took them for proof, and the story needed no further help from anyone."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2598,7 +2598,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A visiting laboratory reports that a certain pale mineral goes on glowing for a minute after it is rubbed. A second group borrows the very lump that was used and sees the glow. A third digs its own pieces from another quarry, builds its own apparatus and sees nothing. The claim was made about the mineral, not about one lump of it, so the only group that has yet tried to ______ the finding is the third."}]
+  passage: [{type: paragraph, text: "A visiting laboratory reports that a certain pale mineral goes on glowing for a minute after it is rubbed. A second group borrows the very lump that was used and sees the glow. A third, which wants to be sure that the glow does not belong to one unusual stone, digs its own pieces from another quarry, builds its own apparatus and sees nothing. The claim was made about the mineral, not about one lump of it, so the only group that has yet tried to ______ the finding is the third."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2616,7 +2616,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "The head of our school let Theo hand in his project a day late, because snow had stopped the buses on the hill road. She was careful to write the reason on the form in full. Without that line, any pupil who was late for any cause could point to Theo and ask for the same. With it, what she has set is a ______ only for those whom the weather strands."}]
+  passage: [{type: paragraph, text: "The head of our school let Theo hand in his project a day late, because snow had stopped the buses on the hill road. Some teachers thought this unwise, though she was careful to write the reason on the form in full. Without that line, any pupil who was late for any cause could point to Theo and ask for the same. With it, what she has set is a ______ only for those whom the weather strands."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
@@ -2688,7 +2688,7 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "My uncle, whose knee was very bad that winter, was at some pains to look as though the climb to our door had cost him nothing. He halted at the gate to admire a shrub that no living person could admire, halted again at the step to ask what we had paid for the knocker and, once inside, remained standing to hear our news."}]
+  passage: [{type: paragraph, text: "My uncle, whose knee was very bad that winter, was at some pains to look as though the climb to our door had cost him nothing. He halted at the gate to admire a shrub that no living person could admire, halted again at the step to ask what we had paid for the knocker and, once inside, remained standing for half an hour to hear our news, since, he said, he had been sitting all day."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “pains” most nearly mean?"}]
   answer:
     kind: choice
