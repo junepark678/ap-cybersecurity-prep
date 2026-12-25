@@ -1572,17 +1572,17 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A museum’s poster asking for weekend guides drew two replies in a month. Telephone calls to people on its mailing list drew a yes from most of those reached, and the director concluded that people like to be singled out. Perhaps so. But a call also cannot be walked past as a poster can, and it is awkward to refuse a friendly voice. Some of those who agreed on the phone stopped coming after a single weekend."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Some of those who” in the text as a whole?"}]
+  passage: [{type: paragraph, text: "A form sent home about the new school lunches drew a handful of replies, most of them cross. When the cooks asked parents at the gate, they heard mainly praise, and the head teacher concluded that most families were content. Perhaps so. But it is awkward to grumble to the face of someone who feeds your child, and nobody has to meet a form’s eye. Several of those who praised the lunches at the gate later asked for them to be changed."}]
+  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Several of those” in the text as a whole?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "It explains why the poster drew so few replies in the month that it was up"}], feedback: "The poster’s failure concerns people who never agreed at all.", trap: topic-echo}
-      - {id: b, correct: false, content: [{type: paragraph, text: "It confirms the director’s conclusion that people like to be picked out by name"}], feedback: "Quick departures sit badly with that and better with reluctance.", trap: wrong-step}
-      - {id: c, correct: false, content: [{type: paragraph, text: "It shows that telephoning people gets the museum no further than a poster did"}], feedback: "Only “some” stopped coming, and the calls still drew far more than two replies.", trap: overreach}
-      - {id: d, correct: true, content: [{type: paragraph, text: "It adds a fact that fits one reading of the yeses more closely than the other"}], feedback: "People flattered to be chosen might be expected to stay, while people who could not say no might well drift off."}
-  explanation: [{type: paragraph, text: "Two readings of the yeses are on the table. The last fact leans toward awkwardness without proving it."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "It explains why the form drew so few replies from the families it was sent to"}], feedback: "The few replies to the form are reported at the start and are not explained here.", trap: wrong-part}
+      - {id: b, correct: false, content: [{type: paragraph, text: "It confirms the head teacher’s conclusion that most families are content"}], feedback: "Requests for change sit badly with that and better with politeness.", trap: wrong-step}
+      - {id: c, correct: false, content: [{type: paragraph, text: "It shows that asking at the gate told the school no more than the form did"}], feedback: "Only “several” asked for changes, and the gate still brought far more voices than the form.", trap: overreach}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It adds a fact that fits one reading of the praise more closely than the other"}], feedback: "Parents who were content would hardly ask for changes, while parents who were being polite might."}
+  explanation: [{type: paragraph, text: "Two readings of the praise are on the table. The last fact leans toward politeness without proving it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s89
