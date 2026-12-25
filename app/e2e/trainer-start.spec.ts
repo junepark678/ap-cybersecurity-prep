@@ -9,12 +9,13 @@ import { appRoot } from './support/paths.ts';
 import './support/trainer-boundary.ts';
 import type { LearnerName } from '../src/testing/trainer-learners.ts';
 import { fill, trainerText } from '../src/text/trainer.ts';
+import { setText } from '../src/text/trainer-set.ts';
 import { startText } from '../src/text/trainer-start.ts';
 
 /**
  * The Trainer's layout, Start screen and history (#531). The states of the learner are drawn by the harness, which
- * mounts the real host over synthetic learners; the way in from Home runs in the built app. The build does not carry
- * the question index before #526, so these tests register the fixture index the way its script will.
+ * mounts the real host over synthetic learners and needs the fixture index at once; the way in from Home runs in the
+ * built app, which loads its own.
  */
 test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 
@@ -27,7 +28,7 @@ const tab = (page: Page, name: string) => page.getByRole('navigation', { name: t
 /** A destination's button: a tab, or Settings and Home in the heading's row of a narrow window. */
 const way = (page: Page, name: string) => page.locator('.Trainer').getByRole('button', { name, exact: true });
 const length = (page: Page, minutes: number) => page.getByRole('radio', { name: fill(startText.minutes, { minutes }), exact: true });
-const FIVE_MINUTE_SET = fill(trainerText.setTitle, { minutes: 5 });
+const FIRST_QUESTION = fill(setText.question, { n: 1 });
 
 let harness: string;
 test.beforeAll(async () => {
@@ -45,7 +46,6 @@ async function openTrainer(page: Page, appUrl: string, learner: LearnerName, opt
   await page.evaluate(() => document.fonts.ready);
 }
 const openFromHome = async (page: Page, appUrl: string) => {
-  await page.addInitScript(INDEX);
   await page.goto(appUrl);
   await button(page, trainerText.homeOpen).click();
   await expect(heading(page)).toBeFocused();
@@ -61,7 +61,7 @@ async function expectFits(page: Page) {
       const clipped = getComputedStyle(element).clipPath !== 'none';
       return !clipped && box.width > 0 && (box.left < -0.5 || box.right > innerWidth + 0.5 || (getComputedStyle(element).overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1));
     });
-    const small = [...document.querySelectorAll('.Trainer button, .Trainer label')].filter(element => {
+    const small = [...document.querySelectorAll('.Trainer button, .Trainer label:has(input)')].filter(element => {
       const box = element.getBoundingClientRect();
       return element.checkVisibility() && (box.width < 44 || box.height < 44);
     });
@@ -108,18 +108,18 @@ test('one tap starts a set of the remembered length, and a double tap starts one
   await openTrainer(page, appUrl, 'three-due-two-weak', '&minutes=10');
   await expect(length(page, 10)).toBeChecked();
   await button(page, 'Start 10 minutes: 3 due, 2 weak').dblclick();
-  await expect(heading(page, fill(trainerText.setTitle, { minutes: 10 }))).toBeVisible();
+  await expect(heading(page, FIRST_QUESTION)).toBeVisible();
   expect(await records(page, 'set_start')).toEqual([expect.objectContaining({ mode: 'quick', minutes: 10, program: null, skills: [] })]);
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await expectFits(page);
-  await shot('set-placeholder-360x800', 'viewport');
+  await shot('set-360x800', 'viewport');
 
   // Left before an answer, the set is offered again; starting another closes it.
-  await button(page, trainerText.leaveSet).click();
+  await button(page, setText.leave).click();
   await expect(heading(page)).toBeFocused();
   await expect(button(page, 'Continue, none done yet')).toBeVisible();
   await button(page, 'Start 10 minutes: 3 due, 2 weak').click();
-  await expect(heading(page, fill(trainerText.setTitle, { minutes: 10 }))).toBeFocused();
+  await expect(heading(page, FIRST_QUESTION)).toBeFocused();
   const [first, second] = await records(page, 'set_start');
   expect(first.set).not.toBe(second.set);
   expect(await records(page, 'set_end')).toEqual([expect.objectContaining({ set: first.set, reason: 'left' })]);
@@ -142,7 +142,7 @@ test('the length is a choice of one, by pointer or keyboard, and is saved with t
 test('an interrupted set continues with one tap, and one left open on the phone is not offered', async ({ page, appUrl }) => {
   await openTrainer(page, appUrl, 'interrupted');
   await button(page, 'Continue, 4 done').click();
-  await expect(heading(page, FIVE_MINUTE_SET)).toBeFocused();
+  await expect(heading(page, fill(setText.question, { n: 5 }))).toBeFocused();
   expect(await records(page, 'set_start')).toHaveLength(1);
   await openTrainer(page, appUrl, 'open-on-phone');
   await expect(page.getByRole('button', { name: /^Continue/ })).toHaveCount(0);
@@ -161,7 +161,7 @@ test('a set that cannot be saved does not start, says so, and starts on a second
   await shot('notice-1440x900', 'viewport');
   await page.evaluate(() => window.trainer!.log.fail(null));
   await button(page, trainerText.tryAgain).click();
-  await expect(heading(page, FIVE_MINUTE_SET)).toBeFocused();
+  await expect(heading(page, FIRST_QUESTION)).toBeFocused();
   expect(await records(page, 'set_start')).toHaveLength(1);
 });
 
@@ -191,7 +191,7 @@ test('the browser, Escape and the host all go back the same way, and Start lets 
   expect(await page.evaluate(() => window.trainer!.nav.back())).toBe(false);
 
   await button(page, 'Start 5 minutes: 3 due, 2 weak').click();
-  await expect(heading(page, FIVE_MINUTE_SET)).toBeFocused();
+  await expect(heading(page, FIRST_QUESTION)).toBeFocused();
   await page.goBack();
   await expect(button(page, 'Continue, none done yet')).toBeVisible();
 });
@@ -204,7 +204,7 @@ test('safe areas on all four sides keep every control and word clear', async ({ 
       await openTrainer(page, appUrl, 'three-due-two-weak');
       await page.evaluate(sides => { for (const [side, value] of Object.entries(sides)) document.documentElement.style.setProperty(`--trainer-inset-${side}`, `${value}px`); }, inset);
       if (place === 'set') await button(page, 'Start 5 minutes: 3 due, 2 weak').click();
-      await expect(heading(page, place === 'set' ? FIVE_MINUTE_SET : trainerText.area)).toBeVisible();
+      await expect(heading(page, place === 'set' ? FIRST_QUESTION : trainerText.area)).toBeVisible();
       const outside = await page.evaluate(sides => [...document.querySelectorAll('.Trainer button, .Trainer label, .Trainer h1, .Trainer h2, .Trainer li')].filter(element => {
         const box = element.getBoundingClientRect();
         // The rows of a page may run on under the bottom edge, since the page scrolls. The tabs may not.
@@ -272,7 +272,6 @@ test('a long page fades out above its action, and its heading row holds a count,
 });
 
 test('Escape at the moment the Trainer appears leads back Home', async ({ page, appUrl }) => {
-  await page.addInitScript(INDEX);
   await page.goto(appUrl);
   await button(page, trainerText.homeOpen).evaluate(element => new Promise<void>(done => {
     // Runs right after the Trainer is in the page, before the browser draws it.
@@ -312,7 +311,7 @@ test('from Home two activations begin a set, and coming back puts focus on the b
   await openFromHome(page, appUrl);
   await shot('from-home-960x540', 'viewport');
   await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
-  await expect(heading(page, FIVE_MINUTE_SET)).toBeFocused();
+  await expect(heading(page, FIRST_QUESTION)).toBeFocused();
   await page.goBack();
   await expect(heading(page)).toBeFocused();
   await length(page, 10).check();
@@ -333,6 +332,7 @@ test('from Home two activations begin a set, and coming back puts focus on the b
 });
 
 test('Home shows the way in at every size, and a build without questions says so', async ({ page, appUrl, shot }) => {
+  await page.route('**/trainer/index.js', route => route.fulfill({ status: 404, body: '' }));
   for (const [width, height] of SIZES) {
     await page.setViewportSize({ width, height });
     await page.goto(appUrl);
@@ -367,7 +367,7 @@ test('a mock with a running clock keeps its state and deadline while the Trainer
   expect(before).toEqual(JSON.parse(JSON.stringify(record)));
   await page.clock.fastForward(10 * minutes);
   await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
-  await expect(heading(page, FIVE_MINUTE_SET)).toBeFocused();
+  await expect(heading(page, FIRST_QUESTION)).toBeFocused();
   expect(await storedRecord(page, 'running')).toEqual(before);
   await page.goBack();
   await tab(page, trainerText.home).click();

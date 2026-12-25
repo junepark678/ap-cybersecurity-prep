@@ -1,10 +1,12 @@
 import { render } from 'preact';
 import { Button, Page, TrainerLayout } from '../../src/screens/trainer';
-import { TrainerHost, foldChoices } from '../../src/shell/trainer-host';
+import { createTrainerPackLoader } from '../../src/content/trainer-packs';
+import { TrainerHost } from '../../src/shell/trainer-host';
 import { createTrainerNav } from '../../src/shell/trainer-nav';
 import { DEVICE, LEARNERS, NOW, PHONE, type LearnerName } from '../../src/testing/trainer-learners';
-import { fakeEventLog } from '../../src/trainer/fakes';
-import type { TrainerIndex } from '../../src/trainer/types';
+import { fakeEventLog, fakeLearner, fakePrivateStore } from '../../src/trainer/fakes';
+import { createSetController } from '../../src/trainer/set';
+import type { FoldLearner, TrainerEvent, TrainerIndex } from '../../src/trainer/types';
 import './trainer-boundary';
 
 // The Trainer alone, as the phone app draws it, over a synthetic learner named in the address. The learner's skills
@@ -22,6 +24,32 @@ for (const [dev, { plan: { set, mode, minutes, program, skills } }] of learner.o
 now = NOW;
 if (params.has('minutes')) void log.append({ type: 'prefs', ...learner.prefs, minutes: Number(params.get('minutes')) });
 
+/** Reads the choices and the open sets only. */
+const foldChoices: FoldLearner = (lines, index) => {
+  const state = fakeLearner(index);
+  for (const { raw, dev, t } of lines) {
+    const event = JSON.parse(raw) as TrainerEvent;
+    if (event.type === 'prefs') state.prefs = { programs: event.programs, minutes: event.minutes, stars: event.stars };
+    if (event.type === 'set_start') {
+      const { set, mode, minutes, program, skills } = event;
+      state.openSets.set(dev, { plan: { set, mode, minutes, program, skills }, done: [], lastT: t });
+    }
+    if (event.type === 'set_end' && state.openSets.get(dev)?.plan.set === event.set) state.openSets.delete(dev);
+  }
+  return state;
+};
+const fold: FoldLearner = lines => {
+  const { prefs, openSets } = foldChoices(lines, index);
+  const written = lines.some(({ type }) => type === 'prefs');
+  for (const [dev, open] of openSets) {
+    const known = learner.openSets.get(dev);
+    if (known?.plan.set === open.plan.set) open.done = known.done;
+  }
+  return { ...learner, prefs: written ? prefs : learner.prefs, openSets };
+};
+let made = 0;
+const random = (bytes: number) => (made += 1).toString(16).padStart(2 * bytes, 'a');
+
 const control = { refuseToOpen: params.has('refuse') };
 const nav = createTrainerNav();
 window.trainer = { nav, log, control };
@@ -37,16 +65,7 @@ const sample = <TrainerLayout at={null} onGo={() => {}}>
 
 render(params.has('sample') ? sample : <TrainerHost nav={nav} open={async () => {
   if (control.refuseToOpen) throw new Error('refused');
-  return {
-    index, log, clock: () => now,
-    fold: lines => {
-      const { prefs, openSets } = foldChoices(lines, index);
-      const written = lines.some(({ type }) => type === 'prefs');
-      for (const [dev, open] of openSets) {
-        const known = learner.openSets.get(dev);
-        if (known?.plan.set === open.plan.set) open.done = known.done;
-      }
-      return { ...learner, prefs: written ? prefs : learner.prefs, openSets };
-    },
-  };
+  const clock = () => now;
+  const sets = createSetController({ log, store: fakePrivateStore(clock), index, fold, clock, random });
+  return { bank: { index, pack: createTrainerPackLoader().pack, sets }, log, fold, clock };
 }} />, document.getElementById('app')!);
