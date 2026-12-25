@@ -341,8 +341,8 @@ items:
 
   - id: sat-rw-i-03-s16
     rev: 1
-    difficulty: hard
-    est_seconds: 95
+    difficulty: medium
+    est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A music director compared the choirs in her region, all of which meet once a week. Those that rehearse for two hours at a time score higher at the spring festival than those that rehearse for one. She concludes that longer rehearsals make choirs sing better, and she advises weaker choirs to lengthen theirs."}
@@ -676,5 +676,223 @@ items:
         - {id: c, correct: false, content: [{type: paragraph, text: "On June 1 the fruit already held 8% sugar and 2.2% acid, so it had more sugar than acid."}], feedback: "A comparison on one day cannot show how either changed as the fruit ripened.", trap: off-claim}
         - {id: d, correct: false, content: [{type: paragraph, text: "Sugar rose at every picking, going from 8% on June 1 to 10%, then 12% and finally 13%."}], feedback: "This shows the fruit growing sweeter and leaves out sourness.", trap: half-claim}
     explanation: [{type: paragraph, text: "The report makes two claims about change, so the support must follow both columns from the first date to the last."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A firm offered free evening classes to its workers. An economist compared raises a year later for those who took the classes and those who did not. She concludes that whatever the classes did for pay, that benefit vanished for workers with long commutes."}
+      - type: table
+        columns: ["Commute (min)", "Took classes: raise (%)", "No classes: raise (%)"]
+        rows:
+          - ["Under 20", "9", "3"]
+          - ["20 to 40", "6", "3"]
+          - ["Over 40", "3", "3"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the economist’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Workers who took no classes got raises of 3% whether their commutes were short, middling or long."}], feedback: "True, but it concerns only those without classes, so it cannot show what classes did.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Workers with commutes over 40 minutes got raises of 3% whether or not they took the classes."}], feedback: "For the longest commutes, taking the classes made no difference."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Workers with commutes over 40 minutes who took classes got raises of 3%, half what the others got."}], feedback: "This misreads the bottom row, where both groups got 3%.", trap: misread}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Among those who took classes, the shortest commutes went with raises of 9% and the longest with 3%."}], feedback: "The fall is real, but without the other workers it cannot show that the benefit reached zero.", trap: half-claim}
+    explanation: [{type: paragraph, text: "That a benefit vanished means the two groups came out level. They do so only in the row for commutes over 40 minutes."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s32
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "The young of one kind of caddisfly live in streams and build protective tubes around themselves from whatever lies nearby. A biologist says that, given a choice, they prefer light materials to heavy ones."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the biologist’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "In streams where no leaves fall, the young of this kind build their tubes entirely from sand."}], feedback: "Where only one material is available, using it shows no preference.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Tubes made of sand grains are harder for hungry fish to crush than tubes made of leaf scraps."}], feedback: "This compares how well the tubes protect, not which material the builders choose.", trap: off-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Offered sand grains and leaf scraps of the same size, most of the young built with the leaf scraps."}], feedback: "With size held equal, they picked the lighter material."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Young that were taken out of their tubes built new ones within a day from either material."}], feedback: "Speed of rebuilding says nothing about which material is preferred.", trap: off-claim}
+    explanation: [{type: paragraph, text: "A preference shows when both materials are on offer and alike in other ways. There the lighter one was taken."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s33
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A great horse cut into a chalk hillside stays white only if people clear away the creeping grass every few years. A guide tells visitors that the villagers below have cleared it without a long break ever since it was first cut."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the guide’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Old accounts show that each clearing was once followed by a feast paid for by a landowner."}], feedback: "A reward for clearing fits with the work having gone on regularly.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Layers of soil over the chalk show that turf hid the whole figure for several decades long ago."}], feedback: "Decades under turf mean that for a long stretch no one was clearing it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "No surviving record says who first cut the figure or what the horse was meant to stand for."}], feedback: "The statement is about clearing, not about who made the figure or why.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The outline of the horse has shifted slightly over the centuries as the grass was cut back."}], feedback: "A shifting edge is what repeated clearing might produce.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The guide claims continuity. A layer of soil that took decades of turf to form is a break in it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s34
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a ballad, a miller hands out flour to his neighbors through a hard winter and will not hear of a price. A student argues that these gifts are nevertheless loans, ones that he fully expects to see repaid."}
+    stem: [{type: paragraph, text: "Which quotation from the ballad most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“‘A penny now, a penny then,’ said he, / ‘and two more when the harvest’s in.’”"}], feedback: "Repayment is certainly expected, but this miller is naming a price, which the one in the ballad will not do.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“He filled their sacks and shut his book, / and never asked a man his name.”"}], feedback: "A man who records nothing and asks no names does not seem to expect anything back.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“‘Take it and welcome,’ the miller said, / ‘and when my roof wants thatching, I know your door.’”"}], feedback: "He presents it as a welcome gift and in the same breath names the labor he will look for."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“The miller’s loft was full that year, / and every other loft was bare.”"}], feedback: "This shows why he could give, not what he wanted in return.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The argument has a gift on the surface, an expectation beneath it and a repayment that is not money. The thatching remark has all three."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s35
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A college put picture labels on the recycling bins in one hall and changed nothing in another. An organizer says that the labels cut sorting mistakes, though not by as much as the fall in the first hall suggests."}
+      - type: table
+        columns: ["Hall", "Wrong before (%)", "Wrong after (%)"]
+        rows:
+          - ["A (labels added)", "40", "22"]
+          - ["B (no change)", "38", "30"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the organizer’s statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Mistakes fell 22 points where labels were added and 8 points where nothing had changed."}], feedback: "The reasoning would work, but Hall A fell from 40 to 22, a drop of 18; 22 is the figure afterward.", trap: misread}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Before the change, the two halls sorted much alike, with 40% and 38% of items wrong."}], feedback: "This shows a fair starting point but nothing about the effect of the labels.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "After the change, 22% of items were wrongly sorted in Hall A, compared with 30% in Hall B."}], feedback: "One later snapshot cannot show how much either hall changed.", trap: rival-open}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Mistakes fell 18 points where labels were added but 8 points even where nothing had changed."}], feedback: "Part of the fall in Hall A happened anyway; the extra 10 points can be put down to the labels."}
+    explanation: [{type: paragraph, text: "The statement says there was an effect smaller than the raw fall. That requires the fall in the untouched hall to set against the fall in the labelled one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s36
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "On some days many of the foraging bees in a hive stay indoors. A beekeeper suspects that a narrow, crowded entrance is what holds them back, and not any shortage of flowers outside."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the beekeeper’s suspicion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "At narrow entrances, bees on their way out often collided with bees that were on their way in."}], feedback: "Crowding is visible here, but not that it keeps any bee at home.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Foragers in narrow-doored hives were, on average, older than foragers in wide-doored ones."}], feedback: "Age could itself affect how often bees fly, which muddies the comparison.", trap: rival-open}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Hives with narrow entrances usually held less stored honey than nearby hives with wide ones."}], feedback: "Less honey would result from fewer flights, but also from other troubles; it does not test the door.", trap: rival-open}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Marked foragers moved from a narrow-doored hive to a wide-doored one nearby soon flew far more often."}], feedback: "The same bees, with the same flowers around them, went out once the door was wider."}
+    explanation: [{type: paragraph, text: "Moving the same bees to a different door changes the suspected cause and little else."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "In a story, a young apprentice goes to work for an old clockmaker. A student argues that the apprentice’s admiration for the master turns, by degrees, into a wish to outdo him."}
+    stem: [{type: paragraph, text: "Which quotation from the story most effectively illustrates the student’s argument?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "“I told him on my very first morning that I would be the better clockmaker, and I have not wavered.”"}], feedback: "The rivalry is there from the start, so nothing turns.", trap: half-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "“I never tired of watching his hands, and I hoped that mine might some day be half as sure as they were.”"}], feedback: "This is admiration still, with no wish to do better than the master.", trap: half-claim}
+        - {id: c, correct: true, content: [{type: paragraph, text: "“Where once I only watched his hands, I now caught myself thinking how much sooner mine would have finished.”"}], feedback: "“Once” and “now” mark the change from watching in wonder to measuring against him."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "“He was growing slow, and some days I had the clock running before he had so much as found his glasses.”"}], feedback: "The apprentice does outpace him, but no earlier admiration or new wish appears.", trap: half-claim}
+    explanation: [{type: paragraph, text: "The argument describes a change, so the quotation needs both the earlier feeling and the later one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s38
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "When wet mud dries, it splits into many-sided pieces, and, other things being equal, a thicker layer of mud splits into larger pieces. A geologist finds unusually large pieces preserved in one layer of rock and infers that the mud there must have been unusually thick."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the geologist’s inference?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "In trays in a laboratory, thicker mud split into larger pieces than thinner mud of the same kind."}], feedback: "This confirms the rule the geologist relies on.", trap: off-claim}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The layer is rich in a swelling clay that makes even thin mud split into pieces just as large."}], feedback: "Something in this layer could have produced large pieces without any great thickness."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "In places the large pieces are crossed by finer cracks that must have formed at a later time."}], feedback: "Later cracks do not change what set the size of the first pieces.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "In some clay soils today, the cracks gape very wide even where the layer of mud is thin."}], feedback: "How wide a crack opens is not how large the pieces between cracks are."}
+    explanation: [{type: paragraph, text: "The inference runs from size back to thickness, which is safe only if nothing else could give that size. A clay that does so in this very layer removes the safety."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s39
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A school cook counted what students ate at lunch over a week. She concludes that students are readier to eat a vegetable when their own class has grown it."}
+      - type: table
+        columns: ["Vegetable", "Grown by class?", "Offered", "Eaten"]
+        rows:
+          - ["Carrots", "Yes", "40", "30"]
+          - ["Beans", "Yes", "20", "14"]
+          - ["Peppers", "No", "100", "40"]
+          - ["Peas", "No", "120", "60"]
+    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the cook’s conclusion?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The number of servings offered differed widely, from 20 servings of beans to 120 servings of peas."}], feedback: "This explains why raw counts mislead but says nothing about what was eaten.", trap: off-claim}
+        - {id: b, correct: false, content: [{type: paragraph, text: "More servings of peas were eaten, 60, than of any other vegetable, although no class had grown them."}], feedback: "A large count reflects the large number offered, not how ready students were to eat each serving.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Fewer servings of peas and of peppers were eaten than of either vegetable that a class had grown."}], feedback: "This would suit the conclusion, but 40 peppers and 60 peas exceed 30 carrots and 14 beans.", trap: misread}
+        - {id: d, correct: true, content: [{type: paragraph, text: "At least 70% of servings of class-grown vegetables were eaten, against 50% or less of the others."}], feedback: "Shares of what was offered put the four vegetables on the same footing, and the grown ones lead."}
+    explanation: [{type: paragraph, text: "Readiness to eat is a share, eaten out of offered: 75% and 70% for the grown vegetables, 40% and 50% for the rest."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-i-03-s40
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "A café keeps a stand of umbrellas that anyone may borrow without giving a name. The owner believes that most borrowers bring them back even when nobody would ever know if they did not."}
+    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the owner’s belief?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Of 60 umbrellas taken while the stand was out of the staff’s sight, 52 were later returned."}], feedback: "Most came back although no one could tell who had them."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Most customers who were asked said that returning a borrowed umbrella is simply good manners."}], feedback: "What people say is polite is not evidence of what they do unobserved.", trap: off-claim}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Regular customers borrow from the stand more often than people who are only passing through."}], feedback: "Who borrows says nothing about whether the umbrellas come back.", trap: off-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Umbrellas printed with the café’s name are returned more often than plain black umbrellas are."}], feedback: "This compares two kinds of umbrella and gives no overall share returned.", trap: off-claim}
+    explanation: [{type: paragraph, text: "The belief concerns returns that no one can check. A high rate of return from an unwatched stand shows exactly that."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}

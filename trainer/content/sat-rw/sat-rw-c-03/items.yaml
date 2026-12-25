@@ -630,3 +630,213 @@ items:
     explanation: [{type: paragraph, text: "Both accept that talk has helped. The second sees a cost that falls on some workers and proposes a limited change."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-c-03-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Since beavers came back to the upper valley, the stream no longer runs dry in August. Their dams hold the spring water and let it out slowly. Few things could have done so much good for so little money."}
+      - {type: paragraph, text: "Text 2: The August water is real, and the gardens downstream are grateful. My hay meadow, just above the largest dam, has been under water since April. A benefit that one neighbor pays for is not as cheap as it looks."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is right that the dams flood good farmland, though wrong that this matters very little."}], feedback: "Text 1 says nothing about flooded land.", trap: swapped}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Every dam should be taken out, since beavers do more harm than good wherever they go."}], feedback: "The complaint concerns who pays at one place, not whether beavers should stay anywhere.", trap: too-far}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The gain is genuine, but its cost has not vanished; it has fallen on particular people."}], feedback: "Low expense to the public hides a heavy loss to the owner of the meadow."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The beavers have not in fact changed the August flow, as the flooded meadow shows."}], feedback: "Text 2 says the August water is real.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 2 accepts the benefit and disputes the price tag, by counting a cost that does not appear as money spent."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s32
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: I cleared my desk of everything but the job in hand, and for a month I finished more each day than before. Anyone who wants to work well should start by tidying."}
+      - {type: paragraph, text: "Text 2: I did the same for a month and counted my finished pages. The number did not budge, and I lost a good deal of time hunting for notes that I had filed away."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "I agree, since clearing my desk helped me finish more pages than I had before."}], feedback: "The page count in Text 2 did not change.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Tidying is bound to make anyone slower, so no one ought ever to try it."}], feedback: "One person’s experience supports caution, not a rule for everyone.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "You cannot really have finished more, since a clear desk can change nothing."}], feedback: "Text 2 reports its own result and does not question the other writer’s.", trap: not-said}
+        - {id: d, correct: true, content: [{type: paragraph, text: "What worked for you did nothing for me, so I would not press it on everyone."}], feedback: "The same experiment gave a different result."}
+    explanation: [{type: paragraph, text: "Text 1 turns one person’s gain into advice for all. Text 2 offers a second person who gained nothing."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s33
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The town music school has far more applicants than violin places, and this year it drew names from a hat. Nothing could be fairer. No child was helped by a parent who knew whom to ask, and none was turned away for playing badly at the age of seven."}
+      - {type: paragraph, text: "Text 2: A hat treats every name alike, and that is worth something. But one girl had been begging for a violin since she was four, and one boy’s name was put in by a hopeful aunt while he was at football practice. They had exactly the same chance."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the sentence “Nothing could be fairer” in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Fairness requires that the places go to the children who play best when they are heard."}], feedback: "Text 2 asks about wanting to play, not about playing well.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The draw is unfair because parents who know whom to ask can still get their children in."}], feedback: "Neither text says the draw could be swayed that way.", trap: turned-around}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Equal chances are not the whole of fairness, which should also heed how much a child wants it."}], feedback: "The girl and the boy are offered as a case where treating alike is not enough."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The draw would be perfectly fair if only relatives were barred from putting names into the hat."}], feedback: "The complaint is that eagerness counts for nothing, which barring aunts would not change.", trap: not-said}
+    explanation: [{type: paragraph, text: "For the first writer, fair means that nobody gets an edge. The second holds that some differences between children ought to give one."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s34
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A seed bank is the best insurance a crop can have. Store the seeds of every old variety cold and dry, and whatever happens out in the fields, nothing is lost."}
+      - {type: paragraph, text: "Text 2: Cold storage has saved varieties that would otherwise be gone. But pests and weather go on changing while seeds sit still. A variety sown every year changes with them; one in the vault will meet the future just as it was on the day it went in."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the words “nothing is lost” in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Storage keeps a variety as it was but gives up its chance to go on adapting."}], feedback: "What is kept is a fixed stock; what is missed is change that happens only in the field."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Stored seeds adjust to new pests as they wait, so the vault does keep everything."}], feedback: "Text 2 says seeds in the vault stay just as they were.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Seed banks are of little use, since stored varieties cannot survive new pests."}], feedback: "Text 2 credits cold storage with saving varieties.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Old varieties are lost in storage because the cold slowly kills most of their seeds."}], feedback: "Nothing in either text says that stored seeds die.", trap: not-said}
+    explanation: [{type: paragraph, text: "“Nothing” is the word in dispute. Text 2 names something a vault cannot hold."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s35
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: When the market town put a clock in its tower, hours that had stretched and shrunk with the daylight became equal. Within a few years the weavers’ agreements named the hour at which work began. A public clock, it seems, invites people to be exact with one another."}
+      - {type: paragraph, text: "Text 2: The village school where my mother taught had no bell until the year the new wing was built. Once it was hung, parents who had always sent their children along ‘in the morning’ began to ask whether the day started at eight or a quarter past."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the account in Text 2?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "As a sign that a shared signal of time, clock or not, can draw people toward exactness."}], feedback: "A bell that everyone hears did for the parents what the tower clock did for the weavers."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "As proof that a school bell changes how people behave far more than any clock can."}], feedback: "Neither text compares the strength of the two effects.", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "As a case against the idea, since the parents were already exact before there was a bell."}], feedback: "Before the bell they said only “in the morning.”", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "As evidence that agreements between weavers led villages to hang bells in schools."}], feedback: "Text 2 ties the bell to a new wing and says nothing about weavers.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 1 offers one public marker of time and its effect. Text 2 shows the same effect from another kind of marker."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s36
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Since the council stopped mowing the roadside verges until late summer, bees and hoverflies have multiplied along them. Leaving grass alone seems to be all that insects ask."}
+      - {type: paragraph, text: "Text 2: The uncut verges do hum. Walk them in June and you will see why: clover, vetch and daisies now live long enough to flower. By the depot, where the verge is nothing but coarse grass, the long growth is as quiet as ever."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Mowing more often would soon bring insects to the verge that runs by the depot."}], feedback: "No remedy for that verge is offered, and more mowing would remove flowers.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Leaving verges uncut has made no difference to insects, as the quiet one shows."}], feedback: "Text 2 agrees that the uncut verges hum.", trap: turned-around}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Insects want flowers, and leaving verges alone helps where it lets flowers bloom."}], feedback: "The quiet stretch is uncut too, so height of grass cannot be what matters."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Coarse grass is what the insects need most, provided that it is left to grow tall."}], feedback: "The verge of coarse grass is the quiet one.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 2 explains the increase by the flowers and shows that long grass without them attracts little."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s37
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: My robot vacuum learned the shape of my apartment in a single afternoon and has not struck a wall since. Chair legs are another matter. It circles them as if each one were new."}
+      - {type: paragraph, text: "Text 2: Machines can now trace the walls of a room with great accuracy. What still defeats the ones my team builds is the sock that was not there yesterday."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Robot vacuums are not yet able to learn where the walls of a room are."}], feedback: "Both say that this part works well.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It is easier for a machine to learn a room’s outline than to cope with small objects in it."}], feedback: "Each praises the handling of walls and reports trouble with something smaller."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "A machine that has mapped a room once can manage whatever is put there later."}], feedback: "The sock that was not there yesterday says otherwise.", trap: turned-around}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A dropped sock is harder for a machine to deal with than the legs of a chair."}], feedback: "Each text names one of these; neither compares them.", trap: not-said}
+    explanation: [{type: paragraph, text: "One writer is troubled by chair legs and the other by socks. In both, the walls are the solved part."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s38
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The poet’s early books sprawl; her last holds nothing longer than eight lines. By then her hands had stiffened badly, and a few lines at a sitting were all that she could set down. The shortness of the late poems is the mark of her illness."}
+      - {type: paragraph, text: "Text 2: Her hands did fail her. Yet in those same years she dictated letters that run to many pages, and the drafts of the late poems show her cutting twenty lines to six. Someone who can manage only a little does not begin with so much."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Her hands were not truly affected, so her illness can have had nothing to do with her work."}], feedback: "Text 2 grants that her hands failed.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Illness forced the poems to be short at first, and in time she came to prefer them that way."}], feedback: "Drafts that start long and end short do not show any stage at which brevity was forced on her.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The late poems are short because she was spending her strength on long letters instead."}], feedback: "The letters are offered as proof that she could produce length, not as a drain on the poems.", trap: not-said}
+        - {id: d, correct: true, content: [{type: paragraph, text: "The shortness was her choice: she could still compose at length, and she cut what she composed."}], feedback: "The dictated letters show the means, and the drafts show the cutting."}
+    explanation: [{type: paragraph, text: "Text 1 treats the length as a limit imposed by the body. Text 2 removes the limit, by dictation, and shows the poet shortening on purpose."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s39
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Beginners should follow recipes to the gram. Cooks who improvise before they know what salt and heat will do learn only that dinner can go wrong in mysterious ways."}
+      - {type: paragraph, text: "Text 2: Careful measuring teaches a great deal, and I measured for years. What it never taught me was to judge. I began to cook on the day I put a spoon in the pot and asked what was missing."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "A cook who measures carefully for long enough will learn to judge without trying."}], feedback: "The author of Text 2 measured for years and did not.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Beginners should never measure, since measuring keeps them from learning to taste."}], feedback: "Text 2 says measuring teaches a great deal.", trap: too-far}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Measuring has real value, but it will not by itself teach a cook to judge a dish."}], feedback: "Years of exactness left out a skill that only tasting supplied."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Cooks learn most by improvising before they know anything of salt or of heat."}], feedback: "Text 2 does not recommend improvising in ignorance.", trap: not-said}
+    explanation: [{type: paragraph, text: "Text 2 does not reject measuring. It names what measuring leaves untaught."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Ants from nests scattered across the whole hillside can be put together without any fighting. They will carry one another’s young and share food. By any sensible test this is a single colony, many millions strong, and it should be counted as one."}
+      - {type: paragraph, text: "Text 2: That ants from distant nests accept one another is well shown. Yet a worker from the north end of the slope never meets one from the south, and food found at one end fills no mouths at the other. A colony is a body of insects that provide for one another. On this hillside there are many, which happen to be on good terms."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim that the hillside holds a single colony?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It cannot be one colony, since ants from the far ends would fight if brought together."}], feedback: "Text 2 says it is well shown that they accept one another.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Readiness to get along does not make a colony; actually supporting one another does."}], feedback: "Ants that never meet or feed each other are peaceable strangers on this definition."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is one colony in principle, though its more distant members happen never to meet."}], feedback: "Text 2 makes actual support the test, so there is no colony “in principle.”", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is one colony, since no ant on the hillside would fight any other that it met."}], feedback: "This is the test of Text 1, which Text 2 replaces with another.", trap: swapped}
+    explanation: [{type: paragraph, text: "The authors agree on how the ants behave when they meet. They differ over what the word “colony” requires."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
