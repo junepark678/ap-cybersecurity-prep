@@ -417,3 +417,468 @@ items:
       - {type: paragraph, text: "A stored script reaches whoever loads the page while it is stored. Set each visit against the times of saving and removal."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-6-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 85
+    tags: {lo: ["5.6.A"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A bike shop added one invented customer to its customer list. The entry’s email address is a string of random letters on the shop’s own server, written down nowhere else. This week that address received an advertisement from a tire seller the shop has never dealt with."}
+    stem:
+      - {type: paragraph, text: "What is the best reading of this?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "At least one customer entry has reached someone outside"}]
+          feedback: "The address is in one place, so a message to it means that entry got out of the list."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The customer list was copied at some time in the past week"}]
+          feedback: "The date of an advertisement is the date it was sent. The entry may have left long before."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A member of the shop’s staff passed the list to the seller"}]
+          feedback: "Who took it is not shown. An intruder, a lost laptop or a former worker would leave the same trace."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "One advertisement is too little to tell anything about it"}]
+          feedback: "One message is enough here: advertisers can guess common addresses, but not random letters written down nowhere else."
+    explanation:
+      - {type: paragraph, text: "An invented entry that nobody uses works as a decoy inside the data. Mail to it shows that the entry left the shop, though not who took it or when."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.6.A"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A file server gives each audit entry a number one higher than the last. An analyst is reading this part of its log."}
+      - type: log
+        rows:
+          - {n: 4410, text: "09:12 aeze   open roster.xlsx"}
+          - {n: 4411, text: "09:15 aeze   save roster.xlsx"}
+          - {n: 4412, text: "09:20 dkeane open minutes.docx"}
+          - {n: 4418, text: "09:31 dkeane open roster.xlsx"}
+          - {n: 4419, text: "09:33 dkeane save roster.xlsx"}
+    stem:
+      - {type: paragraph, text: "How many entries are missing from this part?"}
+    answer:
+      kind: numeric
+      accept: ["5"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: "6", feedback: "Subtracting 4412 from 4418 gives 6, but entry 4418 itself is still there."}
+        - {value: "4", feedback: "Count them out: 4413, 4414, 4415, 4416 and 4417."}
+        - {value: "1", feedback: "There is one break in the log, but it spans several entry numbers."}
+    explanation:
+      - {type: paragraph, text: "Entries 4413 to 4417 were numbered and are not there now. The log cannot say what they held, and the gap is itself something to report."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_6:s13"}
+
+  - id: cy-5-6-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.6.B"], code: "3.A"}
+    passage:
+      - {type: paragraph, text: "A home care agency keeps a round sheet with each client’s address, door code and medicines. Nurses cannot make their visits without it."}
+    stem:
+      - {type: paragraph, text: "In choosing how closely to watch the sheet, which description fits it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Sensitive and critical"}]
+          feedback: "Exposure would harm the clients, and without the sheet the visits stop."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Sensitive, but not critical"}]
+          feedback: "The door codes and medicines make it sensitive. The visits also depend on it, which makes it critical."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Critical, but not sensitive"}]
+          feedback: "The visits do depend on it. Door codes and medicines also do harm in the wrong hands."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Neither sensitive nor critical"}]
+          feedback: "The clients could be harmed by its exposure and by its loss."
+    explanation:
+      - {type: paragraph, text: "Sensitivity is about the harm done by exposure, and criticality about how much work depends on a thing. Here both are high, so the sheet earns close watching."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.6.C"], code: "3.C"}
+    passage:
+      - {type: paragraph, text: "A food bank wants to stop an intruder while the intruder is still on its server. Its plan:"}
+      - type: list
+        style: ordered
+        items:
+          - "Put a decoy file on the server."
+          - "Raise an alert the moment it is opened."
+          - "Add the alert to a report read each Monday."
+          - "Have the reader lock the account it names."
+    stem:
+      - {type: paragraph, text: "Which step works against that aim?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Step 1"}]
+          feedback: "A decoy is a good way to notice browsing, and it can report at once."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Step 2"}]
+          feedback: "An immediate alert is what the aim needs."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Step 3"}]
+          feedback: "An alert raised at once and read days later finds the intruder gone."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Step 4"}]
+          feedback: "Locking the account is a fair response. The trouble is how late it can come."
+    explanation:
+      - {type: paragraph, text: "A warning helps to stop an attack only if somebody receives it while the attack is going on. A weekly report turns a real-time alert into a look back."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.6.D"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A walking club’s route sheet was read at four points on its way to members. Nobody was meant to edit it after approval. Each digest is cut short here; the full values match where these do."}
+      - type: table
+        columns: ["Reading taken", "SHA-256 starts"]
+        rows:
+          - ["When approved", "7c1e90ab"]
+          - ["On the editor’s PC", "d4a2217f"]
+          - ["On the web server", "d4a2217f"]
+          - ["A member’s copy", "d4a2217f"]
+    stem:
+      - {type: paragraph, text: "Between which two readings did the file change?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Approval and the editor’s PC"}]
+          feedback: "The digest is 7c1e90ab before this hand-off and d4a2217f after it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The editor’s PC and the web server"}]
+          feedback: "Both of these read d4a2217f, so the file reached the server already changed."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The web server and the member’s copy"}]
+          feedback: "These two match. The member received what the server held."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "It changed again at each hand-off"}]
+          feedback: "The last three readings match, so the file held still across those two hand-offs."
+    explanation:
+      - {type: paragraph, text: "Follow the digest along the route and stop where it first differs from the approved one."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_6:s16"}
+
+  - id: cy-5-6-s17
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.6.E"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A swimming club’s lookup page takes a member number or a last name."}
+      - type: log
+        rows:
+          - {n: 1, text: "lname=O'Hara            found"}
+          - {n: 2, text: "member=4471             found"}
+          - {n: 3, text: "member=4472 OR 1=1      found"}
+          - {n: 4, text: "lname=Orton             found"}
+    stem:
+      - {type: paragraph, text: "Which entry belongs in a report on SQL injection?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Entry 1"}]
+          feedback: "The apostrophe is part of a name, and nothing that acts like a query follows it."
+          trap: odd-is-not-attack
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Entry 2"}]
+          feedback: "A plain member number."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Entry 3"}]
+          feedback: "OR 1=1 adds a condition that is true for each record. After a number it needs no quote first."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Entry 4"}]
+          feedback: "An ordinary name. The letters Or at its start are not the word OR."
+    explanation:
+      - {type: paragraph, text: "Read for text that could act as part of a query, not for one mark. Here a condition is added straight after a number."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.6.C"], code: "3.C"}
+    passage:
+      - {type: paragraph, text: "An architecture firm’s data loss prevention (DLP) rule:"}
+      - type: code
+        text: |-
+          match:  files tagged CLIENT
+          when:   sent to an outside address
+          action: alert security, then allow
+      - {type: paragraph, text: "At 6 p.m. a designer who is leaving mails a tagged file to a home address. The alert reaches security within seconds."}
+    stem:
+      - {type: paragraph, text: "A minute later, what is the position?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Security knows, and the file has gone out"}]
+          feedback: "The rule reports and then lets the message through."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Security knows, and the file waits for their approval"}]
+          feedback: "Nothing in the rule holds the file. Its action ends with allow."
+          trap: detector-blind-spot
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The file was stopped, and security can see who tried"}]
+          feedback: "That is what a blocking action would do. This one says allow."
+          trap: detector-blind-spot
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Security will find it at the next review of the logs"}]
+          feedback: "The alert has already reached them, so they do not have to wait for a review."
+    explanation:
+      - {type: paragraph, text: "Detecting a transfer and preventing it are separate actions. This rule gives early warning, so people can respond, but the copy has already left."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.6.B"], code: "3.B"}
+    passage:
+      - {type: paragraph, text: "A physical therapy clinic’s chart system logs each opening and alerts on unusual ones. For a mailing, the office exported patients’ names and diagnoses to a spreadsheet on a shared drive that keeps no log. The manager says the chart monitoring has this covered."}
+    stem:
+      - {type: paragraph, text: "Which reply to the manager is right?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "It does not: the copy holds health data and nothing watches it"}]
+          feedback: "The same diagnoses now sit in a file whose openings leave no record."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "It does not: a digest of the charts would have caught the export"}]
+          feedback: "Exporting reads the charts and leaves them as they were, so their digest would not change."
+          trap: detector-blind-spot
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "It does: the export came from a system that logs openings"}]
+          feedback: "That log covers openings inside the chart system. It does not follow the data into a spreadsheet."
+          trap: detector-blind-spot
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "It does: a mailing list is less sensitive than a set of charts"}]
+          feedback: "This list carries diagnoses, so it is health data like the charts it came from."
+    explanation:
+      - {type: paragraph, text: "Monitoring has to follow the data. What applies to health records still applies when they are copied into another file."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.6.A"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A law office flags an account that opens more than three times its own usual number of client files in a day."}
+      - type: table
+        columns: ["Account", "Usual", "Today"]
+        rows:
+          - ["vocampo", "90", "210"]
+          - ["rtanabe", "200", "260"]
+          - ["falbrecht", "30", "85"]
+          - ["tnkosi", "12", "48"]
+    stem:
+      - {type: paragraph, text: "Which account does the rule flag?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "vocampo"}]
+          feedback: "A rise of 120 is the biggest here, but three times 90 is 270."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "rtanabe"}]
+          feedback: "260 is the most opened today, and close to this account’s usual 200."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "falbrecht"}]
+          feedback: "85 falls short of three times 30, which is 90."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "tnkosi"}]
+          feedback: "Three times 12 is 36, and 48 is over it."
+    explanation:
+      - {type: paragraph, text: "Each account is measured against itself. The largest total and the largest rise both belong to accounts that stay within the rule."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_6:s20"}
+
+  - id: cy-5-6-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.6.D"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A pharmacy’s list of digests was made on Linux. A clerk takes new readings on Windows. The middle of each value is left out here, and the parts left out agree."}
+      - type: code
+        text: |-
+          roster  list  a9c41f…20be77
+                  now   A9C41F…20BE77
+          rates   list  7b02de…c5513a
+                  now   7B02DE…C5513B
+    stem:
+      - {type: paragraph, text: "Which file has changed?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The roster file"}]
+          feedback: "Its two values differ in capitals alone, and a hexadecimal value is the same in either case."
+          trap: odd-is-not-attack
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "The rates file"}]
+          feedback: "Its list value ends in the digit a, and the new one ends in the digit b."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Both files"}]
+          feedback: "The roster values differ in capitals alone, so they are the same value."
+          trap: odd-is-not-attack
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Neither file"}]
+          feedback: "The rates values differ in their last digit, whatever the capitals."
+    explanation:
+      - {type: paragraph, text: "A digest is a number written in hexadecimal, so capitals carry no meaning. One different digit does."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_6:s21"}
+
+  - id: cy-5-6-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: ["5.6.E"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A housing co-op’s sign-in log shows the username typed, whether a password was sent with it, and the result."}
+      - type: log
+        rows:
+          - {n: 1, text: "mgreco'--   pw=blank  signed in"}
+          - {n: 2, text: "dkeane      pw=sent   signed in"}
+          - {n: 3, text: "o'hara      pw=sent   signed in"}
+          - {n: 4, text: "lsorensen   pw=blank  refused"}
+    stem:
+      - {type: paragraph, text: "Which row points to an SQL injection that worked?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "Row 1"}]
+          feedback: "The quote ends the name early, and -- turns the rest of the query, password check included, into a comment."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Row 2"}]
+          feedback: "An ordinary sign-in with a password."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Row 3"}]
+          feedback: "The apostrophe belongs to a name, and a password was sent."
+          trap: odd-is-not-attack
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Row 4"}]
+          feedback: "A blank password was refused, which is what should happen."
+          trap: odd-is-not-attack
+    explanation:
+      - {type: paragraph, text: "A blank password should fail, as it does in row 4. Row 1 succeeds because the typed name rewrote the query that does the checking."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-6-s23
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: ["5.6.A"], code: "3.D"}
+    passage:
+      - {type: paragraph, text: "A print shop’s file server keeps correct time. The clock on its front desk PC runs 6 minutes slow."}
+      - type: log
+        rows:
+          - {n: 1, text: "desk   13:59 USB drive inserted"}
+          - {n: 2, text: "desk   14:01 USB drive removed"}
+          - {n: 3, text: "server 14:03 price list opened"}
+          - {n: 4, text: "server 14:08 price list deleted"}
+    stem:
+      - {type: paragraph, text: "In what order did the four events happen?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "3, 1, 2, 4"}]
+          feedback: "Adding 6 minutes puts the drive in at 14:05 and out at 14:07, between the two server entries."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "1, 2, 3, 4"}]
+          feedback: "This sorts the times as written. A slow clock writes times earlier than the true ones."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "1, 3, 2, 4"}]
+          feedback: "This moves the removal later and leaves the insertion where it was. Both desk times need the 6 minutes."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "3, 4, 1, 2"}]
+          feedback: "This puts both desk events after the deletion. 14:05 and 14:07 come before 14:08."
+    explanation:
+      - {type: paragraph, text: "A slow clock shows too early a time, so add 6 minutes to the desk entries. The list was opened before the drive went in and deleted after it came out."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: "cy._topic_5_6:s23"}
