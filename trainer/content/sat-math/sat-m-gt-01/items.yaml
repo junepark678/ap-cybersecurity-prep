@@ -517,16 +517,16 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 100 - 100\pi
+          tex: 400 - 100\pi
         trap: radius-diameter
-        feedback: This puts the diameter, 10, where the radius goes.
+        feedback: This takes 10 to be the radius, which would make the square 20 across.
       - id: c
         correct: false
         content:
         - type: math-inline
-          tex: 100 - 10\pi
-        trap: wrong-measure
-        feedback: This takes away the distance around the circle, not its area.
+          tex: 100\pi
+        trap: radius-diameter
+        feedback: This is the area of a circle of radius 10, and nothing is left from the square.
       - id: d
         correct: false
         content:
@@ -586,9 +586,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 60 + 4.5\pi
-        trap: wrong-measure
-        feedback: This is the floor's area, not the distance around it.
+          tex: 32 + 6\pi
+        trap: missing-part
+        feedback: This counts the joined side and takes a whole circle.
     explanation:
     - type: paragraph
       text: The curved edge is half of \(6\pi\).
@@ -979,23 +979,23 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 64 - 64\pi
-        trap: missing-part
-        feedback: This takes away four whole circles. Only a quarter of each lies inside.
+          tex: 4\pi
+        trap: wrong-measure
+        feedback: This is the area of one quarter circle alone.
       - id: c
         correct: false
         content:
         - type: math-inline
-          tex: 64 - 4\pi
-        trap: missing-part
-        feedback: This takes away one quarter circle. There are four.
+          tex: 16 - 4\pi
+        trap: wrong-measure
+        feedback: This takes the labelled 4 as the side of the square. It is the radius of a circle.
       - id: d
         correct: false
         content:
         - type: math-inline
-          tex: 64 - 32\pi
+          tex: 64 - 12\pi
         trap: missing-part
-        feedback: This takes half of each circle. At a corner only a quarter is inside.
+        feedback: This takes away three quarter circles. There is one at each of the four corners.
     explanation:
     - type: paragraph
       text: The side of the square is two radii, 8.
@@ -1265,9 +1265,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: \frac{7200}{\pi}
+          tex: 7200\pi
         trap: radius-diameter
-        feedback: This takes the radius to be 30 over pi, twice too large.
+        feedback: This takes 30, the whole distance around, as the radius.
       - id: d
         correct: false
         content:

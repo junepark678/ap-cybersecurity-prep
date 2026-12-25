@@ -231,26 +231,26 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: 4 more red chips are put in
+          text: Put in 4 more red chips
         feedback: Then there are 8 red and 8 blue chips.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: 2 blue chips are taken out
+          text: Take out 2 blue chips
         feedback: Then there are 4 red among 10 chips, which is 2/5.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: 2 more of each color are put in
+          text: Add 2 chips of each color
         trap: wrong-part
         feedback: Then there are 6 red among 16 chips. Equal additions do not make equal numbers.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: 6 red chips are put in and 2 blue ones are taken out
+          text: Swap out 2 blue chips and bring in 6 red
         feedback: 'Then there are 10 red and 6 blue chips: more than half are red.'
     explanation:
     - type: paragraph
@@ -1032,8 +1032,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 1 - \frac{\pi}{6}
-        feedback: This takes out the two circumferences, 12π, in place of the areas.
+          tex: \frac{\pi}{8}
+        trap: wrong-part
+        feedback: This is the chance of landing inside one circle only.
     explanation:
     - type: paragraph
       text: The circles fill the height, so the rectangle is 12 by 6 and each radius is 3.

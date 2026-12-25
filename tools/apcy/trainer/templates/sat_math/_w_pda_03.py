@@ -298,8 +298,8 @@ def _s27(q):
     names = {
         (False, False, True): "The standard deviation only",
         (True, False, False): "The mean only",
-        (True, False, True): "Both the mean and the standard deviation",
-        (False, False, False): "None of the three",
+        (True, True, False): "Both the mean and the median",
+        (False, True, False): "The median only",
     }
     return choose(q, lambda c: text(c) == names[tuple(changed)])
 

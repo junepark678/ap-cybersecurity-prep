@@ -301,7 +301,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Everyone who attends any of the team's games
+          text: Everyone who attends any of the team's games this season
         trap: overgeneralized
         feedback: People who buy single tickets had no chance to be picked.
       - id: c
@@ -404,7 +404,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The first 200 students to arrive on a Monday
+          text: The first 200 students to arrive at school on one Monday morning
         feedback: Early arrivals may well feel differently about a later start.
       - id: c
         correct: false
@@ -453,7 +453,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Check the first 100 eggs collected in the morning.
+          text: Check the first 100 eggs that are collected early in the morning.
         feedback: Morning eggs may differ from those laid later.
       - id: c
         correct: false
@@ -552,7 +552,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Pick the adults to survey at random from a city.
+          text: Pick the adults to be surveyed at random from everyone in a city.
         trap: randomness-mixed
         feedback: This widens whom the result describes, but people still choose.
       - id: c
@@ -602,7 +602,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Larger shoes help a child to sit still and read.
+          text: Larger shoes help a child to sit still and so to pay more attention while reading.
         trap: cause-claimed
         feedback: This takes the link for a cause.
       - id: c
@@ -900,7 +900,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Applying the results to all of the company's employees
+          text: Applying the results of the trial to every one of the company's employees
         trap: randomness-mixed
         feedback: That comes from picking the 300 at random, not from the coin.
       - id: c
@@ -1001,7 +1001,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Planting a garden makes a county household eat more vegetables.
+          text: Planting a vegetable garden is what makes a county household eat more vegetables.
         trap: cause-claimed
         feedback: Households chose to garden, so cause is not shown.
       - id: c
@@ -1122,7 +1122,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The students were not assigned their lunch by chance.
+          text: The students were not assigned to eat their lunch from that line by chance.
         trap: randomness-mixed
         feedback: No treatment is being tested here.
       - id: c
@@ -1224,7 +1224,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Test the same 30 students once more a month later.
+          text: Have the same 30 students take one more test after another month with the app.
         feedback: Without a comparison, other causes of the rise remain.
       - id: c
         correct: false
@@ -1267,7 +1267,7 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Homes with a steady morning routine serve breakfast and get students out on time.
+          text: Homes with a steady routine serve breakfast and get students out on time.
         feedback: The routine would produce both breakfast and good attendance.
       - id: b
         correct: false
@@ -1279,7 +1279,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Breakfast gives students the energy to get through the morning.
+          text: Breakfast gives students the energy to get through the whole school morning without leaving.
         trap: cause-claimed
         feedback: This says breakfast is the cause, which the question rules out.
       - id: d
@@ -1945,7 +1945,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Have a random sample of owners say what renters think.
+          text: Have one random sample of owners say what they believe the renters think of the rule.
         feedback: Owners cannot report for renters.
       - id: d
         correct: false
@@ -2195,7 +2195,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Some adults who take the stairs have high blood pressure.
+          text: Some of the adults who take the stairs at work turn out to have high blood pressure anyway.
         feedback: Exceptions do not explain the average difference.
       - id: d
         correct: false
@@ -2718,7 +2718,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Cause can be shown by the first, and a citywide view by the second.
+          text: Cause can be shown by the first study, and a view of the whole city by the second one.
         trap: randomness-mixed
         feedback: This swaps what the two kinds of chance do.
       - id: c

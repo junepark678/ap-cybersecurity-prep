@@ -1088,15 +1088,16 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Both the mean and the standard deviation
-        feedback: The changes of the total cancel, so the mean stays.
+          text: Both the mean and the median
+        trap: center-mixed
+        feedback: The changes cancel in the total, and the middle value is not touched.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: None of the three
+          text: The median only
         trap: center-mixed
-        feedback: The values move away from the middle, so the spread grows.
+        feedback: The middle value is one of the values that does not change.
     explanation:
     - type: paragraph
       text: The changes add to 0, and the middle value is untouched. The values on both sides move farther out.

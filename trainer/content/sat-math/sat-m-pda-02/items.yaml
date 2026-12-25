@@ -354,9 +354,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: y = x + 250
+          tex: y = 350x
         trap: percent-as-number
-        feedback: A percent of x is a multiple of x, not a number added to it.
+        feedback: This reads 250% greater and also keeps the percent as a plain number.
     explanation:
     - type: paragraph
       text: \(250\%\) as a number is \(2.5\), so \(y = 2.5x\).
@@ -677,9 +677,9 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: 1.8(p - 12)
-        trap: wrong-factor
-        feedback: 8% as a number is 0.08. A factor of 1.8 would add 80%.
+          tex: 0.08p - 12
+        trap: wrong-base
+        feedback: This takes the tax alone on the whole price and then takes the coupon off.
     explanation:
     - type: paragraph
       text: After the coupon the price is \(p - 12\), and adding 8% multiplies it by \(1.08\).
@@ -730,9 +730,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: 125%
-        trap: wrong-factor
-        feedback: 125% is the later percent as a percent of the earlier one. The increase is what is above 100%.
+          text: 80%
+        trap: wrong-base
+        feedback: This is the earlier percent as a percent of the later one, not an increase.
     explanation:
     - type: paragraph
       text: The percent went up by \(25 - 20 = 5\) points, and \(\frac{5}{20} = 25\%\).
@@ -1206,15 +1206,16 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: 250%
-        trap: added-percents
-        feedback: This adds 200% and 50%, percents of different numbers.
+          text: 300%
+        trap: wrong-base
+        feedback: This is x as a percent of y. The question compares x with z.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: 50%
-        feedback: 50% is y as a percent of z.
+          text: 200%
+        trap: wrong-base
+        feedback: This is the 200% of the first sentence, which compares x with y, not with z.
     explanation:
     - type: paragraph
       text: \(y = 0.5z\) and \(x = 3y\), so \(x = 1.5z\).

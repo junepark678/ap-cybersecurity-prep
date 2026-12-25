@@ -33,10 +33,10 @@ def _s09(q):
     )
     red, blue = n[0], n[1]
     changes = {
-        "4 more red chips are put in": (4, 0),
-        "2 blue chips are taken out": (0, -2),
-        "2 more of each color are put in": (2, 2),
-        "6 red chips are put in and 2 blue ones are taken out": (6, -2),
+        "Put in 4 more red chips": (4, 0),
+        "Take out 2 blue chips": (0, -2),
+        "Add 2 chips of each color": (2, 2),
+        "Swap out 2 blue chips and bring in 6 red": (6, -2),
     }
     half = n[2] / n[3]
 

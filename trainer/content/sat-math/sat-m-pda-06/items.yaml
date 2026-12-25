@@ -634,9 +634,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Adults in the county plausibly average from 6.8 to 7.4 hours.
+          text: Every adult and teenager in the county averages exactly 7.1 hours of sleep.
         trap: wrong-subject
-        feedback: The sample was of teenagers, so it says nothing about adults.
+        feedback: 7.1 is only an estimate, and no adult was in the sample.
     explanation:
     - type: paragraph
       text: The estimate and margin give a plausible range for the mean of the whole group sampled.
@@ -747,7 +747,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The average for the whole school
+          text: The mean number of books that all of the school's 1,800 students read
         trap: exact-value
         feedback: It can only be estimated from the sample.
       - id: c
@@ -1049,9 +1049,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Without doubt, the city's share lies from 19% to 27%.
+          text: Without doubt, the share for all of the city's households lies from 22% to 24%.
         trap: exact-value
-        feedback: A margin of error gives plausible values, not certain ones.
+        feedback: This takes 4 percent of 23, and a margin gives no certain range in any case.
     explanation:
     - type: paragraph
       text: The margin of error gives a plausible range for the whole group, not a certain one.
@@ -1088,7 +1088,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Each lamp in it lasts at least 9,200 hours.
+          text: Each one of the lamps in the shipment will last at least 9,200 hours of use.
         trap: wrong-subject
         feedback: The range is for the mean. Single lamps can fail much sooner.
       - id: c
@@ -1427,9 +1427,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: In the sample, from 41% to 49% of the drivers carry a kit.
-        trap: wrong-subject
-        feedback: The sample's percent is exactly 45%.
+          text: Certainly the whole country's figure is within 4 drivers of the 45% that was found.
+        trap: margin-misused
+        feedback: The margin is in percentage points, and it gives no certain range.
     explanation:
     - type: paragraph
       text: The range holds the plausible values for the whole population.
@@ -1519,7 +1519,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The percent for all the workers is 33%, not 30%.
+          text: The percent for all of the city's workers is known to be exactly 33%, not 30%.
         trap: exact-value
         feedback: The margin reaches both ways and fixes no value.
     explanation:
@@ -2575,7 +2575,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The second sample shows that the first estimate was wrong.
+          text: The second sample, being newer, shows that the first week's estimate was wrong.
         trap: exact-value
         feedback: Neither estimate is exact. They differ by less than the margin.
       - id: c

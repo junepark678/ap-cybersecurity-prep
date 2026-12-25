@@ -91,13 +91,15 @@ def _s19(q):
     )
     mean, margin = n
     low, high = f"{float(mean - margin):g}", f"{float(mean + margin):g}"
+    everyone = "Every adult and teenager in the county averages "
+    everyone += f"exactly {float(mean):g} hours of sleep."
     return statements(
         q,
         {
             f"A mean from {low} to {high} hours is plausible for all the county's teenagers.": True,
             f"Every teenager in the county sleeps from {low} to {high} hours.": False,
             f"Exactly {float(mean):g} hours is the mean for all teenagers in the county.": False,
-            f"Adults in the county plausibly average from {low} to {high} hours.": False,
+            everyone: False,
         },
     )
 
@@ -200,13 +202,15 @@ def _s28(q):
     near_low, near_high = round(share * (1 - margin / 100)), round(share * (1 + margin / 100))
     narrow = f"From {near_low}% to {near_high}%"
     narrow += " is the plausible range for the city as a whole."
+    sure = "Without doubt, the share for all of the city's households lies from "
+    sure += f"{near_low}% to {near_high}%."
     return statements(
         q,
         {
             f"For all the city's households, a share from {low}% to {high}% is plausible.": True,
             f"In the sample itself, the share with one is plausibly {low}% to {high}%.": False,
             narrow: False,
-            f"Without doubt, the city's share lies from {low}% to {high}%.": False,
+            sure: False,
         },
     )
 
@@ -224,7 +228,7 @@ def _s29(q):
         q,
         {
             "The mean life of its lamps is plausibly more than 9,000 hours.": low > 9000,
-            "Each lamp in it lasts at least 9,200 hours.": False,
+            "Each one of the lamps in the shipment will last at least 9,200 hours of use.": False,
             "A shipment mean above 9,500 hours is the only plausible kind.": low >= 9500,
             "Its lamps average exactly 9,400 hours.": False,
         },
@@ -327,13 +331,15 @@ def _s36(q):
     share, margin = n
     low, high = share - margin, share + margin
     plausible = f"Values from {low}% to {high}% are plausible for all drivers,"
+    sure = f"Certainly the whole country's figure is within {margin} drivers"
+    sure += f" of the {share}% that was found."
     return statements(
         q,
         {
             f"{plausible} but none is certain.": True,
             f"The true percent for all drivers must lie from {low}% to {high}%.": False,
             f"It is {share}% of all drivers, give or take {margin} drivers.": False,
-            f"In the sample, from {low}% to {high}% of the drivers carry a kit.": False,
+            sure: False,
         },
     )
 
@@ -656,11 +662,12 @@ def _s61(q):
     )
     _, first, margin, _, second, _ = n
     inside = abs(second - first) <= margin
+    newer = "The second sample, being newer, shows that the first week's estimate was wrong."
     return statements(
         q,
         {
             "Two samples differing this much is ordinary, as 9% fits the first range.": inside,
-            "The second sample shows that the first estimate was wrong.": not inside,
+            newer: not inside,
             "Damage rose by 1 percentage point during the week.": not inside,
             "Exactly 8.5% of the containers in the port are damaged.": False,
         },
