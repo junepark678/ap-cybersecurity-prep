@@ -13,6 +13,7 @@ import textwrap
 import time
 from pathlib import Path
 
+import mpmath
 import pytest
 import yaml
 from apcy.package import canonical_json
@@ -267,6 +268,155 @@ def test_untidy_maths_fails(tmp_path, tex, complaint):
     assert complaint in failures(root)[0]
 
 
+WORKING = (
+    "9 - 0 = 9",
+    "5^{0} + 5^{1}",
+    r"\frac{6}{8} = \frac{3}{4}",
+    r"\frac{12 - 4}{4 - 2}",
+)
+
+
+@pytest.mark.parametrize("place", ["explanation", "stem"])
+def test_working_is_allowed_in_an_explanation_and_not_in_the_question(tmp_path, place):
+    shown = "[math(tex) for tex in WORKING]"
+    stem = 'math(f"{n} + 7")' + (f", *{shown}" if place == "stem" else "")
+    explanation = shown if place == "explanation" else '"Add."'
+    root = module(
+        tmp_path,
+        f"""
+        WORKING = {WORKING!r}
+
+        def draw(rng, level):
+            n = rng.randint(1, 10**6)
+            return Draft([{stem}], Numeric(n + 7), {explanation})
+
+        TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+        """,
+    )
+    found = failures(root)
+    if place == "explanation":
+        assert found == []
+    else:
+        assert len(found) == 64 and "untidy maths" in found[0]
+
+
+def test_an_accepted_answer_is_in_lowest_terms(tmp_path):
+    root = module(
+        tmp_path,
+        """
+        def draw(rng, level):
+            n = rng.randint(1, 10**6)
+            return Draft(f"Card {n}.", Numeric("6/4"), "Halve.")
+
+        def solve(q):
+            return Fraction(3, 2)
+
+        TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+        """,
+    )
+    assert "an unreduced fraction 6/4" in failures(root)[0]
+
+
+def test_precision_a_template_leaves_behind_changes_nothing(tmp_path):
+    root = module(
+        tmp_path,
+        """
+        import mpmath
+
+        def draw(rng, level):
+            n = rng.randint(2, 10**6)
+            shown = mpmath.nstr(mpmath.sqrt(n), 30)
+            mpmath.mp.dps = 3  # what a careless template leaves for whatever runs next
+            stem = [paragraph(f"Root {shown}."), math(f"{n} + 7")]
+            return Draft(stem, Numeric(n + 7), "Add.")
+
+        TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+        """,
+    )
+    first = engine.variants("bc-u2-basic-rules", root=root, cache=None)
+    with mpmath.workdps(5):
+        again = engine.variants("bc-u2-basic-rules", root=root, cache=None)
+    assert first == again
+    assert all(len(item["stem"][0]["text"]) > 25 for item in first)
+
+
+FORMULA_OPTIONS = """
+def draw(rng, level):
+    n = rng.randint(2, 10**6)
+    options = tuple(Option(math(tex), "Read.", i == 0) for i, tex in enumerate(OPTIONS))
+    return Draft(f"Number {n}.", Choices(options), "Read.")
+
+def solve(q):
+    return next(i for i, content in q.options if content[0]["tex"] == OPTIONS[0])
+
+TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+"""
+
+
+@pytest.mark.parametrize(
+    ("options", "complaint"),
+    [
+        # Neither is defined at any of the first few points.
+        ((r"2\ln(x - 50)", r"\ln\left((x - 50)^2\right)", "x", "4"), "have the same value"),
+        ((r"\sqrt{x - 5000}", r"\sqrt{-x - 5000}", "3", "4"), "cannot compare"),
+        ((r"\sqrt{x - 50}", r"\sqrt{x - 50} + 2", "x", "4"), None),
+        ((r"\sin^2 x + \cos^2 x", "1", "x", "4"), "have the same value"),
+    ],
+    ids=["same far out", "no common domain", "narrow but different", "constant in disguise"],
+)
+def test_formula_options_are_compared_inside_their_domain(tmp_path, options, complaint):
+    found = failures(module(tmp_path, f"OPTIONS = {options!r}\n" + FORMULA_OPTIONS))
+    if complaint is None:
+        assert found == []
+    else:
+        assert len(found) == 64 and complaint in found[0]
+
+
+def test_a_solver_that_stops_at_the_first_root_fails(tmp_path):
+    root = module(
+        tmp_path,
+        """
+        def draw(rng, level):
+            r, s = rng.sample(range(2, 60), 2)
+            values = (r, s, r + 60, s + 60)
+            options = tuple(Option(math(str(v)), "Read.", i == 0) for i, v in enumerate(values))
+            equation = math(f"(x - {r})(x - {s}) = 0")
+            return Draft([paragraph("Which is a root?"), equation], Choices(options), "Test.")
+
+        def solve(q):
+            left, right = mathread.read_equation(formulas(q.stem)[0])
+            for _, content in q.options:
+                value = mathread.read_expr(content[0]["tex"]).exact()
+                if left.exact(value) == right.exact():
+                    return value
+
+        TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+        """,
+    )
+    found = failures(root)
+    assert len(found) == 64
+    assert found[0].endswith("variant 1: more than one option satisfies the solver")
+
+
+def test_a_near_value_too_close_to_the_answer_fails(tmp_path):
+    root = module(
+        tmp_path,
+        """
+        from apcy.trainer.template import Near
+
+        def draw(rng, level):
+            n = rng.randint(1000, 10**4)
+            close = str(Fraction(n + 7) + Fraction(1, 10**10))
+            stem = [math(f"{n} + 7")]
+            return Draft(stem, Numeric(n + 7, (Near(close, "Close."),)), "Add.")
+
+        TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+        """,
+    )
+    found = failures(root)
+    assert len(found) == 64 and "is the answer" in found[0]
+
+
 def test_lock_check_refuses_a_change_without_a_new_version(tmp_path):
     skill = "bc-u2-basic-rules"
     root, cache = module(tmp_path / "root"), tmp_path / "cache"
@@ -296,12 +446,15 @@ BYTES = """
 import sys
 from apcy.package import canonical_json
 from apcy.trainer import template
-built = template.build(cache=None, processes=int(sys.argv[1]))
+built = template.build("cy-5-4", cache=None, processes=int(sys.argv[1]))
 sys.stdout.buffer.write(canonical_json(built.variants))
 """
 
 
-def test_bytes_are_the_same_across_runs_and_process_counts():
+def test_bytes_are_the_same_across_runs_and_process_counts(ports):
+    kinds = {item["answer"]["kind"] for item in ports.variants["cy-5-4"]}
+    assert kinds == {"choice", "numeric"}
+
     def run(processes: int, seed: str) -> bytes:
         environment = {**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": str(ROOT / "tools")}
         command = [sys.executable, "-c", BYTES, str(processes)]
@@ -439,6 +592,20 @@ def test_port_solvers_load_no_key_maker_at_run_time():
     command = [sys.executable, "-c", code]
     out = subprocess.run(command, env=environment, capture_output=True, check=True, text=True)
     assert out.stdout.strip() == "[]"
+
+
+def test_port_levels_ask_for_more(ports):
+    def group(prefix: str) -> list[dict]:
+        return [i for items in ports.variants.values() for i in items if i["id"].startswith(prefix)]
+
+    for level in "mh":
+        swaps = group(f"cy-3-4-t2{level}")
+        unchanged = sum("still decides" in engine.plain_text(i["explanation"]) for i in swaps)
+        assert 16 <= unchanged <= 48
+    assert {len(i["stem"][2]["rows"]) for i in group("cy-3-4-t1h")} == {7, 8}
+    precedence = [engine.plain_text(i["explanation"]) for i in group("cy-5-2-t4h")]
+    for mark in ("even though they are in", "whatever the other", "is not the owner but is in"):
+        assert any(mark in text for text in precedence), mark
 
 
 # -- what authors copy ---------------------------------------------------------------

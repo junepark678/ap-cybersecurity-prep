@@ -13,8 +13,12 @@ hyperbolic and inverse functions, ``\\ln``, ``\\log_b`` and ``\\exp`` with ``\\s
 definite ``\\int``, ``\\sum``, ``\\lim``, ``\\frac{d}{dx}``; ``cases``.
 
 Refused on purpose, among others: ``\\log`` without a base, ``\\ln(x)^2``, ``1/2x``, mixed
-numbers such as ``2\\frac{1}{2}``, ``f(x)`` inside an expression, ``x(t)``, and a sum or limit
-whose body is followed by ``+`` or ``-``.
+numbers such as ``2\\frac{1}{2}``, ``f(x)`` inside an expression, ``x(t)``, a sum or limit whose
+body is followed by ``+`` or ``-``, and a function argument without brackets that may end early,
+as in ``\\sin x e^{x}``, ``\\cos x x^{2}`` or ``\\sin x |x|``.
+
+Call an :class:`Expr` by keyword, ``f(x=2, n=3)``: positional values are taken in the
+alphabetical order of its variables, which is easy to get wrong.
 
 Numbers are evaluated at 50 digits. A series, integral, limit or derivative that does not pass
 its convergence checks raises rather than returning a value.
@@ -492,6 +496,7 @@ class _Parser:
             return node
         # An unbracketed argument: a number and letters, as in \sin 2x or \ln 3\pi t^2.
         node = None
+        letters: set[str] = set()
         while True:
             token = self.peek()
             if token.kind == "char" and token.value.isascii() and token.value.isdigit():
@@ -517,14 +522,22 @@ class _Parser:
                 part = Node("var", (token.value,), token.at)
             else:
                 break
+            if part.op == "const" and part.args[0] == "e" and node is not None:
+                self.fail("e may not belong to the function; use brackets", token.at)
+            if part.op == "var":
+                if part.args[0] in letters:
+                    self.fail("a repeated letter may end the argument; use brackets", token.at)
+                letters.add(part.args[0])
             if self.peek().key == "^":
                 part = self.power(part)
             node = part if node is None else Node("mul", (node, part), token.at)
         if node is None:
             self.fail("the function has no readable argument", at)
-        unclear = ("(", "[", "{", "/", "!", r"\left", r"\frac", r"\dfrac", r"\tfrac", r"\sqrt")
-        if self.peek().key in unclear or self.peek().key == r"\div":
-            self.fail("it is unclear where the function argument ends")
+        unclear = ("(", "[", "{", "/", "!", r"\div", r"\lvert")
+        unclear += (r"\left", r"\frac", r"\dfrac", r"\tfrac", r"\sqrt")
+        # A bar ends an argument only when it closes bars that are already open.
+        if self.peek().key in unclear or (self.peek().key == "|" and not self.bars):
+            self.fail("it is unclear where the function argument ends; use brackets")
         return node
 
     def scripts(self, what: str) -> tuple[int, int]:
@@ -1014,6 +1027,24 @@ def read_function(tex: str) -> tuple[str, str, Expr]:
     return name, var, body
 
 
+_POINT = re.compile(
+    r"\s*([A-Za-z])\s*('*|\^\s*\\prime|\^\s*\{(?:\s*\\prime)+\s*\})\s*(?=\(|\\left\s*\()"
+)
+
+
+def read_point(tex: str) -> tuple[str, int, Expr]:
+    """``f'(2)`` or ``g''(-1)`` as (name, order, argument). ``f(2)`` has order 0."""
+    head = _POINT.match(tex)
+    if head is None:
+        raise ReadError("expected a value such as f'(2)", 0, tex)
+    parser = _Parser(tex)
+    parser.pos = head.end()
+    node = parser.primary()
+    parser.finish()
+    order = head[2].count("'") + head[2].count("prime")
+    return head[1], order, Expr(tex, node)
+
+
 def read_ode(tex: str) -> Expr:
     """The right side of ``\\frac{dy}{dx} = ...``, a function of x and y."""
     head = re.match(r"\s*\\[dt]?frac\s*\{\s*d([A-Za-z])\s*\}\s*\{\s*d([A-Za-z])\s*\}\s*=", tex)
@@ -1173,6 +1204,11 @@ def integral(function: Callable, low, high, points: Sequence = ()) -> mpmath.mpf
         return results[1]
 
 
+# (method, terms in a batch, most terms). nsum also stops when two partial sums match, as they do
+# when the last term of a batch is zero, so each method needs its own batch size to disagree then.
+_METHODS = (("levin", 10, None), ("r+s", 11, None), ("euler-maclaurin", 7, 60))
+
+
 def series(term: Callable, low, high) -> mpmath.mpf:
     """A finite or infinite sum. An infinite one must be seen to converge."""
     with _precise():
@@ -1189,16 +1225,24 @@ def series(term: Callable, low, high) -> mpmath.mpf:
             )
             return _real(total, "the sum")
         _check_decay(term, start)
-
-        def run(method: str):
-            return _real(mpmath.nsum(term, [start, mpmath.inf], method=method), "the sum")
-
-        def agree(first, second) -> bool:
-            return abs(first - second) <= mpmath.mpf("1e-22") * max(1, abs(first))
-
-        first, second = run("levin"), run("r+s")
-        if agree(first, second) or agree(first, run("euler-maclaurin")):
-            return first
+        found: list = []
+        for method, batch, most in _METHODS:
+            try:
+                value = mpmath.nsum(
+                    term,
+                    [start, mpmath.inf],
+                    method=method,
+                    strict=True,
+                    steps=range(batch, 10**9, batch),
+                    maxterms=most or mpmath.mp.dps * 10,
+                )
+            except mpmath.mp.NoConvergence:
+                continue
+            value = _real(value, "the sum")
+            for other in found:
+                if abs(value - other) <= mpmath.mpf("1e-22") * max(1, abs(value)):
+                    return value
+            found.append(value)
         raise ReadError("the series does not converge to the needed accuracy")
 
 

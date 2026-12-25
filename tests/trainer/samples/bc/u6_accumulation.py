@@ -47,8 +47,8 @@ def draw(rng: Random, level: str) -> Draft:
 def solve(q: Printed) -> mathread.mpmath.mpf:
     wanted, definition = formulas(q.stem)
     _, _, g = mathread.read_function(definition)
-    at = int(wanted[wanted.index("(") + 1 : -1])
-    return mathread.derivative(g, at)  # quadrature, then finite differences
+    _, order, at = mathread.read_point(wanted)
+    return mathread.derivative(g, at(), order)  # quadrature, then finite differences
 
 
 TEMPLATES = [

@@ -1,7 +1,8 @@
 """Print numbers, signed terms and polynomials as tidy TeX, and check that maths is tidy.
 
 ``faults(tex)`` is the rule the engine applies to every formula a template prints: no ``1x``,
-no ``+ -3``, no ``x^1``, no unreduced fraction and no empty term.
+no ``+ -3``, no ``x^1``, no unreduced fraction and no empty term. Working shown in an
+explanation or feedback may write ``9 - 0``, ``5^{1}`` or ``\\frac{6}{8} = \\frac{3}{4}``.
 """
 
 from __future__ import annotations
@@ -40,6 +41,13 @@ def power(base: str, exponent: Number) -> str:
 def term(coefficient: Number, factor: str = "") -> str:
     """One product such as ``-x``, ``3x^{2}`` or ``\\frac{1}{2}\\sin x``. Zero is ``0``."""
     coefficient = Fraction(coefficient)
+    if factor.startswith("-"):
+        # A signed factor joins the sign: term(3, "-x") is -3x, never 3-x.
+        rest = factor[1:]
+        if group(rest) == rest:
+            coefficient, factor = -coefficient, rest
+        else:
+            factor = group(factor)
     if coefficient == 0:
         return "0"
     if not factor or factor == "1":
@@ -103,6 +111,10 @@ _BOUNDS = re.compile(
     r"\\(?:int|sum)\s*_(?:\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)\s*\^(?:\{(?:[^{}]|\{[^{}]*\})*\}|\\?\w+)"
 )
 _ONE_SIDED = re.compile(r"\^(?:\{\s*[+-]\s*\}|[+-])")
+# The dx of an integral or of separated variables multiplies nothing the rules care about.
+_DIFFERENTIAL = re.compile(r"(?:\\mathrm\{d\}|(?<![\\A-Za-z])d)\s*(?:\\theta|[A-Za-z](?![A-Za-z]))")
+# Honest working breaks these: 9 - 0, 5^{0} + 5^{1}. Fraction rules are skipped there too.
+_NOT_IN_WORKING = ("a zero term", "a power of 0 or 1")
 _RULES = (
     ("a coefficient of 1", re.compile(r"(?<![\d.^_])1(?=\s*(?:[A-Za-z(]|\\left\(|\\[a-z]+))")),
     ("a coefficient of 0", re.compile(r"(?<![\d.^_])0(?=\s*(?:[A-Za-z]|\\left\(|\\frac|\\sqrt))")),
@@ -160,13 +172,18 @@ def _fraction_faults(tex: str) -> Iterable[str]:
             yield f"an unreduced fraction {match[0]}"
 
 
-def faults(tex: str) -> list[str]:
-    """Everything untidy in one formula. An empty list means it passes."""
-    checked = _ONE_SIDED.sub("", _BOUNDS.sub(r"\\int ", tex))
+def faults(tex: str, working: bool = False) -> list[str]:
+    """Everything untidy in one formula. An empty list means it passes.
+
+    ``working`` is for the steps shown in an explanation or feedback, where a zero term, a
+    power of 0 or 1 and a fraction not yet reduced are part of the arithmetic.
+    """
+    checked = _DIFFERENTIAL.sub("§", _ONE_SIDED.sub("", _BOUNDS.sub(r"\\int ", tex)))
     checked = _NOT_FACTORS.sub(lambda found: " " if found[0] in (r"\,", r"\;") else ";", checked)
     found = []
     for name, rule in _RULES:
-        if rule.search(checked):
+        if not (working and name in _NOT_IN_WORKING) and rule.search(checked):
             found.append(name)
-    found.extend(_fraction_faults(tex))
+    if not working:
+        found.extend(_fraction_faults(tex))
     return found

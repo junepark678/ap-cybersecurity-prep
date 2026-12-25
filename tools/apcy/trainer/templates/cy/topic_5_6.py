@@ -77,7 +77,10 @@ def _size(rng: Random) -> Draft:
             f"{indicators.NORMAL_LIMIT:,} is the ordinary limit. The oversized cutoff is "
             f"{cutoff:,}.",
         ),
-        (claim(amount + 1000, relation), "Check the subtraction."),
+        (
+            claim(size, relation),
+            "That is the size of the request itself, not its distance from the cutoff.",
+        ),
     ]
     return Draft(
         stem=[

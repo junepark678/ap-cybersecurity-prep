@@ -38,8 +38,8 @@ nothing but what the learner sees. A complete module::
     def solve(q: Printed) -> mpmath.mpf:
         definition, wanted = formulas(q.stem)
         _, _, f = mathread.read_function(definition)
-        at = int(wanted[wanted.index("(") + 1 : -1])
-        return mathread.derivative(f, at)  # another method: finite differences
+        _, order, at = mathread.read_point(wanted)
+        return mathread.derivative(f, at(), order)  # another method: finite differences
 
     TEMPLATES = [Template(key="t1", version=1, levels=("easy", "medium"),
                           draw=draw, solve=solve, est_seconds=45)]
@@ -49,6 +49,11 @@ Rules for authors:
 * ``solve`` gets a :class:`Printed`: stem, passage, option contents and the format hint. It returns
   the value (``Fraction``, ``mpf`` or the exact string) or an option id. It must use a different
   method from ``draw`` and must not import what made the key.
+* When several values can satisfy the stem (a root, an antiderivative, a point on a curve),
+  test every option and return the id of the one that fits. Do not compute one value and look
+  for it, and never return the nearest option: when nothing fits, fail.
+* A read formula is called by keyword, ``f(x=2, n=3)``. Positional values are taken in the
+  alphabetical order of the variables.
 * Raise :class:`Reject` in ``draw`` to throw away an ambiguous draw. Anything ``solve`` raises,
   ``Reject`` included, fails the variant.
 * Use only ``rng`` for chance, and never iterate over a set of strings: output must be identical
@@ -75,7 +80,7 @@ from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from fractions import Fraction
-from functools import lru_cache
+from functools import lru_cache, partial
 from itertools import count
 from pathlib import Path
 from random import Random
@@ -100,8 +105,17 @@ ATTEMPTS = 1000
 PREFIXES = {"cy": "cy-", "bc": "bc-", "sat_math": "sat-m-"}
 _NUMERIC = re.compile(r"-?(?:\d+(?:\.\d+)?|\d+/[1-9]\d*)")
 _OPTION_IDS = ("a", "b", "c", "d")
-# Where options that are formulas in x (or another letter) are compared with each other.
-_PROBES = ("0.3", "1.7", "2.9", "-1.3", "5.1")
+# Where formula options are compared with each other: both signs over several scales, with small
+# integers for factorials. There are many so that a narrow common domain still holds two.
+_PROBES = (
+    *(Fraction(value) for value in ("0.3", "1.7", "2.9", "-1.3", "5.1")),
+    *(Fraction(n) for n in range(13)),
+    *(
+        scale * (2 * Fraction(k * 6180339 % 10**7, 10**7) - 1)
+        for k in range(1, 41)
+        for scale in (Fraction(1, 20), 1, 10, 100, 1000)
+    ),
+)
 
 
 class Reject(ValueError):
@@ -387,6 +401,12 @@ def _cache_key(path: Path, key: str) -> str:
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()
 
 
+def _fixed(function: Callable, *args):
+    """Call template code at one precision, whatever an earlier template left behind."""
+    with mpmath.workdps(mathread.DPS):
+        return function(*args)
+
+
 _loaded = count()
 
 
@@ -396,7 +416,7 @@ def load(path: Path):
     module = ModuleType(name)
     module.__file__ = str(path)
     sys.modules[name] = module
-    exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)
+    _fixed(exec, compile(path.read_bytes(), str(path), "exec"), module.__dict__)
     return module
 
 
@@ -548,6 +568,34 @@ def _option_formula(content: Sequence[Block]) -> mathread.Expr | None:
         return None
 
 
+def _same_value(first: mathread.Expr, second: mathread.Expr) -> bool:
+    """Whether two formulas agree wherever both are defined. Doubt and no common ground raise."""
+    names = sorted({*first.variables, *second.variables})
+    needed = 2 if names else 1
+    common, doubt = 0, None
+    for k in range(len(_PROBES) if names else 1):
+        values = {name: _PROBES[(k + 7 * n) % len(_PROBES)] for n, name in enumerate(names)}
+        try:
+            one = first(**{name: values[name] for name in first.variables})
+            two = second(**{name: values[name] for name in second.variables})
+        except mathread.ReadError:
+            continue  # outside one of the domains
+        try:
+            if not mathread.close(one, two):
+                return False
+        except mathread.ReadError as error:
+            doubt = error  # a clear difference elsewhere still settles it
+        common += 1
+    if doubt:
+        raise doubt
+    if common < needed:
+        raise _Wrong(
+            f"cannot compare {first.tex!r} with {second.tex!r}: no {needed} points found where "
+            "both are defined"
+        )
+    return True
+
+
 def _check_distinct(options: list[dict]) -> None:
     """No two options may read the same, or be the same number or formula."""
     contents = [canonical_json(option["content"]) for option in options]
@@ -556,20 +604,7 @@ def _check_distinct(options: list[dict]) -> None:
     formulas_read = [_option_formula(option["content"]) for option in options]
     for i, first in enumerate(formulas_read):
         for second in formulas_read[i + 1 :]:
-            if first is None or second is None or first.variables != second.variables:
-                continue
-            agreed = []
-            for k, probe in enumerate(_PROBES if first.variables else (None,)):
-                values = {
-                    name: mpmath.mpf(_PROBES[(k + n) % len(_PROBES)])
-                    for n, name in enumerate(first.variables)
-                }
-                try:
-                    agreed.append(mathread.close(first(**values), second(**values)))
-                except mathread.ReadError as error:
-                    if "too close to call" in str(error):
-                        raise
-            if agreed and all(agreed) and (not first.variables or len(agreed) > 1):
+            if first is not None and second is not None and _same_value(first, second):
                 raise _Wrong("two options have the same value")
 
 
@@ -603,29 +638,32 @@ def _solver_value(answer):
     raise _Wrong(f"the solver returned {answer!r}")
 
 
+def _chosen(options: list[dict], answer) -> dict:
+    """The one option the solver's answer points to."""
+    if isinstance(answer, str) and answer in _OPTION_IDS:
+        found = [option for option in options if option["id"] == answer]
+    else:
+        found = [option for option in options if _matches(option["content"], answer)]
+    if len(found) != 1:
+        raise _Wrong(f"{len(found)} options match the solver's answer {answer}")
+    return found[0]
+
+
 def _check_choice(item: dict, solve: Callable) -> None:
     options = item["answer"]["options"]
     _check_distinct(options)
-    printed = printed_of(item)
-    answer = _solver_value(solve(printed))
-    if isinstance(answer, str) and answer in _OPTION_IDS:
-        chosen = [option for option in options if option["id"] == answer]
-        # A solver that takes the first option that fits picks another one when they are reversed.
-        flipped = dict(item, answer=dict(item["answer"]))
-        flipped["answer"]["options"] = [
-            dict(option, id=identifier)
-            for identifier, option in zip(_OPTION_IDS, reversed(options))
-        ]
-        again = solve(printed_of(flipped))
-        second = [o for o in flipped["answer"]["options"] if o["id"] == again]
-        if len(second) != 1 or second[0]["content"] != chosen[0]["content"]:
-            raise _Wrong("more than one option satisfies the solver")
-    else:
-        chosen = [option for option in options if _matches(option["content"], answer)]
-        if len(chosen) != 1:
-            raise _Wrong(f"{len(chosen)} options match the solver's answer {answer}")
-    if not chosen[0]["correct"]:
-        raise _Wrong(f"the solver chose {plain_text(chosen[0]['content'])!r}, which is not the key")
+    chosen = _chosen(options, _solver_value(solve(printed_of(item))))
+    # A solver that takes the first option that fits, as an id or as its value, ends up
+    # elsewhere when the options are reversed.
+    reordered = [
+        dict(option, id=identifier) for identifier, option in zip(_OPTION_IDS, reversed(options))
+    ]
+    flipped = dict(item, answer=dict(item["answer"], options=reordered))
+    again = _chosen(reordered, _solver_value(solve(printed_of(flipped))))
+    if again["content"] != chosen["content"]:
+        raise _Wrong("more than one option satisfies the solver")
+    if not chosen["correct"]:
+        raise _Wrong(f"the solver chose {plain_text(chosen['content'])!r}, which is not the key")
 
 
 def _check_numeric(item: dict, solve: Callable) -> None:
@@ -651,11 +689,8 @@ def _check_numeric(item: dict, solve: Callable) -> None:
                 raise _Wrong(f"the solver got {answer}, the key is {key}")
         for value in near:
             if tolerance is None:
-                if isinstance(answer, Fraction):
-                    if value == answer:
-                        raise _Wrong(f"the near value {value} is the answer")
-                    mathread.close(value, answer)  # raises when too close to tell apart
-                elif mathread.close(value, answer):
+                # True for the answer itself and for anything too near to be told from it.
+                if mathread.close(value, answer):
                     raise _Wrong(f"the near value {value} is the answer")
             elif abs(mathread._mpf(value) - answer) <= mathread._mpf(10 * tolerance):
                 raise _Wrong(f"the near value {value} is within ten tolerances of the answer")
@@ -688,16 +723,20 @@ def _check_short(item: dict, solve: Callable) -> None:
 def _check_text(item: dict) -> None:
     """Every formula is inside the closed TeX subset and tidily printed."""
     answer = item["answer"]
-    shown = [item["stem"], item["passage"] or [], item["explanation"]]
-    shown += [option["content"] for option in answer.get("options", [])]
-    texts = [tex for blocks in shown for tex in formulas(blocks)]
-    for row in (*answer.get("options", []), *answer.get("near", [])):
-        texts.extend(_spans(row["feedback"]))
-    for tex in texts:
+    options = answer.get("options", [])
+    asked = [item["stem"], item["passage"] or [], *(option["content"] for option in options)]
+    # (formula, whether it is working shown to the learner)
+    texts = [(tex, False) for blocks in asked for tex in formulas(blocks)]
+    if answer["kind"] == "numeric":
+        texts += [(value, False) for value in answer["accept"]]
+    texts += [(tex, True) for tex in formulas(item["explanation"])]
+    for row in (*options, *answer.get("near", [])):
+        texts += [(tex, True) for tex in _spans(row["feedback"])]
+    for tex, working in texts:
         problem = check_tex(tex)
         if problem:
             raise _Wrong(f"outside the TeX subset: {problem.detail} in {tex!r}")
-        untidy = mathwrite.faults(tex)
+        untidy = mathwrite.faults(tex, working)
         if untidy:
             raise _Wrong(f"untidy maths ({', '.join(untidy)}) in {tex!r}")
 
@@ -731,10 +770,10 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
             try:
                 for _ in range(ATTEMPTS):
                     try:
-                        draft = drawing.draw(rng, level)
+                        draft = _fixed(drawing.draw, rng, level)
                     except Reject:
                         continue
-                    item = _item(skill, path, drawing, level, draft, rng)
+                    item = _fixed(_item, skill, path, drawing, level, draft, rng)
                     text = _printed_key(item)
                     if text in printed or (draft.identity is not None and draft.identity in asked):
                         continue
@@ -755,7 +794,7 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
                     )
                     break
                 item["id"] = f"{skill}-{key}{LEVELS[level]}-{number:03d}"
-                _verify(item, solving.solve)
+                _fixed(_verify, item, partial(_fixed, solving.solve))
             except Exception as error:  # every failure is reported, with its variant
                 failures.append(Failure(skill, key, level, number, _describe(error)))
                 continue

@@ -44,6 +44,8 @@ def test_the_small_helpers():
     assert mathwrite.power("x", 0) == "1" and mathwrite.power("x", 1) == "x"
     assert mathwrite.term(-1, r"\sin x") == r"-\sin x"
     assert mathwrite.term(3, "2^{x}") == r"3 \cdot 2^{x}"
+    assert mathwrite.term(3, "-x") == "-3x" and mathwrite.term(-2, r"-\sin x") == r"2\sin x"
+    assert mathwrite.term(3, "-x + 1") == r"3\left(-x + 1\right)"
     assert mathwrite.shift("x", -2) == "x + 2" and mathwrite.shift("x", 0) == "x"
     assert mathwrite.group("x + 1") == r"\left(x + 1\right)"
     assert mathwrite.group("x^{2}") == "x^{2}"
@@ -83,6 +85,9 @@ def test_untidy_maths_is_found(tex):
         r"\sum_{n=1}^{\infty} \frac{1}{n^{2}}",
         r"\lim_{x \to 0^{+}} x \ln x",
         "x = 1",
+        r"\int 1 \, dx",
+        r"3x + 1 \, dx",
+        r"dy = 1 \, d\theta",
         "0.5x + 1.05",
         r"\frac{4x + 3}{6}",
         r"x \le 0 \quad (x > -1)",
@@ -91,3 +96,16 @@ def test_untidy_maths_is_found(tex):
 )
 def test_tidy_maths_passes(tex):
     assert mathwrite.faults(tex) == []
+
+
+@pytest.mark.parametrize(
+    "tex", ["9 - 0 = 9", "5^{0} + 5^{1}", r"\frac{6}{8} = \frac{3}{4}", r"\frac{12 - 4}{4 - 2}"]
+)
+def test_honest_working_is_tidy_only_in_working(tex):
+    assert mathwrite.faults(tex) != []
+    assert mathwrite.faults(tex, working=True) == []
+
+
+def test_working_still_has_no_coefficient_of_1_or_doubled_sign():
+    assert mathwrite.faults("1x + -3", working=True) != []
+    assert mathwrite.faults(r"1x \, dx") != []

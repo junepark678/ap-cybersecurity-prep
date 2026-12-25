@@ -168,8 +168,12 @@ def _chmod_mistakes(before: perm.Mode, spec: str) -> list[tuple[str, str]]:
                 "This changes every class. Only the classes named before the sign change.",
             )
         )
+    unchanged = before.symbolic()
+    as_listed = "This is the mode as listed, before the command. The command does change it."
+    # A misreading that happens to change nothing shows the listed mode, and is told as that.
     found = [(perm.chmod(before, reading).symbolic(), why) for reading, why in readings]
-    found.append((before.symbolic(), "This is the mode before the command ran."))
+    found = [(mode, as_listed if mode == unchanged else why) for mode, why in found]
+    found.append((unchanged, as_listed))
     return found
 
 
@@ -207,16 +211,25 @@ def change(rng: Random, level: str) -> Draft:
     )
 
 
+# The precedence traps: the class that applies lacks a right that a later class grants.
+TRAPS = ("owner in the group", "owner outside the group", "group member")
+
+
 def _caller(text: str) -> str:
-    """Which level a file-access problem belongs to."""
+    """ "easy", "medium", or which of the TRAPS a file-access problem sets."""
     line, query = text.splitlines()
     if query.startswith("Which classes"):
         return "easy"
     owner, group = line.split()[2:4]
     _, caller, _, *groups = query.split()
-    if caller != owner:
+    applies = 0 if caller == owner else 1 if group in groups else 2
+    letters = line.split()[0][1:]
+    held = [{c for c in letters[i : i + 3] if c != "-"} for i in (0, 3, 6)]
+    if not set().union(*held[applies + 1 :]) - held[applies]:
         return "medium"
-    return "hard" if group in groups else ""
+    if applies == 1:
+        return "group member"
+    return "owner in the group" if group in groups else "owner outside the group"
 
 
 def _names(classes: tuple[str, ...]) -> str:
@@ -272,7 +285,8 @@ def _who_can(line: str, action: str, answer: str) -> Draft:
 
 
 def access(rng: Random, level: str) -> Draft:
-    text, solution = drawn(rng, FILES["file-access"], lambda found, _: _caller(found) == level)
+    wanted = rng.choice(TRAPS) if level == "hard" else level
+    text, solution = drawn(rng, FILES["file-access"], lambda found, _: _caller(found) == wanted)
     line, query = text.splitlines()
     if level == "easy":
         return _who_can(line, query.rstrip("?").split()[-1], solution.answer)
@@ -295,9 +309,11 @@ def access(rng: Random, level: str) -> Draft:
     mistakes.append((union, "Rights of different classes never add up. Exactly one class applies."))
     if key == "---" and len({m for m, _ in mistakes} - {key}) < 2:
         raise Reject("too little to tell apart")
+    owns = f"{caller} owns the file, so the owner triplet applies"
     why = {
-        "owner": f"{caller} owns the file, so the owner triplet applies even though they are "
-        f"in {group}",
+        "owner": f"{owns} even though they are in {group}"
+        if group in query.split()[3:]
+        else f"{owns}, whatever the other triplets grant",
         "group": f"{caller} is not the owner but is in {group}, so the group triplet applies",
         "other": f"{caller} is neither the owner nor in {group}, so the triplet for other applies",
     }[applies]

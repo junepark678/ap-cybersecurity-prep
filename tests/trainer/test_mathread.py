@@ -85,6 +85,10 @@ EXPRESSIONS = [
     (r"\sum_{n=1}^{\infty} \frac{1}{n(n+1)}", {}, "1"),
     (r"\sum_{n=0}^{\infty} \frac{1}{n!}", {}, lambda: +mp.e),
     (r"\sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!}", {}, lambda: mp.sin(1)),
+    (r"\sum_{n=1}^{\infty} \frac{1}{n^2}", {}, lambda: mp.pi**2 / 6),
+    (r"\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n}", {}, lambda: mp.log(2)),
+    (r"\sin\left(x\right) e^{x}", {"x": 2}, lambda: mp.sin(2) * mp.e**2),
+    (r"|\sin x|", {"x": 4}, lambda: -mp.sin(4)),
     (r"\lim_{x \to 0} \frac{\sin x}{x}", {}, "1"),
     (r"\lim_{x \to 2} \frac{x^2-4}{x-2}", {}, "4"),
     (r"\lim_{x \to \infty} \frac{3x^2 + 1}{x^2 - 5}", {}, "3"),
@@ -142,6 +146,11 @@ REFUSED = [
     (r"\lim_{x \to 0} \frac{1}{x}", 0),
     (r"\lim_{x \to \infty} \sin(\pi x)", 0),
     (r"\sum_{n=1}^{\infty} \frac{1}{n}", 0),
+    (r"\sum_{n=1}^{\infty} \frac{\sin n}{n^2}", 0),
+    (r"\sum_{n=1}^{\infty} \frac{\sin\left(\frac{n\pi}{2}\right)}{n^2}", 0),
+    (r"\sin x e^{x}", 7),
+    (r"\cos x x^{2}", 7),
+    (r"\sin x |x|", 7),
     (r"\sum_{n=1}^{\infty} (-1)^n", 0),
     (r"\int_{-1}^{1} \frac{1}{x^2} \, dx", 0),
     (r"\int_1^{\infty} \frac{1}{x} \, dx", 0),
@@ -161,6 +170,10 @@ def test_refuses_instead_of_guessing(tex, position):
 
 
 def test_printed_statements_are_taken_apart():
+    name, order, at = mathread.read_point("f'(2)")
+    assert (name, order, at.exact()) == ("f", 1, 2)
+    assert mathread.read_point(r"g^{\prime\prime}\left(-1\right)")[1] == 2
+    assert mathread.read_point("h(3)")[1] == 0
     name, variable, f = mathread.read_function("f(x) = 3x^2 - 1")
     assert (name, variable, f(2)) == ("f", "x", 11)
     assert mathread.read_function("a_n = 2n + 1")[:2] == ("a_n", "n")
