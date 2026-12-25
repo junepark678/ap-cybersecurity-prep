@@ -2198,3 +2198,245 @@ items:
   explanation: [{type: paragraph, text: "The stretch in question holds two actions, building the mold around the wax and then melting the wax out."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-e-01-s91
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Parchment, a writing material made from animal skin, was costly."}
+  - {type: paragraph, text: "• Scribes sometimes scraped the writing off a used sheet and wrote on it again."}
+  - {type: paragraph, text: "• A manuscript page reused in this way is called a palimpsest."}
+  - {type: paragraph, text: "• Traces of the erased writing often remain."}
+  - {type: paragraph, text: "• Some can now be read with the help of ultraviolet light."}
+  stem: [{type: paragraph, text: "The student wants to explain what a palimpsest is to a reader who has not met the word. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A palimpsest is a manuscript page on which traces of writing, sometimes faint ones, can often be found."}], feedback: "Plenty of pages bear traces of writing; the sentence misses the scraping and reuse that make this kind.", trap: half-goal}
+      - {id: b, correct: true, content: [{type: paragraph, text: "A palimpsest is a manuscript page whose first writing was scraped off so that it could be used again."}], feedback: "It says what kind of thing the word names and what happened to it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Because parchment was costly, scribes sometimes scraped the writing off a used sheet and used it again."}], feedback: "The practice is described, but the word to be explained never appears.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "With the help of ultraviolet light, the erased writing on some palimpsests can now be read once more."}], feedback: "This takes the word as known and reports something that can be done with such pages.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The word names a reused page, so an explanation must join the name to the scraping and rewriting."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s92
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A design firm with 20 employees tried a four-day week for six months."}
+  - {type: paragraph, text: "• The employees had asked for the trial."}
+  - {type: paragraph, text: "• They knew that it would be ended if output fell."}
+  - {type: paragraph, text: "• Output, measured by projects finished, stayed about the same."}
+  - {type: paragraph, text: "• Employees reported feeling less tired."}
+  - {type: paragraph, text: "• No other firm took part, and pay was unchanged."}
+  stem: [{type: paragraph, text: "The student wants to point out how the employees’ own stake in the trial could have affected what it showed about output. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Although the employees worked one day fewer for the same pay, the firm’s output stayed about the same."}], feedback: "This reports the result itself and raises no doubt about where it came from.", trap: kind-mixup}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The trial took place at just one firm of 20 employees, where output was measured by the number of projects finished."}], feedback: "These are limits of size and measure, not of what the staff had riding on the result.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The employees who had asked for the trial reported that they felt less tired during the six months it lasted."}], feedback: "Their wish and their tiredness are joined, but nothing is said about output.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Staff had asked for the shorter week and knew lower output would end it, so they had cause to push hard."}], feedback: "It links what the staff stood to lose with the effort that may have held output up."}
+  explanation: [{type: paragraph, text: "A stake is something one can lose. The staff could lose the shorter week, which gives a reason for effort that might not occur elsewhere."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s93
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• During baking, the starch in flour takes up water and loses its orderly structure."}
+  - {type: paragraph, text: "• As bread cools and sits, the starch slowly returns to a more ordered form."}
+  - {type: paragraph, text: "• This makes the crumb firm."}
+  - {type: paragraph, text: "• It happens even in a sealed bag, where little water is lost."}
+  - {type: paragraph, text: "• Warming a stale slice softens it for a while."}
+  stem: [{type: paragraph, text: "The student wants to explain why bread grows firm even when it is kept from drying out. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A stale slice of bread that has grown firm can be made soft again for a while by warming it."}], feedback: "A way to undo staleness does not say what causes it.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Even inside a sealed bag, where very little water can escape from it, bread slowly turns firm."}], feedback: "This repeats the fact to be explained and offers no reason for it.", trap: kind-mixup}
+      - {id: c, correct: false, content: [{type: paragraph, text: "While bread is baking, the starch in its flour takes up water and loses its orderly structure."}], feedback: "It describes what makes the crumb soft in the first place, not what firms it later.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "As bread sits, its starch slowly settles back into an ordered form, and this firms the crumb."}], feedback: "It names a change inside the loaf that needs no loss of water."}
+  explanation: [{type: paragraph, text: "Since drying is ruled out, the cause has to lie in the starch changing its arrangement over time."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s94
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A bakery sells 12 kinds of bread, three of which contain nuts."}
+  - {type: paragraph, text: "• A rye made without nuts is its most popular loaf."}
+  - {type: paragraph, text: "• All the breads are mixed in the same bowls and baked on the same trays."}
+  - {type: paragraph, text: "• The bowls are washed between batches."}
+  - {type: paragraph, text: "• Staff cannot promise that any loaf is free of traces of nuts."}
+  stem: [{type: paragraph, text: "The student wants to give a customer with a severe nut allergy the information that matters most in deciding whether to buy there. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Three of the bakery’s 12 breads contain nuts, so someone with an allergy would need to pass those three by."}], feedback: "It names the obvious risk and suggests, wrongly by omission, that the rest are safe.", trap: half-goal}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Even nut-free loaves share bowls and trays with the others, and staff cannot promise they carry no traces."}], feedback: "It warns that the danger reaches every loaf."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Nine of the bakery’s 12 breads, among them its popular rye, are made from recipes that do not include nuts."}], feedback: "This sounds reassuring but leaves out the traces that could harm this customer.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The bakery washes its mixing bowls between batches as it works through the recipes for its 12 kinds of bread."}], feedback: "A precaution is reported, with no word on whether it is enough to rely on.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "For a severe allergy the question is whether any loaf can be trusted, and the shared equipment with no promise from staff answers it."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s95
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• People often speak of the “dark side of the Moon.”"}
+  - {type: paragraph, text: "• The Moon turns once on its axis in the time it takes to orbit Earth once."}
+  - {type: paragraph, text: "• As a result, one side of it never faces Earth."}
+  - {type: paragraph, text: "• That far side gets about as much sunlight as the near side does."}
+  - {type: paragraph, text: "• A spacecraft first photographed the far side in 1959."}
+  stem: [{type: paragraph, text: "The student wants to correct the idea that the far side of the Moon is always dark. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Because the Moon turns once on its axis each time it orbits Earth, one side of it never faces our planet."}], feedback: "This explains why the far side is unseen, not whether it is lit.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The Moon’s far side, which never faces Earth, was first photographed by a spacecraft in the year 1959."}], feedback: "A date of first pictures does not say how much light the place gets.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "The far side is hidden from Earth, not from the sun: it gets about as much light as the near side."}], feedback: "It denies the darkness and says what is true instead."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The Moon takes just as long to spin once on its axis as it does to travel once around the planet Earth."}], feedback: "Spin and orbit are compared, and light is never mentioned.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The mistake mixes up unseen with unlit, so the correction has to speak of sunlight."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s96
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A museum made admission free on the first Sunday of each month."}
+  - {type: paragraph, text: "• Its directors hoped to draw people from neighborhoods whose residents seldom visited."}
+  - {type: paragraph, text: "• Attendance on free Sundays was three times that of other Sundays."}
+  - {type: paragraph, text: "• Surveys showed that most free-day visitors already came several times a year."}
+  - {type: paragraph, text: "• The share of visitors from the seldom-visiting neighborhoods did not change."}
+  stem: [{type: paragraph, text: "The student wants to contrast what the directors hoped for with what happened. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "The directors hoped free Sundays would reach new neighborhoods, but they mostly drew frequent visitors."}], feedback: "It sets the aim against the outcome that bears on that aim."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "After admission was waived, the share of visitors from seldom-visiting neighborhoods stayed as before."}], feedback: "It says that something did not change but not that anyone had wanted it to.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Surveys showed that most people who came on free Sundays already visited the museum several times a year."}], feedback: "The outcome is here without the hope it should be set against.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The directors hoped to reach neighborhoods that seldom visited, and on free Sundays attendance tripled."}], feedback: "The result given is not the one hoped for, and “and” presents it as success.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The hope concerned who would come, so the contrast must be about who came, with both sides stated."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s97
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Cattle leave many droppings on pasture."}
+  - {type: paragraph, text: "• Dung beetles bury droppings in the soil, and some first roll them into balls."}
+  - {type: paragraph, text: "• Burying dung returns nutrients to the ground."}
+  - {type: paragraph, text: "• It also leaves flies fewer places to breed."}
+  - {type: paragraph, text: "• Some beetles can roll balls many times their own weight."}
+  stem: [{type: paragraph, text: "The student wants to explain to a cattle farmer why dung beetles are worth protecting. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Cattle leave many droppings on pasture, where flies can breed and some beetles roll the dung into balls."}], feedback: "The setting and a habit are given, and no benefit from the beetles is stated.", trap: half-goal}
+      - {id: b, correct: true, content: [{type: paragraph, text: "By burying what cattle drop, these beetles enrich a pasture and leave flies less to breed in."}], feedback: "It gives two gains that a farmer would care about."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Some dung beetles can roll balls of cattle droppings that weigh many times as much as the beetles do."}], feedback: "A feat of strength is interesting but gives the farmer no reason to protect them.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Dung beetles bury the droppings that cattle leave on pasture, and some first shape them into balls."}], feedback: "It says what the beetles do but not what good that does.", trap: half-goal}
+  explanation: [{type: paragraph, text: "A farmer is persuaded by effects on the land and the herd’s surroundings: fertile soil and fewer flies."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s98
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A research team described a new species of jellyfish."}
+  - {type: paragraph, text: "• Nia Ostrow, a technician, kept the first specimens alive in tanks for a year."}
+  - {type: paragraph, text: "• The young of the species look very unlike the adults."}
+  - {type: paragraph, text: "• Ostrow’s daily records showed the young changing into the adult form."}
+  - {type: paragraph, text: "• Without those records, the young might have been taken for a different species."}
+  - {type: paragraph, text: "• The team’s leader wrote the formal description."}
+  stem: [{type: paragraph, text: "The student wants to credit Ostrow with a specific contribution to the team’s work. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The young of the new jellyfish are so unlike the adults that they might have been taken for another species."}], feedback: "The problem is stated and no one is credited with solving it.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Nia Ostrow, a technician, was one of the people on the team that described a new species of jellyfish."}], feedback: "It places Ostrow on the team without saying what Ostrow did.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The team’s leader wrote the formal description of a jellyfish whose young look very unlike the adults."}], feedback: "The credit goes to someone else.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Ostrow’s daily tank records showed that the odd-looking young grew into adults of the same species."}], feedback: "It names what Ostrow produced and what that established."}
+  explanation: [{type: paragraph, text: "Crediting a contribution means joining the person to a deed and its result."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s99
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A causeway links a small island to the mainland."}
+  - {type: paragraph, text: "• The sea covers it for several hours around each high tide."}
+  - {type: paragraph, text: "• The times of safe crossing change from day to day."}
+  - {type: paragraph, text: "• They are posted at both ends of the causeway."}
+  - {type: paragraph, text: "• Drivers who ignored them have had cars stranded."}
+  stem: [{type: paragraph, text: "The student wants to advise a visitor on what to do before driving to the island. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "Before you set out, check that day’s posted times and plan to cross only within them."}], feedback: "It tells the visitor what to do and when."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Some drivers who ignored the posted times have found their cars stranded partway across."}], feedback: "It warns by example but stops short of saying what to do.", trap: kind-mixup}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The sea covers the causeway to the island for several hours around each of its high tides."}], feedback: "This is a fact about the causeway and tells the visitor to do nothing.", trap: kind-mixup}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The safe crossing times, which change from day to day, are posted at both ends of the causeway."}], feedback: "The visitor learns where the times are, not that they should be checked and followed.", trap: half-goal}
+  explanation: [{type: paragraph, text: "Advice is phrased as something to do. Only one sentence asks the visitor to act before leaving."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s100
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Scientists drill cores of mud from the bottoms of lakes."}
+  - {type: paragraph, text: "• Pollen trapped in the dated layers shows which plants grew around a lake in the past."}
+  - {type: paragraph, text: "• Pine pollen and oak pollen are easy to tell apart."}
+  - {type: paragraph, text: "• The pollen of many wild grasses looks nearly identical."}
+  - {type: paragraph, text: "• Wind can carry pollen far from the plant that made it."}
+  stem: [{type: paragraph, text: "The student wants to point out a limit on how well pollen can tell one plant species from another. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Since wind can carry pollen a long way, a grain found in a lake’s mud may come from a plant that grew far off."}], feedback: "This is a real limit, but on where a plant grew, not on which species it was.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Pollen trapped in the dated layers of a core of lake mud shows what plants were growing long ago."}], feedback: "This describes what the method offers and no shortcoming.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Because many wild grasses shed nearly identical pollen, a core may not reveal which of them grew near a lake."}], feedback: "It names a case where different species cannot be separated."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Pine pollen and oak pollen are easy to tell apart, so a core can show which of these trees once grew."}], feedback: "It reports a success in telling plants apart.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The goal is about telling species apart, so the answer is the group whose grains look alike."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
