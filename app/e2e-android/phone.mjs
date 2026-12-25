@@ -46,8 +46,11 @@ async function fresh() {
 }
 async function newSet(minutes = 5) {
   await fresh();
-  if (minutes !== 5) await tap(`${minutes} min`);
-  await tap(new RegExp(`^Start ${minutes} minutes`));
+  await tap(/^Start 5 minutes/);
+  if (minutes !== 5) {
+    // The first page has no lengths to choose from.
+    for (const words of ['Leave', `${minutes} min`, new RegExp(`^Start ${minutes} minutes`)]) await tap(words);
+  }
   await find('Question 1');
   await settled();
 }
