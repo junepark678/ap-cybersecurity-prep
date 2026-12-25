@@ -15,7 +15,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession, as if the leaves were skimmed in spite of something that should keep them out. Nothing does.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result: an open pool under maples fills with leaves, so it needs skimming."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but the daily skimming is something that follows from the trees, not the same point in different words.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Specifically,"}], feedback: "The trees are named, so a closer detail may seem due, but the daily skimming is what follows from them, not a finer point about them.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This signals likeness between two cases. There is only one pool here, and the second sentence says what its situation leads to.", trap: same-topic}
   explanation: [{type: paragraph, text: "The first sentence gives two reasons leaves end up in the water. Skimming them is what follows, so the link is one of cause and result."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -32,10 +32,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "This marks a result, but the other clocks needing to be wound is no reason for this one to have a motor.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "for example"}], feedback: "This presents the tall clock as an instance of hand-wound clocks, and it is the one clock described as needing no winding.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "likewise"}], feedback: "This says the tall clock behaves as the others do, and it is the one that does not.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "subsequently"}], feedback: "Winding and motors may suggest before and after, but the sentences compare clocks as they are now."}
       - {id: c, correct: true, content: [{type: paragraph, text: "however"}], feedback: "This marks contrast: one clock is set apart from the rest, which need winding."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "in other words"}], feedback: "This signals a restatement, but the second sentence reports an exception rather than repeating the first.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "moreover"}], feedback: "Both sentences are about the clocks, but a clock that needs no winding is an exception, not one more fact of the same kind.", trap: same-topic}
   explanation: [{type: paragraph, text: "“Almost all” leaves room for an exception, and the second sentence supplies it. A contrast introduces the clock that differs."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -52,7 +52,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "for example"}], feedback: "This marks an example: the pika is one of the animals that store food."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "This marks a result, but the fact that some animals store food does not cause the pika to do so.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "eventually"}], feedback: "Waiting for winter involves time, but the pika’s summer work is not something that happens at long last."}
       - {id: c, correct: false, content: [{type: paragraph, text: "by contrast"}], feedback: "This marks contrast, but the pika does just what the first sentence describes.", trap: looks-contrast}
       - {id: d, correct: false, content: [{type: paragraph, text: "in addition"}], feedback: "This adds something further, as if the pika were a second point beyond the food-storing animals instead of one of them.", trap: same-topic}
   explanation: [{type: paragraph, text: "A general statement about some animals is followed by one animal that fits it. That is the relation of a claim to its example."}]
@@ -71,8 +71,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "This announces a second rule, but a blocking quarter is not an extra condition. It is the three-quarters requirement again.", trap: same-topic}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession, as if a small group could block a candidate despite the rule. The rule is exactly what lets it.", trap: looks-contrast}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "This points back to an earlier time, but the two sentences describe one rule as it stands."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Regardless,"}], feedback: "This sets the rule aside and goes ahead anyway, but the blocking quarter comes straight out of the rule.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Afterward,"}], feedback: "The audition has a before and after, but the second sentence reports no later step. It describes the same vote."}
       - {id: d, correct: true, content: [{type: paragraph, text: "In other words,"}], feedback: "This marks a restatement: the same rule, seen from the side of those voting against."}
   explanation: [{type: paragraph, text: "If three quarters must be in favor, any group larger than the remaining quarter can stop the vote. The second sentence says the first one over again from the other direction."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -91,7 +91,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result, but being visible from far off is not what lets the boardwalk protect plants.", trap: looks-cause}
       - {id: b, correct: true, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "This marks concession: the complaint is granted, and the boardwalk’s success is set against it."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but doing its job is a different matter from looking raw and yellow.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "The regrown plants are a specific detail, but this sentence turns from the complaint to the verdict, and a verdict is not one part of the complaint.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This presses the previous point harder. The next sentence does not add to the case against the boardwalk; it speaks in its favor.", trap: far-sentence}
   explanation: [{type: paragraph, text: "“They have a point” admits a fault. What comes next is a merit that holds in spite of it, which calls for a word of concession."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -108,10 +108,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "This offers the 1970s as an instance of the recordings being only a little quicker, but the change then is sharp.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The 1970s do not repeat the small change of the 1950s: the tempo now jumps.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "Thus,"}], feedback: "This marks a result, but nothing says that the slight quickening of the 1950s brought about the sharp rise later.", trap: looks-cause}
       - {id: c, correct: true, content: [{type: paragraph, text: "Then,"}], feedback: "This marks sequence: after the small change of the 1950s comes the large one of the 1970s."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but the sentence moves on to a later decade and a new fact.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Put differently,"}], feedback: "The jump of the 1970s is a new stage, not the slight change of the 1950s said in other words.", trap: same-topic}
   explanation: [{type: paragraph, text: "The passage walks forward through time in stages: 1931, the 1950s, the 1970s. The blank introduces the next stage, so the relation is sequence."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -130,7 +130,7 @@ items:
       - {id: a, correct: true, content: [{type: paragraph, text: "Moreover,"}], feedback: "This marks addition: cleaner water is a second benefit, listed after calmer shores."}
       - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "This marks a result, but oysters filter water because they are feeding, not because the reef breaks waves.", trap: looks-cause}
       - {id: c, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "This replaces one idea with another, yet the reef breaks waves and its oysters clean water as well.", trap: looks-contrast}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but filtering water and breaking waves are two different services.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "To illustrate,"}], feedback: "Cleaning water is a second service of the reef, not a case of breaking up waves.", trap: same-topic}
   explanation: [{type: paragraph, text: "The first sentence promises value beyond food, and two separate benefits follow. The second of them is joined to the first by addition."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -147,8 +147,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "This marks a result. The low price favors the new scales, but the sentence just before is about their being less precise, which is no reason to call them better.", trap: far-sentence}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "This marks an example, but being the better choice is not a case of giving imprecise readings.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "This marks likeness, as if the verdict were one more drawback of the same sort. It runs the other way.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To illustrate,"}], feedback: "The food bank’s own job comes up here, but it is not an example of a scale being off by a few grams.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Afterward,"}], feedback: "Trying out scales takes time, but the sentence weighs the scales for a job and reports no later event."}
       - {id: d, correct: true, content: [{type: paragraph, text: "Even so,"}], feedback: "This marks concession: the loss of precision is admitted, and the new scales are preferred in spite of it."}
   explanation: [{type: paragraph, text: "The sentence before the blank states a weakness, and the sentence after it still ranks the new scales first. The words “are also” and “less precise” show that the verdict has to overcome that weakness."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -184,8 +184,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "This is tempting because the figure supports the opening claim. But the sentence just before lists demands, and two refusals are not an instance of a demand.", trap: far-sentence}
-      - {id: b, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This signals a restatement, but how long the form is and how often it fails are different facts.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "A strict rule might lead one to expect refusals, but two refusals do not follow from a long form.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "The figure is one more fact about permits, but it cuts against the strictness just described instead of adding to it.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "However,"}], feedback: "This marks contrast: a demanding form leads a reader to expect many refusals, and there have been almost none."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness, but a long list of requirements and a tiny number of refusals point in opposite directions.", trap: same-topic}
   explanation: [{type: paragraph, text: "The nine-page form makes the permit sound hard to get. The refusal count says otherwise, so the two sentences stand in contrast, even though together they support the first line."}]
@@ -204,7 +204,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The word “killed” may suggest a struggle against odds, but this marks concession, as if growers grafted even though the plants were safe.", trap: looks-contrast}
-      - {id: b, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Both sentences are about protecting tomatoes, yet this restates, and grafting is a new step rather than the same point reworded.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Put differently,"}], feedback: "Grafting is what growers do about the diseases, not the danger itself said in new words.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness between two cases, but the second sentence is what growers do about the first.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "For this reason,"}], feedback: "The weakness is a problem and grafting answers it, so the link is cause and result."}
   explanation: [{type: paragraph, text: "A risk in the soil gives growers a motive, and joining the plant to tougher roots is what they do because of it."}]
@@ -223,8 +223,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "One sentence follows the other, but a clerk at one gate is no reason for machines at another.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The south entrance is not a case of a clerk selling tickets; it is the other kind of entrance.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Both sentences describe buying tickets, but the second is about a different entrance and says the reverse, so nothing is restated.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "After all,"}], feedback: "This would make the machines at one entrance the reason for the clerk at the other.", trap: looks-cause}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Afterward,"}], feedback: "Buying a ticket comes before going in, but the two entrances are side by side, not one after the other."}
       - {id: d, correct: true, content: [{type: paragraph, text: "By contrast,"}], feedback: "The two entrances are compared, and they work in opposite ways: a person and cash against machines and cards."}
   explanation: [{type: paragraph, text: "North and south are matched against each other point by point, which is the relation of contrast."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -241,7 +241,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "Holes in wood sound like an obstacle, but the hook overcomes it exactly as the first sentence says, so there is no contrast.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "That said,"}], feedback: "A tool made from a stem may sound surprising, but it is just what the first sentence led us to expect.", trap: looks-contrast}
       - {id: b, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "This marks a result, but the general ability does not cause this sighting; the sighting shows the ability.", trap: looks-cause}
       - {id: c, correct: true, content: [{type: paragraph, text: "For instance,"}], feedback: "The hook is one case of the toolmaking just announced, so the link is that of an example."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Finally,"}], feedback: "This marks the last step in a sequence, and no earlier steps have been given."}
@@ -262,8 +262,8 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The turns explain the whole plan, but the first pair’s melting snow did not make the others sleep.", trap: looks-cause}
       - {id: b, correct: true, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The sleeping fills the same hours as the snow melting: one pair works while the other rests."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Sleeping is not the snow melting described again; it is what the other pair did.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness, and sleeping in a tent is not like melting snow; it is the other half of the arrangement.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "That is,"}], feedback: "The two who slept are different people from the two who melted snow, so this cannot say the same thing again.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In fact,"}], feedback: "This would correct or strengthen the point about melting snow, and sleeping does neither.", trap: same-topic}
   explanation: [{type: paragraph, text: "The words “until one” and “take over at one” put both activities in the same stretch of time, which calls for a word meaning at the same time."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -280,8 +280,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "In short,"}], feedback: "The second sentence gathers three arrangements into one statement of what they amount to."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The sentence after the blank may sound surprising, but it agrees entirely with the votes and shares just listed, so there is no contrast.", trap: looks-contrast}
-      - {id: c, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The list might seem to lead to an instance, but the last sentence is wider than the list, not one case within it.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "A dairy run by its suppliers may seem unusual, but the sentence follows directly from the three facts before it.", trap: looks-contrast}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "The sentence draws the three facts together. It does not single out one of them.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "This marks something else going on at the same time, and the second sentence is not a separate event."}
   explanation: [{type: paragraph, text: "Nothing new is reported after the blank. It sums up the voting, sharing and choosing, which is restatement in brief."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -299,9 +299,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "furthermore"}], feedback: "A second advantage of reusing glass is added to the first."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "however"}], feedback: "A lower temperature may sound like a drawback after talk of quality, but saving fuel is a further gain, so no contrast is in play.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "regardless"}], feedback: "Saving fuel is good news alongside good news, so there is nothing for it to override.", trap: looks-contrast}
       - {id: c, correct: false, content: [{type: paragraph, text: "for instance"}], feedback: "Saving fuel is not a case of glass keeping its quality; it is a different merit.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "in other words"}], feedback: "Both sentences praise recycled glass, but one is about quality and the other about fuel, so the second does not restate the first.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "subsequently"}], feedback: "Remelting happens after first use, but the sentence states what old glass does in a furnace, not what came next."}
   explanation: [{type: paragraph, text: "The passage lines up two separate points in favor of old glass, one about quality and one about fuel. Joining them takes a word of addition."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -317,10 +317,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "By contrast,"}], feedback: "The jump from a violin to a basketball court invites this, but the team slows down for the same reason she does.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Conversely,"}], feedback: "A violinist and a team are very different, but they are doing the same thing: going slowly to learn.", trap: looks-contrast}
       - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The team’s walk-through does not follow from how a violinist practices; the two are separate cases.", trap: looks-cause}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The second case makes the same point, but it is a new case, not the violinist’s described again.", trap: same-topic}
-      - {id: d, correct: true, content: [{type: paragraph, text: "Likewise,"}], feedback: "Music and sport differ, but both cases show slowness used to get the movements right."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Eventually,"}], feedback: "Practice takes time, but the team’s walk-through does not follow the violinist’s work."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Similarly,"}], feedback: "This marks likeness: slow practice in music and a walk-through in sport work the same way."}
   explanation: [{type: paragraph, text: "Two unrelated people do the same thing for the same purpose. Setting the second beside the first is a comparison of likeness."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -337,7 +337,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "Warmth has nothing to do with armor, so a turn seems due. But the sentence just before has already moved to the still air, which is what keeps heat in.", trap: far-sentence}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "A cold night may look like an earlier stage of the story, but the passage describes what the spines do at any time."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Subsequently,"}], feedback: "A cold night comes after the day, but the sentence says what the cap can do, not what happened next."}
       - {id: c, correct: true, content: [{type: paragraph, text: "Indeed,"}], feedback: "The layer of still air already promises insulation, and the night-time warmth presses that point further."}
       - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The warm tip is what still air brings about, with a new detail about cold nights, so nothing is merely reworded.", trap: same-topic}
   explanation: [{type: paragraph, text: "A layer of still air slows the loss of heat. The sentence after the blank confirms and strengthens that with a striking figure, so a word of emphasis fits."}]
@@ -357,8 +357,8 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "The firms did change their methods after a hard month, but keeping all their business does not follow from losing clients.", trap: looks-cause}
       - {id: b, correct: true, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "The early trouble is admitted in full, and the firms’ success is set against it."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "This would fit just after the warning, where the dropped clients illustrate it. By spring the passage is reporting the opposite outcome.", trap: far-sentence}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The sentences share a subject, but one reports trouble and the other recovery, so the second cannot restate the first.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Specifically,"}], feedback: "The rakes are a precise detail, but most firms coping is not a closer account of the early trouble.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "What is more,"}], feedback: "Firms keeping the hours does not add to the trouble just described. It turns away from it.", trap: same-topic}
   explanation: [{type: paragraph, text: "The first month bore out the warning; the spring did not. A result that holds in spite of an admitted difficulty takes a word of concession."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -374,10 +374,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "however"}], feedback: "This fits the first sentence, where a solution would cut against “impossible.” The blank follows the claim about what translators do, and the bakery bears that claim out.", trap: far-sentence}
-      - {id: b, correct: true, content: [{type: paragraph, text: "for instance"}], feedback: "“One” picks out a single translator, whose move shows what keeping the joke and dropping the words looks like."}
+      - {id: a, correct: false, content: [{type: paragraph, text: "in contrast"}], feedback: "The bakery may seem to break with the practice just described, but it carries that practice out.", trap: looks-contrast}
+      - {id: b, correct: true, content: [{type: paragraph, text: "for example"}], feedback: "“One” picks out a single translator, whose move shows what keeping the joke and dropping the words looks like."}
       - {id: c, correct: false, content: [{type: paragraph, text: "in short"}], feedback: "This signals a summary, but a single story about a bakery is narrower than the claim before it, not a shorter form of it.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "previously"}], feedback: "Moving a scene sounds like a story with a before and after, but no earlier time is in question."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "moreover"}], feedback: "The translator may look like a further point, but the story adds no new claim. It shows the one just made.", trap: same-topic}
   explanation: [{type: paragraph, text: "The sentences before the blank state a practice. The translator who swapped a river bank for a bakery is a case of it, so the link is example."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -412,9 +412,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "therefore,"}], feedback: "The long baking of a loaf does not make flatbread cook fast; neither fact causes the other.", trap: looks-cause}
+      - {id: a, correct: false, content: [{type: paragraph, text: "likewise,"}], feedback: "Both are breads, but their baking times are set against each other, not matched.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "for example,"}], feedback: "A flatbread that cooks in a minute is no example of a loaf that bakes for half an hour.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "in other words,"}], feedback: "Both halves are about baking bread, but they report different things, so the second is no restatement.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "after all,"}], feedback: "This would make the quick flatbread the reason that a raised loaf is slow.", trap: looks-cause}
       - {id: d, correct: true, content: [{type: paragraph, text: "in contrast,"}], feedback: "The two breads are compared on time and heat, and they sit at opposite ends."}
   explanation: [{type: paragraph, text: "Half an hour against a minute or two, and moderate heat against fierce heat: the second half of the sentence is set against the first."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -431,7 +431,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "Guiding nestmates to food is not what makes the scent fade.", trap: looks-cause}
+      - {id: a, correct: false, content: [{type: paragraph, text: "specifically"}], feedback: "Fading is a new fact about the trail, not a closer account of how it guides nestmates.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "for example"}], feedback: "Fading is not an instance of guiding; it is another thing the trail does.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "also"}], feedback: "A second property of the trail is added: it guides, and it fades."}
       - {id: d, correct: false, content: [{type: paragraph, text: "instead"}], feedback: "“Fades” and “disappear” sound like the opposite of guiding, but the trail does both, so nothing is replaced.", trap: looks-contrast}
@@ -451,9 +451,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Copying the lists is not an example of sheets getting stained; it is the next thing she did.", trap: same-topic}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Writing at a table and writing at doors both produce lists, but the passage is moving forward in time, not matching two cases.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Conversely,"}], feedback: "Stained sheets and clean forms differ, but the sentence tells what the enumerator did next, not an opposite case.", trap: looks-contrast}
       - {id: c, correct: true, content: [{type: paragraph, text: "Subsequently,"}], feedback: "The copying comes after the round that dirtied the sheets."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This would reword the point about stains, and the sentence reports a new action.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This would press the point about creased sheets harder, but copying them is a new step.", trap: same-topic}
   explanation: [{type: paragraph, text: "First the walk, then the damaged sheets, then the fair copy. The blank carries the story to its later stage."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -469,9 +469,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The sentence does not take back the single word; it shows it at work.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "One word for two colors may seem odd, but it is exactly what the sentence before prepares us for.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "To illustrate,"}], feedback: "The sky and the leaf are a concrete case of one word covering blue and green."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "This would place the sky and leaf in an earlier period, but the sentence describes how such a language works now."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Eventually,"}], feedback: "Comparisons are added when needed, but no long wait or final stage is described."}
       - {id: d, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "A sky and a leaf may seem like new material, but they only show the point already made, so nothing further is added.", trap: same-topic}
   explanation: [{type: paragraph, text: "A general statement about some languages is followed by what one of their speakers would actually say. That makes the second an illustration of the first."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -490,8 +490,8 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Still,"}], feedback: "The shortage of places is granted, and then its effect is limited."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "If large adults have few places, it may seem to follow that size matters. The words “does not settle” say the opposite of what would follow.", trap: looks-cause}
-      - {id: c, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Digging is not an instance of having fewer places to choose from; it is a way around that limit.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "This marks likeness, and adults that build dens are being set apart from young ones that use what they find.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "Digging dens is not one special part of having fewer places. It is a way around that limit.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Next,"}], feedback: "The sentences move from young octopuses to old, but this one is not a following step or a following item."}
   explanation: [{type: paragraph, text: "The sentence before the blank names a constraint. What follows says the constraint does not decide the matter, so the link concedes it and moves past it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -508,9 +508,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "“Literally” may sound like a warning that something else is coming, but the sentence backs the claim completely.", trap: looks-contrast}
-      - {id: b, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "Staying upright sounds like a further advantage, yet it is just what draining itself consists of, not a second point.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "No earlier time is involved; the sentence explains a phrase."}
-      - {id: d, correct: true, content: [{type: paragraph, text: "That is,"}], feedback: "The second sentence spells out what the quoted phrase means."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "What is more,"}], feedback: "The rain passing through is not a further claim. It spells out what “drains itself” means.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "Rain does not pass through a wall because a builder means what was said.", trap: looks-cause}
+      - {id: d, correct: true, content: [{type: paragraph, text: "In other words,"}], feedback: "This marks a restatement: rain passing through is what “drains itself” means."}
   explanation: [{type: paragraph, text: "The passage quotes a phrase and then unpacks it. Explaining the same claim in fuller words is restatement."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -526,8 +526,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The clay does illustrate the first sentence, that soil decides. But the blank follows the advice for sand, and clay is no example of that.", trap: far-sentence}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Both sentences run soil, water and advice in the same order, yet the advice is the opposite.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Put differently,"}], feedback: "Both sentences are about watering, but clay calls for the reverse of the advice for sand, so it cannot be a rewording.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This would reinforce the advice for sandy beds, and clay needs the opposite.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The thorough soaking follows from the nature of clay, not from anything about the sandy beds.", trap: looks-cause}
       - {id: d, correct: true, content: [{type: paragraph, text: "Conversely,"}], feedback: "The clay reverses both the behavior of the water and the advice that follows from it."}
   explanation: [{type: paragraph, text: "Small and frequent for sand, deep and rare for clay. Because the second case turns the first around, the transition has to mark an opposite."}]
@@ -545,10 +545,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "“Nor” and “only” sound like a turn, but the credit column backs up the claim just made.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Regardless,"}], feedback: "The warning against a quick conclusion may invite a turn, but the last sentence backs that warning with its reason.", trap: looks-contrast}
       - {id: b, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The sentence explains a gap in the book and reports no second event going on alongside it."}
       - {id: c, correct: true, content: [{type: paragraph, text: "After all,"}], feedback: "What follows is the reason an empty page proves nothing: cash sales were never going to appear on it."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The credit column is not a second warning like the one before; it is the ground for it.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "This runs the reasoning backward: the ledger’s single column is not a result of sales going unproved.", trap: looks-cause}
   explanation: [{type: paragraph, text: "If only credit sales were entered, cash sales would leave no trace. The sentence justifies the warning by showing how the silence could arise."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -564,10 +564,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The long dry spells contrast with how easily the barrel fills, two sentences back. The sentence just before has already moved on to the wait.", trap: far-sentence}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "The easy filling lies two sentences back. This sentence bears out the one just before it.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "Specifically,"}], feedback: "The general remark that the wait changes with the season is pinned to two months and a length of time."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "The season changing does not by itself make summer spells long; the sentence supplies the detail rather than deducing it.", trap: looks-cause}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Both sentences are about waiting for rain, but the second is not a parallel case; it is the first made exact.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Put differently,"}], feedback: "The five-week dry spells are new information, not the sentence about seasons said again.", trap: same-topic}
   explanation: [{type: paragraph, text: "The sentence before the blank says the wait varies without saying how. The next one fills in which months and how long, which narrows the statement."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -583,7 +583,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "Thus,"}], feedback: "Wear at every stop adds up, so replacement follows."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "As a result,"}], feedback: "Wear at every stop adds up, so replacement follows."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Still,"}], feedback: "Slowing the wheel is the pads’ job, but wearing out is not something that happens in spite of the rubbing; it happens because of it.", trap: looks-contrast}
       - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Replacing pads is not one example of a stop rubbing away rubber; it is the upshot of many stops.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Meanwhile,"}], feedback: "The wearing and the replacing are not two separate events running side by side."}
@@ -603,8 +603,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "In addition,"}], feedback: "A second improvement is listed after the first."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Raised rows are not an instance of cushioned seats; they are a separate change.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The raising of rows is new information, not the news about cushions put another way.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "Raising the back rows is a second change, not one part of fitting cushioned seats.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "After all,"}], feedback: "This would offer the raised rows as proof that the benches were replaced.", trap: looks-cause}
       - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Nothing about new cushions stands in the way of raising rows.", trap: looks-contrast}
   explanation: [{type: paragraph, text: "Two changes to the seating are reported, and neither causes, explains or opposes the other."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -621,8 +621,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "Spring blooming in the meadow is no reason for the lily to wait.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "for example"}], feedback: "The lily cannot illustrate yearly blooming, since it may skip years.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "likewise"}], feedback: "This says the lily does as most wildflowers do, and it does not.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "that is"}], feedback: "The lily’s long wait is the opposite of blooming every spring, so it cannot restate it.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "in addition"}], feedback: "Both sentences are about flowers, but the second is set against the first, not piled on it.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "however"}], feedback: "The lily breaks the yearly pattern that the meadow flowers keep."}
   explanation: [{type: paragraph, text: "Every spring for one group and only after years for the other: the second sentence marks an exception to the first."}]
@@ -640,8 +640,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "however"}], feedback: "Keeping only bridges is narrow, but a narrow habit is exactly one of the varied ways, so nothing is opposed.", trap: looks-contrast}
-      - {id: b, correct: false, content: [{type: paragraph, text: "therefore"}], feedback: "The variety among members does not make this member choose bridges.", trap: looks-cause}
+      - {id: a, correct: false, content: [{type: paragraph, text: "even so"}], feedback: "A taste for bridges may seem narrow, but it agrees with the claim that members differ.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "moreover"}], feedback: "The member is not a second point about the club. The bridges show the point already made.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "for instance"}], feedback: "The bridge collector is one of the different ways."}
       - {id: d, correct: false, content: [{type: paragraph, text: "in short"}], feedback: "A single collector cannot sum up how differently the members collect.", trap: same-topic}
   explanation: [{type: paragraph, text: "“Very different ways” calls for a case, and the next sentence provides one."}]
@@ -659,10 +659,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The list of frames and pedals delivers on “everything needed,” so nothing is being taken back.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Granted,"}], feedback: "This concedes a point to the other side, but no side is being argued.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "Specifically,"}], feedback: "“Everything needed” is broken down into the exact items the draft records."}
       - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The draft’s completeness does not produce these details; they are what make it complete.", trap: looks-cause}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Frames and pedals are not a second case resembling the draft; they are its contents.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Subsequently,"}], feedback: "Setting up a loom has an order, but the sentence lists what the draft shows, not what happens later."}
   explanation: [{type: paragraph, text: "A broad description is followed by its particulars. Moving from the general to the exact is what the transition has to announce."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -680,8 +680,8 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Getting more done at home is not presented as the cause of learning less.", trap: looks-cause}
       - {id: b, correct: true, content: [{type: paragraph, text: "That said,"}], feedback: "The good news is allowed to stand, and a drawback is set beside it."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Learning less is no instance of getting more done; it cuts the other way.", trap: far-sentence}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Both sentences report the survey, but the second reports a loss, not the gain over again.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Specifically,"}], feedback: "Learning less is not a closer account of getting more done.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "After all,"}], feedback: "Learning less from colleagues is no reason for managers to agree that more got done.", trap: looks-cause}
   explanation: [{type: paragraph, text: "The first sentence is favorable to home working and the second is not. A word that grants the first while turning to the second fits."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -698,7 +698,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Eventually,"}], feedback: "The passage moves from the first weeks to a much later stage."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "A colony of millions is not like a lone queen; it is what that beginning turns into over time.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "Millions of ants do not underline the point that the queen works alone.", trap: same-topic}
       - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Millions of ants are not an example of a queen working alone.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The growth of the colony is a new stage, not a rewording of the first weeks.", trap: same-topic}
   explanation: [{type: paragraph, text: "“For the first weeks” starts a timeline, and the workers growing up moves it forward. The relation is order in time."}]
@@ -718,7 +718,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Each method misses something, but what each one misses is the reverse of the other, and the passage announced opposite directions.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "Consequently,"}], feedback: "The listener’s gaps do not cause what a net catches.", trap: looks-cause}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The net’s record is a different result from a different method, not a restatement of the listener’s.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "After all,"}], feedback: "A net’s catch is no reason why a listener misses silent birds.", trap: looks-cause}
       - {id: d, correct: true, content: [{type: paragraph, text: "Conversely,"}], feedback: "The net’s success and failure are the listener’s turned around."}
   explanation: [{type: paragraph, text: "The listener gets the loud and loses the quiet; the net gets the quiet and can lose the loud. An exact reversal calls for a word of opposite."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -736,7 +736,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "“Though” has already made the turn. Bending the road acts on the problem just named rather than happening in spite of it.", trap: far-sentence}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A bent entry is no example of a straight road that invites speed; it is the remedy for one.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "To illustrate,"}], feedback: "The bend is a remedy for the wide, straight road, not an example of it.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "Accordingly,"}], feedback: "The bend is the engineers’ answer to the danger of a straight approach."}
       - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "The straight road is the problem and the bend is the response, so the second is not the first reworded.", trap: same-topic}
   explanation: [{type: paragraph, text: "A problem is stated and then what designers do about it. The transition has to say that the action follows from the problem."}]
@@ -754,7 +754,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "An open question about a thin film is no ground for removing thick moss. The ground comes after “since.”", trap: looks-cause}
+      - {id: a, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "An unsettled question about a thin film gives no grounds for the verdict on thick moss.", trap: looks-cause}
       - {id: b, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Thick moss in a gutter is not an example of an unsettled question; it is a case the writer treats as clear.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "Regardless,"}], feedback: "The advice holds however the quarrel about thin moss comes out."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The advice on thick moss is not one more view like those in the dispute.", trap: same-topic}
@@ -776,7 +776,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "“Scrape” describes trouble, but dredging deals with that trouble and is not done in spite of it.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "Accordingly,"}], feedback: "The scraping boats are the problem, and hiring the crew is the response to it."}
       - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Hiring a crew is not an example of silt building up.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Both sentences concern the channel, but the town’s action is a result and not a second case of silting.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "In particular,"}], feedback: "Dredging is the town’s answer to the silt, not one special case of it.", trap: same-topic}
   explanation: [{type: paragraph, text: "A worsening channel gives the town a reason to act, so the second sentence follows from the first."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -793,9 +793,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Next,"}], feedback: "The sentences run through the baths in order, and fixing comes after stopping."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "The fixing bath is not an instance of the bath that stops development.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "This is a third step with its own job, not the second step explained again.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "One bath removes what another left behind, but that is the plan of the process, not an exception to it.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "In fact,"}], feedback: "The fixer is the next bath, and nothing about the second bath is being corrected or strengthened.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "After all,"}], feedback: "Removing sensitive material later is not why the second bath stops the developing.", trap: looks-cause}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Still,"}], feedback: "A new bath may feel like a change of direction, but it simply continues the procedure.", trap: looks-contrast}
   explanation: [{type: paragraph, text: "“First” and “second” set up a series of steps. The blank introduces the one that follows."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -811,9 +811,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "for example,"}], feedback: "Music is not an example of a bell that no longer rings.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "after all,"}], feedback: "Playing music is not the reason the school stopped ringing a bell.", trap: looks-cause}
       - {id: b, correct: false, content: [{type: paragraph, text: "in other words,"}], feedback: "Saying that the bell has stopped is different from saying what is heard now.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "similarly,"}], feedback: "This would treat the music as a second thing that no longer happens, but it does happen."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "in particular,"}], feedback: "Music taking over from the bell is not one special case of dropping the bell.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "instead,"}], feedback: "Music takes the place of the bell."}
   explanation: [{type: paragraph, text: "One signal is dropped and another used in its place, a replacement that calls for a contrasting word."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -831,7 +831,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Instead,"}], feedback: "The coral receives the sugar rather than giving it, but it is not offered as a replacement for the tree; both trades happen.", trap: looks-contrast}
-      - {id: b, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "Nothing that trees and fungi do brings about what corals and algae do.", trap: looks-cause}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Then,"}], feedback: "This puts the coral’s trade after the trees’, but the two go on side by side."}
       - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "A coral is not a tree, so its trade cannot be an example of theirs.", trap: same-topic}
       - {id: d, correct: true, content: [{type: paragraph, text: "Similarly,"}], feedback: "The coral’s arrangement is a second trade of the same kind."}
   explanation: [{type: paragraph, text: "Two different pairs of living things each swap what one can make for what the other can supply. The second is set beside the first as a likeness."}]
@@ -850,7 +850,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Therefore,"}], feedback: "The weakness of tiles does not follow from the claim that skipping them is a false saving.", trap: looks-cause}
-      - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "A glaze that runs on a vase is no example of skipping tiles being costly; it counts, if anything, the other way.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Specifically,"}], feedback: "The tall vase is a precise case, but this sentence limits the advice instead of spelling it out.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "Granted,"}], feedback: "A weakness of tiles is admitted here, before “But” returns to the case for them."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "This would offer a second argument of the same kind, but the sentence argues against the writer’s own side.", trap: same-topic}
   explanation: [{type: paragraph, text: "The writer defends tiles, pauses to allow what they miss, and resumes the defense at “But.” The pause is a concession made in advance."}]
@@ -868,9 +868,9 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Nevertheless,"}], feedback: "Projects that officials overlooked are a further gain, not something that goes against drawing in new people.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Regardless,"}], feedback: "Ideas that officials missed are welcome news, not something that happens in spite of the newcomers.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "What is more,"}], feedback: "A second benefit of the vote is added to the first."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "Who takes part and what gets chosen are different points, so nothing is being reworded.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "That is,"}], feedback: "New projects are a second effect, not the arrival of new people said again.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "The footpath lighting is an example, but it illustrates the overlooked projects, not the arrival of new voters.", trap: same-topic}
   explanation: [{type: paragraph, text: "Both sentences count in favor of the vote, and each counts something different. The second is piled on the first."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -888,8 +888,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "In particular,"}], feedback: "The chimney is the spot, among those meeting places, where the trouble is."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "A lifted strip sounds like one more fault to list, but only one thing is urgent, and this is where it lies.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The turn away from the sound slates was made a sentence earlier; the chimney fault agrees with what it said.", trap: far-sentence}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Furthermore,"}], feedback: "The loose lead is not another problem besides the roof junctions. It is one of them.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Even so,"}], feedback: "Most of the roof being sound is two sentences back. The lead bears out the sentence just before.", trap: looks-contrast}
       - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The strip is lifted now, and no earlier state of the roof is being described."}
   explanation: [{type: paragraph, text: "The passage closes in: the roof, then the joints in the roof, then the joint at the chimney. The last step needs a word that narrows."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -908,7 +908,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Put differently,"}], feedback: "The last sentence states the council’s answer again in broader and plainer words."}
       - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "A turn would suit the owners’ request and the refusal. The last sentence sides fully with the answer just given.", trap: far-sentence}
-      - {id: c, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "Making good a failed sale may sound like a second burden, but it is the clerk’s duty said another way.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Moreover,"}], feedback: "Bearing the loss may sound like an extra burden, but it is the clerk’s duty said another way.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The rule is old, but the sentence does not move to a time before the council answered."}
   explanation: [{type: paragraph, text: "Taking on a clerk’s duty to repay and bearing the loss of a failed sale are one idea. Saying it a second time in new words is restatement."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -947,7 +947,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The hairs are not a third thing ruled out like the first two; they are the explanation.", trap: same-topic}
       - {id: b, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Fine hairs are not an instance of glue or of suction.", trap: same-topic}
       - {id: c, correct: true, content: [{type: paragraph, text: "In fact,"}], feedback: "Having cleared away glue and suction, the passage asserts what is really going on."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "No earlier stage of the gecko is in view; the whole passage describes how its foot works."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Subsequently,"}], feedback: "Ruling out glue and suction comes first in the argument, but the grip does not arise afterward."}
   explanation: [{type: paragraph, text: "Two explanations are dismissed, and the true one follows. A word that asserts how things actually stand introduces it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -963,7 +963,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "Jumping between notes may sound like a change of subject, but it does just what the first sentence says.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Regardless,"}], feedback: "The jumping practice does not go ahead in spite of the choosing. It shows how the choosing works.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "For example,"}], feedback: "The leaping exercise is one case of a warm-up chosen to suit the music."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The second sentence is inside the practice the first describes, not a second practice like it.", trap: same-topic}
       - {id: d, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The sentence describes a habit, not something that happened before an earlier habit."}
@@ -985,7 +985,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "The typing did not turn the recipes back into pencil notes.", trap: looks-cause}
       - {id: b, correct: true, content: [{type: paragraph, text: "Previously,"}], feedback: "The penciled envelopes belong to the time before the typing."}
       - {id: c, correct: false, content: [{type: paragraph, text: "In addition,"}], feedback: "The recipes are not both typed sleeves and only envelope notes, so this cannot be a further fact about the present.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "For example,"}], feedback: "Penciled notes are not an example of typed pages.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "That is,"}], feedback: "Penciled envelopes are how the recipes were before, not another way of saying they are typed.", trap: same-topic}
   explanation: [{type: paragraph, text: "“Are now” and “existed only” place the two states at different times. The blank reaches back to the earlier one."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1003,7 +1003,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "That is,"}], feedback: "The familiar words say again what slowing heat both ways means."}
       - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "Hot and cold are opposites, but the flask does the same thing to both, so nothing contrasts with the first sentence.", trap: looks-contrast}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "Both sentences describe the flask at all times, not an earlier state of it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Next,"}], feedback: "Keeping drinks hot is not a later step after slowing heat."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "Keeping drinks hot or cold is not a second behavior like slowing heat; it is the same one.", trap: same-topic}
   explanation: [{type: paragraph, text: "Heat that cannot easily leave a hot drink or enter a cold one leaves both as they were. The second sentence only rewords the first."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1020,8 +1020,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The shoots sound like new growth after cutting, but they are one of the things that go wrong, as announced.", trap: looks-contrast}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "There is no earlier problem for this one to resemble; the first sentence only says that there are several.", trap: same-topic}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Conversely,"}], feedback: "Harm from pruning is what the sentence before warns of, so no opposite case follows.", trap: looks-contrast}
+      - {id: b, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "The shoots do not appear because several things can go wrong. They are one of those things.", trap: looks-cause}
       - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The shoots come after the pruning, and the sentence is not set before the first one."}
       - {id: d, correct: true, content: [{type: paragraph, text: "In particular,"}], feedback: "One of the several dangers is singled out and described."}
   explanation: [{type: paragraph, text: "The first sentence speaks of problems in general and the second picks out one. That move from many to one is narrowing."}]
@@ -1039,10 +1039,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "The dry ground turning to marsh is a large change, but it supports the word “engineers” and does not oppose it.", trap: looks-contrast}
+      - {id: a, correct: false, content: [{type: paragraph, text: "That said,"}], feedback: "Turning pasture to marsh may sound like a drawback, but the sentence offers it as proof of the beavers’ skill.", trap: looks-contrast}
       - {id: b, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "The dry ground came earlier, but the sentence is about what dams do, not about an earlier time than the first sentence."}
       - {id: c, correct: true, content: [{type: paragraph, text: "Indeed,"}], feedback: "The raising of a whole water table presses home that “engineers” is no exaggeration."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Similarly,"}], feedback: "The meadow is not a second case like the engineers; it is the proof of the name.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "For this reason,"}], feedback: "This runs the reasoning backward: dams do not raise the water because people call beavers engineers.", trap: looks-cause}
   explanation: [{type: paragraph, text: "The writer says the title is fair and then offers an achievement large enough to settle it. A word of emphasis links the two."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1059,7 +1059,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "however,"}], feedback: "“Only” and “not” sound like a turn, but the limit on what an echo records is why the crews do what they do.", trap: looks-contrast}
-      - {id: b, correct: false, content: [{type: paragraph, text: "for example,"}], feedback: "What an echo records is not an example of crews lowering instruments.", trap: same-topic}
+      - {id: b, correct: false, content: [{type: paragraph, text: "accordingly,"}], feedback: "This runs the reasoning backward: the limit of an echo does not result from the crews’ measuring.", trap: looks-cause}
       - {id: c, correct: true, content: [{type: paragraph, text: "after all,"}], feedback: "The last clause gives the reason the crews cannot rely on echoes alone."}
       - {id: d, correct: false, content: [{type: paragraph, text: "similarly,"}], feedback: "The echo’s limit is not a second precaution like the measuring of water.", trap: same-topic}
   explanation: [{type: paragraph, text: "An echo gives time, and distance needs speed as well. That is why the speed must be measured, and the clause supplying the reason needs a word that justifies."}]
@@ -1080,7 +1080,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "By contrast,"}], feedback: "Too few helpers sounds like a problem, unlike a table of salads, but it is met with the same shrug.", trap: looks-contrast}
       - {id: b, correct: true, content: [{type: paragraph, text: "Likewise,"}], feedback: "The same easy acceptance shows at a second event."}
       - {id: c, correct: false, content: [{type: paragraph, text: "As a result,"}], feedback: "A summer with no bread does not cause hosts to hand round towels in winter.", trap: looks-cause}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In other words,"}], feedback: "A winter washing-up is a new occasion, not the summer meal described again.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Specifically,"}], feedback: "The washing up happens at a different gathering, so it is no closer account of the salads.", trap: same-topic}
   explanation: [{type: paragraph, text: "Two gatherings turn out unevenly and both are taken in good humor. The second is offered as a match for the first."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1098,8 +1098,8 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Afterward,"}], feedback: "The villages came first, and the streams are the next stage of the work."}
       - {id: b, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "A turn belongs earlier, where the notebooks part from what the eye expects. Streams after villages only carries on the account of her order.", trap: far-sentence}
-      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "Sketching streams is not an example of fixing villages; it is the step that followed.", trap: same-topic}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "The streams are not a second case of the villages; the sentence moves on in time.", trap: same-topic}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Specifically,"}], feedback: "Drawing the streams is the next stage, not a detail of fixing the villages.", trap: same-topic}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This would stress the point about the villages, but the sentence moves on to the streams.", trap: same-topic}
   explanation: [{type: paragraph, text: "“Before anything else” opens a sequence and “to the very end” closes it. The blank sits between them, at the second stage."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1117,8 +1117,8 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Accordingly,"}], feedback: "The fear being mostly misplaced is no reason for part of it to be right.", trap: looks-cause}
       - {id: b, correct: false, content: [{type: paragraph, text: "Indeed,"}], feedback: "This would strengthen “mostly misplaced,” while the sentence takes something away from it.", trap: looks-contrast}
-      - {id: c, correct: false, content: [{type: paragraph, text: "For instance,"}], feedback: "The clever seller is an example, but of the exception stated after the blank, not of a misplaced fear.", trap: same-topic}
-      - {id: d, correct: true, content: [{type: paragraph, text: "Still,"}], feedback: "The verdict just given is kept, but a limit is put on it."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Furthermore,"}], feedback: "The exception does not add to the case that the fear is misplaced.", trap: same-topic}
+      - {id: d, correct: true, content: [{type: paragraph, text: "However,"}], feedback: "The verdict just given is kept, but a limit is put on it."}
   explanation: [{type: paragraph, text: "“Mostly” leaves room, and the next sentence uses it. Admitting a remaining case after a general verdict is concession."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1136,7 +1136,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "However,"}], feedback: "“Going to rest” sounds like a setback, but it describes what the flower avoids, which supports the sentence before.", trap: looks-contrast}
       - {id: b, correct: false, content: [{type: paragraph, text: "Likewise,"}], feedback: "A daytime blossom is not a second case like the night one; it is imagined to show why night suits the plant.", trap: same-topic}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Previously,"}], feedback: "No earlier period is described; the sentence asks what would happen under other timing."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Eventually,"}], feedback: "Night and morning follow each other, but the sentence imagines a different blossom, not a later time."}
       - {id: d, correct: true, content: [{type: paragraph, text: "Indeed,"}], feedback: "The point that the flower suits night feeders is driven home by imagining the alternative."}
   explanation: [{type: paragraph, text: "Scent and color fit night visitors. The last sentence reinforces this by showing what opening later would cost."}]
   origin: {kind: authored, author: sonnet-5.6}

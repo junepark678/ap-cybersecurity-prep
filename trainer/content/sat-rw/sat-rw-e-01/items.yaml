@@ -67,7 +67,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "A lichen, which may grow on rock, bark or soil, is a fungus in partnership with an organism that makes food from sunlight."}], feedback: "A newcomer learns what a lichen is and where one might be seen."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Since many lichens grow only a few millimeters a year, their size helps scientists estimate how long a rock has been exposed."}], feedback: "This is a striking use of lichens, but it talks about them as if the audience already knew what they were.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Because lichens, fed by sunlight, may grow only a few millimeters a year, their size helps date exposed rock."}], feedback: "This is a striking use of lichens, but it talks about them as if the audience already knew what they were.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "Many lichens, on rocks, bark or bare soil alike, grow by only a few millimeters in a whole year."}], feedback: "This describes how lichens behave and never says what kind of thing they are.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "Scientists who want to know how long a rock surface has been exposed sometimes turn to lichens."}], feedback: "A newcomer would finish this sentence still not knowing whether a lichen is a tool, a mineral or a living thing.", trap: wrong-point}
   explanation: [{type: paragraph, text: "People meeting a subject for the first time need to be told what it is before what it does or what it is good for. One sentence supplies that."}]
@@ -166,7 +166,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Using its method, the team estimated that most of the seeds thrushes eat are carried more than 100 meters from the parent plant."}], feedback: "This is what the method produced. The words about method are there, but no step is described.", trap: kind-mixup}
       - {id: b, correct: true, content: [{type: paragraph, text: "The team combined the time beads took to pass through captive thrushes with records of where wild thrushes went."}], feedback: "Both measurements are here, along with the step that joins them into an estimate."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "To estimate how far seeds are carried, the team studied thrushes, birds that eat berries and later drop the seeds."}], feedback: "This restates the aim and names the bird, without saying what was done with it.", trap: kind-mixup}
+      - {id: c, correct: false, content: [{type: paragraph, text: "To learn how far thrushes carry berry seeds, a team studied the birds and estimated that most land over 100 meters off."}], feedback: "This gives the aim and the estimate, with nothing about what was done to get from one to the other.", trap: kind-mixup}
       - {id: d, correct: false, content: [{type: paragraph, text: "The plastic beads that the team fed to captive thrushes were small, harmless and mixed in with berries."}], feedback: "This dwells on one detail of the feeding and leaves out what was timed and how distance was worked out.", trap: wrong-point}
   explanation: [{type: paragraph, text: "An estimate of distance needed two things, how long a seed stays in the bird and where the bird goes in that time. The description of the method has to include both."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -214,7 +214,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "By the end of 2024, staff had scanned about 4,500 plates in all, far more than the 1,200 they had scanned by the end of 2017."}], feedback: "The total is much larger, but a running total grows even when work goes no faster. No rate is compared.", trap: wrong-point}
-      - {id: b, correct: false, content: [{type: paragraph, text: "The archive bought a second scanner in 2018, and by the end of 2024 staff had scanned about 4,500 of its 90,000 or so plates."}], feedback: "A second scanner suggests faster work, but the sentence gives no earlier figure to show that the pace changed.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "With a second scanner, the archive reached about 4,500 scans by 2024, one plate in twenty of its 90,000."}], feedback: "A second scanner suggests faster work, but a share of the whole collection says nothing about how the pace changed.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "The pace of scanning is limited by the need to clean each of the archive’s plates and scan it by hand, since glass can crack."}], feedback: "This mentions pace and explains why it is slow, without saying that it has changed.", trap: wrong-point}
       - {id: d, correct: true, content: [{type: paragraph, text: "Staff scanned about 3,300 plates in the seven years from 2018 through 2024, nearly three times as many as in the previous seven."}], feedback: "Two periods of equal length are set side by side, so the larger number can only mean faster work."}
   explanation: [{type: paragraph, text: "Pace is an amount per unit of time. Taking 1,200 from 4,500 leaves 3,300 plates for 2018 to 2024, against 1,200 in the equally long stretch from 2011 to 2017."}]
@@ -263,7 +263,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Sourdough and packaged-yeast bread both rise because gas made by yeast is trapped in the dough."}], feedback: "Both breads are named, which is tempting, but this is what they share.", trap: wrong-point}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Sourdough relies on wild yeast and bacteria that a baker keeps alive in a starter of flour and water."}], feedback: "This is a distinctive fact about sourdough, but the other bread never appears.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Sourdough relies on wild yeast and bacteria, but a baker must keep them alive in a starter of flour and water."}], feedback: "The “but” looks like the contrast wanted, yet it concerns sourdough alone. The other bread never appears.", trap: half-goal}
       - {id: c, correct: false, content: [{type: paragraph, text: "Many breads use packaged baker’s yeast, and dough made with it can be ready to bake in a few hours."}], feedback: "This gives the speed of one kind of dough and nothing about sourdough to set it against.", trap: half-goal}
       - {id: d, correct: true, content: [{type: paragraph, text: "Sourdough often takes a day or more, but dough made with packaged yeast can be ready in a few hours."}], feedback: "The two breads are set side by side on one point, time, and they differ on it."}
   explanation: [{type: paragraph, text: "The goal asks for two breads and a point where they part. Preparation time is given for both, so one sentence can put a day or more against a few hours."}]
@@ -286,7 +286,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Night markets often take over streets or parking lots that have quite different uses during the day."}], feedback: "This is a vivid detail about where they set up, but it never says what goes on at one.", trap: wrong-point}
-      - {id: b, correct: false, content: [{type: paragraph, text: "In one town, the night market opens on Fridays, and only during the months from May to September."}], feedback: "This is the schedule of a single market, useful to someone who already knows what a night market is.", trap: kind-mixup}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The night market is a Friday event in one town, held only during the months from May to September."}], feedback: "This is the schedule of a single market, useful to someone who already knows what a night market is.", trap: kind-mixup}
       - {id: c, correct: false, content: [{type: paragraph, text: "Readers who have visited a night market will remember its stalls of cooked food and clothing."}], feedback: "The words about readers and visiting echo the goal, but this speaks to people who have been, not to those who have not.", trap: wrong-point}
       - {id: d, correct: true, content: [{type: paragraph, text: "A night market is a market held after dark, usually outdoors, with stalls selling food, clothes and household goods."}], feedback: "A reader new to the subject learns when it happens, where, and what is there."}
   explanation: [{type: paragraph, text: "Someone who has never been needs the basic description first: a market, open at night, and what its stalls offer."}]
@@ -310,7 +310,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A beaver dam holds water back to form a pond, whereas a fish weir usually lets water pass through it."}], feedback: "Both structures appear, but “whereas” turns the sentence into a contrast.", trap: wrong-point}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A fish weir is a low fence of stakes or stones that steers fish to where people can catch them easily."}], feedback: "This explains the weir well and leaves the beaver dam out.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Both stakes and stones can be used to build a fish weir, a low fence that steers fish to where they are caught."}], feedback: "“Both” joins two materials of the weir, not the weir and the beaver dam.", trap: half-goal}
       - {id: c, correct: true, content: [{type: paragraph, text: "Both a beaver dam and a fish weir are structures built across a stream."}], feedback: "“Both” and one shared feature deliver the likeness directly."}
       - {id: d, correct: false, content: [{type: paragraph, text: "A beaver’s dam makes a pond where the animal is safer from predators."}], feedback: "This is about one of the two structures only, so nothing is shown to be shared.", trap: half-goal}
   explanation: [{type: paragraph, text: "A similarity has to be something true of both. The notes say that each is built across a stream."}]
@@ -335,7 +335,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "For six months, a city tried out a bus-only lane along the length of Alder Street."}], feedback: "This says that a trial happened and nothing about what it showed.", trap: kind-mixup}
       - {id: b, correct: true, content: [{type: paragraph, text: "During the trial, the average bus trip along the street fell from 18 minutes to 12."}], feedback: "It gives the measure the goal asks about, before and during."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Car trips on Alder Street took about a minute longer on average while the bus-only lane was being tried."}], feedback: "A real result of the trial, but about cars, and the goal asks about buses.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Car trips on Alder Street took about a minute longer on average during the six months of the bus-only lane."}], feedback: "A real result of the trial, but about cars, and the goal asks about buses.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "Some shop owners worried that trying a bus-only lane on Alder Street would reduce the parking there."}], feedback: "This is a concern about the lane, not anything the trial measured.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "Several things happened in the trial, but only the change from 18 minutes to 12 concerns how long buses took."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -506,7 +506,7 @@ items:
       - {id: a, correct: true, content: [{type: paragraph, text: "Microbes give off heat as they break down the material, and a large pile holds that heat in."}], feedback: "It says where the heat comes from and why it stays."}
       - {id: b, correct: false, content: [{type: paragraph, text: "The center of a large compost pile can become much warmer than the air that surrounds the pile."}], feedback: "This states the warmth that needs explaining and gives no reason for it.", trap: kind-mixup}
       - {id: c, correct: false, content: [{type: paragraph, text: "A compost pile made of kitchen scraps and yard waste in time becomes dark and crumbly."}], feedback: "This tells how the pile ends up, which is a different matter from why it warms.", trap: wrong-point}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Microbes in a compost pile feed on kitchen scraps and yard waste and gradually break them down."}], feedback: "The microbes are the right place to start, but heat never comes into the sentence.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Microbes feed on the scraps and waste in a large compost pile and in time turn them dark and crumbly."}], feedback: "The microbes and the large pile are the right places to start, but heat never comes into the sentence.", trap: half-goal}
   explanation: [{type: paragraph, text: "Warmth in the middle needs a source and a reason it does not escape. The feeding microbes are the source, and the size of the pile is the reason."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -527,7 +527,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "One neighborhood’s tool library, which began with donations from its residents, now has 200 members."}], feedback: "This is the history of one tool library, told to people who already know what such a place is.", trap: kind-mixup}
+      - {id: a, correct: false, content: [{type: paragraph, text: "One neighborhood’s tool library is a collection that began with donations and now has 200 members."}], feedback: "This is the history of one tool library, told to people who already know what such a place is.", trap: kind-mixup}
       - {id: b, correct: false, content: [{type: paragraph, text: "Members of a tool library may keep a borrowed drill, ladder or saw for as long as one week."}], feedback: "A rule about loan periods assumes the listener knows what is doing the lending, and why.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "The people who belong to a tool library pay a small fee each year for their membership."}], feedback: "A fee is mentioned, but not what members get for it.", trap: wrong-point}
       - {id: d, correct: true, content: [{type: paragraph, text: "A tool library lends equipment such as drills and ladders to members, much as a public library lends books."}], feedback: "The comparison with books gives a newcomer the whole idea at once."}
@@ -580,7 +580,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "A fresco is finished as its plaster sets, whereas slip decoration becomes permanent only in the heat of a kiln."}], feedback: "Both crafts are here, but the sentence is built around how they differ.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Fresco painters must work before their plaster dries, while slip is often brushed on a leather-hard pot."}], feedback: "This pairs a fact about each, and the facts are about timing and are not the same.", trap: wrong-point}
       - {id: c, correct: true, content: [{type: paragraph, text: "In true fresco and in slip decoration alike, the color ends up as part of the surface it decorates."}], feedback: "It names one outcome that holds for the wall and for the pot."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "In a true fresco, the color becomes part of the wall as the plaster sets."}], feedback: "This gives the feature that slip shares, but never mentions slip.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Once plaster and color have both set, the color of a true fresco is part of the wall."}], feedback: "“Both” joins plaster and color, so the feature that slip shares is given without any mention of slip.", trap: half-goal}
   explanation: [{type: paragraph, text: "The plaster takes in the paint, and the pot fuses with the slip. Different processes end in the same way, and that shared ending is the similarity."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -603,7 +603,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Periwinkles and dog whelks have the same way of staying moist: each can seal its shell with a hard lid."}], feedback: "The sentence says “way” and names both, but it is a likeness, and about drying out rather than food.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "Periwinkles scrape algae off rocks, but dog whelks hunt animals such as mussels."}], feedback: "Each snail is given its food and way of getting it, and “but” sets them apart."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A dog whelk can even bore a hole right through the shell of a mussel in order to get its meal."}], feedback: "A dramatic fact about feeding, with no periwinkle to differ from.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A dog whelk hunts barnacles and mussels, but a shell is no bar: the snail can bore a hole right through it."}], feedback: "A dramatic fact about feeding, with no periwinkle to differ from. The “but” sets nothing against another snail.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Periwinkles and dog whelks are both snails that live on rocky shores."}], feedback: "Both snails are named, but nothing is said about what either one eats.", trap: wrong-point}
   explanation: [{type: paragraph, text: "A difference in feeding takes both diets: plants scraped from rock on one side, animals hunted on the other."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -698,7 +698,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Medrano’s first quartet, which draws on folk songs, was written 43 years before her last quartet."}], feedback: "Two differences are hinted at, in date and material, and neither concerns how the works are divided.", trap: wrong-point}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Medrano’s two quartets were both premiered by student ensembles."}], feedback: "This stresses something the works have in common, and it is not their structure.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Medrano’s quartets were written 43 years apart, but both were premiered by student ensembles."}], feedback: "A difference in date gives way to something the works share, and neither concerns their structure.", trap: wrong-point}
       - {id: c, correct: true, content: [{type: paragraph, text: "Medrano’s first quartet is in four separate movements, but her last is in just one."}], feedback: "It compares the two works on how each is divided."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Medrano’s first quartet follows the traditional plan, which calls for four separate movements."}], feedback: "The structure of one quartet is given, with nothing about the other.", trap: half-goal}
   explanation: [{type: paragraph, text: "Structure here means the division into movements: four against one. A sentence needs both numbers to show the contrast."}]
@@ -823,7 +823,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Plan A would cost 120,000 dollars, a third more than the 90,000 dollars that Plan B would cost."}], feedback: "This compares the totals, and the dearer plan overall is the cheaper one per tree.", trap: wrong-point}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Plan A would plant 400 saplings, far more than Plan B’s 150 larger trees."}], feedback: "The figures for Plan A are both here, but no price per tree is worked out for either plan.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Plan A would plant 400 saplings, 250 more than the 150 larger trees of Plan B."}], feedback: "A difference is worked out, but it is in the number of trees. No price per tree appears.", trap: wrong-point}
       - {id: c, correct: true, content: [{type: paragraph, text: "A tree would cost 300 dollars under Plan A and 600 dollars, twice as much, under Plan B."}], feedback: "Each total has been divided by its number of trees, which gives the comparison asked for."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Plan B’s larger trees would give shade sooner, though its 90,000 dollars would reach only five streets."}], feedback: "This weighs speed of shade against reach, neither of which is a cost per tree.", trap: wrong-point}
   explanation: [{type: paragraph, text: "120,000 divided by 400 is 300, and 90,000 divided by 150 is 600. The plan with the smaller budget has the costlier trees."}]
@@ -847,7 +847,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Apprentice glassblowers often spend months learning to keep the glass turning so that it does not sag."}], feedback: "This is a difficulty of the craft, told to someone who already knows what the craft is.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "Glassblowing is a way of shaping hot glass by blowing air into it through a long metal pipe."}], feedback: "It says what the craft does and how, with no knowledge assumed."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "People who are curious about glassblowing can take weekend classes at a studio right here in town."}], feedback: "It invites people to try the craft without telling them what it is.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Glassblowing is a craft that curious people can try at weekend classes offered by a studio in town."}], feedback: "It calls glassblowing a craft and invites people to try it without saying what is done.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "A glassblower’s first step is to gather up some molten glass on one end of the pipe."}], feedback: "“The pipe” and the first step make sense only to someone who has the general picture.", trap: wrong-point}
   explanation: [{type: paragraph, text: "Someone who knows nothing needs the whole idea before any step, difficulty or class: hot glass shaped by breath through a pipe."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -871,7 +871,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "By the year 2000, 37 of the 42 tomato varieties that the company had sold in 1900 had died out."}], feedback: "The arithmetic is right, but leaving a catalogue is not dying out; gardeners may still grow them.", trap: wrong-strength}
       - {id: b, correct: true, content: [{type: paragraph, text: "Of the 42 tomatoes the company listed in 1900, just 5 were still on its list of 60 in 2000."}], feedback: "It shows the turnover and speaks only of what the company listed."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "The company’s list of tomato varieties grew from 42 in the year 1900 to 60 in the year 2000."}], feedback: "A longer list shows more choice, not that the old names had given way to new ones.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The company’s list grew from 42 tomatoes in 1900 to 60 in 2000, and any it dropped may still be grown."}], feedback: "A longer list shows more choice, not that the old names had given way to new ones.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "A tomato that no longer appears in the company’s catalogue may still be grown by some gardeners."}], feedback: "This guards against the overclaim but never shows that anything was replaced.", trap: half-goal}
   explanation: [{type: paragraph, text: "Replacement shows in the overlap, 5 names out of 42. Saying they were no longer listed, not that they vanished, keeps within the evidence."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -895,7 +895,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Swifts and insect-eating bats both feed on the wing, catching insects as they fly."}], feedback: "One habit is stated as belonging to the birds and the bats alike."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Swifts hunt by day and find insects by sight, whereas many bats hunt at night by listening for echoes."}], feedback: "Both animals appear, but every detail is a point of difference.", trap: wrong-point}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Many small bats find flying insects at night by listening for the echoes of their own calls."}], feedback: "This is about bats only, so there is nothing for them to resemble.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Many small bats both hunt and feed at night, finding flying insects by the echoes of their own calls."}], feedback: "“Both” joins two things that bats do. With no swifts, there is nothing for them to resemble.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Swifts are birds that find their prey by sight and catch flying insects during the daytime."}], feedback: "This is about swifts only and leaves the bats out.", trap: half-goal}
   explanation: [{type: paragraph, text: "A shared trait has to be asserted of both animals. Feeding in flight is the one the notes give to each."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -940,8 +940,8 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "The prediction came true, since late returns climbed from 9,000 in 2021 to 10,500 in 2023."}], feedback: "The count rose because there were more loans. Borrowers were no more likely to be late.", trap: wrong-strength}
-      - {id: b, correct: false, content: [{type: paragraph, text: "The prediction failed, since total loans rose from 60,000 in 2021 to 75,000 in 2023."}], feedback: "The verdict is right and the evidence is not: the number of loans says nothing about lateness.", trap: wrong-point}
+      - {id: a, correct: false, content: [{type: paragraph, text: "The prediction came true, since late returns climbed by 1,500, from 9,000 in 2021 to 10,500 in 2023."}], feedback: "The count rose because there were more loans. Borrowers were no more likely to be late.", trap: wrong-strength}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The prediction failed, since total loans rose by a quarter, from 60,000 in 2021 to 75,000 in 2023."}], feedback: "The verdict is right and the evidence is not: the number of loans says nothing about lateness.", trap: wrong-point}
       - {id: c, correct: true, content: [{type: paragraph, text: "The prediction failed: the share of loans returned late slipped from 15 percent to 14 percent."}], feedback: "Because borrowing rose, only the share shows whether borrowers became more likely to be late."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Some staff predicted that late returns would soar once the library stopped charging fees in 2022."}], feedback: "This states the prediction and does not test it against anything.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "9,000 of 60,000 is 15 percent, and 10,500 of 75,000 is 14 percent. The rate did not soar; it edged down."}]
@@ -967,7 +967,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "Diamond kites and box kites alike fly by catching the wind."}], feedback: "This is something the two have in common.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "A diamond kite is built on a very simple frame made of two sticks that cross each other."}], feedback: "This describes one kite, with no box kite to contrast with it.", trap: half-goal}
       - {id: c, correct: true, content: [{type: paragraph, text: "A diamond kite usually needs a tail to stay steady, but a box kite does not."}], feedback: "The two kites are compared on the same point and come out differently."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "A box kite, with its frame open at both ends, can hold steady in the air without any tail."}], feedback: "The point of difference is half here: nothing says that the diamond kite is otherwise.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A box kite is open at both ends, but it can still hold steady in the air without any tail."}], feedback: "The point of difference is half here: nothing says that the diamond kite is otherwise.", trap: half-goal}
   explanation: [{type: paragraph, text: "Contrast needs both sides. The tail gives a single question on which one kite says yes and the other no."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1039,8 +1039,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Twelve more of the river’s sites had healthy oxygen levels in 2024 than had them back in 2015."}], feedback: "This gives a gain as a count. Without the total, a reader cannot tell what part of the sites it is.", trap: wrong-point}
-      - {id: b, correct: false, content: [{type: paragraph, text: "The number of volunteers for the 30 sites rose from 40 in 2015 to 90 in 2024, more than doubling."}], feedback: "A change in proportion of a sort, but of volunteers to sites, not of healthy sites.", trap: wrong-point}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Each month, volunteers test for healthy oxygen levels at 30 sites along the 80-kilometer river."}], feedback: "This describes the monitoring and reports no change.", trap: kind-mixup}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The number of volunteers testing the 30 sites each month rose from 40 in 2015 to 90 in 2024."}], feedback: "Something changed, but it is the number of volunteers, not the share of sites that were healthy.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Each month, volunteers use one kind of kit to test for healthy oxygen at 30 sites on the 80-kilometer river."}], feedback: "This describes the monitoring and reports no change.", trap: kind-mixup}
       - {id: d, correct: true, content: [{type: paragraph, text: "Healthy oxygen levels were found at one site in five in 2015 and at three in five in 2024."}], feedback: "Each year’s count is given as a part of all the sites, which is what a proportion is."}
   explanation: [{type: paragraph, text: "6 of 30 is one fifth and 18 of 30 is three fifths. Stating both as shares makes the change in proportion visible."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1112,7 +1112,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "A box-style solar cooker can take two or three times as long as a stove does to cook the same food."}], feedback: "A comparison of speed means little to someone who cannot yet picture the device.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "A solar cooker heats food with sunlight instead of fuel, often in a box with a clear lid and shiny panels."}], feedback: "It says what the device does and what a common one looks like."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Aid groups have handed out solar cookers to people living in places where firewood is hard to find."}], feedback: "This tells who has received them, not what they are.", trap: wrong-point}
-      - {id: d, correct: false, content: [{type: paragraph, text: "The shiny panels on a solar cooker are there to reflect extra sunlight into the inside of its box."}], feedback: "One part is explained to someone who has not been told what the whole thing is for.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The shiny panels on a box cooker reflect extra sunlight inside, though it can still be slower than a stove."}], feedback: "Parts and speed are discussed with someone who has not been told what the whole thing is for.", trap: wrong-point}
   explanation: [{type: paragraph, text: "For people who have never seen one, the useful sentence says what it is for and gives them something to picture."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1158,8 +1158,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Orr’s first book is mostly short rhymed poems; the second is long poems without rhyme."}], feedback: "Length and rhyme are given for both books, side by side."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Orr’s two collections both often describe the poet’s hometown."}], feedback: "This is about subject, and about what the books share.", trap: wrong-point}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Orr’s first collection is mostly short poems, and the second collection went on to win a regional prize."}], feedback: "A fact about each book, but the two facts are not about the same thing.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Orr’s two collections, published in 2010 and 2021, both often describe the poet’s hometown."}], feedback: "This is about dates and subject, not about the form of the poems.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Orr’s first collection, from 2010, is mostly short poems; the second, from 2021, won a regional prize."}], feedback: "A fact about each book, but the two facts are not about the same thing.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "Orr’s second collection, a book of long poems that do not rhyme, went on to win a regional prize."}], feedback: "The form of one book is given, with nothing to compare it with.", trap: half-goal}
   explanation: [{type: paragraph, text: "Form covers features such as length and rhyme. A sentence shows the difference only if it reports them for both books."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1205,7 +1205,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Collectors now seek out old tram tokens, each of which carries the design of the line that issued it."}], feedback: "This assumes the reader knows what a token is and why lines issued them.", trap: wrong-point}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Tram tokens are collectors’ items today, each carrying the design of the line that issued it."}], feedback: "This says who wants them now and leaves out what a rider once did with one.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Each tram line stamped its own design on the tokens that it sold from its ticket booths."}], feedback: "A detail of their appearance that leaves their use unexplained.", trap: wrong-point}
       - {id: c, correct: true, content: [{type: paragraph, text: "Tram tokens were small metal pieces that riders bought and then handed over to pay for a ride."}], feedback: "A reader learns what the objects were and what they were for."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Paper tickets have since taken over from the metal tokens of some tram lines."}], feedback: "This says that tokens were replaced without ever saying what a rider did with one.", trap: wrong-point}
@@ -1231,7 +1231,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Males of both species flash, and females of their own kind answer."}], feedback: "This is something the two species share.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "One species of firefly flashes once every few seconds, while another flashes in quick pairs."}], feedback: "Each species gets its own pattern, and “while” holds the two apart."}
-      - {id: c, correct: false, content: [{type: paragraph, text: "One species of firefly produces a single short flash and then waits a few seconds before the next."}], feedback: "Only one pattern is described, so there is no difference to see.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "One species of firefly produces a single short flash, but then waits a few seconds before the next."}], feedback: "The “but” holds apart two moments of one pattern. No second species appears.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Fireflies, beetles that make their own light, have males that flash in patterns that vary by species."}], feedback: "It says patterns differ but shows neither of the two.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "To bring out how two patterns differ, both have to be stated: single flashes against pairs."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1280,7 +1280,7 @@ items:
       - {id: a, correct: true, content: [{type: paragraph, text: "Freitas begins with the lightest color and adds darker ones in turn, finishing with the darkest."}], feedback: "It follows the colors from first to last, which is the order asked about."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Freitas carves away what should stay white, prints, and then carves more from the block before printing again."}], feedback: "The steps are in order, but the sentence never says which color comes when.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "Because Freitas cuts more of her single block away at each stage, no further copies can be made afterward."}], feedback: "This is a consequence of the method and gives no sequence of colors.", trap: wrong-point}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Freitas prints a woodcut in several colors, carving the same single block again before each new color."}], feedback: "It mentions colors and repeated carving without saying which goes first.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Freitas prints several colors from one block, carving it before each new one until no more copies can be made."}], feedback: "It mentions colors, carving and the used-up block without saying which color goes first.", trap: wrong-point}
   explanation: [{type: paragraph, text: "The goal is about colors and their sequence, not about cutting. Lightest first and darkest last answers it."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1404,7 +1404,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "The grasses gained 15 hectares from 2013 to 2017 but only 6 in the next four years."}], feedback: "Two equal spans are compared by how much was added in each."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Marsh grasses covered 26 of the marsh’s 40 hectares in 2021, up from just 5 hectares in 2013."}], feedback: "This shows how far the grasses have come, not that they are coming more slowly.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Marsh grasses covered 26 of the marsh’s 40 hectares in 2021, more than five times their 5 hectares of 2013."}], feedback: "This shows how far the grasses have come, not that they are coming more slowly.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "From 2017 to 2021, the area covered by marsh grasses grew from 20 hectares to 26 hectares."}], feedback: "With no earlier rate beside it, this growth cannot be seen as slow.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "Since a dike no longer keeps salt water out, marsh grasses have spread to 26 of the 40 hectares."}], feedback: "This explains the spread and gives a total, with nothing about its speed.", trap: wrong-point}
   explanation: [{type: paragraph, text: "Slowing means less was added in a later period than in an equal earlier one: 6 hectares after 15."}]
