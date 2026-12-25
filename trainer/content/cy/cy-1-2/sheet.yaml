@@ -1,0 +1,44 @@
+schema_version: 1
+skill: cy-1-2
+rev: 1
+title: Password Attacks
+minutes: 5
+key_idea:
+- {type: paragraph, text: 'Signs of guessing: many failures in a short time, an odd hour, an unknown device. A success that follows them matters most.'}
+- {type: paragraph, text: 'People often build a password as a word, two digits and a symbol, using pets, treasured names and important dates. An adversary feeds those facts into a word list for an automated tool.'}
+- {type: paragraph, text: 'A strong password is long, random, used on one account and free of personal facts. A password manager or a passphrase of unrelated words makes that practical. Multifactor authentication stops a leaked password from being enough.'}
+worked:
+- prompt:
+  - {type: paragraph, text: 'A log shows 30 failed sign-ins on one account between 02:00 and 02:01 from an unknown address, and no success. What is happening?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Note the speed: 30 tries in a minute.'}
+    why: A person mistyping does not try this fast.
+  - do:
+    - {type: paragraph, text: Note the hour and the device.}
+    why: An odd hour and an unknown address both point away from the owner.
+  - do:
+    - {type: paragraph, text: Look for a success. There is none.}
+    why: The account has not been entered, so far as this log shows.
+  answer:
+  - {type: paragraph, text: 'Someone is guessing, and has not got in yet'}
+- prompt:
+  - {type: paragraph, text: 'A worker’s leaked password was Poppy08!. Poppy is their cat. What is wrong with changing it to Poppy09!?'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Name the pattern: a treasured word, two digits, a symbol.'}
+    why: Tailored guessing is built around this shape.
+  - do:
+    - {type: paragraph, text: See what stays the same after the change.}
+    why: The next number is the first thing a guesser tries.
+  - do:
+    - {type: paragraph, text: Choose unrelated random words or let a manager generate one.}
+    why: Nothing about the new one can be worked out from the old.
+  answer:
+  - {type: paragraph, text: 'The new password follows from the old one, so the leak still helps a guesser'}
+traps:
+- {id: count-alone, wrong: Judging a log by the number of failures alone., right: 'Look at how fast they came, the hour, the device, what was tried and what happened next.'}
+- {id: surface-match, wrong: 'Judging a guess or a password by its look: any name, any next date.', right: Ask what matters to this owner and what pattern they follow.}
+- {id: long-or-complex, wrong: Believing a long password is safe whatever else is true of it., right: 'It still fails if it is reused, leaked or built from your life. A separate second factor adds a barrier.'}
+checks: [cy-1-2-s03, cy-1-2-s07, cy-1-2-s10]
+see_also: []

@@ -21,6 +21,7 @@ items:
       content:
       - {type: paragraph, text: biscuit marble window sofa}
       feedback: Biscuit is the dog’s name, just the kind of word a guesser collects.
+      trap: long-or-complex
     - id: b
       correct: false
       content:
@@ -79,6 +80,7 @@ items:
       content:
       - {type: paragraph, text: tfarr}
       feedback: This account has the most failures, but they come exactly an hour apart from a shop till. A saved password that is out of date would look like this.
+      trap: count-alone
     - id: c
       correct: true
       content:
@@ -113,6 +115,7 @@ items:
       content:
       - {type: paragraph, text: Rosie1987#}
       feedback: The shape is right, but the cat is a neighbor’s and the year belongs to the pool.
+      trap: surface-match
     - id: b
       correct: true
       content:
@@ -123,6 +126,7 @@ items:
       content:
       - {type: paragraph, text: Biscuit2026$}
       feedback: A café tried once and the current year say little about what the coach holds dear.
+      trap: surface-match
     - id: d
       correct: false
       content:
@@ -157,6 +161,7 @@ items:
       content:
       - {type: paragraph, text: The password was short enough to guess}
       feedback: Twenty random characters are far beyond guessing.
+      trap: long-or-complex
     - id: c
       correct: false
       content:
@@ -169,5 +174,318 @@ items:
       feedback: The characters are random, so nothing in them comes from the treasurer’s life.
   explanation:
   - {type: paragraph, text: 'Succeeding first time means the password was already known, not guessed. Length and failure limits work against guessing. A separate password for each account keeps a leak at one site from opening another, and a second factor would add more protection.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: A pet store’s system reports 40 failed sign-ins on one account within a minute.}
+  stem:
+  - {type: paragraph, text: 'Which added fact would most support that someone is guessing the password?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Each try used the same old password}
+      feedback: One wrong password over and over is what an out-of-date saved password produces.
+      trap: count-alone
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The tries stopped when a till was restarted}
+      feedback: If restarting a till ends them, the till was sending them.
+      trap: count-alone
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The account is the one the busiest till uses}
+      feedback: Which till uses the account says nothing about who was trying.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Each try used a different password}
+      feedback: A person or tool working down a list tries new words. A device holding an old saved password repeats one.
+  explanation:
+  - {type: paragraph, text: 'A large number of failures has more than one cause. What separates guessing is the variety of tries, along with the hour and the device.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'The night baker starts at 04:00 and changed their password yesterday afternoon. The oven-room computer stands inside the locked bakery.'}
+  - type: log
+    rows:
+    - {n: 1, text: '03:52:05 FAIL user=dquince from=oven-pc'}
+    - {n: 2, text: '03:52:20 FAIL user=dquince from=oven-pc'}
+    - {n: 3, text: '03:52:41 FAIL user=dquince from=oven-pc'}
+    - {n: 4, text: '03:53:02 OK   user=dquince from=oven-pc'}
+  stem:
+  - {type: paragraph, text: 'What is the soundest reading of these entries?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: The baker is getting used to a new password}
+      feedback: Three slips and then a success, at the start of the shift, on their own computer, the day after a change.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Someone is guessing from the oven-room computer}
+      feedback: The hour looks odd until you know that the shift starts at 04:00.
+      trap: count-alone
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A password saved on the computer is out of date}
+      feedback: An out-of-date saved password keeps failing. Here the fourth try worked.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: An outsider has learned the new password}
+      feedback: The tries come from a computer in a locked building, just as the baker arrives.
+  explanation:
+  - {type: paragraph, text: 'Failed sign-ins are ordinary after a password change. An unfamiliar hour or device is what would make them worth chasing, and neither is present.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: A cinema’s sign-in log for one evening. Staff devices appear by name.}
+  - type: log
+    rows:
+    - {n: 1, text: '22:10:01 FAIL user=mosei from=10.61.7.20'}
+    - {n: 2, text: '22:10:05 FAIL user=mosei from=10.61.7.20'}
+    - {n: 3, text: '22:10:09 FAIL user=mosei from=10.61.7.20'}
+    - {n: 4, text: '22:10:14 FAIL user=mosei from=10.61.7.20'}
+    - {n: 5, text: '22:10:20 OK   user=tfarr from=10.61.7.20'}
+    - {n: 6, text: '22:12:40 OK   user=mosei from=office-ws'}
+    - {n: 7, text: '22:15:03 FAIL user=karai from=ticket-02'}
+    - {n: 8, text: '22:15:11 OK   user=karai from=ticket-02'}
+    - {n: 9, text: '22:20:00 OK   user=nhaddad from=staff-tab'}
+  stem:
+  - {type: paragraph, text: 'Which account has an intruder most likely got into?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: mosei}
+      feedback: This account took the guesses, but they failed, and the later success came from a staff computer.
+      trap: count-alone
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: tfarr}
+      feedback: The address that had just been guessing signed in to this account at its first try.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: karai}
+      feedback: One slip and then a success on a ticket computer is ordinary.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: nhaddad}
+      feedback: A single success on a staff tablet shows nothing unusual.
+  explanation:
+  - {type: paragraph, text: Follow the source that was guessing and look at everything it did. A success from it on any account matters more than the failures.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.2.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A tutor has thirty online accounts and uses one password for all of them, saying that nobody could remember thirty.'}
+  stem:
+  - {type: paragraph, text: 'Which change fits that problem best?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: One much longer passphrase for the thirty accounts}
+      feedback: Length helps against guessing, but a leak at one site would still open the other twenty-nine.
+      trap: long-or-complex
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: The same password with each site’s name added on}
+      feedback: Anyone who sees one can work out the rest.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: A password manager with a different one for each}
+      feedback: The manager does the remembering, so each account can have its own long random password.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A new shared password on the first of each month}
+      feedback: The accounts would still fall together, and monthly changes invite a pattern.
+  explanation:
+  - {type: paragraph, text: 'Reuse comes from the limit of memory. A password manager removes that limit, leaving one strong passphrase to remember.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.2.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: An old leak shows that a hardware store worker used shop-Mar26! and later shop-Jun26!. The worker replaces the password every three months and has done so twice since the June one.}
+  stem:
+  - {type: paragraph, text: 'Which guess would an adversary do well to try first?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: shop-Sep26!}
+      feedback: That was the first change after June. A second has followed it.
+      trap: surface-match
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: shop-Dec26!}
+      feedback: The month moves on by three at each change, and two changes after June lands here.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: shop-Jun27!}
+      feedback: A year’s step is a different habit from a change every three months.
+      trap: surface-match
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: shop-Jul26!}
+      feedback: The pattern moves by three months, not one.
+  explanation:
+  - {type: paragraph, text: 'A predictable pattern survives a change. Someone who has seen old passwords can run the sequence forward, so a new password should not follow from the last.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.C]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A gym manager uses one password for four accounts, and it has just leaked.'}
+  - type: table
+    columns: [Account, Sign-in code goes to]
+    rows:
+    - [email, no code is asked]
+    - [bookings, the manager’s phone]
+    - [payroll, that email inbox]
+    - [supplier, that email inbox]
+  stem:
+  - {type: paragraph, text: 'Which account does the leak still not open?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Email}
+      feedback: The password is all that protects it, and the password is out.
+      trap: long-or-complex
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Payroll}
+      feedback: Its code goes to the inbox, which the leaked password opens.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Bookings}
+      feedback: Its code goes to a phone that the intruder does not hold.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Supplier}
+      feedback: Its code also lands in an inbox the intruder can read.
+  explanation:
+  - {type: paragraph, text: A second factor helps when it is separate from what leaked. A code sent to an inbox protected by the same password adds nothing.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-2-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.2.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A restaurant’s rule: 12 or more characters, nothing from your own life, and a separate password per account. The chef’s dog is Rosie, the host grew up on Mill Lane, the baker loves dahlias and a waiter’s daughter is Ivy.'}
+  - type: table
+    columns: [Who, Password]
+    rows:
+    - [chef, cedar-lamp-otter]
+    - [host, m1ll-Lane-coffee]
+    - [baker, qv7-Pd2-kx9-Lm]
+    - [waiter, river-ivory-stamp]
+  stem:
+  - {type: paragraph, text: 'Whose password breaks the rule?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: The chef’s}
+      feedback: None of the three words touches the dog or anything else listed.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: The host’s}
+      feedback: It is built on the street the host grew up on. Swapping a digit for a letter is a trick guessing tools try.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: The baker’s}
+      feedback: These are 14 random characters. They follow the rule, though they are hard to remember.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: The waiter’s}
+      feedback: Ivory looks like Ivy at a glance, but it is not the daughter’s name.
+      trap: surface-match
+  explanation:
+  - {type: paragraph, text: 'Check each password against the owner’s own facts, including disguised ones. A word that merely resembles a name is not the name.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
