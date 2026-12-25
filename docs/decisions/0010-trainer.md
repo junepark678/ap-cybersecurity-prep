@@ -251,6 +251,8 @@ Variant ids are `<skill>-t<k><e|m|h>-<001..064>`, for example `bc-u3-chain-t1m-0
 `review.yaml` rows: `{item, rev, hash, author, solver, given, agrees, note, ruling: null | {by, verdict: keep|fix|drop, why}}`. The gate needs a row at the current hash for each `blind` item, with a solver
 model line different from the author's, and a ruling wherever `agrees` is false.
 
+The `hash` in a review row covers what the solver is asked and the key (the passage, the stem, the options with which one is correct, or the accepted answers with their tolerance, entry rule, unit, normalization and format) and leaves out feedback, explanation, traps and near answers, so correcting those costs no new solve, while `lock.json` keeps its own hash of everything the learner reads.
+
 `withdrawn.yaml` rows: `{id, revs: all | [1], reason: wrong-key | unclear | out-of-scope, void: true | false}`. A template variant can be withdrawn alone.
 
 ### 3.4 Template interface (Python)
