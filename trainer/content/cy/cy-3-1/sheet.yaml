@@ -63,6 +63,115 @@ worked:
   answer:
   - type: paragraph
     text: Moderate
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: An intruder who holds a reception PC at a youth club uses it to sign in to the club’s file server. What
+      is this step called?
+  - type: paragraph
+    text: 1. Network mapping
+  - type: paragraph
+    text: 2. Credential harvesting
+  - type: paragraph
+    text: 3. Lateral movement
+  - type: paragraph
+    text: 4. MAC spoofing
+  steps:
+  - do:
+    - type: paragraph
+      text: Ask where the intruder was and where they are now.
+    why: They have moved from one machine inside to another.
+  - do:
+    - type: paragraph
+      text: Mapping finds out which machines exist, and harvesting collects sign-in details.
+    why: Neither is the move itself, and no hardware address is copied.
+  answer:
+  - type: paragraph
+    text: 3. Lateral movement
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A theater’s booking site is flooded from thousands of addresses. The team blocks the busiest one. What
+      should they expect?
+  - type: paragraph
+    text: 1. The flood carries on from the other addresses
+  - type: paragraph
+    text: 2. The flood stops, as its main source is gone
+  - type: paragraph
+    text: 3. The flood turns into a smurf attack on the team
+  - type: paragraph
+    text: 4. The site’s name starts to point somewhere else
+  steps:
+  - do:
+    - type: paragraph
+      text: Count the sources. There are thousands, so this is distributed.
+    why: No one source carries the attack.
+  - do:
+    - type: paragraph
+      text: Blocking one address removes that share alone.
+    why: Nothing about a block changes the kind of attack or a name record.
+  answer:
+  - type: paragraph
+    text: 1. The flood carries on from the other addresses
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A yoga studio’s wireless box admits the hardware addresses on its list and no others. An outsider who
+      can hear the radio signal gets on with their own laptop. What did the laptop most likely do?
+  - type: paragraph
+    text: 1. Filled the box’s list with 500 made-up addresses of its own
+  - type: paragraph
+    text: 2. Poisoned the gateway’s table from outside the studio’s network
+  - type: paragraph
+    text: 3. Changed the DNS record that holds the list of addresses
+  - type: paragraph
+    text: 4. Read a listed address off the air and took it as its own
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Ask what the box checks: the hardware address a device presents.'
+    why: Getting past the check means presenting an address on the list.
+  - do:
+    - type: paragraph
+      text: A laptop can set the address it presents, and listed devices announce theirs as they talk.
+    why: Copying one is MAC spoofing.
+  - do:
+    - type: paragraph
+      text: Made-up addresses are not on the list, and ARP and DNS come into play after joining.
+    why: So the first three do not get the laptop past the box.
+  answer:
+  - type: paragraph
+    text: 4. Read a listed address off the air and took it as its own
+- level: hard
+  prompt:
+  - type: paragraph
+    text: An office has no firewall on its internet link. Someone outside sends its printer a request that names
+      the file server, 10.63.6.20, as the sender. Where does the printer send its reply?
+  - type: paragraph
+    text: 1. To the person outside, who sent the request
+  - type: paragraph
+    text: 2. To the file server, which did not ask
+  - type: paragraph
+    text: 3. To the gateway, which holds on to it
+  - type: paragraph
+    text: 4. Nowhere, as an outside sender gets no reply
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Ask what the printer has to go on: the sender’s address in the request.'
+    why: It replies to the address it is given, not to where the request truly started.
+  - do:
+    - type: paragraph
+      text: The address given is the file server’s.
+    why: So the server receives a reply to something it never asked.
+  - do:
+    - type: paragraph
+      text: Ask what would have stopped it first.
+    why: A firewall can drop a packet from outside that claims an inside address. There is none.
+  answer:
+  - type: paragraph
+    text: 2. To the file server, which did not ask
 traps:
 - id: wrong-table
   wrong: Naming an attack by its effect and not by what it changes.
