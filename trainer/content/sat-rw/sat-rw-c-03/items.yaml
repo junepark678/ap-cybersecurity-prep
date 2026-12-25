@@ -1470,3 +1470,213 @@ items:
     explanation: [{type: paragraph, text: "The two writers agree on filling the gap and part on whether the filling may pass for original. Strokes that show only at close range answer both concerns."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: sat-rw-c-03-s71
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Our elders’ account of the great flood cannot be treated as history. In one family the water came at night, in another at noon. One telling has a drowned ox, the next a drowned child. A story that shifts so freely has been remade by everyone who passed it on."}
+      - {type: paragraph, text: "Text 2: The hour and the ox do wander. But all seven families that I recorded say that the water reached the sill of the old chapel. Last year a mason scraping that wall found a line of river silt at the height of the sill. Some parts of a story are held on to more tightly than others."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the judgment in the first sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is mistaken, since the differences between the tellings turn out to be very slight."}], feedback: "Text 2 grants that the hour and the ox wander, and does not call the differences slight.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It dismisses too much, since a detail on which the tellings agree has been borne out."}], feedback: "Text 2 grants that details drift and shows that one shared point matches the silt on the wall."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is mistaken, since a story told by many families can be trusted in all its details."}], feedback: "Text 2 says that only some parts of a story are held on to tightly.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is sound, since the families cannot even agree on how high the water came."}], feedback: "All seven families give the same height: the chapel sill.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 argues from the details that vary to the worth of the whole. Text 2 separates those from a detail that does not vary and that the wall confirms."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s72
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Making the city museum free on the first Sunday of each month has brought in families who never came before. The city should do the same for the gallery."}
+      - {type: paragraph, text: "Text 2: I sell tickets at the museum, so I see who comes on free Sundays. Many of them ask me where the entrance to the halls is, or whether they are allowed to take photographs. Regular visitors do not need to ask."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim in the first sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "What I see at the desk supports it, since many of those visitors seem new to the place."}], feedback: "Questions that regulars would not need to ask are a sign of first visits."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is true, but the new visitors spoil the day for those who come regularly."}], feedback: "Text 2 reports their questions without any complaint.", trap: not-said}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is true of the museum, though free days at the gallery would be sure to fail."}], feedback: "Text 2 says nothing about the gallery.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is doubtful, since the people who come on free Sundays are mostly regular visitors."}], feedback: "Text 2 notes that they ask things regulars would already know.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 2 offers its own observation on the same point, and it agrees: these visitors behave like first-timers."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s73
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: When we need new ideas, we should gather in one room. In our trial, teams of five who talked together for half an hour produced three times as many ideas as a single person given the same half hour."}
+      - {type: paragraph, text: "Text 2: Five people will naturally think of more than one does. The test that matters sets a team of five against five people who each work alone and then pool their lists. When my colleagues and I ran that one, the five who worked alone came out ahead."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the evidence offered in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It overstates the gain, since a team produces only about as many ideas as one person."}], feedback: "Text 2 says that five people will naturally think of more than one.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It compares unequal numbers of people, so it cannot show that meeting together is what helps."}], feedback: "Text 2 says that five should be set against five, and that this comparison came out the other way."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It shows that teams have more ideas, though those of lone workers are of higher quality."}], feedback: "Text 2 compares how many ideas there were and never judges their quality.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is sound, since my colleagues and I also found that talking teams had the most ideas."}], feedback: "Text 2 found that those who worked alone came out ahead.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 2 does not dispute the result of the trial. It disputes what the trial was compared with."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s74
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: The new telescope has detected water vapor in the atmosphere of a small planet orbiting a distant star. Water is the first thing that life requires. We have, at last, found a world where something could live."}
+      - {type: paragraph, text: "Text 2: The detection is solid; three teams have now read the same signal. Vapor, though, is what water becomes when it is not liquid, and this planet circles so close to its star that its day side would melt lead. Finding steam there is no surprise, and it is little help to anything alive."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is premature, since the planet may prove to have seas of liquid water on its day side."}], feedback: "Text 2 says that the day side would melt lead, which rules out seas there.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is reasonable, since water in any form is the one thing that living creatures need."}], feedback: "This is closer to Text 1’s own reasoning; Text 2 says that steam is little help to life.", trap: swapped}
+        - {id: c, correct: true, content: [{type: paragraph, text: "It draws from a sound detection a conclusion that the planet’s heat does not allow."}], feedback: "Text 2 accepts the signal and rejects the step from vapor to a livable world."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It rests on a signal too doubtful for any conclusion to be drawn from it at all."}], feedback: "Text 2 calls the detection solid and says that three teams have read it.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 2 keeps the finding and removes the inference: the water is there, but not in a state that life could use."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s75
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: A large survey found that people who cycle to work report better moods than people who drive. A town that wants happier residents should get them onto bicycles."}
+      - {type: paragraph, text: "Text 2: I run a scheme that lends bicycles to commuters. The people who sign up are mostly the ones who already bounce in through the door. Those who are tired or low ask about the bus. Before we credit the pedals, we should know what mood people were in before they chose them."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It is sound for cheerful people, though the bus does more for those who feel low."}], feedback: "Text 2 says that low people ask about the bus, not that the bus helps them.", trap: not-said}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is well founded, since the people who join my scheme become happier once they ride."}], feedback: "Text 2 says they arrive cheerful and reports no change in them.", trap: not-said}
+        - {id: c, correct: true, content: [{type: paragraph, text: "It may have cause and effect the wrong way round, since good spirits may lead people to cycle."}], feedback: "Text 2 suggests that mood comes before the choice of bicycle."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is mistaken, since cycling to work leaves people more tired and low than driving does."}], feedback: "In Text 2 the tired people ask about the bus; cycling is not what made them tired.", trap: turned-around}
+    explanation: [{type: paragraph, text: "Text 1 reads the survey as bicycles producing good moods. Text 2 has watched the choice being made and sees the moods already there."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s76
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Our choir takes anyone who turns up, whether or not they can sing. We are not very good, and on Thursdays I am happier than on any other day of the week."}
+      - {type: paragraph, text: "Text 2: I sang for twelve years in a choir that auditioned, and I loved the sound we made. Last winter I joined one that does not. We go flat in the second verse, and I walk home grinning."}
+    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "A choir that tests new members takes much of the pleasure out of singing."}], feedback: "Text 2 loved singing in the choir that auditioned.", trap: turned-around}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Singers who join an open choir soon learn to sing in tune."}], feedback: "Text 2 reports going flat, and Text 1 says the choir is not very good.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The sound that a choir makes matters very little to the people in it."}], feedback: "Text 2 loved the sound of the old choir, so it does not say this.", trap: swapped}
+        - {id: d, correct: true, content: [{type: paragraph, text: "Singing with others can give a person real pleasure even when the music is flawed."}], feedback: "One choir is “not very good” and the other goes flat, and both writers are glad to be there."}
+    explanation: [{type: paragraph, text: "What the two share is enjoyment that survives imperfect singing."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s77
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: Adding color to old black-and-white photographs does a great service. The people in them stop looking like figures from a vanished world and start to look like neighbors we might meet at the shop."}
+      - {type: paragraph, text: "Text 2: That is exactly what the color does, and it is why I distrust it. A century ago is not next door. Those people thought and feared differently from us, and the grey of the print reminds us of the distance. Tint their cheeks and we begin to suppose that we know them."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the service that Text 1 describes?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Color does not in fact make the people in old photographs seem any closer to us."}], feedback: "Text 2 opens by saying that this is exactly what the color does.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The effect is just as described, but the closeness it creates is misleading."}], feedback: "Text 2 agrees about what color does and counts that very thing as a harm."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The effect is welcome, so long as the colors chosen are the ones those people really saw."}], feedback: "Text 2 objects to the closeness itself and says nothing about accurate colors.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The closeness is real, and it is valuable because people in the past were much like us."}], feedback: "Text 2 holds that they thought and feared differently from us.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The two agree on the effect and disagree on its worth. Text 1’s gain, neighbors instead of strangers, is the thing Text 2 fears."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s78
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: In our laboratory, tasters who ate the same dessert from a white plate and from a black one judged it sweeter on the white. Restaurants could cut sugar simply by choosing their plates."}
+      - {type: paragraph, text: "Text 2: We put that to work for a month, using white plates and a quarter less sugar. Our diners, who were talking, pouring wine and looking at one another, sent back as many complaints of tartness as you would expect if the plates had been black."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the report in Text 2?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The restaurant should have used black plates, which make food taste sweeter than white ones."}], feedback: "This reverses Text 1’s finding about which plate tasted sweeter.", trap: swapped}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The diners’ complaints show that white plates made the desserts seem sweeter than before."}], feedback: "The complaints were of tartness, so the desserts did not seem sweeter.", trap: turned-around}
+        - {id: c, correct: true, content: [{type: paragraph, text: "A plate’s effect may be too weak to survive the distractions of an ordinary meal."}], feedback: "The author of Text 1 found the effect in a laboratory; Text 2 describes a busy table where it did not show."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The result is expected, since our tasters rated desserts on white plates as less sweet."}], feedback: "The tasters in Text 1 judged the white-plate dessert sweeter.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The author of Text 1 has a result from a tasting room. The fitting reply to a failure at a lively table is that conditions differ, not that the colors work the other way."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s79
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: After the earthquake, dozens of people in the district told me that their dogs had been restless the night before, pacing and whining. So many separate witnesses cannot all be imagining it. Dogs evidently sense a quake before it comes."}
+      - {type: paragraph, text: "Text 2: I believe them that their dogs paced. Dogs pace on many nights, and on most of those nights nothing follows and nobody remembers it. A vet in my town had kept a nightly log of boarded dogs for two years before the quake. The night before it looks like any other."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The owners must have imagined the pacing, since the vet’s dogs stayed quiet all night."}], feedback: "Text 2 believes the owners and says the night looked like any other, not unusually quiet.", trap: turned-around}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Accounts gathered after a disaster can make a common event seem like a warning."}], feedback: "Text 2 accepts the pacing and explains why it was remembered: the quake gave an ordinary night meaning."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Dogs may sense a quake, but only those that live at home with their owners, not boarded ones."}], feedback: "Text 2 draws no such line; it uses the boarded dogs as a record made before anyone knew.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Many separate witnesses are reliable, and the vet’s log bears out what they remembered."}], feedback: "The log shows no unusual behavior on that night.", trap: turned-around}
+    explanation: [{type: paragraph, text: "The witnesses remembered after knowing what came next. A log written beforehand has no such filter, and it shows nothing unusual."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: sat-rw-c-03-s80
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage:
+      - {type: paragraph, text: "Text 1: With the reservoir this low, the town is right to ban the watering of lawns. A brown lawn recovers when the rain returns, and drinking water cannot be conjured up."}
+      - {type: paragraph, text: "Text 2: The lawn ban is sensible. While we are about it, the two fountains outside the town hall and the car wash run by the council should stop as well. It is hard to ask residents to let their grass die while the town sprays water for show."}
+    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the view in Text 1?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "It is right, and the same thrift should be applied to the town’s own use of water."}], feedback: "Text 2 supports the ban and extends it to the fountains and the car wash."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "It is wrong, since residents should not have to let their grass die during a shortage."}], feedback: "Text 2 calls the ban sensible.", trap: turned-around}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It is right, but stopping the fountains would save enough to make the ban needless."}], feedback: "Text 2 wants the fountains stopped “as well,” not instead.", trap: not-said}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It is wrong, since brown lawns will not recover when the rain comes back."}], feedback: "Text 2 raises no doubt about whether lawns recover.", trap: not-said}
+    explanation: [{type: paragraph, text: "“Sensible” gives agreement, and “as well” shows an addition to the ban, not a substitute for it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
