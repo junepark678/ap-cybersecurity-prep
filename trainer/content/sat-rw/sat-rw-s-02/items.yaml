@@ -1981,3 +1981,183 @@ items:
     explanation: [{type: paragraph, text: "“Less ... than” weighs two purposes, and they take the same form. The first is “to hold,” so the second begins with “to.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-02-s111
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In some dry regions, farmers still draw water through long, gently sloping tunnels that were dug by hand into the foot of a hill. Because the tunnels run underground, the water in ______ loses very little to the sun on its way to the fields."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "them"}], feedback: "The water is inside the “tunnels,” a plural."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“Hill” is singular and close by, but the water runs in the tunnels.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is a subject form, and this word follows “in.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and no noun follows it here."}
+    explanation: [{type: paragraph, text: "The pronoun stands for the tunnels and follows “in,” so it is plural and takes the object form."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s112
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "To an audience, a skilled juggler’s act looks like a cheerful blur of clubs and hands. Behind that blur ______ a few strict rules of timing, which jugglers can write down as short strings of numbers and pass to one another."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "lies"}], feedback: "The verb seems to follow “blur,” but the blur is only where the rules are found.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "lying"}], feedback: "With an “-ing” form the sentence has no main verb.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has lain"}], feedback: "This too is singular, and the rules that follow are several.", trap: nearest-noun}
+        - {id: d, correct: true, content: [{type: paragraph, text: "lie"}], feedback: "The subject comes after the verb: “a few strict rules,” which is plural."}
+    explanation: [{type: paragraph, text: "Turn it round: “A few strict rules of timing lie behind that blur.” The verb agrees with “rules.”"}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s113
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A newly hardened steel chisel is so brittle that a hard blow may snap it. The cure is to warm it again, gently. Heated until a straw color creeps down to the tip and then plunged at once into water, ______"}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "the smith gets a chisel that is hard without being brittle."}], feedback: "The smith is not heated until a color creeps down or plunged into water.", trap: lost-subject}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the chisel keeps its hardness but loses much of its brittleness."}], feedback: "The chisel is what is heated and plunged, and it is named first."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "a smith can make the chisel hard without leaving it brittle."}], feedback: "“A smith” seems a natural actor, but the opening tells what is done to the steel.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "it is possible to keep a chisel hard but far less brittle."}], feedback: "“It” names nothing that can be heated or plunged.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "The opening describes what happens to an object: it is heated and then cooled. That object, the chisel, must be the subject."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s114
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Many ladybugs pass the winter crowded together in sheltered cracks. A bird that pokes its head in finds hundreds of them, and ______ bright colors, massed like that, are a warning that is hard to miss."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "there"}], feedback: "“There” points to a place and cannot show whose colors these are."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "“They’re” means “they are,” which leaves “they are bright colors” running into a second verb."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "their"}], feedback: "The colors belong to the ladybugs, and “their” shows that."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” is singular: it would give the colors to the one bird.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Many ladybugs own the colors, so the plural possessive is needed, spelled without an apostrophe."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s115
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On some warm nights, each stroke of a swimmer’s arm in a sheltered bay leaves a trail of blue sparks. The tiny drifting organisms responsible, which flash whenever the water around them is suddenly stirred, whether by a paddle, a darting fish, or a breaking wave, ______ by day as nothing worse than a faint rusty tinge, if they can be seen at all."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "show"}], feedback: "The subject is “The tiny drifting organisms,” and after the long description this plural verb tells what they do."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "shows"}], feedback: "The verb seems to follow “a breaking wave,” but that is the last thing in a list of what stirs the water.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "showing"}], feedback: "“Flash” belongs to the clause about stirring, so an “-ing” form here leaves the organisms with no main verb.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to show"}], feedback: "A “to” form cannot be the main verb.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Lift out the description from “which” to “wave.” The sentence left is “The organisms ______ by day as a faint tinge,” which needs a plural verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s116
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A rain garden is a shallow hollow planted to catch what runs off a roof or a street. Instead of rushing into a drain, the water pools there and soaks away over a day or two, the soil and the matted roots ______ out much of the grit and oil that it picked up on the way."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "filter"}], feedback: "“The soil and the matted roots filter” is a full sentence of its own, and only a comma would join it to the one before.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "filtered"}], feedback: "Read as a past verb, this makes a second sentence after a comma, and in the past besides.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "will filter"}], feedback: "A full verb in the future again starts a second sentence with no proper join.", trap: missing-verb}
+        - {id: d, correct: true, content: [{type: paragraph, text: "filtering"}], feedback: "The main sentence is already complete, and this form lets “the soil and the matted roots” describe how the soaking goes."}
+    explanation: [{type: paragraph, text: "The water “pools” and “soaks away.” What follows the comma adds a circumstance to that, and it can do so only without a full verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s117
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A heap of grass cuttings and kitchen scraps can grow hot enough inside to steam on a cold morning. The heat is the work of bacteria, and it is also their undoing: as the temperature climbs, the first kinds to arrive are killed off by the warmth that ______ themselves produced."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "it"}], feedback: "“The heap” or “the temperature” may come to mind, but neither can go with “themselves.”", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Them” is an object form, and this word must do the producing."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "they"}], feedback: "The warmth was produced by “the first kinds” of bacteria, a plural, and the word is the subject of “produced.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Their” shows ownership, and “themselves” is not a thing to be owned."}
+    explanation: [{type: paragraph, text: "The word is the subject of “produced” and matches “themselves”: it stands for the bacteria."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s118
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A bicycle left under a lime tree in early summer may be sticky by evening, and no one need have spilled anything. Hidden on the undersides of leaves far overhead, where a person standing below would never think to look, ______ the source of the mess: aphids by the thousand, each letting fall tiny drops of sap it cannot use."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "The verb seems to answer to the leaves or the aphids, but the noun that directly follows it, “the source,” is singular.", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "is"}], feedback: "The subject after the verb is “the source,” which is singular; the aphids come later and only explain it."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "were"}], feedback: "This is plural and past, though the passage describes what happens each early summer.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "being"}], feedback: "With an “-ing” form the sentence has no main verb.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "In the turned-round sentence, “The source of the mess is hidden overhead.” The list of aphids after the colon renames the source and does not change the verb."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s119
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "On windy Sundays the field fills with kites, and by evening the oak at its edge wears several that did not get away. Each ______ string, wound tight round some branch, will stay there until it rots."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "kite’s"}], feedback: "“Each” takes one kite at a time, and the string belongs to it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "kites"}], feedback: "A plural with no apostrophe cannot own the string and does not follow “Each.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "kites’"}], feedback: "This gives one string to several kites, though “Each” takes them one at a time.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "kites’s"}], feedback: "A plural ending in s takes only an apostrophe, and “Each” calls for a singular in any case."}
+    explanation: [{type: paragraph, text: "“Each” points to a single kite that owns a string, so the noun is singular and takes ’s."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-02-s120
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Paper cannot be recycled forever. Each time it is soaked, beaten, and pressed into new sheets, the fibers that give it strength ______ a little shorter, until after several rounds they are too short to hold together well."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "becomes"}], feedback: "The verb seems to follow “it” or “strength,” but the fibers are what grow shorter.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "becoming"}], feedback: "An “-ing” form leaves “the fibers” with no main verb.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "to become"}], feedback: "A “to” form cannot be the main verb of the clause.", trap: missing-verb}
+        - {id: d, correct: true, content: [{type: paragraph, text: "become"}], feedback: "The subject is “the fibers,” plural, and this is its main verb."}
+    explanation: [{type: paragraph, text: "“That give it strength” only says which fibers. The fibers still need a verb, and it is plural."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
