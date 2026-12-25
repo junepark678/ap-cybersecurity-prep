@@ -812,3 +812,28 @@ CHECKS = {
     ),
     "s06": when_asked(r"Which argument is correct for the series below\?", _s06),
 }
+
+
+def _s07(q) -> str:
+    """The inequality that holds term by term and puts the terms under a series with a sum."""
+    (tex,) = [b["tex"] for b in q.stem if b["type"] == "math-display"]
+    first, body = read_series(tex)
+    term = real_term(body)
+    found = []
+    for identifier, content in q.options.items():
+        inner = plain_text(content)[2:-2]
+        sign = "<" if " < " in inner else ">"
+        left, bound = (real_term(side) for side in inner.split(f" {sign} "))
+        holds = all(term(n) < bound(n) if sign == "<" else term(n) > bound(n) for n in range(1, 60))
+        same = all(abs(left(n) - term(n)) < mpmath.mpf("1e-12") for n in range(1, 8))
+        if same and holds and sign == "<" and settle(bound, first) == "absolute":
+            found.append(identifier)
+    (one,) = found
+    return one
+
+
+CHECKS["s07"] = when_asked(
+    r"Which inequality, true for every \\\(n \\ge 1\\\), lets direct comparison show that the "
+    r"series below converges\?",
+    _s07,
+)

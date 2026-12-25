@@ -224,3 +224,42 @@ items:
         text: 'Since \(n^{3} + 4 > n^{3}\), each term is below \(\dfrac{n}{n^{3}} = \dfrac{1}{n^{2}}\). That series converges, so this one does.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_comparison:s06'}
+  - id: bc-u10-comparison-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which inequality, true for every \(n \ge 1\), lets direct comparison show that the series below converges?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{1}{n^{2}+4}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(\frac{1}{n^{2}+4} < \frac{1}{n^{2}}\)'}]
+          feedback: 'The terms are below those of a series that converges.'
+        - id: b
+          correct: false
+          trap: wrong-direction
+          content: [{type: paragraph, text: '\(\frac{1}{n^{2}+4} > \frac{1}{5n^{2}}\)'}]
+          feedback: 'It is true, but being above a series that converges proves nothing.'
+        - id: c
+          correct: false
+          trap: wrong-compare
+          content: [{type: paragraph, text: '\(\frac{1}{n^{2}+4} < \frac{1}{n}\)'}]
+          feedback: 'It is true, but \(\sum \dfrac{1}{n}\) diverges, and being below it proves nothing.'
+        - id: d
+          correct: false
+          trap: wrong-direction
+          content: [{type: paragraph, text: '\(\frac{1}{n^{2}+4} > \frac{1}{n^{2}}\)'}]
+          feedback: 'This is false: the larger denominator gives the smaller fraction.'
+    explanation:
+      - type: paragraph
+        text: 'Direct comparison shows convergence when the terms are positive and below the terms of a convergent series. \(n^{2}+4 > n^{2}\), and \(\sum \dfrac{1}{n^{2}}\) converges.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_comparison:s07'}

@@ -994,3 +994,16 @@ CHECKS = {
         _s06,
     ),
 }
+
+
+def _s07(q) -> Fraction:
+    degree = int(re.search(r"\\\(x\^\{(\d+)\}\\\)", plain_text(q.stem))[1])
+    with mpmath.workdps(60):
+        return _fraction(_coefficients(_stem_formula(q).removeprefix("f(x) = "), degree)[degree])
+
+
+CHECKS["s07"] = when_asked(
+    r"The function below has a Maclaurin series\. "
+    r"What number multiplies \\\(x\^\{\d+\}\\\) in it\?",
+    _s07,
+)

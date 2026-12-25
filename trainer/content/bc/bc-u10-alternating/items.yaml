@@ -219,3 +219,33 @@ items:
         text: 'The first, third and fifth alternate with sizes that fall to 0. In the second and fourth the signs alternate but the sizes go to 1.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_alternating:s06'}
+  - id: bc-u10-alternating-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'How many of these three series converge?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{1}{n+3}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{n}{n+3}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{1}{\sqrt{n}}'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '3'
+          trap: condition-missed
+          feedback: 'In the second series the sizes go to 1, not to 0. Alternating signs are not enough.'
+    explanation:
+      - type: paragraph
+        text: 'In the first and third series the sizes decrease to 0, so the alternating series test applies. In the second, \(\dfrac{n}{n+3} \to 1\), so it diverges.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_alternating:s07'}

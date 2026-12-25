@@ -296,3 +296,36 @@ items:
         text: 'The sizes behave like \(\dfrac{1}{n^{2-p}}\), which have a sum when \(2 - p > 1\), so \(p < 1\). That is \(p = -5, \dots, 0\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_absolute_conditional:s08'}
+  - id: bc-u10-absolute-conditional-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'How many of these three series converge conditionally?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{1}{n}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{1}{n^{2}}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{1}{\sqrt{n}}'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '3'
+          trap: abs-test
+          feedback: 'The second series still converges with every term made positive, so it converges absolutely.'
+        - value: '1'
+          trap: abs-test
+          feedback: '\(\sum \dfrac{1}{\sqrt{n}}\) diverges too, so the third series is conditional.'
+    explanation:
+      - type: paragraph
+        text: 'All three converge. With every term made positive, \(\sum \dfrac{1}{n}\) and \(\sum \dfrac{1}{\sqrt{n}}\) diverge and \(\sum \dfrac{1}{n^{2}}\) converges. So the first and third are conditional.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s09'}

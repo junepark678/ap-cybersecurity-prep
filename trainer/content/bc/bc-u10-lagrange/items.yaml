@@ -204,3 +204,67 @@ items:
         text: '\(f''''(x) = -\dfrac{1}{4}x^{-3/2}\). Its size is largest at \(x = 4\), where it is \(\dfrac{1}{32}\). The bound is \(\dfrac{1}{32} \cdot \dfrac{1^{2}}{2!} = \dfrac{1}{64}\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_lagrange:s06'}
+  - id: bc-u10-lagrange-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: '\(\left|f''''(x)\right| \le 6\) for every \(x\). The first-degree Maclaurin polynomial for \(f\) is used at \(x = 0.5\). What bound does the Lagrange error bound give for the error?'
+    answer:
+      kind: numeric
+      accept: ['0.75']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '1.5'
+          trap: factorial
+          feedback: 'The bound divides by \(2!\).'
+        - value: '3'
+          trap: degree
+          feedback: 'The distance takes the power 2, one more than the degree.'
+    explanation:
+      - type: paragraph
+        text: 'The bound is \(\dfrac{6 \cdot (0.5)^{2}}{2!} = 0.75\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s07'}
+  - id: bc-u10-lagrange-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The Taylor polynomial of degree 4 for \(f\) is used to estimate \(f(x)\). In the Lagrange error bound, \(M\) is a bound for which derivative of \(f\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The fifth'}]
+          feedback: 'It is one order past the degree of the polynomial.'
+        - id: b
+          correct: false
+          trap: degree
+          content: [{type: paragraph, text: 'The fourth'}]
+          feedback: 'That is the last derivative the polynomial uses. The error takes the next one.'
+        - id: c
+          correct: false
+          trap: degree
+          content: [{type: paragraph, text: 'The sixth'}]
+          feedback: 'That is two orders past the degree.'
+        - id: d
+          correct: false
+          trap: degree
+          content: [{type: paragraph, text: 'The first'}]
+          feedback: 'The first derivative bounds the error of a constant, the polynomial of degree 0.'
+    explanation:
+      - type: paragraph
+        text: 'For degree \(n\), the bound uses \(f^{(n+1)}\). Here that is the fifth derivative.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_lagrange:s08'}

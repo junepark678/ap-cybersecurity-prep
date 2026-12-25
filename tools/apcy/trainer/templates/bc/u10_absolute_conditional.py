@@ -646,3 +646,12 @@ CHECKS = {
         _s08,
     ),
 }
+
+
+def _s09(q) -> Fraction:
+    """Each printed series judged from its terms."""
+    bodies = [read_series(b["tex"]) for b in q.stem if b["type"] == "math-display"]
+    return Fraction(sum(settle(real_term(body), first) == "conditional" for first, body in bodies))
+
+
+CHECKS["s09"] = when_asked(r"How many of these three series converge conditionally\?", _s09)

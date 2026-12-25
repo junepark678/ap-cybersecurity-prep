@@ -266,3 +266,32 @@ items:
         text: 'Its degree is 4.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_taylor_polynomial:s07'}
+  - id: bc-u10-taylor-polynomial-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The second-degree Taylor polynomial for \(f\) about \(x = 1\) is below, and \(g(x) = f\left(x^{2}\right)\). What is the coefficient of \((x-1)^{2}\) in the second-degree Taylor polynomial for \(g\) about \(x = 1\)?'
+      - type: math-display
+        tex: 'P(x) = 3 - 2(x - 1) + 5(x - 1)^{2}'
+    answer:
+      kind: numeric
+      accept: ['18']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '5'
+          trap: chain-lost
+          feedback: 'Putting \(x^{2}\) for \(x\) changes the powers: \(x^{2} - 1 = 2(x-1) + (x-1)^{2}\).'
+        - value: '20'
+          trap: chain-lost
+          feedback: '\(x^{2} - 1\) also holds \((x-1)^{2}\), so the first-degree term of \(P\) adds to this coefficient.'
+    explanation:
+      - type: paragraph
+        text: '\(x^{2} - 1 = 2(x-1) + (x-1)^{2}\). In \(3 - 2\left(x^{2}-1\right) + 5\left(x^{2}-1\right)^{2}\) the terms in \((x-1)^{2}\) are \(-2 + 5 \cdot 4 = 18\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_polynomial:s08'}

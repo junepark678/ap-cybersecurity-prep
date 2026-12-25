@@ -1006,3 +1006,41 @@ CHECKS = {
         _s06,
     ),
 }
+
+
+def _s07(q) -> Fraction:
+    said = plain_text(q.stem)
+    most = int(re.search(r"\\le (\d+)", said)[1])
+    point = Fraction(re.search(r"used at \\\(x = ([\d.]+)\\\)", said)[1])
+    degree = {"first": 1, "second": 2, "third": 3}[re.search(r"The (\w+)-degree", said)[1]]
+    assert re.search(rf"\\left\|f{chr(39) * (degree + 1)}\(x\)", said)
+    product = Fraction(1)
+    for step in range(1, degree + 2):
+        product *= point / step
+    return most * product
+
+
+CHECKS["s07"] = when_asked(
+    r"\\\(\\left\|f''\(x\)\\right\| \\le \d+\\\) for every \\\(x\\\)\. The \w+-degree Maclaurin "
+    r"polynomial for \\\(f\\\) is used at \\\(x = [\d.]+\\\)\. What bound does the Lagrange "
+    r"error bound give for the error\?",
+    _s07,
+)
+
+
+def _s08(q) -> str:
+    degree = int(re.search(r"of degree (\d+)", plain_text(q.stem))[1])
+    names = ["zeroth", "first", "second", "third", "fourth", "fifth", "sixth", "seventh"]
+    (one,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if plain_text(content) == f"The {names[degree + 1]}"
+    ]
+    return one
+
+
+CHECKS["s08"] = when_asked(
+    r"The Taylor polynomial of degree \d+ for \\\(f\\\) is used to estimate \\\(f\(x\)\\\)\. "
+    r"In the Lagrange error bound, \\\(M\\\) is a bound for which derivative of \\\(f\\\)\?",
+    _s08,
+)

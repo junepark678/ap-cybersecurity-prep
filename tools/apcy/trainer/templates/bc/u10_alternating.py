@@ -742,3 +742,12 @@ CHECKS = {
     ),
     "s06": when_asked(r"How many of the five series below converge\?", _s06),
 }
+
+
+def _s07(q) -> Fraction:
+    """Each printed series judged from its terms."""
+    bodies = [read_series(b["tex"]) for b in q.stem if b["type"] == "math-display"]
+    return Fraction(sum(settle(real_term(body), first) != "diverges" for first, body in bodies))
+
+
+CHECKS["s07"] = when_asked(r"How many of these three series converge\?", _s07)

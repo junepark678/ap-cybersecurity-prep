@@ -189,3 +189,32 @@ items:
         text: '\(e^{-x^{2}} = 1 - x^{2} + \cdots\). Integrate term by term and add \(f(0) = 1\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_series_operations:s06'}
+  - id: bc-u10-series-operations-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function below has a Maclaurin series. What number multiplies \(x^{4}\) in it?'
+      - type: math-display
+        tex: 'f(x) = \frac{1}{1 + x^{2}}'
+    answer:
+      kind: numeric
+      accept: ['1']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '-1'
+          trap: chain
+          feedback: 'The term is \(\left(-x^{2}\right)^{2}\), which is positive.'
+        - value: '0'
+          trap: power
+          feedback: '\(x^{4}\) is the square of \(x^{2}\), so this power is in the series.'
+    explanation:
+      - type: paragraph
+        text: 'Put \(-x^{2}\) into \(\dfrac{1}{1-u}\): \(1 - x^{2} + x^{4} - \cdots\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_operations:s07'}

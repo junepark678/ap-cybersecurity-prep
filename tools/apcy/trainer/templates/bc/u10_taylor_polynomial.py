@@ -1401,3 +1401,21 @@ CHECKS = {
         _s04,
     ),
 }
+
+
+def _s08(q) -> Fraction:
+    """P at x squared, expanded about 1: it agrees with g to the second degree."""
+    (tex,) = [b["tex"] for b in q.stem if b["type"] == "math-display"]
+    polynomial = mathread.read_expr(tex.removeprefix("P(x) = "))
+    with mpmath.workdps(40):
+        found = mpmath.taylor(lambda x: polynomial(x=x**2), 1, 2)[2]
+        return Fraction(mpmath.nstr(found, 30)).limit_denominator(10**6)
+
+
+CHECKS["s08"] = when_asked(
+    r"The second-degree Taylor polynomial for \\\(f\\\) about \\\(x = 1\\\) is below, and "
+    r"\\\(g\(x\) = f\\left\(x\^\{2\}\\right\)\\\)\. What is the coefficient of "
+    r"\\\(\(x-1\)\^\{2\}\\\) in the second-degree Taylor polynomial for \\\(g\\\) "
+    r"about \\\(x = 1\\\)\?",
+    _s08,
+)
