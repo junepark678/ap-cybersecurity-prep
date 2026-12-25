@@ -1,0 +1,198 @@
+schema_version: 1
+skill: bc-u10-taylor-series
+items:
+  - id: bc-u10-taylor-series-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For \(x \ne 0\), which function has the series that begins with these terms and keeps their pattern?'
+      - type: math-display
+        tex: '1 - \frac{x^{2}}{3!} + \frac{x^{4}}{5!} - \frac{x^{6}}{7!} + \cdots'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(\dfrac{\sin x}{x}\)'}]
+          feedback: 'The sine series, \(x - \frac{x^{3}}{3!} + \cdots\), divided by \(x\).'
+        - id: b
+          correct: false
+          trap: factorial
+          content: [{type: paragraph, text: '\(\cos x\)'}]
+          feedback: 'The cosine series divides \(x^{2}\) by \(2!\) and \(x^{4}\) by \(4!\).'
+        - id: c
+          correct: false
+          trap: power
+          content: [{type: paragraph, text: '\(\sin x\)'}]
+          feedback: 'The sine series has only odd powers.'
+        - id: d
+          correct: false
+          trap: power
+          content: [{type: paragraph, text: '\(\dfrac{1 - \cos x}{x}\)'}]
+          feedback: 'This one begins with \(\frac{x}{2!}\).'
+    explanation:
+      - type: paragraph
+        text: 'Multiply the terms by \(x\): \(x - \dfrac{x^{3}}{3!} + \dfrac{x^{5}}{5!} - \cdots\) is the series for \(\sin x\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_series:s01'}
+  - id: bc-u10-taylor-series-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is given by the series below. What is \(\pi f\left(\frac{\pi}{6}\right)\)?'
+      - type: math-display
+        tex: 'f(x) = \sum_{n=0}^{\infty} \frac{(-1)^{n} x^{2n}}{(2n+1)!}'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '0.5'
+          trap: power
+          feedback: 'That is \(\sin\left(\frac{\pi}{6}\right)\). The powers here are one less than in the sine series, so \(f(x)\) is not \(\sin x\).'
+    explanation:
+      - type: paragraph
+        text: '\(x f(x)\) is the sine series, so \(f(x) = \dfrac{\sin x}{x}\) for \(x \ne 0\). Then \(\pi f\left(\frac{\pi}{6}\right) = \pi \cdot \dfrac{1}{2} \cdot \dfrac{6}{\pi} = 3\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_series:s02'}
+  - id: bc-u10-taylor-series-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'What is the value of this series?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{\left(\ln 5\right)^{n}}{n!}'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '5'
+          trap: first-index
+          feedback: 'That counts the term with \(n = 0\), which is 1. The sum starts at \(n = 1\).'
+    explanation:
+      - type: paragraph
+        text: 'The series for \(e^{x}\) starts at \(n = 0\) with the term 1. So the sum is \(e^{\ln 5} - 1 = 4\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_series:s03'}
+  - id: bc-u10-taylor-series-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The first four nonzero terms of the Maclaurin series for \(\sin x\) make a Taylor polynomial. What is its degree?'
+    answer:
+      kind: numeric
+      accept: ['7']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '4'
+          trap: power
+          feedback: '4 is the number of terms. The sine series has only odd powers.'
+        - value: '9'
+          trap: first-index
+          feedback: 'That is the degree with a fifth term.'
+        - value: '5'
+          trap: first-index
+          feedback: 'That is the degree with only three terms.'
+    explanation:
+      - type: paragraph
+        text: 'The terms have \(x\), \(x^{3}\), \(x^{5}\) and \(x^{7}\), so the degree is 7.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_series:s04'}
+  - id: bc-u10-taylor-series-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which function is the sum of this series?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{x^{2n}}{(2n)!}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(\dfrac{e^{x} + e^{-x}}{2} - 1\)'}]
+          feedback: 'Adding the two series cancels the odd powers, and the term 1 is taken away.'
+        - id: b
+          correct: false
+          trap: first-index
+          content: [{type: paragraph, text: '\(\dfrac{e^{x} + e^{-x}}{2}\)'}]
+          feedback: 'That series also has the term 1, from \(n = 0\).'
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: '\(\cos x - 1\)'}]
+          feedback: 'The signs of the cosine series alternate. These terms are all added.'
+        - id: d
+          correct: false
+          trap: factorial
+          content: [{type: paragraph, text: '\(e^{x^{2}} - 1\)'}]
+          feedback: 'Its terms are \(\frac{x^{2n}}{n!}\), not divided by \((2n)!\).'
+    explanation:
+      - type: paragraph
+        text: '\(e^{x} + e^{-x}\) is \(2\left(1 + \dfrac{x^{2}}{2!} + \dfrac{x^{4}}{4!} + \cdots\right)\). Halve it and take away 1.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_series:s05'}
+  - id: bc-u10-taylor-series-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of these is the Maclaurin series for \(\cos x\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The series \(\sum_{n=0}^{\infty} \frac{(-1)^{n} x^{2n}}{(2n)!}\)'}]
+          feedback: 'Even powers, their factorials and alternating signs.'
+        - id: b
+          correct: false
+          trap: power
+          content: [{type: paragraph, text: 'The series \(\sum_{n=0}^{\infty} \frac{(-1)^{n} x^{2n+1}}{(2n+1)!}\)'}]
+          feedback: 'That is the sine series.'
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: 'The series \(\sum_{n=0}^{\infty} \frac{x^{2n}}{(2n)!}\)'}]
+          feedback: 'The signs of the cosine series alternate.'
+        - id: d
+          correct: false
+          trap: factorial
+          content: [{type: paragraph, text: 'The series \(\sum_{n=0}^{\infty} \frac{(-1)^{n} x^{2n}}{n!}\)'}]
+          feedback: 'Each power is divided by the factorial of that power, \((2n)!\).'
+    explanation:
+      - type: math-display
+        tex: '\cos x = 1 - \frac{x^{2}}{2!} + \frac{x^{4}}{4!} - \cdots'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_taylor_series:s06'}
