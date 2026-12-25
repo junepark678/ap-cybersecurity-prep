@@ -1,0 +1,176 @@
+schema_version: 1
+skill: bc-u10-alt-error
+items:
+  - id: bc-u10-alt-error-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The Maclaurin polynomial of degree 3 for \(f\) is used to estimate \(f(0.5)\). Which statement about bounding the error is correct?'
+      - type: math-display
+        tex: 'f(x) = e^{x}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The Lagrange bound can be used. The alternating series error bound cannot, since the terms are all positive.'}]
+          feedback: 'At \(x = 0.5\) every term is positive, so the terms left out all add to the error.'
+        - id: b
+          correct: false
+          trap: hypotheses
+          content: [{type: paragraph, text: 'The error is at most the first term left out, by the alternating series error bound.'}]
+          feedback: 'That bound needs signs that alternate. Here the error is larger than the first term left out.'
+        - id: c
+          correct: false
+          trap: term-used
+          content: [{type: paragraph, text: 'The error is at most the last term used, by the alternating series error bound.'}]
+          feedback: 'The signs do not alternate, and the last term used is not what that bound takes.'
+        - id: d
+          correct: false
+          trap: hypotheses
+          content: [{type: paragraph, text: 'No bound can be given, since the series of this function does not alternate.'}]
+          feedback: 'The Lagrange bound does not need alternating signs.'
+    explanation:
+      - type: paragraph
+        text: '\(e^{0.5} = 1 + 0.5 + \dfrac{0.5^{2}}{2!} + \dfrac{0.5^{3}}{3!} + \dots\). All terms are positive, so the first term left out is less than the whole error. Use the Lagrange bound.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_alt_error:s01'}
+  - id: bc-u10-alt-error-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(S\) be the sum of the series below and \(S_{N}\) the sum of its first \(N\) terms. What is the least \(N\) for which \(S_{N}\) is less than \(S\) and the alternating series error bound is less than \(0.004\)?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^{2}}'
+    answer:
+      kind: numeric
+      accept: ['16']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '15'
+          trap: direction
+          feedback: 'The bound is small enough, but term 16 is negative, so \(S_{15}\) is greater than \(S\).'
+        - value: '17'
+          trap: term-used
+          feedback: '\(S_{17}\) is greater than \(S\), and fewer terms will do.'
+    explanation:
+      - type: paragraph
+        text: 'The bound is \(\dfrac{1}{(N+1)^{2}} < 0.004\), so \((N+1)^{2} > 250\) and \(N \ge 15\). \(S_{N}\) is below \(S\) when term \(N+1\) is positive, which needs \(N\) even. The least is 16.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_alt_error:s02'}
+  - id: bc-u10-alt-error-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The sum of the first 3 terms of the series below is \(0.375\). By the alternating series error bound, what is the least value that the sum of the series can have?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{2^{n}}'
+    answer:
+      kind: numeric
+      accept: ['0.3125']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '0.4375'
+          trap: direction
+          feedback: 'The fourth term is negative, so the sum is below 0.375, not above it.'
+        - value: '0.25'
+          trap: term-used
+          feedback: 'The bound is the fourth term, not the third.'
+    explanation:
+      - type: paragraph
+        text: 'The first term left out is \(-\dfrac{1}{16}\). So the sum is below \(0.375\), by at most \(0.0625\). The least it can be is \(0.3125\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_alt_error:s03'}
+  - id: bc-u10-alt-error-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'In \(\sum (-1)^{n+1} b_{n}\) each \(b_{n}\) is positive. What must be known about the \(b_{n}\) for the first term left out to bound the error?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'They decrease to 0.'}]
+          feedback: 'Both are needed: each size at most the one before, and a limit of 0.'
+        - id: b
+          correct: false
+          trap: hypotheses
+          content: [{type: paragraph, text: 'They are all less than 1.'}]
+          feedback: 'A bound on the sizes does not even give a sum.'
+        - id: c
+          correct: false
+          trap: hypotheses
+          content: [{type: paragraph, text: 'They go to 0, in any order.'}]
+          feedback: 'If the sizes rise and fall, the error can be larger than the next term.'
+        - id: d
+          correct: false
+          trap: hypotheses
+          content: [{type: paragraph, text: 'They decrease, whatever their limit.'}]
+          feedback: 'If the sizes do not go to 0, the series has no sum.'
+    explanation:
+      - type: paragraph
+        text: 'The bound is part of the alternating series test, so it needs the same conditions: \(b_{n}\) decreasing with limit 0.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_alt_error:s04'}
+  - id: bc-u10-alt-error-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(P\) be the value at \(x = -0.5\) of the Maclaurin polynomial of degree 3 for \(f\). Which statement follows?'
+      - type: math-display
+        tex: 'f(x) = \sin x'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(P\) is greater than \(f(-0.5)\), by at most \(\dfrac{(0.5)^{5}}{5!}\).'}]
+          feedback: 'At \(x = -0.5\) the first term left out is \(-\dfrac{(0.5)^{5}}{5!}\), so the true value is below \(P\).'
+        - id: b
+          correct: false
+          trap: direction
+          content: [{type: paragraph, text: '\(P\) is less than \(f(-0.5)\), by at most \(\dfrac{(0.5)^{5}}{5!}\).'}]
+          feedback: 'For a negative \(x\), \(x^{5}\) is negative, so the sign is the other one.'
+        - id: c
+          correct: false
+          trap: term-used
+          content: [{type: paragraph, text: '\(P\) is greater than \(f(-0.5)\), by at most \(\dfrac{(0.5)^{3}}{3!}\).'}]
+          feedback: 'That is the last term used.'
+        - id: d
+          correct: false
+          trap: term-used
+          content: [{type: paragraph, text: '\(P\) is less than \(f(-0.5)\), by at most \(\dfrac{(0.5)^{3}}{3!}\).'}]
+          feedback: 'That is the last term used, and the sign is the other one.'
+    explanation:
+      - type: paragraph
+        text: 'The series at \(x = -0.5\) is \(-0.5 + \dfrac{(0.5)^{3}}{3!} - \dfrac{(0.5)^{5}}{5!} + \dots\). The signs alternate and the sizes decrease. The first term left out is negative, so \(f(-0.5) < P\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_alt_error:s05'}
