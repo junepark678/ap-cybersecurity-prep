@@ -230,7 +230,11 @@ def _sum_of_sizes(size: Callable) -> bool:
     found = _p_series(size, _FAR)
     if found is not None:
         return found
-    if any(size(m + 1) >= size(m) for m in (20, 30, 1000, 10**6)):
+    # Terms that are still rising this far out do not go to 0.
+    if size(10**60) >= size(10**30):
+        return False
+    # Far out: a power of ln n over n rises for a long while before it falls.
+    if any(size(m + 1) >= size(m) for m in (10**30, 10**40, 10**60)):
         raise ValueError("the terms do not fall, so they cannot be condensed")
 
     def condensed(k: int):
@@ -238,9 +242,10 @@ def _sum_of_sizes(size: Callable) -> bool:
 
     k = 10**4
     ratio = condensed(k + 1) / condensed(k)
-    if ratio < mpmath.mpf("0.99"):
+    # A power of k gives a ratio within a few ten-thousandths of 1, and a geometric one does not.
+    if ratio < mpmath.mpf("0.999"):
         return True
-    if ratio > mpmath.mpf("1.01"):
+    if ratio > mpmath.mpf("1.001"):
         return False
     found = _p_series(condensed, (10**7, 10**9))
     if found is None:

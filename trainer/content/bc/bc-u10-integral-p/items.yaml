@@ -1,0 +1,188 @@
+schema_version: 1
+skill: bc-u10-integral-p
+items:
+  - id: bc-u10-integral-p-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The integral test is to be used on the sum of \(f(n)\) from \(n = 1\) on, with \(f\) below. Which condition of the test does \(f\) fail for \(x \ge 1\)?'
+      - type: math-display
+        tex: 'f(x) = \dfrac{2 + \sin x}{x^{2}}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'It does not stay decreasing.'}]
+          feedback: 'The sine makes the top rise and fall, and for large \(x\) that outweighs the slow change of \(x^{2}\), so \(f\) goes up and down.'
+        - id: b
+          correct: false
+          trap: conditions
+          content: [{type: paragraph, text: 'It is not positive.'}]
+          feedback: 'The top is at least 1 and the bottom is positive, so \(f(x) > 0\).'
+        - id: c
+          correct: false
+          trap: conditions
+          content: [{type: paragraph, text: 'It is not continuous.'}]
+          feedback: 'The top and bottom are continuous, and the bottom is not 0 for \(x \ge 1\).'
+        - id: d
+          correct: false
+          trap: conditions
+          content: [{type: paragraph, text: 'It does not go to 0.'}]
+          feedback: 'The top is at most 3 while the bottom grows without bound, so \(f(x) \to 0\).'
+    explanation:
+      - type: paragraph
+        text: 'The test asks for a continuous, positive and decreasing \(f\). This one is not decreasing, so the test cannot be used. The series still converges: its terms are at most \(\dfrac{3}{n^{2}}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_integral_p:s01'}
+  - id: bc-u10-integral-p-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For \(x \ge 1\) the function \(f\) is continuous, positive and decreasing, \(a_{n} = f(n)\), and the integral below has the value shown. Which statement must be true?'
+      - type: math-display
+        tex: '\int_{1}^{\infty} f(x)\,dx = 4'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The sum of the \(a_{n}\) converges, and the number 4 is not its sum.'}]
+          feedback: 'The test shares only the verdict. Each term \(a_{n}\) is at least the area under \(f\) from \(n\) to \(n+1\), and the terms add to more than 4.'
+        - id: b
+          correct: false
+          trap: conditions
+          content: [{type: paragraph, text: 'The sum of the \(a_{n}\) converges, and its sum is 4.'}]
+          feedback: 'The test says that the series and the integral converge together. It does not say that they are equal.'
+        - id: c
+          correct: false
+          trap: conditions
+          content: [{type: paragraph, text: 'The sum of the \(a_{n}\) converges, and its sum is less than 4.'}]
+          feedback: 'The rectangles of height \(a_{n}\) on the intervals from \(n\) to \(n+1\) cover the area under \(f\), so the sum is not less than 4.'
+        - id: d
+          correct: false
+          trap: conditions
+          content: [{type: paragraph, text: 'The sum of the \(a_{n}\) diverges, although the integral is finite.'}]
+          feedback: 'All the conditions hold, so a finite integral means that the series converges.'
+    explanation:
+      - type: paragraph
+        text: 'The integral test gives a verdict and not a value. For \(f(x) = \dfrac{4}{x^{2}}\) the integral is 4, and the sum of \(\dfrac{4}{n^{2}}\) is more than 6.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_integral_p:s02'}
+  - id: bc-u10-integral-p-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For how many positive integers \(k\) does this series converge?'
+      - type: math-display
+        tex: '\sum_{n=2}^{\infty} \frac{n^{k-5}}{(\ln n)^{k}}'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '3'
+          trap: log-factor
+          feedback: 'At \(k = 4\) the term is 1 over \(n (\ln n)^{4}\), which converges, since the power of \(\ln n\) is above 1.'
+        - value: '5'
+          trap: log-factor
+          feedback: 'At \(k = 5\) the power of \(n\) is 0, and a power of \(\ln n\) alone on the bottom does not give a sum.'
+    explanation:
+      - type: paragraph
+        text: 'For \(k < 4\) the power of \(n\) on the bottom is above 1, so it converges. At \(k = 4\) the term is \(\dfrac{1}{n (\ln n)^{4}}\), which converges by the integral test. For \(k \ge 5\) the terms do not fall fast enough. So \(k\) is 1, 2, 3 or 4.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_integral_p:s03'}
+  - id: bc-u10-integral-p-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'How many of the five series below converge?'
+      - type: math-display
+        tex: '\sum_{n=2}^{\infty} \frac{1}{n^{1.01}}'
+      - type: math-display
+        tex: '\sum_{n=2}^{\infty} \frac{1}{n^{0.99}}'
+      - type: math-display
+        tex: '\sum_{n=2}^{\infty} \frac{1}{n \ln n}'
+      - type: math-display
+        tex: '\sum_{n=2}^{\infty} \frac{1}{n (\ln n)^{2}}'
+      - type: math-display
+        tex: '\sum_{n=2}^{\infty} \frac{\ln n}{n^{2}}'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '4'
+          trap: log-factor
+          feedback: 'One logarithm on the bottom is not enough: the sum of 1 over \(n \ln n\) diverges.'
+        - value: '2'
+          trap: log-factor
+          feedback: 'A logarithm on top does not stop \(\dfrac{\ln n}{n^{2}}\) from converging, and \(\dfrac{1}{n (\ln n)^{2}}\) converges too.'
+    explanation:
+      - type: paragraph
+        text: 'The first converges and the second does not, since \(1.01 > 1\) and \(0.99 < 1\). With \(u = \ln n\), the third behaves like the harmonic series and the fourth like the sum of \(\dfrac{1}{u^{2}}\). The fifth converges, since the power of \(n\) wins.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_integral_p:s04'}
+  - id: bc-u10-integral-p-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Call the first series below P and the second Q. Which statement is true?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{1}{n}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'P diverges and Q converges.'}]
+          feedback: 'P is the harmonic series. In Q the signs alternate and the sizes fall to 0.'
+        - id: b
+          correct: false
+          trap: p-boundary
+          content: [{type: paragraph, text: 'P converges and Q diverges.'}]
+          feedback: 'P is the p-series with exponent 1, which diverges.'
+        - id: c
+          correct: false
+          trap: p-boundary
+          content: [{type: paragraph, text: 'Both P and Q converge.'}]
+          feedback: 'The terms of P go to 0, but its partial sums grow without bound.'
+        - id: d
+          correct: false
+          trap: conditions
+          content: [{type: paragraph, text: 'Both P and Q diverge.'}]
+          feedback: 'The signs of Q let its terms cancel, so it does not behave like P.'
+    explanation:
+      - type: paragraph
+        text: 'The harmonic series diverges. With alternating signs and sizes that fall to 0, the same terms give a sum.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_integral_p:s05'}

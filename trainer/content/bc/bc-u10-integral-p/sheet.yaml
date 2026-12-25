@@ -1,0 +1,55 @@
+schema_version: 1
+skill: bc-u10-integral-p
+rev: 1
+title: The integral test and p-series
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'Look at the power of \(n\) the term falls like. The sum of \(\dfrac{1}{n^{p}}\) converges when \(p > 1\) and diverges when \(p \le 1\). At power exactly 1, a logarithm decides: \(\dfrac{1}{n (\ln n)^{p}}\) converges when \(p > 1\). Before using the integral test, check that \(f\) is continuous, positive and decreasing.'
+  - type: math-display
+    tex: '\sum \frac{1}{n^{p}} \text{ converges} \iff p > 1'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For which values of \(p\) does the series below converge?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{n^{2}}{\left(n^{3} + 4\right)^{p}}'
+    steps:
+      - do: [{type: paragraph, text: 'Far out the term behaves like \(\dfrac{1}{n^{3p-2}}\).'}]
+        why: 'The added 4 does not change how fast the bottom grows.'
+      - do: [{type: paragraph, text: 'Ask for an exponent above 1: \(3p - 2 > 1\).'}]
+        why: 'At exactly 1 the term behaves like the harmonic one.'
+    answer: [{type: math-display, tex: 'p > 1'}]
+  - prompt:
+      - type: paragraph
+        text: 'Which of these series converges?'
+      - type: paragraph
+        text: '1. \(\sum_{n=2}^{\infty} \dfrac{1}{n \ln n}\)'
+      - type: paragraph
+        text: '2. \(\sum_{n=2}^{\infty} \dfrac{\ln n}{n^{3/2}}\)'
+      - type: paragraph
+        text: '3. \(\sum_{n=2}^{\infty} \dfrac{n}{n^{2} + 3}\)'
+      - type: paragraph
+        text: '4. \(\sum_{n=2}^{\infty} \dfrac{\sqrt{n}}{n + 5}\)'
+    steps:
+      - do: [{type: paragraph, text: 'Choice 1: with \(u = \ln n\) the integral is \(\int \dfrac{du}{u}\), which grows without bound.'}]
+        why: 'One logarithm is not enough at power 1.'
+      - do: [{type: paragraph, text: 'Choice 2: \(\ln n\) grows more slowly than any power, so the term falls faster than \(\dfrac{1}{n^{5/4}}\).'}]
+        why: 'The power of \(n\) wins over the logarithm.'
+      - do: [{type: paragraph, text: 'Choice 3: it behaves like \(\dfrac{1}{n}\), so it diverges.'}]
+        why: 'The difference of the degrees is exactly 1.'
+      - do: [{type: paragraph, text: 'Choice 4: it behaves like \(\dfrac{1}{\sqrt{n}}\), so it diverges.'}]
+        why: 'The exponent is below 1.'
+    answer: [{type: paragraph, text: 'Choice 2'}]
+traps:
+  - id: p-boundary
+    wrong: 'Count the exponent 1 as enough.'
+    right: 'At \(p = 1\) the series is harmonic and diverges. The exponent has to be above 1.'
+  - id: conditions
+    wrong: 'Use the integral test without checking the function, or take the integral''s value for the sum.'
+    right: 'Check continuous, positive and decreasing. The test gives a verdict, not a sum.'
+  - id: log-factor
+    wrong: 'Ignore a logarithm at power 1, or let it decide when the power of \(n\) already does.'
+    right: 'A power of \(n\) above 1 wins over any logarithm. At power 1 the logarithm needs a power above 1.'
+checks: [bc-u10-integral-p-s03, bc-u10-integral-p-s01]
+see_also: []
