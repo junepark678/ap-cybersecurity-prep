@@ -7,8 +7,10 @@ over the app, and keeps your progress, only when it is signed with that same key
 on the phone. Only what has already reached your synced folder survives.
 
 Run these on the computer, in a checkout of this repository, in your desktop
-session. You need rootless Podman, the Android SDK, a JDK, Node, `openssl`,
-`secret-tool`, `busctl` and a running keyring (KDE Wallet or GNOME Keyring).
+session. You need rootless Podman, the Android SDK with `build-tools` 36.0.0 and
+`platform-tools` under `ANDROID_HOME` (default `~/Android/Sdk`), a JDK, Node,
+`openssl`, `gpg`, `secret-tool`, `busctl` and a running keyring (KDE Wallet or
+GNOME Keyring).
 
 ## Once: the key
 
@@ -37,28 +39,45 @@ Names of your own stay on your computer: do not put them in the repository.
 
 ```sh
 secret-tool lookup application dev.apcyprep.practice use android-release-signing \
-  | gpg --symmetric --cipher-algo AES256 -o trainer-signing-key.gpg
+  | gpg --symmetric --cipher-algo AES256 -o ~/trainer-signing-key.gpg
 ```
+
+Then check the file. A backup of nothing, from a locked keyring or other
+attributes, looks the same as a good one:
+
+```sh
+gpg -d ~/trainer-signing-key.gpg | openssl x509 -noout -fingerprint -sha256 \
+  | sed 's/^.*=//' | tr -d ':' | tr 'A-F' 'a-f'
+```
+
+It must print the `certificateSha256` in `app/src-tauri/android-signing.json`.
+If it does not, there is no backup yet.
 
 Keep `trainer-signing-key.gpg` and its passphrase away from this computer, on a
 USB stick or in your password manager. Never put it in the repository or in the
 synced folder. Without the key there are no more updates.
 
-To restore it on a new computer, into a keyring that has no such entry yet:
+To restore it on a new computer, into a keyring that has no such entry yet. It
+stores nothing if the file does not decrypt:
 
 ```sh
-gpg -d trainer-signing-key.gpg | secret-tool store --label='Trainer Android release key' \
-  application dev.apcyprep.practice use android-release-signing
+key=$(gpg -d ~/trainer-signing-key.gpg) && [ -n "$key" ] &&
+  printf '%s\n' "$key" | secret-tool store --label='Trainer Android release key' \
+    application dev.apcyprep.practice use android-release-signing
+unset key
 ```
 
 ## Build and sign
 
 ```sh
-tools/android.sh image    # first time, and when the pinned tools change
-tools/android.sh fetch    # first time, and when dependencies change
-tools/android.sh build
-tools/android.sh sign
+# The first time, and when the pinned tools or the dependencies change:
+tools/android.sh image && tools/android.sh fetch
+# For each release:
+tools/android.sh build && tools/android.sh sign
 ```
+
+`sign` takes what a finished `build` of the commit checked out now left, with no
+uncommitted changes.
 
 `sign` prints the certificate it is about to use, and checks each APK after
 signing it. To have it refuse any other key than one you name, add
@@ -95,9 +114,15 @@ version code that was published.
 
 ## Update
 
-Get the newer commit, then the same three steps: `build`, `sign`, and `publish`
-(or `publish --folder`, and open the new APK on the phone). Android installs it
-over the old app: progress, the chosen folder and an unfinished set stay.
+Get the newer commit, then:
+
+```sh
+tools/android.sh build && tools/android.sh sign && tools/android.sh publish
+```
+
+or end with `publish --folder` and open the new APK on the phone. Android
+installs it over the old app: progress, the chosen folder and an unfinished set
+stay.
 
 If Android says the app is not installed, or `publish` says another key signed
 the one on the phone, stop. Do not uninstall: check that you signed with your

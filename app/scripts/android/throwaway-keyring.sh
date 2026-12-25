@@ -2,8 +2,9 @@
 # Runs a command beside a keyring of its own (#544): a new home, a new D-Bus
 # session and GNOME Keyring in it, all removed afterwards. The command starts
 # from an empty environment, so it cannot reach the keyring of your session.
-# For trials of `tools/android.sh keygen` and `sign --test`, never for the key
-# the app is released with: that keyring is gone when the command ends.
+# For the signing tests (sign.test.mjs), never for the key the app is released
+# with: that keyring is gone when the command ends. `keygen` and `sign --test`
+# work there only in a checkout with no committed fingerprint.
 # Usage: app/scripts/android/throwaway-keyring.sh COMMAND [ARG...]
 set -euo pipefail
 

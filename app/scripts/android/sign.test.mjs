@@ -1,13 +1,14 @@
-// sign.sh (#544) against a throwaway GNOME Keyring and the real keytool and
-// apksigner. Every run of sign.sh goes through throwaway-keyring.sh, which
+// sign.sh (#544) against a throwaway GNOME Keyring and the real openssl and
+// apksigner. Every `keygen` and `sign` goes through throwaway-keyring.sh, which
 // starts from an empty environment: the keyring of this session is never asked.
-// Every key here is made for the test. Needs the Android SDK, a JDK, openssl,
-// gnome-keyring, secret-tool and busctl, so it
-// is run by hand, from app/: node --test scripts/android/sign.test.mjs
+// `publish`, which asks no keyring, is run directly. Every key here is made for
+// the test. Needs the Android SDK, a JDK, openssl, gpg, gnome-keyring,
+// secret-tool and busctl, so it is run by hand, from app/:
+// node --test scripts/android/sign.test.mjs
 
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
@@ -58,7 +59,7 @@ function checkout({ certificateSha256 = '', lastPublishedVersionCode = 0 } = {})
   const signing = join(root, 'app', 'src-tauri', 'android-signing.json');
   const commit = value => writeFileSync(signing, JSON.stringify(value));
   commit({ certificateSha256, lastPublishedVersionCode });
-  return { sign, signing, commit, committed: () => JSON.parse(readFileSync(signing, 'utf8')), cache: join(root, 'cache') };
+  return { root, sign, signing, commit, committed: () => JSON.parse(readFileSync(signing, 'utf8')), cache: join(root, 'cache') };
 }
 
 /** `body` in bash beside a fresh keyring, with `$SIGN` the checkout's script. */
@@ -243,13 +244,16 @@ test('a locked keyring or a missing entry ends with a message and changes nothin
   const run = beside(repo, `$SIGN keygen >/dev/null; $SIGN sign --test ${unsigned} >/dev/null
     before=$(sha256sum ${repo.cache}/signed/*)
     $SIGN sign --test --entry service=nowhere ${unsigned}; echo "missing:$?"
+    printf '' | secret-tool store --label=example case empty
+    $SIGN sign --test --entry case=empty ${unsigned}; echo "empty:$?"
     ${LOCK}
     $SIGN sign --test ${unsigned}; echo "sign:$?"
     $SIGN keygen; echo "keygen:$?"
     [ "$(sha256sum ${repo.cache}/signed/*)" = "$before" ] && echo untouched`);
-  assert.match(run.out, /missing:1\nsign:1\nkeygen:1\nuntouched/, run.all);
+  assert.match(run.out, /missing:1\nempty:1\nsign:1\nkeygen:1\nuntouched/, run.all);
+  assert.match(run.err, /or the entry is empty \(a restore that failed leaves one/);
   assert.match(run.err, /no keyring entry has the signing key's attributes.*Nothing was changed/);
-  assert.match(run.err, /did not give the key: it is locked, or the prompt was dismissed.*Nothing was changed/);
+  assert.match(run.err, /did not give the key: it is locked, the prompt was dismissed.*Nothing was changed/);
   assert.match(run.err, /the keyring is locked\. Unlock it and run keygen again/);
 });
 
@@ -318,6 +322,63 @@ test('when apksigner fails or the command is interrupted, no half file and no li
   }
 });
 
+test('sign takes from out only what a finished build of this commit, from committed files, left there', () => {
+  const repo = checkout();
+  // The real tools/android.sh, with a podman that stands in for the container: it puts $APKS into /out, or fails.
+  const scripts = join(repo.root, 'app', 'scripts', 'android');
+  mkdirSync(join(repo.root, 'tools'));
+  copyFileSync(join(HERE, '..', '..', '..', 'tools', 'android.sh'), join(repo.root, 'tools', 'android.sh'));
+  chmodSync(join(repo.root, 'tools', 'android.sh'), 0o755);
+  for (const name of ['Containerfile', 'downloads.sha256', 'debs.sha256']) copyFileSync(join(HERE, name), join(scripts, name));
+  writeFileSync(join(repo.root, 'app', 'source'), 'one');
+  writeFileSync(join(repo.root, 'elsewhere'), 'one');
+  const git = (...args) => execFileSync('git', ['-C', repo.root, ...args], {
+    env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.invalid', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.invalid' },
+  });
+  git('add', 'app', 'tools', 'elsewhere');
+  git('commit', '-qm', 'one');
+
+  const built = mkdtempSync(join(scratch, 'built-'));
+  copyFileSync(apk('built-arm64.apk'), join(built, 'app-arm64-release-unsigned.apk'));
+  copyFileSync(apk('built-x86_64.apk', { abi: 'x86_64' }), join(built, 'app-x86_64-release-unsigned.apk'));
+  const shims = mkdtempSync(join(scratch, 'podman-'));
+  script(join(shims, 'podman'), `[ "$1" = run ] || exit 0
+[ -z "\${FAIL:-}" ] || exit 7
+for a in "$@"; do case $a in *:/out) cp "$APKS"/* "\${a%:/out}/" ;; esac; done`);
+  const build = (env = {}) => spawnSync(join(repo.root, 'tools', 'android.sh'), ['build'], {
+    encoding: 'utf8',
+    env: { PATH: `${shims}:${process.env.PATH}`, HOME: process.env.HOME, APCY_ANDROID_CACHE: repo.cache, APKS: built, ...env },
+  });
+  const sign = () => beside(repo, `$SIGN keygen >/dev/null; $SIGN sign --test`);
+  const refused = why => {
+    const run = sign();
+    assert.equal(run.status, 1, run.all);
+    assert.match(run.err, why);
+    assert.deepEqual(signed(repo), []);
+  };
+
+  // APKs that lie in out without a record, as a failed build could leave them.
+  mkdirSync(join(repo.cache, 'out'), { recursive: true });
+  execFileSync('cp', ['-r', `${built}/.`, join(repo.cache, 'out')]);
+  refused(/no finished build is recorded .*: run tools\/android\.sh build/);
+  assert.equal(build({ FAIL: '1' }).status, 7);
+  refused(/no finished build is recorded/);
+
+  // Uncommitted outside app/ counts too, the signing file does not.
+  writeFileSync(join(repo.root, 'elsewhere'), 'two');
+  assert.equal(build().status, 0);
+  refused(/built with uncommitted changes: commit or undo them, then run tools\/android\.sh build/);
+  git('commit', '-qam', 'two');
+  refused(/were built from commit [0-9a-f]{9}, not the checked-out [0-9a-f]{9}: run tools\/android\.sh build/);
+
+  repo.commit({ certificateSha256: '', lastPublishedVersionCode: 1 });
+  const done = build();
+  assert.equal(done.status, 0, done.stderr);
+  const run = sign();
+  assert.equal(run.status, 0, run.all);
+  assert.equal(signed(repo).filter(name => name.endsWith('TEST-KEY.apk')).length, 2);
+});
+
 /** A checkout with a release in its cache, signed by the key whose fingerprint it commits. */
 function released(code) {
   const repo = checkout();
@@ -336,6 +397,18 @@ test('publish to a folder puts a file under its final name only when it is whole
     encoding: 'utf8',
     env: { PATH: process.env.PATH, HOME: process.env.HOME, ANDROID_HOME: SDK, APCY_ANDROID_CACHE: repo.cache, ...env },
   });
+
+  // A build after the last sign: what that signed is not what is in out now.
+  const newer = join(repo.cache, 'out', 'app-arm64-release-unsigned.apk');
+  mkdirSync(join(repo.cache, 'out'));
+  writeFileSync(newer, 'a newer build');
+  utimesSync(newer, new Date(), new Date(Date.now() + 60_000));
+  const stale = run({});
+  assert.equal(stale.status, 1);
+  assert.match(stale.stderr, /built after the last sign: run tools\/android\.sh sign/);
+  assert.ok(!existsSync(app));
+  assert.equal(repo.committed().lastPublishedVersionCode, 0);
+  utimesSync(newer, new Date(), new Date(Date.now() - 3_600_000));
 
   // A copy that stops half way leaves neither name, and no part of it.
   const shims = mkdtempSync(join(scratch, 'cp-'));

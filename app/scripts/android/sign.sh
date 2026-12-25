@@ -40,6 +40,18 @@ fail() {
   exit 1
 }
 
+# The APKs in out are signed only as a finished build of this commit left them.
+check_built() {
+  local head changed now
+  [ -f "$CACHE/out/built-from" ] && read -r head changed < "$CACHE/out/built-from" ||
+    fail "no finished build is recorded in $CACHE/out: run tools/android.sh build"
+  now=$(git -C "$ROOT" rev-parse HEAD)
+  [ "$head" = "$now" ] ||
+    fail "the APKs in $CACHE/out were built from commit ${head:0:9}, not the checked-out ${now:0:9}: run tools/android.sh build"
+  [ -z "$changed" ] ||
+    fail "the APKs in $CACHE/out were built with uncommitted changes: commit or undo them, then run tools/android.sh build"
+}
+
 usage() {
   cat >&2 << 'TEXT'
 usage: tools/android.sh keygen
@@ -103,7 +115,7 @@ open_key() {
     fail "$found keyring entries have these attributes. Name attributes that only your key has. Nothing was changed."
   # A locked keyring asks to be unlocked here.
   KEY_TEXT=$(secret-tool lookup "$@") && [ -n "$KEY_TEXT" ] ||
-    fail "the keyring did not give the key: it is locked, or the prompt was dismissed. Unlock it and run this again. Nothing was changed."
+    fail "the keyring did not give the key: it is locked, the prompt was dismissed, or the entry is empty (a restore that failed leaves one: remove it and restore again, docs/android.md). Nothing was changed."
   if [ "$(key_text | grep -c -e '^-----BEGIN ')" != 2 ] ||
     [ "$(key_text | grep -c -e '^-----BEGIN PRIVATE KEY-----')" != 1 ] ||
     [ "$(key_text | grep -c -e '^-----BEGIN CERTIFICATE-----')" != 1 ]; then
@@ -168,7 +180,13 @@ Certificate SHA-256: $(printf '%s\n' "$certificate" | openssl x509 -noout -finge
    only uninstalled, and that deletes the progress on the phone.
 
      secret-tool lookup ${ATTRIBUTES[*]} \\
-       | gpg --symmetric --cipher-algo AES256 -o trainer-signing-key.gpg
+       | gpg --symmetric --cipher-algo AES256 -o ~/trainer-signing-key.gpg
+
+   Then check that the file holds the key, as a backup of nothing looks the
+   same. This must print the certificate SHA-256 above:
+
+     gpg -d ~/trainer-signing-key.gpg | openssl x509 -noout -fingerprint -sha256 \\
+       | sed 's/^.*=//' | tr -d ':' | tr 'A-F' 'a-f'
 
    Keep trainer-signing-key.gpg and its passphrase away from this computer: on a
    USB stick or in your password manager. Never put it in this repository or in
@@ -237,7 +255,10 @@ sign() {
     done < "$ENTRY_FILE"
   fi
   [ ${#entry[@]} != 0 ] || entry=("${ATTRIBUTES[@]}")
-  [ ${#apks[@]} != 0 ] || apks=("$CACHE"/out/app-{arm64,x86_64}-release-unsigned.apk)
+  if [ ${#apks[@]} = 0 ]; then
+    check_built
+    apks=("$CACHE"/out/app-{arm64,x86_64}-release-unsigned.apk)
+  fi
   committed=$(signing certificateSha256)
   published=$(signing lastPublishedVersionCode)
   [ -z "$trial" ] || [ -z "$committed" ] ||
@@ -292,6 +313,8 @@ sign() {
 signed_apk() {
   local name
   if [ -f "$CACHE/signed/latest" ]; then
+    [[ ! $CACHE/out/app-$1-release-unsigned.apk -nt $CACHE/signed/latest ]] ||
+      fail "$CACHE/out has a $1 APK built after the last sign: run tools/android.sh sign, then publish"
     while IFS= read -r name; do
       if [[ $name == *-"$1".apk || $name == *-"$1"-TEST-KEY.apk ]] && [ -f "$CACHE/signed/$name" ]; then
         printf '%s\n' "$CACHE/signed/$name"

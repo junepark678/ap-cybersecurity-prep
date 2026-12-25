@@ -35,6 +35,7 @@ from apcy.guard import violations
             "private key",
         ),
         ("docs/old.md", b"text\n-----BEGIN RSA PRIVATE KEY-----\n", "private key"),
+        ("app/release.bin", b"\xfe\xed\xfe\xed\x00\x00\x00\x02", "key or keystore file"),
     ],
 )
 def test_guard_rejects_seeded_cases(
@@ -45,6 +46,23 @@ def test_guard_rejects_seeded_cases(
     target.write_bytes(content)
 
     assert any(expected in item for item in violations(tmp_path))
+
+
+def test_guard_goes_on_past_a_file_it_cannot_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "locked.txt").write_bytes(b"notes")
+    (tmp_path / "release.jks").write_bytes(b"seeded")
+    opened = Path.open
+
+    def denied(path: Path, *args, **kwargs):
+        if path.name == "locked.txt":
+            raise PermissionError(path)
+        return opened(path, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", denied)
+
+    assert violations(tmp_path) == ["key or keystore file: release.jks"]
 
 
 @pytest.mark.parametrize("relative_path", ["app/src/assets/own/art.png", "study/assets/art.png"])

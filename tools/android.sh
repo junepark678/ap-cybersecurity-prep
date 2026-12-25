@@ -67,8 +67,14 @@ run_build() {
   local committed
   committed=$(git -C "$ROOT" log -1 --format=%ct)
   export APCY_VERSION_CODE=${APCY_VERSION_CODE:-$((committed / 60))}
+  # For `sign`: the commit of these APKs, and whether a tracked file differed
+  # from it. The signing file is no part of the build.
+  local head changed
+  head=$(git -C "$ROOT" rev-parse HEAD)
+  changed=$(git -C "$ROOT" status --porcelain -uno -- . ':!app/src-tauri/android-signing.json')
   podman run --rm --pull=never "$@" -v "$CACHE/src:/work" -v "$CACHE/deps:/cache" -v "$CACHE/out:/out" \
     -e OFFLINE="$offline" -e APCY_VERSION_CODE -e APCY_GRADLE_FLAGS="${APCY_GRADLE_FLAGS:-}" "$TAG" sh /work/app/scripts/android/build.sh
+  echo "$head ${changed:+uncommitted}" > "$CACHE/out/built-from"
 }
 
 step_fetch() { run_build 0; }
