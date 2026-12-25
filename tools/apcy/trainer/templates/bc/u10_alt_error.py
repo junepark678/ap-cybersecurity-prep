@@ -477,6 +477,8 @@ def _sized(rng: Random, sort: str) -> str:
                 frac(f"n + {c}", f"n^{{2}} + {k}"),
                 frac(rf"\sqrt{{n + {c}}}", f"n + {k}"),
                 frac(rf"{c} + (-1)^{{2n}}", "n^{2}"),
+                frac(rf"{c} + (-1)^{{2n}}", f"n + {k}"),
+                frac(rf"{c} + (-1)^{{2n}}", "n^{3}"),
             )
         )
     if sort == "stays":
@@ -491,7 +493,16 @@ def _sized(rng: Random, sort: str) -> str:
         )
     # Over a power of n: over an exponential the swing would not make the sizes rise.
     wave = rf"{c} + (-1)^{{n}}"
-    return rng.choice((frac(wave, "n^{2}"), frac(wave, "n"), frac(wave, "n^{3}")))
+    return rng.choice(
+        (
+            frac(wave, "n^{2}"),
+            frac(wave, "n"),
+            frac(wave, "n^{3}"),
+            frac(wave, f"n + {k}"),
+            frac(wave, rf"\sqrt{{n + {k}}}"),
+            frac(wave, f"n^{{2}} + {k}"),
+        )
+    )
 
 
 # Sign factors of one length each: those that alternate and those that do not.

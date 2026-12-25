@@ -522,7 +522,7 @@ def _which_sum(rng: Random) -> Draft:
 
 
 def _sums_of(rng: Random) -> Draft:
-    c, s, g = rng.randint(1, 9), rng.randint(0, 6), rng.choice((2, 3))
+    c, s, g = rng.randint(1, 9), rng.randint(2, 7), rng.choice((2, 3))
     # The first pieces that stay: one too few or one too many. The last pieces: one step on or
     # one step back. Each as often as the other.
     kept = g + rng.choice((-1, 1))
