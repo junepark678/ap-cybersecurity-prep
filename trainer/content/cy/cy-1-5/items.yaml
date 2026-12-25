@@ -286,7 +286,7 @@ items:
     code: 2.C
   passage:
   - {type: paragraph, text: A café’s booking app crashes when a booking has no owner. Users should be able to delete their own bookings and no others. An AI tool offers four changes.}
-  - {type: code, text: "now:\n  if b.owner.id == user.id:\n    delete(b)\n1:\n  delete(b)\n2:\n  if b.owner and b.owner.id == user.id:\n    delete(b)\n3:\n  if not b.owner or b.owner.id == user.id:\n    delete(b)\n4:\n  if b.owner:\n    delete(b)"}
+  - {type: code, text: "now:\n  if owner_of(b)[\"id\"] == me:\n    delete(b)\n1:\n  delete(b)\n2:\n  if owner_of(b) and owner_of(b)[\"id\"] == me:\n    delete(b)\n3:\n  if not owner_of(b) or owner_of(b)[\"id\"] == me:\n    delete(b)\n4:\n  if owner_of(b):\n    delete(b)"}
   stem:
   - {type: paragraph, text: 'Which change should the programmer accept?'}
   answer:
