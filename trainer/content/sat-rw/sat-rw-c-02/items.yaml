@@ -1651,8 +1651,8 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A claim is reported, doubted and put to a test that leaves the doubt where it was"}], feedback: "The counting settles much of it: the old rule was seldom off by more than two degrees.", trap: wrong-step}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A test is described, its method is questioned, and a better test is proposed"}], feedback: "The count is made once over twelve evenings, and nobody faults the way it was done.", trap: topic-echo}
-      - {id: c, correct: true, content: [{type: paragraph, text: "A claim is reported, doubted, put to a test and found to be nearly right"}], feedback: "The grandfather’s rule, the doubt, twelve evenings of counting and a close match."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A claim is reported, a test of it is described, and the way the test was run is then questioned"}], feedback: "The count is made once over twelve evenings, and nobody faults the way it was done.", trap: topic-echo}
+      - {id: c, correct: true, content: [{type: paragraph, text: "An old rule of thumb is doubted, checked and found to be nearly right"}], feedback: "The grandfather’s rule, the doubt, twelve evenings of counting and a close match."}
       - {id: d, correct: false, content: [{type: paragraph, text: "A claim is reported, put to a test, found wrong and replaced with a better one"}], feedback: "The rule passes the test, and no other rule is offered.", trap: wrong-step}
   explanation: [{type: paragraph, text: "“I doubted it” leads to the counting, and the counting largely bears the old man out."}]
   origin: {kind: authored, author: sonnet-5.6}
