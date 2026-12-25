@@ -1,0 +1,56 @@
+schema_version: 1
+skill: bc-u9-planar-motion
+rev: 1
+title: Planar motion (velocity, speed and distance)
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Look first at what is given: position, velocity or acceleration. Differentiate to go down to the velocity, integrate to go up to the position, and use the known value at the known time.'
+  - type: paragraph
+    text: 'Speed is \(\sqrt{(x'')^{2} + (y'')^{2}}\) and total distance is its integral. The distance between start and end uses only the two positions, and is smaller whenever the path turns.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A particle has velocity \(\left\langle 2t - 4, 3 \right\rangle\). Find its speed at \(t = 4\).'
+    steps:
+      - do: [{type: paragraph, text: '\(v(4) = \left\langle 4, 3 \right\rangle\).'}]
+        why: 'Speed comes from the velocity at that time.'
+      - do: [{type: paragraph, text: 'The speed is \(\sqrt{16 + 9} = 5\).'}]
+        why: 'The speed is the length of the velocity vector.'
+    answer: [{type: paragraph, text: '5'}]
+  - prompt:
+      - type: paragraph
+        text: 'A particle has position \(\left\langle t^{2}, t^{3} \right\rangle\). Which of these is the total distance it travels for \(0 \le t \le 2\)?'
+      - type: paragraph
+        text: '1. \(\int_{0}^{2} \sqrt{4t^{2} + 9t^{4}}\,dt\)'
+      - type: paragraph
+        text: '2. \(\int_{0}^{2} \sqrt{t^{4} + t^{6}}\,dt\)'
+      - type: paragraph
+        text: '3. \(\sqrt{4^{2} + 8^{2}}\)'
+      - type: paragraph
+        text: '4. \(\int_{0}^{2} \left(2t + 3t^{2}\right)\,dt\)'
+    steps:
+      - do: [{type: paragraph, text: 'The velocity is \(\left\langle 2t, 3t^{2} \right\rangle\), so integrate \(\sqrt{4t^{2} + 9t^{4}}\): choice 1.'}]
+        why: 'Total distance is the integral of the speed.'
+      - do: [{type: paragraph, text: 'Choice 2 squares the position.'}]
+        why: 'The speed comes from the derivatives.'
+      - do: [{type: paragraph, text: 'Choice 3 is the straight distance from start to end.'}]
+        why: 'The path is curved.'
+      - do: [{type: paragraph, text: 'Choice 4 adds the sizes of the components.'}]
+        why: 'Speed is the root of the sum of the squares.'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: components
+    wrong: 'Add the components, or use only one of them.'
+    right: 'Speed is the square root of the sum of the squares.'
+  - id: displacement
+    wrong: 'Give the distance from start to end for the total distance.'
+    right: 'Total distance integrates the speed, so turning back still counts.'
+  - id: one-zero
+    wrong: 'Call the particle at rest where one component of velocity is 0.'
+    right: 'At rest means both components are 0 at the same time.'
+  - id: wrong-level
+    wrong: 'Use position where velocity is needed, or velocity where position is asked.'
+    right: 'Name what is given, then differentiate or integrate to get what is asked.'
+checks: [bc-u9-planar-motion-s03, bc-u9-planar-motion-s04]
+see_also: []

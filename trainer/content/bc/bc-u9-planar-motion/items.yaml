@@ -1,0 +1,145 @@
+schema_version: 1
+skill: bc-u9-planar-motion
+items:
+  - id: bc-u9-planar-motion-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A particle moves in the xy-plane with velocity \(v(t) = \left\langle 2t, t^{2} - 1 \right\rangle\).'
+      - type: paragraph
+        text: 'What is the speed of the particle at \(t = 3\)?'
+    answer:
+      kind: numeric
+      accept: ['10']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '14', trap: components, feedback: 'This adds the components. Square them, add and take the root.'}
+        - {value: '100', trap: components, feedback: 'The square root is still to be taken.'}
+        - {value: '8', trap: components, feedback: 'This is the second component only.'}
+    explanation:
+      - type: paragraph
+        text: '\(v(3) = \left\langle 6, 8 \right\rangle\), and \(\sqrt{36 + 64} = 10\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_planar_motion:s01'}
+  - id: bc-u9-planar-motion-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A particle moves in the xy-plane with velocity \(v(t) = \left\langle t^{2} - 4t + 3, t^{2} - 8t + 15 \right\rangle\).'
+      - type: paragraph
+        text: 'At which of these times is the particle at rest?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '3'}]
+          feedback: 'Both components are 0 then.'
+        - id: b
+          correct: false
+          trap: one-zero
+          content: [{type: math-inline, tex: '1'}]
+          feedback: 'Only the first component is 0. The particle moves up or down.'
+        - id: c
+          correct: false
+          trap: one-zero
+          content: [{type: math-inline, tex: '5'}]
+          feedback: 'Only the second component is 0. The particle moves left or right.'
+        - id: d
+          correct: false
+          trap: wrong-level
+          content: [{type: math-inline, tex: '0'}]
+          feedback: 'Time 0 is when the motion starts, but the velocity then is \(\left\langle 3, 15 \right\rangle\).'
+    explanation:
+      - type: paragraph
+        text: 'The first component is 0 at 1 and 3, the second at 3 and 5. They share only 3.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_planar_motion:s02'}
+  - id: bc-u9-planar-motion-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A particle moves in the xy-plane with velocity \(v(t) = \left\langle 6t, 4 \right\rangle\), and at \(t = 0\) it is at \(\left(1, -2\right)\).'
+      - type: paragraph
+        text: 'How far is it from its starting point at \(t = 1\)?'
+    answer:
+      kind: numeric
+      accept: ['5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '7', trap: components, feedback: 'The two changes are 3 and 4. The distance is not their sum.'}
+        - {value: '10', trap: displacement, feedback: 'Integrate the velocity first. This is near the speed times the time.'}
+    explanation:
+      - type: paragraph
+        text: 'The changes in \(x\) and \(y\) are \(3t^{2} = 3\) and \(4t = 4\), so the distance is \(\sqrt{9 + 16} = 5\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_planar_motion:s03'}
+  - id: bc-u9-planar-motion-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A particle moves in the xy-plane with velocity \(v(t) = \left\langle 3t^{2} - 12t + 9, 4t^{2} - 16t + 12 \right\rangle\).'
+      - type: paragraph
+        text: 'What is the total distance it travels for \(0 \le t \le 3\)?'
+    answer:
+      kind: numeric
+      accept: ['40/3']
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+        - {value: '0', trap: displacement, feedback: 'This is the distance between the start and the end. The particle comes back.'}
+        - {value: '56/3', trap: components, feedback: 'The speed is not the sum of the sizes of the components.'}
+    explanation:
+      - type: paragraph
+        text: 'The speed is \(5\left|t^{2} - 4t + 3\right|\). The quadratic changes sign at 1, so split there. Give a fraction or a decimal to three places.'
+      - type: math-display
+        tex: '5\left(\frac{4}{3} + \frac{4}{3}\right) = \frac{40}{3}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_planar_motion:s04'}
+  - id: bc-u9-planar-motion-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A particle moves in the xy-plane with velocity \(v(t) = \left\langle t - 1, t - 5 \right\rangle\) for \(t \ge 0\).'
+      - type: paragraph
+        text: 'At what time is its speed least?'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1', trap: one-zero, feedback: 'Only the first component is 0 there.'}
+        - {value: '5', trap: one-zero, feedback: 'Only the second component is 0 there.'}
+    explanation:
+      - type: paragraph
+        text: 'Minimize \((t - 1)^{2} + (t - 5)^{2}\). Its derivative is \(4t - 12\), which is 0 at 3.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_planar_motion:s05'}
