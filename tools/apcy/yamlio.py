@@ -7,6 +7,11 @@ Differences from plain ``yaml.safe_load``:
 * integers are plain decimals and there are no floats, so ``12:30``, ``0777`` and a topic code such
   as ``2.10`` stay exactly as written;
 * timestamps are not parsed, they stay strings.
+
+When PyYAML has libyaml, its much faster parser reads ordinary text. It is not the same parser as
+PyYAML's own: it accepts some text that PyYAML rejects, and it words errors differently. It only
+supplies events to the same composer and constructors, and only a load that succeeds is kept.
+Unusual text and every failure are loaded again by PyYAML, which decides the data or diagnostic.
 """
 
 from __future__ import annotations
@@ -21,8 +26,11 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from yaml.constructor import ConstructorError
-from yaml.events import AliasEvent
+from yaml.composer import Composer
+from yaml.constructor import ConstructorError, SafeConstructor
+from yaml.events import AliasEvent, CollectionStartEvent, ScalarEvent
+from yaml.reader import Reader
+from yaml.resolver import Resolver
 
 _BOOL = re.compile(r"^(?:true|false)$")
 _INT = re.compile(r"^-?(?:0|[1-9][0-9]*)$")
@@ -37,6 +45,12 @@ _DROPPED_TAGS = {
 MAX_EXPANDED_NODES = 1_000_000
 MAX_LITERAL_SCREEN_NODES = 2_000_000
 MAX_ALIAS_DEPTH = 100
+
+# Text on which libyaml and PyYAML are known to disagree: tabs, the other line breaks, byte order
+# marks, directives and a comment that touches a block scalar header.
+_UNUSUAL_TEXT = re.compile(r"[\t\r\x85\u2028\u2029\ufeff]|^%|[|>][-+0-9]*#", re.MULTILINE)
+# Deeper documents are left to PyYAML, so that its recursion limit is the only one that applies.
+_MAX_C_PARSER_DEPTH = 50
 
 
 class LoadErrorKind(StrEnum):
@@ -66,6 +80,9 @@ class DiagnosticLoader(yaml.SafeLoader):
 
     def __init__(self, stream: Any) -> None:
         super().__init__(stream)
+        self._reset_marks()
+
+    def _reset_marks(self) -> None:
         self.alias_edges: set[tuple[int, int]] = set()
         self.outermost_mark: yaml.Mark | None = None
         self.deepest_mark: yaml.Mark | None = None
@@ -228,9 +245,79 @@ StrictLoader.add_constructor("tag:yaml.org,2002:bool", _construct_bool)
 StrictLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_mapping)
 
 
+class _UsePyYAML(Exception):
+    """The C parser cannot be trusted to agree with PyYAML about this document."""
+
+
+def _with_c_parser(base: type[DiagnosticLoader]) -> type[DiagnosticLoader]:
+    """Give ``base`` the libyaml parser, keeping its composer and constructors."""
+    parser = yaml.cyaml.CParser
+
+    class CParserLoader(parser, base):
+        # CParser has a composer of its own that would bypass compose_node.
+        get_single_node = Composer.get_single_node
+
+        def __init__(self, stream: str) -> None:
+            parser.__init__(self, stream)
+            Composer.__init__(self)
+            SafeConstructor.__init__(self)
+            Resolver.__init__(self)
+            self._reset_marks()
+            self.depth = 0
+            self.flow_depth = 0
+
+        def compose_node(self, parent: yaml.Node | None, index: Any) -> yaml.Node:
+            event = self.peek_event()
+            # The parsers differ on the "!" tag and on "?" in a plain scalar inside [] or {}.
+            if getattr(event, "tag", None) is not None or (
+                self.flow_depth
+                and isinstance(event, ScalarEvent)
+                and not event.style
+                and "?" in event.value
+            ):
+                raise _UsePyYAML
+            flow = isinstance(event, CollectionStartEvent) and bool(event.flow_style)
+            self.depth += 1
+            self.flow_depth += flow
+            if self.depth > _MAX_C_PARSER_DEPTH:
+                raise _UsePyYAML
+            node = super().compose_node(parent, index)
+            self.depth -= 1
+            self.flow_depth -= flow
+            return node
+
+    return CParserLoader
+
+
+_C_PARSER_LOADERS: dict[type[DiagnosticLoader], type[DiagnosticLoader]] = (
+    {base: _with_c_parser(base) for base in (DiagnosticLoader, StrictLoader, ScreenLoader)}
+    if yaml.__with_libyaml__
+    else {}
+)
+
+
+def _load_with_c_parser(text: str, loader: type[DiagnosticLoader]) -> tuple[bool, Any]:
+    """Return ``(True, data)``, or ``(False, None)`` when PyYAML has to decide."""
+    accelerated = _C_PARSER_LOADERS.get(loader)
+    if accelerated is None or _UNUSUAL_TEXT.search(text) or Reader.NON_PRINTABLE.search(text):
+        return False, None
+    try:
+        active_loader = accelerated(text)
+        try:
+            return True, active_loader.get_single_data()
+        finally:
+            active_loader.dispose()
+    except Exception:
+        # PyYAML loads it again and reports any error, including a defect in this module.
+        return False, None
+
+
 def _load_yaml_text(
     text: str, path: Path | str, loader: type[DiagnosticLoader], line_offset: int
 ) -> Any:
+    loaded, data = _load_with_c_parser(text, loader)
+    if loaded:
+        return data
     active_loader: DiagnosticLoader | None = None
     try:
         active_loader = loader(text)
