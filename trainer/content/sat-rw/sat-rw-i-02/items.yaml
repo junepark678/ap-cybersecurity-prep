@@ -276,7 +276,7 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Through a dry July, hives that a beekeeper had set on scales grew steadily lighter. She first supposed that her colonies were dwindling, yet counts of the bees going in and out, and inspections of the combs, showed them to be as populous as in June. No honey had been taken from the hives by her, and she found no sign of raids by other insects. Nectar, however, was hard to come by: most flowers within flying distance had shrivelled. The lost weight therefore most likely represents ______"}]
+    passage: [{type: paragraph, text: "Through a dry July, hives that a beekeeper had set on scales grew steadily lighter. She first supposed that her colonies were dwindling, yet counts of the bees going in and out, and inspections of the combs, showed them to be as populous as in June. No honey had been taken from the hives by her, and she found no sign of raids by other insects. Nectar, however, was hard to come by: most flowers within flying distance had shriveled. The lost weight therefore most likely represents ______"}]
     stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
     answer:
       kind: choice
@@ -408,7 +408,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "must have lain in the soil for decades before the district was built."}], feedback: "Maple seed lasts only a few years in the ground, and no maple old enough to drop any has stood here for decades.", trap: plausible-guess}
+        - {id: a, correct: false, content: [{type: paragraph, text: "must have lain in the soil for decades before the district was built."}], feedback: "Maple seed lasts only a few years in the ground, and no maple old enough to drop any has stood here for decades.", trap: reverses}
         - {id: b, correct: false, content: [{type: paragraph, text: "was produced by the young maples sooner than is usual for the kind."}], feedback: "The trees are described as too young to bear any seed.", trap: reverses}
         - {id: c, correct: false, content: [{type: paragraph, text: "shows that maples will soon crowd out other trees in the district."}], feedback: "A few dozen seedlings in cracks tell nothing about which trees will prevail.", trap: one-step-further}
         - {id: d, correct: true, content: [{type: paragraph, text: "must have come from older maples standing outside the district."}], feedback: "No local tree can make seed, and these seeds can travel on the wind."}
@@ -592,7 +592,7 @@ items:
         - {id: b, correct: false, content: [{type: paragraph, text: "the wood giving off some heat of its own to the hand resting on it."}], feedback: "The wooden bench is as cold as the air, so it has no warmth to give a warm hand.", trap: plausible-guess}
         - {id: c, correct: false, content: [{type: paragraph, text: "the habit of expecting metal to be cold before one has touched it."}], feedback: "Expectation may shape feeling, but a physical difference has been found that explains it.", trap: plausible-guess}
         - {id: d, correct: true, content: [{type: paragraph, text: "how quickly each bench draws warmth out of the skin that touches it."}], feedback: "With equal temperatures, the speed at which heat leaves the hand is what differs."}
-    explanation: [{type: paragraph, text: "Temperature is ruled even by the first measurement, and the second fact supplies what is left: the rate at which heat is drawn off."}]
+    explanation: [{type: paragraph, text: "Temperature is ruled out by the first measurement, and the second fact supplies what is left: the rate at which heat is drawn off."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s34

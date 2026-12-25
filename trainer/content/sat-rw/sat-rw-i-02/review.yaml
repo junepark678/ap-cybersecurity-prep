@@ -397,3 +397,139 @@ reviews:
   agrees: true
   note: 'level: medium'
   ruling: null
+- item: sat-rw-i-02-s07
+  rev: 1
+  hash: fa605af9787f6064ca61493ebdf585b82dc0a6cc2b4d2f296f25dd0a2b34c671
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s10
+  rev: 1
+  hash: 553c6561177a6daa8e0ac3ec566b6697f356bd0e8e94abdb83d8928d4bac02e6
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; The figures do not establish that metered homes saved water relative to their own
+    earlier use, so the ''must be true'' framing overstates what follows.'
+  ruling: null
+- item: sat-rw-i-02-s13
+  rev: 1
+  hash: 6013f61f5d5cf1d671960970274710402c515f06afa63537d5050ee11e36c554
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-02-s17
+  rev: 1
+  hash: a4677cad29f803747f33429799f24232a0cdc8a0f4d7edb1231a261619a6a88a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s23
+  rev: 1
+  hash: 5a14ea4d434b400ef9febfa4bdf10fefd101cfb7f3ce4e441bca7410939a2d08
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s32
+  rev: 1
+  hash: cd443f2f14eba6352fc44db58bbaa878037f519a156c34bdc57536ecd9c888fb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s40
+  rev: 1
+  hash: 54ae9a8269d5cd2bd3a56f3059a2545ef817af3bc6549acc6ed7a42660104f83
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s44
+  rev: 1
+  hash: e9539ce37b08d696961db14f2dadc6e83e95a4927eb58a0fa431d9fb85d2c74b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s46
+  rev: 1
+  hash: d26d3948e9974021929c567c13f024d8a3e1c15dee75ea4a022eedf2615d8685
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s48
+  rev: 1
+  hash: 3e528138d7f3b7c5587872d387bf10c3c85069b330fafef59a2cda4074b20db1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s49
+  rev: 1
+  hash: 15b4413f0f6da3634c380c4368067d45cbaf4c3ea460697f186d2bd70496f7af
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s50
+  rev: 1
+  hash: 8d58a6ab320bfc2f7af798bff6ec0687b61bf3639b2f9751d66b0210b98b6f0b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-i-02-s53
+  rev: 1
+  hash: 927aa5591c991dccfbedf007dd4bca66dc7a2259f3fa05f2d0ac5a1fa80d330f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-02-s57
+  rev: 1
+  hash: f1ebf0abd5896d2ad3ff0a890339de7f22baf1824e848b7e623aa6d0f8d4c94c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-i-02-s59
+  rev: 1
+  hash: 7535cf2b4094c4fcf3cad33bbc22be0b85e735619587b82cb3027dc1ee65204c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null

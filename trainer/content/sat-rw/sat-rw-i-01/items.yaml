@@ -66,7 +66,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The narrator in time learned to sleep through a train that used to wake them."}], feedback: "Getting used to a noise usually means sleeping through it, but the narrator was “still waking at two.”"}
+        - {id: a, correct: false, content: [{type: paragraph, text: "In time the train that used to wake the narrator no longer broke the narrator’s sleep."}], feedback: "Getting used to a noise usually means sleeping through it, but the narrator was “still waking at two.”"}
         - {id: b, correct: false, content: [{type: paragraph, text: "The narrator was kept awake on winter nights when the train was not on time."}], feedback: "This is true of the later nights, but it drops the change from hating the train to needing it.", trap: part-only}
         - {id: c, correct: false, content: [{type: paragraph, text: "The narrator went on resenting the train for waking the household each night."}], feedback: "That describes the summer. “Now, though” marks that things had changed.", trap: first-view}
         - {id: d, correct: true, content: [{type: paragraph, text: "A noise the narrator once resented became one the narrator waited to hear."}], feedback: "In summer the train was hated; by winter the narrator could not sleep until it had passed."}
@@ -192,7 +192,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "The narrator’s cousin was a patient teacher who refused to give up on a slow pupil."}], feedback: "The cousin did not give up, but that is one step in the story. It stops before the narrator changes.", trap: part-only}
+        - {id: a, correct: false, content: [{type: paragraph, text: "A patient cousin refused to give up on a pupil who was slow to learn her whistle."}], feedback: "The cousin did not give up, but that is one step in the story. It stops before the narrator changes.", trap: part-only}
         - {id: b, correct: true, content: [{type: paragraph, text: "A lesson the narrator found tiresome became a skill the narrator loved to show off."}], feedback: "The narrator starts out waiting for the lessons to end and finishes performing the whistle for anyone at all."}
         - {id: c, correct: false, content: [{type: paragraph, text: "The narrator never warmed to the whistle but practiced it to satisfy the cousin."}], feedback: "This holds the early mood to the end. In the last week the narrator whistles with no one asking.", trap: first-view}
         - {id: d, correct: false, content: [{type: paragraph, text: "The narrator missed the cousin badly all through the long train ride home."}], feedback: "Leaving a summer companion often brings sadness, but the text shows the narrator whistling, not missing anyone.", trap: outside-text}
@@ -465,7 +465,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "The narrator’s grandfather held that nothing can be learned from a success."}], feedback: "This is the advice the narrator reports before adding what experience has shown.", trap: first-view}
         - {id: b, correct: true, content: [{type: paragraph, text: "Notes on failures help the narrator, but a note on a success can help too."}], feedback: "The losses have saved money, and one note of a good crop is the one consulted for sowing."}
         - {id: c, correct: false, content: [{type: paragraph, text: "The narrator has decided that the grandfather’s advice was of little worth."}], feedback: "The pages on failures have certainly saved money, so the advice is not dismissed.", trap: too-far}
-        - {id: d, correct: false, content: [{type: paragraph, text: "The narrator trusted a grandfather’s advice once, but practice has taught more."}], feedback: "The advice is still followed and has paid off. Practice adds to it.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "A grandfather’s advice, trusted once, has given way to what practice taught."}], feedback: "The advice is still followed and has paid off. Practice adds to it.", trap: outside-text}
     explanation: [{type: paragraph, text: "The narrator grants the advice its due and then shows where it fell short, with one entry that broke the rule."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -554,7 +554,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "The narrator’s neighbor has stopped the gifts after learning where they went."}], feedback: "Nothing says the neighbor knows, or why the step was bare.", trap: outside-text}
         - {id: b, correct: false, content: [{type: paragraph, text: "The narrator is relieved that the unwanted vegetables have at last stopped coming."}], feedback: "Relief would fit July, but the narrator checks twice and goes to ask about the plants.", trap: first-view}
-        - {id: c, correct: false, content: [{type: paragraph, text: "The narrator’s neighbor may be offended that the gifts were passed along."}], feedback: "Passing on presents can cause offense, but nothing says the neighbor knows.", trap: outside-text}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Gifts that were passed along may have offended the neighbor who grew them."}], feedback: "Passing on presents can cause offense, but nothing says the neighbor knows.", trap: outside-text}
         - {id: d, correct: true, content: [{type: paragraph, text: "Gifts the narrator tried to be rid of turn out to be missed when they stop."}], feedback: "The checking and the visit show concern over the very thing the narrator had been passing on."}
     explanation: [{type: paragraph, text: "The feeling is never named. Looking twice and walking next door show that the narrator has come to expect the gift."}]
     origin: {kind: authored, author: sonnet-5.6}
