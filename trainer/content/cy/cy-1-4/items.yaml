@@ -436,7 +436,7 @@ items:
       feedback: This is AI output again under a different heading.
       trap: seems-genuine
   explanation:
-  - {type: paragraph, text: 'Verify what an AI tool says with a reputable source that is not AI, above all before doing something that cannot be undone.'}
+  - {type: paragraph, text: 'Check what an AI tool says against a reputable source that is not AI, above all before doing something that cannot be undone.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s11

@@ -5,7 +5,7 @@ title: AI-Enabled Attacks
 minutes: 5
 key_idea:
 - {type: paragraph, text: 'Adversaries use AI to imitate voices and faces, write fluent phishing, draw data out of chatbots with prompts, plant false claims where models learn, gather facts about targets and help write or rework malicious code.'}
-- {type: paragraph, text: 'Defend yourself: check through a route the sender did not choose; agree a secret word beforehand for high-stakes requests; use factors that a cloned voice cannot supply; keep sensitive data out of AI tools; and verify what AI says with a reputable source that is not AI.'}
+- {type: paragraph, text: 'Defend yourself: check through a route the sender did not choose; agree a secret word beforehand for high-stakes requests; use factors that a cloned voice cannot supply; keep sensitive data out of AI tools; and check what AI says against a reputable source that is not AI.'}
 worked:
 - prompt:
   - {type: paragraph, text: 'A shop’s chatbot can read the staff rota and is told not to reveal it. A visitor wants to know who works alone at night. Is the instruction enough?'}
