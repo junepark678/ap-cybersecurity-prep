@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u2-definition-s01": {
+   "hash": "6163e02465b9859faf37814a9d0a232189bfa7581ccc3c65aba3c2592be81763",
+   "rev": 1
+  },
+  "bc-u2-definition-s02": {
+   "hash": "7445fce17a5412a03ed6c9b0455c88c5f1e8bb6c9916f87d5ed446e30e9242e9",
+   "rev": 1
+  },
+  "bc-u2-definition-s03": {
+   "hash": "146807f53b950f38c557914faad46bec99f4eee68e398446cd1a82e7ae4a24d3",
+   "rev": 1
+  },
+  "bc-u2-definition-s04": {
+   "hash": "b823481b2556c05cb058e0da1d2eb412d2e4262a180b0b912802962b4fd975ca",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u2-definition",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "ce8c0b8541196cef48391c6c953f40588521530fa985b0cf9fc0a39a5dc556a6",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "44a050f0b7e76de0a1ff69835b9f6201015217f76db735d58a72e0721e9d7d28",
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "items": {
+  "bc-u1-limit-graph-table-s01": {
+   "hash": "3b8ba7b22ec4412646027d3372e1641a26a9eba9f72871f3c2311724d34a8f68",
+   "rev": 1
+  },
+  "bc-u1-limit-graph-table-s02": {
+   "hash": "fd3ef612e24d2ad08890a28b8bd1d9eedb2e3daba0a59682a27297c993969c5d",
+   "rev": 1
+  },
+  "bc-u1-limit-graph-table-s03": {
+   "hash": "b1201ef68af3cde6006233801c32558ea921bf9804bb2dbb176047f35d7f9c41",
+   "rev": 1
+  },
+  "bc-u1-limit-graph-table-s04": {
+   "hash": "f1eab1b41219f0a75eaef26a04b3eec2b7c0673e5ad02080ac9eec5f88a7c957",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u1-limit-graph-table",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "d1c48ea4576438c3465cfbc39347e66d7ac3a6219a0d41b393ebfb0ec8815f42",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "34b8a7de2ec9e3499c2b71ea79a862d79a748dc3e471a08cf76519868754af80",
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u1-squeeze-s01": {
+   "hash": "148a16310e06df43587d4e4bac36734595b3d1e82f4fec5c98e38c5f6c5a90d6",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s02": {
+   "hash": "4314796d819af7594b7ccffaf4c13431328faca5999619aba425cd8c9eadb4e2",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s03": {
+   "hash": "19171e0cbb2feabf12eda24f9bfed1e40cc4c02bd784ca7a22c94c462ee949e9",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s04": {
+   "hash": "e28d4ce3fbf9fcc5c2e5777d2c97b42e44a25a3242e215fd183f67426ef4818f",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s05": {
+   "hash": "68b7dcd35e103cbe3d9fe48d7fc3224785a76d449ea2d295c52d6f9dbe271fd0",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u1-squeeze",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "3ee1f4f72b0db6f4e63101404536730d0a8a11f7e22d2920451af3fd6001d9e7",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "3e3b3b3fba3b54669c477900442100a397da0af13c8b6b8bc0a3fe389b4738d0",
+   "version": 1
+  }
+ }
+}
