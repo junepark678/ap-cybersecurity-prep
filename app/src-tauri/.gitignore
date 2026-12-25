@@ -1,4 +1,5 @@
-# Generated or built; never committed (ADR 0002 section 9).
+# Generated or built; never committed (ADR 0002 section 9). gen/android is committed
+# (#541) and carries its own ignore rules for build output.
 /target/
-/gen/
+/gen/schemas/
 /icons/
