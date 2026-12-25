@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-e-02
-rev: 2
+rev: 3
 title: Transitions
 minutes: 5
 key_idea:
@@ -9,7 +9,7 @@ key_idea:
   - type: paragraph
     text: "Then pick the choice that means what you said. If you read the choices first, almost any of them can be made to sound right."
   - type: paragraph
-    text: "The sentence just before the blank matters most. Read the earlier ones to learn what it is doing, but do not link the blank to them."
+    text: "The sentence just before the blank matters most, so ask what it is doing. If it only explains, illustrates or concedes a point, the blank may answer that point instead."
 worked:
   - prompt:
       - type: paragraph
@@ -53,6 +53,77 @@ worked:
       - do: [{type: paragraph, text: "“However” would suit the step from slow trains to travelers choosing them, one sentence too early. No earlier time and no second case appear."}]
         why: "A word can fit the passage and still not fit the blank."
     answer: [{type: paragraph, text: "After all,"}]
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "The gym’s heating failed on the night before the dance. ______ the dance was moved to the library, which was warm."}
+      - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
+      - {type: paragraph, text: "1. Similarly,"}
+      - {type: paragraph, text: "2. For this reason,"}
+      - {type: paragraph, text: "3. Still,"}
+      - {type: paragraph, text: "4. For example,"}
+    steps:
+      - do: [{type: paragraph, text: "Cover the choices and say the link: that is why."}]
+        why: "A cold gym is a reason to hold the dance somewhere else."
+      - do: [{type: paragraph, text: "Choice 2 says that."}]
+        why: "It matches the words you supplied."
+      - do: [{type: paragraph, text: "Test the others. The move is not a second case like the failure, does not happen in spite of it and is not an instance of it."}]
+        why: "Each claims a link that is not there."
+    answer: [{type: paragraph, text: "For this reason,"}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "Wide tires give a bicycle a softer ride over cobbled streets, since the extra air takes up the jolts. ______ they put more rubber on the ground, which helps them grip when the stones are wet."}
+      - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
+      - {type: paragraph, text: "1. What is more,"}
+      - {type: paragraph, text: "2. As a result,"}
+      - {type: paragraph, text: "3. Instead,"}
+      - {type: paragraph, text: "4. For example,"}
+    steps:
+      - do: [{type: paragraph, text: "Say what each sentence offers: comfort, then grip."}]
+        why: "Two different good points about the same tires."
+      - do: [{type: paragraph, text: "Look for a word that adds a second point. “What is more” does."}]
+        why: "The second sentence piles one merit on another."
+      - do: [{type: paragraph, text: "Try “as a result”: a soft ride would have to cause the extra rubber on the road."}]
+        why: "It does not; both come from the width."
+      - do: [{type: paragraph, text: "Grip is not an example of comfort, and it does not replace it."}]
+        why: "That rules out “for example” and “instead.”"
+    answer: [{type: paragraph, text: "What is more,"}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "Old photographs are often trusted as plain records of whatever stood in front of the camera. Many of them were arranged with some care, though, before the shutter was ever opened. ______ a street scene of the 1860s that looks like a lucky snapshot may show neighbors who were asked to hold still for several seconds, since anyone walking would have left a blur or nothing at all."}
+      - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
+      - {type: paragraph, text: "1. However,"}
+      - {type: paragraph, text: "2. For example,"}
+      - {type: paragraph, text: "3. Likewise,"}
+      - {type: paragraph, text: "4. In other words,"}
+    steps:
+      - do: [{type: paragraph, text: "Find the turn that is already there: “though” in the second sentence sets arranged pictures against plain records."}]
+        why: "The contrast has been made before the blank, so the blank need not make it again."
+      - do: [{type: paragraph, text: "Ask what the last sentence does with the second. It shows one arranged picture: neighbors told to hold still."}]
+        why: "One case of a general statement is an example."
+      - do: [{type: paragraph, text: "Try “however”: the posed street scene would have to go against the claim that many pictures were arranged."}]
+        why: "It bears the claim out."
+      - do: [{type: paragraph, text: "The street scene is not a second kind of thing beside arranged photographs, and one case does not say the whole claim again."}]
+        why: "That rules out “likewise” and “in other words.”"
+    answer: [{type: paragraph, text: "For example,"}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "The advice to take a walk when a problem will not yield can sound like a polite way of giving up. It is easy to see why. Someone strolling round the park has no notes, no pencil and nothing to show for the half hour. ______ many people come back to the desk to find that the step which stopped them now looks plain."}
+      - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
+      - {type: paragraph, text: "1. For this reason,"}
+      - {type: paragraph, text: "2. Nevertheless,"}
+      - {type: paragraph, text: "3. In other words,"}
+      - {type: paragraph, text: "4. Similarly,"}
+    steps:
+      - do: [{type: paragraph, text: "Put the first three sentences in one line: walking away looks like giving up."}]
+        why: "The second and third only explain why it looks so."
+      - do: [{type: paragraph, text: "The last sentence says that the walk often works. That goes against how it looks."}]
+        why: "A result that defies an appearance calls for a word like “nevertheless.”"
+      - do: [{type: paragraph, text: "“For this reason” would tie success to having no notes and nothing to show."}]
+        why: "Those lines were offered as grounds for doubt, not as the cause of success."
+      - do: [{type: paragraph, text: "The success neither restates the doubt nor resembles it."}]
+        why: "That removes the last two choices."
+    answer: [{type: paragraph, text: "Nevertheless,"}]
 traps:
   - id: looks-contrast
     wrong: "Seeing a “not,” a problem or a change and reaching for a contrast word."
@@ -64,7 +135,7 @@ traps:
     wrong: "Picking a word that adds, illustrates or restates only because the sentences share a subject."
     right: "Ask what the second sentence does: a new point, one case, the same point again or something else."
   - id: far-sentence
-    wrong: "Choosing a word that would link the blank’s sentence to one further back."
-    right: "Link it to the sentence just before the blank, after working out what that sentence says."
+    wrong: "Linking the blank’s sentence to the wrong one: one further back than it answers, or an aside that stands just before it."
+    right: "Find the point the blank’s sentence answers. It is usually the sentence just before, but not when that one only serves another."
 checks: [sat-rw-e-02-s09, sat-rw-e-02-s38, sat-rw-e-02-s58]
 see_also: []

@@ -23,24 +23,27 @@
             "required": ["prompt", "steps", "answer"],
             "properties": {
               "prompt": {"$ref": "trainer-item.schema.json#/$defs/blocks"},
-              "steps": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["do", "why"],
-                  "properties": {
-                    "do": {"$ref": "trainer-item.schema.json#/$defs/blocks"},
-                    "why": {"type": "string", "minLength": 1}
-                  }
-                },
-                "minItems": 1
-              },
+              "steps": {"$ref": "#/$defs/steps"},
               "answer": {"$ref": "trainer-item.schema.json#/$defs/blocks"}
             }
           },
           "minItems": 1,
           "maxItems": 2
+        },
+        "more": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["level", "prompt", "steps", "answer"],
+            "properties": {
+              "level": {"$ref": "trainer-item.schema.json#/$defs/authored_item/properties/difficulty"},
+              "prompt": {"$ref": "trainer-item.schema.json#/$defs/blocks"},
+              "steps": {"$ref": "#/$defs/steps"},
+              "answer": {"$ref": "trainer-item.schema.json#/$defs/blocks"}
+            }
+          },
+          "minItems": 1
         },
         "traps": {
           "type": "array",
@@ -72,40 +75,57 @@
         "type": "object",
         "properties": {
           "key_idea": {"$ref": "trainer-item.schema.json#/$defs/cy_blocks"},
-          "worked": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "prompt": {"$ref": "trainer-item.schema.json#/$defs/cy_blocks"},
-                "steps": {
-                  "type": "array",
-                  "items": {"type": "object", "properties": {"do": {"$ref": "trainer-item.schema.json#/$defs/cy_blocks"}}}
-                },
-                "answer": {"$ref": "trainer-item.schema.json#/$defs/cy_blocks"}
-              }
-            }
-          }
+          "worked": {"$ref": "#/$defs/cy_examples"},
+          "more": {"$ref": "#/$defs/cy_examples"}
         }
       },
       "else": {
         "type": "object",
         "properties": {
           "key_idea": {"$ref": "trainer-item.schema.json#/$defs/other_blocks"},
-          "worked": {
+          "worked": {"$ref": "#/$defs/other_examples"},
+          "more": {"$ref": "#/$defs/other_examples"}
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["do", "why"],
+        "properties": {
+          "do": {"$ref": "trainer-item.schema.json#/$defs/blocks"},
+          "why": {"type": "string", "minLength": 1}
+        }
+      },
+      "minItems": 1
+    },
+    "cy_examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "prompt": {"$ref": "trainer-item.schema.json#/$defs/cy_blocks"},
+          "steps": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "prompt": {"$ref": "trainer-item.schema.json#/$defs/other_blocks"},
-                "steps": {
-                  "type": "array",
-                  "items": {"type": "object", "properties": {"do": {"$ref": "trainer-item.schema.json#/$defs/other_blocks"}}}
-                },
-                "answer": {"$ref": "trainer-item.schema.json#/$defs/other_blocks"}
-              }
-            }
-          }
+            "items": {"type": "object", "properties": {"do": {"$ref": "trainer-item.schema.json#/$defs/cy_blocks"}}}
+          },
+          "answer": {"$ref": "trainer-item.schema.json#/$defs/cy_blocks"}
+        }
+      }
+    },
+    "other_examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "prompt": {"$ref": "trainer-item.schema.json#/$defs/other_blocks"},
+          "steps": {
+            "type": "array",
+            "items": {"type": "object", "properties": {"do": {"$ref": "trainer-item.schema.json#/$defs/other_blocks"}}}
+          },
+          "answer": {"$ref": "trainer-item.schema.json#/$defs/other_blocks"}
         }
       }
     }

@@ -53,6 +53,71 @@ worked:
       - do: [{type: paragraph, text: "Keep “however” in the first clause and put the semicolon after it."}]
         why: "“; however,” would turn the reason into a surprise."
     answer: [{type: paragraph, text: "schedule, however;"}]
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: "The dial on the boathouse wall does not tell the ______ shows how long remains until high water."}
+      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "1. hour, it"}
+      - {type: paragraph, text: "2. hour; it"}
+      - {type: paragraph, text: "3. hour it"}
+      - {type: paragraph, text: "4. hour, instead it"}
+    steps:
+      - do: [{type: paragraph, text: "Read each side alone: “The dial ... does not tell the hour” and “it shows how long remains until high water.”"}]
+        why: "Each has a subject and a verb, so both are complete sentences."
+      - do: [{type: paragraph, text: "Cross out the joins that are too weak: a bare comma, nothing at all, and a comma with “instead.”"}]
+        why: "None of them can hold two sentences apart. “Instead” is not a joining word like “but.”"
+      - do: [{type: paragraph, text: "Keep the semicolon."}]
+        why: "It separates two complete sentences that belong together."
+    answer: [{type: paragraph, text: "hour; it"}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: "The only road that crosses the hills between the mill and the ______ closed to trucks, so heavy loads go round by the coast."}
+      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "1. harbor is"}
+      - {type: paragraph, text: "2. harbor, is"}
+      - {type: paragraph, text: "3. harbor; is"}
+      - {type: paragraph, text: "4. harbor—is"}
+    steps:
+      - do: [{type: paragraph, text: "Find the main subject and verb: “The only road ... is closed.”"}]
+        why: "Everything from “that” to “harbor” says which road is meant."
+      - do: [{type: paragraph, text: "Ask whether an aside was opened on the way. None was: no comma or dash stands before “that.”"}]
+        why: "Words that say which one is meant belong to the subject and take no marks."
+      - do: [{type: paragraph, text: "Test the rest. A comma or a dash would stand alone between the subject and its verb, and a semicolon would need a complete sentence before it."}]
+        why: "However long the subject is, nothing parts it from its verb."
+    answer: [{type: paragraph, text: "harbor is"}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "The first rule that a new volunteer at the animal shelter hears, before learning where the leashes hang or which of the older dogs dislikes being ______ never to open two gates at once."}
+      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "1. touched is"}
+      - {type: paragraph, text: "2. touched; is"}
+      - {type: paragraph, text: "3. touched: is"}
+      - {type: paragraph, text: "4. touched, is"}
+    steps:
+      - do: [{type: paragraph, text: "Find the verb that belongs to “The first rule.” It is “is,” at the blank."}]
+        why: "“Hears,” “hang” and “dislikes” all belong to clauses inside the description."
+      - do: [{type: paragraph, text: "Ask whether anything was opened on the way: a comma after “hears” starts the aside beginning “before.”"}]
+        why: "No mark may part a subject from its verb, but an aside between them still needs both of its commas."
+      - do: [{type: paragraph, text: "Close it with the second comma. With no mark the aside never ends. A semicolon or colon would need a complete sentence before it."}]
+        why: "“The first rule” has no verb until “is.”"
+    answer: [{type: paragraph, text: "touched, is"}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: "Of all the habits that the head gardener, who has trained more apprentices than anyone else in the county, tries to pass on to the new ones, she insists on just ______ a tool goes back on its hook clean, however late the hour."}
+      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "1. one, a"}
+      - {type: paragraph, text: "2. one: a"}
+      - {type: paragraph, text: "3. one a"}
+      - {type: paragraph, text: "4. one, which a"}
+    steps:
+      - do: [{type: paragraph, text: "Look for a complete sentence before the blank. It is “she insists on just one,” and the long opening about the habits leads up to it."}]
+        why: "The aside about the apprentices has its two commas and is finished well before the blank."
+      - do: [{type: paragraph, text: "Read what follows: “a tool goes back on its hook clean.” It could stand alone too, and it says what the “one” is."}]
+        why: "A colon after a complete sentence hands over what the sentence has announced."
+      - do: [{type: paragraph, text: "Reject the others. A comma alone cannot join two complete sentences, no mark runs them together, and “which” starts a description that has no place for itself in what follows."}]
+        why: "Only the colon parts the two sentences and points from the first to the second."
+    answer: [{type: paragraph, text: "one: a"}]
 traps:
   - id: weak-join
     wrong: "Joining two complete sentences with nothing, a bare comma, or commas around “however,” “therefore” or “then.”"

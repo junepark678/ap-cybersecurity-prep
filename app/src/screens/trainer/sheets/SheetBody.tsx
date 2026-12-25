@@ -8,8 +8,9 @@ import { IN_MIND_MS } from '../../../trainer/focus';
 import type { TrainerSheet } from '../../../trainer/types';
 import { Button } from '../layout';
 import { Content, Sentence, type Owner } from '../set/Content';
-import { reveal, useLate } from '../set/hooks';
+import { useLate } from '../set/hooks';
 import type { OpenSheet } from './memory';
+import { Steps } from './Steps';
 import type { useSheet } from './view';
 
 export interface SheetBodyProps {
@@ -23,10 +24,12 @@ export interface SheetBodyProps {
   onRead?: (ms: number) => Promise<unknown>;
   /** What comes at its end. */
   children?: ComponentChildren;
+  /** What stands after its end, and is no part of reading it. */
+  after?: ComponentChildren;
 }
 
 /** A focus sheet: the key idea, the worked examples step by step, and the traps. */
-export function SheetBody({ sheet, kept, clock, trap, onRead, children }: SheetBodyProps) {
+export function SheetBody({ sheet, kept, clock, trap, onRead, children, after }: SheetBodyProps) {
   const owner: Owner = { id: `sheet-${sheet.skill}`, skill: sheet.skill };
   const { worked } = sheet;
   const root = useRef<HTMLElement>(null);
@@ -58,55 +61,24 @@ export function SheetBody({ sheet, kept, clock, trap, onRead, children }: SheetB
     </section>
     {children}
     <span ref={end} class="Sheet__end" />
+    {after}
   </article>;
 }
 
 function Example({ owner, n, title, example, shown, onShow }: {
   owner: Owner; n: number; title: string; example: TrainerSheet['worked'][number]; shown: number; onShow: (count: number) => void;
 }) {
-  const { steps, answer, prompt } = example;
-  const count = steps.length;
-  const list = useRef<HTMLOListElement>(null);
-  const foot = useRef<HTMLDivElement>(null);
-  const before = useRef(shown);
-  useLayoutEffect(() => {
-    const first = list.current?.children[before.current] as HTMLElement | undefined;
-    const one = shown === before.current + 1;
-    before.current = shown;
-    if (!first || !foot.current) return;
-    // The buttons go with the last step, and focus with them. When all came at once, reading goes on where they were.
-    if (shown === count) first.focus({ preventScroll: true });
-    if (one) reveal([first], foot.current);
-  }, [shown]);
-
   return <section class="SheetExample" aria-labelledby={`sheet-example-${n}`}>
     <h2 id={`sheet-example-${n}`}>{title}</h2>
-    <div class="SheetExample__prompt"><Content item={owner} id={`example-${n}`} blocks={prompt} /></div>
-    {shown ? null : <p class="SheetExample__try">{sheetText.tryFirst}</p>}
-    <ol class="SheetSteps" ref={list} aria-live="polite">
-      {steps.slice(0, shown).map((step, k) => <li key={k} tabIndex={-1}>
-        <span class="SheetSteps__n" aria-hidden="true">{k + 1}</span>
-        <div class="SheetSteps__do"><Content item={owner} id={`example-${n}-step-${k + 1}`} blocks={step.do} /></div>
-        <div class="SheetSteps__why"><Sentence item={owner} id={`example-${n}-why-${k + 1}`} words={step.why} /></div>
-      </li>)}
-    </ol>
-    <div class="SheetExample__foot" ref={foot}>
-      {shown < count ? <div class="SheetExample__buttons">
-        <Button onClick={() => onShow(shown + 1)}>{shown ? fill(sheetText.nextStep, { n: shown + 1, count }) : sheetText.firstStep}</Button>
-        {shown < count - 1 ? <Button onClick={() => onShow(count)}>{sheetText.allSteps}</Button> : null}
-      </div> : <div class="SheetExample__answer">
-        <h3>{sheetText.answer}</h3>
-        <Content item={owner} id={`example-${n}-answer`} blocks={answer} />
-      </div>}
-    </div>
+    <Steps owner={owner} n={n} example={example} shown={shown} onShow={onShow} />
   </section>;
 }
 
-/** Comes back to where the sheet was left, or to the trap that a question named. */
-function useSheetScroll(root: RefObject<HTMLElement | null>, kept: OpenSheet, trap: string | undefined) {
+/** Comes back to where the sheet was left, or to the trap that a question named, once all of the page is there. */
+export function useSheetScroll(root: RefObject<HTMLElement | null>, kept: { scroll: number }, trap?: string, ready = true) {
   useLayoutEffect(() => {
     const page = root.current?.closest<HTMLElement>('.TrainerPage');
-    if (!page) return undefined;
+    if (!page || !ready) return undefined;
     if (trap !== undefined) {
       const row = page.querySelector<HTMLElement>(`[data-trap="${CSS.escape(trap)}"]`);
       row?.scrollIntoView({ block: 'center' });
@@ -117,7 +89,7 @@ function useSheetScroll(root: RefObject<HTMLElement | null>, kept: OpenSheet, tr
     const keep = () => { kept.scroll = page.scrollTop; };
     page.addEventListener('scroll', keep, { passive: true });
     return () => page.removeEventListener('scroll', keep);
-  }, []);
+  }, [ready]);
 }
 
 /** Counts the time the sheet is on screen, and says once that it was read: every step shown and the end seen. */

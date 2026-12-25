@@ -61,6 +61,39 @@ export function missing(asked: readonly Asked[], skills: readonly string[], days
 }
 
 /**
+ * Over the first 30 questions on each skill, the share of written ones and the longest run of them from one template; the
+ * times one template came twice in a row on a skill while another source had an unseen question at the level; and the
+ * shares of the first six weeks that came from the weak and the due slot. A source is read off the id here and not by the
+ * picker, which is what this counts.
+ */
+export function mix(asked: readonly Asked[], index: TrainerIndex) {
+  const source = (item: string) => /-(t\d+)[emh]-\d+$/.exec(item)?.[1] ?? 'written';
+  const pools = itemsBySkill(index), seen = new Set<string>(), skills = new Map<string, string[]>();
+  let twice = 0;
+  for (const { pick, d } of asked) {
+    const sources = skills.get(pick.skill) ?? [], from = source(pick.item);
+    skills.set(pick.skill, sources);
+    if (from !== 'written' && from === sources[sources.length - 1]
+      && pools.get(pick.skill)!.some(entry => entry.d === d && !seen.has(entry.item) && source(entry.item) !== from)) twice++;
+    sources.push(from);
+    seen.add(pick.item);
+  }
+  let written = 0, total = 0, longest = 0;
+  for (const sources of skills.values()) {
+    let run = 0;
+    sources.slice(0, 30).forEach((from, i) => {
+      run = from === 'written' ? 0 : from === sources[i - 1] ? run + 1 : 1;
+      longest = Math.max(longest, run);
+      total++;
+      if (from === 'written') written++;
+    });
+  }
+  const weeks = asked.filter(a => a.day < 42);
+  const slot = (why: string) => weeks.filter(a => a.pick.why === why).length / weeks.length;
+  return { written: written / total, longest, twice, weak: slot('weak'), due: slot('due') };
+}
+
+/**
  * The share of sets in which one skill came three times or more, and in which three skills made up 80% or more of the
  * questions.
  */
