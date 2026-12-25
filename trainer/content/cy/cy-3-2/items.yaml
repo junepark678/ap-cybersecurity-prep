@@ -692,3 +692,508 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-2-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'Four lines from a library’s network file:'
+  - type: list
+    style: ordered
+    items:
+    - The switch refuses a second device on port 3
+    - Port 9 has been switched off
+    - Unused switch ports are to be shut down
+    - The switch log shows port 9 as down
+  stem:
+  - type: paragraph
+    text: Which line is a managerial control?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 1
+      feedback: 'That is the switch doing something: a technical control.'
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Switching the port off carries a rule out. It is a setting.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: It is a written rule that says what the organization expects.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: A log is evidence of what happened, not a rule.
+  explanation:
+  - type: paragraph
+    text: A managerial control states the minimum. Technical controls enforce it, and logs show whether they did.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A hotel’s staff take hotel laptops home and reach the booking records on the office server over their
+      own home Wi-Fi.
+  stem:
+  - type: paragraph
+    text: Which of the hotel’s policies sets the minimum for that connection into the office?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Its VPN policy
+      feedback: It governs connections into the internal network from elsewhere.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Its wireless security policy
+      feedback: That covers the hotel’s own radio networks, not a home router.
+      trap: wrong-road
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Its switch security policy
+      feedback: That covers the switch that joins devices inside the office.
+      trap: wrong-road
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Its router security policy
+      feedback: That covers how the hotel’s routers are set, not who connects from home.
+      trap: wrong-road
+  explanation:
+  - type: paragraph
+    text: Follow the connection. It starts outside and comes in through a VPN.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A clinic’s switch policy says ports with nothing plugged in are to be shut down. The switch reports:'
+  - type: table
+    columns:
+    - Port
+    - Plugged in
+    - State
+    rows:
+    - - '1'
+      - front desk PC
+      - up
+    - - '2'
+      - nothing
+      - up
+    - - '3'
+      - printer
+      - up
+    - - '4'
+      - nothing
+      - shut
+    - - '5'
+      - nothing
+      - up
+    - - '6'
+      - nothing
+      - up
+  stem:
+  - type: paragraph
+    text: How many more ports must be shut to meet the policy?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      feedback: That counts port 4, which is shut already.
+    - value: '2'
+      feedback: Ports 2, 5 and 6 are each empty and up.
+    - value: '5'
+      feedback: That counts the ports that are up. Two of them have devices on them.
+  explanation:
+  - type: paragraph
+    text: 'A port needs shutting when nothing is plugged in and it is still up: ports 2, 5 and 6.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s14
+- id: cy-3-2-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: 'A college’s router policy accepts changes from the management network, 10.63.9.0/24, and records each
+      on syslog-63. Four changes:'
+  - type: log
+    rows:
+    - n: 1
+      text: from 10.63.9.20, sent to syslog-63
+    - n: 2
+      text: from 10.63.90.14, sent to syslog-63
+    - n: 3
+      text: from 10.63.9.214, sent to syslog-63
+    - n: 4
+      text: from 10.63.9.9, sent to syslog-63
+  stem:
+  - type: paragraph
+    text: Which change breaks the policy?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Change 1
+      feedback: 10.63.9.20 is in 10.63.9.0/24, and the change was recorded.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Change 2
+      feedback: 10.63.90.14 is in 10.63.90.0/24, which is not the management network.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Change 3
+      feedback: 214 is the last part of the address, and any value there is inside the /24.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Change 4
+      feedback: 10.63.9.9 is in the management network, and the change was recorded.
+  explanation:
+  - type: paragraph
+    text: A /24 keeps the first three numbers fixed. Compare those, then check where the record went.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s15
+- id: cy-3-2-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A theater’s VPN policy admits a laptop if it was updated within the last 30 days. Today’s admissions:'
+  - type: table
+    columns:
+    - Laptop
+    - Days since update
+    rows:
+    - - A
+      - '12'
+    - - B
+      - '30'
+    - - C
+      - '3'
+    - - D
+      - '31'
+  stem:
+  - type: paragraph
+    text: Which laptop should have been refused?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Laptop A
+      feedback: 12 days is within 30.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Laptop B
+      feedback: Day 30 is still within the last 30 days.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Laptop C
+      feedback: 3 days is the freshest of the four.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Laptop D
+      feedback: 31 days is outside the last 30.
+  explanation:
+  - type: paragraph
+    text: Read the limit and compare each value with it. The value on the limit still passes.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy._topic_3_2:s16
+- id: cy-3-2-s17
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A freight firm’s VPN policy asks for multifactor authentication.
+  stem:
+  - type: paragraph
+    text: Which sign-in meets it?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: A password, then a memorized PIN
+      feedback: 'Both are things the person knows: one kind of evidence twice.'
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A key file on the laptop, then a key on a USB stick
+      feedback: 'Both are things the person has: two items, one kind of evidence.'
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: A key file on the laptop, then a memorized password
+      feedback: Something the person has and something the person knows are two kinds.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A password, then the answer to a secret question
+      feedback: A password and an answer are both things the person knows.
+  explanation:
+  - type: paragraph
+    text: Count kinds of evidence, not the number of steps.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A credit union’s switch policy says unused ports are shut down. An auditor has a signed copy of the
+      policy and the sheet on which staff say they read it.
+  stem:
+  - type: paragraph
+    text: What should the auditor get next to see whether the rule is followed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The state of each port, read from the switch
+      feedback: Only the switch shows which ports are up or shut.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A copy of the policy signed again this year
+      feedback: A newer signature still shows what was asked, not done.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The dates on which each member of staff read the policy
+      feedback: Reading the rule does not shut a port.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The receipt showing which model of switch was bought
+      feedback: The model does not show how its ports are set.
+  explanation:
+  - type: paragraph
+    text: A written rule is one half of the evidence. The setting that carries it out is the other.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A dentist installs one box that routes traffic to the internet, has four wired ports and runs the office
+      Wi-Fi. No one connects in from outside.
+  stem:
+  - type: paragraph
+    text: Which policies apply to how the box is set up?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Router, switch and wireless: it does those three jobs'
+      feedback: Each policy follows a job the box does, and it routes, switches and provides radio access.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Router, switch and VPN: it has wired ports and faces out'
+      feedback: No one connects in from outside, and the Wi-Fi is left without a policy.
+      trap: wrong-road
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Wireless: its antennas make the whole box an access point'
+      feedback: Its routing and its wired ports need their own minimums.
+      trap: one-setting
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Router: it is one box, so one policy covers it'
+      feedback: One box can do several jobs, and more than one policy may apply.
+      trap: one-setting
+  explanation:
+  - type: paragraph
+    text: Ask what each part of the box does, then take the policy for each job.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-2-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.2.A
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A designer left a studio on Friday. On Monday evening the designer’s own account signed in to the VPN
+      from their flat and copied client files. Their studio laptop had been handed back, fully updated.
+  stem:
+  - type: paragraph
+    text: Which VPN policy rule was not carried out?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Access ends on a person’s last working day
+      feedback: The account still worked after the designer had left.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Idle sessions end after 15 minutes
+      feedback: Files were being copied. Nothing shows an idle session.
+      trap: wrong-road
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Laptops need current updates
+      feedback: The studio laptop was updated and had been handed back.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Traffic may not be split outside the tunnel
+      feedback: Nothing shows traffic going two ways at once.
+  explanation:
+  - type: paragraph
+    text: The problem is that the sign-in was possible at all.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
