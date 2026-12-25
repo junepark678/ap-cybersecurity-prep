@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import importlib
 import itertools
+import operator
 import re
 import sys
 from collections.abc import Callable, Sequence
@@ -473,6 +474,115 @@ def solve_statement(q: Printed) -> list[str]:
         if holds:
             right.append(identifier)
     return right
+
+
+# -- formulas as options ----------------------------------------------------
+
+SAMPLE_POINTS = (0.37, 0.81, 1.23, 1.9, 2.6, 3.4, 4.7, -0.55, -1.3, -2.9)
+
+
+def values_at(function: Callable, points: Sequence = SAMPLE_POINTS) -> list:
+    """The function at each point, with None where it is not defined there."""
+    found = []
+    for x in points:
+        try:
+            found.append(function(mpmath.mpf(str(x))))
+        except (ValueError, ZeroDivisionError):
+            found.append(None)
+    return found
+
+
+def agree(first: Callable, second: Callable, points: Sequence = SAMPLE_POINTS) -> bool:
+    """Whether two functions take the same values where the first is defined."""
+    pairs = [
+        (a, b) for a, b in zip(values_at(first, points), values_at(second, points)) if a is not None
+    ]
+    if len(pairs) < 3:
+        raise ValueError("too few points to compare")
+    return all(b is not None and mathread.close(a, b) for a, b in pairs)
+
+
+def formula_choice(
+    rng: Random,
+    stem: list,
+    key: str,
+    mistakes: Sequence[tuple],
+    why: str,
+    explanation: list,
+    identity: str | None = None,
+) -> Draft:
+    """A choice among formulas in x: the key and three slips ``(tex, feedback, trap)`` that differ
+    from it and from each other as functions."""
+    seen = [function_of_x(key)]
+    kept = []
+    for row in mistakes:
+        function = function_of_x(row[0])
+        if not any(agree(other, function) for other in seen):
+            seen.append(function)
+            kept.append(row)
+    stem = [paragraph(block) if isinstance(block, str) else block for block in stem]
+    return Draft(
+        stem=stem,
+        answer=distract.choices(tidy(key), kept, why=why, show=math, rng=rng),
+        explanation=explanation,
+        identity=identity or plain_text(stem),
+    )
+
+
+def formula_options(q: Printed, truth: Callable, points: Sequence = SAMPLE_POINTS) -> list[str]:
+    """The options whose formula in x equals ``truth``: the solver of a ``formula_choice``."""
+    right = []
+    for identifier, content in q.options:
+        (block,) = content
+        if agree(truth, function_of_x(block["tex"]), points):
+            right.append(identifier)
+    return right
+
+
+# -- functions defined by cases ---------------------------------------------
+
+
+def cases(rows: Sequence[tuple[str, str]], name: str = "f") -> str:
+    """A definition by cases from rows ``(formula, condition)``."""
+    body = r" \\ ".join(f"{formula} & {condition}" for formula, condition in rows)
+    return rf"{name}(x) = \begin{{cases}} {body} \end{{cases}}"
+
+
+def read_cases(tex: str) -> tuple[str, list[tuple[str, str]]]:
+    """A printed definition by cases as its name and rows ``(formula, condition)``."""
+    found = match(r"(\w)\(x\) = \\begin\{cases\} (.*) \\end\{cases\}", tex)
+    rows = [tuple(part.strip() for part in row.split("&")) for row in found[2].split(r"\\")]
+    if any(len(row) != 2 for row in rows):
+        raise ValueError("a row that is not a formula and a condition")
+    return found[1], rows
+
+
+def holds(condition: str, x) -> bool:
+    """Whether x meets a printed condition such as ``x < 2``, ``x \\ne 2`` or ``0 \\le x < 3``."""
+    signs = {"<": "lt", r"\le": "le", ">": "gt", r"\ge": "ge", "=": "eq", r"\ne": "ne"}
+    parts = condition.split()
+    if len(parts) not in (3, 5):
+        raise ValueError(f"a condition this does not know: {condition!r}")
+    for i in range(0, len(parts) - 2, 2):
+        left, sign, right = parts[i : i + 3]
+        a, b = (x if term == "x" else mpmath.mpf(term) for term in (left, right))
+        if not getattr(operator, signs[sign])(a, b):
+            return False
+    return True
+
+
+def by_cases(rows: Sequence[tuple[str, str]], **constants) -> Callable:
+    """The function that rows of cases define; a value of x in no row is outside its domain, and
+    so is one in two rows."""
+    pieces = [(mathread.read_expr(formula), condition) for formula, condition in rows]
+
+    def function(x):
+        found = [expr for expr, condition in pieces if holds(condition, x)]
+        if len(found) != 1:
+            raise ValueError(f"{len(found)} rows hold here")
+        return found[0](x=x, **constants)
+
+    return function
 
 
 # -- guessing ---------------------------------------------------------------
