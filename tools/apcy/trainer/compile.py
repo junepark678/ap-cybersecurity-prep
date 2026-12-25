@@ -25,7 +25,7 @@ from typing import Any
 
 from apcy import blocks
 from apcy.schemas import format_path
-from apcy.trainer.check import block_lists, check, schema_problems
+from apcy.trainer.check import EXAMPLES, block_lists, check, schema_problems
 from apcy.trainer.load import SKILLS, Bank, Report, Skill, load
 from apcy.yamlio import load_json
 
@@ -51,9 +51,9 @@ def _move_figures(skill: Skill, lists: Any, files: dict[str, bytes]) -> None:
 
 def _sheet_lists(sheet: dict[str, Any]) -> list[tuple[str, Any]]:
     lists = [("key_idea", sheet["key_idea"])]
-    for worked in sheet["worked"]:
-        lists += [("prompt", worked["prompt"]), ("answer", worked["answer"])]
-        lists += [("do", step["do"]) for step in worked["steps"]]
+    for example in (example for part in EXAMPLES for example in sheet.get(part, [])):
+        lists += [("prompt", example["prompt"]), ("answer", example["answer"])]
+        lists += [("do", step["do"]) for step in example["steps"]]
     return lists
 
 

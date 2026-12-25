@@ -1,11 +1,11 @@
-"""`apcy trainer coverage`: what each skill holds and what it still needs (ADR 0010 section 2.8)."""
+"""`apcy trainer coverage`: what each skill holds and what it still needs (ADR 0010, C37)."""
 
 from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
 
-from apcy.trainer.check import RW_TARGET, option_stats
+from apcy.trainer.check import option_stats, rw_target
 from apcy.trainer.load import TEMPLATE_KEY, Bank, Skill
 
 
@@ -18,17 +18,31 @@ class Target:
 
 
 TARGETS = {
-    "cy": Target(14),  # the topic drills are three or four of these
-    "bc": Target(3, templates=1, levels=2, instead=8),
-    "sat-math": Target(5, templates=2, instead=5),  # ten hand-written where no template fits
-    "sat-rw": Target(RW_TARGET),
+    "cy": Target(48),  # the topic drills are three or four of these
+    "bc": Target(15, templates=1, levels=2, instead=25),  # 40 hand-written where no template fits
+    "sat-math": Target(30, templates=2, instead=30),  # 60 hand-written where no template fits
 }
+MORE = {"easy": 1, "medium": 1, "hard": 2}  # of a sheet's added worked examples, at least
+EXAMPLES_MIN = 6  # worked examples on a sheet, the added ones included
 LEVEL_MIN_PERCENT = 20  # of the hand-written items, for each level
+
+
+def _examples(skill: Skill) -> tuple[int, str]:
+    """How many worked examples the sheet holds, and the ones it lacks."""
+    more = skill.sheet.get("more") or []
+    held = len(skill.sheet.get("worked") or []) + len(more)
+    levels = Counter(example.get("level") for example in more)
+    short = {level: need - levels[level] for level, need in MORE.items() if levels[level] < need}
+    rest = EXAMPLES_MIN - held - sum(short.values())
+    lacks = [f"{count} {level}" for level, count in short.items()]
+    if rest > 0:
+        lacks.append(f"{rest} of any level")
+    return held, f"worked examples ({', '.join(lacks)})" if lacks else ""
 
 
 def gaps(skill: Skill) -> tuple[list[str], str]:
     """What the skill lacks, and the line that describes it."""
-    target = TARGETS[skill.program]
+    target = Target(rw_target(skill)) if skill.program == "sat-rw" else TARGETS[skill.program]
     written = [item for item in skill.items if item.origin != "template"]
     levels = Counter(item.data.get("difficulty") for item in written)
     families: dict[str, set[str]] = {}
@@ -48,12 +62,18 @@ def gaps(skill: Skill) -> tuple[list[str], str]:
         missing.append(f"{both} (or {alone} items alone)")
     elif items:
         missing.append(items)
+    sheet = "no"
     if skill.sheet is None:
         missing.append("sheet")
+    else:
+        examples, lacks = _examples(skill)
+        sheet = f"yes, worked examples {examples}"
+        if lacks:
+            missing.append(lacks)
     line = (
         f"{skill.id}: hand-written {len(written)} (easy {levels['easy']}, medium "
         f"{levels['medium']}, hard {levels['hard']}), templates {len(families)}, "
-        f"sheet {'yes' if skill.sheet is not None else 'no'}; "
+        f"sheet {sheet}; "
         f"gap: {', '.join(missing) if missing else 'none'}"
     )
     return missing, line
