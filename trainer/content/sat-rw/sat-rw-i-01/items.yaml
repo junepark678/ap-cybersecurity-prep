@@ -1261,3 +1261,183 @@ items:
     explanation: [{type: paragraph, text: "The story ends past the struggle to keep up appearances: by asking her what to do, he treats her as someone who can teach him."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-01-s71
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Five dumpling carts stand in a row on one corner of the night market, while the next corner has none. A newcomer might expect each seller to flee the others. But hungry people head for the corner where they can compare, and a cart alone down the street is passed by those who have already set off toward the row."}]
+    stem: [{type: paragraph, text: "According to the text, why do the dumpling sellers stay close together?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The sellers agree on prices so that none of them is undercut."}], feedback: "Sellers side by side might well do this, but the text mentions no prices or agreement.", trap: outside-text}
+        - {id: b, correct: false, content: [{type: paragraph, text: "The market rules put all sellers of one food on one corner."}], feedback: "A rule would explain the row, but none is mentioned.", trap: outside-text}
+        - {id: c, correct: true, content: [{type: paragraph, text: "Customers go to where several carts can be compared."}], feedback: "Buyers “head for the corner where they can compare,” so a cart in the row is where they are going."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "The next corner draws too few people for a cart to do well."}], feedback: "A lone cart does poorly because buyers have gone to the row, not because of the corner itself."}
+    explanation: [{type: paragraph, text: "The reason follows “But”: buyers choose the corner before they choose the cart."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s72
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Leafcutter ants march home under green scraps many times their size, and it is natural to suppose that the leaves are supper. The ants cannot digest much of a leaf. They chew the scraps into a pulp, spread it in underground chambers and let a fungus grow on it, and it is the fungus that they feed to their young."}]
+    stem: [{type: paragraph, text: "According to the text, what do leafcutter ants feed to their young?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The leaves, once they have been chewed to a soft pulp"}], feedback: "The leaves are chewed to a pulp, but the pulp is spread out to grow something else."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "A fungus that they raise on a bed of chewed leaf pulp"}], feedback: "The last words say it: “it is the fungus that they feed to their young.”"}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Green scraps that they have left to rot underground"}], feedback: "The scraps do go underground, where they are used to grow food rather than left to rot.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Juice that they squeeze from the leaves as they chew"}], feedback: "Chewing is mentioned, but no juice is taken from it.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The leaves are food for the fungus, and the fungus is food for the young."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s73
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Where the person receiving a letter had to pay the postage, some families found a way round it. A son working away would mark the outside of an envelope with a small sign agreed on at home: one for “I am well,” another for “send help.” His mother looked at the sign, learned what she needed, and handed the letter back to the carrier unopened and unpaid."}]
+    stem: [{type: paragraph, text: "According to the text, why did the mother hand the letter back?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "The sign on the envelope had already given her the news"}], feedback: "She “learned what she needed” from the mark, without opening or paying."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "She could not spare the money to hear from her son at all"}], feedback: "The trick saves postage, but she does hear from him, through the sign."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The sign showed that the letter was meant for a neighbor"}], feedback: "The signs were agreed at home and carry her son’s news.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Her son had asked her to send back whatever he wrote to her"}], feedback: "What they agreed was a set of signs. No request to return letters is mentioned.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The message travelled on the outside, so there was nothing left to pay for."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s74
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "My uncle Ferdie has been, for a few weeks each, a beekeeper, a maker of chairs and a student of Portuguese. The chair has three legs. I used to count these against him, as the family does. But watch him in the first week of anything, reading at breakfast, ringing strangers with questions, walking faster. He is not failing to finish. He has found the part of a thing that he likes, which is the beginning, and he goes back to it as often as he can."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Ferdie has taken up many pursuits and abandoned each of them within weeks."}], feedback: "This is the record the family goes by. The narrator goes on to read it differently.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "What looks like Ferdie’s failure to finish is really a taste for beginnings."}], feedback: "This is the narrator’s final account: the beginning is the part he likes."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Ferdie’s family holds his unfinished projects against him, as they have reason to."}], feedback: "The narrator “used to” side with them, then says he is not failing.", trap: first-view}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Ferdie would finish what he starts if his family showed more interest in it."}], feedback: "The family counts things against him, but nothing says their interest would change him.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The narrator drops the family’s view after “But” and offers another: starting is what Ferdie enjoys."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s75
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The painted numbers went onto the houses of the capital to help tax collectors and officers seeking beds for soldiers find people, and the people knew it. Some scraped them off or limewashed over them at night. Within a generation the same streets were complaining when a number faded. Parcels went to the wrong door, and a doctor sent for in haste might knock at three houses before the right one. The numbers had not changed, and neither had their first use."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Some residents scraped or limewashed the new numbers off their own houses by night."}], feedback: "This is where the story begins, before the change within a generation.", trap: first-view}
+        - {id: b, correct: true, content: [{type: paragraph, text: "Numbers that residents first resented became something they missed when faded."}], feedback: "It follows the change from scraping numbers off to complaining when they faded."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "House numbers were first painted to help officials find people for taxes and billets."}], feedback: "This gives the first purpose and leaves out how residents came to feel.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Residents accepted the numbers once officials had stopped using them to collect taxes."}], feedback: "The last sentence says their first use had not changed.", trap: outside-text}
+    explanation: [{type: paragraph, text: "The text runs from hostility to complaint at their absence, although officials still used the numbers."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s76
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "By day a glass frog sleeps on the underside of a leaf, and its belly is so clear that the heart can be seen. A clear animal with red blood would still show a red web of vessels. As the frog drops off, however, it draws most of its red blood cells into its liver, which is wrapped in a reflective layer. What circulates elsewhere is nearly colorless, and the frog all but vanishes. On waking it releases the cells again."}]
+    stem: [{type: paragraph, text: "According to the text, what happens to the frog’s red blood cells when it falls asleep?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Most are drawn into the liver and kept out of sight"}], feedback: "The frog “draws most of its red blood cells into its liver,” which is wrapped in a reflective layer."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "They lose their color until the frog wakes and releases them"}], feedback: "What is left circulating is nearly colorless because the red cells are elsewhere, not faded."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "They are spread thinly through the clear vessels of the belly"}], feedback: "Red cells left in the vessels would show a red web, which is what the frog avoids."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "They are stored in the heart, which shows through the skin"}], feedback: "The heart is named as visible, but the cells go to the liver."}
+    explanation: [{type: paragraph, text: "Hiding the red cells in one covered organ leaves the rest of the body close to colorless."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s77
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A primary school took out its climbing frame and gave the children crates, planks and lengths of rope instead. The teachers on playground duty do not agree about the result. One points to the bridges and shops that appear and vanish, and to children who once stood about and now lead building crews. Another points to the quarrels over the longest plank, which are new and frequent. Both, it turns out, are describing the same children on the same afternoons, and neither wants the frame back."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "Loose materials led some children who once stood about to take charge of building."}], feedback: "This is one teacher’s point only. The quarrels are left out.", trap: part-only}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Teachers are split over whether the school should bring back its climbing frame."}], feedback: "They differ about what stands out, but “neither wants the frame back.”", trap: first-view}
+        - {id: c, correct: true, content: [{type: paragraph, text: "The new materials brought richer play and new quarrels, and staff would keep them."}], feedback: "It holds both teachers’ observations and their shared wish not to go back."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Giving children loose materials to build with is a mistake, as it causes quarrels."}], feedback: "The quarrels are real, yet even the teacher who names them would not go back.", trap: too-far}
+    explanation: [{type: paragraph, text: "The two reports are gain and cost of one change, and the last words show which weighs more."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s78
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An archerfish knocks insects off overhanging leaves with a jet of water from its mouth. Light bends where water meets air, so an insect is not quite where it appears to be from below, and the fish must allow for this. It is tempting to call the whole performance inborn, since even young fish spit. Their first shots at a moving target go wide, however. They improve with practice, and a fish that has only watched a skilled neighbor does better on its first tries than one that has watched nothing."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "Archerfish may be born spitting, but good aim is something they build up."}], feedback: "It separates the act, which the young already perform, from the aim, which improves."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "An archerfish must learn to spit by watching other fish that already can."}], feedback: "Watching helps the aim, but “even young fish spit.”", trap: too-far}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Archerfish have to correct for the way light bends at the surface of water."}], feedback: "This is the difficulty the fish faces, not what the text concludes about how it copes.", trap: part-only}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Archerfish are born able to allow for the bending of light when they spit."}], feedback: "This is the tempting view. Shots that go wide at first count against it.", trap: first-view}
+    explanation: [{type: paragraph, text: "Young fish can spit, but their accuracy grows through practice and watching, so only part of the skill comes ready-made."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s79
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A line of signal towers could pass a short message from the coast to the capital in under an hour, each station copying the arms of the one before, while a rider needed two days. Ministers who had seen it work spoke of doing away with couriers altogether. Yet the arms had to be seen to be read. Morning mist in one valley could halt a dispatch halfway for hours, with nobody at either end aware of where it lay. The couriers were kept, and urgent orders often went by both."}]
+    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "The signal towers could carry a message far faster than a rider on horseback could."}], feedback: "True, but the text goes on to what speed did not solve.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "The towers were very fast, but weather kept them from replacing couriers."}], feedback: "It keeps the advantage, the limit and the outcome."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "The towers proved too unreliable to be of much use in sending urgent orders."}], feedback: "Urgent orders “often went by both,” so the towers were still used.", trap: too-far}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Ministers who saw the towers at work expected them to take the place of couriers."}], feedback: "This was the hope before “Yet.” The couriers were kept.", trap: first-view}
+    explanation: [{type: paragraph, text: "The towers’ speed and their dependence on clear air explain why both systems were used together."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-01-s80
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A museum with free entry asks for a gift at the door. For one month the sign suggested three coins, and the next month it suggested eight. At the higher figure, fewer visitors gave anything at all, and those who did put in noticeably more. When the two months’ boxes were counted, and allowance made for the number of visitors, the takings per head came out almost the same. The director, who had predicted a windfall, and the guard at the door, who had predicted a loss, were both mistaken."}]
+    stem: [{type: paragraph, text: "According to the text, what did raising the suggested gift do?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "It raised the amount that the museum took in from each person who came"}], feedback: "Those who gave put in more, but per head of all visitors the takings were almost the same.", trap: part-only}
+        - {id: b, correct: true, content: [{type: paragraph, text: "It changed how many gave and how much, but hardly the total per visitor"}], feedback: "Fewer gave, givers gave more, and takings per head barely moved."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "It drove many visitors away from the museum, as the guard had feared"}], feedback: "Fewer visitors gave. Nothing says fewer visitors came.", trap: outside-text}
+        - {id: d, correct: false, content: [{type: paragraph, text: "It led more visitors to walk past the box, so that the museum took in less"}], feedback: "More did give nothing, but the larger gifts made up for it.", trap: part-only}
+    explanation: [{type: paragraph, text: "Two effects pulled opposite ways and nearly cancelled, which is why both forecasts failed."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
