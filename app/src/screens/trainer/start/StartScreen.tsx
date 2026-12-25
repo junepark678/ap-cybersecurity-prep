@@ -1,0 +1,67 @@
+import type { ComponentChildren } from 'preact';
+import { useRadioFocus } from '../../../components/focus';
+import { classes } from '../../../components/state';
+import { fill, trainerText } from '../../../text/trainer';
+import { startText } from '../../../text/trainer-start';
+import type { LearnerState, TrainerIndex } from '../../../trainer/types';
+import { Button, Page } from '../layout';
+import { emptyWords, leadWords, outlook, resumable, resumeWords, SET_MINUTES, startWords, type ActionWords } from './plan';
+import './Start.css';
+
+export interface StartScreenProps {
+  state: LearnerState;
+  index: TrainerIndex;
+  /** This device's id in the log. Only its own interrupted set can be continued. */
+  device: string;
+  now: number;
+  /** The set length to offer, in minutes: the remembered one. */
+  minutes: number;
+  notice?: ComponentChildren;
+  onMinutes(minutes: number): void;
+  onStart(): void;
+  onContinue(): void;
+  onSettings(): void;
+}
+
+const LISTED = 5;
+const LENGTH_GROUP = 'trainer-set-length';
+
+function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void }) {
+  return <button type="button" class="SetButton" aria-label={words.name} onClick={onClick}>
+    <span class="SetButton__action">{words.action}</span>
+    <span class="SetButton__holds">{words.holds}</span>
+  </button>;
+}
+
+/** Start: one tap begins a set of the remembered length, or goes on with the interrupted one. */
+export function StartScreen({ state, index, device, now, minutes, notice, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
+  const radios = useRadioFocus();
+  const view = outlook(state, index, now);
+  const start = startWords(view, minutes);
+  const open = resumable(state, device, now);
+  const lead = start ? leadWords(view, now) : emptyWords(state);
+  const rows = [...view.due.map(skill => ({ skill, state: startText.rowDue })), ...view.weak.map(skill => ({ skill, state: startText.rowWeak }))];
+
+  return <Page title={trainerText.area} class="TrainerStart" notice={notice} action={<>
+    {open ? <div class="SetBlock SetBlock--main"><SetButton words={resumeWords(open)} onClick={onContinue} /></div> : null}
+    {start ? <div class={classes('SetBlock', !open && 'SetBlock--main')}>
+      <SetButton words={start} onClick={onStart} />
+      <fieldset class="SetLengths" {...radios}>
+        <legend>{startText.length}</legend>
+        {SET_MINUTES.map(value => <label key={value} class="SetLengths__option">
+          <input type="radio" name={LENGTH_GROUP} value={value} checked={value === minutes} onChange={() => onMinutes(value)} />
+          <span>{fill(startText.minutes, { minutes: value })}</span>
+        </label>)}
+      </fieldset>
+    </div> : <Button variant={open ? 'quiet' : 'primary'} onClick={onSettings}>{startText.openSettings}</Button>}
+  </>}>
+    {lead ? <p>{lead}</p> : null}
+    {rows.length ? <section aria-labelledby="trainer-start-skills">
+      <h2 id="trainer-start-skills">{!view.weak.length ? startText.dueOnly : !view.due.length ? startText.weakOnly : startText.dueAndWeak}</h2>
+      <ul class="TrainerList">
+        {rows.slice(0, LISTED).map(row => <li key={row.skill.id}><span>{row.skill.title}</span><span class="TrainerList__state">{row.state}</span></li>)}
+      </ul>
+      {rows.length > LISTED ? <p class="TrainerStart__more">{fill(startText.more, { count: rows.length - LISTED })}</p> : null}
+    </section> : null}
+  </Page>;
+}

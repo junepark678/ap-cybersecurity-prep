@@ -1,0 +1,6 @@
+<!-- Function: Sheets: opens the list of focus sheets. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9">
+  <path d="M8 6.25V3h12v14.5h-4"/>
+  <path class="Icon__fill" d="M4 6.5h12V21H4Z"/>
+  <path d="M7.25 11h5.5M7.25 14.5h5.5"/>
+</svg>
