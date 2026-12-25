@@ -7,7 +7,8 @@
 // apk-libraries.txt: the Java and Kotlin libraries of the release APK, from the dependency model that the Android
 //   Gradle plugin wrote during the last `tools/android.sh build`.
 // apk-library-licences.json: for each of those libraries the licence and notice files inside it, from the artifacts that
-//   Gradle fetched, without the ones that only repeat Apache-2.0.txt. A library whose POM, or its parent's, names another
+//   Gradle fetched, without the ones that only repeat Apache-2.0.txt. jackson-core brings FastDoubleParser's
+//   notice, which asks for the MIT licence and does not hold it: that text is in FastDoubleParser-MIT.txt. A library whose POM, or its parent's, names another
 //   licence than Apache 2.0 stops the script.
 //
 // Each list names the hash of the lock file it was made from, so that the test fails when the lock file changes.
@@ -63,12 +64,14 @@ async function licencesOf(coordinates) {
 const unzip = (...args) => execFileSync('unzip', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
 const terms = text => text.replace(/\s+/g, ' ').split('END OF TERMS AND CONDITIONS')[0].trim();
 const apache = terms(await readFile(join(app, 'scripts/android/Apache-2.0.txt'), 'utf8'));
+const fastDoubleParser = await readFile(join(app, 'scripts/android/FastDoubleParser-MIT.txt'), 'utf8');
 const kept = {};
 for (const library of libraries) {
   const licences = await licencesOf(library);
   if (!licences.length || !licences.every(licence => /apache\.org\/licenses\/LICENSE-2\.0/i.test(licence))) throw new Error(`${library} is not under Apache 2.0 alone: ${licences.join(' ')}`);
   const texts = (await filesOf(library)).filter(file => /\.[ja]ar$/.test(file) && !file.endsWith('-sources.jar')).flatMap(file =>
     unzip('-Z1', file).split('\n').filter(name => /(?:licen[cs]e|notice|copying)[^/]*$/i.test(name) && !name.endsWith('.class')).map(name => unzip('-p', file, name)));
+  if (texts.some(text => text.startsWith('# FastDoubleParser'))) texts.push(fastDoubleParser);
   kept[library] = [...new Set(texts)].filter(text => terms(text) !== apache);
 }
 await writeFile(join(app, 'scripts/android/apk-library-licences.json'), JSON.stringify(kept, null, 1) + '\n');

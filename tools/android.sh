@@ -29,10 +29,12 @@
 # The release build's version code is the time of the checkout's commit in
 # minutes, so that each release is above the last. APCY_VERSION_CODE overrides
 # it, for `dev` too, whose APK otherwise has Tauri's own.
-# After changing a Gradle dependency, refresh the committed checksums with these
-# two commands, run from the repository root (test dependencies are included):
+# After changing a Gradle dependency, refresh the committed checksums and the
+# lists of what ships with these commands, run from the repository root (test
+# dependencies are included). The build stops at lists older than the checksums:
 #   APCY_GRADLE_FLAGS='--write-verification-metadata sha256' tools/android.sh fetch
 #   cp "${APCY_ANDROID_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-android}/src/app/src-tauri/gen/android/gradle/verification-metadata.xml" app/src-tauri/gen/android/gradle/
+#   node app/scripts/android/apk-dependencies.mjs
 set -euo pipefail
 
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)

@@ -249,7 +249,7 @@ async function writeNotices(dist, release) {
     if (!rust.trim()) throw new Error('Empty Rust notices');
     notices.push(rust);
   }
-  const noticeText = `Third-party software included in app.js.\n${notices.join('\n')}`;
+  const noticeText = `Third-party software in this program.\n${notices.join('\n')}`;
   await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), noticeText);
   // The same for the Trainer's Licences page, package by package, with what an APK holds besides.
   const shell = process.env.APCY_APK_LICENCES ? JSON.parse(await readFile(process.env.APCY_APK_LICENCES, 'utf8')) : [];

@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { trainerScript } from '../src/content/trainer-script.ts';
+import { sha256 } from './native-inventory-policy.mjs';
 
 /** The Apache License 2.0 as the repository keeps it, and what else the Java and Kotlin libraries bring along. */
 const APACHE = resolve(import.meta.dirname, 'android/Apache-2.0.txt');
@@ -73,8 +74,19 @@ export function crateLicences(crates, evaluated, copyleft) {
   return found;
 }
 
+/**
+ * Stops at a list of libraries that is older than Gradle's checksums. The list comes from a finished build, so that a
+ * library which was added since would be in the APK and on no list.
+ */
+export function checkLibraryList(list, metadata) {
+  if (!list.includes(`verification-metadata.xml sha256 ${sha256(metadata)}\n`))
+    throw new Error('apk-libraries.txt is older than verification-metadata.xml: go back to the checksums that the list names and run the commands for a changed Gradle dependency at the top of tools/android.sh');
+}
+
 /** What the APK holds beside the page: for `android/apk-licences.mjs`. */
 export async function apkLicences(evaluated, copyleft) {
+  checkLibraryList(await readFile(resolve(import.meta.dirname, 'android/apk-libraries.txt'), 'utf8'),
+    await readFile(resolve(import.meta.dirname, '../src-tauri/gen/android/gradle/verification-metadata.xml')));
   return [
     { id: 'rust', packages: crateLicences(await listed('apk-crates.txt'), evaluated, copyleft) },
     { id: 'java', packages: libraryLicences(await listed('apk-libraries.txt'), JSON.parse(await readFile(LIBRARIES, 'utf8')), await readFile(APACHE, 'utf8')) },

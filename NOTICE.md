@@ -127,7 +127,8 @@ node scripts/native-inventory-rust-notices.mjs --manifest src-tauri/Cargo.toml \
 
 The libraries below are under the
 [Apache License 2.0](app/scripts/android/Apache-2.0.txt).
-`jackson-core` also carries parts of FastDoubleParser (MIT, 2023 Werner
+`jackson-core` also carries parts of FastDoubleParser
+([MIT](app/scripts/android/FastDoubleParser-MIT.txt), 2023 Werner
 Randelshofer), of fast_float and fast_double_parser (Apache-2.0, Daniel Lemire
 and the fast_float authors) and of a big-integer multiplication
 (BSD-2-Clause, Tim Buktu). The Kotlin code that the `tauri` and `wry` crates add to

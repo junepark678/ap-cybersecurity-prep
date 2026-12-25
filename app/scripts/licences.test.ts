@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { appVersion } from './app-version.mjs';
-import { apkLicences, checkApkLicences, crateLicences, libraryLicences, readLicences, rustStd, writeLicences } from './licences.mjs';
+import { apkLicences, checkApkLicences, checkLibraryList, crateLicences, libraryLicences, readLicences, rustStd, writeLicences } from './licences.mjs';
 
 const dist = mkdtempSync(join(tmpdir(), 'licences-'));
 afterAll(() => rmSync(dist, { recursive: true, force: true }));
@@ -34,7 +34,7 @@ describe('the licences of the APK', () => {
     expect(page.texts).toContain('The shared text.');
     const textsOf = (name: string) => packages.find(found => found.name === name)!.texts.map(n => page.texts[n]).join('\n');
     expect(textsOf('androidx.core:core')).toContain('Apache License');
-    expect(textsOf('com.fasterxml.jackson.core:jackson-core')).toMatch(/Apache License[\s\S]*FastDoubleParser[\s\S]*Tim Buktu/);
+    expect(textsOf('com.fasterxml.jackson.core:jackson-core')).toMatch(/Apache License[\s\S]*Tim Buktu[\s\S]*MIT License\s+Copyright \(c\) 2023 Werner Randelshofer[\s\S]*Permission is hereby granted/);
     // The Mozilla licence asks for the way to the source.
     expect(packages.filter(({ source }) => source).map(({ name }) => name)).toEqual(crates.filter(line => line.includes('MPL-2.0')).map(line => line.split(' ')[0]));
   });
@@ -48,6 +48,12 @@ describe('the licences of the APK', () => {
     await writeLicences(dist, [{ id: 'rust', packages: crateLicences(crates, evaluated, []) }]);
     await expect(checkApkLicences(dist)).rejects.toThrow(libraries[0]);
     await expect(checkApkLicences(dist)).rejects.toThrow('Rust standard library');
+  });
+  it('stop the build when Gradle\'s checksums have changed since the list of libraries was made', () => {
+    const list = readFileSync(resolve(import.meta.dirname, 'android/apk-libraries.txt'), 'utf8');
+    const metadata = readFileSync(resolve(import.meta.dirname, '../src-tauri/gen/android/gradle/verification-metadata.xml'), 'utf8');
+    expect(() => checkLibraryList(list, metadata)).not.toThrow();
+    expect(() => checkLibraryList(list, metadata.replace('</components>', '<component group="org.example" name="new" version="1.0"/></components>'))).toThrow(/older than verification-metadata\.xml/);
   });
 });
 
