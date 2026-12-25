@@ -1185,7 +1185,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "It warns of a danger that a grouse may run by staying in a drift until morning"}], feedback: "The cold of snow suggests danger, but the text reports none.", trap: topic-echo}
       - {id: b, correct: false, content: [{type: paragraph, text: "It states the main point that the grouse’s behavior is then brought in to prove"}], feedback: "The text goes on to show that this first impression misleads.", trap: overreach}
       - {id: c, correct: false, content: [{type: paragraph, text: "It explains why the hollow in a drift stays warmer than the air above the snow"}], feedback: "The explanation is the trapped air, two sentences later.", trap: wrong-part}
-      - {id: d, correct: true, content: [{type: paragraph, text: "It states a natural expectation that the grouse’s behavior then appears to defy"}], feedback: "“It seems” sets up what one would expect, and “Yet” brings the bird that does otherwise."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "It sets up what a reader would expect, so that the bird can be seen to go against it"}], feedback: "“It seems” sets up what one would expect, and “Yet” brings the bird that does otherwise."}
   explanation: [{type: paragraph, text: "The sentence is what a reader might suppose. Everything after “Yet” shows why the supposition is wrong for the grouse."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2120,7 +2120,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "It accepts the whole of a criticism before the writer says how it will be met"}], feedback: "“But” refuses the charge of cheating, and no change is planned.", trap: wrong-step}
       - {id: b, correct: false, content: [{type: paragraph, text: "It gives the evidence that the last chapter moves as fast as the editor says"}], feedback: "The evidence, nine years in six pages, is the next sentence.", trap: wrong-part}
-      - {id: c, correct: true, content: [{type: paragraph, text: "It grants one part of a criticism so that another part of it can be resisted"}], feedback: "Fast, yes; cheating, no."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "It gives up one charge in order to hold out against a second that came with it"}], feedback: "Fast, yes; cheating, no."}
       - {id: d, correct: false, content: [{type: paragraph, text: "It disputes in part the editor’s sense that the final chapter was written in haste"}], feedback: "The writer agrees that it moves fast and says nothing about haste in writing.", trap: overreach}
   explanation: [{type: paragraph, text: "The criticism has two halves, speed and cheating. The writer gives up the first to hold the second."}]
   origin: {kind: authored, author: sonnet-5.6}
