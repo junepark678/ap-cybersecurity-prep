@@ -1,0 +1,54 @@
+schema_version: 1
+skill: sat-rw-s-02
+rev: 1
+title: Form, Structure, and Sense
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: "Cut the sentence to its bones: the subject, its verb, and any time words. Asides and “of” phrases do not change the verb."
+  - type: paragraph
+    text: "A sentence needs a main verb, which an -ing or “to” form cannot be by itself. A describing phrase at the start must be followed at once by what it describes."
+  - type: paragraph
+    text: "A pronoun matches the noun it stands for. “Its,” “their” and “whose” own things without an apostrophe; “it’s” and “they’re” mean “it is” and “they are.” A singular noun owns with ’s, a plural ending in s with an apostrophe after it."
+worked:
+  - prompt:
+      - type: paragraph
+        text: "The crate of glass jars that arrived on Monday with two cracked lids ______ still waiting to be opened."
+      - type: paragraph
+        text: "Which choice completes the text so that it follows the conventions of standard English? is / are / were / being"
+    steps:
+      - do: [{type: paragraph, text: "Strip the sentence: “The crate ... is waiting.” The words from “of glass jars” to “lids” only describe the crate."}]
+        why: "The verb answers to the crate, not to the jars or lids beside the blank."
+      - do: [{type: paragraph, text: "Read the time word, “still.” Then test “are” and “were.”"}]
+        why: "Both are plural, and “were” also moves the waiting into the past."
+      - do: [{type: paragraph, text: "Test “being.”"}]
+        why: "“The crate being still waiting” has no main verb."
+    answer: [{type: paragraph, text: "is"}]
+  - prompt:
+      - type: paragraph
+        text: "Both of my neighbors keep bees, and in June the two ______ hives hum loudly enough to hear from the street."
+      - type: paragraph
+        text: "Which choice completes the text so that it follows the conventions of standard English? neighbors’ / neighbor’s / neighbors / neighbors’s"
+    steps:
+      - do: [{type: paragraph, text: "Ask whether the noun owns the next one. The hives belong to the neighbors, so an apostrophe is needed."}]
+        why: "That rules out the bare plural, “neighbors.”"
+      - do: [{type: paragraph, text: "Count the owners: “Both” and “two.”"}]
+        why: "“Neighbor’s” names only one of them."
+      - do: [{type: paragraph, text: "Place the apostrophe after the plural s, with nothing more."}]
+        why: "“Neighbors’s” is not how a plural ending in s shows ownership."
+    answer: [{type: paragraph, text: "neighbors’"}]
+traps:
+  - id: nearest-noun
+    wrong: "Matching the verb or pronoun to the closest noun, often a plural tucked inside a description."
+    right: "Ask who or what does the action or owns the thing, then skip everything between."
+  - id: wrong-time
+    wrong: "Choosing a tense that ignores a time word, such as “since” or “by 2040,” or the other verbs."
+    right: "Underline the time clues first. Ask whether the action is over, still going on, or yet to come."
+  - id: missing-verb
+    wrong: "Accepting an -ing or “to” form as the main verb, or adding a second full verb where only a description fits."
+    right: "Count the main verbs. Each clause needs one, and a description inside commas needs none."
+  - id: lost-subject
+    wrong: "Following an opening description with the wrong noun: a person’s possession, a filler “it” or “there,” or a bystander."
+    right: "Ask who or what the opening describes. That word comes right after the comma."
+checks: [sat-rw-s-02-s13, sat-rw-s-02-s23, sat-rw-s-02-s53]
+see_also: []

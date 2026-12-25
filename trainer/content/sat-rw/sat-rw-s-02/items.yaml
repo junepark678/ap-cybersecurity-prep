@@ -12,10 +12,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "enters"}], feedback: "A daily habit often takes the present, but this one belongs to the years after 1923, and the first sentence is in the past."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "enters"}], feedback: "The first sentence is set in the past, and the daily habit belongs to the years after 1923, not to today.", trap: wrong-time}
         - {id: b, correct: true, content: [{type: paragraph, text: "entered"}], feedback: "The simple past fits a habit that ran for thirty years starting in 1923."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "will enter"}], feedback: "Looking forward from 1923 can suggest the future, but the sentence reports what happened, not what is still to come."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "has entered"}], feedback: "This form reaches up to the present, while the thirty years that began in 1923 are over."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "will enter"}], feedback: "Looking forward from 1923 suggests the future. The sentence reports what did happen.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "has entered"}], feedback: "The thirty years that began in 1923 are over, so nothing here reaches up to the present.", trap: wrong-time}
     explanation: [{type: paragraph, text: "The first sentence puts the story in 1923, and the thirty years that followed are over. The verb belongs in the simple past."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -31,8 +31,8 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "family’s"}], feedback: "One family owns the waterwheel, and an apostrophe followed by s shows it."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "families"}], feedback: "This is the plural with no sign of ownership, and the text speaks of a single family."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "families’"}], feedback: "This shows ownership by several families, perhaps with the two bakeries in mind, but one family runs the mill."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "families"}], feedback: "A bare plural shows no ownership, and the text speaks of a single family."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "families’"}], feedback: "Ownership by several families might bring the two bakeries to mind. Only one family runs the mill."}
         - {id: d, correct: false, content: [{type: paragraph, text: "family"}], feedback: "The word sounds almost right before “old waterwheel,” but without an apostrophe it cannot show that the wheel belongs to the family."}
     explanation: [{type: paragraph, text: "“A single family” gives one owner. An apostrophe and then s turns “family” into the word for what belongs to it."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -48,10 +48,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "stamping"}], feedback: "Each job is an activity, so an -ing word can seem natural, but it breaks the pattern of “to trim” and “to press.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "stamps"}], feedback: "This reads as something the binder does, but the list is made of jobs written with “to,” not of the binder’s actions."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "stamping"}], feedback: "An -ing word suits an activity, and here it breaks the pattern set by “to trim” and “to press.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "stamps"}], feedback: "Every job in the list is written with “to,” so a verb describing what the binder does cannot join it."}
         - {id: c, correct: true, content: [{type: paragraph, text: "to stamp"}], feedback: "It repeats the “to” form of the two jobs before it."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "will stamp"}], feedback: "The job is still ahead, which suggests the future, but a full verb cannot sit in a list of “to” phrases."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will stamp"}], feedback: "A full verb cannot sit in a list of “to” phrases, even for a job that is still to be done."}
     explanation: [{type: paragraph, text: "Items in a series take the same grammatical form. The first two are “to” plus a verb, so the third is too."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -66,9 +66,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "attracting"}], feedback: "It seems to match “hanging,” but then the sentence has two descriptions and no main verb."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "to attract"}], feedback: "This states a purpose, and a purpose cannot serve as the verb of “some female anglerfish.”"}
-        - {id: c, correct: false, content: [{type: paragraph, text: "having attracted"}], feedback: "This points to a step before some later action, and no later action ever arrives to be the main verb."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "attracting"}], feedback: "It seems to match “hanging,” but then the sentence has two descriptions and no main verb.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "to attract"}], feedback: "“To attract” states a purpose, leaving “some female anglerfish” with no verb.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "having attracted"}], feedback: "This points to a step before some later action, and no later action ever arrives to be the main verb.", trap: missing-verb}
         - {id: d, correct: true, content: [{type: paragraph, text: "attract"}], feedback: "This gives the subject, “some female anglerfish,” the main verb that the sentence still lacks."}
     explanation: [{type: paragraph, text: "Every sentence needs a main verb. “Hanging” only describes the fish, and an -ing or “to” form cannot be the main verb on its own."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -85,9 +85,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The curve belongs to one thing, the wire, and “its” is the possessive for a single thing."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "their"}], feedback: "Paper clips and coat hangers are close and plural, but the curve that returns is the wire’s, as “once it is released” confirms."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "their"}], feedback: "Paper clips and coat hangers are close and plural. The curve that returns is the wire’s, as “once it is released” confirms.", trap: nearest-noun}
         - {id: c, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "Apostrophes often mark ownership, which is the pull here. “It’s” means “it is” or “it has.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "its’"}], feedback: "An apostrophe at the end can look like a mark of ownership, but the possessive “its” takes none, and “its’” is not a word."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its’"}], feedback: "An apostrophe at the end resembles a mark of ownership. The possessive “its” takes none, and “its’” is not a word."}
     explanation: [{type: paragraph, text: "Ask what has the curve: the wire, one thing. Its possessive is written without an apostrophe."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -103,9 +103,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "a heron"}], feedback: "In casual talk the shortcut passes, yet it compares the width of a spoonbill’s bill with a whole bird."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "a heron is"}], feedback: "Adding a verb makes a full clause, but the clause still sets a bill against a bird."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "a heron is"}], feedback: "A verb turns the ending into a full clause that still sets a bill against a bird."}
         - {id: c, correct: true, content: [{type: paragraph, text: "that of a heron"}], feedback: "“That” stands for “the bill,” so one bill is compared with another."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "those of a heron"}], feedback: "This rightly compares bills with a bill, but “those” is plural while “the bill” is singular."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "those of a heron"}], feedback: "Bills are rightly compared with a bill here, in the wrong number: “those” cannot stand for “the bill.”"}
     explanation: [{type: paragraph, text: "What is compared is width of bill. “That of a heron” means the bill of a heron, so both sides of “than” name the same kind of thing."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -120,10 +120,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "photographs"}], feedback: "A monthly habit suggests the simple present, but “since 2015” looks back over years of work."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "photographs"}], feedback: "“Since 2015” looks back over years of work, which the simple present of a monthly habit cannot do.", trap: wrong-time}
         - {id: b, correct: true, content: [{type: paragraph, text: "has photographed"}], feedback: "The work began in 2015 and reaches the present, which is what “has” plus the past participle expresses."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "had photographed"}], feedback: "This places the work before some past moment, but the pictures show their results “now.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "will have photographed"}], feedback: "This looks back from a point in the future, and the sentence speaks from the present."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had photographed"}], feedback: "Placing the work before some past moment clashes with pictures that show their results “now.”", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have photographed"}], feedback: "Speaking from some future date is not what the sentence does: its “now” is the present.", trap: wrong-time}
     explanation: [{type: paragraph, text: "“Since 2015” gives the start of the work and “now” shows it is still going. The present perfect covers that whole span."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -138,9 +138,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "appear"}], feedback: "“Moves,” “twigs,” “spirals” and “meals” fill the reader’s ear with plurals, but none of them is the subject."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "appearing"}], feedback: "After a long aside an -ing form can slip by, but it leaves the sentence with no main verb."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "have appeared"}], feedback: "Behavior watched over many webs invites “have appeared,” which needs a plural subject. “Sequence” is singular."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "appear"}], feedback: "None of “moves,” “twigs,” “spirals” or “meals” is the subject, however many plurals reach the ear before the blank.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "appearing"}], feedback: "After a long aside an -ing form can slip by, leaving the sentence with no main verb.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have appeared"}], feedback: "Behavior watched over many webs invites “have appeared,” which needs a plural subject. “Sequence” is singular.", trap: nearest-noun}
         - {id: d, correct: true, content: [{type: paragraph, text: "appears"}], feedback: "The subject is “sequence,” a singular noun, however many plural things come between it and the verb."}
     explanation: [{type: paragraph, text: "Set the long description aside and what remains is “The sequence of moves appears to be largely inherited.” The verb answers to “sequence.”"}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -156,10 +156,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "was"}], feedback: "“Crust,” “wall” and “kitchen” come first and are singular, but each belongs to a phrase saying where. The jars are the subject."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "was"}], feedback: "Each singular noun before the blank, such as “crust” or “wall,” belongs to a phrase saying where. The jars are the subject.", trap: nearest-noun}
         - {id: b, correct: true, content: [{type: paragraph, text: "were"}], feedback: "The subject, “three clay storage jars,” comes after the verb and is plural."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "has been"}], feedback: "This is singular, and it also reaches up to the present when the sentence tells what was found in the past."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "being"}], feedback: "An -ing form may seem to fit a description of a scene, but the clause after “that” needs a full verb."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has been"}], feedback: "Besides being singular, it reaches up to the present, while the finding is told in the past.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "being"}], feedback: "An -ing form may seem to fit a description of a scene, but the clause after “that” needs a full verb.", trap: missing-verb}
     explanation: [{type: paragraph, text: "When the subject follows the verb, the verb still agrees with it. Read the clause in the usual order: three clay storage jars were against the north wall."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -175,9 +175,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "Rahman’s handbook was later copied by neighbors for their own use."}], feedback: "What was begun as a list is the handbook, and the handbook is the subject that follows the comma."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Rahman’s neighbors later copied the handbook for their own use."}], feedback: "The sentence opens with Rahman’s name, but its subject is “neighbors,” who were never begun as a list."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "Rahman later allowed neighbors to copy the handbook for their own use."}], feedback: "Rahman wrote the list, which is why a sentence led by the author tempts. A person cannot be “begun as a private list.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "there were soon copies of the handbook in many nearby houses."}], feedback: "The handbook is mentioned, but “there” takes the subject’s place, so the opening phrase has nothing to describe."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Rahman’s neighbors later copied the handbook for their own use."}], feedback: "Rahman’s name opens the clause, yet the subject is “neighbors,” who were never begun as a list.", trap: lost-subject}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Rahman later allowed neighbors to copy the handbook for their own use."}], feedback: "Rahman wrote the list, which is why a sentence led by the author tempts. A person cannot be “begun as a private list.”", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there were soon copies of the handbook in many nearby houses."}], feedback: "With “there” in the subject’s place, the opening phrase has nothing to describe, though the handbook is mentioned later.", trap: lost-subject}
     explanation: [{type: paragraph, text: "Whatever was begun as a list must be named right after the comma. Of the things in play, only the handbook could have started that way."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -192,10 +192,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "carry"}], feedback: "“Lanterns” is plural and prominent, but the verb answers to “each.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "was carrying"}], feedback: "The number is right. The time is not, since the lanterns are hanging now."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "carry"}], feedback: "The plural “lanterns” is prominent. The verb still answers to “each.”", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was carrying"}], feedback: "The number is right. The time is not, since the lanterns are hanging now.", trap: wrong-time}
         - {id: c, correct: true, content: [{type: paragraph, text: "carries"}], feedback: "“Each” takes the lanterns one at a time, and “now” places the action in the present."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were carrying"}], feedback: "This is both plural and past, while the subject is singular and the lanterns are up now."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were carrying"}], feedback: "Both the number and the time miss: one “each,” and lanterns that are up now.", trap: wrong-time}
     explanation: [{type: paragraph, text: "“Each” is singular even when a plural phrase follows it. Think of it as “each one carries.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -210,9 +210,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "drives"}], feedback: "The driver is at the controls now, but the simple present cannot measure a stretch of time that began at midnight."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "had been driving"}], feedback: "This would end the five hours at some past moment, and the sentence counts them up to now."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "was driving"}], feedback: "“Left,” “took over” and “stepped down” draw the eye to a past form, but this driver has not stopped."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "drives"}], feedback: "The driver is at the controls now, and the simple present still cannot measure time that began at midnight.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "had been driving"}], feedback: "The five hours would then end at some past moment, while the sentence counts them up to now.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was driving"}], feedback: "“Left,” “took over” and “stepped down” draw the eye to a past form. The driver has not stopped.", trap: wrong-time}
         - {id: d, correct: true, content: [{type: paragraph, text: "has been driving"}], feedback: "The driving began at midnight and is still going on, which “has been” with an -ing verb shows."}
     explanation: [{type: paragraph, text: "The clues are “It is now,” the start at midnight and “for five hours”: the action began earlier and is still under way, which takes the present perfect progressive."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -222,17 +222,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The box of fossil shells, ferns, and fish teeth that a retired teacher left to the school last spring ______ now on display beside the library door."}]
+    passage: [{type: paragraph, text: "All through last summer, before the library closed for repairs, the box of fossil shells, ferns, and fish teeth that a retired teacher had left to the school ______ on display beside the front door."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "is"}], feedback: "The thing on display is one box, and “now” fixes the present."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "are"}], feedback: "Shells, ferns and teeth are many, but they sit inside a phrase describing a single box."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The gift lies in the past, yet the display is happening now."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "This takes its number from the fossils and its time from the gift, and the verb depends on neither."}
-    explanation: [{type: paragraph, text: "Find the noun that the verb belongs to: one box. The fossils are only its contents, so the verb is singular."}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "was"}], feedback: "One box was on show, and “last summer” puts that in the past."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Shells, ferns and teeth are only what one box contains.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is"}], feedback: "The box may be on show again some day, yet this sentence reports last summer.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are"}], feedback: "The fossils supply the wrong number, and “last summer” rules out the present.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Find the noun that the verb belongs to: one box. The fossils are only its contents, so the verb is singular, and it is past."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s14
@@ -246,10 +246,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "sorting"}], feedback: "An -ing word names an activity and gives “chooses” no matching partner."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "sorting"}], feedback: "An -ing word names an activity and gives “chooses” no matching partner.", trap: missing-verb}
         - {id: b, correct: true, content: [{type: paragraph, text: "sorts"}], feedback: "It matches “chooses,” the other verb that “both” pairs it with."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "to sort"}], feedback: "This reads as the purpose of the software, while its partner states what the software does."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "sorted"}], feedback: "A past verb beside “chooses” would put two jobs done on every load at different times."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "to sort"}], feedback: "This reads as the purpose of the software, while its partner states what the software does.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "sorted"}], feedback: "A past verb beside “chooses” would put two jobs done on every load at different times.", trap: wrong-time}
     explanation: [{type: paragraph, text: "Words joined by “both ... and” take the same form. The second is a present-tense verb, so the first is too."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -265,8 +265,8 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "their"}], feedback: "The defense belongs to the young tortoises, which are plural."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "This is singular, and the one singular animal nearby is the crow, whose defense is not at issue."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "there"}], feedback: "The sound is the same, but this word points to a place and shows no ownership."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "The one singular animal nearby is the crow, whose defense is not at issue.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "there"}], feedback: "It sounds the same as the right word while pointing to a place."}
         - {id: d, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "This means “they are,” which leaves the sentence with no sensible way to reach “best defense.”"}
     explanation: [{type: paragraph, text: "Ask whose defense it is: the young tortoises’. The possessive for a plural noun is “their.”"}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -282,9 +282,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "pour"}], feedback: "The workers are plural, so the number fits, but the two verbs before it are already in the past."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "will pour"}], feedback: "At that point in the story the bell is not yet cast, yet the whole story is told as finished."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "have poured"}], feedback: "This ties the pouring to the present, long after these workers were gone."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "pour"}], feedback: "Number is no problem, since the workers are plural. The two verbs before it are already in the past.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will pour"}], feedback: "At that point in the story the bell is not yet cast, yet the whole story is told as finished.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have poured"}], feedback: "This ties the pouring to the present, long after these workers were gone.", trap: wrong-time}
         - {id: d, correct: true, content: [{type: paragraph, text: "poured"}], feedback: "It joins “dug” and “built” as the third past action of the same workers."}
     explanation: [{type: paragraph, text: "Verbs in a series that share a subject and a time keep one tense, and “dug” and “built” have set it."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -300,10 +300,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "begins"}], feedback: "“Lichen” sits just before the blank and is singular, but the subject is “crusts.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "beginning"}], feedback: "This turns the whole sentence into a description with nothing ever said."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "begins"}], feedback: "“Lichen” sits just before the blank. The subject, though, is the plural “crusts.”", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "beginning"}], feedback: "With only an -ing form, the sentence describes the lichen and never says that it does anything.", trap: missing-verb}
         - {id: c, correct: true, content: [{type: paragraph, text: "begin"}], feedback: "“Crusts” is plural, and this gives it the only verb the sentence has."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "to begin"}], feedback: "Read this way, the crusts never do anything, and the sentence stops at an intention."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to begin"}], feedback: "Read this way, the crusts never do anything, and the sentence stops at an intention.", trap: missing-verb}
     explanation: [{type: paragraph, text: "Nothing else in the sentence can serve as its verb. With the plural “crusts” as subject, that verb is “begin.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -312,16 +312,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The ride from the last station into the city takes just under an hour, stops at a dozen platforms, and is seldom steady enough for a straight line. For a whole winter one art student used it for practice. Sketching the other passengers as the train swayed, braked, and filled up, ______"}]
+    passage: [{type: paragraph, text: "The ride from the last station into the city takes just under an hour, stops at a dozen platforms, most of them poorly lit, and is seldom steady enough for a straight line. For a whole winter one art student used it for practice. Sketching the other passengers as the train swayed, braked, and filled up with shoppers and schoolchildren, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "the student’s subjects seldom sat still long enough for a finished face."}], feedback: "The words start with the student, but the subject is “subjects,” the people being drawn."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "the student’s subjects seldom sat still long enough for a finished face."}], feedback: "Although the words start with the student, the subject is “subjects,” the people being drawn.", trap: lost-subject}
         - {id: b, correct: true, content: [{type: paragraph, text: "the student learned to finish a face before its owner got off."}], feedback: "The student did the sketching and is the subject that follows the comma."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "each face had to be finished before its owner stepped off the train."}], feedback: "A face cannot sketch anyone, so the person doing the work has vanished from the sentence."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "it took quick work to finish a face before its owner got off."}], feedback: "“It” stands for no one, which leaves the opening phrase with nothing to describe."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "each face had to be finished before its owner stepped off the train."}], feedback: "A face cannot sketch anyone, so the person doing the work has vanished from the sentence.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "it took quick work to finish a face before its owner got off."}], feedback: "“It” stands for no one, which leaves the opening phrase with nothing to describe.", trap: lost-subject}
     explanation: [{type: paragraph, text: "Test the opening against the word after the comma: who was sketching the passengers? Only the student can answer."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -337,7 +337,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "sister’s"}], feedback: "Two sisters own the initials, so the apostrophe follows the plural s."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "sisters"}], feedback: "This points to one sister, and the sentence has not said which of the two."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "sisters"}], feedback: "Which sister? Two have just been introduced."}
         - {id: c, correct: false, content: [{type: paragraph, text: "sisters’s"}], feedback: "A plural that already ends in s takes an apostrophe alone, with no second s."}
         - {id: d, correct: true, content: [{type: paragraph, text: "sisters’"}], feedback: "Two sisters have initials, so the apostrophe follows the plural s."}
     explanation: [{type: paragraph, text: "To show that something belongs to more than one person, put the apostrophe after the plural ending."}]
@@ -355,9 +355,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "has been"}], feedback: "One model is the subject, and a record running from its release until now takes “has been.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "have been"}], feedback: "Economists, permits, timetables, ages, people: the plurals pile up, yet all of them sit inside the clause about how the model was built."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The number is right, but a comparison that has held ever since the release needs more than the simple past."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "This takes its number from the plural words nearest the blank and its time from “built.”"}
+        - {id: b, correct: false, content: [{type: paragraph, text: "have been"}], feedback: "Economists, permits, timetables, ages, people: the plurals pile up, yet all of them sit inside the clause about how the model was built.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "A comparison that has held ever since the release needs more than the simple past.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The plural nouns nearest the blank supply the number here, and “built” supplies the time. Neither should.", trap: nearest-noun}
     explanation: [{type: paragraph, text: "Jump from “the model” straight to the blank: everything between tells how it was made. What remains is “the model has been closer.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -366,15 +366,15 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "When commuters in this town are asked these days why they take the bus, there ______, behind the usual talk of fuel costs and parking fees, one answer that surprises the planners: they enjoy half an hour in which nothing has to be done."}]
+    passage: [{type: paragraph, text: "When a team from the town council asks commuters these days why they take the bus, there ______, behind the usual talk of fuel costs, parking fees, and the trouble of finding a space near the clinic on market days, one answer that surprises the planners: they enjoy half an hour in which nothing has to be done."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "“Fuel costs and parking fees” sit close by, but they are not what “there” points ahead to."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The number is right, yet the question is being asked these days."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "were"}], feedback: "This borrows its number from the costs and fees and places the answer in the past."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "“There” points ahead to “one answer,” not to the fuel costs and parking fees sitting close by.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The number is right, yet the question is being asked these days.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The costs and fees lend their number, and nothing lends the past tense.", trap: nearest-noun}
         - {id: d, correct: true, content: [{type: paragraph, text: "is"}], feedback: "The subject, “one answer,” comes later and is singular, and “these days” calls for the present."}
     explanation: [{type: paragraph, text: "After “there,” look ahead for the subject. It is “one answer,” so the verb is singular, and the time is the present."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -390,10 +390,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "replaced"}], feedback: "The batteries have a long past, but the change described has not happened yet."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "replaced"}], feedback: "The batteries have a long past. The change described has not happened yet.", trap: wrong-time}
         - {id: b, correct: true, content: [{type: paragraph, text: "will replace"}], feedback: "“Next year” places the change in the future."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "have replaced"}], feedback: "This reports a job already done, while the old batteries are still running the place."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "had replaced"}], feedback: "This puts the change before some past moment, and the sentence looks ahead."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have replaced"}], feedback: "The old batteries are still running the place, so the job cannot be reported as done.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "had replaced"}], feedback: "This puts the change before some past moment, and the sentence looks ahead.", trap: wrong-time}
     explanation: [{type: paragraph, text: "Time words decide the tense. “Next year” points forward, so the verb is in the future."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -409,10 +409,10 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "plays"}], feedback: "“The organ” has been waiting for its verb, and it is singular."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "play"}], feedback: "Pipes, parts, builders and photographs all come between, but the subject is “organ.”"}
-        - {id: c, correct: false, content: [{type: paragraph, text: "playing"}], feedback: "After “working,” another -ing word fits the rhythm and leaves the organ with no main verb."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "to play"}], feedback: "This states what the restoring was for, and the sentence then never says what the organ does."}
-    explanation: [{type: paragraph, text: "The verbs “had been silent” and “restored” belong to the clauses that describe the instrument. The main subject, “The organ,” still needs a singular verb of its own."}]
+        - {id: b, correct: false, content: [{type: paragraph, text: "play"}], feedback: "Pipes, parts, builders and photographs crowd the gap between “organ” and its verb without changing its number.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "playing"}], feedback: "After “working,” another -ing word fits the rhythm and leaves the organ with no main verb.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to play"}], feedback: "“To play” states what the restoring was for, so the sentence never says what the organ does.", trap: missing-verb}
+    explanation: [{type: paragraph, text: "Two clauses describe the instrument, each with verbs of its own. Set them aside and “The organ” is still waiting for a singular verb: “plays.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s24
@@ -426,10 +426,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "Haddad’s students can now tell which frogs will sing first after rain."}], feedback: "This also opens with Haddad’s name, but its subject is “students,” and no recorder captured them."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "Haddad has worked out which kinds of frog sing first after a rain."}], feedback: "Haddad did the recording, but Haddad is not what was recorded."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "Haddad’s students can now tell which frogs will sing first after rain."}], feedback: "Haddad’s name opens this one too, with “students” as the subject, and no recorder captured them.", trap: lost-subject}
+        - {id: b, correct: false, content: [{type: paragraph, text: "Haddad has worked out which kinds of frog sing first after a rain."}], feedback: "Haddad did the recording and is not what was recorded.", trap: lost-subject}
         - {id: c, correct: true, content: [{type: paragraph, text: "Haddad’s collection of calls shows which frogs sing first after rain."}], feedback: "The calls are what was captured, and the collection of them follows the comma."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "there is now a clear record of which frogs sing first after a rain."}], feedback: "“There” stands where the thing recorded should be, so the opening phrase describes nothing."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there is now a clear record of which frogs sing first after a rain."}], feedback: "“There” stands where the thing recorded should be, so the opening phrase describes nothing.", trap: lost-subject}
     explanation: [{type: paragraph, text: "The opening phrase must be followed at once by what was captured on the recorder. Of the four openings, only the collection of calls could have been."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -438,14 +438,14 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Several ant colonies under one city park have been mapped by pouring thin plaster into their entrances and digging out the casts. The casts show that the ______ tunnels, although dug with no plan that any single ant could hold, fall into a few repeating shapes."}]
+    passage: [{type: paragraph, text: "Several ant colonies under one city park have been mapped by pouring thin plaster into their entrances and digging out the casts. The casts show that the ______ tunnels, although dug by thousands of workers with no plan that any single ant could hold, and through soils as different as loose sand and heavy clay, fall into a few repeating shapes."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "colony’s"}], feedback: "This gives all the tunnels to one colony, though several were mapped."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "colonies"}], feedback: "The plural is right, but nothing shows that the tunnels belong to anyone."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "colony’s"}], feedback: "Several colonies were mapped, so the tunnels cannot all belong to one."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "colonies"}], feedback: "Nothing in the plain plural shows that the tunnels belong to anyone."}
         - {id: c, correct: false, content: [{type: paragraph, text: "colonys’"}], feedback: "The plural of “colony” is formed by changing y to ies before any apostrophe is added."}
         - {id: d, correct: true, content: [{type: paragraph, text: "colonies’"}], feedback: "More than one colony dug the tunnels, so the apostrophe follows the plural ending."}
     explanation: [{type: paragraph, text: "For a plural noun ending in s, show ownership with an apostrophe after the s. “Several” tells you the noun is plural."}]
@@ -456,13 +456,13 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The quilting circle at the library has kept a ledger since 1987. Every entry describes one quilt: the date it was finished, the name of the pattern, and ______ present whereabouts, if anyone still knows them."}]
+    passage: [{type: paragraph, text: "The quilting circle at the library has kept a ledger since 1987. Every entry describes one quilt: the date it was finished, the name of the pattern, and ______ present whereabouts, so far as these can be traced."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "This means “it is,” which would turn the list of details into a different sentence."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "Expanded, it reads “it is present whereabouts,” which makes no sense."}
         - {id: b, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The whereabouts in question are the quilt’s, and this possessive has no apostrophe."}
         - {id: c, correct: false, content: [{type: paragraph, text: "their"}], feedback: "Each entry is about a single quilt, so a plural owner has nothing to point back to."}
         - {id: d, correct: false, content: [{type: paragraph, text: "there"}], feedback: "This names a place and cannot show whose whereabouts are meant."}
@@ -474,16 +474,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "For years the province checked on its rarest plants too seldom to notice when one vanished. Today the list of species in need of protection that its botanists keep, several of which grow nowhere but on one dry ridge where goats are still allowed to graze, ______ revised every spring."}]
+    passage: [{type: paragraph, text: "For years the province checked on its rarest plants too seldom to notice when one vanished. Today the list of species in need of protection that its botanists keep, several of which grow nowhere but on one dry ridge above the old quarry, where goats are still allowed to graze from May until the first frost, ______ revised every spring."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "“Species,” “several” and “goats” are plural, but each sits inside a description of the list."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "was"}], feedback: "This agrees with “list” but contradicts “Today.”"}
+        - {id: a, correct: false, content: [{type: paragraph, text: "are"}], feedback: "“Species,” “several” and “goats” are plural, but each sits inside a description of the list.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was"}], feedback: "“List” is singular, so the number fits. “Today” rules out the past.", trap: wrong-time}
         - {id: c, correct: true, content: [{type: paragraph, text: "is"}], feedback: "The subject is “the list,” and “Today” sets the present."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Both the number and the time come from somewhere other than the subject and “Today.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Both the number and the time come from somewhere other than the subject and “Today.”", trap: nearest-noun}
     explanation: [{type: paragraph, text: "Lift out the two long descriptions and the sentence reads “Today the list is revised every spring.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -499,9 +499,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "had told"}], feedback: "Both earlier tellings were over before the writing described by “sat down” began."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "tells"}], feedback: "The play is discussed in the present, but the earlier attempts belong to a time before it was written."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "has told"}], feedback: "This counts up to the present, while the sentence counts up to the day the writing began."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "will have told"}], feedback: "This looks back from a time still to come, and every event here is past."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "tells"}], feedback: "The play is discussed in the present, but the earlier attempts belong to a time before it was written.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has told"}], feedback: "The count here runs up to the present. The sentence counts up to the day the writing began.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have told"}], feedback: "This looks back from a time still to come, and every event here is past.", trap: wrong-time}
     explanation: [{type: paragraph, text: "When one past action was finished before another, the earlier one takes the past perfect: “had” plus the past participle."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -516,11 +516,11 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "visit"}], feedback: "“Shelves” is plural and close by, but the subject is “a van.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "visiting"}], feedback: "This leaves a van and its cargo described but never doing anything."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "to visit"}], feedback: "A purpose is not an action, so the sentence would have no main verb."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "visit"}], feedback: "“Shelves” is the nearest plural, inside the phrase that describes “a van.”", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "visiting"}], feedback: "A van and its cargo are described and never do anything.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "to visit"}], feedback: "A purpose is not an action, so the sentence would have no main verb.", trap: missing-verb}
         - {id: d, correct: true, content: [{type: paragraph, text: "visits"}], feedback: "It gives “a van” its main verb, in the singular."}
-    explanation: [{type: paragraph, text: "The subject “a van” needs a full verb that agrees with it. “Bringing” only adds detail."}]
+    explanation: [{type: paragraph, text: "Ask what the van does. “Bringing” only adds detail, so the answer must be a full verb that agrees with “a van.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s30
@@ -534,11 +534,11 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "the farmer lets each wheel of cheese grow a thick gray rind."}], feedback: "This makes the farmer the one kept in the damp rock."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "the farmer lets each wheel of cheese grow a thick gray rind."}], feedback: "This makes the farmer the one kept in the damp rock.", trap: lost-subject}
         - {id: b, correct: true, content: [{type: paragraph, text: "the wheels of cheese slowly grow a thick gray rind."}], feedback: "The cheese is what is kept in the rock, and it follows the comma."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "it takes each wheel of cheese a year to grow a thick gray rind."}], feedback: "“It” refers to nothing that could be stored anywhere."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "a year is needed for each wheel to grow a thick gray rind."}], feedback: "The sentence opens on a length of time, which cannot be kept in a cellar."}
-    explanation: [{type: paragraph, text: "A phrase that begins a sentence with a word such as “kept” describes the noun after the comma. That noun has to be the cheese."}]
+        - {id: c, correct: false, content: [{type: paragraph, text: "it takes each wheel of cheese a year to grow a thick gray rind."}], feedback: "“It” refers to nothing that could be stored anywhere.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a year is needed for each wheel to grow a thick gray rind."}], feedback: "The sentence opens on a length of time, which cannot be kept in a cellar.", trap: lost-subject}
+    explanation: [{type: paragraph, text: "Whatever is “kept” has to be named right after the comma. Only the cheese is stored in the rock."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s31
@@ -546,17 +546,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Behind the painted backdrop of the little theater, well out of sight of the audience, ______ today, as they did when it opened, the dozen hemp ropes that raise and lower the scenery."}]
+    passage: [{type: paragraph, text: "When the little theater opened in 1911, behind the painted backdrop, well out of sight of the audience, ______ the dozen hemp ropes that raised and lowered the scenery."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "hangs"}], feedback: "“Backdrop,” “theater” and “audience” are singular, but none of them is doing the hanging."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "was hanging"}], feedback: "This takes its number from the backdrop and ignores “today.”"}
-        - {id: c, correct: true, content: [{type: paragraph, text: "hang"}], feedback: "The ropes are the subject and come after the verb, and “today” calls for the present."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were hanging"}], feedback: "The number suits the ropes, but the sentence is about the present."}
-    explanation: [{type: paragraph, text: "When a sentence opens with a place and the verb comes before the subject, find what is in that place. It is the ropes, plural, and the time is now."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "was hanging"}], feedback: "Three singular nouns come first, “backdrop,” “theater” and “audience,” and none of them is doing the hanging.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "hangs"}], feedback: "The backdrop lends its number and today lends its time, and neither is wanted.", trap: nearest-noun}
+        - {id: c, correct: true, content: [{type: paragraph, text: "were hanging"}], feedback: "The ropes are the subject and come after the verb, and the opening night is past."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "hang"}], feedback: "The number suits the ropes, but the sentence is about 1911.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "When a sentence opens with a place and the verb comes before the subject, find what is in that place. It is the ropes, plural, back in 1911."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s32
@@ -570,10 +570,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "have taken"}], feedback: "Some pictures exist already, but the figure of thirty-one belongs to the future."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "have taken"}], feedback: "Some pictures exist already, while the figure of thirty-one belongs to the future.", trap: wrong-time}
         - {id: b, correct: true, content: [{type: paragraph, text: "will have taken"}], feedback: "The count will be complete at a date still to come."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "had taken"}], feedback: "This places the total before a past event, while 2040 lies ahead."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "took"}], feedback: "The series began in the past, yet the sentence is about where it will stand in 2040."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had taken"}], feedback: "This places the total before a past event, while 2040 lies ahead.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "took"}], feedback: "The series began in the past, yet the sentence is about where it will stand in 2040.", trap: wrong-time}
     explanation: [{type: paragraph, text: "For an action that will be finished by a future time, use “will have” with the past participle. “By the end of 2040” is the signal."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -582,14 +582,14 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Seven laboratories around the world agreed to pool their measurements of ocean acidity, something that none of them had done before. Each sent its files to a shared server, and within a year a graduate student, working alone through the combined records, noticed a pattern that had been invisible in any of the ______ own results."}]
+    passage: [{type: paragraph, text: "Seven laboratories around the world agreed to pool their measurements of ocean acidity, something that none of them had done before. Each sent its files to a shared server, and within a year a graduate student, working alone through the combined records during a winter when the rest of the group was at sea, noticed a pattern that had been invisible in any of the ______ own results."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "laboratory’s"}], feedback: "The student is one and “Each” has just appeared, but the results in question come from all seven."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "laboratories"}], feedback: "This is the right plural with no sign that the results belong to it."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "laboratories"}], feedback: "The plural is correct and carries no sign that the results belong to it."}
         - {id: c, correct: false, content: [{type: paragraph, text: "laboratorys’"}], feedback: "The plural changes y to ies before an apostrophe is added."}
         - {id: d, correct: true, content: [{type: paragraph, text: "laboratories’"}], feedback: "The results belong to several laboratories, so the apostrophe follows the plural ending."}
     explanation: [{type: paragraph, text: "“Any of the” points to the results of more than one laboratory. A plural possessive ending in s takes the apostrophe last."}]
@@ -606,7 +606,7 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "that of the hawk"}], feedback: "This compares the right things but uses a singular word for “the ears.”"}
+        - {id: a, correct: false, content: [{type: paragraph, text: "that of the hawk"}], feedback: "“That” is singular and “the ears” are not, though the right things are being compared."}
         - {id: b, correct: true, content: [{type: paragraph, text: "those of the hawk"}], feedback: "“Those” stands for “the ears,” so ears are compared with ears."}
         - {id: c, correct: false, content: [{type: paragraph, text: "the hawk"}], feedback: "This sets the owl’s ears against an entire bird."}
         - {id: d, correct: false, content: [{type: paragraph, text: "the hawk is"}], feedback: "The added verb still leaves ears measured against a hawk."}
@@ -618,16 +618,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A robot built to pick strawberries has sensors in each fingertip, and they send their readings to a controller. This controller, a chip no larger than a coin that sits between the sensors and the main computer, does not wait for instructions but makes ______ own decision about how hard to squeeze."}]
+    passage: [{type: paragraph, text: "A robot built to pick strawberries has sensors in each fingertip, and they send their readings to a controller. This controller, a chip no larger than a coin that sits between the sensors in the soft fingers and the main computer on the tractor, does not wait for instructions from the grower or the computer but makes ______ own decision about how hard to squeeze each berry."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Sensors” and “readings” are plural and nearby, but it is the single chip that decides."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Sensors” and “readings” are plural and nearby, yet the single chip is what decides.", trap: nearest-noun}
         - {id: b, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "This stands for “it is,” which cannot come before “own decision.”"}
         - {id: c, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The decision is the controller’s, and the possessive takes no apostrophe."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "whose"}], feedback: "This would start a new clause inside a sentence that only needs an owner for the decision."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "whose"}], feedback: "The sentence only needs an owner for the decision, and “whose” would start a new clause."}
     explanation: [{type: paragraph, text: "Trace the verb “makes” back to its subject, “This controller.” A pronoun for it is singular: “its.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -636,17 +636,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The stall at the end of the row, which sells only honey and beeswax candles, now ______ open an hour later than its neighbors on market days."}]
+    passage: [{type: paragraph, text: "Last summer the stall at the end of the row, which sells only honey and beeswax candles, ______ always the last one to close on market days."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: true, content: [{type: paragraph, text: "stays"}], feedback: "The subject is “the stall,” and “now” puts the verb in the present."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "stay"}], feedback: "“Candles” is the nearest noun, but it belongs to the description of the stall."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "was staying"}], feedback: "The number fits the stall, but the time does not fit “now.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were staying"}], feedback: "This is plural and past, and the sentence is neither."}
-    explanation: [{type: paragraph, text: "The clause beginning “which sells” only describes the stall. Without it the sentence reads “The stall now stays open.”"}]
+        - {id: a, correct: true, content: [{type: paragraph, text: "was"}], feedback: "The subject is “the stall,” and “Last summer” calls for the past."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Matching “candles,” the nearest noun, reaches into the description of the stall.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is"}], feedback: "The present tense of “sells” belongs to the description. The main statement is about last summer.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are"}], feedback: "This is plural and present, and the main clause is neither.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "The clause beginning “which sells” only describes the stall. Without it the sentence reads “Last summer the stall was the last one to close.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s37
@@ -654,17 +654,17 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "For twenty years, until satellites made the work unnecessary, an observer at a lonely station on the high plain sent up a balloon every morning with a small box of instruments hanging beneath it. As the balloon rose, a second observer ______ it through a telescope and called out its position once a minute."}]
+    passage: [{type: paragraph, text: "For twenty years, until satellites made the work unnecessary, an observer at a lonely station on the high plain sent up a balloon every morning with a small box of instruments hanging beneath it. As the balloon rose, a second observer, lying on a blanket so that the telescope would stay steady against the wind, ______ it through the glass and called out its position once a minute."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "tracks"}], feedback: "A repeated action often takes the present, but this routine ended long ago."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "will track"}], feedback: "Within each morning the tracking came after the launch, yet the whole story is past."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "has tracked"}], feedback: "This would carry the work up to now, after satellites had made it unnecessary."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "tracks"}], feedback: "A repeated action often takes the present, but this routine ended long ago.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will track"}], feedback: "Within each morning the tracking came after the launch, yet the whole story is past.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "has tracked"}], feedback: "Carrying the work up to now contradicts the first line: satellites made it unnecessary.", trap: wrong-time}
         - {id: d, correct: true, content: [{type: paragraph, text: "tracked"}], feedback: "The morning routine belongs to the past, matching “sent” and “called.”"}
-    explanation: [{type: paragraph, text: "A habit that is over takes the past tense. The verbs “made,” “sent” and “called” all place this one there."}]
+    explanation: [{type: paragraph, text: "The routine is over: satellites have replaced it. The verbs “made,” “sent” and “called” put the whole account in the past."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s38
@@ -679,10 +679,10 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "collect"}], feedback: "“Its workers” needs a verb, and this one is plural like its subject."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "to collect"}], feedback: "After a sentence about a goal, a phrase of purpose is tempting, but the workers then do nothing."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "collecting"}], feedback: "This needs a helping verb such as “are” before it can be the action of the workers."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "collects"}], feedback: "A seed bank collects, but the subject of this sentence is “Its workers.”"}
-    explanation: [{type: paragraph, text: "A sentence needs a verb that can stand on its own and that matches the subject. “Workers” is plural."}]
+        - {id: b, correct: false, content: [{type: paragraph, text: "to collect"}], feedback: "A goal has just been mentioned, so a phrase of purpose is tempting. It leaves the workers doing nothing.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "collecting"}], feedback: "This needs a helping verb such as “are” before it can be the action of the workers.", trap: missing-verb}
+        - {id: d, correct: false, content: [{type: paragraph, text: "collects"}], feedback: "A seed bank is what collects in everyday speech. The subject written here is “Its workers.”", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "Find the subject, “Its workers,” and give it a verb that can stand on its own. The subject is plural."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s39
@@ -690,16 +690,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Nothing much happens in the first chapter, and that is its point. The hour is three, the house is silent, and the reader is left to work out why one woman cannot rest. Unable to sleep, and too stubborn to admit that the quarrel at dinner is still on her mind, ______"}]
+    passage: [{type: paragraph, text: "Nothing much happens in the first chapter, and that is its point. The hour is three, the house is silent, and the reader is left to work out why one woman, who seems to have every reason to be content, cannot rest. Unable to sleep, too proud to wake her sister, and too stubborn to admit that the quarrel at dinner is still on her mind, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "every shelf in the kitchen is reorganized by the woman."}], feedback: "The woman appears at the end, so the opening describes the shelf, which cannot be sleepless."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "every shelf in the kitchen is reorganized by the woman."}], feedback: "The woman appears at the end, so the opening describes the shelf, which cannot be sleepless.", trap: lost-subject}
         - {id: b, correct: true, content: [{type: paragraph, text: "the woman reorganizes every shelf in the kitchen."}], feedback: "The person who cannot sleep is named right after the long opening."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "the woman’s kitchen shelves get a thorough reorganizing."}], feedback: "The words begin with the woman, but their subject is “shelves.”"}
-        - {id: d, correct: false, content: [{type: paragraph, text: "a long reorganization of the kitchen shelves begins."}], feedback: "No person is left in the clause for the opening to describe."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the woman’s kitchen shelves get a thorough reorganizing."}], feedback: "“The woman’s” leads the clause, but what it names is the shelves.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "a long reorganization of the kitchen shelves begins."}], feedback: "No person is left in the clause for the opening to describe.", trap: lost-subject}
     explanation: [{type: paragraph, text: "“Unable to sleep” and “too stubborn” describe whoever is named next. That has to be a person, so the clause must start with the woman herself."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -708,13 +708,13 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A choir director can ask for a single blended sound, but the singers who have to make it do not arrive as blank pages. After years in other ensembles, under conductors with other tastes, most of them bring ______ own habits of breathing and of shaping a vowel."}]
+    passage: [{type: paragraph, text: "A choir director can ask for a single blended sound, but the singers who have to make it do not arrive as blank pages. After years in other ensembles, under conductors with other tastes and in halls that rewarded other habits, most of them, from the youngest soprano to the oldest bass, bring ______ own ways of breathing and of shaping a vowel."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "its"}], feedback: "A choir or a sound could be called “it,” but neither one is bringing habits."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "its"}], feedback: "A choir or a sound could be called “it,” but neither one is bringing habits.", trap: nearest-noun}
         - {id: b, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "This means “they are” and cannot show ownership."}
         - {id: c, correct: true, content: [{type: paragraph, text: "their"}], feedback: "The habits belong to “most of them,” the singers."}
         - {id: d, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "This means “it is” and fits neither the number nor the job."}
@@ -726,16 +726,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The school’s storeroom is where instruments go when no one can decide whether to repair them. Most are beyond saving, but behind a tangle of bent music stands and a drum with no skin there still ______, under a sheet gray with dust, two cellos that need nothing more than new strings."}]
+    passage: [{type: paragraph, text: "The school’s storeroom is where instruments go when no one can decide whether to repair them. Most are beyond saving, but behind a tangle of bent music stands, a rolled banner from a forgotten parade, and a drum with no skin, there still ______, under a sheet gray with dust, two cellos that need nothing more than new strings."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "are"}], feedback: "The two cellos are the subject, arriving after a long delay."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "is"}], feedback: "“Tangle,” “drum” and “sheet” are singular, but they only say where the cellos are."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "This follows the singular drum and moves the scene into the past, while the cellos still “need” strings."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The number is right, yet “still” and “need” put the sentence in the present."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "is"}], feedback: "“Tangle,” “drum” and “sheet” are singular, but they only say where the cellos are.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The singular drum is only part of the scenery, and the cellos still “need” strings, so the past does not fit.", trap: nearest-noun}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The number is right, yet “still” and “need” put the sentence in the present.", trap: wrong-time}
     explanation: [{type: paragraph, text: "“There” is not the subject. Read past the places to find what exists: two cellos, plural and present."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -750,10 +750,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "stands"}], feedback: "The watch is the nearer and it is singular, but the clock is standing there too."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "was standing"}], feedback: "This counts only one object and puts it in the past."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "stands"}], feedback: "Matching the nearer object, the watch, leaves the clock out of the count.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "was standing"}], feedback: "This counts only one object and puts it in the past.", trap: nearest-noun}
         - {id: c, correct: true, content: [{type: paragraph, text: "stand"}], feedback: "Two things joined by “and” make a plural subject, and the time is now."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were standing"}], feedback: "The count is right, but “now” rules out the past."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were standing"}], feedback: "The count is right, but “now” rules out the past.", trap: wrong-time}
     explanation: [{type: paragraph, text: "Join two singular nouns with “and” and the verb is plural. Here they are the clock and the watch, far apart as they sit."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -769,7 +769,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "to send a cupful of the blend to a lab."}], feedback: "A step is something to do, which suggests “to,” but the list has been built from -ing words."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "a cupful of the blend is sent to a lab."}], feedback: "This is a full sentence squeezed into a list of actions."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "a cupful of the blend is sent to a lab."}], feedback: "A whole sentence cannot be squeezed into a list of actions."}
         - {id: c, correct: false, content: [{type: paragraph, text: "you should send a cupful of it to a lab."}], feedback: "Turning to advice breaks the list just as its last item arrives."}
         - {id: d, correct: true, content: [{type: paragraph, text: "sending a cupful of the blend to a lab."}], feedback: "It matches “digging” and “mixing,” the two steps before it."}
     explanation: [{type: paragraph, text: "Long items can make you lose the pattern. Look at the first word of each step: “digging,” “mixing,” and so the third ends in -ing as well."}]
@@ -780,16 +780,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The clay tablets from one storeroom are mostly receipts, and they survive because the fire that destroyed the building baked them hard. The fire evidently came at harvest time. The last entries, scratched in that very morning, list sacks of barley that the clerks ______ but had not yet measured."}]
+    passage: [{type: paragraph, text: "The clay tablets from one storeroom are mostly receipts, and they survive because the fire that destroyed the building baked them hard. The fire evidently came at harvest time. The last entries, scratched in that very morning by a writer who was clearly in a hurry, list sacks of barley that the clerks ______ from the outlying farms but had not yet measured."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "receive"}], feedback: "The tablets are read today, but the clerks’ work ended with the fire."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "receive"}], feedback: "The tablets are read today, but the clerks’ work ended with the fire.", trap: wrong-time}
         - {id: b, correct: true, content: [{type: paragraph, text: "had received"}], feedback: "The sacks arrived before the entries were written, which was already in the past."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "have received"}], feedback: "This ties the arrival of the barley to the present day."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "will receive"}], feedback: "The fire cut off the clerks’ future, and the entries record what was already on hand."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "have received"}], feedback: "This ties the arrival of the barley to the present day.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will receive"}], feedback: "The fire cut off the clerks’ future, and the entries record what was already on hand.", trap: wrong-time}
     explanation: [{type: paragraph, text: "The matching verb later in the sentence, “had not yet measured,” shows the tense: something finished before another moment in the past."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -805,9 +805,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "its"}], feedback: "The leaves belong to cordgrass, a singular noun."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "their"}], feedback: "“Plants” came just before, but those are the ones that would die here."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "their"}], feedback: "The only “plants” mentioned are those that would die in this mud.", trap: nearest-noun}
         - {id: c, correct: false, content: [{type: paragraph, text: "it’s"}], feedback: "This means “it is” and cannot stand before a noun as its owner."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "This means “they are.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "“They are leaves” is what the sentence would be saying."}
     explanation: [{type: paragraph, text: "“Cordgrass” is one kind of plant and takes “its.” The apostrophe form is only for “it is.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -816,16 +816,16 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Listen to the talk at a dinner table in many cities and you may hear two languages in one sentence. Children who grow up with one language at home and another at school, and who move between them many times a day without apparent effort, ______ a skill that researchers are still working to describe."}]
+    passage: [{type: paragraph, text: "Listen to the talk at a dinner table in many cities and you may hear two languages in one sentence. Children who grow up with one language at home and another at school, and who move between them many times a day without apparent effort or any sense that they are doing something unusual, ______ a skill that researchers are still working to describe."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "practices"}], feedback: "“Effort” and “school” are singular and close, but the subject is “Children.”"}
-        - {id: b, correct: false, content: [{type: paragraph, text: "practicing"}], feedback: "After so much description, this leaves the children with nothing they actually do."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "practices"}], feedback: "The nearby singular nouns, “effort” and “school,” sit inside clauses that describe the children.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "practicing"}], feedback: "After so much description, this leaves the children with nothing they actually do.", trap: missing-verb}
         - {id: c, correct: true, content: [{type: paragraph, text: "practice"}], feedback: "“Children” has been waiting through two “who” clauses for this verb."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "to practice"}], feedback: "A purpose cannot complete the subject “Children.”"}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to practice"}], feedback: "A purpose cannot complete the subject “Children.”", trap: missing-verb}
     explanation: [{type: paragraph, text: "The verbs “grow” and “move” are used up inside the “who” clauses. The main subject needs one of its own, in the plural."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -841,7 +841,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "recipe’s"}], feedback: "An apostrophe would make the recipe the owner of something, and nothing follows for it to own."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "recipes’"}], feedback: "This is the form for something that several recipes possess."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "recipes’"}], feedback: "Several recipes would have to possess something for this form, and nothing follows."}
         - {id: c, correct: false, content: [{type: paragraph, text: "recipes’s"}], feedback: "No English plural is formed this way."}
         - {id: d, correct: true, content: [{type: paragraph, text: "recipes"}], feedback: "Nothing belongs to anything here, so the plain plural is all that is needed."}
     explanation: [{type: paragraph, text: "Use an apostrophe to show ownership, not to make a noun plural."}]
@@ -858,10 +858,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "every sheet was put into a second language by the volunteers in one weekend."}], feedback: "The sheets come first, as though paper could work in pairs."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "every sheet was put into a second language by the volunteers in one weekend."}], feedback: "The sheets come first, as though paper could work in pairs.", trap: lost-subject}
         - {id: b, correct: true, content: [{type: paragraph, text: "the volunteers put every sheet into a second language in one weekend."}], feedback: "The people working in pairs are named right after the comma."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "the translation of every sheet into a second language took only one weekend."}], feedback: "A translation is the product of the work and cannot be doing it."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "there were soon sheets in a second language on every table in the clinic."}], feedback: "“There” fills the subject’s place and leaves the pairs unidentified."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the translation of every sheet into a second language took only one weekend."}], feedback: "A translation is the product of the work and cannot be doing it.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there were soon sheets in a second language on every table in the clinic."}], feedback: "“There” fills the subject’s place and leaves the pairs unidentified.", trap: lost-subject}
     explanation: [{type: paragraph, text: "Who worked in pairs? The answer must be the subject of the clause that follows."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -877,9 +877,9 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "is"}], feedback: "“The study” is the subject, and “still” places the work in the present."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "are"}], feedback: "“Rocks and soils” and “astronauts” are plural, but they follow “of” and “that.”"}
-        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The work began long ago, yet it has not stopped."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "This agrees with the rocks and dates the work to the voyages."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "are"}], feedback: "Both “rocks and soils” and “astronauts” are plural, and both follow words that tuck them inside the subject.", trap: nearest-noun}
+        - {id: c, correct: false, content: [{type: paragraph, text: "was"}], feedback: "The work began long ago, yet it has not stopped.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "were"}], feedback: "Rocks supply the number and the voyages supply the date, though the verb belongs to “study.”", trap: nearest-noun}
     explanation: [{type: paragraph, text: "Cut from “of” to the blank and the sentence reads “The study is still producing new results.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -894,10 +894,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "apply"}], feedback: "A general habit would take this form, but the sentence counts one particular month."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "will apply"}], feedback: "The first month after last summer is no longer ahead."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "apply"}], feedback: "A general habit would take this form, but the sentence counts one particular month.", trap: wrong-time}
+        - {id: b, correct: false, content: [{type: paragraph, text: "will apply"}], feedback: "The first month after last summer is no longer ahead.", trap: wrong-time}
         - {id: c, correct: true, content: [{type: paragraph, text: "applied"}], feedback: "The month in question is over, so the simple past fits."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "are applying"}], feedback: "This describes something happening now."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are applying"}], feedback: "This describes something happening now.", trap: wrong-time}
     explanation: [{type: paragraph, text: "“Last summer” and “In the first month” fix a finished time, which calls for the past tense."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -906,16 +906,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "The panels on the library roof were a gamble, since the town’s spring storms had ruined skylights before and the installer could offer no promise. As it happened, the panels ______ power for only eleven months when hailstones the size of walnuts tested them, and not one cracked."}]
+    passage: [{type: paragraph, text: "The panels on the library roof were a gamble, since the town’s spring storms had ruined skylights before and the installer could offer no promise. As it happened, the panels, bolted to frames that a local welder had built from scrap steel, ______ power for only eleven months when hailstones the size of walnuts tested them, and not one cracked."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "have been producing"}], feedback: "This stretches the eleven months to today, but they ended when the hail fell."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "have been producing"}], feedback: "The eleven months ended when the hail fell and do not stretch to today.", trap: wrong-time}
         - {id: b, correct: true, content: [{type: paragraph, text: "had been producing"}], feedback: "The eleven months of work ran up to a moment that is itself past, the hailstorm."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "are producing"}], feedback: "The panels may well still work, yet the sentence measures their age at the time of the storm."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "will have been producing"}], feedback: "This counts forward to a future date, and the storm is over."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "are producing"}], feedback: "The panels may well still work, yet the sentence measures their age at the time of the storm.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have been producing"}], feedback: "Nothing here counts forward to a future date: the storm is over.", trap: wrong-time}
     explanation: [{type: paragraph, text: "For an action that had been going on up to a past event, use “had been” with the -ing form. The event here is introduced by “when.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -930,9 +930,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "were hidden"}], feedback: "This starts a second main verb in a sentence that already has “turned out,” with nothing to join them."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "had been hidden"}], feedback: "The songs were indeed concealed before they were found, but this full verb cannot sit inside the commas."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "to hide"}], feedback: "A purpose makes no sense for songs that had long been lying there."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "were hidden"}], feedback: "This starts a second main verb in a sentence that already has “turned out,” with nothing to join them.", trap: missing-verb}
+        - {id: b, correct: false, content: [{type: paragraph, text: "had been hidden"}], feedback: "The songs had indeed been concealed, yet a full verb cannot sit inside the commas.", trap: missing-verb}
+        - {id: c, correct: false, content: [{type: paragraph, text: "to hide"}], feedback: "A purpose makes no sense for songs that had long been lying there.", trap: missing-verb}
         - {id: d, correct: true, content: [{type: paragraph, text: "hidden"}], feedback: "It describes the songs and leaves “turned out” as the main verb."}
     explanation: [{type: paragraph, text: "The sentence already has its main verb, so the words between the commas must be a description and not another verb."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -942,16 +942,16 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Elephants say more to one another than a visitor to the reserve will ever notice. Many of their calls are pitched so low that human ears miss them, and sounds of that kind carry unusually well over open ground. Too deep for people to hear but strong enough to reach a herd some miles away, ______"}]
+    passage: [{type: paragraph, text: "Elephants say more to one another than a visitor to the reserve will ever notice. Many of their calls are pitched so low that human ears miss them, and sounds of that kind carry unusually well over open ground. Too deep for people to hear but strong enough to reach a herd some miles away across dry grass and scattered thorn trees, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "these rumbles can tell another family where water is."}], feedback: "The rumbles are what is too deep to hear, and they open the clause."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "elephants use such rumbles to tell another family where water is."}], feedback: "The elephants make the calls, but an elephant is not too deep for people to hear."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "another family can learn from such rumbles where water is."}], feedback: "A distant herd receives the message and cannot be the thing that is pitched low."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "there is a way for another family to learn where water is."}], feedback: "Nothing after the comma names the sound that the opening describes."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "elephants use such rumbles to tell another family where water is."}], feedback: "The elephants make the calls, and an elephant is hardly too deep for people to hear.", trap: lost-subject}
+        - {id: c, correct: false, content: [{type: paragraph, text: "another family can learn from such rumbles where water is."}], feedback: "A distant herd receives the message and cannot be the thing that is pitched low.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "there is a way for another family to learn where water is."}], feedback: "Nothing after the comma names the sound that the opening describes.", trap: lost-subject}
     explanation: [{type: paragraph, text: "“Too deep” and “strong enough” describe a sound, so the sound has to be the subject."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -969,7 +969,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "there"}], feedback: "It sounds the same as the right word but names a place."}
         - {id: b, correct: false, content: [{type: paragraph, text: "they’re"}], feedback: "This is short for “they are.”"}
         - {id: c, correct: true, content: [{type: paragraph, text: "their"}], feedback: "The word given belongs to the members, so the plural possessive is needed."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "The library is singular, but the promise was made by the members."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "its"}], feedback: "The library is singular, but the promise was made by the members.", trap: nearest-noun}
     explanation: [{type: paragraph, text: "Three words sound alike here. Only “their” shows ownership."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -978,17 +978,17 @@ items:
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "At the printing museum, visitors can work a press that is two centuries old. Each sheet of paper fed through it today ______ a light misting of water first, so that the ink takes evenly."}]
+    passage: [{type: paragraph, text: "Visitors to last Saturday’s open day at the printing museum could work a press two centuries old. Each sheet of paper that they fed through it ______ slightly damp, because a volunteer had misted the whole stack at dawn."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "get"}], feedback: "“Visitors” is plural, but the subject of this sentence is “Each sheet.”"}
-        - {id: b, correct: true, content: [{type: paragraph, text: "gets"}], feedback: "“Each sheet” is singular, and “today” sets the present."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "was getting"}], feedback: "The press is old, yet the misting happens today."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "were getting"}], feedback: "This is wrong for one sheet and for today."}
-    explanation: [{type: paragraph, text: "“Each” points to the sheets one by one, which makes the subject singular."}]
+        - {id: a, correct: false, content: [{type: paragraph, text: "were"}], feedback: "The plurals “visitors” and “they” belong to other verbs. This one goes with “Each sheet.”", trap: nearest-noun}
+        - {id: b, correct: true, content: [{type: paragraph, text: "was"}], feedback: "“Each sheet” is singular, and the open day is over."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "is"}], feedback: "The press still exists, yet these sheets were fed through it last Saturday.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "are"}], feedback: "One sheet and a finished day both rule it out.", trap: nearest-noun}
+    explanation: [{type: paragraph, text: "“Each” points to the sheets one by one, which makes the subject singular. “Last Saturday” makes it past."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s56
@@ -996,15 +996,15 @@ items:
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "A new antenna for small satellites borrows its folds from the paper cranes and boxes of origami. Before a launch, when every spare inch inside the rocket is fought over, a technician can crease ______ into a packet no bigger than a paperback."}]
+    passage: [{type: paragraph, text: "A new antenna for small satellites borrows its folds from the paper cranes and boxes of origami. Before a launch, when every spare inch inside the rocket is fought over by the teams whose cameras, batteries, and radios must also fit, a technician can crease ______ into a packet no bigger than a paperback."}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Cranes,” “boxes” and “folds” are plural and recent, but nobody is folding those to fit a rocket."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "This is the form that shows ownership, and nothing follows for it to own."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "This is the form for someone doing an action, and here the word receives it."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "them"}], feedback: "“Cranes,” “boxes” and “folds” are plural and recent, but nobody is folding those to fit a rocket.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "its"}], feedback: "“Its” shows ownership, and nothing follows for it to own."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "they"}], feedback: "“They” is the form for whoever does an action, while this word receives it."}
         - {id: d, correct: true, content: [{type: paragraph, text: "it"}], feedback: "The thing creased into a packet is the antenna, named as the subject of the sentence before."}
     explanation: [{type: paragraph, text: "Go back to the previous sentence and ask what is being packed: one antenna. The verb acts on it, so the pronoun is “it.”"}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1021,10 +1021,10 @@ items:
       order: shuffle
       options:
         - {id: a, correct: true, content: [{type: paragraph, text: "rises"}], feedback: "This is how such maps always work, so the present tense is right."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "rose"}], feedback: "The land was shaped long ago, but the sentence tells how to read a map."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "had risen"}], feedback: "This looks back from a past moment, and no past story is being told."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "will have risen"}], feedback: "The ground is not due to change by some later date."}
-    explanation: [{type: paragraph, text: "A general truth takes the simple present. The verbs “joins,” “crowd” and “can choose” agree with that."}]
+        - {id: b, correct: false, content: [{type: paragraph, text: "rose"}], feedback: "Telling how to read a map calls for the present, however long ago the land was shaped.", trap: wrong-time}
+        - {id: c, correct: false, content: [{type: paragraph, text: "had risen"}], feedback: "No past story is being told, so there is no earlier past to look back from.", trap: wrong-time}
+        - {id: d, correct: false, content: [{type: paragraph, text: "will have risen"}], feedback: "The ground is not due to change by some later date.", trap: wrong-time}
+    explanation: [{type: paragraph, text: "The sentence tells how every such map works. Facts that always hold take the simple present, like “joins” and “crowd” nearby."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s58
@@ -1038,10 +1038,10 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "carves"}], feedback: "The bench and the grandfather are singular, but they sit inside the description."}
-        - {id: b, correct: false, content: [{type: paragraph, text: "carving"}], feedback: "The description already calls them carvers, and an -ing word only extends it."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "carves"}], feedback: "“Bench” and “grandfather” are singular words inside the description, not the subject.", trap: nearest-noun}
+        - {id: b, correct: false, content: [{type: paragraph, text: "carving"}], feedback: "The description already calls them carvers, and an -ing word only extends it.", trap: missing-verb}
         - {id: c, correct: true, content: [{type: paragraph, text: "carve"}], feedback: "This is the verb that “The Moretti sisters” have been waiting for, in the plural."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "to carve"}], feedback: "This gives the sisters an aim but no action."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "to carve"}], feedback: "This gives the sisters an aim but no action.", trap: missing-verb}
     explanation: [{type: paragraph, text: "Set aside the description between the commas. What remains needs a verb: “The Moretti sisters carve each head.”"}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1050,16 +1050,16 @@ items:
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
-    passage: [{type: paragraph, text: "Far below the surface there is little to eat, and most of what arrives is a thin drift of scraps from above. Now and then something much larger comes down. Settling on the muddy floor after a long, slow fall, ______"}]
+    passage: [{type: paragraph, text: "Far below the surface, where no plant can grow and the water stays close to freezing all year, there is little to eat, and most of what arrives is a thin drift of scraps from above. Now and then something much larger comes down. Settling on the muddy floor after a long, slow fall, ______"}]
     stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
     answer:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "animals can feed on a dead whale for many years."}], feedback: "The animals were on the floor to meet it; they did not fall there."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "animals can feed on a dead whale for many years."}], feedback: "The animals were on the floor to meet it; they did not fall there.", trap: lost-subject}
         - {id: b, correct: true, content: [{type: paragraph, text: "a dead whale can feed animals for many years."}], feedback: "The whale is what falls and settles, and it follows the comma."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "there is food in a dead whale for many years."}], feedback: "“There” cannot settle anywhere."}
-        - {id: d, correct: false, content: [{type: paragraph, text: "scientists have watched a dead whale feed animals."}], feedback: "This would have the scientists sinking through the sea."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "there is food in a dead whale for many years."}], feedback: "“There” cannot settle anywhere.", trap: lost-subject}
+        - {id: d, correct: false, content: [{type: paragraph, text: "scientists have watched a dead whale feed animals."}], feedback: "Read literally, the scientists are the ones sinking through the sea.", trap: lost-subject}
     explanation: [{type: paragraph, text: "The opening phrase describes a falling object, and that object must be named first in the main clause."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
@@ -1074,9 +1074,9 @@ items:
       kind: choice
       order: shuffle
       options:
-        - {id: a, correct: false, content: [{type: paragraph, text: "varieties"}], feedback: "This is only a plural, with nothing to show that the name belongs to anything."}
+        - {id: a, correct: false, content: [{type: paragraph, text: "varieties"}], feedback: "A plain plural gives the name nothing to belong to."}
         - {id: b, correct: false, content: [{type: paragraph, text: "varietys"}], feedback: "A possessive needs an apostrophe."}
-        - {id: c, correct: false, content: [{type: paragraph, text: "varieties’"}], feedback: "The tree has many kinds, but a single branch and its tag concern just one."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "varieties’"}], feedback: "Although the tree has many kinds, a single branch and its tag concern just one."}
         - {id: d, correct: true, content: [{type: paragraph, text: "variety’s"}], feedback: "Each branch carries one variety, and the name is that variety’s."}
     explanation: [{type: paragraph, text: "Ask how many own the name. Each tag is about one branch, so the owner is singular and takes an apostrophe and then s."}]
     origin: {kind: authored, author: sonnet-5.6}
