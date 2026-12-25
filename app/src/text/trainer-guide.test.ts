@@ -8,7 +8,7 @@ import { syncDetails, syncStates, syncText } from './trainer-sync';
 /** Words of those pages that explain them or label a button, and report no state. Any other sentence needs a row. */
 const EXPLAINS = new Set([
   'programsNote', 'programsAsk', 'datesNote', 'offHow', 'sharedText', 'notSharedText', 'apps', 'linux', 'android',
-  'refusedText', 'chosen', 'writeAllText', 'stopText', 'lead', 'choosing', 'writingAll',
+  'refusedText', 'chosen', 'readyMeans', 'writeAllText', 'stopText', 'lead', 'choosing', 'writingAll',
 ]);
 const sentences = (text: object): string[] => Object.entries(text)
   .filter(([key, value]) => !EXPLAINS.has(key) && typeof value === 'string' && /[.…]$/.test(value))

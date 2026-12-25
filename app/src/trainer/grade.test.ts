@@ -80,6 +80,23 @@ describe('SAT entries', () => {
   });
 });
 
+// What `setText.formatPlain` and `formatSat` tell the learner to do with a decimal that does not end. Every built-in key
+// of the first kind has this tolerance, which `apcy trainer check` asks for.
+describe('a decimal that does not end', () => {
+  const thirds: Partial<Answer<'numeric'>> = { accept: ['2/3'] }, ninths: Partial<Answer<'numeric'>> = { accept: ['200/9'] };
+  it('is right in the plain box with three places, cut off or rounded, or as a fraction', () => {
+    for (const given of ['0.667', '0.666', '.667', '2/3']) expect(status(numeric({ ...thirds, tolerance: '0.001' }), given), given).toBe('right');
+    for (const given of ['22.222', '200/9']) expect(status(numeric({ ...ninths, tolerance: '0.001' }), given), given).toBe('right');
+    expect(status(numeric({ ...thirds, tolerance: '0.001' }), '0.67')).toBe('wrong');
+  });
+  it('is right in the SAT box with all of its characters, or as a fraction', () => {
+    for (const given of ['.6667', '.6666', '0.667', '2/3']) expect(status(numeric({ ...thirds, entry: 'sat' }), given), given).toBe('right');
+    for (const given of ['22.22', '200/9']) expect(status(numeric({ ...ninths, entry: 'sat' }), given), given).toBe('right');
+    expect(status(numeric({ accept: ['-2/3'], entry: 'sat' }), '-.6667')).toBe('right');
+    for (const [key, given] of [[thirds, '.667'], [ninths, '22.2']] as const) expect(status(numeric({ ...key, entry: 'sat' }), given), given).toBe('wrong');
+  });
+});
+
 describe('short answers', () => {
   it.each([
     ['exact', 'deny in tcp 23', 'right'], ['exact', 'Deny in tcp 23', 'wrong'], ['exact', 'deny in tcp  23', 'wrong'],

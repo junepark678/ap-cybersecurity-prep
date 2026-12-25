@@ -77,7 +77,7 @@ The other pages:
 - **Sheets**: the key idea, a worked example and common traps of a skill. A
   focus session reads a sheet and then asks questions, for 15 to 45 minutes.
 - **Settings** (the gear on the phone): programs and exam dates, placement,
-  sync and question packs.
+  sync, question packs, the licences of what the app contains, and its version.
 
 **Placement**, on the first page or in **Settings**, asks a few questions from
 every unit to see where to begin. It has no time limit.
@@ -132,7 +132,8 @@ On the computer:
 1. Open the Trainer, then **Settings** and **Sync**.
 2. Press **Choose folder**. A window named **Choose the sync folder** opens.
 3. Open `Documents`, select `apcy-sync` and press **Choose**.
-4. You see **Up to date.** Under **Devices** is this computer.
+4. You see **Up to date.** It means that the folder has everything from this
+   computer. Under **Devices** is this computer.
 
 On the phone:
 
@@ -144,9 +145,9 @@ On the phone:
 4. If progress from the computer has arrived, the Trainer asks **Use this
    folder?** and lists it. Press its **Use this folder**.
 5. On a phone that had not been used, the Trainer now goes back to **Start** by
-   itself. Otherwise you see **Up to date.** If Syncthing has not copied
-   anything yet, **Start** says **Nothing has arrived yet**: wait, and it shows
-   up by itself.
+   itself, and a line there says whose progress the phone now has. Otherwise you
+   see **Up to date.** If Syncthing has not copied anything yet, **Start** says
+   **Nothing has arrived yet**: wait, and it shows up by itself.
 
 Your computer's name appears under **Devices** on the phone, and the phone's on
 the computer. **Rename** changes the name of the device you are on.
@@ -175,6 +176,9 @@ it to run, and open it. Delete the old file.
 on the phone. If Android says the app was not installed, stop, and ask the
 person who gave you the file.
 
+The end of **Settings** shows the **Version**. It is the same on both devices
+when their files were made together, and another one after an update.
+
 Update both devices. Until you do, the older one may say that another device
 uses a newer Trainer.
 
@@ -192,7 +196,8 @@ A *pack* is one file of questions that you write. It needs the sync folder.
    [skills.json](../trainer/skills.json).
 4. In the sync folder, make a folder named `packs` and put the file there.
 5. Open **Settings** and **Question packs**. Under **Loaded** you see the file
-   and how many questions it has. Under **Not loaded** you see why not.
+   and how many questions it has. Under **Not loaded** you see why not. A file
+   that Syncthing is still copying is under **Still arriving**.
 
 Questions from a pack are marked **Extra question**. To remove them, delete the
 file.
@@ -226,8 +231,8 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | --- | --- |
 | Looking at the folder… | Wait a moment. |
 | Progress stays on this device. | Sync is off. To turn it on, press **Choose folder**. |
-| Up to date. | Nothing. The folder has everything this device has. |
-| Up to date. Last answers from …: …. | Nothing. |
+| Up to date. | Nothing. The folder has everything from this device. Whether the other device has it yet, Syncthing shows. |
+| Up to date. Last answers from …: …. | The same as above. |
 | Your latest progress goes into the folder in a moment. | Wait a few seconds, with the app open. |
 | Some progress from … has not arrived (… records). Syncthing may still be copying. | Open Syncthing on both devices and wait. If it stays, press **Write everything I have** on the other device. |
 | Some progress from … has not arrived (1 record). Syncthing may still be copying. | The same as above. |
@@ -267,12 +272,13 @@ On **Settings**, **Question packs**:
 
 | The Trainer says | What to do |
 | --- | --- |
-| No packs yet. | Nothing, unless you added one. Then check that it is in `packs` inside the sync folder and that its name is small letters and digits ending in `.json`. A file that is cut short is listed only after ten minutes. |
+| No packs yet. | Nothing, unless you added one. Then check that it is in `packs` inside the sync folder and that its name is small letters and digits ending in `.json`. |
+| It is not complete yet. The app waits ten minutes for the rest. | Wait. The file then loads, or the app says why not. |
 | It is larger than 1 MB. | Split it into two packs. |
 | Only 20 packs load at once. Remove one to make room. | Delete a pack you no longer need. |
 | It is cut short or not valid JSON. Copy it again. | Copy the file again. If you wrote it yourself, look for a missing comma, quote or bracket. |
 | The file could not be read from the folder. | Check its permissions and copy it again. |
-| It holds letters or symbols that are not plain ASCII. Build it with `apcy trainer pack`, or write them as `\u` escapes. | Replace curly quotes, long dashes and accented letters with plain ones. |
+| It holds letters or symbols that are not plain ASCII. Replace curly quotes and accented letters with plain ones, or write them as `\u` escapes. | Do that, also for long dashes. |
 | The name “…” appears twice in one place. | Remove one of the two. |
 | It is not a question pack that this version of the app reads. | Start from the example: `format` must be `1`. |
 | The pack calls itself “…” and the file is named “…”. The two must match. | Make `id` and the file name the same. |

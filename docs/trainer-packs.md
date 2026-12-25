@@ -175,7 +175,7 @@ A pack is taken whole or not at all.
 | a table row, line numbers or a diagram step | rows as wide as the columns, numbers rising, edges between nodes that exist |
 | a formula the app cannot draw | only the [supported TeX](decisions/0005-offline-math-notation.md) |
 
-A file that does not parse is not listed for the first ten minutes, since it may still be arriving.
+A file that does not parse is listed under **Still arriving** for the first ten minutes, unless an earlier version of it is loaded.
 If your pack does not show up at all, check that it parses (`python3 -m json.tool tonight.json`)
 and that its name is one the app reads. It is loaded as soon as it is whole.
 

@@ -28,17 +28,18 @@ export const syncText = {
 
   stepsLinux: 'Set it up on this computer',
   stepsAndroid: 'Set it up on this phone',
-  apps: 'On Android, use Syncthing-Fork or BasicSync. Both are maintained. The older app named only Syncthing is not.',
+  apps: 'Syncthing is free. On Android, use Syncthing-Fork or BasicSync. The older app named only Syncthing is no longer maintained.',
   linux: [
-    'On this computer, make the folder `Documents/apcy-sync`.',
-    'Add it in Syncthing and share it with your phone.',
-    'On the phone, accept it in the Syncthing app. Put it in `Documents/apcy-sync` there too.',
+    'Install Syncthing on this computer, and one of those apps on the phone. Start both.',
+    'Connect the two. On this computer, open `Actions` and `Show ID` in Syncthing. On the phone, add a device and scan the code. Then accept the phone on this computer.',
+    'On this computer, make the folder `Documents/apcy-sync`. Add it in Syncthing and share it with the phone. On the phone, accept it and put it in `Documents/apcy-sync` there too.',
     'Set the folder to `Send & Receive` on both devices.',
     'Press Choose folder here and pick `apcy-sync`. Then do the same in this app on the phone.',
   ],
   android: [
-    'On this phone, make the folder `Documents/apcy-sync`. Use the same folder on your computer.',
-    'Share the folder between the two in Syncthing, and accept it on the other side.',
+    'Install one of those apps on this phone, and Syncthing on the computer. Start both.',
+    'Connect the two. On the computer, open `Actions` and `Show ID` in Syncthing. On this phone, add a device and scan the code. Then accept the phone on the computer.',
+    'On the computer, make the folder `Documents/apcy-sync`. Add it in Syncthing and share it with the phone. On this phone, accept it and put it in `Documents/apcy-sync` too.',
     'Set the folder to `Send & Receive` on both devices.',
     'Press Choose folder here, open `Documents` and pick `apcy-sync`. Then do the same in this app on the computer.',
   ],
@@ -64,6 +65,8 @@ export const syncText = {
   chosen: 'You chose `{label}`.',
 
   // Sync, with a folder
+  /** Under "Up to date". */
+  readyMeans: 'The folder has everything from this device. Whether your other devices have it yet, Syncthing shows.',
   hideDetails: 'Hide details',
   devices: 'Devices',
   thisDevice: 'This device',
@@ -102,8 +105,8 @@ export const syncText = {
 export const syncStates = {
   checking: { words: 'Looking at the folder…', short: 'Checking' },
   off: { words: syncText.offLead, short: 'Off' },
-  ready: { words: 'Up to date.', short: 'Up to date' },
-  readyFrom: { words: 'Up to date. Last answers from {name}: {when}.', short: 'Up to date' },
+  ready: { words: 'Up to date.', short: 'Folder up to date' },
+  readyFrom: { words: 'Up to date. Last answers from {name}: {when}.', short: 'Folder up to date' },
   waiting: { words: 'Your latest progress goes into the folder in a moment.', short: 'Saving' },
   gap: { words: 'Some progress from {name} has not arrived ({count} records). Syncthing may still be copying.', short: 'Some progress missing' },
   gapOne: { words: 'Some progress from {name} has not arrived (1 record). Syncthing may still be copying.', short: 'Some progress missing' },

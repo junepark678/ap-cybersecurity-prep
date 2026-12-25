@@ -1,4 +1,4 @@
-// Settings' list of dropped packs (#539): which are loaded, which are not, and why.
+// Settings' list of dropped packs (#539): which are loaded, which are not, and why, and which are still arriving.
 import { useLayoutEffect, useState } from 'preact/hooks';
 import { fill } from '../../../text/trainer';
 import { packsText } from '../../../text/trainer-packs';
@@ -12,8 +12,9 @@ import './Sync.css';
 
 /** `ShelfPack` of `sync/packs.ts`, which the screens may not import. */
 export type ListedPack = { name: string } & (
-  | { pack: { items: readonly unknown[] }; refused?: undefined }
-  | { pack?: undefined; refused: 'size' | 'count' | 'unfinished' | 'unreadable' | { reason: string } });
+  | { pack: { items: readonly unknown[] }; refused?: undefined; arriving?: undefined }
+  | { pack?: undefined; refused: 'size' | 'count' | 'unfinished' | 'unreadable' | { reason: string }; arriving?: undefined }
+  | { pack?: undefined; refused?: undefined; arriving: true });
 export interface PackList {
   readonly list: readonly ListedPack[];
   subscribe(listener: () => void): () => void;
@@ -31,8 +32,9 @@ export function usePacks(packs: PackList | null): readonly ListedPack[] {
 
 /** What Settings' row says of them. */
 export function packsState(list: readonly ListedPack[]): string {
-  const refused = list.filter(pack => pack.refused).length;
-  return refused ? fill(packsText.rowRefused, { count: refused }) : list.length ? fill(packsText.rowLoaded, { count: list.length }) : packsText.rowNone;
+  const refused = list.filter(pack => pack.refused).length, arriving = list.filter(pack => pack.arriving).length;
+  return refused ? fill(packsText.rowRefused, { count: refused }) : arriving ? fill(packsText.rowArriving, { count: arriving })
+    : list.length ? fill(packsText.rowLoaded, { count: list.length }) : packsText.rowNone;
 }
 
 export function PacksScreen({ packs, sync, clock, onBack, onSync }: {
@@ -42,6 +44,7 @@ export function PacksScreen({ packs, sync, clock, onBack, onSync }: {
   const view = useSync(sync);
   const trouble = sync && view ? folderTrouble(view, sync.platform, clock()) : undefined;
   const refused = list.filter(pack => pack.refused !== undefined);
+  const arriving = list.filter(pack => pack.arriving);
   const loaded = list.filter(pack => pack.pack !== undefined);
   return <SubPage title={packsText.title} class="TrainerSync TrainerPacks" onBack={onBack}>
     <p><Words>{packsText.lead}</Words></p>
@@ -55,6 +58,10 @@ export function PacksScreen({ packs, sync, clock, onBack, onSync }: {
         <span>{fileName(name)}</span>
         <p><Words>{typeof why === 'object' ? why.reason : WHY[why!]}</Words></p>
       </li>)}</ul>
+    </section> : null}
+    {arriving.length ? <section aria-labelledby="packs-arriving">
+      <h2 id="packs-arriving">{packsText.arriving}</h2>
+      <ul class="TrainerList">{arriving.map(({ name }) => <li key={name} class="TrainerPacks__arriving"><span>{fileName(name)}</span><p>{packsText.arrivingText}</p></li>)}</ul>
     </section> : null}
     {loaded.length ? <section aria-labelledby="packs-loaded">
       <h2 id="packs-loaded">{packsText.loaded}</h2>
