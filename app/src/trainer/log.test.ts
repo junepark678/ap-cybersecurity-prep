@@ -550,7 +550,7 @@ describe('stamps', () => {
 
   it('stamp a retried preference after one that was imported since it failed', async () => {
     const { store, tear } = faulty();
-    const log = await open(store), mine: NewEvent = { ...prefs, minutes: 10 };
+    const log = await open(store), mine: NewEvent = { type: 'prefs', stars: { 'cy-3-4': true } };
     tear(0);
     await expect(log.append(mine)).rejects.toMatchObject({ code: 'io' });
     await log.importLines([line(prefs)]);
@@ -591,6 +591,40 @@ describe('a change of the goals that fails', () => {
     await expect(log.append(off)).rejects.toMatchObject(io);
     await log.append(off);
     expect(saved(log)).toEqual([{ minutes: 10 }, { stars: { 'cy-3-4': true }, programs: { cy: { on: false } } }]);
+  });
+
+  it('does not come back over a later choice of another device', async () => {
+    const late = (t: number, n: number, change: Omit<NewPrefs, 'type'>) =>
+      parseSegment(`${asciiJson({ v: 1, id: n.toString(16).repeat(32), dev: 'b2b2b2b2b2b2b2b2', seq: n, t, type: 'prefs', ...change })}\n`).lines;
+    const { store, tear } = faulty(), log = await open(store);
+    const fails = async (change: Omit<NewPrefs, 'type'>) => {
+      const event: NewPrefs = { type: 'prefs', ...change };
+      tear(0);
+      await expect(log.append(event)).rejects.toMatchObject(io);
+      return event;
+    };
+    await fails({ minutes: 10 });
+    await log.importLines(late(NOW + 5, 5, { minutes: 20 }));
+    await log.append({ type: 'prefs', stars: { 'cy-3-4': true } });
+    expect(saved(log)).toEqual([{ minutes: 20 }, { stars: { 'cy-3-4': true } }]);
+    expect(latestPrefs(log.lines()).minutes).toBe(20);
+
+    // An older choice that arrives late gives way, and so does only the field that the later one names.
+    const off = await fails({ minutes: 5, programs: { cy: { on: false, exam: '2027-05-12' } } });
+    await log.importLines([...late(NOW - DAY, 6, { minutes: 10 }), ...late(NOW + DAY, 7, { programs: { cy: { on: true } } })]);
+    // A second failure in between does not make the first change any later.
+    await fails({ programs: { bc: { on: false } } });
+    await log.append({ type: 'prefs', stars: { 'cy-3-1': true } });
+    expect(saved(log).pop()).toEqual({ minutes: 5, programs: { cy: { exam: '2027-05-12' }, bc: { on: false } }, stars: { 'cy-3-1': true } });
+
+    // With nothing left there is nothing to write, for the change itself as for the one that took it up.
+    const lines = log.stored().length;
+    await log.append(off);
+    const last = await fails({ minutes: 10 });
+    await log.importLines(late(NOW + 2 * DAY, 8, { minutes: 20 }));
+    expect(JSON.parse((await log.append(last)).raw)).toMatchObject({ minutes: 20 });
+    expect(log.stored()).toHaveLength(lines + 1);
+    expect(latestPrefs(log.lines())).toMatchObject({ minutes: 20, programs: { cy: { on: true } } });
   });
 
   it('leaves the goals as they were chosen, whichever writes fail', async () => {

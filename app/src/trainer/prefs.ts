@@ -49,6 +49,23 @@ export function prefsChange(before: Prefs, after: Prefs): NewPrefs | null {
   return Object.keys(change).length > 1 ? change : null;
 }
 
+/** What is left of a change once the fields that `named` names are taken out. */
+export function withoutPrefs({ programs = {}, minutes, stars = {} }: PrefsChange, named: PrefsChange): NewPrefs {
+  const left: NonNullable<PrefsChange['programs']> = {};
+  for (const program of PROGRAMS) {
+    const { on, exam } = programs[program] ?? {}, { on: laterOn, exam: laterExam } = named.programs?.[program] ?? {};
+    if (on !== undefined && laterOn === undefined) left[program] = { on };
+    if (exam !== undefined && laterExam === undefined) left[program] = { ...left[program], exam };
+  }
+  const starred = Object.fromEntries(Object.entries(stars).filter(([skill]) => named.stars?.[skill] === undefined));
+  return {
+    type: 'prefs',
+    ...(Object.keys(left).length ? { programs: left } : {}),
+    ...(minutes !== undefined && named.minutes === undefined ? { minutes } : {}),
+    ...(Object.keys(starred).length ? { stars: starred } : {})
+  };
+}
+
 /** One change that does what `first` and then `second` would. */
 export function joinPrefs(first: PrefsChange, second: PrefsChange): NewPrefs {
   const programs: NonNullable<PrefsChange['programs']> = {};

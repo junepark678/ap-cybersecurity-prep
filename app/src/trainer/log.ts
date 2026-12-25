@@ -11,7 +11,7 @@ import {
 } from '../content/generated/validators';
 import type { FlagEvent } from '../content/generated/trainer-event';
 import type { PrivateStore } from '../native/types';
-import { joinPrefs, type NewPrefs } from './prefs';
+import { joinPrefs, withoutPrefs, type NewPrefs, type PrefsChange } from './prefs';
 import type { DeviceDescription, DeviceLog, Line, NewEvent, OpenEventLog, Segment } from './types';
 
 const MAX_LINE = 4096;
@@ -25,7 +25,10 @@ const TYPES = new Map<string, (value: unknown) => boolean>(Object.entries({
   flag: validateTrainerEvent_flag, evidence: validateTrainerEvent_evidence, reset: validateTrainerEvent_reset
 }));
 /** What was submitted and is not saved yet: the body as it was then, its line once built, and the write that took it up. */
-interface Pending { body: NewEvent; line?: Line; into?: Pending }
+interface Pending { body: NewEvent; line?: Line; into?: Pending; parts?: Part[] }
+/** One change of the goals in a write, and the stamp it had, or would have had, when it could not be saved. */
+interface Part { change: NewPrefs; at?: number }
+const pendingOf = (body: NewEvent): Pending => ({ body, ...(body.type === 'prefs' ? { parts: [{ change: body }] } : {}) });
 const HEX16 = /^[0-9a-f]{16}$/;
 const HEX32 = /^[0-9a-f]{32}$/;
 
@@ -167,13 +170,17 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     return t;
   }
 
-  function build(event: NewEvent | ({ type: 'device' } & DeviceDescription), id?: string): Line {
+  function stamp(event: NewEvent | { type: 'device' }): number {
     const now = clock();
     let last = 0;
     for (const line of held.values()) if (line.t > last && line.t <= now + AHEAD) last = line.t;
     if (event.type !== 'device') last = Math.max(last, replaced(event));
+    return nextStamp(now, last);
+  }
+
+  function build(event: NewEvent | ({ type: 'device' } & DeviceDescription), id?: string): Line {
     const envelope = {
-      v: 1, id: event.type === 'evidence' ? event.id : id ?? random(16), dev, seq: (topSeq.get(dev) ?? 0) + 1, t: nextStamp(now, last)
+      v: 1, id: event.type === 'evidence' ? event.id : id ?? random(16), dev, seq: (topSeq.get(dev) ?? 0) + 1, t: stamp(event)
     };
     // The envelope is named first and last: it leads the line, and nothing the caller passed along can replace it.
     const line = readLine(asciiJson({ ...envelope, ...event, ...envelope }));
@@ -225,24 +232,39 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     return run;
   }
 
-  /** Puts what was lost of the goals into one record with `write`, the later change last. */
-  function takeUp(write: Pending): void {
+  /** The goals that records stamped after `at` name. They are later choices. */
+  function namedAfter(at: number): PrefsChange {
+    let named: PrefsChange = {};
+    for (const line of best.values())
+      if (line.v === 1 && line.type === 'prefs' && line.t > at) named = joinPrefs(named, JSON.parse(line.raw) as PrefsChange);
+    return named;
+  }
+
+  /** Puts what was lost of the goals into one record with `write`, the later change last. False when nothing of it is left. */
+  function takeUp(write: Pending): boolean {
     // One whose line did reach its file is not lost.
     const all = (lost.includes(write) ? lost : [...lost, write]).filter(other => other === write || !(other.line && held.has(other.line.raw)));
-    if (all.length > 1) {
-      write.body = all.map(({ body }) => body as NewPrefs).reduce(joinPrefs);
-      write.line = undefined;
-      // From here on, trying one of the others again means this write.
-      for (const other of all) if (other !== write) other.into = write;
-    }
+    // From here on, trying one of the others again means this write.
+    for (const other of all) if (other !== write) other.into = write;
     lost = [];
+    write.parts = all.flatMap(({ parts = [] }) => parts);
+    const body = write.parts.map(({ change, at }) => at === undefined ? change : withoutPrefs(change, namedAfter(at))).reduce(joinPrefs);
+    if (JSON.stringify(body) !== JSON.stringify(write.body)) write.line = undefined;
+    write.body = body;
+    return Object.keys(body).length > 1;
+  }
+
+  /** From when on a record of another device is a later choice than this one. */
+  function date({ parts = [] }: Pending, at: () => number): void {
+    for (const part of parts) part.at ??= at();
   }
 
   async function appendNow(event: NewEvent, write: Pending): Promise<Line> {
     // Preferences and flags are stamped after what they replace, which a failed import may have left in its file.
     await settle(event.type === 'prefs' || event.type === 'flag' ? 'trainer/' : 'trainer/own/');
     if (write.line && held.has(write.line.raw)) return best.get(write.line.id)!;
-    if (event.type === 'prefs') takeUp(write);
+    // With later choices in every field it names, the latest record held says what counts.
+    if (event.type === 'prefs' && !takeUp(write)) return log.lines().filter(({ type, v }) => type === 'prefs' && v === 1).pop()!;
     const { body, line: prior } = write;
     if (body.type === 'evidence') {
       const same = best.get(body.id);
@@ -261,7 +283,8 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
         throw error;
       }
     }
-    write.line = line;
+    const { t } = write.line = line;
+    date(write, () => t);
     await put(line);
     return line;
   }
@@ -285,7 +308,7 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
     append(event) {
       let run = running.get(event);
       if (!run) {
-        const submitted = unsaved.get(event) ?? { body: JSON.parse(JSON.stringify(event)) as NewEvent };
+        const submitted = unsaved.get(event) ?? pendingOf(JSON.parse(JSON.stringify(event)) as NewEvent);
         unsaved.set(event, submitted);
         run = queue(async () => {
           let pending: Pending = submitted;
@@ -297,7 +320,10 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
             return line;
           } catch (error) {
             // A refused record is no longer in `unsaved`.
-            if (event.type === 'prefs' && unsaved.has(event) && !lost.includes(pending)) lost.push(pending);
+            if (event.type === 'prefs' && unsaved.has(event)) {
+              date(pending, () => stamp(event));
+              if (!lost.includes(pending)) lost.push(pending);
+            }
             throw error;
           }
         }).finally(() => running.delete(event));
