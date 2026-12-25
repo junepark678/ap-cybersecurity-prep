@@ -1166,7 +1166,7 @@ items:
     lo: [2.1.D]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'A risk note reads: “A former contractor could walk into the unlocked file room and take clients’ paper records.”'}
+  - {type: paragraph, text: 'A risk note reads: “A former contractor who still has a key could walk into the file room and take clients’ paper records.”'}
   stem:
   - {type: paragraph, text: 'Which part of the note is the vulnerability?'}
   answer:
@@ -1176,7 +1176,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The unlocked file room'}
+      - {type: paragraph, text: 'The key the contractor still has'}
       feedback: 'It is the weakness that the threat can exploit.'
     - id: b
       correct: false
@@ -1193,8 +1193,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The taking of the records'}
-      feedback: 'That is the harm that would follow.'
+      - {type: paragraph, text: 'The file room that holds them'}
+      feedback: 'A room that stores records is no weakness by itself.'
   explanation:
   - {type: paragraph, text: 'A risk joins a threat, a vulnerability it can exploit and an asset that would be harmed.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1427,7 +1427,7 @@ items:
     lo: [2.1.E]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A blood bank lists activities that each bring some risk.'}
+  - {type: paragraph, text: 'A charity’s whole purpose is to run a chat board where carers swap advice. It also sells mugs on its website. Each brings some risk.'}
   stem:
   - {type: paragraph, text: 'Which could it end to avoid a risk without giving up its mission?'}
   answer:
@@ -1437,25 +1437,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Running a public comment board on its website'}
-      feedback: 'The board is optional, so ending it removes its risk at no cost to the mission.'
+      - {type: paragraph, text: 'Selling mugs on its website'}
+      feedback: 'The shop is a side line, so ending it removes its risk and leaves the mission.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Keeping donors’ health answers with their records'}
-      feedback: 'It cannot use donated blood safely without them.'
+      - {type: paragraph, text: 'Running its chat board for carers'}
+      feedback: 'The board is the reason the charity exists.'
       trap: surface-label
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Taking blood from people who come in to donate'}
-      feedback: 'That is the reason the blood bank exists.'
+      - {type: paragraph, text: 'Letting carers post their questions'}
+      feedback: 'A board without posts cannot serve carers.'
+      trap: one-factor
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Testing donated blood before it is sent out'}
-      feedback: 'Sending out untested blood would defeat its purpose.'
-      trap: one-factor
+      - {type: paragraph, text: 'Signing carers in to the chat board'}
+      feedback: 'Carers reach the board that way, so it is part of the mission.'
   explanation:
   - {type: paragraph, text: 'Avoidance ends the activity that creates the risk, so it is not open for work central to the mission.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1596,35 +1596,42 @@ items:
     lo: [2.1.F]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'Four things happen at a dog daycare.'}
+  - {type: paragraph, text: 'A dog daycare’s week:'}
+  - type: table
+    columns: ['Day', 'What happened']
+    rows:
+    - ['Monday', 'A visitor read owners’ numbers']
+    - ['Tuesday', 'A pickup name was changed']
+    - ['Wednesday', 'A power cut hid the pickup list']
+    - ['Thursday', 'A stranger copied medical notes']
   stem:
-  - {type: paragraph, text: 'Which one harms availability?'}
+  - {type: paragraph, text: 'Which day’s event harmed availability?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: 'A power cut leaves staff unable to open the pickup list'}
-      feedback: 'People who are allowed to use the list cannot get it when they need it.'
+      - {type: paragraph, text: 'Monday'}
+      feedback: 'Information reached someone who should not have it, which harms confidentiality.'
+      trap: surface-label
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A visitor reads owners’ phone numbers off a desk screen'}
-      feedback: 'Information reaches someone who should not have it, which harms confidentiality.'
+      - {type: paragraph, text: 'Tuesday'}
+      feedback: 'The record was no longer accurate, which harms integrity.'
       trap: surface-label
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: 'Someone changes the name of who may collect a dog'}
-      feedback: 'The record is no longer accurate, which harms integrity.'
-      trap: surface-label
+      - {type: paragraph, text: 'Wednesday'}
+      feedback: 'Staff could not get the list when they needed it.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A stranger photographs the dogs’ medical notes'}
-      feedback: 'That exposes private information.'
+      - {type: paragraph, text: 'Thursday'}
+      feedback: 'That exposed private information.'
   explanation:
   - {type: paragraph, text: 'Availability lets authorized users get information or a service when they need it.'}
   origin: {kind: authored, author: sonnet-5.6}

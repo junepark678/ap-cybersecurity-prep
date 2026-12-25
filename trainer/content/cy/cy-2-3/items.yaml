@@ -516,9 +516,9 @@ items:
     - {name: Subject, value: 'Password runs out today'}
     body:
     - {type: paragraph, text: 'Renew it at this link before the day ends.'}
-  - {type: paragraph, text: 'The worker who got it doubts that it is real.'}
+  - {type: paragraph, text: 'The worker who got it was not expecting any such notice.'}
   stem:
-  - {type: paragraph, text: 'What does good phishing training have the worker do?'}
+  - {type: paragraph, text: 'Which part of awareness training applies here?'}
   answer:
     kind: choice
     order: shuffle
@@ -526,27 +526,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Report it to IT by the contact that staff already use'}
-      feedback: 'A known route reaches the real team without touching anything in the email.'
+      - {type: paragraph, text: 'Spotting and reporting phishing messages'}
+      feedback: 'An unexpected message pushes the reader to act through a link.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Reply to the sender and ask whether the email is real'}
-      feedback: 'A reply goes to whoever sent it, who can simply say yes.'
+      - {type: paragraph, text: 'Letting nobody in on your badge'}
+      feedback: 'No door or badge is involved.'
       trap: misses-the-fault
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Open the link and look over the page for signs of a fake'}
-      feedback: 'Opening the link is the action the message is after.'
+      - {type: paragraph, text: 'Preventing the theft of devices'}
+      feedback: 'No device is at risk of being taken.'
       trap: misses-the-fault
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Forward it to a coworker to see whether they got one too'}
-      feedback: 'That spreads the link and leaves IT unaware.'
+      - {type: paragraph, text: 'Clearing papers off the desk'}
+      feedback: 'No paper is involved.'
   explanation:
-  - {type: paragraph, text: 'Training gives staff a safe response to rehearse: leave the message alone and check it through a route they trust.'}
+  - {type: paragraph, text: 'Training teaches staff to recognize phishing and to check such a request through a route they trust.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s14
@@ -659,7 +659,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The tablet left under a folder'}
+      - {type: paragraph, text: 'The work tablet left under a folder on a chair'}
       feedback: 'Hidden is neither taken along nor locked away.'
     - id: b
       correct: false
@@ -699,7 +699,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'A surge protector for each till'}
+      - {type: paragraph, text: 'A surge protector on each till’s power lead'}
       feedback: 'It limits spikes, which is the harm seen.'
     - id: b
       correct: false
@@ -731,9 +731,16 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A vet’s front desk has a clean desk rule at closing time.'}
+  - {type: paragraph, text: 'A vet’s front desk clears sensitive papers at closing. Four folders are on the desk:'}
+  - type: table
+    columns: ['Folder', 'Holds']
+    rows:
+    - ['Blue', 'blank forms']
+    - ['Green', 'the public price list']
+    - ['Yellow', 'clients’ addresses']
+    - ['Red', 'posters of opening hours']
   stem:
-  - {type: paragraph, text: 'Which item does the rule require to be put away?'}
+  - {type: paragraph, text: 'Which folder does the rule require to be put away?'}
   answer:
     kind: choice
     order: shuffle
@@ -741,23 +748,23 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'A printout of clients’ addresses'}
-      feedback: 'It holds private details and would be in view of anyone passing.'
+      - {type: paragraph, text: 'The yellow folder'}
+      feedback: 'Clients’ addresses are private details.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A poster of the opening hours'}
-      feedback: 'Opening hours are public.'
+      - {type: paragraph, text: 'The blue folder'}
+      feedback: 'Blank forms carry nobody’s details.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A pad of blank appointment forms'}
-      feedback: 'A blank form carries no client’s details.'
+      - {type: paragraph, text: 'The green folder'}
+      feedback: 'A public price list is not sensitive.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A jar of treats for visiting dogs'}
-      feedback: 'It holds no information.'
+      - {type: paragraph, text: 'The red folder'}
+      feedback: 'Opening hours are public, whatever color the folder is.'
   explanation:
   - {type: paragraph, text: 'A clean desk rule is about sensitive papers left where they can be read or taken.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -836,7 +843,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Spotting phishing messages'}
+      - {type: paragraph, text: 'Spotting phishing emails and fake pages'}
       feedback: 'Three incidents began with a fake message or page.'
     - id: b
       correct: false
@@ -876,7 +883,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Nothing: the guides are public handouts'}
+      - {type: paragraph, text: 'It can carry on, for the guides are public handouts'}
       feedback: 'They hold nothing sensitive, so the rule does not reach them.'
     - id: b
       correct: false
@@ -907,37 +914,43 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A dentist’s receptionist steps into the back room. A visitor leans over and browses the patient list left open on the computer.'}
+  - {type: paragraph, text: 'Desk rule: when you step away, lock the screen and put client papers in a drawer. At noon four desks are empty:'}
+  - type: table
+    columns: ['Desk', 'Screen', 'Client papers']
+    rows:
+    - ['1', 'locked', 'in drawer']
+    - ['2', 'locked', 'none out']
+    - ['3', 'open', 'in drawer']
+    - ['4', 'switched off', 'none out']
   stem:
-  - {type: paragraph, text: 'Which desk rule would have stopped this?'}
+  - {type: paragraph, text: 'Which desk broke the rule?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: 'Lock the screen when stepping away'}
-      feedback: 'The visitor could not have browsed a locked screen.'
+      - {type: paragraph, text: 'Desk 1'}
+      feedback: 'Its screen is locked and its papers are away.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Fit a privacy filter to the screen'}
-      feedback: 'The visitor leaned in front of the screen, where a filter still shows it.'
-      trap: misses-the-fault
+      - {type: paragraph, text: 'Desk 2'}
+      feedback: 'Its screen is locked and no paper is out.'
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: 'Clear papers off the desk when away'}
-      feedback: 'The list was on the screen, not on paper.'
-      trap: misses-the-fault
+      - {type: paragraph, text: 'Desk 3'}
+      feedback: 'Its screen was left open for anyone passing.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Plug the computer into a backup battery'}
-      feedback: 'Power has nothing to do with it.'
+      - {type: paragraph, text: 'Desk 4'}
+      feedback: 'A screen that is switched off shows nothing, and no paper is out.'
+      trap: misses-the-fault
   explanation:
-  - {type: paragraph, text: 'Lock devices whenever they are left unattended.'}
+  - {type: paragraph, text: 'Lock devices whenever they are left unattended and clear sensitive papers.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s23
@@ -1035,7 +1048,7 @@ items:
     lo: [2.3.A]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A marina worker types their password into a page from an email, then notices that the address is wrong.'}
+  - {type: paragraph, text: 'A marina worker opened the link in an odd email, saw that the web address was wrong and closed the page without typing.'}
   stem:
   - {type: paragraph, text: 'What should the worker do next?'}
   answer:
@@ -1045,27 +1058,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Tell IT now, so the password can be changed'}
-      feedback: 'A quick report gives IT the chance to act before the password is used.'
+      - {type: paragraph, text: 'Report the email and say that nothing was typed'}
+      feedback: 'IT can warn others and check the computer, with the right facts.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Wait and see whether anything odd happens'}
-      feedback: 'Waiting gives whoever has the password time to use it.'
+      - {type: paragraph, text: 'Report the email and say the password was typed in'}
+      feedback: 'Nothing was typed, and a wrong report sends IT after the wrong problem.'
+      trap: misses-the-fault
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Delete the email and say nothing about it'}
-      feedback: 'The password is already sent. Deleting the email does not call it back.'
+      - {type: paragraph, text: 'Keep quiet, because nothing was typed into the page'}
+      feedback: 'Others may get the same email, and IT does not know about it.'
       trap: misses-the-fault
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Put a privacy filter on the marina screen'}
-      feedback: 'A filter does nothing about a password that has been typed into a web page.'
-      trap: misses-the-fault
+      - {type: paragraph, text: 'Keep quiet, because the page has now been closed'}
+      feedback: 'Closing the page does not warn anyone else.'
   explanation:
-  - {type: paragraph, text: 'Awareness training covers what to do after a slip as well as how to avoid one.'}
+  - {type: paragraph, text: 'Awareness training covers reporting, with an accurate account of what was done.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s26
@@ -1174,25 +1187,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'A fence around the yard'}
+      - {type: paragraph, text: 'A fence along the east side of the yard'}
       feedback: 'It marks and obstructs the boundary that people are crossing.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Bollards at the shop door'}
-      feedback: 'Bollards limit vehicles at one spot. People walk between them.'
+      - {type: paragraph, text: 'A fence along the street front of the shop'}
+      feedback: 'People come in from the lane on the east, not from the street.'
       trap: misses-the-fault
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A lock on the office cabinet'}
-      feedback: 'The cabinet is not where people are walking.'
+      - {type: paragraph, text: 'A card reader on the door of the shop'}
+      feedback: 'People cross the yard without using the shop door.'
       trap: misses-the-fault
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A card reader on the office door'}
-      feedback: 'The office door does not stand between people and the yard.'
+      - {type: paragraph, text: 'A lock on the cabinet in the office'}
+      feedback: 'The cabinet is not where people are walking.'
       trap: misses-the-fault
   explanation:
   - {type: paragraph, text: 'Fences, gates and bollards around a property discourage entry to it.'}
@@ -1579,8 +1592,8 @@ items:
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Bollards are technical controls and cannot protect a room'}
-      feedback: 'Bollards are physical controls. The trouble is what they block.'
+      - {type: paragraph, text: 'Bollards stop people walking but still let vans reach the door'}
+      feedback: 'It is the other way around.'
       trap: misses-the-fault
     - id: c
       correct: false
@@ -1619,7 +1632,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Skip it: an outage there costs the shop nothing'}
+      - {type: paragraph, text: 'Keep the money for a risk that does some harm'}
       feedback: 'There is no harm for the spending to reduce.'
     - id: b
       correct: false
@@ -1710,7 +1723,7 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'It drops at once: the switch has no backup power'}
+      - {type: paragraph, text: 'It drops at once, since the switch loses power too'}
       feedback: 'The server runs on, but nothing carries the desk’s requests to it.'
     - id: b
       correct: false
@@ -1740,40 +1753,39 @@ items:
     lo: [2.3.B]
     code: 2.B
   passage:
-  - {type: paragraph, text: 'A firm can fund both fixes, one this week and one next month.'}
+  - {type: paragraph, text: 'A firm can fit one lock this week and the other next month.'}
   - type: table
-    columns: ['Fix', 'Cost', 'Holds']
+    columns: ['Cupboard', 'Lock cost', 'Holds']
     rows:
-    - ['Cupboard lock', '$100', 'spare mugs']
-    - ['Cabinet lock', '$100', 'staff medical files']
+    - ['1', '$100', 'spare mugs']
+    - ['2', '$100', 'staff medical files']
   stem:
-  - {type: paragraph, text: 'Which fix comes first, and why?'}
+  - {type: paragraph, text: 'Which cupboard gets its lock first?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: 'The file cabinet: a loss there would be far worse'}
-      feedback: 'Equal cost, so severity decides.'
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The mug cupboard: it is the simpler repair to make'}
-      feedback: 'Ease of repair does not say how much harm is at stake.'
+      - {type: paragraph, text: 'Cupboard 1'}
+      feedback: 'Spare mugs would be a small loss.'
       trap: misses-the-fault
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Cupboard 2'}
+      feedback: 'The costs are equal, so the severity of a loss decides.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The mug cupboard: its lock is already damaged'}
-      feedback: 'A damaged lock on mugs still guards very little.'
-      trap: misses-the-fault
+      - {type: paragraph, text: 'Either, since the two locks cost the same'}
+      feedback: 'Cost is one side. Severity is the other.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Either one: the two repairs cost the same amount'}
-      feedback: 'Cost is one side. Severity is the other.'
+      - {type: paragraph, text: 'Neither, until both locks can be fitted'}
+      feedback: 'Waiting leaves the worse risk open for no gain.'
   explanation:
   - {type: paragraph, text: 'Rank fixes by how severe the risk is against what the fix costs.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1786,9 +1798,9 @@ items:
     lo: [2.3.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'Trucks with passes enter a depot yard through one gap in its fence. Other vehicles should be kept out.'}
+  - {type: paragraph, text: 'A depot’s fence has two gaps. Trucks with passes use the south gap, and walkers with badges use the north gap.'}
   stem:
-  - {type: paragraph, text: 'Which control belongs in the gap?'}
+  - {type: paragraph, text: 'Which control belongs in the south gap?'}
   answer:
     kind: choice
     order: shuffle
@@ -1796,25 +1808,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'A gate that opens for trucks with passes'}
-      feedback: 'A gate controls a crossing through a fence.'
+      - {type: paragraph, text: 'A controlled gate'}
+      feedback: 'A gate controls a vehicle crossing through a fence.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A row of fixed bollards across the gap'}
+      - {type: paragraph, text: 'A row of fixed bollards'}
       feedback: 'Fixed posts would keep out the trucks with passes too.'
       trap: misses-the-fault
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A turnstile fitted across the opening'}
-      feedback: 'A turnstile passes people one at a time, not trucks.'
+      - {type: paragraph, text: 'A turnstile'}
+      feedback: 'A turnstile suits the walkers. A truck cannot pass it.'
       trap: misses-the-fault
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Cable locks on the depot’s computers'}
-      feedback: 'They hold computers and do nothing about vehicles.'
+      - {type: paragraph, text: 'A cable lock'}
+      feedback: 'A cable lock holds a device, not a gap in a fence.'
       trap: misses-the-fault
   explanation:
   - {type: paragraph, text: 'A fence obstructs a boundary, and a gate controls the crossing through it.'}
@@ -1828,9 +1840,9 @@ items:
     lo: [2.3.B]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'To keep stray drives out, a clinic plans to disable every USB port on its front PCs. The keyboards and label scanners there plug into USB.'}
+  - {type: paragraph, text: 'To keep stray drives out, a clinic plans to disable USB storage on its front PCs. The keyboards and label scanners there plug into USB and will keep working.'}
   stem:
-  - {type: paragraph, text: 'What is the problem with the plan?'}
+  - {type: paragraph, text: 'What is wrong with the plan for this purpose?'}
   answer:
     kind: choice
     order: shuffle
@@ -1838,26 +1850,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'It would cut off the keyboards and scanners the desk uses'}
-      feedback: 'Turn off the ports that nobody uses, or storage access, and leave the devices working.'
+      - {type: paragraph, text: 'It does the job: drives are blocked and work goes on'}
+      feedback: 'Only storage is switched off, which is the route the clinic wants closed.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'It would still let a drive put malware on the PCs'}
-      feedback: 'With every port disabled a drive has no connection.'
+      - {type: paragraph, text: 'It would cut off the keyboards and scanners at the desk'}
+      feedback: 'They are said to keep working.'
+      trap: misses-the-fault
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'It would leave the PCs open to damage from power spikes'}
-      feedback: 'Spikes are a matter for surge protectors and are not changed by the plan.'
-      trap: misses-the-fault
+      - {type: paragraph, text: 'It would still let a drive hand its files to the PCs'}
+      feedback: 'With USB storage disabled the drive cannot be read.'
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'It would make the PCs easier for a visitor to carry off'}
-      feedback: 'Disabled ports do not change how the PCs are held down.'
+      feedback: 'The setting does not change how the PCs are held down.'
   explanation:
-  - {type: paragraph, text: 'Disable the unused data ports, not the ones the work depends on.'}
+  - {type: paragraph, text: 'Disabling USB storage closes the route from a drive to the machine.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-3-s44

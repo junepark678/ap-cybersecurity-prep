@@ -579,11 +579,11 @@ items:
   - type: table
     columns: ['Setting', 'Value']
     rows:
-    - ['Recording', 'on all night']
-    - ['Live viewer', 'none']
+    - ['Recording', 'off']
+    - ['Live viewer', 'night guard']
     - ['Alerts', 'off']
   stem:
-  - {type: paragraph, text: 'What does the camera give the owner?'}
+  - {type: paragraph, text: 'What did this camera offer on Tuesday night?'}
   answer:
     kind: choice
     order: shuffle
@@ -591,28 +591,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Footage to search once the loss is found'}
-      feedback: 'A recording serves the investigation after the event.'
+      - {type: paragraph, text: 'A chance to see it as it happened, and nothing to replay'}
+      feedback: 'A guard watched the feed, and nothing was saved.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A warning while the thief was still inside'}
-      feedback: 'No person or software was watching.'
+      - {type: paragraph, text: 'Footage to search through now that the loss is known'}
+      feedback: 'Recording was off.'
       trap: recorded-not-seen
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A barrier that stopped part of the theft'}
-      feedback: 'A camera does not stop anyone.'
-      trap: recorded-not-seen
+      - {type: paragraph, text: 'An alert sent to the guard as soon as anything moved'}
+      feedback: 'Alerts were off.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The thief’s name from the badge used'}
-      feedback: 'A camera records images, not badge reads.'
-      trap: more-than-shown
+      - {type: paragraph, text: 'Both a live view and footage to check afterward'}
+      feedback: 'Only the live view existed.'
+      trap: recorded-not-seen
   explanation:
-  - {type: paragraph, text: 'Recording saves images for later. Monitoring is what lets someone act during the event.'}
+  - {type: paragraph, text: 'Monitoring helps at the time. Only a recording helps an investigation later.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s15
@@ -749,7 +748,7 @@ items:
     lo: [2.4.A]
     code: 3.A
   passage:
-  - {type: paragraph, text: 'A tool store has tall racks. A camera sees the aisle at the front, and a few mechanics work behind the racks all day.'}
+  - {type: paragraph, text: 'A tool store has tall racks. A guard sits at the building’s front door, a camera and a motion sensor cover the front aisle, and a few mechanics work behind the racks all day.'}
   stem:
   - {type: paragraph, text: 'Who or what is most likely to notice a stranger behind the racks?'}
   answer:
@@ -759,23 +758,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The mechanics who work back there'}
+      - {type: paragraph, text: 'The mechanics'}
       feedback: 'They are present where the camera cannot see and know who belongs.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The camera that faces the front aisle'}
+      - {type: paragraph, text: 'The camera'}
       feedback: 'The racks block its view.'
+      trap: more-than-shown
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The guard at the building’s front door'}
+      - {type: paragraph, text: 'The door guard'}
       feedback: 'The guard’s post does not look behind the racks.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A motion sensor in the front aisle'}
-      feedback: 'It would not sense movement hidden behind the racks.'
+      - {type: paragraph, text: 'A motion sensor'}
+      feedback: 'A sensor in the front aisle would not sense movement hidden behind the racks.'
+      trap: more-than-shown
   explanation:
   - {type: paragraph, text: 'The people who work in an area can be its detection method where other methods cannot see.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1269,7 +1270,7 @@ items:
     - {name: From, value: 'Warehouse manager'}
     - {name: Subject, value: 'Tonight'}
     body:
-    - {type: paragraph, text: 'You are our one guard. Leave your post at the gate, where trucks and walkers come in, and walk the yard all evening.'}
+    - {type: paragraph, text: 'You are our one guard. Drop your rounds of the yard and fence, and stand at the gate where trucks and walkers come in.'}
   stem:
   - {type: paragraph, text: 'What does this change cost?'}
   answer:
@@ -1279,25 +1280,26 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The gate, where people funnel in, is left unwatched'}
-      feedback: 'A guard on patrol cannot also give continuous cover at the chokepoint.'
+      - {type: paragraph, text: 'The far parts of the yard and fence are no longer visited'}
+      feedback: 'A guard at a fixed post cannot also patrol the perimeter.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The guard becomes easier to predict while walking'}
-      feedback: 'Walking rounds can be varied and are harder to predict.'
+      - {type: paragraph, text: 'The gate, where people funnel in, is left without a guard'}
+      feedback: 'The gate is where the guard will now stand.'
+      trap: more-than-shown
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The yard is seen less than it was from the gate'}
-      feedback: 'Walking the yard sees more of it.'
+      - {type: paragraph, text: 'The guard becomes harder to predict than on the rounds'}
+      feedback: 'A fixed post is easy to predict.'
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'The trucks can no longer get in during the evening'}
       feedback: 'A guard’s position does not close the gate.'
   explanation:
-  - {type: paragraph, text: 'A stationary guard gives continuous cover at a chokepoint. Moving the guard trades that away.'}
+  - {type: paragraph, text: 'A stationary guard covers a chokepoint. A patrol covers the perimeter. Choosing one gives up the other.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s31
@@ -1311,7 +1313,7 @@ items:
   - type: excerpt
     title: 'Repair request'
     body:
-    - {type: paragraph, text: 'Parcels keep going missing from the lobby desk. Our one camera sits high on the far wall and covers the whole floor, but its footage shows people only as small figures.'}
+    - {type: paragraph, text: 'Parcels keep leaving from the lobby desk. Our one camera sits just behind the desk and shows faces and hands clearly, but nothing past it, so we cannot say which of three doors a parcel leaves by.'}
   stem:
   - {type: paragraph, text: 'Which change answers this need?'}
   answer:
@@ -1321,26 +1323,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Add a camera near the desk that shows faces and hands'}
-      feedback: 'Identifying who takes a parcel needs detail that a wide view does not give.'
+      - {type: paragraph, text: 'Add a wide view that takes in the floor and the doors'}
+      feedback: 'The close view gives detail. What is missing is coverage of the route out.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Zoom the lobby camera out to take in the street'}
-      feedback: 'A wider view makes the figures smaller still.'
+      - {type: paragraph, text: 'Add a second close view of faces and hands at the desk'}
+      feedback: 'That detail is already recorded.'
+      trap: more-than-shown
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Keep the wide view and save its footage for longer'}
-      feedback: 'More days of small figures do not show who took what.'
-      trap: recorded-not-seen
+      - {type: paragraph, text: 'Move the one camera closer to the parcels on the desk'}
+      feedback: 'A closer view shows even less of the way out.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Point the wide camera at the ceiling above the desk'}
-      feedback: 'The ceiling shows no hands or faces.'
+      - {type: paragraph, text: 'Keep the one view and save its footage for longer'}
+      feedback: 'More days of the desk still show no doors.'
+      trap: recorded-not-seen
   explanation:
-  - {type: paragraph, text: 'A wide image is useful only if the details needed for the decision stay visible.'}
+  - {type: paragraph, text: 'Coverage and detail answer different questions. Check which one is missing.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s32
@@ -1708,7 +1711,7 @@ items:
     lo: [2.4.C]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A store’s door log looks normal all night: one badge read at closing. In the morning the side window is found open and cash is gone. A manager says, “The log proves nobody got in.”'}
+  - {type: paragraph, text: 'A store’s door log lists badge reads and nothing else. Last night it shows one read, at closing. This morning cash is gone, and the windows are shut and whole. A manager says, “The log proves one person got in.”'}
   stem:
   - {type: paragraph, text: 'What is wrong with that reading?'}
   answer:
@@ -1718,28 +1721,28 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The log covers that door and says nothing of the window'}
-      feedback: 'An entry that skips the door leaves no line in its log.'
+      - {type: paragraph, text: 'A second person could follow through without a new line'}
+      feedback: 'The log records badges, not the people who pass.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The log is wrong, since a break-in would change its times'}
-      feedback: 'A door log records its own door.'
+      - {type: paragraph, text: 'The log covers that door and says nothing of the windows'}
+      feedback: 'The windows are shut and whole.'
       trap: more-than-shown
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The log proves the closing badge holder took the cash'}
-      feedback: 'Nothing ties that badge to the loss.'
+      - {type: paragraph, text: 'The log proves that the closing badge holder took the cash'}
+      feedback: 'Nothing ties that badge holder to the loss.'
       trap: more-than-shown
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Nothing: a quiet door log rules out an entry that night'}
-      feedback: 'A window is not logged.'
+      - {type: paragraph, text: 'Nothing: one badge read means that one person passed'}
+      feedback: 'One read releases the door for whoever walks through.'
       trap: more-than-shown
   explanation:
-  - {type: paragraph, text: 'Each record speaks only for what its sensor watches.'}
+  - {type: paragraph, text: 'A badge log counts reads. It does not count people.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s41
