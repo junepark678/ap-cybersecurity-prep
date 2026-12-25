@@ -73,6 +73,7 @@ items:
       - {type: paragraph, text: "Whoever holds the private half of the key used is the real recipient. So a new public key needs a check: a call to a number already on file, or a digital certificate that ties the key to its owner."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
   - id: cy-5-4-s03
     rev: 1
     difficulty: medium
@@ -389,5 +390,436 @@ items:
           trap: wrong-half
     explanation:
       - {type: paragraph, text: "Trace what each file holds at the moment it is used. By line 5, share.pem contains the sender’s own public key."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A reporter must receive a private tip from a stranger. The two have never met and share no password."}
+    stem:
+      - {type: paragraph, text: "Why does public-key encryption suit this?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The private key can be sent along with the tip"}]
+          feedback: "Sending the private key would let anyone who saw it read the tip."
+          trap: wrong-half
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Nothing secret has to be passed between them first"}]
+          feedback: "The reporter can publish a public key, and only the private key, which never travels, opens the tip."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Its keys are shorter, so they are easier to send"}]
+          feedback: "Public keys are generally longer than shared-key ciphers’ keys."
+          trap: bigger-is-better
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "One shared key is made on the stranger’s computer"}]
+          feedback: "Public-key encryption uses a pair, not a shared key."
+    explanation:
+      - {type: paragraph, text: "A published public key lets strangers write privately without agreeing on a secret."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "Before sending a bid under a supplier’s public key, a buyer wants evidence that the key really belongs to that supplier."}
+    stem:
+      - {type: paragraph, text: "What provides that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "A digital certificate for the key"}]
+          feedback: "A certificate supports the link between a public key and an identity."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "A longer version of the same public key"}]
+          feedback: "Length makes guessing harder. It says nothing about whose key it is."
+          trap: bigger-is-better
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The supplier’s private key, sent over"}]
+          feedback: "The private key should never be handed out."
+          trap: wrong-half
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A second copy of the key from the same email"}]
+          feedback: "Two copies from one source can both be wrong."
+    explanation:
+      - {type: paragraph, text: "Certificates answer whose key this is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A debt advice service uses a key pair so that clients can send statements privately."}
+    stem:
+      - {type: paragraph, text: "Where should the private key be kept?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "On the web page beside the public key"}]
+          feedback: "Anyone who downloaded it could read the statements."
+          trap: wrong-half
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "With each client, so that they can check their upload"}]
+          feedback: "Clients need the public key to encrypt. They do not need the private one."
+          trap: wrong-half
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "In a shared folder that the whole office can open"}]
+          feedback: "Each person who can copy it can read clients’ files."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "In a protected store on the service’s own computer"}]
+          feedback: "Only the recipient needs it, so it should stay under the recipient’s control."
+    explanation:
+      - {type: paragraph, text: "Publish the public key; guard the private one."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A landlord wants tenants to send copies of their passports privately."}
+    stem:
+      - {type: paragraph, text: "Who should generate the key pair?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Each tenant, who sends the landlord the pair"}]
+          feedback: "Sending a pair sends the private key across the open."
+          trap: wrong-half
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Whoever sends the first passport copy"}]
+          feedback: "The person who receives the files is the one who needs the private key."
+          trap: wrong-half
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The landlord, who is to open the files"}]
+          feedback: "The recipient generates the pair and publishes the public part."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Each tenant, who then keeps the private key"}]
+          feedback: "Then tenants, not the landlord, would be able to open the files."
+          trap: wrong-half
+    explanation:
+      - {type: paragraph, text: "The one who must read makes the pair."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.C"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "An exam question lists four pairs of names."}
+    stem:
+      - {type: paragraph, text: "Which pair names two asymmetric families?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "OpenSSL and AES Crypt"}]
+          feedback: "These are tools, not families of keys."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "RSA and elliptic curve cryptography"}]
+          feedback: "Both use a public and a private key."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "RSA and the Advanced Encryption Standard"}]
+          feedback: "AES uses one shared key."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "AES-128 and AES-256"}]
+          feedback: "Both are the same symmetric cipher at different key lengths."
+    explanation:
+      - {type: paragraph, text: "RSA and ECC are asymmetric. AES is symmetric."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.C"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "Rui sends Mei a short code using Mei’s public key, with the command below."}
+      - type: code
+        text: |-
+          openssl pkeyutl -encrypt -pubin \
+            -inkey public.pem -in code -out sealed
+    stem:
+      - {type: paragraph, text: "Which file should Rui send back to Mei?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "sealed"}]
+          feedback: "It is the ciphertext, which only Mei’s private key can open."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "code"}]
+          feedback: "That is the readable original."
+          trap: wrong-half
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "public.pem"}]
+          feedback: "Mei made the public key and already has it."
+          trap: public-not-secret
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "code and sealed"}]
+          feedback: "Sending the readable code beside the ciphertext would undo the encryption."
+          trap: wrong-half
+    explanation:
+      - {type: paragraph, text: "After encrypting, the ciphertext is the file that travels."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s17
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.C"], code: "2.D"}
+    passage:
+      - type: code
+        text: |-
+          openssl pkeyutl -decrypt -inkey private.pem \
+            -in sealed -out opened
+    stem:
+      - {type: paragraph, text: "After this runs, which file holds the readable data?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "sealed"}]
+          feedback: "sealed is the ciphertext that was read in."
+          trap: wrong-half
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "private.pem"}]
+          feedback: "That is the key that does the decrypting."
+          trap: wrong-half
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "sealed and opened"}]
+          feedback: "Only the output is plaintext."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "opened"}]
+          feedback: "Decryption reads the -in file and writes plaintext to the -out file."
+    explanation:
+      - {type: paragraph, text: "Read the flags: -inkey names the key, -in the input and -out the result."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.C"], code: "2.D"}
+    passage:
+      - {type: paragraph, text: "A volunteer finds a website that offers to decrypt files if you paste in your private key."}
+    stem:
+      - {type: paragraph, text: "What should the volunteer do?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Paste the public key instead and decrypt"}]
+          feedback: "A public key cannot decrypt what it encrypted."
+          trap: wrong-half
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Paste the key if the site uses a secure link"}]
+          feedback: "The link protects the trip. The site still receives the key."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Decrypt with a tool on their own computer"}]
+          feedback: "The private key stays under the recipient’s control."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Paste the key once and make a new pair later"}]
+          feedback: "From the moment it is pasted, the site has it and can read what it opens."
+          trap: wrong-half
+    explanation:
+      - {type: paragraph, text: "A private key should not be given to anyone, including a helpful website."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: ["5.4.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A log shows one computer attempting key after key against a stolen encrypted file, in no clever order, until one works."}
+    stem:
+      - {type: paragraph, text: "What is this called?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "A certificate check"}]
+          feedback: "A certificate links a key to an identity."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "A brute force search"}]
+          feedback: "Trying candidate values exhaustively is brute force."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "A digital signature"}]
+          feedback: "A signature is evidence about who signed data."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "A key exchange"}]
+          feedback: "Nothing is being passed between parties here."
+    explanation:
+      - {type: paragraph, text: "Brute force needs no weakness in the algorithm, only time."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A clinic, a laboratory and a pharmacy each send confidential files to the other two, using public-key encryption."}
+    stem:
+      - {type: paragraph, text: "How many key pairs does this need at least?"}
+    answer:
+      kind: numeric
+      accept: ["3"]
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: "6"
+          feedback: "A pair belongs to a recipient, not to each sender-recipient route."
+          trap: wrong-half
+        - value: "2"
+          feedback: "With two pairs, one of the three could not receive privately."
+        - value: "1"
+          feedback: "One pair lets one party receive. All three receive here."
+          trap: wrong-half
+    explanation:
+      - {type: paragraph, text: "Each recipient needs one pair. Both of the others can use the same public key to write to it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.A"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "An accountant gets an email from an unfamiliar address: “This is your client. Here is my new public key.” The accountant has files to send that client."}
+    stem:
+      - {type: paragraph, text: "What should happen before the key is used?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Check that the key is at least as long as the old one"}]
+          feedback: "An impostor can make a key of any length."
+          trap: bigger-is-better
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Keep the key hidden, so that no one else can use it"}]
+          feedback: "A public key is meant to be shared. The doubt is whose it is."
+          trap: public-not-secret
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Reply asking the sender to confirm from that address"}]
+          feedback: "An impostor controls that address and would confirm."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Confirm the key with the client by a route already trusted"}]
+          feedback: "If the key is an impostor’s, the impostor would be the one able to read the files."
+    explanation:
+      - {type: paragraph, text: "A public key is only as good as your reason to believe whose it is."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-4-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.4.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A paralegal encrypts a settlement under a judge’s public key and sends it. The paralegal’s own readable copy stays on a shared desktop."}
+    stem:
+      - {type: paragraph, text: "Who can read the settlement?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "The paralegal alone, who made the ciphertext"}]
+          feedback: "Encrypting with the judge’s public key gives the sender no way to decrypt, and the desktop is shared."
+          trap: wrong-half
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Anyone who has the judge’s public key"}]
+          feedback: "The public key does not decrypt what it encrypted."
+          trap: public-not-secret
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "The judge, and whoever can open that desktop copy"}]
+          feedback: "The ciphertext needs the judge’s private key. The readable copy needs nothing."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The judge, as the settlement was encrypted"}]
+          feedback: "Encrypting made a protected copy. It did not protect the original."
+          trap: wrong-half
+    explanation:
+      - {type: paragraph, text: "Encryption protects the copy it produces. Other copies need their own protection."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
