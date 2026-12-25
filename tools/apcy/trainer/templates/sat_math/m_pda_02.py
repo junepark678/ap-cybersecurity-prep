@@ -434,7 +434,7 @@ def _chain(rng: Random) -> Draft:
     right, turned = (times, over) if forward else (over, times)
     mixed = (
         "The two percents were added. One percent is taken of a percent, so they multiply."
-        if other == total
+        if not smaller
         else "The two percents were subtracted. A percent of a percent multiplies."
     )
     wrong = [
