@@ -1147,7 +1147,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "a third of the families in the parish had moved away before the second count."}], feedback: "A third fewer people is not a third fewer families: the inhabited houses are as many as before.", trap: one-step-further}
-        - {id: b, correct: true, content: [{type: paragraph, text: "the average house held fewer people at the second count than at the first."}], feedback: "Fewer people shared among the same number of houses must mean fewer per house."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "the average house must have held fewer people at the second count."}], feedback: "Fewer people shared among the same number of houses must mean fewer per house."}
         - {id: c, correct: false, content: [{type: paragraph, text: "many of the houses stood empty by the time the second count was made."}], feedback: "The number of inhabited houses is the same in both counts.", trap: reverses}
         - {id: d, correct: false, content: [{type: paragraph, text: "fewer children were being born there than had been forty years before."}], feedback: "Fewer births could shrink households, but so could people leaving. No fact gets to births.", trap: plausible-guess}
     explanation: [{type: paragraph, text: "Everyone lives in a house, the houses are as many as before and the people are fewer, so each house holds fewer on average."}]
@@ -1201,7 +1201,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "more pupils now go without lunch although they are at school."}], feedback: "The cafeteria serves a lunch to every pupil present.", trap: reverses}
-        - {id: b, correct: false, content: [{type: paragraph, text: "the head teacher has counted some absent pupils as present."}], feedback: "Both accounts are taken to be right, and a smaller roll fits them without any miscount.", trap: plausible-guess}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the head teacher must have counted some absent pupils as present."}], feedback: "Both accounts are taken to be right, and a smaller roll fits them without any miscount.", trap: plausible-guess}
         - {id: c, correct: false, content: [{type: paragraph, text: "the head teacher has mistaken a fall in attendance for a rise."}], feedback: "Fewer are present, but attendance here is a share of the roll, and both accounts are right.", trap: keeps-old-answer}
         - {id: d, correct: true, content: [{type: paragraph, text: "the school has fewer pupils on its roll than it had last year."}], feedback: "A higher share present and fewer pupils present require a smaller roll."}
     explanation: [{type: paragraph, text: "A larger share of a number can still be fewer pupils, but only if the number itself has shrunk."}]
@@ -1273,7 +1273,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "the vicar and the two wardens had agreed together to take the cup."}], feedback: "All three keys were used, but keys can be lent or borrowed. Nothing gives the step to their holders’ plan.", trap: one-step-further}
-        - {id: b, correct: true, content: [{type: paragraph, text: "all three of the keys had been turned in the lock again after Friday."}], feedback: "The cup could not leave a locked chest without its being opened, and opening needs all three keys."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "all three of the keys must have been turned in the lock after Friday."}], feedback: "The cup could not leave a locked chest without its being opened, and opening needs all three keys."}
         - {id: c, correct: false, content: [{type: paragraph, text: "someone had had a copy of each key made in order to open the chest."}], feedback: "The passage says no copies had been made.", trap: reverses}
         - {id: d, correct: false, content: [{type: paragraph, text: "a thief had found a way to open the lock without using any key."}], feedback: "The lock opens only when the three keys are turned, and nothing was forced.", trap: reverses}
     explanation: [{type: paragraph, text: "The cup left the chest after Friday, and the chest could not have been opened without all three keys."}]
@@ -1651,7 +1651,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "crossed the yard at dusk, just as the snow was beginning to fall."}], feedback: "Prints made at dusk would have filled with the snow that fell until midnight.", trap: reverses}
-        - {id: b, correct: true, content: [{type: paragraph, text: "walked from the gate to the shed after the snow had stopped."}], feedback: "Sharp, empty prints were pressed after the last snow fell."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "can only have walked from the gate to the shed after the snow stopped."}], feedback: "Sharp, empty prints were pressed after the last snow fell."}
         - {id: c, correct: false, content: [{type: paragraph, text: "is still inside the shed and has been waiting there all night."}], feedback: "One line leads to the shed, but the passage does not say whether anyone is still in it.", trap: one-step-further}
         - {id: d, correct: false, content: [{type: paragraph, text: "came to take something that Jory keeps locked away in the shed."}], feedback: "Footprints give no step to a purpose.", trap: plausible-guess}
     explanation: [{type: paragraph, text: "Prints made during the snowfall would have snow in them, and these have none."}]
@@ -1886,7 +1886,7 @@ items:
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "had not yet been written out, and was drawn up from memory later."}], feedback: "An original deed dated 1650 existed long before the fire.", trap: reverses}
         - {id: b, correct: false, content: [{type: paragraph, text: "was carried out of the burning hall by one of the town’s clerks."}], feedback: "Every document stored there was destroyed, so none was carried out.", trap: reverses}
-        - {id: c, correct: true, content: [{type: paragraph, text: "was lying somewhere other than in the building that burned."}], feedback: "Everything stored in the hall was destroyed, and this was not."}
+        - {id: c, correct: true, content: [{type: paragraph, text: "cannot have been lying in the building that burned."}], feedback: "Everything stored in the hall was destroyed, and this was not."}
         - {id: d, correct: false, content: [{type: paragraph, text: "was in the hands of the family that had bought the mill from its owner."}], feedback: "It may have been, but the facts only put it somewhere outside the hall.", trap: one-step-further}
     explanation: [{type: paragraph, text: "An original that existed in 1702 and was not destroyed cannot have been among the papers in the hall."}]
     origin: {kind: authored, author: sonnet-5.6}
@@ -1903,7 +1903,7 @@ items:
       order: shuffle
       options:
         - {id: a, correct: false, content: [{type: paragraph, text: "Marek will need the bus home, as the rain is sure to last."}], feedback: "The facts reach back to eight o’clock and say nothing of the hours since.", trap: one-step-further}
-        - {id: b, correct: true, content: [{type: paragraph, text: "it was raining at the time when Marek left the house that morning."}], feedback: "Each “only” leads one step back: bicycle at home, bus, rain at eight."}
+        - {id: b, correct: true, content: [{type: paragraph, text: "it must have been raining when Marek left the house that morning."}], feedback: "Each “only” leads one step back: bicycle at home, bus, rain at eight."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Marek takes the bus every time that it is raining as he sets out."}], feedback: "He takes it only in rain, which does not mean in every rain.", trap: one-step-further}
         - {id: d, correct: false, content: [{type: paragraph, text: "Marek has walked to work because the bicycle needs a repair."}], feedback: "He leaves it only on days when he takes the bus.", trap: reverses}
     explanation: [{type: paragraph, text: "The bicycle at home means he took the bus, and the bus means rain when he left."}]
