@@ -4,10 +4,12 @@
  * `tokens.ts`. The layout parts named below are in `screens/trainer/layout`.
  *
  * Page. Every screen is one `Page`. Its `title` is the only h1 and the host moves focus there on each arrival, so a
- * screen never moves focus itself when it opens. On a phone it stays at the top beside Settings. Headings inside a page are h2 in the lead size, weight 500.
+ * screen never moves focus itself when it opens. On a phone it stays at the top beside Settings. Headings inside a
+ * page are h2 in the lead size, weight 500. The `trailing` slot ends the heading's row: a count, one short label, one
+ * quiet `Button`. It moves under a heading that leaves it no room.
  *
  * Primary action. One per page, in the `action` slot. On a phone the slot stays at the bottom, above the tabs and under
- * the thumb, while the rest scrolls. On wide or short windows it is part of the page. Fill it with `Button` or, on
+ * the thumb, while the rest scrolls and fades out above it. On wide or short windows it is part of the page. Fill it with `Button` or, on
  * Start, the set block. The accent fill belongs to that one action and nothing else on the page. Every other control
  * is a quiet `Button`.
  *
@@ -18,11 +20,18 @@
  * the body size, one or two words of state on the right in the quiet ink. A row that opens something is a button
  * across the full width, at least `--trainer-touch` high.
  *
+ * Colour. `--trainer-soft` is a choice that is not the primary action; a button filled with it takes `-hover` and
+ * `-pressed`. A right answer is `--trainer-right` on `--trainer-right-soft`, a wrong one `--colour-danger` on
+ * `--trainer-wrong-soft`, and nothing else uses those four. Right and wrong never differ by colour alone: each also has its
+ * own icon and its word, which forced colours keep. Text on every soft colour has a contrast of at least 4.5:1:
+ * `--colour-ink` on any of them, and the right and wrong colours each on its own. `trainer-tokens.test.ts` checks it.
+ *
  * Spacing. `--trainer-space-1` inside a control, `-2` between related things, `-3` between groups and `-4` before a new
  * part of the page. Separate things with space first, then a rule. Do not add boxes, shadows or motion.
  *
  * Type. Title for the h1, action for the primary button, lead for h2 and for a sentence that stands alone, body for all
- * else, small for state words and tab labels. Sizes are in rem, so they follow the reader's own text size.
+ * else, small for state words and tab labels, all in `--font-ui`. Passages and quoted sources are in `--font-reading` at
+ * `--trainer-reading` with `--trainer-reading-line`; questions, choices and explanations stay in the body size. Sizes are in rem, so they follow the reader's own text size.
  *
  * Insets. Read the four `--trainer-inset-*` variables and never `env()`: Android gives CSS no safe areas, so the shell
  * sets them on the root element (#543). The layout already applies them; only something fixed to an edge needs them.
@@ -32,6 +41,11 @@ export type TrainerToken = { name: `--trainer-${string}`; value: string; note: s
 export const TRAINER_TOKENS: TrainerToken[] = [
   { name: '--trainer-quiet', value: '#f1f5f9', note: 'Side column, tab bar and notices' },
   { name: '--trainer-soft', value: '#dcebf8', note: 'The current tab, and a chosen option that is not the primary action' },
+  { name: '--trainer-soft-hover', value: '#cfe3f5', note: 'The soft fill of a button under the pointer' },
+  { name: '--trainer-soft-pressed', value: '#bfd9f0', note: 'The soft fill of a button while pressed' },
+  { name: '--trainer-right', value: '#1a6a3c', note: 'Mark and outline of a right answer' },
+  { name: '--trainer-right-soft', value: '#e0f2e7', note: 'Ground of a right answer' },
+  { name: '--trainer-wrong-soft', value: '#fbe7e9', note: 'Ground of a wrong answer, with --colour-danger for its mark' },
   { name: '--trainer-rule', value: '#ced7e0', note: 'Rules between rows and regions' },
   { name: '--trainer-edge-ink', value: '#6b7785', note: 'Outline of a control' },
   { name: '--trainer-ink-quiet', value: '#4f5b69', note: 'State words and supporting text' },
@@ -43,6 +57,8 @@ export const TRAINER_TOKENS: TrainerToken[] = [
   { name: '--trainer-lead-line', value: '1.75rem', note: 'Section heading and standalone sentence, line' },
   { name: '--trainer-body', value: '1.0625rem', note: 'Body' },
   { name: '--trainer-body-line', value: '1.5rem', note: 'Body, line' },
+  { name: '--trainer-reading', value: '1.125rem', note: 'Passages, in --font-reading' },
+  { name: '--trainer-reading-line', value: '1.8125rem', note: 'Passages, line' },
   { name: '--trainer-small', value: '0.875rem', note: 'State words and tab labels' },
   { name: '--trainer-small-line', value: '1.25rem', note: 'State words and tab labels, line' },
   { name: '--trainer-space-1', value: '8px', note: 'Inside a control' },

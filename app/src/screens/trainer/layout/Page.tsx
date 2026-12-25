@@ -1,17 +1,26 @@
 import type { ComponentChildren } from 'preact';
+import { useContext } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { classes } from '../../../components/state';
+import { Corners } from './corners';
 
 /** One screen of the Trainer. `styles/trainer-tokens.ts` says what goes into each slot. */
-export function Page({ title, notice, action, class: extra, children }: {
+export function Page({ title, trailing, notice, action, class: extra, children }: {
   title: string;
+  /** The end of the heading's row: a count, a short label, a quiet button. */
+  trailing?: ComponentChildren;
   notice?: ComponentChildren;
   action?: ComponentChildren;
   class?: string;
   children?: ComponentChildren;
 }) {
+  const { home, settings } = useContext(Corners);
   return <main class={classes('TrainerPage', extra)}>
-    <h1 class="TrainerPage__title" tabIndex={-1}>{title}</h1>
+    <header class="TrainerPage__header">
+      {home}
+      <h1 class="TrainerPage__title" tabIndex={-1}>{title}</h1>
+      {trailing || settings ? <div class="TrainerPage__trailing">{trailing}{settings}</div> : null}
+    </header>
     {/* Kept in place while empty, so that a notice is a change a screen reader announces. */}
     <div class="TrainerPage__notice" role="status">{notice}</div>
     <div class="TrainerPage__body">{children}</div>

@@ -3,6 +3,11 @@
   :root {
     --trainer-quiet: #f1f5f9;                                 /* Side column, tab bar and notices */
     --trainer-soft: #dcebf8;                                  /* The current tab, and a chosen option that is not the primary action */
+    --trainer-soft-hover: #cfe3f5;                            /* The soft fill of a button under the pointer */
+    --trainer-soft-pressed: #bfd9f0;                          /* The soft fill of a button while pressed */
+    --trainer-right: #1a6a3c;                                 /* Mark and outline of a right answer */
+    --trainer-right-soft: #e0f2e7;                            /* Ground of a right answer */
+    --trainer-wrong-soft: #fbe7e9;                            /* Ground of a wrong answer, with --colour-danger for its mark */
     --trainer-rule: #ced7e0;                                  /* Rules between rows and regions */
     --trainer-edge-ink: #6b7785;                              /* Outline of a control */
     --trainer-ink-quiet: #4f5b69;                             /* State words and supporting text */
@@ -14,6 +19,8 @@
     --trainer-lead-line: 1.75rem;                             /* Section heading and standalone sentence, line */
     --trainer-body: 1.0625rem;                                /* Body */
     --trainer-body-line: 1.5rem;                              /* Body, line */
+    --trainer-reading: 1.125rem;                              /* Passages, in --font-reading */
+    --trainer-reading-line: 1.8125rem;                        /* Passages, line */
     --trainer-small: 0.875rem;                                /* State words and tab labels */
     --trainer-small-line: 1.25rem;                            /* State words and tab labels, line */
     --trainer-space-1: 8px;                                   /* Inside a control */

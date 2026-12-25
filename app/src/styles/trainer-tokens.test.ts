@@ -22,7 +22,10 @@ describe('the Trainer tokens', () => {
   it('keep text at 4.5:1 and control outlines at 3:1 on every ground they are drawn on', () => {
     for (const ground of ['--colour-page', '--trainer-quiet']) for (const ink of ['--trainer-ink-quiet', '--colour-accent-pressed'])
       expect(contrast(ink, ground), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
-    expect(contrast('--colour-ink', '--trainer-soft')).toBeGreaterThanOrEqual(4.5);
+    for (const ground of TRAINER_TOKENS.map(({ name }) => name).filter(name => name.includes('-soft')))
+      expect(contrast('--colour-ink', ground), `--colour-ink on ${ground}`).toBeGreaterThanOrEqual(4.5);
+    for (const [ink, soft] of [['--trainer-right', '--trainer-right-soft'], ['--colour-danger', '--trainer-wrong-soft']])
+      for (const ground of ['--colour-page', soft]) expect(contrast(ink, ground), `${ink} on ${ground}`).toBeGreaterThanOrEqual(4.5);
     expect(contrast('--colour-page', '--colour-accent')).toBeGreaterThanOrEqual(4.5);
     expect(contrast('--trainer-edge-ink', '--colour-page')).toBeGreaterThanOrEqual(3);
   });
