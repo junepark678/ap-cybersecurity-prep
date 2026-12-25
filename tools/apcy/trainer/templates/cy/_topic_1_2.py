@@ -191,6 +191,52 @@ def _s31(q) -> str:
     return found[0]
 
 
+def _s36(q) -> str:
+    """The first rule of the printed list that fits the password asked for."""
+    asked = re.search(r"The user (\w+) asks for (\S+?)\.", _text(q))
+    user, password = asked[1], asked[2]
+    reused = "they have it on no login at the garage" not in _text(q)
+    (rules,) = _lists(q)
+    for rule in rules:
+        if short := re.search(r"fewer than (\d+) characters", rule):
+            fits = len(password) < int(short[1])
+        elif name := re.search(r"garage’s name, (\w+)", rule):
+            fits = name[1].lower() in password.lower()
+        elif "own username" in rule:
+            fits = user in password.lower()
+        elif "another login" in rule:
+            fits = reused
+        else:
+            fits = rule.startswith("Otherwise")
+        if fits:
+            return _label(q, f"Rule {rules.index(rule) + 1}")
+    raise ValueError("no rule fits")
+
+
+def _s40(q) -> str:
+    """How many passwords are the leaked one, give or take a case, a digit or an added symbol."""
+    leaked = re.search(r"The password (\S+) has turned up", _text(q))[1]
+    allowed = re.search(r"that one, or that one with (.*?) changed", _text(q))[1]
+
+    def related(password):
+        if password == leaked:
+            return True
+        if "symbol" in allowed:
+            password = password.rstrip("!?.#$")
+        if "case" in allowed:
+            password, base = password.lower(), leaked.lower()
+        else:
+            base = leaked
+        if len(password) != len(base):
+            return False
+        differ = [(a, b) for a, b in zip(password, base, strict=True) if a != b]
+        digit = "digit" in allowed and len(differ) == 1 and all(c.isdigit() for c in differ[0])
+        return not differ or digit
+
+    (rows,) = _tables(q)
+    return str(sum(related(password) for _, password in rows))
+
+
 CHECKS = {
     "s14": _s14,
     "s17": _s17,
@@ -199,4 +245,6 @@ CHECKS = {
     "s24": _s24,
     "s30": _s30,
     "s31": _s31,
+    "s36": _s36,
+    "s40": _s40,
 }
