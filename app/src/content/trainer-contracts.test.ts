@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import {
@@ -23,10 +23,11 @@ describe('Trainer schema samples match Python verdict fixtures', () => {
   for (const [schema, validate] of Object.entries(validators)) {
     it(`${schema} valid and invalid samples`, () => {
       expect(validate(read(`schemas/samples/trainer/${schema}.valid.json`))).toBe(true);
-      expect(validate(read(`schemas/samples/trainer/${schema}.invalid.json`))).toBe(false);
-      if (schema === 'trainer-item') {
-        expect(validate(read('schemas/samples/trainer/trainer-item.invalid-feedback-letter.json'))).toBe(false);
-      }
+      const invalidSamples = readdirSync(new URL('../../../schemas/samples/trainer/', import.meta.url))
+        .filter(name => name.startsWith(`${schema}.invalid`));
+      expect(invalidSamples.length).toBeGreaterThan(0);
+      for (const sample of invalidSamples)
+        expect(validate(read(`schemas/samples/trainer/${sample}`)), sample).toBe(false);
     });
   }
 
