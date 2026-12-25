@@ -31,6 +31,28 @@ worked:
   answer:
   - type: paragraph
     text: Rule 2 allows the packet.
+more:
+- level: medium
+  prompt:
+  - type: paragraph
+    text: The two rules change places. Which one now decides a packet to port 23?
+  - type: list
+    style: ordered
+    items:
+    - allow in tcp 443
+    - deny in tcp 23
+  - type: figure
+    src: figures/fxtrainer-network.svg
+    sha256: 0cb50138dcfe835eb307e09970fceea9a29b99be26fa09f5a9e29fd11146d5c4
+    alt: A firewall between an outside network and an office network
+  steps:
+  - do:
+    - type: paragraph
+      text: Compare the port with rule 1.
+    why: It names 443, so reading goes on.
+  answer:
+  - type: paragraph
+    text: Rule 2 blocks the packet.
 traps:
 - id: last-rule
   wrong: The last rule wins.

@@ -33,8 +33,11 @@ export interface SetDeps {
 export interface Answer { kind: AnswerEvent['kind']; given: string; ok: boolean }
 export type Saved = 'saving' | 'saved' | 'failed';
 export type EndReason = 'done' | 'time' | 'left';
-/** What a set begins with, in place of what the picker would find: a focus sheet to read, or a question to ask. */
-export type Step = { read: string } | { ask: string; skill: string };
+/**
+ * What a set begins with, in place of what the picker would find: a focus sheet to read, or a question to ask. `more`
+ * names a skill whose further worked examples are offered when no question is left. It comes after all others.
+ */
+export type Step = { read: string } | { ask: string; skill: string } | { more: string };
 export type SetView =
   | { phase: 'idle' }
   /** The focus sheet of `skill` is open. `next` goes on: to that many quick checks, and `more` is whether another sheet follows them. */
@@ -42,6 +45,8 @@ export type SetView =
   | { phase: 'question'; plan: SetPlan; pick: Pick; n: number; text: string }
   /** `last`: `next` will end the set, because the time is up or nothing is left to ask. */
   | { phase: 'checked'; plan: SetPlan; pick: Pick; n: number; given: string | null; ok: boolean; saved: Saved; last: boolean }
+  /** No question is left in a focus session, and its time is not up: these skills have worked examples to go on with. `end` ends it. */
+  | { phase: 'spare'; plan: SetPlan; skills: string[] }
   /** The time of a focus session is up and there is more to ask: `extend` goes on, `end` ends it. The clock stands. */
   | { phase: 'timeup'; plan: SetPlan; answers: readonly DoneAnswer[] }
   | { phase: 'ended'; plan: SetPlan; reason: EndReason; answers: readonly DoneAnswer[]; ms: number; saved: Saved };
@@ -230,15 +235,18 @@ export function createSetController(deps: SetDeps): SetController {
   const stepItem = ({ ask: id, skill }: { ask: string; skill: string }, answered: readonly DoneAnswer[]) =>
     known.flagged.has(id) || answered.some(answer => answer.item === id) ? undefined : findItem(deps.index, skill, id);
 
-  /** What follows `answered`, and the steps left after it: first the set's own steps, then the picker. */
-  function following(plan: SetPlan, answered: readonly DoneAnswer[], own: Step[] | null): { next: Pick | { read: string } | null; left: Step[] | null } {
+  /** What follows `answered`, and the steps left after it: first the set's own steps, then the picker, then the worked examples. */
+  function following(plan: SetPlan, answered: readonly DoneAnswer[], own: Step[] | null): { next: Pick | { read: string } | { more: string[] } | null; left: Step[] | null } {
     const left = [...own ?? []];
-    for (let step = left.shift(); step; step = left.shift()) {
+    for (let step = left[0]; step && !('more' in step); step = left[0]) {
+      left.shift();
       if ('read' in step) return { next: step, left };
       const item = stepItem(step, answered);
       if (item) return { next: { item: item.item, rev: item.rev, skill: step.skill, why: 'chosen' }, left };
     }
-    return { next: stepsOnly(plan, own) ? null : nextPick(known, deps.index, plan, answered, clock()), left: own && left };
+    const more = left.flatMap(step => 'more' in step ? [step.more] : []);
+    const pick = stepsOnly(plan, own) ? null : nextPick(known, deps.index, plan, answered, clock());
+    return { next: pick ?? (more.length ? { more } : null), left: own && left };
   }
 
   async function read(plan: SetPlan, skill: string): Promise<void> {
@@ -255,6 +263,11 @@ export function createSetController(deps: SetDeps): SetController {
     const { next, left } = following(plan, done, steps);
     steps = left;
     if (!next) return finish(plan, 'done');
+    if ('more' in next) {
+      tick();
+      show({ phase: 'spare', plan, skills: next.more });
+      return saveDraft();
+    }
     return 'read' in next ? read(plan, next.read) : ask(plan, next);
   }
 
@@ -283,7 +296,8 @@ export function createSetController(deps: SetDeps): SetController {
     // Both judged now and not again, so that `next` does what the screen said it would.
     over = timeUp(plan, n);
     const answered = { item: asked.item, skill: asked.skill, d, ok, why: asked.why };
-    const last = (over && plan.mode !== 'focus') || !following(plan, [...done, answered], steps).next;
+    const { next } = following(plan, [...done, answered], steps);
+    const last = !next || (over && (plan.mode !== 'focus' || 'more' in next));
     show({ phase: 'checked', plan, pick: asked, n, given, ok, saved: 'saving', last });
     await save();
   }
@@ -306,7 +320,7 @@ export function createSetController(deps: SetDeps): SetController {
       const plan: SetPlan = { set: random(16), ...choice };
       known = fold(log.lines(), deps.index);
       const { next: first, left: rest } = following(plan, [], own ? [...own] : null);
-      if (!first) return false;
+      if (!first || 'more' in first) return false;
       lacking = null;
       const state = known;
       // This device's open set, whether it is on screen or was left behind, ends here.
@@ -411,7 +425,7 @@ export function createSetController(deps: SetDeps): SetController {
       const now = running();
       if (!now || unsaved()) return;
       tick();
-      const ends = now.phase === 'timeup' || (now.phase === 'checked' && now.last);
+      const ends = now.phase === 'timeup' || now.phase === 'spare' || (now.phase === 'checked' && now.last);
       await finish(now.plan, !ends ? 'left' : over ? 'time' : 'done');
     }),
 
