@@ -8,6 +8,7 @@ import re
 import sys
 from collections.abc import Callable
 from fractions import Fraction
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
@@ -161,6 +162,17 @@ def test_a_unit_may_show_common_accounts_logs_and_look_alike_domains(
     tree.finish("cy-1-1")
     assert tree.problems("cy-1-1") == []
     assert safety(tree.root) == 0 and check_registry(tree.root) == 0, capsys.readouterr().err
+
+
+def test_the_mock_cache_depends_on_the_whole_comparison(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "trainer.py").write_text("measure = 1")
+    (tmp_path / "minhash.py").write_text("SHINGLE_WORDS = 5")
+    monkeypatch.setattr(similar, "__file__", str(tmp_path / "trainer.py"))
+    before = similar._cache_key(tmp_path, tmp_path / "registry.yaml")
+    (tmp_path / "minhash.py").write_text("SHINGLE_WORDS = 4")
+    assert similar._cache_key(tmp_path, tmp_path / "registry.yaml") != before
 
 
 def numeric(accept: str, **changes: Any) -> dict[str, Any]:

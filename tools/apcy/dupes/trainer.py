@@ -132,7 +132,7 @@ def _mock_text(unit: bank.Unit, source: str) -> Text:
 def _cache_key(root: Path, registry: Path) -> str:
     """Everything the mock views depend on."""
     seen = hashlib.sha256()
-    paths = [Path(bank.__file__), Path(normalize.__file__), Path(__file__), registry]
+    paths = [*sorted(Path(__file__).parent.glob("*.py")), registry]  # every step of the reading
     for directory in SOURCES.values():
         paths += sorted((root / directory).rglob("*.yaml"))
     for path in paths:
