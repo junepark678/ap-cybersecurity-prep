@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { Button, createSheetMemory, FocusScreen, Goals, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, MOCK_PROGRAMS, Notice, outlook, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useSetClock, Welcome, wholeList,
+import { Button, createSheetMemory, FocusScreen, Goals, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, MOCK_PROGRAMS, Notice, outlook, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { trainerText } from '../text/trainer';
@@ -15,6 +15,7 @@ import { hasPrefs, latestPrefs } from '../trainer/prefs';
 import { createSetController, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
+import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
@@ -31,8 +32,6 @@ export interface TrainerBackend {
   fold: FoldLearner;
   clock(): number;
 }
-
-const NOW_TICK_MS = 60_000;
 
 const randomHex = (bytes: number): string => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 
@@ -204,10 +203,9 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
 }) {
   const { log, fold, clock } = backend;
   const [version, setVersion] = useState(0);
-  const [now, setNow] = useState(clock);
+  const now = useNow(clock);
   // Before the first paint: a change just after it must not be missed.
   useLayoutEffect(() => log.subscribe(() => setVersion(value => value + 1)), [log]);
-  useEffect(() => { const tick = setInterval(() => setNow(clock()), NOW_TICK_MS); return () => clearInterval(tick); }, [clock]);
   const state = useMemo(() => fold(log.lines(), index), [log, fold, index, version]);
 
   // The controller also counts the draft's time, which the log does not hold.
@@ -266,9 +264,20 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
     onMinutes={choose} onStart={() => go(start)} onContinue={() => go(resume)} onSettings={() => nav.go('settings')} />;
 }
 
-/** Draws the Trainer alone, as the phone app does. The result's `back` is what Android's Back calls (#543). */
-export function mountTrainer(element: HTMLElement): TrainerNav {
+/** Draws the Trainer alone, as the phone app does (#543). */
+export function mountTrainer(element: HTMLElement): void {
   const nav = createTrainerNav();
-  render(<TrainerHost nav={nav} />, element);
-  return nav;
+  const phone = bindPhone(nav);
+  let again = !!phone?.inSet();
+  async function open(): Promise<TrainerBackend> {
+    const backend = await openForWindow();
+    // The system closed the app during a set, which the learner never left. It is on screen again, question and entry.
+    // One with nothing left to ask has ended with that, and the set screen leads to its end, as from Continue.
+    if (again && (await backend.sets?.resume() || backend.sets?.view().phase === 'ended')) nav.go('set');
+    again = false;
+    // Start asks for the set to continue, too, and is drawn after that.
+    if (phone) void Promise.resolve(backend.sets?.resumable()).then(() => requestAnimationFrame(() => requestAnimationFrame(() => phone.ready())));
+    return backend;
+  }
+  render(<TrainerHost nav={nav} open={open} />, element);
 }

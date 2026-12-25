@@ -47,6 +47,7 @@ FILLS = ("#555555", "#bdbdbd")
 SVG_NS = "http://www.w3.org/2000/svg"
 MARGIN = {"left": 62, "right": 24, "top": 40, "bottom": 62}
 CATEGORY_WIDTH = 56
+PLOT_HEIGHT = 480  # about the tallest plot worth naming when a `scale` makes one too tall
 # A graph of two series carries a legend: a row of its own under the title, so that the title, the
 # legend and the vertical axis title never share a line, and a frame wide enough for both.
 LEGEND_ROW = 22
@@ -124,6 +125,8 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
         # nothing below can be read against an axis that is not one (a step of 0 or less would
         # divide by it and loop over it)
         return ["y: needs min < max, a positive step and a range of whole steps (at most 40)"]
+    if isinstance(scale, int) and not found:
+        found += _too_tall(spec, high - low, step, scale)
     labelled = bool(spec.get("value_labels") or spec.get("point_labels"))
     if kind == "scatterplot":
         x = spec["x"]
@@ -173,6 +176,26 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
     if kind == "bar-graph" and low != 0:
         found.append("bar-graph: the y axis starts at 0 (a bar's length is its value)")
     return found
+
+
+def _too_tall(spec: dict[str, Any], span: Fraction, step: Fraction, scale: int) -> list[str]:
+    """A data display over the side an SVG may have, with a `scale` that brings it within."""
+    around = MARGIN["top"] + MARGIN["bottom"]
+    around += LEGEND_ROW if len(spec.get("series", [])) > 1 else 0
+    if around + span * scale <= svg_safe.MAX_SIDE:
+        return []
+    fits = max(1, int(PLOT_HEIGHT / span))
+    if fits < 16:  # a grid step keeps 16 pixels
+        fits = max(fits, min(16, math.ceil(16 / step)))
+    height = around + span * fits
+    if height > svg_safe.MAX_SIDE:
+        advice = "no scale fits this range: count the axis in a larger unit"
+    else:
+        advice = f"set `scale: {fits}` (a figure {math.ceil(height)} pixels high)"
+    return [
+        f"scale: at {scale} pixels per unit the figure is {math.ceil(around + span * scale)} "
+        f"pixels high, over {svg_safe.MAX_SIDE}; {advice}"
+    ]
 
 
 # -- drawing ------------------------------------------------------------------------------------
@@ -1454,11 +1477,14 @@ def geometry_texts(spec: dict[str, Any]) -> list[str]:
 
 
 def _named(spec: dict[str, Any], name: str) -> str:
-    """The name a figure prints for a point (its label), else nothing a student could read."""
+    """The label a figure prints for a point: the only name a reader can find it by."""
     for point in spec["points"]:
         if point["id"] == name and "label" in point:
             return str(point["label"])
-    return name
+    raise FigureError(
+        f"points: {name} has no label, so a description cannot name it; give it a label, or write "
+        "the figure's long_description yourself, naming each line and angle by what is drawn on it"
+    )
 
 
 def geometry_alt(spec: dict[str, Any]) -> str:

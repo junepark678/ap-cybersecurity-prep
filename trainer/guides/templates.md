@@ -8,14 +8,14 @@ List the exam's forms of the skill and give each to a template or a hand-written
 
 Template a form when a procedure gets the answer from the printed facts and the draw changes the work. Write judgements by hand, and what a solver could only check by repeating `draw`. Scope comes from the issue, not the specification.
 
-The module is `templates/<bc|cy|sat_math>/<module>.py` (`u3_chain`, `m_a_04`), with `SKILL` and `TEMPLATES`; nothing registers it. On `Template`, set `author` to your model, `est_seconds` (one number, or one per level) and, in Cybersecurity, `lo=("3.4.B",)` and `code="2.C"`: without them `check` refuses every variant.
+The module is `templates/<bc|cy|sat_math>/<module>.py` (`u3_chain`, `m_a_04`), with `SKILL` and `TEMPLATES`. On `Template`, set `author` to your model, `est_seconds` (one number, or one per level) and, in Cybersecurity, `lo=("3.4.B",)` and `code="2.C"`: without them `check` refuses every variant.
 
 ## `draw`
 
 - Use only `rng`. Draw what matters first (kind of case, class of answer), then numbers, or one answer fills a level.
 - Each level makes a different demand, relative to the skill: not bigger numbers or a changed constant.
-- Levels, and draws within a level, may ask different kinds of question, choice or typed. Each different question line costs one blind solve.
-- That line is the last paragraph. Keep drawn words and names out: "How many were sold at $8 each?"
+- Levels, and draws within a level, may ask different kinds of question, choice or typed.
+- A level costs one blind solve for each **question line**: the stem's last paragraph, or else its last formula. Lines are compared with numbers ignored, but not signs or fractions. So give the question its own paragraph, with no drawn words or names: "How many were sold at $8 each?"
 - Set `identity`, what is asked, wherever options are drawn. Where a level holds fewer than 40 different questions, set `count`. Never pad.
 - Raise `Reject` for an ambiguous or trivial draw. It redraws everything, so a family picked at random that rejects often nearly vanishes: loop inside the family.
 - Scenarios must be true to a professional: real port and protocol pairs; a file someone runs is a script, not a PDF.
@@ -26,11 +26,11 @@ Choices: `distract.choices(key, mistakes, why=..., rng=rng)`, each mistake `(val
 
 Typed: `Numeric(key, distract.near(key, mistakes), entry="sat")`, or `Short(key, format, near)`.
 
-Work the question as a student would and make the mistake there. A value taken from the generator's own formula can belong to a route nobody takes, and its feedback is then untrue. Read every kind of feedback against that route.
+Make each mistake as a student would. A value taken from the generator's own formula can belong to a route nobody takes, and its feedback is then untrue. Check each feedback against that route.
 
-Leave out slips nobody makes or that print as nonsense (`2x/x`). A rare one gets lost: decide before drawing the numbers that this variant shows it. Trap ids come from the skill's sheet.
+Leave out slips nobody makes or that print as nonsense (`2x/x`). Decide on a rare one before drawing numbers, or it gets lost. Trap ids come from the skill's sheet.
 
-Where two mistakes give one value in two forms, the engine fails the variant without redrawing: compare and `Reject`.
+Two mistakes giving one value in two forms fail the variant without a redraw: compare and `Reject`.
 
 ## The key's shape
 
@@ -68,7 +68,7 @@ for level in ("easy", "medium", "hard"):
 uv run apcy trainer check <skill>
 ```
 
-Then read a level's options down the page.
+Then read a level's options.
 
 ## Solve, rule, lock
 
@@ -80,4 +80,4 @@ Until the lock is on `main`, keep `version` 1 and relock after changes. Afterwar
 
 ## Cost
 
-A template took 3 minutes and about 35k tokens to a clean build, a whole skill 8 to 14 minutes (busy machines). Solving, review and fixes cost more.
+A template took 3 minutes and 35k tokens to a clean build, a skill 8 to 14 minutes. Solving and review cost more.

@@ -302,8 +302,7 @@ fn trainer_keep_awake(app: AppHandle, on: bool) -> Result<()> {
     folder::keep_awake(&folder_of(&app)?, on)
 }
 
-/// Adds the commands and their state to the shell. `shell_info` is in the list because Tauri keeps one handler; only
-/// Android grants it.
+/// Adds the commands and their state to the shell.
 pub fn install(builder: Builder<Wry>) -> Builder<Wry> {
     #[cfg(target_os = "android")]
     let builder = builder.plugin(folder::plugin());
@@ -323,7 +322,6 @@ pub fn install(builder: Builder<Wry>) -> Builder<Wry> {
             trainer_folder_replace,
             trainer_device_info,
             trainer_keep_awake,
-            crate::shell_info,
         ])
 }
 

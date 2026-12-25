@@ -240,3 +240,65 @@ reviews:
   note: 'level: easy; file type: -; owner: -wx; group: --x; other: rw-; unclear wording/technical mistake:
     none.'
   ruling: null
+- item: cy-5-2-t5h-014
+  rev: 1
+  hash: fdc945df3f5ac65eb000c7080c9b3d1d113702765eff5cbe4281f33acb03274f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; fact: support grants Reports read while existing interns/audit permissions remain
+    unchanged; the group union and deny precedence are printed, and “nothing else ... may change” makes
+    the qualifying join clear.'
+  ruling: null
+- item: cy-5-2-t5h-015
+  rev: 1
+  hash: 219e112233873ae65e786cc8bec01a8ae4239e427e904141459ecf37ab94624a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; fact: interns deny blocks Designs despite support read, while support edit wins
+    for Claims; aggregation and deny precedence are printed, and the requested post-change folders are
+    explicit.'
+  ruling: null
+- item: cy-5-2-t5m-014
+  rev: 1
+  hash: 37999615acb3d497b7bff04fe24b5ba5a47be90a2e4bf121837a1f6ae9bb9a50
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; fact: support grants edit on both folders and no deny applies to falbrecht; the
+    access aggregation rule is printed, and the two-folder request is clear.'
+  ruling: null
+- item: cy-5-2-t5m-022
+  rev: 1
+  hash: cbfb56f07967ce828b22acd5e8078419a33f5f600c1e25609b6a3b0d9f0f03be
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; fact: falbrecht receives support edit on Rosters and has no denying group; the
+    grant and deny rules are printed, and the folder plus edit threshold are explicit.'
+  ruling: null
+- item: cy-5-2-t5e-038
+  rev: 1
+  hash: b5a5f8721f5b88505d1675c3fbf75408eec82e4e7697b0a0e34076cba2136335
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; lsorensen has no Claims row and gets the stronger billing edit access for Designs;
+    no unclear wording or missing fact.'
+  ruling: null
+- item: cy-5-2-t5e-019
+  rev: 1
+  hash: 2adc4b1fc11356d2618f02d5086548f2fa6edc0eb56867ba2ae1644b36b67c83
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; dkeane belongs to audit, which grants Payroll edit; no unclear wording or missing
+    fact.'
+  ruling: null
