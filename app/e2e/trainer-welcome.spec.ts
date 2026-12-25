@@ -7,6 +7,7 @@ import { appRoot } from './support/paths.ts';
 import { beginPlan, chooseProgram, endSection, questionButton, startSection } from './support/plan-flow.ts';
 import { finishedRecord, questionPackage, recordKey } from './support/sitting.ts';
 import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { RELEASE_PROGRAMS } from '../scripts/trainer-packs.mjs';
 import type {} from './support/trainer-native.ts';
 import type { TrainerItem } from '../src/trainer/types.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
@@ -46,7 +47,7 @@ const placement = (page: Page) => button(page, new RegExp(`^${goalsText.placemen
 const elsewhere = (page: Page) => button(page, new RegExp(`^${goalsText.elsewhere}`));
 const setting = (page: Page, name: string) => page.locator('.TrainerSettings').getByRole('button', { name: new RegExp(`^${name}`) });
 const question = (page: Page, n: number, of?: number) => heading(page, of ? fill(goalsText.questionOf, { n, of }) : fill(setText.question, { n }));
-const asks = (page: Page) => page.getByRole('region', { name: new RegExp(`^(${syncText.programs}|${programNames['sat-rw']})$`) });
+const asks = (page: Page) => page.getByRole('region', { name: new RegExp(`^(${[syncText.programs, ...Object.values(programNames)].join('|')})$`) });
 
 type Record = { type: string; dev: string } & { [field: string]: unknown };
 /** What this device has written itself. */
@@ -619,12 +620,14 @@ test('at twice the text size, as a phone’s settings can make it, nothing stays
 
 for (const size of [PHONE_SIZE, DESK_SIZE] as const) {
   test(`the first page of the release asks which of its programs are wanted: ${size.join('x')}`, async ({ page, appUrl, shot }) => {
-    const both = releaseBank();
     await first(page, appUrl, 'phone', { size, release: false });
-    await serveBank(page, both);
+    await serveBank(page, releaseBank());
     await open(page, appUrl, 'phone');
-    await expect(asks(page).getByRole('switch', { checked: true })).toHaveCount(2);
-    await expect(asks(page)).toContainText(syncText.programsAsk);
+    // With one program there is nothing to choose.
+    const several = RELEASE_PROGRAMS.length > 1;
+    await expect(asks(page)).toBeVisible();
+    await expect(asks(page).getByRole('switch', { checked: true })).toHaveCount(several ? RELEASE_PROGRAMS.length : 0);
+    await expect(asks(page).getByText(syncText.programsAsk)).toHaveCount(several ? 1 : 0);
     await shot(`welcome-release-${size.join('x')}`, 'viewport');
     await page.locator('.TrainerPage').evaluate(element => element.scrollTo(0, element.scrollHeight));
     await shot(`welcome-release-${size.join('x')}-end`, 'viewport');
