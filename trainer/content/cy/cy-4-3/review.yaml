@@ -1,0 +1,99 @@
+schema_version: 1
+skill: cy-4-3
+reviews:
+- item: cy-4-3-s01
+  rev: 1
+  hash: d5f81d7a69948d6f9c3b00bb5626cf1a19d154940430061837263cc89d438c0f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; policy permits personal mice and keyboards, and the receiver adds no software
+    or storage; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s02
+  rev: 1
+  hash: 11162579c27306c53659de4124f0a54cd523c0f7ef2082d9f1ec56fdf094ec20
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; a midday school day is when the laptop is on, so the scan can run; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-3-s03
+  rev: 1
+  hash: a97c020d25f9100a86e0a6b931c2c8c2974c52804bda0a37f618b048759bef03
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; 6.0 is below the fixed 6.1 release, while 5.2 and later 5.x and 6.3 are fixed;
+    no unclear wording.'
+  ruling: null
+- item: cy-4-3-s04
+  rev: 1
+  hash: da9c94e0183f85733ee86d87ce44f76f17cc564c3269dccd3dcd5fecfdbcdf6b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the earlier outbound allow for TCP 1–1023 to all matches FTP before the later TCP
+    21 deny; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s05
+  rev: 1
+  hash: e996f9a287ba8e2305bd46187215cd1564d4dda9a3ed89e6560b0c77d85eaebd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the invoice tool is approved and installed by support staff; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s06
+  rev: 1
+  hash: d8a3158482d7130452357e9ed0897244f1e14545cf8679f29eb76b2232bd03fe
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; quarantine isolates the file so it cannot run; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s07
+  rev: 1
+  hash: a4fc47b1b6e3bfe9d71590a47c4ff0384eb9fd3820c4ff35881c0a16d3ad7078
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; a one-day minimum age prevents rapid password cycling; no unclear wording.'
+  ruling: null
+- item: cy-4-3-s08
+  rev: 1
+  hash: f9d88ad5669eceb049021deec3b0603f303bf11b83192cde5851f939b5eb8fc0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; install corrected signatures before restoring the confirmed genuine file; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-3-s09
+  rev: 1
+  hash: 35e31361bed58087a2719113a6c9762060e57fb89d32c472f18964c39d548477
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; 10.64.7.7 matches the second deny rule and is not the earlier single allowed destination;
+    no unclear wording.'
+  ruling: null
+- item: cy-4-3-s10
+  rev: 1
+  hash: ef33d1167aafdf6e2cd699668a54c218d1d7f46e6c72afe937688c89d5e7ff99
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; version 8.2 predates the 8.3 fix for the sign-in flaw; no unclear wording.'
+  ruling: null

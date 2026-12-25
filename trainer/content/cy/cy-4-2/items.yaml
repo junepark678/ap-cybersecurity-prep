@@ -11,8 +11,8 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: At a bakery’s till, someone picked the manager’s name and typed one PIN after another until
-      one worked. The till let them keep trying.
+    text: At a bakery’s register, someone picked the manager’s name and typed one PIN after another until
+      one worked. The register let them keep trying.
   stem:
   - type: paragraph
     text: Which setting would have cut the guessing off after a few tries?
@@ -25,7 +25,8 @@ items:
       content:
       - type: paragraph
         text: Minimum length
-      feedback: A longer PIN takes more guesses to find, but the till would still accept try after try.
+      feedback: A longer PIN takes more guesses to find, but the register would still accept try after
+        try.
       trap: wrong-setting
     - id: b
       correct: false
@@ -376,7 +377,7 @@ items:
       content:
       - type: paragraph
         text: Lockout is meant for offline guessing
-      feedback: 'It is the other way round: lockout acts at the live sign-in and cannot reach a copy.'
+      feedback: 'It is the other way around: lockout acts at the live sign-in and cannot reach a copy.'
       trap: where-checked
   explanation:
   - type: paragraph
@@ -389,8 +390,8 @@ items:
     kind: blind
 - id: cy-4-2-s08
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.2.C
@@ -411,7 +412,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Password, accepted from office addresses
+        text: Password, with addresses outside the office refused
       feedback: The intruder is not at the office, so the location check fails although the password is
         right.
     - id: b
@@ -488,8 +489,9 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Different passwords that SHA-256 collided
-      feedback: Finding a collision in SHA-256 is impractical. Two users choosing one password is ordinary.
+        text: Different passwords that collide in SHA-256
+      feedback: No two different inputs with the same SHA-256 digest have ever been found, so this explains
+        nothing here.
     - id: c
       correct: false
       content:
@@ -521,8 +523,8 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: 'A housing charity’s password standard asks for at least 14 characters, rejection of the last
-      6 passwords, lockout on the fifth failure, and a change when there is evidence of exposure, not
+    text: 'A housing nonprofit’s password standard asks for at least 12 characters, rejection of the last
+      4 passwords, lockout on the fifth failure, and a change when there is evidence of exposure, not
       on a schedule. Last month one password leaked and was replaced that day. Settings:'
   - type: table
     columns:
@@ -530,9 +532,9 @@ items:
     - Value
     rows:
     - - Minimum length
-      - '16'
+      - '14'
     - - Password history
-      - '8'
+      - '6'
     - - Lockout on failure
       - fifth
     - - Maximum age
@@ -563,14 +565,14 @@ items:
       content:
       - type: paragraph
         text: No change, since each line is met
-      feedback: Sixteen exceeds 14, eight covers six, lockout matches, there is no schedule and the leak
+      feedback: Fourteen exceeds 12, six covers four, lockout matches, there is no schedule and the leak
         was handled.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Cut the password history to 6
-      feedback: Remembering eight still rejects the last six.
+        text: Cut the password history to 4
+      feedback: Remembering six still rejects the last four.
       trap: wrong-setting
   explanation:
   - type: paragraph

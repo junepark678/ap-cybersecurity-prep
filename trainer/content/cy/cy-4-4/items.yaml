@@ -66,7 +66,7 @@ items:
     code: 3.C
   passage:
   - type: paragraph
-    text: A market stall’s old till freezes while its anomaly-based detector runs, so the owner switches
+    text: A farm stand’s old register freezes while its anomaly-based detector runs, so the owner switches
       to signature-based detection.
   stem:
   - type: paragraph
@@ -102,7 +102,7 @@ items:
         behavior with no signature at all.
   explanation:
   - type: paragraph
-    text: The switch buys speed, fewer false alarms and a till that works, at the price of being easier
+    text: The switch buys speed, fewer false alarms and a register that works, at the price of being easier
       to evade.
   origin:
     kind: authored
@@ -338,8 +338,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A second anti-malware product on each PC
-      feedback: Two local tools still warn only the person at that computer.
+        text: A network intrusion detection system (NIDS)
+      feedback: It watches network traffic. It does not gather what each computer’s anti-malware reports.
     - id: c
       correct: false
       content:
@@ -362,8 +362,8 @@ items:
     kind: blind
 - id: cy-4-4-s07
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: easy
+  est_seconds: 40
   tags:
     lo:
     - 4.4.B
@@ -494,7 +494,8 @@ items:
     - n: 4
       text: 19:42:09 sync.exe reads fs-records
   - type: paragraph
-    text: No task was ever set up to run under this account, and no sign-in is recorded after 17:00.
+    text: No task or service was ever set up to run under this account, and no sign-in is recorded after
+      17:00.
   stem:
   - type: paragraph
     text: Which statement does this record support?
@@ -521,7 +522,7 @@ items:
       content:
       - type: paragraph
         text: This is ordinary, as programs run after sign-out
-      feedback: Set tasks do. The passage says no task was set up for this account.
+      feedback: Set tasks and services do. The passage says none was set up for this account.
     - id: d
       correct: false
       content:

@@ -502,8 +502,8 @@ items:
     code: 3.B
   passage:
   - type: paragraph
-    text: 'A housing association changed its detector last month. Before, each alert named a known attack
-      pattern. Since the change, running costs and false alarms are up. This week’s alerts:'
+    text: 'A homeowners association changed its detector last month. Before, each alert named a known
+      attack pattern. Since the change, running costs and false alarms are up. This week’s alerts:'
   - type: log
     rows:
     - n: 1
@@ -569,22 +569,23 @@ items:
     code: 3.D
   passage:
   - type: paragraph
-    text: 'A conference center’s switch reports how many hardware addresses it has learned on four ports:'
+    text: 'A convention center opens its doors at 09:00, and about 1,900 visitors’ phones join the hall
+      Wi-Fi. A switch reports how many hardware addresses it has learned on four ports:'
   - type: table
     columns:
     - Port and its use
     - 09:00
     - 09:05
     rows:
-    - - '3: access point'
+    - - '3: link to hall Wi-Fi'
       - '57'
-      - '61'
-    - - '7: reception PC'
+      - 1,940
+    - - '9: ticket printer'
       - '1'
-      - '180'
-    - - '11: host of 14 VMs'
-      - '14'
-      - '14'
+      - 1,210
+    - - '16: desk phone and PC'
+      - '2'
+      - '2'
     - - '24: link to floor 2'
       - '203'
       - '207'
@@ -600,32 +601,33 @@ items:
       content:
       - type: paragraph
         text: Port 3
-      feedback: An access point serves many wireless devices, and its count barely moved.
+      feedback: It has the biggest count and the biggest jump, and the visitors’ phones that joined at
+        09:00 account for both.
       trap: loud-not-odd
     - id: b
       correct: true
       content:
       - type: paragraph
-        text: Port 7
-      feedback: A jack that serves one computer jumped from 1 address to 180 in five minutes.
+        text: Port 9
+      feedback: One printer has one address of its own. The other 1,209 are what a flood of made-up addresses
+        looks like.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Port 11
-      feedback: A machine hosting 14 virtual machines shows 14 addresses, steadily.
-      trap: half-record
+        text: Port 16
+      feedback: A phone and a computer give two addresses, and the count did not move.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Port 24
-      feedback: It has the most, but it carries a whole floor and grew by four.
+      feedback: It carries a whole floor, so a count of about 200 is no surprise, and it grew by four.
       trap: loud-not-odd
   explanation:
   - type: paragraph
-    text: Judge each count against what the port serves and how fast it changed. The largest number is
-      not the odd one.
+    text: Judge each count against what is behind the port. A jump can have an ordinary cause, such as
+      doors opening. A single device has no reason to show a thousand addresses.
   origin:
     kind: authored
     author: sonnet-5.6

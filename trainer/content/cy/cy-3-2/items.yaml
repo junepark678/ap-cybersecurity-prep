@@ -45,7 +45,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Remove a leaver’s VPN access on their last day
+        text: Remove VPN access on a person’s last working day
       feedback: This covers former staff who connect from elsewhere. The visitor was inside the building.
       trap: wrong-road
   explanation:
@@ -536,7 +536,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Read the bookings inside that traffic
+        text: Read the bookings that staff enter
       feedback: WPA3 encrypts the contents. Without the key the recording does not show the bookings.
       trap: one-setting
     - id: c
@@ -573,8 +573,9 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: 'A gym’s two access points admit hardware addresses on an approved list. One address belongs
-      to the check-in tablet, which is bolted to the front desk. The evening log, with addresses shortened:'
+    text: 'A gym’s two access points admit hardware addresses on an approved list. A device sends its
+      data through one access point at a time. One address belongs to the check-in tablet, which is bolted
+      to the front desk. The evening log, with addresses shortened:'
   - type: log
     rows:
     - n: 1
@@ -609,8 +610,8 @@ items:
       content:
       - type: paragraph
         text: A second device is using the tablet’s address
-      feedback: Both access points are receiving from one address in the same seconds. A tablet’s radio
-        is joined to one access point at a time.
+      feedback: Both access points are receiving data from one address in the same seconds, and one device
+        uses a single access point at a time.
     - id: d
       correct: false
       content:
@@ -641,11 +642,11 @@ items:
   - type: log
     rows:
     - n: 1
-      text: 19:02 till joins Lanes-Staff
+      text: 19:02 register joins Lanes-Staff
     - n: 2
       text: 19:05 phone joins Lanes-Guest
     - n: 3
-      text: 19:06 phone connects to till
+      text: 19:06 phone connects to register
     - n: 4
       text: 19:07 phone reaches the internet
   stem:
@@ -666,7 +667,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: A phone on the guest name reached the till
+        text: A phone on the guest name reached the register
       feedback: The two groups are meant to be apart, and here one device connected across to the other.
     - id: c
       correct: false
@@ -679,7 +680,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The till connects by Wi-Fi and not by cable
+        text: The register connects by Wi-Fi and not by cable
       feedback: The policy asks for separation, not for a kind of link.
       trap: looks-wrong
   explanation:

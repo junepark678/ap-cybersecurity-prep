@@ -1,0 +1,71 @@
+schema_version: 1
+skill: cy-4-1
+reviews:
+- item: cy-4-1-s01
+  rev: 1
+  hash: a12d438bccfed85445c2a1a3d437a516eb79822e71ed659d42d9ee2e73f52c49
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; dormant code triggered by date; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s02
+  rev: 1
+  hash: c9ade20d6e0807f3b473cfb4381a7f9b74328ee73d00993ac1f6bc28393f8631
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; external USB boot bypasses the installed OS login when startup settings permit
+    it; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s03
+  rev: 1
+  hash: 58f4cc454e575ac3a2470a6e2dcec49f7ce065ae717220713da359cdbc9719ea
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; malicious commands operate from memory using a legitimate scripting tool; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-1-s04
+  rev: 1
+  hash: 8a2eefaf49e179b2c42714c262e41a3b599320a4ef9fd8c0d826765a354fa3d8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; moving the private addresses and separating the belt means successful exploitation
+    exposes neither data nor essential work; no unclear wording.'
+  ruling: null
+- item: cy-4-1-s05
+  rev: 1
+  hash: cb7bde550efacbbff2427f1c677f4703b4a9618862af903e6c00b9fcd503ce63
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; it works as advertised while secretly spying, fitting a trojan carrying spyware;
+    no unclear wording.'
+  ruling: null
+- item: cy-4-1-s06
+  rev: 1
+  hash: 8c3a3c5b37e6a33444d2ce388f40e4ad5253483b0dee17d0f4ad7b9b270d2d38
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the PC providing IP addresses to the others provides a network service; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-1-s09
+  rev: 1
+  hash: f68eb74febd6f1ff1a39ce8864fec1a0219654c2b12e86ee95ad0b72929b874e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; remote help is both listening and allowed by the firewall; no unclear wording.'
+  ruling: null

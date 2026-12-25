@@ -1,0 +1,93 @@
+schema_version: 1
+skill: cy-3-3
+reviews:
+- item: cy-3-3-s01
+  rev: 1
+  hash: 90668161b1dc0a628b0c3109a8d0a3aea4ff5c109593af88bd7bb1d72de6e902
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; deciding fact: donor records and card payments are the most sensitive assets; wording
+    issue: none.'
+  ruling: null
+- item: cy-3-3-s02
+  rev: 1
+  hash: 4ee0c9ec68e3b535208b506988b4c22ba3add1e6ee2685771c24379d55b43cd1
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; deciding fact: member Wi-Fi devices can reach each other, but the terminals are
+    isolated; wording issue: none.'
+  ruling: null
+- item: cy-3-3-s03
+  rev: 1
+  hash: 4f24fc04c97fff081136b688a0d05083334ad19d0eeb96bd7b7e5b05e6480d8f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; deciding fact: the staff file server is an internal resource and belongs on the
+    internal network; wording issue: none.'
+  ruling: null
+- item: cy-3-3-s05
+  rev: 1
+  hash: 15f26786f906771abff7451adf87e887bfc3c5a6b57bceeb905cdea08195b749
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; deciding fact: dividing an IP address block into smaller ranges is subnetting; wording
+    issue: none.'
+  ruling: null
+- item: cy-3-3-s06
+  rev: 1
+  hash: 9f42bd0ad3abf2abb9b18467bf696d43c7e07e8a3cde9e980c2fd6536d2bfa62
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; deciding fact: switch VLAN membership is set on the connected port; wording issue:
+    none.'
+  ruling: null
+- item: cy-3-3-s07
+  rev: 1
+  hash: a43dc31c0ac91b6519582cd4281278352851440267feb50acd65f8ad3ac962bf
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; deciding fact: the port must learn both phone and computer addresses while retaining
+    a finite limit; wording issue: none.'
+  ruling: null
+- item: cy-3-3-s08
+  rev: 1
+  hash: e57c512e7134552355dc1c3487326b1ffe1dc45ea57ec8b3a68d5ece7533d612
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; deciding fact: the player is already isolated from the prescription VLAN while
+    retaining internet access; wording issue: none.'
+  ruling: null
+- item: cy-3-3-s09
+  rev: 1
+  hash: 5de675ec58fd055e8d1962fcc1f56636dcc2c53e68648adff45db3c861757609
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; deciding fact: the kiosk is on the kiosk VLAN but has an office-range address; wording
+    issue: none.'
+  ruling: null
+- item: cy-3-3-s11
+  rev: 1
+  hash: 542f499ab338ef5e982a38ce9575653fa04578324728c275b8f2a0193823ea6a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; deciding fact: the site needs access only to 10.63.20.8, while rule 2 permits connections
+    to the whole /24; wording issue: none.'
+  ruling: null

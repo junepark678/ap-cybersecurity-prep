@@ -440,8 +440,8 @@ items:
     kind: blind
 - id: cy-3-1-s08
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 3.1.B
@@ -660,12 +660,12 @@ items:
     - - 'Printer: Moderate'
       - easy
       - shows model
-    - - 'Door screen: High'
+    - - 'Boat shed: High'
       - hard
-      - blanks briefly
-    - - 'Members: Moderate'
+      - unlocks door
+    - - 'Newsletter: Low'
       - hard
-      - leaks addresses
+      - delays an email
     - - 'Bank login: High'
       - easy
       - moves money
@@ -686,15 +686,15 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The door screen
-      feedback: It is hard to exploit and a short blank does little harm, so it is Low.
+        text: The boat shed
+      feedback: An open shed is serious harm, but the attack is hard. That is one of the two, so it is
+        Moderate.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The member list
-      feedback: Leaked addresses are serious harm. With a hard attack that is one of the two, so Moderate
-        is right.
+        text: The newsletter
+      feedback: A hard attack that makes one email late is what Low describes.
     - id: d
       correct: false
       content:
@@ -703,8 +703,8 @@ items:
       feedback: 'Easy to exploit and money moved: both halves of High are there.'
   explanation:
   - type: paragraph
-    text: Test each rating against both facts. A screen that is hard to reach and costs a moment of display
-      meets the Low line, whatever it was given.
+    text: Test each rating against both facts. High asks for an easy attack and serious harm together.
+      The shed has the harm without the ease, so it belongs one level down.
   origin:
     kind: authored
     author: sonnet-5.6

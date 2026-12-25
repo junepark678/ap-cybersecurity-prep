@@ -1,0 +1,61 @@
+schema_version: 1
+skill: cy-4-2
+reviews:
+- item: cy-4-2-s02
+  rev: 1
+  hash: 73f612d5036049fc5e47c0259f0bd7b315cd183e35ab441a45abaa7ccc4b01bc
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the ready-made table matches unsalted SHA-256 digests directly; no unclear wording.'
+  ruling: null
+- item: cy-4-2-s03
+  rev: 1
+  hash: 11c0dd4186d0d66d354f27b9f53dce883bcf1d5157f99f095e8552f78bc3ac6c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; two different inputs with the same digest are a collision; no unclear wording.'
+  ruling: null
+- item: cy-4-2-s04
+  rev: 1
+  hash: 19aca3869001a297ad97306819b1fd2feae33ea215272ada9ecb088a8d79a4a6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; a longer password expands the offline search space, while lockout cannot stop offline
+    attempts and salt already prevents precomputation; no unclear wording.'
+  ruling: null
+- item: cy-4-2-s05
+  rev: 1
+  hash: f2f754df63bd4daa9552db1400e96d443faaac017cf47b1e36daa9d9ce689663
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; copied hashes are checked locally against a list of common candidates, an offline
+    dictionary attack; no unclear wording.'
+  ruling: null
+- item: cy-4-2-s06
+  rev: 1
+  hash: b2c42a4bc766de91fe86990343a973450b60a81476cfbf615d8186ba5856c3d7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; badge and PIN are both possessed, but a fingerprint is a separate factor; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-2-s07
+  rev: 1
+  hash: 20da9f0c781aa52df5e6db55ea21de0606abc25feaa3e556ac41fc6d79bf31bf
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; one failed attempt per account is below the four-failure lockout threshold; no
+    unclear wording.'
+  ruling: null

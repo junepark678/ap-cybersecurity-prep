@@ -45,17 +45,17 @@ worked:
 - prompt:
   - type: paragraph
     text: 'Rate a finding High, Moderate or Low. Rule: High is easy to exploit with serious harm; Moderate
-      has one of the two or mainly informs; Low is hard with little harm. A pool’s pump controller takes
-      special tools and a locked room, and could stop filtering for days.'
+      has one of the two or mainly informs; Low is hard with little harm. Any phone on a pool’s visitor
+      Wi-Fi can control its loudspeakers, and the worst it can do is stop the music.'
   steps:
   - do:
     - type: paragraph
-      text: 'Ease: a locked room and special tools make it hard.'
-    why: This rules out High, which needs both halves.
+      text: 'Ease: any visitor’s phone can do it.'
+    why: This rules out Low, which needs a hard attack.
   - do:
     - type: paragraph
-      text: 'Harm: days without filtering closes the pool.'
-    why: That is serious, so Low does not fit.
+      text: 'Harm: the music stops.'
+    why: That is slight, so High does not fit.
   - do:
     - type: paragraph
       text: Exactly one half is present.

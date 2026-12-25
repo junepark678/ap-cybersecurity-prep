@@ -1,0 +1,109 @@
+schema_version: 1
+skill: cy-3-1
+reviews:
+- item: cy-3-1-s01
+  rev: 1
+  hash: a1897b414ab409bf2b2809885daafb756e910395da05beaa6774ff307acc392e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; deciding fact: many ping replies overwhelm service; unclear wording: does not describe
+    the usual spoofed-source/broadcast reflection details of a Smurf attack.'
+  ruling: null
+- item: cy-3-1-s02
+  rev: 1
+  hash: e9f3a5e254602d2bdf7c0b734c04b4f6fab04994bda810a707b85b65d1785411
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: an access point connected inside can provide a Wi-Fi route despite
+    the internet firewall; unclear wording: whether the open port is actually connected to the staff network
+    is implied.'
+  ruling: null
+- item: cy-3-1-s03
+  rev: 1
+  hash: 2aff948cafe1171a2a5c92a761adce709f2d5dbef1b5e969e255853c54c55cf8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; deciding fact: office DNS returns a different address for the correct name; wording
+    issue: none.'
+  ruling: null
+- item: cy-3-1-s04
+  rev: 1
+  hash: e2ff2fc2874df3bf8e047ab05ff67d40eff099937e3862a8ec4438302a4e68ad
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: retaining the easy access and serious exposure leaves the rating
+    high; wording issue: none.'
+  ruling: null
+- item: cy-3-1-s05
+  rev: 1
+  hash: d7463a77421812bc6ef820ee1ba36643675fd8ac0081448c32d591b62bd5544d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; deciding fact: flooding makes frames visible on every port, easing traffic capture;
+    wording issue: none.'
+  ruling: null
+- item: cy-3-1-s06
+  rev: 1
+  hash: a59a11045132bba07f1503c5797030f85f925f9a495d886f63c1bfbe8ef49e5b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: b. level: hard; deciding fact: the analyzer IP is now mapped to the visitor
+    laptop MAC; unclear wording: the same table change could result from ARP poisoning or a cloned MAC,
+    and the packet/ARP behavior is not shown.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The visitor laptop's own entry shows e7, so its hardware address is its own; the gateway now
+      ties that address to the analyzer's IP address. A cloned MAC would show 9b on the laptop. That is
+      ARP poisoning.
+- item: cy-3-1-s07
+  rev: 1
+  hash: 764a2bf4593940dcf8cd2ddf39ce65525202967d745ac9615d3b27ae74795ff7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; deciding fact: thousands of sources across hundreds of networks indicate distributed
+    denial of service; wording issue: none.'
+  ruling: null
+- item: cy-3-1-s08
+  rev: 1
+  hash: b7cc46e82eb8819a286030e41721d07119b235745e6290eb1b2248f368d4eaae
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: only the desk LAN can initiate to the 11-computer workshop LAN;
+    wording issue: none.'
+  ruling: null
+- item: cy-3-1-s09
+  rev: 1
+  hash: 9a3f2ea65703b373fecb3939d45d60955e027da3804818c1bf98cf4049be76bb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; deciding fact: one ping to each of 40 machines is host discovery; wording issue:
+    none.'
+  ruling: null
+- item: cy-3-1-s10
+  rev: 1
+  hash: d222515e70f0165c5ddcd97a556fc603a70545df6f7fac5b71b30361c81914de
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; deciding fact: meter 14 reports a changed value; wording issue: none.'
+  ruling: null

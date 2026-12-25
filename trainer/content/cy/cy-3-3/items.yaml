@@ -204,17 +204,17 @@ items:
     code: 2.C
   passage:
   - type: paragraph
-    text: A café’s self-order tablet and its tills have separate address ranges, but both are on one VLAN.
-      The router denies traffic from the tablet range to the till range.
+    text: A café’s self-order tablet and its registers have separate address ranges, but both are on one
+      VLAN. The router denies traffic from the tablet range to the register range.
   - type: list
     style: unordered
     items:
     - 'Tablet: 10.63.40.8, in 10.63.40.0/24'
-    - 'Till: 10.63.30.5, in 10.63.30.0/24'
+    - 'Register: 10.63.30.5, in 10.63.30.0/24'
   - type: paragraph
     text: Addresses in one range on one VLAN reach each other through the switch. Traffic between ranges
       goes to the router. An intruder took over the tablet, gave it the address 10.63.30.250 and connected
-      to the till.
+      to the register.
   stem:
   - type: paragraph
     text: Why did the router’s rule not stop the connection?
@@ -240,7 +240,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The router let the traffic pass as a reply to the till
+        text: The router let the traffic pass as a reply to the register
       feedback: The intruder opened this connection from the tablet, so it was no reply. The router did
         not see it at all.
     - id: d
@@ -248,8 +248,8 @@ items:
       content:
       - type: paragraph
         text: The traffic stayed on the VLAN and skipped the router
-      feedback: With an address in the till’s own range, the tablet sends straight to the till across
-        the shared VLAN, and the router is never asked.
+      feedback: With an address in the register’s own range, the tablet sends straight to the register
+        across the shared VLAN, and the router is never asked.
   explanation:
   - type: paragraph
     text: A subnet limits a breach while the router stands between its devices and the rest. On a shared
@@ -474,7 +474,7 @@ items:
         text: Nothing more, as a music player holds no records
       feedback: The design is enough, but not for this reason. A player on the same segment as the records
         could reach them.
-      trap: wrong-crossing
+      trap: public-need
   explanation:
   - type: paragraph
     text: Judge a design against what it has to do. An extra boundary that separates nothing in the requirement
@@ -564,7 +564,7 @@ items:
   passage:
   - type: paragraph
     text: 'A garden shop’s network is flat. The office has office-1 and office-2, the shop floor has a
-      till, and accounts has pay-pc. The stockroom has stock-pc and two scanners. A worm’s trail:'
+      register, and accounts has pay-pc. The stockroom has stock-pc and two scanners. A worm’s trail:'
   - type: log
     rows:
     - n: 1
@@ -572,9 +572,9 @@ items:
     - n: 2
       text: 09:02 office-1  > office-2
     - n: 3
-      text: 09:03 office-2  > till
+      text: 09:03 office-2  > register
     - n: 4
-      text: 09:05 till      > stock-pc
+      text: 09:05 register  > stock-pc
     - n: 5
       text: 09:06 stock-pc  > scanner-1
     - n: 6
@@ -583,7 +583,8 @@ items:
       text: 09:07 office-1  > pay-pc
   stem:
   - type: paragraph
-    text: Which single barrier, blocking traffic both ways, would have spared the most devices?
+    text: Suppose the worm tries these steps and no others. Which single barrier, blocking traffic both
+      ways, would spare the most devices?
   answer:
     kind: choice
     order: shuffle
@@ -593,20 +594,21 @@ items:
       content:
       - type: paragraph
         text: Between the office and the shop floor
-      feedback: 'The till is never reached, so the stock PC and both scanners are spared too: four devices.'
+      feedback: 'The register is never reached, so the stock PC and both scanners are spared too: four
+        devices.'
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Between the shop floor and the stockroom
-      feedback: This spares the stock PC and two scanners. The till is still infected, so it is three.
+      feedback: This spares the stock PC and two scanners. The register is still infected, so it is three.
       trap: wrong-crossing
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Between the office and accounts
-      feedback: This spares pay-pc alone. The longer chain runs on through the till.
+      feedback: This spares pay-pc alone. The longer chain runs on through the register.
       trap: wrong-crossing
     - id: d
       correct: false

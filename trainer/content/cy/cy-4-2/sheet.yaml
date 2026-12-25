@@ -5,8 +5,9 @@ title: Passwords, Hashes and Factors
 minutes: 6
 key_idea:
 - type: paragraph
-  text: Ask where a guess is checked and what the intruder already holds. A live service can count and
-    lock; a copy cannot. A second factor helps when it is one the intruder lacks.
+  text: Ask what is checked, where, and what the intruder already holds. A live service can count and
+    lock; a copy cannot. A digest depends on everything that went into it. A second factor helps when
+    it is one the intruder lacks.
 - type: paragraph
   text: 'Hashes are repeatable, fixed in length, and hard to collide or reverse. SHA-1 and MD5 are deprecated.
     A salt for each account defeats shared tables. Attacks: spraying, stuffing, dictionary, brute force,
@@ -37,7 +38,7 @@ worked:
 - prompt:
   - type: paragraph
     text: A dance school downloads a form template. The publisher lists its SHA-256 digest. The school
-      computes the digest of its download, and one character differs. What can it conclude?
+      computes the digest of its download, and the two do not match. What can it conclude?
   steps:
   - do:
     - type: paragraph
@@ -45,8 +46,8 @@ worked:
     why: So a difference is not chance in the function.
   - do:
     - type: paragraph
-      text: One differing character means the inputs differ.
-    why: Compare the whole value, not the start.
+      text: Two different digests mean two different inputs.
+    why: Compare the whole value. A matching start is not enough.
   - do:
     - type: paragraph
       text: It cannot tell who changed it or why.

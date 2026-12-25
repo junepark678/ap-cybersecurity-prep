@@ -552,8 +552,8 @@ items:
     kind: blind
 - id: cy-4-3-s10
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.3.C
@@ -582,7 +582,7 @@ items:
       - type: paragraph
         text: Nothing, as 8.2 is past the fix in 8.1
       feedback: That covers the crash flaw. The second flaw is fixed later than 8.2.
-      trap: wrong-fix
+      trap: half-rule
     - id: c
       correct: false
       content:

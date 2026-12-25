@@ -1,0 +1,72 @@
+schema_version: 1
+skill: cy-3-2
+reviews:
+- item: cy-3-2-s02
+  rev: 1
+  hash: 8d9157c297bfef3626a481f2811bab7fb4ee659a527fe292386fb90d65ab71fd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; deciding fact: lowering transmit power reduces coverage in both outside areas
+    while preserving strong staff coverage; wording issue: none.'
+  ruling: null
+- item: cy-3-2-s03
+  rev: 1
+  hash: 8e109929fa6f5749e4dfa1b944d7171182400d00c72edf07461424aa210502df
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; deciding fact: firmware 7.4 is explicitly still supported; wording issue: none.'
+  ruling: null
+- item: cy-3-2-s04
+  rev: 1
+  hash: 769a1ec2d0bc2d538b1e164399fb0f6f2dcb2d8c853284dc0afc4ee3caa41f8d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; deciding fact: an individual Wi-Fi account could be disabled on the last day;
+    unclear wording: the passage says only the VPN account was disabled and does not say the Wi-Fi account
+    would be revoked too.'
+  ruling: null
+- item: cy-3-2-s05
+  rev: 1
+  hash: 3676d7cb89f51c839117f7804d3df7ebe97cbe0e6994fe836af274e01d411e0a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; deciding fact: beacon broadcasts advertise the network name; wording issue: none.'
+  ruling: null
+- item: cy-3-2-s06
+  rev: 1
+  hash: f33e6c644911298c53ca889158b2fd2f29395c12cbd3d30a353fa74163efa9ff
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; deciding fact: original WPA is the weakest listed security setting; wording issue:
+    none.'
+  ruling: null
+- item: cy-3-2-s07
+  rev: 1
+  hash: 19c0ece884877b022d1e90129675709e32dfc5e5787f604db1a947813849c1e2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; deciding fact: WPA3 and individual server-checked EAP sign-ins meet both requirements;
+    wording issue: none.'
+  ruling: null
+- item: cy-3-2-s08
+  rev: 1
+  hash: 0ac0482a4857e387f0d8d6dc512217bacef802712843dbff0d896976202a2578
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; deciding fact: split tunneling sends some traffic outside the VPN; wording issue:
+    none.'
+  ruling: null

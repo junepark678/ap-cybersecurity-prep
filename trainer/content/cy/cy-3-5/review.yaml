@@ -1,0 +1,83 @@
+schema_version: 1
+skill: cy-3-5
+reviews:
+- item: cy-3-5-s01
+  rev: 1
+  hash: 38219e4878ce8e36492feabc17118a52c62947a63fbd10a8541dd582d27a53a4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; deciding fact: comparing signal strength across rooms helps locate the device; wording
+    issue: none.'
+  ruling: null
+- item: cy-3-5-s02
+  rev: 1
+  hash: 772127e7fe174713d6bd64fbc3e6f4406ad08d3b2b39d183dca716e8d474c236
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: the password change and 19:20 update explain the failures followed
+    by success; wording issue: none.'
+  ruling: null
+- item: cy-3-5-s03
+  rev: 1
+  hash: eec04fd7f7f0a8d9a016c357281c3f755d9142f709c1bba1ad02f798e05d768d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; deciding fact: the ongoing exfiltration was included in the detector baseline;
+    wording issue: none.'
+  ruling: null
+- item: cy-3-5-s04
+  rev: 1
+  hash: b365c964c7242c7e778f60bfe97dfdf18fe836f45900d649321745b7448517e2
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; deciding fact: cellar-sensor is logged using SSH although the expected connection
+    is HTTPS; technical issue: the record labels SSH on port 443, which is unusual but possible.'
+  ruling: null
+- item: cy-3-5-s05
+  rev: 1
+  hash: 0e62c0e8aaeddd5c14a0cf5114fd1dd5391d01c2b4732645a82cd81e26edd787
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; deciding fact: NIDS alerts without blocking and SIEM brings records together;
+    wording issue: none.'
+  ruling: null
+- item: cy-3-5-s06
+  rev: 1
+  hash: 68c7ee3e846696dd68c68ef4ad1ae24e3c52767feee4ed6c95a4e4db3f792029
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; deciding fact: rapid closure without review can dismiss a real attack among false
+    alerts; wording issue: none.'
+  ruling: null
+- item: cy-3-5-s07
+  rev: 1
+  hash: 45d7431299379cc8d512341ddeb97ad4655c1b8992b5c74ec96a650a621241b9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; deciding fact: a 70% inclusive threshold catches both attacks and only the harmless
+    81% event among the shown events; wording issue: none.'
+  ruling: null
+- item: cy-3-5-s08
+  rev: 1
+  hash: 103196f7bf0523edb32558defefe9aebbecb5f67b3eeb015e9913705896d6c1e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deciding fact: channel noise coincides with microwave use and wired devices are
+    unaffected; wording issue: none.'
+  ruling: null

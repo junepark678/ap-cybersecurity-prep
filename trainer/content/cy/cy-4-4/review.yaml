@@ -1,0 +1,73 @@
+schema_version: 1
+skill: cy-4-4
+reviews:
+- item: cy-4-4-s01
+  rev: 1
+  hash: ab997adc62dd918f728460b30162ab333c4af454bfac5b4acef53948137fdca2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; system logs may record installation activity, but the file does not specify the
+    operating system or logging configuration, so the exact record is not guaranteed.'
+  ruling: null
+- item: cy-4-4-s03
+  rev: 1
+  hash: 0a1a4e449271143fba472cb9eafffa9e5aa573260552876050e6b362a67d657d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; all accounts in the copied password database have exposed hashes regardless of
+    observed sign-ins; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s04
+  rev: 1
+  hash: 15d44d97e1385eff73a6234120041b8487b94992607a9ad487c51e9d6f73cb81
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; abanks had not badged in since Friday, unlike the other users whose Wednesday or
+    Tuesday locations match their known work; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s05
+  rev: 1
+  hash: cdc15c2f21f75be6f513ab003a3169f09f03d91affd0fb6c0291df49d05ba7e3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the remote helper is the only running program not on the approved list; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-4-s07
+  rev: 1
+  hash: 8ab49b4a44bd9801915bcf616dd4fd520afd0c9158bfb5c60489739efbf09cba
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; hybrid on two costs 16 and signature on ten costs 30, totaling 46 within the 50
+    budget; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s08
+  rev: 1
+  hash: 4d9f0a5bd203b14a62910e8e88f32b7be7e05f55750c8bfeead126bdde54aa82
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; reports have already been gathered and the account already has administrator rights,
+    but upload has not happened; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s10
+  rev: 1
+  hash: e8fc9237d3df599391679f71be87e878be0b9635d18d4a00efc47a59ec82eaf9
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the known laptop VPN exits through the listed foreign address, explaining the
+    second successful sign-in; no unclear wording.'
+  ruling: null

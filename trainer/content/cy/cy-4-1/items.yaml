@@ -366,10 +366,9 @@ items:
       text: 01:12 draft-pc  copies it to plan-pc
     - n: 3
       text: 01:20 plan-pc   copies it to desk-pc
-    - n: 4
-      text: 01:30 each PC   files scrambled
   - type: paragraph
-    text: A note on each screen asks for payment to unlock the files.
+    text: By morning the files on all three are scrambled, and a note on each screen asks for payment
+      to unlock them.
   stem:
   - type: paragraph
     text: Which description fits?
@@ -396,8 +395,8 @@ items:
       content:
       - type: paragraph
         text: A worm carrying a logic bomb
-      feedback: The spreading fits. No date or condition is shown setting it off, and the note asks for
-        payment.
+      feedback: The spreading fits. No date or condition is shown setting off the damage, and the note
+        asks for payment.
       trap: one-clue
     - id: d
       correct: false
@@ -424,9 +423,9 @@ items:
     code: 1.A
   passage:
   - type: paragraph
-    text: A family computer’s task list looks ordinary, yet the router shows it sending data all night.
-      Started from a clean USB drive, a scan of its disk finds a program that had been hiding itself and
-      its activity from the system.
+    text: A family computer’s task list and file browser show nothing odd, yet the router records it sending
+      data all night. After a start from a clean USB drive, a scan of the computer’s disk finds a program
+      that the task list and the file browser had not shown.
   stem:
   - type: paragraph
     text: What kind of malware is this?
@@ -553,7 +552,7 @@ items:
     code: 1.C
   passage:
   - type: paragraph
-    text: 'A leisure center rates each device by this rule:'
+    text: 'A recreation center rates each device by this rule:'
   - type: list
     style: unordered
     items:
@@ -566,7 +565,7 @@ items:
     - 'Booking kiosk: known flaw, on open Wi-Fi, holds card details'
     - 'Payroll PC: attack takes a key to the office and rare skill'
     - 'Spare screen: unplugged in a storeroom, shows class times'
-    - 'Pool tablet: locked in a cabinet, holds the public timetable'
+    - 'Pool tablet: locked in a cabinet, holds the public schedule'
   stem:
   - type: paragraph
     text: Which finding rates Moderate?
