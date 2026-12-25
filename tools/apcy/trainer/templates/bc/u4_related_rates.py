@@ -891,7 +891,8 @@ def _bracketed(tex: str) -> str:
 
 
 _EASY = (_rectangle, _cube, _curve)
-_MEDIUM = (_ladder, _travellers, _round)
+# A ladder gives more different questions than the others, so it is drawn less often.
+_MEDIUM = (_ladder, _travellers, _travellers, _round, _round)
 _HARD = (_cone, _slick, _shadow, _angle, _distance)
 
 
