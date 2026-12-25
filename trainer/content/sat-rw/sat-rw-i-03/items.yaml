@@ -1472,7 +1472,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A parcel firm gave its drivers software that plans their routes. The firm’s director claims that the software has shortened the drivers’ working day."}
+      - {type: paragraph, text: "A parcel firm with about forty vans gave its drivers software that plans their routes for them. The firm’s director claims that the software has shortened the drivers’ working day."}
       - {type: table, columns: ["Daily average per driver", "Before", "After"], rows: [["Distance driven (km)", "140", "118"], ["Stops made", "60", "61"], ["Hours on shift", "8.2", "8.9"]]}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the director’s claim?"}]
     answer:
@@ -1820,7 +1820,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A gardening column says that planting lavender beside roses keeps aphids off them."}
+      - {type: paragraph, text: "Aphids trouble nearly everyone who grows roses, and remedies for them pass from one neighbor to the next. A gardening column says that planting lavender beside roses keeps aphids off them."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the column’s claim?"}]
     answer:
       kind: choice
@@ -1840,7 +1840,7 @@ items:
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A student writes that in one poem the speaker, riding home alone late at night, feels that the city’s machines are keeping her company."}
+      - {type: paragraph, text: "A student writes that in one short poem the speaker, riding home alone late at night after a long shift, feels that the city’s machines are keeping her company."}
     stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s statement?"}]
     answer:
       kind: choice
@@ -1921,7 +1921,7 @@ items:
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A florist says that cut tulips last longer if they spend their nights in a cold room."}
+      - {type: paragraph, text: "Cut tulips can droop within days in a warm room, and sellers look for ways to keep them upright. A florist says that they last longer if they spend their nights in a cold room."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly support the florist’s statement?"}]
     answer:
       kind: choice
@@ -2023,7 +2023,7 @@ items:
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A historian notes that a mayor’s speech thanking the volunteers who clear the town’s footpaths also presses them to take on more work."}
+      - {type: paragraph, text: "A historian has been reading the speeches of one small town’s mayor. She notes that a speech thanking the volunteers who clear the town’s footpaths also presses them to take on more work."}
     stem: [{type: paragraph, text: "Which quotation from the speech most effectively illustrates the historian’s point?"}]
     answer:
       kind: choice
@@ -2084,7 +2084,7 @@ items:
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "The owner of a hardware shop claims that the bright new sign over the door has brought in more customers."}
+      - {type: paragraph, text: "A hardware shop on a busy street took down its faded board this spring. The owner claims that the bright new sign over the door has brought in more customers."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the owner’s claim?"}]
     answer:
       kind: choice
@@ -2328,7 +2328,7 @@ items:
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A baker tells customers that a loaf stays soft longer wrapped in cloth than sealed in a plastic bag."}
+      - {type: paragraph, text: "People often ask their baker how to keep bread from going stale. One baker tells customers that a loaf stays soft longer wrapped in cloth than sealed in a plastic bag."}
     stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the baker’s statement?"}]
     answer:
       kind: choice
@@ -2368,7 +2368,7 @@ items:
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
-      - {type: paragraph, text: "A museum began staying open late on Fridays. Its director says that the late opening has reached people who had not visited before."}
+      - {type: paragraph, text: "A town museum that used to close at five began staying open until nine on Fridays. Its director says that the late opening has reached people who had not visited before."}
       - {type: table, columns: ["When surveyed", "First visit ever (%)", "Had visited before (%)"], rows: [["Weekend days", "18", "82"], ["Friday evenings", "57", "43"]]}
     stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the director’s statement?"}]
     answer:
