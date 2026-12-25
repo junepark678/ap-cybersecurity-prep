@@ -6,14 +6,15 @@ Read [the README](../README.md) first. The learner aims for a high score and pra
 
 Each skill's target is 60 hand-written items, no templates and one sheet. From 60 items `check` requires at least 15 of each level; from 20 it lets the key be the single longest option in at most 35%.
 
-Passages run 25 to 150 words and give a careful reader everything needed. Long passages are the learner's biggest gap: in reading skills, at least 14 of every 60 run 80 to 150 words, most of them science or social science. Blocks are paragraphs, tables, figures and inline or display maths; there are no lists. Underlining does not exist: point at a sentence by quoting its first words.
+Passages run 25 to 150 words and give a careful reader everything needed. Long passages are the learner's biggest gap: in `i-01`, `i-02`, `i-03`, `c-01`, `c-02` and `c-03`, at least 14 of every 60 run 80 to 150 words, most of them science or social science. Blocks are paragraphs, tables, figures and inline or display maths; there are no lists. Underlining does not exist: point at a sentence by quoting its first words.
 
 Decide the clue first, then the passage, then the key. Each example takes the first stem listed unless it says otherwise; ✔ marks the key. None may reappear as an item.
 
 ## Variety, per 60 items
 
 - At most 2 passages end "less A than ___" or "not so much A as ___".
-- No other argument move more than twice. Common ones: independent witnesses against copies; a silent document read as motive; an old record vindicated; "does not show X, it shows Y"; words against behavior; "dismissed as X, better understood as Y"; "critics say, yet"; "does not dispute, but"; a confounded statistic.
+- No other argument move more than twice. Common ones: independent witnesses against copies; a silent document read as motive; an old record vindicated; "does not show X, it shows Y"; words against behavior; "dismissed as X, better understood as Y"; "critics say, yet"; "does not dispute, but"; a confounded statistic; a case that proves nothing either way. In `c-02` a structure may repeat up to four times. The limit on confounded statistics does not apply to `i-03`.
+- At most half the blanks stand in the last sentence.
 - At most 4 passages reread an old document and at most 5 are set on a harbor or coast.
 - Do not default to lists of three, "long assumed", "Critics praise", invented occupation-and-surname people, or "received view, then correction".
 
@@ -28,7 +29,8 @@ Decide the clue first, then the passage, then the key. Each example takes the fi
 - Smell is the chief reason people buy bread. Tempts: the last clause. Fails: far too broad.
 - The bakery added a batch in order to sell more. Tempts: sales did rise. Fails: turns a side effect into the aim.
 
-**Levels:** easy, one sentence states it; medium, two sentences must be joined; hard, a view is qualified and two options differ only in scope.  
+**Levels:** easy, one sentence states it; medium, two sentences must be joined; hard, a view is qualified and two options differ only in scope.
+
 **Cover:** unexpected result; view then qualification; a process; a change of attitude; detail questions on who, what and why.
 
 ## `i-02` Inferences
@@ -44,7 +46,8 @@ The key must follow from the text and must not be stated in it. If you can under
 - standing in a frame makes glass flow when it otherwise would not. Tempts: saves the popular idea. Fails: nothing supports such an effect.
 - glass made today is stronger than the glass of earlier centuries. Tempts: old against new. Fails: strength never enters.
 
-**Levels:** easy, one premise gives the conclusion; medium, two premises combine; hard, an explanation is rejected or a case imagined, and one option overreaches only slightly.  
+**Levels:** easy, one premise gives the conclusion; medium, two premises combine; hard, an explanation is rejected or a case imagined, and one option overreaches only slightly.
+
 **Cover:** what likelier explanation remains; what two conditions imply together; what a result rules out; a rule applied to a case; what must be true for a finding.
 
 ## `i-03` Command of evidence
@@ -58,12 +61,21 @@ The key must follow from the text and must not be stated in it. If you can under
 - Traffic is heaviest in the late afternoon. Tempts: about traffic. Fails: says nothing about singing.
 - Among equally busy streets, robins start earlier under brighter lights. Tempts: the right kind of comparison. Fails: supports the rival.
 
-**Levels:** easy, a direct finding; medium, two values compared; hard, a rival cause must be held fixed. A table distractor is true of the table but does not bear on the claim.  
+A table question adds the block to the passage:
+
+```yaml
+- {type: table, columns: ["Street", "Cars an hour", "First song"], rows: [["Ash", "40", "5:40"], ["Mill", "310", "4:55"]]}
+```
+
+For "The data bear the claim out: ______" the key is "robins on busier Mill Street began 45 minutes earlier". One wrong option per table question may misread the table ("Ash began first"); the others are true of it and do not bear on the claim ("Mill carries 310 cars an hour").
+
+**Levels:** easy, a direct finding; medium, two values compared; hard, a rival cause must be held fixed.
+
 **Cover:** support; weaken; quotation; reading a table to finish a comparison, a trend or an exception.
 
 ## `c-01` Words in context
 
-**Stems:** "Which choice best completes the text?" or "As used in the text, what does the word “x” most nearly mean?" About two completions for each meaning item. In meaning items at least two options are real senses of the word, and no wrong sense may give an equally sensible sentence.
+**Stems:** "Which choice best completes the text?" or "As used in the text, what does the word “x” most nearly mean?" About two completions for each meaning item. In meaning items at least two options are real senses of the word, and no wrong sense may give an equally sensible sentence. In one meaning item of five the everyday sense is the key.
 
 > For a week after the move, the old cat stayed behind the washing machine. By the second week she was ______: at dusk she walked the length of every room, and only a banging door sent her back.
 
@@ -72,7 +84,8 @@ The key must follow from the text and must not be stated in it. If you can under
 - hungrier. Tempts: cats stir at dusk. Fails: no food appears.
 - tamer. Tempts: a nervous pet settling. Fails: nothing about people.
 
-**Levels:** easy, a restatement or plain contrast; medium, a turn or a second sense; hard, two words point the right way and strength or scope decides.  
+**Levels:** easy, a restatement or plain contrast; medium, a turn or a second sense; hard, two words point the right way and strength or scope decides. In one hard item of three, the stronger or broader word is the key.
+
 **Cover:** restatement, example, contrast, result, ruled-out extreme, irony, second sense. The pilot filled this skill's 60; a later batch adds 30.
 
 ## `c-02` Text structure and purpose
@@ -88,7 +101,8 @@ Function of the sentence beginning "But an octopus":
 - It states the text's main conclusion. Tempts: the argument turns here. Fails: the conclusion is the next sentence.
 - It argues that octopuses never use camouflage. Tempts: "But" sounds like rejection. Fails: only "some" changes are meant to be seen.
 
-**Levels:** easy, a signal word announces the move; medium, function must be told apart from content; hard, two descriptions differ in one verb, such as "questions" and "disproves".  
+**Levels:** easy, a signal word announces the move; medium, function must be told apart from content; hard, two descriptions differ in one verb, such as "questions" and "disproves".
+
 **Cover:** view and correction; claim and example; question and answer; sequence in time; comparison; problem and remedy.
 
 ## `c-03` Cross-text connections
@@ -104,7 +118,8 @@ Function of the sentence beginning "But an octopus":
 - Quick shade matters more than how long a tree lasts. Tempts: both want shade. Fails: reverses the warning.
 - Cities should wait until they can afford slow trees. Tempts: favors patience. Fails: neither text mentions money or waiting.
 
-**Levels:** easy, plain agreement or disagreement; medium, partial agreement; hard, a shared premise leads to different conclusions and two options differ in what is conceded.  
+**Levels:** easy, plain agreement or disagreement; medium, partial agreement; hard, a shared premise leads to different conclusions and two options differ in what is conceded.
+
 **Cover:** reply to a claim; reading of the other's finding; common ground; difference of emphasis.
 
 ## `e-01` Rhetorical synthesis
@@ -123,23 +138,25 @@ Goal: emphasize a difference between tide mills and river mills.
 - Tide mills and river mills are both driven by water. Tempts: compares them. Fails: a likeness.
 - With water stored in its pond, a tide mill can run at any hour, unlike a river mill. Tempts: a pond suggests constant supply. Fails: contradicts the notes.
 
-**Levels:** easy, one note meets the goal; medium, two notes combine; hard, two accurate sentences, one of which fits the goal's audience or emphasis.  
+**Levels:** easy, one note meets the goal; medium, two notes combine; hard, two accurate sentences, one of which fits the goal's audience or emphasis.
+
 **Cover:** difference; likeness; introducing a subject to newcomers; stating a finding; explaining a mechanism; describing a method; giving an example.
 
 ## `e-02` Transitions
 
 **Stem:** "Which choice completes the text with the most logical transition?"
 
-> The museum's new labels use large type and no technical terms. ______ most visitors still walk past them without stopping.
+> Many desert animals escape the heat by coming out only after dark. ______ the kangaroo rat spends the day in a sealed burrow and gathers its seeds at night.
 
-- ✔ Nevertheless,
-- As a result, Tempts: one event follows another. Fails: clear labels are no reason to skip them.
-- In other words, Tempts: both sentences concern labels. Fails: the second restates nothing.
-- Likewise, Tempts: two facts side by side. Fails: they pull apart.
+- ✔ For instance,
+- Nevertheless, Tempts: heat then shelter sounds like a struggle. Fails: the rat does just what the first sentence says.
+- Likewise, Tempts: two similar facts. Fails: the rat is one of those animals, not a second case beside them.
+- Consequently, Tempts: heat explains the burrow. Fails: one animal's habit does not result from the others'.
 
 Never offer two words with the same relation.
 
-**Levels:** easy, plain contrast or cause; medium, the relation needs both sentences read fully; hard, the sentence before contains its own turn and two relations look possible.  
+**Levels:** easy, plain contrast or cause; medium, the relation needs both sentences read fully; hard, the sentence before contains its own turn and two relations look possible.
+
 **Cover:** contrast, concession, cause, example, restatement, addition, likeness, sequence, emphasis, narrowing ("in particular").
 
 ## `s-01` Boundaries
@@ -153,7 +170,8 @@ Never offer two words with the same relation.
 - freezing the. Tempts: the thought runs on. Fails: run-on.
 - freezing. Because the. Tempts: a reason seems to follow. Fails: leaves a fragment.
 
-**Levels:** easy, two short clauses; medium, "however" or an interrupting phrase; hard, long clauses with their own commas hide the boundary.  
+**Levels:** easy, two short clauses; medium, "however" or an interrupting phrase; hard, long clauses with their own commas hide the boundary.
+
 **Cover, per 60:** period between sentences 4; semicolon 6; colon before an explanation or list 5; comma with a conjunction 6; placing "however" or "therefore" 7; opening clause or phrase 6; closing clause or phrase 4; nonessential element in commas 6; in dashes or parentheses 4; essential element with no commas 5; no mark between subject and verb or verb and object 5; series 2.
 
 ## `s-02` Form, structure and sense
@@ -167,5 +185,6 @@ Never offer two words with the same relation.
 - were. Tempts: "maps" and "bought" suggest a plural past. Fails: number and "now".
 - have been. Tempts: sounds settled since spring. Fails: plural.
 
-**Levels:** easy, agreement across a short phrase; medium, a long interruption; hard, inverted order, or two fluent openings of which only one fits the modifier.  
+**Levels:** easy, agreement across a short phrase; medium, a long interruption; hard, inverted order, or two fluent openings of which only one fits the modifier.
+
 **Cover, per 60:** agreement across an interrupting phrase 8; inverted order, "there is", "each" 5; pronoun and antecedent 6; tense fixed by time words 8; perfect and progressive forms 4; main verb against participle or infinitive 8; misplaced or dangling modifier 8; plural and possessive, "its" and "their" 8; parallel forms 3; comparisons 2.

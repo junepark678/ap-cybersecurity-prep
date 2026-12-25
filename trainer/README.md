@@ -78,12 +78,13 @@ Difficulty comes from reasoning, density and close options, never obscure words 
 - **Medium:** two steps, or one step with a tempting wrong turn.
 - **Hard:** several linked steps; at least two options survive a first reading.
 
-Before marking an item hard, name the two options that survive and the words that separate them. A rare word or a second sense alone is medium.
+Before marking an item hard, name the two options that survive and the words that separate them. Those words lie outside the blank's sentence, which alone leaves both standing. A rival ruled out in so many words, a rare word or a second sense alone is medium.
 
 ## 4. Options and feedback
 
 - Build each wrong option from a different mistake a real reader makes. If you cannot say what leads a reader to an option, replace it.
 - Keep options alike in length, grammar and register. A blank must read grammatically with all four.
+- Options stay under 110 characters, better under 90.
 - Reread as a sceptic and argue for each wrong option. If you can, change the text or the option.
 - In a sentence with a negation or "can still", test every option for a true sentence.
 
@@ -108,7 +109,7 @@ A batch of fewer than 12 is one pass, planned at once; still mix its levels. In 
 Every author, solver and ruler name holds exactly one model line: `sonnet`, `opus`, `haiku`, `fable`, `astra`, `sol` or `luna`. The solver's differs from the author's; the ruler's differs from both.
 
 1. Give the solver only the solve file and the brief. It must not see the repository.
-2. `record-solve`. A dispute is a wrong answer, a null, any `also`, a level two steps from the author's (easy against hard), or a hard item with one survivor. The tool flags the first three; compare levels and survivors yourself.
+2. `record-solve`. A dispute is a wrong answer, a null, any `also`, or a rating two levels away from the author's (easy against hard). The tool flags the first three; compare levels yourself.
 3. The ruler adds `ruling: {by: <model>, verdict: keep|fix|drop, why: "..."}` to that row of `review.yaml`.
 4. `keep` stands, also when only the level, feedback or explanation needs editing. `fix`: change the question or key and solve again. `drop`: replace it with a new id. A review row is never replaced.
 5. With the keys now visible, give the solver the second brief.
@@ -120,12 +121,10 @@ Every author, solver and ruler name holds exactly one model line: `sonnet`, `opu
 You are testing practice questions. Use only the attached file. Do not open the repository or
 search. For each item choose the best answer from what is shown. Then try hard to defend each
 of the other three from the text itself; if a careful, well-prepared student could defend one,
-list its letter under `also`. Rate the item easy, medium or hard (hard means several linked
-steps and at least two options surviving a first reading). In `note`, for every item, write
-"level: ...; survived: ..." naming the surviving options by their words, then any unclear
-wording, factual problem, or answer reachable without the passage. Reply with only the YAML
-described in the file's `instructions`, with `solver` set to your model name and each item's
-`hash` copied exactly.
+list its letter under `also`. Rate the item easy, medium or hard for a strong student of 17.
+In `note`, for every item, write "level: ...", then any unclear wording, factual problem, or
+answer reachable without the passage. Reply with only the YAML described in the file's
+`instructions`, with `solver` set to your model name and each item's `hash` copied exactly.
 ```
 
 **Second brief** (after the answers are in):
@@ -135,7 +134,8 @@ Read items.yaml and sheet.yaml at <path>. Argue once for each wrong option, and 
 argument that holds. For every option: is its feedback true to the text, does it name what
 leads a reader there, and does it match its trap on the sheet? List fillers no reader would
 choose, explanations that do not fit their key, and statements anywhere that contradict known
-facts. Solve the sheet's worked examples and report a second defensible answer. Reply with
+facts. Name any rule of thumb that picks keys from the options alone (the milder word, the
+middle of two opposites) and any two passages with the same argument. Solve the sheet's worked examples and report a second defensible answer. Reply with
 item / option / problem / suggested wording. Do not edit files.
 ```
 
@@ -161,5 +161,8 @@ Measured on the pilot: 60 Words in Context items and one sheet.
 | Blind solve | luna | about 6 min | not recorded | 1 of 60 disputed |
 | Full read by a reviewer | fable | about 15 min | not recorded | 3 contestable items, 7 wrong levels, 18 weak options |
 | Fix round, with this guide's rewrite | sonnet-5.6 | about 18 min | about 125k | |
+| Second fix round, mostly the hard items | sonnet-5.6 | about 8 min | about 65k | |
+| Blind re-solve of 16 changed items | luna | 3 min or less | not recorded | 1 disputed, no second answer |
+| Ruling on that dispute | opus-5.6 | not recorded | not recorded | the key stands |
 
-A matching solve does not show a batch is good. For 60 items plan on 15 minutes of writing, 6 of blind solving, 10 for the second brief, 15 of review and a fix round of about 20. Rulings and re-solves have not been timed.
+A matching solve does not show a batch is good. For 60 items plan on 15 minutes of writing, 6 of blind solving, 10 for the second brief, 15 of review and a fix round of about 20. The pilot also needed a second, to harden its hard end. Rulings have not been timed.
