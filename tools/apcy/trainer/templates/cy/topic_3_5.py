@@ -706,6 +706,64 @@ def _fewest_missed(printed):
     return _option(printed, f"Detector {inside[0][1]}")
 
 
+def _unexplained_answer(printed):
+    """The resolver whose answer neither the move nor a kept old answer accounts for."""
+    text = _text(printed, "paragraph")
+    moved_at, old, new = re.search(
+        r"Monday (\d\d):00: \S+ moved from ([\d.]+) to ([\d.]+)\.", text
+    ).groups()
+    kept = int(re.search(r"for up to (\d+) hours", text).group(1))
+    looked = int(re.search(r"on Monday at (\d\d):00", text).group(1))
+    allowed = {new} | ({old} if looked - int(moved_at) <= kept else set())
+    lines = _text(printed, "code").splitlines()
+    answers = [re.fullmatch(r"resolver (\w):\s+([\d.]+)", line).groups() for line in lines]
+    odd = [name for name, address in answers if address not in allowed]
+    if len(odd) > 1:
+        raise ValueError("more than one answer is unexplained")
+    return _option(printed, f"{odd[0]}’s answer" if odd else "No answer here")
+
+
+def _true_order(printed):
+    """The events in order once each source's clock is set right."""
+    text = _text(printed, "paragraph")
+    slow = int(re.search(r"desk PC’s clock is (\d+) minutes slow", text).group(1))
+    fast = int(re.search(r"NIDS clock is (\d+) minutes fast", text).group(1))
+    events = {"desk": "trouble", "switch": "join", "gateway": "table", "nids": "claim"}
+    correction = {"desk": slow, "nids": -fast}
+    (record,) = [b for b in printed.passage if b["type"] == "log"]
+    timed = []
+    for row in record["rows"]:
+        source, hours, minutes = re.match(r"(\w+)\s+(\d\d):(\d\d) ", row["text"]).groups()
+        timed.append((60 * int(hours) + int(minutes) + correction.get(source, 0), events[source]))
+    if len({at for at, _ in timed}) != len(timed):
+        raise ValueError("two events fall in one minute")
+    words = ", ".join(event for _, event in sorted(timed))
+    return _option(printed, words[0].upper() + words[1:])
+
+
+def _first_line_that_fits(printed):
+    text = _text(printed, "paragraph")
+    holds = {
+        "an approved test sent the requests": "No test was booked" not in text,
+        "replies are reaching a server": "the server got no replies" not in text,
+        "the gateway dropped the requests": "gateway drops requests to broadcast addresses" in text,
+        "anything else": True,
+    }
+    for line in _items(printed):
+        outcome, condition = line.split(": ", 1)
+        if holds[condition]:
+            return _option(printed, outcome)
+
+
+def _port_in_use(printed):
+    """The port the switch now sees the forged address on."""
+    text = _text(printed, "paragraph")
+    forged = re.search(r"at the hardware address ending (\w+)", text).group(1)
+    rows = _text(printed, "code").splitlines()[1:]
+    (port,) = [row.split()[0] for row in rows if row.split()[1] == f"...{forged}"]
+    return _option(printed, f"Port {port}")
+
+
 CHECKS = {
     "s19": _sites,
     "s20": _by_system,
@@ -713,4 +771,8 @@ CHECKS = {
     "s27": _off_usual,
     "s30": _checking_hours,
     "s33": _fewest_missed,
+    "s37": _unexplained_answer,
+    "s40": _true_order,
+    "s42": _first_line_that_fits,
+    "s44": _port_in_use,
 }

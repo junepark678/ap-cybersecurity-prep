@@ -2038,3 +2038,598 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-5-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A hotel’s two access points have radio addresses ending a1 and b2. A walk-through finds these networks:'
+  - type: log
+    rows:
+    - n: 1
+      text: Sablecroft-Staff   radio ...a1
+    - n: 2
+      text: Sablecroft-Guest   radio ...b2
+    - n: 3
+      text: Cafe-Free          radio ...77
+    - n: 4
+      text: Sablecroft-Staff   radio ...f9
+  stem:
+  - type: paragraph
+    text: Which row should be followed up as an evil twin?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Row 1
+      feedback: This is the staff name from one of the hotel’s own radios.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Row 2
+      feedback: This is the guest name from the hotel’s other radio.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Row 3
+      feedback: The radio is not the hotel’s, but the name copies nothing of the hotel’s.
+      trap: half-record
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Row 4
+      feedback: It uses the staff network’s name from a radio that is not on the hotel’s list.
+  explanation:
+  - type: paragraph
+    text: An evil twin copies a trusted name. Check the radio behind each of your own names, and leave other people’s
+      networks aside.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A winery’s technician sees one hardware address twice in the gateway’s ARP table:'
+  - type: code
+    variant: terminal
+    text: 'address        hardware
+
+      10.63.6.1      ...0a
+
+      10.63.6.20     ...31
+
+      10.63.6.21     ...31
+
+      10.63.6.40     ...52'
+  - type: paragraph
+    text: 'Inventory: dmz-web has one network card, ending 31, and answers at both 10.63.6.20 and 10.63.6.21.'
+  stem:
+  - type: paragraph
+    text: What should the technician do about the repeated address?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Leave it, since the inventory accounts for both lines
+      feedback: One card holding two addresses on purpose looks just like this, and the record says so.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Shut the switch port that the card ending 31 uses
+      feedback: That would cut the web server off, and nothing here is unexplained.
+      trap: half-record
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Have the NIPS block the address ending 31
+      feedback: Blocking it would take the web server’s two addresses off the network.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Delete the .21 line and watch for its return
+      feedback: It will return, because the server answers at .21. Removing it settles nothing.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: 'Two lines with one hardware address are a reason to check. Here the check is already done: the inventory
+      lists both.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'Change record, Monday 09:00: vellacott.test moved from 10.63.6.40 to 10.63.6.52. A resolver may keep
+      an old answer for up to 24 hours. Visits are down, so the winery looks the name up on Monday at 15:00:'
+  - type: code
+    variant: terminal
+    text: 'resolver P:  10.63.6.52
+
+      resolver Q:  10.63.6.40
+
+      resolver R:  10.63.7.18'
+  stem:
+  - type: paragraph
+    text: Which answer needs looking into as possible poisoning?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: P’s answer
+      feedback: This is the new address in the change record.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Q’s answer
+      feedback: This is the old address, six hours after the move. A resolver may still hold it.
+      trap: half-record
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: R’s answer
+      feedback: This address is neither the old one nor the new one, so no kept answer explains it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: No answer here
+      feedback: R gives an address that was never the site’s.
+  explanation:
+  - type: paragraph
+    text: Compare each answer with what the record allows today. An old address can be a kept answer; an address
+      the site never had cannot.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s37
+- id: cy-3-5-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: A museum’s catalog server is swamped with echo replies it did not request. A colleague reads a capture
+      taken on the server’s own segment, finds no echo requests to a broadcast address there, and says, “So it
+      is not a smurf attack.”
+  stem:
+  - type: paragraph
+    text: What is wrong with that?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The requests may hit a broadcast address on another segment
+      feedback: The forged requests go to the group that replies, which need not be where the victim sits.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, as a capture shows what crossed the segment it watched
+      feedback: It does show that segment. The requests can be sent to a different one.
+      trap: half-record
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The replies may answer requests the server sent earlier on
+      feedback: The server did not request them.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A NIPS would have blocked a smurf, so the replies are harmless
+      feedback: Nothing here says a NIPS is in place, and the replies are swamping the server.
+  explanation:
+  - type: paragraph
+    text: In a smurf attack the victim sees the replies. Look for the requests where the broadcast was sent.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: A NIPS saw MAC flooding on port 5 of a ski lodge’s switch. It blocked the first hardware address it
+      noticed, ending 3c, and did nothing else.
+  stem:
+  - type: paragraph
+    text: What can the device on port 5 still do?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Go on flooding with frames that claim other addresses
+      feedback: A flood uses endless made-up addresses, and one of them is blocked. The port is still open.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Send more frames that claim the address ending 3c
+      feedback: That is the one address the NIPS blocked.
+      trap: half-record
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Move to another port, since port 5 has been shut
+      feedback: Port 5 was not shut. The NIPS blocked one address and did nothing else.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Nothing, as blocking an address silences its device
+      feedback: A device can claim any hardware address, so blocking one does not stop it.
+      trap: half-record
+  explanation:
+  - type: paragraph
+    text: The fix has to match the method. Flooding changes its address with each frame, so the port is the thing
+      to act on.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: The desk PC’s clock is 10 minutes slow and the NIDS clock is 5 minutes fast. The switch and gateway
+      clocks are right.
+  - type: log
+    rows:
+    - n: 1
+      text: desk    09:50 replies stop arriving
+    - n: 2
+      text: switch  09:58 new device on port 9
+    - n: 3
+      text: gateway 10:05 .14 gets a new address
+    - n: 4
+      text: nids    10:09 ARP claim for .14
+  - type: paragraph
+    text: Call them trouble, join, table and claim.
+  stem:
+  - type: paragraph
+    text: In what order did these really happen?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Join, trouble, claim, table
+      feedback: Corrected, the times are 09:58, 10:00, 10:04 and 10:05.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Trouble, join, table, claim
+      feedback: This takes the printed times as they are. Two clocks are wrong.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Join, claim, table, trouble
+      feedback: This is the story one might expect, but the desk’s trouble began at 10:00, before the claim.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Trouble, join, claim, table
+      feedback: This corrects the NIDS clock and leaves the desk’s slow one.
+  explanation:
+  - type: paragraph
+    text: 'Correct each clock first: the desk trouble is at 10:00 and the claim at 10:04. The trouble began before
+      the ARP claim, so the claim did not cause it.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s40
+- id: cy-3-5-s41
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: At 10:00 the wireless devices on a school’s second floor all dropped, and the wired computers kept working.
+      A scan of the frequencies finds no unusual noise. The floor’s one access point shows no lights.
+  stem:
+  - type: paragraph
+    text: What is the next thing to check?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The access point’s power and cable
+      feedback: A dark access point explains a floor without wireless, and it is quick to test.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The frequencies again, for a hidden noise source
+      feedback: The scan found no unusual noise. A dead access point has not yet been ruled out.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The names on the air, for a copy of the school’s
+      feedback: An evil twin draws devices to it. It would not put the school’s access point out.
+      trap: half-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The gateway’s table, for a changed address
+      feedback: A changed ARP line would affect wired machines too, and it does not darken an access point.
+  explanation:
+  - type: paragraph
+    text: Follow the clue that points to one thing. No noise argues against jamming, and no lights points to the
+      equipment.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'A bowling alley sorts its ping alerts by the first line that fits:'
+  - type: list
+    style: ordered
+    items:
+    - 'Close: an approved test sent the requests'
+    - 'Urgent: replies are reaching a server'
+    - 'Log: the gateway dropped the requests'
+    - 'Today: anything else'
+  - type: paragraph
+    text: Some 40,000 echo requests arrived for 10.63.6.255, claiming to come from the booking server. The gateway
+      drops requests to broadcast addresses, and the server got no replies. No test was booked.
+  stem:
+  - type: paragraph
+    text: How is this alert sorted?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Close
+      feedback: No test was booked, so the first line does not fit.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Urgent
+      feedback: No reply reached the server, however large the count of requests.
+      trap: loud-not-odd
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Log
+      feedback: 'The first line that fits: the gateway dropped the requests.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Today
+      feedback: An earlier line fits, so the list stops before this one.
+  explanation:
+  - type: paragraph
+    text: Read from the top and stop at the first line that fits. The size of the burst matters less than where
+      it ended.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s42
+- id: cy-3-5-s43
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: Behind a brewery’s bar a technician finds a small wireless box cabled into a wall socket. It broadcasts
+      “BarTV”, a name the brewery does not use, and whoever joins it lands on the office network.
+  stem:
+  - type: paragraph
+    text: What has the technician found?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A rogue access point
+      feedback: It is an unapproved radio joined to the brewery’s own wired network.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: An evil twin
+      feedback: An evil twin copies a trusted name. This name copies nothing of the brewery’s.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A jamming source
+      feedback: Jamming drowns a signal in noise. This box offers a network to join.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A NIPS sensor
+      feedback: A NIPS watches and blocks traffic. It does not offer people a wireless network.
+  explanation:
+  - type: paragraph
+    text: Ask what the box is connected to and whose name it uses. Here it is wired into the office network under
+      a new name.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-5-s44
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo:
+    - 3.5.E
+    code: 3.D
+  passage:
+  - type: paragraph
+    text: 'Forged ARP messages say that the gateway, 10.63.6.1, is at the hardware address ending 52. The inventory
+      gives that address to the label printer on port 9. The switch’s table right now:'
+  - type: code
+    variant: terminal
+    text: 'port   address learned
+
+      1      ...0a  (gateway)
+
+      3      ...52
+
+      9      (link down)
+
+      14     ...6b'
+  stem:
+  - type: paragraph
+    text: Which port should be shut to stop the messages?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 1
+      feedback: That is the real gateway, whose identity the messages borrow.
+      trap: half-record
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Port 3
+      feedback: The forged address is in use there now, whatever the inventory says.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 9
+      feedback: That is the printer’s listed port, but its link is down and it sends nothing.
+      trap: half-record
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Port 14
+      feedback: A different address, ending 6b, is on that port.
+  explanation:
+  - type: paragraph
+    text: Go by where the address is now. A hardware address can be copied, so the inventory’s port is where the
+      printer belongs and not where the sender is.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_5:s44
