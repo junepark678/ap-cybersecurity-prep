@@ -39,7 +39,13 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import bracket, drawn, frac, nonzero, tidy, typed, work
-from apcy.trainer.templates.bc._u10 import body_of, converges_at, extrapolate, series
+from apcy.trainer.templates.bc._u10 import (
+    body_of,
+    converges_at,
+    extrapolate,
+    series,
+    when_asked,
+)
 
 SKILL = "bc-u10-interval"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -359,9 +365,10 @@ def _four_intervals(
 ) -> Draft:
     """The key, the right ends with other brackets, and one slipped pair of ends with both."""
     low, high, left, right = key
-    others = [pair for pair in itertools.product((False, True), repeat=2) if pair != (left, right)]
-    # Half the time a half-open key meets its mirror image, so half-open brackets do not mark it.
-    other = (right, left) if left != right and rng.random() < 0.5 else rng.choice(others)
+    # A half-open key meets its mirror image, and an open or closed key meets the other of the two.
+    # With any other partner the kind of bracket marks the key: in a form whose keys are all
+    # half-open, the half-open pair of an open and a half-open pair is always the right one.
+    other = (right, left) if left != right else (not left, not right)
     slip_low, slip_high, why, trap = rng.choice(wrong_ends)
 
     both = [(low, ends[0]), (high, ends[1])]
@@ -405,21 +412,30 @@ def _centred(rng: Random, p: Fraction, alternating: bool) -> Draft:
             Fraction(-c + radius),
             rf"The center is where \({inner}\) is 0, so it is {c}.",
             CENTER,
-        ),
-        (
-            c - Fraction(1, radius),
-            c + Fraction(1, radius),
-            rf"The radius was turned over: \(\left|{inner}\right|\) over {radius} is below 1.",
-            SOLVE,
-        ),
-        (
-            Fraction(c - 2 * radius),
-            Fraction(c + 2 * radius),
-            rf"This reaches {2 * radius} to each side. The distance from the center is less than "
-            f"{radius}.",
-            SOLVE,
-        ),
+        )
     ]
+    # A wrong radius is twice the right one or half of it, each only where the other could have
+    # made the same pair of intervals, so that neither the wider nor the narrower marks the key.
+    if radius <= 4:
+        wrong.append(
+            (
+                Fraction(c - 2 * radius),
+                Fraction(c + 2 * radius),
+                rf"This reaches {2 * radius} to each side. The distance from the center is less "
+                f"than {radius}.",
+                SOLVE,
+            )
+        )
+    if radius in (4, 6, 8):
+        wrong.append(
+            (
+                Fraction(c - radius // 2),
+                Fraction(c + radius // 2),
+                rf"This interval is {radius} long. The distance from the center is less than "
+                f"{radius} to each side, so the interval is {2 * radius} long.",
+                SOLVE,
+            )
+        )
     key = (Fraction(c - radius), Fraction(c + radius), ends[0][0], ends[1][0])
     return _four_intervals(rng, _term(inner, p, radius, alternating), key, ends, wrong)
 
@@ -918,4 +934,18 @@ def _s04(q) -> str:
     return only
 
 
-CHECKS = {"s02": _s02, "s04": _s04}
+CHECKS = {
+    "s02": when_asked(
+        r"The coefficients of the power series "
+        r"\\\(\\sum_\{n=1\}\^\{\\infty\} c_\{n\} \(x-\d+\)\^\{n\}\\\) are not 0, and "
+        r"\\\(\\lim_\{n \\to \\infty\} \\left\|\\dfrac\{c_\{n\+1\}\}\{c_\{n\}\}\\right\| = "
+        r"\\dfrac\{\d+\}\{\d+\}\\\)\.\n"
+        r"What is the radius of convergence of the series\?",
+        _s02,
+    ),
+    "s04": when_asked(
+        r"Which statement about this series at \\\(x = -?\d+\\\) is true and gives a correct "
+        r"reason\?",
+        _s04,
+    ),
+}

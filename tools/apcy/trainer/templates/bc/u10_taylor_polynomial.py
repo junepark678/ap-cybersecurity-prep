@@ -18,6 +18,7 @@ matching power-series coefficients, not by differentiating it again.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from fractions import Fraction
 from math import factorial
 from random import Random
@@ -48,6 +49,7 @@ from apcy.trainer.templates.bc._shared import (
     typed,
     work,
 )
+from apcy.trainer.templates.bc._u10 import when_asked
 
 SKILL = "bc-u10-taylor-polynomial"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -196,6 +198,20 @@ def _one_derivative(rng: Random) -> Draft:
 # -- t1 medium --------------------------------------------------------------
 
 
+def _as_decimal(draft: Draft) -> Draft:
+    """The draft with a key that has an exact decimal written as that decimal.
+
+    An estimate is asked for as a number near a decimal point and its key is shown to the student
+    as the right answer, where 1.745 reads as the estimate and 349/200 does not."""
+    key = Fraction(draft.answer.accept)
+    if key.denominator == 1 or not terminates(key):
+        return draft
+    places = next(k for k in range(1, 40) if (key * 10**k).denominator == 1)
+    whole, part = divmod(abs(key * 10**places).numerator, 10**places)
+    shown = f"{'-' if key < 0 else ''}{whole}.{part:0{places}d}"
+    return replace(draft, answer=replace(draft.answer, accept=shown))
+
+
 def _estimate(rng: Random) -> Draft:
     a = rng.randint(-4, 6)
     degree = rng.choice((2, 2, 3))
@@ -235,19 +251,21 @@ def _estimate(rng: Random) -> Draft:
         rf"f({at}) \approx {_at_step(coefficients, h)}",
         rf"f({at}) \approx {decimal(key)}",
     ]
-    return typed(
-        [
-            _given(a, values),
-            rf"What is the estimate of \(f({at})\) from the {NAMES[degree]} Taylor polynomial for "
-            rf"\(f\) {_about(a)}?",
-        ],
-        key,
-        mistakes,
-        work(
-            "Build the polynomial, each derivative over its factorial, then put in the step "
-            f"{decimal(h)} from the center.",
-            *shown,
-        ),
+    return _as_decimal(
+        typed(
+            [
+                _given(a, values),
+                rf"What is the estimate of \(f({at})\) from the {NAMES[degree]} Taylor polynomial "
+                rf"for \(f\) {_about(a)}?",
+            ],
+            key,
+            mistakes,
+            work(
+                "Build the polynomial, each derivative over its factorial, then put in the step "
+                f"{decimal(h)} from the center.",
+                *shown,
+            ),
+        )
     )
 
 
@@ -394,21 +412,23 @@ def _ode_estimate(rng: Random) -> Draft:
         ),
     ]
     at = decimal(a + h)
-    return typed(
-        [
-            *_ode_stem(a, y0, tidy(rhs(p, q))),
-            rf"What is the estimate of \(f({at})\) from the second-degree Taylor polynomial for "
-            rf"\(f\) {_about(a)}?",
-        ],
-        key,
-        mistakes,
-        work(
-            rf"At \(x = {a}\) the equation gives the first derivative. Differentiate it once "
-            "more for the second, then build the polynomial.",
-            rf"f'({a}) = {d1}",
-            rf"f''({a}) = {d2}",
-            rf"f({at}) \approx {_at_step([y0, d1, Fraction(d2, 2)], h)} = {decimal(key)}",
-        ),
+    return _as_decimal(
+        typed(
+            [
+                *_ode_stem(a, y0, tidy(rhs(p, q))),
+                rf"What is the estimate of \(f({at})\) from the second-degree Taylor polynomial "
+                rf"for \(f\) {_about(a)}?",
+            ],
+            key,
+            mistakes,
+            work(
+                rf"At \(x = {a}\) the equation gives the first derivative. Differentiate it once "
+                "more for the second, then build the polynomial.",
+                rf"f'({a}) = {d1}",
+                rf"f''({a}) = {d2}",
+                rf"f({at}) \approx {_at_step([y0, d1, Fraction(d2, 2)], h)} = {decimal(key)}",
+            ),
+        )
     )
 
 
@@ -426,7 +446,11 @@ def _second_from_estimate(rng: Random) -> Draft:
             r"The \(2!\) was divided out. It has to be multiplied back.",
             BACK,
         ),
-        (-d2, r"The step \(x - a\) or the difference was taken the wrong way round.", CENTER),
+        (
+            -d2,
+            "The difference was taken the wrong way round: take the first two terms from the "
+            "estimate.",
+        ),
         (2 * rest / h, r"The step is squared in the second-degree term."),
         (2 * (estimate - y0) / h**2, "The linear term was not taken off first."),
     ]
@@ -459,45 +483,41 @@ def _options(rng: Random, key: str, mistakes: list, why: str) -> Choices:
 def _from_values(rng: Random) -> Draft:
     a = nonzero(rng, -5, 5)
     degree = rng.choice((2, 2, 3))
+    # The factorial slip is none at all or one too many, and the numbers are drawn so that the
+    # key of one is the slip of the other: the pair of coefficient lists is the same either way,
+    # so neither the larger nor the smaller of two lists marks the key.
+    twice = rng.random() < 0.5
     values = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), 2 * nonzero(rng, -6, 6)]
     if degree == 3:
-        values.append(6 * nonzero(rng, -5, 5))
+        values.append(6 * nonzero(rng, -2, 2))
+    if twice:
+        values = [v * factorial(k) for k, v in enumerate(values)]
     right = _coefficients(values)
-
-    def divided(by) -> list:
-        return [Fraction(v, by(k)) for k, v in enumerate(values)]
-
-    off = rng.choice(
+    off = (
         (
-            (divided(lambda k: 1), "The derivatives were not divided by factorials."),
-            (
-                divided(lambda k: factorial(k + 1)),
-                r"The divisor for order k is \(k!\), not \((k+1)!\).",
-            ),
+            [c / factorial(k) for k, c in enumerate(right)],
+            r"The derivative of order k is divided by \(k!\) once, not twice.",
         )
+        if twice
+        else ([Fraction(v) for v in values], "The derivatives were not divided by factorials.")
     )
-    center, wrong_center = a, -a
+    # The wrong center is the mirror image or, less often, 0: a polynomial in powers of x. It is
+    # one of the two in all of a question, so that the four options are two centers by two lists.
+    center, wrong_center = a, 0 if rng.random() < 0.3 else -a
+    powers = (
+        rf"Each power is of \(x\) minus the center, \({mathwrite.shift('x', a)}\)."
+        if wrong_center
+        else rf"This is centered at 0. The powers are of \({mathwrite.shift('x', a)}\)."
+    )
     mistakes = [
-        (_polynomial(center, off[0]), off[1], FACTORIAL),
-        (
-            _polynomial(wrong_center, right),
-            rf"Each power is of \(x\) minus the center, \({mathwrite.shift('x', a)}\).",
-            CENTER,
-        ),
+        (_polynomial(center, off[0]), off[1], *(() if twice else (FACTORIAL,))),
+        (_polynomial(wrong_center, right), powers, CENTER),
         (
             _polynomial(wrong_center, off[0]),
             rf"{off[1]} The powers are also of \({mathwrite.shift('x', a)}\).",
             CENTER,
         ),
     ]
-    if rng.random() < 0.4:
-        mistakes.append(
-            (
-                _polynomial(0, right),
-                rf"This is centered at 0. The powers are of \({mathwrite.shift('x', a)}\).",
-                CENTER,
-            )
-        )
     answer = _options(
         rng,
         _polynomial(a, right),
@@ -615,27 +635,21 @@ def _function_polynomial(rng: Random) -> Draft:
     if a == 0:
         raise Reject("a Maclaurin polynomial")
     half = d2 / 2
-    # A slip on the factorial: none, or one too large, so no size marks the key.
-    other, why = rng.choice(
-        (
-            (d2, r"The second derivative was not divided by \(2!\)."),
-            (d2 / 6, r"The second derivative was divided by \(3!\), not by \(2!\)."),
-        )
+    # A slip on the factorial: none, or one too many. Both change the coefficient by the same
+    # factor, 2, so neither the larger nor the smaller of two sizes marks the key.
+    twice = rng.random() < 0.5
+    other, why = (
+        (d2 / 4, r"The second derivative is divided by \(2!\) once, not twice.")
+        if twice
+        else (d2, r"The second derivative was not divided by \(2!\).")
     )
+    trap = () if twice else (FACTORIAL,)
     sign = "The sign of the second derivative is wrong."
     mistakes = [
-        (_series_about(a, value, [d1, other]), why, FACTORIAL),
+        (_series_about(a, value, [d1, other]), why, *trap),
         (_series_about(a, value, [d1, -half]), sign),
-        (_series_about(a, value, [d1, -other]), f"{sign} {why}", FACTORIAL),
+        (_series_about(a, value, [d1, -other]), f"{sign} {why}", *trap),
     ]
-    if rng.random() < 0.35:
-        mistakes.append(
-            (
-                _series_about(-a, value, [d1, half]),
-                rf"Each power is of \(x\) minus the center, \({mathwrite.shift('x', a)}\).",
-                CENTER,
-            )
-        )
     key = _series_about(a, value, [d1, half])
     return Draft(
         stem=[
@@ -737,21 +751,33 @@ def _ode_polynomial(rng: Random) -> Draft:
     if not d1 or not d2 or not d3 or (lost2, lost3) == (d2, d3):
         raise Reject("a term vanishes")
     right = _coefficients([y0, d1, d2, d3])
-    raw = [Fraction(v) for v in (y0, d1, d2, d3)]
     chain = _coefficients([y0, d1, lost2, lost3])
-    halved = [Fraction(y0), Fraction(d1), Fraction(d2, 2), Fraction(d3, 3)]
-    no_factorial = "The derivatives were not divided by factorials."
-    missed = r"Differentiating the right side, each y gives a factor \(\frac{dy}{dx}\)."
-    third = r"The third derivative is divided by \(3!\), which is 6."
+    # The options are the key, a slip in the derivatives, a slip on the factorials and both. The
+    # factorial slip is none at all or one too many, as often one as the other: with only the
+    # first, the two options that another option is the factorial multiple of hold the key.
+    twice = rng.random() < 0.5
+
+    def slipped(coefficients: list) -> list:
+        return [c / factorial(k) if twice else c * factorial(k) for k, c in enumerate(coefficients)]
+
+    factorials = (
+        r"Each derivative is divided by its factorial once, not twice."
+        if twice
+        else "The derivatives were not divided by factorials."
+    )
+    trap = () if twice else (FACTORIAL,)
+    if name == "product":
+        # Here the second derivative is y + x y', and no chain-rule factor can go missing from it.
+        missed = (
+            r"The second derivative is \(y + x \frac{dy}{dx}\). Differentiating it gives "
+            r"\(\frac{dy}{dx}\) twice: once from \(y\) and once from the product."
+        )
+    else:
+        missed = r"Differentiating the right side, each y gives a factor \(\frac{dy}{dx}\)."
     mistakes = [
-        (_polynomial(0, raw), no_factorial, FACTORIAL),
-        (_polynomial(0, halved), third, FACTORIAL),
+        (_polynomial(0, slipped(right)), factorials, *trap),
         (_polynomial(0, chain), missed, CHAIN),
-        (
-            _polynomial(0, [raw[0], raw[1], Fraction(lost2), Fraction(lost3)]),
-            f"{missed} {no_factorial}",
-            CHAIN,
-        ),
+        (_polynomial(0, slipped(chain)), f"{missed} {factorials}", CHAIN),
     ]
     key = _polynomial(0, right)
     return Draft(
@@ -1201,4 +1227,23 @@ def _s04(q) -> Fraction:
     return c0 + c1 * x + c2 * x * x
 
 
-CHECKS = {"s01": _s01, "s03": _s03, "s04": _s04}
+CHECKS = {
+    "s01": when_asked(
+        r"This is the third-degree Taylor polynomial for a function \\\(f\\\) about "
+        r"\\\(x = 0\\\)\.\n"
+        r"What is \\\(f''\(0\)\\\)\?",
+        _s01,
+    ),
+    "s03": when_asked(
+        r"A differentiable function \\\(y = f\(x\)\\\) satisfies this equation, with "
+        r"\\\(f\(0\) = 0\\\)\.\n"
+        r"What is the second-degree Taylor polynomial for \\\(f\\\) about \\\(x = 0\\\)\?",
+        _s03,
+    ),
+    "s04": when_asked(
+        r"The function \\\(f\\\) is a polynomial of degree 2, with \\\(f\((\d+)\) = -?\d+\\\), "
+        r"\\\(f'\(\1\) = -?\d+\\\) and \\\(f''\(\1\) = -?\d+\\\)\.\n"
+        r"What is \\\(f\(\d+\)\\\)\?",
+        _s04,
+    ),
+}

@@ -23,6 +23,8 @@ from fractions import Fraction
 
 import mpmath
 
+from apcy.trainer.template import plain_text
+
 SUM = r"\sum_{n=1}^{\infty}"
 
 
@@ -37,6 +39,24 @@ def body_of(tex: str) -> str:
     if found is None:
         raise ValueError(f"not a series from n = 1: {tex!r}")
     return found[1]
+
+
+def when_asked(wording: str, check: Callable) -> Callable:
+    """``check``, refused when the paragraphs of the question do not fit ``wording``.
+
+    A check of a hand-written question reads a few numbers and a displayed formula. Without this
+    it answers a question whose words were changed as if it were still the one it was written for.
+    ``wording`` is a pattern for the paragraphs of the stem, one line each, with only the numbers
+    the check reads left open.
+    """
+
+    def read(q):
+        said = plain_text([block for block in q.stem if block["type"] == "paragraph"])
+        if re.fullmatch(wording, said) is None:
+            raise ValueError(f"a question this check does not know: {said!r}")
+        return check(q)
+
+    return read
 
 
 # -- the quotient of two terms ------------------------------------------------

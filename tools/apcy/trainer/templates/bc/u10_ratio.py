@@ -41,6 +41,7 @@ from apcy.trainer.templates.bc._u10 import (
     quotient_of,
     ratio_limit,
     series,
+    when_asked,
 )
 
 SKILL = "bc-u10-ratio"
@@ -67,10 +68,17 @@ ASK = {
     "nothing": r"For which of these series \(\sum a_{n}\) does the ratio test decide nothing?",
 }
 
+# No longer and no shorter than the statements beside it, so its length does not mark it.
+UNDECIDED = "The limit of the ratio is 1, so the test cannot decide."
 UPSIDE_FB = r"This is \(a_{n}\) over \(a_{n+1}\). The later term goes on top."
 TERMS_FB = (
     "This is where the terms themselves go. The test takes the quotient of one term over the one "
     "before."
+)
+NOT_ZERO_FB = "The quotient of one term over the one before tends to a number that is not 0."
+BOUNDED_FB = (
+    "The quotient of one term over the one before tends to a number. It does not grow without "
+    "bound."
 )
 
 
@@ -491,7 +499,7 @@ def _says(value: Fraction | None) -> str:
     if value is None:
         return "The ratio grows without bound, so the series diverges."
     if value == 1:
-        return "The limit of the ratio is 1, so the ratio test does not decide."
+        return UNDECIDED
     verdict = "converges" if value < 1 else "diverges"
     return rf"The limit of the ratio is \({mathwrite.number(value)}\), so the series {verdict}."
 
@@ -559,37 +567,39 @@ def _shown_verdict(body: str, key: Fraction | None, words: str) -> list:
 
 
 def _exponential_verdict(rng: Random) -> Draft:
+    # Whatever the key, the options are a limit, the same limit turned over, 1, and 0 or no limit
+    # at all, so the set of four says nothing about which is right. An option that is one part of
+    # another (5 beside 5/7) would point at the fraction it is part of.
     p = rng.randint(1, 4)
-    if rng.random() < 0.2:  # both parts are powers of n, so the limit is 1
+    fourth = rng.choice((Fraction(0), None))  # drawn apart from the key, so it says nothing of it
+    if rng.random() < 0.36:  # both parts are powers of n, so the limit is 1: a third of the keys
         q = rng.choice([n for n in range(1, 7) if n != p])
         c = rng.randint(1, 9)
         body = frac(_n_power(p), f"{mathwrite.power('n', q)} + {c}")
         key = Fraction(1)
         ratio = Fraction(p, q)
+        # Most quotients of two small exponents are a whole number or one over it, and few
+        # quotients of two bases are. Most of the first are dropped, or such a pair would say 1.
+        if 1 in (ratio.numerator, ratio.denominator) and rng.random() < 0.7:
+            raise Reject("a whole quotient of exponents")
+        exponents = "The exponents do not form the limit. Each power of n gives a quotient of 1."
         pool = [
-            (Fraction(0), TERMS_FB, OTHER),
-            (
-                ratio,
-                "The exponents do not form the limit. Each power of n gives a quotient of 1.",
-                OTHER,
-            ),
-            (
-                1 / ratio,
-                "The exponents do not form the limit. Each power of n gives a quotient of 1.",
-                OTHER,
-            ),
-            (Fraction(c), "The added constant drops out as n grows.", OTHER),
+            (ratio, exponents, OTHER),
+            (1 / ratio, exponents, OTHER),
+            (fourth, BOUNDED_FB if fourth is None else TERMS_FB if p < q else NOT_ZERO_FB, OTHER),
         ]
         words = "Both parts grow like powers of n, so each part's quotient goes to 1."
         later = f"{mathwrite.power(bracket('n+1'), q)} + {c}"
         grown = mathwrite.power(bracket(frac("n+1", "n")), p)
         shown = rf"{grown} \cdot {frac(f'{mathwrite.power("n", q)} + {c}', later)}"
     else:
-        b, d = rng.randint(1, 9), rng.randint(2, 9)
+        # Either base may be 1, so a whole number is the key as often as one over a whole number.
+        b, d = rng.randint(1, 9), rng.randint(1, 9)
         if b == d or gcd(b, d) > 1:
             raise Reject("alike")
         key = Fraction(b, d)
-        body = frac(_product(_n_power(p), _exp(b)), _exp(d))
+        top = _product(_n_power(p), _exp(b))
+        body = frac(top, _exp(d)) if d > 1 else top
         pool = [
             (1 / key, UPSIDE_FB, UPSIDE),
             (
@@ -597,17 +607,11 @@ def _exponential_verdict(rng: Random) -> Draft:
                 "That is the limit of the powers of n alone. The exponentials remain.",
                 OTHER,
             ),
+            (fourth, BOUNDED_FB if fourth is None else TERMS_FB if b < d else NOT_ZERO_FB, OTHER),
         ]
-        if b < d:
-            pool.append((Fraction(0), TERMS_FB, OTHER))
-        if b > 1:
-            pool.append((Fraction(b), rf"The \({d}^{{n}}\) below also changes from term to term."))
-            pool[-1] = (*pool[-1], None)
-            pool.append(
-                (Fraction(1, d), rf"\({b}^{{n+1}}\) over \({b}^{{n}}\) leaves {b}, not 1.", None)
-            )
         words = "The power of n gives a quotient that goes to 1, and the exponentials remain."
-        shown = frac(str(b), str(d)) + rf" \cdot {mathwrite.power(bracket(frac('n+1', 'n')), p)}"
+        lead = frac(str(b), str(d)) if d > 1 else str(b)
+        shown = lead + rf" \cdot {mathwrite.power(bracket(frac('n+1', 'n')), p)}"
     return _verdict_draft(
         rng,
         [math(series(tidy(body)), display=True)],
@@ -615,7 +619,6 @@ def _exponential_verdict(rng: Random) -> Draft:
         pool,
         _shown_verdict(shown, key, words),
         body,
-        outer=0.65,
     )
 
 
@@ -629,6 +632,10 @@ def _factorial_verdict(rng: Random) -> Draft:
     name = rng.choice(family)
     b = rng.randint(2, 12)
     short = "The new factors of the larger factorial were miscounted."
+    balance = (
+        "A limit of 1 needs the new factors of the factorials and the new power to balance. Here "
+        "they do not."
+    )
     if name in ("square", "central"):
         if (name == "square") == (verdict == "converges"):
             b = rng.randint(2, 3)
@@ -641,8 +648,8 @@ def _factorial_verdict(rng: Random) -> Draft:
             (Fraction(4, b), UPSIDE_FB, UPSIDE),
             (Fraction(b), short, COUNT_SLIP),
             (Fraction(b, 2), short, COUNT_SLIP),
-            (Fraction(0), TERMS_FB if b < 4 else short, OTHER),
-            (Fraction(1), "The factorials do not cancel each other out completely.", COUNT_SLIP),
+            (Fraction(0), TERMS_FB, OTHER) if b < 4 else (Fraction(0), short, COUNT_SLIP),
+            (Fraction(1), balance, OTHER),
         ]
         shown = frac(rf"{b}(n+1)^{{2}}", "(2n+2)(2n+1)")
     elif name == "central":
@@ -652,8 +659,8 @@ def _factorial_verdict(rng: Random) -> Draft:
             (Fraction(b, 4), UPSIDE_FB, UPSIDE),
             (Fraction(1, b), short, COUNT_SLIP),
             (Fraction(2, b), short, COUNT_SLIP),
-            (Fraction(0), TERMS_FB if b > 4 else short, OTHER),
-            (Fraction(1), "The factorials do not cancel each other out completely.", COUNT_SLIP),
+            (Fraction(0), TERMS_FB, OTHER) if b > 4 else (Fraction(0), short, COUNT_SLIP),
+            (Fraction(1), balance, OTHER),
         ]
         shown = frac("(2n+2)(2n+1)", rf"{b}(n+1)^{{2}}")
     elif name in ("power", "under"):
@@ -707,11 +714,14 @@ def _factorial_verdict(rng: Random) -> Draft:
 
 def _recursive(rng: Random) -> Draft:
     p, r = rng.randint(2, 9), rng.randint(2, 9)
+    if rng.random() < 0.33:  # the two leading coefficients alike: the limit is 1
+        r = p
     q = rng.choice([n for n in range(1 - p, 10) if n])
     s = rng.choice([n for n in range(1 - r, 10) if n])
     a1 = rng.randint(1, 9)
     key, early = Fraction(p, r), Fraction(p + q, r + s)
-    if p == r or (key - 1) * (early - 1) >= 0 or gcd(p, q) > 1 or gcd(r, s) > 1:
+    misleads = early != 1 if key == 1 else (key - 1) * (early - 1) < 0
+    if not misleads or gcd(p, q) > 1 or gcd(r, s) > 1:
         raise Reject("the first quotient does not mislead")
     # A key that is shorter to print than the first quotient is kept only half the time.
     if len(mathwrite.number(key)) < len(mathwrite.number(early)) and rng.random() < 0.5:
@@ -894,7 +904,7 @@ def _says_of(text: str) -> tuple[Fraction | None, str]:
     """A printed statement as (the limit it claims, the verdict it draws)."""
     if text == "The ratio grows without bound, so the series diverges.":
         return None, "diverges"
-    if text == "The limit of the ratio is 1, so the ratio test does not decide.":
+    if text == UNDECIDED:
         return Fraction(1), "nothing"
     found = re.fullmatch(
         r"The limit of the ratio is \\\((.*)\\\), so the series (converges|diverges)\.", text
@@ -1034,4 +1044,16 @@ def _s04(q) -> str:
     return only
 
 
-CHECKS = {"s02": _s02, "s04": _s04}
+CHECKS = {
+    "s02": when_asked(
+        r"The series with these terms converges by the ratio test\.\n"
+        r"What is the least positive integer \\\(n\\\) for which \\\(a_\{n\+1\} < a_\{n\}\\\)\?",
+        _s02,
+    ),
+    "s04": when_asked(
+        r"Which pair of series shows that when the limit of "
+        r"\\\(\\left\|\\dfrac\{a_\{n\+1\}\}\{a_\{n\}\}\\right\|\\\) is 1, "
+        r"a series may converge and may diverge\?",
+        _s04,
+    ),
+}
