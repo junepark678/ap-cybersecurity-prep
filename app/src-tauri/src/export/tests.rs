@@ -81,8 +81,11 @@ fn denied_requests_leave_no_staging_area_or_destination() {
     let mut unmarked = f.blob.clone();
     unmarked.set_fragment(None);
     let other = Url::parse("https://example.com/x").unwrap();
+    let mut made_up = f.blob.clone();
+    made_up.set_fragment(Some("made-up-export"));
     for (url, dir) in [
         (unmarked, Some(f.dir.clone())),
+        (made_up, Some(f.dir.clone())),
         (other, Some(f.dir.clone())),
         (f.blob.clone(), None),
         (f.blob.clone(), Some(PathBuf::from("relative"))),
@@ -96,6 +99,36 @@ fn denied_requests_leave_no_staging_area_or_destination() {
         assert_eq!(destination, Path::new("untouched"));
     }
     assert!(f.files().is_empty());
+}
+
+#[test]
+fn the_trainers_log_is_saved_under_its_own_name_and_never_over_a_file() {
+    let mut f = Fixture::new();
+    f.blob.set_fragment(Some("trainer-log-export"));
+    for content in ["{\"n\":1}\n", "{\"n\":2}\n"] {
+        let staged = f.request();
+        fs::write(&staged, content).unwrap();
+        f.finish(Some(staged), true);
+    }
+    // Sorted, `-2.jsonl` comes before `.jsonl`.
+    let files = f.files();
+    let names: Vec<_> = files
+        .iter()
+        .map(|file| file.file_name().unwrap().to_str().unwrap())
+        .collect();
+    assert_eq!(names.len(), 2, "{names:?}");
+    let day = names[1]
+        .strip_prefix("trainer-log-")
+        .and_then(|rest| rest.strip_suffix(".jsonl"))
+        .unwrap_or_else(|| panic!("{names:?}"));
+    let digits: String = day
+        .chars()
+        .map(|c| if c.is_ascii_digit() { '0' } else { c })
+        .collect();
+    assert_eq!(digits, "0000-00-00", "{day}");
+    assert_eq!(names[0], format!("trainer-log-{day}-2.jsonl"));
+    assert_eq!(fs::read_to_string(&files[1]).unwrap(), "{\"n\":1}\n");
+    assert_eq!(fs::read_to_string(&files[0]).unwrap(), "{\"n\":2}\n");
 }
 
 #[test]

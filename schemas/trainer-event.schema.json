@@ -32,7 +32,8 @@
     "program_pref": {
       "title": "ProgramPref",
       "type": "object",
-      "required": ["on", "exam"],
+      "description": "What changed of one program.",
+      "minProperties": 1,
       "additionalProperties": false,
       "properties": {
         "on": { "type": "boolean" },
@@ -63,8 +64,10 @@
     },
     "prefs_event": {
       "title": "PrefsEvent",
+      "description": "What the learner changed of the goals: at least one of programs, minutes and stars beside the envelope.",
       "type": "object",
-      "required": ["v", "id", "dev", "seq", "t", "type", "programs", "minutes", "stars"],
+      "required": ["v", "id", "dev", "seq", "t", "type"],
+      "minProperties": 7,
       "additionalProperties": false,
       "properties": {
         "v": { "$ref": "#/$defs/v" },
@@ -75,7 +78,7 @@
         "type": { "const": "prefs" },
         "programs": {
           "type": "object",
-          "required": ["cy", "bc", "sat-rw", "sat-math"],
+          "minProperties": 1,
           "additionalProperties": false,
           "properties": {
             "cy": { "$ref": "#/$defs/program_pref" },
@@ -85,7 +88,13 @@
           }
         },
         "minutes": { "type": "integer", "minimum": 1, "maximum": 120 },
-        "stars": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/skill" } }
+        "stars": {
+          "description": "The skills that were starred (true) or are no longer (false).",
+          "type": "object",
+          "minProperties": 1,
+          "patternProperties": { "^(?:cy|bc|sat-m|sat-rw)(?:-[a-z0-9]+)+$": { "type": "boolean" } },
+          "additionalProperties": false
+        }
       }
     },
     "set_start_event": {

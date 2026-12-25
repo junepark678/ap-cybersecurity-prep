@@ -10,4 +10,3 @@ export { MOCK_PROGRAMS, unusedEvidence, usedMocks, type FinishedMock, type Finis
 export { isNew, Welcome, type Asked } from './welcome/Welcome';
 export { JoinScreen } from './welcome/JoinScreen';
 export { outlook, startWords } from './start/plan';
-export { latestPrefs } from './goals/prefs';

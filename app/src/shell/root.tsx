@@ -36,7 +36,7 @@ import { openablePlans, readPlanCatalogue } from '../content/plan-catalogue';
 import { EXAM_PROFILES } from '../content/generated/profiles';
 import { isPlanFile, usePlanHost, type PlanHost } from './plan-host';
 import { maxPlanFileBytes } from '../storage/plan-attempts';
-import { downloadAttempt } from '../storage/files';
+import { downloadTrainerLog } from '../storage/files';
 import { TrainerHost } from './trainer-host';
 import { createTrainerMocks, type MockSources } from './trainer-mocks';
 
@@ -521,7 +521,7 @@ function useTrainer(sources: Omit<MockSources, 'storage'>): { home: HomeTrainer;
     if (!open && returning.current) buttonRef.current?.focus();
     returning.current = open;
   }, [open]);
-  return { home: { buttonRef, onOpen: () => setOpen(true) }, screen: open ? <TrainerHost onHome={() => setOpen(false)} saveFile={downloadAttempt} mocks={mocks} /> : null };
+  return { home: { buttonRef, onOpen: () => setOpen(true) }, screen: open ? <TrainerHost onHome={() => setOpen(false)} saveFile={downloadTrainerLog} mocks={mocks} /> : null };
 }
 
 /**

@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-c-02
-rev: 1
+rev: 2
 title: Text Structure and Purpose
 minutes: 6
 key_idea:
@@ -15,7 +15,15 @@ worked:
       - type: paragraph
         text: "Electric bicycles flatten hills, and some riders worry that they also take the exercise out of cycling. They do take out some of it. People who own them, however, tend to ride farther and more often than they did before, which may make up much of the loss."
       - type: paragraph
-        text: "Which choice best describes the function of the sentence “They do take out some of it”? It grants part of a worry before showing that it is not the whole story / It agrees that electric bicycles are bad for their riders’ health / It reports how much farther the owners of these bicycles travel / It dismisses the worry about lost exercise as having no basis"
+        text: "Which choice best describes the function of the sentence “They do take out some of it”?"
+      - type: paragraph
+        text: "1. It grants part of a worry before showing that it is not the whole story."
+      - type: paragraph
+        text: "2. It agrees that electric bicycles are bad for their riders’ health."
+      - type: paragraph
+        text: "3. It reports how much farther the owners of these bicycles travel."
+      - type: paragraph
+        text: "4. It dismisses the worry about lost exercise as having no basis."
     steps:
       - do: [{type: paragraph, text: "Read the sentence before: it raises a worry about lost exercise."}]
         why: "A short sentence usually answers whatever came just before it."
@@ -23,14 +31,22 @@ worked:
         why: "What follows shows how far the author is willing to go with the worry."
       - do: [{type: paragraph, text: "Name the job: it admits a little, then the text argues back."}]
         why: "A verb of your own is harder to argue yourself out of."
-      - do: [{type: paragraph, text: "Test each choice. Nothing says health gets worse, so “bad for their riders’ health” goes too far. The distance comes in the next sentence, not this one. “No basis” clashes with “They do take out some of it.”"}]
+      - do: [{type: paragraph, text: "Test each choice. Nothing says health gets worse, so “bad for their riders’ health” goes too far. Riding farther comes in the next sentence, not this one. “No basis” clashes with “They do take out some of it.”"}]
         why: "One choice overshoots, one belongs to another sentence and one reverses this one."
     answer: [{type: paragraph, text: "It grants part of a worry before showing that it is not the whole story."}]
   - prompt:
       - type: paragraph
         text: "In a tall stone church, a choir’s quick pieces came out blurred, because each syllable was still echoing when the next arrived. The director slowed everything down. The words came clear, but the liveliest songs now dragged. For those she kept the old speed and moved the singers forward, close to the listeners."
       - type: paragraph
-        text: "Which choice best describes the overall structure of the text? A problem, a remedy with a cost, and another remedy where that cost is too high / A problem, a remedy that fails to solve it, and a return to the old practice / A problem, two remedies tried together, and praise for both of them / A claim, an objection to the claim, and a defense of it"
+        text: "Which choice best describes the overall structure of the text?"
+      - type: paragraph
+        text: "1. A problem, a remedy with a cost, and another remedy where that cost is too high"
+      - type: paragraph
+        text: "2. A problem, a remedy that fails to solve it, and a return to the old practice"
+      - type: paragraph
+        text: "3. A problem, two remedies tried together, and praise for both of them"
+      - type: paragraph
+        text: "4. A claim, an objection to the claim, and a defense of it"
     steps:
       - do: [{type: paragraph, text: "List the moves: blurred words; a slower tempo; lively songs drag; a different fix for those songs."}]
         why: "With your own list in hand, each choice can be checked move by move."
@@ -40,7 +56,7 @@ worked:
         why: "“Now” and “for those” show one step answering the last."
       - do: [{type: paragraph, text: "Drop “a claim, an objection”: the text opens with a difficulty, not an opinion."}]
         why: "The wrong kind of opening rules out everything after it."
-    answer: [{type: paragraph, text: "A problem, a remedy with a cost, and another remedy where that cost is too high."}]
+    answer: [{type: paragraph, text: "A problem, a remedy with a cost, and another remedy where that cost is too high"}]
 traps:
   - id: topic-echo
     wrong: "Picking a choice because it is about the right things, though the text does not do with them what the choice says."

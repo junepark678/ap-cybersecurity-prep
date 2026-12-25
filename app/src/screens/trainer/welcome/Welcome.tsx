@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
+import { hasPrefs, prefsChange, type NewPrefs } from '../../../trainer/prefs';
 import type { LearnerState, Line, Prefs, Program, TrainerIndex } from '../../../trainer/types';
-import { hasPrefs } from '../goals/prefs';
 import { Programs } from '../goals/Programs';
 import { Page } from '../layout';
 import { outlook, startWords } from '../start/plan';
@@ -21,8 +21,9 @@ export const isNew = (lines: readonly Line[], state: LearnerState): boolean =>
   lines.every(({ type }) => BEFORE.has(type)) && !state.seen.size && !state.openSets.size && !state.recent.length;
 
 /** What the learner has chosen on the first page and has not begun with. The host holds it, so that it outlasts a
- * visit to Sync; `held` while there, since the goals of the other device come first. */
-export interface Asked { prefs: Prefs | null; held: boolean }
+ * visit to Sync; `held` while there, since the goals of the other device come first. `tried` is what is being saved or
+ * could not be. */
+export interface Asked { prefs: Prefs | null; tried: { prefs: Prefs; change: NewPrefs } | null; held: boolean }
 
 export interface WelcomeProps {
   state: LearnerState; index: TrainerIndex; lines: readonly Line[]; now: number;
@@ -33,8 +34,8 @@ export interface WelcomeProps {
   /** How many finished mock exams are not used yet. */
   mocks: number;
   notice?: ComponentChildren;
-  /** Saves the goals. Rejects when they could not be. */
-  onSave(prefs: Prefs): Promise<unknown>;
+  /** Saves a change of the goals. Rejects when it could not be. */
+  onSave(change: NewPrefs): Promise<unknown>;
   /** `save` runs first and may reject. Then a set starts. */
   onStart(save: () => Promise<unknown>): void;
   /** The same for placement. Without a program it is the page of placement that opens, to choose one. */
@@ -61,7 +62,13 @@ export function Welcome({ state, index, lines, now, programs, asked, sync, mocks
   const save = async () => {
     if (!asks || !asked.prefs) return;
     const chosen = asked.prefs;
-    await onSave(chosen);
+    // What failed before goes along with the next change, so that one starts from there. With nothing new, it is tried again itself.
+    const change = prefsChange(asked.tried?.prefs ?? state.prefs, chosen) ?? asked.tried?.change;
+    if (change) {
+      asked.tried = { prefs: chosen, change };
+      await onSave(change);
+      asked.tried = null;
+    }
     if (asked.prefs === chosen) asked.prefs = null;
   };
   // Whoever goes on another way, such as by a skill's page, keeps the choice as well. Only on the way to Sync does it wait.

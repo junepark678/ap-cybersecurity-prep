@@ -1,21 +1,29 @@
 schema_version: 1
 skill: sat-rw-s-01
-rev: 1
+rev: 2
 title: Boundaries
 minutes: 5
 key_idea:
   - type: paragraph
     text: "Find each subject and its verb, then ask whether the words on each side of the blank could stand alone as a sentence."
   - type: paragraph
-    text: "Two that can need a period, a semicolon, a colon that explains, or a comma with a word such as and, but or so. “However” and “therefore” cannot join them, and belong with the clause that makes the turn."
+    text: "If both could, put a period or a semicolon between them, a colon if the second explains the first, or a comma with “and,” “but” or “so.” “However” and “therefore” cannot join two sentences. They belong to the one that makes the turn."
   - type: paragraph
-    text: "If one side cannot, use a comma, a matched pair around an aside, a colon after a complete sentence, before what it announced, or nothing. Nothing separates a subject from its verb, a verb from its object, or words that say which one is meant."
+    text: "If one side could not, use a comma, a matched pair of marks around an aside, a colon after a complete sentence that announces something, or nothing. Nothing separates a subject from its verb, a verb from its object, or words that say which one is meant."
 worked:
   - prompt:
       - type: paragraph
         text: "The clock in the station hall, which was stopped for repairs most of last ______ keeps better time than any phone."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English? winter, now / winter now / winter; now / winter. Now"
+        text: "Which choice completes the text so that it follows the conventions of standard English?"
+      - type: paragraph
+        text: "1. winter, now"
+      - type: paragraph
+        text: "2. winter now"
+      - type: paragraph
+        text: "3. winter; now"
+      - type: paragraph
+        text: "4. winter. Now"
     steps:
       - do: [{type: paragraph, text: "Find the main subject and verb: “The clock ... keeps.”"}]
         why: "Everything from “which” to “winter” is an aside dropped between them."
@@ -28,7 +36,15 @@ worked:
       - type: paragraph
         text: "Many people water their houseplants on a fixed day. A fern does not follow a ______ it dries out faster in a warm week than in a cool one."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English? schedule, however; / schedule; however, / schedule, however, / schedule however,"
+        text: "Which choice completes the text so that it follows the conventions of standard English?"
+      - type: paragraph
+        text: "1. schedule, however;"
+      - type: paragraph
+        text: "2. schedule; however,"
+      - type: paragraph
+        text: "3. schedule, however,"
+      - type: paragraph
+        text: "4. schedule however,"
     steps:
       - do: [{type: paragraph, text: "Split the sentence: “A fern does not follow a schedule” and “it dries out faster ...” can each stand alone."}]
         why: "So a comma, with or without “however” beside it, cannot join them. That removes the last two choices."
@@ -40,7 +56,7 @@ worked:
 traps:
   - id: weak-join
     wrong: "Joining two complete sentences with nothing, a bare comma, or commas around “however,” “therefore” or “then.”"
-    right: "Test both sides. If each can stand alone, use a period, semicolon, colon, or a comma before and, but, or, so or yet."
+    right: "Test both sides. If each can stand alone, use a period, semicolon, colon, or a comma before “and,” “but,” “or,” “so” or “yet.”"
   - id: stray-mark
     wrong: "Adding a mark because a long phrase makes you want to breathe, or fencing off words that say which one is meant."
     right: "Name the job of the mark. No job, no mark, however long the subject is."

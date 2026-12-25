@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { Button, Goals, isGoals, isNew, isProgress, JoinScreen, latestPrefs, MOCK_PROGRAMS, Notice, outlook, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, Welcome, wholeList,
+import { Button, Goals, isGoals, isNew, isProgress, JoinScreen, MOCK_PROGRAMS, Notice, outlook, Page, Progress, sectionOf, SetScreen, SettingsScreen, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, Welcome, wholeList,
   type Asked, type FinishedMocks, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { trainerText } from '../text/trainer';
@@ -11,9 +11,10 @@ import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { programsWithQuestions } from '../trainer/picker';
+import { latestPrefs } from '../trainer/prefs';
 import { createSetController, type SetController } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, OpenSet, Prefs, Program, SetPlan, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
 import { bindBack, createTrainerNav, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
@@ -92,7 +93,7 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
   const root = useRef<HTMLDivElement>(null);
   const arrived = useRef(!!onHome);
   const list = useRef(wholeList());
-  const asked = useRef<Asked>({ prefs: null, held: false });
+  const asked = useRef<Asked>({ prefs: null, tried: null, held: false });
 
   // Before the first paint: a Back or an Escape that follows at once must find the Trainer listening.
   useLayoutEffect(() => bindBack(nav), [nav]);
@@ -199,8 +200,7 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
   function choose(value: number) {
     setChosen(value);
     setFailed(null);
-    const prefs: Prefs = { ...state.prefs, minutes: value };
-    log.append({ type: 'prefs', ...prefs }).catch(() => setFailed('lengthFailed'));
+    log.append({ type: 'prefs', minutes: value }).catch(() => setFailed('lengthFailed'));
   }
   /** Opens the set that `opening` puts on screen. One at a time, so a second tap opens nothing twice. */
   async function begin(opening: () => Promise<boolean>, place: 'set' | 'placement' = 'set') {
@@ -229,7 +229,7 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
     const used = usedMocks(log.lines());
     return <Welcome state={state} index={index} lines={log.lines()} now={now} programs={programs} asked={asked} sync={backend.sync ?? null}
       mocks={finished.filter(attempt => !used.has(attempt)).length} notice={notice}
-      onSave={({ programs: on, minutes: length, stars }) => log.append({ type: 'prefs', programs: on, minutes: length, stars })}
+      onSave={change => log.append(change)}
       onStart={save => go(() => begin(async () => { await save(); await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); }))}
       onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
       onOpen={place => place === 'join' ? join() : nav.go(place)} />;

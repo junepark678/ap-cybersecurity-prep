@@ -6,6 +6,7 @@ import { validateTrainerEventShape } from '../content/generated/validators';
 import { explain } from './explain';
 import { fakeEventLog, fakeLearner } from './fakes';
 import { DAY, dueReason, foldLearner, type FoldedState } from './model';
+import { defaultPrefs, type PrefsChange } from './prefs';
 import type { Difficulty, Line, NewEvent, Skill, TrainerIndex } from './types';
 
 const PC = 'a1a1a1a1a1a1a1a1', PHONE = 'b2b2b2b2b2b2b2b2';
@@ -265,13 +266,17 @@ describe('the rest of the state', () => {
     expect(recent.slice(-3)).toEqual(['cy', 'bc', 'bc']);
   });
 
-  it('takes the latest preferences whole', () => {
-    const prefs = (at: number, minutes: number, stars: string[]) => {
-      const on = { on: true, exam: null };
-      return line({ type: 'prefs', programs: { cy: { on: false, exam: '2027-05-03' }, bc: on, 'sat-rw': on, 'sat-math': on }, minutes, stars }, at);
-    };
-    const state = fold([prefs(9, 10, [S]), prefs(1, 20, [])]);
-    expect(state.prefs).toMatchObject({ minutes: 10, stars: [S], programs: { cy: { on: false, exam: '2027-05-03' } } });
+  it('applies the goals field by field, in the order of their stamps', () => {
+    const prefs = (at: number, change: PrefsChange, dev = PC) => line({ type: 'prefs', ...change }, at, dev);
+    expect(fold([]).prefs).toEqual(defaultPrefs());
+    const state = fold([
+      prefs(9, { minutes: 10, stars: { [S]: true, [FAR]: false } }), prefs(1, { minutes: 20, programs: { cy: { on: false }, bc: { exam: '2027-05-03' } } }),
+      prefs(5, { programs: { cy: { exam: '2027-05-12' }, bc: { on: false } }, stars: { [FAR]: true, [NEAR]: true } }, PHONE)
+    ]);
+    const { programs } = defaultPrefs();
+    expect(state.prefs).toEqual({
+      programs: { ...programs, cy: { on: false, exam: '2027-05-12' }, bc: { on: false, exam: '2027-05-03' } }, minutes: 10, stars: [NEAR, S]
+    });
     expect(Object.keys(state.prefs)).toEqual(['programs', 'minutes', 'stars']);
   });
 

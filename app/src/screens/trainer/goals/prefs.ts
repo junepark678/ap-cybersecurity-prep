@@ -1,48 +1,34 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
-import type { EventLog, Line, Prefs } from '../../../trainer/types';
+import { applyPrefs, joinPrefs, latestPrefs, prefsChange, type NewPrefs } from '../../../trainer/prefs';
+import type { EventLog, Prefs } from '../../../trainer/types';
 
-/** The preferences the log holds, which are there even in a build without questions. */
-export function latestPrefs(lines: readonly Line[]): Prefs {
-  const last = lines.filter(({ type, v }) => type === 'prefs' && v === 1).pop();
-  if (last) {
-    const { programs, minutes, stars } = JSON.parse(last.raw) as Prefs;
-    return { programs, minutes, stars };
-  }
-  const on = () => ({ on: true, exam: null });
-  return { programs: { cy: on(), bc: on(), 'sat-rw': on(), 'sat-math': on() }, minutes: 5, stars: [] };
-}
-
-/** Whether the learner has set goals, here or on a device whose records have arrived. */
-export const hasPrefs = (lines: readonly Line[]): boolean => lines.some(({ type }) => type === 'prefs');
-
-/**
- * The preferences and the way to change them. A record holds all of them, so each change starts from the latest one the
- * log holds, wherever it was made, or from the change before it if that is not saved yet.
- */
+/** The goals and the way to change them. Each change is saved as it is made, and its record holds only what changed. */
 export function usePrefs(log: EventLog) {
   const [, redraw] = useState(0);
   useLayoutEffect(() => log.subscribe(() => redraw(value => value + 1)), [log]);
-  /** What was chosen and is not in the log yet. Trying again appends the same object, so that it is written once. */
-  const [chosen, setChosen] = useState<Prefs & { type: 'prefs' } | null>(null);
-  const newest = useRef(chosen);
+  /** Every change that is not in the log yet, as one: it is on screen from the tap on. */
+  const [open, setOpen] = useState<NewPrefs | null>(null);
+  const newest = useRef<{ open: NewPrefs; event: NewPrefs } | null>(null);
   const [failed, setFailed] = useState(false);
 
-  function save(event: Prefs & { type: 'prefs' }) {
-    newest.current = event;
-    setChosen(event);
+  function save(event: NewPrefs) {
+    const mine = newest.current = { open: newest.current ? joinPrefs(newest.current.open, event) : event, event };
+    setOpen(mine.open);
     setFailed(false);
+    // The log saves what failed before together with what comes after it, so the newest one speaks for all.
     log.append(event).then(() => true, () => false).then(saved => {
-      if (newest.current !== event) return;
-      if (saved) { newest.current = null; setChosen(null); } else setFailed(true);
+      if (newest.current !== mine) return;
+      if (saved) { newest.current = null; setOpen(null); } else setFailed(true);
     });
   }
+  const shown = (change: NewPrefs | null | undefined): Prefs => applyPrefs(latestPrefs(log.lines()), change ?? {});
   return {
-    prefs: chosen ?? latestPrefs(log.lines()),
+    prefs: shown(open),
     change(next: (now: Prefs) => Prefs) {
-      const { programs, minutes, stars } = next(newest.current ?? latestPrefs(log.lines()));
-      save({ type: 'prefs', programs, minutes, stars });
+      const now = shown(newest.current?.open), event = prefsChange(now, next(now));
+      if (event) save(event);
     },
-    /** Null while nothing is wrong. */
-    retry: failed && chosen ? () => save(chosen) : null,
+    /** Null while nothing is wrong. Appends the same object, so that it is written once. */
+    retry: failed ? () => { if (newest.current) save(newest.current.event); } : null,
   };
 }

@@ -6,11 +6,11 @@ import { fakePrivateStore } from '../../../trainer/fakes';
 import { openEventLog } from '../../../trainer/log';
 import { foldLearner } from '../../../trainer/model';
 import { nextPick, programsWithQuestions } from '../../../trainer/picker';
+import { latestPrefs, prefsChange } from '../../../trainer/prefs';
 import type { DeviceLog, NewEvent, Prefs, Program, SetPlan, TrainerIndex } from '../../../trainer/types';
 import { readHistory } from '../skills/history';
 import { lastPlacement, placementLength, unitsOf } from '../welcome/placement';
 import { isNew } from '../welcome/Welcome';
-import { latestPrefs } from './prefs';
 import { resetEvent, standing, total } from './reset';
 
 const registry: Record<string, unknown> = {};
@@ -25,7 +25,7 @@ async function sync(a: DeviceLog, b: DeviceLog) { await a.importLines(b.stored()
 const SET = 'c'.repeat(32);
 const plan = (program: Program): SetPlan => ({ set: SET, mode: 'placement', minutes: 5, program, skills: [] });
 const answer = (n: number, item: string, skill: string, ok: boolean, set = SET): NewEvent => ({ type: 'answer', set, n, item, rev: 1, skill, d: 'm', kind: 'choice', given: 'a', ok, ms: 20_000, why: 'placement' });
-const change = (log: DeviceLog, next: Partial<Prefs>) => log.append({ type: 'prefs', ...latestPrefs(log.lines()), ...next });
+const change = (log: DeviceLog, next: Partial<Prefs>) => { const prefs = latestPrefs(log.lines()); return log.append(prefsChange(prefs, { ...prefs, ...next })!); };
 
 describe('goals', () => {
   it('are the ones of the latest change, on whichever device it was made', async () => {
@@ -37,13 +37,13 @@ describe('goals', () => {
     for (const log of [phone, desk]) expect(latestPrefs(log.lines())).toMatchObject({ stars: ['sat-rw-c-01'], minutes: 20 });
   });
 
-  // ADR 0010 stores all goals in one record. Should it get a record for each, this test is the one to turn round.
-  it('lose the earlier of two changes that neither device had seen, also when it was to another goal', async () => {
+  it('keep both of two changes that neither device had seen, and the later one of the same goal', async () => {
     const phone = await device(1), desk = await device(2);
     await change(phone, { stars: ['sat-rw-c-01'] });
+    await change(phone, { minutes: 10 });
     await change(desk, { minutes: 20 });
     await sync(phone, desk);
-    for (const log of [phone, desk]) expect(latestPrefs(log.lines())).toMatchObject({ stars: [], minutes: 20 });
+    for (const log of [phone, desk]) expect(latestPrefs(log.lines())).toMatchObject({ stars: ['sat-rw-c-01'], minutes: 20 });
   });
 });
 

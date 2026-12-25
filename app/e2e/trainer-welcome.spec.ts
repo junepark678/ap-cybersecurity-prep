@@ -54,7 +54,7 @@ const own = (page: Page, type: string) => page.evaluate(() => [...window.native!
   .then(text => text.trimEnd().split('\n').map(line => JSON.parse(line) as Record).filter(record => record.type === type));
 
 const OTHER = '00000000000000b1';
-const goals = (changes: object = {}) => ({ type: 'prefs', programs: Object.fromEntries(['cy', 'bc', 'sat-rw', 'sat-math'].map(id => [id, { on: true, exam: id === 'sat-rw' ? '2027-03-13' : null }])), minutes: 10, stars: ['sat-rw-c-01'], ...changes });
+const goals = (changes: object = {}) => ({ type: 'prefs', programs: Object.fromEntries(['cy', 'bc', 'sat-rw', 'sat-math'].map(id => [id, { on: true, exam: id === 'sat-rw' ? '2027-03-13' : null }])), minutes: 10, stars: { 'sat-rw-c-01': true }, ...changes });
 const given = (n: number, ok: boolean) => ({ type: 'answer', set: 'ab'.repeat(16), n, item: `sat-rw-i-01-s0${n}`, rev: 1, skill: 'sat-rw-i-01', d: 'e', kind: 'choice', given: 'a', ok, ms: 20_000, why: 'new' });
 /** The records of another device, as they stand in the folder. */
 function folderOf(records: object[], { dev = OTHER, at = NOW - DAY } = {}): [string, string] {
@@ -155,7 +155,7 @@ test('what is chosen on the first page is saved once, as the set starts, and is 
   await expect(question(page, 1)).toBeFocused();
   const saved = await own(page, 'prefs');
   expect(saved).toHaveLength(1);
-  expect(saved[0].programs).toEqual({ cy: { on: false, exam: null }, bc: { on: false, exam: null }, 'sat-rw': { on: true, exam: '2027-03-13' }, 'sat-math': { on: false, exam: null } });
+  expect(saved[0].programs).toEqual({ cy: { on: false }, bc: { on: false }, 'sat-rw': { exam: '2027-03-13' }, 'sat-math': { on: false } });
   expect(await itemNow(page)).toMatch(/^sat-rw|^x-/);
   await page.goBack();
   await expect(asks(page)).toHaveCount(0);
@@ -181,10 +181,12 @@ test('goals that cannot be saved stop the start, and trying again saves them onc
   await start(page).click();
   await expect(notice(page)).toBeVisible();
   await shot('welcome-unsaved-1440x900', 'viewport');
+  // Changing one's mind before the second try is part of it.
+  for (const program of ['cy', 'bc'] as const) await page.getByRole('switch', { name: programNames[program], exact: true }).click();
   await page.evaluate(() => window.native!.fail('append', null));
   await button(page, trainerText.tryAgain).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Question 1');
-  expect((await own(page, 'prefs')).map(({ programs }) => (programs as { bc: object }).bc)).toEqual([{ on: false, exam: null }]);
+  expect((await own(page, 'prefs')).map(({ programs }) => programs)).toEqual([{ cy: { on: false }, bc: { on: true } }]);
 });
 
 for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as const) {
@@ -338,13 +340,13 @@ for (const [where, size] of [['phone', PHONE_SIZE], ['desk', DESK_SIZE]] as cons
     await shot(name('stars'), 'viewport');
     await expect.poll(() => own(page, 'prefs')).toHaveLength(1);
     const [mine] = await own(page, 'prefs');
-    expect(mine).toMatchObject({ minutes: 10, programs: goals().programs });
-    expect(mine.stars).toHaveLength(2);
+    expect(Object.values(mine.stars as object), 'the one star, and nothing else').toEqual([true]);
+    expect([mine.minutes, mine.programs]).toEqual([undefined, undefined]);
     // It is in the folder, for the other device to read.
     await page.clock.fastForward(MINUTE);
     await expect.poll(() => page.evaluate(id => [...window.native!.shared.values()].join('').includes(id), String(mine.id))).toBe(true);
     // Later, the other device takes both stars away.
-    await page.evaluate(([path, text]) => { window.native!.shared.set(path, text); }, folderOf([...LAPTOP, goals({ stars: [], t: NOW + 10 * MINUTE })]));
+    await page.evaluate(([path, text]) => { window.native!.shared.set(path, text); }, folderOf([...LAPTOP, goals({ stars: { 'sat-rw-c-01': false, ...Object.fromEntries(Object.keys(mine.stars as object).map(skill => [skill, false])) }, t: NOW + 10 * MINUTE })]));
     await page.clock.fastForward(MINUTE);
     await expect(starred).toHaveCount(0);
   });

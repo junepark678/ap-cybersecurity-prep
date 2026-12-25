@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The Trainer's commands in the real development AppImage (ADR 0010 section 3.7): the message fallback under the
 // unchanged policy, the private store, the GTK folder chooser, the folder, and what survives a relaunch from another
-// AppDir. Then a learner's first answer through the screens themselves, over a restart. Run it beside smoke.mjs, under Xvfb and a D-Bus session bus; `tools/desktop-linux.sh smoke` does.
+// AppDir. Then a learner's first answer through the screens themselves, over a restart, and the file of answers saved to Downloads. Run it beside smoke.mjs, under Xvfb and a D-Bus session bus; `tools/desktop-linux.sh smoke` does.
 //
 //   node desktop-smoke/trainer.mjs --appdir <extracted AppImage> --webkit-driver <wrapper> [--artifacts-dir <dir>]
 //
@@ -331,6 +331,23 @@ async function main() {
     await heading('Question 2');
     assert.deepEqual(answersOnDisk(), answered);
     assert.deepEqual(await call('trainer_folder_status'), { state: 'off', label: null });
+  });
+
+  await check('trainer.journey-export', async () => {
+    await click(button('Leave'));
+    await heading('Trainer');
+    await click(button('Skills'));
+    await click(button('Activity'));
+    await click(button('Save to Downloads'));
+    // The shell's stage in Downloads is hidden, and the file appears under its public name only when it is whole.
+    const saved = () => readdirSync(profile.downloads).filter((name) => !name.startsWith('.'));
+    await until(() => saved().length, 'the file in Downloads');
+    const [name, ...others] = saved();
+    assert.match(name, /^trainer-log-\d{4}-\d{2}-\d{2}\.jsonl$/);
+    assert.deepEqual(others, []);
+    const own = join(profile.dataFolder, 'trainer/own');
+    const log = readdirSync(own).sort().map((file) => readFileSync(join(own, file), 'utf8')).join('');
+    assert.equal(readFileSync(join(profile.downloads, name), 'utf8'), log);
   });
 
   await check('trainer.no-page-error', async () => {

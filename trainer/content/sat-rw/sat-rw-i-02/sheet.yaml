@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-i-02
-rev: 1
+rev: 2
 title: Inferences
 minutes: 5
 key_idea:
@@ -10,7 +10,11 @@ key_idea:
 worked:
   - prompt:
       - {type: paragraph, text: "Every spring the side of a pond under the willows loses its ice about a week after the open side. The two sides are equally deep, and no stream or pipe enters at either end. This suggests that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text? shade from the willows slows the thawing of that side. / the willows keep the water colder all through the year. / the open side is much shallower than the shaded one. / the willows were planted where ice was known to last."}
+      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "1. shade from the willows slows the thawing of that side"}
+      - {type: paragraph, text: "2. the willows keep the water colder all through the year"}
+      - {type: paragraph, text: "3. the open side is much shallower than the shaded one"}
+      - {type: paragraph, text: "4. the willows were planted where ice was known to last"}
     steps:
       - do: [{type: paragraph, text: "List what is the same: depth and inflow."}]
         why: "Ruling out other differences is how the text points at one."
@@ -18,10 +22,14 @@ worked:
         why: "The conclusion has to use this difference."
       - do: [{type: paragraph, text: "Test each choice. “All through the year” goes past a fact about spring. “Shallower” contradicts the equal depth. The planting could be true or false with every fact unchanged."}]
         why: "One goes too far, one is ruled out and one is a guess."
-    answer: [{type: paragraph, text: "shade from the willows slows the thawing of that side."}]
+    answer: [{type: paragraph, text: "shade from the willows slows the thawing of that side"}]
   - prompt:
       - {type: paragraph, text: "An app’s makers noticed that users who had switched on a daily reminder practiced more than users who had not. They then switched the reminder on for a randomly chosen half of new users. That half practiced no more than the other half. This suggests that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text? the users who chose reminders were already keener to practice. / reminders will raise practice once users have had more time. / reminders put people off practicing with the app. / keen users find daily reminders annoying."}
+      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "1. the users who chose reminders were already keener to practice"}
+      - {type: paragraph, text: "2. reminders will raise practice once users have had more time"}
+      - {type: paragraph, text: "3. reminders put people off practicing with the app"}
+      - {type: paragraph, text: "4. keen users find daily reminders annoying"}
     steps:
       - do: [{type: paragraph, text: "Ask what the second step changed: the makers, not the users, decided who got the reminder."}]
         why: "Random halves are alike in keenness, so only the reminder differs."
@@ -29,11 +37,11 @@ worked:
         why: "The reminder itself did not add practice, so something else explains the first gap."
       - do: [{type: paragraph, text: "Test each choice. Waiting for more time holds on to the idea just tested. “Put people off” would mean less practice, not equal. Nothing shows what keen users find annoying."}]
         why: "A surprising result has to change the conclusion, and only so far as it reaches."
-    answer: [{type: paragraph, text: "the users who chose reminders were already keener to practice."}]
+    answer: [{type: paragraph, text: "the users who chose reminders were already keener to practice"}]
 traps:
   - id: one-step-further
     wrong: "Stretching a finding to a cause, amount or general rule that the facts do not reach."
-    right: "Stop where the evidence stops. Check words like “all”, “never” and “the only”."
+    right: "Stop where the evidence stops. Check words like “all,” “never” and “the only.”"
   - id: reverses
     wrong: "Choosing a claim that one of the stated facts counts against."
     right: "Test the choice against every fact given, especially the ones you read quickly."
