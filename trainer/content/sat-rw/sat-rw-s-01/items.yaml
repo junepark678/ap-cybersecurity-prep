@@ -1441,3 +1441,183 @@ items:
     explanation: [{type: paragraph, text: "There is only one fat meant, already named as “The fat in chocolate.” Its second name is extra, so it takes a pair of commas."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-s-01-s81
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Most paints dry by giving off water or solvent. Traditional lacquer, made from the sap of a tree, does nearly the reverse and hardens by taking moisture ______ a craftsperson may set a freshly coated bowl in a damp cupboard to dry."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "in, so"}], feedback: "A comma followed by “so” joins two complete sentences and shows that the second follows from the first."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "in, therefore,"}], feedback: "“Therefore” gives the right sense but cannot join two sentences, with or without commas.", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "in, consequently"}], feedback: "“Consequently” is not a joining word, so only a comma holds the two sentences together.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "in"}], feedback: "With nothing at all between them, the two sentences run together.", trap: weak-join}
+    explanation: [{type: paragraph, text: "Lacquer “hardens” and a craftsperson “may set” are two full clauses. “So” can join them after a comma; “therefore” and “consequently” cannot."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s82
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A cranberry harvest can look like a flood, because it is one. The grower works in stages: first, water is let into the bog until the vines, buoyed up, stand ______ next, a machine with a turning reel wades through, knocking the ripe berries loose; and finally, long floating barriers draw the red mass in toward a pump."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "upright, next"}], feedback: "Another comma cannot be told apart from the ones inside each stage, and the later stages are divided by a semicolon."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "upright: next"}], feedback: "A colon would offer what follows as an explanation of the vines standing up, but it is the second stage.", trap: stray-mark}
+        - {id: c, correct: true, content: [{type: paragraph, text: "upright; next"}], feedback: "Each stage has commas of its own, so semicolons mark where one stage ends and the next begins."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "upright next"}], feedback: "Run together, the vines seem to “stand upright next” to something."}
+    explanation: [{type: paragraph, text: "The list of stages is already full of commas, and the break before “and finally” shows that semicolons divide one stage from another."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s83
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A pinhole camera manages without the part that most cameras are built ______ a lens. A small round hole in one side of a dark box is enough to throw a picture onto the other side."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "around; a"}], feedback: "A semicolon needs a complete sentence after it, and “a lens” is only a name.", trap: false-stop}
+        - {id: b, correct: false, content: [{type: paragraph, text: "around. A"}], feedback: "After a period, “a lens” stands alone as a fragment.", trap: false-stop}
+        - {id: c, correct: false, content: [{type: paragraph, text: "around a"}], feedback: "Run together, the sentence says that cameras are built around a lens and never says what the pinhole camera manages without.", trap: weak-join}
+        - {id: d, correct: true, content: [{type: paragraph, text: "around: a"}], feedback: "The words before the mark are a complete sentence that points to “the part,” and the colon names it."}
+    explanation: [{type: paragraph, text: "“The part that most cameras are built around” leaves the reader waiting to hear its name. A colon delivers it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s84
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "An insect in amber can look as if it had been trapped yesterday, with every hair on its legs and every vein in its wings in place. Looks mislead. What a researcher often finds on cutting into such a piece is only a thin, dark husk—the muscles and organs having shrunk or decayed long ______ sitting inside a hollow that has kept the animal’s outline exactly."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "ago, sitting"}], feedback: "A comma cannot close what a dash opened, so it is the organs that seem to be “sitting” in the hollow.", trap: broken-pair}
+        - {id: b, correct: true, content: [{type: paragraph, text: "ago—sitting"}], feedback: "The aside about the muscles and organs closes with a second dash, and “sitting” goes back to describing the husk."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "ago sitting"}], feedback: "Without a closing dash, the aside runs on and “long ago sitting” makes no sense.", trap: broken-pair}
+        - {id: d, correct: false, content: [{type: paragraph, text: "ago; sitting"}], feedback: "The words after the semicolon have no subject or main verb.", trap: false-stop}
+    explanation: [{type: paragraph, text: "“Sitting inside a hollow” belongs to the husk, not to the organs that are gone. The dash that set off the organs must be matched before the sentence returns to the husk."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s85
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A road sign has to be read in a glance, often in rain and from a moving car. A place name set all in capitals fills a plain rectangle, whatever it happens to say. The same name in mixed lettering, with its tall strokes and hanging tails, has a ragged outline of its ______ a driver who already knows the name can often pick it out before every letter is clear."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "own; by contrast, a"}], feedback: "This sets the driver’s recognizing the name against the outline, though it is a result of the outline.", trap: weak-join}
+        - {id: b, correct: false, content: [{type: paragraph, text: "own, by contrast, a"}], feedback: "Commas around “by contrast” cannot join two complete sentences.", trap: weak-join}
+        - {id: c, correct: false, content: [{type: paragraph, text: "own by contrast, a"}], feedback: "One comma after “contrast” leaves two sentences joined by a comma alone.", trap: weak-join}
+        - {id: d, correct: true, content: [{type: paragraph, text: "own, by contrast; a"}], feedback: "The ragged outline is what contrasts with the plain rectangle, so “by contrast” ends that sentence."}
+    explanation: [{type: paragraph, text: "The contrast is between capitals and mixed lettering. What follows the outline is its consequence, so “by contrast” stays before the semicolon."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s86
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Vanilla comes from an orchid whose flower opens for only a few hours. Where the vine is grown far from the forests it came from, people have to pollinate each flower by ______ a sliver of bamboo or a toothpick, the worker lifts a little flap and presses the parts of the flower together."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "hand, with"}], feedback: "The pause sounds natural, but a comma alone cannot join “people have to pollinate” to “the worker lifts.”", trap: weak-join}
+        - {id: b, correct: true, content: [{type: paragraph, text: "hand. With"}], feedback: "A period ends the sentence about who does the pollinating, and a new one tells how."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "hand with"}], feedback: "Run together, people seem to pollinate by “hand with a sliver of bamboo,” and then a second sentence crashes in.", trap: weak-join}
+        - {id: d, correct: false, content: [{type: paragraph, text: "hand, thus with"}], feedback: "“Thus” is not a joining word, so two sentences still meet at a comma.", trap: weak-join}
+    explanation: [{type: paragraph, text: "The toothpick phrase belongs to the sentence about the worker. A complete sentence ends at “hand,” and it needs a full stop."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s87
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A piano cannot have every interval perfectly pure in every key. Tuners get around this with a compromise. Narrowing each fifth by a sliver (too little for most listeners to ______ spreads the unavoidable error evenly, so that no key sounds much worse than any other."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "notice), spreads"}], feedback: "Take out the aside and this leaves a comma between the subject and “spreads.”", trap: stray-mark}
+        - {id: b, correct: false, content: [{type: paragraph, text: "notice, spreads"}], feedback: "A comma cannot close the parenthesis opened before “too little.”", trap: broken-pair}
+        - {id: c, correct: true, content: [{type: paragraph, text: "notice) spreads"}], feedback: "The parenthesis closes, and the subject, “Narrowing each fifth by a sliver,” goes straight on to its verb."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "notice) it spreads"}], feedback: "“It” gives the verb a second subject and leaves “Narrowing each fifth” with nothing to do."}
+    explanation: [{type: paragraph, text: "Remove the parenthesis and read “Narrowing each fifth by a sliver spreads the error.” No comma or extra subject belongs there."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s88
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A pika, a small relative of the rabbit, does not sleep through the mountain winter. All summer it gathers mouthfuls of grass and ______ them into heaps under the boulders, where they will feed it when snow covers the meadow."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "flowers and packs"}], feedback: "One subject, “it,” has two verbs, “gathers” and “packs,” joined by “and” with no mark."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "flowers, and packs"}], feedback: "No new subject follows “and,” so no comma separates the second verb from the first.", trap: stray-mark}
+        - {id: c, correct: false, content: [{type: paragraph, text: "flowers and, packs"}], feedback: "The pause has landed between “and” and the verb it introduces.", trap: stray-mark}
+        - {id: d, correct: false, content: [{type: paragraph, text: "flowers; and packs"}], feedback: "What follows the semicolon has a verb but no subject.", trap: false-stop}
+    explanation: [{type: paragraph, text: "The pika both gathers and packs. Two verbs with one subject need no mark between them."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s89
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A glass vessel fresh from the blowpipe looks finished, but it is in danger. Unless it is cooled very slowly, in an oven whose heat is lowered by small steps over many hours, or even over days in the case of a thick ______ the outer skin stiffens and shrinks while the inside is still soft, and the strain left behind can crack the piece weeks later on a quiet shelf."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "bowl. The"}], feedback: "The words so far are long and full of detail, but “Unless” leaves them waiting for a main clause.", trap: false-stop}
+        - {id: b, correct: false, content: [{type: paragraph, text: "bowl; the"}], feedback: "A semicolon needs a complete sentence before it, and an “Unless” clause is not one.", trap: false-stop}
+        - {id: c, correct: true, content: [{type: paragraph, text: "bowl, the"}], feedback: "Everything from “Unless” to “bowl” states a condition, and a comma leads from it to the main clause."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "bowl the"}], feedback: "With no mark, “a thick bowl the outer skin” runs the condition into what follows from it."}
+    explanation: [{type: paragraph, text: "The sentence opens with “Unless,” so its first complete statement is “the outer skin stiffens and shrinks.” A comma closes the long condition before it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-s-01-s90
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A wall built without mortar stands by weight and fit alone, and most of the skill lies in knowing which stone to save. The stones that a good builder refuses to use up on an ordinary course and instead sets aside until the wall has risen to the height where its two faces most need tying ______ the long ones, which can reach clean through from one side to the other."}]
+    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "together are"}], feedback: "The long subject, from “The stones” to “together,” goes straight to its verb."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "together, are"}], feedback: "A breath is welcome after so long a subject, but no single comma may part it from “are.”", trap: stray-mark}
+        - {id: c, correct: false, content: [{type: paragraph, text: "together; are"}], feedback: "Nothing before this point has given “The stones” a verb, so no sentence has ended.", trap: false-stop}
+        - {id: d, correct: false, content: [{type: paragraph, text: "together: are"}], feedback: "A colon needs a complete sentence before it, and the subject is still waiting for its verb.", trap: stray-mark}
+    explanation: [{type: paragraph, text: "The verbs “refuses” and “sets aside” belong to the clause that describes the stones. The stones’ own verb is “are,” and nothing comes between."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
