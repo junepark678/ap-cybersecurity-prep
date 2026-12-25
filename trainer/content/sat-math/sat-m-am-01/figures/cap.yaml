@@ -1,0 +1,8 @@
+schema_version: 1
+id: cap
+kind: function-graph
+title: Graph of a parabola
+window: {x: [-3, 5], y: [-6, 6]}
+grid: {step: 1}
+curves:
+  - {id: curve, expr: '-(x-1)^2+4', domain: [-2, 4]}
