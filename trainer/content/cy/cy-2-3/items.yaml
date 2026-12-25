@@ -564,16 +564,16 @@ items:
     - {n: 2, text: '12:09 stranger seen at the desk'}
     - {n: 3, text: '12:17 screen locks by itself'}
   stem:
-  - {type: paragraph, text: 'For how many minutes was the screen open after the worker had left?'}
+  - {type: paragraph, text: 'For how many minutes did the screen stay open once the stranger was there?'}
   answer:
     kind: numeric
-    accept: ['15']
+    accept: ['8']
     tolerance: null
     entry: plain
     unit: null
     near:
     - {value: '7', feedback: 'That is how long the desk was empty before the stranger came. The screen stayed open until 12:17.'}
-    - {value: '8', feedback: 'That counts from the stranger’s arrival. The screen was open from 12:02, when the worker left.'}
+    - {value: '15', feedback: 'That counts from 12:02, when the worker left. The stranger came at 12:09.'}
   explanation:
   - {type: paragraph, text: 'A timer leaves the session open for its whole run. Locking on leaving closes that gap at once.'}
   origin: {kind: authored, author: sonnet-5.6}

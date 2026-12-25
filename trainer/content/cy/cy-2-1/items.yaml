@@ -1451,20 +1451,20 @@ items:
     lo: [2.1.E]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A server worth $8,000 is broken into about three times a year, at about $400 a time. An alarm that would stop this costs $600 a year. A colleague says it is not worth buying, since $600 is more than a break-in costs.'}
+  - {type: paragraph, text: 'A server worth $8,000 is broken into about four times a year, at about $400 a time. An alarm that would stop this costs $600 a year. A colleague says it is not worth buying, since $600 is more than a break-in costs.'}
   stem:
   - {type: paragraph, text: 'By how many dollars a year does buying the alarm come out ahead?'}
   answer:
     kind: numeric
-    accept: ['600']
+    accept: ['1000']
     tolerance: null
     entry: plain
     unit: null
     near:
     - {value: '200', feedback: 'That sets the price against one break-in. The alarm is paid by the year and covers a year of them.'}
-    - {value: '1200', feedback: 'That is the loss the alarm prevents in a year, before its price is taken off.'}
+    - {value: '1600', feedback: 'That is the loss the alarm prevents in a year, before its price is taken off.'}
   explanation:
-  - {type: paragraph, text: 'A year of break-ins is expected to cost $1,200 and the alarm $600. A control is cost-effective when it costs less than the loss expected over the same period.'}
+  - {type: paragraph, text: 'A year of break-ins is expected to cost $1,600 and the alarm $600. A control is cost-effective when it costs less than the loss expected over the same period.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-1-s35
