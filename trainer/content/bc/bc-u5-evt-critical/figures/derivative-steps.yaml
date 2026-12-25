@@ -1,0 +1,32 @@
+schema_version: 1
+id: derivative-steps
+kind: derivative-graph
+title: Graph of the derivative of f
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - -3
+  - 3
+grid:
+  step: 1
+describe: vertices
+curves:
+- id: d
+  data:
+  - - 0
+    - 2
+  - - 2
+    - 2
+  - - 4
+    - -2
+  - - 6
+    - -2
+  - - 8
+    - 2
+  label:
+    text: y = f′(x)
+    x: '4.4'
+    y: '1.4'
+    anchor: start
