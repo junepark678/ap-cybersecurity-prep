@@ -15,6 +15,18 @@ describe('the Trainer history', () => {
     expect(nav.back()).toBe(false);
   });
 
+  it('goes back from Sync to Settings, or to Start when its notice opened it', () => {
+    const nav = createTrainerNav();
+    nav.go('settings');
+    nav.go('sync');
+    nav.back();
+    expect(nav.place()).toBe('settings');
+    nav.go('start');
+    nav.go('sync');
+    nav.back();
+    expect(nav.place()).toBe('start');
+  });
+
   it('leaves for Home once from Start, where there is a Home', () => {
     let left = 0;
     const nav = createTrainerNav(() => { left += 1; });
