@@ -18,7 +18,7 @@ from collections.abc import Callable
 from fractions import Fraction
 from random import Random
 
-from apcy.trainer import mathread, mathwrite
+from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
     Draft,
@@ -194,67 +194,108 @@ def _which_function(rng: Random) -> Draft:
     if s == r:
         raise Reject("two different numbers")
 
-    def option(body: str) -> list:
-        return c.shown(f"{name}({var}) = {body}")
+    def rule(body: str) -> str:
+        return f"{name}({var}) = {body}"
 
     if rising:
-        options = (
-            Option(
-                option(f"{r}{var} + {s}"),
-                "The rate multiplies the time, and the starting amount is added once.",
-                True,
-            ),
-            Option(
-                option(f"{s}{var} + {r}"),
+        key = rule(f"{r}{var} + {s}")
+        why = "The rate multiplies the time, and the starting amount is added once."
+        mistakes = [
+            (
+                rule(f"{s}{var} + {r}"),
                 f"Here {s} is gained again and again. It is only the starting amount.",
-                trap="rate-start",
+                "rate-start",
             ),
-            Option(
-                option(f"{r}{var} - {s}"),
+            (
+                rule(f"{r}{var} - {s}"),
                 f"The starting amount is already there, so {s} is added.",
-                trap="lost-sign",
+                "lost-sign",
             ),
-            Option(
-                option(rf"\left({r} + {s}\right){var}"),
+            (
+                rule(rf"\left({r} + {s}\right){var}"),
                 f"This makes the starting {s} arrive again with every one of the {units}.",
-                trap="rate-start",
+                "rate-start",
             ),
-        )
+            (
+                rule(f"{r}{var}"),
+                f"The starting {s} was left out: at time 0 this gives nothing.",
+                "partial-step",
+            ),
+            (
+                rule(rf"{r}\left({var} + {s}\right)"),
+                f"This multiplies the starting amount by {r} as well.",
+                "rate-start",
+            ),
+            (
+                rule(f"{var} + {s}"),
+                f"This adds 1 for each unit of time, not {r}.",
+                "partial-step",
+            ),
+            (
+                rule(f"{s}{var} - {r}"),
+                f"{s} and {r} have changed places, and the {r} is taken off instead of added.",
+                "rate-start",
+            ),
+            (
+                rule(rf"{s}\left({var} + {r}\right)"),
+                f"This gains {s} in each unit of time. {s} is what there is at the start.",
+                "rate-start",
+            ),
+        ]
     else:
-        options = (
-            Option(
-                option(f"{s} - {r}{var}"),
-                "Start with the first amount and take off the rate for each unit of time.",
-                True,
-            ),
-            Option(
-                option(f"{r} - {s}{var}"),
+        key = rule(f"{s} - {r}{var}")
+        why = "Start with the first amount and take off the rate for each unit of time."
+        mistakes = [
+            (
+                rule(f"{r} - {s}{var}"),
                 f"Here {r} is the start and {s} is lost each time. They are the other way round.",
-                trap="rate-start",
+                "rate-start",
             ),
-            Option(
-                option(f"{s} + {r}{var}"),
+            (
+                rule(f"{s} + {r}{var}"),
                 "The amount goes down, so the rate is taken away.",
-                trap="lost-sign",
+                "lost-sign",
             ),
-            Option(
-                option(rf"\left({s} - {r}\right){var}"),
+            (
+                rule(rf"\left({s} - {r}\right){var}"),
                 f"This gives nothing at the start, when there should be {s}.",
-                trap="rate-start",
+                "rate-start",
             ),
-        )
+            (
+                rule(f"{r}{var} - {s}"),
+                "The two terms are the wrong way round: this starts below zero.",
+                "lost-sign",
+            ),
+            (rule(f"{s} - {var}"), f"This takes 1 for each unit of time, not {r}.", "partial-step"),
+            (
+                rule(rf"{s} - {r}\left({var} + 1\right)"),
+                "This has already taken one unit of time off at the start.",
+                "partial-step",
+            ),
+            (
+                rule(f"{r} + {s}{var}"),
+                f"This starts at {r} and gains {s}. It should start at {s} and lose {r}.",
+                "rate-start",
+            ),
+            (
+                rule(f"{s}{var} - {r}"),
+                f"{s} is the starting amount, so it does not multiply the time.",
+                "rate-start",
+            ),
+        ]
     return Draft(
         stem=[
             paragraph(opening.format(s=s, r=r)),
-            paragraph(rf"Which function \({name}\) gives {asked} after \({var}\) {units}?"),
+            paragraph(rf"The function \({name}\) gives {asked} after \({var}\) {units}."),
+            paragraph("Which equation defines this function?"),
         ],
-        answer=Choices(options),
+        answer=distract.choices(key, mistakes, why=why, show=c.shown, rng=rng),
         explanation=[
             paragraph(
                 f"At the start the amount is {s}, and it {'rises' if rising else 'falls'} by {r} "
                 "for each unit of time:"
             ),
-            math(f"{name}({var}) = " + (f"{r}{var} + {s}" if rising else f"{s} - {r}{var}"), True),
+            math(key, display=True),
         ],
         identity=f"story {name} {s} {r}",
     )
@@ -310,44 +351,43 @@ def _two_values(rng: Random) -> Draft:
 
 
 def _table_function(rng: Random) -> Draft:
-    # The wrong slope is the smaller number in half the draws, so size says nothing.
-    smaller_wrong = rng.random() < 0.5
     m, b = c.nonzero(rng, -8, 8), c.nonzero(rng, -12, 12)
-    if abs(m) < (3 if smaller_wrong else 2):
-        raise Reject("a slope that shows")
-    x0 = rng.randint(1, 4)
-    step = rng.randint(2, min(4, abs(m) - 1) if smaller_wrong else 4)
+    x0, step = rng.randint(1, 4), rng.randint(2, 4)
     inputs = [x0 + step * i for i in range(3)]
     first = m * x0 + b
-    smaller_first = rng.random() < 0.5
-    if not first or first == b or (abs(first) < abs(b)) != smaller_first:
-        raise Reject("a start that differs")
+    if abs(m) < 2 or step == m or not first or first == b:
+        raise Reject("a slope and a start that show")
     wide = m * step
-
-    def option(slope: int, constant: int, feedback: str, correct=False, trap=None) -> Option:
-        return Option(c.shown(_rule("f", slope, constant)), feedback, correct, trap)
-
-    if smaller_wrong:
-        wrong = step
-        told = f"{step} is how far x moves between rows. Divide the change in f by it."
-    else:
-        wrong = wide
-        told = f"The change in f is {wide} for every {step} units of x, so divide."
-    trap = "partial-step"
     start = f"{first} is f({x0}), not the value at 0."
+    change = f"The change in f is {wide} for every {step} units of x, so divide."
+    across = f"{step} is how far x moves between rows. Divide the change in f by it."
+    turned = "The slope is upside down: it is the change in f over the change in x."
+
+    def rule(slope, constant: int) -> str:
+        return _rule("f", slope, constant)
+
+    mistakes = [
+        (rule(wide, b), change, "partial-step"),
+        (rule(m, first), start, "rate-start"),
+        (rule(wide, first), f"{change} Also, {start}", "partial-step"),
+        (rule(step, b), across, "partial-step"),
+        (rule(step, first), f"{across} Also, {start}", "partial-step"),
+        (rule(-m, b), "The sign of the slope is turned round.", "lost-sign"),
+        (rule(Fraction(1, m), b), turned, "input-output"),
+        (rule(Fraction(1, m), first), f"{turned} Also, {start}", "input-output"),
+    ]
     return Draft(
         stem=[
             paragraph(r"The table gives values of the linear function \(f\)."),
             table([r"\(x\)", r"\(f(x)\)"], [[rf"\({x}\)", rf"\({m * x + b}\)"] for x in inputs]),
             paragraph(r"Which equation defines \(f\)?"),
         ],
-        answer=Choices(
-            (
-                option(m, b, "Every row of the table fits this rule.", True),
-                option(wrong, b, told, trap=trap),
-                option(m, first, start, trap="rate-start"),
-                option(wrong, first, f"{told} Also, {start}", trap=trap),
-            )
+        answer=distract.choices(
+            rule(m, b),
+            mistakes,
+            why="Every row of the table fits this rule.",
+            show=c.shown,
+            rng=rng,
         ),
         explanation=[
             paragraph(
@@ -359,7 +399,7 @@ def _table_function(rng: Random) -> Draft:
                 rf"\({first} - {c.paren(m)} \cdot {x0} = {b}\)."
             ),
         ],
-        identity=f"table {m} {b} {x0} {step} {wrong}",
+        identity=f"table {m} {b} {x0} {step}",
     )
 
 
@@ -894,7 +934,7 @@ def _judge_story(q: Printed) -> list[str]:
     start, rate = map(int, re.findall(r"\d+", opening))
     way = {"pumped in": 1, "added": 1, "climbs": 1, "burns down": -1, "loses": -1}
     (step,) = [sign * rate for words, sign in way.items() if words in opening]
-    (var,) = re.findall(r"after \\\(([a-z])\\\) ", q.stem[-1]["text"])
+    (var,) = re.findall(r"after \\\(([a-z])\\\) ", q.stem[-2]["text"])
     right = []
     for ident, content in q.options:
         (tex,) = formulas(content)
@@ -920,7 +960,7 @@ def solve_rule(q: Printed):
     asked = c.question(q)
     spans = formulas(q.stem)
     text = q.stem[-1]["text"]
-    if text.startswith("Which function"):
+    if text == "Which equation defines this function?":
         return _judge_story(q)
     if text == r"Which equation defines \(f\)?":
         return _judge_table(q)
@@ -1053,7 +1093,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_rule,
         solve_rule,
-        est_seconds=75,
+        est_seconds={"easy": 45, "medium": 75, "hard": 105},
         author=AUTHOR,
     ),
     Template(
@@ -1062,7 +1102,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_reading,
         solve_reading,
-        est_seconds=75,
+        est_seconds={"easy": 45, "medium": 75, "hard": 105},
         author=AUTHOR,
     ),
 ]

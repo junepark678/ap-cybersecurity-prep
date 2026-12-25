@@ -606,7 +606,8 @@ def _meaning(rng: Random) -> Draft:
         stem=[
             paragraph(opening.format(x=r"\(x\)", y=r"\(y\)", total=total)),
             math(f"{p}x + {q}y = {total}", display=True),
-            paragraph(rf"What does \({part[asked]}\) represent in this equation?"),
+            paragraph(rf"One part of this equation is \({part[asked]}\)."),
+            paragraph("What does that part represent?"),
         ],
         answer=Choices(
             tuple(
@@ -1028,9 +1029,7 @@ def _judge_meaning(q: Printed) -> list[str]:
     left, side = mathread.read_equation(equation)
     a, b, k = c.linear_form(left, side, ("x", "y"))
     total = -k
-    part = re.fullmatch(
-        r"What does \\\((\w+)\\\) represent in this equation\?", q.stem[-1]["text"]
-    )[1]
+    part = re.fullmatch(r"One part of this equation is \\\((\w+)\\\)\.", q.stem[-2]["text"])[1]
     names = re.search(r"sold \\\(x\\\) (.+) and \\\(y\\\) (.+) for \$(\d+) in all\.", opening)
     if int(names[3]) != total:
         raise ValueError("the story and the equation give different totals")
@@ -1132,7 +1131,7 @@ def solve_story(q: Printed):
             raise ValueError("the coordinate and the intercept differ")
         a, b, k = _coefficients(spans[0])
         return -k / (a if found[1] == "x" else b)
-    if text.startswith(r"What does \("):
+    if text == "What does that part represent?":
         return _judge_meaning(q)
     if text.startswith("If the number of "):
         return _solve_trade(q)
@@ -1152,7 +1151,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_graph,
         solve_graph,
-        est_seconds=80,
+        est_seconds={"easy": 50, "medium": 80, "hard": 110},
         author=AUTHOR,
     ),
     Template(
@@ -1161,7 +1160,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_story,
         solve_story,
-        est_seconds=80,
+        est_seconds={"easy": 50, "medium": 80, "hard": 110},
         author=AUTHOR,
     ),
 ]

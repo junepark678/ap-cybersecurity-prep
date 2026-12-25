@@ -19,7 +19,7 @@ from fractions import Fraction
 from functools import partial
 from random import Random
 
-from apcy.trainer import mathread, mathwrite
+from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
     Choices,
     Draft,
@@ -145,9 +145,43 @@ def _fee_model(rng: Random) -> Draft:
         raise Reject("two different charges")
     total = fixed + each * n
 
-    def option(coefficient: int, constant: int) -> list:
-        return c.shown(f"{mathwrite.linear(coefficient, constant, v)} = {total}")
+    def equation(left: str) -> str:
+        return f"{left} = {total}"
 
+    def linear(coefficient: int, constant: int) -> str:
+        return equation(mathwrite.linear(coefficient, constant, v))
+
+    mistakes = [
+        (
+            linear(fixed, each),
+            f"Here ${fixed} is charged again and again. It is charged once.",
+        ),
+        (
+            linear(each, -fixed),
+            "The fee is part of what the customer paid, so it is added, not taken off.",
+            "lost-sign",
+        ),
+        (
+            linear(fixed, -each),
+            f"Both charges are misplaced: ${each} repeats and ${fixed} is added once.",
+            "lost-sign",
+        ),
+        (
+            equation(rf"\left({each} + {fixed}\right){v}"),
+            f"This charges both amounts again and again. ${fixed} is paid only once.",
+            "partial-step",
+        ),
+        (
+            equation(f"{each}{v}"),
+            f"The ${fixed} fee was left out. It is part of what was paid.",
+            "partial-step",
+        ),
+        (
+            equation(rf"{each}\left({v} + {fixed}\right)"),
+            f"This charges ${each} on the fee too. The fee is added once, as it is.",
+            "partial-step",
+        ),
+    ]
     return Draft(
         stem=[
             paragraph(
@@ -155,30 +189,14 @@ def _fee_model(rng: Random) -> Draft:
                 f"${total} in all."
             ),
             paragraph(rf"Let \({v}\) be the number of {counted}."),
-            paragraph(rf"Which equation can be used to find \({v}\)?"),
+            paragraph("Which equation represents this situation?"),
         ],
-        answer=Choices(
-            (
-                Option(
-                    option(each, fixed),
-                    "The charge that repeats multiplies the variable, and the fee is added once.",
-                    True,
-                ),
-                Option(
-                    option(fixed, each),
-                    f"Here ${fixed} is charged again and again. It is charged once.",
-                ),
-                Option(
-                    option(each, -fixed),
-                    "The fee is part of what the customer paid, so it is added, not taken off.",
-                    trap="lost-sign",
-                ),
-                Option(
-                    c.shown(rf"\left({each} + {fixed}\right){v} = {total}"),
-                    f"This charges both amounts again and again. ${fixed} is paid only once.",
-                    trap="partial-step",
-                ),
-            )
+        answer=distract.choices(
+            linear(each, fixed),
+            mistakes,
+            why="The charge that repeats multiplies the variable, and the fee is added once.",
+            show=c.shown,
+            rng=rng,
         ),
         explanation=[
             paragraph(f"The repeating charge is ${each}, and ${fixed} is paid once:"),
@@ -996,7 +1014,7 @@ def solve_solve(q: Printed):
         r"If this equation is true, what is the value of \\\((.+)\\\)\?", asked
     ):
         return _expression(found[1], c.only([c.solve_one(equations[0])]))
-    if re.fullmatch(r"Which equation can be used to find \\\([a-z]\\\)\?", asked):
+    if asked == "Which equation represents this situation?":
         return _judge_fee(q)
     if found := re.fullmatch(r"What is the value of \\\((x [+-] \d+)\\\)\?", asked):
         return _expression(found[1], c.only([c.solve_one(equations[0])]))
@@ -1063,7 +1081,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_solve,
         solve_solve,
-        est_seconds=75,
+        est_seconds={"easy": 45, "medium": 75, "hard": 105},
         author=AUTHOR,
     ),
     Template(
@@ -1072,7 +1090,7 @@ TEMPLATES = [
         ("easy", "medium", "hard"),
         draw_special,
         solve_special,
-        est_seconds=75,
+        est_seconds={"easy": 45, "medium": 75, "hard": 105},
         author=AUTHOR,
     ),
 ]
