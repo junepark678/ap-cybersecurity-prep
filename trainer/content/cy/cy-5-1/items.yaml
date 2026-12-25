@@ -884,7 +884,7 @@ items:
     explanation:
       - {type: paragraph, text: "Overflow is decided by the entry compared with its own buffer, not by how long the entry is."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_1:s23"}
 
   - id: cy-5-1-s24
     rev: 1
@@ -999,7 +999,7 @@ items:
     explanation:
       - {type: paragraph, text: "Stored script affects everyone who loads the page between the saving and the removal."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_1:s26"}
 
   - id: cy-5-1-s27
     rev: 1
@@ -1063,7 +1063,7 @@ items:
     explanation:
       - {type: paragraph, text: "Each ../ climbs one level: from public to docs, to help, to srv, and then to the root."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_1:s28"}
 
   - id: cy-5-1-s29
     rev: 1
@@ -1097,7 +1097,7 @@ items:
     explanation:
       - {type: paragraph, text: "Count the net climb, not the number of ../ segments: a path leaves the folder once it goes higher than where it started."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: blind}
+    check: {kind: machine, hook: "cy._topic_5_1:s29"}
 
   - id: cy-5-1-s30
     rev: 1
