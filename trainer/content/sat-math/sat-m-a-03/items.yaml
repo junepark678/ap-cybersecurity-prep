@@ -875,13 +875,13 @@ items:
     passage: null
     stem:
     - type: figure
-      src: figures/ribbon.svg
-      sha256: c4e01dd1d946e0840ec76b132885e3bf7b9a4bb6ce310297327bdc1ca3f6f5a2
+      src: figures/cloth.svg
+      sha256: b28e7b739199cd7dcbceea5ab44382021e4e6d6418ede5bff4e77303176530fe
       alt: A straight line in the xy-plane that falls.
-      long_description: The horizontal x-axis, large bows, runs from −1 to 8 and the vertical y-axis, small bows, from −2 to 17. A straight line falls through (0, 15), (2, 10), (4, 5) and (6, 0).
-      caption: All pairs of x large bows and y small bows that use up one roll of ribbon.
+      long_description: The horizontal x-axis, meters of silk, runs from −1 to 8 and the vertical y-axis, meters of cotton, from −2 to 17. A straight line falls through (0, 15), (2, 10), (4, 5) and (6, 0).
+      caption: All pairs of x meters of silk and y meters of cotton that together cost one total.
     - type: paragraph
-      text: For each additional large bow that is made from the roll, how many fewer small bows can be made from it?
+      text: For each additional meter of silk that is bought for the same total, how many fewer meters of cotton can be bought?
     answer:
       kind: numeric
       accept:
@@ -892,12 +892,12 @@ items:
       near:
       - value: 2/5
         trap: upside-down
-        feedback: This is how many large bows are given up for one more small bow. The change in y goes on top.
+        feedback: This is how many meters of silk are given up for one more meter of cotton. The change in y goes on top.
       - value: '5'
         trap: partial-step
-        feedback: This is the loss for 2 more large bows, from (0, 15) to (2, 10). Divide by 2.
+        feedback: This is the loss for 2 more meters of silk, from (0, 15) to (2, 10). Divide by 2.
       - value: '15'
-        feedback: This is the number of small bows when no large bow is made.
+        feedback: This is how many meters of cotton are bought when no silk is.
     explanation:
     - type: paragraph
       text: The line falls 15 while \(x\) grows by 6.

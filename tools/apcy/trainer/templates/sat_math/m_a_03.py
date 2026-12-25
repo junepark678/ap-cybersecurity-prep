@@ -1688,11 +1688,11 @@ def _given_up(q) -> Fraction:
     """s20: the drawn line's fall for one step to the right."""
     c.page(
         q,
-        r"For each additional large bow that is made from the roll, how many fewer small bows "
-        r"can be made from it\?",
+        r"For each additional meter of silk that is bought for the same total, how many fewer "
+        r"meters of cotton can be bought\?",
     )
     (figure,) = [block for block in q.stem if block["type"] == "figure"]
-    if "x large bows and y small bows" not in figure["caption"]:
+    if "x meters of silk and y meters of cotton" not in figure["caption"]:
         raise ValueError("another graph")
     slope, _start = _drawn(q)
     return -slope

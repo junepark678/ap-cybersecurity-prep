@@ -1,7 +1,7 @@
 schema_version: 1
-id: ribbon
+id: cloth
 kind: function-graph
-title: Large and small bows
+title: Silk and cotton
 window: {x: [-1, 8], y: [-2, 17]}
 grid: {step: 1}
 scale: 22
