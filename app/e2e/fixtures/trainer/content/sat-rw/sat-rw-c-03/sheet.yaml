@@ -1,0 +1,39 @@
+schema_version: 1
+skill: sat-rw-c-03
+rev: 1
+title: Two texts
+minutes: 6
+key_idea:
+- type: paragraph
+  text: State each author's claim in a few words, then ask how the second bears on the first.
+worked:
+- prompt:
+  - type: paragraph
+    text: One text says a rule always works. The other reports a failure. How do they relate?
+  steps:
+  - do:
+    - type: paragraph
+      text: Find the first claim.
+    why: It is what gets answered.
+  - do:
+    - type: paragraph
+      text: Test it against the second text.
+    why: The evidence sets the response.
+  answer:
+  - type: paragraph
+    text: The second text gives a counterexample.
+traps:
+- id: reversed
+  wrong: The authors must agree.
+  right: Check which way the evidence points.
+- id: added-fact
+  wrong: Fill the gaps with what is likely.
+  right: Use only the texts.
+- id: off-topic
+  wrong: A related subject answers the claim.
+  right: The response must bear on the claim itself.
+checks:
+- x-fxtrainer-043
+- x-fxtrainer-044
+see_also:
+- sat-rw-i-01

@@ -1,0 +1,36 @@
+schema_version: 1
+skill: cy-1-1
+rev: 1
+title: Spotting pressure
+minutes: 6
+key_idea:
+- type: paragraph
+  text: A scam message tries to make you act before you think. Threats and deadlines are the usual tools.
+worked:
+- prompt:
+  - type: paragraph
+    text: A message says your account closes in one hour. What should you notice?
+  steps:
+  - do:
+    - type: paragraph
+      text: Find the deadline.
+    why: A deadline is there to stop you checking.
+  - do:
+    - type: paragraph
+      text: Check through a route you already trust.
+    why: The message cannot vouch for itself.
+  answer:
+  - type: paragraph
+    text: The one-hour limit is pressure, so verify before acting.
+traps:
+- id: known-name
+  wrong: A familiar name proves who sent it.
+  right: Names are easy to copy.
+- id: polite-safe
+  wrong: A polite message is safe.
+  right: Tone says nothing about the sender.
+checks:
+- x-fxtrainer-001
+- x-fxtrainer-002
+see_also:
+- cy-1-2

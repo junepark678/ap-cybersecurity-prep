@@ -1,0 +1,17 @@
+{
+  "why": "A record type this version does not know. It is stored and passed on exactly as it is, takes its place in the order, and the model skips it.",
+  "segments": {
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
+      "lines": 3,
+      "torn": false,
+      "bad": 0,
+      "newer": 1
+    }
+  },
+  "stored": 3,
+  "merged": [
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:2",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:3"
+  ]
+}

@@ -1,7 +1,8 @@
 # 0001: Exam-app architecture
 
 Amended by [0002 (Tauri 2 desktop shell)](0002-tauri-desktop-shell.md) and
-[R17 in #21](ui-unknowns.md#section-starts) for the transition out of the break.
+[R17 in #21](ui-unknowns.md#section-starts) for the transition out of the break. Section 12 is extended by the
+[amendment of 2026-12-25](#amendment-2026-12-25-the-trainer-522) for the Trainer.
 
 - Status: accepted (2026-12-17), issue #70
 - Applies to: every issue in series B
@@ -409,3 +410,22 @@ Differences and how they were resolved:
 7. **Registration.** Astra used `registerQuestions`/`registerAnswers` functions on a scoped namespace; Fable assigns keyed entries on `APCY_DATA` parsed from a string literal. Fable's stands: the spike showed it immune to `__proto__` keys and markup in data.
 8. **Engine vocabulary.** Fable's command and event names stand (section 11). Astra's `setReadOnly` and `continueHere` were added for storage takeover, and Astra's reconcile-before-dispatch rule was added to section 6.
 9. **File name.** `docs/decisions/0001-exam-app-architecture.md` replaces the `app-architecture.md` name in #70.
+
+## Amendment 2026-12-25: the Trainer (#522)
+
+The user asked on 2026-12-25 for personalized practice, an Android app and progress synchronized through Syncthing. [0010](0010-trainer.md) holds the decisions. This adds to section 12 and leaves the rest of the tree as it is:
+
+```text
+app/src/
+├── trainer/          log, learner model and picker: pure, no DOM, no Preact; imports contracts, native/types, types from content/generated and its validators
+├── sync/             the sync pass: no Preact; imports trainer, native
+├── native/           the bridge to our Rust and Kotlin commands: no Preact; imports nothing of ours; the only importer of @tauri-apps/api/core
+├── screens/trainer/  the Trainer's screens; imports trainer, components, render, text, styles and assets, never the exam engine, storage or content
+├── shell/trainer-host.tsx   opens the Trainer in the desktop app; imports anything the shell may
+├── text/trainer.ts   the Trainer's words
+└── main-trainer.tsx  entry point of the build that holds the Trainer alone; imports anything
+```
+
+- The exam engine and storage never import the Trainer. Only `shell/` reads finished mock results on its behalf. Lint enforces both.
+- Section 7: `@tauri-apps/api` (Apache-2.0 or MIT) joins the shipped packages when the first native command lands (#537), pinned exactly.
+- Section 13 keeps its floor for the mock exams. The Trainer has its own layouts for phone and desktop, down to 320 CSS px (0010 section 2.5).

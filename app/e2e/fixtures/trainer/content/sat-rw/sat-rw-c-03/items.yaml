@@ -1,0 +1,168 @@
+schema_version: 1
+skill: sat-rw-c-03
+items:
+- id: x-fxtrainer-043
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage:
+  - type: paragraph
+    text: 'Text 1: A columnist argues that longer opening hours always raise the number of museum visitors.'
+  - type: paragraph
+    text: 'Text 2: A regional museum stayed open three extra hours for a season. Its visitor count did not change,
+      though people spread out across the day.'
+  stem:
+  - type: paragraph
+    text: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: By noting that longer hours may move visits without adding any
+      feedback: It responds to the claim in the first text with the evidence in the second.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: By agreeing that every museum should open longer
+      feedback: Text 2 reports no gain.
+      trap: reversed
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: By saying that museums should charge more
+      feedback: Price is never mentioned.
+      trap: off-topic
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: By claiming the museum lost most of its visitors
+      feedback: The count did not change.
+      trap: added-fact
+  explanation:
+  - type: paragraph
+    text: The second text reports a case the first claim does not allow for.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-044
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage:
+  - type: paragraph
+    text: 'Text 1: A reviewer claims that readers finish short books more often than long ones.'
+  - type: paragraph
+    text: 'Text 2: A book club tracked its members for a year. They finished the long mystery novels more often
+      than the short essay collections.'
+  stem:
+  - type: paragraph
+    text: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: By pointing out that interest can matter more than length
+      feedback: It responds to the claim in the first text with the evidence in the second.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: By agreeing that length decides everything
+      feedback: The long novels were finished more.
+      trap: reversed
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: By saying the club stopped reading
+      feedback: The club tracked a full year.
+      trap: added-fact
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: By suggesting that essays are always short
+      feedback: That is not the point of Text 2.
+      trap: off-topic
+  explanation:
+  - type: paragraph
+    text: The second text reports a case the first claim does not allow for.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-045
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage:
+  - type: paragraph
+    text: 'Text 1: A planner states that a new bike lane will not be used unless it reaches the city centre.'
+  - type: paragraph
+    text: 'Text 2: In one suburb, a short lane between a school and a park filled with riders within weeks, far
+      from any centre.'
+  stem:
+  - type: paragraph
+    text: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: By offering a lane that was busy without reaching a centre
+      feedback: It responds to the claim in the first text with the evidence in the second.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: By agreeing that only central lanes are used
+      feedback: The suburban lane was busy.
+      trap: reversed
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: By arguing that schools should move downtown
+      feedback: No move is proposed.
+      trap: off-topic
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: By reporting that the suburb removed the lane
+      feedback: Nothing was removed.
+      trap: added-fact
+  explanation:
+  - type: paragraph
+    text: The second text reports a case the first claim does not allow for.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind

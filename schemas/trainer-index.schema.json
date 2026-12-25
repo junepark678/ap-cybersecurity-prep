@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/trainer-index.schema.json",
+  "title": "TrainerIndex",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "content_version", "skills", "packs", "pools", "sheets", "voids"],
+  "properties": {
+    "format": {"const": 1},
+    "content_version": {"type": "string", "pattern": "^[a-f0-9]{8,64}(?![\\s\\S])"},
+    "skills": {"type": "array", "items": {"$ref": "trainer-skills.schema.json#/$defs/skill"}},
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "program", "file", "hash", "skills"],
+        "properties": {
+          "id": {"$ref": "trainer-pack.schema.json#/$defs/pack_id"},
+          "program": {"$ref": "trainer-skills.schema.json#/$defs/program"},
+          "file": {"type": "string", "minLength": 1},
+          "hash": {"type": "string", "pattern": "^[a-f0-9]{64}(?![\\s\\S])"},
+          "skills": {"type": "array", "items": {"$ref": "trainer-skills.schema.json#/$defs/skill_id"}}
+        }
+      }
+    },
+    "pools": {"type": "object", "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/pool_entry"}}},
+    "sheets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["skill", "rev", "title", "minutes"],
+        "properties": {
+          "skill": {"$ref": "trainer-skills.schema.json#/$defs/skill_id"},
+          "rev": {"type": "integer", "minimum": 1},
+          "title": {"type": "string", "minLength": 1},
+          "minutes": {"type": "integer", "minimum": 1, "maximum": 60}
+        }
+      }
+    },
+    "voids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "revs"],
+        "properties": {
+          "id": {"$ref": "trainer-item.schema.json#/$defs/id"},
+          "revs": {"oneOf": [{"const": "all"}, {"type": "array", "items": {"type": "integer", "minimum": 1}}]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pool_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "rev", "d", "s"],
+      "properties": {
+        "id": {"type": "string"},
+        "rev": {"type": "integer", "minimum": 1},
+        "d": {"enum": ["e", "m", "h"]},
+        "s": {"type": "integer", "minimum": 10, "maximum": 300},
+        "n": {"type": "integer", "minimum": 1}
+      },
+      "title": "PoolEntry",
+      "if": {"type": "object", "properties": {"n": {"type": "integer"}}, "required": ["n"]},
+      "then": {"type": "object", "properties": {"id": {"$ref": "trainer-item.schema.json#/$defs/template_id"}}},
+      "else": {"type": "object", "properties": {"id": {"$ref": "trainer-item.schema.json#/$defs/id"}}}
+    }
+  }
+}

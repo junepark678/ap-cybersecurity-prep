@@ -1,0 +1,8 @@
+schema_version: 1
+withdrawn:
+  # Taken out of the fxtrainer pools. Earlier answers still count.
+  - {id: x-fxtrainer-091, revs: all, reason: unclear, void: false}
+  # Taken out of the pools, and earlier answers stop counting.
+  - {id: x-fxtrainer-092, revs: all, reason: wrong-key, void: true}
+  # x-fxtrainer-019 is live at rev 2. Answers to rev 1 stop counting.
+  - {id: x-fxtrainer-019, revs: [1], reason: wrong-key, void: true}

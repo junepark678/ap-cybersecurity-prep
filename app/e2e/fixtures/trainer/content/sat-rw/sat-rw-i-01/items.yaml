@@ -1,0 +1,182 @@
+schema_version: 1
+skill: sat-rw-i-01
+items:
+- id: x-fxtrainer-037
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage:
+  - type: paragraph
+    text: 'When the town library began lending tools, the volunteers expected borrowers to want drills and saws
+      for large repairs. The first year of records told a different story. Most loans were small: a tape measure
+      for an afternoon, a stud finder for a single shelf, a pair of clamps over a weekend. Several borrowers said
+      they could have bought these items cheaply but did not want another object to store. Others wrote that they
+      borrowed a tool to learn whether a job was within their reach before spending money on it. The volunteers
+      had planned their budget around a few expensive machines. After reading the records, they bought more copies
+      of the inexpensive items and kept only two large saws. Waiting lists for the small tools shortened within
+      a month, while the saws still spent most weeks on the shelf. The coordinator now reviews the loan records
+      each spring before ordering anything new.'
+  stem:
+  - type: paragraph
+    text: Which choice best states the main idea of the text?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Loan records led volunteers to change what they bought.
+      feedback: The whole text builds to that change.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Borrowers mostly wanted large saws.
+      feedback: The records show the opposite.
+      trap: reversed
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The library stopped lending tools after a year.
+      feedback: Lending continues in the text.
+      trap: added-fact
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Small tools cost more to store than large ones.
+      feedback: Cost of storage is never compared.
+      trap: added-fact
+  explanation:
+  - type: paragraph
+    text: The volunteers expected one thing, read the records and changed their orders.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-038
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage:
+  - type: paragraph
+    text: A school garden club weighed its harvest each week. The members planted beans in two beds and watered
+      only one of them daily. By autumn the daily bed had yielded less, and its roots showed signs of rot.
+  stem:
+  - type: paragraph
+    text: Which choice best states the main idea of the text?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: More water did not give a larger harvest.
+      feedback: The watered bed yielded less.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Beans cannot grow in a school garden.
+      feedback: Both beds produced a harvest.
+      trap: too-broad
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The club stopped weighing the harvest.
+      feedback: The text says the weighing was weekly.
+      trap: added-fact
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Daily watering doubled the harvest.
+      feedback: The daily bed yielded less.
+      trap: reversed
+  explanation:
+  - type: paragraph
+    text: The comparison shows the daily bed doing worse.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind
+- id: x-fxtrainer-039
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage:
+  - type: paragraph
+    text: The table lists loans from the tool library in its first year.
+  - type: table
+    columns:
+    - Item
+    - Loans
+    rows:
+    - - Tape measure
+      - '148'
+    - - Clamps
+      - '96'
+    - - Stud finder
+      - '87'
+    - - Table saw
+      - '11'
+  stem:
+  - type: paragraph
+    text: Which choice uses data from the table to support the claim that small tools were borrowed far more than
+      large ones?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Clamps were lent 96 times and the table saw 11 times.
+      feedback: It compares a small tool with a large one.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Tape measures were lent 148 times.
+      feedback: One number alone compares nothing.
+      trap: half-comparison
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The table saw was lent 11 times, more than the clamps.
+      feedback: Eleven is less than ninety-six.
+      trap: reversed
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Every item was lent about equally often.
+      feedback: The counts differ widely.
+      trap: too-broad
+  explanation:
+  - type: paragraph
+    text: A comparison needs a figure for a small tool and one for a large tool.
+  origin:
+    kind: authored
+    author: fxtrainer-synthetic
+  check:
+    kind: blind

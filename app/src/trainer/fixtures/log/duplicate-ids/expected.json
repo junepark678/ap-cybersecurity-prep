@@ -1,0 +1,30 @@
+{
+  "why": "The laptop's answer is also in the phone's carry file: the same line twice is one answer. Both devices recorded question q07 of one mock: the earlier line wins. For q08 the times are equal, so the smaller device id wins. The losing lines are stored too.",
+  "segments": {
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl": {
+      "lines": 3,
+      "torn": false,
+      "bad": 0,
+      "newer": 0
+    },
+    "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl": {
+      "lines": 3,
+      "torn": false,
+      "bad": 0,
+      "newer": 0
+    },
+    "v1/b2b2b2b2b2b2b2b2/carry-a1a1a1a1a1a1a1a1.jsonl": {
+      "lines": 1,
+      "torn": false,
+      "bad": 0,
+      "newer": 0
+    }
+  },
+  "stored": 6,
+  "merged": [
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:1",
+    "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl:1",
+    "v1/a1a1a1a1a1a1a1a1/2026-12.jsonl:3",
+    "v1/b2b2b2b2b2b2b2b2/2026-12.jsonl:3"
+  ]
+}
