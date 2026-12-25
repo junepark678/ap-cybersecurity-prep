@@ -503,3 +503,887 @@ items:
   check:
     kind: machine
     hook: sat_math.m_am_02:s11
+- id: sat-m-am-02-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the positive solution to the equation \(3x^{2} - 12x = 0\)?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '0'
+      trap: asked
+      feedback: 0 is a solution, but it is not positive.
+    - value: '-4'
+      trap: sign
+      feedback: The factors are 3x and x − 4, so the other solution is +4.
+  explanation:
+  - type: math-display
+    tex: 3x(x - 4) = 0
+  - type: math-display
+    tex: x = 0 \text{ or } x = 4
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s12
+- id: sat-m-am-02-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which equation gives \(x\) in terms of \(y\), if \(y = \sqrt{x} + 3\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: x = (y - 3)^{2}
+      feedback: Take 3 from both sides first, then square the whole side.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: x = y^{2} - 3
+      feedback: The 3 is outside the root, so it moves before anything is squared.
+      trap: step
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: x = y^{2} - 9
+      feedback: The square of y − 3 is not the difference of the two squares.
+      trap: step
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x = y^{2} + 3
+      feedback: The 3 is taken from y before the square is taken, not added after it.
+      trap: sign
+  explanation:
+  - type: math-display
+    tex: y - 3 = \sqrt{x}
+  - type: math-display
+    tex: x = (y - 3)^{2}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s13
+- id: sat-m-am-02-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/square.svg
+    sha256: 7c3e6707298d96f66310866ba696971168c43f9eea79870af5febb2287a8c3b9
+    alt: A square with one side labeled with the square root of x.
+    long_description: A square whose bottom side is labeled √x. The figure is not drawn to scale.
+    caption: A square with side length √x centimeters.
+  - type: paragraph
+    text: The perimeter of the square is 20 centimeters.
+  - type: paragraph
+    text: What is the value of \(x\)?
+  answer:
+    kind: numeric
+    accept:
+    - '25'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '5'
+      trap: step
+      feedback: This is the side length, the root of x. Square it.
+    - value: '400'
+      trap: step
+      feedback: Divide the perimeter by 4 before squaring.
+  explanation:
+  - type: math-display
+    tex: 4\sqrt{x} = 20, \quad \sqrt{x} = 5
+  - type: math-display
+    tex: x = 25
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s14
+- id: sat-m-am-02-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/dip.svg
+    sha256: 7e27d60d7c87a3d6c464df8b0e132c836c33537f48b5575dd3d7f9b089415f2c
+    alt: A parabola that opens upward.
+    long_description: The horizontal x-axis runs from −3 to 5 and the vertical y-axis from −6 to 6. A parabola that opens upward passes through (−1, 0), (0, −3), (1, −4), (2, −3) and (3, 0).
+    caption: The graph of y = f(x).
+  - type: paragraph
+    text: How many solutions does the equation \(f(x) = -4\) have?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Zero
+      feedback: The curve reaches the height −4 at its lowest point.
+      trap: check
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: One
+      feedback: Only the lowest point of the curve has height −4.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Two
+      feedback: Heights above −4 are met twice. The height −4 is met once, at the vertex.
+      trap: check
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Three
+      feedback: A parabola meets a level line at most twice.
+      trap: step
+  explanation:
+  - type: paragraph
+    text: The line \(y = -4\) touches the curve at its vertex only.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s15
+- id: sat-m-am-02-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives values of \(x^{2}\) and of \(x + 6\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(x^{2}\)
+    - \(x + 6\)
+    rows:
+    - - \(-3\)
+      - \(9\)
+      - \(3\)
+    - - \(-2\)
+      - \(4\)
+      - \(4\)
+    - - \(0\)
+      - \(0\)
+      - \(6\)
+    - - \(2\)
+      - \(4\)
+      - \(8\)
+    - - \(3\)
+      - \(9\)
+      - \(9\)
+  - type: paragraph
+    text: Which values of \(x\) in the table are solutions to \(x^{2} = x + 6\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(-2\) and \(3\)
+      feedback: In these two rows the two columns are equal.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(3\) only
+      feedback: The row with −2 also has 4 in both columns.
+      trap: check
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(2\) and \(-3\)
+      feedback: The signs are turned. At x = 2 the columns hold 4 and 8.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(0\) only
+      feedback: At x = 0 the columns hold 0 and 6.
+      trap: asked
+  explanation:
+  - type: paragraph
+    text: A solution makes the two columns equal, as in the rows with −2 and 3.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s16
+- id: sat-m-am-02-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives some values of \(g(x) = 2^{x}\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(g(x)\)
+    rows:
+    - - \(0\)
+      - \(1\)
+    - - \(1\)
+      - \(2\)
+    - - \(2\)
+      - \(4\)
+    - - \(3\)
+      - \(8\)
+  - type: paragraph
+    text: For what value of \(x\) is \(g(x) = \frac{1}{8}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-3'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: sign
+      feedback: 2 to the power 3 is 8. One eighth needs a negative exponent.
+    - value: '-4'
+      trap: step
+      feedback: 'Each step down halves: the values at −1, −2 and −3 are a half, a quarter and an eighth.'
+  explanation:
+  - type: math-display
+    tex: 2^{-3} = \frac{1}{2^{3}} = \frac{1}{8}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s17
+- id: sat-m-am-02-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/bowl.svg
+    sha256: 6b7554938d4289efa78fd2a7a37726e3ed08a44b85f103305ce0829b26c1cca9
+    alt: A parabola that opens upward.
+    long_description: The horizontal x-axis runs from −7 to 1 and the vertical y-axis from −6 to 6. A parabola that opens upward passes through (−5, 0), (−4, −3), (−3, −4), (−2, −3) and (−1, 0).
+    caption: The graph of y = x² + 6x + 5.
+  - type: paragraph
+    text: For which value of \(c\) does the equation \(x^{2} + 6x + 5 = c\) have no real solution?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: '-5'
+      feedback: The curve never goes down to −5, so the line y = −5 misses it.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: '-4'
+      feedback: The line y = −4 touches the vertex, so there is one solution.
+      trap: check
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: '-3'
+      feedback: −3 is where the vertex lies on the x-axis. At height −3 there are two solutions.
+      trap: asked
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: '4'
+      feedback: The curve has height 4 twice.
+      trap: check
+  explanation:
+  - type: paragraph
+    text: The least value of the curve is \(-4\), so any \(c\) below \(-4\) is never reached.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s18
+- id: sat-m-am-02-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these is a solution to \(x^{2} - 4x - 1 = 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 2 + \sqrt{5}
+      feedback: Half of 4 is 2, and the root is of 4 + 1.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: 2 + \sqrt{20}
+      feedback: The root is divided by 2 as well as the 4.
+      trap: step
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 2 + \sqrt{3}
+      feedback: The constant is −1, so it is added under the root.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: 4 + \sqrt{20}
+      feedback: The formula divides the whole top by 2.
+      trap: step
+  explanation:
+  - type: math-display
+    tex: (x - 2)^{2} = 5
+  - type: math-display
+    tex: x = 2 \pm \sqrt{5}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s19
+- id: sat-m-am-02-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the product of the solutions to the equation \(2x^{2} - 7x - 15 = 0\)?
+  answer:
+    kind: numeric
+    accept:
+    - -15/2
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: 7/2
+      trap: asked
+      feedback: This is the sum of the solutions.
+    - value: '-15'
+      trap: step
+      feedback: The product is the constant divided by the leading coefficient, 2.
+    - value: 15/2
+      trap: sign
+      feedback: The constant term is negative, so one solution is negative.
+  explanation:
+  - type: paragraph
+    text: The solutions are \(5\) and \(-\frac{3}{2}\).
+  - type: math-display
+    tex: 5 \cdot \left(-\frac{3}{2}\right) = -\frac{15}{2}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s20
+- id: sat-m-am-02-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The time \(T\) of one swing of a pendulum of length \(L\) is given by \(T = 2\pi\sqrt{\frac{L}{g}}\), where \(g\) is a positive constant.
+  - type: paragraph
+    text: Which equation gives \(L\) in terms of \(T\) and \(g\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: L = \frac{gT^{2}}{4\pi^{2}}
+      feedback: Divide by 2π, square, then multiply by g.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: L = \frac{gT^{2}}{2\pi^{2}}
+      feedback: Squaring 2π squares the 2 as well.
+      trap: step
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: L = \frac{gT^{2}}{2\pi}
+      feedback: Squaring the root side also squares 2π.
+      trap: step
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: L = \frac{T^{2}}{4\pi^{2}g}
+      feedback: L is divided by g, so undoing that multiplies by g.
+      trap: step
+  explanation:
+  - type: math-display
+    tex: \frac{T}{2\pi} = \sqrt{\frac{L}{g}}
+  - type: math-display
+    tex: \frac{T^{2}}{4\pi^{2}} = \frac{L}{g}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s21
+- id: sat-m-am-02-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What value of \(x\) satisfies the equation \(\sqrt{2x + 3} = \sqrt{x + 10}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '13'
+      trap: sign
+      feedback: The 3 moves to the right side with its sign turned.
+    - value: 13/3
+      trap: sign
+      feedback: The x moves to the left side with its sign turned.
+  explanation:
+  - type: math-display
+    tex: 2x + 3 = x + 10
+  - type: math-display
+    tex: x = 7
+  - type: paragraph
+    text: Both sides are then \(\sqrt{17}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s22
+- id: sat-m-am-02-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/corner.svg
+    sha256: 17c338004053f7ac8466fb377fc13d22924f2e3b0f3209c9bf9bdcb2bc7c2abb
+    alt: A right triangle with legs x and x plus 7 and hypotenuse 17.
+    long_description: A right triangle whose upright leg is labeled x, whose bottom leg is labeled x + 7 and whose slanted side is labeled 17. The right angle is between the two legs. The figure is not drawn to scale.
+    caption: A right triangle.
+  - type: paragraph
+    text: What is the value of \(x\)?
+  answer:
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '15'
+      trap: asked
+      feedback: This is the longer leg, x + 7.
+    - value: '5'
+      trap: step
+      feedback: The squares of the legs add to the square of 17, not the legs to 17.
+  explanation:
+  - type: math-display
+    tex: x^{2} + (x + 7)^{2} = 17^{2}
+  - type: math-display
+    tex: x^{2} + 7x - 120 = 0
+  - type: math-display
+    tex: (x - 8)(x + 15) = 0, \quad x = 8
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s23
+- id: sat-m-am-02-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the sum of the positive solutions to the equation \(x^{4} - 13x^{2} + 36 = 0\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '13'
+      trap: step
+      feedback: These are values of x squared added up. Take their positive roots first.
+    - value: '3'
+      trap: asked
+      feedback: There are two positive solutions, 2 and 3.
+  explanation:
+  - type: paragraph
+    text: Treat \(x^{2}\) as one unknown.
+  - type: math-display
+    tex: (x^{2} - 4)(x^{2} - 9) = 0
+  - type: paragraph
+    text: The positive solutions are 2 and 3, with sum 5.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s24
+- id: sat-m-am-02-s25
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: In the equation \((x - 3)^{2} = k\), \(k\) is a positive constant. The product of the two solutions is 5.
+  - type: paragraph
+    text: What is the value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '2'
+      trap: step
+      feedback: This is the square root of k.
+    - value: '14'
+      trap: sign
+      feedback: The product is 9 − k, not 9 + k.
+  explanation:
+  - type: paragraph
+    text: The solutions are \(3 + \sqrt{k}\) and \(3 - \sqrt{k}\).
+  - type: math-display
+    tex: (3 + \sqrt{k})(3 - \sqrt{k}) = 9 - k = 5
+  - type: math-display
+    tex: k = 4
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s25
+- id: sat-m-am-02-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The solutions to the equation \(x^{2} - 6x + 4 = 0\) are \(r\) and \(s\).
+  - type: paragraph
+    text: What is the value of \(r^{2} + s^{2}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '28'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '36'
+      trap: step
+      feedback: This is the square of the sum. It holds 2rs as well, which has to be taken away.
+    - value: '44'
+      trap: sign
+      feedback: Take twice the product away, do not add it.
+  explanation:
+  - type: math-display
+    tex: r + s = 6, \quad rs = 4
+  - type: math-display
+    tex: r^{2} + s^{2} = (r + s)^{2} - 2rs = 36 - 8 = 28
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s26
+- id: sat-m-am-02-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the sum of all solutions to the equation \(\left|2x - 1\right| = x + 7\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '8'
+      trap: check
+      feedback: This is one case. The inside may also equal the negative of x + 7.
+    - value: '10'
+      trap: sign
+      feedback: The second solution is −2, so it lowers the sum.
+  explanation:
+  - type: math-display
+    tex: 2x - 1 = x + 7, \quad x = 8
+  - type: math-display
+    tex: 2x - 1 = -(x + 7), \quad x = -2
+  - type: paragraph
+    text: Both make the right side positive, so the sum is 6.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s27
+- id: sat-m-am-02-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Two mowers cut a field. The table shows the time each takes alone and the time the two take together.
+  - type: table
+    columns:
+    - Who mows
+    - Hours
+    rows:
+    - - first mower
+      - \(x\)
+    - - second mower
+      - \(x + 5\)
+    - - both together
+      - \(6\)
+  - type: paragraph
+    text: What is the value of \(x\)?
+  answer:
+    kind: numeric
+    accept:
+    - '10'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '15'
+      trap: asked
+      feedback: This is the time of the second mower, x + 5.
+    - value: '3.5'
+      trap: step
+      feedback: The times do not add. The parts of the field done in one hour do.
+  explanation:
+  - type: math-display
+    tex: \frac{1}{x} + \frac{1}{x + 5} = \frac{1}{6}
+  - type: math-display
+    tex: 6(2x + 5) = x(x + 5)
+  - type: math-display
+    tex: x^{2} - 7x - 30 = 0, \quad x = 10
+  - type: paragraph
+    text: The other root, \(-3\), is not a time.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s28
+- id: sat-m-am-02-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: In the equation \(x^{2} + 6x + c = 0\), \(c\) is an integer. The equation has two different solutions, and both are negative.
+  - type: paragraph
+    text: How many values can \(c\) have?
+  answer:
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '9'
+      trap: check
+      feedback: With c = 9 the two solutions are the same.
+    - value: '10'
+      trap: check
+      feedback: With c = 0 one solution is 0, which is not negative.
+  explanation:
+  - type: paragraph
+    text: Two different solutions need \(36 - 4c > 0\), so \(c < 9\).
+  - type: paragraph
+    text: The sum of the solutions is \(-6\), so both are negative when the product \(c\) is positive.
+  - type: math-display
+    tex: 0 < c < 9
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s29
+- id: sat-m-am-02-s30
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the product of the solutions to the equation \(2^{x^{2} - 3x} = 16\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-4'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: asked
+      feedback: This is the sum of the solutions.
+    - value: '-16'
+      trap: step
+      feedback: 16 is 2 to the power 4, so the exponent equals 4.
+  explanation:
+  - type: math-display
+    tex: x^{2} - 3x = 4
+  - type: math-display
+    tex: (x - 4)(x + 1) = 0
+  - type: paragraph
+    text: The product of 4 and −1 is −4.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_02:s30

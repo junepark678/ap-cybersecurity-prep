@@ -1,0 +1,8 @@
+schema_version: 1
+id: bowl
+kind: function-graph
+title: Graph of a function
+window: {x: [-7, 1], y: [-6, 6]}
+grid: {step: 1}
+curves:
+  - {id: f, expr: 'x^2+6*x+5', domain: [-6.162, 0.162]}
