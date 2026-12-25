@@ -21,11 +21,13 @@ items:
       content:
       - {type: paragraph, text: A surge protector between the computer and the wall}
       feedback: A surge protector limits spikes in voltage. It stores no power, so the computer still goes off.
+      trap: power-kit
     - id: b
       correct: false
       content:
       - {type: paragraph, text: A generator that takes about a minute to start up}
       feedback: These cuts are over before it starts, and the computer goes off the moment power drops.
+      trap: power-kit
     - id: c
       correct: true
       content:
@@ -112,6 +114,7 @@ items:
       content:
       - {type: paragraph, text: Record the doorway with a sharper camera}
       feedback: A clearer picture helps show who entered. It does not stop them.
+      trap: stop-or-spot
     - id: d
       correct: false
       content:
@@ -141,16 +144,19 @@ items:
       content:
       - {type: paragraph, text: 'Keep things as they are, since the generator outlasts the cut'}
       feedback: The battery is empty after 10 minutes and the generator may take 15, which can leave the server off for 5.
+      trap: power-kit
     - id: b
       correct: false
       content:
       - {type: paragraph, text: Add the automatic starter and retire the small UPS}
       feedback: Even an automatic start takes 40 seconds, and with no battery the server goes off the moment power is lost.
+      trap: power-kit
     - id: c
       correct: false
       content:
       - {type: paragraph, text: Keep the manual start and put a surge protector on the UPS}
       feedback: A surge protector stores no power, so the gap of up to 5 minutes remains.
+      trap: power-kit
     - id: d
       correct: true
       content:
@@ -158,5 +164,301 @@ items:
       feedback: The battery carries the server through the 40 seconds, and the generator then runs far longer than the cut.
   explanation:
   - {type: paragraph, text: A generator gives long running time and a UPS covers the wait for it. The battery has to last longer than the generator takes to start.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A delivery firm lost three things this year: a laptop left on a café table, a tablet left on a van seat and a phone left on a customer’s counter.'}
+  stem:
+  - {type: paragraph, text: 'Which training topic answers all three?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Recognizing phishing and social engineering}
+      feedback: No message or caller played any part in these losses.
+      trap: misses-the-fault
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Keeping others from coming in on your badge}
+      feedback: None of the losses began with someone getting through a door.
+      trap: misses-the-fault
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Keeping hold of devices when out and about}
+      feedback: Each was taken or lost because it was left where others could pick it up.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Locking the screen before stepping away}
+      feedback: A locked screen protects what is on a device. It does not stop the device being carried off.
+      trap: misses-the-fault
+  explanation:
+  - {type: paragraph, text: 'Match training to what actually went wrong. Device theft is its own topic, alongside phishing and badge use.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.A]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'At a post office, the queue forms straight behind the clerk’s chair, and customers can read the screen over the clerk’s shoulder. The screen already has a privacy filter.'}
+  stem:
+  - {type: paragraph, text: 'Which change helps most?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Move the desk so the back of the screen faces the queue}
+      feedback: Customers can no longer see the display from where they stand.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Lay a second privacy filter over the first one}
+      feedback: A filter narrows the view from the sides. These people look from straight on.
+      trap: misses-the-fault
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Set the screen to lock after ten idle minutes}
+      feedback: The screen is being read while the clerk is using it.
+      trap: misses-the-fault
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Clear the papers from the counter every evening}
+      feedback: That deals with documents left out, not with a screen in view.
+      trap: misses-the-fault
+  explanation:
+  - {type: paragraph, text: A privacy filter helps against people at an angle. Someone directly behind the user needs the screen moved out of their line of sight.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.A]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: A night cleaner reports that names and account numbers can be read from papers left on office desks.}
+  stem:
+  - {type: paragraph, text: 'Which line should the workstation policy gain?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Lock your screen before leaving your desk}
+      feedback: This protects what is on the screen. The papers stay where they are.
+      trap: misses-the-fault
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Put papers away before leaving your desk}
+      feedback: A clean desk rule takes the documents out of sight.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Fit a privacy filter before using your screen}
+      feedback: A filter has no effect on paper.
+      trap: misses-the-fault
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Plug your computer into a UPS before using it}
+      feedback: A UPS guards against power cuts.
+  explanation:
+  - {type: paragraph, text: 'Name what is exposed, then pick the rule that covers it. Paper needs a clean desk.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'Tools have twice been taken from an allotment society’s shed, and each time nobody knew for a week. The committee’s aim now is to hear of a break-in the same night.'}
+  stem:
+  - {type: paragraph, text: 'Which purchase meets that aim?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A heavier hasp and padlock on the door}
+      feedback: This makes entry harder but tells nobody when it happens.
+      trap: stop-or-spot
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A sign warning that the plots are watched}
+      feedback: It may put some people off, and it reports nothing.
+      trap: stop-or-spot
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A steel sheet fixed across the old door}
+      feedback: A tougher door resists. It does not send word.
+      trap: stop-or-spot
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: A door contact that texts the secretary}
+      feedback: It notices the door opening and tells someone at once.
+  explanation:
+  - {type: paragraph, text: 'Preventing, detecting and correcting are different jobs. An aim to hear about something calls for detection.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.3.B]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'Cars park nose first on the slope outside a village shop, facing its glass doorway.'}
+  stem:
+  - {type: paragraph, text: 'Which control would stop one from rolling into the shop?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Bollards set in front of the doorway}
+      feedback: Strong posts physically halt a vehicle while people walk between them.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A camera facing the parking spaces}
+      feedback: It records the crash and does not stop it.
+      trap: stop-or-spot
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A motion sensor above the doorway}
+      feedback: It notices movement and holds nothing back.
+      trap: stop-or-spot
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A card reader beside the doorway}
+      feedback: It controls which people open the door. A car pays it no attention.
+  explanation:
+  - {type: paragraph, text: Only a physical barrier in the vehicle’s path stops it.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.3.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'Cleaners must enter a server room each night. The servers sit in a locked cabinet inside it, and the technician keeps the one key. The manager worries that a cleaner could touch a server.'}
+  stem:
+  - {type: paragraph, text: 'What should the manager add for this worry?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: A second card reader on the room door}
+      feedback: The cleaners are meant to get through the door, so this changes nothing for them.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A camera facing the front of the cabinet}
+      feedback: It would show someone trying, while the lock is what stops them.
+      trap: stop-or-spot
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Nothing further for this particular worry}
+      feedback: The locked cabinet already keeps cleaners from the servers while they clean the room.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A rule keeping the cleaners out of the room}
+      feedback: They have to go in to do their work.
+  explanation:
+  - {type: paragraph, text: 'A control placed around the asset lets people use the space without reaching what matters. When it does that, the job is done.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-3-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.3.B]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A clinic has $1,000. Its rule is to close the most severe weaknesses first, using fixes that work.'}
+  - type: table
+    columns: [Fix, Cost, Weakness and rating]
+    rows:
+    - [door lock, $600, 'open server room: high']
+    - [UPS, $400, 'till power cuts: medium']
+    - [surge strip, $50, 'till power cuts: medium']
+    - [block USB ports, $0, 'found drives: medium']
+    - [screen filters, $200, 'onlookers: low']
+  stem:
+  - {type: paragraph, text: 'Which set of fixes follows the rule?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Door lock, UPS and blocked USB ports'}
+      feedback: The high weakness and both medium ones are closed for exactly $1,000.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Door lock, surge strip and blocked USB ports'}
+      feedback: A surge strip stores no power, so the till still stops in a cut.
+      trap: power-kit
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Door lock, screen filters and blocked USB ports'}
+      feedback: This pays for a low weakness while a medium one stays open.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'UPS, screen filters and blocked USB ports'}
+      feedback: It leaves the high weakness open, which the rule puts first.
+  explanation:
+  - {type: paragraph, text: 'Start with the highest rating, check that each fix closes its weakness, and count the cost as you go.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
