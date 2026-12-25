@@ -1,9 +1,10 @@
 r"""Variants for Calculus BC, ``bc-u6-ftc-evaluate``.
 
 ``t1`` is typed: a polynomial or a power (easy), a function in two pieces or an absolute value
-(medium), an unknown limit or a value of f from f' (hard). ``t2`` is chosen: the value of a
-sine, cosine, exponential or 1/x integral (easy), an antiderivative of the other basic functions
-(medium), f(b) from f(a) or a limit that makes an integral 0 (hard).
+(medium), an unknown limit or a value of f from f' (hard). ``t2``: the value of a sine, cosine,
+exponential or 1/x integral, chosen (easy), an antiderivative of a trigonometric derivative, chosen,
+or a value with a^x and x^b, typed (medium), f back past a corner of f', typed, or which integrals
+the theorem applies to, chosen (hard).
 
 ``draw`` works with antiderivatives. ``solve`` uses none: it integrates numerically what is
 printed, brackets an unknown limit, and differentiates options.
@@ -12,7 +13,9 @@ printed, brackets an unknown limit, and differentiates options.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from fractions import Fraction
+from math import log
 from random import Random
 
 import mpmath
@@ -28,7 +31,7 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
-from apcy.trainer.templates.bc._shared import frac, nonzero, work
+from apcy.trainer.templates.bc._shared import decimal, frac, nonzero, typed, work
 from apcy.trainer.templates.bc._u6 import (
     INTEGRAL_IS,
     by_level,
@@ -36,9 +39,7 @@ from apcy.trainer.templates.bc._u6 import (
     graph_area,
     options,
     read_graph,
-    scaled,
     solve_antiderivative,
-    two_by_two,
     value_typed,
     when_asked,
 )
@@ -53,6 +54,7 @@ PLUG = "no-antiderivative"
 COND = "no-antiderivative"
 
 VALUE = "What is the value of this integral?"
+THREE = "What is the value of this integral? Give a decimal to three places."
 
 
 def _num(value) -> str:
@@ -503,117 +505,91 @@ def _trig_form(rng: Random) -> Draft:
 
 
 def _base_form(rng: Random) -> Draft:
-    """a^x beside x^b: which rule each term takes, with a factor on one of them."""
+    """a^x beside x^b from 0 to 1: each takes its own rule. Typed to three places."""
     a, b = rng.sample((2, 3, 4, 5, 6), 2)
     c = rng.choice((2, 3, 5, 7))
-    # Which term the factor stands on, so that its place in an option tells nothing.
+    # Which term the factor stands on.
     first, second = (c, 1) if rng.random() < 0.5 else (1, c)
-
-    def exponential(base: int, front: int, divides: bool = True) -> str:
-        head = f"{base}^{{x}}" if front == 1 else mathwrite.term(front, f"{base}^{{x}}")
-        return frac(head, rf"\ln {base}") if divides else rf"{head} \ln {base}"
-
-    def power(exponent: int, front: int) -> str:
-        return scaled(Fraction(front, exponent + 1), f"x^{{{exponent + 1}}}")
-
-    def form(one: str, two: str) -> str:
-        return f"{one} + {two} + C"
-
     exp_term = f"{a}^{{x}}" if first == 1 else mathwrite.term(first, f"{a}^{{x}}")
     power_term = f"x^{{{b}}}" if second == 1 else mathwrite.term(second, f"x^{{{b}}}")
     terms = [exp_term, power_term]
     rng.shuffle(terms)
-    integrand = rf"\left({terms[0]} + {terms[1]}\right)"
-    roles = (
-        rf"Base and exponent were changed about: \({a}^{{x}}\) and \(x^{{{b}}}\) "
-        "follow different rules."
-    )
-    if rng.random() < 0.5:
-
-        def moved_form(swapped: bool, moved: bool) -> str:
-            one, two = (second, first) if moved else (first, second)
-            if swapped:
-                return form(exponential(b, two), power(a, one))
-            return form(exponential(a, one), power(b, two))
-
-        key, wrong = two_by_two(
-            moved_form,
-            (False, True, roles, RULE),
-            (False, True, "The factor belongs to the other term.", RULE),
-        )
-    else:
-
-        def times_form(swapped: bool, divides: bool) -> str:
-            if swapped:
-                return form(exponential(b, second, divides), power(a, first))
-            return form(exponential(a, first, divides), power(b, second))
-
-        key, wrong = two_by_two(
-            times_form,
-            (False, True, roles, RULE),
-            (True, False, r"The logarithm divides: it multiplies in the derivative.", RULE),
-        )
-    return options(
-        [math(rf"\int {integrand}\,dx", display=True), INTEGRAL_IS],
+    tex = definite(0, 1, rf"\left({terms[0]} + {terms[1]}\right)")
+    part = second / (b + 1)
+    value = first * (a - 1) / log(a) + part
+    key = Fraction(f"{value:.4f}")
+    wrong = [
+        (
+            first * (a - 1) * log(a) + part,
+            r"The logarithm divides: it multiplies in the derivative.",
+            RULE,
+        ),
+        (first * a / log(a) + part, r"The value of the exponential at 0 is not 0.", LOWER),
+        (second * (a - 1) / log(a) + first / (b + 1), "Each factor stays with its own term.", RULE),
+        (
+            first * (a - 1) + part,
+            rf"An antiderivative of \({a}^{{x}}\) divides by \(\ln {a}\).",
+            RULE,
+        ),
+        (first * (a - 1) / log(a) + second, "A power also divides by the new exponent.", RULE),
+    ]
+    near = [(Fraction(f"{found:.4f}"), said, trap) for found, said, trap in wrong]
+    near = [row for row in near if abs(row[0] - key) > Fraction(1, 50)]
+    stem = [math(tex, display=True), paragraph(THREE)]
+    draft = typed(
+        stem,
         key,
-        wrong,
-        "Its derivative is the integrand.",
+        near,
         work(
             rf"An exponential keeps its form and is divided by \(\ln {a}\); a power goes up by 1.",
-            rf"\int {integrand}\,dx = {key}",
+            rf"{tex} = \frac{{{first * (a - 1)}}}{{\ln {a}}} + \frac{{{second}}}{{{b + 1}}} "
+            rf"\approx {value:.3f}",
         ),
+        identity=tex,
     )
+    answer = replace(draft.answer, accept=decimal(key), tolerance="0.001")
+    return replace(draft, answer=answer)
 
 
 # -- t2 hard ----------------------------------------------------------------
 
-NO_FORM = (
-    r"e^{x^{2}}",
-    r"\sin\left(x^{2}\right)",
-    r"\cos\left(x^{2}\right)",
-    r"\sqrt{x^{3} + 1}",
-    r"\frac{\sin x}{x}",
-)
 
-
-def _from_point(rng: Random) -> Draft:
-    """f at one point from f at another, for an f' with no elementary antiderivative."""
-    rate = rng.choice(NO_FORM)
-    # e^(x^2) is large enough beyond 3 to drown the number added to it.
-    low = rng.choice((0, 1))
-    high = low + rng.choice((1, 2))
-    if low == 0 and rate == r"\frac{\sin x}{x}":
-        raise Reject("no value at 0")
-    back = rng.random() < 0.5
-    given, asked = (high, low) if back else (low, high)
-    value = nonzero(rng, -9, 9)
-    integral = definite(low, high, rate)
-
-    def form(start: int, sign: int) -> str:
-        return f"{start} {'+' if sign > 0 else '-'} {integral}"
-
-    sign = -1 if back else 1
-    turned = rf"From {given} to {asked} is {'backwards' if back else 'forwards'}: check the sign."
-    moved = rf"The number \(f({given}) = {value}\) enters as it is."
-    key = form(value, sign)
+def _back_through(rng: Random) -> Draft:
+    """f at an earlier point from f at a later one, where f' has a corner between them."""
+    k = rng.choice((1, 2, 3, 4))
+    c = rng.randint(-2, 4)
+    low, high = c - rng.choice((1, 2, 3, 4, 5)), c + rng.choice((1, 2, 3, 4, 5))
+    value = nonzero(rng, -9, 15)
+    one, two = Fraction(k * (c - low) ** 2, 2), Fraction(k * (high - c) ** 2, 2)
+    key = value - (one + two)
+    rate = rf"\left|{mathwrite.linear(k, -k * c)}\right|"
+    given = rf"The function \(f\) has \(f({high}) = {value}\) and \(f'(x) = {rate}\)."
     wrong = [
-        (form(value, -sign), turned, ORDER),
-        (form(-value, sign), moved, LOWER),
-        (form(-value, -sign), f"{moved} {turned}", LOWER),
-    ]
-    stem = [
-        paragraph(rf"The function \(f\) has \(f'(x) = {rate}\) and \(f({given}) = {value}\)."),
-        paragraph(rf"Which of these is \(f({asked})\)?"),
-    ]
-    return options(
-        stem,
-        key,
-        wrong,
-        "The value at a point is the known value plus the integral of f' from the known point.",
-        work(
-            "No antiderivative is needed: the answer keeps the integral.",
-            rf"f({asked}) = f({given}) + \int_{{{given}}}^{{{asked}}} f'(x)\,dx = {key}",
+        (
+            value + one + two,
+            rf"From {high} to {low} is backwards: the integral is taken away.",
+            ORDER,
         ),
+        (
+            value - (two - one),
+            r"Split at the corner: the bars keep \(f'\) from going below 0.",
+            None,
+        ),
+        (value - abs(two - one), "The bars act inside the integral, not on the result.", None),
+        (one + two, rf"This is the change in f. Take it from \(f({high})\).", LOWER),
+        (value - 2 * (one + two), "Each part is a triangle: half of base times height.", RULE),
+    ]
+    question = rf"What is \(f({low})\)?"
+    return value_typed(
+        [paragraph(given), paragraph(question)],
+        key,
+        [row for row in wrong if row[0] != key],
+        work(
+            rf"Take the integral of f' from {low} to {high}, split at x = {c}, away from "
+            rf"\(f({high})\).",
+            rf"f({low}) = {value} - \left({_num(one)} + {_num(two)}\right) = {_num(key)}",
+        ),
+        printed=f"{given} {question}",
     )
 
 
@@ -669,7 +645,7 @@ T1 = {
 T2 = {
     "easy": (_exact_value, _wave_sum),
     "medium": (_trig_form, _base_form),
-    "hard": (_from_point, _applies),
+    "hard": (_back_through, _applies),
 }
 
 
@@ -762,7 +738,17 @@ def _solve_from(q: Printed) -> mpmath.mpf:
     )
     asked = re.fullmatch(r"What is \\\(f\((-?\d+)\)\\\)\?", plain_text(q.stem[-1:]))
     at, value, rate = found.groups()
-    return int(value) + mpmath.quad(_function(rate), [int(at), int(asked[1])])
+    start, end = int(at), int(asked[1])
+    turns = []
+    if inside := re.fullmatch(r"\\left\|(.*)\\right\|", rate):
+        line = _function(inside[1])
+        turn = -line(mpmath.mpf(0)) / (line(mpmath.mpf(1)) - line(mpmath.mpf(0)))
+        turns = [turn] if min(start, end) < turn < max(start, end) else []
+        turns.sort(reverse=start > end)
+    return (
+        mpmath.nint((int(value) + mpmath.quad(_function(rate), [start, *turns, end])) * 10**8)
+        / 10**8
+    )
 
 
 def solve_typed(q: Printed) -> mpmath.mpf:
@@ -780,26 +766,6 @@ def solve_typed(q: Printed) -> mpmath.mpf:
     if question.startswith(r"What is \(k\)"):
         return _solve_limit(q)
     return _solve_from(q)
-
-
-def _solve_point(q: Printed) -> list[str]:
-    """f at the asked point as a number: the known value and the integral of f', to 40 digits,
-    so that the known value shows even beside an integral of e^(x^2)."""
-    said = plain_text(q.stem[:1])
-    found = re.fullmatch(
-        r"The function \\\(f\\\) has \\\(f'\(x\) = (.*?)\\\) and \\\(f\((-?\d+)\) = (-?\d+)\\\)\.",
-        said,
-    )
-    asked = re.fullmatch(r"Which of these is \\\(f\((-?\d+)\)\\\)\?", plain_text(q.stem[-1:]))
-    rate, at, value = found.groups()
-    right = []
-    with mpmath.workdps(40):
-        truth = int(value) + mpmath.quad(_function(rate), [int(at), int(asked[1])])
-        for name, content in q.options:
-            (tex,) = formulas(content)
-            if abs(_constant(tex) - truth) < mpmath.mpf("1e-6"):
-                right.append(name)
-    return right
 
 
 def _solve_applies(q: Printed) -> list[str]:
@@ -822,12 +788,14 @@ def solve_choice(q: Printed):
     question = plain_text(q.stem[-1:])
     if question == INTEGRAL_IS:
         return solve_antiderivative(q)
-    if question == VALUE:
+    if question in (VALUE, THREE):
         (tex,) = formulas(q.stem[:-1])
         return _area(tex)
+    if not q.options:
+        return _solve_from(q)
     if question.startswith("For which of these integrals"):
         return _solve_applies(q)
-    return _solve_point(q)
+    raise ValueError("a question this does not know")
 
 
 TEMPLATES = [

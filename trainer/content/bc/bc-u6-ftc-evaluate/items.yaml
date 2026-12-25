@@ -133,7 +133,7 @@ items:
     options:
     - {id: a, correct: true, content: [{type: paragraph, text: 'The theorem cannot be used, since \(\frac{1}{x^{2}}\) is not continuous at \(x = 0\).'}], feedback: 'The integrand grows without bound inside the interval, so \(F(2) - F(-1)\) says nothing.'}
     - {id: b, correct: false, trap: wrong-antiderivative, content: [{type: paragraph, text: 'An antiderivative is \(\frac{1}{x}\), so the value is \(\frac{3}{2}\).'}], feedback: 'The derivative of \(\frac{1}{x}\) is \(-\frac{1}{x^{2}}\), so \(-\frac{1}{x}\) is right.'}
-    - {id: c, correct: false, trap: limit-order, content: [{type: paragraph, text: 'The limits were subtracted in the wrong order, so the value is \(\frac{3}{2}\).'}], feedback: 'The order is top minus bottom, as written.'}
+    - {id: c, correct: false, trap: no-antiderivative, content: [{type: paragraph, text: 'The theorem cannot be used, since the lower limit is negative.'}], feedback: 'A negative limit does no harm: \(\int_{-2}^{-1} \frac{1}{x^{2}}\,dx = \frac{1}{2}\) by the theorem. What matters is the point 0 inside this interval.'}
     - {id: d, correct: false, trap: no-antiderivative, content: [{type: paragraph, text: 'The work is right, since \(-\frac{1}{x}\) is an antiderivative of \(\frac{1}{x^{2}}\).'}], feedback: A positive integrand cannot give a negative value here. The antiderivative must hold on the whole interval.}
   explanation:
   - type: paragraph
