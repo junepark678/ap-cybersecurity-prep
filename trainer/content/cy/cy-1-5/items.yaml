@@ -563,7 +563,7 @@ items:
   - type: list
     style: ordered
     items: [Add a firewall rule that closes port 23 on the office router., Change the seat page’s code
-        to check who is asking., Raise an alert on 20 refused payments in an hour., Turn off remote login
+        to check who is asking., Report that 20 payments were refused yesterday., Turn off remote login
         on the ticket printer., Let the volunteers open the schedule folder.]
   stem:
   - {type: paragraph, text: 'How many of the five go to the security technician?'}
@@ -574,14 +574,13 @@ items:
     entry: plain
     unit: null
     near:
-    - {value: '4', feedback: 'An alert on refused payments sets what is watched for, which a detection
-        engineer checks.'}
+    - {value: '4', feedback: The report of refused payments says what happened. It changes no setting.}
     - {value: '2', feedback: 'The firewall rule, the folder access and the remote login are each settings.'}
     - {value: '1', feedback: That counts the change to program code. The question asks for the settings.}
-    - {value: '5', feedback: One output changes program code and one sets an alert.}
+    - {value: '5', feedback: One output changes program code and one is a report.}
   explanation:
-  - {type: paragraph, text: 'Sort each output by what it would change: program code, a setting, or what
-      gets watched for.'}
+  - {type: paragraph, text: 'Sort each output by what it would change: program code, a setting, or nothing,
+      as with a report of what happened.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_5:s13'}
 - id: cy-1-5-s14

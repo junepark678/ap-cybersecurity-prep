@@ -1268,8 +1268,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The friend is right, since the chatbot may get the wording wrong'}
-      feedback: Check what comes back. That is no reason to hold back a public flyer.
+      - {type: paragraph, text: 'The friend is right, since a ticket price is a detail of someone’s payment'}
+      feedback: It is the price printed for anyone who may come, and it names nobody.
   explanation:
   - {type: paragraph, text: The habit protects personal and sensitive information. Words already printed
       for the public are neither.}
@@ -1839,13 +1839,14 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: These are a shop worker’s entries in a public chatbot that may train on them.}
+  - {type: paragraph, text: 'A shop’s rule is that no password, code or detail about a person is typed
+      into a chatbot. These are a worker’s entries in a public one:'}
   - type: list
     style: ordered
-    items: ['“Why would a printer reject a Wi-Fi password that has a hyphen in it?”', “Suggest a name
-        for our bake sale.”, '“Fix the grammar: our shop opens at 8.”']
+    items: ['“Can a printer reject Wi-Fi passwords that contain hyphens?”', “Suggest a name for our bake
+        sale.”, '“Fix the grammar: our shop opens at 8.”']
   stem:
-  - {type: paragraph, text: 'Which entry breaks the habit of keeping sensitive information out?'}
+  - {type: paragraph, text: 'Which entry breaks the rule?'}
   answer:
     kind: choice
     order: fixed

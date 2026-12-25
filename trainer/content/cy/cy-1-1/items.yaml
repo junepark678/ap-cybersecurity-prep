@@ -833,7 +833,8 @@ items:
     lo: [1.1.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'Five messages reach the members of a swimming club:'}
+  - {type: paragraph, text: 'Urgency gives the reader a short time to act. Five messages reach the members
+      of a swimming club:'}
   - type: list
     style: ordered
     items: [“Gala entries close in ten minutes. Add your swimmer now.”, “Unpaid fees mean your child will

@@ -466,35 +466,38 @@ items:
     lo: [1.3.A]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'This note is left on the defaced page of a paper mill:'}
-  - {type: paragraph, text: “Your mill turns the river brown each spring. We will keep coming back until
-      the fish do.”}
+  - {type: paragraph, text: 'Four notes have been left on a paper mill’s defaced web page this year:'}
+  - type: list
+    style: ordered
+    items: [“Your mill turned me away at the gate. Now your river page is mine.”, '“Pay $500 by Friday,
+        or the river page stays like this.”', “The river runs brown each spring. We will be back until
+        the fish are.”, “Tell your friends that Nightcopper did this. The river page was easy.”]
   stem:
-  - {type: paragraph, text: 'What motive does the note show?'}
+  - {type: paragraph, text: 'Which note shows dedication to a cause?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: Dedication to a cause}
-      feedback: The writers want the river restored and say they will keep on until it is.
+      - {type: paragraph, text: Note 1}
+      feedback: It repays something done to the writer, which is revenge.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Greed}
-      feedback: Nothing is asked for that would enrich the writers.
+      - {type: paragraph, text: Note 2}
+      feedback: It asks for money. The river is just the name of the page.
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: Revenge}
-      feedback: No wrong done to the writers themselves is mentioned.
+      - {type: paragraph, text: Note 3}
+      feedback: The writers want the river restored and say they will keep on until it is.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Recognition}
-      feedback: The note is unsigned by any name and seeks no credit.
+      - {type: paragraph, text: Note 4}
+      feedback: It asks to be talked about, which is a wish for recognition.
   explanation:
   - {type: paragraph, text: 'Motive is what the adversary wants to bring about. A wish to protect something
       beyond themselves, and to keep at it until it is safe, is dedication to a cause.'}
@@ -1608,33 +1611,42 @@ items:
     code: 2.C
   passage:
   - {type: paragraph, text: 'To hide lookups from a library’s Wi-Fi, a visitor sends all traffic through
-      a free VPN run by a company they know nothing about. The sites that the visitor opens use HTTPS.'}
+      a free VPN run by a company they know nothing about. The sites that the visitor opens use HTTPS.
+      A friend guesses at who can see what:'}
+  - type: table
+    columns: [Row, Who, What they see]
+    rows:
+    - ['1', VPN company, sites looked up]
+    - ['2', library staff, sites looked up]
+    - ['3', VPN company, text of pages]
+    - ['4', library staff, text of pages]
   stem:
-  - {type: paragraph, text: 'What does the visitor give up in exchange?'}
+  - {type: paragraph, text: 'With the VPN on, which row is right?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: That company can now see which sites the visitor looks up}
-      feedback: Its operator sits where the lookups come out.
+      - {type: paragraph, text: Row 1}
+      feedback: The lookups come out of the VPN at the company, so its operator sits where they can be
+        seen.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The library’s staff can now read the pages sent over HTTPS}
-      feedback: The VPN hides more from the library, not less.
+      - {type: paragraph, text: Row 2}
+      feedback: The lookups travel inside the VPN, out of the library’s view.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Sites that use HTTPS will now arrive at the library unencrypted}
-      feedback: HTTPS goes on working inside the VPN.
+      - {type: paragraph, text: Row 3}
+      feedback: HTTPS keeps the text of a page from whoever carries it, the company included.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The library can now see the lookups that it could not see before}
-      feedback: The VPN takes the lookups out of the library’s view.
+      - {type: paragraph, text: Row 4}
+      feedback: The library sees encrypted traffic to the VPN company and no page text.
   explanation:
   - {type: paragraph, text: A VPN moves the view of your traffic from the local network to the VPN operator.
       Using one means trusting that operator.}
@@ -1765,38 +1777,39 @@ items:
     lo: [1.3.C]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A guest says “I have a VPN, so I need not check which network I join.” At
-      their hotel the VPN starts after the phone has joined, and some networks first show a sign-in page
-      that has to be filled in before anything else can connect.'}
+  - {type: paragraph, text: 'A guest says “I have a VPN, so I need not check which network I join.” The
+      VPN starts after the phone has joined, and a network’s sign-in page has to be filled in before the
+      VPN can connect. At a hotel:'}
+  - type: list
+    style: ordered
+    items: [The phone joins a copy of the hotel’s network., 'A page asks for a surname and a card number,
+        which the guest types.', The VPN connects., The guest types an email password into the mail app.]
   stem:
-  - {type: paragraph, text: 'What has the guest overlooked?'}
+  - {type: paragraph, text: 'At which step can the copy’s owner read what the guest types?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
-      content:
-      - {type: paragraph, text: A copy network’s sign-in page is filled in before the VPN can protect
-          anything}
-      feedback: Whatever is typed there goes to the copy’s owner.
-    - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A VPN protects the sign-in page too, so long as the network is the hotel’s
-          own'}
-      feedback: The page is filled in before the VPN starts, on any network.
-      trap: hides-everything
+      - {type: paragraph, text: Step 1}
+      feedback: Joining sends nothing that the guest has typed.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: The page belongs to the network and is filled in before the VPN can protect anything.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A VPN shows the guest’s lookups to the hotel, whichever network is joined'}
-      feedback: Once running, the VPN hides lookups from the local network.
+      - {type: paragraph, text: Step 3}
+      feedback: Connecting the VPN hands over nothing that the guest typed.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: A copy network can read the HTTPS pages that are sent through the VPN}
-      feedback: Running the network does not open traffic inside the VPN.
+      - {type: paragraph, text: Step 4}
+      feedback: The VPN is connected, so the password travels inside it.
   explanation:
   - {type: paragraph, text: A VPN protects traffic once it is running. What is typed into a network’s
       own page before that goes to whoever set up the network.}
@@ -1804,41 +1817,46 @@ items:
   check: {kind: blind}
 - id: cy-1-3-s43
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.3.C]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A listener on an open network records that one phone sent an unencrypted
-      lookup for brackenshore.test, a debt advice service that uses HTTPS. The listener records nothing
-      else from that phone.'}
+  - {type: paragraph, text: 'A listener on an open network records one thing from a phone: at 20:14 it
+      sent an unencrypted lookup for brackenshore.test, a debt advice service that uses HTTPS. The listener
+      then writes this report:'}
+  - type: list
+    style: ordered
+    items: ['At 20:14 the phone asked for the address of brackenshore.test.', That name belongs to a debt
+        advice service., The phone’s owner was looking for help with a debt., The record does not show
+        which pages were read.]
   stem:
-  - {type: paragraph, text: 'Which statement do the records support?'}
+  - {type: paragraph, text: 'Which line of the report goes beyond the record?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: The phone asked for the address of a debt advice service}
+      - {type: paragraph, text: Line 1}
       feedback: That is what the lookup itself records.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: The phone’s owner is in debt and wants advice about it}
-      feedback: A lookup does not say why. The owner may be helping a friend or writing a report.
+      - {type: paragraph, text: Line 2}
+      feedback: This is a public fact about the name that was looked up.
     - id: c
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: 'The phone asked for an address, but the records do not show which site’s'}
-      feedback: The lookup was unencrypted, so the name brackenshore.test is in the records.
+      - {type: paragraph, text: Line 3}
+      feedback: A lookup does not say why. The owner may be helping a friend or writing an article.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: The listener can see which pages of the service were read}
-      feedback: HTTPS hides the pages.
+      - {type: paragraph, text: Line 4}
+      feedback: HTTPS hides the pages, so the line is right.
   explanation:
   - {type: paragraph, text: 'A lookup shows which site a device asked for. It does not show who held the
       device, why they asked, or what they did there.'}

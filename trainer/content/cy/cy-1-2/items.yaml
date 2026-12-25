@@ -832,37 +832,45 @@ items:
     lo: [1.2.C]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A bakery adds a rule: five wrong passwords lock an account for one hour,
-      whatever device they come from. The owner’s username is printed on each sales receipt.'}
+  - {type: paragraph, text: 'A bakery’s rule locks an account for one hour after five wrong passwords,
+      whatever device they come from. These are four workers’ accounts:'}
+  - type: table
+    columns: [Worker, Username, Password]
+    rows:
+    - [pholt, on receipts, 20 random characters]
+    - [mosei, not public, bread123]
+    - [karai, not public, 5 random words]
+    - [tfarr, not public, shop phone number]
   stem:
-  - {type: paragraph, text: 'Which new trouble does this rule make possible?'}
+  - {type: paragraph, text: 'A stranger has a receipt and knows no password. Which worker can the stranger
+      shut out for an hour?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: A stranger can shut the owner out without knowing the password}
-      feedback: Five wrong tries under the name on a receipt are enough, hour after hour.
+      - {type: paragraph, text: pholt}
+      feedback: Five wrong tries under the printed username lock the account, however strong the password.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: A guesser can still try a few common passwords in each hour}
-      feedback: 'True, but this is not new: before the rule a guesser could try far more.'
+      - {type: paragraph, text: mosei}
+      feedback: The password is easy to guess, but the stranger does not have the username to try it on.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: A password stolen from another site still works at the first try}
-      feedback: True, but it did before the rule too.
+      - {type: paragraph, text: karai}
+      feedback: The stranger does not have the username, so there is no account to aim the tries at.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: An owner who mistypes a password twice is shut out for an hour}
-      feedback: The lock takes five wrong passwords.
+      - {type: paragraph, text: tfarr}
+      feedback: The phone number may be easy to find, but the username is not public.
   explanation:
-  - {type: paragraph, text: 'A lockout slows guessing, but it also gives anyone who can name an account
-      a way to shut it. Weigh what a safeguard takes away from the owner as well as from the adversary.'}
+  - {type: paragraph, text: 'A lockout slows guessing, but anyone who can name an account can shut it.
+      A strong password does not help, since the tries do not have to succeed.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-2-s20
@@ -1190,35 +1198,43 @@ items:
     lo: [1.2.B]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'All week a tool has been trying a climbing instructor’s account with their
-      cats’ names and their birth year, gathered from their profile. On Friday evening the instructor
-      deletes the cat photos and hides their birthday. The password does not change.'}
+  - {type: paragraph, text: 'On Monday a tool copies a climbing instructor’s public profile: cats named
+      Olive and Biscuit, and a birth year, 1991. On Friday the instructor deletes the cat photos and hides
+      the birthday. On Saturday they post about a new dog, Juniper. The tool does not look again, and
+      it tries joins of what it copied. These are the passwords on Sunday:'}
+  - type: table
+    columns: [Login, Password]
+    rows:
+    - [gear shop, Juniper1991]
+    - [photo site, Juniper2024]
+    - [bank, walnut-orbit-kettle]
+    - [climbing wall, Olive1991]
   stem:
-  - {type: paragraph, text: 'What can the adversary still do with the facts in the list?'}
+  - {type: paragraph, text: 'Which login can the tool still open?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
-      correct: true
+      correct: false
       content:
-      - {type: paragraph, text: 'Try the names and the year, both copied before they came down'}
-      feedback: A list that exists does not depend on the profile staying up.
+      - {type: paragraph, text: Gear shop}
+      feedback: The year was copied, but the dog was posted after the tool looked.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Try the names but not the year, which the profile now hides'}
-      feedback: The year was gathered earlier in the week and is in the list already.
+      - {type: paragraph, text: Photo site}
+      feedback: Neither the dog nor that year was on the profile when the tool looked.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Try the year but not the names, since the cat photos are gone'}
-      feedback: The names were gathered too. Deleting the photos does not empty the list.
+      - {type: paragraph, text: Bank}
+      feedback: Three random words are not a join of anything on the profile.
     - id: d
-      correct: false
+      correct: true
       content:
-      - {type: paragraph, text: Try neither until a friend posts the cats or the birthday again}
-      feedback: That would fit an adversary who started after Friday.
+      - {type: paragraph, text: Climbing wall}
+      feedback: Olive and 1991 were both copied on Monday. Taking the posts down did not empty the list.
   explanation:
   - {type: paragraph, text: 'Removing a post limits what someone can learn later. It does not take back
       what has already been copied, so the password that was built on those facts has to change.'}
