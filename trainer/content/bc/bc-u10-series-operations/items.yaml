@@ -51,6 +51,8 @@ items:
         - value: '11/24'
           trap: constant
           feedback: '\(f(0) = 2\) is the constant term of \(f\). Integrating \(f''\) alone leaves it out.'
+        - value: '59/24'
+          feedback: 'That takes three nonzero terms. The constant 2 is the first of them.'
     explanation:
       - type: paragraph
         text: 'Integrating \(1 - x^{2} + \cdots\) and adding \(f(0)\) gives \(2 + x - \dfrac{x^{3}}{3} + \cdots\). The first two nonzero terms are \(2 + x\), which is 2.5 at \(x = \dfrac{1}{2}\).'
@@ -116,8 +118,8 @@ items:
           feedback: 'Integrating \(x^{n-1}\) divides by \(n\), not by \(n!\).'
         - id: d
           correct: false
-          content: [{type: paragraph, text: 'The series \(\sum_{n=0}^{\infty} \frac{(-1)^{n} x^{n}}{n!}\)'}]
-          feedback: 'That is the series for \(e^{-x}\).'
+          content: [{type: paragraph, text: 'The series \(\sum_{n=0}^{\infty} (-1)^{n} x^{n}\)'}]
+          feedback: 'That is the series for \(\frac{1}{1+x}\), the derivative of \(\ln(1+x)\). It has still to be integrated.'
     explanation:
       - type: math-display
         tex: '\ln(1+x) = \int_0^x \frac{dt}{1+t} = x - \frac{x^{2}}{2} + \frac{x^{3}}{3} - \cdots'

@@ -5,8 +5,8 @@ after differentiating, integrating or multiplying by a power (medium); a definit
 estimated from two terms, or a limit found by series (hard). ``t2`` is a choice: the series of a
 substituted function (easy); the series of a fraction that must be rewritten first, or of a
 derivative or integral (medium); the interval of a differentiated or integrated series, or the
-first terms of a product (hard). ln(1 + x) and arctan x count as results of integration and live
-here.
+first terms of a known series with a quadratic put into it (hard). ln(1 + x) and arctan x count as
+results of integration and live here.
 
 The solvers take Taylor coefficients of the printed function numerically, add the printed terms,
 differentiate or integrate them numerically, or judge each end of an interval from the terms
@@ -143,6 +143,8 @@ def _substituted_coefficient(rng: Random) -> Draft:
     kind, k, p = _substitution(rng, ("e", "sin", "cos", "geometric"))
     degree = _degree(rng, kind, p)
     key = _of(kind, k, p, degree)
+    if abs(key.numerator) > 1000 or key.denominator > 1000:
+        raise Reject("too long by hand")
     n = degree // p
     return typed(
         [
@@ -166,7 +168,7 @@ def _substituted_derivative(rng: Random) -> Draft:
     order = _degree(rng, kind, p, 9)
     coefficient = _of(kind, k, p, order)
     key = factorial(order) * coefficient
-    if key.denominator != 1 or abs(key) > 10**7:
+    if key.denominator != 1 or abs(key) > 10**5:
         raise Reject("too large")
     rows = [
         (coefficient, rf"That is the coefficient of \(x^{{{order}}}\). The derivative is "
@@ -235,6 +237,8 @@ def _after_calculus(rng: Random) -> Draft:
         rows = _slips(kind, k, p, degree, key)
     if key == 0:
         raise Reject("no term")
+    if abs(key.numerator) > 1000 or key.denominator > 1000:
+        raise Reject("too long by hand")
     return typed(
         [
             rf"What is the coefficient of \(x^{{{degree}}}\) in the Maclaurin series for "
@@ -328,39 +332,49 @@ def _estimate_integral(rng: Random) -> Draft:
 
 
 # For each limit: the function, the part of its series that the numerator takes away, the power
-# that is left first, and its coefficient, all at u = kx.
+# that is left first, its coefficient at u = kx, and the number that power is divided by.
 LIMITS = {
-    "sin": (lambda u, k: rf"\sin\left({u}\right) - {u}", 3, lambda k: Fraction(-(k**3), 6)),
-    "arctan": (lambda u, k: rf"\arctan\left({u}\right) - {u}", 3, lambda k: Fraction(-(k**3), 3)),
-    "e": (lambda u, k: f"e^{{{u}}} - 1 - {u}", 2, lambda k: Fraction(k**2, 2)),
-    "cos": (lambda u, k: rf"\cos\left({u}\right) - 1", 2, lambda k: Fraction(-(k**2), 2)),
-    "log": (lambda u, k: rf"\ln\left(1 + {u}\right) - {u}", 2, lambda k: Fraction(-(k**2), 2)),
+    "sin": (lambda u, k: rf"\sin\left({u}\right) - {u}", 3, lambda k: Fraction(-(k**3), 6), 6),
+    "arctan": (
+        lambda u, k: rf"\arctan\left({u}\right) - {u}",
+        3,
+        lambda k: Fraction(-(k**3), 3),
+        3,
+    ),
     "cos4": (
         lambda u, k: rf"\cos\left({u}\right) - 1 + \frac{{{k * k}x^{{2}}}}{{2}}",
         4,
         lambda k: Fraction(k**4, 24),
+        24,
     ),
     "e3": (
         lambda u, k: rf"e^{{{u}}} - 1 - {u} - \frac{{{k * k}x^{{2}}}}{{2}}",
         3,
         lambda k: Fraction(k**3, 6),
+        6,
+    ),
+    "log3": (
+        lambda u, k: rf"\ln\left(1 + {u}\right) - {u} + \frac{{{k * k}x^{{2}}}}{{2}}",
+        3,
+        lambda k: Fraction(k**3, 3),
+        3,
     ),
 }
 
 
 def _limit_by_series(rng: Random) -> Draft:
     name = rng.choice(list(LIMITS))
-    top, power, value = LIMITS[name]
+    top, power, value, under = LIMITS[name]
     k = rng.randint(2, 6)
     c = rng.choice((1, 1, 2, 3, 4))
     key = value(k) / c
-    if name in ("cos4", "e3") and k % 2 == 0:
+    if name in ("cos4", "e3", "log3") and k % 2 == 0:
         raise Reject("an unreduced fraction in the numerator")
     rows = [
         (-key, "Check the sign of the first term left.", CHAIN),
         (value(1) / c, f"The factor {k} is raised to the power {power}.", CHAIN),
         (value(k) / k ** (power - 1) / c, f"The factor {k} is raised to the power {power}.", CHAIN),
-        (key * factorial(power), "The first term left has a denominator in its series.", POWER),
+        (key * under, f"The first term left is divided by {under} in its series.", POWER),
     ]  # fmt: skip
     return typed(
         [
@@ -509,7 +523,9 @@ def _calculated(rng: Random) -> Draft:
     under = rng.choice(("n!", "(2n)!", "(n+1)!", ""))
     new = b - 1 if derivative else b + 1
     factor = b if derivative else b + 1
-    d_factor, d_power = rng.choice((-1, 1)), rng.choice((-1, 1))
+    # Both slips the same way: a second option then has factor and power in step, so that the rule
+    # for powers alone, without the series asked about, does not find the key.
+    d_factor = d_power = rng.choice((-1, 1))
     exponent = _term_pieces("n", step, b)
     printed = rf"\frac{{x^{{{exponent}}}}}{{{under}}}" if under else f"x^{{{exponent}}}"
 
@@ -673,40 +689,108 @@ def _derived_interval(rng: Random) -> Draft:
     )
 
 
-def _cubic(c1: Fraction, c2: Fraction, c3: Fraction) -> str:
-    text = "1"
+def _cubic(c1: Fraction, c2: Fraction, c3: Fraction, constant: int = 1) -> str:
+    text = str(constant) if constant else ""
     for coefficient, factor in ((c1, "x"), (c2, "x^{2}"), (c3, "x^{3}")):
         if coefficient:
             piece = mathwrite.term(abs(coefficient), factor)
-            text += f" {'-' if coefficient < 0 else '+'} {piece}"
+            if text:
+                text += f" {'-' if coefficient < 0 else '+'} {piece}"
+            else:
+                text = f"-{piece}" if coefficient < 0 else piece
     return text
 
 
-def _product(rng: Random) -> Draft:
-    a = rng.choice((-5, -4, -3, -2, -1, 1, 2, 3, 4, 5))
-    b = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
-    # e^(ax) / (1 - bx)
-    c1 = Fraction(a + b)
-    c2 = Fraction(a * a, 2) + a * b + b * b
-    c3 = Fraction(a**3, 6) + Fraction(a * a * b, 2) + a * b * b + b**3
-    d2 = rng.choice((-1, 1)) * Fraction(a * b)
-    d3 = rng.choice((-1, 1)) * Fraction(a * a * b, 2)
-    if 0 in (c1, c2, c2 + d2, c3, c3 + d3):
-        raise Reject("a term is missing")
-    exponent = _times(a, "x")
-    bottom = f"1 {'-' if b > 0 else '+'} {_times(abs(b), 'x')}"
+def _inside(a: int, b: int) -> str:
+    """ax + bx^2."""
+    return f"{_times(a, 'x')} {'+' if b > 0 else '-'} {_times(abs(b), 'x^{2}')}"
+
+
+_NO_SQUARE = r"The square of the inside also gives a term in \(x^{2}\)."
+_NO_INSIDE = r"The inside has its own \(x^{2}\) term, and it belongs in the coefficient."
+_NO_CROSS = r"The square of the inside also gives a term in \(x^{3}\)."
+_NO_CUBE = r"The cube of the inside also gives a term in \(x^{3}\)."
+
+
+def _composed_terms(kind: str, a: int, b: int) -> tuple:
+    """The function, its constant term, the coefficients of x, x^2 and x^3, and the likely slips in
+    the last two."""
+    half, cube = Fraction(a * a, 2), a**3
+    # The coefficients of x, x^2 and x^3, then the likely slips in the last two.
+    if kind == "e":
+        function, constant = f"e^{{{_inside(a, b)}}}", 1
+        c1, c2, c3 = a, half + b, Fraction(cube, 6) + a * b
+        halved = r"The series of \(e^{u}\) divides \(u^{2}\) by 2."
+        seconds = [(half, _NO_INSIDE), (b, _NO_SQUARE), (a * a + b, halved)]
+        thirds = [
+            (Fraction(cube, 6), _NO_CROSS),
+            (Fraction(cube, 6) + 2 * a * b, halved),
+            (cube + a * b, r"The series of \(e^{u}\) divides \(u^{3}\) by 6."),
+            (a * b, _NO_CUBE),
+        ]
+    elif kind == "geometric":
+        bottom = (
+            f"1 {'-' if a > 0 else '+'} {_times(abs(a), 'x')} "
+            f"{'-' if b > 0 else '+'} {_times(abs(b), 'x^{2}')}"
+        )
+        function, constant = rf"\frac{{1}}{{{bottom}}}", 1
+        c1, c2, c3 = a, a * a + b, cube + 2 * a * b
+        seconds = [(a * a, _NO_INSIDE), (b, _NO_SQUARE)]
+        thirds = [
+            (cube, _NO_CROSS),
+            (cube + a * b, "The square of the inside has its cross term twice."),
+            (2 * a * b, _NO_CUBE),
+        ]
+    else:
+        first = f"{'+' if a > 0 else '-'} {_times(abs(a), 'x')}"
+        second = f"{'+' if b > 0 else '-'} {_times(abs(b), 'x^{2}')}"
+        function, constant = rf"\ln\left(1 {first} {second}\right)", 0
+        c1, c2, c3 = a, b - half, Fraction(cube, 3) - a * b
+        halved = r"The series of \(\ln(1 + u)\) divides \(u^{2}\) by 2."
+        taken = r"In the series of \(\ln(1 + u)\) the \(u^{2}\) term is taken away."
+        seconds = [(-half, _NO_INSIDE), (b, _NO_SQUARE), (b - a * a, halved), (b + half, taken)]
+        thirds = [
+            (Fraction(cube, 3), _NO_CROSS),
+            (Fraction(cube, 3) - 2 * a * b, halved),
+            (Fraction(cube, 3) + a * b, taken),
+            (Fraction(-a * b), _NO_CUBE),
+        ]
+    return function, constant, (c1, c2, c3), seconds, thirds
+
+
+def _composed(rng: Random) -> Draft:
+    """A known series with ax + bx^2 put into it: two places give each of the later terms."""
+    kind = rng.choice(("e", "geometric", "log"))
+    # Whether each slip is above or below the key is settled first, so neither size marks the key.
+    up = rng.random() < 0.5, rng.random() < 0.5
+    for _ in range(60):
+        a = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+        b = rng.choice((-4, -3, -2, -1, 1, 2, 3, 4))
+        function, constant, (c1, c2, c3), seconds, thirds = _composed_terms(kind, a, b)
+        # A slip has the key's denominator, so that the odd fraction out does not mark the key.
+        fits = [
+            [
+                (value, why)
+                for value, why in slips
+                if value not in (0, right)
+                and value.denominator == right.denominator
+                and (value > right) == above
+            ]
+            for slips, right, above in zip((seconds, thirds), (c2, c3), up)
+        ]
+        if c2 and c3 and all(fits):
+            break
+    else:
+        raise Reject("no slip on the drawn side of the key")
+    (d2, why2), (d3, why3) = (rng.choice(slips) for slips in fits)
     rows = []
-    for second in (c2, c2 + d2):
-        for third in (c3, c3 + d3):
+    for second in (c2, d2):
+        for third in (c3, d3):
             right = second == c2 and third == c3
-            wrong = []
-            if second != c2:
-                wrong.append(r"The coefficient of \(x^{2}\) takes three products of terms.")
-            if third != c3:
-                wrong.append(r"The coefficient of \(x^{3}\) takes four products of terms.")
+            wrong = [why for bad, why in ((second != c2, why2), (third != c3, why3)) if bad]
             rows.append(
                 (
-                    math(_cubic(c1, second, third)),
+                    math(_cubic(c1, second, third, constant)),
                     "These are the terms." if right else " ".join(wrong),
                     right,
                     POWER,
@@ -716,12 +800,13 @@ def _product(rng: Random) -> Draft:
         [
             r"Which of these gives the terms through \(x^{3}\) of the Maclaurin series for this "
             "function?",
-            math(rf"f(x) = \frac{{e^{{{exponent}}}}}{{{bottom}}}", display=True),
+            math(rf"f(x) = {function}", display=True),
         ],
         four(rows),
         work(
-            "Multiply the series for the two factors and collect each power.",
-            _cubic(c1, c2, c3),
+            rf"Put \(u = {_inside(a, b)}\) into the known series, expand \(u^{{2}}\) and "
+            r"\(u^{3}\), and collect each power.",
+            _cubic(c1, c2, c3, constant),
         ),
     )
 
@@ -852,13 +937,17 @@ def _solve_choice(q: Printed) -> list[str]:
             return out
         if said.startswith("Which of these gives the terms through"):
             want = _coefficients(tex.removeprefix("f(x) = "), 3)
-            at = mpmath.mpf(1) / 3
-            total = mpmath.fsum(c * at**k for k, c in enumerate(want))
-            return [
-                i
-                for i, (block,) in q.options
-                if abs(mathread.read_expr(block["tex"])(x=at) - total) < mpmath.mpf("1e-12")
-            ]
+            # Two points, since two different cubics can meet at one.
+            points = (mpmath.mpf(1) / 3, mpmath.mpf(1) / 7)
+            totals = [mpmath.fsum(c * at**k for k, c in enumerate(want)) for at in points]
+            found = []
+            for i, (block,) in q.options:
+                option = mathread.read_expr(block["tex"])
+                if all(
+                    abs(option(x=at) - t) < mpmath.mpf("1e-12") for at, t in zip(points, totals)
+                ):
+                    found.append(i)
+            return found
     raise ValueError(f"not a question this solver knows: {said!r}")
 
 
@@ -871,7 +960,7 @@ TYPED = {
 CHOICE = {
     "easy": (_substituted, _rewritten),
     "medium": (_calculated, _with_factor),
-    "hard": (_derived_interval, _product),
+    "hard": (_derived_interval, _composed),
 }
 
 TEMPLATES = templates(

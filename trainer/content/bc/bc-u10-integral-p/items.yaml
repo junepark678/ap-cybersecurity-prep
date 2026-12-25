@@ -105,7 +105,7 @@ items:
           feedback: 'At \(k = 5\) the power of \(n\) is 0, and a power of \(\ln n\) alone on the bottom does not give a sum.'
     explanation:
       - type: paragraph
-        text: 'For \(k < 4\) the power of \(n\) on the bottom is above 1, so it converges. At \(k = 4\) the term is \(\dfrac{1}{n (\ln n)^{4}}\), which converges by the integral test. For \(k \ge 5\) the terms do not fall fast enough. So \(k\) is 1, 2, 3 or 4.'
+        text: 'For \(k < 4\) the power of \(n\) on the bottom is above 1, so it converges. At \(k = 4\) the term is \(\dfrac{1}{n (\ln n)^{4}}\), which converges by the integral test. At \(k = 5\) the term is \(\dfrac{1}{(\ln n)^{5}}\), which is above \(\dfrac{1}{n}\) far out, and above 5 the terms grow. So \(k\) is 1, 2, 3 or 4.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_integral_p:s03'}
   - id: bc-u10-integral-p-s04

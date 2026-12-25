@@ -90,7 +90,7 @@ def _boundary_p(rng: Random) -> Draft:
             r"That makes the exponent 0. A p-series needs an exponent above 1.",
             BOUNDARY,
         ),
-        (Fraction(1, a), "The number beside p in the exponent was left out."),
+        (Fraction(1, a), f"The exponent is \\({exponent}\\), not \\({_linear_in_p(a, 0)}\\)."),
         (Fraction(1 - b, a), "The sign of the number in the exponent is lost."),
         (Fraction(1), "The boundary 1 is for the whole exponent, not for p.", BOUNDARY),
     ]
@@ -108,7 +108,7 @@ def _boundary_p(rng: Random) -> Draft:
 
 
 def _count_diverging(rng: Random) -> Draft:
-    m, c = rng.randint(2, 30), rng.randint(0, 9)
+    m, c = rng.randint(2, 30), rng.randint(1, 9)
     exponent = frac(mathwrite.shift("k", c), str(m))
     body = frac("1", f"n^{{{exponent}}}")
     key = m + c
@@ -120,7 +120,7 @@ def _count_diverging(rng: Random) -> Draft:
     return typed(
         [math(series(body), display=True), COUNT_Q],
         key,
-        mistakes if c else mistakes[:2],
+        mistakes,
         work(
             "The series diverges exactly when the exponent is at most 1.",
             rf"{exponent} \le 1",
@@ -168,7 +168,7 @@ def _least_exponent(rng: Random) -> Draft:
             rf"{b}k - {mathwrite.number(power)} > 1",
             rf"k > {mathwrite.number(need)}",
         ),
-        identity=f"{a} {b} {c} {d}",
+        identity=f"{a} {b} {d}",
     )
 
 
@@ -187,7 +187,7 @@ def _log_boundary(rng: Random) -> Draft:
         ),
         (Fraction(1), "The boundary 1 is for the whole power of ln n, not for p.", BOUNDARY),
         (Fraction(1 - m, k), "The sign of the number in the exponent is lost."),
-        (Fraction(1, k), "The number beside p in the exponent was left out."),
+        (Fraction(1, k), f"The exponent is \\({exponent}\\), not \\({_linear_in_p(k, 0)}\\)."),
     ]
     return typed(
         [math(series(body, 2), display=True), ABOVE_Q],
@@ -206,34 +206,41 @@ def _log_boundary(rng: Random) -> Draft:
 # -- t1 hard ----------------------------------------------------------------
 
 
-def _substitution(rng: Random) -> Draft:
-    j, k, a, c = rng.randint(2, 6), rng.randint(2, 6), rng.randint(-4, 5), rng.randint(1, 9)
-    if not a or gcd(k, a) > 1:
-        raise Reject("no shift")
+def _power_over_power(rng: Random) -> Draft:
+    j, t = rng.randint(2, 3), rng.randint(1, 6)
+    k, a, c = rng.randint(1, 3), rng.randint(-4, 5), rng.randint(1, 9)
+    # A top that is the derivative of the bracket would let the bare exponent above 1 pass.
+    if j * k > 6 or not a or gcd(k, a) > 1 or t == j - 1:
+        raise Reject("a bottom too long, no shift, or the top is the derivative")
     exponent = _linear_in_p(k, -a)
-    body = frac(n_to(Fraction(j - 1)), rf"\left(n^{{{j}}} + {c}\right)^{{{exponent}}}")
-    key = Fraction(1 + a, k)
+    body = frac(n_to(Fraction(t)), rf"\left(n^{{{j}}} + {c}\right)^{{{exponent}}}")
+    key = (Fraction(1 + t, j) + a) / k
     mistakes = [
         (
-            (Fraction(1, j) + a) / k,
-            f"The top, n to the {j - 1}, was left out of the comparison.",
-            None,
+            Fraction(1 + a, k),
+            "That makes the power of the bracket 1. The powers of n on top and in the bracket "
+            "count too.",
+            BOUNDARY,
         ),
-        (Fraction(a, k), "The power of the bracket has to be above 1, not above 0.", BOUNDARY),
-        (Fraction(1, k), "The number beside p in the exponent was left out."),
-        (Fraction(1 - a, k), "The sign of the number in the exponent is lost."),
+        ((Fraction(1, j) + a) / k, "The power of n on top was left out of the comparison."),
+        (
+            (Fraction(t, j) + a) / k,
+            "There top and bottom grow alike. The bottom's power has to be more than 1 above.",
+            BOUNDARY,
+        ),
+        ((Fraction(1 + t, j) - a) / k, "The sign of the number in the exponent is lost."),
     ]
     return typed(
         [math(series(body), display=True), ABOVE_Q],
         key,
-        mistakes,
+        [row for row in mistakes if row[0] != key],
         work(
-            rf"With \(u = n^{{{j}}} + {c}\) the top is \(du\) but for a constant, so the integral "
-            "is that of u to the minus the power, finite exactly when the power is above 1.",
-            rf"{exponent} > 1",
+            "Far out the term behaves like n to the top's power less the bottom's, so the series "
+            "converges exactly when the bottom's power is more than 1 above.",
+            rf"{j}\left({exponent}\right) - {t} > 1",
             rf"p > {mathwrite.number(key)}",
         ),
-        identity=f"{j} {k} {a} {c}",
+        identity=f"{j} {t} {k} {a}",
     )
 
 
@@ -335,22 +342,39 @@ def _which_power_diverges(rng: Random) -> Draft:
     return _four_powers(rng, DIVERGES_Q)
 
 
-def _log_term(rng: Random, shape: str, kind: bool) -> str:
-    """A term with ln n that has a sum (True) or has none. Each shape has both sorts, written at
-    the same length."""
+def _log_term(rng: Random, shape: str, kind: bool) -> tuple[str, str]:
+    """A term with ln n that has a sum (True) or has none, and what settles it. Each shape has both
+    sorts, written at the same length."""
     a = str(rng.randint(1, 9))
     big, small = rng.choice(("2", "3", "3/2", "4/3")), rng.choice(("1/2", "1/3", "2/3", "3/4"))
+    # A power of n of exactly 1 is where the logarithm has to be looked at.
+    if not kind and shape in ("log-top", "root-log", "plain") and rng.random() < 0.5:
+        small = "1"
     power = big if kind else small
+    below = n_to(Fraction(power))
+    shown = rf"\({mathwrite.number(Fraction(power))}\)"
     spare = rng.choice(("2", "3"))
     if shape == "log":
-        return frac(a, rf"n \left(\ln n\right)^{{{power}}}")
+        why = (
+            f"At power 1 of n that of ln n decides, and {shown} is {'' if kind else 'not '}above 1."
+        )
+        return frac(a, rf"n \left(\ln n\right)^{{{power}}}"), why
+    if power == "1" and shape == "plain":
+        why = "At power 1 of n that of ln n decides, and it is 1, not above 1: no sum."
+    elif power == "1":
+        why = r"Far out \(\ln n > 1\), so its terms are above those of 1 over n: no sum."
+    else:
+        why = (
+            f"The power of n below is {shown}, {'above' if kind else 'below'} 1, and that settles "
+            f"it: {'a' if kind else 'no'} sum, whatever the logarithm."
+        )
     if shape == "log-top":
-        return frac(rf"\left(\ln n\right)^{{{spare}}}", f"n^{{{power}}}")
+        return frac(rf"\left(\ln n\right)^{{{spare}}}", below), why
     if shape == "both":
-        return frac(a, rf"n^{{{power}}} \left(\ln n\right)^{{{spare}}}")
+        return frac(a, rf"{below} \left(\ln n\right)^{{{spare}}}"), why
     if shape == "root-log":
-        return frac(r"\sqrt{\ln n}", f"n^{{{power}}}")
-    return frac(a, rf"n^{{{power}}} \ln n")
+        return frac(r"\sqrt{\ln n}", below), why
+    return frac(a, rf"{below} \ln n"), why
 
 
 LOGS = ("log", "log-top", "both", "root-log", "plain")
@@ -359,27 +383,27 @@ LOGS = ("log", "log-top", "both", "root-log", "plain")
 def _four_logs(rng: Random, question: str) -> Draft:
     converge = question == CONVERGES_Q
     kinds = [converge, not converge, not converge, not converge]
-    bodies = [_log_term(rng, shape, kind) for shape, kind in zip(rng.sample(LOGS, 4), kinds)]
+    drawn = [_log_term(rng, shape, kind) for shape, kind in zip(rng.sample(LOGS, 4), kinds)]
+    bodies, reasons = zip(*drawn)
     if len(set(bodies)) != 4:
         raise Reject("a term twice")
     options = [
         Option(
             named(body, 2),
-            "It has a sum: compare the powers of n first, then those of ln n."
-            if kind
-            else "It has no sum: compare the powers of n first, then those of ln n.",
+            reason,
             not place,
             None if not place else LOG_FACTOR,
         )
-        for place, (body, kind) in enumerate(zip(bodies, kinds))
+        for place, (body, reason) in enumerate(zip(bodies, reasons))
     ]
     return Draft(
         stem=[paragraph(question)],
         answer=Choices(tuple(options)),
         explanation=[
             paragraph(
-                "A power of n below the line that is above 1 wins over any power of ln n. At "
-                "power exactly 1 the logarithm decides: its power must be above 1."
+                "Look first at the power of n below the line. Above 1 the series has a sum and "
+                "below 1 it has none, whatever the power of ln n. At exactly 1 the logarithm "
+                "decides: it must stand below too, with a power above 1."
             )
         ],
         identity=question + "".join(sorted(bodies)),
@@ -446,25 +470,28 @@ def _values_of_p(rng: Random) -> Draft:
             rf"{m}p - {j} > 1",
             rf"p > {mathwrite.number(bound)}",
         ),
-        identity=f"{j} {m} {c} {converge}",
+        identity=f"{j} {m} {below} {converge}",
     )
 
 
-def _edge_term(rng: Random, shape: str, kind: bool) -> str:
-    """A term close to the boundary that has a sum (True) or has none."""
+def _edge_term(rng: Random, shape: str, kind: bool) -> tuple[str, str]:
+    """A term close to the boundary that has a sum (True) or has none, and what settles it."""
     a, c = rng.randint(1, 9), rng.randint(1, 9)
     k = rng.choice((100, 50, 20, 10))
     step = 1 if kind else -1
     near = f"{k + step}/{k}"
+    side = "just above 1, so it has a sum." if kind else "just below 1, so it has no sum."
+    why = rf"The power of n that counts is \(\frac{{{k + step}}}{{{k}}}\), {side}"
     if shape == "power":
-        return frac(str(a), f"n^{{{near}}}")
+        return frac(str(a), f"n^{{{near}}}"), why
     if shape == "log":
-        return frac(str(a), rf"n \left(\ln n\right)^{{{near}}}")
+        why = rf"At power 1 of n that of ln n decides. It is \(\frac{{{k + step}}}{{{k}}}\), {side}"
+        return frac(str(a), rf"n \left(\ln n\right)^{{{near}}}"), why
     if shape == "power-log":
-        return frac(str(a), rf"n^{{{near}}} \ln n")
+        return frac(str(a), rf"n^{{{near}}} \ln n"), why
     if shape == "log-top":
-        return frac(r"\ln n", f"n^{{{near}}}")
-    return frac("n", rf"n^{{{2 * k + step}/{k}}} + {c}")
+        return frac(r"\ln n", f"n^{{{near}}}"), why
+    return frac("n", rf"n^{{{2 * k + step}/{k}}} + {c}"), why
 
 
 EDGES = ("power", "log", "power-log", "log-top", "quotient")
@@ -474,19 +501,18 @@ def _edge(rng: Random) -> Draft:
     converge = rng.random() < 0.5
     kinds = [converge, not converge, not converge, not converge]
     shapes = rng.sample(EDGES, 4)
-    bodies = [_edge_term(rng, shape, kind) for shape, kind in zip(shapes, kinds)]
+    drawn = [_edge_term(rng, shape, kind) for shape, kind in zip(shapes, kinds)]
+    bodies, reasons = zip(*drawn)
     if len(set(bodies)) != 4:
         raise Reject("a term twice")
     options = [
         Option(
             named(body, 2),
-            "It has a sum: its terms fall fast enough, if only just."
-            if kind
-            else "It has no sum: its terms fall too slowly.",
+            reason,
             not place,
             None if not place else BOUNDARY,
         )
-        for place, (body, kind) in enumerate(zip(bodies, kinds))
+        for place, (body, reason) in enumerate(zip(bodies, reasons))
     ]
     question = CONVERGES_Q if converge else DIVERGES_Q
     return Draft(
@@ -582,7 +608,7 @@ def _solve_choice(q: Printed) -> list[str]:
 TYPED = {
     "easy": (_boundary_p, _count_diverging),
     "medium": (_least_exponent, _log_boundary),
-    "hard": (_substitution, _count_up_to),
+    "hard": (_power_over_power, _count_up_to),
 }
 CHOICE = {
     "easy": (_which_power_converges, _which_power_diverges),

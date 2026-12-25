@@ -5,7 +5,7 @@ title: Comparison and limit comparison
 minutes: 6
 key_idea:
   - type: paragraph
-    text: 'First find what the term behaves like far out: the fastest growing parts above and below, or \(u\) for \(\sin u\). Compare with that p-series or geometric series. In limit comparison, a positive, finite limit of \(\dfrac{a_{n}}{b_{n}}\) gives both series the same verdict. The direct test works only below a series with a sum, or above one with none.'
+    text: 'First find what the term behaves like far out: the fastest growing parts above and below, or \(u\) for \(\sin u\). Compare with that p-series or geometric series. In limit comparison, a positive, finite limit of \(\dfrac{a_{n}}{b_{n}}\) gives both series the same verdict. The direct test works only below a series with a sum, or above one with none. Both tests need terms that are positive from some point on.'
   - type: math-display
     tex: '\lim_{n \to \infty} \frac{a_{n}}{b_{n}} = L, \quad 0 < L < \infty'
 worked:

@@ -2,7 +2,8 @@ r"""Unit 10 Taylor and Maclaurin series: the whole series, its general term and 
 
 ``t1`` is typed: the coefficient of a power in a constant times a known series, or the degree of
 its nth nonzero term (easy); a derivative at 0 from a series, or a coefficient from a rule for the
-derivatives (medium); a high derivative about a point, or the value of a known series (hard).
+derivatives (medium); two derivatives of neighboring orders about a point, one of them 0, or
+the value of a known series (hard).
 ``t2`` is a choice: the series that begins with the printed terms, or the terms of a printed
 series (easy); the series from a rule for the derivatives, or the value of a known series
 (medium); a high derivative or coefficient left unworked, or the series of a reciprocal about a
@@ -34,6 +35,7 @@ from apcy.trainer.templates.bc._shared import typed, work
 from apcy.trainer.templates.bc._u10 import (
     asked,
     four,
+    known,
     named,
     read_named,
     read_series,
@@ -257,39 +259,48 @@ def _coefficient_from_rule(rng: Random) -> Draft:
 # -- typed: hard -------------------------------------------------------------------
 
 
-def _derivative_far(rng: Random) -> Draft:
+def _derivative_pair(rng: Random) -> Draft:
+    """Two derivatives of neighboring orders, where the powers of the series skip one of them."""
     a = rng.choice((-3, -2, -1, 1, 2, 3, 4))
     step, m = rng.choice((2, 3)), rng.randint(0, 3)
-    q = rng.randint(2, 5 if step == 2 else 3)
-    order = step * q
+    r = rng.randrange(step)
+    q = rng.randint(2, 4 if step == 2 else 2)
+    order = step * q + r  # this power is in the series
+    missing = order + rng.choice((-1, 1))  # and this one is not
+    low = min(order, missing)
     alternate = rng.random() < 0.5
     sign = (-1) ** q if alternate else 1
     bottom = "n!" if m == 0 else f"(n + {m})!"
-    top = _raised(_shift(a), f"{step}n")
+    exponent = f"{step}n" if r == 0 else f"{step}n + {r}"
+    top = _raised(_shift(a), exponent)
     if alternate:
         top = f"(-1)^{{n}} {top}"
     term = rf"\frac{{{top}}}{{{bottom}}}"
     value = Fraction(sign, factorial(q + m))
     key = factorial(order) * value
-    if factorial(order) > 10**9 or q + m > 9:
+    if abs(key) > 100_000 or q + m > 7:
         raise Reject("too large to type")
+    other = factorial(missing) * value
     rows = [
-        (value, rf"That is the coefficient of the power. The derivative is \({order}!\) times it.",
-         FACTORIAL),
+        (value, rf"That is the coefficient of the power. The derivative is \({order}!\) "
+         "times it.", FACTORIAL),
+        (key + other, rf"No term of the series has the power {missing}, so that derivative "
+         "is 0.", POWER),
         (factorial(order) * Fraction((-1) ** order if alternate else 1, factorial(order + m)),
          rf"The power {order} comes from \(n = {q}\), not \(n = {order}\).", POWER),
     ]  # fmt: skip
     return typed(
         [
             rf"The Taylor series for \(f\) about \(x = {a}\) is below. What is "
-            rf"\(f^{{({order})}}({a})\)?",
+            rf"\(f^{{({low})}}({a}) + f^{{({low + 1})}}({a})\)?",
             math(rf"f(x) = {series(term, 0)}", display=True),
         ],
         key,
         rows,
         work(
-            rf"The power \({_raised(_shift(a), str(order))}\) comes from \(n = {q}\). The "
-            rf"derivative is \({order}!\) times its coefficient.",
+            rf"The powers of \({_shift(a)}\) in the series are \({exponent}\). No \(n\) gives "
+            rf"{missing}, so \(f^{{({missing})}}({a}) = 0\). The power {order} comes from "
+            rf"\(n = {q}\), and that derivative is \({order}!\) times its coefficient.",
             rf"f^{{({order})}}({a}) = \frac{{{'-' if sign < 0 else ''}{order}!}}{{{q + m}!}} = "
             f"{mathwrite.number(key)}",
         ),
@@ -357,14 +368,16 @@ def _power_term(step: int, b: int, d: int, alternate: bool, a_of_x: str = "x") -
     return rf"\frac{{{top}}}{{{bottom}}}"
 
 
-def _listed_at(step: int, b: int, d: int, alternate: bool, start: int) -> str:
-    """The first three terms from n = start."""
+def _listed_at(
+    step: int, b: int, d: int, alternate: bool, start: int, inside: int | None = None
+) -> str:
+    """The first three terms from n = start; ``inside`` is the multiple of n in the factorial."""
     text = ""
     for place in range(3):
         n = start + place
         minus = alternate and n % 2 == 0
         top = _raised("x", str(step * n + b)) or "1"
-        under = step * n + d
+        under = (step if inside is None else inside) * n + d
         piece = top if under == 0 else rf"\frac{{{top}}}{{{under}!}}"
         text += (
             ("-" if minus else "") + piece if place == 0 else (" - " if minus else " + ") + piece
@@ -408,24 +421,28 @@ def _general_term(rng: Random) -> Draft:
 
 
 def _listed_terms(rng: Random) -> Draft:
-    step, alternate = rng.choice((1, 2)), rng.random() < 0.5
-    b, _ = _pair(rng, (0, 1))
-    d, d_off = _pair(rng, (0, 1))
+    step, alternate = 2, rng.random() < 0.5
+    b, d = rng.randint(0, 3), rng.randint(1, 2)
     start = rng.choice((0, 1))
     term = _power_term(step, b, d, alternate)
+    # A misread factorial, as often too large as too small, so that its size marks neither:
+    # 2n + d taken as 2(n + d), or else the d or the 2 left out.
+    slip = (step, step * d) if rng.random() < 0.5 else rng.choice(((step, 0), (1, d)))
     rows = []
     for first in (start, 1 - start):
-        for under in (d, d_off):
-            right = first == start and under == d
+        for inside, added in ((step, d), slip):
+            right = first == start and (inside, added) == (step, d)
             wrong = []
             if first != start:
                 wrong.append(rf"The sum starts at \(n = {start}\), not \(n = {first}\).")
-            if under != d:
-                wrong.append(rf"The factorial is \(({_linear(step, d)})!\), so the first term "
-                             rf"divides by \({step * start + d}!\).")  # fmt: skip
+            if (inside, added) != (step, d):
+                wrong.append(
+                    rf"The factorial is \(({_linear(step, d)})!\), so the first term divides by "
+                    rf"\({step * start + d}!\)."
+                )
             rows.append(
                 (
-                    math(_listed_at(step, b, under, alternate, first)),
+                    math(_listed_at(step, b, added, alternate, first, inside)),
                     "These are the three terms." if right else " ".join(wrong),
                     right,
                     FACTORIAL if first == start else FIRST,
@@ -703,10 +720,6 @@ def _rational_about(rng: Random) -> Draft:
 # -- reading a question ------------------------------------------------------------
 
 
-def _words(q: Printed) -> str:
-    return plain_text([b for b in q.stem if b["type"] == "paragraph"])
-
-
 def _formula(q: Printed) -> str:
     (tex,) = [b["tex"] for b in q.stem if b["type"] == "math-display"]
     return tex
@@ -751,9 +764,31 @@ def _fraction(value) -> Fraction:
     return found
 
 
+_ABOUT = r"The Taylor series for \(f\) about \(x = #\) is below. "
+_RULE = r"For every \(n \ge 0\), the derivatives of \(f\) at \(x = #\) follow this rule. "
+_VALUE_ASK = "What is the value of this series?"
+_TYPED_ASKS = (
+    r"What is the coefficient of \(x^{#}\) in the Maclaurin series for this function?",
+    r"What is the degree of the ~ nonzero term of the Maclaurin series for this function?",
+    r"The Maclaurin series for \(f\) is below. What is \(f^{(#)}(0)\)?",
+    _RULE + r"What is the coefficient of \(@\) in the Taylor series for \(f\) about \(x = #\)?",
+    _ABOUT + r"What is \(f^{(#)}(#) + f^{(#)}(#)\)?",
+    _VALUE_ASK,
+)
+_CHOICE_ASKS = (
+    "Which of these is the series that begins with these terms and keeps their pattern?",
+    "Which of these lists the first three terms of this series?",
+    _RULE + r"Which is the Taylor series for \(f\) about \(x = #\)?",
+    _VALUE_ASK,
+    _ABOUT + r"Which of these is \(f^{(#)}(#)\)?",
+    _ABOUT + r"Which of these is the coefficient of \(@\) in that series?",
+    r"Which of these is the Taylor series for \(f\) about \(x = #\)?",
+)
+
+
 def _solve_typed(q: Printed) -> Fraction:
     q = asked(q)
-    said = _words(q)
+    said = known(q, _TYPED_ASKS)
     with mpmath.workdps(60):
         if said.startswith("What is the coefficient of"):
             k = int(re.search(r"\\\(x\^\{(\d+)\}\\\)", said)[1])
@@ -779,8 +814,9 @@ def _solve_typed(q: Printed) -> Fraction:
             return _fraction(rule(n=k) / mpmath.factorial(k))
         if said.startswith("The Taylor series for"):
             a = int(re.search(r"about \\\(x = (-?\d+)\\\)", said)[1])
-            order = int(re.search(r"f\^\{\((\d+)\)\}", said)[1])
-            return _fraction(_derivative(*_of_series(q), a, order))
+            orders = [int(found) for found in re.findall(r"f\^\{\((\d+)\)\}", said)]
+            series_of = _of_series(q)
+            return sum(_fraction(_derivative(*series_of, a, order)) for order in orders)
         if said == "What is the value of this series?":
             first, body = read_series(_formula(q))
             expr = mathread.read_expr(body)
@@ -809,7 +845,7 @@ def _near_list(left: list, right: list) -> bool:
 
 def _solve_choice(q: Printed) -> list[str]:
     q = asked(q)
-    said = _words(q)
+    said = known(q, _CHOICE_ASKS)
     with mpmath.workdps(60):
         x = mpmath.mpf(7) / 10
         if said.startswith("Which of these is the series that begins"):
@@ -888,7 +924,7 @@ def _solve_choice(q: Printed) -> list[str]:
 TYPED = {
     "easy": (_scaled, _degree_of_term),
     "medium": (_derivative_at_zero, _coefficient_from_rule),
-    "hard": (_derivative_far, _known_value),
+    "hard": (_derivative_pair, _known_value),
 }
 
 CHOICE = {

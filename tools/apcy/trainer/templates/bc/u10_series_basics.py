@@ -37,6 +37,7 @@ from apcy.trainer.templates.bc._shared import bracket, frac, typed, work
 from apcy.trainer.templates.bc._u10 import (
     asked,
     exact_term,
+    known,
     named,
     read_named,
     read_series,
@@ -62,7 +63,10 @@ CLASSES = {
     "level": "Which of these series has terms that go to a number other than 0?",
     "wild": "Which of these series has terms that do not approach any number?",
 }
-TERM_Q = "Which of these is \\(a_{n}\\) for \\(n \\geq 2\\)?"
+TERM_Q = {
+    0: "Which of these is \\(a_{n}\\) for \\(n \\geq 2\\)?",
+    1: "Which of these is \\(a_{n+1}\\) for \\(n \\geq 1\\)?",
+}
 HAS_Q = "Which of these series has the sum \\({}\\)?"
 SUMS_Q = (
     "Which of these is the sum of the first \\(n\\) terms of this series, for every large \\(n\\)?"
@@ -152,6 +156,8 @@ def _early_sum(rng: Random) -> Draft:
         value = lambda j: Fraction(b**j, c * j + 1)  # noqa: E731
     terms = [Fraction(value(j)) for j in range(1, n + 1)]
     key = sum(terms)
+    if key.denominator > 60:
+        raise Reject("too long by hand")
     mistakes = [
         (terms[-1], f"That is the term number {n}, not the sum of the first {n}.", PARTIAL),
         (sum(terms[:-1]), f"That stops one term early: add {n} terms.", INDEX),
@@ -189,6 +195,8 @@ def _term_of_sums(rng: Random) -> Draft:
     tex, sums, limit = _partial_formula(rng)
     k = rng.choice((2, 3, 4, 5))
     key = sums(k) - sums(k - 1)
+    if key.denominator > 100:
+        raise Reject("too long by hand")
     mistakes = [
         (sums(k), f"That is the sum of the first {k} terms, not term {k}.", PARTIAL),
         (sums(k + 1) - sums(k), f"That is term {k + 1}.", INDEX),
@@ -252,6 +260,8 @@ def _later(rng: Random) -> Draft:
     tex, sums, limit = _partial_formula(rng)
     m = rng.choice((3, 4, 5, 6))
     key = limit - sums(m - 1)
+    if key.denominator > 100:
+        raise Reject("too long by hand")
     mistakes = [
         (limit - sums(m), f"That leaves out term {m} as well.", INDEX),
         (limit, "That is the sum from the first term on.", INDEX),
@@ -385,6 +395,7 @@ def _term_that(rng: Random, kind: str) -> str:
 
 WHY = {
     "converges": "Its terms go to 0 fast enough to have a sum.",
+    "signs": "Its terms go to 0 and change sign, so they cancel in part and have a sum.",
     "slow": "Its terms go to 0, yet its partial sums grow without bound.",
     "level": "Its terms go to a number that is not 0.",
     "wild": "Its terms do not approach any number.",
@@ -395,16 +406,20 @@ def _four_series(rng: Random, question: str, kinds: list, right: str) -> Draft:
     bodies = [_term_that(rng, kind) for kind in kinds]
     if len(set(bodies)) != 4:
         raise Reject("a term twice")
+    reasons = [
+        WHY["signs" if kind == "converges" and "(-1)" in body else kind]
+        for kind, body in zip(kinds, bodies)
+    ]
     options = [
-        Option(named(body), WHY[kind], kind == right and place == 0, None if not place else ZERO)
-        for place, (kind, body) in enumerate(zip(kinds, bodies))
+        Option(named(body), why, kind == right and place == 0, None if not place else ZERO)
+        for place, (kind, body, why) in enumerate(zip(kinds, bodies, reasons))
     ]
     return Draft(
         stem=[paragraph(question)],
         answer=Choices(tuple(options)),
         explanation=[
             paragraph(
-                f"{WHY[right]} If the terms do not go to 0, the series diverges. If they do, the "
+                f"{reasons[0]} If the terms do not go to 0, the series diverges. If they do, the "
                 "test says nothing."
             )
         ],
@@ -446,17 +461,17 @@ def _term_expression(rng: Random) -> Draft:
         )
         return frac(str(a), below)
 
-    s_n, s_before = part(d), part(d - 1)
-    # The wrong term is the one after or the one before, as often one as the other.
-    if rng.random() < 0.5:
-        later, earlier, which = part(d + 1), s_n, "after: its number is n + 1"
-    else:
-        later, earlier, which = s_before, part(d - 2), "before: its number is n - 1"
+    # Term n or term n + 1 is asked, from the same four options, so that only the stem decides.
+    ahead = rng.randint(0, 1)
+    s_n, sums = part(d), {shift: part(d + shift) for shift in (-1, 0, 1)}
+    later, earlier = sums[ahead], sums[ahead - 1]
+    wrong_later, wrong_earlier = sums[1 - ahead], sums[-ahead]
+    which = "term n" if ahead else "term n + 1"
     rows = [
-        (rf"{s_n} - {s_before}", "A term is the sum up to it less the sum before it.", None),
-        (rf"{later} - {earlier}", f"That is the term {which}.", INDEX),
-        (rf"{s_before} - {s_n}", "Take the earlier sum from the later one.", PARTIAL),
-        (rf"{earlier} - {later}", f"That is the term {which}, with its sign changed.", INDEX),
+        (rf"{later} - {earlier}", "A term is the sum up to it less the sum before it.", None),
+        (rf"{wrong_later} - {wrong_earlier}", f"That is {which}.", INDEX),
+        (rf"{earlier} - {later}", "Take the earlier sum from the later one.", PARTIAL),
+        (rf"{wrong_earlier} - {wrong_later}", f"That is {which}, with its sign changed.", INDEX),
     ]
     options = [Option(math(tex), why, not i, trap) for i, (tex, why, trap) in enumerate(rows)]
     return Draft(
@@ -465,14 +480,15 @@ def _term_expression(rng: Random) -> Draft:
                 r"The sum of the first \(n\) terms of \(\sum_{n=1}^{\infty} a_{n}\) is given below."
             ),
             math(f"S_{{n}} = {s_n}", display=True),
-            paragraph(TERM_Q),
+            paragraph(TERM_Q[ahead]),
         ],
         answer=Choices(tuple(options)),
         explanation=work(
             "Each term is the difference of two partial sums.",
-            rf"a_{{n}} = S_{{n}} - S_{{n-1}} = {rows[0][0]}",
+            (r"a_{n+1} = S_{n+1} - S_{n}" if ahead else r"a_{n} = S_{n} - S_{n-1}")
+            + f" = {rows[0][0]}",
         ),
-        identity=s_n,
+        identity=f"{s_n} {ahead}",
     )
 
 
@@ -606,8 +622,27 @@ def _sums(tex: str) -> Callable[[int], Fraction]:
     return lambda n: expr.exact(n=n)
 
 
+_GIVEN = "The sum of the first \\(n\\) terms of \\(\\sum_{n=1}^{\\infty} a_{n}\\) is given below. "
+_TYPED_ASKS = (
+    LIMIT_Q,
+    "What is the sum of the first # terms of this series?",
+    _GIVEN + "What is \\(a_{#}\\)?",
+    _GIVEN + "What is \\(\\sum_{n=#}^{\\infty} a_{n}\\)?",
+    "What is the sum of this series?",
+)
+_CHOICE_ASKS = (
+    NTH_Q,
+    SILENT_Q,
+    *CLASSES.values(),
+    *(_GIVEN + line for line in TERM_Q.values()),
+    HAS_Q.format("#"),
+    SUMS_Q,
+)
+
+
 def _solve_typed(q: Printed) -> Fraction:
     q = asked(q)
+    known(q, _TYPED_ASKS)
     question = plain_text([q.stem[-1]])
     with mpmath.workdps(60):
         if question == LIMIT_Q:
@@ -653,6 +688,7 @@ def _class_of(body: str, first: int) -> str:
 
 def _solve_choice(q: Printed) -> list[str]:
     q = asked(q)
+    known(q, _CHOICE_ASKS)
     question = plain_text([q.stem[-1]])
     with mpmath.workdps(60):
         kinds = {
@@ -667,12 +703,16 @@ def _solve_choice(q: Printed) -> list[str]:
                 if _class_of(body, first) in kinds[question]:
                     found.append(identifier)
             return found
-        if question == TERM_Q:
+        if question in TERM_Q.values():
+            ahead = int(question == TERM_Q[1])
             sums = _sums(_displayed(q))
             found = []
             for identifier, (block,) in q.options:
                 option = mathread.read_expr(block["tex"])
-                if all(option.exact(n=n) == sums(n) - sums(n - 1) for n in range(10, 16)):
+                if all(
+                    option.exact(n=n) == sums(n + ahead) - sums(n + ahead - 1)
+                    for n in range(10, 16)
+                ):
                     found.append(identifier)
             return found
         has = re.fullmatch(r"Which of these series has the sum \\\((.*)\\\)\?", question)

@@ -91,7 +91,10 @@ def _absolute_above(rng: Random) -> Draft:
     mistakes = [
         (Fraction(b, a), "Above that the series converges, but not yet absolutely.", UNTESTED),
         (Fraction(1 - b, a), "The sign of the number in the exponent is lost."),
-        (Fraction(1, a), "The number beside p in the exponent was left out."),
+        (
+            Fraction(1, a),
+            f"The exponent is \\({exponent}\\), not \\({mathwrite.linear(a, 0, 'p')}\\).",
+        ),
     ]
     return typed(
         [math(series(_alternating(frac("1", f"n^{{{exponent}}}"))), display=True), ABOVE_Q],
@@ -107,29 +110,39 @@ def _absolute_above(rng: Random) -> Draft:
 
 
 def _count_conditional(rng: Random) -> Draft:
-    k, c, a = rng.randint(2, 30), rng.randint(1, 9), rng.randint(0, 3)
-    exponent = frac("p", str(k))
+    k, c, a = rng.randint(5, 60), rng.randint(1, 9), rng.randint(0, 3)
+    q = rng.choice((2, 3, 4, 5))
+    if gcd(q, k) > 1:
+        raise Reject("reduces")
+    exponent = frac(f"{q}p", str(k))
     top = "1" if not a else n_to(Fraction(a))
     body = _alternating(frac(top, f"n^{{{exponent}}} + {c}"))
-    low = a * k
-    if low and gcd(low, k) < 1:
-        raise Reject("never")
+    # q p has to lie above low and at or below high.
+    low, high = a * k, (a + 1) * k
+    last = high // q
+    key = last - low // q
+    if not 2 <= key <= 25 or key in (q, a, c):
+        raise Reject("out of range, or a number that is printed")
     mistakes = [
-        (k - 1, "At the upper end the sizes are like 1 over n, which still counts.", UNTESTED),
-        (low + k, "Every p up to that one was counted, those with no sum too.", TERMS),
-        (k + 1, "At the lower end the sizes do not go to 0.", TERMS),
+        (k, f"The {q} beside p was left out."),
+        (last, "Every p up to that one was counted, those with no sum too.", TERMS),
     ]
+    if high % q == 0:
+        why = "At the upper end the sizes are like 1 over n, which still counts."
+        mistakes.append((key - 1, why, UNTESTED))
+    if low and low % q == 0:
+        mistakes.append((key + 1, "At the lower end the sizes do not go to 0.", TERMS))
     return typed(
         [math(series(body), display=True), COUNT_Q],
-        k,
-        [row for row in mistakes if row[0] != k],
+        key,
+        [row for row in mistakes if row[0] != key],
         work(
             "Conditional convergence needs sizes that go to 0 and have no sum of their own, so "
             "the sizes fall like a power of n that is above 0 and at most 1.",
-            rf"0 < \frac{{p}}{{{k}}} - {a} \le 1",
-            rf"{low} < p \le {low + k}",
+            rf"0 < {exponent}{f' - {a}' if a else ''} \le 1",
+            rf"{mathwrite.number(Fraction(low, q))} < p \le {mathwrite.number(Fraction(high, q))}",
         ),
-        identity=f"{k} {c} {a}",
+        identity=f"{q} {k} {a}",
     )
 
 
@@ -152,10 +165,10 @@ def _largest(rng: Random, absolute: bool) -> Draft:
             other,
             "At that k the series still converges, but its sizes have no sum."
             if absolute
-            else "A larger k still gives a sum: alternating signs need only sizes that go to 0.",
+            else "A larger k still gives a sum: alternating signs need only sizes that fall to 0.",
             UNTESTED,
         ),
-        (key + 2, "At that k the sizes of the terms do not go to 0.", TERMS),
+        (key + (2 if absolute else 1), "At that k the sizes of the terms do not go to 0.", TERMS),
         (m - (2 if absolute else 1), "The root on the bottom was left out."),
     ]
     condition = r"> 1" if absolute else r"> 0"
@@ -165,11 +178,11 @@ def _largest(rng: Random, absolute: bool) -> Draft:
         key,
         [row for row in mistakes if row[0] > 0 and row[0] != key],
         work(
-            "The sizes fall like a power of n. Absolute convergence needs that power above 1; "
-            "with alternating signs any power above 0 gives a sum.",
+            "The sizes fall like a power of n. Absolute convergence needs that power above 1. "
+            "With alternating signs any power above 0 gives a sum, since the sizes then fall to 0.",
             rf"{fell} {condition}",
         ),
-        identity=f"{degree} {m} {c} {absolute}",
+        identity=f"{degree} {m} {absolute}",
     )
 
 
@@ -205,7 +218,7 @@ def _sum_rational(rng: Random) -> Draft:
             rf"0 < \frac{{p}}{{{degree}}} - {a} \le 1",
             rf"{degree * a} < p \le {degree * (a + 1)}",
         ),
-        identity=f"{degree} {a} {c}",
+        identity=f"{degree} {a}",
     )
 
 
@@ -262,7 +275,8 @@ WHY = {
     "absolute": "The sizes of its terms have a sum, so it converges absolutely.",
     "conditional": "It converges by the alternating series test, but its sizes have no sum: "
     "conditionally.",
-    "diverges": "Its terms, or the partial sums, do not settle: it diverges.",
+    "diverges": "Its terms do not go to 0, so it diverges.",
+    "one sign": "Its terms keep one sign and fall too slowly to have a sum, so it diverges.",
 }
 
 
@@ -270,7 +284,7 @@ def _four(rng: Random, question: str, term, explanation: str) -> Draft:
     """Four series, one with the verdict asked. The others have the other two verdicts, drawn
     apart from one another."""
     wanted = VERDICT[question]
-    others = [verdict for verdict in WHY if verdict != wanted]
+    others = [verdict for verdict in ("absolute", "conditional", "diverges") if verdict != wanted]
     verdicts = [wanted, *(rng.choice(others) for _ in range(3))]
     bodies = term(rng, verdicts)
     if len(set(bodies)) != 4:
@@ -280,7 +294,8 @@ def _four(rng: Random, question: str, term, explanation: str) -> Draft:
         trap = None
         if place:
             trap = TERMS if verdict == "diverges" else UNTESTED
-        options.append(Option(named(body), WHY[verdict], not place, trap))
+        why = "one sign" if verdict == "diverges" and "(-1)" not in body else verdict
+        options.append(Option(named(body), WHY[why], not place, trap))
     return Draft(
         stem=[paragraph(question)],
         answer=Choices(tuple(options)),

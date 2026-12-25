@@ -222,7 +222,7 @@ items:
       near:
         - value: '1.5'
           trap: factorial
-          feedback: 'The bound divides by \(2!\).'
+          feedback: 'The bound takes the distance to the power 2 and divides by \(2!\). One of the two is missing.'
         - value: '3'
           trap: degree
           feedback: 'The distance takes the power 2, one more than the degree.'

@@ -1,8 +1,9 @@
 r"""Unit 10 alternating series.
 
-``t1`` is typed: the least n from which the sizes b_n fall, for a rational term (easy) or a term
-with a power of n over an exponential, or an exponential over a factorial (medium); the largest or
-least whole p at which an alternating series converges (hard). ``t2`` is a choice: which of four
+``t1`` is typed: the least n from which the sizes b_n fall, for a rational term or an exponential
+over a factorial (easy); the same for a shifted rational term, or the constant that lets the sizes
+of a series go to 0 (medium); the largest or least whole p at which an alternating series
+converges (hard). ``t2`` is a choice: which of four
 alternating series converges, or diverges (easy); the same where the alternation is hidden in a
 sine or cosine, or is not there at all (medium); the least or greatest of four values of p, and
 which of four series converges or diverges where the limit of b_n takes work (hard). Which
@@ -17,6 +18,7 @@ from __future__ import annotations
 import re
 from fractions import Fraction
 from math import gcd
+from math import isqrt as math_isqrt
 from random import Random
 
 import mpmath
@@ -54,6 +56,7 @@ MISSED = "condition-missed"
 NOT_DECREASING = "not-decreasing"
 PROVES = "proves-divergence"
 
+LEVEL_Q = r"For which value of the constant \(k\) does this series converge?"
 FROM_Q = (
     r"What is the least positive integer \(N\) for which \(b_{n+1} < b_{n}\) for every "
     r"\(n \ge N\)?"
@@ -106,11 +109,9 @@ def _from_rational(rng: Random) -> Draft:
     key = _first_fall(term)
     if not 3 <= key <= 20 or term(key) == term(key - 1):
         raise Reject("too early, too late, or a tie")
-    peak = c ** (1 / (power + 1)) * power ** (1 / (power + 1))
     mistakes = [
         (key - 1, "At that n the next term is still larger.", NOT_DECREASING),
         (key + 1, "The terms already fall one step sooner.", NOT_DECREASING),
-        (int(peak) + 2, "The turning point of the function is not where the question counts from."),
         (c, "The constant is not the place where the sizes turn."),
     ]
     return _sizes(
@@ -162,38 +163,6 @@ def _from_shifted(rng: Random) -> Draft:
 # -- t1 medium --------------------------------------------------------------
 
 
-def _from_exponential(rng: Random) -> Draft:
-    k = rng.randint(1, 5)
-    low, high = rng.choice(
-        ((1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (7, 8), (9, 10), (10, 11), (3, 5), (1, 3))
-    )
-
-    def term(n: int) -> Fraction:
-        return n**k * Fraction(low, high) ** n
-
-    key = _first_fall(term)
-    if not 3 <= key <= 60 or term(key) == term(key - 1):
-        raise Reject("too early, too late, or a tie")
-    base = frac(str(low), str(high))
-    mistakes = [
-        (key - 1, "At that n the next term is still larger.", NOT_DECREASING),
-        (key + 1, "The terms already fall one step sooner.", NOT_DECREASING),
-        (k + 1, "The power of the fraction, not only the power of n, sets the turning point."),
-        (1, "The sizes rise at first, while the power of n grows faster.", MISSED),
-    ]
-    return _sizes(
-        rf"{n_to(Fraction(k))} \left({base}\right)^{{n}}",
-        key,
-        mistakes,
-        [
-            paragraph("The next term is smaller exactly when the quotient of the two is below 1."),
-            math(rf"\left(\frac{{n+1}}{{n}}\right)^{{{k}}} \cdot {base} < 1", display=True),
-            paragraph(rf"That first holds at \(n = {key}\)."),
-        ],
-        f"{k} {low} {high}",
-    )
-
-
 def _from_factorial(rng: Random) -> Draft:
     c, d = rng.randint(3, 40), rng.choice((1, 1, 2, 3))
     shift = rng.randint(0, 2)
@@ -234,6 +203,70 @@ def _from_factorial(rng: Random) -> Draft:
     )
 
 
+def _by(a: int, body: str) -> str:
+    """a times a power of n, or a times 2 to the n."""
+    if a == 1:
+        return body
+    return rf"{a} \cdot {body}" if body.startswith("2") else f"{a}{body}"
+
+
+def _level_to(rng: Random) -> Draft:
+    """The other half of the test: the constant that lets the sizes go to 0."""
+    shape = rng.choice(("linear", "root", "power", "square"))
+    a, b, d = rng.randint(1, 9), rng.randint(1, 9), rng.randint(1, 9)
+    c = rng.choice((4, 9, 16, 25)) if shape == "root" else rng.randint(2, 9)
+    lead = math_isqrt(c) if shape == "root" else c
+    key = Fraction(a, lead)
+    # A bare 2^n over another reads as if the 2 were a factor that could be taken out.
+    shown = 2 if shape == "power" and a == 1 else a
+    if (
+        gcd(a, b, c, d) > 1
+        or gcd(shown, b, c, d) > 1
+        or b * lead == a * d
+        or key in (1, a, b, c, d)
+    ):
+        raise Reject("nothing to take away, or the answer is printed")
+    if shape == "power":
+        top, bottom = f"{_by(a, '2^{n}')} + {b}", f"{_by(c, '2^{n}')} + {d}"
+        start = Fraction(2 * a + b, 2 * c + d)
+    elif shape == "root":
+        top, bottom = f"{_by(a, 'n')} + {b}", rf"\sqrt{{{c}n^{{2}} + {d}}}"
+        start = None
+    else:
+        n = "n" if shape == "linear" else "n^{2}"
+        top, bottom = f"{_by(a, n)} + {b}", f"{_by(c, n)} + {d}"
+        start = Fraction(a + b, c + d)
+    body = r"(-1)^{n} \left(" + frac(top, bottom) + r" - k\right)"
+    constants = "The constant terms matter only for small n. Compare the parts that grow."
+    mistakes = [
+        (Fraction(0), r"With \(k = 0\) the sizes do not go to 0, so the terms do not either.",
+         MISSED),
+        (Fraction(b, d), constants),
+        (1 / key, "That quotient is upside down."),
+    ]  # fmt: skip
+    if start is not None:
+        mistakes.append(
+            (start, r"That makes the first term 0. It is the terms far out that must go to 0.",
+             MISSED)
+        )  # fmt: skip
+    rows, seen = [], {key}
+    for row in mistakes:
+        if row[0] not in seen:
+            rows.append(row)
+            seen.add(row[0])
+    return typed(
+        [math(series(body), display=True), LEVEL_Q],
+        key,
+        rows,
+        work(
+            r"The terms must go to 0, so \(k\) has to be the limit of the quotient. With that "
+            r"\(k\) the sizes fall to 0, and the alternating series test applies.",
+            rf"k = \lim_{{n \to \infty}} {frac(top, bottom)} = {mathwrite.number(key)}",
+        ),
+        identity=f"{shape} {a} {c}",
+    )
+
+
 # -- t1 hard ----------------------------------------------------------------
 
 
@@ -242,7 +275,7 @@ def _root_text(inside: str, degree: int) -> str:
 
 
 def _largest_power(rng: Random) -> Draft:
-    degree, m, c = rng.choice((2, 3, 4)), rng.randint(3, 17), rng.randint(1, 9)
+    degree, m, c = rng.choice((2, 3, 4)), rng.randint(3, 23), rng.randint(1, 9)
     body = r"(-1)^{n} " + frac("n^{p}", _root_text(f"n^{{{m}}} + {c}", degree))
     bound = Fraction(m, degree)
     key = int(bound) - (1 if bound.denominator == 1 else 0)
@@ -262,12 +295,12 @@ def _largest_power(rng: Random) -> Draft:
             "then fall from some point on.",
             rf"p < \frac{{{m}}}{{{degree}}}",
         ),
-        identity=f"{degree} {m} {c}",
+        identity=f"{degree} {m}",
     )
 
 
 def _least_power(rng: Random) -> Draft:
-    degree, a = rng.choice((2, 3, 4)), rng.randint(1, 5)
+    degree, a = rng.choice((2, 3, 4)), rng.randint(1, 8)
     c, d = rng.randint(1, 9), rng.randint(1, 9)
     body = r"(-1)^{n} " + frac(f"{n_to(Fraction(a))} + {c}", _root_text(f"n^{{p}} + {d}", degree))
     key = degree * a + 1
@@ -275,17 +308,22 @@ def _least_power(rng: Random) -> Draft:
         (key - 1, "At that p the sizes go to 1, not to 0.", MISSED),
         (key + 1, "A smaller p already lets the terms go to 0."),
         (a + 1, "The root on the bottom was left out."),
-        (degree * (a + 1) + 1, "Alternating signs need the sizes only to go to 0."),
+        (
+            degree * (a + 1) + 1,
+            "That asks the sizes to have a sum of their own. With alternating signs it is enough "
+            "that they fall to 0.",
+        ),
     ]
     return typed(
         [math(series(body), display=True), SMALLEST_Q],
         key,
         [row for row in mistakes if row[0] != key],
         work(
-            "The sizes must go to 0, which needs the bottom to grow faster than the top.",
+            "The sizes must go to 0, which needs the bottom to grow faster than the top. They "
+            "then fall from some point on.",
             rf"\frac{{p}}{{{degree}}} > {a}",
         ),
-        identity=f"{degree} {a} {c} {d}",
+        identity=f"{degree} {a}",
     )
 
 
@@ -364,6 +402,16 @@ FLIPPING = (r"\cos(n \pi)", r"\cos((n+1) \pi)", r"\sin\left(\frac{(2n+1) \pi}{2}
 STEADY = (r"\cos(2n \pi)", r"(-1)^{2n}", r"(-1)^{n} \cos(n \pi)")
 
 
+DISGUISED = {
+    ("flip", "slow"): "Its signs alternate and its sizes fall to 0, so it converges.",
+    ("flip", "fast"): "Its sizes have a sum of their own, so it converges.",
+    ("flip", "none"): "Its signs alternate, but its sizes do not go to 0, so it diverges.",
+    ("steady", "slow"): "Its signs do not alternate and its sizes fall too slowly, so it diverges.",
+    ("steady", "fast"): "Its signs do not alternate, but its sizes have a sum, so it converges.",
+    ("steady", "none"): "Its signs do not alternate and its sizes do not go to 0: it diverges.",
+}
+
+
 def _sizes_of(rng: Random, kind: str) -> str:
     """b_n that falls slowly (no sum of its own), fast (a sum), or not to 0."""
     c, k = rng.randint(2, 9), rng.randint(2, 5)
@@ -385,7 +433,8 @@ def _sizes_of(rng: Random, kind: str) -> str:
     )
 
 
-def _disguised(rng: Random, converges: bool) -> str:
+def _disguised(rng: Random, converges: bool) -> tuple[str, str]:
+    """The term, and what settles it."""
     # As often alternating as not, both among those with a sum and among those without.
     sorts = (
         (("flip", "slow"), ("flip", "fast"), ("steady", "fast"), ("steady", "fast"))
@@ -400,25 +449,23 @@ def _disguised(rng: Random, converges: bool) -> str:
     )
     sign, size = rng.choice(sorts)
     factor = rng.choice(FLIPPING if sign == "flip" else STEADY)
-    return rf"{factor} \cdot {_sizes_of(rng, size)}"
+    return rf"{factor} \cdot {_sizes_of(rng, size)}", DISGUISED[sign, size]
 
 
 def _which_disguised(rng: Random, question: str) -> Draft:
     converge = question == CONVERGES_Q
     kinds = [converge, not converge, not converge, not converge]
-    bodies = [_disguised(rng, kind) for kind in kinds]
+    bodies, reasons = zip(*(_disguised(rng, kind) for kind in kinds))
     if len(set(bodies)) != 4:
         raise Reject("a term twice")
     options = [
         Option(
             named(body),
-            "Work out the first few signs, then look at the sizes: it has a sum."
-            if kind
-            else "Work out the first few signs, then look at the sizes: it has no sum.",
+            reason,
             not place,
             None if not place else MISSED,
         )
-        for place, (body, kind) in enumerate(zip(bodies, kinds))
+        for place, (body, reason) in enumerate(zip(bodies, reasons))
     ]
     return Draft(
         stem=[paragraph(question)],
@@ -485,12 +532,13 @@ def _values_of_p(rng: Random) -> Draft:
         stem=[math(series(body), display=True), paragraph(FOR_P_Q[converge])],
         answer=Choices(tuple(options)),
         explanation=work(
-            "With alternating signs the series converges exactly when the sizes go to 0 here, "
-            "that is when the bottom's power is above the top's.",
+            "The sizes go to 0 exactly when the bottom's power is above the top's. They then fall "
+            "from some point on, so the alternating series test applies. Otherwise the terms do "
+            "not go to 0.",
             rf"{m}p > {j}",
             rf"p > {mathwrite.number(bound)}",
         ),
-        identity=f"{j} {m} {c} {converge}",
+        identity=f"{j} {m} {below} {converge}",
     )
 
 
@@ -544,12 +592,30 @@ def _holding(body: str, first: int = 1, **constants) -> bool:
     return settle(real_term(body, **constants), first) != "diverges"
 
 
+def _level_of(body: str) -> Fraction:
+    """The limit of the quotient beside k, then both halves of the test with that k."""
+    quotient = re.fullmatch(r"\(-1\)\^\{n\} \\left\((.*) - k\\right\)", body)[1]
+    term = real_term(quotient)
+    with mpmath.workdps(80):
+        # An even n far out; a power of 2 is near its limit long before that.
+        far = term(600 if "2^{n}" in quotient else 10**30)
+        key = Fraction(mpmath.nstr(far, 40)).limit_denominator(1000)
+        level = mpmath.mpf(key.numerator) / key.denominator
+        sizes = [abs(term(n) - level) for n in range(20, 201)]
+        falls = all(after < before for before, after in zip(sizes, sizes[1:]))
+        if not falls or sizes[-1] > sizes[0] / 5:
+            raise ValueError("the sizes do not fall to 0")
+    return key
+
+
 def _solve_typed(q: Printed) -> Fraction:
     q = asked(q)
     question = plain_text([q.stem[-1]])
     if question == FROM_Q:
         return Fraction(_first_fall(exact_term(_displayed(q).removeprefix("b_{n} = "))))
     first, body = read_series(_displayed(q))
+    if question == LEVEL_Q:
+        return _level_of(body)
     if question == LARGEST_Q:
         last = 0
         for p in range(1, 60):
@@ -584,8 +650,8 @@ def _solve_choice(q: Printed) -> list[str]:
 
 
 TYPED = {
-    "easy": (_from_rational, _from_shifted),
-    "medium": (_from_exponential, _from_factorial),
+    "easy": (_from_rational, _from_factorial),
+    "medium": (_level_to, _from_shifted),
     "hard": (_largest_power, _least_power),
 }
 CHOICE = {

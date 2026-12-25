@@ -36,7 +36,7 @@ from apcy.trainer.template import (
     table,
 )
 from apcy.trainer.templates.bc._shared import decimal, typed, work
-from apcy.trainer.templates.bc._u10 import apart, asked, templates, when_asked
+from apcy.trainer.templates.bc._u10 import apart, asked, known, templates, when_asked
 
 SKILL = "bc-u10-lagrange"
 
@@ -257,8 +257,8 @@ def _least_degree(rng: Random) -> Draft:
     key = next(n for n in range(1, 30) if _bound(Fraction(m), h, n) < tolerance)
     if _bound(Fraction(m), h, key - 1) == tolerance:
         raise Reject("a bound equal to the tolerance")
-    if not 3 <= key <= 9:
-        raise Reject("out of range")
+    if not 3 <= key <= 9 or (key > 5 and h.numerator > 2):
+        raise Reject("out of range, or a long power by hand")
     point = center + h
     mistakes = [
         (key + 1, "That is the order of the derivative, not the degree.", DEGREE),
@@ -617,10 +617,10 @@ def _listed_degree(rng: Random) -> Draft:
     return Draft(
         stem=[
             paragraph(
-                rf"Every derivative of \(f\) has size at most \({m}\) near \(x = 0\). The "
-                rf"Maclaurin polynomial of degree \(n\) is used at \(x = {_value(h)}\). Which is "
-                "the least of these values of n for which the Lagrange error bound is less than "
-                rf"\({_value(tolerance)}\)?"
+                rf"Every derivative of \(f\) has size at most \({m}\) for every \(x\) from 0 to "
+                rf"\({_value(h)}\). The Maclaurin polynomial of degree \(n\) is used at "
+                rf"\(x = {_value(h)}\). Which is the least of these values of n for which the "
+                rf"Lagrange error bound is less than \({_value(tolerance)}\)?"
             )
         ],
         answer=Choices(tuple(options)),
@@ -745,9 +745,48 @@ def _degree_and_points(said: str) -> tuple[int, Fraction, Fraction]:
     return degree, center, point
 
 
+_AT = r"The Taylor polynomial of degree # for \(f\) about \(x = #\) is used at \(x = #\). "
+_EVERY = r"For every \(k\) and every \(x\) from \(#\) to \(#\), "
+_SIZE = r"\(\left|f^{(k)}(x)\right| \le #\). "
+_MACLAURIN = r"The Maclaurin polynomial of degree # for \(f\) is used at \(x = #\). "
+_WHICH = "Which expression is the Lagrange error bound"
+_TYPED_ASKS = (
+    r"For every \(x\) from \(#\) to \(#\), \(\left|f^{(#)}(x)\right| \le #\). " + _AT + BOUND_ASK,
+    r"The Lagrange error bound for the Taylor polynomial of degree # for \(f\) about \(x = #\), "
+    r"used at \(x = #\), is \(#\). What greatest size of \(f^{(#)}\) was used?",
+    r"The table gives the greatest size of each derivative of \(f\) for \(x\) from \(#\) to "
+    r"\(#\). " + _AT + BOUND_ASK,
+    _EVERY + "the inequality below holds. " + _AT + BOUND_ASK,
+    _EVERY + _SIZE + r"The Taylor polynomial of degree \(n\) for \(f\) about \(x = #\) is used "
+    r"at \(x = #\). What is the least \(n\) for which the Lagrange error bound is less than "
+    r"\(#\)?",
+    _MACLAURIN + r"What is the Lagrange error bound, if M is the greatest size that "
+    r"\(f^{(#)}\) takes anywhere?",
+)
+_CHOICE_ASKS = (
+    _AT + _WHICH + ", with the least M on the interval between them?",
+    r"The table gives a bound for each derivative of \(f\) for \(x\) from \(#\) to \(#\). "
+    + _AT
+    + _WHICH
+    + "?",
+    *(
+        r"On the interval from \(#\) to \(#\), \(f^{(#)}\) is positive and "
+        + way
+        + ". "
+        + _AT
+        + "Which is the least value that may be used as M in the Lagrange error bound?"
+        for way in ("increasing", "decreasing")
+    ),
+    _MACLAURIN + _WHICH + r", with M the greatest size that \(f^{(#)}\) takes anywhere?",
+    r"Every derivative of \(f\) has size at most \(#\) for every \(x\) from 0 to \(#\). The "
+    r"Maclaurin polynomial of degree \(n\) is used at \(x = #\). Which is the least of these "
+    r"values of n for which the Lagrange error bound is less than \(#\)?",
+)
+
+
 def _solve_typed(q: Printed) -> Fraction:
     q = asked(q)
-    said = _words(q)
+    said = known(q, _TYPED_ASKS)
     with mpmath.workdps(50):
         if said.startswith("The Lagrange error bound for"):
             degree, center, point = _degree_and_points(said)
@@ -798,7 +837,7 @@ def _matching(q: Printed, size) -> list[str]:
 
 def _solve_choice(q: Printed) -> list[str]:
     q = asked(q)
-    said = _words(q)
+    said = known(q, _CHOICE_ASKS)
     with mpmath.workdps(60):
         if "least of these values of n" in said:
             m = int(re.search(r"at most \\\((\d+)\\\)", said)[1])

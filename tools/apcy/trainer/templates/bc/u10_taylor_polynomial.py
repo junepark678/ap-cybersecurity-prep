@@ -234,6 +234,12 @@ def _estimate(rng: Random) -> Draft:
         mistakes.append(
             (total(coefficients[:3], h), "The cubic term is missing from the polynomial.")
         )
+    # A key cut or rounded to two places must not be read as a slip.
+    if any(
+        (v * 100).denominator == 1 != (key * 100).denominator and abs(v - key) < Fraction(1, 100)
+        for v, *_ in mistakes
+    ):
+        raise Reject("a slip that is the key rounded")
     shown = [
         rf"f({at}) \approx {_at_step(coefficients, h)}",
         rf"f({at}) \approx {decimal(key)}",
@@ -533,14 +539,12 @@ def _options(rng: Random, key: str, mistakes: list, why: str) -> Choices:
 
 def _from_values(rng: Random) -> Draft:
     a = nonzero(rng, -5, 5)
-    degree = rng.choice((2, 2, 3))
+    degree = 2  # a third derivative over 3! is for the harder levels
     # The factorial slip is none at all or one too many, and the numbers are drawn so that the
     # key of one is the slip of the other: the pair of coefficient lists is the same either way,
     # so neither the larger nor the smaller of two lists marks the key.
     twice = rng.random() < 0.5
     values = [nonzero(rng, -9, 9), nonzero(rng, -9, 9), 2 * nonzero(rng, -6, 6)]
-    if degree == 3:
-        values.append(6 * nonzero(rng, -2, 2))
     if twice:
         values = [v * factorial(k) for k, v in enumerate(values)]
     right = _coefficients(values)
@@ -830,6 +834,8 @@ def _formula_polynomial(rng: Random) -> Draft:
             r"The formula is divided by \(n!\) once, not twice.",
             None,
         )
+    if name == "times-n":  # no (-1)^n here, so turned signs are no slip anyone makes
+        del slips["signs"]
     first, second = rng.sample(tuple(slips), 2)
     options = []
     for chosen_slips in ((), (first,), (second,), (first, second)):

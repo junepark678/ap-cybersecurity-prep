@@ -107,7 +107,7 @@ def _match_power(rng: Random) -> Draft:
             "power. The term falls like 1 over n to the difference.",
             rf"p = {mathwrite.number(bottom)} - {mathwrite.number(top)} = {mathwrite.number(key)}",
         ),
-        identity=f"{top} {bottom} {c} {d}",
+        identity=f"{top} {bottom}",
     )
 
 
@@ -133,7 +133,7 @@ def _match_geometric(rng: Random) -> Draft:
             "Far out each side is ruled by its exponential.",
             rf"\left(\frac{{{a}}}{{{b}}}\right)^{{n}}",
         ),
-        identity=f"{a} {b} {c} {d} {k}",
+        identity=f"{a} {b}",
     )
 
 
@@ -181,7 +181,7 @@ def _limit_root(rng: Random) -> Draft:
         mistakes,
         "Far out the square root is the leading number's root times a power of n, and the added "
         "numbers no longer count.",
-        f"root {top} {bottom} {p} {deep} {c} {d}",
+        f"root {top} {bottom} {p} {deep}",
     )
 
 
@@ -213,7 +213,7 @@ def _limit_angle(rng: Random) -> Draft:
         mistakes,
         r"For a small \(u\), \(\sin u\), \(\arctan u\) and \(\ln(1 + u)\) are all close to "
         r"\(u\).",
-        f"angle {function} {k} {m} {j} {i} {c}",
+        f"angle {function} {k} {m} {j} {i}",
     )
 
 
@@ -249,7 +249,7 @@ def _edge_root(rng: Random) -> Draft:
             rf"{m} - \frac{{p}}{{{degree}}} > 1",
             rf"p < {bound}",
         ),
-        identity=f"{degree} {m} {c} {d} {largest}",
+        identity=f"{degree} {m} {largest}",
     )
 
 
@@ -320,8 +320,8 @@ def _falling(rng: Random, exponent: Fraction) -> str:
 def _statement(converges: bool, exponent: Fraction) -> str:
     verdict = "converges" if converges else "diverges"
     return (
-        rf"It {verdict}, by limit comparison with the series of "
-        rf"\(\dfrac{{1}}{{{n_to(exponent)}}}\)."
+        rf"It {verdict}: its limit comparison with the series of "
+        rf"\(\dfrac{{1}}{{{n_to(exponent)}}}\) has a positive, finite limit."
     )
 
 
@@ -341,8 +341,8 @@ def _which_statement(rng: Random) -> Draft:
                     paragraph(_statement(converges, value)),
                     "The term falls at that rate, and the p-series decides."
                     if right
-                    else "The term does not fall at that rate, so the limit of the quotient is 0 "
-                    "or grows without bound.",
+                    else "The term does not fall at that rate: the quotient goes to 0 or grows "
+                    "without bound.",
                     right,
                     None if right else COMPARE,
                 )
@@ -358,7 +358,8 @@ def _which_statement(rng: Random) -> Draft:
     )
 
 
-MATCH = tuple(Fraction(x) for x in "1/2 2/3 1 3/2 2 3".split())
+# No cube roots: this is the easy level, and the difference of two powers is the whole work.
+MATCH = tuple(Fraction(x) for x in "1/2 1 3/2 2 3".split())
 
 
 def _which_matches(rng: Random) -> Draft:
@@ -511,7 +512,8 @@ def _which_angle(rng: Random) -> Draft:
             paragraph(
                 r"For a small \(u\), \(\sin u\), \(\arctan u\) and \(\ln(1 + u)\) behave like "
                 r"\(u\), and \(1 - \cos u\) like \(\dfrac{u^{2}}{2}\). Then compare with a "
-                "p-series."
+                "p-series. A few early terms may be negative. From some point on all are positive, "
+                "which is enough."
             )
         ],
         identity=question + "".join(sorted(bodies)),
@@ -678,7 +680,7 @@ def _solve_choice(q: Printed) -> list[str]:
         for identifier, content in q.options:
             said = plain_text(content)
             comparison = said[said.index(r"\(") + 2 : said.rindex(r"\)")]
-            if said.startswith(f"It {verdict},") and _matched(body, comparison):
+            if said.startswith(f"It {verdict}:") and _matched(body, comparison):
                 found.append(identifier)
         return found
     raise ValueError("a question this does not know")

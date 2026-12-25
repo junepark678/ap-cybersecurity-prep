@@ -5,7 +5,7 @@ title: Sequences, partial sums and the divergence test
 minutes: 5
 key_idea:
   - type: paragraph
-    text: 'Keep the terms \(a_{n}\) apart from the partial sums \(S_{n}\), the sum of the first \(n\) terms. A series has a sum when \(S_{n}\) has a limit. Look first at where the terms go. If they do not go to 0, the series diverges. If they do, this test says nothing.'
+    text: 'Keep the terms \(a_{n}\) apart from the partial sums \(S_{n}\), the sum of the first \(n\) terms. A series has a sum when \(S_{n}\) has a limit. Look first at where the terms go. If they do not go to 0, the series diverges. If they do, this test, the nth term test, says nothing.'
   - type: math-display
     tex: 'a_{n} = S_{n} - S_{n-1}, \qquad \text{sum} = \lim_{n \to \infty} S_{n}'
 worked:

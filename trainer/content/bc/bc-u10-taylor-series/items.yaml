@@ -33,8 +33,8 @@ items:
         - id: d
           correct: false
           trap: power
-          content: [{type: paragraph, text: '\(\dfrac{1 - \cos x}{x}\)'}]
-          feedback: 'This one begins with \(\frac{x}{2!}\).'
+          content: [{type: paragraph, text: '\(x \sin x\)'}]
+          feedback: 'That multiplies the sine series by \(x\), so it begins with \(x^{2}\). The powers here are one lower than in the sine series.'
     explanation:
       - type: paragraph
         text: 'Multiply the terms by \(x\): \(x - \dfrac{x^{3}}{3!} + \dfrac{x^{5}}{5!} - \cdots\) is the series for \(\sin x\).'

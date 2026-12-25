@@ -408,7 +408,7 @@ def _count_integers(rng: Random) -> Draft:
         key,
         mistakes,
         [
-            paragraph("The quotient test gives the open interval below. Then test each end."),
+            paragraph("The ratio test gives the open interval below. Then test each end."),
             math(rf"{low} < x < {high}", display=True),
             paragraph(_told(both)),
             paragraph(f"So {key} integers are in the interval."),
@@ -457,7 +457,7 @@ def _four_intervals(
         stem=_stem(body, INTERVAL_Q),
         answer=Choices(options),
         explanation=[
-            paragraph("The quotient test gives the open interval below. Then test each end."),
+            paragraph("The ratio test gives the open interval below. Then test each end."),
             math(rf"{mathwrite.number(low)} < x < {mathwrite.number(high)}", display=True),
             paragraph(told),
         ],

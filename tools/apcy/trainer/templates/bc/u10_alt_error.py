@@ -74,7 +74,7 @@ AT_Q = re.compile(
 )
 SIDE_Q = re.compile(
     r"Let \\\(S\\\) be the sum of this series\. The sum of its first (\d+) terms is used for "
-    r"\\\(S\\\)\. Which statement follows\?"
+    r"\\\(S\\\)\. Which statement does the alternating series error bound give\?"
 )
 LEAST_Q = re.compile(
     r"Which is the least of these numbers of terms for which the alternating series error bound "
@@ -89,8 +89,13 @@ EXPRESSION_Q = re.compile(
 )
 MISS_Q = re.compile(
     r"Let \\\(P\\\) be the value at \\\(x = (.*)\\\) of the Maclaurin polynomial of degree "
-    r"(\d+) for \\\(f\\\)\. Which statement follows\?"
+    r"(\d+) for \\\(f\\\)\. Which statement does the alternating series error bound give\?"
 )
+
+
+# Why a bound beside the right one is not the one that the error bound gives.
+LAST_USED = "That is the size of the last term used. The first term left out gives a smaller bound."
+TOO_FAR = "That is one term too far. The first term left out is larger, and the error may be too."
 
 
 def _alternating(rest: str, plus_first: bool = True) -> str:
@@ -363,7 +368,8 @@ def _side(rng: Random, factorials: bool) -> Draft:
     count = rng.randint(2, 6) if factorials else rng.randint(3, 19)
     plus_first = rng.random() < 0.5
     key = size(count + 1)
-    other = size(count if rng.random() < 0.5 else count + 2)
+    used = rng.random() < 0.5
+    other = size(count if used else count + 2)
     if key.denominator > 10**6 or other.denominator > 10**6 or other == key:
         raise Reject("too long")
     # The first term left out, term count + 1, pushes the sum towards it.
@@ -387,7 +393,7 @@ def _side(rng: Random, factorials: bool) -> Draft:
                     else (
                         "The side is the other one: look at the sign of the first term left out."
                         if less != adds
-                        else "The size is not that of the first term left out."
+                        else (LAST_USED if used else TOO_FAR)
                     ),
                     right,
                     trap,
@@ -398,14 +404,15 @@ def _side(rng: Random, factorials: bool) -> Draft:
             math(series(_alternating(body, plus_first)), display=True),
             paragraph(
                 rf"Let \(S\) be the sum of this series. The sum of its first {count} terms is "
-                r"used for \(S\). Which statement follows?"
+                r"used for \(S\). Which statement does the alternating series error bound give?"
             ),
         ],
         answer=Choices(tuple(options)),
         explanation=[
             paragraph(
                 f"Term {count + 1} is the first left out. It is "
-                + ("positive, so the sum so far is below " if adds else "negative, so it is above ")
+                + f"{'positive' if adds else 'negative'}, so the sum so far is "
+                + ("below " if adds else "above ")
                 + rf"\(S\), and its size is \({mathwrite.number(key)}\)."
             )
         ],
@@ -497,12 +504,13 @@ def _sized(rng: Random, sort: str) -> str:
             )
         )
     # Over a power of n: over an exponential the swing would not make the sizes rise.
-    wave = rf"{c} + (-1)^{{n}}"
+    # With 2 or 3 in the top the first rise comes by n = 4, among the terms a student checks.
+    wave = rf"{rng.choice((2, 3))} + (-1)^{{n}}"
     return rng.choice(
         (
             frac(wave, "n^{2}"),
             frac(wave, "n"),
-            frac(wave, "n^{3}"),
+            frac(r"2 + (-1)^{n}", "n^{3}"),
             frac(wave, f"n + {k}"),
             frac(wave, rf"\sqrt{{n + {k}}}"),
             frac(wave, f"n^{{2}} + {k}"),
@@ -644,7 +652,7 @@ def _which_miss(rng: Random) -> Draft:
                     else (
                         "The side is the other one: look at the sign of the first term left out."
                         if less != adds
-                        else "The size is not that of the first term left out."
+                        else (LAST_USED if neighbor < omitted else TOO_FAR)
                     ),
                     right,
                     trap,
@@ -655,7 +663,8 @@ def _which_miss(rng: Random) -> Draft:
             math(f"f(x) = {text}", display=True),
             paragraph(
                 rf"Let \(P\) be the value at \(x = {_value(x)}\) of the Maclaurin polynomial of "
-                rf"degree {degree} for \(f\). Which statement follows?"
+                rf"degree {degree} for \(f\). Which statement does the alternating series error "
+                "bound give?"
             ),
         ],
         answer=Choices(tuple(options)),
@@ -719,6 +728,9 @@ def _solve_typed(q: Printed) -> Fraction:
         _, size = _sizes(q)
         tolerance = _number(found[1])
         return Fraction(next(n for n in range(1, 2000) if size(n + 1) < tolerance))
+    # Refused before the expansion, which takes minutes for a formula it was not meant for.
+    if not (DEGREE_Q.fullmatch(question) or AT_Q.fullmatch(question)):
+        raise ValueError("a question this does not know")
     with mpmath.workdps(60):
         coefficients = _coefficients(q, 16)
         if found := DEGREE_Q.fullmatch(question):
@@ -776,6 +788,8 @@ def _solve_choice(q: Printed) -> list[str]:
             if (said[1] == "less") == below and _number(said[2]) == size(count + 1):
                 found.append(identifier)
         return found
+    if not (EXPRESSION_Q.fullmatch(question) or MISS_Q.fullmatch(question)):
+        raise ValueError("a question this does not know")
     with mpmath.workdps(60):
         coefficients = _coefficients(q, 16)
         if hit := EXPRESSION_Q.fullmatch(question):
@@ -788,8 +802,6 @@ def _solve_choice(q: Printed) -> list[str]:
                 if abs(mathread.read_expr(block["tex"])() - size) < size * mpmath.mpf("1e-9")
             ]
         hit = MISS_Q.fullmatch(question)
-        if not hit:
-            raise ValueError("a question this does not know")
         x = _number(hit[1])
         point = mpmath.mpf(x.numerator) / x.denominator
         degree = int(hit[2])
@@ -973,7 +985,7 @@ CHECKS = {
     ),
     "s05": when_asked(
         r"Let \\\(P\\\) be the value at \\\(x = .*?\\\) of the Maclaurin polynomial of degree "
-        r"\d+ for \\\(f\\\)\. Which statement follows\?",
+        r"\d+ for \\\(f\\\)\. Which statement does the alternating series error bound give\?",
         _s05,
     ),
 }

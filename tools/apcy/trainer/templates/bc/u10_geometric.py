@@ -187,6 +187,8 @@ def _shifted(rng: Random) -> Draft:
     body = frac(above, f"{d}^{{{step}n}}" if step > 1 else f"{d}^{{n}}")
     first = c * Fraction(b) ** (s + i) / Fraction(d) ** (step * s)
     key = first / (1 - r)
+    if key.numerator > 500 or key.denominator > 200:
+        raise Reject("too long by hand")
     mistakes = [
         (
             Fraction(c) / (1 - r),
@@ -271,8 +273,10 @@ def _two_series(rng: Random) -> Draft:
         key,
         mistakes,
         work(
-            "Split the fraction into two geometric series and add their sums.",
+            "Split the fraction into two geometric series and find each sum. Then "
+            + ("add them." if sign > 0 else "take the second from the first."),
             rf"{_sum_steps(ra**s, ra)}, \qquad {_sum_steps(rb**s, rb)}",
+            rf"\text{{sum}} = {mathwrite.number(key)}",
         ),
         identity=f"{a} {b} {c} {s} {sign}",
     )

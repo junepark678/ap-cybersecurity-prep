@@ -18,7 +18,7 @@ test. It refuses terms of any other kind.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 from fractions import Fraction
 from math import floor
@@ -211,6 +211,26 @@ def read_named(content) -> tuple[int, str]:
 def asked(q: Printed) -> Printed:
     """The question without the line that says how to type the answer."""
     return replace(q, stem=tuple(b for b in q.stem if b.get("text") != PLACES_LINE))
+
+
+# In a shape of ``known``: ``#`` is a number, ``@`` a power of x and ``~`` a place in a list.
+_SLOTS = {
+    "#": r"-?(?:\d+(?:\.\d+)?|\\d?frac\{-?\d+\}\{\d+\})",
+    "@": r"(?:x|\\left\(x [+-] \d+\\right\))\^\{\d+\}",
+    "~": r"(?:third|fourth|fifth|sixth|seventh|eighth|ninth)",
+}
+
+
+def known(q: Printed, shapes: Sequence[str]) -> str:
+    """Every sentence of the question, refused unless the whole of it is one of these shapes."""
+    said = " ".join(plain_text([b]) for b in q.stem if b["type"] == "paragraph")
+    for shape in shapes:
+        pattern = re.escape(shape)
+        for slot, fits in _SLOTS.items():
+            pattern = pattern.replace(re.escape(slot), fits)
+        if re.fullmatch(pattern, said):
+            return said
+    raise ValueError(f"a question this does not know: {said!r}")
 
 
 def exact_term(body: str) -> Callable[[int], Fraction]:
