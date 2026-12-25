@@ -169,6 +169,27 @@ def root_of(top: int, degree: int) -> str:
     return rf"\sqrt{{{inside}}}" if degree == 2 else rf"\sqrt[{degree}]{{{inside}}}"
 
 
+# For each look: the size where it falls to 0, the size where it does not, written at one length;
+# and the exponents that make the sizes have a sum, or none. Q is the exponent, C a number.
+LOOKS = {
+    "sine": (r"\sin\left(\frac{C}{n^{Q}}\right)", r"\cos\left(\frac{C}{n^{Q}}\right)"),
+    "cosine": (
+        r"\left(1 - \cos\left(\frac{C}{n^{Q}}\right)\right)",
+        r"\left(1 + \cos\left(\frac{C}{n^{Q}}\right)\right)",
+    ),
+    "roots": (
+        r"\left(\sqrt{n^{Q} + C} - \sqrt{n^{Q}}\right)",
+        r"\left(\sqrt{n^{2} + Cn} - \sqrt{n^{2}}\right)",
+    ),
+    "log": (r"\frac{\ln n + C}{n^{Q}}", r"\frac{n^{Q}}{\ln n + C}"),
+    "power": (
+        r"\left(e^{\frac{C}{n^{Q}}} - 1\right)",
+        r"\left(e^{\frac{C}{n^{Q}}} + 1\right)",
+    ),
+    "arctan": (r"\frac{\arctan n}{n^{Q} + C}", r"\frac{n^{Q} + C}{\arctan n}"),
+}
+
+
 # -- reading a question, on the solving side ------------------------------------
 
 
@@ -304,7 +325,8 @@ def settle(term: Callable, first: int = 1) -> str:
             return "diverges"
         if _sum_of_sizes(size):
             return "absolute"
-        samples = [*range(first + 20, first + 60), 10**6, 10**9]
+        # Far out, where a factor that rises for a while has stopped; both parities of n.
+        samples = [n + step for n in (10**6, 10**9, 10**12) for step in (0, 1)]
         if any(size(n + 1) >= size(n) for n in samples):
             raise ValueError("the sizes do not fall, so the alternating series test is silent")
         # Far enough for a logarithm to have fallen, near enough for n times pi to be exact.

@@ -34,6 +34,7 @@ from apcy.trainer.template import (
 )
 from apcy.trainer.templates.bc._shared import frac, typed, work
 from apcy.trainer.templates.bc._u10 import (
+    LOOKS,
     asked,
     exact_term,
     n_to,
@@ -493,18 +494,7 @@ def _values_of_p(rng: Random) -> Draft:
     )
 
 
-# Pairs of one look: the first has sizes that fall to 0, the second does not.
-LOOKS = {
-    "sine": (r"\sin\left(\frac{C}{n}\right)", r"n \sin\left(\frac{C}{n}\right)"),
-    "cosine": (r"\left(1 - \cos\left(\frac{C}{n}\right)\right)", r"\cos\left(\frac{C}{n}\right)"),
-    "power": (r"\left(e^{\frac{C}{n}} - 1\right)", r"e^{\frac{C}{n}}"),
-    "roots": (
-        r"\left(\sqrt{n + C} - \sqrt{n}\right)",
-        r"\left(\sqrt{n^{2} + Cn} - n\right)",
-    ),
-    "angle": (r"\frac{\arctan n}{n + C}", r"\frac{n \arctan n}{n + C}"),
-    "log": (r"\frac{\ln n}{n + C}", r"\frac{n}{C + \ln n}"),
-}
+SIZE_EXPONENTS = ("3/2", "5/3", "4/3", "2/3", "3/5", "3/4")
 
 
 def _which_limit(rng: Random) -> Draft:
@@ -514,7 +504,9 @@ def _which_limit(rng: Random) -> Draft:
     bodies = []
     for name, kind in zip(names, kinds):
         look = LOOKS[name][0 if kind else 1]
-        bodies.append(r"(-1)^{n} " + look.replace("C", str(rng.randint(2, 9))))
+        exponent = rng.choice(SIZE_EXPONENTS)
+        look = look.replace("Q", exponent).replace("C", str(rng.randint(2, 9)))
+        bodies.append(r"(-1)^{n} " + look)
     options = [
         Option(
             named(body),
