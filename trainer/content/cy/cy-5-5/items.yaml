@@ -22,14 +22,17 @@ items:
           correct: false
           content: [{type: paragraph, text: "Secure by default"}]
           feedback: "A default is how a setting starts when the product is first used. The team is still deciding how the product will work."
+          trap: design-or-default
         - id: c
           correct: false
           content: [{type: paragraph, text: "Input sanitization"}]
           feedback: "Sanitizing cleans a typed value as the program runs. No program or input exists yet."
+          trap: design-or-default
         - id: d
           correct: false
           content: [{type: paragraph, text: "Radical transparency"}]
           feedback: "Transparency is about telling customers of security news. The team is planning, not announcing."
+          trap: design-or-default
     explanation:
       - {type: paragraph, text: "Design happens before and during building; a default is the state the finished product starts in. This is the first."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -56,10 +59,12 @@ items:
           correct: false
           content: [{type: paragraph, text: "It ends with the letters .pdf"}]
           feedback: "A path that climbs out of the folder can end in .pdf too and name a file the school did not mean to share."
+          trap: wrong-characters
         - id: c
           correct: false
           content: [{type: paragraph, text: "It holds no quote marks or semicolons"}]
           feedback: "Those characters matter to databases and pages. A path climbs folders with dots and slashes, which this lets through."
+          trap: wrong-characters
         - id: d
           correct: false
           content: [{type: paragraph, text: "It names a file that exists on the server"}]
@@ -131,15 +136,247 @@ items:
           correct: false
           content: [{type: paragraph, text: "It accepts words and keeps the limit"}]
           feedback: "This swaps the two results: 11 was saved in test 3, and the word was refused in test 4."
+          trap: check-in-wrong-place
         - id: c
           correct: false
           content: [{type: paragraph, text: "It wants a number and keeps the limit"}]
           feedback: "Test 1 looks like proof of the limit, but the page stopped that order before the server saw it. In test 3 the server saved 11."
+          trap: check-in-wrong-place
         - id: d
           correct: false
           content: [{type: paragraph, text: "It accepts words and ignores the limit"}]
           feedback: "Test 3 does show the limit ignored, but in test 4 the server refused a word."
+          trap: check-in-wrong-place
     explanation:
       - {type: paragraph, text: "Judge the server by the requests that reach it. A check in the browser helps honest users, but the server has to repeat it for requests sent without the page."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.5.B"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A ferry company’s booking program puts each seat note into a database command. It is meant to reject notes that hold control characters."}
+    stem:
+      - {type: paragraph, text: "Which note should it reject?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Aisle seat, near the door"}]
+          feedback: "A comma is ordinary punctuation in a note."
+          trap: wrong-characters
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "Aisle seat; near the door"}]
+          feedback: "A semicolon can end one statement and start another, so it is one of the control characters."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "Aisle seat - near the door"}]
+          feedback: "A single hyphen has no special role among the characters the course names."
+          trap: wrong-characters
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Aisle seat. Near the door"}]
+          feedback: "A full stop separates sentences in a note and nothing more here."
+          trap: wrong-characters
+    explanation:
+      - {type: paragraph, text: "Control characters are the ones a program itself uses around or between values, such as quote marks and the semicolon."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A home camera arrives with these settings:"}
+      - type: list
+        style: ordered
+        items:
+          - "Video is encrypted on its way to the app"
+          - "A new password must be chosen at setup"
+          - "Anyone who has the link can watch"
+          - "Updates install by themselves"
+    stem:
+      - {type: paragraph, text: "Which setting is not a secure default?"}
+    answer:
+      kind: choice
+      order: fixed
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Setting 1"}]
+          feedback: "Encrypting video from the start protects it before the owner changes anything."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Setting 2"}]
+          feedback: "Forcing a new password means the camera is not left on a shared factory one."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Setting 3"}]
+          feedback: "Video is open to whoever gets the link until the owner turns that off."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Setting 4"}]
+          feedback: "Automatic updates bring fixes to owners who would not go looking for them."
+    explanation:
+      - {type: paragraph, text: "A secure default protects the owner who changes nothing. Ask of each setting what that owner gets."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.B"], code: "2.B"}
+    passage:
+      - {type: paragraph, text: "A recipe site’s results page repeats the words a visitor searched for. Someone posts a link whose search words hold a script, and it runs for those who click. Saved reviews have been checked and hold no script."}
+    stem:
+      - {type: paragraph, text: "Which change stops this for links posted later too?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Have the page show saved reviews as plain text"}]
+          feedback: "A sound habit for reviews, but the script here never passes through a review. It arrives inside each link."
+          trap: check-in-wrong-place
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Pass the searched words to the database as a value"}]
+          feedback: "That protects the database command. The script runs where the page displays the words."
+          trap: wrong-characters
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Have the results page show the searched words as text"}]
+          feedback: "Whatever a link carries, the browser displays it and does not run it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Block the address of the link that was posted"}]
+          feedback: "That stops one link. The next one can carry the same kind of script."
+          trap: check-in-wrong-place
+    explanation:
+      - {type: paragraph, text: "Protect the place where the value is used. Here that is the page that repeats it, for every link that will ever arrive."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.A"}
+    passage:
+      - {type: paragraph, text: "A tester at a payroll app company found that the next update would show users one another’s pay slips. A designer, a developer and the help desk each agreed it was serious. None thought the date was theirs to move, and it shipped on Friday."}
+    stem:
+      - {type: paragraph, text: "Which secure-by-design commitment would most likely have changed that?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "Telling customers about flaws without delay"}]
+          feedback: "Prompt news helps customers protect themselves. It does not by itself hold back a release."
+          trap: design-or-default
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "Testing each release for flaws before it ships"}]
+          feedback: "The testing happened and worked. What failed came after the flaw was found."
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: "Appointing leaders to run the security work"}]
+          feedback: "Someone placed in charge of security can act on a finding when others only agree with it."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "Starting each new account with safe settings"}]
+          feedback: "A default is how a setting starts. The flaw here is in what the update does."
+          trap: design-or-default
+    explanation:
+      - {type: paragraph, text: "Secure by design asks for leaders and structures, so that a known danger reaches a person whose job is to decide about it."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s09
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A dash camera app sold since March 2026 starts with video sharing off. An update leaves an older install’s setting as it was, and before March sharing started on. Each driver here now has the newest version."}
+      - type: table
+        columns: ["Driver", "Installed", "Setting touched"]
+        rows:
+          - ["baker", "Jan 2026", "never"]
+          - ["courier", "Jan 2026", "turned off"]
+          - ["nurse", "Apr 2026", "never"]
+          - ["florist", "Apr 2026", "turned on"]
+    stem:
+      - {type: paragraph, text: "Whose video is shared without their having chosen it?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "The baker’s"}]
+          feedback: "Installed when sharing started on; the updates kept it, and the baker never touched it."
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: "The courier’s"}]
+          feedback: "Sharing did start on, but the courier turned it off."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "The nurse’s"}]
+          feedback: "Installed after the change, so sharing started off and was left that way."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "The florist’s"}]
+          feedback: "This video is shared, but the florist turned sharing on."
+    explanation:
+      - {type: paragraph, text: "A better default reaches new installs. An update that keeps old settings leaves earlier owners with whatever they started with."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+
+  - id: cy-5-5-s10
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A site’s rule: a username has 4 to 8 characters. Its program checks the length, then removes quote marks and semicolons, then saves what is left. A new developer proposes removing first and checking second."}
+    stem:
+      - {type: paragraph, text: "For which typed entry would the swap change what gets saved?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: [{code: ";a;"}]}]
+          feedback: "Too short either way: 3 characters before removal and 1 after. Nothing is saved."
+          trap: check-in-wrong-place
+        - id: b
+          correct: false
+          content: [{type: paragraph, text: [{code: "\"mo;ss\""}]}]
+          feedback: "7 characters before removal and 4 after. Either order saves moss."
+          trap: check-in-wrong-place
+        - id: c
+          correct: true
+          content: [{type: paragraph, text: [{code: "ab;;"}]}]
+          feedback: "Checking first passes 4 characters and saves ab. Removing first leaves 2, which is refused."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: [{code: "\"cedar\";"}]}]
+          feedback: "8 characters before removal and 5 after. Either order saves cedar."
+          trap: check-in-wrong-place
+    explanation:
+      - {type: paragraph, text: "A check tells you about the value it looked at. If the value changes afterward, what is saved may no longer pass."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
