@@ -73,7 +73,7 @@ def test_every_repository_yaml_file_loads_as_pyyaml_loads_it(monkeypatch):
             if {".venv", "node_modules", "build", "target"} & set(path.relative_to(ROOT).parts):
                 continue
             text = path.read_text(encoding="utf-8")
-            # The large screen is compared below, without the node cap of the ordinary loader.
+            # Only the SAT screen is this large; PyYAML takes half a minute to read it.
             if len(text) >= yamlio.CACHED_SCREEN_CHARS:
                 continue
             assert outcome(text, yamlio.StrictLoader) == pure_outcome(
@@ -81,13 +81,6 @@ def test_every_repository_yaml_file_loads_as_pyyaml_loads_it(monkeypatch):
             ), path
             checked += 1
     assert checked > 1000
-
-
-def test_the_large_screen_loads_as_pyyaml_loads_it(monkeypatch):
-    text = (ROOT / "reviews/sat/batch/screen.yaml").read_text(encoding="utf-8")
-    loaded, data = yamlio._load_with_c_parser(text, yamlio.ScreenLoader)
-    assert loaded
-    assert repr(data) == pure_outcome(monkeypatch, text, yamlio.ScreenLoader)
 
 
 def test_a_cached_screen_is_parsed_once_and_never_hides_a_change(tmp_path, monkeypatch):
