@@ -35,7 +35,7 @@ from apcy.dupes import trainer as similar
 from apcy.guard import APP_MARKS
 from apcy.mathtex import check_math_text, check_tex
 from apcy.schemas import format_path, validator
-from apcy.trainer import lock, review
+from apcy.trainer import distract, lock, review
 from apcy.trainer.load import Bank, Item, Report, Skill, load, read_yaml
 from apcy.versioned import MATH_DELIMITER, enterable_numeric_key
 
@@ -652,6 +652,7 @@ def _level_shares(skill: Skill, stats: dict[str, Any], report: Report) -> None:
 
 
 def _balance(bank: Bank, skill: Skill, report: Report) -> None:
+    _shape(skill, report)
     path = f"{skill.path}/items.yaml"
     if skill.program == "cy":
         unit = [
@@ -689,6 +690,35 @@ def _run_in_choices(lists: Iterator[tuple[str, Any]]) -> Iterator[str]:
                 text = str(block.get("text", ""))
                 if block.get("type") == "paragraph" and len(RUN_IN.findall(text)) > 1:
                     yield here
+
+
+def _shape(skill: Skill, report: Report) -> None:
+    """A template's keys win at no rule of shape in ``distract.RULES`` more often than chance
+    explains, at any level or over all of them (ADR 0010, C33): at most n/4 + 3·√(3n)/4 of n."""
+    asked: dict[tuple[str, str], list[list]] = defaultdict(list)
+    for item in skill.of("template"):
+        answer = item.data["answer"]
+        if answer["kind"] != "choice":
+            continue
+        options = sorted(answer["options"], key=lambda option: not option["correct"])
+        template = item.id.rsplit("-", 2)[1][:-1]  # bc-u3-chain-t1e-001 is of t1
+        for level in (item.data["difficulty"], "all levels"):
+            asked[template, level].append([option["content"] for option in options])
+    for (template, level), questions in asked.items():
+        count = len(questions)
+        limit = count / 4 + 3 * (3 * count) ** 0.5 / 4
+        for rule, score in distract.RULES:
+            wins = 0.0
+            for options in questions:
+                scores = score(options)
+                if scores[0] == max(scores):  # the key is first; a tie is shared
+                    wins += 1 / scores.count(scores[0])
+            if wins > limit:
+                report.add(
+                    f"{skill.path}/items.yaml",
+                    f"{template} {level}: picking {rule} finds {wins:.1f} of {count} keys "
+                    f"(limit {limit:.1f})",
+                )
 
 
 def _check_sheet(rules: Rules, bank: Bank, skill: Skill, report: Report) -> None:

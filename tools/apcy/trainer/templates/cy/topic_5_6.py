@@ -73,19 +73,22 @@ def _sized(rng: Random, oversized: bool) -> tuple[str, str, int, int, str]:
 
 def _oversized(rng: Random) -> Draft:
     """Easy: is the request oversized, and which number says so."""
-    body, _, size, response, _ = _sized(rng, rng.random() < 0.5)
+    body, _, size, response, status = _sized(rng, rng.random() < 0.5)
 
     def claim(verdict: bool, number: str) -> str:
         return f"{'Yes' if verdict else 'No'}: {number}"
 
     asked = f"request_bytes is {size:,}"
     sent_back = f"the response is {response:,} bytes"
+    reported = f"the status is {status}"
     truth = size >= indicators.OVERSIZED
     relation = "at least" if truth else "below"
     mistakes = [
         (claim(not truth, asked), f"{size:,} is {relation} {indicators.OVERSIZED:,}."),
         (claim(truth, sent_back), "The response size is what came back, not what was asked."),
         (claim(not truth, sent_back), "The limit is on the request, not on the response."),
+        (claim(truth, reported), "A status code reports the result, not a size."),
+        (claim(not truth, reported), "A status code reports the result, not a size."),
     ]
     return Draft(
         stem=[
@@ -97,6 +100,7 @@ def _oversized(rng: Random) -> Draft:
             claim(truth, asked),
             mistakes,
             why=f"{size:,} is {relation} {indicators.OVERSIZED:,}.",
+            rng=rng,  # "No" is shorter than "Yes", so a fixed three would give the key away
         ),
         explanation=f"request_bytes is the size of the request: {size:,}, which is {relation} "
         f"{indicators.OVERSIZED:,}.",
@@ -124,11 +128,16 @@ def _shows(rng: Random) -> Draft:
                 ),
                 (f"The status code, {status}", "A status code reports the result, not a size."),
                 (
+                    f"Request and response together, {size + response:,}",
+                    "The limit is on the request alone.",
+                ),
+                (
                     f"The number of words in the {field} value, {words}",
                     "The limit counts bytes of the whole request, not words in one field.",
                 ),
             ],
             why="request_bytes is the size of the request.",
+            rng=rng,
         ),
         explanation=f"request_bytes is {size:,}, at least {indicators.OVERSIZED:,}.",
         identity=f"shows {size} {response}",
@@ -140,8 +149,8 @@ def _which(rng: Random) -> Draft:
     over = rng.choice(((True, False), (False, True), (True, True), (False, False)))
     records = [_sized(rng, big) for big in over]
     names = {
-        (True, False): "Request 1",
-        (False, True): "Request 2",
+        (True, False): "Request 1 alone",
+        (False, True): "Request 2 alone",
         (True, True): "Both requests",
         (False, False): "Neither request",
     }
@@ -232,6 +241,7 @@ def _evidence(rng: Random) -> Draft:
         (claim(location, clues[0]), f"The record does not have {clues[0]}."),
         (claim(location, clues[1]), f"The record does not have {clues[1]}."),
         (claim(elsewhere, clues[0]), f"The record does not have {clues[0]}."),
+        (claim(elsewhere, clues[1]), f"The record does not have {clues[1]}."),
     ]
     return Draft(
         stem=[
@@ -240,7 +250,7 @@ def _evidence(rng: Random) -> Draft:
             paragraph("Which part of this record, and which clue in it, points to an attack?"),
         ],
         answer=distract.choices(
-            claim(location, clue), mistakes, why=f"It is there, in the {location}."
+            claim(location, clue), mistakes, why=f"It is there, in the {location}.", rng=rng
         ),
         explanation=f"The {location} holds the clue: {clue}.",
         identity=solution.identity,

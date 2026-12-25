@@ -111,7 +111,9 @@ def _exponent(total: int) -> int:
 
 def keyspace(q: Printed):
     (text,) = [block["text"] for block in q.stem]
-    if found := re.fullmatch(r"An algorithm uses keys that are (\d+) bits long.*possible\?", text):
+    if found := re.fullmatch(
+        r"An algorithm uses keys that are (\d+) bits long.*How many keys are possible\?.*", text
+    ):
         return f"2^{_exponent(_keys(int(found[1])))}"
     if found := re.fullmatch(r"Keys are (\d+) bits long.*On average.*What is n\?", text):
         return Fraction(_exponent(_keys(int(found[1])) // 2))
