@@ -64,8 +64,8 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: A dental office’s access point sits in the front window. Its network is strong in the parking
-      lot outside and weak at the back desk, where staff need it.
+    text: A dental office’s access point has a directional antenna and sits in the front window. Its network
+      is strong in the parking lot outside and weak at the back desk, where staff need it.
   stem:
   - type: paragraph
     text: Which single change helps with both problems?
@@ -203,9 +203,9 @@ items:
     - n: 1
       text: 'Fri 17:00 vpn-gw: account rpym disabled'
     - n: 2
-      text: 'Mon 09:12 arena-ap: RP-LAPTOP joined staff Wi-Fi'
+      text: Mon 09:12 RP-LAPTOP joins staff Wi-Fi
     - n: 3
-      text: 'Mon 09:13 dhcp-63: 10.63.4.77 leased to RP-LAPTOP'
+      text: Mon 09:13 RP-LAPTOP gets 10.63.4.77
     - n: 4
       text: 'Mon 09:20 vpn-gw: 0 sessions open'
   stem:

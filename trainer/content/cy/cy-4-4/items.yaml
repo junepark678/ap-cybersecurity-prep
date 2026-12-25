@@ -172,13 +172,13 @@ items:
   - type: log
     rows:
     - n: 1
-      text: Tue 02:10 sbenami ok from 10.64.2.15 (depot)
+      text: Tue 02:10 sbenami ok 10.64.2.15 (depot)
     - n: 2
-      text: Tue 23:30 fmoss ok from 203.0.113.72
+      text: Tue 23:30 fmoss ok 203.0.113.72
     - n: 3
-      text: Wed 10:15 abanks ok from 10.64.1.20 (front office)
+      text: Wed 10:15 abanks ok 10.64.1.20 (office)
     - n: 4
-      text: Wed 21:05 ohrytsenko ok from 203.0.113.73
+      text: Wed 21:05 ohrytsenko ok 203.0.113.73
   - type: paragraph
     text: 'What the courier firm knows about these sign-ins:'
   - type: list
@@ -186,7 +186,7 @@ items:
     items:
     - sbenami works nights at the depot
     - fmoss is on call and works from home, 203.0.113.72
-    - The front office is entered by badge; abanks has not badged in since Friday
+    - The office is entered by badge; abanks has not badged in since Friday
     - ohrytsenko is at a trade fair, using the hotel’s network
   stem:
   - type: paragraph

@@ -210,13 +210,13 @@ items:
   - type: log
     rows:
     - n: 1
-      text: 01:02 syslog-63 > 10.63.8.5 TCP 22 SSH 38 GB
+      text: 01:02 SSH syslog-63 > 10.63.8.5:22 38 GB
     - n: 2
-      text: 09:14 lab-pc-14 > 240 hosts, many ports
+      text: 09:14 scan lab-pc-14 > 240 hosts
     - n: 3
-      text: 11:40 cellar-sensor > 203.0.113.70 TCP 443 SSH
+      text: 11:40 SSH cellar-sensor > 203.0.113.70:443
     - n: 4
-      text: 11:52 lobby-kiosk > int-dns UDP 53 DNS
+      text: 11:52 DNS lobby-kiosk > int-dns:53
   stem:
   - type: paragraph
     text: Which source should the analyst investigate?
