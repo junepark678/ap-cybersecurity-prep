@@ -31,6 +31,8 @@ uv run apcy lint safety && uv run apcy lint style && uv run apcy registry check 
 
 `check` also prints `note: highest against ...`, the closest texts elsewhere in the repository. That is no finding.
 
+Questions for one learner go in a dropped pack, not in this tree: [docs/trainer-packs.md](../docs/trainer-packs.md).
+
 An id is shipped once it is in `lock.json` on main; changing its passage, stem, answer or explanation then needs a higher `rev`. Before that, edit at `rev` 1 and run `lock` again. Only a change to the question or the key needs a new blind solve. A redrawn `cy-` figure needs its new `sha256`, a new solve and, once shipped, a higher `rev`.
 
 ## 2. Rules for every item

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://apcy.invalid/schemas/trainer-report.schema.json",
+  "title": "TrainerReport",
+  "description": "reports/<device>.json in the sync folder (ADR 0010 section 2.9): what one device would like new questions about. It has no field for typed text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "content_version", "goals", "skills", "missed"],
+  "properties": {
+    "format": {"const": 1},
+    "content_version": {"type": "string"},
+    "goals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["programs", "minutes", "stars"],
+      "properties": {
+        "programs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["cy", "bc", "sat-rw", "sat-math"],
+          "properties": {
+            "cy": {"$ref": "#/$defs/program"},
+            "bc": {"$ref": "#/$defs/program"},
+            "sat-rw": {"$ref": "#/$defs/program"},
+            "sat-math": {"$ref": "#/$defs/program"}
+          }
+        },
+        "minutes": {"type": "integer", "minimum": 1},
+        "stars": {"type": "array", "items": {"$ref": "trainer-skills.schema.json#/$defs/skill_id"}}
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["skill", "n", "strength", "band", "misses", "last"],
+        "properties": {
+          "skill": {"$ref": "trainer-skills.schema.json#/$defs/skill_id"},
+          "n": {"type": "integer", "minimum": 1},
+          "strength": {"type": "number", "minimum": 0, "maximum": 1},
+          "band": {"enum": ["new", "shaky", "building", "solid"]},
+          "misses": {"type": "integer", "minimum": 0},
+          "last": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "missed": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "rev", "skill", "t", "trap"],
+        "properties": {
+          "item": {"$ref": "trainer-item.schema.json#/$defs/id"},
+          "rev": {"type": "integer", "minimum": 1},
+          "skill": {"$ref": "trainer-skills.schema.json#/$defs/skill_id"},
+          "t": {"type": "integer", "minimum": 0},
+          "trap": {"type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on", "exam"],
+      "properties": {
+        "on": {"type": "boolean"},
+        "exam": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"}
+      }
+    }
+  }
+}

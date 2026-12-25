@@ -24,6 +24,8 @@
     .TrainerSet__reason { max-width: 4.375rem; text-align: right; }
   }
   .TrainerSet .TrainerPage__body { padding: 14px 0 var(--trainer-space-3); }
+  /* A question from a pack says so, quietly, over its stem. */
+  .TrainerSet__extra { margin-bottom: var(--trainer-space-1); color: var(--trainer-ink-quiet); font-size: var(--trainer-small); font-weight: var(--weight-medium); line-height: var(--trainer-small-line); }
   .TrainerSet__announcer { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
   .TrainerPassage { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--trainer-rule);

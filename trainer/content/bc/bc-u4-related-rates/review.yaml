@@ -1,0 +1,313 @@
+schema_version: 1
+skill: bc-u4-related-rates
+reviews:
+- item: bc-u4-related-rates-t1m-001
+  rev: 1
+  hash: df61d71c0c74f2e3c932c1e66c86fef4866cc3ed6fc440040f98476a1a824ccc
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; differentiating s²=x²+y² gives (15·12+8·(−14))/17=4 km/h.'
+  ruling: null
+- item: bc-u4-related-rates-t2h-011
+  rev: 1
+  hash: a3337d65fcd15abb273de098de04a50bd9164dc028c55d10a8e4cf38d467f272
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; r=h/3 gives V=πh³/27 and at h=2, dh/dt=−45/(4π), so falling magnitude is 45/(4π).'
+  ruling: null
+- item: bc-u4-related-rates-t2e-022
+  rev: 1
+  hash: d5bd0e031d8eef2069ee4b3688b760cacc64285796592f43dc7680eb938672f6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: easy; A′=2πr·dr/dt=2π·6·2=24π.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver's note works out 24 pi, which is the key. Its letter does not fit its note.
+- item: bc-u4-related-rates-t2h-029
+  rev: 1
+  hash: 5bafbde03b6f7b0b0e4749b99bed70523c194f8def1a54f77939b975cd5df3db
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; r=2h/3 and V=πr²h/3 yield dr/dt=3/(8π) at h=8.'
+  ruling: null
+- item: bc-u4-related-rates-t2h-023
+  rev: 1
+  hash: 14e87c5c72f7f1958043b0648213e41fd84c83c978fe2c4d6211ca30ef13f5c0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; r=2h/3 and the outflow gives dr/dt=−9/(25π), so the shrinking rate magnitude is
+    9/(25π).'
+  ruling: null
+- item: bc-u4-related-rates-t2h-026
+  rev: 1
+  hash: a58cb6521529823d09558947c74064d1b21a9de7689f6d6ae68020d4f0cec2cf
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; r=h/3 makes V=πh³/27; at h=2, dh/dt=−27/π, so falling magnitude is 27/π.'
+  ruling: null
+- item: bc-u4-related-rates-t2e-008
+  rev: 1
+  hash: 093d7f328bd4bdbdd5fed38881feb8499ff5332a7769dd4d74260e8f3465e23b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; S′=8πr·dr/dt=8π·4·6=192π.'
+  ruling: null
+- item: bc-u4-related-rates-t2e-016
+  rev: 1
+  hash: 18d2bf9bd346f289305e95fa2b82b13572747fa7c0597761c989a8db71670137
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; V′=4πr²·dr/dt=4π·25·2=200π.'
+  ruling: null
+- item: bc-u4-related-rates-t2m-039
+  rev: 1
+  hash: dc32944e1d34e3cc4aa6e42f845b4817ecba0b3102bbdb24e1f22a38dbd7d05f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; A′=2πr·dr/dt gives dr/dt=45/(4π) at r=2.'
+  ruling: null
+- item: bc-u4-related-rates-t2h-024
+  rev: 1
+  hash: 7ef071cb0100ff85cfa8fd086bb71d71cd391d47b2b1db95ef73a8f9f7dbf2c6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; r=2h/3, so at h=6 the outflow gives dr/dt=−1/(8π); shrinking magnitude is 1/(8π).'
+  ruling: null
+- item: bc-u4-related-rates-t2h-015
+  rev: 1
+  hash: d755360c67f44c6b1bdd0e9dd4c88d60040cc32899405a5df2d593481779fcc0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; r=2h/5 gives V=4πh³/75 and dh/dt=25/(4π) at h=3.'
+  ruling: null
+- item: bc-u4-related-rates-t1m-040
+  rev: 1
+  hash: b0369302c123925d6c620c8cd161443e3ba164326d9a408d9f17e983ee3e3101
+  author: sonnet-5.6
+  solver: luna
+  given: 1/4
+  agrees: true
+  note: 'level: easy; 2πr·dr/dt=2π at r=4, hence dr/dt=1/4.'
+  ruling: null
+- item: bc-u4-related-rates-t1m-015
+  rev: 1
+  hash: 930704d7aa0f877626d922b728af38562d4319c439ce4ec205e9b198b94192b7
+  author: sonnet-5.6
+  solver: luna
+  given: 1/2
+  agrees: true
+  note: 'level: medium; 4πr²·dr/dt=72π at r=6, hence dr/dt=1/2.'
+  ruling: null
+- item: bc-u4-related-rates-t2h-016
+  rev: 1
+  hash: 2599a8228c780de1ccebed76f767cfb2025d55c7d9f73f4b74a1f5242f1b2ad0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; S′/r′=d(4πr²)/dr=8πr=64, so r=8/π.'
+  ruling: null
+- item: bc-u4-related-rates-t2h-028
+  rev: 1
+  hash: a368a8654c1d6ea88612f5c567b70800d525eebb4f0a2fd3df06ccaa07fabc1d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; V=4πh³/27, so at h=2, dh/dt=45/(16π).'
+  ruling: null
+- item: bc-u4-related-rates-t2m-016
+  rev: 1
+  hash: 4596fd9822b70b1f2f7b5b2ed47739160bbd7505bc995777584bce5eeeec47b4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; cylindrical volume gives π·9²·dh/dt=72, hence 8/(9π).'
+  ruling: null
+- item: bc-u4-related-rates-t2m-025
+  rev: 1
+  hash: 5294135a84d3396f271464cc87dd4f65865bd3a0004982b898b46e408c5f237d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; dr/dt=90/(4π·25)=9/(10π).'
+  ruling: null
+- item: bc-u4-related-rates-t2h-005
+  rev: 1
+  hash: 1237286df2eced78ba64913c57167ea7d82e977121c4ca6b40a03b0d0372b510
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; V′/r′=d(4πr³/3)/dr=4πr²=84 gives r=√(21/π).'
+  ruling: null
+- item: bc-u4-related-rates-t2h-003
+  rev: 1
+  hash: fa363b89780b2680d1d09a38132efaeb6fcbcb899e23583328b8191e516ffe70
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; r=3h/4, and differentiating V=3πh³/16 gives dr/dt=1/(15π) at h=10.'
+  ruling: null
+- item: bc-u4-related-rates-s02
+  rev: 2
+  hash: 12f8f32faef76bfb95c27b40944693ea013316b34a342bf703c80ae833df7631
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; shrinking radius means dr/dt=-4; asked for dA/dt.'
+  ruling: null
+- item: bc-u4-related-rates-t1e-030
+  rev: 1
+  hash: eb123aa2514a032f5145b8b9afae5dee667c5b7583b026d977b0d1769688fe48
+  author: sonnet-5.6
+  solver: luna
+  given: '324'
+  agrees: true
+  note: 'level: easy; V=s^3, so at s=6 and ds/dt=3, dV/dt=3(6^2)(3)=324.'
+  ruling: null
+- item: bc-u4-related-rates-t1e-005
+  rev: 1
+  hash: e7da56c93c3c9c7f8d8ff0ee2a07db5f7f72b50fa885ff15f4a51633bb671e0a
+  author: sonnet-5.6
+  solver: luna
+  given: '-72'
+  agrees: true
+  note: 'level: easy; S=6s^2 gives dS/dt=12(12)(-0.5)=-72.'
+  ruling: null
+- item: bc-u4-related-rates-t1e-008
+  rev: 1
+  hash: d9e6f3b52ced78b4cccb71ad3ad869363478cb0cb61f6cd92bb97a662daea142
+  author: sonnet-5.6
+  solver: luna
+  given: '-13'
+  agrees: true
+  note: 'level: medium; at l=19,w=14, dA/dt=14(-5)+19(3)=-13.'
+  ruling: null
+- item: bc-u4-related-rates-t1e-020
+  rev: 1
+  hash: 0752185089af8bc234d1d58606b2f7a757113ed924b66277ddd4d817f3bbe3d2
+  author: sonnet-5.6
+  solver: luna
+  given: '-10'
+  agrees: true
+  note: 'level: easy; at x=1, dy/dt=(2x-4)(5)=(-2)(5)=-10.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-003
+  rev: 1
+  hash: f7b454d2b6a65861649f477f40df57ea73ac5f1b797f6e23bd51a01dc5f07ad6
+  author: sonnet-5.6
+  solver: luna
+  given: '-3'
+  agrees: true
+  note: 'level: medium; with r=5,h=13, -101/pi=2(5)(-0.2)(13)+25 dh/dt=-26+25 dh/dt, so dh/dt=-3.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-034
+  rev: 1
+  hash: b061d0685f297bfbc010f352c14b3e1d433d59a204aff3ce3f391e58f8b913f4
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; at r=6,L=30, constant volume gives 2(6)(-0.5)(30)+36 dL/dt=0, hence 5.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-028
+  rev: 1
+  hash: 88cdbffb54e92f1b732ea1a9870e810fb204a45ed4111fff5b30d22057da4e5b
+  author: sonnet-5.6
+  solver: luna
+  given: 1/2
+  agrees: true
+  note: 'level: medium; heights 25 and 5 give shadow s=x/4; dx/dt=2, so ds/dt=1/2.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-030
+  rev: 1
+  hash: d102492adba5bfef9cfe4e6d81861c43fe469e7d81e39aaa9d1961d299b0b178
+  author: sonnet-5.6
+  solver: luna
+  given: -15/2
+  agrees: true
+  note: 'level: medium; heights 12 and 4 give tip distance 3x/2; dx/dt=-5, so the tip rate is -15/2.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-026
+  rev: 1
+  hash: da0eb1052334cc2d0eac9d7df5ef364c51c299fd8e59bbe6fa0c87604872a46c
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: medium; r/h=6/9=2/3; at h=1, dV/dt=(4π/9)dh/dt=8π/9, giving 2.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-011
+  rev: 1
+  hash: 3bce4834e7e32b3f6282b92d36fa3f57bb30c1fa2641aa362fd4c94f3506c450
+  author: sonnet-5.6
+  solver: luna
+  given: 1/2
+  agrees: true
+  note: 'level: medium; r/h=8/12=2/3; at h=10, (400π/9)dh/dt=200π/9, giving 1/2.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-001
+  rev: 1
+  hash: d4a6bd40a82dbaa563ff6a961d75f047339e206a3dd5605c5b4276411bf8607e
+  author: sonnet-5.6
+  solver: luna
+  given: 3/125
+  agrees: true
+  note: 'level: medium; at y=200, θdot=150(10)/(150²+200²)=3/125 radians/second.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-007
+  rev: 1
+  hash: 19995cbc90c0dcc518ecb77b75625b2aed2f1d19a4e6b292c882f67c21321f07
+  author: sonnet-5.6
+  solver: luna
+  given: -1/250
+  agrees: true
+  note: 'level: medium; at y=600, θdot=800(-5)/(800²+600²)=-1/250 radians/second.'
+  ruling: null
+- item: bc-u4-related-rates-t1h-024
+  rev: 1
+  hash: 8bab401e0f7c29f8f76964e4bd3965b7eb72eff8c5b647372faccb47fce7b79f
+  author: sonnet-5.6
+  solver: luna
+  given: -9/5
+  agrees: true
+  note: 'level: hard; at (8,6), xdot=-2 and ydot=-2/6=-1/3; distance 10 has rate (8(-2)+6(-1/3))/10=-9/5.'
+  ruling: null
+- item: bc-u4-related-rates-t1m-021
+  rev: 1
+  hash: 270b65dbc844d6e94047e36de378ea00060f7fbb800d3ab5790b7806ca7e4499
+  author: sonnet-5.6
+  solver: luna
+  given: -36/5
+  agrees: true
+  note: 'level: medium; x=12 gives y=5 from x²+y²=13²; 12(3)+5 dy/dt=0, hence -36/5.'
+  ruling: null

@@ -1,0 +1,341 @@
+schema_version: 1
+skill: bc-u4-rectilinear-motion
+items:
+- id: bc-u4-rectilinear-motion-s01
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along a line. At \(t = 5\) its velocity is 0 and its acceleration is \(-3\). The acceleration is continuous.
+  - type: paragraph
+    text: Which describes the motion just before and just after that time?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It moves in the positive direction, then in the negative direction.
+      feedback: The velocity is falling through 0, so it is positive before and negative after.
+    - id: b
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: It moves in the negative direction, then in the positive direction.
+      feedback: That needs the velocity to rise, so a positive acceleration.
+    - id: c
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: It moves in the positive direction, stops, then moves the same way.
+      feedback: That needs \(v \ge 0\) on both sides, so an acceleration of 0 at the stop.
+    - id: d
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: It moves in the negative direction, stops, then moves the same way.
+      feedback: That needs \(v \le 0\) on both sides, so an acceleration of 0 at the stop.
+  explanation:
+  - type: paragraph
+    text: 'The velocity is 0 at 5 and decreasing there, so it changes from positive to negative: the particle turns around.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rectilinear-motion-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along a line with velocity \(v(t) = 2t - 9\) for \(t \ge 0\).
+  - type: paragraph
+    text: At what time does it turn around?
+  answer:
+    kind: numeric
+    accept:
+    - 9/2
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '9'
+      feedback: Solve \(2t - 9 = 0\), and divide by 2.
+      trap: sign-reading
+    - value: '2'
+      feedback: That is the acceleration. The particle turns where the velocity is 0.
+      trap: wrong-derivative
+    - value: '0'
+      feedback: At the start the particle is moving, with velocity -9.
+      trap: sign-reading
+  explanation:
+  - type: paragraph
+    text: The velocity changes sign where \(2t - 9 = 0\), at \(t = \frac{9}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s02
+- id: bc-u4-rectilinear-motion-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A ball thrown straight up is \(h(t) = 20t - 5t^{2}\) meters above its starting point after \(t\) seconds.
+  - type: paragraph
+    text: What is its speed, in meters per second, when it is 15 meters up on the way down?
+  answer:
+    kind: numeric
+    accept:
+    - '10'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-10'
+      feedback: That is the velocity. Speed has no sign.
+      trap: speed-and-velocity
+    - value: '3'
+      feedback: That is the time. Put it into the velocity.
+      trap: wrong-derivative
+    - value: '15'
+      feedback: That is the height given in the question, not a speed.
+      trap: wrong-derivative
+  explanation:
+  - type: paragraph
+    text: \(h(t) = 15\) at \(t = 1\) and \(t = 3\). On the way down \(t = 3\), where \(h'(3) = 20 - 30 = -10\), so the speed is 10.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s03
+- id: bc-u4-rectilinear-motion-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along a line. The graph shows its velocity \(v\), in meters per second, at time \(t\) seconds for \(0 \le t \le 8\).
+  - type: figure
+    src: figures/velocity.svg
+    sha256: 6953cf7e4e4e7b351109c32d6f9c1cd7e286ad65cfc10abf45ad2a57f8f9f04e
+    alt: 'Graph of v made of straight segments: level, falling below zero, level, then rising.'
+    long_description: 'The graph of v is made of straight segments: from (0, 3) to (2, 3), closed at its left end; from (2, 3) to (5, −3); from (5, −3) to (6, −3); from (6, −3) to (8, 1), closed at its right end.'
+    caption: Velocity against time.
+  - type: paragraph
+    text: For how many seconds in all, during \(0 \le t \le 8\), is the particle speeding up?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: 'A falling or rising graph is not enough: the speed must grow, away from 0.'
+      trap: speed-and-velocity
+    - value: '3'
+      feedback: That includes the second from 5 to 6. There the velocity stays at \(-3\), so the speed does not change.
+      trap: speed-and-velocity
+    - value: '1.5'
+      feedback: The speed also grows after the second change of direction.
+      trap: turns-missed
+  explanation:
+  - type: paragraph
+    text: 'The speed grows where the graph moves away from 0: from 3.5 to 5 and from 7.5 to 8, which is 2 seconds.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s04
+- id: bc-u4-rectilinear-motion-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: At one instant, particle \(A\) has velocity \(-6\) and particle \(B\) has velocity 4, in the same units on the same line.
+  - type: paragraph
+    text: Which is true at that instant?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(A\) has the greater speed, and \(B\) has the greater velocity.
+      feedback: Speed is the size 6 against 4, while 4 is the larger number than -6.
+    - id: b
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: \(A\) has the greater speed, and \(A\) has the greater velocity.
+      feedback: A velocity of -6 is less than a velocity of 4.
+    - id: c
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: \(B\) has the greater speed, and \(B\) has the greater velocity.
+      feedback: 'Speed ignores the sign: 6 is more than 4.'
+    - id: d
+      correct: false
+      trap: sign-reading
+      content:
+      - type: paragraph
+        text: \(B\) has the greater speed, and \(A\) has the greater velocity.
+      feedback: Speed ignores the sign, and velocity keeps it.
+  explanation:
+  - type: paragraph
+    text: The speeds are 6 and 4, so \(A\) is faster. The velocities are \(-6\) and 4, so \(B\)'s is greater.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rectilinear-motion-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: During a time interval, a particle on a line has positive acceleration, and its speed is decreasing.
+  - type: paragraph
+    text: Which describes its velocity during the interval?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It is negative and increasing.
+      feedback: Positive acceleration raises the velocity, and a shrinking speed means it rises toward 0 from below.
+    - id: b
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: It is negative and decreasing.
+      feedback: Positive acceleration means the velocity increases.
+    - id: c
+      correct: false
+      trap: speed-and-velocity
+      content:
+      - type: paragraph
+        text: It is positive and increasing.
+      feedback: A positive, rising velocity would make the speed grow.
+    - id: d
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: It is positive and decreasing.
+      feedback: Positive acceleration means the velocity increases.
+  explanation:
+  - type: paragraph
+    text: Acceleration is the rate of change of velocity, so the velocity increases. Speed falls while velocity rises only if the velocity is negative.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rectilinear-motion-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A cart moves along a straight track. The table gives its velocity \(v(t)\), in meters per second, at selected times \(t\), in seconds.
+  - type: table
+    columns: ['\(t\)', '0', '3', '4', '7', '12']
+    rows:
+    - ['\(v(t)\)', '2', '6', '11', '-1', '4']
+  - type: paragraph
+    text: Use the two times in the table nearest to \(t = 5\), one on each side. Which is the estimate of the cart's acceleration at \(t = 5\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(-4\) meters per second per second
+      feedback: The velocity changes by \(-12\) meters per second in 3 seconds.
+    - id: b
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: \(-4\) meters per second
+      feedback: That is the unit of a velocity. An acceleration is a change of velocity in each second.
+    - id: c
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: \(-12\) meters per second per second
+      feedback: \(-12\) is the whole change of velocity. Divide it by the 3 seconds it took.
+    - id: d
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: \(-12\) meters per second
+      feedback: That is the change of velocity from 4 to 7 seconds, not a rate.
+  explanation:
+  - type: paragraph
+    text: The times nearest 5 are 4 and 7, so the estimate is the change of velocity divided by the change of time.
+  - type: math-display
+    tex: a(5) \approx \frac{v(7) - v(4)}{7 - 4} = \frac{-1 - 11}{3} = -4
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s07

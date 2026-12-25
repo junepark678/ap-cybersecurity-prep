@@ -3,7 +3,7 @@
 // file:// and the Tauri origin. The `trainer` module takes only types from here: the host passes it what was loaded.
 import type { ErrorObject } from 'ajv';
 import type { TrainerIndex, TrainerPack } from './generated/trainer';
-import { validateTrainerIndexShape, validateTrainerPackShape } from './generated/validators';
+import { validateTrainerIndexShape } from './generated/validators';
 import { browserScriptEnvironment, type ScriptEnvironment } from './script-env';
 import { trainerScript } from './trainer-script';
 
@@ -24,11 +24,6 @@ export class TrainerPackError extends Error {
 
 const problemsOf = (errors: ErrorObject[] | null | undefined): string[] =>
   (errors ?? []).map(error => `${error.instancePath || '/'} ${error.message}`);
-
-/** Every way a value is not a `TrainerPack`; empty when it is one. For a pack from outside the build, a dropped one (#539). */
-export function trainerPackProblems(value: unknown): string[] {
-  return validateTrainerPackShape(value) ? [] : problemsOf(validateTrainerPackShape.errors);
-}
 
 async function sha256(text: string): Promise<string> {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
