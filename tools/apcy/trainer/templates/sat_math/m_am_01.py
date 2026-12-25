@@ -1319,6 +1319,305 @@ def _drawn_cubic(q) -> str:
     return _through(q, r"Which equation could define \(f\)?")
 
 
+_GRID = [Fraction(n, 2) for n in range(-60, 61)]
+
+
+def _rule(tex: str, name: str = "x") -> Callable[[Fraction], Fraction]:
+    """The right side of a printed rule, as a function of its one variable."""
+    expression = mathread.read_expr(tex)
+    return lambda value: c.value(expression, **{name: value})
+
+
+def _table(q) -> list[tuple[Fraction, Fraction]]:
+    return [(Fraction(x), Fraction(y)) for x, y in c.cells(q)]
+
+
+def _picture(q) -> tuple[str, list[tuple[Fraction, Fraction]]]:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    return figure["long_description"], c.drawn_points(q)
+
+
+def _through_three(points) -> Callable[[Fraction], Fraction]:
+    """The polynomial of degree two through three points, by Lagrange."""
+    (a, p), (b, r), (d, s) = points
+
+    def at(x: Fraction) -> Fraction:
+        return (
+            p * (x - b) * (x - d) / ((a - b) * (a - d))
+            + r * (x - a) * (x - d) / ((b - a) * (b - d))
+            + s * (x - a) * (x - b) / ((d - a) * (d - b))
+        )
+
+    return at
+
+
+def _inverse(q) -> Fraction:
+    """s14: every positive half is put into the printed rule."""
+    (given, asked) = c.page(
+        q,
+        r"The function \\\(f\\\) is defined by \\\(f\(x\) = (.+?)\\\)\.",
+        r"For what positive value of \\\(x\\\) is \\\(f\(x\) = (\d+)\\\)\?",
+    )
+    rule = _rule(given[1])
+    return c.only({x for x in _GRID if x > 0 and rule(x) == int(asked[1])})
+
+
+def _starting_number(q) -> str:
+    """s15: the model is put at t = 0."""
+    (given, asked) = c.page(
+        q,
+        r"The function \\\(N\(t\) = (\d+)\(([\d.]+)\)\^\{t\}\\\) models the number of followers "
+        r"a podcast has \\\(t\\\) months after it started\.",
+        r"What does (\d+) mean in this function\?",
+    )
+    start = Fraction(given[1]) * Fraction(given[2]) ** 0
+    if int(asked[1]) != start:
+        raise ValueError("another number is asked about")
+    wanted = f"The podcast had {start} followers when it started."
+    (found,) = [i for i, content in q.options.items() if plain_text(content) == wanted]
+    return found
+
+
+def _above_axis(q) -> str:
+    """s16: the sign of a parabola that opens downward, between its two drawn zeros."""
+    c.page(q, r"For which values of \\\(x\\\) is \\\(f\(x\) > 0\\\)\?")
+    words, points = _picture(q)
+    if "opens downward" not in words:
+        raise ValueError("another figure than the one this check reads")
+    low, high = sorted(x for x, y in points if y == 0)
+    truth = [-(x - low) * (x - high) > 0 for x in _GRID]
+
+    def fits(tex: str) -> bool:
+        parts = tex.split(r" \text{ or } ")
+        return [any(c.holds(part, x=x) for part in parts) for x in _GRID] == truth
+
+    return _one(q, fits)
+
+
+def _twice(q) -> Fraction:
+    """s17: the table is looked up twice."""
+    (_, asked) = c.page(
+        q,
+        r"The table gives some values of the function \\\(f\\\)\.",
+        r"What is the value of \\\(f\(f\((\d+)\)\)\\\)\?",
+    )
+    table = dict(_table(q))
+    return table[table[Fraction(asked[1])]]
+
+
+def _crosses_at(q) -> str:
+    """s18: each rule is put at x = 0."""
+    (asked,) = c.page(
+        q, r"Which function has a graph that crosses the y-axis at \\\(\(0, (-?\d+)\)\\\)\?"
+    )
+    return _one(q, lambda tex: _rule(tex.removeprefix("f(x) = "))(Fraction(0)) == int(asked[1]))
+
+
+def _height_read(q) -> str:
+    """s19: the printed value is checked and the statement that reads it is found."""
+    (given, asked) = c.page(
+        q,
+        r"The function \\\(h\(t\) = (.+?)\\\) models the height, in meters, of a firework shell "
+        r"\\\(t\\\) seconds after it is launched\.",
+        r"What does \\\(h\((\d+)\) = (\d+)\\\) mean\?",
+    )
+    time, height = int(asked[1]), int(asked[2])
+    if _rule(given[1], "t")(Fraction(time)) != height:
+        raise ValueError("the printed value is wrong")
+    wanted = f"The shell is {height} meters high {time} seconds after launch."
+    (found,) = [i for i, content in q.options.items() if plain_text(content) == wanted]
+    return found
+
+
+def _levelling(q) -> str:
+    """s20: the rule that passes the drawn points and levels off where the curve does."""
+    c.page(q, r"Which equation defines \\\(g\\\)\?")
+    words, points = _picture(q)
+    floor = int(re.search(r"levels off above y = (-?\d+)", words)[1])
+
+    def fits(tex: str) -> bool:
+        rule = _rule(tex.removeprefix("g(x) = "))
+        far = rule(Fraction(40)) - floor
+        return all(rule(x) == y for x, y in points) and 0 < far < Fraction(1, 1000)
+
+    return _one(q, fits)
+
+
+def _step_back(q) -> Fraction:
+    """s21: the factor from each pair of rows, and one step back from the first."""
+    c.page(
+        q,
+        r"The table gives values of the exponential function \\\(f\(x\) = ab\^\{x\}\\\), where "
+        r"\\\(a\\\) and \\\(b\\\) are constants\.",
+        r"What is the value of \\\(f\(0\)\\\)\?",
+    )
+    rows = _table(q)
+    if any(after[0] - before[0] != 1 for before, after in zip(rows, rows[1:])):
+        raise ValueError("the rows are not one step apart")
+    factor = c.only({after[1] / before[1] for before, after in zip(rows, rows[1:])})
+    first_x, first = rows[0]
+    return first / factor ** int(first_x)
+
+
+def _period_read(q) -> str:
+    """s22: each claimed rate and period against the model at many times."""
+    (given, _) = c.page(
+        q,
+        r"The function \\\(A\(t\) = (\d+)\(([\d.]+)\)\^\{\\frac\{t\}\{(\d+)\}\}\\\) models the "
+        r"value, in dollars, of a stamp collection \\\(t\\\) months after it was bought\.",
+        r"Which is the best interpretation of this function\?",
+    )
+    factor, period = float(given[2]), int(given[3])
+
+    def fits(content) -> bool:
+        rate, step = re.fullmatch(
+            r"The value rises by (\d+)% every (?:(\d+) months|month)\.", plain_text(content)
+        ).groups()
+        step = int(step or 1)
+        claimed = 1 + int(rate) / 100
+        return abs(factor ** (step / period) - claimed) < 1e-9
+
+    (found,) = [i for i, content in q.options.items() if fits(content)]
+    return found
+
+
+def _lowered_zero(q) -> Fraction:
+    """s23: the drawn parabola less the printed number, zero at which halves."""
+    (given,) = c.page(
+        q,
+        r"The function \\\(g\\\) is defined by \\\(g\(x\) = f\(x\) - (\d+)\\\)\. What is the "
+        r"greater of the two values of \\\(x\\\) at which the graph of \\\(y = g\(x\)\\\) crosses "
+        r"the x-axis\?",
+    )
+    _, points = _picture(q)
+    f = _through_three(points[:3])
+    if any(f(x) != y for x, y in points):
+        raise ValueError("the points named are not on one parabola")
+    return max(x for x in _GRID if f(x) == int(given[1]))
+
+
+def _range_of(q) -> str:
+    """s24: the least value found on a grid, against each claimed range."""
+    (given, _) = c.page(
+        q,
+        r"The function \\\(f\\\) is defined by \\\(f\(x\) = (.+?)\\\)\.",
+        r"What is the range of \\\(f\\\), the set of all values that \\\(f\(x\)\\\) takes\?",
+    )
+    rule = _rule(given[1])
+    values = [rule(x) for x in _GRID]
+    least = min(values)
+    if not rule(Fraction(1000)) > 100000 < rule(Fraction(-1000)):
+        raise ValueError("the check reads a parabola that opens upward")
+
+    def fits(content) -> bool:
+        claim = re.fullmatch(r"f\(x\) \\ge (-?\d+)", plain_text(content))
+        return bool(claim) and int(claim[1]) == least
+
+    (found,) = [i for i, content in q.options.items() if fits(content)]
+    return found
+
+
+def _stretch_from_point(q) -> Fraction:
+    """s25: the constant from the printed point, then the value at 0."""
+    (given, _) = c.page(
+        q,
+        r"The function \\\(f\(x\) = a\(x - (\d+)\)\^\{2\} \+ (\d+)\\\), where \\\(a\\\) is a "
+        r"constant, has a graph that passes through \\\(\((-?\d+), (-?\d+)\)\\\)\.",
+        r"What is the value of \\\(f\(0\)\\\)\?",
+    )
+    h, k, x, y = (int(given[i]) for i in (1, 2, 3, 4))
+    a = c.root(lambda a: a * (x - h) ** 2 + k - y)
+    return a * h**2 + k
+
+
+def _new_factor(q) -> Fraction:
+    """s26: g is put at several x and divided by the power."""
+    (given, _) = c.page(
+        q,
+        r"The function \\\(f\\\) is defined by \\\(f\(x\) = (.+?)\\\), and \\\(g\(x\) = "
+        r"f\(x \+ (\d+)\)\\\)\.",
+        r"The function \\\(g\\\) can be written as \\\(g\(x\) = k \\cdot 2\^\{x\}\\\), where "
+        r"\\\(k\\\) is a constant\. What is the value of \\\(k\\\)\?",
+    )
+    f = _rule(given[1])
+    return c.only({f(Fraction(x + int(given[2]))) / Fraction(2) ** x for x in range(4)})
+
+
+def _down_to(q) -> Fraction:
+    """s27: whole years one after another until the model reaches the price."""
+    (given, asked) = c.page(
+        q,
+        r"The resale price, in dollars, of a laptop \\\(t\\\) years after it was bought is "
+        r"modeled by \\\(R\(t\) = (\d+)\\left\(\\frac\{1\}\{2\}\\right\)\^\{\\frac\{t\}\{(\d+)\}"
+        r"\}\\\)\.",
+        r"After how many years is the resale price \$(\d+)\?",
+    )
+    start, period, target = int(given[1]), int(given[2]), int(asked[1])
+    return Fraction(next(t for t in range(200) if abs(start * 0.5 ** (t / period) - target) < 1e-9))
+
+
+def _against_a_wall(q) -> Fraction:
+    """s28: every width in half meters, with the rest of the fence on the long side."""
+    (given, _) = c.page(
+        q,
+        r"Ivo has (\d+) meters of fencing for a dog run in the shape of a rectangle\. One side is "
+        r"the house wall and needs no fence\.",
+        r"What is the greatest possible area of the dog run, in square meters\?",
+    )
+    words, _points = _picture(q)
+    if "House wall" not in words or "left and right sides" not in words:
+        raise ValueError("another figure than the one this check reads")
+    fence = int(given[1])
+    widths = [Fraction(n, 2) for n in range(1, fence)]
+    return max(x * (fence - 2 * x) for x in widths)
+
+
+def _next_value(q) -> Fraction:
+    """s29: the parabola through the three rows, at the asked x."""
+    (_, asked) = c.page(
+        q,
+        r"The table gives three values of the quadratic function \\\(f\\\)\.",
+        r"What is the value of \\\(f\((\d+)\)\\\)\?",
+    )
+    return _through_three(_table(q))(Fraction(asked[1]))
+
+
+def _two_growths(q) -> str:
+    """s30: both models are worked out exactly for sixty years."""
+    (given, _) = c.page(
+        q,
+        r"The daily visitors of two websites \\\(t\\\) years after they opened are modeled by "
+        r"\\\(f\(t\) = (\d+) \+ (\d+)t\\\) and \\\(g\(t\) = (\d+)\(([\d.]+)\)\^\{t\}\\\), where "
+        r"\\\(t\\\) is a whole number\.",
+        r"Which statement is true\?",
+    )
+    start, rise, first = int(given[1]), int(given[2]), int(given[3])
+    factor = Fraction(given[4])
+    model = {
+        "f": lambda t: start + rise * t,
+        "g": lambda t: first * factor**t,
+    }
+
+    def fits(content) -> bool:
+        one, sign, two, bound = re.fullmatch(
+            r"([fg])\(t\) (>|=) ([fg])\(t\) for every t(?: \\ge (\d+))?\.",
+            plain_text(content).replace("\\(", "").replace("\\)", ""),
+        ).groups()
+        times = range(int(bound or 0), 61)
+        if sign == "=":
+            return all(model[one](t) == model[two](t) for t in times)
+        return all(model[one](t) > model[two](t) for t in times)
+
+    (found,) = [i for i, content in q.options.items() if fits(content)]
+    return found
+
+
+def _one(q, fits) -> str:
+    """The single option whose one formula passes."""
+    (found,) = [i for i, content in q.options.items() if fits(*formulas(content))]
+    return found
+
+
 CHECKS = {
     "s01": _picture_s01,
     "s03": _picture_s03,
@@ -1330,4 +1629,21 @@ CHECKS = {
     "s11": _drawn_minimum,
     "s12": _drawn_value,
     "s13": _drawn_cubic,
+    "s14": _inverse,
+    "s15": _starting_number,
+    "s16": _above_axis,
+    "s17": _twice,
+    "s18": _crosses_at,
+    "s19": _height_read,
+    "s20": _levelling,
+    "s21": _step_back,
+    "s22": _period_read,
+    "s23": _lowered_zero,
+    "s24": _range_of,
+    "s25": _stretch_from_point,
+    "s26": _new_factor,
+    "s27": _down_to,
+    "s28": _against_a_wall,
+    "s29": _next_value,
+    "s30": _two_growths,
 }
