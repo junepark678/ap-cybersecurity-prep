@@ -643,7 +643,7 @@ items:
       feedback: This is the right sum. The trapezoidal sum is halfway from the left sum to it.
     - value: '33'
       trap: width
-      feedback: The difference of the end values is multiplied by the width, 3, before it is halved.
+      feedback: This halves the difference of the end values and leaves out the width, 3.
     - value: '38'
       feedback: This adds the average of the end values once. What changes is one end value for the other, times the width, halved.
   explanation:
@@ -753,7 +753,7 @@ items:
       feedback: The trapezoidal sum with 4 is the average of the two sums with 2. Solve for the missing one.
     - value: '32'
       trap: trapezoid-mid
-      feedback: The sum with 4 is half of the two sums with 2 together, so they total 36, not 14 and 18.
+      feedback: This adds the two sums given. Twice 18 is the total of the two sums with 2, and one of those is 14.
     - value: '4'
       feedback: This subtracts the two sums given. Twice 18 is the total of the two sums with 2 subintervals.
   explanation:

@@ -595,7 +595,7 @@ items:
         content:
         - type: paragraph
           text: \(F\) depends on both \(x\) and \(y\).
-        feedback: Moving up a column changes nothing, so y does not enter.
+        feedback: Moving up a column changes nothing, so \(y\) does not enter.
       - id: d
         correct: false
         trap: one-feature
@@ -1070,7 +1070,7 @@ items:
         content:
         - type: math-inline
           tex: \frac{dy}{dx} = 2 - x
-        feedback: This fits the row y = 2, but at (2, 1) it gives 0.
+        feedback: This fits the row \(y = 2\), but at (2, 1) it gives 0.
       - id: c
         correct: false
         trap: one-feature
@@ -1587,7 +1587,7 @@ items:
         content:
         - type: paragraph
           text: \(y = 2\) is itself a solution, and two solutions of this equation do not cross.
-        feedback: A solution that starts below the line y = 2 cannot reach it.
+        feedback: A solution that starts below the line \(y = 2\) cannot reach it.
       - id: b
         correct: false
         trap: one-feature
@@ -1608,7 +1608,7 @@ items:
         content:
         - type: paragraph
           text: \(\frac{d^{2}y}{dx^{2}}\) is negative at \((0, 1)\), so the graph bends downward there.
-        feedback: The bend at one point says nothing about larger x.
+        feedback: The bend at one point says nothing about larger \(x\).
     explanation:
     - type: paragraph
       text: The constant \(y = 2\) solves the equation, and solutions cannot cross it.
