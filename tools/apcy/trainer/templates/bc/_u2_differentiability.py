@@ -130,15 +130,15 @@ def _s08(q) -> str:
 
 def _s09(q) -> str:
     asked = match(
-        r"For what value of \\\(c\\\) is \\\(f\(x\) = \(x \+ c\)\|x - (\d+)\|\\\) "
+        r"For what value of \\\(c\\\) is \\\(f\(x\) = \(x \+ c\)\|(\d+)x - (\d+)\|\\\) "
         r"differentiable at \\\(x = (\d+)\\\)\?",
         plain_text([q.stem[-1]]),
     )
-    root, at = map(int, asked.groups())
+    slope, down, at = map(int, asked.groups())
     with mpmath.workdps(60):
 
         def gap(c):
-            left, right = _slopes(lambda x: (x + c) * abs(x - root), at)
+            left, right = _slopes(lambda x: (x + c) * abs(slope * x - down), at)
             return right - left
 
         zero, one = gap(0), gap(1)
@@ -163,18 +163,15 @@ def _s11(q) -> str:
 
 
 def _s12(q) -> str:
-    at, value, slope = match(
-        r"The function \\\(f\\\) is differentiable at \\\(x = (\d+)\\\), with "
-        r"\\\(f\(\d+\) = (-?\d+)\\\) and \\\(f'\(\d+\) = (-?\d+)\\\)\.",
-        plain_text([q.stem[0]]),
+    formula, at = match(
+        r"For \\\(f\(x\) = \|(.*)\|\\\), what is the slope of the graph just to the right of "
+        r"\\\(x = (\d+)\\\)\?",
+        plain_text([q.stem[-1]]),
     ).groups()
-    match(rf"What is \\\(\\lim_\{{x \\to {at}\}} f\(x\)\\\)\?", plain_text([q.stem[-1]]))
+    inside = function_of_x(formula)
     with mpmath.workdps(60):
-        # one differentiable function with these facts and a bend
-        def f(x):
-            return int(value) + int(slope) * (x - int(at)) + mpmath.sin(x - int(at)) ** 2
-
-        return _fraction(mpmath.nint(f(int(at) + STEP)))
+        _, right = _slopes(lambda x: abs(inside(x)), int(at))
+        return _fraction(mpmath.nint(right))
 
 
 CHECKS = {

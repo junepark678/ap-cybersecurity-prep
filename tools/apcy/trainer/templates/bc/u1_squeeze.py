@@ -918,12 +918,12 @@ def _s01(q) -> str:
     bound = int(bound[1])
     match(r"What is the value of this limit\?", plain_text([q.stem[-1]]))
     target, _, body = read_limit(formulas([q.stem[1]])[0])
-    found = match(r"\\left\(x\^\{2\} g\(x\) \+ (\d+)\\right\)", body)
+    found = match(r"\\frac\{x\^\{2\} g\(x\) \+ (\d+)\}\{1 \+ \\cos x\}", body)
     seen = set()
     with mpmath.workdps(60):
         x = target + mpmath.mpf(10) ** -30
         for g in (-bound, bound, bound * mpmath.sin(1 / x)):
-            seen.add(int(mpmath.nint(x**2 * g + int(found[1]))))
+            seen.add(int(mpmath.nint((x**2 * g + int(found[1])) / (1 + mpmath.cos(x)))))
     (value,) = seen
     return str(value)
 

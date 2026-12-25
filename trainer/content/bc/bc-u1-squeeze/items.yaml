@@ -11,7 +11,7 @@ items:
       - type: paragraph
         text: 'The function \(g\) satisfies \(|g(x)| \le 9\) for all real \(x\).'
       - type: math-display
-        tex: '\lim_{x \to 0} \left(x^{2} g(x) + 4\right)'
+        tex: '\lim_{x \to 0} \frac{x^{2} g(x) + 8}{1 + \cos x}'
       - type: paragraph
         text: 'What is the value of this limit?'
     answer:
@@ -21,12 +21,12 @@ items:
       entry: plain
       unit: null
       near:
-        - {value: '13', feedback: '\(g(x)\) stays at most 9, but it is multiplied by \(x^{2}\), which goes to 0.', trap: oscillation-misjudged}
-        - {value: '9', feedback: 'That is the bound on \(g\), not the limit of the sum.', trap: bounds-do-not-meet}
-        - {value: '0', feedback: 'The product goes to 0; the 4 stays.'}
+        - {value: '17/2', feedback: '\(g(x)\) stays at most 9, but it is multiplied by \(x^{2}\), which goes to 0.', trap: oscillation-misjudged}
+        - {value: '8', feedback: 'That is the limit of the top. The bottom goes to 2.', trap: quotient-taken-as-one}
+        - {value: '0', feedback: 'The product goes to 0, but the 8 stays.'}
     explanation:
       - type: paragraph
-        text: 'Nothing is known about \(g\) except its size, and that is enough: \(x^{2} g(x)\) lies between \(-9x^{2}\) and \(9x^{2}\). Both go to 0, so the sum goes to 4.'
+        text: 'Nothing is known about \(g\) except its size, and that is enough: \(x^{2} g(x)\) lies between \(-9x^{2}\) and \(9x^{2}\). Both go to 0, so the top goes to 8 and the bottom to 2.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u1_squeeze:s01'}
   - id: bc-u1-squeeze-s02

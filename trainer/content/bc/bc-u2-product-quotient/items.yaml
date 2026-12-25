@@ -95,22 +95,23 @@ items:
     passage: null
     stem:
       - type: paragraph
-        text: 'The function \(g\) is differentiable, \(g(3) = 8\), and \(f(x) = (x - 3) g(x)\).'
+        text: 'The function \(g\) is differentiable, \(g(3) = 8\), and \(f(x) = (2x - 6) g(x)\).'
       - type: paragraph
         text: 'What is \(f''(3)\)?'
     answer:
       kind: numeric
-      accept: ['8']
+      accept: ['16']
       tolerance: null
       entry: plain
       unit: null
       near:
-        - {value: '0', feedback: 'That is \(f(3)\). Differentiate first: \(f'' = g + (x - 3) g''\).', trap: factor-derivative}
-        - {value: '1', feedback: 'That is the derivative of \(x - 3\) alone. It is multiplied by \(g(3)\).', trap: derivative-of-each}
+        - {value: '0', feedback: 'That is \(f(3)\). Differentiate first: \(f'' = 2g + (2x - 6) g''\).', trap: factor-derivative}
+        - {value: '2', feedback: 'That is the derivative of \(2x - 6\) alone. It is multiplied by \(g(3)\).', trap: derivative-of-each}
+        - {value: '8', feedback: 'The factor \(2x - 6\) has derivative 2, not 1.', trap: factor-derivative}
     explanation:
       - type: math-display
-        tex: 'f''(x) = g(x) + (x - 3) g''(x)'
+        tex: 'f''(x) = 2 g(x) + (2x - 6) g''(x)'
       - type: paragraph
-        text: 'At \(x = 3\) the second term is 0, whatever \(g''(3)\) is, so \(f''(3) = g(3) = 8\).'
+        text: 'At \(x = 3\) the second term is 0, whatever \(g''(3)\) is, so \(f''(3) = 2 g(3) = 16\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u2_product_quotient:s04'}

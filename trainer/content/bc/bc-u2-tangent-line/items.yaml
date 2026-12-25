@@ -11,31 +11,31 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Two lines through the point \((2, -5)\) are tangent to the graph of \(y = x^{2}\).
+    text: Two lines through the point \((1, -8)\) are tangent to the graph of \(y = x^{2}\).
   - type: paragraph
     text: What is the larger of the \(x\)-coordinates of the two points of tangency?
   answer:
     kind: numeric
     accept:
-    - '5'
+    - '4'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '-1'
+    - value: '-2'
       feedback: That is the other point of tangency, the smaller one.
       trap: wrong-point
-    - value: '2'
-      feedback: The point \((2, -5)\) is not on the curve, so it is not a point of tangency.
+    - value: '1'
+      feedback: The point \((1, -8)\) is not on the curve, so it is not a point of tangency.
       trap: wrong-point
-    - value: '4'
+    - value: '2'
       feedback: That is the sum of the two \(x\)-coordinates.
       trap: value-or-intercept
   explanation:
   - type: paragraph
-    text: The tangent at \(x = a\) is \(y = 2ax - a^{2}\). It passes through \((2, -5)\) when \(-5 = 4a - a^{2}\).
+    text: The tangent at \(x = a\) is \(y = 2ax - a^{2}\). It passes through \((1, -8)\) when \(-8 = 2a - a^{2}\).
   - type: math-display
-    tex: a^{2} - 4a - 5 = 0, \quad a = 5 \text{ or } a = -1
+    tex: a^{2} - 2a - 8 = 0, \quad a = 4 \text{ or } a = -2
   origin:
     kind: authored
     author: sonnet-5.6

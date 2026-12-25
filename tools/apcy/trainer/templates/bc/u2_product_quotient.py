@@ -814,16 +814,20 @@ def _s03(q) -> str:
 def _s04(q) -> str:
     found = match(
         r"The function \\\(g\\\) is differentiable, \\\(g\((\d+)\) = (\d+)\\\), and "
-        r"\\\(f\(x\) = \(x - (\d+)\) g\(x\)\\\)\.",
+        r"\\\(f\(x\) = \((\d+)x - (\d+)\) g\(x\)\\\)\.",
         plain_text([q.stem[0]]),
     )
-    a, value, root = map(int, found.groups())
+    a, value, slope, down = map(int, found.groups())
     asked = match(r"What is \\\(f'\((\d+)\)\\\)\?", plain_text([q.stem[-1]]))
-    if not a == root == int(asked[1]):
+    if not a == int(asked[1]) or slope * a != down:
         raise ValueError("another point")
     with mpmath.workdps(mathread.DPS):
         seen = {
-            int(mpmath.nint(mpmath.diff(lambda x, k=k: (x - root) * (value + k * (x - a)), a)))
+            int(
+                mpmath.nint(
+                    mpmath.diff(lambda x, k=k: (slope * x - down) * (value + k * (x - a)), a)
+                )
+            )
             for k in (-3, 0, 5)
         }
     (only,) = seen
