@@ -1480,7 +1480,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "“Whale-road,” which appears in Old English poetry, is a well-known kenning for the sea."}], feedback: "It offers a case of the term, but a reader who does not know what a kenning is still has no definition.", trap: kind-mixup}
       - {id: b, correct: true, content: [{type: paragraph, text: "A kenning is a two-part phrase that names a thing by way of something linked to it, as “whale-road” does the sea."}], feedback: "The reader gets the meaning of the term first and then a case of it."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Modern translators of Old English poetry differ over whether to keep its kennings or to spell them out."}], feedback: "This is about a choice translators face and takes for granted that the reader knows what a kenning is.", trap: wrong-point}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Old English poets, in whose work the sea appears often, frequently made use of kennings."}], feedback: "The poets and the sea are here, but nothing says what a kenning is.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A kenning is a figure of speech that turns up often in the work of poets who wrote in Old English."}], feedback: "It begins like a definition, yet a reader still learns nothing about how a kenning works.", trap: half-goal}
   explanation: [{type: paragraph, text: "A reader new to the word needs to be told what sort of thing it names. A general description plus one case does that; a case, a dispute or a remark about how often it was used does not."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1527,7 +1527,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "As walkers timed their steps to the moving deck, their small sideways pushes added together."}], feedback: "It gives both links: the deck changed how people stepped, and stepping in time stacked their pushes."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "Once the bridge’s deck began to move, the people crossing it tended to adjust their steps to its motion."}], feedback: "This stops one link short: that people changed their steps does not say why the sway then became larger.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "As the bridge’s deck began to move, the people crossing it tended to adjust their steps to it."}], feedback: "This stops one link short: that people changed their steps does not say why the sway then became larger.", trap: half-goal}
       - {id: c, correct: false, content: [{type: paragraph, text: "Every walker pushes slightly sideways with each step, and on opening day the bridge carried a crowd."}], feedback: "Pushes and a crowd are the raw material, but the sentence leaves out what made the pushes build on one another.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Engineers later fitted dampers, which soak up movement of the kind that the crowd caused."}], feedback: "The remedy came after the event and does not say what made the sway grow.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "A cause of growth has to show how many small pushes became one large one. That needs the walkers falling into step with the deck and the pushes then combining."}]
@@ -1623,7 +1623,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "To date events, the interviews need a second source: workers gave several years for one fire."}], feedback: "It says what the interviews are weak for and shows the weakness."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "The interviews cannot by themselves date events, since workers gave several different years for one fire."}], feedback: "It says what the interviews are weak for and shows the weakness."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Although they give several years for a fire in the dye shed, the workers agree closely on how looms were tended."}], feedback: "The disagreement is tucked into an opening clause, and the sentence ends up stressing what is reliable.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "The workers’ memories hold details of life at the mill that are not found in any written record at all."}], feedback: "This is a strength of the interviews, the reverse of a limit.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "The interviews were recorded between 2015 and 2017, decades after the mill had closed in 1968."}], feedback: "A long gap may raise doubts, but the sentence does not say which kind of information suffers.", trap: half-goal}
@@ -1722,7 +1722,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "“Volta,” the Italian word for “turn,” is a term often used when people discuss the sonnet."}], feedback: "A translation gives a hint, but the reader still does not learn what turns or how.", trap: kind-mixup}
-      - {id: b, correct: false, content: [{type: paragraph, text: "A sonnet is a poem of fourteen lines, and many sonnets have a volta somewhere partway through."}], feedback: "The reader already knows the first half, and the second half only names the term.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The volta is a feature that many sonnets have somewhere partway through their fourteen lines."}], feedback: "It says where the volta may be found and calls it a feature, without saying what happens there.", trap: half-goal}
       - {id: c, correct: true, content: [{type: paragraph, text: "The volta is the point where a sonnet turns, changing its thought, mood or point of view."}], feedback: "It says what happens at the volta, which is what the new word names."}
       - {id: d, correct: false, content: [{type: paragraph, text: "In Italian-type sonnets the volta often comes at line nine; in English-type ones, at the last two lines."}], feedback: "It tells where to find something without saying what that something is.", trap: wrong-point}
   explanation: [{type: paragraph, text: "Explaining a word means saying what it refers to. Here that is a change of direction inside the poem, with the kinds of change the notes list."}]
@@ -1771,10 +1771,10 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "Because drying kills the seeds of many oaks and of the avocado, this method cannot save such plants."}], feedback: "It names plants that fall outside the method and says why."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "Some plants, among them many oaks and the avocado, are beyond this method, since drying kills their seeds."}], feedback: "It names plants that fall outside the method and says why."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Many oaks, as well as the avocado, can be preserved as growing trees or as tissue in a laboratory."}], feedback: "The same plants appear, but the sentence says how to keep them, not what drying and freezing cannot do.", trap: kind-mixup}
       - {id: c, correct: false, content: [{type: paragraph, text: "Seeds of most grain crops survive being dried and frozen, so they can be sprouted decades later on."}], feedback: "“Most grain crops” hints that something is left out, but the sentence reports a success.", trap: wrong-point}
-      - {id: d, correct: false, content: [{type: paragraph, text: "A large seed bank can hold hundreds of thousands of samples, but each must be tested now and then."}], feedback: "Testing is a chore the method brings, not a restriction on the kinds of plant it can keep.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A large seed bank brings a chore with it: its stored seeds must be tested now and then."}], feedback: "Testing is a chore the method brings, not a restriction on the kinds of plant it can keep.", trap: wrong-point}
   explanation: [{type: paragraph, text: "The goal asks which plants the method fails. Only the sentence about seeds that die on drying draws that line."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1847,7 +1847,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "The tangled roots of mangroves, which grow along tropical coasts, slow incoming waves and trap mud."}], feedback: "It describes what the roots do without saying who benefits.", trap: half-goal}
-      - {id: b, correct: true, content: [{type: paragraph, text: "Mangroves help shield coastal homes: villages behind wide belts of them were less damaged by a storm’s flood."}], feedback: "It ties the trees to something people stand to lose."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Mangroves help shield homes, as shown by villages behind wide belts of them, which a storm flooded less badly."}], feedback: "It ties the trees to something people stand to lose."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Some mangrove forests have been cleared for shrimp ponds, and many of the young trees planted afterward die."}], feedback: "A loss is reported, but the reader is not told what anyone loses by it.", trap: kind-mixup}
       - {id: d, correct: false, content: [{type: paragraph, text: "Mangroves, trees that grow in salt water, have tangled roots among which young fish and crabs find places to shelter."}], feedback: "This shows why the trees matter to animals and leaves people out.", trap: wrong-point}
   explanation: [{type: paragraph, text: "A distant reader needs a human consequence, and the storm study supplies one."}]
@@ -1921,7 +1921,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Albedo is the portion of the sunlight hitting a surface that bounces off: high for snow, low for dark water."}], feedback: "A plain definition comes first, with two cases to fix it."}
       - {id: b, correct: false, content: [{type: paragraph, text: "When sea ice melts, the darker water that is exposed takes in more heat, and that heat can go on to melt still more ice."}], feedback: "This is a consequence of low reflection, not an account of the term.", trap: wrong-point}
-      - {id: c, correct: false, content: [{type: paragraph, text: "A surface that soaks up much of the sunlight that reaches it, as dark water does, can warm and melt ice."}], feedback: "Something like the idea is here, but the word being asked about never appears.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Albedo is a property of surfaces, one on which fresh snow and dark ocean water differ widely."}], feedback: "It has the shape of a definition, but the reader cannot tell what property is meant.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Fresh snow has a high albedo, often above 0.8, whereas dark ocean water has a much lower one."}], feedback: "It uses the word twice and never says what it measures.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "The reader needs the term joined to its meaning. Only the first of these pairs “albedo” with “the portion that bounces off.”"}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1944,7 +1944,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Knocker-uppers, who woke people for early factory shifts, did so by tapping on windows with long poles."}], feedback: "A description of the work says nothing about its end.", trap: kind-mixup}
+      - {id: a, correct: false, content: [{type: paragraph, text: "As knocker-uppers made their early rounds, they tapped on bedroom windows with long poles."}], feedback: "A description of the work says nothing about its end.", trap: kind-mixup}
       - {id: b, correct: false, content: [{type: paragraph, text: "Clocks that could be set to ring were once so costly for working households that some households paid a person to wake them."}], feedback: "This explains why the job existed, not why it ended.", trap: wrong-point}
       - {id: c, correct: true, content: [{type: paragraph, text: "As alarm clocks came within reach of working households, fewer people needed to pay someone to wake them."}], feedback: "It names the change that took the job’s customers away."}
       - {id: d, correct: false, content: [{type: paragraph, text: "Within a few decades of the early twentieth century, few of the window-tapping knocker-uppers remained."}], feedback: "It reports that the job disappeared and gives no reason.", trap: kind-mixup}
@@ -1970,7 +1970,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Enjambment is what happens when a sentence in a poem runs past the end of a line without pausing."}], feedback: "It defines the word in plain terms."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Enjambment can hurry readers onward and can also make the first word of a new line a surprise."}], feedback: "These are things it can do to a reader, but they do not say what it is.", trap: wrong-point}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Lines of poetry often end at a natural pause, but poets may choose to use enjambment instead."}], feedback: "“Instead” hints at a difference without ever saying what the other choice is.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Enjambment is a technique that a poet can use to hurry a reader along or to spring a surprise."}], feedback: "It calls the thing a technique and lists what it achieves, but never says what the poet does.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "The term “enjambment” comes from the French verb enjamber, which has the meaning “to stride over.”"}], feedback: "The history of the word is not the same as its meaning in poetry.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "Someone meeting the word for the first time needs to know what it names: a sentence carrying over a line’s end."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -1996,7 +1996,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "Earth’s tilt gives whichever half of the planet leans toward the sun more direct light and longer days."}], feedback: "The true cause is described, but someone who believes in distance is never told that the belief is wrong.", trap: half-goal}
       - {id: b, correct: false, content: [{type: paragraph, text: "The distance between Earth and the sun changes over the year, though only by a few percent."}], feedback: "A small change is mentioned, but nothing is said about seasons or their cause.", trap: half-goal}
       - {id: c, correct: false, content: [{type: paragraph, text: "Many people think that summer arrives when Earth, on its yearly path, comes nearest to the sun."}], feedback: "This states the mistaken idea and leaves it standing.", trap: kind-mixup}
-      - {id: d, correct: true, content: [{type: paragraph, text: "The seasons come mainly from Earth’s tilt, not its distance: we are closest to the sun in early January."}], feedback: "It rejects the distance idea, supplies the real cause and shows why distance cannot be it."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "The seasons come mainly from Earth’s tilt and not its distance, since we are closest to the sun in early January."}], feedback: "It rejects the distance idea, supplies the real cause and shows why distance cannot be it."}
   explanation: [{type: paragraph, text: "To correct a belief, a sentence has to deny it and put something better in its place."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2044,7 +2044,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "Lavender does well in dry soil, and many gardeners are fond of it because of its pleasant scent."}], feedback: "It suits the dryness and not the shade, since lavender needs full sun.", trap: half-goal}
+      - {id: a, correct: false, content: [{type: paragraph, text: "Lavender does well in dry soil and is popular for its pleasant scent, but it needs full sun."}], feedback: "It suits the dryness and not the shade, since lavender needs full sun.", trap: half-goal}
       - {id: b, correct: true, content: [{type: paragraph, text: "Try epimedium, which grows in shade and, once it has settled in, can put up with dry soil."}], feedback: "It meets both conditions of the bed."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Astilbe is a good choice for a shady bed, provided the soil there can be kept moist all season."}], feedback: "Shade is covered, but the gardener’s bed is dry.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Epimedium, which bears small flowers in spring, is one of the plants that the local nursery sells."}], feedback: "The right plant is named with no word on why it suits this bed.", trap: wrong-point}
@@ -2092,7 +2092,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "In summer, the yellow pigments that many leaves contain are hidden by their green chlorophyll."}], feedback: "This explains why leaves look green in summer, not what changes in autumn.", trap: wrong-point}
+      - {id: a, correct: false, content: [{type: paragraph, text: "As long as summer lasts, the yellow pigments that many leaves contain stay hidden by chlorophyll."}], feedback: "This explains why leaves look green in summer, not what changes in autumn.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "The red color that certain leaves take on in the autumn comes from pigments made during that season."}], feedback: "It explains a different color.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "Many leaves that look entirely green all summer contain yellow pigments along with chlorophyll."}], feedback: "The yellow is shown to be there, but not why it appears in autumn.", trap: half-goal}
       - {id: d, correct: true, content: [{type: paragraph, text: "As green chlorophyll breaks down and is not replaced, yellow already in the leaf comes into view."}], feedback: "It gives the change that uncovers the yellow."}
@@ -2142,7 +2142,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "Why does a cat purr both when it is content and when it is hurt? Researchers have not yet settled that."}], feedback: "It puts the unanswered question and says that it is unanswered."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "One proposal about why cats make this sound is that purring helps to calm the animal that does it."}], feedback: "A suggested answer is offered without saying what remains undecided.", trap: kind-mixup}
+      - {id: b, correct: false, content: [{type: paragraph, text: "There is one proposal about why cats make this sound: purring helps to calm the animal that does it."}], feedback: "A suggested answer is offered without saying what remains undecided.", trap: kind-mixup}
       - {id: c, correct: false, content: [{type: paragraph, text: "A cat makes its purring sound by very rapidly tensing the muscles that lie in its voice box."}], feedback: "How the sound is made is reported as known.", trap: kind-mixup}
       - {id: d, correct: false, content: [{type: paragraph, text: "Cats often purr when they are content, but they may also purr when they are injured or frightened."}], feedback: "These are observations; the sentence raises no question about them.", trap: wrong-point}
   explanation: [{type: paragraph, text: "An open question is something people want to know and do not yet. The notes mark only the reason for purring in that way."}]
@@ -2241,7 +2241,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Although the employees worked one day fewer for the same pay, the firm’s output stayed about the same."}], feedback: "This reports the result itself and raises no doubt about where it came from.", trap: kind-mixup}
-      - {id: b, correct: false, content: [{type: paragraph, text: "The trial took place at just one firm of 20 employees, where output was measured by the number of projects finished."}], feedback: "These are limits of size and measure, not of what the staff had riding on the result.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The trial had narrow bounds: one firm of 20 employees, with output measured by the number of projects finished."}], feedback: "These are limits of size and measure, not of what the staff had riding on the result.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "The employees who had asked for the trial reported that they felt less tired during the six months it lasted."}], feedback: "Their wish and their tiredness are joined, but nothing is said about output.", trap: wrong-point}
       - {id: d, correct: true, content: [{type: paragraph, text: "Staff had asked for the shorter week and knew lower output would end it, so they had cause to push hard."}], feedback: "It links what the staff stood to lose with the effort that may have held output up."}
   explanation: [{type: paragraph, text: "A stake is something one can lose. The staff could lose the shorter week, which gives a reason for effort that might not occur elsewhere."}]
@@ -2266,7 +2266,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A stale slice of bread that has grown firm can be made soft again for a while by warming it."}], feedback: "A way to undo staleness does not say what causes it.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Even inside a sealed bag, where very little water can escape from it, bread slowly turns firm."}], feedback: "This repeats the fact to be explained and offers no reason for it.", trap: kind-mixup}
-      - {id: c, correct: false, content: [{type: paragraph, text: "While bread is baking, the starch in its flour takes up water and loses its orderly structure."}], feedback: "It describes what makes the crumb soft in the first place, not what firms it later.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "As bread bakes, the starch in its flour takes up water and loses the orderly structure it had."}], feedback: "It describes what makes the crumb soft in the first place, not what firms it later.", trap: wrong-point}
       - {id: d, correct: true, content: [{type: paragraph, text: "As bread sits, its starch slowly settles back into an ordered form, and this firms the crumb."}], feedback: "It names a change inside the loaf that needs no loss of water."}
   explanation: [{type: paragraph, text: "Since drying is ruled out, the cause has to lie in the starch changing its arrangement over time."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2314,7 +2314,7 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "Because the Moon turns once on its axis each time it orbits Earth, one side of it never faces our planet."}], feedback: "This explains why the far side is unseen, not whether it is lit.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "The Moon’s far side, which never faces Earth, was first photographed by a spacecraft in the year 1959."}], feedback: "A date of first pictures does not say how much light the place gets.", trap: wrong-point}
-      - {id: c, correct: true, content: [{type: paragraph, text: "The far side is hidden from Earth, not from the sun: it gets about as much light as the near side."}], feedback: "It denies the darkness and says what is true instead."}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Though hidden from Earth, the far side gets about as much sunlight as the side that faces us."}], feedback: "It denies the darkness and says what is true instead."}
       - {id: d, correct: false, content: [{type: paragraph, text: "The Moon takes just as long to spin once on its axis as it does to travel once around the planet Earth."}], feedback: "Spin and orbit are compared, and light is never mentioned.", trap: wrong-point}
   explanation: [{type: paragraph, text: "The mistake mixes up unseen with unlit, so the correction has to speak of sunlight."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2338,7 +2338,7 @@ items:
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "The directors hoped free Sundays would reach new neighborhoods, but they mostly drew frequent visitors."}], feedback: "It sets the aim against the outcome that bears on that aim."}
       - {id: b, correct: false, content: [{type: paragraph, text: "After admission was waived, the share of visitors from seldom-visiting neighborhoods stayed as before."}], feedback: "It says that something did not change but not that anyone had wanted it to.", trap: half-goal}
-      - {id: c, correct: false, content: [{type: paragraph, text: "Surveys showed that most people who came on free Sundays already visited the museum several times a year."}], feedback: "The outcome is here without the hope it should be set against.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Surveys were taken on free Sundays: most people who came already visited the museum several times a year."}], feedback: "The outcome is here without the hope it should be set against.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "The directors hoped to reach neighborhoods that seldom visited, and on free Sundays attendance tripled."}], feedback: "The result given is not the one hoped for, and “and” presents it as success.", trap: wrong-point}
   explanation: [{type: paragraph, text: "The hope concerned who would come, so the contrast must be about who came, with both sides stated."}]
   origin: {kind: authored, author: sonnet-5.6}
@@ -2458,9 +2458,9 @@ items:
     order: shuffle
     options:
       - {id: a, correct: true, content: [{type: paragraph, text: "A midden is a rubbish heap or pit, a spot where a household or a whole village threw out its waste."}], feedback: "It says in everyday words what the thing is."}
-      - {id: b, correct: false, content: [{type: paragraph, text: "By studying what middens hold, such as fish bones and broken pots, archaeologists learn what people ate."}], feedback: "This says what middens are useful for without saying what they are.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A midden is something that archaeologists study in order to learn what people once ate."}], feedback: "It tells a visitor why middens interest scholars and not what one is.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "Some middens that were added to for hundreds of years grew in the end into mounds of great size."}], feedback: "A striking fact about some of them, which leaves the word unexplained.", trap: half-goal}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Shell middens, which are found on many coasts, are made up mostly of the shells that people threw away."}], feedback: "It describes one kind of midden, so a visitor still does not know what the general word means.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "One kind is found on many coasts: the shell midden, made up mostly of the shells that people threw away."}], feedback: "It describes one kind of midden, so a visitor still does not know what the general word means.", trap: half-goal}
   explanation: [{type: paragraph, text: "Visitors new to the word need the basic meaning before any use, size or kind of midden."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2557,7 +2557,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "There is a familiar saying, known to many people, that lightning never strikes the same place a second time."}], feedback: "This repeats the saying and does not dispute it.", trap: kind-mixup}
       - {id: b, correct: false, content: [{type: paragraph, text: "Lightning rods carry the current of a strike into the ground, whether the rod has been struck before or not."}], feedback: "It is about what happens to the current, not about whether strikes recur.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "Tall, pointed structures, such as very high towers, are struck by lightning more often than their surroundings."}], feedback: "Being struck more than nearby things is not the same as being struck repeatedly.", trap: wrong-point}
-      - {id: d, correct: true, content: [{type: paragraph, text: "Lightning can strike one place again and again: a single very tall tower is hit about 20 times a year."}], feedback: "It contradicts the saying and backs this with a case."}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Lightning can strike one place again and again, as at a very tall tower that is hit about 20 times a year."}], feedback: "It contradicts the saying and backs this with a case."}
   explanation: [{type: paragraph, text: "A saying that something never happens is answered by showing that it does."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2579,7 +2579,7 @@ items:
     order: shuffle
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A single sensor, however often it reports, measures the moisture at only one spot in a field of 30 hectares."}], feedback: "This is a fair worry, but it does not say why the error would be toward too much water.", trap: half-goal}
-      - {id: b, correct: true, content: [{type: paragraph, text: "The sand around the sensor dries first, so the whole field is watered while its clay hollows are still damp."}], feedback: "It joins where the sensor sits to what happens elsewhere when it sets the timing."}
+      - {id: b, correct: true, content: [{type: paragraph, text: "The sand around the sensor dries first, so the whole field gets water when its clay hollows are still damp."}], feedback: "It joins where the sensor sits to what happens elsewhere when it sets the timing."}
       - {id: c, correct: false, content: [{type: paragraph, text: "The field has both sandy patches and clay hollows, and clay holds on to water much longer than sand does."}], feedback: "The soils are contrasted, but the sensor and the watering never enter.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "Each hour the sensor sends a reading from the sandy patch near the house, and the farmer waters when it is dry."}], feedback: "This describes the routine without saying what goes wrong with it.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "Too much water arises because the signal to water comes from the soil that dries first and is applied to soil that dries later."}]
@@ -2602,7 +2602,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "A fishing club wants the dam gone so fish can get upstream; people with homes on its pond, which would drain without it, want it kept."}], feedback: "Each side is named with what it wants and why that matters to it."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "A fishing club wants the dam gone so fish can get upstream, and people living by its pond, which would drain, want it kept."}], feedback: "Each side is named with what it wants and why that matters to it."}
       - {id: b, correct: false, content: [{type: paragraph, text: "A fishing club wants to remove a dam on the Tallis that makes no power, so that fish can reach their spawning grounds."}], feedback: "Only the club’s side is heard, with a point in its favor added.", trap: half-goal}
       - {id: c, correct: false, content: [{type: paragraph, text: "The county will decide next year what to do with a small dam on the Tallis that needs costly repairs and makes no power."}], feedback: "It says that a decision is coming but not who disagrees or over what.", trap: wrong-point}
       - {id: d, correct: false, content: [{type: paragraph, text: "People with homes on the pond want the dam kept, although it no longer makes power and would be costly to repair."}], feedback: "Only the owners are heard, and “although” counts against them.", trap: half-goal}
@@ -2651,7 +2651,7 @@ items:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: true, content: [{type: paragraph, text: "A venomous animal injects its toxin, whereas a poisonous one does harm when it is touched or eaten."}], feedback: "It names both and contrasts how the toxin gets in."}
+      - {id: a, correct: true, content: [{type: paragraph, text: "A venomous animal injects its toxin, and a poisonous one does harm only when it is touched or eaten."}], feedback: "It names both and contrasts how the toxin gets in."}
       - {id: b, correct: false, content: [{type: paragraph, text: "Rattlesnakes are venomous and some frogs are poisonous, so both kinds of creature carry toxins."}], feedback: "“Both” turns the sentence toward what they share.", trap: wrong-point}
       - {id: c, correct: false, content: [{type: paragraph, text: "A venomous animal, such as a rattlesnake, has a way of injecting its toxin into another creature."}], feedback: "With no poisonous animal, no difference is drawn.", trap: half-goal}
       - {id: d, correct: false, content: [{type: paragraph, text: "The toxins of venomous animals and of poisonous ones are alike studied in medical research."}], feedback: "This is a likeness in how people use them.", trap: wrong-point}
@@ -2702,7 +2702,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "The weight that a cantilever carries is passed all the way back to the end of it that is fixed."}], feedback: "This describes how one behaves and assumes the reader knows what one is.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "A cantilever is a beam held at just one of its ends, leaving the other to jut out into the air."}], feedback: "It tells the reader what the object is and what sets it apart."}
       - {id: c, correct: false, content: [{type: paragraph, text: "Diving boards and many balconies are familiar examples of the structures known as cantilevers."}], feedback: "Examples help a reader who already has the idea, but they do not say what makes these things cantilevers.", trap: kind-mixup}
-      - {id: d, correct: false, content: [{type: paragraph, text: "No post is needed under the free end of a cantilever, and many balconies are built in this way."}], feedback: "The reader hears of a free end without learning that the thing is a beam fixed at the other.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "A cantilever is a kind of beam often used in building balconies and found in diving boards too."}], feedback: "It says where such beams appear without saying what makes a beam a cantilever.", trap: half-goal}
   explanation: [{type: paragraph, text: "A first meeting with the term calls for its basic description: what sort of thing it is and how it is held."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2751,7 +2751,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "Groups must book two weeks ahead, whether they choose “First Stars,” “Moon Walk” or “Deep Sky.”"}], feedback: "All three shows are named and a rule is given, but none is picked for this class.", trap: wrong-point}
       - {id: b, correct: true, content: [{type: paragraph, text: "Choose “First Stars,” a 25-minute show that is designed for children from five to eight years old."}], feedback: "It names a show and shows that it fits the age."}
       - {id: c, correct: false, content: [{type: paragraph, text: "“Moon Walk,” which runs for just 30 minutes, is meant for children from nine to eleven years old."}], feedback: "A short show for children, but for older ones than these.", trap: wrong-point}
-      - {id: d, correct: false, content: [{type: paragraph, text: "The planetarium’s three shows are meant for different ages, and groups must book two weeks ahead."}], feedback: "The teacher is left to find out which show fits.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The planetarium’s three shows are meant for different ages; groups must book two weeks ahead."}], feedback: "The teacher is left to find out which show fits.", trap: half-goal}
   explanation: [{type: paragraph, text: "The teacher’s question is about age, so the answer should name the show whose range includes seven."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -2823,8 +2823,8 @@ items:
     options:
       - {id: a, correct: false, content: [{type: paragraph, text: "A few species that separated only recently share almost the same stretch of DNA and are hard to tell apart."}], feedback: "This is a limit of the method, but it would remain even with a complete library.", trap: wrong-point}
       - {id: b, correct: false, content: [{type: paragraph, text: "Even a single leg can be enough for barcoding to name an insect that is already held in the library."}], feedback: "This stresses what the method can do.", trap: wrong-point}
-      - {id: c, correct: true, content: [{type: paragraph, text: "Many tropical insects are not yet in the library, so their DNA can be read but not matched to a name."}], feedback: "It names what is missing and what cannot be done as a result."}
-      - {id: d, correct: false, content: [{type: paragraph, text: "Barcoding names a species by comparing a short stretch of its DNA with a library of earlier readings."}], feedback: "It shows that the method leans on the library and does not say that anything is missing.", trap: kind-mixup}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Many tropical insects are not yet in the library, so their DNA can be read and still not matched to a name."}], feedback: "It names what is missing and what cannot be done as a result."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Barcoding relies on a library: a short stretch of DNA is compared with earlier readings to name a species."}], feedback: "It shows that the method leans on the library and does not say that anything is missing.", trap: kind-mixup}
   explanation: [{type: paragraph, text: "The goal fixes the source of the limit. Only the missing species are a gap in the library."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
