@@ -1953,8 +1953,8 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: A bakery’s oven sensors send readings to one server and do nothing else. The office browses, mails and
-      prints. Each gets its own segment and its own rules.
+    text: A bakery’s oven sensors send readings to one server and do nothing else. The office browses and sends
+      mail. Each gets its own segment and its own rules.
   stem:
   - type: paragraph
     text: Which rule can the sensors’ segment have that the office could not work under?
@@ -1967,7 +1967,7 @@ items:
       content:
       - type: paragraph
         text: Allow new connections out to the readings server and no other
-      feedback: The sensors need that one path. The office would lose mail, browsing and printing.
+      feedback: The sensors need that one path. The office would lose its mail and its browsing.
     - id: b
       correct: false
       content:
@@ -2378,7 +2378,7 @@ items:
   passage:
   - type: paragraph
     text: 'A shop’s rules allow these new connections and deny others: any host to council-web on 443; council-web
-      to freight-db on 1433; staff to freight-db on 443. A log of accepted connections:'
+      to freight-db on 1433; staff to freight-db on 443. The log lists new connections that were accepted:'
   - type: log
     rows:
     - n: 1

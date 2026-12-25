@@ -1648,7 +1648,7 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Delete its address, as the list would still admit it
+        text: Delete its address, as the list admits it until then
       feedback: Then the lost tablet is refused, saved passphrase or not.
     - id: b
       correct: false

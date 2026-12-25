@@ -108,9 +108,10 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A shop wants guests’ phones on the internet alone, office PCs and the office printer on the internet
-      and the file server, and card readers on the bank alone. What is the smallest number of segments for those
-      four kinds of device that keeps each rule enforceable at a boundary?
+    text: A shop has four kinds of device. Guests’ phones may reach the internet and nothing else. Office PCs
+      may reach the internet and the file server, and the office printer may reach the same two. Card readers may
+      reach the bank and nothing else. What is the smallest number of segments that lets a boundary enforce each
+      of these rules?
   - type: paragraph
     text: 1. Two
   - type: paragraph
