@@ -520,7 +520,7 @@ T1 = {
 }
 T2 = {
     "easy": (_value_root, _value_square),
-    "medium": (_implicit, _general, _value_later, _value_later),
+    "medium": (_implicit, _implicit, _general, _value_later, _value_later),
     "hard": (_absolute_sign, _general_shifted),
 }
 
