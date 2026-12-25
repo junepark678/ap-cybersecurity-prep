@@ -94,20 +94,20 @@ more:
       - {type: paragraph, text: "The second. OpenSSL reads the file you name, whatever it is called."}
   - level: hard
     prompt:
-      - {type: paragraph, text: "These run in turn: cp ledger spare; openssl enc -aes-128-cbc -e -in ledger -out ledger-aes; rm ledger. A finder gets the disk without the password. What can the finder read?"}
-      - {type: paragraph, text: "1. Nothing, since the ledger was encrypted."}
-      - {type: paragraph, text: "2. The ledger, from the file ledger-aes."}
-      - {type: paragraph, text: "3. The ledger, from the file spare."}
-      - {type: paragraph, text: "4. The ledger, from the file ledger."}
+      - {type: paragraph, text: "On Monday a sender emails an encrypted file. On Tuesday the sender emails its password to the same address. An intruder has been reading that mailbox all month. What can the intruder read?"}
+      - {type: paragraph, text: "1. Nothing, as the two were sent on different days."}
+      - {type: paragraph, text: "2. Nothing, as the file is encrypted with AES."}
+      - {type: paragraph, text: "3. The file’s name, and none of its contents."}
+      - {type: paragraph, text: "4. The file’s contents, using the password."}
     steps:
       - do:
-          - {type: paragraph, text: "Follow each file: spare is made first."}
-        why: "It is a plain copy, taken before any encryption."
+          - {type: paragraph, text: "List what reaches the mailbox."}
+        why: "The ciphertext on Monday and the password on Tuesday."
       - do:
-          - {type: paragraph, text: "Follow the other two."}
-        why: "ledger-aes is ciphertext, and ledger has been removed."
+          - {type: paragraph, text: "Ask what a day’s gap protects against."}
+        why: "Nothing here. The intruder reads both, whenever each arrives."
     answer:
-      - {type: paragraph, text: "The third. Encrypting one copy does nothing to another."}
+      - {type: paragraph, text: "The fourth. The password needs a route that the intruder does not watch."}
 traps:
   - id: longer-key-cure
     wrong: "Reaching for a longer key when the password is weak, shared too widely or stored with the file."

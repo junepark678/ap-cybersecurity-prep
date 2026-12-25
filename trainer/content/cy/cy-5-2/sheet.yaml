@@ -88,23 +88,20 @@ more:
       - {type: paragraph, text: "The first set has one safeguard for each state."}
   - level: hard
     prompt:
-      - {type: paragraph, text: "The file totals has mode -rw-r----- with group pay. A program running as payrun, a member of pay and not the owner, must now write to it. Which command grants that and no more?"}
-      - {type: paragraph, text: "1. chmod g+w totals"}
-      - {type: paragraph, text: "2. chmod 666 totals"}
-      - {type: paragraph, text: "3. chmod o+w totals"}
-      - {type: paragraph, text: "4. chmod g+rwx totals"}
+      - {type: paragraph, text: "A cryptography policy approves AES-256 for backups. A new backup tool that a clinic wants offers AES-128 and nothing stronger. What should the clinic do?"}
+      - {type: paragraph, text: "1. Use the tool, since AES-128 is still a strong cipher."}
+      - {type: paragraph, text: "2. Use the tool, and keep its password extra long."}
+      - {type: paragraph, text: "3. Use the tool for the backups that are least sensitive."}
+      - {type: paragraph, text: "4. Hold the tool back unless the policy is changed first."}
     steps:
       - do:
-          - {type: paragraph, text: "Find the triplet that applies to payrun."}
-        why: "It is in the group and is not the owner, so the group triplet counts."
+          - {type: paragraph, text: "Read what the policy assigns: AES-256 for backups."}
+        why: "It names an algorithm for this use, with no exception for low-value backups."
       - do:
-          - {type: paragraph, text: "Ask what is missing from it."}
-        why: "The group can read. It needs write."
-      - do:
-          - {type: paragraph, text: "Check the others for extras."}
-        why: "666 and o+w give others rights; g+rwx adds execute."
+          - {type: paragraph, text: "Ask who may change that."}
+        why: "The policy’s owners, by changing the policy. A buyer or a technician may not."
     answer:
-      - {type: paragraph, text: "The first: chmod g+w totals."}
+      - {type: paragraph, text: "The fourth. A strong cipher can still be outside the policy."}
 traps:
   - id: wrong-triplet
     wrong: "Judging a file by a triplet that is not the deciding one, or stopping before checking them all."

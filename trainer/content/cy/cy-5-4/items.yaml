@@ -410,7 +410,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The private key can be sent along with the tip"}]
           feedback: "Sending the private key would let anyone who saw it read the tip."
-          trap: wrong-half
         - id: b
           correct: true
           content: [{type: paragraph, text: "The two need no secret in common to start"}]
@@ -419,7 +418,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Its keys are shorter, so they are easier to send"}]
           feedback: "Public keys are generally longer than shared-key ciphers’ keys."
-          trap: bigger-is-better
         - id: d
           correct: false
           content: [{type: paragraph, text: "One shared key is made on the stranger’s computer"}]
@@ -455,7 +453,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The supplier’s private key"}]
           feedback: "The private key should never be handed out."
-          trap: wrong-half
         - id: d
           correct: false
           content: [{type: paragraph, text: "A second copy of the key from the same email"}]
@@ -482,12 +479,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "On the web page beside the public key"}]
           feedback: "Anyone who downloaded it could read the statements."
-          trap: wrong-half
         - id: b
           correct: false
           content: [{type: paragraph, text: "With each client, so that they can check their upload"}]
           feedback: "Clients need the public key to encrypt. They do not need the private one."
-          trap: wrong-half
         - id: c
           correct: false
           content: [{type: paragraph, text: "In a shared folder that the whole office can open"}]
@@ -507,34 +502,32 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "A landlord wants tenants to send copies of their passports privately."}
+      - {type: paragraph, text: "Many laboratories send private results to one hospital, using the hospital’s key pair."}
     stem:
-      - {type: paragraph, text: "Who should generate the key pair?"}
+      - {type: paragraph, text: "What does a laboratory need in order to send?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Each tenant, who sends the landlord the pair"}]
-          feedback: "Sending a pair sends the private key across the open."
-          trap: wrong-half
+          content: [{type: paragraph, text: "A key pair made by the laboratory"}]
+          feedback: "The laboratory’s pair would be used for messages sent to the laboratory."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Whoever sends the first passport copy"}]
-          feedback: "The person who receives the files is the one who needs the private key."
-          trap: wrong-half
+          content: [{type: paragraph, text: "A password agreed with the hospital"}]
+          feedback: "Public-key encryption needs no shared secret."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "The landlord, who is to open the files"}]
-          feedback: "The recipient generates the pair and publishes the public part."
+          content: [{type: paragraph, text: "The hospital’s public key"}]
+          feedback: "The sender encrypts with the recipient’s public key and needs no private key."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Each tenant, who then keeps the private key"}]
-          feedback: "Then tenants, not the landlord, would be able to open the files."
+          content: [{type: paragraph, text: "The hospital’s private key"}]
+          feedback: "That is what opens the results, and it stays at the hospital."
           trap: wrong-half
     explanation:
-      - {type: paragraph, text: "The one who must read makes the pair."}
+      - {type: paragraph, text: "Sending takes the other side’s public key; receiving takes your own private one."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -578,38 +571,32 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "Rui sends Mei a short code using Mei’s public key, with the command below."}
-      - type: code
-        text: |-
-          openssl pkeyutl -encrypt -pubin \
-            -inkey public.pem -in code -out sealed
+      - {type: paragraph, text: "A new worker finds a file whose name ends in .pem and says, “PEM means it is a public key, so it can be shared.”"}
     stem:
-      - {type: paragraph, text: "Which file should Rui send back to Mei?"}
+      - {type: paragraph, text: "What is wrong with that?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "sealed"}]
-          feedback: "It is the ciphertext, which only Mei’s private key can open."
+          content: [{type: paragraph, text: "A private key can be stored as PEM too"}]
+          feedback: "PEM is a text format. Both public and private material can appear in it."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "code"}]
-          feedback: "That is the readable original."
-          trap: wrong-half
+          content: [{type: paragraph, text: "PEM form cannot carry a public key"}]
+          feedback: "Public keys are commonly stored that way."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "public.pem"}]
-          feedback: "Mei made the public key and already has it."
-          trap: public-not-secret
+          content: [{type: paragraph, text: "A PEM file is already encrypted, so it is safe"}]
+          feedback: "PEM is a way of writing bytes as text. It hides nothing."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "code and sealed"}]
-          feedback: "Sending the readable code beside the ciphertext would undo the encryption."
-          trap: wrong-half
+          content: [{type: paragraph, text: "A PEM file should not be shared once made"}]
+          feedback: "A public key in PEM form is meant to be shared."
+          trap: public-not-secret
     explanation:
-      - {type: paragraph, text: "After encrypting, the ciphertext is the file that travels."}
+      - {type: paragraph, text: "The format does not say which half is inside. Check before sharing."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -619,36 +606,31 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - type: code
-        text: |-
-          openssl pkeyutl -decrypt -inkey private.pem \
-            -in sealed -out opened
+      - {type: paragraph, text: "Mira has run the command that generates an RSA private key."}
     stem:
-      - {type: paragraph, text: "After this runs, which file holds the readable data?"}
+      - {type: paragraph, text: "Where does Mira get the public key from?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "sealed"}]
-          feedback: "sealed is the ciphertext that was read in."
-          trap: wrong-half
+          content: [{type: paragraph, text: "Takes it from a second file made at the same time"}]
+          feedback: "The generating command writes one file."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "private.pem"}]
-          feedback: "That is the key that does the decrypting."
-          trap: wrong-half
+          content: [{type: paragraph, text: "Asks the first sender to supply it"}]
+          feedback: "The recipient makes both halves of the pair."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "sealed and opened"}]
-          feedback: "Only the output is plaintext."
+          content: [{type: paragraph, text: "Generates it with a second, separate key command"}]
+          feedback: "A second generation would make an unrelated pair."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "opened"}]
-          feedback: "Decryption reads the -in file and writes plaintext to the -out file."
+          content: [{type: paragraph, text: "Exports it from the private key file"}]
+          feedback: "The private key file holds the information needed to produce its public part."
     explanation:
-      - {type: paragraph, text: "Read the flags: -inkey names the key, -in the input and -out the result."}
+      - {type: paragraph, text: "Generate once, then export the public part from what was made."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -656,35 +638,33 @@ items:
     rev: 1
     difficulty: easy
     est_seconds: 45
-    tags: {lo: ["5.4.C"], code: "2.D"}
+    tags: {lo: ["5.4.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A volunteer finds a website that offers to decrypt files if you paste in your private key."}
+      - {type: paragraph, text: "In the course’s model, a recipient makes a new key pair."}
     stem:
-      - {type: paragraph, text: "What should the volunteer do?"}
+      - {type: paragraph, text: "Which description of the two keys fits the model?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Paste the public key instead and decrypt"}]
-          feedback: "A public key cannot decrypt what it encrypted."
-          trap: wrong-half
+          content: [{type: paragraph, text: "Identical copies, one kept and one published"}]
+          feedback: "That would publish the secret. The two keys differ."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Paste the key if the site uses a secure link"}]
-          feedback: "The link protects the trip. The site still receives the key."
+          content: [{type: paragraph, text: "A long public key and a password as private"}]
+          feedback: "The private key is a key, not a chosen password."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "Decrypt with a tool on their own computer"}]
-          feedback: "The private key stays under the recipient’s control."
+          content: [{type: paragraph, text: "Made together, equal in length, and inverses"}]
+          feedback: "Either can encrypt, and the other one reverses it."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Paste the key once and make a new pair later"}]
-          feedback: "From the moment it is pasted, the site has it and can read what it opens."
-          trap: wrong-half
+          content: [{type: paragraph, text: "Made separately, then matched by the sender"}]
+          feedback: "The recipient makes both at once."
     explanation:
-      - {type: paragraph, text: "A private key should not be given to anyone, including a helpful website."}
+      - {type: paragraph, text: "The pair is generated as a unit, and each key undoes what the other does."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -740,12 +720,10 @@ items:
       near:
         - value: "6"
           feedback: "A pair belongs to a recipient, not to each sender-recipient route."
-          trap: wrong-half
         - value: "2"
           feedback: "With two pairs, one of the three could not receive privately."
         - value: "1"
           feedback: "One pair lets one party receive. All three receive here."
-          trap: wrong-half
     explanation:
       - {type: paragraph, text: "Each recipient needs one pair. Both of the others can use the same public key to write to it."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -793,34 +771,31 @@ items:
     est_seconds: 65
     tags: {lo: ["5.4.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A paralegal encrypts a settlement under a judge’s public key and sends it. The paralegal’s own readable copy stays on a shared desktop."}
+      - {type: paragraph, text: "Six counselors each keep a copy of one private key, and clients encrypt their messages with the matching public key."}
     stem:
-      - {type: paragraph, text: "Who can read the settlement?"}
+      - {type: paragraph, text: "What follows from this arrangement?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The paralegal alone, who made the ciphertext"}]
-          feedback: "Encrypting with the judge’s public key gives the sender no way to decrypt, and the desktop is shared."
-          trap: wrong-half
+          content: [{type: paragraph, text: "A client can choose which counselor will read"}]
+          feedback: "One public key gives no way to pick among copies."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Anyone who has the judge’s public key"}]
-          feedback: "The public key does not decrypt what it encrypted."
-          trap: public-not-secret
+          content: [{type: paragraph, text: "Clients can read each other’s sent messages"}]
+          feedback: "Clients hold the public key, which does not decrypt."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "The judge, and whoever can open that desktop copy"}]
-          feedback: "The ciphertext needs the judge’s private key. The readable copy needs nothing."
+          content: [{type: paragraph, text: "Any one of the six can read any client’s message"}]
+          feedback: "Whoever holds the private key can decrypt what was made with its public key."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The judge, as the settlement was encrypted"}]
-          feedback: "Encrypting made a protected copy. It did not protect the original."
-          trap: wrong-half
+          content: [{type: paragraph, text: "A message opens when the six copies are combined"}]
+          feedback: "Each copy is a full private key and works alone."
     explanation:
-      - {type: paragraph, text: "Encryption protects the copy it produces. Other copies need their own protection."}
+      - {type: paragraph, text: "Sharing a private key shares everything addressed to it."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -849,10 +824,9 @@ items:
           correct: false
           content: [{type: paragraph, text: "Encrypt a longer file under the key"}]
           feedback: "The search is over keys. More data does not add keys."
-          trap: bigger-is-better
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Rename the archive file"}]
+          content: [{type: paragraph, text: "Rename the file before storing it"}]
           feedback: "The name has no part in the search."
     explanation:
       - {type: paragraph, text: "Guessing time depends on the number of possible keys and the speed of guessing."}
@@ -880,14 +854,13 @@ items:
           correct: false
           content: [{type: paragraph, text: "The attacker needs exactly a million tries each time"}]
           feedback: "That is the size of the keyspace, the worst case."
-          trap: bigger-is-better
         - id: c
           correct: false
           content: [{type: paragraph, text: "The attacker needs exactly twenty tries, one per bit"}]
           feedback: "Each bit cannot be tested on its own."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "No number can be given, as keys are chosen at random"}]
+          content: [{type: paragraph, text: "No number can be given for keys chosen at random"}]
           feedback: "Random keys are why an average can be worked out."
     explanation:
       - {type: paragraph, text: "2^(n−1) is an average over many searches, not a promise about one."}
@@ -914,10 +887,8 @@ items:
           feedback: "Two bits multiply the keys by four, more than is needed."
         - value: "4"
           feedback: "That would multiply the keys by sixteen."
-          trap: bigger-is-better
         - value: "8"
           feedback: "Bits are not counted like bytes. One bit doubles the work."
-          trap: bigger-is-better
     explanation:
       - {type: paragraph, text: "One extra bit doubles the number of keys, which offsets a doubling of speed."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -938,7 +909,7 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "It is the same as before"}]
+          content: [{type: paragraph, text: "It has not changed"}]
           feedback: "Speed rose 4 times while the keys rose 16 times."
         - id: b
           correct: false
@@ -952,7 +923,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "It is 16 times as long"}]
           feedback: "That counts the longer key and leaves out the faster guessing."
-          trap: bigger-is-better
     explanation:
       - {type: paragraph, text: "Work out the change in the number of keys, then divide by the change in speed."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -986,7 +956,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Case Q"}]
           feedback: "2^44 ÷ 32 is 2^39, the shortest with S."
-          trap: bigger-is-better
         - id: c
           correct: true
           content: [{type: paragraph, text: "Case R"}]
@@ -995,7 +964,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Case S"}]
           feedback: "2^43 ÷ 16 is 2^39."
-          trap: bigger-is-better
     explanation:
       - {type: paragraph, text: "Divide the number of keys by the speed for each case before comparing."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1007,33 +975,31 @@ items:
     est_seconds: 45
     tags: {lo: ["5.4.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A helpline moves its RSA keys from 2,048 to 4,096 bits."}
+      - {type: paragraph, text: "An intruder has copied a firm’s 4,096-bit private key from an open folder."}
     stem:
-      - {type: paragraph, text: "What is one cost to its honest users?"}
+      - {type: paragraph, text: "How much work does the key’s length now cost the intruder?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "Each key operation takes more computation"}]
-          feedback: "Longer keys make encryption and decryption slower for everyone who uses them."
+          content: [{type: paragraph, text: "No search, as the key itself is in hand"}]
+          feedback: "Length slows guessing. There is nothing left to guess."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Old messages can no longer be read with old keys"}]
-          feedback: "Old keys still open what was made for them."
-          trap: bigger-is-better
+          content: [{type: paragraph, text: "A search of about half the 4,096-bit keyspace"}]
+          feedback: "That is the cost of guessing a key one does not have."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The public key is now to be kept secret"}]
-          feedback: "It is still meant to be published."
-          trap: public-not-secret
+          content: [{type: paragraph, text: "A search of the whole keyspace for the key"}]
+          feedback: "The intruder already has the key."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Clients now need one shared password too"}]
-          feedback: "Public-key encryption needs no shared password."
+          content: [{type: paragraph, text: "A search twice as long as for 2,048 bits"}]
+          feedback: "No search is needed for a stolen key."
     explanation:
-      - {type: paragraph, text: "Security bought with length is paid for in computing."}
+      - {type: paragraph, text: "A long key protects against guessing, not against theft."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1043,7 +1009,7 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "An attacker has tried half of the possible keys of a file’s key length, and none has worked."}
+      - {type: paragraph, text: "An attacker has tried half of the possible keys for a file, and none has worked."}
     stem:
       - {type: paragraph, text: "What follows?"}
     answer:
@@ -1052,12 +1018,11 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The file is encrypted with a longer key than thought"}]
+          content: [{type: paragraph, text: "The key is not the length that was thought"}]
           feedback: "Failing over half the list says nothing about the length."
-          trap: bigger-is-better
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The attacker has made a mistake in testing"}]
+          content: [{type: paragraph, text: "The attacker’s test has a fault"}]
           feedback: "Needing more than half is as likely as needing less."
         - id: c
           correct: false
@@ -1092,7 +1057,6 @@ items:
           feedback: "That is the whole of the remaining list, the worst case."
         - value: "32768"
           feedback: "That ignores the four known bits."
-          trap: bigger-is-better
         - value: "2044"
           feedback: "Known bits halve the space each; they are not subtracted from the count."
     explanation:
@@ -1115,20 +1079,19 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Nothing: twice the bits give twice the work"}]
+          content: [{type: paragraph, text: "It is right: twice the bits give twice the work"}]
           feedback: "Work doubles with each single bit, not with the length."
-          trap: bigger-is-better
         - id: b
           correct: true
           content: [{type: paragraph, text: "It has 2^128 times as many keys, not twice as many"}]
           feedback: "Each added bit doubles the count, and 128 bits are added."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "It has half as many keys, since the block is unchanged"}]
+          content: [{type: paragraph, text: "Its keys are halved by the unchanged block size"}]
           feedback: "The block size does not set the number of keys."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "It has the same number of keys, since both are AES"}]
+          content: [{type: paragraph, text: "Both are AES, so their key counts do not differ"}]
           feedback: "Key length sets the number of keys."
     explanation:
       - {type: paragraph, text: "Keyspaces grow by doubling per bit."}
@@ -1168,7 +1131,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "One of these four lines fails."}
+      - {type: paragraph, text: "One of these four commands fails."}
       - type: code
         text: |-
           openssl genrsa -out private.pem 3072
@@ -1188,17 +1151,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "Encrypt with private.pem after -inkey"}]
           feedback: "The encryption line is right to use the public key."
-          trap: wrong-half
         - id: b
           correct: false
           content: [{type: paragraph, text: "Export the public key from public.pem"}]
           feedback: "The export reads the private key file, which holds the pair."
-          trap: wrong-half
         - id: c
           correct: false
           content: [{type: paragraph, text: "Generate a 2,048-bit key on the first line"}]
           feedback: "The length is valid either way."
-          trap: bigger-is-better
         - id: d
           correct: true
           content: [{type: paragraph, text: "Decrypt with private.pem after -inkey"}]
@@ -1225,7 +1185,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The video needs the private key to be encrypted"}]
           feedback: "Encrypting for confidentiality uses the public key."
-          trap: wrong-half
         - id: b
           correct: false
           content: [{type: paragraph, text: "The tool cannot read video files at any size"}]
@@ -1238,7 +1197,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The key is too long for a file of this size"}]
           feedback: "A longer RSA key allows a slightly larger input, not a smaller one."
-          trap: bigger-is-better
     explanation:
       - {type: paragraph, text: "Use RSA on small items; large files are handled another way."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1273,12 +1231,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "The flag -pubout"}]
           feedback: "-pubout is used to export a public key from a private one."
-          trap: wrong-half
         - id: d
           correct: false
           content: [{type: paragraph, text: "The flag -decrypt"}]
           feedback: "This line is meant to encrypt."
-          trap: wrong-half
     explanation:
       - {type: paragraph, text: "-pubin says the input key is public."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1315,7 +1271,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The key pair command and then the encrypt command"}]
           feedback: "A pair Ben made would let Ben, not Ana, decrypt."
-          trap: wrong-half
     explanation:
       - {type: paragraph, text: "Sort the steps by who holds the private key."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1339,7 +1294,6 @@ items:
       near:
         - value: "256"
           feedback: "That is the length for a 2,048-bit key."
-          trap: bigger-is-better
         - value: "512"
           feedback: "That is the length for a 4,096-bit key."
         - value: "3072"
@@ -1366,12 +1320,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Encrypt with one auditor’s key, then the other’s"}]
           feedback: "Opening it would need both private keys, so neither could alone."
-          trap: wrong-half
         - id: b
           correct: false
           content: [{type: paragraph, text: "Make one ciphertext under either auditor’s key"}]
           feedback: "The other auditor’s private key does not open it."
-          trap: wrong-half
         - id: c
           correct: true
           content: [{type: paragraph, text: "Make one ciphertext under each auditor’s public key"}]
@@ -1403,7 +1355,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "It was sent by a person the office gave the key to"}]
           feedback: "A published key is not given out one by one."
-          trap: public-not-secret
         - id: b
           correct: true
           content: [{type: paragraph, text: "That anyone with the public key could have sent it"}]
@@ -1412,12 +1363,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "It was sent by the principal, whose name it carries"}]
           feedback: "A name inside a message is just text."
-          trap: public-not-secret
         - id: d
           correct: false
           content: [{type: paragraph, text: "It was sent by someone who holds the private key"}]
           feedback: "Sending uses the public key, which many hold."
-          trap: wrong-half
     explanation:
       - {type: paragraph, text: "Public-key encryption hides content. Who sent it takes a signature."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1444,15 +1393,13 @@ items:
           correct: false
           content: [{type: paragraph, text: "Raj’s replies, and not Ana’s notes"}]
           feedback: "Replies were for Ana. Opening them needs Ana’s private key."
-          trap: wrong-half
         - id: c
           correct: false
           content: [{type: paragraph, text: "Both the notes and the replies"}]
           feedback: "One private key opens one direction."
-          trap: wrong-half
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Nothing, until Ana’s key is stolen too"}]
+          content: [{type: paragraph, text: "No message until Ana’s key is stolen too"}]
           feedback: "Ana’s notes were addressed to Raj’s key, so his private key is enough for them."
     explanation:
       - {type: paragraph, text: "A private key reads what was addressed to its owner."}
@@ -1476,17 +1423,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "The clerk and nobody else"}]
           feedback: "Decryption takes the other key, which is the public one."
-          trap: wrong-half
         - id: b
           correct: false
-          content: [{type: paragraph, text: "No one, as a private key cannot be reversed"}]
+          content: [{type: paragraph, text: "No one: a private key cannot be reversed"}]
           feedback: "The model says the partner reverses it."
-          trap: wrong-half
         - id: c
           correct: false
           content: [{type: paragraph, text: "The person whose public key the clerk has"}]
           feedback: "That person’s keys played no part."
-          trap: wrong-half
         - id: d
           correct: true
           content: [{type: paragraph, text: "Anyone who has the clerk’s public key"}]
@@ -1502,34 +1446,36 @@ items:
     est_seconds: 90
     tags: {lo: ["5.4.C"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "Mira gave out public.pem. A week later she runs the key generation command again, writing to the same name private.pem. Then a file encrypted with the old public.pem arrives."}
+      - {type: paragraph, text: "One line of this script is wrong."}
+      - type: code
+        text: |-
+          openssl pkeyutl -encrypt -pubin \
+            -inkey memo -in public.pem \
+            -out sealed
     stem:
-      - {type: paragraph, text: "Can she decrypt it?"}
+      - {type: paragraph, text: "What is the fault?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Yes, after she exports public.pem from the new pair"}]
-          feedback: "That gives a new public key that does not undo the old one’s encryption."
-          trap: wrong-half
+          content: [{type: paragraph, text: "The output file should be given as memo"}]
+          feedback: "Writing over the input is not needed and loses the original."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Yes, as her new private key is of the same length"}]
-          feedback: "Two keys of equal length are different keys."
-          trap: bigger-is-better
+          content: [{type: paragraph, text: "The key file should be the private key"}]
+          feedback: "A sender encrypts with the recipient’s public key."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "No: the private key that matched public.pem is gone"}]
-          feedback: "A new pair replaced it. A copy of the old private key would be needed."
+          content: [{type: paragraph, text: "The key file and the data file are swapped"}]
+          feedback: "-inkey names the key, here public.pem, and -in names the data, here memo."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Yes, as the file name of the private key is the same"}]
-          feedback: "Names do not make keys match."
-          trap: wrong-half
+          content: [{type: paragraph, text: "The flag -pubin should be left out here"}]
+          feedback: "The key being used is public, so -pubin belongs."
     explanation:
-      - {type: paragraph, text: "A ciphertext opens with the private key of the pair used, and no later one."}
+      - {type: paragraph, text: "Read each flag with the file that follows it."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1563,7 +1509,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "That the sender also has Mira’s private key file"}]
           feedback: "The sender needs the public key alone."
-          trap: wrong-half
     explanation:
       - {type: paragraph, text: "When commands and file are fine, the keys are the next thing to match."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1597,12 +1542,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "one.pem"}]
           feedback: "The export did not read one.pem."
-          trap: wrong-half
         - id: c
           correct: false
           content: [{type: paragraph, text: "share.pem"}]
           feedback: "A public key does not decrypt what it encrypted."
-          trap: public-not-secret
         - id: d
           correct: false
           content: [{type: paragraph, text: "plan"}]

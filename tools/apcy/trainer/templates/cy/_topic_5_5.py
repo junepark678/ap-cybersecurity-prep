@@ -1,12 +1,13 @@
 """Machine checks of the hand-written topic 5.5 questions whose answer follows from the print.
 
 This file's name starts with ``_`` so that the engine does not read it as a template. Each check
-reads the printed question and works the answer out from it: which entry fits a printed field
-rule, what one pass of removal leaves behind, and what a cleaning rule saves.
+reads the printed question and works the answer out from it: where a path resolves, which entry
+breaks a field rule, what one pass of removal leaves behind, and what a cleaning rule saves.
 """
 
 from __future__ import annotations
 
+import posixpath
 import re
 
 from apcy.trainer.template import plain_text
@@ -27,17 +28,18 @@ def _options(q) -> dict[str, str]:
     return {i: plain_text(c) for i, c in q.options.items()}
 
 
-def _s17(q) -> str:
-    size = int(re.search(r"a code of (\d+) digits", plain_text(q.passage))[1])
-    return _only([i for i, text in _options(q).items() if re.fullmatch(rf"\d{{{size}}}", text)])
+def _s31(q) -> str:
+    """The path that passes a text-prefix check while lying outside the folder."""
+    text = plain_text(q.passage)
+    folder = re.search(r"to the folder (/[\w/]*\w)", text)[1]
+    if f"begins with the text {folder}." not in text:
+        raise ValueError("unknown check")
 
+    def slips(name: str) -> bool:
+        path = posixpath.normpath(posixpath.join(folder, name))
+        return path.startswith(folder) and not path.startswith(folder + "/")
 
-def _s31(q) -> int:
-    """Entries that are the required digits once outer spaces are trimmed."""
-    if "exactly six digits" not in plain_text(q.passage):
-        raise ValueError("unknown rule")
-    entries = [row["text"].strip('"') for row in _block(q, "log")["rows"]]
-    return sum(bool(re.fullmatch(r"\d{6}", entry.strip(" "))) for entry in entries)
+    return _only([i for i, name in _options(q).items() if slips(name)])
 
 
 def _s35(q) -> str:
@@ -75,4 +77,4 @@ def _s43(q) -> str:
     return _only([i for i, option in _options(q).items() if option == kept])
 
 
-CHECKS = {"s17": _s17, "s31": _s31, "s35": _s35, "s40": _s40, "s43": _s43}
+CHECKS = {"s31": _s31, "s35": _s35, "s40": _s40, "s43": _s43}

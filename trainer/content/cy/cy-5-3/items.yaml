@@ -416,7 +416,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Neither until -d is run"}]
           feedback: "-d would turn ciphertext back into plaintext."
-          trap: command-match
         - id: b
           correct: true
           content: [{type: paragraph, text: "kept"}]
@@ -430,7 +429,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Both minutes and kept"}]
           feedback: "Only the output is new. The input file is not rewritten."
-          trap: command-match
     explanation:
       - {type: paragraph, text: "Follow the flags: -e for direction, -in for what is read, -out for what is written."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -457,7 +455,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Symmetric encryption"}]
           feedback: "Symmetric systems use the same key to lock and to open."
-          trap: two-questions
         - id: c
           correct: false
           content: [{type: paragraph, text: "A block cipher"}]
@@ -500,7 +497,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "A key pair, one bit at a time"}]
           feedback: "Neither part fits AES."
-          trap: two-questions
         - id: d
           correct: true
           content: [{type: paragraph, text: "One shared key, 16-byte blocks"}]
@@ -514,33 +510,33 @@ items:
     rev: 1
     difficulty: easy
     est_seconds: 45
-    tags: {lo: ["5.3.A"], code: "2.A"}
+    tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A tax preparer encrypts the Rivera return with one password and the Kim return with a different password. An assistant is given the Rivera password."}
+      - {type: paragraph, text: "A technician wants to encrypt a file with AES by typing a command."}
     stem:
-      - {type: paragraph, text: "What can the assistant read?"}
+      - {type: paragraph, text: "Which of these does that?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The Kim return and not the Rivera return"}]
-          feedback: "The password given was the Rivera one."
+          content: [{type: paragraph, text: "chmod"}]
+          feedback: "That changes permissions and leaves the contents as they were."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Neither return without a second password"}]
-          feedback: "One matching password is enough for its file."
+          content: [{type: paragraph, text: "getfacl"}]
+          feedback: "That lists access control entries."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "The Rivera return and not the Kim return"}]
-          feedback: "Decryption needs the key that matches that file, and the assistant holds one."
+          content: [{type: paragraph, text: "openssl enc"}]
+          feedback: "OpenSSL is a command-line tool for symmetric encryption."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Both returns, since one program made both"}]
-          feedback: "Sharing a program does not mean sharing a key."
+          content: [{type: paragraph, text: "sha256sum"}]
+          feedback: "That computes a digest, which does not hide or recover a file."
     explanation:
-      - {type: paragraph, text: "An algorithm can be shared by many files. Each one opens with its own key."}
+      - {type: paragraph, text: "OpenSSL encrypts; the other commands describe or restrict a file."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -635,9 +631,8 @@ items:
           feedback: "Hiding a file does not change what is in it."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Nothing, as the file opens with a password"}]
+          content: [{type: paragraph, text: "A request for a password, and no codes"}]
           feedback: "No password was ever set."
-          trap: command-match
         - id: d
           correct: true
           content: [{type: paragraph, text: "The door codes, in plain form"}]
@@ -653,7 +648,7 @@ items:
     est_seconds: 45
     tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "A traveller receives an encrypted bank statement. They can decrypt it on a hotel lobby PC or on their own locked phone, and both have a suitable tool."}
+      - {type: paragraph, text: "A traveler receives an encrypted bank statement. They can decrypt it on a hotel lobby PC or on their own locked phone, and both have a suitable tool."}
     stem:
       - {type: paragraph, text: "Where is decrypting it the safer choice, and why?"}
     answer:
@@ -709,7 +704,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "128 bits"}]
           feedback: "128 bits is the AES block size, which stays the same at every key length."
-          trap: two-questions
         - id: d
           correct: false
           content: [{type: paragraph, text: "256 bits"}]
@@ -749,12 +743,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "lineup"}]
           feedback: "That is the input file."
-          trap: command-match
         - id: d
           correct: false
           content: [{type: paragraph, text: "aes-128-cbc"}]
           feedback: "That names the cipher, which is public knowledge."
-          trap: command-match
     explanation:
       - {type: paragraph, text: "The algorithm can be known to all. What has to be guarded is the password."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -777,7 +769,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "A key pair, so another person can send pages"}]
           feedback: "Nobody else sends or reads anything here."
-          trap: two-questions
         - id: b
           correct: false
           content: [{type: paragraph, text: "A digest of each page, saved beside it"}]
@@ -824,7 +815,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "A guess cannot succeed once a key is longer than 128 bits"}]
           feedback: "No length removes the chance. It makes it very small."
-          trap: longer-key-cure
     explanation:
       - {type: paragraph, text: "A larger keyspace buys time. It does not make the right key impossible to pick."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -855,7 +845,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "AES switches to a stream mode once a file is large"}]
           feedback: "AES keeps its block size at any file size."
-          trap: two-questions
         - id: d
           correct: false
           content: [{type: paragraph, text: "A video is a stream, so its cipher is a stream cipher"}]
@@ -884,7 +873,6 @@ items:
       near:
         - value: "1"
           feedback: "One shared key would let each branch read the others’ files."
-          trap: two-questions
         - value: "8"
           feedback: "A symmetric key serves both directions, so one per branch is enough."
         - value: "5"
@@ -915,12 +903,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "The files are safe if the key is at least 256 bits"}]
           feedback: "A long key that can be read is no protection."
-          trap: longer-key-cure
         - id: c
           correct: false
           content: [{type: paragraph, text: "The vendor should publish the key and hide the method"}]
           feedback: "That reverses what has to stay secret."
-          trap: two-questions
         - id: d
           correct: true
           content: [{type: paragraph, text: "The files can be opened by whoever reads that key file"}]
@@ -947,7 +933,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The same work, since the block size does not change"}]
           feedback: "Block size stays, but the longer key takes more processing."
-          trap: two-questions
         - id: b
           correct: false
           content: [{type: paragraph, text: "Twice the file size, since the key is twice as long"}]
@@ -960,7 +945,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Less work, since the longer key uses larger blocks"}]
           feedback: "The block is 16 bytes under both."
-          trap: two-questions
     explanation:
       - {type: paragraph, text: "More key bits mean more security and more computing, which matters on a device with little to spare."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -989,7 +973,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The first command leaves the original in place"}]
           feedback: "Keeping the original has no effect on decryption."
-          trap: command-match
         - id: b
           correct: true
           content: [{type: paragraph, text: "The second command names a different cipher"}]
@@ -1003,7 +986,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The second command reads the encrypted file"}]
           feedback: "That is what decryption should read."
-          trap: command-match
     explanation:
       - {type: paragraph, text: "Compare the two lines: only the direction and the file names should differ."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1017,7 +999,7 @@ items:
     passage:
       - {type: paragraph, text: "A recipient’s decrypt command ends with a “bad decrypt” error. The file arrived with the same digest it had when sent."}
     stem:
-      - {type: paragraph, text: "What should they check first?"}
+      - {type: paragraph, text: "What is left to check?"}
     answer:
       kind: choice
       order: shuffle
@@ -1030,7 +1012,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "That the sender chose a long enough key"}]
           feedback: "A short key would still decrypt with the right password."
-          trap: longer-key-cure
         - id: c
           correct: false
           content: [{type: paragraph, text: "That the file was not altered on the way"}]
@@ -1069,7 +1050,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Encrypting them with the password kept on the server"}]
           feedback: "An administrator can read the password and decrypt."
-          trap: longer-key-cure
         - id: d
           correct: true
           content: [{type: paragraph, text: "Encrypting them with a password the admin lacks"}]
@@ -1098,9 +1078,8 @@ items:
           feedback: "An editor shows scrambled bytes, not the password."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Nothing, as the contents are encrypted"}]
+          content: [{type: paragraph, text: "No detail: the contents are encrypted"}]
           feedback: "The name on the stick is outside the encrypted contents."
-          trap: command-match
         - id: c
           correct: true
           content: [{type: paragraph, text: "That the owner had a file about June layoffs"}]
@@ -1131,7 +1110,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Encrypting the archive again with a new password"}]
           feedback: "That puts a second layer over content that is still locked."
-          trap: command-match
         - id: b
           correct: true
           content: [{type: paragraph, text: "A copy kept in readable or separately keyed form"}]
@@ -1144,7 +1122,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Running the decrypt command with a longer key"}]
           feedback: "The key is derived from the password. Another length gives another key."
-          trap: longer-key-cure
     explanation:
       - {type: paragraph, text: "Encryption that keeps others out also keeps out an owner who loses the secret."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1169,19 +1146,16 @@ items:
           feedback: "What is typed on the line can be saved and read back, and it opens the file."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The survey, since -k leaves the input unencrypted"}]
+          content: [{type: paragraph, text: "The survey: -k leaves it unencrypted"}]
           feedback: "-k passes the password. The output is still encrypted."
-          trap: command-match
         - id: c
           correct: false
           content: [{type: paragraph, text: "The password, to whoever opens the output file"}]
           feedback: "The output holds ciphertext, not the password."
-          trap: command-match
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Nothing, since the output file is encrypted"}]
+          content: [{type: paragraph, text: "No secret: the output file is encrypted"}]
           feedback: "The encryption is as safe as the password, which is now on view."
-          trap: command-match
     explanation:
       - {type: paragraph, text: "A password on the command line can be seen. Let the tool prompt for it instead."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1209,7 +1183,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "A new shared password each school term"}]
           feedback: "Within a term, every family can still open every report."
-          trap: longer-key-cure
         - id: c
           correct: false
           content: [{type: paragraph, text: "Encrypting each report a second time over"}]
@@ -1242,9 +1215,8 @@ items:
           feedback: "Without the key, the intruder cannot make a chosen change to what is inside."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Nothing, as encryption protects the file fully"}]
+          content: [{type: paragraph, text: "No harm: encryption protects the file fully"}]
           feedback: "Encryption hides contents. It does not stop the file being overwritten."
-          trap: command-match
         - id: c
           correct: true
           content: [{type: paragraph, text: "Wreck it, so that nobody can recover the pay data"}]
@@ -1253,7 +1225,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Read the salaries and then save the file again"}]
           feedback: "Reading needs the password."
-          trap: command-match
     explanation:
       - {type: paragraph, text: "Encryption serves confidentiality. It does not by itself keep a file from being destroyed."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1265,14 +1236,14 @@ items:
     est_seconds: 90
     tags: {lo: ["5.3.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "Four encrypted backups are lost in the post. A finder has each drive and everything written on it or with it."}
+      - {type: paragraph, text: "Four encrypted backups are lost in the mail. A finder has each drive and everything written on it or with it."}
       - type: table
         columns: ["Drive", "Cipher", "Password"]
         rows:
           - ["1", "AES-256", "taped to drive"]
-          - ["2", "AES-128", "sent separately"]
+          - ["2", "AES-192", "printed on label"]
           - ["3", "AES-256", "in a text file on it"]
-          - ["4", "AES-192", "printed on label"]
+          - ["4", "AES-128", "sent separately"]
     stem:
       - {type: paragraph, text: "Which backup is best protected?"}
     answer:
@@ -1283,21 +1254,19 @@ items:
           correct: false
           content: [{type: paragraph, text: "Drive 1"}]
           feedback: "The password travelled with the drive, so the cipher hardly matters."
-          trap: longer-key-cure
         - id: b
-          correct: true
+          correct: false
           content: [{type: paragraph, text: "Drive 2"}]
-          feedback: "The finder has no password. A 128-bit key derived from a password kept elsewhere stays out of reach."
+          feedback: "The label gives the finder what is needed."
         - id: c
           correct: false
           content: [{type: paragraph, text: "Drive 3"}]
           feedback: "The finder can read the text file and then decrypt."
           trap: longer-key-cure
         - id: d
-          correct: false
+          correct: true
           content: [{type: paragraph, text: "Drive 4"}]
-          feedback: "The label gives the finder what is needed."
-          trap: longer-key-cure
+          feedback: "The finder has no password. A 128-bit key derived from a password kept elsewhere stays out of reach."
     explanation:
       - {type: paragraph, text: "Find what the finder holds. A longer key cannot help once the password is in the same parcel."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1339,7 +1308,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Step 4"}]
           feedback: "Testing is late, not early."
-          trap: command-match
     explanation:
       - {type: paragraph, text: "Keep the original until recovery has been shown to work."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1362,7 +1330,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "That payroll data was sent out of the company"}]
           feedback: "Nothing in the entry shows a transfer."
-          trap: command-match
         - id: b
           correct: false
           content: [{type: paragraph, text: "That the cleaner knows how to use encryption"}]
@@ -1403,12 +1370,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "The second line should use -e to reverse the first"}]
           feedback: "-d is the direction that reverses."
-          trap: command-match
         - id: b
           correct: false
           content: [{type: paragraph, text: "The second line writes to a file with a new name"}]
           feedback: "A new output name does not affect recovery."
-          trap: command-match
         - id: c
           correct: true
           content: [{type: paragraph, text: "The second line derives the key in a different way"}]
@@ -1417,7 +1382,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The second line needs a longer key than the first"}]
           feedback: "Both name aes-256."
-          trap: longer-key-cure
     explanation:
       - {type: paragraph, text: "The same settings are needed both ways, the key derivation among them."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1427,33 +1391,38 @@ items:
     rev: 1
     difficulty: hard
     est_seconds: 90
-    tags: {lo: ["5.3.A"], code: "2.C"}
+    tags: {lo: ["5.3.B"], code: "2.D"}
     passage:
-      - {type: paragraph, text: "Five staff share one password for the files they send each other. A file that decrypts with it arrives, signed with the manager’s name in the text."}
+      - {type: paragraph, text: "To get report back from report-aes, a user runs this with the right password."}
+      - type: code
+        text: |-
+          openssl enc -aes-256-cbc -e \
+            -in report-aes -out report
     stem:
-      - {type: paragraph, text: "What does successful decryption show about its author?"}
+      - {type: paragraph, text: "What does report hold afterward?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "It was made by one of the other four staff"}]
-          feedback: "The manager could also have made it."
+          content: [{type: paragraph, text: "An error: OpenSSL refuses ciphertext input"}]
+          feedback: "OpenSSL encrypts any bytes it is given."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "Someone who knew the shared password made it"}]
-          feedback: "Any of the five, or anyone they told, could have encrypted it. A typed name proves nothing."
+          content: [{type: paragraph, text: "The encrypted file, encrypted once more"}]
+          feedback: "-e encrypts whatever it reads, and it read ciphertext. The result has two layers."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The manager made it, as the name and password fit"}]
-          feedback: "The password fits for all five."
+          content: [{type: paragraph, text: "The original report, in readable form"}]
+          feedback: "Recovery takes -d. The password does not set the direction."
+          trap: command-match
         - id: d
           correct: false
-          content: [{type: paragraph, text: "No outsider could have altered it on the way"}]
-          feedback: "Decryption with a shared password does not prove who handled the file."
+          content: [{type: paragraph, text: "A copy of report-aes, left as it was"}]
+          feedback: "-e changes what it reads before writing it."
     explanation:
-      - {type: paragraph, text: "A shared key identifies a group at best. It cannot single out one of its holders."}
+      - {type: paragraph, text: "The flag sets the direction, whatever the files are called."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1483,12 +1452,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Accept the offer and upload over an encrypted link"}]
           feedback: "The link protects the trip. The company still receives and can decrypt the file."
-          trap: two-questions
         - id: d
           correct: false
           content: [{type: paragraph, text: "Encrypt on the firm’s computers and send the password"}]
           feedback: "The company would then hold both the file and what opens it."
-          trap: command-match
     explanation:
       - {type: paragraph, text: "Who holds the key decides who can read. Encrypt before the data leaves your hands."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1518,14 +1485,12 @@ items:
           trap: command-match
         - id: b
           correct: false
-          content: [{type: paragraph, text: "It is left as it was, since encryption needs a new name"}]
+          content: [{type: paragraph, text: "It is left as it was, and a new name is asked for"}]
           feedback: "OpenSSL writes to the name it is given."
-          trap: command-match
         - id: c
           correct: false
           content: [{type: paragraph, text: "It gains the new data at the end of the old data"}]
           feedback: "The output file is replaced, not added to."
-          trap: command-match
         - id: d
           correct: true
           content: [{type: paragraph, text: "It is overwritten by an encrypted copy of claims-new"}]
@@ -1563,7 +1528,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "2, 3, 1, 4"}]
           feedback: "Without the password the colleague cannot decrypt yet."
-          trap: command-match
         - id: c
           correct: true
           content: [{type: paragraph, text: "2, 3, 4, 1"}]
@@ -1581,36 +1545,34 @@ items:
     rev: 1
     difficulty: hard
     est_seconds: 90
-    tags: {lo: ["5.3.A"], code: "2.C"}
+    tags: {lo: ["5.3.A"], code: "2.B"}
     passage:
-      - {type: paragraph, text: "Four worries about an encrypted client file are listed. A team proposes moving from a 128-bit to a 256-bit AES key."}
+      - {type: paragraph, text: "A school wants its exam papers readable when the principal and the deputy act together, and by neither alone."}
     stem:
-      - {type: paragraph, text: "Which worry does the longer key speak to?"}
+      - {type: paragraph, text: "Which arrangement does that?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Someone deleting the file from the server"}]
-          feedback: "Key length does nothing against deletion."
+          content: [{type: paragraph, text: "Encrypt with a longer key and give each the password"}]
+          feedback: "Key length does not change who can decrypt."
           trap: longer-key-cure
         - id: b
           correct: true
-          content: [{type: paragraph, text: "Someone trying keys until one opens the file"}]
-          feedback: "A larger keyspace makes this search take far longer."
+          content: [{type: paragraph, text: "Encrypt with one’s password, then that output with the other’s"}]
+          feedback: "Both layers have to be removed, so each person’s password is needed."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Someone reading the password off a sticky note"}]
-          feedback: "The note gives the password, at any key length."
-          trap: longer-key-cure
+          content: [{type: paragraph, text: "Encrypt two copies, one under each person’s password"}]
+          feedback: "Each person could open their own copy alone."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Someone copying the file before it was encrypted"}]
-          feedback: "That copy is plaintext."
-          trap: longer-key-cure
+          content: [{type: paragraph, text: "Give the principal and the deputy the same password"}]
+          feedback: "Either could decrypt alone."
     explanation:
-      - {type: paragraph, text: "A longer key makes guessing the key harder. Other routes to the data are untouched."}
+      - {type: paragraph, text: "Layers combine two secrets. Separate copies or a shared secret let one person act."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1639,12 +1601,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "The copying of the file to a backup drive"}]
           feedback: "Copying ciphertext works without the password."
-          trap: command-match
         - id: d
           correct: false
           content: [{type: paragraph, text: "The server’s storing of the file overnight"}]
           feedback: "Storing ciphertext needs no password."
-          trap: command-match
     explanation:
       - {type: paragraph, text: "Encrypting a file affects whatever reads it, people and programs alike."}
     origin: {kind: authored, author: sonnet-5.6}

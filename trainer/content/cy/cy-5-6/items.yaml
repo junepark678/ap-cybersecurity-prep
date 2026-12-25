@@ -622,7 +622,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Entry 1"}]
           feedback: "The apostrophe is part of a name, and nothing that acts like a query follows it."
-          trap: odd-is-not-attack
         - id: b
           correct: false
           content: [{type: paragraph, text: "Entry 2"}]
@@ -667,12 +666,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Security knows, and the file waits for their approval"}]
           feedback: "Nothing in the rule holds the file. Its action ends with allow."
-          trap: detector-blind-spot
         - id: c
           correct: false
           content: [{type: paragraph, text: "The file was stopped, and security can see who tried"}]
           feedback: "That is what a blocking action would do. This one says allow."
-          trap: detector-blind-spot
         - id: d
           correct: false
           content: [{type: paragraph, text: "Security has yet to hear of it"}]
@@ -782,7 +779,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The roster file"}]
           feedback: "Its two values differ in capitals alone, and a hexadecimal value is the same in either case."
-          trap: odd-is-not-attack
         - id: b
           correct: true
           content: [{type: paragraph, text: "The rates file"}]
@@ -791,7 +787,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Both files"}]
           feedback: "The roster values differ in capitals alone, so they are the same value."
-          trap: odd-is-not-attack
         - id: d
           correct: false
           content: [{type: paragraph, text: "Neither file"}]
@@ -832,12 +827,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Row 3"}]
           feedback: "The apostrophe belongs to a name, and a password was sent."
-          trap: odd-is-not-attack
         - id: d
           correct: false
           content: [{type: paragraph, text: "Row 4"}]
           feedback: "A blank password was refused, which is what should happen."
-          trap: odd-is-not-attack
     explanation:
       - {type: paragraph, text: "A blank password should fail, as it does in row 4. Row 1 succeeds because the typed name rewrote the query that does the checking."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -913,7 +906,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Keep the baseline where teachers’ accounts cannot write to it"}]
           feedback: "That protects the baseline from tampering. The trouble here is that ordinary marking changes the file."
-          trap: detector-blind-spot
     explanation:
       - {type: paragraph, text: "A digest says that something in a file is different. This file is meant to differ every day, so the school needs a record of each change and who made it."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1061,7 +1053,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The decoy is likely broken, with a year gone and no visit"}]
           feedback: "The test last week showed that the alert still arrives. A visit is not something a decoy is owed."
-          trap: odd-is-not-attack
         - id: c
           correct: false
           content: [{type: paragraph, text: "No other file on the server was opened or copied that year"}]
@@ -1105,7 +1096,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Warning that the backup account has changed one of the real files"}]
           feedback: "A decoy reports what happens to the decoy. It never gave that warning."
-          trap: detector-blind-spot
     explanation:
       - {type: paragraph, text: "An exemption removes noise by trusting something. This one trusts an account, so a person who gets into that account can open the decoy unreported."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1121,7 +1111,7 @@ items:
       - type: list
         style: unordered
         items:
-          - "Digest script: reports changed files each night. Free."
+          - "Digest script: reports changed files each night. $40 a year."
           - "Weekly report: lists copies made on the server or a laptop each Friday. $90 a year."
           - "File alerts: report copies of server files at once. $300 a year."
           - "DLP service: reports copies on the server or a laptop at once. $2,400 a year."
@@ -1129,17 +1119,18 @@ items:
       - {type: paragraph, text: "What is the lowest yearly cost, in dollars, that meets both needs?"}
     answer:
       kind: numeric
-      accept: ["2400"]
+      accept: ["2440"]
       tolerance: null
       entry: plain
       unit: null
       near:
-        - {value: "300", feedback: "File alerts watch the server. A copy made from the laptop would go unreported.", trap: detector-blind-spot}
-        - {value: "90", feedback: "The weekly report reaches the laptop, but a list on Friday is not at once."}
-        - {value: "390", feedback: "Neither of these two reports a copy from the laptop at once."}
-        - {value: "2700", feedback: "The DLP service already covers the server, so file alerts add nothing that is needed."}
+        - {value: "2400", feedback: "The DLP service reports copies, not changes to the price file. The script is still needed."}
+        - {value: "340", feedback: "File alerts watch the server. A copy made from the laptop would go unreported.", trap: detector-blind-spot}
+        - {value: "130", feedback: "The weekly report reaches the laptop, but a list on Friday is not at once."}
+        - {value: "430", feedback: "Neither of these two reports a copy from the laptop at once."}
+        - {value: "2740", feedback: "The DLP service already covers the server, so file alerts add nothing that is needed."}
     explanation:
-      - {type: paragraph, text: "Test each tool on both parts of the need, how soon and where. The DLP service alone reports a copy from either place at once, and the free script covers the price file."}
+      - {type: paragraph, text: "Test each tool on both parts of the need, how soon and where. The DLP service alone reports a copy from either place at once, and the $40 script covers the price file."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: "cy._topic_5_6:s30"}
 
@@ -1176,7 +1167,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Rule 3: it raises an alert"}]
           feedback: "The climbing path is a sign of an attack, but this rule looks for a script tag."
-          trap: detector-blind-spot
         - id: d
           correct: true
           content: [{type: paragraph, text: "Rule 4: it is logged"}]
@@ -1213,7 +1203,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Which account opened the list, and at what time"}]
           feedback: "That would be a read entry, and reads are switched off."
-          trap: detector-blind-spot
         - id: c
           correct: false
           content: [{type: paragraph, text: "An edit entry for the list, made when it was closed"}]
@@ -1324,7 +1313,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Read the log on the 1st and again on the 15th"}]
           feedback: "Each reading would reach back 7 days, so about half of the month would still be lost."
-          trap: detector-blind-spot
         - id: c
           correct: false
           content: [{type: paragraph, text: "Log changes to records as well as openings"}]
@@ -1417,7 +1405,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Friday at 13:30"}]
           feedback: "mgreco’s time off ended at noon, before this opening."
-          trap: odd-is-not-attack
     explanation:
       - {type: paragraph, text: "A usual hour and a usual PC do not help when the owner of the account was away. An entry shows the account in use, not the person."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1562,7 +1549,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Row 1"}]
           feedback: "A large answer, but this is the owner’s export, which is meant to send the whole catalog."
-          trap: odd-is-not-attack
         - id: b
           correct: false
           content: [{type: paragraph, text: "Row 2"}]
@@ -1609,7 +1595,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Step 2"}]
           feedback: "The web server cannot write to the list. The script itself is what rewrote it."
-          trap: detector-blind-spot
         - id: c
           correct: false
           content: [{type: paragraph, text: "Step 3"}]

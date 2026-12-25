@@ -387,34 +387,31 @@ items:
     est_seconds: 45
     tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A home router is sold with remote administration switched off. An owner who wants it has to turn it on."}
+      - {type: paragraph, text: "A vendor wants customers to be able to judge how it deals with flaws in its product."}
     stem:
-      - {type: paragraph, text: "Which principle does this show?"}
+      - {type: paragraph, text: "Which of these helps them do that?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Input sanitization"}]
-          feedback: "That is cleaning what users type."
-          trap: wrong-characters
+          content: [{type: paragraph, text: "A rule that customers report flaws by phone"}]
+          feedback: "Taking reports is useful, but it shows nothing about what was done."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "Secure by default"}]
-          feedback: "The protective setting is active before the owner does anything."
+          content: [{type: paragraph, text: "A public list of each flaw, with the date fixed"}]
+          feedback: "Openness about security news lets customers see what happened and how fast it was handled."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Secure by design alone"}]
-          feedback: "Design concerns how protection is built in. This is about the starting setting."
-          trap: design-or-default
+          content: [{type: paragraph, text: "A badge on the box that says the product is secure"}]
+          feedback: "A claim gives a customer nothing to check."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Radical transparency"}]
-          feedback: "That is about telling customers security news."
-          trap: design-or-default
+          content: [{type: paragraph, text: "A private record that the engineering team keeps"}]
+          feedback: "Customers cannot see it."
     explanation:
-      - {type: paragraph, text: "A default is what the product does when nobody has changed anything."}
+      - {type: paragraph, text: "Transparency puts the facts where the affected people can see them."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -447,7 +444,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "A guide explains how to set a strong password"}]
           feedback: "Advice does not protect the owner who never reads it."
-          trap: design-or-default
     explanation:
       - {type: paragraph, text: "Judge a default by what happens to the customer who never changes it."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -470,7 +466,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Add a page that explains how to turn it on"}]
           feedback: "The record stays off for customers who do not act."
-          trap: design-or-default
         - id: b
           correct: false
           content: [{type: paragraph, text: "Charge a fee for keeping sign-in records"}]
@@ -479,7 +474,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Ask users to report strange sign-ins to staff"}]
           feedback: "People cannot report what they do not see."
-          trap: design-or-default
         - id: d
           correct: true
           content: [{type: paragraph, text: "Record sign-ins from the first start"}]
@@ -509,12 +503,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "The letter w"}]
           feedback: "Ordinary letters are data."
-          trap: wrong-characters
         - id: b
           correct: false
           content: [{type: paragraph, text: "The letter p"}]
           feedback: "Ordinary letters are data."
-          trap: wrong-characters
         - id: c
           correct: true
           content: [{type: paragraph, text: "The semicolon"}]
@@ -523,7 +515,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The space after seat"}]
           feedback: "A space separates words and does not end a statement."
-          trap: wrong-characters
     explanation:
       - {type: paragraph, text: "A semicolon is one of the control characters the course names, along with quote marks."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -546,7 +537,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Radical transparency"}]
           feedback: "That concerns telling customers security news."
-          trap: design-or-default
         - id: b
           correct: true
           content: [{type: paragraph, text: "Input sanitization"}]
@@ -555,12 +545,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Input rejection"}]
           feedback: "Rejection refuses the whole post and asks for another."
-          trap: wrong-characters
         - id: d
           correct: false
           content: [{type: paragraph, text: "Secure by default"}]
           feedback: "That concerns starting settings."
-          trap: design-or-default
     explanation:
       - {type: paragraph, text: "Sanitizing changes the value and keeps going; rejecting sends it back."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -585,7 +573,7 @@ items:
           feedback: "The text has the right shape, but that day does not exist, so it does not fit what the field expects."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Accept it, as it has the right shape"}]
+          content: [{type: paragraph, text: "Accept it: it has the right shape"}]
           feedback: "Shape alone does not make a value valid."
         - id: c
           correct: false
@@ -595,7 +583,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Remove the dashes and then accept it"}]
           feedback: "Removing punctuation does not make the day exist."
-          trap: wrong-characters
     explanation:
       - {type: paragraph, text: "Validation checks that the value makes sense for the field, not merely its shape."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -605,36 +592,35 @@ items:
     rev: 1
     difficulty: easy
     est_seconds: 45
-    tags: {lo: ["5.5.B"], code: "2.B"}
+    tags: {lo: ["5.5.A"], code: "2.A"}
     passage:
-      - {type: paragraph, text: "A locker form takes a code of 4 digits and nothing else."}
+      - {type: paragraph, text: "A team adds a file-sharing feature to a product a year after its first release."}
     stem:
-      - {type: paragraph, text: "Which entry should it accept?"}
+      - {type: paragraph, text: "What does secure by design ask of the team?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "71"}]
-          feedback: "Two digits are too few."
+          content: [{type: paragraph, text: "Rely on the tests done at the first release"}]
+          feedback: "Those did not cover a feature that did not exist."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "7a41"}]
-          feedback: "A letter is not a digit."
+          content: [{type: paragraph, text: "Wait for customers to report any problems"}]
+          feedback: "That moves the testing onto the people at risk."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "4171;"}]
-          feedback: "The semicolon is a fifth character and not a digit."
-          trap: wrong-characters
+          content: [{type: paragraph, text: "Leave sharing on so that it gets used early"}]
+          feedback: "Early use of an untested feature raises the risk."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "0071"}]
-          feedback: "Four digits, with leading zeros, fit the rule."
+          content: [{type: paragraph, text: "Test its access checks before it ships"}]
+          feedback: "Protection is built in and checked at each change, not just for the first release."
     explanation:
-      - {type: paragraph, text: "Test the value against the whole rule: type and length."}
+      - {type: paragraph, text: "Secure by design follows the product through its changes."}
     origin: {kind: authored, author: sonnet-5.6}
-    check: {kind: machine, hook: "cy._topic_5_5:s17"}
+    check: {kind: blind}
 
   - id: cy-5-5-s18
     rev: 1
@@ -653,12 +639,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Directory traversal"}]
           feedback: "That uses ../ in a file path."
-          trap: wrong-characters
         - id: b
           correct: false
           content: [{type: paragraph, text: "Buffer overflow"}]
           feedback: "That comes from input longer than its memory space."
-          trap: wrong-characters
         - id: c
           correct: true
           content: [{type: paragraph, text: "Cross-site scripting"}]
@@ -667,7 +651,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "SQL injection"}]
           feedback: "That aims at a database command."
-          trap: wrong-characters
     explanation:
       - {type: paragraph, text: "Match the check to what would go wrong where the value is used."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -703,7 +686,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Input validation, which checks what is typed"}]
           feedback: "No input is involved."
-          trap: wrong-characters
     explanation:
       - {type: paragraph, text: "Secure by design covers planning, building and continuing maintenance."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -735,12 +717,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Prompt disclosure"}]
           feedback: "Nothing is being told to customers."
-          trap: design-or-default
         - id: d
           correct: false
           content: [{type: paragraph, text: "Input sanitization"}]
           feedback: "Nothing typed is being cleaned."
-          trap: wrong-characters
     explanation:
       - {type: paragraph, text: "Choices made while building can rule out a kind of weakness."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -763,17 +743,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "Secure by default, as encryption is offered at first start"}]
           feedback: "An offer is not the active setting."
-          trap: design-or-default
         - id: b
           correct: false
           content: [{type: paragraph, text: "Secure by default, as the user can choose Yes"}]
           feedback: "A choice the user must make to be safe is not a safe start."
-          trap: design-or-default
         - id: c
           correct: false
           content: [{type: paragraph, text: "Not secure by default, as it asks a question"}]
           feedback: "Asking is fine if the protective answer is the preselected one."
-          trap: design-or-default
         - id: d
           correct: true
           content: [{type: paragraph, text: "Not secure by default, as a click-through stores plain copies"}]
@@ -800,7 +777,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Offer customers a filter that blocks known attack words"}]
           feedback: "A list of bad words misses new forms and leaves the queries as they are."
-          trap: wrong-characters
         - id: b
           correct: false
           content: [{type: paragraph, text: "Publish a list of the six fixed flaws on the site"}]
@@ -814,7 +790,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Answer each new report within a day of getting it"}]
           feedback: "Speed helps customers, and the next flaw is still waiting."
-          trap: design-or-default
     explanation:
       - {type: paragraph, text: "Secure by design takes the pattern behind reports and removes it in the product."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -845,12 +820,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "The names of the engineers who fixed the flaw"}]
           feedback: "Who fixed it does not change what a customer should do."
-          trap: design-or-default
         - id: d
           correct: false
           content: [{type: paragraph, text: "The full source code of the part that failed"}]
           feedback: "Publishing code is not what customers need to protect themselves."
-          trap: design-or-default
     explanation:
       - {type: paragraph, text: "A useful notice says what happened, who is affected, what to do now and when to expect more."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -877,16 +850,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "Owners changing the temperature on the unit’s own panel"}]
           feedback: "The panel does not use remote access."
-          trap: design-or-default
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The thermostat’s schedule running at night"}]
+          content: [{type: paragraph, text: "The night schedule that runs before owners wake"}]
           feedback: "The schedule runs on the unit itself."
         - id: d
           correct: false
           content: [{type: paragraph, text: "The maker’s ability to publish security news"}]
           feedback: "Telling customers is unrelated to the setting."
-          trap: design-or-default
     explanation:
       - {type: paragraph, text: "A secure default can cost some convenience. Plan the replacement route before the change."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -909,17 +880,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "Start accounts as administrators and log their actions"}]
           feedback: "Logging records harm. It does not stop the account from doing it."
-          trap: design-or-default
         - id: b
           correct: false
           content: [{type: paragraph, text: "Start accounts as administrators and warn the owner"}]
           feedback: "A warning that is ignored leaves the rights in place."
-          trap: design-or-default
         - id: c
           correct: false
           content: [{type: paragraph, text: "Let each new user choose their own access level"}]
           feedback: "A user can choose the widest level."
-          trap: design-or-default
         - id: d
           correct: true
           content: [{type: paragraph, text: "Start each account with the least access its work needs"}]
@@ -944,14 +912,12 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Input validation, which covers what users type"}]
+          content: [{type: paragraph, text: "Input validation, which sends back bad typed text"}]
           feedback: "No input check would remove an account."
-          trap: wrong-characters
         - id: b
           correct: false
           content: [{type: paragraph, text: "Accountability, which covers naming a release leader"}]
           feedback: "Naming a leader is separate from removing the account."
-          trap: design-or-default
         - id: c
           correct: true
           content: [{type: paragraph, text: "Secure by design, which covers review before release"}]
@@ -981,9 +947,8 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The service meets it, since buyers may turn them on"}]
+          content: [{type: paragraph, text: "It is met: buyers may turn them on"}]
           feedback: "Then it depends on the buyer acting and paying."
-          trap: design-or-default
         - id: b
           correct: true
           content: [{type: paragraph, text: "Customers on the basic plan start without those protections"}]
@@ -992,12 +957,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Customers on the basic plan are safer, as fewer features run"}]
           feedback: "Fewer features do not mean the sign-in is protected."
-          trap: design-or-default
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The service meets it, since the protections exist to buy"}]
+          content: [{type: paragraph, text: "It is met: the protections exist to buy"}]
           feedback: "Availability for a price is not an active setting."
-          trap: design-or-default
     explanation:
       - {type: paragraph, text: "Secure by default is about what every customer gets without doing or paying more."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1009,33 +972,32 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A blog shows comments on its page. A developer doubles each single quote in a comment so that the database stores it safely."}
+      - {type: paragraph, text: "An order page checks each entry with a script in the browser. The server saves whatever arrives."}
     stem:
-      - {type: paragraph, text: "Which risk is left untouched?"}
+      - {type: paragraph, text: "What can still reach the server?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "A script in a comment running on the page"}]
-          feedback: "Quote handling is for the database. The page still reads tags in a comment as markup."
+          content: [{type: paragraph, text: "Any value, sent without using the page"}]
+          feedback: "A request can be made without the browser’s check, so the server has to check for itself."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "A quote in a comment changing the database command"}]
-          feedback: "That is what the doubling addresses."
-          trap: wrong-characters
+          content: [{type: paragraph, text: "Values that the page’s script has approved"}]
+          feedback: "Other values can arrive too."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A comment longer than the database field"}]
-          feedback: "Quote doubling is not the question of length, and nothing says the field is short."
+          content: [{type: paragraph, text: "Values from customers with older browsers"}]
+          feedback: "Who can skip the check does not depend on browser age."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "A path in a comment reaching other folders"}]
-          feedback: "Comments are stored and shown, not used as paths."
-          trap: wrong-characters
+          content: [{type: paragraph, text: "Harmless values: the script runs before sending"}]
+          feedback: "A sender need not run the script."
+          trap: check-in-wrong-place
     explanation:
-      - {type: paragraph, text: "Protect each place a value is used in the way that place needs."}
+      - {type: paragraph, text: "A browser check helps honest users. The server’s check is the one that protects."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1045,37 +1007,31 @@ items:
     est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A page puts a visitor’s nickname inside a quoted attribute, like this:"}
-      - type: code
-        text: |-
-          <input value="NICKNAME">
+      - {type: paragraph, text: "A site removes quote marks from each new password before saving it, and tells the user nothing."}
     stem:
-      - {type: paragraph, text: "Which character in a nickname could end the value early?"}
+      - {type: paragraph, text: "What is the problem?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "A hyphen"}]
-          feedback: "A hyphen has no role at this boundary."
-          trap: wrong-characters
+          content: [{type: paragraph, text: "The quote marks could still reach the database"}]
+          feedback: "They are removed before saving."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "A digit"}]
-          feedback: "Digits are data."
-          trap: wrong-characters
+          content: [{type: paragraph, text: "Removing quotes lets script run on the sign-in page"}]
+          feedback: "Removing characters does not add markup."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A capital letter"}]
-          feedback: "Capitals are data."
-          trap: wrong-characters
+          content: [{type: paragraph, text: "The password becomes longer than the field allows"}]
+          feedback: "Removing characters makes it shorter."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "A double quote"}]
-          feedback: "It closes the quoted value, and what follows would be read as part of the tag."
+          content: [{type: paragraph, text: "The saved password differs from the one chosen"}]
+          feedback: "Cleaning a secret changes it. The user may not be able to sign in, and the password is weaker than intended."
     explanation:
-      - {type: paragraph, text: "A control character is one that has a special job in the language receiving the value."}
+      - {type: paragraph, text: "Some values should be accepted whole or rejected, never silently altered."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -1096,12 +1052,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "The form would stop checking the next entry"}]
           feedback: "Showing a message does not switch checks off."
-          trap: check-in-wrong-place
         - id: b
           correct: false
           content: [{type: paragraph, text: "The server’s files would become readable"}]
           feedback: "Echoing text on a page does not open files."
-          trap: wrong-characters
         - id: c
           correct: true
           content: [{type: paragraph, text: "Markup in the refused entry would run in the browser"}]
@@ -1110,7 +1064,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The refused entry would reach the database anyway"}]
           feedback: "A refused value is not saved."
-          trap: check-in-wrong-place
     explanation:
       - {type: paragraph, text: "A refused value is still untrusted. Show a plain message, or show the value as text."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1118,36 +1071,35 @@ items:
 
   - id: cy-5-5-s31
     rev: 1
-    difficulty: medium
-    est_seconds: 65
-    tags: {lo: ["5.5.B"], code: "2.D"}
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: ["5.5.B"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A desk trims spaces at both ends of a code, then accepts it if exactly six digits remain. Spaces inside and other characters are not allowed."}
-      - type: log
-        rows:
-          - {n: 1, text: "\" 104552\""}
-          - {n: 2, text: "\"10 4552\""}
-          - {n: 3, text: "\"104552 \""}
-          - {n: 4, text: "\"10455\""}
-          - {n: 5, text: "\"104-552\""}
+      - {type: paragraph, text: "A server adds each requested name to the folder /srv/photos, resolves the path, and serves the file if the result begins with the text /srv/photos."}
     stem:
-      - {type: paragraph, text: "How many of the five entries are accepted?"}
+      - {type: paragraph, text: "Which request gets a file from another folder?"}
     answer:
-      kind: numeric
-      accept: ["2"]
-      tolerance: null
-      entry: plain
-      unit: null
-      near:
-        - value: "3"
-          feedback: "An inner space is not at an end, so trimming leaves it."
-          trap: check-in-wrong-place
-        - value: "4"
-          feedback: "A dash is not a space, and trimming does not remove it."
-        - value: "1"
-          feedback: "Both entries with spaces at an end are trimmed."
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: false
+          content: [{type: paragraph, text: "photos-private/a.jpg"}]
+          feedback: "This resolves to a folder inside /srv/photos."
+        - id: b
+          correct: true
+          content: [{type: paragraph, text: "../photos-private/a.jpg"}]
+          feedback: "It resolves to /srv/photos-private/a.jpg, a different folder whose name begins with the same text."
+        - id: c
+          correct: false
+          content: [{type: paragraph, text: "../../etc/hosts"}]
+          feedback: "This resolves to /etc/hosts, which does not begin with /srv/photos, so it is refused."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "trips/../cat.jpg"}]
+          feedback: "This resolves to /srv/photos/cat.jpg, inside the folder."
     explanation:
-      - {type: paragraph, text: "Entries 1 and 3 become six digits after trimming. Entry 2 keeps an inner space, entry 4 has five digits and entry 5 has a dash."}
+      - {type: paragraph, text: "Compare folders, not the first letters: require the slash after the folder name."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: "cy._topic_5_5:s31"}
 
@@ -1172,12 +1124,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Members with apostrophes cannot register"}]
           feedback: "The limit is about length, not which characters are used."
-          trap: wrong-characters
         - id: c
           correct: false
           content: [{type: paragraph, text: "Long names will overflow and crash the program"}]
           feedback: "A refused name is not copied anywhere."
-          trap: check-in-wrong-place
         - id: d
           correct: false
           content: [{type: paragraph, text: "Short names will be rejected as too brief"}]
@@ -1209,11 +1159,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Removing quote marks from the size before saving"}]
           feedback: "A value on the list holds no quote marks."
-          trap: wrong-characters
         - id: c
           correct: false
-          content: [{type: paragraph, text: "No more, as the browser shows the listed values"}]
-          feedback: "A request can be sent without the browser, so its list proves nothing."
+          content: [{type: paragraph, text: "No more, as the browser refuses other values first"}]
+          feedback: "The refusing is done by the server. A request can be sent without the browser at all."
           trap: check-in-wrong-place
         - id: d
           correct: true
@@ -1241,12 +1190,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "the word script with no brackets"}]
           feedback: "Without brackets it is plain text."
-          trap: wrong-characters
         - id: b
           correct: false
           content: [{type: paragraph, text: "<script> after a long sentence"}]
           feedback: "The filter finds it wherever it stands."
-          trap: check-in-wrong-place
         - id: c
           correct: true
           content: [{type: paragraph, text: "<ScRiPt> in mixed case"}]
@@ -1255,7 +1202,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "<script> written twice over"}]
           feedback: "The filter removes each lowercase copy."
-          trap: check-in-wrong-place
     explanation:
       - {type: paragraph, text: "A filter that matches one spelling misses the others. Show comments as text instead."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1278,7 +1224,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "..\\notes.txt"}]
           feedback: "This holds no ../ before or after the removal."
-          trap: wrong-characters
         - id: b
           correct: true
           content: [{type: paragraph, text: "....//notes.txt"}]
@@ -1287,12 +1232,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "../../notes.txt"}]
           feedback: "Both ../ are found and removed, leaving notes.txt."
-          trap: check-in-wrong-place
         - id: d
           correct: false
           content: [{type: paragraph, text: "docs/../notes.txt"}]
           feedback: "The one ../ is removed, leaving docs/notes.txt."
-          trap: check-in-wrong-place
     explanation:
       - {type: paragraph, text: "Removing text can build the very thing removed. Check the cleaned result, or allow listed names."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1325,7 +1268,6 @@ items:
           correct: true
           content: [{type: paragraph, text: "review"}]
           feedback: "A page needs output shown as text. Doubling quotes is for a database, so a tag still runs."
-          trap: wrong-characters
         - id: c
           correct: false
           content: [{type: paragraph, text: "cover"}]
@@ -1334,7 +1276,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "search and cover"}]
           feedback: "Each is protected for its destination."
-          trap: wrong-characters
     explanation:
       - {type: paragraph, text: "Match the protection to the destination: query, page or file path."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1363,17 +1304,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "Step 3 opens the file before it is checked"}]
           feedback: "Step 1 already ran. The problem is what it saw."
-          trap: check-in-wrong-place
         - id: b
           correct: false
           content: [{type: paragraph, text: "Step 1 should look for single dots instead"}]
           feedback: "Names such as map.png hold single dots."
-          trap: wrong-characters
         - id: c
           correct: false
           content: [{type: paragraph, text: "Step 2 should run after the file is opened"}]
           feedback: "Decoding after opening would not change which file was asked for."
-          trap: check-in-wrong-place
         - id: d
           correct: true
           content: [{type: paragraph, text: "The check runs before the dots are restored"}]
@@ -1405,7 +1343,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The removal should happen after the query runs"}]
           feedback: "After the query runs it is too late."
-          trap: check-in-wrong-place
         - id: c
           correct: true
           content: [{type: paragraph, text: "A quote in the term can end the value early"}]
@@ -1414,7 +1351,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Semicolons should be changed to commas instead"}]
           feedback: "Removing them already deals with that character."
-          trap: wrong-characters
     explanation:
       - {type: paragraph, text: "Pasting input into a command is the fault. Bind it as a value instead."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1446,12 +1382,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "That the value holds no double quote"}]
           feedback: "Quotes are already refused."
-          trap: wrong-characters
         - id: d
           correct: false
           content: [{type: paragraph, text: "That the value is shorter than 100 characters"}]
           feedback: "A short entry can still add command text."
-          trap: wrong-characters
     explanation:
       - {type: paragraph, text: "Character filters miss what a field’s type would catch."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1459,8 +1393,8 @@ items:
 
   - id: cy-5-5-s40
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 65
     tags: {lo: ["5.5.B"], code: "2.D"}
     passage:
       - {type: paragraph, text: "A form’s rules: quantity is a whole number 1 to 9; code is two capitals and two digits; note is up to 20 letters and spaces."}
@@ -1520,12 +1454,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Text display on the page, which covers the query"}]
           feedback: "The query is built before the page is shown."
-          trap: check-in-wrong-place
         - id: c
           correct: false
           content: [{type: paragraph, text: "Removing apostrophes before it is used anywhere"}]
           feedback: "That alters real names and leaves the page open to tags."
-          trap: wrong-characters
         - id: d
           correct: true
           content: [{type: paragraph, text: "Both a bound value in the query and text display"}]
@@ -1552,19 +1484,17 @@ items:
           correct: false
           content: [{type: paragraph, text: "A saved name with a tag can change the report’s query"}]
           feedback: "A tag acts in a browser, not in a database command."
-          trap: wrong-characters
         - id: b
           correct: false
           content: [{type: paragraph, text: "A saved name with a quote can crash the sign-up form"}]
           feedback: "The sign-up already bound it."
-          trap: check-in-wrong-place
         - id: c
           correct: true
           content: [{type: paragraph, text: "A saved name with a quote can change the report’s query"}]
           feedback: "The name was stored intact and is dangerous again where it is pasted into a command."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "No risk, as the names were bound when saved to the site"}]
+          content: [{type: paragraph, text: "No risk: the names were bound when they were saved"}]
           feedback: "Binding protected the save, not later use."
           trap: check-in-wrong-place
     explanation:
@@ -1589,21 +1519,18 @@ items:
           correct: false
           content: [{type: paragraph, text: "302-5550144"}]
           feedback: "Spaces and dashes are both removed."
-          trap: check-in-wrong-place
         - id: b
           correct: true
           content: [{type: paragraph, text: "3025550144"}]
           feedback: "After the allowed characters are removed, ten digits remain."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Nothing, as the dashes are rejected"}]
+          content: [{type: paragraph, text: "No number: the dashes are rejected"}]
           feedback: "The rule says to remove dashes before checking."
-          trap: check-in-wrong-place
         - id: d
           correct: false
           content: [{type: paragraph, text: "302-55 501 44"}]
           feedback: "The stored value is the cleaned one."
-          trap: check-in-wrong-place
     explanation:
       - {type: paragraph, text: "Sanitizing changes the value that is used, and the check applies to the changed value."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1615,33 +1542,30 @@ items:
     est_seconds: 90
     tags: {lo: ["5.5.A"], code: "2.C"}
     passage:
-      - {type: paragraph, text: "A new printer ships with its open guest printing off. Its setup wizard turns guest printing on unless the owner unticks a box near the end."}
+      - {type: paragraph, text: "A router maker fixes a flaw in remote access. So that no one’s setup breaks, the update leaves the fix switched off until an owner turns it on."}
     stem:
-      - {type: paragraph, text: "Which statement is correct?"}
+      - {type: paragraph, text: "What is the result for customers?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "The wizard undoes the safe start for owners who click through"}]
-          feedback: "What matters is what owners get when they accept the steps as offered."
+          content: [{type: paragraph, text: "Those who change nothing stay exposed"}]
+          feedback: "A protection that is off until someone acts is not there for most people."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The printer is secure by default, as it leaves the box off"}]
-          feedback: "The setup step most owners follow turns the protection off."
-          trap: design-or-default
+          content: [{type: paragraph, text: "Those who install the update are protected"}]
+          feedback: "Installing is not enough while the fix is switched off."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The wizard is secure by design, as it shows the choice"}]
-          feedback: "Showing a choice does not make the preselected answer safe."
-          trap: design-or-default
+          content: [{type: paragraph, text: "Those who bought recently are protected"}]
+          feedback: "Nothing says newer routers have the fix on."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "The printer is secure by default, as the box can be unticked"}]
-          feedback: "An option that must be changed to stay safe is not a safe default."
-          trap: design-or-default
+          content: [{type: paragraph, text: "Those who use remote access are safer at once"}]
+          feedback: "They are protected once they turn it on, not before."
     explanation:
-      - {type: paragraph, text: "Count every step the typical owner takes before judging the default."}
+      - {type: paragraph, text: "A fix reaches the people who need it when it is active without their doing anything."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}

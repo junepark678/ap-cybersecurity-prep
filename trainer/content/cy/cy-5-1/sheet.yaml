@@ -71,9 +71,9 @@ more:
     prompt:
       - {type: paragraph, text: "A vet’s site lets the public leave pet notes and shows them as markup. Staff read the notes each day, signed in, and their tokens can be read by page scripts. Those tokens open owners’ billing records. Which finding is complete and right?"}
       - {type: paragraph, text: "1. Note scripts could take staff tokens: low, as notes are public."}
-      - {type: paragraph, text: "2. Note scripts could take staff tokens: high, as billing data is exposed and misuse is likely."}
+      - {type: paragraph, text: "2. Note searches could be injected: high, as billing data is sensitive."}
       - {type: paragraph, text: "3. Long notes could crash the server: high, as the public can post."}
-      - {type: paragraph, text: "4. Note searches could be injected: high, as billing data is sensitive."}
+      - {type: paragraph, text: "4. Note scripts could take staff tokens: high, as billing data is exposed and misuse is likely."}
     steps:
       - do:
           - {type: paragraph, text: "Follow a note: saved, then run in a signed-in browser."}
@@ -85,7 +85,7 @@ more:
           - {type: paragraph, text: "Check the other two against the story."}
         why: "Nothing describes an unchecked buffer or a query built from typed text."
     answer:
-      - {type: paragraph, text: "The second. It names the right attack, what is at risk and why the rating is high."}
+      - {type: paragraph, text: "The fourth. It names the right attack, what is at risk and why the rating is high."}
   - level: hard
     prompt:
       - {type: paragraph, text: "A library’s kiosk program crashed after a 600-byte entry. Staff then find a new user account, created at that same second by the program’s own account. What does this show?"}

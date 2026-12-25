@@ -473,10 +473,9 @@ items:
           correct: false
           content: [{type: paragraph, text: "From both the stick and the drive"}]
           feedback: "Copying files off an encrypted drive does not carry its encryption along, and the drive itself stays scrambled."
-          trap: one-guard
         - id: d
           correct: false
-          content: [{type: paragraph, text: "From neither, as the laptop was off"}]
+          content: [{type: paragraph, text: "From neither of them while the laptop is off"}]
           feedback: "Being off keeps the drive locked. It does nothing for a second copy that was never encrypted."
           trap: one-guard
     explanation:
@@ -490,32 +489,31 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.A"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A clinic encrypts the drive of its records PC. The PC runs all week with the drive unlocked, and staff connect to it from home with their passwords."}
+      - {type: paragraph, text: "A bookkeeper’s account can edit the ledger folder, and can also edit the folder that holds the ledger’s backup. An intruder takes over the account."}
     stem:
-      - {type: paragraph, text: "In which case can an outsider read the patient files despite the encryption?"}
+      - {type: paragraph, text: "What does the second right let the intruder do?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "The PC is shut down and then carried off by a burglar"}]
-          feedback: "After shutdown the drive is locked, and the burglar gets scrambled data."
-          trap: one-guard
+          content: [{type: paragraph, text: "Read the ledger’s figures for the first time"}]
+          feedback: "The right to edit the ledger folder already exposed the figures."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The drive is pulled from the PC at disposal and resold"}]
-          feedback: "A drive taken out has no power and no sign-in behind it. It reads as scrambled data."
+          content: [{type: paragraph, text: "Give the account the rights of an administrator"}]
+          feedback: "Editing a backup folder carries no rights over accounts or settings."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A parcel holding a removed spare copy of the drive is lost"}]
-          feedback: "An encrypted drive in the mail cannot be read without the key."
+          content: [{type: paragraph, text: "Stop anyone from editing the live ledger"}]
+          feedback: "The backup is a separate copy. Rights over it do not block work on the live ledger."
         - id: d
           correct: true
-          content: [{type: paragraph, text: "A nurse’s stolen password is used to connect one night"}]
-          feedback: "The running PC hands readable files to whoever signs in. The encryption is already unlocked."
+          content: [{type: paragraph, text: "Destroy the copy that would restore the ledger"}]
+          feedback: "With the ledger and its backup both open to one account, one takeover can leave nothing to recover from."
     explanation:
-      - {type: paragraph, text: "Encryption at rest protects a drive that is locked. It does not stand between a running system and someone who signs in to it."}
+      - {type: paragraph, text: "An account that can damage both the data and its backup puts availability at far greater risk."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -523,36 +521,34 @@ items:
     rev: 1
     difficulty: easy
     est_seconds: 45
-    tags: {lo: ["5.1.A"], code: "1.A"}
+    tags: {lo: ["5.1.B"], code: "1.A"}
     passage:
-      - {type: paragraph, text: "A theater volunteer’s account can open the donor list but cannot change or delete it. The account is taken over by an intruder."}
+      - {type: paragraph, text: "A booking page checks each box as the visitor types, without reloading the page."}
     stem:
-      - {type: paragraph, text: "What can the intruder do with the donor list?"}
+      - {type: paragraph, text: "What runs in the visitor’s browser to do that?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Delete it so that staff cannot use it"}]
-          feedback: "Deleting needs more than the right to read."
-          trap: whose-rights
+          content: [{type: paragraph, text: "The page’s HTML headings and lists"}]
+          feedback: "HTML structures the page. It does not act on what is typed."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "Nothing, since the account just reads"}]
-          feedback: "Read-only guards the contents against change. It does not stop them being copied away."
-          trap: one-guard
+          content: [{type: paragraph, text: "A program on the booking server"}]
+          feedback: "The check happens without a trip to the server."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "Send a copy of it outside the theater"}]
-          feedback: "Reading is enough to copy. The list’s secrecy is gone even though the file stays as it was."
+          content: [{type: paragraph, text: "JavaScript sent with the page"}]
+          feedback: "JavaScript runs on the client side and makes pages interactive."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Alter the gift amounts recorded in it"}]
-          feedback: "Altering needs the right to change the file, which this account lacks."
-          trap: whose-rights
+          content: [{type: paragraph, text: "A SQL query sent with the page"}]
+          feedback: "SQL asks a database for data or changes it. The database carries it out."
+          trap: wrong-route
     explanation:
-      - {type: paragraph, text: "Each right opens a different harm. Read access exposes data; edit and delete access damage it."}
+      - {type: paragraph, text: "HTML lays a page out; JavaScript acts on it inside the browser, which is also why injected script is dangerous."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -577,9 +573,8 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Nothing, as the account cannot open bookings"}]
+          content: [{type: paragraph, text: "No harm: the account cannot open bookings"}]
           feedback: "The bookings are shut to it, but the program depends on a file the account can overwrite."
-          trap: one-guard
         - id: b
           correct: true
           content: [{type: paragraph, text: "Stop it from starting the next time"}]
@@ -591,9 +586,8 @@ items:
           trap: whose-rights
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Move a passenger to a different bus"}]
+          content: [{type: paragraph, text: "Drop a rider from a bus"}]
           feedback: "That would take the right to change bookings, which is the program’s and not the cleaner’s."
-          trap: whose-rights
     explanation:
       - {type: paragraph, text: "Loose access to a file an application relies on can interrupt the application, even where its data stays out of reach."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -626,7 +620,7 @@ items:
           feedback: "Nobody changed what the file says."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "No loss, since the drive is encrypted"}]
+          content: [{type: paragraph, text: "No loss: the drive is encrypted"}]
           feedback: "Encryption keeps the thief from reading. It does not give the writer the file back."
           trap: one-guard
     explanation:
@@ -651,20 +645,17 @@ items:
           correct: false
           content: [{type: paragraph, text: "The pantry’s account files"}]
           feedback: "Those are private to the coordinator, and a standard account cannot reach them."
-          trap: whose-rights
         - id: b
           correct: false
           content: [{type: paragraph, text: "The PC’s startup settings"}]
           feedback: "Only an administrator can change them, and the account no longer is one."
-          trap: whose-rights
         - id: c
           correct: false
           content: [{type: paragraph, text: "The coordinator’s own notes"}]
           feedback: "They are the coordinator’s private files. The volunteer account lost its way into them with the administrator rights."
-          trap: one-guard
         - id: d
           correct: true
-          content: [{type: paragraph, text: "The shared shift schedule"}]
+          content: [{type: paragraph, text: "The schedule in the shared folder"}]
           feedback: "The right to edit comes from the folder itself, and removing administrator rights left it in place."
     explanation:
       - {type: paragraph, text: "Fixing one excess leaves the others standing. Each folder’s own permissions still decide what a standard account may do."}
@@ -713,32 +704,31 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.A"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "An office manager says: “The PC’s drive is encrypted, so it hardly matters that each signed-in account can open the payroll folder.”"}
+      - {type: paragraph, text: "A choir director says, “We back up the shared folder each Sunday, so it does not matter that any member can delete from it.”"}
     stem:
-      - {type: paragraph, text: "What is wrong with that reasoning?"}
+      - {type: paragraph, text: "What is the director leaving out?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Nothing, as other staff would see scrambled payroll data"}]
-          feedback: "The system decrypts files for a signed-in user who has permission to open them."
-          trap: one-guard
+          content: [{type: paragraph, text: "Deleting a file exposes it to people outside"}]
+          feedback: "Deleting removes a file. It does not hand it to anyone."
         - id: b
           correct: true
-          content: [{type: paragraph, text: "Signed-in staff see the payroll files in readable form"}]
-          feedback: "The drive is unlocked for use once someone signs in. Permissions decide who may open the folder."
+          content: [{type: paragraph, text: "Work added since Sunday would be gone for good"}]
+          feedback: "A backup returns the folder as it was on Sunday. Later work has no copy."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "The encryption switches off when a second person signs in"}]
-          feedback: "A second sign-in does not remove encryption from the drive."
+          content: [{type: paragraph, text: "A backup stops members from deleting files"}]
+          feedback: "A backup does not change who may delete."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Encrypting stops working once a file has been copied once"}]
-          feedback: "Copying does not undo the encryption of the drive."
+          content: [{type: paragraph, text: "A deleted file also leaves the Sunday backup at once"}]
+          feedback: "A weekly backup made earlier keeps what it copied."
     explanation:
-      - {type: paragraph, text: "Encryption answers the stolen drive. Which signed-in person may open a file is answered by permissions."}
+      - {type: paragraph, text: "A backup limits the damage of deletion. It does not prevent it, and it covers what existed when it ran."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
@@ -757,7 +747,7 @@ items:
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "No change, as the job needs that reading"}]
+          content: [{type: paragraph, text: "No change: the job needs that reading"}]
           feedback: "The guide reads what is meant to be handed out and can alter none of it."
         - id: b
           correct: false
@@ -771,7 +761,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Adding edit rights so the guide can print"}]
           feedback: "Printing needs reading only. Edit rights would go past the job."
-          trap: whose-rights
     explanation:
       - {type: paragraph, text: "Least access means what the work uses. An access that matches the task is not a finding."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -834,7 +823,7 @@ items:
           feedback: "Opening a chart depends on permission to the file, not on being an administrator."
         - id: c
           correct: true
-          content: [{type: paragraph, text: "The manager’s monthly viewer update"}]
+          content: [{type: paragraph, text: "The manager’s monthly update of the viewer"}]
           feedback: "Installing needs administrator rights, so someone has to be given a separate way to do it."
         - id: d
           correct: false
@@ -907,17 +896,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "On the bakery’s web server as it sends"}]
           feedback: "The server passes the text along. JavaScript placed in a page runs where the page is shown."
-          trap: wrong-route
         - id: c
           correct: false
           content: [{type: paragraph, text: "In the database that holds the reviews"}]
           feedback: "The database stores the text. It does not run page scripts."
-          trap: wrong-route
         - id: d
           correct: false
           content: [{type: paragraph, text: "In the browser of the review’s writer alone"}]
           feedback: "The review is saved and served to later readers too."
-          trap: one-guard
     explanation:
       - {type: paragraph, text: "Cross-site scripting runs in the visitor’s browser, whatever server delivered it."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -940,17 +926,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "The server’s password file"}]
           feedback: "A browser script runs on the reader’s computer, away from the server’s files."
-          trap: wrong-route
         - id: b
           correct: false
           content: [{type: paragraph, text: "The tokens of pupils who are signed out"}]
           feedback: "It runs in the teacher’s browser. Other people’s browsers hold their own data."
-          trap: whose-rights
         - id: c
           correct: false
           content: [{type: paragraph, text: "The files in the teacher’s documents folder"}]
           feedback: "A page script works inside the browser. It is not handed the computer’s folders."
-          trap: whose-rights
         - id: d
           correct: true
           content: [{type: paragraph, text: "The teacher’s sign-in token"}]
@@ -987,7 +970,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "aeze’s and srao’s"}]
           feedback: "aeze came before the comment was posted, and mgreco came while it was still there."
-          trap: one-guard
         - id: c
           correct: true
           content: [{type: paragraph, text: "srao’s and mgreco’s"}]
@@ -1007,7 +989,7 @@ items:
     est_seconds: 65
     tags: {lo: ["5.1.B"], code: "1.B"}
     passage:
-      - {type: paragraph, text: "A link that carries a script in its address is mailed to falbrecht, dkeane and ptehrani. The site echoes the address into the page and saves nothing. falbrecht clicks it. dkeane deletes the mail. ptehrani forwards it to cbrandt, who clicks, and never opens it."}
+      - {type: paragraph, text: "A link that carries a script in its address is mailed to falbrecht, dkeane and ptehrani. The site echoes the address into the page and saves nothing. falbrecht clicks it. dkeane deletes the mail. ptehrani never opens it and forwards it to cbrandt, who clicks it."}
     stem:
       - {type: paragraph, text: "In whose browsers does the script run?"}
     answer:
@@ -1018,7 +1000,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "falbrecht’s alone, as the one first target"}]
           feedback: "The link works for anyone who follows it, whoever it was first sent to."
-          trap: one-guard
         - id: b
           correct: true
           content: [{type: paragraph, text: "falbrecht’s and cbrandt’s"}]
@@ -1027,12 +1008,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "falbrecht’s and ptehrani’s"}]
           feedback: "ptehrani passed the link on without opening it. cbrandt is the one who followed it."
-          trap: wrong-route
         - id: d
           correct: false
           content: [{type: paragraph, text: "falbrecht’s, dkeane’s and ptehrani’s"}]
           feedback: "Receiving a link runs nothing. Someone has to follow it."
-          trap: wrong-route
     explanation:
       - {type: paragraph, text: "Reflected XSS travels with the link. It reaches the people who click, not the people who were addressed."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1116,12 +1095,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "1: buffer overflow. 2: stored XSS."}]
           feedback: "A database error comes from the database. Stored script would act in a browser."
-          trap: wrong-route
         - id: b
           correct: false
           content: [{type: paragraph, text: "1: directory traversal. 2: SQL injection."}]
           feedback: "Traversal works through ../ in a path. Plain letters name no other folder."
-          trap: wrong-route
         - id: c
           correct: true
           content: [{type: paragraph, text: "1: buffer overflow. 2: SQL injection."}]
@@ -1151,9 +1128,8 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Nothing, as installed programs get input from their owner"}]
+          content: [{type: paragraph, text: "The claim holds: input comes from the owner"}]
           feedback: "Pictures often come from clients and downloads, so the input is not the owner’s own."
-          trap: one-guard
         - id: b
           correct: true
           content: [{type: paragraph, text: "A crafted picture from outside can overflow the buffer"}]
@@ -1199,7 +1175,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "4, 1, 2, 3"}]
           feedback: "The manager is served the post from what the forum saved, so saving comes before running."
-          trap: wrong-route
         - id: c
           correct: false
           content: [{type: paragraph, text: "4, 2, 3, 1"}]
@@ -1249,7 +1224,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "nickname"}]
           feedback: "This value goes to a page, and it is shown as text there."
-          trap: wrong-route
     explanation:
       - {type: paragraph, text: "Injection needs typed text to become part of the instruction the database carries out."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1270,14 +1244,12 @@ items:
       options:
         - id: a
           correct: false
-          content: [{type: paragraph, text: "Change any file kept on the web server"}]
+          content: [{type: paragraph, text: "Change files on the web server"}]
           feedback: "Injected SQL reaches what the database account may do, not the server’s files."
-          trap: whose-rights
         - id: b
           correct: false
           content: [{type: paragraph, text: "Run scripts for other members"}]
           feedback: "SQL changes database instructions. A browser script is a different weakness."
-          trap: wrong-route
         - id: c
           correct: true
           content: [{type: paragraph, text: "Delete bookings as well as read them"}]
@@ -1286,7 +1258,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "Read bookings, and nothing that changes them"}]
           feedback: "A search box can carry a delete command when the query is built from its text."
-          trap: one-guard
     explanation:
       - {type: paragraph, text: "The purpose of a box does not limit an injected command. The rights of the database account do."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1314,7 +1285,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The room and rate records, to change"}]
           feedback: "finder may read them. It has no right to change them."
-          trap: whose-rights
         - id: b
           correct: true
           content: [{type: paragraph, text: "The room and rate records, to read"}]
@@ -1328,7 +1298,6 @@ items:
           correct: false
           content: [{type: paragraph, text: "The guest records, to read them"}]
           feedback: "finder has no access to guest records."
-          trap: whose-rights
     explanation:
       - {type: paragraph, text: "An injection borrows the database account of the page it enters, and no other."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1360,12 +1329,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Save a very long review and see whether the site keeps running"}]
           feedback: "Length tests a buffer. It does not show how tags are treated."
-          trap: wrong-route
         - id: d
           correct: false
           content: [{type: paragraph, text: "Search the server’s access log for requests that contain ../"}]
           feedback: "That looks for traversal attempts in paths."
-          trap: wrong-route
     explanation:
       - {type: paragraph, text: "To learn how a page treats saved text, give it harmless markup and look at what comes back."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1395,9 +1362,8 @@ items:
           trap: wrong-route
         - id: c
           correct: false
-          content: [{type: paragraph, text: "Nothing, as a program that has crashed can do no further harm"}]
+          content: [{type: paragraph, text: "It holds: a crashed program can do no further harm"}]
           feedback: "A crash is one possible outcome. A crafted entry can instead take over what the program does."
-          trap: one-guard
         - id: d
           correct: true
           content: [{type: paragraph, text: "An overflow can run an intruder’s code that changes the file"}]
@@ -1479,12 +1445,10 @@ items:
           correct: false
           content: [{type: paragraph, text: "Finding 3"}]
           feedback: "Menu plans are less sensitive, so loose access still rates low."
-          trap: one-guard
         - id: d
           correct: false
           content: [{type: paragraph, text: "Finding 4"}]
           feedback: "Flyers are less sensitive, so a short key still rates low."
-          trap: one-guard
     explanation:
       - {type: paragraph, text: "Moderate needs both a sensitive kind of data and a weak safeguard, without the high likelihood that would raise it."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1508,8 +1472,8 @@ items:
         items:
           - "Patient scans, weak encryption, on a disk in a locked safe"
           - "Public blog drafts, anyone may edit, probed hourly"
-          - "Patient portal open to injection, probed daily"
           - "Staff birthdays, open to all staff"
+          - "Patient portal open to injection, probed daily"
     stem:
       - {type: paragraph, text: "Which finding is fixed first?"}
     answer:
@@ -1524,15 +1488,14 @@ items:
           correct: false
           content: [{type: paragraph, text: "Finding 2"}]
           feedback: "Probing is frequent, but draft blog posts are less sensitive, which rates low."
-          trap: one-guard
         - id: c
-          correct: true
-          content: [{type: paragraph, text: "Finding 3"}]
-          feedback: "Patient data is regulated and a portal probed daily is highly likely to be misused: high."
-        - id: d
           correct: false
-          content: [{type: paragraph, text: "Finding 4"}]
+          content: [{type: paragraph, text: "Finding 3"}]
           feedback: "Birthdays are personal data with loose access, which rates moderate."
+        - id: d
+          correct: true
+          content: [{type: paragraph, text: "Finding 4"}]
+          feedback: "Patient data is regulated and a portal probed daily is highly likely to be misused: high."
     explanation:
       - {type: paragraph, text: "A high rating takes both sensitive data and a high chance of misuse. Either one alone does not reach it."}
     origin: {kind: authored, author: sonnet-5.6}
@@ -1610,7 +1573,6 @@ items:
           correct: true
           content: [{type: paragraph, text: "Line 3"}]
           feedback: "Text shown as markup allows cross-site scripting. SQL injection is aimed at a database command."
-          trap: wrong-route
         - id: d
           correct: false
           content: [{type: paragraph, text: "Line 4"}]
@@ -1628,7 +1590,7 @@ items:
     passage:
       - {type: paragraph, text: "A note in a review reads: “A shared folder at the sports club can be opened by each staff member.” No rating has been given."}
     stem:
-      - {type: paragraph, text: "Which missing fact is needed first to rate it?"}
+      - {type: paragraph, text: "Which missing fact is needed to rate it?"}
     answer:
       kind: choice
       order: shuffle
@@ -1681,9 +1643,8 @@ items:
           feedback: "This leaves out the token, which an outsider now holds."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "Confidentiality and nothing more"}]
+          content: [{type: paragraph, text: "Confidentiality alone"}]
           feedback: "A moved lesson is an unapproved change, so integrity is harmed too."
-          trap: one-guard
     explanation:
       - {type: paragraph, text: "One attack can harm more than one property. Name each from what happened to the data."}
     origin: {kind: authored, author: sonnet-5.6}
