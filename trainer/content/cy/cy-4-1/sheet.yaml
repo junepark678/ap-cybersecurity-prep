@@ -1,0 +1,76 @@
+schema_version: 1
+skill: cy-4-1
+rev: 1
+title: Devices, Malware and Risk
+minutes: 6
+key_idea:
+- type: paragraph
+  text: 'Ask what actually happens: who asks whom, how a program got in, whether it spreads by itself,
+    what it takes, and whether an attacker can get to the weakness.'
+- type: paragraph
+  text: 'A server answers clients. A virus needs a host file; a worm spreads alone; a trojan poses as
+    useful; a RAT gives remote control; ransomware demands payment; spyware reports activity; a keylogger
+    records keys; a logic bomb waits; a rootkit hides deep control; fileless malware runs in memory. Weaknesses:
+    old software, weak sign-in, open BIOS or UEFI, autorun, open ports. Rate likelihood with impact.'
+worked:
+- prompt:
+  - type: paragraph
+    text: A teacher opens a shared worksheet. Afterward, each worksheet saved on that laptop carries the
+      same harmful code, which runs when one is opened. Nothing moves to other computers by itself. Virus,
+      worm, trojan or logic bomb?
+  steps:
+  - do:
+    - type: paragraph
+      text: The code sits inside other files and runs with them.
+    why: A virus needs a host.
+  - do:
+    - type: paragraph
+      text: It does not travel between machines on its own.
+    why: So it is not a worm.
+  - do:
+    - type: paragraph
+      text: No useful program hid it, and no date or condition is shown.
+    why: That leaves out trojan and logic bomb.
+  answer:
+  - type: paragraph
+    text: A virus
+- prompt:
+  - type: paragraph
+    text: A florist’s order PC has a document reader with a known, unpatched flaw that a received file
+      can set off. Orders arrive as files each day. The PC holds customers’ addresses. Trace the weakness
+      and rate it High, Moderate or Low.
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Route: a file sent as an order reaches the flawed reader.'
+    why: A weakness matters when something can get to it.
+  - do:
+    - type: paragraph
+      text: 'Harm: the addresses could be copied or destroyed.'
+    why: That is private data.
+  - do:
+    - type: paragraph
+      text: 'Likelihood: files from strangers arrive daily and the flaw is known.'
+    why: Attempts need no visit.
+  - do:
+    - type: paragraph
+      text: Likely and serious together.
+    why: Both halves of High are present; patching lowers it.
+  answer:
+  - type: paragraph
+    text: High
+traps:
+- id: one-clue
+  wrong: Naming a computer or program from one striking clue.
+  right: 'Ask what it does: which side of an exchange, or how it arrives, spreads, acts and hides.'
+- id: half-route
+  wrong: Choosing a weakness or control that is not on the attacker’s path.
+  right: Follow the attack from where it starts to what it touches.
+- id: half-rating
+  wrong: Rating from likelihood or harm alone.
+  right: State both, then apply the rule given.
+checks:
+- cy-4-1-s05
+- cy-4-1-s07
+- cy-4-1-s08
+see_also: []
