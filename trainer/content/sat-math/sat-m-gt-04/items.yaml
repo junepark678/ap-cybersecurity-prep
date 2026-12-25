@@ -1190,14 +1190,14 @@ items:
         correct: false
         content:
         - type: math-inline
-          tex: (5\sqrt{3}, -5)
-        feedback: 'Both signs are turned: this point is below the x-axis, but 150 degrees ends above it.'
+          tex: (5\sqrt{3}, 5)
+        feedback: These are the coordinates for 30 degrees. The angle 150 degrees ends left of the y-axis.
       - id: d
         correct: false
         content:
         - type: math-inline
-          tex: (5, -5\sqrt{3})
-        feedback: This point is below the x-axis and right of the y-axis, far from 150 degrees.
+          tex: (5, 5\sqrt{3})
+        feedback: These are the coordinates for 60 degrees. The angle 150 degrees ends left of the y-axis.
     explanation:
     - type: paragraph
       text: \(\frac{5\pi}{6}\) is 150 degrees, 30 degrees short of the negative x-axis. So \(x = -10\cos 30^\circ\) and \(y = 10\sin 30^\circ\).
