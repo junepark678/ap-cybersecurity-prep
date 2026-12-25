@@ -1101,9 +1101,10 @@ items:
     lo: [1.3.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A shop’s only access point is number 31. At 14:00 every phone and tablet
-      lost the shop’s network at once, while the cabled register stayed online. A few seconds later the
-      phones joined a network with the shop’s name, sent by number 88 from a van outside.'}
+  - {type: paragraph, text: 'A shop’s only access point is number 31. At 14:00 strong radio noise swamped
+      its channel and every phone and tablet lost the shop’s network, while the cabled register stayed
+      online. A few seconds later the phones joined a network with the shop’s name, sent by number 88
+      from a van outside.'}
   stem:
   - {type: paragraph, text: 'Which attacks do these facts show?'}
   answer:
@@ -1395,17 +1396,22 @@ items:
   check: {kind: machine, hook: 'cy._topic_1_3:s32'}
 - id: cy-1-3-s33
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo: [1.3.B]
     code: 1.B
   passage:
-  - {type: paragraph, text: A laptop ran a network named like a museum’s and showed a sign-in form. Visitor
-      A typed an email password into the form. Visitor B closed the form and then read sites over HTTPS
-      on the same network.}
+  - {type: paragraph, text: A walker outside a clinic made these notes. The clinic reads a copy afterward.}
+  - type: table
+    columns: [Network, Password asked, Heard from]
+    rows:
+    - [Records, 'yes', the waiting room]
+    - [Guest, 'no', the waiting room]
+    - [Scanner, 'no', the street]
+    - [Cameras, 'yes', the street]
   stem:
-  - {type: paragraph, text: 'What does the laptop’s owner now hold?'}
+  - {type: paragraph, text: 'Which network should the clinic deal with first, and why?'}
   answer:
     kind: choice
     order: shuffle
@@ -1413,29 +1419,29 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'A’s password, and a recording of B’s traffic that they cannot read'}
-      feedback: A handed the password over, and B’s pages went by encrypted.
+      - {type: paragraph, text: 'Scanner: a stranger can join it without coming indoors'}
+      feedback: It asks for no password and reaches people who never enter.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'A’s password, and B’s pages in readable form'}
-      feedback: Running the network does not open HTTPS.
-      trap: hides-everything
+      - {type: paragraph, text: 'Records: what it carries is likely to be the most private'}
+      feedback: It may be, but it asks for a password and was not heard outside.
+      trap: one-clue
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A’s password, and nothing from B’s browsing'}
-      feedback: B’s traffic still went through the laptop and could be recorded.
-      trap: hides-everything
+      - {type: paragraph, text: 'Guest: it asks for no password, so a visitor can join it'}
+      feedback: A person has to be in the waiting room to reach it.
+      trap: one-clue
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The passwords of both A and B, since both saw the form'}
-      feedback: Seeing a form hands over nothing. B typed no password into it.
-      trap: one-sign
+      - {type: paragraph, text: 'Cameras: the walker could pick it up from out in the street'}
+      feedback: It reaches the street, but a password is still asked.
+      trap: one-clue
   explanation:
-  - {type: paragraph, text: 'An evil twin’s owner gets whatever is typed into its own pages, and can record
-      what else passes through. HTTPS keeps the recorded contents unreadable.'}
+  - {type: paragraph, text: War driving shows where each network can be heard and whether it asks for
+      a password. An open network that reaches the street can be joined by someone who never comes in.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-3-s34
@@ -1878,10 +1884,11 @@ items:
     lo: [1.3.C]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'On a hotel’s open Wi-Fi, a guest’s phone runs a VPN from a company called
-      Copperlark that carries all traffic. The hotel buys its internet service from Brackenshore.'}
+  - {type: paragraph, text: 'On a hotel’s open Wi-Fi, a guest turns on a VPN they trust and follows a
+      link in a message to a booking page. The page uses HTTPS, but its address is a look-alike that a
+      stranger set up. The guest types a card number into it.'}
   stem:
-  - {type: paragraph, text: 'Which of these can see the names of the sites the guest looks up?'}
+  - {type: paragraph, text: 'Why did the VPN not protect the card number?'}
   answer:
     kind: choice
     order: shuffle
@@ -1889,29 +1896,29 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Copperlark, and neither the hotel nor Brackenshore'}
-      feedback: The traffic leaves the tunnel at Copperlark’s system.
+      - {type: paragraph, text: 'It guards the route, and the stranger is at the far end of it'}
+      feedback: The number went safely along the route, to the wrong place.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The hotel and Brackenshore, and not Copperlark'}
-      feedback: That is what happens without the VPN, turned around.
+      - {type: paragraph, text: It was turned on after the guest had already joined the Wi-Fi}
+      feedback: Turned on before the page was opened, it covered the trip.
       trap: one-sign
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Brackenshore and Copperlark, and not the hotel'}
-      feedback: The traffic is still encrypted while Brackenshore carries it.
-      trap: one-sign
+      - {type: paragraph, text: It stops encrypting once a page brings HTTPS of its own}
+      feedback: The two work together. Neither one switches the other off.
+      trap: hides-everything
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The hotel and Copperlark, and not Brackenshore'}
-      feedback: The hotel’s own network carries the traffic already encrypted.
-      trap: one-sign
+      - {type: paragraph, text: It lets the hotel read what is typed into a copied page}
+      feedback: The hotel sees encrypted traffic, whatever page is at the far end.
+      trap: hides-everything
   explanation:
-  - {type: paragraph, text: 'Everything is encrypted as far as the VPN operator. The local network and
-      the service provider see that a VPN is in use, and the operator sees where the traffic goes.'}
+  - {type: paragraph, text: 'A VPN and HTTPS protect information on its way. They do not show that the
+      site at the other end is the one you meant, so check the address before typing.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-3-s45

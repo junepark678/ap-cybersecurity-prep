@@ -1410,7 +1410,7 @@ items:
   - type: table
     columns: [Account, Password]
     rows:
-    - [A, 'Rosie2015! (dog, born 2015)']
+    - [A, 'Rosie2015 (dog, born 2015)']
     - [B, qz7Rm (random)]
     - [C, the one used on the pet forum]
     - [D, football (a very common one)]
@@ -1840,7 +1840,7 @@ items:
     - [email, tr-Mill-77]
     - [booking, tr-Mill-78]
     - [fuel card, walrus-lamp-otter]
-    - [bank, Tr-Mill-77!]
+    - [bank, Tr-Mill-77]
     - [website, tr-Mill-77]
     - [radio, q8Z!vv2Lm0]
   stem:

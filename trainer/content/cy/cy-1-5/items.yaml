@@ -1122,10 +1122,10 @@ items:
     lo: [1.5.A]
     code: 2.D
   passage:
-  - {type: paragraph, text: 'A museum’s detection engineer is away for two weeks. An AI tool drafts a
-      new alert rule, and it looks sensible to the office manager.'}
+  - {type: paragraph, text: On Monday an AI tool reported a flaw in a museum’s booking code and wrote
+      a change to fix it. On Friday the report is still unread.}
   stem:
-  - {type: paragraph, text: 'What should happen to the rule?'}
+  - {type: paragraph, text: 'What is the state of the flaw?'}
   answer:
     kind: choice
     order: shuffle
@@ -1133,29 +1133,28 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Keep it out of use until a detection engineer has reviewed it}
-      feedback: The review comes before the rule is put in.
+      - {type: paragraph, text: 'Still open: a proposed fix changes nothing until it is applied'}
+      feedback: The code that runs is the same as on Monday.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Put it in now, since a rule that sends alerts can do no harm'}
-      feedback: A poor rule can bury real alerts or miss attacks.
+      - {type: paragraph, text: 'Closed, since the tool has found it and written the change for it'}
+      feedback: Writing a change is not applying it.
       trap: takes-it-on-trust
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Have a programmer approve it in the engineer’s place}
-      feedback: A programmer checks code fixes, not detection rules.
-      trap: wrong-checker
+      - {type: paragraph, text: 'Safer than before, since a recorded flaw is harder to make use of'}
+      feedback: Writing a flaw down does nothing to block it.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Put it in now and have it reviewed when the engineer returns}
-      feedback: That applies the rule before it is reviewed.
+      - {type: paragraph, text: 'Open until someone reads the report, and closed from then on'}
+      feedback: Reading a report changes no code.
       trap: takes-it-on-trust
   explanation:
-  - {type: paragraph, text: 'A proposed detection rule waits for review by an experienced detection engineer,
-      however sensible it looks to others.'}
+  - {type: paragraph, text: An AI tool can point to a weakness and propose a change. The weakness stays
+      until a programmer has reviewed the change and it is applied and tested.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s27
@@ -1881,10 +1880,11 @@ items:
     lo: [1.5.B]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'From 2,000,000 events, an AI tool picks out 30 as likely hostile and lists
-      them for the analyst at a marina.'}
+  - {type: paragraph, text: An AI monitoring tool raises an alert when a sign-in is unlike the staff’s
+      usual hours. It learned those hours from a year of day shifts. On Monday a warehouse starts a night
+      shift.}
   stem:
-  - {type: paragraph, text: 'How should the analyst treat the 30?'}
+  - {type: paragraph, text: 'What should the team expect that night?'}
   answer:
     kind: choice
     order: shuffle
@@ -1892,29 +1892,29 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'As leads to check against the records, starting with the worst'}
-      feedback: Some may be ordinary work, and the list says where to look.
+      - {type: paragraph, text: 'Alerts on the night staff’s ordinary sign-ins, until it learns the new
+          hours'}
+      feedback: The new hours are unlike what it learned, though the work is real.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'As proven attacks, each to be answered by blocking its source'}
-      feedback: Likely is not proven.
+      - {type: paragraph, text: 'No alerts from the night staff, since their shift is on the office schedule'}
+      feedback: Nothing says the tool reads the schedule. It learned from past sign-ins.
       trap: takes-it-on-trust
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'As the whole story, with the rest of the events proven harmless'}
-      feedback: The model can miss things too.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'Attacks at night going unflagged, since it learned from daytime work'}
+      feedback: A night sign-in is unlike what it learned, so it is more likely to be flagged.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: As noise to set aside until someone reports that harm was done}
-      feedback: Waiting for harm gives up the early warning.
-      trap: takes-it-on-trust
+      - {type: paragraph, text: 'The night staff cut off by the tool, since it blocks what it has not
+          seen'}
+      feedback: This tool raises alerts. Nothing gives it the power to block.
   explanation:
-  - {type: paragraph, text: A model’s picks are judgments of likelihood. They tell a person where to look
-      first.}
+  - {type: paragraph, text: 'A model judges what is unusual against what it has learned. A real change
+      in the work looks unusual until the tool has seen it, so people compare the alerts with records.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-5-s45

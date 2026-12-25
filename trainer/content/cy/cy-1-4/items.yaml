@@ -497,8 +497,8 @@ items:
   - type: list
     style: ordered
     items: ['“Good morning, I hope your spring sale went well.”', “It was good to see you at the county
-        trade show.”, '“As ever, our driver will call before nine on Monday.”', '“From today, please pay
-        our invoices into the new account below.”']
+        trade show.”, '“As ever, our driver will call before nine on Monday.”', '“Please send me your
+        card-machine login, so I can update our orders.”']
   stem:
   - {type: paragraph, text: 'Which sentence calls for a check before anyone acts?'}
   answer:
@@ -524,10 +524,10 @@ items:
       correct: true
       content:
       - {type: paragraph, text: Sentence 4}
-      feedback: It moves where money goes. Confirm it on a number already on file.
+      feedback: It asks for a secret. Confirm the request on a number already on file.
   explanation:
   - {type: paragraph, text: 'Generative AI can write smoothly in any voice, so faultless wording clears
-      nothing. Look for what the message wants done, above all with money.'}
+      nothing. Look for what the message wants done, above all with money or a login.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s13
@@ -1175,11 +1175,11 @@ items:
     lo: [1.4.B]
     code: 2.C
   passage:
-  - {type: paragraph, text: Two cousins agreed a secret word face to face. Last week one of them typed
-      it into the family group chat as a reminder. Today a voice like the other’s asks for $300 and gives
-      the word.}
+  - {type: paragraph, text: 'A caller who says they are the new driver for a garden center’s compost supplier
+      asks for the gate code. Nobody there has met or spoken with them. A helper says “Agree a secret
+      word now, and ask for it when they call back.”'}
   stem:
-  - {type: paragraph, text: 'What does the word prove now?'}
+  - {type: paragraph, text: 'What is the flaw in the helper’s idea?'}
   answer:
     kind: choice
     order: shuffle
@@ -1187,29 +1187,29 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Little, since others may have read it, so check another way'}
-      feedback: The group chat is open to more people and devices than two.
+      - {type: paragraph, text: 'The word would show that the same caller is back, not who they are'}
+      feedback: Whoever is on the line now is the one who will know the word.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'That it is the cousin, since the word given is the right one'}
-      feedback: The right word no longer narrows the caller to one person.
+      - {type: paragraph, text: 'The word adds nothing, since a saved number would prove who is calling'}
+      feedback: Saving an unchecked number does not check it.
       trap: seems-genuine
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'That it is someone in the family, since the chat is private'}
-      feedback: A group chat can be read from a lost or taken phone, or passed on.
-      trap: seems-genuine
+      - {type: paragraph, text: 'The word would travel by phone, where a voice tool would pick it up'}
+      feedback: A voice tool copies how someone sounds. It does not listen in by itself.
+      trap: wrong-use
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'That the caller is a fake, since the word was typed out'}
-      feedback: Typing it does not show that this caller is lying. It removes the proof either way.
+      - {type: paragraph, text: 'The word has a use among relatives, not between a shop and a driver'}
+      feedback: People at work can share a secret word too, once each knows the other.
       trap: wrong-use
   explanation:
-  - {type: paragraph, text: 'A shared secret proves something only while it is shared by those two. Once
-      it has been written where others can read it, agree a new one face to face.'}
+  - {type: paragraph, text: 'A secret word helps two people who already know who they agreed it with.
+      With a new caller, check through a route they did not supply, such as the supplier’s listed number.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s28
@@ -1424,9 +1424,11 @@ items:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: A clinic’s phone line lets a patient hear their records once the voice matches.}
+  - {type: paragraph, text: 'A bank checks a customer’s voice on the phone, and when it matches, the bank’s
+      app asks the customer to approve. At noon, while gardening and phoning nobody, the customer gets
+      that request.'}
   stem:
-  - {type: paragraph, text: 'Which change stops a copied voice from being enough?'}
+  - {type: paragraph, text: 'What should the customer do?'}
   answer:
     kind: choice
     order: shuffle
@@ -1434,29 +1436,28 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: Also ask for a code that is sent to the patient’s own phone}
-      feedback: The caller would need the phone as well as the voice.
+      - {type: paragraph, text: 'Refuse it, and tell the bank someone got past the voice check'}
+      feedback: The second factor held, and the bank needs to know the first one did not.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: Have the patient speak a longer sentence for the voice check}
-      feedback: A copied voice can say any sentence.
-      trap: seems-genuine
+      - {type: paragraph, text: 'Refuse it, and leave the matter there, since the caller got nothing'}
+      feedback: The voice has been copied and will pass again. The bank should know.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: Run the voice check a second time later in the same call}
-      feedback: The same copy passes both checks.
+      - {type: paragraph, text: 'Approve it, then ring the bank and ask who was on the line'}
+      feedback: Approving lets the caller in before anything is asked.
       trap: seems-genuine
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Record a fresh sample of the patient’s voice each year}
-      feedback: A newer sample does not stop a copy made from newer recordings.
+      - {type: paragraph, text: 'Approve it, since the bank has checked the voice already'}
+      feedback: A voice match is the check that a copy can pass.
       trap: seems-genuine
   explanation:
-  - {type: paragraph, text: Multifactor authentication adds a different kind of proof. A copy of the voice
-      does not include the patient’s phone.}
+  - {type: paragraph, text: 'A request you did not start shows that someone else has begun a sign-in.
+      Refuse it, and report it, because the voice check has already been beaten.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s34
