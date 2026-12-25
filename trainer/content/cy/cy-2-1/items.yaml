@@ -800,8 +800,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A cyberterrorist set out to disrupt civil infrastructure'}
-      feedback: 'A supplier’s order files are not civil infrastructure, and a price was named.'
+      - {type: paragraph, text: 'Someone outside the firm did it, and the motive remains open'}
+      feedback: 'The demand for payment shows the motive, and nothing yet shows where the person stands.'
       trap: surface-label
   explanation:
   - {type: paragraph, text: 'A ransom note shows what is wanted. Who the adversary is takes evidence about skill, access and reach.'}
@@ -815,9 +815,9 @@ items:
     lo: [2.1.B]
     code: 1.A
   passage:
-  - {type: paragraph, text: 'Someone got into a zoo’s ticket page and put up slogans about how the animals are kept. The security team labels the person a hacktivist.'}
+  - {type: paragraph, text: 'Someone signed in to a zoo’s ticket page as its editor, Ronke Adeyemi, and put up slogans about how the animals are kept. The security team labels the person a hacktivist. Stellan Berg runs a protest group outside the zoo.'}
   stem:
-  - {type: paragraph, text: 'Which new finding would make insider the better label?'}
+  - {type: paragraph, text: 'Which new finding would make insider the right label?'}
   answer:
     kind: choice
     order: shuffle
@@ -825,25 +825,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The login they used had been issued to them for a job at the zoo'}
-      feedback: 'An insider starts with access granted for work. A cause does not change that.'
+      - {type: paragraph, text: 'Ronke Adeyemi posted the slogans after a quarrel over pay'}
+      feedback: 'An insider starts with access granted for work, and the editor has it.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The tool they used to get in was copied from an online video'}
-      feedback: 'That would bear on skill. It says nothing about access granted for work.'
+      - {type: paragraph, text: 'Ronke Adeyemi’s password was read off a note by a visitor'}
+      feedback: 'The visitor was given no access. A stolen password leaves them an outsider.'
+      trap: surface-label
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'They had spoken out against the zoo in public for some years'}
-      feedback: 'That supports the cause already seen and shows no access.'
-      trap: surface-label
+      - {type: paragraph, text: 'Stellan Berg got the password by phoning as the zoo’s IT desk'}
+      feedback: 'Tricking someone out of a password does not grant access for work.'
+      trap: one-factor
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'They asked the zoo for money before taking the slogans down'}
-      feedback: 'That would bear on motive, which does not make an outsider an insider.'
-      trap: one-factor
+      - {type: paragraph, text: 'Stellan Berg guessed the password, which was the zoo’s name'}
+      feedback: 'A weak password lets an outsider in. It does not make them staff.'
   explanation:
   - {type: paragraph, text: 'What sets an insider apart is valid access given to them, whatever the motive or skill.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1125,7 +1125,7 @@ items:
     lo: [2.1.C]
     code: 1.B
   passage:
-  - {type: paragraph, text: 'An intruder is getting ready to attack a bakery.'}
+  - {type: paragraph, text: 'A bakery’s website shows its supplier list to anyone. Its staff list sits behind a sign-in.'}
   stem:
   - {type: paragraph, text: 'Which act is gathering open source intelligence?'}
   answer:
@@ -1135,25 +1135,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Reading the bakery’s public job ads for the software it names'}
-      feedback: 'Job ads are freely available to anyone.'
+      - {type: paragraph, text: 'Copying the supplier list from the bakery’s website'}
+      feedback: 'The list is open to anyone, so reading it uses public material.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Phoning the bakery as its till supplier to ask what it runs'}
-      feedback: 'Getting staff to tell is social engineering. Nothing public is being read.'
+      - {type: paragraph, text: 'Copying the staff list with a sign-in bought from a thief'}
+      feedback: 'A list behind a sign-in is not public.'
       trap: surface-label
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Trying common passwords on the bakery’s webmail page'}
-      feedback: 'That is an attempt to get in, not a search of public material.'
+      - {type: paragraph, text: 'Phoning the bakery as a till firm to ask who supplies it'}
+      feedback: 'Getting staff to tell is social engineering. Nothing public is being read.'
+      trap: surface-label
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Opening the staff directory with a login bought from a thief'}
-      feedback: 'A directory behind a sign-in is not open to the public.'
-      trap: surface-label
+      - {type: paragraph, text: 'Phoning the bakery as a new hire to ask who is on staff'}
+      feedback: 'That works on a person, not on material anyone may see.'
   explanation:
   - {type: paragraph, text: 'Open source intelligence draws on material that anyone may see. It is one way to do reconnaissance.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1271,26 +1271,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'South: a crew with the skill the flaw takes wants that data'}
+      - {type: paragraph, text: 'South: the people interested there have the skill it takes'}
       feedback: 'The likely adversary there is both motivated and able.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'North: data that costs more to lose draws more able attackers'}
-      feedback: 'The only interest shown there is from people who lack the skill.'
-      trap: one-factor
+      - {type: paragraph, text: 'North: the people interested there have the skill it takes'}
+      feedback: 'The only interest at the north clinic is from students with low skill.'
+      trap: surface-label
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'North: more kinds of people could work the flaw at that clinic'}
-      feedback: 'The flaw is the same at both and takes expert skill.'
-      trap: surface-label
+      - {type: paragraph, text: 'North: data that costs more to lose draws abler attackers'}
+      feedback: 'Nothing shows abler people taking an interest there.'
+      trap: one-factor
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Neither: the same flaw gives both clinics the same likelihood'}
-      feedback: 'Likelihood also turns on who is interested and what they can do.'
-      trap: one-factor
+      - {type: paragraph, text: 'South: the flaw at that clinic takes less skill to exploit'}
+      feedback: 'It is the same flaw at both clinics.'
   explanation:
   - {type: paragraph, text: 'Likelihood rises with the motivation and capability of the probable adversary. What the data is worth to the owner measures something else.'}
   origin: {kind: authored, author: sonnet-5.6}
@@ -1413,8 +1412,8 @@ items:
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Stock taken after a window is smashed overnight'}
-      feedback: 'Smashing a window is a forced entry, which the policy covers.'
+      - {type: paragraph, text: 'Stock taken after the front window is smashed at noon'}
+      feedback: 'Smashing a window is a forced entry, which the policy covers at any hour.'
       trap: one-factor
   explanation:
   - {type: paragraph, text: 'Residual risk is what survives after avoiding, mitigating and transferring. Here the unforced theft is left.'}
@@ -1469,7 +1468,7 @@ items:
     lo: [2.1.E]
     code: 2.C
   passage:
-  - {type: paragraph, text: 'A server is worth $8,000. Break-ins are expected to cost $500 a year. An alarm that would stop them costs $1,500 a year. A colleague calls the alarm cost-effective because it costs far less than the server.'}
+  - {type: paragraph, text: 'A server worth $8,000 is broken into about three times a year, at about $400 a time. An alarm that would stop this costs $600 a year. A colleague says it is not worth buying, since $600 is more than a break-in costs.'}
   stem:
   - {type: paragraph, text: 'What is wrong with the colleague’s reasoning?'}
   answer:
@@ -1479,25 +1478,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'The price belongs beside the $500 of expected yearly loss'}
-      feedback: 'The alarm would save $500 a year and cost $1,500.'
+      - {type: paragraph, text: 'It sets a year’s price against one break-in, not a year of them'}
+      feedback: 'A year of break-ins is expected to cost $1,200, twice the alarm’s price.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'The price should be spread over the years the server lasts'}
-      feedback: 'Both the price and the expected loss are already figures for one year.'
+      - {type: paragraph, text: 'It should set the price against the $8,000 the server is worth'}
+      feedback: 'The server is not what is lost each time. The expected loss is the figure to use.'
       trap: surface-label
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'The server’s value should be added to the $500 before comparing'}
-      feedback: 'The expected yearly loss already states what break-ins are expected to cost.'
-      trap: one-factor
+      - {type: paragraph, text: 'It should spread the $600 over the years the server will last'}
+      feedback: 'The $600 is already a price for one year.'
+      trap: surface-label
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Nothing: $1,500 is well under the $8,000 that is at stake'}
-      feedback: 'The server is not expected to be lost each year.'
+      - {type: paragraph, text: 'Nothing: $600 is more than the $400 that a break-in costs'}
+      feedback: 'The alarm runs all year, so it is weighed against a year’s break-ins.'
       trap: one-factor
   explanation:
   - {type: paragraph, text: 'A control is cost-effective when it costs less than the loss expected over the same period.'}
@@ -1515,7 +1514,7 @@ items:
     title: 'Swim club rule'
     body:
     - {type: paragraph, text: 'A risk with an expected loss under $200 a year is accepted and looked at again each spring.'}
-  - {type: paragraph, text: 'After new locks, the expected loss from locker theft is $150 a year. A member now proposes cameras for $90 a year.'}
+  - {type: paragraph, text: 'After new locks, the expected loss from locker theft is $250 a year. Cameras costing $90 a year would bring it to $100.'}
   stem:
   - {type: paragraph, text: 'What does the club’s rule call for?'}
   answer:
@@ -1525,26 +1524,424 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Accept the remaining risk and look at it again in spring'}
-      feedback: 'The expected loss is already under the club’s limit.'
+      - {type: paragraph, text: 'Add the cameras, then accept what is left of the risk'}
+      feedback: 'The loss is still over the limit. The cameras cost less than they save and bring it under.'
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Mitigate it further, since the cameras cost less than $150'}
-      feedback: 'The rule sets its limit on the expected loss, and $150 is under it.'
-      trap: one-factor
+      - {type: paragraph, text: 'Accept it as it stands and look at it again in spring'}
+      feedback: '$250 is above the limit the rule sets for accepting.'
+      trap: surface-label
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Transfer it by buying insurance for the lockers’ contents'}
-      feedback: 'The rule asks for no further step below $200.'
+      - {type: paragraph, text: 'Transfer it with locker insurance at $300 a year'}
+      feedback: 'The cover costs more than the loss it would take on.'
+      trap: one-factor
     - id: d
       correct: false
       content:
       - {type: paragraph, text: 'Avoid it by closing the locker room to members'}
-      feedback: 'The rule keeps a risk of this size. It does not end the activity.'
+      feedback: 'A cheap control brings the risk within the limit, so the activity need not end.'
+  explanation:
+  - {type: paragraph, text: 'Mitigate what is above the tolerance with a control that is worth its price, then accept the residual risk.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s36
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.E]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A ferry firm loses about $4,000 a year to card fraud. It keeps selling tickets as before and adds 10 cents to each fare, which brings in about $4,000 a year.'}
+  stem:
+  - {type: paragraph, text: 'Which response to the fraud loss is this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Transfer'}
+      feedback: 'The passengers now carry the cost of the loss.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Accept'}
+      feedback: 'Accepting would leave the firm paying the loss out of its own funds.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Mitigate'}
+      feedback: 'The extra 10 cents makes fraud no less likely and no smaller.'
+      trap: one-factor
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Avoid'}
+      feedback: 'The firm still sells tickets as before.'
+  explanation:
+  - {type: paragraph, text: 'Transference moves the burden to another party, and consumers are one such party.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s37
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.F]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Four things happen at a dog daycare.'}
+  stem:
+  - {type: paragraph, text: 'Which one harms availability?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A power cut leaves staff unable to open the pickup list'}
+      feedback: 'People who are allowed to use the list cannot get it when they need it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A visitor reads owners’ phone numbers off a desk screen'}
+      feedback: 'Information reaches someone who should not have it, which harms confidentiality.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Someone changes the name of who may collect a dog'}
+      feedback: 'The record is no longer accurate, which harms integrity.'
+      trap: surface-label
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A stranger photographs the dogs’ medical notes'}
+      feedback: 'That exposes private information.'
+  explanation:
+  - {type: paragraph, text: 'Availability lets authorized users get information or a service when they need it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.F]
+    code: 2.A
+  passage:
+  - type: excerpt
+    title: 'Office policy, part 4'
+    body:
+    - {type: paragraph, text: 'Laptop disks are to be encrypted.'}
+  - {type: paragraph, text: 'Following the policy, a technician then turns encryption on for each laptop.'}
+  stem:
+  - {type: paragraph, text: 'Which types are the written rule and the encryption?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The rule is managerial and the encryption is technical'}
+      feedback: 'A written rule directs people. Encryption protects the digital side.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The rule and the encryption are both technical controls'}
+      feedback: 'The rule is about technology, but it is still a written direction to people.'
+      trap: type-for-function
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The rule and the encryption are both managerial controls'}
+      feedback: 'Carrying out a rule does not turn the protection into a rule.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The rule is technical and the encryption is managerial'}
+      feedback: 'Encryption scrambles data. It states no rule.'
       trap: surface-label
   explanation:
-  - {type: paragraph, text: 'Some risk has to be accepted. The aim is to bring it within what the organization has said it will tolerate.'}
+  - {type: paragraph, text: 'A managerial control states what protection must exist. A technical control protects the digital space.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.F]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A bike rental firm learns that someone signed in to its booking system overnight only when bikes go missing.'}
+  stem:
+  - {type: paragraph, text: 'Which addition is a technical, detective control for this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'A tool that alerts staff to sign-ins at odd hours'}
+      feedback: 'Software watches the digital side and reports a suspicious event.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'A camera over the computer at the front desk'}
+      feedback: 'A camera is physical, and a sign-in from elsewhere never passes it.'
+      trap: type-for-function
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A firewall rule that blocks sign-ins from outside'}
+      feedback: 'That is technical, but it prevents and reports nothing to staff.'
+      trap: type-for-function
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'A rule that staff read the booking list each morning'}
+      feedback: 'A written rule is managerial.'
+  explanation:
+  - {type: paragraph, text: 'Detective controls identify suspicious events. A technical one does it in the digital space.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.F]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A clinic now makes staff enter a code sent to their phone before patient files open. Its treatment rooms are in a basement with no phone signal.'}
+  stem:
+  - {type: paragraph, text: 'What does the new step put at risk in those rooms?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Staff getting the files at the moment they need them'}
+      feedback: 'Without a signal the code cannot arrive, so authorized staff are shut out.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keeping people outside the staff from reading the files'}
+      feedback: 'The extra step makes it harder for outsiders to get in.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keeping the entries in the files accurate and trustworthy'}
+      feedback: 'The step changes who gets in, not what the files say.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Keeping the files on the clinic’s disks from being erased'}
+      feedback: 'Nothing about the code removes or destroys data.'
+  explanation:
+  - {type: paragraph, text: 'A control that serves confidentiality can cost availability when authorized people cannot complete it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s41
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.G]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A trainee sorts controls into the course’s five groups:'}
+  - type: table
+    columns: ['Control', 'Filed under']
+    rows:
+    - ['Password policy', 'Policy/governance']
+    - ['Network segmentation', 'Physical perimeter']
+    - ['Data loss prevention', 'Data and applications']
+    - ['Laptop’s own firewall', 'Device']
+  stem:
+  - {type: paragraph, text: 'Which row is filed in the wrong group?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'A password policy is an organizational rule.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'Segmentation separates parts of a network, so it belongs in the network group.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: 'A tool that stops information leaving belongs with data and applications.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'A firewall on the machine itself belongs to the device group.'
+      trap: surface-label
+  explanation:
+  - {type: paragraph, text: 'The physical perimeter group covers protected boundaries such as fences and doors.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s42
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.1.G]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'A school’s safeguards:'}
+  - type: list
+    style: unordered
+    items:
+    - 'The server’s disk is encrypted'
+    - 'The server room stays locked'
+    - 'Teachers and office staff have the same file access'
+    - 'Signing in takes a password and nothing more'
+  - {type: paragraph, text: 'An outsider now holds a teacher’s password and can use the sign-in page from home.'}
+  stem:
+  - {type: paragraph, text: 'Which files can the outsider get to read?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The teachers’ files and the office files alike'}
+      feedback: 'A valid password opens whatever that account may open, and the disk is decrypted for it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'No files in readable form: the disk holds them encrypted'}
+      feedback: 'Encryption protects a taken disk. A signed-in account is served readable files.'
+      trap: surface-label
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: the locked room keeps the files out of reach'}
+      feedback: 'The sign-in page reaches the server without anyone entering the room.'
+      trap: one-factor
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The files teachers work with, but not the office files'}
+      feedback: 'Both groups have the same access, so nothing holds the office files back.'
+  explanation:
+  - {type: paragraph, text: 'Each layer covers some threats. Neither the lock nor disk encryption stops a stolen password, and shared access widens what it reaches.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.1.G]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A charity pairs its safeguards:'}
+  - type: list
+    style: ordered
+    items:
+    - 'A locked office door, and a camera inside the office'
+    - 'Staff training on phishing, and a second code at sign-in'
+    - 'A firewall, and anti-malware on each computer'
+    - 'Disk encryption, and the password that unlocks it, written on the laptop’s lid'
+  stem:
+  - {type: paragraph, text: 'In which pair does a single loss take away both safeguards?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Pair 1'}
+      feedback: 'If the lock fails the camera still records what happens.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Pair 2'}
+      feedback: 'If a worker is fooled, the second code still stands.'
+      trap: one-factor
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Pair 3'}
+      feedback: 'Each can stop something the other lets through.'
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: 'Pair 4'}
+      feedback: 'Whoever has the laptop has the password, so both protections fail at once.'
+  explanation:
+  - {type: paragraph, text: 'Layers help when one can still work after another is bypassed.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-1-s44
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [2.1.G]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A firm’s records for one morning:'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:02 clerk opens link in fake email'}
+    - {n: 2, text: '09:03 clerk types password on page'}
+    - {n: 3, text: '09:40 outside sign-in refused: no code'}
+    - {n: 4, text: '09:41 IT is sent an alert about it'}
+  stem:
+  - {type: paragraph, text: 'Which row shows a second safeguard holding after one failed?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 1'}
+      feedback: 'That is the clerk being drawn in. Nothing stops it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 2'}
+      feedback: 'Here the password is given away, so a safeguard has failed.'
+      trap: surface-label
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Row 3'}
+      feedback: 'The password alone is not enough, so the required code keeps the outsider out.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Row 4'}
+      feedback: 'The alert reports the attempt. It is not what keeps the outsider out.'
+      trap: surface-label
+  explanation:
+  - {type: paragraph, text: 'Layered defense gives resilience: another control still limits the harm after one is bypassed.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
