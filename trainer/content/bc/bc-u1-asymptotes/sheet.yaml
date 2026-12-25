@@ -7,7 +7,7 @@ key_idea:
   - type: paragraph
     text: 'Horizontal asymptotes: look at which term of the top and of the bottom grows fastest, at each end separately. Logarithms lose to powers, and powers lose to exponentials.'
   - type: paragraph
-    text: 'On the left, \(\sqrt{x^{2}} = -x\) and \(e^{x}\) goes to 0.'
+    text: 'On the left, \(\sqrt{x^{2}} = -x\) and \(e^{x}\) goes to 0. \(\arctan x\) levels off at \(\frac{\pi}{2}\) on the right and at \(-\frac{\pi}{2}\) on the left.'
   - type: paragraph
     text: 'Vertical asymptotes: factor, cancel, then take the zeros left in the bottom, and check where a logarithm runs out.'
 worked:

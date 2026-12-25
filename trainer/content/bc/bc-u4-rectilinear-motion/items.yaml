@@ -280,3 +280,62 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: bc-u4-rectilinear-motion-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A cart moves along a straight track. The table gives its velocity \(v(t)\), in meters per second, at selected times \(t\), in seconds.
+  - type: table
+    columns: ['\(t\)', '0', '3', '4', '7', '12']
+    rows:
+    - ['\(v(t)\)', '2', '6', '11', '-1', '4']
+  - type: paragraph
+    text: Use the two times in the table nearest to \(t = 5\), one on each side. Which is the estimate of the cart's acceleration at \(t = 5\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(-4\) meters per second per second
+      feedback: The velocity changes by \(-12\) meters per second in 3 seconds.
+    - id: b
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: \(-4\) meters per second
+      feedback: That is the unit of a velocity. An acceleration is a change of velocity in each second.
+    - id: c
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: \(-12\) meters per second per second
+      feedback: \(-12\) is the whole change of velocity. Divide it by the 3 seconds it took.
+    - id: d
+      correct: false
+      trap: wrong-derivative
+      content:
+      - type: paragraph
+        text: \(-12\) meters per second
+      feedback: That is the change of velocity from 4 to 7 seconds, not a rate.
+  explanation:
+  - type: paragraph
+    text: The times nearest 5 are 4 and 7, so the estimate is the change of velocity divided by the change of time.
+  - type: math-display
+    tex: a(5) \approx \frac{v(7) - v(4)}{7 - 4} = \frac{-1 - 11}{3} = -4
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_rectilinear_motion:s07

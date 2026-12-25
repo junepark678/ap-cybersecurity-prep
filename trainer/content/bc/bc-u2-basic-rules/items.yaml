@@ -3,7 +3,7 @@ skill: bc-u2-basic-rules
 items:
   - id: bc-u2-basic-rules-s01
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 110
     tags: {lo: [], code: null}
     passage: null
@@ -110,3 +110,32 @@ items:
         text: 'The slopes at 1 are 8 for \(x^{8}\), \(4e \approx 10.9\) for \(4 e^{x}\), 9 for \(9 \ln x\) and 7 for \(14 \sqrt{x}\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u2_basic_rules:s04'}
+  - id: bc-u2-basic-rules-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = x^{4} + ax^{2} + bx\), where \(a\) and \(b\) are constants. The graph of \(f\) has horizontal tangent lines at \(x = 1\) and at \(x = 2\).'
+      - type: paragraph
+        text: 'At what other value of \(x\) does the graph of \(f\) have a horizontal tangent line?'
+    answer:
+      kind: numeric
+      accept: ['-3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '3', feedback: 'Check the sign. The factor \(x + 3\) is 0 at \(-3\).'}
+        - {value: '-2', feedback: 'The graph is not symmetric: the term \(bx\) sees to that. Find \(a\) and \(b\) first.'}
+        - {value: '0', feedback: 'At 0 the slope is \(b\), which is not 0.'}
+        - {value: '-14', feedback: 'That is \(a\). The question asks where the third horizontal tangent is.'}
+    explanation:
+      - type: paragraph
+        text: 'The slope is \(f''(x) = 4x^{3} + 2ax + b\). From \(f''(1) = 0\) and \(f''(2) = 0\) come \(a = -14\) and \(b = 24\). The cubic then has the two known factors.'
+      - type: math-display
+        tex: '4x^{3} - 28x + 24 = 4(x - 1)(x - 2)(x + 3)'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u2_basic_rules:s05'}

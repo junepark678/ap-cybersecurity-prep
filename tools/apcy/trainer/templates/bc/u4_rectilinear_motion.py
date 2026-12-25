@@ -756,4 +756,25 @@ def _s04(q) -> str:
     return str(Fraction(sum(1 for t in cells if _faster(v, t) and v(t)), 100))
 
 
-CHECKS = {"s02": _s02, "s03": _s03, "s04": _s04}
+def _s07(q) -> str:
+    wanted = int(
+        match(
+            r"Use the two times in the table nearest to \\\(t = (\d+)\\\), one on each side\. "
+            r"Which is the estimate of the cart's acceleration at \\\(t = \1\\\)\?",
+            plain_text([q.stem[-1]]),
+        )[1]
+    )
+    table = q.stem[1]
+    times = [int(cell) for cell in table["columns"][1:]]
+    values = [int(cell) for cell in table["rows"][0][1:]]
+    low = max(i for i, t in enumerate(times) if t < wanted)
+    rate = Fraction(values[low + 1] - values[low], times[low + 1] - times[low])
+    (only,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if plain_text(content) == rf"\({rate}\) meters per second per second"
+    ]
+    return only
+
+
+CHECKS = {"s02": _s02, "s03": _s03, "s04": _s04, "s07": _s07}

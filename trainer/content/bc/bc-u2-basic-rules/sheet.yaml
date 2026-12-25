@@ -46,5 +46,5 @@ traps:
   - id: rewrite-first
     wrong: 'Put the number in before differentiating, or differentiate the parts of a product or quotient one by one.'
     right: 'Write the function as a sum of terms, differentiate, and only then put in the number.'
-checks: [bc-u2-basic-rules-s01, bc-u2-basic-rules-s02]
+checks: [bc-u2-basic-rules-s05, bc-u2-basic-rules-s02]
 see_also: []

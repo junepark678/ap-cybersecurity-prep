@@ -719,4 +719,33 @@ def _s04(q) -> str:
     return best
 
 
-CHECKS = {"s01": _s01, "s02": _s02, "s04": _s04}
+def _s05(q) -> str:
+    found = match(
+        r"Let \\\(f\(x\) = (.*)\\\), where \\\(a\\\) and \\\(b\\\) are constants\. The graph of "
+        r"\\\(f\\\) has horizontal tangent lines at \\\(x = (\d+)\\\) and at \\\(x = (\d+)\\\)\.",
+        plain_text([q.stem[0]]),
+    )
+    body, first, second = found[1], int(found[2]), int(found[3])
+    match(r"At what other value .* horizontal tangent line\?", plain_text([q.stem[-1]]))
+    expr = mathread.read_expr(body)
+    with mpmath.workdps(mathread.DPS):
+
+        def slope(x, a, b):
+            return mpmath.diff(lambda t: expr(x=t, a=a, b=b), x)
+
+        points = (first, second)
+        base = [slope(x, 0, 0) for x in points]
+        matrix = mpmath.matrix(
+            [[slope(x, 1, 0) - y, slope(x, 0, 1) - y] for x, y in zip(points, base)]
+        )
+        a, b = mpmath.lu_solve(matrix, mpmath.matrix([-y for y in base]))
+        others = []
+        for start in (-10, -5, -2, 0, 5, 10):
+            root = mpmath.findroot(lambda x, a=a, b=b: slope(x, a, b), start)
+            if all(abs(root - x) > mpmath.mpf("0.001") for x in (*points, *others)):
+                others.append(root)
+        (only,) = others
+        return _fraction(only)
+
+
+CHECKS = {"s01": _s01, "s02": _s02, "s04": _s04, "s05": _s05}

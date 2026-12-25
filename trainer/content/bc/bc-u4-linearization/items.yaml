@@ -192,7 +192,7 @@ items:
     hook: bc.u4_linearization:s04
 - id: bc-u4-linearization-s05
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 90
   tags:
     lo: []
@@ -283,3 +283,58 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: bc-u4-linearization-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is twice differentiable and \(f''(x) < 0\) for all \(x\). Also \(f(2) = 5\), \(f'(2) = -1\) and \(f'(2.5) = -2\).
+  - type: paragraph
+    text: Which of these could be the value of \(f(2.5)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(4.2\)
+      feedback: It lies below the tangent line at 2, and above the value that a slope of \(-2\) all the way would give.
+    - id: b
+      correct: false
+      trap: wrong-slope
+      content:
+      - type: paragraph
+        text: \(3.8\)
+      feedback: Before 2.5 the slope is above \(-2\), so over half a unit \(f\) falls by less than 1.
+    - id: c
+      correct: false
+      trap: over-under
+      content:
+      - type: paragraph
+        text: \(4.5\)
+      feedback: That is the height of the tangent line at 2. A graph that bends down is strictly below it.
+    - id: d
+      correct: false
+      trap: over-under
+      content:
+      - type: paragraph
+        text: \(4.8\)
+      feedback: That is above the tangent line at 2, and a graph that bends down never is.
+  explanation:
+  - type: paragraph
+    text: Since \(f'\) is decreasing, the slope between 2 and 2.5 stays between \(-2\) and \(-1\). Over half a unit \(f\) falls by more than 0.5 and by less than 1.
+  - type: math-display
+    tex: 5 - 2(0.5) < f(2.5) < 5 - 1(0.5)
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_linearization:s07

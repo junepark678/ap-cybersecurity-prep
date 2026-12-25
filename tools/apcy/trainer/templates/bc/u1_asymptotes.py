@@ -964,4 +964,26 @@ def _s04(q) -> str:
     return only
 
 
-CHECKS = {"s02": _s02, "s03": _s03, "s04": _s04}
+def _s05(q) -> str:
+    match(
+        r"Which of these gives the behavior of \\\(f\\\) at its two ends\?",
+        plain_text([q.stem[-1]]),
+    )
+    _, _, expr = mathread.read_function(formulas([q.stem[0]])[0])
+    right = []
+    with mpmath.workdps(60):
+        ends = [expr(x=sign * mpmath.mpf(10) ** 30) for sign in (1, -1)]
+        for identifier, content in q.options.items():
+            said = match(
+                r"\\\(f\(x\) \\to (.*)\\\) as \\\(x \\to \\infty\\\), and "
+                r"\\\(f\(x\) \\to (.*)\\\) as \\\(x \\to -\\infty\\\)",
+                plain_text(content),
+            )
+            claims = [mathread.read_expr(tex)() for tex in said.groups()]
+            if all(abs(one - end) < mpmath.mpf(10) ** -20 for one, end in zip(claims, ends)):
+                right.append(identifier)
+    (only,) = right
+    return only
+
+
+CHECKS = {"s02": _s02, "s03": _s03, "s04": _s04, "s05": _s05}

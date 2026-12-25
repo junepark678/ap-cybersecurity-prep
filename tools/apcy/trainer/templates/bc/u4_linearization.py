@@ -8,6 +8,7 @@ a sign is printed, it compares with one function that has that sign.
 
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 from random import Random
 
@@ -795,4 +796,26 @@ def _s05(q) -> str:
         return _fraction(f(x=x) - line)
 
 
-CHECKS = {"s01": _s01, "s03": _s03, "s04": _s04, "s05": _s05}
+def _s07(q) -> str:
+    a, value, first, b, second = match(
+        r"The function \\\(f\\\) is twice differentiable and \\\(f''\(x\) < 0\\\) for all "
+        r"\\\(x\\\)\. Also \\\(f\((\d+)\) = (-?\d+)\\\), \\\(f'\(\1\) = (-?\d+)\\\) and "
+        r"\\\(f'\(([\d.]+)\) = (-?\d+)\\\)\.",
+        plain_text([q.stem[0]]),
+    ).groups()
+    match(
+        rf"Which of these could be the value of \\\(f\({re.escape(b)}\)\\\)\?",
+        plain_text([q.stem[-1]]),
+    )
+    step = Fraction(b) - int(a)
+    # A falling slope keeps every mean slope between the slopes at the two ends.
+    low, high = sorted(int(value) + int(slope) * step for slope in (first, second))
+    (only,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if low < Fraction(match(r"\\\((.*)\\\)", plain_text(content))[1]) < high
+    ]
+    return only
+
+
+CHECKS = {"s01": _s01, "s03": _s03, "s04": _s04, "s05": _s05, "s07": _s07}

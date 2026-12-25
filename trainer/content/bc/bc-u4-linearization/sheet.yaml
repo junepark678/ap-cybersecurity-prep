@@ -44,5 +44,5 @@ traps:
   - id: over-under
     wrong: 'Decide the side from the sign of the slope or the value.'
     right: 'Only the bend decides: the sign of the second derivative, or whether the slope rises or falls.'
-checks: [bc-u4-linearization-s01, bc-u4-linearization-s05]
+checks: [bc-u4-linearization-s01, bc-u4-linearization-s07]
 see_also: []
