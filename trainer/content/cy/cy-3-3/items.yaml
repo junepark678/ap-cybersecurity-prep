@@ -1397,3 +1397,563 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: cy-3-3-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: 'A switch log at a museum:'
+  - type: log
+    rows:
+    - n: 1
+      text: 'port 7: port security, limit 1'
+    - n: 2
+      text: 'port 7: learned ..:3c'
+    - n: 3
+      text: 'port 7: second address ..:9a'
+    - n: 4
+      text: 'port 7: frame from ..:9a dropped'
+  stem:
+  - type: paragraph
+    text: What do these lines show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A second address turned up on port 7 and was refused
+      feedback: The limit is one, a second source appeared and its frame was dropped.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A second address turned up on port 7 and was learned
+      feedback: The last line shows the frame dropped.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: An intruder on port 7 read the frames of other ports
+      feedback: Nothing shows other ports’ traffic reaching port 7.
+      trap: wrong-crossing
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Someone moved port 7 into a different VLAN
+      feedback: No line concerns a VLAN.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: The log records an address count, not who was there or why.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A zone is more exposed the more people may open connections to it.
+  - type: table
+    columns:
+    - Zone
+    - Who may connect
+    rows:
+    - - notice board
+      - 3 managers
+    - - ticket site
+      - anyone on the internet
+    - - camera store
+      - 40 staff
+    - - rota and pay
+      - 40 staff, 12 agency
+  stem:
+  - type: paragraph
+    text: Which order runs from most exposed to least?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Ticket site, rota and pay, camera store, notice board
+      feedback: The public, then 52 people, then 40, then 3.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Ticket site, notice board, camera store, rota and pay
+      feedback: The notice board takes 3 people, the fewest of all.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Rota and pay, ticket site, camera store, notice board
+      feedback: Anyone on the internet is a wider set than 52 named people.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Ticket site, camera store, rota and pay, notice board
+      feedback: Rota and pay takes 52 people, more than the camera store’s 40.
+  explanation:
+  - type: paragraph
+    text: Count who may connect to each zone, and ignore how important its name sounds.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: cy.topic_3_3:s26
+- id: cy-3-3-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A review flags that a charity’s donation page server sits in a zone with looser rules than the office.
+      The server is in the screened subnet. It may open no new connection inward.
+  stem:
+  - type: paragraph
+    text: What should the charity do about the flag?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: a screened subnet is meant to be more exposed'
+      feedback: The public has to reach the page, and the server cannot open a way inward.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Move the server to the office network for its rules
+      feedback: That would put a public service beside the office machines.
+      trap: public-need
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Nothing: the office’s stricter rules cover the server too'
+      feedback: The server is in the screened subnet, under that zone’s rules.
+      trap: wrong-crossing
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Block the public from the server, as the zone is loose
+      feedback: The public is who the page is for.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: A less protected zone for public services is the design working.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A new rule should stop a college’s guest Wi-Fi from reaching the records server, and leave the staff
+      their use of it. A guest phone now fails to reach the server.
+  stem:
+  - type: paragraph
+    text: What should the technician test next?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: That a staff PC can still reach the records server
+      feedback: The rule has two aims, and only one has been tested.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: That a second guest phone cannot reach the server either
+      feedback: It repeats the test already passed.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: That the guest phone can still reach the internet
+      feedback: Useful, but the stated aim concerns the staff’s use of the server.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: That the server can reach the guest phone’s address
+      feedback: Neither aim concerns connections the server opens.
+      trap: wrong-crossing
+  explanation:
+  - type: paragraph
+    text: Test what the rule should block and what it should still allow.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A gym splits its network into a member segment and a till segment. The router passes any traffic between
+      them, and each gets the same switch settings. The manager calls the till segment “the secure zone”.
+  stem:
+  - type: paragraph
+    text: What is wrong with that name?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It has no stricter rules or controls than the member side
+      feedback: Zones of higher security come from different policies and controls.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It has no address range that is separate from the members’
+      feedback: Separate ranges alone would not make it stricter.
+      trap: mixed-tools
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It has no web server that the public can connect to
+      feedback: A public server would be a reason for a less protected zone.
+      trap: public-need
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It has no port that is free for a further till
+      feedback: Spare ports have no bearing on how strongly a zone is protected.
+  explanation:
+  - type: paragraph
+    text: A segment becomes a higher security zone by being treated more strictly.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.C
+  passage:
+  - type: paragraph
+    text: A garage moves its door cameras to their own VLAN. The router passes nothing between that VLAN and the
+      office. The front desk PC used to show the live picture.
+  stem:
+  - type: paragraph
+    text: What does the change break?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The desk PC’s view of the cameras
+      feedback: The picture has to cross from one VLAN to the other, and nothing passes.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The cameras’ link to one another
+      feedback: The cameras share a VLAN, so they still reach each other.
+      trap: wrong-crossing
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The desk PC’s link to the office
+      feedback: The desk PC stays in the office VLAN.
+      trap: wrong-crossing
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The cameras’ supply of power
+      feedback: A VLAN is a logical group. It does not change wiring or power.
+      trap: mixed-tools
+  explanation:
+  - type: paragraph
+    text: Isolation stops wanted crossings too, until each one needed is permitted.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.A
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A dance school’s lobby jacks and office jacks are on one switch. Lobby visitors must not exchange traffic
+      directly with office PCs, and no new cable or switch can be added.
+  stem:
+  - type: paragraph
+    text: Which change does this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Put the lobby ports and office ports in separate VLANs
+      feedback: A VLAN separates devices that share one switch.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Give the lobby devices addresses from a separate range
+      feedback: On one VLAN a device can change its address and be a neighbor again.
+      trap: mixed-tools
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Limit each lobby port to one hardware address
+      feedback: A visitor’s one device would still reach the office PCs.
+      trap: mixed-tools
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Move the office PCs into a screened subnet
+      feedback: That zone is for public services, and it would expose the office.
+      trap: public-need
+  explanation:
+  - type: paragraph
+    text: Pick the tool that separates devices on a shared switch.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.B
+  passage:
+  - type: paragraph
+    text: A sports hall fixes first whichever gap lets the public’s devices reach payment systems.
+  - type: list
+    style: ordered
+    items:
+    - Office PCs and printers share a VLAN
+    - Guest Wi-Fi can reach the card terminals
+    - A desk port allows 10 addresses for one PC
+    - Cameras can reach the office printers
+  stem:
+  - type: paragraph
+    text: Which gap comes first?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Gap 1
+      feedback: Neither side of that pair is the public or a payment system.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Gap 2
+      feedback: It joins the public’s devices to the payment systems.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Gap 3
+      feedback: It weakens flood protection on one desk, away from the public.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Gap 4
+      feedback: Cameras are not the public’s devices and printers take no payments.
+  explanation:
+  - type: paragraph
+    text: Read the rule of priority and find the gap that matches both of its ends.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s33
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.D
+  passage:
+  - type: paragraph
+    text: A plan to stop a lobby jack from flooding the switch with made-up addresses. One computer uses the jack.
+  - type: list
+    style: ordered
+    items:
+    - Turn on port security for the jack
+    - Set the jack’s limit to 5000 addresses
+    - Drop frames from addresses past the limit
+    - Record each drop in the switch log
+  stem:
+  - type: paragraph
+    text: Which step defeats the aim?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: Port security is the control the aim needs.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: Thousands of made-up addresses fit under that limit.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: Dropping the extra frames is what protects the table.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Recording drops helps someone notice. It lets nothing in.
+  explanation:
+  - type: paragraph
+    text: A limit far above what the jack needs is no limit in practice.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: cy-3-3-s34
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo:
+    - 3.3.B
+    code: 2.A
+  passage:
+  - type: paragraph
+    text: A bakery’s oven sensors run old software that gets no updates. The bakery puts them in their own segment,
+      apart from the office, with filtering between.
+  stem:
+  - type: paragraph
+    text: What is the main gain?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: A break-in on a sensor is held away from the office
+      feedback: The weak devices are contained, so their flaws are less of a way to the rest.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: A break-in on a sensor is ruled out
+      feedback: The sensors keep their old software and can still be attacked.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The sensors’ old software gets updated
+      feedback: A boundary changes no software.
+      trap: mixed-tools
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A break-in on one sensor is held away from the other sensors
+      feedback: The sensors share the segment, so it does not part them.
+      trap: wrong-crossing
+  explanation:
+  - type: paragraph
+    text: 'Segmentation is for containment: it limits what a weak device can lead to.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
