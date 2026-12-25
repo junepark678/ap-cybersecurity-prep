@@ -90,11 +90,18 @@ def _typed(stem: list, key, mistakes: list, words: str, line: str, identity: str
     return replace(draft, answer=replace(draft.answer, accept=text))
 
 
+def _tame(start, first, key) -> None:
+    """Refuses a walk that one step throws far off: its arithmetic is long and teaches nothing."""
+    if abs(first - start) > 3 or abs(key - first) > 3:
+        raise Reject("a step of more than 3 in y")
+
+
 def _two_steps(tex: str, rate: Callable, x, y, step: Fraction) -> Draft:
     """Two steps and the slips on the way."""
     end = x + 2 * step
     first = y + step * rate(x, y)
     key = first + step * rate(x + step, first)
+    _tame(y, first, key)
     wrong = [
         (first, "This is one step. The question takes two.", STEP),
         (y + 2 * step * rate(x, y), "The second step takes its slope at the new point.", SLOPE),
@@ -185,6 +192,7 @@ def _backward(rng: Random) -> Draft:
     end = x + 2 * step
     first = y + step * rate(x, y)
     key = first + step * rate(x + step, first)
+    _tame(y, first, key)
     ahead = y - step * rate(x, y)
     wrong = [
         (
@@ -586,6 +594,32 @@ def _exact_start(q) -> mpmath.mpf:
     return _round(mpmath.findroot(gap, mpmath.mpf("0.3")))
 
 
+def _tangent(q) -> str:
+    """The line's value from the equation at the point, against the solution followed in very
+    small steps."""
+    said = re.fullmatch(
+        r"Let \\\(y = f\(x\)\\\) be the solution of \\\((.*?)\\\) with "
+        r"\\\(f\((\d+)\) = (\d+)\\\)\. The second derivative of \\\(f\\\) does not change sign for "
+        r"\\\(\2 \\le x \\le (\d+\.\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    rate = _rate_of(said[1])
+    x, y, end = mpmath.mpf(said[2]), mpmath.mpf(said[3]), mpmath.mpf(said[4])
+    line = y + (end - x) * rate(x, y)
+    truth = _stepped(rate, x, y, end, 4000)
+    right = []
+    for name, content in q.options.items():
+        found = re.fullmatch(
+            r"The approximation is \\\((.*?)\\\), and it is too (large|small)\.", content[0]["text"]
+        )
+        if abs(mpmath.mpf(found[1]) - line) < mpmath.mpf("1e-9") and (found[2] == "large") == (
+            line > truth
+        ):
+            right.append(name)
+    (name,) = right
+    return name
+
+
 CHECKS = {
     "s01": when_asked(
         r"Use Euler's method with 2 steps of equal size to approximate \(f(2)\).", _from_slopes
@@ -595,5 +629,10 @@ CHECKS = {
         r"For which value of \(y(0)\) does Euler's method give the exact value of the solution "
         "after every step, whatever the step size?",
         _exact_start,
+    ),
+    "s05": when_asked(
+        r"The line tangent to the graph of \(f\) at \(x = 2\) is used to approximate \(f(2.2)\). "
+        "Which gives the approximation and says how it compares with \\(f(2.2)\\)?",
+        _tangent,
     ),
 }

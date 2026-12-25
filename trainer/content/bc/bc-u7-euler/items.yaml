@@ -119,3 +119,31 @@ items:
     text: That line has \(y(0) = -1\).
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u7_euler:s04'}
+- id: bc-u7-euler-s05
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(y = f(x)\) be the solution of \(\frac{dy}{dx} = x - y^{2}\) with \(f(2) = 1\). The second derivative of \(f\) does not change sign for \(2 \le x \le 2.2\).
+  - type: paragraph
+    text: The line tangent to the graph of \(f\) at \(x = 2\) is used to approximate \(f(2.2)\). Which gives the approximation and says how it compares with \(f(2.2)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'The approximation is \(1.2\), and it is too large.'}], feedback: 'The slope is 1. The second derivative is 1 minus 2y times the slope, which is negative, so the tangent line lies above the graph.'}
+    - {id: b, correct: false, trap: concave-side, content: [{type: paragraph, text: 'The approximation is \(1.2\), and it is too small.'}], feedback: 'The derivative of the right side is \(1 - 2y\frac{dy}{dx}\), which is \(-1\) at the point. The y term carries dy/dx.'}
+    - {id: c, correct: false, trap: step-size, content: [{type: paragraph, text: 'The approximation is \(2\), and it is too large.'}], feedback: 'The slope 1 is multiplied by the change in x, which is 0.2.'}
+    - {id: d, correct: false, trap: step-size, content: [{type: paragraph, text: 'The approximation is \(2\), and it is too small.'}], feedback: 'The slope is multiplied by 0.2, and the second derivative at the point is negative.'}
+  explanation:
+  - type: paragraph
+    text: The slope at \((2, 1)\) is \(2 - 1 = 1\), so the line is \(y = 1 + (x - 2)\). Differentiate the equation for the bend.
+  - type: math-display
+    tex: \frac{d^{2}y}{dx^{2}} = 1 - 2y\frac{dy}{dx} = 1 - 2(1)(1) = -1
+  - type: paragraph
+    text: The graph is concave down, so it lies below its tangent line.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_euler:s05'}
