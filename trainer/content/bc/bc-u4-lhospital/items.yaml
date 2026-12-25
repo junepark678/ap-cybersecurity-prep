@@ -1,0 +1,281 @@
+schema_version: 1
+skill: bc-u4-lhospital
+items:
+- id: bc-u4-lhospital-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student wants to use L'Hospital's rule on \(\lim_{x \to 2} \frac{f(x)}{g(x)}\), where \(f\) and \(g\) are differentiable and \(g'(x) \ne 0\) near 2.
+  - type: paragraph
+    text: Which pair of facts shows that the form is right for the rule?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) and \(g\) both approach 0 as \(x \to 2\).
+      feedback: That is the form 0/0.
+    - id: b
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: \(f\) and \(g\) approach the same number as \(x \to 2\).
+      feedback: 'The same number is not enough: it must be 0, or both must grow without bound.'
+    - id: c
+      correct: false
+      trap: not-top-and-bottom
+      content:
+      - type: paragraph
+        text: \(f'\) and \(g'\) both approach 0 as \(x \to 2\).
+      feedback: The form is read from the functions, not from their derivatives.
+    - id: d
+      correct: false
+      trap: not-top-and-bottom
+      content:
+      - type: paragraph
+        text: \(f'\) and \(g'\) approach the same number as \(x \to 2\).
+      feedback: The form is read from the functions, not from their derivatives.
+  explanation:
+  - type: paragraph
+    text: The rule needs the top and the bottom each to approach 0, or each to grow without bound.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-lhospital-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/crossing.svg
+    sha256: d625fd282684625666401a3ed6ed9535281ef1b0884bcecebcd000a97cd5659d
+    alt: Graphs of f and g made of straight segments, crossing on the x-axis.
+    long_description: 'The graph of f is made of straight segments: from (0, 1) to (1, 3), closed at its left end; from (1, 3) to (3, −3); from (3, −3) to (4, −2), closed at its right end. The graph of g is made of straight segments: from (0, −4) to (4, 4), closed at its left end and closed at its right end.'
+    caption: The graphs of f and g.
+  - type: paragraph
+    text: What is \(\lim_{x \to 2} \frac{f(x)}{g(x)}\)?
+  answer:
+    kind: numeric
+    accept:
+    - -3/2
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: -2/3
+      feedback: The slope of the top goes on top.
+      trap: not-top-and-bottom
+    - value: '1'
+      feedback: Both graphs cross 0 at 2, and 0 over 0 is not 1.
+      trap: form-not-checked
+    - value: '0'
+      feedback: Both graphs cross 0 at 2, and 0 over 0 is not a value.
+      trap: form-not-checked
+    - value: 3/2
+      feedback: The graph of \(f\) is falling at 2, so its slope is negative.
+      trap: not-top-and-bottom
+  explanation:
+  - type: paragraph
+    text: Both functions are 0 at 2 and are lines near 2, with slopes \(f'(2) = -3\) and \(g'(2) = 2\), so the limit is \(-\frac{3}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_lhospital:s02
+- id: bc-u4-lhospital-s03
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The constants \(a\) and \(b\) are such that \(b > 0\) and \(\lim_{x \to 0} \frac{a - \cos(bx)}{x^{2}} = 8\).
+  - type: paragraph
+    text: What is \(a + b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      feedback: That is \(b\). The limit can only be finite if the top goes to 0, which gives \(a\).
+      trap: form-not-checked
+    - value: '9'
+      feedback: The second use gives \(\frac{b^{2}}{2} = 8\), not \(b^{2} = 8\).
+      trap: steps-miscounted
+    - value: '17'
+      feedback: That takes \(b = 16\). The limit is \(\frac{b^{2}}{2}\).
+      trap: inner-derivative
+  explanation:
+  - type: paragraph
+    text: 'The bottom goes to 0, so for a finite limit the top must too: \(a = 1\). Using the rule twice gives \(\frac{b^{2}}{2} = 8\).'
+  - type: math-display
+    tex: b = 4, \quad a + b = 5
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_lhospital:s03
+- id: bc-u4-lhospital-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student writes \(\lim_{x \to 0} \frac{x + \cos x}{x + 2} = \lim_{x \to 0} \frac{1 - \sin x}{1}\).
+  - type: paragraph
+    text: Which is correct?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The rule may not be used here, and the limit is \(\frac{1}{2}\).
+      feedback: The top goes to 1 and the bottom to 2, so the value is found directly.
+    - id: b
+      correct: false
+      trap: not-top-and-bottom
+      content:
+      - type: paragraph
+        text: The rule may not be used here, and the limit is \(1\).
+      feedback: 'The rule does not apply, so put 0 into the first quotient: \(\frac{1}{2}\).'
+    - id: c
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: The rule may be used here, and the limit is \(\frac{1}{2}\).
+      feedback: The top does not go to 0, so this is not 0/0.
+    - id: d
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: The rule may be used here, and the limit is \(1\).
+      feedback: The top does not go to 0, so this is not 0/0.
+  explanation:
+  - type: paragraph
+    text: At 0 the top is 1 and the bottom is 2. This is not indeterminate, so the limit is \(\frac{1}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_lhospital:s04
+- id: bc-u4-lhospital-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\lim_{x \to \pi} \frac{\sin x}{x - \pi}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      feedback: \(\cos \pi = -1\).
+      trap: inner-derivative
+    - value: '0'
+      feedback: Top and bottom are both 0 there. Differentiate them.
+      trap: form-not-checked
+  explanation:
+  - type: paragraph
+    text: The form is 0/0, and the rule gives \(\frac{\cos x}{1}\), which is \(-1\) at \(\pi\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u4_lhospital:s05
+- id: bc-u4-lhospital-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The functions \(f\) and \(g\) are differentiable, both grow without bound as \(x \to \infty\), and \(\lim_{x \to \infty} \frac{f'(x)}{g'(x)}\) does not exist.
+  - type: paragraph
+    text: What does this show about \(\lim_{x \to \infty} \frac{f(x)}{g(x)}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Nothing: the limit may or may not exist.'
+      feedback: The rule only speaks when the limit of \(\frac{f'}{g'}\) exists or is infinite.
+    - id: b
+      correct: false
+      trap: not-top-and-bottom
+      content:
+      - type: paragraph
+        text: It does not exist either.
+      feedback: 'Take \(f(x) = x + \sin x\) and \(g(x) = x\): the quotient tends to 1.'
+    - id: c
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: It is infinite.
+      feedback: 'Take \(f(x) = x + \sin x\) and \(g(x) = x\): the quotient tends to 1.'
+    - id: d
+      correct: false
+      trap: steps-miscounted
+      content:
+      - type: paragraph
+        text: It is 0.
+      feedback: 'Take \(f(x) = x + \sin x\) and \(g(x) = x\): the quotient tends to 1.'
+  explanation:
+  - type: paragraph
+    text: 'The rule goes one way: from a limit of \(\frac{f''}{g''}\) to the same limit of \(\frac{f}{g}\). With \(f(x) = x + \sin x\) and \(g(x) = x\), \(\frac{f''}{g''} = 1 + \cos x\) has no limit, while \(\frac{f}{g}\) tends to 1.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
