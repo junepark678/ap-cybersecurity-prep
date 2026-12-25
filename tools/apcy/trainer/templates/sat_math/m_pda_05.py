@@ -1111,6 +1111,150 @@ def solve_chances(q: Printed):
     return _solve_not(story, question)
 
 
+# -- checks of the hand-written questions ------------------------------------------
+
+
+def _words_of(q) -> str:
+    return " ".join(plain_text([b]) for b in q.stem if b["type"] == "paragraph")
+
+
+def _summer(q) -> Fraction:
+    """s01: one card for each student, by the bars."""
+    spring, summer, autumn, winter = map(
+        int,
+        _match(
+            r"The vertical axis is the number of students, from 0 to 14\. The bars show Spring N, "
+            r"Summer N, Autumn N and Winter N\.",
+            q.stem[0]["long_description"],
+        ).groups(),
+    )
+    _match(
+        r"One of these students is chosen at random\. What is the probability that the student’s "
+        r"favorite season is summer\?",
+        _words_of(q),
+    )
+    cards = ["spring"] * spring + ["summer"] * summer + ["autumn"] * autumn + ["winter"] * winter
+    return Fraction(cards.count("summer"), len(cards))
+
+
+def _multiples(q) -> Fraction:
+    """s02: the numbers are gone through one by one."""
+    low, high, yes, no = map(
+        int,
+        _match(
+            r"A whole number from N to N is chosen at random\. What is the probability that it is "
+            r"a multiple of N but not a multiple of N\?",
+            _words_of(q),
+        ).groups(),
+    )
+    numbers = range(low, high + 1)
+    return Fraction(sum(1 for k in numbers if k % yes == 0 and k % no), len(numbers))
+
+
+def _passed(q) -> str:
+    """s03: the two shares from the table; the option must name the group with the larger one."""
+    _match(
+        r"Students prepared for a test in one of two ways\. The table shows how many passed\. A "
+        r"student is chosen at random from each group\. Which group gives the greater probability "
+        r"of choosing a student who passed\?",
+        _words_of(q),
+    )
+    (table,) = [b for b in q.stem if b["type"] == "table"]
+    shares = {row[0]: Fraction(int(row[1]), int(row[1]) + int(row[2])) for row in table["rows"]}
+    best = max(shares, key=shares.get)
+    if len(set(shares.values())) != 2:
+        raise ValueError("equal shares")
+    (found,) = [
+        ident
+        for ident, content in q.options.items()
+        if plain_text(content).startswith(f"The {best.lower()}, because ")
+        and "a greater share than" in plain_text(content)
+    ]
+    return found
+
+
+def _neither(q) -> Fraction:
+    """s04: eighty people are laid out and marked."""
+    total, one, two, both = map(
+        int,
+        _match(
+            r"Of N people at a community center, N play an instrument, N play a sport, and N do "
+            r"both\. One of the \d+ is chosen at random\. What is the probability that the person "
+            r"does neither\?",
+            _words_of(q),
+        ).groups(),
+    )
+    music = set(range(one))
+    sport = set(range(one - both, one - both + two))
+    if len(music & sport) != both or max(music | sport) >= total:
+        raise ValueError("the counts cannot be")
+    return Fraction(total - len(music | sport), total)
+
+
+def _walkers(q) -> Fraction:
+    """s05: three hundred students, sorted."""
+    bus, seniors = map(
+        int,
+        _match(
+            r"At a school, N% of the students ride a bus, and one third of those who ride a bus "
+            r"are seniors\. Seniors are N% of all the students\. What fraction of the students who "
+            r"do not ride a bus are seniors\?",
+            _words_of(q),
+        ).groups(),
+    )
+    riders = 300 * bus // 100
+    all_seniors = 300 * seniors // 100
+    return Fraction(all_seniors - riders // 3, 300 - riders)
+
+
+def _positive(q) -> Fraction:
+    """s06: the people are listed with what they have and how they tested."""
+    total, have, true_positive, false_positive = map(
+        _f,
+        _match(
+            r"Of N people tested for a condition, N have it\. The test comes out positive for N of "
+            r"the people who have it and for N of the people who do not\. One of the people whose "
+            r"test came out positive is chosen at random\. What is the probability that this "
+            r"person has the condition\?",
+            _words_of(q),
+        ).groups(),
+    )
+    people = [(k < have, k < true_positive) for k in range(int(have))]
+    people += [(False, k < false_positive) for k in range(int(total - have))]
+    positive = [has for has, tested in people if tested]
+    return Fraction(sum(positive), len(positive))
+
+
+def _whole_chips(q) -> str:
+    """s07: a total works when some whole number of red chips makes the probability."""
+    top, bottom = map(
+        int,
+        _match(
+            r"A bag holds only red and blue chips\. The probability that a chip chosen at random "
+            r"is red is \\\(\\frac\{N\}\{N\}\\\)\. Which of these could be the total number of "
+            r"chips in the bag\?",
+            _words_of(q),
+        ).groups(),
+    )
+    target = Fraction(top, bottom)
+
+    def possible(total: int) -> bool:
+        return any(Fraction(red, total) == target for red in range(total + 1))
+
+    (found,) = [i for i, content in q.options.items() if possible(int(plain_text(content)))]
+    return found
+
+
+CHECKS = {
+    "s01": _summer,
+    "s02": _multiples,
+    "s03": _passed,
+    "s04": _neither,
+    "s05": _walkers,
+    "s06": _positive,
+    "s07": _whole_chips,
+}
+
 TEMPLATES = [
     Template(
         "t1",
