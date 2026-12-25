@@ -1,0 +1,8 @@
+schema_version: 1
+id: touch
+kind: function-graph
+title: Graph of a parabola
+window: {x: [-2, 4], y: [-3, 7]}
+grid: {step: 1}
+curves:
+  - {id: curve, expr: 'x^2-2*x-1', domain: [-2, 4]}
