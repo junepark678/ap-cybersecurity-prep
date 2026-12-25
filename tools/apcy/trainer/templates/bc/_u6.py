@@ -8,15 +8,27 @@ choices differ by more than a constant.
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Callable
 from fractions import Fraction
+from pathlib import Path
 from random import Random
 
 import mpmath
 
 from apcy.trainer import distract, mathread, mathwrite
-from apcy.trainer.template import Printed, Reject, as_blocks, formulas, math, plain_text
+from apcy.trainer.template import (
+    Draft,
+    Printed,
+    Reject,
+    as_blocks,
+    formulas,
+    math,
+    paragraph,
+    plain_text,
+)
+from apcy.trainer.templates.bc._shared import drawn, typed
 
 INTEGRAL_IS = "Which of these is this integral?"
 EQUAL_TO = "Which integral is equal to this one?"
@@ -115,7 +127,12 @@ def visible(tex: str) -> int:
 
 
 def square(
-    rng: Random, value: Fraction, right: Callable, constants: list, shapes: list
+    rng: Random,
+    value: Fraction,
+    right: Callable,
+    constants: list,
+    shapes: list,
+    weak: tuple = (),
 ) -> tuple[str, list]:
     """The key and three slips as a 2 by 2: a right or wrong constant with a right or wrong form.
 
@@ -123,6 +140,7 @@ def square(
     ``constants`` are wrong ``(value, words, trap)`` and ``shapes`` wrong ``(form, words, trap)``.
     Whether the wrong constant is the larger or the smaller one is drawn first, and so is whether
     the wrong form prints longer or shorter, so that neither size nor length points at the key.
+    A form whose words are in ``weak`` can be dropped at sight, so only one option shows it.
     """
     key = right(value)
     wrong = [row for row in constants if Fraction(row[0]) != value]
@@ -142,12 +160,29 @@ def square(
     wanted = 1 if pick < 0.4 else -1 if pick < 0.8 else 0
     lengths = [(row, visible(row[0](value)) - visible(key)) for row in shapes]
     fitting = [row for row, more in lengths if (more > 0) - (more < 0) == wanted]
-    form, form_words, form_trap = rng.choice(fitting or shapes)
-    mistakes = [
-        (right(constant), words, trap),
-        (form(value), form_words, form_trap),
-        (form(constant), f"{form_words} {words}", form_trap),
-    ]
+    chosen = rng.choice(fitting or shapes)
+
+    def alone(row) -> tuple:
+        return (row[0](value), row[1], row[2])
+
+    def with_constant(row) -> tuple:
+        return (row[0](constant), f"{row[1]} {words}", row[2])
+
+    slipped = (right(constant), words, trap)
+    if chosen[1] not in weak:
+        mistakes = [slipped, alone(chosen), with_constant(chosen)]
+    else:
+        strong = [row for row in shapes if row[1] not in weak]
+        if not strong:
+            raise Reject("only forms that can be dropped at sight")
+        other = rng.choice(strong)
+        # One weak option at most. The form shown twice is the right one or another one, so
+        # that neither the repeated form nor the single one marks the key.
+        if rng.random() < 0.5:
+            first, second = (other, chosen) if rng.random() < 0.5 else (chosen, other)
+            mistakes = [slipped, alone(first), with_constant(second)]
+        else:
+            mistakes = [alone(other), with_constant(other), with_constant(chosen)]
     if len({key, *(row[0] for row in mistakes)}) != 4:
         raise Reject("two options alike")
     return key, mistakes
@@ -172,6 +207,126 @@ def unmarked(rng: Random, key: str, wrong: list) -> None:
         scores = rule(blocks)
         if scores[0] == max(scores) and min(scores) != max(scores) and rng.random() < 0.5:
             raise Reject("the key stands out")
+
+
+# -- graphs that hand-written questions print ----------------------------------
+
+_CONTENT = Path(__file__).resolve().parents[5] / "trainer" / "content" / "bc"
+_X_TICK = re.compile(r'<text x="([\d.]+)" y="[\d.]+">(−?\d+)</text>')
+_Y_TICK = re.compile(r'<text x="[\d.]+" y="([\d.]+)" text-anchor="end">(−?\d+)</text>')
+_CURVE = re.compile(r'<polyline class="curve" points="([^"]+)"')
+
+
+def _scale(ticks: list) -> Callable:
+    """Pixels to values, from two tick labels other than 0."""
+    pairs = [(float(at), int(text.replace("−", "-"))) for at, text in ticks]
+    pairs = [(at, value) for at, value in pairs if value]
+    (at_a, a), (at_b, b) = pairs[0], pairs[-1]
+    return lambda pixel: a + (b - a) * (pixel - at_a) / (at_b - at_a)
+
+
+def read_graph(skill: str, block: dict) -> tuple:
+    """The function a printed figure draws, read from the SVG itself, and its corners."""
+    raw = (_CONTENT / skill / block["src"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != block["sha256"]:
+        raise ValueError("the figure is not the one printed")
+    svg = raw.decode()
+    across = _scale(_X_TICK.findall(svg))
+    # A y label sits 4 pixels under its grid line.
+    up = _scale([(float(at) - 4, text) for at, text in _Y_TICK.findall(svg) if text != "0"])
+    corners = [
+        (round(across(float(x)), 6), round(up(float(y)), 6))
+        for x, y in (pair.split(",") for pair in _CURVE.search(svg)[1].split())
+    ]
+    described = re.findall(r"\((−?\d+), (−?\d+)\)", block["long_description"])
+    if corners != [tuple(float(v.replace("−", "-")) for v in pair) for pair in described]:
+        raise ValueError("the description and the drawing differ")
+
+    def f(t):
+        for (x0, y0), (x1, y1) in zip(corners, corners[1:]):
+            if x0 <= t <= x1:
+                return y0 + (y1 - y0) * (t - x0) / mpmath.mpf(x1 - x0)
+        raise ValueError("outside the graph")
+
+    return f, [mpmath.mpf(x) for x, _ in corners]
+
+
+def graph_area(f, xs: list, start, end):
+    """The integral of a drawn graph, split at its corners."""
+    if start > end:
+        return -graph_area(f, xs, end, start)
+    cuts = [start, *(x for x in xs if start < x < end), end]
+    return mpmath.quad(f, cuts) if len(cuts) > 1 else mpmath.mpf(0)
+
+
+# -- drafts -----------------------------------------------------------------
+
+
+def by_level(rng: Random, levels: dict, level: str) -> Draft:
+    """One of a level's families, each redrawn until it gives a question."""
+    return drawn(levels[level], rng, level)
+
+
+def definite(low, high, body: str, variable: str = "x") -> str:
+    return rf"\int_{{{low}}}^{{{high}}} {body}\,d{variable}"
+
+
+def options(
+    stem: list, key: str, wrong: list, why: str, steps: list, identity=None, words=False
+) -> Draft:
+    """A choice among formulas in TeX, or among sentences with ``words``: the key and three
+    ``(text, feedback, trap)`` rows."""
+    if len(wrong) != 3 or len({key, *(row[0] for row in wrong)}) != 4:
+        raise Reject("two options alike")
+    stem = [paragraph(block) if isinstance(block, str) else block for block in stem]
+    show = (lambda text: [paragraph(text)]) if words else math
+    return Draft(
+        stem=stem,
+        answer=distract.choices(key, wrong, why=why, show=show),
+        explanation=steps,
+        identity=identity or plain_text(stem),
+    )
+
+
+def three(rng: Random, key: str, pool: list) -> list:
+    """Three different wrong rows from a pool of ``(text, feedback, trap)``."""
+    seen, rows = {key}, []
+    for row in rng.sample(pool, len(pool)):
+        if row[0] not in seen:
+            seen.add(row[0])
+            rows.append(row)
+    if len(rows) < 3:
+        raise Reject("fewer than three different slips")
+    return rows[:3]
+
+
+def seldom(rng: Random, key: str, wrong: list, *rules: str, odds: float = 0.65) -> None:
+    """Refuses, more often than not, a draw whose key is picked by one of these rules of guessing:
+    ``longest``, ``shared`` (most in common with the others) or ``number`` (the largest one)."""
+    scores = {
+        "longest": distract.lengths,
+        "shared": distract.sharing,
+        "number": distract.largest_numbers,
+    }
+    blocks = [
+        [paragraph(text) if " " in text and "\\(" in text else math(text)] for text in (key, *wrong)
+    ]
+    for rule in rules:
+        found = scores[rule](blocks)
+        if found[0] == max(found) > min(found) and rng.random() < odds:
+            raise Reject("the key stands out")
+
+
+def value_typed(
+    stem: list, key, mistakes: list, steps: list, *, printed: str = "", identity=None
+) -> Draft:
+    """A typed number that is small enough to type, that no slip gives and that the question does
+    not print."""
+    key = Fraction(key)
+    if key.denominator > 60 or abs(key) > 500:
+        raise Reject("an awkward value")
+    unread(key, printed, mistakes)
+    return typed(stem, key, mistakes, steps, identity=identity)
 
 
 # -- solving ----------------------------------------------------------------

@@ -9,11 +9,8 @@ their checks read the printed figure.
 
 from __future__ import annotations
 
-import hashlib
 import re
-from collections.abc import Callable
 from fractions import Fraction
-from pathlib import Path
 from random import Random
 
 import mpmath
@@ -31,7 +28,7 @@ from apcy.trainer.template import (
     table,
 )
 from apcy.trainer.templates.bc._shared import drawn, nonzero, operand, typed, work
-from apcy.trainer.templates.bc._u6 import unread, when_asked
+from apcy.trainer.templates.bc._u6 import read_graph, unread, when_asked
 
 SKILL = "bc-u6-accumulation-function"
 AUTHOR = "sonnet-5.6"
@@ -412,11 +409,91 @@ def _greatest_value(rng: Random) -> Draft:
     )
 
 
+H_IS = {
+    "x": r"h(x) = x\,g(x)",
+    "square": r"h(x) = x^{2} g(x)",
+    "over": r"h(x) = \frac{g(x)}{x}",
+}
+
+
+def _product_value(rng: Random) -> Draft:
+    """h'(c) for a product or quotient with g, whose value and derivative both come from f."""
+    kind = rng.choice(("x", "x", "square", "over", "over"))
+    step = rng.choice((1, 2))
+    points = [step * i for i in range(5)]
+    values = _piece_values(rng, 5)
+    last = rng.choice((2, 3, 4))
+    c = points[last]
+    here = values[last]
+    area = sum(_areas(points[: last + 1], values[: last + 1]))
+    if not here or not area or min(values[: last + 1]) >= 0 or max(values[: last + 1]) <= 0:
+        raise Reject("the signed area needs both signs")
+    not_f = rf"\(g({c})\) is the area up to {c}, not the value \(f({c})\)."
+    if kind == "over":
+        top = c * here - area
+        key = Fraction(top, c * c)
+        mistakes = [
+            (
+                -key,
+                "The quotient rule starts with the bottom times the derivative of the top.",
+                CHAIN,
+            ),
+            (here, "The derivative of a quotient is not the quotient of the derivatives.", CHAIN),
+            (Fraction(c * here + area, c * c), "The two terms of the top are subtracted.", CHAIN),
+            (Fraction(top, c), "The bottom of the quotient rule is squared.", CHAIN),
+            (Fraction(c * here - here, c * c), not_f, VALUE_FOR),
+        ]
+        rule = rf"h'({c}) = \frac{{{c}g'({c}) - g({c})}}{{{c}^{{2}}}}"
+    else:
+        power = 1 if kind == "x" else 2
+        front, back = c**power, power * c ** (power - 1)
+        key = Fraction(back * area + front * here)
+        mistakes = [
+            (
+                front * here,
+                r"The product rule has two terms: the one with \(g\) is missing.",
+                CHAIN,
+            ),
+            (
+                back * here,
+                "The derivative of a product is not the product of the derivatives.",
+                CHAIN,
+            ),
+            (back * area, r"The term with \(g' = f\) is missing.", CHAIN),
+            (front * area, rf"This is \(h({c})\), not its derivative.", VALUE_FOR),
+            (back * here + front * here, not_f, VALUE_FOR),
+        ]
+        first = rf"g({c})" if kind == "x" else mathwrite.term(back, f"g({c})")
+        rule = rf"h'({c}) = {first} + {mathwrite.term(front, f'f({c})')}"
+    different = {key, *(Fraction(row[0]) for row in mistakes)}
+    if key.denominator > 16 or abs(key) > 200 or len(different) < 4:
+        raise Reject("an awkward value")
+    return _typed(
+        [
+            paragraph(LINEAR_F),
+            _f_table(points, values),
+            math(_g(0, "x", "f(t)"), display=True),
+            math(H_IS[kind], display=True),
+            paragraph(rf"What is \(h'({c})\)?"),
+        ],
+        key,
+        mistakes,
+        work(
+            r"Differentiate h first; then \(g'\) is f from the table and g is an area.",
+            rule,
+            rf"g({c}) = {_sum(_areas(points[: last + 1], values[: last + 1]))} = {_num(area)}, "
+            rf"\quad f({c}) = {here}",
+            rf"h'({c}) = {_num(key)}",
+        ),
+    )
+
+
 def draw_typed(rng: Random, level: str) -> Draft:
     families = {
         "easy": (_derivative_formula, _table_value),
         "medium": (_backwards, _chain_value),
-        "hard": (_two_limits_value, _greatest_value),
+        # Both limits moving is one question in four.
+        "hard": (_two_limits_value, _greatest_value, _product_value, _product_value),
     }[level]
     return drawn(families, rng, level)
 
@@ -663,11 +740,183 @@ def _derivative_choice(rng: Random) -> Draft:
     )
 
 
+def _order(rng: Random) -> Draft:
+    """Which of three values of g is the greatest or least, from the signs of f alone."""
+    a = rng.randint(-5, 3)
+    b = a + rng.choice((1, 2, 3, 4))
+    c = b + rng.choice((1, 2, 3, 4))
+    lower = rng.randint(-5, 5)
+    signs = (rng.choice((1, -1)), rng.choice((1, -1)))
+    greatest = rng.random() < 0.5
+    # How g runs through a, b and c, seen from the sign of f.
+    want = 1 if greatest else -1
+    first, second = (sign * want for sign in signs)
+    if (first, second) == (1, 1):
+        best = c
+    elif (first, second) == (-1, -1):
+        best = a
+    elif (first, second) == (1, -1):
+        best = b
+    else:
+        best = None
+    word = "greatest" if greatest else "least"
+    named = ["positive" if sign > 0 else "negative" for sign in signs]
+    runs = ["rises" if sign > 0 else "falls" for sign in signs]
+    course = rf"\(g\) {runs[0]} from {a} to {b} and {runs[1]} from {b} to {c}"
+    undecided = f"The signs of f do not decide which is {word}."
+
+    def says(point: int) -> str:
+        return rf"\(g({point})\) is the {word}."
+
+    options = {point: says(point) for point in (a, b, c)} | {None: undecided}
+    why_not = (
+        f"{course}, so the areas would be needed."
+        if best is None
+        else rf"{course}, so \(g({best})\) is the {word}."
+    )
+    wrong = [
+        (text, f"{course}, so the signs settle it." if point is None else why_not, VALUE_FOR)
+        for point, text in options.items()
+        if point != best
+    ]
+    stem = [
+        paragraph(r"The function \(f\) is continuous, with the signs in the table."),
+        table(
+            [r"\(x\)", rf"\({a} < x < {b}\)", rf"\({b} < x < {c}\)"],
+            [[r"\(f(x)\)", *named]],
+        ),
+        math(_g(lower, "x", "f(t)"), display=True),
+        paragraph(rf"Which statement about \(g({a})\), \(g({b})\) and \(g({c})\) is true?"),
+    ]
+    return Draft(
+        stem=stem,
+        answer=distract.choices(
+            options[best], wrong, why=why_not, show=lambda text: [paragraph(text)]
+        ),
+        explanation=work(
+            f"g' = f, so g rises where f is positive and falls where it is negative: {course}.",
+            r"g'(x) = f(x)",
+        ),
+        identity=f"{word} {a} {b} {c} {signs}",
+    )
+
+
+def _spans(*parts) -> str:
+    """``x < -2`` or ``0 < x < 2`` for (low, high) pairs, None at an open end."""
+    out = []
+    for low, high in parts:
+        if low is None:
+            out.append(rf"\(x < {high}\)")
+        elif high is None:
+            out.append(rf"\(x > {low}\)")
+        else:
+            out.append(rf"\({low} < x < {high}\)")
+    return " or ".join(out)
+
+
+def _moving_top(rng: Random) -> Draft:
+    """Where g rises or falls when the chain factor, or its absence, decides the answer."""
+    kind = rng.choice(("square",) * 4 + ("inside",) * 3 + ("cube",) * 3)
+    k = rng.choice((1, 2, 3))
+    turn = rng.choice((1, -1))  # -1: the integrand is written the other way round
+    ask = rng.choice(("increasing", "decreasing"))
+    up = turn == (1 if ask == "increasing" else -1)
+    lower = rng.randint(-3, 3)
+    root = {"square": k * k, "inside": k * k, "cube": k**3}[kind]
+    term = "t^{2}" if kind == "inside" else "t"
+    body = f"{term} - {root}" if turn > 0 else f"{root} - {term}"
+    upper = {"square": "x^{2}", "inside": "x", "cube": "x^{3}"}[kind]
+    integrand = rf"\left({body}\right)"
+
+    # The two shapes of the answer to each kind of question: where g' > 0 and where g' < 0.
+    three = (_spans((-k, 0), (k, None)), _spans((None, -k), (0, k)))
+    two = (_spans((None, -k), (k, None)), _spans((-k, k)))
+    one = (_spans((k, None)), _spans((None, k)))
+    at = 0 if up else 1
+    turned = "Every sign is turned: check the sign of g' at one point."
+    if kind == "square":
+        key = three[at]
+        wrong = [
+            (three[1 - at], turned),
+            (two[at], r"The factor \(2x\) of the chain rule is missing: it is negative for x < 0."),
+            (two[1 - at], r"The factor \(2x\) is missing, and the signs are turned."),
+            (
+                one[0] if up else _spans((0, k)),
+                r"This takes x to be positive. For negative x the factor \(2x\) turns the sign.",
+            ),
+        ]
+        if k != 1:
+            wrong.append(
+                (
+                    _spans((root, None)) if up else _spans((None, root)),
+                    r"\(f\) is taken at \(x^{2}\), not at x.",
+                )
+            )
+        rate = rf"g'(x) = 2x\left({body.replace('t', 'x^{2}')}\right)"
+    elif kind == "inside":
+        key = two[at]
+        wrong = [
+            (two[1 - at], turned),
+            (three[at], r"There is no factor \(2x\): the upper limit is x."),
+            (three[1 - at], r"There is no factor \(2x\), and the signs are turned."),
+            (
+                one[0] if up else _spans((0, k)),
+                rf"\(x^{{2}} - {root}\) has one sign at x and at -x: the negative side is lost.",
+            ),
+        ]
+        if k != 1:
+            wrong.append(
+                (
+                    _spans((root, None)) if up else _spans((None, root)),
+                    rf"\(x^{{2}} = {root}\) at \(x = \pm {k}\), not at {root}.",
+                )
+            )
+        rate = rf"g'(x) = {body.replace('t', 'x')}"
+    else:
+        key = one[at]
+        wrong = [
+            (one[1 - at], turned),
+            (
+                _spans((None, 0), (k, None)) if up else _spans((0, k)),
+                r"The chain factor is \(3x^{2}\), which is never negative.",
+            ),
+            (two[at], rf"\(x^{{3}} = {root}\) only at \(x = {k}\): an odd power keeps the sign."),
+        ]
+        if k != 1:
+            wrong.append(
+                (
+                    _spans((root, None)) if up else _spans((None, root)),
+                    r"\(f\) is taken at \(x^{3}\), not at x.",
+                )
+            )
+        rate = rf"g'(x) = 3x^{{2}}\left({body.replace('t', 'x^{3}')}\right)"
+    wrong = rng.sample(wrong, 3)
+    shared = distract.sharing([[paragraph(text)] for text in (key, *(row[0] for row in wrong))])
+    if shared[0] == max(shared) > min(shared) and rng.random() < 0.6:
+        raise Reject("the key shares most with the others")
+    g = _g(lower, upper, integrand)
+    stem = [math(g, display=True), paragraph(rf"On which of these is \(g\) {ask}?")]
+    return Draft(
+        stem=stem,
+        answer=distract.choices(
+            key,
+            [(text, words, CHAIN) for text, words in wrong],
+            why=rf"Here \(g'\) is {'positive' if ask == 'increasing' else 'negative'}.",
+            show=lambda text: [paragraph(text)],
+        ),
+        explanation=work(
+            "Differentiate g with the upper limit's derivative, then find the sign.",
+            rate,
+        ),
+        identity=f"{kind} {k} {turn} {ask}",
+    )
+
+
 def draw_choice(rng: Random, level: str) -> Draft:
     families = {
-        "easy": (_shape,),
+        "easy": (_shape, _order),
         "medium": (_extreme, _shape_back),
-        "hard": (_derivative_choice,),
+        "hard": (_derivative_choice, _moving_top),
     }[level]
     return drawn(families, rng, level)
 
@@ -714,10 +963,30 @@ def _area(f, xs: list, start, end):
     return mpmath.quad(f, cuts) if len(cuts) > 1 else mpmath.mpf(0)
 
 
+def _rate_of_h(f, xs: list, stem: list, at: int) -> mpmath.mpf:
+    """h' at a point, by the difference of h on each side, with g as an area."""
+    found = _BOUNDS.fullmatch(stem[2]["tex"])
+    if found is None or found[2] != "x" or found[3] != "f(t)":
+        raise ValueError("a g this does not know")
+    base = int(found[1])
+    with mpmath.workdps(40):
+        h = {
+            H_IS["x"]: lambda x: x * _area(f, xs, base, x),
+            H_IS["square"]: lambda x: x * x * _area(f, xs, base, x),
+            H_IS["over"]: lambda x: _area(f, xs, base, x) / x,
+        }[stem[3]["tex"]]
+        step = mpmath.mpf(10) ** -15
+        # One side only at the last entry, where the table stops.
+        right = at + step if at < xs[-1] else mpmath.mpf(at)
+        return (h(right) - h(at - step)) / (right - (at - step))
+
+
 def solve_typed(q: Printed) -> mpmath.mpf:
     question = plain_text([q.stem[-1]])
     if plain_text(q.stem[:1]) == plain_text([paragraph(LINEAR_F)]):
         f, xs = _table_f(q.stem[1])
+        if asked := re.fullmatch(r"What is \\\(h'\((\d+)\)\\\)\?", question):
+            return _rate_of_h(f, xs, q.stem, int(asked[1]))
         found = _BOUNDS.fullmatch(q.stem[2]["tex"])
         if found is None or found[2] != "x" or found[3] != "f(t)":
             raise ValueError("a g this does not know")
@@ -788,6 +1057,39 @@ def _solve_shape(q: Printed, kind: str) -> list[str]:
     return right
 
 
+def _solve_order(q: Printed, points: list) -> list[str]:
+    """Tries every statement on functions with the printed signs and very different sizes."""
+    _, signs_row = q.stem[1]["columns"], q.stem[1]["rows"][0]
+    signs = [{"positive": 1, "negative": -1}[word] for word in signs_row[1:]]
+    a, b, c = points
+    found = []
+    for sizes in ((1, 1), (1, 20), (20, 1)):
+        areas = [mpmath.mpf(0)]
+        for (low, high), sign, size in zip(((a, b), (b, c)), signs, sizes):
+            piece = mpmath.quad(
+                lambda t, low=low, high=high, sign=sign, size=size: (
+                    sign * size * mpmath.sin(mpmath.pi * (t - low) / (high - low))
+                ),
+                [low, high],
+            )
+            areas.append(areas[-1] + piece)
+        found.append(dict(zip(points, areas)))
+    right = []
+    for name, content in q.options:
+        said = plain_text(content)
+        claim = re.fullmatch(r"\\\(g\((-?\d+)\)\\\) is the (greatest|least)\.", said)
+        if claim:
+            pick = max if claim[2] == "greatest" else min
+            if all(pick(values, key=values.get) == int(claim[1]) for values in found):
+                right.append(name)
+            continue
+        word = re.fullmatch(r"The signs of f do not decide which is (greatest|least)\.", said)[1]
+        pick = max if word == "greatest" else min
+        if len({pick(values, key=values.get) for values in found}) > 1:
+            right.append(name)
+    return right
+
+
 def solve_choice(q: Printed):
     question = plain_text([q.stem[-1]])
     if question == plain_text([paragraph(WHICH_DERIVATIVE)]):
@@ -805,6 +1107,12 @@ def solve_choice(q: Printed):
             if all(mathread.close(expr(x=p), t) for p, t in zip(points, truth)):
                 right.append(name)
         return right
+    if asked := re.fullmatch(
+        r"Which statement about \\\(g\((-?\d+)\)\\\), \\\(g\((-?\d+)\)\\\) and "
+        r"\\\(g\((-?\d+)\)\\\) is true\?",
+        question,
+    ):
+        return _solve_order(q, [int(n) for n in asked.groups()])
     shape = re.fullmatch(
         r"On which of these is (?:\\\(g\\\) (increasing|decreasing)"
         r"|the graph of \\\(g\\\) (concave up|concave down))\?",
@@ -858,49 +1166,10 @@ TEMPLATES = [
 
 # -- machine checks of the hand-written questions ----------------------------
 
-_CONTENT = Path(__file__).resolve().parents[5] / "trainer" / "content" / "bc" / SKILL
-_X_TICK = re.compile(r'<text x="([\d.]+)" y="[\d.]+">(−?\d+)</text>')
-_Y_TICK = re.compile(r'<text x="[\d.]+" y="([\d.]+)" text-anchor="end">(−?\d+)</text>')
-_CURVE = re.compile(r'<polyline class="curve" points="([^"]+)"')
-
-
-def _scale(ticks: list) -> Callable:
-    """Pixels to values, from two tick labels other than 0."""
-    pairs = [(float(at), int(text.replace("−", "-"))) for at, text in ticks]
-    pairs = [(at, value) for at, value in pairs if value]
-    (at_a, a), (at_b, b) = pairs[0], pairs[-1]
-    return lambda pixel: a + (b - a) * (pixel - at_a) / (at_b - at_a)
-
-
-def _figure(block: dict) -> tuple:
-    """The function a printed figure draws, read from the SVG itself, and its corners."""
-    raw = (_CONTENT / block["src"]).read_bytes()
-    if hashlib.sha256(raw).hexdigest() != block["sha256"]:
-        raise ValueError("the figure is not the one printed")
-    svg = raw.decode()
-    across = _scale(_X_TICK.findall(svg))
-    # A y label sits 4 pixels under its grid line.
-    up = _scale([(float(at) - 4, text) for at, text in _Y_TICK.findall(svg) if text != "0"])
-    corners = [
-        (round(across(float(x)), 6), round(up(float(y)), 6))
-        for x, y in (pair.split(",") for pair in _CURVE.search(svg)[1].split())
-    ]
-    described = re.findall(r"\((−?\d+), (−?\d+)\)", block["long_description"])
-    if corners != [tuple(float(v.replace("−", "-")) for v in pair) for pair in described]:
-        raise ValueError("the description and the drawing differ")
-
-    def f(t):
-        for (x0, y0), (x1, y1) in zip(corners, corners[1:]):
-            if x0 <= t <= x1:
-                return y0 + (y1 - y0) * (t - x0) / mpmath.mpf(x1 - x0)
-        raise ValueError("outside the graph")
-
-    return f, [mpmath.mpf(x) for x, _ in corners]
-
 
 def _g_of(q) -> tuple:
     """f, the corners and g(x) = the integral from 0 of the graph printed first."""
-    f, xs = _figure(q.stem[0])
+    f, xs = read_graph(SKILL, q.stem[0])
     return f, xs, lambda x: _area(f, xs, 0, x)
 
 
@@ -970,6 +1239,18 @@ def _s06(q) -> str:
     return _one(right)
 
 
+def _s08(q) -> mpmath.mpf:
+    """The greatest of g(x) - x over the corners and over where the graph crosses height 1."""
+    if q.stem[2]["tex"] != "h(x) = g(x) - x":
+        raise ValueError("an h this does not know")
+    f, xs, g = _g_of(q)
+    candidates = list(xs)
+    for left, right in zip(xs, xs[1:]):
+        if (f(left) - 1) * (f(right) - 1) < 0:
+            candidates.append(left + (1 - f(left)) * (right - left) / (f(right) - f(left)))
+    return max(g(x) - x for x in candidates)
+
+
 def _s07(q) -> str:
     """Tries both claims of each option on three positive decreasing functions."""
     examples = (
@@ -1009,4 +1290,5 @@ CHECKS = {
     "s05": when_asked(r"What is \(h''(1)\)?", _s05),
     "s06": when_asked(r"Which line is tangent to the graph of \(g\) where \(x = 4\)?", _s06),
     "s07": when_asked("Which must be true?", _s07),
+    "s08": when_asked(r"What is the greatest value of \(h(x)\) for \(0 \le x \le 8\)?", _s08),
 }

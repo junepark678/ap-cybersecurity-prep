@@ -199,7 +199,7 @@ items:
     check: {kind: machine, hook: 'bc.u6_accumulation_function:s06'}
   - id: bc-u6-accumulation-function-s07
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: null
@@ -223,3 +223,40 @@ items:
         text: '\(g'' = f\) is decreasing, so the graph of \(g\) is concave down.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u6_accumulation_function:s07'}
+  - id: bc-u6-accumulation-function-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/zigzag.svg
+        sha256: 52a71dd59e2e94420fbb2a3ba8c06004040ff940ba6409ee5e62bd45393507bc
+        alt: 'Graph of f, made of four straight segments for x from 0 to 8.'
+        long_description: 'The horizontal axis x runs from 0 to 8 and the vertical axis from −3 to 3. The graph of f is made of straight segments through the points (0, 1), (2, 3), (4, −3), (6, 1) and (8, −1).'
+        caption: 'The graph of f.'
+      - type: math-display
+        tex: 'g(x) = \int_{0}^{x} f(t)\,dt'
+      - type: math-display
+        tex: 'h(x) = g(x) - x'
+      - type: paragraph
+        text: 'What is the greatest value of \(h(x)\) for \(0 \le x \le 8\)?'
+    answer:
+      kind: numeric
+      accept: ['8/3']
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+        - {value: '5/2', trap: f-for-g, feedback: 'This is \(h(3)\), where \(f = 0\). But \(h''(x) = f(x) - 1\), so \(h\) turns where \(f = 1\).'}
+        - {value: '11/2', trap: f-for-g, feedback: 'This is the greatest value of \(g\). The question is about \(g(x) - x\).'}
+        - {value: '2', trap: f-for-g, feedback: '\(f\) is greatest at 2, but \(h\) keeps rising while \(f\) is above 1.'}
+        - {value: '16/3', feedback: 'This is \(g\) at the right point. Take \(x\) away from it.'}
+    explanation:
+      - type: paragraph
+        text: '\(h''(x) = f(x) - 1\), which changes from positive to negative where the graph of \(f\) comes down through height 1.'
+      - type: math-display
+        tex: 'f(x) = 1 \text{ at } x = \frac{8}{3}, \quad h\left(\frac{8}{3}\right) = \left(4 + \frac{4}{3}\right) - \frac{8}{3} = \frac{8}{3}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_accumulation_function:s08'}

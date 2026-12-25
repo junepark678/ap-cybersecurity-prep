@@ -320,6 +320,7 @@ def _inner_power(rng: Random) -> Draft:
     inside = _inside_of(s, m, c)
     part = _term_x(m)
     kept = "The factor beside the inside belongs to du, so it does not stay in the answer."
+    put_back = "u was put back without its constant."
     front_tex = mathwrite.term(top, front)
 
     if n == -1:
@@ -333,7 +334,7 @@ def _inner_power(rng: Random) -> Draft:
         shapes = [
             (
                 lambda q: scaled(q, rf"\ln\left|{part}\right|"),
-                "u was put back without its constant.",
+                put_back,
                 RULE,
             ),
             (lambda q: scaled(q, part + log), kept, LEFT),
@@ -357,7 +358,7 @@ def _inner_power(rng: Random) -> Draft:
         shapes = [
             (
                 lambda q: power_of(q, "x", m * up),
-                "u was put back without its constant.",
+                put_back,
                 RULE,
             ),
             (lambda q: power_of(q, inside, up, part), kept, LEFT),
@@ -379,7 +380,14 @@ def _inner_power(rng: Random) -> Draft:
     return _choice(
         rng,
         integrand,
-        square(rng, value, right, _constants(value, d, top, d < 0) + extra, shapes),
+        square(
+            rng,
+            value,
+            right,
+            _constants(value, d, top, d < 0) + extra,
+            shapes,
+            weak=(put_back, kept),
+        ),
         rf"With \(u = {inside}\), \({du}\).",
         work(
             "The factor beside the inside is its derivative, up to a constant.",
@@ -609,110 +617,252 @@ def _two(c1, p1, c2, p2, base: str) -> str:
     return f"{first} + {second}"
 
 
-def _two_terms(rng: Random, c1, c2, p1, p2, inside: str, divisors: list, back: str) -> tuple:
-    """A 2 by 2 for an answer in two powers: the sign of the second term, and the division."""
+def _two_terms(rng: Random, c1, c2, p1, p2, inside: str, slips: list, divisors: list) -> tuple:
+    """A 2 by 2 for an answer in two powers: what stands for the constant term of the leftover
+    factor, and what the two powers are divided by.
+
+    ``slips`` are wrong constant terms ``(value, words)`` for ``r`` in ``p·u + r`` and
+    ``divisors`` are ``(first, second(number), words)`` for the two coefficients, the second as
+    a function of the constant term, so that it applies to a wrong one too.
+    """
+    first_top, r = c1[0], c2[0]
+    right1, right2 = first_top / c1[1], r / c2[1]
+    usable = [row for row in slips if row[0] != 0 and row[0] != r]
+    larger = rng.random() < 0.5
+    sided = [row for row in usable if (row[0] > r) == larger]
+    if not sided:
+        raise Reject("no slip on the drawn side")
+    wrong_r, slip_words = rng.choice(sided)
     # Half of the slips keep the first coefficient, so that the smallest one is not the key.
-    keeping = [row for row in divisors if row[0] == c1]
-    changing = [row for row in divisors if row[0] != c1]
-    wrong1, wrong2, words = rng.choice(keeping if rng.random() < 0.65 else changing)
-    if wrong2 * c2 < 0:
-        raise Reject("dividing by -1/2 turns the sign too, so the words about it would be false")
-    sign = f"The sign of the second term is wrong: {back}."
+    keeping = [row for row in divisors if row[0] == right1]
+    changing = [row for row in divisors if row[0] != right1]
+    if rng.random() < 0.65:
+        # Larger or smaller than the right one, drawn first: most slips here make it larger.
+        low = rng.random() < 0.5
+        keeping = [row for row in keeping if (abs(row[1](r)) < abs(right2)) == low] or keeping
+        wrong1, wrong2, words = rng.choice(keeping)
+    else:
+        wrong1, wrong2, words = rng.choice(changing)
 
     def g(one, two) -> str:
         return _two(one, p1, two, p2, inside)
 
-    key = g(c1, c2)
+    key = g(right1, right2)
     mistakes = [
-        (g(c1, -c2), sign, LEFT),
-        (g(wrong1, wrong2), words, RULE),
-        (g(wrong1, -wrong2), f"{words} {sign}", RULE),
+        (g(right1, wrong_r / c2[1]), slip_words, LEFT),
+        (g(wrong1, wrong2(r)), words, RULE),
+        (g(wrong1, wrong2(wrong_r)), f"{words} {slip_words}", RULE),
     ]
     if len({key, *(row[0] for row in mistakes)}) != 4:
         raise Reject("two options alike")
     return key, mistakes
 
 
+def _divisors(one, first, second, n) -> list:
+    """Slips in dividing the two powers. ``one`` stands before the higher power in u, and each
+    second function takes what stands before the lower one."""
+    c1 = one / first
+    return [
+        (one, lambda k: k, "The powers were raised but not divided by."),
+        (first * one, lambda k: k * second, "The new power multiplied: it divides."),
+        (one / second, lambda k: k / n, "Each power was divided by the old power."),
+        (one / second, lambda k: k / first, "The two new powers were swapped."),
+        (c1, lambda k: k, "The second term was not divided by its new power."),
+        (c1, lambda k: k / first, "The second term was divided by the first term's power."),
+        (c1, lambda k: k / n, "The second term was divided by the old power."),
+        (c1, lambda k: k * second, "The second term was multiplied by its new power."),
+    ]
+
+
+def _factor_text(p: int, q: int, x: str = "x") -> str:
+    """``p·x + q`` with a positive term first: 2x + 1, 3 - x, 4u."""
+    head = mathwrite.term(p, x)
+    if not q:
+        return head
+    if p < 0 and q > 0:
+        return f"{q} - {mathwrite.term(-p, x)}"
+    return f"{head} {'+' if q > 0 else '-'} {abs(q)}"
+
+
+def _constant_term(rng: Random, second: Fraction) -> int:
+    """The constant of the leftover factor once it is written in u: either sign."""
+    if rng.random() < 0.25:
+        # A multiple of the new power: the right second term is then short, and the slips long.
+        return rng.choice((-1, 1)) * second.numerator
+    return nonzero(rng, -9, 9)
+
+
 def _leftover(rng: Random) -> Draft:
-    """x is left over after u = the inside, and must be written in u."""
+    """A factor p·x + q is left over after u = the inside, and must be written in u."""
     kind = rng.choice(("power", "power", "root", "root", "under", "square"))
     if kind == "square":
         return _leftover_square(rng)
     a = nonzero(rng, -7, 7)
     n = {"root": HALF, "under": -HALF}.get(kind) or rng.choice((4, 5, 6, 7))
     first, second = n + 2, n + 1
-    if rng.random() < 0.5:
-        # A multiple of the new power: the right second term is then short, and the slips long.
-        a = int(rng.choice((-1, 1)) * second * (2 if second.denominator == 2 else 1))
+    p = rng.choice((1, 1, 1, 2, 3, -1))
+    # x = u - a, so p·x + q = p·u + r with r = q - p·a.
+    r = _constant_term(rng, second)
+    q = r + p * a
+    if abs(q) > 12:
+        raise Reject("a large constant")
     inside = mathwrite.shift("x", -a)
-    c1, c2 = Fraction(1) / first, Fraction(-a) / second
-    divisors = [
-        (1, Fraction(-a), "The powers were raised but not divided by."),
-        (first, -a * second, "Multiplying by the new power is the derivative's step."),
-        (Fraction(1) / second, Fraction(-a) / n, "Each power was divided by the old power."),
-        (Fraction(1) / second, Fraction(-a) / first, "The two new powers were swapped."),
-        (c1, Fraction(-a), "The second term was not divided by its new power."),
-        (c1, Fraction(-a) / first, "The second term was divided by the first term's power."),
-        (c1, Fraction(-a) / n, "The second term was divided by the old power."),
-        (c1, -a * second, "The second term was multiplied by its new power."),
+    leftover = _factor_text(p, q)
+    in_u = _factor_text(p, r, "u")
+    told = rf"In \(u\) the factor \({leftover}\) is \({in_u}\)"
+    slips = [
+        (q, rf"{told}: \(x\) is not \(u\)."),
+        (q + p * a, rf"{told}: \(x = {mathwrite.shift('u', a)}\), with that sign."),
+        (-r, f"{told}: the two numbers were subtracted in the wrong order."),
     ]
-    back = rf"\(x = u {'-' if a > 0 else '+'} {abs(a)}\)"
-    integrand = power_of(1, inside, n, "x")
-    moved = rf"x = {mathwrite.shift('u', a)}"
-    product = rf"\left({mathwrite.shift('u', a)}\right){power_of(1, 'u', n)}"
+    if p != 1:
+        slips.append((q - a, f"{told}: the number in front of x multiplies both terms."))
+    divisors = _divisors(Fraction(p), first, second, n)
+    integrand = power_of(p, inside, n, "x") if not q else rf"\left({leftover}\right)"
+    if q:
+        integrand += power_of(1, inside, n)
+    product = rf"\left({in_u}\right){power_of(1, 'u', n)}"
     if n == -HALF:
-        integrand = frac("x", rf"\sqrt{{{inside}}}")
-        product = frac(mathwrite.shift("u", a), r"\sqrt{u}")
+        integrand = frac(leftover, rf"\sqrt{{{inside}}}")
+        product = frac(in_u, r"\sqrt{u}")
+    moved = rf"x = {mathwrite.shift('u', a)}"
+    c1, c2 = Fraction(p) / first, Fraction(r) / second
     result = _two(c1, first, c2, second, "u")
     return _choice(
         rng,
         integrand,
-        _two_terms(rng, c1, c2, first, second, inside, divisors, back),
+        _two_terms(
+            rng, (Fraction(p), first), (Fraction(r), second), first, second, inside, slips, divisors
+        ),
         rf"With \(u = {inside}\), \({moved}\).",
         work(
-            "Let u be the inside, then write the leftover x in u too.",
-            rf"u = {inside}, \quad {moved}",
+            "Let u be the inside, then write the whole leftover factor in u too.",
+            rf"u = {inside}, \quad {moved}, \quad {leftover} = {in_u}",
             rf"\int {product}\,du = {result} + C",
         ),
     )
 
 
 def _leftover_square(rng: Random) -> Draft:
-    c = rng.choice((1, 2, 3, 4, 5, 9))
+    """x times p·x^2 + q is left over after u = x^2 + c."""
+    c = rng.choice((-5, -4, -3, -2, -1, 1, 2, 3, 4, 5))
     n = rng.choice((3, 4, 5, 6, HALF))
     first, second = n + 2, n + 1
-    if rng.random() < 0.5:
-        c = int(2 * second)  # the right second term is then short, and the slips long
-    inside = f"x^{{2}} + {c}"
-    c1, c2 = Fraction(1, 2) / first, Fraction(-c, 2) / second
-    divisors = [
-        (2 * c1, 2 * c2, "du is 2x dx, so a factor of one half was lost."),
-        (Fraction(1, 2), Fraction(-c, 2), "The powers were raised but not divided by."),
-        (c1, Fraction(-c, 2), "The second term was not divided by its new power."),
-        (c1, 2 * c2, "The second term lost the factor of one half from du."),
-        (c1, Fraction(-c, 2) / first, "The second term was divided by the first term's power."),
-        (Fraction(1, 2) / second, Fraction(-c, 2) / first, "The two new powers were swapped."),
+    p = rng.choice((1, 1, 1, 2, 3, -1))
+    r = _constant_term(rng, second)
+    q = r + p * c
+    if abs(q) > 12:
+        raise Reject("a large constant")
+    inside = mathwrite.polynomial({2: 1, 0: c})
+    leftover = _factor_text(p, q, "x^{2}")
+    in_u = _factor_text(p, r, "u")
+    told = rf"In \(u\) the factor \({leftover}\) is \({in_u}\)"
+    slips = [
+        (q, rf"{told}: \(x^{{2}}\) is not \(u\)."),
+        (q + p * c, rf"{told}: \(x^{{2}} = {mathwrite.shift('u', c)}\), with that sign."),
+        (-r, f"{told}: the two numbers were subtracted in the wrong order."),
     ]
-    taken = rf"\(x^{{2}} = u - {c}\)"
-    product = rf"\frac{{1}}{{2}}\int \left(u - {c}\right){power_of(1, 'u', n)}\,du"
-    result = _two(c1, first, c2, second, "u")
+    if p != 1:
+        slips.append((q - c, rf"{told}: the number in front of \(x^{{2}}\) multiplies both terms."))
+    half = Fraction(1, 2)
+    divisors = _divisors(p * half, first, second, n)
+    divisors.append(
+        (Fraction(p) / first, lambda k: 2 * k / second, r"\(du = 2x\,dx\), so a half was lost.")
+    )
+    if q:
+        integrand = rf"x\left({leftover}\right){power_of(1, inside, n)}"
+    else:
+        integrand = power_of(p, inside, n, "x^{3}")
+    taken = rf"x^{{2}} = {mathwrite.shift('u', c)}"
+    product = rf"\frac{{1}}{{2}}\int \left({in_u}\right){power_of(1, 'u', n)}\,du"
+    result = _two(p * half / first, first, r * half / second, second, "u")
     return _choice(
         rng,
-        power_of(1, inside, n, "x^{3}"),
-        _two_terms(rng, c1, c2, first, second, inside, divisors, taken),
-        rf"With \(u = {inside}\), \(x^{{2}} = u - {c}\) and \(x\,dx = \frac{{du}}{{2}}\).",
+        integrand,
+        _two_terms(
+            rng,
+            (p * half, first),
+            (r * half, second),
+            first,
+            second,
+            inside,
+            [(value * half, words) for value, words in slips],
+            divisors,
+        ),
+        rf"With \(u = {inside}\), \({taken}\) and \(x\,dx = \frac{{du}}{{2}}\).",
         work(
-            "Let u be the inside; one x goes into du and x squared is u less a number.",
-            rf"u = {inside}, \quad x^{{3}}\,dx = \frac{{1}}{{2}}\left(u - {c}\right)\,du",
+            "Let u be the inside: one x goes into du, the rest of the factor is written in u.",
+            rf"u = {inside}, \quad x\,dx = \frac{{du}}{{2}}, \quad {leftover} = {in_u}",
             rf"{product} = {result} + C",
+        ),
+    )
+
+
+def _log_bottom(rng: Random, a: int) -> Draft:
+    """x^(2m-1) over a² + x^(2m): it looks like an arctangent, and is a logarithm."""
+    m = rng.choice((1, 2, 3))
+    front = _term_x(2 * m - 1)
+    bottom = rf"{a * a} + x^{{{2 * m}}}"
+    top = _front(rng, 2 * m)
+    value = Fraction(top, 2 * m)
+    log = rf"\ln\left({bottom}\right)"
+    u = _term_x(m)
+
+    def form(body: str):
+        return lambda q: scaled(q, body)
+
+    def angle(over_: int) -> str:
+        return u if over_ == 1 else frac(u, str(over_))
+
+    if m == 1:
+        arctan = (
+            "The arctangent form has a number on top. Here the top is the derivative of the bottom."
+        )
+    else:
+        arctan = (
+            rf"The arctangent form needs \({_term_x(m - 1)}\) on top. Here the top is the "
+            "derivative of the whole bottom."
+        )
+    shapes = [(form(rf"\arctan\left({angle(a)}\right)"), arctan, RULE)]
+    if a > 1:
+        shapes += [
+            (form(rf"\arctan\left({u}\right)"), arctan, RULE),
+            (
+                form(rf"\ln\left(x^{{{2 * m}}}\right)"),
+                "u is the whole bottom, with its number.",
+                RULE,
+            ),
+        ]
+    shapes.append(
+        (
+            lambda q: power_of(q, bottom, -1),
+            "The integral of 1/u is a logarithm, not another power.",
+            RULE,
+        )
+    )
+    constants = [(value * 2 * m, FORGOT, DU), (value * 4 * m * m, MULTIPLIED, DU)]
+    if top != 1:
+        constants.append((value / top, "The constant in front of the integrand was lost.", RULE))
+    integrand = frac(mathwrite.term(top, front), bottom)
+    return _choice(
+        rng,
+        integrand,
+        square(rng, value, form(log), constants, shapes),
+        rf"With \(u = {bottom}\), the top is du up to a constant.",
+        work(
+            "Before using an inverse form, see whether the top is the derivative of the bottom.",
+            rf"u = {bottom}, \quad du = {mathwrite.term(2 * m, front)}\,dx",
+            rf"\int {integrand}\,dx = {form(log)(value)} + C",
         ),
     )
 
 
 def _inverse(rng: Random) -> Draft:
     """An arctangent or arcsine once the inside is named."""
-    kind = rng.choice(("power", "power", "asin", "asin", "exp", "trig", "trig"))
+    kind = rng.choice(("power", "power", "asin", "asin", "exp", "trig", "trig", "log", "log"))
     a = rng.choice((1, 2, 3, 4, 5))
+    if kind == "log":
+        return _log_bottom(rng, a)
     sign = 1
     if kind in ("power", "asin"):
         m = rng.choice((2, 3))

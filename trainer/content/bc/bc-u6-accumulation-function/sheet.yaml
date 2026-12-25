@@ -46,5 +46,5 @@ traps:
   - id: lower-limit
     wrong: 'Ignore that the limits run downward, or that a lower limit moves.'
     right: 'Swapping limits changes the sign, and a moving lower limit is subtracted.'
-checks: [bc-u6-accumulation-function-s03, bc-u6-accumulation-function-s05]
+checks: [bc-u6-accumulation-function-s03, bc-u6-accumulation-function-s08]
 see_also: []
