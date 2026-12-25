@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Android APK pipeline (#541): builds unsigned arm64 and x86_64 APKs in a pinned
-# Debian container under rootless Podman, and boots one on an emulator.
-# Usage: tools/android.sh image|fetch|build|dev|install|smoke
+# Debian container under rootless Podman, boots one on an emulator, and signs and
+# delivers the release.
+# Usage: tools/android.sh image|fetch|build|dev|install|smoke|keygen|sign|publish
 #   image    download and verify the pinned tools, build the container
 #   fetch    one-time dependency fetch: a full build with network access
 #   build    the same build with no network; APKs land in $APCY_ANDROID_CACHE/out
@@ -10,13 +11,21 @@
 #            $ANDROID_SERIAL when that is set
 #   install  sign with a local debug key and install on the emulator $ANDROID_SERIAL
 #   smoke    install, start, and check the page, Back and the log
+#   keygen   make the release key and put it in the desktop keyring (#544)
+#   sign     sign the APKs `build` left with that key
+#   publish  install the signed APK by adb, or copy it into a folder
+# The last three are app/scripts/android/sign.sh, which says what they take;
+# docs/android.md says how they are used.
 # `fetch` and `build` start from fresh sources and compile both processor types:
 # they are the release build, and show that it can be repeated. `dev` proves
 # nothing of that kind. Its APK is debuggable and its webview can be inspected,
 # so it goes on no phone. After its first run a change to Kotlin alone compiles
 # no Rust.
 # The source is exported from the files git tracks, as they are in the checkout.
-# Release signing is separate (#544); no key enters the container.
+# Release signing happens on this side: no key enters the container.
+# The release build's version code is the time of the checkout's commit in
+# minutes, so that each release is above the last. APCY_VERSION_CODE overrides
+# it, for `dev` too, whose APK otherwise has Tauri's own.
 # After changing a Gradle dependency, refresh the committed checksums with these
 # two commands, run from the repository root (test dependencies are included):
 #   APCY_GRADLE_FLAGS='--write-verification-metadata sha256' tools/android.sh fetch
@@ -55,8 +64,11 @@ run_build() {
   rm -rf "$CACHE/src" "$CACHE/out"
   mkdir -p "$CACHE/src" "$CACHE/out"
   git -C "$ROOT" ls-files -z -- app | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
+  local committed
+  committed=$(git -C "$ROOT" log -1 --format=%ct)
+  export APCY_VERSION_CODE=${APCY_VERSION_CODE:-$((committed / 60))}
   podman run --rm --pull=never "$@" -v "$CACHE/src:/work" -v "$CACHE/deps:/cache" -v "$CACHE/out:/out" \
-    -e OFFLINE="$offline" -e APCY_GRADLE_FLAGS="${APCY_GRADLE_FLAGS:-}" "$TAG" sh /work/app/scripts/android/build.sh
+    -e OFFLINE="$offline" -e APCY_VERSION_CODE -e APCY_GRADLE_FLAGS="${APCY_GRADLE_FLAGS:-}" "$TAG" sh /work/app/scripts/android/build.sh
 }
 
 step_fetch() { run_build 0; }
@@ -67,7 +79,7 @@ adb() { "$SDK/platform-tools/adb" "$@"; }
 only_an_emulator() {
   : "${ANDROID_SERIAL:?set ANDROID_SERIAL to the emulator, see adb devices}"
   # A debug-signed install on a phone would have to be uninstalled, progress and
-  # all, before a release-signed one. Phones get their APK from #544.
+  # all, before a release-signed one. Phones get their APK from `publish`.
   [ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" = 1 ] || { echo "$ANDROID_SERIAL is not an emulator" >&2; return 1; }
 }
 
@@ -99,7 +111,7 @@ step_dev() {
   tar -C "$ROOT" --null -T "$dev/files" -cf - | tar -C "$dev/src" --overwrite -xf -
   rm -f "$dev/out"/*.apk
   podman run --rm --pull=never --network=none -v "$dev/src:/work" -v "$CACHE/deps:/cache" -v "$dev/out:/out" \
-    -e CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" "$TAG" sh /work/app/scripts/android/dev.sh
+    -e CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-6}" -e APCY_VERSION_CODE "$TAG" sh /work/app/scripts/android/dev.sh
   sign_and_install "$dev/out/app-x86_64-debug.apk" "$dev/out/app-x86_64-dev.apk"
 }
 
@@ -155,5 +167,6 @@ step_smoke() {
 
 case ${1:-} in
   image | fetch | build | dev | install | smoke) "step_$1" ;;
-  *) echo "usage: tools/android.sh image|fetch|build|dev|install|smoke" >&2; exit 2 ;;
+  keygen | sign | publish) exec "$HERE/sign.sh" "$@" ;;
+  *) echo "usage: tools/android.sh image|fetch|build|dev|install|smoke|keygen|sign|publish" >&2; exit 2 ;;
 esac

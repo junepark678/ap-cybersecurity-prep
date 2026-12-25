@@ -18,6 +18,23 @@ from apcy.guard import violations
         ("app/index.html", b"Bluebook", "prohibited app mark"),
         ("app/index.html", b"Advanced Placement", "prohibited app mark"),
         ("app/index.html", "AP®".encode(), "prohibited app mark"),
+        ("release.jks", b"seeded", "key or keystore file"),
+        ("app/release.keystore", b"seeded", "key or keystore file"),
+        ("app/src-tauri/release.p12", b"seeded", "key or keystore file"),
+        ("release.PFX", b"seeded", "key or keystore file"),
+        ("release.bks", b"seeded", "key or keystore file"),
+        ("release.pk8", b"seeded", "key or keystore file"),
+        ("release.pem", b"seeded", "key or keystore file"),
+        ("release.key", b"seeded", "key or keystore file"),
+        ("trainer-signing-key.gpg", b"seeded", "key or keystore file"),
+        ("app/keystore.properties", b"seeded", "key or keystore file"),
+        ("notes.txt", b"-----BEGIN PRIVATE KEY-----\nseeded\n", "private key"),
+        (
+            "app/entry",
+            b"-----BEGIN CERTIFICATE-----\nx\n-----BEGIN PRIVATE KEY-----\n",
+            "private key",
+        ),
+        ("docs/old.md", b"text\n-----BEGIN RSA PRIVATE KEY-----\n", "private key"),
     ],
 )
 def test_guard_rejects_seeded_cases(

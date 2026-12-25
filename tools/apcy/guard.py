@@ -30,6 +30,11 @@ EXTRACTED_TEXT_NAMES = {
     "ced-extracted.txt",
     "ap-cybersecurity-ced.txt",
 }
+# Keys and keystores (#544): the release key lives in the desktop keyring, never here.
+KEY_SUFFIXES = {".jks", ".keystore", ".bks", ".p12", ".pfx", ".pk8", ".pem", ".key", ".gpg"}
+KEY_NAMES = {"keystore.properties"}
+# A private key in PEM, such as the keyring entry's text, under any other name.
+PRIVATE_KEY = re.compile(rb"^-----BEGIN [A-Z ]*PRIVATE KEY-----", re.MULTILINE)
 APP_MARKS = re.compile(r"College Board|Bluebook|Advanced Placement|AP\s*®", re.IGNORECASE)
 _ANDROID = ("app", "src-tauri", "gen", "android")
 _ANDROID_MAIN = (*_ANDROID, "app", "src", "main")
@@ -69,6 +74,12 @@ def violations(root: Path) -> list[str]:
             continue
         if path.suffix.lower() == ".pdf":
             found.append(f"PDF file: {relative}")
+        if path.suffix.lower() in KEY_SUFFIXES or path.name.lower() in KEY_NAMES:
+            found.append(f"key or keystore file: {relative}")
+        else:
+            with path.open("rb") as file:
+                if PRIVATE_KEY.search(file.read(8192)):
+                    found.append(f"private key: {relative}")
         if (
             path.suffix.lower() in RASTER_SUFFIXES
             and not (
