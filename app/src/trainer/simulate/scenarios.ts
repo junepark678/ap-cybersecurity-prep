@@ -3,7 +3,7 @@ import { describe, beforeAll, expect, it } from 'vitest';
 import type { Program, TrainerIndex } from '../types';
 import { FULL, syntheticIndex } from './content';
 import { between, practise, type Learner } from './learner';
-import { crowding, measure, missing, placement, plainCorrelation, weakInFour, weakRuns, type Start } from './measure';
+import { crowding, measure, missing, mix, placement, plainCorrelation, weakInFour, weakRuns, type Start } from './measure';
 
 export const full = syntheticIndex();
 export const rw = syntheticIndex(skill => skill.program === 'sat-rw' ? FULL['sat-rw'] : null);
@@ -16,7 +16,7 @@ export const SPREAD: [number, number] = [0.25, 0.95];
 const FLOOR: Record<Program, number> = { cy: 0.45, bc: 0.35, 'sat-rw': 0.45, 'sat-math': 0.45 };
 
 export const LEARNERS: { name: string; what: string; index: TrainerIndex; learner: Learner }[] = [
-  { name: 'steady, SAT RW only', what: 'only SAT RW on, 60 items a skill; ability 0.45-0.75; 10 minutes a day', index: rw,
+  { name: 'steady, SAT RW only', what: 'only SAT RW on, 120 items a skill; ability 0.45-0.75; 10 minutes a day', index: rw,
     learner: { seed: 1, ability: uniform(0.45, 0.75), learns: 0.01, sets: () => [10], programs: rwOnly } },
   { name: 'strong', what: 'all four on, full content; ability 0.75-0.9; two 5-minute sets a day', index: full,
     learner: { seed: 3, ability: uniform(0.75, 0.9), learns: 0.02, sets: () => [5, 5] } },
@@ -68,6 +68,23 @@ export function tenMinutes(start: Exclude<Start, 'three'>): void {
       expect(result.unasked).toBe(0);
     });
   });
+}
+
+/** `mix` of one program alone, 10 minutes a day for 200 days, over three learners: mean shares, the longest run, the times. */
+export async function mixed(program: Program) {
+  const index = syntheticIndex(skill => skill.program === program ? FULL[program] : null);
+  const programs = Object.fromEntries(PROGRAMS.map(other => [other, { on: other === program, exam: null }]));
+  let written = 0, longest = 0, twice = 0, weak = 0, due = 0;
+  for (let seed = 1; seed <= 3; seed++) {
+    const learner = { seed, ability: uniform(0.45, 0.75), learns: 0.01, sets: () => [10], programs };
+    const one = mix(await practise(learner, index, 200), index);
+    written += one.written / 3;
+    longest = Math.max(longest, one.longest);
+    twice += one.twice;
+    weak += one.weak / 3;
+    due += one.due / 3;
+  }
+  return { written, longest, twice, weak, due };
 }
 
 /** Ten-minute sets of SAT RW alone: how often one skill, or three, take up a set. 20 learners, six weeks each. */
