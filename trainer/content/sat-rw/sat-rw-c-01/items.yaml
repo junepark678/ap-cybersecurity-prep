@@ -1122,13 +1122,13 @@ items:
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "A violinist and an accordion player who work the same small square have never exchanged more than a nod, yet their sharing of it, in which neither ever drowns out the other, is entirely ______. The violinist comes when her morning pupils have gone home and leaves to fetch her son from school. The accordion player arrives on the one bus from his village, which gets to town in mid-afternoon, and plays until the cafés close. A shopkeeper who praises their good manners has never asked either of them about it."}]
+  passage: [{type: paragraph, text: "A violinist and an accordion player who work the same small square have never exchanged a word, yet their sharing of it, in which neither ever drowns out the other, is entirely ______. The violinist comes when her morning pupils have gone home and leaves to fetch her son from school. The accordion player arrives on the one bus from his village, which gets to town an hour after she has gone, and plays until the cafés close. A shopkeeper who praises their good manners has never asked either of them about it."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "tacit"}], feedback: "Two people who only nod could well have an unspoken understanding, and the shopkeeper thinks so. Each one’s hours are set by something that has nothing to do with the other.", trap: half-read}
+      - {id: a, correct: false, content: [{type: paragraph, text: "tacit"}], feedback: "Two people who never speak could well have an unspoken understanding, and the shopkeeper thinks so. But they are never in the square together, and each one’s hours are set by something that has nothing to do with the other.", trap: half-read}
       - {id: b, correct: true, content: [{type: paragraph, text: "unwitting"}], feedback: "Pupils, a school day and a single bus fix each one’s hours, so the two keep apart without either of them arranging it."}
       - {id: c, correct: false, content: [{type: paragraph, text: "grudging"}], feedback: "Sharing a small square suggests rivalry, but nothing shows either one resenting the other.", trap: topic-match}
       - {id: d, correct: false, content: [{type: paragraph, text: "precarious"}], feedback: "Hours that hang on pupils and a bus could change, but the text names no threat and is concerned with how the sharing comes about.", trap: wrong-shade}
@@ -1239,7 +1239,7 @@ items:
       - {id: a, correct: false, content: [{type: paragraph, text: "eroded"}], feedback: "Rock that weathers wears away, but here the company is the one that comes through.", trap: usual-meaning}
       - {id: b, correct: true, content: [{type: paragraph, text: "survived"}], feedback: "Despite the losses the company was still there to open in spring."}
       - {id: c, correct: false, content: [{type: paragraph, text: "aged"}], feedback: "Wood or a face can weather with age. One hard winter and a reopening are about getting through.", trap: usual-meaning}
-      - {id: d, correct: false, content: [{type: paragraph, text: "forecast"}], feedback: "Weather suggests forecasting, but the losses surprised no one in advance in this account; the company outlasted them.", trap: topic-match}
+      - {id: d, correct: false, content: [{type: paragraph, text: "forecast"}], feedback: "Weather suggests forecasting, but nobody here predicts anything. The company comes through its losses.", trap: topic-match}
   explanation: [{type: paragraph, text: "Three losses are followed by a reopening. A company that does that has come through them."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
@@ -1281,8 +1281,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-c-01-s72
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Either of the jet’s two hydraulic systems can move every control surface by itself, and so the engineers who look after it call the second one redundant. They inspect it as closely as the first. A leak found in it on a winter night keeps the aircraft on the ground until the line is replaced, however many passengers are waiting and however well the other system is working."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “redundant” most nearly mean?"}]
@@ -1317,8 +1317,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-c-01-s74
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A novelist’s first book, much talked about in its year, has since been ______ by the three that followed it. Each of the later ones is far larger in scope, and a reader who finishes them seldom thinks to ask what came before. The few who do go back find a short, exact and very funny book, and wonder why no one had pressed it on them sooner."}]
   stem: [{type: paragraph, text: "Which choice best completes the text?"}]
@@ -1497,8 +1497,8 @@ items:
   check: {kind: blind}
 - id: sat-rw-c-01-s84
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The two neighbors agreed to put their quarrel about the well before someone disinterested. They passed over the retired postmaster, whose own field runs down to it, and settled on a schoolteacher from the far end of the valley who had never drawn a bucket there. She walked the boundary twice, read every deed and asked more questions than either of them cared to answer."}]
   stem: [{type: paragraph, text: "As used in the text, what does the word “disinterested” most nearly mean?"}]
