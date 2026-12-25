@@ -9,22 +9,24 @@ import type { Band, LearnerState, Program, Skill, TrainerIndex } from '../../../
 import { Button, Page } from '../layout';
 import { BandMark } from './BandMark';
 import { arrange, dueWords } from './model';
+import { inView } from './view';
 
 const BANDS: readonly Band[] = ['shaky', 'building', 'solid', 'new'];
 const PROGRAMS = Object.keys(programNames) as Program[];
 const FILTER_GROUP = 'trainer-skill-program';
 
+/** How the list was last left: by which row, or null for Activity, and scrolled how far. */
+export interface ListLeft { skill: string | null; scroll: number }
 export interface SkillListProps {
   state: LearnerState;
   index: TrainerIndex;
   now: number;
   /** The program to show, or null for all that are on. */
   program: Program | null;
-  /** Where the list stood when it was last left. */
-  scroll: number;
+  left: ListLeft;
   onProgram(program: Program | null): void;
-  onOpen(skill: string, scroll: number): void;
-  onActivity(): void;
+  /** Opens a skill, or Activity for null. */
+  onLeave(skill: string | null, scroll: number): void;
   onSettings(): void;
 }
 
@@ -32,12 +34,18 @@ export interface SkillListProps {
  * The skills of the programs that are on, weakest first. The order is taken on arrival and stays while the list is
  * open: when answers arrive, a row changes its words and never its place, so nothing moves under the finger.
  */
-export function SkillList({ state, index, now, program, scroll, onProgram, onOpen, onActivity, onSettings }: SkillListProps) {
+export function SkillList({ state, index, now, program, left, onProgram, onLeave, onSettings }: SkillListProps) {
   const radios = useRadioFocus();
   const list = useRef<HTMLDivElement>(null);
   const page = () => list.current?.closest('.TrainerPage');
   const groups = useMemo(() => arrange(index, state), []);
-  useLayoutEffect(() => { page()?.scrollTo(0, scroll); }, []);
+  useLayoutEffect(() => {
+    page()?.scrollTo(0, left.scroll);
+    // Answers given since may have moved the row that takes the focus.
+    const row = list.current?.querySelector('[data-arrive]');
+    if (row && !inView(page()!, row)) row.scrollIntoView({ block: 'center' });
+  }, []);
+  const leave = (skill: string | null) => onLeave(skill, page()?.scrollTop ?? 0);
 
   const on = PROGRAMS.filter(id => state.prefs.programs[id].on);
   const chosen = program && on.includes(program) && on.length > 1 ? program : null;
@@ -50,7 +58,7 @@ export function SkillList({ state, index, now, program, scroll, onProgram, onOpe
   const row = ({ id, title }: Skill) => {
     const known = state.skills.get(id)!;
     const due = dueWords(known, now);
-    return <li key={id}><button type="button" class="SkillRow" onClick={() => onOpen(id, page()?.scrollTop ?? 0)}>
+    return <li key={id}><button type="button" class="SkillRow" data-arrive={id === left.skill || undefined} onClick={() => leave(id)}>
       <BandMark band={known.band} />
       <span class="SkillRow__title">{title}{stars.has(id) ? <span class="SkillRow__star" role="img" aria-label={skillsText.starred}><Icon icon="star" filled /></span> : null}</span>
       <span class="SkillRow__band">{bandNames[known.band]}</span>
@@ -58,9 +66,9 @@ export function SkillList({ state, index, now, program, scroll, onProgram, onOpe
     </button></li>;
   };
 
-  if (!on.length) return <Page title={trainerText.skills} trailing={<Button onClick={onActivity}>{skillsText.activity}</Button>}
+  if (!on.length) return <Page title={trainerText.skills} trailing={<Button onClick={() => leave(null)}>{skillsText.activity}</Button>}
     action={<Button variant="primary" onClick={onSettings}>{startText.openSettings}</Button>}><p>{startText.noProgram}</p></Page>;
-  return <Page title={trainerText.skills} class="SkillsPage" trailing={<Button onClick={onActivity}>{skillsText.activity}</Button>}>
+  return <Page title={trainerText.skills} class="SkillsPage" trailing={<Button onClick={() => leave(null)}>{skillsText.activity}</Button>}>
     <div class="SkillsPage__about">
       {on.length > 1 ? <fieldset class="ProgramFilter" {...radios}>
         <legend>{skillsText.program}</legend>

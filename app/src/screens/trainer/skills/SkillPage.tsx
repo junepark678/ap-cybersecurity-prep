@@ -10,9 +10,10 @@ import { Button } from '../layout';
 import { BandMark } from './BandMark';
 import { dayName } from './days';
 import type { History } from './history';
-import { hasQuestions, whyWords } from './model';
+import { hasQuestions, pullingGroup, whyWords } from './model';
 import { SubPage } from './SubPage';
 import { Verdict } from './Verdict';
+import { useWide } from './view';
 
 const LISTED = 10;
 
@@ -39,20 +40,23 @@ export function SkillPage({ skill, state, index, history, now, notice, onBack, o
   // Answers that arrive while the page is open push none of those already on it off its end.
   const [oldest] = useState(() => answers[Math.min(answers.length, LISTED) - 1]?.id);
   const listed = answers.slice(0, Math.max(LISTED, answers.findIndex(({ id }) => id === oldest) + 1));
+  const practise = hasQuestions(index, state, skill) ? <Button variant="primary" onClick={onPractise}>{skillsText.practise}</Button> : null;
+  const wide = useWide();
   const starred = state.prefs.stars.includes(skill);
 
   return <SubPage title={title} class="SkillPage" onBack={onBack} notice={notice}
     trailing={<button type="button" class="TrainerCorner TrainerCorner--here StarButton" aria-label={skillsText.star} aria-pressed={starred} onClick={() => onStar(!starred)}>
       <Icon icon="star" filled={starred} />
     </button>}
-    action={hasQuestions(index, state, skill) ? <Button variant="primary" onClick={onPractise}>{skillsText.practise}</Button> : null}>
+    action={wide ? null : practise}>
     <section class="SkillPage__state">
       <p class="SkillPage__place">{fill(skillsText.place, { group, program: programNames[program] })}</p>
       <p class="SkillPage__band"><BandMark band={why.band} />{bandNames[why.band]}</p>
-      <p>{whyWords(why, now).join(' ')}</p>
-      {hasQuestions(index, state, skill) ? null : <p>{skillsText.noQuestions}</p>}
+      <p>{whyWords(why, now, pullingGroup(index, state, why)).join(' ')}</p>
+      {practise ? null : <p>{skillsText.noQuestions}</p>}
       {onSheet && index.sheets.some(sheet => sheet.skill === skill) ? <Button onClick={onSheet}>{skillsText.sheet}</Button> : null}
     </section>
+    {wide && practise ? <div class="TrainerPage__action">{practise}</div> : null}
     {listed.length ? <section class="SkillPage__answers" aria-labelledby="skill-answers">
       <h2 id="skill-answers">{skillsText.lastAnswers}</h2>
       <ul class="TrainerList">{listed.map(({ id, ok, d, t, answer, voided }) => {

@@ -60,8 +60,10 @@ export function TrainerHost({ onHome, open = openBackend, nav: given }: { onHome
   const attempt = () => { setBackend('opening'); open().then(setBackend, () => setBackend('failed')); };
   useEffect(attempt, []);
 
-  // Each arrival puts focus on the page's heading, also when the page it arrived at has just finished opening.
-  useLayoutEffect(() => { if (arrived.current) root.current?.querySelector('h1')?.focus({ preventScroll: true }); }, [place, typeof backend]);
+  // Each arrival puts focus on the page's heading, or on the control the page names for a return to it, also when the page it arrived at has just finished opening.
+  useLayoutEffect(() => {
+    if (arrived.current) (root.current?.querySelector<HTMLElement>('[data-arrive]') ?? root.current?.querySelector('h1'))?.focus({ preventScroll: true });
+  }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
   return <TrainerLayout rootRef={root} at={place === 'set' ? null : isProgress(place) ? sectionOf(place) : place} onGo={nav.go} onHome={onHome}>

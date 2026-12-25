@@ -122,6 +122,17 @@ for (const [width, height] of SIZES) {
       await keep(name);
     }
 
+    await page.evaluate(() => { window.progress!.failWrites = false; });
+    const [, lost] = await receive(page, setEvents([['x-fxtrainer-020', 'bc-u3-chain', 'choice', 'e', false]], 'ef'.repeat(16)));
+    await go(page, `answer/${lost}`);
+    await expect(page.locator('.OldAnswers')).toBeVisible();
+    await keep('answer-option-gone');
+    await go(page, 'skills');
+    await row(page, 'Percentages').click();
+    await page.keyboard.press('Escape');
+    await expect(row(page, 'Percentages')).toBeFocused();
+    await keep('skills-return');
+
     await openHarness(page, appUrl, 'home');
     await go(page, 'skills');
     await expect(page.getByText(skillsText.allNew)).toBeVisible();
@@ -181,9 +192,25 @@ test('128 skills are grouped and filtered, weakest first, and New is never a low
   await page.locator('.SkillRow').nth(20).click();
   await expect(page.locator('.SkillPage')).toBeVisible();
   await page.goBack();
-  await expect(heading(page, trainerText.skills)).toBeFocused();
+  await expect(page.locator('.SkillRow').nth(20)).toBeFocused();
   await expect(page.locator('.SkillRow')).toHaveCount(74);
   expect(await scroller.evaluate(element => element.scrollTop)).toBe(at);
+
+  // From Activity the heading has the focus, and the place in the list is still kept.
+  await button(page, skillsText.activity).click();
+  await expect(heading(page, skillsText.activity)).toBeFocused();
+  await page.goBack();
+  await expect(heading(page, trainerText.skills)).toBeFocused();
+  expect(await scroller.evaluate(element => element.scrollTop)).toBe(at);
+
+  // Answers given meanwhile move the row: it has the focus where it now stands, in view.
+  await page.locator('.SkillRow', { hasText: bandNames.new }).last().click();
+  const title = (await page.getByRole('heading', { level: 1 }).textContent())!;
+  const skill = await page.evaluate(() => window.progress!.nav.place().split('/')[1]);
+  await receive(page, setEvents(Array.from({ length: 6 }, (_, k): Given => [`${skill}-s${40 + k}`, skill, 'choice', 'a', false])));
+  await page.goBack();
+  await expect(row(page, title)).toBeFocused();
+  await expect(row(page, title)).toBeInViewport({ ratio: 1 });
 
   // With one program on there is nothing to filter.
   await openHarness(page, appUrl, `${YEAR}&programs=sat-rw`);
@@ -236,6 +263,13 @@ test('an old question opens with the answer given, the feedback and the explanat
   await missed.nth(5).click();
   await expect(page.getByText(skillsText.gone)).toBeVisible();
 
+  // The option that was chosen is no longer among the question's.
+  const [, lost] = await receive(page, setEvents([['x-fxtrainer-020', 'bc-u3-chain', 'choice', 'e', false]], 'ef'.repeat(16)));
+  await go(page, `answer/${lost}`);
+  await expect(page.locator('.OldAnswers')).toHaveText(`${skillsText.youAnswered}e`);
+  await expect(page.locator('.OldOption--right')).toContainText(skillsText.rightAnswer);
+  await expect(page.getByRole('region', { name: skillsText.explanation })).toBeVisible();
+
   // From the skill, too. The withdrawn answer is marked there.
   await go(page, 'skill/bc-u3-chain');
   await expect(page.locator('.AnswerRow', { hasText: skillsText.withdrawn })).toHaveCount(1);
@@ -276,6 +310,36 @@ test('the end of a set tells the skills that moved, and leads on, back or to ano
   // Back does not lead to the end of the earlier set.
   await page.goBack();
   await expect(heading(page, 'Chain rule')).toBeFocused();
+});
+
+test('from 720 px, Tab goes through a skill and the end of a set in the order seen', async ({ page, appUrl }) => {
+  await openHarness(page, appUrl, 'answers=600&days=60');
+  await receive(page, setEvents(MIXED));
+  /** The controls of the page in the order Tab reaches them from the heading. */
+  const tabs = async (count: number) => {
+    const names: (string | null)[] = [];
+    for (let k = 0; k < count; k++) { await page.keyboard.press('Tab'); names.push(await page.evaluate(() => (document.activeElement!.getAttribute('aria-label') ?? document.activeElement!.className))); }
+    return names;
+  };
+  for (const [width, height, first] of [[960, 540, true], [1440, 900, true], [412, 915, false]] as const) {
+    await page.setViewportSize({ width, height });
+    await go(page, 'start');
+    await go(page, 'skill/bc-u3-chain');
+    await expect(heading(page, 'Chain rule')).toBeFocused();
+    const action = 'TrainerButton TrainerButton--primary', practise = button(page, skillsText.practise);
+    expect(await tabs(2)).toEqual([skillsText.star, first ? action : 'AnswerRow']);
+    const above = async () => (await practise.boundingBox())!.y < (await page.locator('.AnswerRow').last().boundingBox())!.y;
+    expect(await above()).toBe(first);
+    await go(page, `summary/${SET}`);
+    await expect(page.locator('.SummaryPage')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+    expect((await tabs(3))).toEqual(first ? [action, 'TrainerButton TrainerButton--quiet', 'SummaryRow'] : [trainerText.settings, 'SummaryRow', 'SummaryRow']);
+  }
+  // The star stands beside the name of the skill.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await go(page, 'skill/bc-u3-chain');
+  const name = (await heading(page, 'Chain rule').boundingBox())!, star = (await button(page, skillsText.star).boundingBox())!;
+  expect(star.x - name.x - name.width).toBeLessThan(24);
 });
 
 test('a skill is starred and starts its own set, and a write that fails says so', async ({ page, appUrl }) => {
@@ -377,33 +441,37 @@ test('records that arrive change the words and leave focus and scroll alone', as
   await expect(heading(page, skillsText.activity)).toBeFocused();
 });
 
-test('the exported file gives a fresh browser build the same state', async ({ page, appUrl, browser }) => {
-  test.setTimeout(90_000);
-  await openHarness(page, appUrl, `${YEAR}&home`);
-  await go(page, 'activity');
-  const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);
-  expect(download.suggestedFilename()).toBe('trainer-log-2026-12-25.jsonl');
-  await expect(page.getByText(skillsText.exportSent)).toBeVisible();
-  const text = readFileSync(await download.path(), 'latin1');
-  const state = await page.evaluate(() => window.progress!.state()), held = await page.evaluate(() => window.progress!.log.stored().length);
+test.describe('export', () => {
+  // Here it is still the 24th.
+  test.use({ timezoneId: 'Pacific/Pago_Pago' });
+  test('the exported file gives a fresh browser build the same state', async ({ page, appUrl, browser }) => {
+    test.setTimeout(90_000);
+    await openHarness(page, appUrl, `${YEAR}&home`);
+    await go(page, 'activity');
+    const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);
+    expect(download.suggestedFilename()).toBe('trainer-log-2026-12-24.jsonl');
+    await expect(page.getByText(skillsText.exportSent)).toBeVisible();
+    const text = readFileSync(await download.path(), 'latin1');
+    const state = await page.evaluate(() => window.progress!.state()), held = await page.evaluate(() => window.progress!.log.stored().length);
 
-  const context = await browser.newContext({ timezoneId: 'UTC' });
-  const fresh = await context.newPage();
-  await openHarness(fresh, appUrl, 'web&home');
-  expect(await fresh.evaluate(() => window.progress!.state())).not.toBe(state);
-  expect(await fresh.evaluate(given => window.progress!.importText(given), text)).toEqual({ stored: held, bad: 0 });
-  expect(await fresh.evaluate(() => window.progress!.state())).toBe(state);
-  // It is on the device, not only on the screen.
-  await fresh.reload();
-  await expect(fresh.getByRole('heading', { level: 1 })).toBeVisible();
-  expect(await fresh.evaluate(() => window.progress!.state())).toBe(state);
-  await context.close();
+    const context = await browser.newContext({ timezoneId: 'UTC' });
+    const fresh = await context.newPage();
+    await openHarness(fresh, appUrl, 'web&home');
+    expect(await fresh.evaluate(() => window.progress!.state())).not.toBe(state);
+    expect(await fresh.evaluate(given => window.progress!.importText(given), text)).toEqual({ stored: held, bad: 0 });
+    expect(await fresh.evaluate(() => window.progress!.state())).toBe(state);
+    // It is on the device, not only on the screen.
+    await fresh.reload();
+    await expect(fresh.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await fresh.evaluate(() => window.progress!.state())).toBe(state);
+    await context.close();
 
-  // The phone app has no exam Home around it, and no export.
-  await openHarness(page, appUrl, YEAR);
-  await go(page, 'activity');
-  await expect(heading(page, skillsText.activity)).toBeVisible();
-  await expect(button(page, skillsText.exportAction)).toHaveCount(0);
+    // The phone app has no exam Home around it, and no export.
+    await openHarness(page, appUrl, YEAR);
+    await go(page, 'activity');
+    await expect(heading(page, skillsText.activity)).toBeVisible();
+    await expect(button(page, skillsText.exportAction)).toHaveCount(0);
+  });
 });
 
 test('the list opens quickly over 5,000 answers', async ({ page, appUrl }, testInfo) => {

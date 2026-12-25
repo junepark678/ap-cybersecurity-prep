@@ -8,7 +8,7 @@
   .Progress .TrainerList > li { display: block; padding: 0; }
   .Progress .TrainerList button { width: 100%; }
   .Progress .TrainerList button:active { background: var(--trainer-soft); }
-  .Progress .TrainerList button:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
+  .Progress .TrainerList button:focus-visible { outline-offset: 2px; }
 
   .BandMark { width: 20px; height: 20px; }
   .Icon--band-shaky { color: var(--trainer-band-shaky); }
@@ -89,13 +89,11 @@
     .ProgramFilter__option:not(:has(:checked)):hover { background: var(--trainer-quiet); }
   }
 
-  /* As on Start: away from the thumb, the action comes before what may be a long list. */
+  /* As on Start: away from the thumb, the action comes before what may be a long list. `useWide` moves it there. */
   @media (min-width: 720px), (max-height: 480px) {
     .SkillPage .TrainerPage__body { display: contents; }
-    .SkillPage .TrainerPage__notice { order: 1; }
-    .SkillPage__state { order: 1; padding: var(--trainer-space-2) 0 var(--trainer-space-3); }
-    .SkillPage .TrainerPage__action { order: 2; padding: 0; }
-    .SkillPage__answers { order: 3; }
+    .SkillPage__state { padding: var(--trainer-space-2) 0 var(--trainer-space-3); }
+    .SkillPage .TrainerPage__action { padding: 0; }
   }
   @media (min-width: 720px) {
     /* All five on one line of the measure. */
@@ -121,7 +119,11 @@
     .SkillsPage section:first-child { padding-top: 0; }
 
     .SkillPage { display: grid; grid-template: auto auto auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; align-items: start; }
-    .SkillPage :is(.TrainerPage__header, .TrainerPage__notice) { grid-column: 1 / -1; order: 0; }
+    .SkillPage :is(.TrainerPage__header, .TrainerPage__notice) { grid-column: 1 / -1; }
+    /* The star belongs to the name, not to the answers it would stand over. */
+    .SkillPage .TrainerPage__header { flex-wrap: nowrap; }
+    .Trainer .SkillPage .TrainerPage__title { flex: 0 1 auto; }
+    .SkillPage .TrainerPage__trailing { margin-left: 0; }
     .SkillPage__state, .SkillPage .TrainerPage__action { grid-column: 1; }
     .SkillPage__answers { grid-area: 3 / 2 / 5 / 3; padding-top: var(--trainer-space-2); }
   }

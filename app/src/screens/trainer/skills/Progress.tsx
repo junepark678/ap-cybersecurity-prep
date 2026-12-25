@@ -7,10 +7,12 @@ import { ActivityPage } from '../activity/ActivityPage';
 import { Notice } from '../layout';
 import { SummaryPage } from '../summary/SummaryPage';
 import { AnswerPage, type OpenItem } from './AnswerPage';
+import { isoDay } from './days';
 import { readHistory } from './history';
 import type { ProgressPlace } from './places';
-import { SkillList } from './SkillList';
+import { SkillList, type ListLeft } from './SkillList';
 import { SkillPage } from './SkillPage';
+import { inView } from './view';
 import './Skills.css';
 
 const NOW_TICK_MS = 60_000;
@@ -33,12 +35,9 @@ export interface ProgressProps {
 
 /** What to hold still while records arrive: the control in use if it can be seen, else the first row in view. */
 function anchorOf(page: Element): Element | undefined {
-  const { top, bottom } = page.getBoundingClientRect();
-  const edge = Math.max(top, page.querySelector('.TrainerPage__header')!.getBoundingClientRect().bottom);
-  const seen = (element: Element) => { const box = element.getBoundingClientRect(); return box.height > 0 && box.bottom > edge && box.top < bottom; };
   const active = document.activeElement;
-  if (active && active !== page && page.contains(active) && !active.closest('.TrainerPage__header, .TrainerPage__action') && seen(active)) return active;
-  return [...page.querySelectorAll('.TrainerPage__body :is(li, tr, p, h2)')].find(seen);
+  if (active && active !== page && page.contains(active) && !active.closest('.TrainerPage__header, .TrainerPage__action') && inView(page, active)) return active;
+  return [...page.querySelectorAll('.TrainerPage__body :is(li, tr, p, h2)')].find(element => inView(page, element));
 }
 
 /** Skills, one skill, an old question, the end of a set and Activity, all over the log as it now stands. */
@@ -68,7 +67,7 @@ export function Progress({ place, index, log, clock, openItem, go, back, startSe
   const history = useMemo(() => place === 'skills' ? null : readHistory(lines, index), [lines, index, place === 'skills']);
 
   const [program, setProgram] = useState<Program | null>(null);
-  const listAt = useRef(0);
+  const left = useRef<ListLeft>({ skill: null, scroll: 0 });
   const [failed, setFailed] = useState<{ words: string; retry: () => void } | null>(null);
   useEffect(() => setFailed(null), [place]);
   const saving = useRef(false);
@@ -82,12 +81,12 @@ export function Progress({ place, index, log, clock, openItem, go, back, startSe
   const notice = failed ? <Notice action={trainerText.tryAgain} onAction={failed.retry}>{failed.words}</Notice> : null;
 
   function screen() {
-    if (place === 'skills' || !history) return <SkillList state={state} index={index} now={now} program={program} scroll={listAt.current}
-      onProgram={setProgram} onOpen={(skill, scroll) => { listAt.current = scroll; go(`skill/${skill}`); }}
-      onActivity={() => go('activity')} onSettings={() => go('settings')} />;
+    if (place === 'skills' || !history) return <SkillList state={state} index={index} now={now} program={program} left={left.current}
+      onProgram={setProgram} onLeave={(skill, scroll) => { left.current = { skill, scroll }; go(skill ? `skill/${skill}` : 'activity'); }}
+      onSettings={() => go('settings')} />;
     if (place === 'activity') return <ActivityPage history={history} now={now} onBack={back} onExport={saveFile && (() => {
       // Every line held, also those that lost a merge: whoever imports the file merges them alike.
-      saveFile(log.stored().map(({ raw }) => `${raw}\n`).join(''), `trainer-log-${new Date(clock()).toISOString().slice(0, 10)}.jsonl`);
+      saveFile(log.stored().map(({ raw }) => `${raw}\n`).join(''), `trainer-log-${isoDay(clock())}.jsonl`);
     })} />;
     if (place.startsWith('skill/')) return <SkillPage key={id} skill={id} state={state} index={index} history={history} now={now} notice={notice} onBack={back}
       onStar={on => save(() => {
