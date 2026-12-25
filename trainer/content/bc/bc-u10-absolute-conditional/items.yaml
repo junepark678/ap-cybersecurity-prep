@@ -1,0 +1,298 @@
+schema_version: 1
+skill: bc-u10-absolute-conditional
+items:
+  - id: bc-u10-absolute-conditional-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of the series below converge?'
+      - type: paragraph
+        text: 'I. \(\sum_{n=1}^{\infty} \dfrac{(-1)^{n}}{\sqrt{n}}\)'
+      - type: paragraph
+        text: 'II. \(\sum_{n=1}^{\infty} \dfrac{1}{\sqrt{n}}\)'
+      - type: paragraph
+        text: 'III. \(\sum_{n=1}^{\infty} \dfrac{(-1)^{n}}{n^{2}}\)'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'I and III only'}]
+          feedback: 'I converges conditionally, III absolutely, and II is a p-series with exponent below 1.'
+        - id: b
+          correct: false
+          trap: sizes-not-tested
+          content: [{type: paragraph, text: 'III only'}]
+          feedback: 'The sizes in I have no sum, but its alternating signs give one.'
+        - id: c
+          correct: false
+          trap: terms-zero
+          content: [{type: paragraph, text: 'I, II, and III'}]
+          feedback: 'II has no alternating signs, and terms going to 0 are not enough.'
+        - id: d
+          correct: false
+          trap: sizes-not-tested
+          content: [{type: paragraph, text: 'I only'}]
+          feedback: 'III converges: its sizes are a p-series with exponent 2.'
+    explanation:
+      - type: paragraph
+        text: 'For I the alternating series test applies. II is a p-series with \(p = \dfrac{1}{2}\). III has sizes \(\dfrac{1}{n^{2}}\), which have a sum.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s01'}
+  - id: bc-u10-absolute-conditional-s02
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which of the series below converge?'
+      - type: paragraph
+        text: 'I. \(\sum_{n=1}^{\infty} (-1)^{n} \sin\left(\dfrac{1}{n}\right)\)'
+      - type: paragraph
+        text: 'II. \(\sum_{n=1}^{\infty} \sin\left(\dfrac{1}{n}\right)\)'
+      - type: paragraph
+        text: 'III. \(\sum_{n=1}^{\infty} (-1)^{n} \cos\left(\dfrac{1}{n}\right)\)'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'I only'}]
+          feedback: 'In I the sizes fall to 0. II behaves like the harmonic series, and in III the sizes go to 1.'
+        - id: b
+          correct: false
+          trap: terms-zero
+          content: [{type: paragraph, text: 'I and III only'}]
+          feedback: 'In III the sizes are \(\cos\dfrac{1}{n}\), which go to 1.'
+        - id: c
+          correct: false
+          trap: terms-zero
+          content: [{type: paragraph, text: 'I and II only'}]
+          feedback: '\(\sin u\) behaves like \(u\), so II behaves like the harmonic series.'
+        - id: d
+          correct: false
+          trap: sizes-not-tested
+          content: [{type: paragraph, text: 'III only'}]
+          feedback: 'I converges: its sizes fall to 0 with alternating signs, though they have no sum.'
+    explanation:
+      - type: paragraph
+        text: 'I converges conditionally. II diverges by limit comparison with \(\dfrac{1}{n}\). III diverges by the nth term test.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s02'}
+  - id: bc-u10-absolute-conditional-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The sum of \(\left|a_{n}\right|\) converges. Which statement about the sum of the \(a_{n}\) must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'It converges.'}]
+          feedback: 'Absolute convergence gives convergence, whatever the signs.'
+        - id: b
+          correct: false
+          trap: sizes-not-tested
+          content: [{type: paragraph, text: 'It converges conditionally.'}]
+          feedback: 'Conditional convergence means that the sizes have no sum. Here they have one.'
+        - id: c
+          correct: false
+          trap: abs-test
+          content: [{type: paragraph, text: 'It diverges if its signs alternate.'}]
+          feedback: 'Signs cannot undo a sum of sizes.'
+        - id: d
+          correct: false
+          trap: abs-test
+          content: [{type: paragraph, text: 'It may converge or diverge.'}]
+          feedback: 'That is so when the sizes have no sum, not when they have one.'
+    explanation:
+      - type: paragraph
+        text: 'If the sizes have a sum, the series has one: this is what absolute convergence gives.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s03'}
+  - id: bc-u10-absolute-conditional-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The sum of the \(a_{n}\) converges absolutely. Which of these sums must also converge?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The sum of \(a_{n}^{2}\)'}]
+          feedback: 'From some point on \(\left|a_{n}\right| < 1\), so \(a_{n}^{2} \le \left|a_{n}\right|\).'
+        - id: b
+          correct: false
+          trap: abs-test
+          content: [{type: paragraph, text: 'The sum of \(\sqrt{\left|a_{n}\right|}\)'}]
+          feedback: 'For \(a_{n} = \dfrac{1}{n^{2}}\) this is the harmonic series.'
+        - id: c
+          correct: false
+          trap: abs-test
+          content: [{type: paragraph, text: 'The sum of \(n a_{n}\)'}]
+          feedback: 'For \(a_{n} = \dfrac{1}{n^{2}}\) this is the harmonic series.'
+        - id: d
+          correct: false
+          trap: abs-test
+          content: [{type: paragraph, text: 'The sum of \(a_{n} + \dfrac{1}{n}\)'}]
+          feedback: 'A series with a sum and the harmonic series add to one with none.'
+    explanation:
+      - type: paragraph
+        text: 'Terms of a convergent series go to 0, so in the end \(\left|a_{n}\right| < 1\) and \(a_{n}^{2} \le \left|a_{n}\right|\). The comparison test then applies.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s04'}
+  - id: bc-u10-absolute-conditional-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Which statement about the series below is correct?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{\sin n}{n^{2}}'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'It converges absolutely.'}]
+          feedback: '\(\left|\sin n\right| \le 1\), so the sizes are at most \(\dfrac{1}{n^{2}}\).'
+        - id: b
+          correct: false
+          trap: sizes-not-tested
+          content: [{type: paragraph, text: 'It converges conditionally.'}]
+          feedback: 'The sizes themselves have a sum, since they are at most \(\dfrac{1}{n^{2}}\).'
+        - id: c
+          correct: false
+          trap: abs-test
+          content: [{type: paragraph, text: 'It diverges, since its signs follow no pattern.'}]
+          feedback: 'A pattern of signs is not needed when the sizes have a sum.'
+        - id: d
+          correct: false
+          trap: abs-test
+          content: [{type: paragraph, text: 'It converges by the alternating series test.'}]
+          feedback: 'The signs of \(\sin n\) do not alternate: \(\sin 1\) and \(\sin 2\) are both positive.'
+    explanation:
+      - type: paragraph
+        text: 'Compare the sizes with \(\dfrac{1}{n^{2}}\). The series converges absolutely, and no test on the signs is needed.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s05'}
+  - id: bc-u10-absolute-conditional-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'How many of the five series below converge conditionally?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{(-1)^{n}}{n}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{(-1)^{n}}{n^{2}}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{(-1)^{n}}{\sqrt{n}}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{n}{n+1}'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{1}{n}'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '3'
+          trap: sizes-not-tested
+          feedback: 'One of the three with signs that alternate and terms that go to 0 has sizes with a sum: it converges absolutely.'
+        - value: '4'
+          trap: terms-zero
+          feedback: 'A series whose terms do not go to 0, or whose partial sums grow without bound, converges in neither way.'
+    explanation:
+      - type: paragraph
+        text: 'The first and third converge by the alternating series test while their sizes have no sum. The second converges absolutely. The last two diverge.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s06'}
+  - id: bc-u10-absolute-conditional-s07
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For which positive integer \(p\) does the series below converge conditionally?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} n^{p} \left(\sqrt{n^{6} + 1} - n^{3}\right)'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '1'
+          trap: sizes-not-tested
+          feedback: 'At \(p = 1\) the sizes behave like \(\dfrac{1}{2n^{2}}\), so it converges absolutely.'
+        - value: '3'
+          trap: terms-zero
+          feedback: 'At \(p = 3\) the sizes go to \(\dfrac{1}{2}\), so it diverges.'
+    explanation:
+      - type: math-display
+        tex: '\sqrt{n^{6} + 1} - n^{3} = \frac{1}{\sqrt{n^{6} + 1} + n^{3}} \approx \frac{1}{2n^{3}}'
+      - type: paragraph
+        text: 'The sizes behave like \(\dfrac{1}{2n^{3-p}}\). Conditional convergence needs \(0 < 3 - p \le 1\), so \(p = 2\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s07'}
+  - id: bc-u10-absolute-conditional-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'For how many integers \(p\) with \(-5 \le p \le 5\) does the series below converge absolutely?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} (-1)^{n} \frac{n^{p}}{n^{2} + 1}'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '7'
+          trap: sizes-not-tested
+          feedback: 'At \(p = 1\) the series converges, but its sizes behave like \(\dfrac{1}{n}\).'
+        - value: '5'
+          feedback: 'The integers from \(-5\) to 0 include 0.'
+    explanation:
+      - type: paragraph
+        text: 'The sizes behave like \(\dfrac{1}{n^{2-p}}\), which have a sum when \(2 - p > 1\), so \(p < 1\). That is \(p = -5, \dots, 0\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_absolute_conditional:s08'}
