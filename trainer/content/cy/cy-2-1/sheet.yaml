@@ -38,8 +38,8 @@ worked:
   answer:
   - {type: paragraph, text: Physical and corrective}
 traps:
-- {id: feel-not-words, wrong: 'Naming a tactic by how a message feels, such as calling it urgency because a shortage makes you hurry.', right: 'Point to the words that do the persuading. Urgency needs a time, authority a person you must obey, familiarity a claimed tie.'}
-- {id: phase-by-look, wrong: 'Naming a phase by how a step looks, such as calling each sign-in initial access.', right: 'Ask what the step achieves: a first foothold, a way back, wider permissions or the goal itself.'}
+- {id: surface-label, wrong: 'Naming a tactic, attacker or phase by how it feels or looks, such as calling each sign-in initial access.', right: 'Find the fact that defines the label: the words that persuade, what the attacker wants or what the step achieves.'}
+- {id: one-factor, wrong: 'Rating a risk or choosing a response from one fact, such as how easy the attack is.', right: 'Rate likelihood and severity separately, then weigh what a response costs against the loss expected.'}
 - {id: type-for-function, wrong: 'Letting what a control does, or seems to do, decide both of its labels.', right: 'Answer twice. What is it: physical, technical or managerial? What does it do: prevent, detect or correct?'}
-checks: [cy-2-1-s02, cy-2-1-s03, cy-2-1-s04]
+checks: [cy-2-1-s02, cy-2-1-s08, cy-2-1-s10]
 see_also: []
