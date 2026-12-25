@@ -19,12 +19,12 @@ const index: TrainerIndex = { ...bank, sheets: bank.skills.map(({ id, title }) =
 const session = { mode: 'focus', minutes: 15, program: null, skills: [ONE.id, TWO.id] } as const;
 const start = (set: SetController) => set.start({ ...session, skills: [...session.skills] }, sessionSteps([sheet(ONE.id), sheet(TWO.id)], foldLearner([], index), index, 0));
 
-function device() {
+function device(content = index) {
   let now = Date.UTC(2027, 1, 1), ids = 0;
   const clock = () => now;
   const log = fakeEventLog(clock), store = fakePrivateStore(clock);
   const open = () => createSetController({
-    log, store, index, fold: foldLearner, clock, random: bytes => (++ids).toString(16).padStart(bytes * 2, '0')
+    log, store, index: content, fold: foldLearner, clock, random: bytes => (++ids).toString(16).padStart(bytes * 2, '0')
   });
   const records = () => log.lines().map(line => JSON.parse(line.raw) as TrainerEvent);
   const of = <T extends TrainerEvent['type']>(type: T) => records().filter((r): r is Extract<TrainerEvent, { type: T }> => r.type === type);
@@ -216,6 +216,60 @@ describe('a focus session', () => {
     await log.append({ type: 'flag', item: first, rev: 1, reason: 'wrong', on: true });
     await set.start({ ...session, skills: [ONE.id] }, [{ ask: 'x-gone-001', skill: ONE.id }, ...checkSteps(sheet(ONE.id))]);
     expect(at(set, 'question').pick.item).toBe(second);
+  });
+});
+
+describe('the further worked examples of a session', () => {
+  /** Two skills with nothing but their quick checks, so that the questions run out. The second one's sheet has more examples. */
+  const pools = Object.fromEntries([ONE, TWO].map(({ id }) => [id, checksOf(id).map(item => ({ id: item, rev: 1, d: 'e' as const, s: 60 }))]));
+  const short: TrainerIndex = { ...index, pools };
+  const more = [{ level: 'easy' }] as unknown as TrainerSheet['more'];
+  const steps = () => sessionSteps([sheet(ONE.id), { ...sheet(TWO.id), more }], foldLearner([], short), short, 0);
+  const begin = async (set: SetController) => {
+    expect(await set.start({ ...session, skills: [...session.skills] }, steps())).toBe(true);
+    await set.next();
+    await answerThrough(set, 3);
+    await set.next();
+    await answerThrough(set, 2);
+  };
+
+  it('are offered when no question is left, on the time of the session, and also after a kill', async () => {
+    const { open, of, wait } = device(short);
+    let set = open();
+    await begin(set);
+    await set.check(answer);
+    expect(at(set, 'checked').last, 'something follows').toBe(false);
+    await set.next();
+    expect(at(set, 'spare').skills, 'only those that have some').toEqual([TWO.id]);
+    wait(3 * MINUTE);
+    expect(set.time().ms).toBe(3 * MINUTE);
+    await set.setHidden(true);
+    set = open();
+    expect(await set.resume()).toBe(true);
+    expect(at(set, 'spare').skills).toEqual([TWO.id]);
+    wait(MINUTE);
+    await set.end();
+    expect(of('set_end')).toMatchObject([{ reason: 'done', ms: 4 * MINUTE }]);
+  });
+
+  it('are not offered once the time is up', async () => {
+    const { open, of, wait } = device(short), set = open();
+    await begin(set);
+    for (let n = 0; n < 4; n++) { wait(4 * MINUTE); set.time(); }
+    await set.check(answer);
+    expect(at(set, 'checked').last).toBe(true);
+    await set.next();
+    at(set, 'ended');
+    expect(of('set_end')).toMatchObject([{ reason: 'time' }]);
+  });
+
+  it('are nothing where the sheets have none', async () => {
+    const { open, of } = device(short), set = open();
+    await set.start({ ...session, skills: [ONE.id] }, sessionSteps([sheet(ONE.id)], foldLearner([], short), short, 0));
+    await set.next();
+    await answerThrough(set, 3);
+    at(set, 'ended');
+    expect(of('set_end')).toMatchObject([{ reason: 'done' }]);
   });
 });
 

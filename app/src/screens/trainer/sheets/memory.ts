@@ -12,6 +12,8 @@ export interface SheetMemory {
 export interface OpenSheet {
   /** How many steps of each worked example are shown. */
   steps: number[];
+  /** Whether the further examples are open, and each of them that was touched. */
+  more: { open: boolean; examples: ({ open: boolean; shown: number } | undefined)[] };
   scroll: number;
   /** The focus session it was last read in, which begins it at its top. */
   session: string | null;
@@ -28,6 +30,6 @@ export const leaveSheets = (memory: SheetMemory): void => { Object.assign(memory
 
 export function openSheet(memory: SheetMemory, skill: string): OpenSheet {
   let sheet = memory.sheets.get(skill);
-  if (!sheet) memory.sheets.set(skill, sheet = { steps: [], scroll: 0, session: null, ms: 0, readAt: null });
+  if (!sheet) memory.sheets.set(skill, sheet = { steps: [], more: { open: false, examples: [] }, scroll: 0, session: null, ms: 0, readAt: null });
   return sheet;
 }
