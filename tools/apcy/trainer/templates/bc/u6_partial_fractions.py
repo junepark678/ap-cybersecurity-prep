@@ -310,6 +310,11 @@ def _ln(value: Fraction) -> str:
     return rf"\ln\frac{{{value.numerator}}}{{{value.denominator}}}"
 
 
+def _times_ln(size, inside: Fraction) -> str:
+    """size ln(inside), written with a front that is not negative, as a test prints it."""
+    return scaled(abs(size), _ln(inside if size > 0 else 1 / inside))
+
+
 def _ln_value(tex: str, key: str, wrong: list, words: str) -> Draft:
     return options(
         [math(tex, display=True), VALUE],
@@ -337,7 +342,7 @@ def _definite_of(rng: Random, expanded: bool) -> Draft:
         bottom = _factors(p, q)
     tex = definite(low, high, rf"\frac{{{mathwrite.number(c)}}}{{{bottom}}}")
     key, wrong = two_by_two(
-        lambda size, inside: scaled(size, _ln(inside)),
+        _times_ln,
         (a, other, "Divide by the gap between the roots once.", CONSTANT),
         (ratio, 1 / ratio, "Subtract the logarithms in the order of the constants.", LOG),
     )
@@ -362,7 +367,7 @@ def _improper(rng: Random) -> Draft:
         raise Reject("a large numerator")
     tex = definite(start, r"\infty", rf"\frac{{{mathwrite.number(c)}}}{{{_factors(p, q)}}}")
     key, wrong = two_by_two(
-        lambda size, inside: scaled(size, _ln(inside)),
+        _times_ln,
         (a, other, "Divide by the gap between the roots once.", CONSTANT),
         (
             ratio,

@@ -88,7 +88,7 @@ def _rate(rng: Random) -> Fraction:
     return Fraction(rng.choice((2, 4, 5, -2, -4, -5, Fraction(1, 2), Fraction(1, 4))))
 
 
-def _three(rng: Random, step: int, over: Fraction, build) -> tuple:
+def _three(rng: Random, step: int, over: Fraction, build, off: str = "") -> tuple:
     """(the stem's number, key, wrong). The stem's number is u, u times the step or u times its
     square, and the number in front of the answer is that over ``over``. Three options are right
     antiderivatives, or right values, for the three stem numbers, and the fourth slips a sign
@@ -101,8 +101,7 @@ def _three(rng: Random, step: int, over: Fraction, build) -> tuple:
     wrong = [
         (
             build(other / over, True),
-            "This fits another number in the integrand: divide by the factor as often as you "
-            "integrate.",
+            off or "Differentiate it: the integrand comes out too large or too small by a factor.",
             FACTOR,
         )
         for other in numbers
@@ -207,7 +206,8 @@ def _inverse(rng: Random) -> Draft:
         second = front / (2 * k)
         return _plus(scaled(front, "x" + inside), scaled(-second if fine else second, log))
 
-    c, key, wrong = _three(rng, 2, Fraction(1), build)
+    off = "Here uv is the integrand's number times x arctan, so the first term keeps that number."
+    c, key, wrong = _three(rng, 2, Fraction(1), build, off)
     body = f"{_lead(c)}{inside}"
     return _choose(_integral(body), key, wrong, "Take u = the arctangent and dv = dx.")
 

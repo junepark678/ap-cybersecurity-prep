@@ -120,8 +120,12 @@ def _endpoint(rng: Random) -> Draft:
     wrong = [
         (naive, "Divide by the new power.", RULE),
         (low, "This is the integrand at the upper limit.", ENDS),
-        (-key, "The antiderivative of a power below 1 is positive here.", RULE),
-        (2 * key, "Divide by the new power once.", RULE),
+        (-key, "Take the value at the lower limit from the value at the upper one.", RULE),
+        (
+            naive * (naive / key),
+            "Integrating divides by the new power, not multiplies by it.",
+            RULE,
+        ),
     ]
     return _typed(tex, key, wrong, "Integrate from t to the limit, then let t go to 0.")
 
