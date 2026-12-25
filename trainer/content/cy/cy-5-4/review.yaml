@@ -231,3 +231,52 @@ reviews:
   agrees: true
   note: 'level: hard'
   ruling: null
+- item: cy-5-4-t1m-007
+  rev: 1
+  hash: 5e9176a61148ba3fa5deaa9b5f346cf6b9e62a2e3fdc8de61e73d2dd7cccf118
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; B decrypts public-key ciphertext with B private key and uses the shared symmetric
+    key onward; textbook confidentiality model assumed.'
+  ruling: null
+- item: cy-5-4-t1m-013
+  rev: 1
+  hash: bfebd5112de387b2606e9ae8c736fb37c3f93a0aca5e696b2de65f3eb9031a9b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; K private key opens message 1 and shared key opens message 2; textbook confidentiality
+    model assumed.'
+  ruling: null
+- item: cy-5-4-t1m-009
+  rev: 1
+  hash: 6ba85e8bbb0928b3c0aad2d7b34727168afcbd9a0c99df5a14f020a86719bf54
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; symmetric sender uses shared key and public-key sender uses recipient B public key;
+    textbook confidentiality model assumed.'
+  ruling: null
+- item: cy-5-4-t1m-003
+  rev: 1
+  hash: d795be02ffc839565bf69f6d81fd27e8195a6ac57ebb55c98fe3058c15419698
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; encrypt to each recipient with that recipient''s public key; decrypt with their
+    private key; textbook confidentiality model assumed.'
+  ruling: null
+- item: cy-5-4-t2e-028
+  rev: 1
+  hash: 08d1f2993091a0188fa7429e400728c134bdd42c42fc044da8adffeb030d7f6e
+  author: sonnet-5.6
+  solver: luna
+  given: 2^145
+  agrees: true
+  note: 'level: easy; each of 145 bits has two choices, giving 2^145 keys; exact count is 2^145.'
+  ruling: null

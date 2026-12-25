@@ -7,7 +7,6 @@ import collections
 import copy
 import inspect
 import json
-import math
 import os
 import re
 import subprocess
@@ -15,12 +14,13 @@ import sys
 import textwrap
 import time
 from pathlib import Path
+from random import Random
 
 import mpmath
 import pytest
 import yaml
 from apcy.package import canonical_json
-from apcy.trainer import mathwrite
+from apcy.trainer import distract, mathwrite
 from apcy.trainer import template as engine
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,8 +83,14 @@ def variants(skill: str, **options) -> list[dict]:
 
 @pytest.fixture(scope="module")
 def ports() -> engine.Build:
+    """The drills' ports alone, out of a build of every template."""
     built = engine.build(cache=None, processes=4)
     assert built.failures == []
+    ported = {
+        skill: [item for item in items if item["origin"]["kind"] == "drill"]
+        for skill, items in built.variants.items()
+    }
+    built.variants = {skill: items for skill, items in ported.items() if items}
     return built
 
 
@@ -171,6 +177,27 @@ def test_a_template_that_repeats_fails(tmp_path):
     )
     (found,) = failures(root)
     assert found.startswith("bc-u2-basic-rules t1 easy variant 2: cannot fill 40 variants")
+
+
+@pytest.mark.parametrize(("identity", "filled"), [("", False), (", identity=str(other)", True)])
+def test_other_wrong_options_make_another_question_only_with_an_identity(
+    tmp_path, identity, filled
+):
+    root = module(
+        tmp_path,
+        f"""
+        def draw(rng, level):
+            other = rng.randint(100, 10**9)
+            options = [Option("8", "Yes.", True)]
+            options += [Option(str(other + n), "No.") for n in range(3)]
+            return Draft([math("1 + 7")], Choices(tuple(options)), "Add."{identity})
+
+        TEMPLATES = [Template("t1", 1, ("easy",), draw, solve)]
+        """,
+    )
+    found = failures(root)
+    assert (found == []) is filled
+    assert filled or "easy variant 2: cannot fill" in found[0]
 
 
 def test_a_template_with_24_questions_fails_at_the_25th(tmp_path):
@@ -533,7 +560,7 @@ sys.stdout.buffer.write(canonical_json(built.variants))
 
 def test_bytes_are_the_same_across_runs_and_process_counts(ports):
     kinds = {item["answer"]["kind"] for item in ports.variants["cy-5-4"]}
-    assert kinds == {"choice", "numeric"}
+    assert kinds == {"choice", "numeric", "short"}
 
     def run(processes: int, seed: str) -> bytes:
         environment = {**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": str(ROOT / "tools")}
@@ -758,8 +785,8 @@ def test_port_levels_ask_for_more(ports):
         assert any(mark in text for text in precedence), mark
 
 
-def _named_number(origin: str, level: str, text: str) -> float | None:
-    """The number a learner could rank an option by, as something that sorts the same way."""
+def _named_number(origin: str, level: str, text: str) -> int | None:
+    """The number a learner could rank an option by."""
     pattern = {
         ("packet-trace", "easy"): r"Rule (\d+)",
         ("packet-trace", "medium"): r"Rule (\d+)",
@@ -769,12 +796,7 @@ def _named_number(origin: str, level: str, text: str) -> float | None:
     }.get((origin, level))
     if pattern:
         return int(re.match(pattern, text)[1].replace(",", ""))
-    if (origin, level) != ("keyspace", "easy"):
-        return None
-    base, mark, other = re.fullmatch(r"(\d+)(\^| × )(\d+)", text).groups()
-    return (int(other) if mark == "^" else 1) * math.log2(int(base)) + (
-        0 if mark == "^" else math.log2(int(other))
-    )
+    return None
 
 
 def test_no_port_key_is_found_by_its_size(ports):
@@ -791,12 +813,29 @@ def test_no_port_key_is_found_by_its_size(ports):
         if origin == "login-window":  # nor may the sources say which one is meant
             named = collections.Counter(engine.plain_text(o["content"]).split()[0] for o in options)
             assert sorted(named.values()) == [2, 2], item["id"]
-    assert len(ranks) == 6
+    assert len(ranks) == 5
     for where, found in ranks.items():
         assert set(found) == {0, 1, 2, 3} and max(found.values()) <= engine.COUNT * 2 // 5, (
             where,
             found,
         )
+
+
+# -- the key's shape -----------------------------------------------------------------
+
+
+def test_a_longer_pool_takes_the_key_out_of_the_longest_place():
+    key = "x" * 6
+    pool = [(value, "Off.") for value in ("x", "xx", "xxx", "x" * 8, "x" * 9, "x" * 10)]
+
+    def longest(rng) -> int:
+        answer = distract.choices(key, pool, why="Yes.", show=str, rng=rng)
+        texts = [option.content for option in answer.options]
+        return max(texts, key=len) == key
+
+    assert longest(None) == 1  # the first three are the short ones: the key always shows
+    found = sum(longest(Random(n)) for n in range(200))
+    assert 30 < found < 70  # of 200: about one in four
 
 
 # -- what authors copy ---------------------------------------------------------------

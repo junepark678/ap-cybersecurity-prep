@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" role="img" font-family="sans-serif" font-size="13">
+<title>The graph of the derivative of f from 0 to 4</title>
+<rect width="360" height="300" fill="#ffffff"/>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.8">
+<line x1="50" y1="40" x2="50" y2="260"/>
+<line x1="120" y1="40" x2="120" y2="260"/>
+<line x1="190" y1="40" x2="190" y2="260"/>
+<line x1="260" y1="40" x2="260" y2="260"/>
+<line x1="330" y1="40" x2="330" y2="260"/>
+<line x1="50" y1="260" x2="330" y2="260"/>
+<line x1="50" y1="220" x2="330" y2="220"/>
+<line x1="50" y1="180" x2="330" y2="180"/>
+<line x1="50" y1="140" x2="330" y2="140"/>
+<line x1="50" y1="100" x2="330" y2="100"/>
+<line x1="50" y1="60" x2="330" y2="60"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="50" y1="180" x2="342" y2="180"/>
+<line x1="50" y1="264" x2="50" y2="36"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="120" y="198">1</text>
+<text x="190" y="198">2</text>
+<text x="260" y="198">3</text>
+<text x="330" y="198">4</text>
+<text x="40" y="264" text-anchor="end">−2</text>
+<text x="40" y="224" text-anchor="end">−1</text>
+<text x="40" y="184" text-anchor="end">0</text>
+<text x="40" y="144" text-anchor="end">1</text>
+<text x="40" y="104" text-anchor="end">2</text>
+<text x="40" y="64" text-anchor="end">3</text>
+</g>
+<text x="346" y="175" font-style="italic" fill="#111111">x</text>
+<polyline class="curve" points="50,260 120,180 190,100 330,140" fill="none" stroke="#111111" stroke-width="2.4"/>
+<circle class="mark" cx="50" cy="260" r="3.6" fill="#111111"/>
+<circle class="mark" cx="120" cy="180" r="3.6" fill="#111111"/>
+<circle class="mark" cx="190" cy="100" r="3.6" fill="#111111"/>
+<circle class="mark" cx="330" cy="140" r="3.6" fill="#111111"/>
+<text x="214" y="90" fill="#111111" font-style="italic">y = f′(x)</text>
+</svg>

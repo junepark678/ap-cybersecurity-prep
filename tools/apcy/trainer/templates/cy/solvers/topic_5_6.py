@@ -54,8 +54,8 @@ def _sized(q: Printed, words: str) -> bool:
     records, cutoff = _records(q), _cutoff(q)
     big = {number for number, record in enumerate(records, 1) if record[4] >= cutoff}
     named = {
-        "Request 1": {1},
-        "Request 2": {2},
+        "Request 1 alone": {1},
+        "Request 2 alone": {2},
         "Both requests": {1, 2},
         "Neither request": set(),
     }
@@ -68,7 +68,8 @@ def _sized(q: Printed, words: str) -> bool:
         return found[1] == size and bool(big)
     # The other numbers of a record say nothing about the size of the request.
     other = (
-        r"(Yes|No): the response is [\d,]+ bytes|The response size, [\d,]+|The status code, \d+"
+        r"(Yes|No): (the response is [\d,]+ bytes|the status is \d+)"
+        r"|The response size, [\d,]+|The status code, \d+|Request and response together, [\d,]+"
         r"|The number of words in the \w+ value, \d+"
     )
     if not re.fullmatch(other, words):

@@ -7,13 +7,12 @@ key. solvers/topic_5_4.py proves every key from the print.
 
 from __future__ import annotations
 
-import math
 import re
 from random import Random
 
 from apcy.drills.crypto import CRYPTO
 from apcy.trainer import distract
-from apcy.trainer.template import Draft, Numeric, Template, code, paragraph
+from apcy.trainer.template import Draft, Numeric, Short, Template, code, paragraph
 from apcy.trainer.templates.cy._drill import drawn, ranked
 from apcy.trainer.templates.cy.solvers import topic_5_4 as solvers
 from apcy.verify.helpers import keys
@@ -188,8 +187,8 @@ def _show(option: str) -> list:
     return [paragraph(line) for line in option.splitlines()]
 
 
-def _choices(right: str, mistakes: list[tuple[str, str]], why: str):
-    return distract.choices(right, mistakes, why=why, show=_show)
+def _choices(right: str, mistakes: list[tuple[str, str]], why: str, rng: Random | None = None):
+    return distract.choices(right, mistakes, why=why, show=_show, rng=rng)
 
 
 WHICH_KEY = "A shared key serves a symmetric message; the recipient's pair serves a public-key one."
@@ -269,6 +268,7 @@ def _two_messages(rng: Random) -> Draft:
             both(first, second),
             mistakes,
             WHICH_KEY,
+            rng,  # the first three would leave the key the one most like the rest
         ),
         explanation=RULE,
         identity=f"{asked} {one} {two}",
@@ -280,46 +280,22 @@ def exchange(rng: Random, level: str) -> Draft:
 
 
 def _count(rng: Random, level: str) -> Draft:
-    """Easy: how many keys a length gives."""
+    """Easy: how many keys a length gives, typed as the drill asks it. As a choice the key,
+    2^n, was the option most like the others whichever mistakes stood beside it."""
     text, solution = drawn(rng, CRYPTO["keyspace"], lambda found, _: found.startswith("Count keys"))
     bits = int(re.findall(r"\d+", text)[0])
     key = solution.answer
-    # (size as a power of two, option, feedback); the sizes only need to sort as the values do.
     mistakes = [
-        (bits - 1, f"2^{bits - 1}", "That is half of them: the average number of guesses."),
-        (
-            math.log2(2 * bits),
-            f"2 × {bits}",
-            "Each bit doubles the count. Doubling is repeated, not added.",
-        ),
-        (
-            2 * math.log2(bits),
-            f"{bits}^2",
-            "This squares the length. Two choices are made once per bit.",
-        ),
-        (bits + 1, f"2^{bits + 1}", "One doubling too many. There is one choice of two per bit."),
-        (
-            8 * bits,
-            f"2^{8 * bits}",
-            "This reads the length as bytes. It is already in bits.",
-        ),
-        (
-            bits * math.log2(10),
-            f"10^{bits}",
-            "This gives each position ten choices. A bit has two.",
-        ),
+        (f"2^{bits - 1}", "That is half of them: the average number of guesses."),
+        (f"{bits}^2", "This squares the length. Two choices are made once per bit."),
+        (f"2^{bits + 1}", "One doubling too many. There is one choice of two per bit."),
     ]
-    offered = ranked(rng, rng.randint(1, 4), bits, mistakes)
     return Draft(
         stem=(
             f"An algorithm uses keys that are {bits} bits long, and every bit string of that "
-            "length is a possible key. How many keys are possible?"
+            "length is a possible key. How many keys are possible? Answer as a power of two."
         ),
-        answer=distract.choices(
-            key,
-            [(shown, feedback) for _, shown, feedback in offered],
-            why=f"Two choices at each of {bits} positions.",
-        ),
+        answer=Short(key, "A power of two, like 2^10", distract.near(key, mistakes)),
         explanation=f"{solution.reason} That is {key} keys.",
         identity=text,
     )
