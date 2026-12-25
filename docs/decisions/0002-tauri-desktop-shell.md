@@ -1,6 +1,6 @@
 # 0002: Tauri 2 desktop shell
 
-- Status: accepted (2026-12-17), issue #112. Amended 2026-12-20 in #132 and 2026-12-21 for #362 R10.
+- Status: accepted (2026-12-17), issue #112. Amended 2026-12-20 in #132, 2026-12-21 for #362 R10 and 2026-12-25 in #522.
 - Amends: [0001](0001-exam-app-architecture.md) (every change is listed in section 10)
 - Applies to: every issue in series B, and the release issues A7.2 to A7.4
 - Room: clean. Written from the repository, issues #112 and #71, the Tauri 2.13.1 configuration schema and the published `tauri`, `tauri-runtime-wry` and `wry` sources, and the Linux spikes in section 11. No reference material was read.
@@ -532,3 +532,15 @@ app/
 ### Evidence and open trials
 
 Fable's `spike/132-alpine-fable` at `ea29d1a` ran ten successful launches across the four distributions and off-screen Fedora 45 KDE Plasma 6.8.4 Wayland, with fixture and release content, including screenshots and process maps. Astra's `spike/132-alpine-astra` at `b51def4` independently ran the four guests including a Debian Plasma X11 session, and demonstrated replay from checksummed inputs. Their launch records are documented in the [native verification record](../app/native-verification.md). See section 12 for open trials and #308 for the export miss.
+
+## Amendment 2026-12-25: Android and folder sync for the Trainer (#522)
+
+The user asked on 2026-12-25 for "an Android app" and to "make progress able to be synchronized via syncthing". That request is the reason for this amendment. [0010](0010-trainer.md) holds the decisions. The rules below apply as the issues that build them land; until then the shell is unchanged.
+
+- **D1, scope.** Besides the x86-64 Linux AppImage, ship one sideloaded arm64 Android APK that holds the Trainer and no mock content. `targetSdk` is 36 and nothing depends on Google services. Windows, macOS and distro packages stay retired. The Alpine build, D2 to D13, is unchanged; 0010 section 2.7 covers the Android build.
+- **Native surface (section 3).** The page may call the 13 `trainer_*` commands of 0010 section 3.7, from `app/src/native/` only. They reach fixed paths in the app data directory and in the one folder the learner picks with the system's folder chooser. No fs, dialog, shell or other plugin is added, and no `__TAURI*` reference is allowed anywhere. The mock exam code still calls no Tauri API, and every other row of the section 3 table stands.
+- **Capabilities.** The commands are declared in `build.rs`, so that Tauri refuses each one without a permission of its own. `capabilities/main.json` stays the only file. It lists exactly the zoom permission and one permission for each command, for window `main`. `check-desktop-config.mjs` freezes that list in the change that adds the commands (#537).
+- **Policy string.** Unchanged. Tauri's first call per launch tries `ipc://localhost`, which `connect-src 'none'` refuses, and then uses `postMessage` (source: `tauri-2.13.1/scripts/ipc-protocol.js`). The logged violation that section 3 accepts for zoom now comes from the first Trainer command, and commands sent together at the start each log one. On Android Tauri uses `postMessage` from the start.
+- **Storage (section 4).** Mock attempts stay in `localStorage` under the rules above. The Trainer's log is files under `trainer/` in the app data directory, appended with `fsync` by our own commands, because an answer must survive a kill once the page shows it as saved. Section 4 (b) kept that door open. Neither store reads the other's data.
+- **Two instances.** Without a session bus two instances can run (section 4). They share one private log. `append` with an expected size detects the other's write, and the log then reads it before trying again (0010 section 3.6).
+- **Still no network.** No account, telemetry, remote scoring or update check. The app writes files into a folder; moving them between devices is another program's work.

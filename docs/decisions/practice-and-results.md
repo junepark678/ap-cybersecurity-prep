@@ -232,6 +232,21 @@ checks for the screens that will implement these decisions.
 | [`app/src/contracts/session.ts`][options] | `PracticeOptions` requires extended minutes only in Extended. `SavedAttempt` omits the live `results` field. |
 | [`app/src/engine/scoring.ts`][calculation] | Qualified IDs keep subparts distinct. The exact fraction requires 14 decisions and only its display rounds. |
 
+## Amendment 2026-12-25: sync through a folder (#522)
+
+The user asked on 2026-12-25 for an Android app and to "make progress able to be synchronized via syncthing". That request is the reason
+this record changes. "Nothing leaves the device through the app" and "no sync" under Attempts and privacy now read:
+
+- **Mock attempts:** unchanged. They stay on the device and leave it only in a file the student exports.
+- **The Trainer:** the learner may pick one folder. The app then copies the Trainer's progress log and a short weak-skill report
+  into it as plain text, and reads what other devices put there. It is off until a folder is picked. The app says beforehand that anyone
+  who can open the folder can read the answers.
+- **Finished mocks in the Trainer:** when the learner uses them, the log records for each question its id, skill, difficulty and whether it
+  was right. It never records the question, the response or the student's name.
+- There is still no network connection, account, analytics or remote scoring. Another program, such as Syncthing, moves the folder.
+
+[0010](0010-trainer.md) sections 2.6, 3.6 and 3.7 hold the rules.
+
 [issue]: https://github.com/junepark678/ap-cybersecurity-prep/issues/89
 [base]: https://github.com/junepark678/ap-cybersecurity-prep/commit/d031bea8ca71f3522bcfdad74da78aa06d26280c
 [astra-report]: ../../reviews/practice/practice-and-results-astra.md
