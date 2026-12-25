@@ -12,7 +12,7 @@ import { foldLearner } from '../trainer/model';
 import { programsWithQuestions } from '../trainer/picker';
 import { createSetController, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, OpenSet, Prefs, SetPlan, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, OpenSet, SetPlan, TrainerIndex } from '../trainer/types';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
 /** What the Trainer runs on. `pack` reads one group's questions. */
@@ -209,8 +209,7 @@ function Start({ backend, index, sets, nav }: { backend: TrainerBackend; index: 
   function choose(value: number) {
     setChosen(value);
     setFailed(null);
-    const prefs: Prefs = { ...state.prefs, minutes: value };
-    log.append({ type: 'prefs', ...prefs }).catch(() => setFailed('lengthFailed'));
+    log.append({ type: 'prefs', minutes: value }).catch(() => setFailed('lengthFailed'));
   }
   /** Opens the set that `opening` puts on screen. One at a time, so a second tap opens nothing twice. */
   async function begin(opening: () => Promise<boolean>) {

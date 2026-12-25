@@ -47,8 +47,7 @@ export async function practise(learner: Learner, index: TrainerIndex, days: numb
   const clock = () => now;
   const log = fakeEventLog(clock);
   if (learner.programs) {
-    const on = { on: true, exam: null };
-    await log.append({ type: 'prefs', programs: { cy: on, bc: on, 'sat-rw': on, 'sat-math': on, ...learner.programs }, minutes: 5, stars: [] });
+    await log.append({ type: 'prefs', programs: learner.programs });
   }
   for (const event of learner.history ?? []) await log.append(event);
   const controller = createSetController({

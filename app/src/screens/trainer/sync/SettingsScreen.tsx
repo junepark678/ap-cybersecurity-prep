@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { programNames, trainerText } from '../../../text/trainer';
 import { syncText } from '../../../text/trainer-sync';
-import type { EventLog, Line, Prefs, Program } from '../../../trainer/types';
+import type { EventLog, Prefs, Program } from '../../../trainer/types';
+import { usePrefs } from '../goals/prefs';
 import { Button, Notice, Page } from '../layout';
 import { messages } from './messages';
 import type { SyncSetup } from './setup';
@@ -10,17 +11,6 @@ import { useSync } from './SyncNotice';
 import './Sync.css';
 
 const YEARS_AHEAD = 5;
-
-/** The preferences the log holds, which are there even in a build without questions. */
-export function latestPrefs(lines: readonly Line[]): Prefs {
-  const last = lines.filter(({ type, v }) => type === 'prefs' && v === 1).pop();
-  if (last) {
-    const { programs, minutes, stars } = JSON.parse(last.raw) as Prefs;
-    return { programs, minutes, stars };
-  }
-  const on = () => ({ on: true, exam: null });
-  return { programs: { cy: on(), bc: on(), 'sat-rw': on(), 'sat-math': on() }, minutes: 5, stars: [] };
-}
 
 /** The day by the clock on the wall, as a date field writes it. */
 const dayOf = (now: number, years = 0): string => {
@@ -35,33 +25,15 @@ export function SettingsScreen({ log, sync, clock, programs, onSync }: {
   programs: readonly Program[];
   onSync: () => void;
 }) {
-  const [, redraw] = useState(0);
-  useLayoutEffect(() => log.subscribe(() => redraw(value => value + 1)), [log]);
   const view = useSync(sync);
-  /** What was chosen and is not in the log yet. Trying again appends the same object, so that it is written once. */
-  const [chosen, setChosen] = useState<Prefs & { type: 'prefs' } | null>(null);
-  const newest = useRef(chosen);
-  const [failed, setFailed] = useState(false);
-  const prefs = chosen ?? latestPrefs(log.lines());
-
-  function save(event: Prefs & { type: 'prefs' }) {
-    newest.current = event;
-    setChosen(event);
-    setFailed(false);
-    log.append(event).then(() => true, () => false).then(saved => {
-      if (newest.current !== event) return;
-      if (saved) { newest.current = null; setChosen(null); } else setFailed(true);
-    });
-  }
-  const change = (program: Program, setting: Partial<Prefs['programs'][Program]>) => {
-    const { programs, minutes, stars } = newest.current ?? latestPrefs(log.lines());
-    save({ type: 'prefs', programs: { ...programs, [program]: { ...programs[program], ...setting } }, minutes, stars });
-  };
+  const { prefs, change: changeAll, retry } = usePrefs(log);
+  const change = (program: Program, setting: Partial<Prefs['programs'][Program]>) =>
+    changeAll(now => ({ ...now, programs: { ...now.programs, [program]: { ...now.programs[program], ...setting } } }));
 
   const now = clock();
   const state = sync && view ? messages(view, sync.platform, now)[0].short : null;
   return <Page title={trainerText.settings} class="TrainerSettings"
-    notice={failed && chosen ? <Notice action={trainerText.tryAgain} onAction={() => save(chosen)}>{syncText.unsavedChange}</Notice> : null}>
+    notice={retry ? <Notice action={trainerText.tryAgain} onAction={retry}>{syncText.unsavedChange}</Notice> : null}>
     {programs.length ? <section aria-labelledby="trainer-programs">
       <h2 id="trainer-programs">{syncText.programs}</h2>
       <ul class="TrainerList">
