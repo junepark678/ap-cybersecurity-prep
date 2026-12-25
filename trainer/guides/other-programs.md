@@ -16,7 +16,7 @@ Read [the README](../README.md) first.
 |---|---|---|---|
 | Cybersecurity | Name the control that makes a stolen password insufficient. | Choose the control that fixes the one weakness in a short office scenario. | Given a rule list and a log, find which rule let the traffic in. |
 | Calculus BC | Differentiate \(\sin 3x\). | Find a composite's derivative from a table of values. | From a graph of \(f'\), say where \(f(x^2)\) decreases. |
-| SAT Math | Solve \(3x+5=20\). | Build and solve two equations from a ticket sale. | Find the constant that leaves a system with no solution. |
+| SAT Math | Solve \(3x+5=20\). | Build and solve two equations from a ticket sale. | Find the constant that leaves a system with no solution when its terms must first be collected. |
 
 ## Formulas and typed answers
 

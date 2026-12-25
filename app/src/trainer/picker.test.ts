@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { fakeEventLog, fakeLearner } from './fakes';
 import { fnv1a } from './hash';
 import { DAY, foldLearner } from './model';
-import { findItem, nextPick } from './picker';
+import { findItem, nextPick, programsWithQuestions } from './picker';
 import { FULL, syntheticIndex, type Supply } from './simulate/content';
 import { between, prng } from './simulate/learner';
 import type { DoneAnswer, LearnerState, Line, Pick, Program, SetPlan, SkillState, TrainerIndex } from './types';
@@ -24,6 +24,13 @@ const solid: Partial<SkillState> = { n: 4, band: 'solid', strength: 0.9, step: 3
 const due = (days: number, step: SkillState['step'] = 2): Partial<SkillState> => ({ n: 4, band: 'solid', strength: 0.9, step, dueAt: NOW - days * DAY });
 const ask = (state: LearnerState, index: TrainerIndex, over: Partial<SetPlan> = {}, answered: DoneAnswer[] = []) =>
   nextPick(state, index, plan(over), answered, NOW);
+it('offers the programs that have a question in this copy of the app, and each by itself once it has one', () => {
+  expect(programsWithQuestions(full)).toEqual(['cy', 'bc', 'sat-rw', 'sat-math']);
+  expect(programsWithQuestions(only(A))).toEqual(['sat-rw']);
+  expect(programsWithQuestions(only(A, 'cy-1-1'))).toEqual(['cy', 'sat-rw']);
+  expect(programsWithQuestions(syntheticIndex(() => null))).toEqual([]);
+});
+
 /** Answers up to `length` questions of one set, each as `ok` says. */
 function play(state: LearnerState, index: TrainerIndex, length: number, over: Partial<SetPlan> = {}, ok: (i: number) => boolean = () => true) {
   const answered: DoneAnswer[] = [], picks: Pick[] = [];

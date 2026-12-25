@@ -1,0 +1,23 @@
+schema_version: 1
+skill: bc-u3-chain
+reviews:
+- item: bc-u3-chain-s01
+  rev: 1
+  hash: 59e711205ab9d72324eafa11195f82422ff6729c990bacf45ab0f9928b549fd8
+  author: sonnet-5.6
+  solver: luna
+  given: '-10'
+  agrees: true
+  note: 'level: medium; h′(2)=f′(g(2))g′(2)=f′(3)(−2)=5(−2)=−10. A central difference on the local linear
+    functions from the table gives −10.'
+  ruling: null
+- item: bc-u3-chain-s02
+  rev: 1
+  hash: ff18a4e932cf438b732d519db67904e01c5a569ba490cd0b1733dfe6b1d03a50
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; h′(x)=2x f′(x²). For −2<x<−1, x²>1 and f′>0 while 2x<0; for 0<x<1, x²<1 and f′<0
+    while 2x>0. Both products are negative.'
+  ruling: null

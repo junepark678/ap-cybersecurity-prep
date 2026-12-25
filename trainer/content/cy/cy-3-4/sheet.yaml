@@ -7,7 +7,7 @@ key_idea:
 - type: paragraph
   text: 'A firewall works down its access control list (ACL). The first rule whose direction, protocol,
     port and source all fit decides: permit or deny. Order rules from the narrow exception to the broad
-    case.'
+    case. In a rule, ALL fits anything, and 10.63.12.0/24 is the block 10.63.12.0 to 10.63.12.255.'
 - type: paragraph
   text: Stateless checks one packet's header. Stateful (dynamic packet filtering) also remembers connections.
     A next-generation firewall adds application filtering, deep packet inspection and intrusion prevention.
@@ -55,8 +55,8 @@ traps:
   right: Name the one source and port that need access.
 - id: remembers
   wrong: Expect a header check to know what was asked for earlier.
-  right: Only connection state tells a reply from an unasked packet.
+  right: Connection state is what shows that a packet answers a request.
 checks:
-- cy-3-4-s09
+- cy-3-4-s10
 - cy-3-4-s08
 see_also: []

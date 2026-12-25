@@ -91,3 +91,33 @@ reviews:
     verdict: keep
     why: 'jreyes is not srao and not in archive, so the last triplet of -rw-r---w- applies: -w-. The solver''s
       --w puts w in the place of x.'
+- item: cy-5-2-t4e-027
+  rev: 1
+  hash: 986fac47e9a0e7724d8e046ab28c04d0258d0a6b65a936cc62732abec3b41196
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; file type: -; owner: rwx; group: -w-; other: r-x; unclear wording/technical mistake:
+    none.'
+  ruling: null
+- item: cy-5-2-t4e-007
+  rev: 1
+  hash: cad298d6f9dd0090f9db3cc70cb269180aed0de2733ec262f1b94e10dfc7e8c3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; file type: -; owner: --x; group: r--; other: rwx; unclear wording/technical mistake:
+    none.'
+  ruling: null
+- item: cy-5-2-t4e-009
+  rev: 1
+  hash: 68a2a89a96b1290566237b12032cbf05b5e6d4cca82bdf395178b4136365cdfa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; file type: -; owner: -wx; group: --x; other: rw-; unclear wording/technical mistake:
+    none.'
+  ruling: null

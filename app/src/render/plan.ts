@@ -162,11 +162,17 @@ export const planText = (plan: readonly PlannedBlock[]): string => planRuns(plan
 const EXAM_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const FIGURE_SRC = /^figures\/[a-z0-9][a-z0-9._-]*\.svg$/;
 
+/** The Trainer's figures (ADR 0010 section 3.5): one directory, with a folder for each skill, beside the exams'. */
+export const TRAINER_FIGURES = 'trainer';
+const TRAINER_SRC = /^figures\/[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9][a-z0-9._-]*\.svg$/;
+export const trainerFigureUrl = (src: string): string | null => TRAINER_SRC.test(src) ? `${TRAINER_FIGURES}/${src}` : null;
+
 /**
  * The page-relative URL of a figure: `exams/<exam>/figures/<name>.svg`, where the build copies the exam's figures
  * (ADR 0001 section 4). It is drawn by `<img>`, so an SVG can neither run script nor fetch anything. Returns null
  * for an exam id or path the schemas would refuse, and the figure is then shown by its alternative text only.
  */
 export function figureUrl(exam: string, src: string): string | null {
+  if (exam === TRAINER_FIGURES) return trainerFigureUrl(src);
   return exam.length <= 40 && EXAM_ID.test(exam) && FIGURE_SRC.test(src) ? `exams/${exam}/${src}` : null;
 }

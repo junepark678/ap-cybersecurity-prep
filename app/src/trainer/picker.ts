@@ -26,6 +26,10 @@ function* poolItems(index: TrainerIndex, skill: string): Generator<PoolItem> {
   }
 }
 
+/** The programs that this copy of the app has a question for, No other is offered to the learner. */
+export const programsWithQuestions = (index: TrainerIndex): Program[] =>
+  PROGRAMS.filter(program => index.skills.some(skill => skill.program === program && index.pools[skill.id]?.length));
+
 /** The item as the index offers it now, or nothing when it is gone or voided. */
 export function findItem(index: TrainerIndex, skill: string, item: string): PoolItem | undefined {
   for (const found of poolItems(index, skill)) if (found.item === item) return found;

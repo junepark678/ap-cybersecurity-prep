@@ -8,7 +8,8 @@
     background: var(--colour-page); color: var(--colour-ink); font-family: var(--font-ui);
     font-size: var(--trainer-body); line-height: var(--trainer-body-line);
   }
-  .Trainer :is(h1, h2, p, ul) { margin: 0; }
+  /* The blocks of a question keep the space that their own renderer gives them. */
+  .Trainer :is(h1, h2, p, ul):where(:not(.Blocks *)) { margin: 0; }
   .Trainer h2 { font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
 
   .TrainerNav {
@@ -51,6 +52,7 @@
   .TrainerButton--primary { width: 100%; max-width: var(--trainer-measure); min-height: 64px; border-color: var(--colour-accent); border-radius: var(--trainer-radius);
     background: var(--colour-accent); color: var(--colour-page); font-size: var(--trainer-lead); font-weight: var(--weight-bold); }
   .TrainerButton--primary:active { background: var(--colour-accent-pressed); }
+  .Trainer .TrainerButton.TrainerButton[aria-disabled] { border-color: var(--trainer-rule); background: var(--trainer-quiet); color: var(--trainer-ink-quiet); cursor: default; }
 
   .TrainerNotice {
     display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; max-width: var(--trainer-measure); padding: 4px 6px 4px 14px;
@@ -112,6 +114,7 @@
 
   @media (forced-colors: active) {
     .TrainerPage__action::before { display: none; }
+    .Trainer .TrainerButton.TrainerButton[aria-disabled] { border-color: GrayText; color: GrayText; }
     :is(.TrainerNav__item, .TrainerCorner)[aria-current] { border: 3px solid Highlight; }
     :is(.TrainerNav__item, .TrainerCorner)[aria-current] .Icon { color: Highlight; }
   }

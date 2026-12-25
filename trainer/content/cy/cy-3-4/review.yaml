@@ -46,3 +46,94 @@ reviews:
   agrees: true
   note: 'level: medium'
   ruling: null
+- item: cy-3-4-s01
+  rev: 1
+  hash: 9e73792163693d0761b27ec63701c07fba6423ad44921ca1110d3ab86fb8e9f8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; outbound port 443 denial blocks the wanted web pages too, while application filtering
+    distinguishes the file-sharing program.'
+  ruling: null
+- item: cy-3-4-s02
+  rev: 1
+  hash: 91649822554a05c368c1979d1c3a21905aec0ea0c193428c379d0fdbd70f5f87
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; all internet-bound practice traffic crosses the perimeter firewall, and stopping
+    computers from sending mail is an outbound rule.'
+  ruling: null
+- item: cy-3-4-s03
+  rev: 1
+  hash: 6b89f081d1f521eac9df5f69bee162a5c9c4738647beefe9cba37b09abf147dc
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; rule 1 admits all-source TCP 443, rule 2 admits the manager on TCP 22, and rule
+    3 denies everything else, so the stated access is exact.'
+  ruling: null
+- item: cy-3-4-s04
+  rev: 1
+  hash: 7859f11f448477f15b1bb86a186ae831ca0448f94e2237b898fe13919e649acf
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the SSH packet misses existing rule 1, so allow TCP 22 from only 10.63.30.5 before
+    the catch-all deny at rule 2.'
+  ruling: null
+- item: cy-3-4-s05
+  rev: 1
+  hash: 597bc7b2b05f628787ec779411ff365d111410db71ed7f7e41afde02f5a3f7f5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; for TCP 22 from the subnet, rule 1 (TCP ALL) already matches and allows; the later
+    subnet deny and laptop allow are never reached.'
+  ruling: null
+- item: cy-3-4-s07
+  rev: 1
+  hash: e38ac021c136d76cc0632d4ba4a76fcbd874451aa65fd507613083bee3940d39
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; first allow laptop TCP 443, then deny all other laptop traffic before old rules.
+    Other workshop hosts continue to rule 1/2/3 as before.'
+  ruling: null
+- item: cy-3-4-s08
+  rev: 1
+  hash: 74cb5cc44fec7d70ec17a83524421df09d6c063dddc9563e629229d3037e0c23
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; stateless rule 1 matches inbound TCP destination port 3389 because 1024–65535
+    includes it, so it allows the unasked request; rule 2 is not reached.'
+  ruling: null
+- item: cy-3-4-s09
+  rev: 1
+  hash: 6d483b59addba92104715d95a13e702173a2e3f431b1918466dfae5b64828485
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; after swapping, admin SSH matches the specific allow first; other subnet SSH matches
+    the deny second; subnet web traffic reaches rule 3.'
+  ruling: null
+- item: cy-3-4-s10
+  rev: 1
+  hash: 3a0163bbe436d06eebc6647f0026c973be0244f094697cc8a1c6bd683d12cb3a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; rule 1 allows the supervisor, rule 2 denies the rest of the kiosk subnet, rule 3
+    allows all other sources, and rule 4 denies other traffic. First-match order resolves the apparent
+    overlap.'
+  ruling: null

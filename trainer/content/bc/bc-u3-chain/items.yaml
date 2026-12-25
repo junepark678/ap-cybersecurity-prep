@@ -114,9 +114,8 @@ items:
           feedback: 'This is the behavior of \(f\) at 3. It says nothing about \(h\) there.'
         - id: d
           correct: false
-          trap: inner-dropped
-          content: [{type: paragraph, text: 'It is decreasing, because \(f''(5) < 0\).'}]
-          feedback: 'As \(x\) grows, \(g(x)\) falls, so a falling \(f\) makes \(h\) rise. The sign of \(g''(3)\) is missing.'
+          content: [{type: paragraph, text: 'It is decreasing, because \(f''(5)g''(3) < 0\).'}]
+          feedback: 'The product is right and its sign is not: \((-4)(-2) = 8\).'
     explanation:
       - type: paragraph
         text: 'A reason for increasing or decreasing is the sign of the derivative of \(h\) itself. The chain rule builds that derivative from two numbers.'

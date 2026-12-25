@@ -1,12 +1,12 @@
 // The Trainer's app-side contracts (ADR 0010 sections 3.6, 3.8 and 3.9). No behaviour lives here: the log, the learner
 // model and the picker implement these, and `fakes.ts` stands in for them until they exist.
 import type { PrivateStore } from '../native/types';
-import type { PoolEntry, Skill, TrainerIndex } from '../content/generated/trainer';
+import type { PoolEntry, Skill, TrainerIndex, TrainerItem, TrainerPack } from '../content/generated/trainer';
 import type {
   AnswerEvent, DeviceEvent, Difficulty, PickReason, PrefsEvent, Program, SetMode, TrainerEvent
 } from '../content/generated/trainer-event';
 
-export type { AnswerEvent, Difficulty, PickReason, PoolEntry, Program, SetMode, Skill, TrainerEvent, TrainerIndex };
+export type { AnswerEvent, Difficulty, PickReason, PoolEntry, Program, SetMode, Skill, TrainerEvent, TrainerIndex, TrainerItem, TrainerPack };
 
 // ---- Event log (section 3.6) --------------------------------------------------------------------------------------
 
@@ -51,13 +51,16 @@ export interface EventLog {
   rotateDevice(): Promise<string>;
   subscribe(listener: () => void): () => void;
 }
+/** The log as it is opened. `rename` writes a `device` record with another name, or nothing if that is the name already. */
+export interface DeviceLog extends EventLog { rename(name: string): Promise<void> }
 /**
  * `random(bytes)` returns that many random bytes as lower-case hex. On opening, the log writes a `device` record when
- * it holds none for its id or `describe` gives something else than the latest one.
+ * it holds none for its id or `describe` gives something else than the latest one. Only the first record takes its
+ * name from `describe`: later ones keep the name of the latest, which `rename` changes.
  */
 export type OpenEventLog = (
   store: PrivateStore, clock: () => number, random: (bytes: number) => string, describe: () => Promise<DeviceDescription>
-) => Promise<EventLog>;
+) => Promise<DeviceLog>;
 
 // ---- Learner model (section 3.8) ----------------------------------------------------------------------------------
 

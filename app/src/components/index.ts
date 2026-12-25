@@ -5,6 +5,7 @@ export { Pill, type PillProps, type PillSize, type PillVariant } from './Pill';
 export { TextButton, type TextButtonProps, type TextButtonVariant } from './TextButton';
 export { ToolButton, type ToolButtonProps } from './ToolButton';
 export { IconButton, type IconButtonProps } from './IconButton';
+export { choiceBox, onChoiceKey, type ChoiceBoxProps } from './choice-box';
 export { Checkbox, type CheckboxProps } from './Checkbox';
 export { Separator } from './Separator';
 export { Popover, PopoverAnchor } from './Popover';

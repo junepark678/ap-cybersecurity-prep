@@ -3,16 +3,16 @@ import { useRadioFocus } from '../../../components/focus';
 import { classes } from '../../../components/state';
 import { fill, trainerText } from '../../../text/trainer';
 import { startText } from '../../../text/trainer-start';
-import type { LearnerState, TrainerIndex } from '../../../trainer/types';
+import type { LearnerState, OpenSet, TrainerIndex } from '../../../trainer/types';
 import { Button, Page } from '../layout';
-import { emptyWords, leadWords, outlook, resumable, resumeWords, SET_MINUTES, startWords, type ActionWords } from './plan';
+import { emptyWords, leadWords, outlook, resumeWords, SET_MINUTES, startWords, type ActionWords } from './plan';
 import './Start.css';
 
 export interface StartScreenProps {
   state: LearnerState;
   index: TrainerIndex;
-  /** This device's id in the log. Only its own interrupted set can be continued. */
-  device: string;
+  /** The set to continue, as the set controller gives it, or null. Undefined for the moment until it has. */
+  open: OpenSet | null | undefined;
   now: number;
   /** The set length to offer, in minutes: the remembered one. */
   minutes: number;
@@ -34,14 +34,15 @@ function SetButton({ words, onClick }: { words: ActionWords; onClick: () => void
 }
 
 /** Start: one tap begins a set of the remembered length, or goes on with the interrupted one. */
-export function StartScreen({ state, index, device, now, minutes, notice, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
+export function StartScreen({ state, index, open, now, minutes, notice, onMinutes, onStart, onContinue, onSettings }: StartScreenProps) {
   const radios = useRadioFocus();
   const view = outlook(state, index, now);
   const start = startWords(view, minutes);
-  const open = resumable(state, device, now);
-  const lead = start ? leadWords(view, now) : emptyWords(state);
+  const lead = start ? leadWords(view, now) : emptyWords(state, index);
   const rows = [...view.due.map(skill => ({ skill, state: startText.rowDue })), ...view.weak.map(skill => ({ skill, state: startText.rowWeak }))];
 
+  // Nothing to tap yet: Continue would come up where Start had just been.
+  if (open === undefined) return <Page title={trainerText.area} class="TrainerStart" notice={notice} />;
   return <Page title={trainerText.area} class="TrainerStart" notice={notice} action={<>
     {open ? <div class="SetBlock SetBlock--main"><SetButton words={resumeWords(open)} onClick={onContinue} /></div> : null}
     {start ? <div class={classes('SetBlock', !open && 'SetBlock--main')}>
