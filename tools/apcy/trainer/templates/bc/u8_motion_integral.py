@@ -1,0 +1,600 @@
+r"""Variants for Calculus BC, ``bc-u8-motion-integral``.
+
+``t1`` mixes typed numbers and choices of an expression about a particle on a line. Easy: a later
+position from the velocity and a starting position; distance, displacement, average speed or
+average velocity. Medium: the total distance of a particle that turns once; position at an
+earlier time, displacement, distance or average velocity, from a later known position. Hard: a
+position from the acceleration; the greatest distance from the start; the four quantities of the
+easy form where the velocity has to be found from the acceleration.
+
+Each choice form has four options that give four different quantities of one motion, asked
+equally often, so the options alone say nothing.
+
+``draw`` integrates polynomials by formula, split at the turn. ``solve`` reads the printed
+velocity or acceleration, finds the turns by numbers and integrates by quadrature; from an
+acceleration it uses one integral weighted by the time left.
+"""
+
+from __future__ import annotations
+
+import re
+from fractions import Fraction
+from random import Random
+
+import mpmath
+
+from apcy.trainer import mathread, mathwrite
+from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
+from apcy.trainer.templates.bc._shared import drawn, match, nonzero, work
+from apcy.trainer.templates.bc._u5_u8 import asked, drawn_curve
+from apcy.trainer.templates.bc._u5_u8_draw import four, number
+from apcy.trainer.templates.bc._u5_u8_read import function, grid, sign_changes
+
+SKILL = "bc-u8-motion-integral"
+AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
+
+MOVED = "distance-for-displacement"
+START = "initial-position"
+TURN = "turn-missed"
+AVERAGE = "average-confused"
+
+MOVES = r"A particle moves along the \(x\)-axis with velocity \(v(t) = {}\)."
+AT = r"Its position at \(t = {}\) is \(x({}) = {}\)."
+WHERE = r"What is \(x({})\)?"
+DISTANCE = r"What is the total distance the particle travels from \(t = {}\) to \(t = {}\)?"
+ACCELERATES = (
+    r"A particle moves along the \(x\)-axis with acceleration \(a(t) = {}\), and its velocity at "
+    r"\(t = 0\) is \(v(0) = {}\)."
+)
+FAR = (
+    r"What is the greatest distance between the particle and its position at \(t = 0\), for "
+    r"\(0 \le t \le {}\)?"
+)
+WHICH = r"Which expression gives the {} from \(t = {}\) to \(t = {}\)?"
+EARLIER = r"Which expression gives the position of the particle at \(t = {}\)?"
+QUANTITIES = (
+    "total distance traveled",
+    "displacement",
+    "average speed",
+    "average velocity",
+)
+
+
+def _whole(terms: dict, low, high) -> Fraction:
+    return sum(
+        (
+            Fraction(c) * (Fraction(high) ** (p + 1) - Fraction(low) ** (p + 1)) / (p + 1)
+            for p, c in terms.items()
+        ),
+        Fraction(0),
+    )
+
+
+def _integral(low: int, high: int, body: str) -> str:
+    return rf"\int_{{{low}}}^{{{high}}} {body}\,dt"
+
+
+def _share(low: int, high: int, body: str) -> str:
+    front = "" if high - low == 1 else rf"\frac{{1}}{{{high - low}}}"
+    return front + _integral(low, high, body)
+
+
+def _plain(body: str) -> str:
+    return rf"\left({body}\right)"
+
+
+def _moving(body: str) -> str:
+    return rf"\left|{body}\right|"
+
+
+def _linear_turn(rng: Random) -> tuple:
+    """(terms, print, turn) of v = k(t - r)."""
+    k, turn = nonzero(rng, -4, 4), rng.randint(1, 6)
+    return {1: k, 0: -k * turn}, mathwrite.linear(k, -k * turn, "t"), turn
+
+
+def _quadratic_turn(rng: Random) -> tuple:
+    """(terms, print, turn) of v = k(t - r)(t + s), with one turn for t > 0."""
+    k = rng.choice((1, 2, 3, -3))
+    turn, other = rng.randint(1, 4), rng.randint(0, 3)
+    terms = {2: k, 1: k * (other - turn), 0: -k * turn * other}
+    return terms, mathwrite.polynomial(terms, "t"), turn
+
+
+def _one_turn(rng: Random) -> tuple:
+    return (_linear_turn if rng.random() < 0.5 else _quadratic_turn)(rng)
+
+
+# -- easy -------------------------------------------------------------------
+
+
+def _e_position(rng: Random) -> Draft:
+    a = rng.choice((0, 0, 1, 2))
+    b = a + rng.randint(1, 4)
+    start = nonzero(rng, -9, 12)
+    lead, mid, last = rng.choice((0, 3, 6)), rng.choice((-6, -4, -2, 2, 4, 6)), rng.randint(-7, 9)
+    terms = {2: lead, 1: mid, 0: last}
+    moved = _whole(terms, a, b)
+    key = start + moved
+    speed = lambda t: lead * t * t + mid * t + last  # noqa: E731
+    slips = [
+        (moved, "This is the change in position. Add the starting position.", START),
+        (start - moved, "The change is added: the position at the later time is asked.", None),
+        (start + speed(b), "Integrate the velocity. This adds its value at one time.", None),
+    ]
+    return number(
+        [
+            MOVES.format(mathwrite.polynomial(terms, "t")) + " " + AT.format(a, a, start),
+            WHERE.format(b),
+        ],
+        key,
+        slips,
+        work(
+            "The position is the starting position plus the integral of the velocity.",
+            rf"x({b}) = {start} + {_integral(a, b, _plain(mathwrite.polynomial(terms, 't')))} = "
+            rf"{mathwrite.number(key)}",
+        ),
+        identity=f"position {lead} {mid} {last} {a} {b} {start}",
+        places=True,
+    )
+
+
+def _four_quantities(
+    rng: Random, first: str, body: str, low: int, high: int, identity: str
+) -> Draft:
+    """Distance, displacement, average speed and average velocity of one velocity."""
+    if high - low < 2:
+        raise Reject("an interval of length 1 makes an average a total")
+    expressions = (
+        _integral(low, high, _moving(body)),
+        _integral(low, high, _plain(body)),
+        _share(low, high, _moving(body)),
+        _share(low, high, _plain(body)),
+    )
+    told = (
+        "Distance is the integral of the speed.",
+        "Displacement is the integral of the velocity, with its sign.",
+        "Average speed is the distance divided by the time.",
+        "Average velocity is the displacement divided by the time.",
+    )
+    values = [mathread.read_expr(e)() for e in expressions]
+    if any(abs(x - y) < mpmath.mpf("1e-6") for i, x in enumerate(values) for y in values[:i]):
+        raise Reject("two quantities of one value")
+    asked = rng.randrange(4)
+    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
+    rows += [
+        (
+            rf"\({expressions[i]}\)",
+            rf"This is the {QUANTITIES[i]}.",
+            AVERAGE if {i, asked} <= {0, 2} or {i, asked} <= {1, 3} else MOVED,
+        )
+        for i in range(4)
+        if i != asked
+    ]
+    return four(
+        [first, WHICH.format(QUANTITIES[asked], low, high)],
+        rows,
+        work(told[asked], expressions[asked]),
+        identity=f"{identity} {asked}",
+    )
+
+
+def _e_four(rng: Random) -> Draft:
+    terms, shown, turn = _one_turn(rng)
+    low = rng.randint(0, turn - 1) if turn > 1 else 0
+    high = turn + rng.randint(1, 4)
+    return _four_quantities(
+        rng, MOVES.format(shown), shown, low, high, f"four {shown} {low} {high}"
+    )
+
+
+# -- medium -----------------------------------------------------------------
+
+
+def _m_total(rng: Random) -> Draft:
+    terms, shown, turn = _one_turn(rng)
+    end = turn + rng.randint(1, 4)
+    first, second = _whole(terms, 0, turn), _whole(terms, turn, end)
+    key = abs(first) + abs(second)
+    slips = [
+        (first + second, "This is the displacement. Distance counts each part as positive.", MOVED),
+        (abs(first + second), "The particle turns, so split the integral where v is 0.", TURN),
+        (abs(second), "This is only the part after the turn.", TURN),
+        (abs(first), "This is only the part before the turn.", TURN),
+    ]
+    return number(
+        [MOVES.format(shown), DISTANCE.format(0, end)],
+        key,
+        slips,
+        work(
+            rf"The velocity changes sign at \(t = {turn}\). Integrate each part and add the sizes.",
+            rf"\left|{mathwrite.number(first)}\right| + \left|{mathwrite.number(second)}\right| = "
+            rf"{mathwrite.number(key)}",
+        ),
+        identity=f"total {shown} {end}",
+        places=True,
+    )
+
+
+def _m_four(rng: Random) -> Draft:
+    terms, shown, turn = _one_turn(rng)
+    low = rng.randint(0, turn - 1) if turn > 1 else 0
+    high = turn + rng.randint(1, 4)
+    if high - low < 2:
+        raise Reject("an interval of length 1")
+    start = nonzero(rng, -9, 12)
+    expressions = (
+        rf"{start} - {_integral(low, high, _plain(shown))}",
+        _integral(low, high, _plain(shown)),
+        _integral(low, high, _moving(shown)),
+        _share(low, high, _plain(shown)),
+    )
+    told = (
+        "The known position is the later one, so the change is taken away from it.",
+        "Displacement is the integral of the velocity, with its sign.",
+        "Distance is the integral of the speed.",
+        "Average velocity is the displacement divided by the time.",
+    )
+    named = ("position at the earlier time", "displacement", "distance", "average velocity")
+    values = [mathread.read_expr(e)() for e in expressions]
+    if any(abs(x - y) < mpmath.mpf("1e-6") for i, x in enumerate(values) for y in values[:i]):
+        raise Reject("two quantities of one value")
+    asked = rng.randrange(4)
+    question = (
+        EARLIER.format(low)
+        if asked == 0
+        else WHICH.format(QUANTITIES[(1, 0, 3)[asked - 1]], low, high)
+    )
+    rows = [(rf"\({expressions[asked]}\)", told[asked], None)]
+    rows += [
+        (
+            rf"\({expressions[i]}\)",
+            rf"This is the {named[i]}.",
+            START if 0 in (i, asked) else AVERAGE if 3 in (i, asked) else MOVED,
+        )
+        for i in range(4)
+        if i != asked
+    ]
+    return four(
+        [MOVES.format(shown) + " " + AT.format(high, high, start), question],
+        rows,
+        work(told[asked], expressions[asked]),
+        identity=f"later {shown} {low} {high} {start} {asked}",
+    )
+
+
+# -- hard -------------------------------------------------------------------
+
+
+def _h_accel(rng: Random) -> Draft:
+    lead, last = rng.choice((0, 6, 12, -6)), rng.choice((-4, -2, 2, 4, 6))
+    speed, start = nonzero(rng, -6, 8), nonzero(rng, -5, 9)
+    end = rng.randint(1, 4)
+    a_shown = mathwrite.linear(lead, last, "t") if lead else str(last)
+    twice = Fraction(lead * end**3, 6) + Fraction(last * end**2, 2)
+    key = start + speed * end + twice
+    slips = [
+        (start + twice, r"The first integral needs the constant \(v(0)\).", START),
+        (speed * end + twice, r"Add the starting position \(x(0)\).", START),
+        (
+            speed + Fraction(lead * end**2, 2) + last * end,
+            "This is the velocity, one integral.",
+            None,
+        ),
+    ]
+    return number(
+        [
+            ACCELERATES.format(a_shown, speed) + " " + AT.format(0, 0, start),
+            WHERE.format(end),
+        ],
+        key,
+        slips,
+        work(
+            "Integrate twice, fixing each constant from its value at 0.",
+            rf"v(t) = {mathwrite.polynomial({2: Fraction(lead, 2), 1: last, 0: speed}, 't')}",
+            rf"x({end}) = {mathwrite.number(key)}",
+        ),
+        identity=f"accel {lead} {last} {speed} {start} {end}",
+        places=True,
+    )
+
+
+def _h_far(rng: Random) -> Draft:
+    terms, shown, turn = _one_turn(rng)
+    end = turn + rng.randint(1, 5)
+    first, total = _whole(terms, 0, turn), _whole(terms, 0, end)
+    if abs(first) == abs(total) or not total:
+        raise Reject("a tie")
+    key = max(abs(first), abs(total))
+    slips = [
+        (min(abs(first), abs(total)), "Compare the turn with the end of the interval.", TURN),
+        (abs(first) + abs(total - first), "This is the total distance traveled.", MOVED),
+    ]
+    if total < 0:
+        slips.append((total, "A distance is positive.", None))
+    return number(
+        [MOVES.format(shown), FAR.format(end)],
+        key,
+        slips,
+        work(
+            "The distance from the start is largest at a turn or at an end.",
+            rf"x({turn}) - x(0) = {mathwrite.number(first)}",
+            rf"x({end}) - x(0) = {mathwrite.number(total)}",
+        ),
+        identity=f"far {shown} {end}",
+        places=True,
+    )
+
+
+def _velocity(rng: Random) -> tuple:
+    """(acceleration, v(0), velocity) with one turn or none, to be checked by the values."""
+    kind = rng.choice(("exp", "power", "cos"))
+    if kind == "exp":
+        k = rng.randint(1, 6)
+        return "e^{t}", -k, mathwrite.signed_sum([(1, "e^{t}"), (-k - 1, "")])
+    if kind == "power":
+        lead, k = rng.choice((1, 3)), rng.randint(1, 4)
+        shown = mathwrite.polynomial({2: lead, 0: -lead * k * k}, "t")
+        return mathwrite.term(2 * lead, "t"), -lead * k * k, shown
+    lead = rng.randint(2, 6)
+    speed = rng.choice((-1, 1)) * rng.randint(1, lead - 1)
+    return (
+        mathwrite.term(lead, r"\cos t"),
+        speed,
+        mathwrite.signed_sum([(lead, r"\sin t"), (speed, "")]),
+    )
+
+
+def _h_four(rng: Random) -> Draft:
+    accel, speed, shown = _velocity(rng)
+    high = rng.randint(2, 6)
+    first = ACCELERATES.format(accel, speed)
+    return _four_quantities(rng, first, shown, 0, high, f"accel four {accel} {speed} {high}")
+
+
+_T1 = {
+    "easy": (_e_position, _e_four),
+    "medium": (_m_total, _m_four),
+    "hard": (_h_accel, _h_far, _h_four),
+}
+
+
+def draw(rng: Random, level: str) -> Draft:
+    return drawn(_T1[level], rng, level)
+
+
+# -- solving ------------------------------------------------------------------
+
+_TEX = r"((?:(?!\\\)).)*)"
+_PLACES = " Give a fraction or a decimal to three places."
+_MOVES = r"A particle moves along the \\\(x\\\)-axis with velocity \\\(v\(t\) = " + _TEX + r"\\\)\."
+_ACCELERATES = (
+    r"A particle moves along the \\\(x\\\)-axis with acceleration \\\(a\(t\) = "
+    + _TEX
+    + r"\\\), and its velocity at \\\(t = 0\\\) is \\\(v\(0\) = (-?\d+)\\\)\."
+)
+_AT = r" Its position at \\\(t = (\d+)\\\) is \\\(x\((\d+)\) = (-?\d+)\\\)\."
+
+
+def _to_the_ends(low, high, count: int) -> list:
+    """A grid with a point just inside each end, so that a turn near an end is not missed."""
+    near = mpmath.mpf("1e-9")
+    return [low + near, *grid(low, high, count), high - near]
+
+
+def _split(v, low, high):
+    """(signed, unsigned) integrals of v from low to high."""
+    cuts = [t for t, _ in sign_changes(v, _to_the_ends(low, high, 400))]
+    ends = [low, *cuts, high]
+    parts = [mpmath.quad(v, [a, b]) for a, b in zip(ends, ends[1:])]
+    return sum(parts), sum(abs(p) for p in parts)
+
+
+def _named(name: str, v, low: int, high: int):
+    signed, unsigned = _split(v, low, high)
+    return {
+        "total distance traveled": unsigned,
+        "displacement": signed,
+        "average speed": unsigned / (high - low),
+        "average velocity": signed / (high - low),
+    }[name]
+
+
+def _agreeing(q: Printed, truth) -> list[str]:
+    return [
+        identifier
+        for identifier, content in q.options
+        if abs(mathread.read_expr(formulas(content)[0])() - truth) < mpmath.mpf("1e-7")
+    ]
+
+
+def _exact(value) -> Fraction:
+    return Fraction(float(value)).limit_denominator(1000)
+
+
+def _velocity_of(line: str) -> tuple:
+    """(v as a function, the known (time, position) or None) of the first paragraph."""
+    if found := re.fullmatch(_MOVES + "(?:" + _AT + ")?", line):
+        known = (int(found[2]), int(found[4])) if found[2] is not None else None
+        return function(found[1], "t"), known
+    found = match(_ACCELERATES + "(?:" + _AT + ")?", line)
+    a, speed = function(found[1], "t"), int(found[2])
+    known = (int(found[3]), int(found[5])) if found[3] is not None else None
+    return lambda t: speed + mpmath.quad(a, [0, t], maxdegree=4), known
+
+
+def solve(q: Printed):
+    line = plain_text(q.stem[:1])
+    last = plain_text([q.stem[-1]]).removesuffix(_PLACES)
+    if found := re.fullmatch(r"What is \\\(x\((\d+)\)\\\)\?", last):
+        end = int(found[1])
+        if accelerates := re.fullmatch(_ACCELERATES + _AT, line):
+            a, speed = function(accelerates[1], "t"), int(accelerates[2])
+            time, position = int(accelerates[3]), int(accelerates[5])
+            if time:
+                raise ValueError("a position that is not the first")
+            # x(T) = x(0) + v(0) T + the integral of (T - u) a(u)
+            value = position + speed * end + mpmath.quad(lambda u: (end - u) * a(u), [0, end])
+        else:
+            v, (time, position) = _velocity_of(line)
+            value = position + mpmath.quad(v, [time, end])
+        return _exact(value)
+    v, known = _velocity_of(line)
+    if found := re.fullmatch(
+        r"What is the total distance the particle travels from \\\(t = (\d+)\\\) to "
+        r"\\\(t = (\d+)\\\)\?",
+        last,
+    ):
+        return _exact(_split(v, int(found[1]), int(found[2]))[1])
+    if found := re.fullmatch(
+        r"What is the greatest distance between the particle and its position at \\\(t = 0\\\), "
+        r"for \\\(0 \\le t \\le (\d+)\\\)\?",
+        last,
+    ):
+        end = int(found[1])
+        times = [end, *(t for t, _ in sign_changes(v, _to_the_ends(0, end, 400)))]
+        return _exact(max(abs(mpmath.quad(v, [0, t])) for t in times))
+    if found := re.fullmatch(
+        r"Which expression gives the position of the particle at \\\(t = (\d+)\\\)\?", last
+    ):
+        time, position = known
+        return _agreeing(q, position - mpmath.quad(v, [int(found[1]), time]))
+    found = match(
+        r"Which expression gives the (.+) from \\\(t = (\d+)\\\) to \\\(t = (\d+)\\\)\?", last
+    )
+    if accelerates := re.fullmatch(_ACCELERATES, line):
+        return _agreeing(q, _from_acceleration(accelerates, found[1], int(found[3])))
+    return _agreeing(q, _named(found[1], v, int(found[2]), int(found[3])))
+
+
+def _from_acceleration(given, name: str, high: int):
+    """The quantity from a(t) alone: the integral of v over [s, e] is v(0)(e - s) plus the
+    integral of a(u) times the part of [s, e] after u."""
+    a, speed = function(given[1], "t"), int(given[2])
+    v = lambda t: speed + mpmath.quad(a, [0, t], maxdegree=4)  # noqa: E731
+
+    def over(s, e):
+        weighted = lambda u: a(u) * (e - max(u, s))  # noqa: E731
+        return speed * (e - s) + mpmath.quad(weighted, [0, s, e] if s else [0, e])
+
+    cuts = [t for t, _ in sign_changes(v, _to_the_ends(0, high, 60))]
+    ends = [0, *cuts, high]
+    parts = [over(s, e) for s, e in zip(ends, ends[1:])]
+    signed, unsigned = sum(parts), sum(abs(p) for p in parts)
+    return {
+        "total distance traveled": unsigned,
+        "displacement": signed,
+        "average speed": unsigned / high,
+        "average velocity": signed / high,
+    }[name]
+
+
+TEMPLATES = [
+    Template(
+        "t1",
+        1,
+        ("easy", "medium", "hard"),
+        draw,
+        solve,
+        est_seconds={"easy": 60, "medium": 100, "hard": 110},
+        author=AUTHOR,
+    ),
+]
+
+
+# -- machine checks of the hand-written questions ------------------------------
+
+
+def _path(q) -> list:
+    """The times and positions change read from the drawn velocity graph."""
+    points = drawn_curve(SKILL, q, "v")
+    # cut each segment where it crosses the axis, so that sizes of areas add
+    cut = [points[0]]
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if (y0 > 0.01 and y1 < -0.01) or (y0 < -0.01 and y1 > 0.01):
+            cut.append((x0 - y0 * (x1 - x0) / (y1 - y0), 0.0))
+        cut.append((x1, y1))
+    return [(x1, (x1 - x0) * (y0 + y1) / 2) for (x0, y0), (x1, y1) in zip(cut, cut[1:])]
+
+
+def _exactly(value) -> Fraction:
+    return Fraction(round(float(value), 1)).limit_denominator(10)
+
+
+def _s01(q, found) -> Fraction:
+    return _exactly(sum(area for _, area in _path(q)))
+
+
+def _s03(q, found) -> Fraction:
+    return _exactly(sum(abs(area) for _, area in _path(q)))
+
+
+def _s06(q, found) -> Fraction:
+    total, best = 0, 0
+    for _, area in _path(q):
+        total += area
+        best = max(best, abs(total))
+    return _exactly(best)
+
+
+def _s04(q, found) -> Fraction:
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    points = [(Fraction(t), Fraction(v)) for t, v in rows]
+    return sum((x1 - x0) * (y0 + y1) / 2 for (x0, y0), (x1, y1) in zip(points, points[1:]))
+
+
+def _s05(q, found) -> int:
+    v = function(found[1], "t")
+    return int(mpmath.nint(mpmath.findroot(lambda t: mpmath.quad(v, [0, t]), 10)))
+
+
+def _s07(q, found) -> int:
+    v, a, b = function(found[1], "t"), int(found[2]), int(found[3])
+    times = [mpmath.mpf(a), mpmath.mpf(b)]
+    times += [t for t, _ in sign_changes(v, grid(a, b, 400))]
+    return int(mpmath.nint(min(times, key=lambda t: mpmath.quad(v, [a, t]))))
+
+
+GRAPH = (
+    r"The graph shows the velocity \(v(t)\) of a particle moving along the \(x\)-axis for "
+    r"\(0 \le t \le 8\)."
+)
+
+CHECKS = {
+    "s01": asked(
+        GRAPH, r"What is the displacement of the particle from \(t = 0\) to \(t = 8\)?", check=_s01
+    ),
+    "s03": asked(
+        r"A toy car starts to move along a straight track. Its velocity \(v(t)\) is drawn below.",
+        r"How far in all does the car travel from \(t = 0\) to \(t = 8\)?",
+        check=_s03,
+    ),
+    "s04": asked(
+        r"A car's velocity, in meters per second, is measured at the times in the table. The car "
+        r"never goes backward.",
+        r"Use a trapezoidal sum with the three subintervals in the table to estimate the distance, "
+        r"in meters, the car travels for \(0 \le t \le 9\).",
+        check=_s04,
+    ),
+    "s05": asked(
+        r"A particle moves along the \(x\)-axis with velocity \(v(t) = §\). At what time "
+        r"\(t > 0\) is it back at its position at \(t = 0\)?",
+        check=_s05,
+    ),
+    "s06": asked(
+        r"A cart rolls along a rail with the velocity shown. What is the farthest it ever gets "
+        r"from where it was at \(t = 0\), for \(0 \le t \le 8\)?",
+        check=_s06,
+    ),
+    "s07": asked(
+        r"A particle moves along the \(x\)-axis with velocity \(v(t) = §\). At what time \(t\) in "
+        r"\([§, §]\) is the particle farthest to the left?",
+        check=_s07,
+    ),
+    "s08": asked(
+        r"A particle moves along a line with velocity \(v(t)\), positive for \(0 < t < §\) and "
+        r"negative for \(§ < t < §\), where \(\int_{0}^{2} v(t)\,dt = §\) and "
+        r"\(\int_{2}^{5} v(t)\,dt = §\). What is its average speed for \(0 \le t \le 5\)?",
+        check=lambda q, found: Fraction(int(found[4]) + abs(int(found[5])), 5),
+    ),
+}

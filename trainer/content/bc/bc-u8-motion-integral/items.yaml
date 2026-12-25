@@ -1,0 +1,335 @@
+schema_version: 1
+skill: bc-u8-motion-integral
+items:
+- id: bc-u8-motion-integral-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows the velocity \(v(t)\) of a particle moving along the \(x\)-axis for \(0 \le t \le 8\).
+  - type: figure
+    src: figures/velocity.svg
+    sha256: 25cb8585e6ab3279b67213e5caf28acc8327bb9d527fcc58117ab546b237bd83
+    alt: Graph of the velocity of a particle, made of line segments.
+    long_description: The graph of f is drawn through the points (0, 2), (2, 2), (4, −2), (6, −2) and (8, 0), with a straight segment between neighboring points.
+    caption: The velocity v(t) of a particle on the x-axis. The horizontal axis shows the time t.
+  - type: paragraph
+    text: What is the displacement of the particle from \(t = 0\) to \(t = 8\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '12'
+      trap: distance-for-displacement
+      feedback: This is the total distance. Displacement counts the parts below the axis as negative.
+    - value: '2'
+      trap: distance-for-displacement
+      feedback: The particle ends to the left of where it started, so the displacement is negative.
+  explanation:
+  - type: paragraph
+    text: The areas above the axis are 4 and 1, and below it 1, 4 and 2. The displacement is 4 + 1 − 1 − 4 − 2 = −2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s01
+- id: bc-u8-motion-integral-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with velocity \(v(t)\). What does \(\int_{0}^{8} \left|v(t)\right|\,dt\) give?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The total distance the particle travels for \(0 \le t \le 8\).
+      feedback: The integral of the speed is the distance.
+    - id: b
+      correct: false
+      trap: distance-for-displacement
+      content:
+      - type: paragraph
+        text: The displacement of the particle for \(0 \le t \le 8\).
+      feedback: Displacement is \(\int v(t)\,dt\), without the absolute value.
+    - id: c
+      correct: false
+      trap: average-confused
+      content:
+      - type: paragraph
+        text: The average speed of the particle for \(0 \le t \le 8\).
+      feedback: An average speed divides by the 8 units of time.
+    - id: d
+      correct: false
+      trap: initial-position
+      content:
+      - type: paragraph
+        text: The position of the particle at \(t = 8\).
+      feedback: A position also needs the starting position.
+  explanation:
+  - type: paragraph
+    text: \(\left|v(t)\right|\) is the speed, and its integral is the distance traveled.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-motion-integral-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A toy car starts to move along a straight track. Its velocity \(v(t)\) is drawn below.
+  - type: figure
+    src: figures/car.svg
+    sha256: 1c8d573a633bee2acd143665131ca4041c7fc6af15f74eab4ab52fe41186ab95
+    alt: Graph of the velocity of a toy car, made of line segments.
+    long_description: The graph of f is drawn through the points (0, −2), (1, −2), (3, 2), (6, 2) and (8, 0), with a straight segment between neighboring points.
+    caption: The velocity v(t) of a toy car on a straight track. The horizontal axis shows the time t.
+  - type: paragraph
+    text: How far in all does the car travel from \(t = 0\) to \(t = 8\)?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6'
+      trap: distance-for-displacement
+      feedback: This is the displacement. The distance counts the backward motion as positive too.
+    - value: '9'
+      trap: turn-missed
+      feedback: This is the distance traveled forward only. The car also went back.
+  explanation:
+  - type: paragraph
+    text: The car goes back 3 before t = 2 and then forward 9, so it travels 12.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s03
+- id: bc-u8-motion-integral-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A car's velocity, in meters per second, is measured at the times in the table. The car never goes backward.
+  - type: table
+    columns:
+    - \(t\) (s)
+    - \(v(t)\)
+    rows:
+    - - '0'
+      - '4'
+    - - '3'
+      - '6'
+    - - '5'
+      - '10'
+    - - '9'
+      - '2'
+  - type: paragraph
+    text: Use a trapezoidal sum with the three subintervals in the table to estimate the distance, in meters, the car travels for \(0 \le t \le 9\).
+  answer:
+    kind: numeric
+    accept:
+    - '55'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '64'
+      feedback: This is a left Riemann sum. A trapezoid takes the mean of both ends.
+    - value: '46'
+      feedback: This is a right Riemann sum. A trapezoid takes the mean of both ends.
+    - value: '22'
+      feedback: This adds the readings. Each has to be multiplied by a time.
+  explanation:
+  - type: paragraph
+    text: The trapezoids have areas \(3 \cdot 5\), \(2 \cdot 8\) and \(4 \cdot 6\), for \(55\) meters.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s04
+- id: bc-u8-motion-integral-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with velocity \(v(t) = 6 - 2t\). At what time \(t > 0\) is it back at its position at \(t = 0\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      trap: turn-missed
+      feedback: This is when the particle turns around. It still has to come back.
+    - value: '12'
+      feedback: Integrate \(2u\) as \(u^{2}\), so the change in position is \(6t - t^{2}\).
+  explanation:
+  - type: paragraph
+    text: The change in position is \(\int_{0}^{t} (6 - 2u)\,du = 6t - t^{2}\), which is 0 again at \(t = 6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s05
+- id: bc-u8-motion-integral-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cart.svg
+    sha256: a21689f8294ba05c6cad495eb66d0de943cd560f092f4dbee660bc43d35cc43b
+    alt: Graph of the velocity of a cart, made of line segments.
+    long_description: The graph of f is drawn through the points (0, 3), (2, 3), (4, −3), (7, −3) and (8, 0), with a straight segment between neighboring points.
+    caption: The velocity v(t) of a cart on a straight rail. The horizontal axis shows the time t.
+  - type: paragraph
+    text: A cart rolls along a rail with the velocity shown. What is the farthest it ever gets from where it was at \(t = 0\), for \(0 \le t \le 8\)?
+  answer:
+    kind: numeric
+    accept:
+    - '7.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '19.5'
+      trap: distance-for-displacement
+      feedback: This is the total distance rolled. The cart comes back.
+    - value: '4.5'
+      trap: turn-missed
+      feedback: This is how far it is from the start at the end.
+    - value: '6'
+      trap: turn-missed
+      feedback: The cart keeps moving forward until \(v\) reaches 0 at \(t = 3\).
+  explanation:
+  - type: paragraph
+    text: The position rises by 6 to t = 2 and by 1.5 more to t = 3. From there it falls, to 4.5 behind the start at t = 8.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s06
+- id: bc-u8-motion-integral-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with velocity \(v(t) = 3t^{2} - 18t + 15\). At what time \(t\) in \([0, 6]\) is the particle farthest to the left?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      trap: turn-missed
+      feedback: This is where the particle is farthest to the right.
+    - value: '6'
+      trap: turn-missed
+      feedback: The particle turns at \(t = 5\) and moves right again. Compare the positions.
+    - value: '3'
+      feedback: This is where the velocity is least, not the position.
+  explanation:
+  - type: paragraph
+    text: The change in position is \(t^{3} - 9t^{2} + 15t\), with values \(0\) at 0, \(7\) at 1, \(-25\) at 5 and \(-18\) at 6. It is least at \(t = 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s07
+- id: bc-u8-motion-integral-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A particle moves along a line with velocity \(v(t)\), positive for \(0 < t < 2\) and negative for \(2 < t < 5\), where \(\int_{0}^{2} v(t)\,dt = 6\) and \(\int_{2}^{5} v(t)\,dt = -9\). What is its average speed for \(0 \le t \le 5\)?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-0.6'
+      trap: average-confused
+      feedback: This is the average velocity. Speed counts both parts as positive.
+    - value: '0.6'
+      trap: average-confused
+      feedback: This is the size of the average velocity. Add the distances of the two parts.
+    - value: '15'
+      trap: average-confused
+      feedback: This is the total distance. Divide it by the 5 units of time.
+  explanation:
+  - type: paragraph
+    text: The distance is \(6 + 9 = 15\), so the average speed is \(\frac{15}{5} = 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_motion_integral:s08

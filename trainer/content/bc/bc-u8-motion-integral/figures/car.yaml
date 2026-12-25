@@ -1,0 +1,32 @@
+schema_version: 1
+id: car
+kind: function-graph
+title: Velocity of a toy car
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - -3
+  - 3
+grid:
+  step: 1
+describe: vertices
+curves:
+- id: v
+  data:
+  - - 0
+    - -2
+  - - 1
+    - -2
+  - - 3
+    - 2
+  - - 6
+    - 2
+  - - 8
+    - 0
+  label:
+    text: y = v(t)
+    x: '3.4'
+    y: '2.4'
+    anchor: start
