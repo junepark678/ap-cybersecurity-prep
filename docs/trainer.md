@@ -98,8 +98,9 @@ Syncthing first, then point the Trainer at the folder.
   `systemctl --user enable --now syncthing`.
 - **Phone:** install **Syncthing-Fork** (from F-Droid, or from the releases
   page of its project) or **BasicSync** (from its releases page). The older app
-  named only “Syncthing” is no longer maintained. Open it once and allow what it
-  asks for: access to all files, notifications and running in the background.
+  named only “Syncthing” is no longer maintained. Open the one you installed and
+  allow what it asks for: access to all files, notifications and running in the
+  background.
 
 The words on Syncthing's buttons differ a little between these.
 
