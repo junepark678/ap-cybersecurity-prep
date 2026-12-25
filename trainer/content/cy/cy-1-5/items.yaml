@@ -691,12 +691,12 @@ items:
       three different accounts within five minutes. An engineer tries it on yesterday’s record:'}
   - type: log
     rows:
-    - {n: 1, text: '09:00 pholt OK till-61'}
-    - {n: 2, text: '09:02 mosei OK till-61'}
-    - {n: 3, text: '09:09 tfarr OK till-61'}
+    - {n: 1, text: '09:00 pholt OK reg-61'}
+    - {n: 2, text: '09:02 mosei OK reg-61'}
+    - {n: 3, text: '09:09 tfarr OK reg-61'}
     - {n: 4, text: '09:11 karai OK office-ws'}
-    - {n: 5, text: '09:12 broux OK till-61'}
-    - {n: 6, text: '09:13 avik OK till-61'}
+    - {n: 5, text: '09:12 broux OK reg-61'}
+    - {n: 6, text: '09:13 avik OK reg-61'}
   stem:
   - {type: paragraph, text: 'At which row number does the rule first raise an alert?'}
   answer:
@@ -707,7 +707,7 @@ items:
     unit: null
     near:
     - {value: '3', feedback: 'From row 1 to row 3 is nine minutes, which is outside the window.'}
-    - {value: '5', feedback: 'In the five minutes up to row 5, till-61 has two accounts, tfarr and broux.'}
+    - {value: '5', feedback: 'In the five minutes up to row 5, reg-61 has two accounts, tfarr and broux.'}
     - {value: '4', feedback: Row 4 is on another device.}
   explanation:
   - {type: paragraph, text: 'Trying a rule on real records shows when it would fire, and whether that

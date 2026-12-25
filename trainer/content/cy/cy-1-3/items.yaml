@@ -817,7 +817,7 @@ items:
   passage:
   - {type: paragraph, text: 'A bakery’s office tablet sends supplier orders to an old site over http,
       across the bakery’s own Wi-Fi. The Wi-Fi is encrypted, but its password is printed on each sales
-      receipt, and the signal reaches the flats next door. On this network, whoever has the password can
+      receipt, and the signal reaches the apartments next door. On this network, whoever has the password can
       read what others send.'}
   stem:
   - {type: paragraph, text: 'Which change does most to stop a neighbor reading the orders over the air?'}

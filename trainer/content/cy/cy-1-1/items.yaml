@@ -742,7 +742,7 @@ items:
     items: ['Red: asks for a password or a code.', 'Amber: not red, but has an unexpected link or file,
         or asks for a personal detail.', 'Green: none of these.']
   - {type: paragraph, text: A singer gets this from an unknown number. Nobody in the choir ordered music.}
-  - {type: paragraph, text: “Your parcel of sheet music is waiting. Enter your choir password at parcel-notice.example/collect
+  - {type: paragraph, text: “Your package of sheet music is waiting. Enter your choir password at parcel-notice.example/collect
       to book delivery.”}
   stem:
   - {type: paragraph, text: 'What rating does the rule give?'}

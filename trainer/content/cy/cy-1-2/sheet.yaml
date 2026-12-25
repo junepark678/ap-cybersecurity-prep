@@ -33,12 +33,12 @@ worked:
 more:
 - level: easy
   prompt:
-  - {type: paragraph, text: A café’s till password is the café’s name followed by the year it opened.
+  - {type: paragraph, text: A café’s register password is the café’s name followed by the year it opened.
       Both are painted on the front window.}
   - {type: paragraph, text: 'What is the main weakness?'}
   - {type: paragraph, text: 1. It can be built from what anyone passing can read}
   - {type: paragraph, text: 2. It holds a number as well as letters}
-  - {type: paragraph, text: 3. It is typed on a till and not on a phone}
+  - {type: paragraph, text: 3. It is typed on a register and not on a phone}
   - {type: paragraph, text: 4. It belongs to a business and not a person}
   steps:
   - do:
@@ -49,7 +49,7 @@ more:
     why: A guesser needs no research beyond walking past, so choice 1 fits.
   - do:
     - {type: paragraph, text: Test the other choices.}
-    why: A number, a till and a business owner do not make a password easier to guess, which rules out
+    why: A number, a register and a business owner do not make a password easier to guess, which rules out
       2, 3 and 4.
   answer:
   - {type: paragraph, text: 1. It can be built from what anyone passing can read. Use random words or
