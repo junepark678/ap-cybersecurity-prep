@@ -1981,3 +1981,183 @@ items:
     explanation: [{type: paragraph, text: "Thirty-five members sing or act, so at least twenty do both, and all who act paint."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: sat-rw-i-02-s111
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Water boils at a lower temperature high in the mountains than it does by the sea. How fast an egg cooks depends on how hot the water around it is, and boiling water grows no hotter however fiercely it boils. At a hut far up a mountain, a walker boils an egg for exactly as many minutes as suits her at home on the coast. The egg will therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "be harder than at home, since thin air lets water boil more fiercely."}], feedback: "Fiercer boiling makes the water no hotter, and here it boils cooler.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "cook just as at home, so long as the flame under the pot is turned up."}], feedback: "Boiling water grows no hotter however hard it is driven.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "fail to cook at all, however long she leaves it sitting in the pot."}], feedback: "Slower cooking is not no cooking; nothing takes the step that far.", trap: one-step-further}
+        - {id: d, correct: true, content: [{type: paragraph, text: "be less cooked than the eggs that she boils for herself at home."}], feedback: "Cooler boiling water cooks more slowly, and the time is unchanged."}
+    explanation: [{type: paragraph, text: "The mountain water is cooler, so in the same time the egg gets less cooking."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s112
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The town library is locked all day on Mondays, and no one but the librarian has a key. Jun tells his brother that he met the new doctor “at the library, beside the atlases,” and, a moment later, that it was on the day of the great storm. The storm, as his brother remembers very well, struck on a Monday. Unless Jun had some way into a locked library, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "at least one of the two things he says about it is wrong."}], feedback: "Either the place or the day must give way, and the facts do not say which."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "he never met the doctor and made up the whole story to impress."}], feedback: "A slip about the day or the place is enough; nothing takes the step to invention.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the library must have been opened specially because of the storm."}], feedback: "No one says that the librarian opened it, and the sentence sets a way in aside.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "he met the doctor beside the atlases on the day after the storm."}], feedback: "The day may be wrong, but so may the place. Nothing picks the day after.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "A locked library on the day of the storm cannot have been the meeting place on that day."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s113
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "The rule of a certain religious house allowed no one under its roof, member or guest, to eat meat unless the infirmarian had declared that person sick. The kitchen’s accounts, kept with great care, show meat bought fresh and served at table in every week of one year. The infirmarian’s own book for that year has been lost. If the rule was obeyed, it follows that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "an illness swept through the house and lasted for that whole year."}], feedback: "A string of different complaints, or one invalid, would give the same accounts.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the same few people were sick from the start of the year to its end."}], feedback: "The accounts show meat each week, not who ate it.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the kitchen bought the meat for guests, whom the rule did not concern."}], feedback: "The rule covers guests as well as members.", trap: reverses}
+        - {id: d, correct: true, content: [{type: paragraph, text: "in every week of that year someone in the house was counted as sick."}], feedback: "Each week’s meat needed an eater, and every eater had to be declared sick."}
+    explanation: [{type: paragraph, text: "Meat served in a week needed at least one person who was allowed to eat it, and only the sick were."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s114
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A small club has eleven members. One of them, Farida, is friends with all the other ten, and those ten have no friendships within the club except the one with her. A newcomer works out, for each member, how many friends that member’s friends have on average, and sets it beside the member’s own number of friends. It follows that, in this club, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "most members have fewer friends than their friends do."}], feedback: "Ten have one friend apiece, and that friend has ten."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "most members have just as many friends as the average member does."}], feedback: "The average is pulled up by Farida to nearly two, while ten of them have one.", trap: reverses}
+        - {id: c, correct: false, content: [{type: paragraph, text: "Farida is better liked than the others are outside the club too."}], feedback: "The facts stop at friendships inside the club.", trap: plausible-guess}
+        - {id: d, correct: false, content: [{type: paragraph, text: "Farida’s friends have, on average, as many friends as she has."}], feedback: "Farida has ten friends, and each of hers has only one.", trap: reverses}
+    explanation: [{type: paragraph, text: "Each of the ten has one friend, who has ten, so for ten members out of eleven the friends are better connected than they are."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s115
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "In a certain country the number of the year changed not on January 1 but on March 25, so that the day after March 24, 1720, was March 25, 1721. A merchant there, who always dated letters in the usual way of the place, wrote one dated April 3, 1720, and another dated February 10, 1720. Both letters are genuine and correctly dated. It follows that the February letter was ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "written about two months before the one dated in April."}], feedback: "That is the order under a year that begins in January, which was not the rule there.", trap: reverses}
+        - {id: b, correct: false, content: [{type: paragraph, text: "written a year and ten months after the one dated in April."}], feedback: "Both carry 1720 by the local count, so no extra year lies between them.", trap: one-step-further}
+        - {id: c, correct: true, content: [{type: paragraph, text: "written about ten months after the one that is dated in April."}], feedback: "The year 1720 ran from March 25 into the following March, so its February came after its April."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "addressed to someone who counted the years from January."}], feedback: "The merchant dated in the usual way of the place, and nothing concerns the reader.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "In that calendar April 1720 came near the start of the year 1720 and February 1720 near its end."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s116
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Without her glasses Hesper cannot make out the hands of the clock across the room, and her glasses are lying on the seat of her car. From her armchair, where she has sat for an hour without getting up or speaking to anyone, she announces correctly that it is twenty past four. She has looked at no other clock since morning. If her answer was not a lucky guess, ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "her eyes are in truth far better than she has been letting on."}], feedback: "The passage states that she cannot make out the hands without glasses.", trap: reverses}
+        - {id: b, correct: true, content: [{type: paragraph, text: "something other than the sight of that clock told her the time."}], feedback: "Without glasses the clock is unreadable to her, so the knowledge came from elsewhere."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "she must have heard a church bell strike just before she spoke."}], feedback: "A sound could tell her, but so could a radio or a habit of the house. Nothing picks a bell.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "she saw the clock clearly before she left her glasses in the car."}], feedback: "She has sat an hour since, and an earlier look gives no step to the exact time now.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "She cannot read that clock from the chair, so a correct time must have reached her by another route."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s117
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A researcher keeps lizards of one kind in four tanks: a cool room with pale ground, a cool room with dark ground, a warm room with pale ground and a warm room with dark ground. In the cool room the lizards turn equally dark, whatever lies under them. In the warm room those on pale ground turn pale and those on dark ground stay dark. These results suggest that the color of the ground ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "has a stronger effect on their shade than the warmth of the room."}], feedback: "Each mattered in some tanks, and no measure sets one above the other.", trap: one-step-further}
+        - {id: b, correct: true, content: [{type: paragraph, text: "sways their shade in the warm room but not in the cool one."}], feedback: "The two grounds gave different results only when the lizards were warm."}
+        - {id: c, correct: false, content: [{type: paragraph, text: "does not affect their shade, which warmth alone seems to decide."}], feedback: "In the warm room, pale and dark ground gave different shades.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "matters most to a cool lizard, which has need of the sun’s heat."}], feedback: "In the cool room the ground made no difference at all.", trap: reverses}
+    explanation: [{type: paragraph, text: "Ground made a difference in one room and none in the other, so its effect depends on warmth."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s118
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Household lists from one century show that town dwellers owned looking glasses far more often than farm families did. Townspeople were also richer on average, and among all households the richer were the likelier to own one. A historian therefore sets town and farm households of about the same wealth side by side. The townspeople still own glasses much more often. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "something about town life besides wealth bore on who owned a glass."}], feedback: "With wealth matched, the difference remains."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the gap between town and farm had nothing to do with wealth at all."}], feedback: "Wealth may account for part of the whole gap; what remains after matching cannot show that it accounts for none.", trap: one-step-further}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the townspeople were vainer than the farm families of their day."}], feedback: "Vanity is one possible cause; nothing tests it against price, supply or custom.", trap: one-step-further}
+        - {id: d, correct: false, content: [{type: paragraph, text: "farm families who could afford a glass had no wish to own one."}], feedback: "Some owned them less often, which is not a step to having no wish.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "Holding wealth about equal leaves a gap, so something else that differs between town and farm has a part in it."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s119
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "Visitors to an old market town often remark that builders three centuries ago plainly knew their trade, since the houses of that age still standing there are solid and true. The town’s records show that it then had some nine hundred houses, and that about sixty of them remain. Houses that sagged or leaked were, as a rule, the first to be pulled down and replaced. The sixty therefore ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: false, content: [{type: paragraph, text: "show that builders of that age were less skilled than visitors suppose."}], feedback: "The sample leans toward the good, but that does not measure how skilled the builders were.", trap: one-step-further}
+        - {id: b, correct: false, content: [{type: paragraph, text: "were built by the best masons for the richest families of the town."}], feedback: "Survival may owe something to this, but no fact mentions who built or lived there.", trap: plausible-guess}
+        - {id: c, correct: true, content: [{type: paragraph, text: "are poor evidence of how well a typical house of that age was built."}], feedback: "The bad ones were removed first, which leaves the better ones to be admired."}
+        - {id: d, correct: false, content: [{type: paragraph, text: "prove that most houses of the time were badly built and soon fell."}], feedback: "Many were replaced, but not all for faults, and the facts give no share.", trap: one-step-further}
+    explanation: [{type: paragraph, text: "What is left was filtered by quality, so it cannot stand for what was built."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-rw-i-02-s120
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: [{type: paragraph, text: "A poet’s friend copied a short poem into her album in May 1851; its third line reads “the grey field.” The printed book of 1853 has “the green field.” Copies made by the friend are often full of slips, and editors have counted “grey” as one more. The poet’s own working draft, lately found, has “grey” crossed out and “green” written above it. This suggests that ______"}]
+    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: "“grey” was once the poet’s own word and no slip of the friend’s."}], feedback: "The crossed-out word matches the album exactly."}
+        - {id: b, correct: false, content: [{type: paragraph, text: "the poet changed “grey” to “green” after seeing the friend’s album."}], feedback: "Nothing shows that the poet saw the album, or dates the change to any event.", trap: plausible-guess}
+        - {id: c, correct: false, content: [{type: paragraph, text: "the printer of 1853 misread the poet’s “grey” as “green.”"}], feedback: "The draft has “green” written out above the crossed word.", trap: reverses}
+        - {id: d, correct: false, content: [{type: paragraph, text: "the poet took “grey” from the friend before settling on “green.”"}], feedback: "The friend was copying the poet’s poem, and nothing shows a word passing the other way.", trap: plausible-guess}
+    explanation: [{type: paragraph, text: "The draft shows that the poet once wrote “grey,” so the friend’s word is better explained as an earlier version than as an error."}]
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
