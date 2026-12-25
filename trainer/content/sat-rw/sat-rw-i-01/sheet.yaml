@@ -1,0 +1,45 @@
+schema_version: 1
+skill: sat-rw-i-01
+rev: 1
+title: Central Ideas and Details
+minutes: 5
+key_idea:
+  - {type: paragraph, text: "A main idea covers the whole text, including where it ends up. A choice can be true and still be too small, because it reports one step, or too big, because it drops a limit such as “some” or “may”."}
+  - {type: paragraph, text: "Before reading the choices, finish this in your own words: “The text is mostly saying that …”. Look for the turn (but, yet, however) or the change in what someone does."}
+  - {type: paragraph, text: "For “According to the text” questions, find the sentence that answers, then match its meaning, not its words."}
+worked:
+  - prompt:
+      - {type: paragraph, text: "A village school moved the books from its library room onto shelves in each classroom. Borrowing rose at once among the youngest pupils. By spring, though, the oldest were borrowing less: many of the books they wanted now sat in another teacher’s room, which they did not like to walk into."}
+      - {type: paragraph, text: "Which choice best states the main idea? Moving books into classrooms helped some pupils borrow and put others off. / Young pupils borrowed more once books were placed in their classrooms. / Classroom shelves are a worse way to lend books than a school library. / The school moved the books so that older pupils would read less."}
+    steps:
+      - do: [{type: paragraph, text: "Find the turn: “By spring, though”."}]
+        why: "What follows limits the good news, so the main idea has to hold both."
+      - do: [{type: paragraph, text: "Say it first: the move helped the young ones and hindered the oldest."}]
+        why: "A summary made before reading the choices is harder to talk yourself out of."
+      - do: [{type: paragraph, text: "Test each choice. “Young pupils borrowed more” is true but stops at the second sentence. “A worse way to lend” judges a whole method from one mixed result. Nothing says the school wanted older pupils to read less."}]
+        why: "One is too small, one too big and one not there at all."
+    answer: [{type: paragraph, text: "Moving books into classrooms helped some pupils borrow and put others off."}]
+  - prompt:
+      - {type: paragraph, text: "Wyn does not plow his field after harvest, although a plowed field looks tidier and his neighbor turns hers in October. His land is steep, and the roots of the old stubble hold the soil in place when winter rain runs down it."}
+      - {type: paragraph, text: "According to the text, why does Wyn leave the stubble? To stop rain from carrying soil down the slope. / To keep his field looking tidy through the winter. / Because plowing in October costs more than in spring. / Because his neighbor’s field loses soil each winter."}
+    steps:
+      - do: [{type: paragraph, text: "Find the reason: the last sentence, about steep land and roots."}]
+        why: "“Why” is answered by the sentence that gives a cause."
+      - do: [{type: paragraph, text: "Test each choice. Tidiness is what he gives up. No cost is mentioned. Nothing is said about what happens to the neighbor’s soil."}]
+        why: "A sensible reason from outside the text is still not the text’s reason."
+    answer: [{type: paragraph, text: "To stop rain from carrying soil down the slope."}]
+traps:
+  - id: part-only
+    wrong: "Taking a true statement about one sentence or one half as the main idea."
+    right: "Check that the choice reaches where the text ends up and keeps both sides of a turn."
+  - id: too-far
+    wrong: "Accepting a claim broader or stronger than the text: “some” becomes “all”, or one case becomes a rule."
+    right: "Match the limits. Find the words in the text that would justify so strong a claim."
+  - id: first-view
+    wrong: "Stopping at a view the text reports, or a feeling someone has early on, before it is changed or limited."
+    right: "Read to the end and ask what the writer, or the character, holds now."
+  - id: outside-text
+    wrong: "Choosing something that sounds sensible, or is true in the world, but that the text never says."
+    right: "Put your finger on the words that say it. If there are none, leave it."
+checks: [sat-rw-i-01-s06, sat-rw-i-01-s20, sat-rw-i-01-s49]
+see_also: []
