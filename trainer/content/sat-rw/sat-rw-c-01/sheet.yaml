@@ -36,7 +36,7 @@ worked:
         why: "“But” says the changes mattered in spite of being small."
       - do: [{type: paragraph, text: "Read past the colon: every change fixed a repetition."}]
         why: "The part after the colon shows what “not idle” looks like: each change had a purpose."
-      - do: [{type: paragraph, text: "Supply “without purpose,” then compare. “Lazy” and “unemployed” describe an idle person, not an idle change."}]
+      - do: [{type: paragraph, text: "Supply “without purpose,” then compare. “Lazy” and “unemployed” describe an idle person, not an idle change, and nothing here is about being “calm.”"}]
         why: "The everyday meanings are offered first because they come to mind first."
     answer: [{type: paragraph, text: "pointless"}]
 traps:
@@ -48,9 +48,9 @@ traps:
     right: "Ask what the passage says about its subject, not what the subject is."
   - id: wrong-shade
     wrong: "Accepting a word that points the right way but says too much, too little, or with the wrong attitude."
-    right: "Match the strength and the tone. “Unlikely” is not “impossible,” and doubt is not anger."
+    right: "Match the strength and the tone. “Unlikely” is not “impossible,” and doubt is not anger. When two are left, pick the one the passage proves, not the stronger word."
   - id: half-read
     wrong: "Settling on a word that suits one sentence or a first impression and misses the turn around it."
     right: "Read the whole passage. “But,” “yet,” a colon or the last clause often decides."
-checks: [sat-rw-c-01-s20, sat-rw-c-01-s27, sat-rw-c-01-s15]
+checks: [sat-rw-c-01-s20, sat-rw-c-01-s27, sat-rw-c-01-s36]
 see_also: []

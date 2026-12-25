@@ -1,0 +1,35 @@
+# Cybersecurity, Calculus BC and SAT Math
+
+Read [the README](../README.md) first.
+
+## Targets
+
+| Program | Skills | Hand-written | Templates | Sheet |
+|---|---:|---|---|---|
+| Cybersecurity | 24 | 14 (the 3 or 4 topic drills count) | only where procedural | 1 |
+| Calculus BC | 74 | 3, concept or graph | 1 with 2+ levels, else 11 hand-written in all | 1 |
+| SAT Math | 20 | 5 | 2, else 15 hand-written in all | 1 |
+
+## Difficulty
+
+| Program | Easy | Medium | Hard |
+|---|---|---|---|
+| Cybersecurity | Name the control that makes a stolen password insufficient. | Choose the control that fixes the one weakness in a short office scenario. | Given a rule list and a log, find which rule let the traffic in. |
+| Calculus BC | Differentiate \(\sin 3x\). | Find a composite's derivative from a table of values. | From a graph of \(f'\), say where \(f(x^2)\) decreases. |
+| SAT Math | Solve \(3x+5=20\). | Build and solve two equations from a ticket sale. | Find the constant that leaves a system with no solution. |
+
+## Formulas and typed answers
+
+BC and SAT strings write inline formulas as `\( ... \)` in single-quoted YAML, using the repository's limited TeX (`check` names what is outside it).
+
+Typed answers replace `options` with `accept` and `near: [{value, feedback}]`. `kind: numeric` adds `tolerance: null`, `entry: plain` or `sat`, and `unit: null`; `kind: short` adds `normalize: exact|case|space`, `format` and `keyboard: text|decimal`. Answers involving π, e or a root are choices. Every question must be workable without a calculator app. Where a hand-written numeric answer can be computed another way, set `check: {kind: machine, hook: "<program>.<module>:s01"}`, a `CHECKS` function in the skill's template module.
+
+## By program
+
+**Cybersecurity.** `tags` need at least one objective from `specs/framework/unit-N.yaml` and an assessed code from `skills.yaml`. Scenarios use the names, hosts and reserved addresses already listed under `trainer-uN` in the registry. Blocks may be paragraph, list, code, log, table or figure. Keep *always, never, must, only, all, none, every, impossible* out of options, and *verify, reviewer, council, blueprint, slot* out of explanations. The key may be the longest option in at most 30% of a unit's items.
+
+**Calculus BC.** Hand-write what a template cannot test: reading a graph, justifying, a theorem's conditions.
+
+**SAT Math.** Use `entry: sat` for typed answers. Distractors come from real slips: sign, order of operations, answering for the wrong variable.
+
+**A template is unnatural** when the point is a judgement, there are fewer than 64 honestly different versions, variants would differ only in names, or the checker could only repeat the generator's method. Then write by hand to the larger total. Templates: ADR section 3.4; TE0.8 extends this guide.
