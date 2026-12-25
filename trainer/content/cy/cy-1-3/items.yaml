@@ -51,12 +51,12 @@ items:
   passage:
   - {type: paragraph, text: 'Four access points show up in a scan at a museum, where the IT worker keeps a list of the ones they installed.'}
   - type: table
-    columns: [Entry, Network name, Strongest at, On the list]
+    columns: [Entry and name, Strongest at, Listed]
     rows:
-    - ['1', Brackenshore-Guest, lobby, 'yes']
-    - ['2', Brackenshore-Guest, east gallery, 'yes']
-    - ['3', Brackenshore-Guest, parking lot, 'no']
-    - ['4', Pellwick-Guest, parking lot, 'no']
+    - [1 Brackenshore-Guest, lobby, 'yes']
+    - [2 Brackenshore-Guest, east gallery, 'yes']
+    - [3 Brackenshore-Guest, parking lot, 'no']
+    - [4 Pellwick-Guest, parking lot, 'no']
   stem:
   - {type: paragraph, text: 'Which entry should be treated as a likely evil twin?'}
   answer:

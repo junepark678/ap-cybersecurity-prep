@@ -218,8 +218,8 @@ items:
   - type: table
     columns: [Badge, Doors, Hours]
     rows:
-    - [cleaner, 'lobby, store', '18:00 to 22:00']
-    - [manager, 'lobby, office, store', '07:00 to 23:00']
+    - [cleaner, 'lobby, store', '18:00–22:00']
+    - [manager, 'lobby, office, store', '07:00–23:00']
   stem:
   - {type: paragraph, text: 'What will the copy open then?'}
   answer:

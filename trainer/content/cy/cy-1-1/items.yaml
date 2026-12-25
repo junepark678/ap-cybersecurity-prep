@@ -140,7 +140,7 @@ items:
     - [Baker, password, a visit in person]
     - [Cashier, birth date, a visit in person]
     - [Driver, 'pet, birth town', 'pet, birth town']
-    - [Cleaner, 'pet, birth town', 'pet, town, phone code']
+    - [Cleaner, 'pet, birth town', 'pet, town, code']
   stem:
   - {type: paragraph, text: 'Whose account can the caller most readily take over with what they were told?'}
   answer:

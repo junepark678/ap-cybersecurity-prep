@@ -145,7 +145,7 @@ items:
   - type: table
     columns: [Flaw in, To exploit it, Lets them change]
     rows:
-    - [program page, 'easy, steps online', event listings]
+    - [program page, 'easy, has guide', listings]
     - [payroll server, 'hard, no guide', bank details]
   stem:
   - {type: paragraph, text: 'Which flaw is the crew likelier to exploit, and why?'}

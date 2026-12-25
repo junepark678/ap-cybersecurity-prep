@@ -184,7 +184,7 @@ items:
     columns: [Time, Event]
     rows:
     - ['20:02', camera records a figure at a window]
-    - ['20:02', nobody is watching the camera feed]
+    - ['20:02', nobody is watching the feed]
     - ['20:40', a neighbor phones about broken glass]
     - ['20:55', a guard arrives]
     - ['08:00', staff play back the footage]
