@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="308.59" height="242.26" viewBox="0 0 308.59 242.26" role="img" font-family="sans-serif" font-size="14">
+<title>Two triangles that meet at a point</title>
+<rect width="308.59" height="242.26" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="30" data-xmin="-3.064" data-ymax="2.571">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two triangles that meet at a point</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="E" x1="44" y1="48" x2="135.92" y2="125.13"/>
+<line class="segment" data-from="E" data-to="D" x1="135.92" y1="125.13" x2="227.84" y2="202.26"/>
+<line class="segment" data-from="B" data-to="E" x1="63.53" y1="158.88" x2="135.92" y2="125.13"/>
+<line class="segment" data-from="E" data-to="C" x1="135.92" y1="125.13" x2="264.59" y2="65.13"/>
+<line class="segment" data-from="A" data-to="B" x1="44" y1="48" x2="63.53" y2="158.88"/>
+<line class="segment" data-from="C" data-to="D" x1="264.59" y1="65.13" x2="227.84" y2="202.26"/>
+<path class="angle-arc" data-at="A" data-from="B" data-to="E" d="M 47.47 67.7 A 20 20 0 0 0 59.32 60.86"/>
+<path class="angle-arc" data-at="B" data-from="A" data-to="E" d="M 60.06 139.18 A 20 20 0 0 1 81.66 150.43"/>
+<path class="angle-arc" data-at="C" data-from="D" data-to="E" d="M 259.41 84.45 A 20 20 0 0 1 246.46 73.58"/>
+<path class="angle-arc" data-at="D" data-from="C" data-to="E" d="M 233.02 182.94 A 20 20 0 0 0 212.52 189.4"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="E" cx="135.92" cy="125.13" r="3"/>
+<circle class="vertex" data-id="A" cx="44" cy="48" r="3"/>
+<circle class="vertex" data-id="B" cx="63.53" cy="158.88" r="3"/>
+<circle class="vertex" data-id="C" cx="264.59" cy="65.13" r="3"/>
+<circle class="vertex" data-id="D" cx="227.84" cy="202.26" r="3"/>
+<text class="point-label" data-id="E" x="131.13" y="143.29">E</text>
+<text class="point-label" data-id="A" x="32.51" y="45">A</text>
+<text class="point-label" data-id="B" x="50.84" y="169.8">B</text>
+<text class="point-label" data-id="C" x="277.28" y="64.21">C</text>
+<text class="point-label" data-id="D" x="237.63" y="217.26">D</text>
+<text class="angle-label" data-at="A" data-from="B" data-to="E" x="62" y="84.18">40°</text>
+<text class="angle-label" data-at="B" data-from="A" data-to="E" x="80.16" y="131.95">75°</text>
+<text class="angle-label" data-at="C" data-from="D" data-to="E" x="241.45" y="97.71">50°</text>
+<text class="angle-label" data-at="D" data-from="C" data-to="E" x="217.02" y="172.93">x°</text>
+</g>
+</g>
+</svg>

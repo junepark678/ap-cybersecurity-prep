@@ -1,0 +1,47 @@
+schema_version: 1
+id: trap
+kind: geometry
+title: Diagonals of a trapezoid
+scale: 24
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 12
+  y: 0
+  label: B
+- id: C
+  x: 9
+  y: 10
+  label: C
+- id: D
+  x: 1
+  y: 10
+  label: D
+- id: E
+  x: '5.4'
+  y: 6
+  label: E
+segments:
+- from: A
+  to: B
+  label: '12'
+  side: right
+- from: B
+  to: C
+- from: C
+  to: D
+  label: '8'
+  side: right
+- from: D
+  to: A
+- from: A
+  to: E
+- from: E
+  to: C
+- from: B
+  to: E
+- from: E
+  to: D

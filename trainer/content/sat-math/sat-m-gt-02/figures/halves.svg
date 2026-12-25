@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="337.41" height="243.95" viewBox="0 0 337.41 243.95" role="img" font-family="sans-serif" font-size="14">
+<title>Segments that cut each other in half</title>
+<rect width="337.41" height="243.95" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="-5.196" data-ymax="3.249">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Segments that cut each other in half</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="53.98" x2="259.9" y2="48"/>
+<line class="segment" data-from="A" data-to="E" x1="44" y1="53.98" x2="168.7" y2="125.98"/>
+<line class="segment" data-from="B" data-to="E" x1="259.9" y1="48" x2="168.7" y2="125.98"/>
+<line class="segment" data-from="E" data-to="C" x1="168.7" y1="125.98" x2="293.41" y2="197.98"/>
+<line class="segment" data-from="E" data-to="D" x1="168.7" y1="125.98" x2="77.5" y2="203.95"/>
+<line class="segment" data-from="C" data-to="D" x1="293.41" y1="197.98" x2="77.5" y2="203.95"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="E" cx="168.7" cy="125.98" r="3"/>
+<circle class="vertex" data-id="A" cx="44" cy="53.98" r="3"/>
+<circle class="vertex" data-id="B" cx="259.9" cy="48" r="3"/>
+<circle class="vertex" data-id="C" cx="293.41" cy="197.98" r="3"/>
+<circle class="vertex" data-id="D" cx="77.5" cy="203.95" r="3"/>
+<text class="point-label" data-id="E" x="168.7" y="116.98">E</text>
+<text class="point-label" data-id="A" x="31.88" y="51.98">A</text>
+<text class="point-label" data-id="B" x="270.54" y="43.9">B</text>
+<text class="point-label" data-id="C" x="305.53" y="209.98">C</text>
+<text class="point-label" data-id="D" x="66.86" y="218.05">D</text>
+<text class="segment-label" data-from="A" data-to="B" x="151.56" y="40.99">9</text>
+<text class="segment-label" data-from="A" data-to="E" x="99.35" y="106.1">6</text>
+<text class="segment-label" data-from="B" data-to="E" x="223.4" y="101.63">5</text>
+</g>
+</g>
+</svg>

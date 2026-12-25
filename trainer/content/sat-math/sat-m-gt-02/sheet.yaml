@@ -51,6 +51,139 @@ worked:
       - do: [{type: paragraph, text: 'Rule out 144. It is 12 · 12, which does not use the smaller area.'}]
         why: 'The two areas are in the ratio 9 to 1.'
     answer: [{type: paragraph, text: '90, choice 2.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Four rays from one point make four angles that fill the whole turn. Three of the angles measure 90, 120 and 80 degrees. What is the measure of the fourth?
+  - type: paragraph
+    text: 1. 10
+  - type: paragraph
+    text: 2. 70
+  - type: paragraph
+    text: 3. 110
+  - type: paragraph
+    text: 4. 290
+  steps:
+  - do:
+    - type: paragraph
+      text: The four angles fill a full turn of 360.
+    why: No angle is left out.
+  - do:
+    - type: paragraph
+      text: 360 minus 290 is 70, choice 2.
+    why: The three given angles add to 290.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It takes 80 from 90.
+    why: Every given angle counts.
+  - do:
+    - type: paragraph
+      text: Rule out choices 3 and 4. One takes 250 from 360, and one is the sum of the three.
+    why: Add all three, then subtract.
+  answer:
+  - type: paragraph
+    text: 70, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: The four interior angles of a quadrilateral measure x, 2x, 3x and 4x degrees. What is the measure of the largest angle?
+  - type: paragraph
+    text: 1. 36
+  - type: paragraph
+    text: 2. 72
+  - type: paragraph
+    text: 3. 120
+  - type: paragraph
+    text: 4. 144
+  steps:
+  - do:
+    - type: paragraph
+      text: The angles of a quadrilateral add to 360.
+    why: It splits into two triangles.
+  - do:
+    - type: paragraph
+      text: 10x equals 360, so x is 36 and the largest is 144, choice 4.
+    why: The largest is 4x.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It is x itself.
+    why: The question asks for 4x.
+  - do:
+    - type: paragraph
+      text: Rule out choices 2 and 3. The first is 2x, and the second is a third of 360.
+    why: Neither is 4x.
+  answer:
+  - type: paragraph
+    text: 144, choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A triangle has sides of 6 and 11. The third side is a whole number, and no side is longer than 11. How many values can the third side have?
+  - type: paragraph
+    text: 1. 6
+  - type: paragraph
+    text: 2. 11
+  - type: paragraph
+    text: 3. 5
+  - type: paragraph
+    text: 4. 16
+  steps:
+  - do:
+    - type: paragraph
+      text: The third side must be more than 11 minus 6, which is 5.
+    why: The two shorter sides must reach past the longest.
+  - do:
+    - type: paragraph
+      text: It may be at most 11, so it is 6 through 11. That is 6 values, choice 1.
+    why: Count both ends.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. It counts from 1 to 11.
+    why: Values of 5 or less leave the sides unable to meet.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. It counts 11 minus 6, which misses one end.
+    why: Both 6 and 11 are allowed.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. It is the largest length plus 5.
+    why: It goes past the limit of 11.
+  answer:
+  - type: paragraph
+    text: 6 values, choice 1.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: An exterior angle of a triangle is three times one of the two interior angles that are not next to it, and it is 40 degrees more than the other. What is the exterior angle?
+  - type: paragraph
+    text: 1. 40
+  - type: paragraph
+    text: 2. 80
+  - type: paragraph
+    text: 3. 120
+  - type: paragraph
+    text: 4. 160
+  steps:
+  - do:
+    - type: paragraph
+      text: Call the first angle a. The exterior angle is 3a and also a plus b.
+    why: An exterior angle equals the sum of the two remote angles.
+  - do:
+    - type: paragraph
+      text: So b is 2a, and 3a is 2a plus 40. Then a is 40, and the exterior angle is 120, choice 3.
+    why: Use both facts about the same angle.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It is a itself.
+    why: The question asks for the exterior angle.
+  - do:
+    - type: paragraph
+      text: Rule out choices 2 and 4. The first is b. The second is 4a, but 160 is not 40 more than 80.
+    why: Test each against both facts.
+  answer:
+  - type: paragraph
+    text: 120, choice 3.
 traps:
   - id: equal-or-supplementary
     wrong: 'Call two angles equal when they add to 180 degrees, or the reverse.'

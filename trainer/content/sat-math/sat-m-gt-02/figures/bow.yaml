@@ -1,0 +1,56 @@
+schema_version: 1
+id: bow
+kind: geometry
+title: Two triangles that meet at a point
+scale: 30
+points:
+- id: E
+  x: 0
+  y: 0
+  label: E
+- id: A
+  x: '-3.064'
+  y: '2.571'
+  label: A
+- id: B
+  x: '-2.413'
+  y: '-1.125'
+  label: B
+- id: C
+  x: '4.289'
+  y: '2'
+  label: C
+- id: D
+  x: '3.064'
+  y: '-2.571'
+  label: D
+segments:
+- from: A
+  to: E
+- from: E
+  to: D
+- from: B
+  to: E
+- from: E
+  to: C
+- from: A
+  to: B
+- from: C
+  to: D
+angles:
+- at: A
+  from: B
+  to: E
+  label: 40°
+- at: B
+  from: A
+  to: E
+  label: 75°
+- at: C
+  from: D
+  to: E
+  label: 50°
+- at: D
+  from: C
+  to: E
+  label: x°
