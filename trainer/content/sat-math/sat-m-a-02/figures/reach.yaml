@@ -1,0 +1,10 @@
+schema_version: 1
+id: reach
+kind: function-graph
+title: Graph of a line
+window: {x: [-2, 8], y: [-8, 16]}
+grid: {step: 1}
+label_every: 2
+scale: 20
+curves:
+  - {id: line, expr: '(5/2)*x-4', domain: [-1, 8], label: {text: 'y = f(x)', x: 2, y: 9}}

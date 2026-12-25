@@ -1,0 +1,8 @@
+schema_version: 1
+id: signs
+kind: function-graph
+title: Graph of a line
+window: {x: [-2, 6], y: [-8, 4]}
+grid: {step: 1}
+curves:
+  - {id: line, expr: '2*x-6', domain: [-1, 5]}
