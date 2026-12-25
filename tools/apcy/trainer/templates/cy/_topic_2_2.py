@@ -78,10 +78,10 @@ def _stop_order(printed):
     return _option(printed, ", ".join(ordered).capitalize())
 
 
-def _low_findings(printed):
-    """How many findings are neither high nor moderate."""
+def _exposed_findings(printed):
+    """How many findings are high or moderate: something that matters, reached by anyone."""
     rows = _block(printed, "table")["rows"]
-    return sum(not (reach == "anyone" and holds != "nothing") for _, holds, reach in rows)
+    return sum(reach == "anyone" and holds != "neither" for _, holds, reach in rows)
 
 
-CHECKS = {"s16": _cloned_rows, "s21": _first_rule, "s27": _stop_order, "s40": _low_findings}
+CHECKS = {"s16": _cloned_rows, "s21": _first_rule, "s27": _stop_order, "s40": _exposed_findings}

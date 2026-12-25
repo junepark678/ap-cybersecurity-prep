@@ -1515,3 +1515,401 @@ items:
   - {type: paragraph, text: 'How far an outage spreads shows where to look. It does not say whether a person or an event caused it.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-2-2-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'The box that decides which badges open which doors hangs in a school’s public entrance hall. Its cover lifts off without a key. It stores no student records.'}
+  stem:
+  - {type: paragraph, text: 'How does it rate under the course’s three levels of physical risk?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'High: a sensitive system that anyone in the hall can open'}
+      feedback: 'It controls who gets in elsewhere, and nothing restricts who can reach it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Moderate: it has no records but leads to rooms that do'}
+      feedback: 'The moderate level is for something worth little in itself. What opens the school’s doors is not that.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: there is nothing private in it for a visitor to take'}
+      feedback: 'Its worth lies in what it controls, not in what it stores.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: few visitors would know what the box is used for'}
+      feedback: 'Hoping that strangers do not recognize it is no restriction on access.'
+  explanation:
+  - {type: paragraph, text: 'The high level covers sensitive systems as well as sensitive information. The doors’ controller is such a system, and it is open to whoever lifts the cover.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A town office keeps residents’ tax files on open shelves behind its counter. A clerk sits there from 9 to 5. Evening classes use the same room until 9, after the clerk has gone home.'}
+  stem:
+  - {type: paragraph, text: 'Which rating fits the files?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'High: for hours each day nothing keeps people from them'}
+      feedback: 'After 5 the files are sensitive and within reach of anyone who comes to a class.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: a clerk watches over them through the working day'}
+      feedback: 'The clerk is the control, and the clerk goes home while the room stays open.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Moderate: they are exposed for some of the day and not the rest'}
+      feedback: 'The level is not averaged over the day. Four open hours are enough to take or copy a file.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Moderate: the classes give people a route toward them'}
+      feedback: 'This is not a way onward to something else. The files themselves are within reach.'
+  explanation:
+  - {type: paragraph, text: 'A control that depends on a person lasts as long as the person is there. Sensitive files in a room open to the public, with nobody and nothing in the way, are a high risk.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s38
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'Hotel staff in green jackets are usually waved through the service door to the laundry and kitchen. Spare jackets hang in an unlocked closet off the lobby. Guest records are kept in a locked office.'}
+  stem:
+  - {type: paragraph, text: 'Which rating fits the closet of jackets?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Moderate: cheap in itself, but a way to get further inside'}
+      feedback: 'A jacket earns a wave through the service door, which is a foothold toward other resources.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: a jacket holds no information and is cheap to replace'}
+      feedback: 'Price and contents leave out what wearing it gets someone.'
+      trap: price-is-risk
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: a jacket by itself does not open any lock'}
+      feedback: 'It opens no lock, but staff open the door for it, which comes to the same.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'High: anyone in a jacket can walk into a restricted area'}
+      feedback: 'The areas beyond hold laundry and food, and the records have their own lock. Nothing sensitive is directly exposed.'
+  explanation:
+  - {type: paragraph, text: 'The jacket is worth little and leads toward things that matter without reaching them. That is the moderate case.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.C]
+    code: 1.D
+  passage:
+  - {type: paragraph, text: 'At a food bank, the sign-in laptop shows families’ names and addresses. It stands on a table by the open street door, and the volunteer is often in the back.'}
+  stem:
+  - {type: paragraph, text: 'Which entry records this risk correctly?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'High: families’ addresses are open to whoever walks in'}
+      feedback: 'The level and the reason both fit: sensitive information with nothing to restrict it.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'High: a laptop is among the costliest items in the room'}
+      feedback: 'The level is right but the reason is not. A record has to say why, and price is not why.'
+      trap: price-is-risk
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Moderate: the laptop is old, but it is a way to other data'}
+      feedback: 'The data is not somewhere further on. It is on the screen.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low: a volunteer is assigned to watch the sign-in table'}
+      feedback: 'A watcher who is often in the back restricts nothing.'
+  explanation:
+  - {type: paragraph, text: 'A written finding is useful when its level and its reason both fit, because the reason tells the next reader what to fix.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s40
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A sports club rates findings by this rule. High: private data that anyone can reach. Moderate: a way to private data that anyone can reach.'}
+  - type: table
+    columns: ['Finding', 'Holds', 'Reached by']
+    rows:
+    - ['Fee binder', 'private data', 'anyone']
+    - ['Member server', 'private data', 'staff']
+    - ['Spare office key', 'a way to it', 'anyone']
+    - ['Poster stand', 'neither', 'anyone']
+    - ['Coach’s laptop', 'private data', 'anyone']
+    - ['Key safe', 'a way to it', 'staff']
+  stem:
+  - {type: paragraph, text: 'How many of the six findings rate high or moderate?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '2', feedback: 'This counts the two high findings. The spare office key is a way to private data that anyone can reach, so it is moderate.'}
+    - {value: '5', feedback: 'This counts every finding that holds something. The server and the key safe are reached by staff, so the rule does not rate them high or moderate.'}
+    - {value: '4', feedback: 'Check who reaches each one. The rule needs both private data, or a way to it, and reach by anyone.'}
+  explanation:
+  - {type: paragraph, text: 'The binder and the laptop are high and the spare key is moderate. The server and the key safe are kept to staff, and the poster stand holds nothing that matters.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_2_2:s40'}
+- id: cy-2-2-s41
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'Notes from a walk through a travel agency:'}
+  - type: list
+    style: ordered
+    items:
+    - 'Back room: passport copies, behind a badge door that locks itself'
+    - 'Front desk, often empty: a tray of spare badges for that door'
+    - 'Window: a $1,500 display screen on no network'
+  stem:
+  - {type: paragraph, text: 'Which finding should be dealt with first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Finding 2: it offers anyone at the desk a way to the passports'}
+      feedback: 'The loose badges undo the protection around the most sensitive thing in the notes.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Finding 1: passport copies are the most sensitive thing listed'}
+      feedback: 'They are sensitive, but the door restricts them. What lets someone past it is in finding 2.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Finding 1: a badge door still lets a stranger follow someone in'}
+      feedback: 'That is a possibility at any door. A tray of badges at an empty desk is a far easier way in.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Finding 3: it is the costliest thing the public can get near'}
+      feedback: 'The screen holds nothing private and leads nowhere.'
+      trap: price-is-risk
+  explanation:
+  - {type: paragraph, text: 'Rate what each finding exposes and what stands in the way. The passports have a lock, and the badges that open it lie where anyone can take one.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s42
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - type: excerpt
+    title: 'A colleague’s draft finding'
+    body:
+    - {type: paragraph, text: 'Reception computer: low. Its firewall and anti-malware are current, and it asks for a password.'}
+  - {type: paragraph, text: 'The computer stands in a hallway open to the public, and client case files open from it.'}
+  stem:
+  - {type: paragraph, text: 'How should the finding read?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'High: those defenses count for less once someone can handle it'}
+      feedback: 'Someone at the machine can plug things into it or carry it off, which those three do little to stop.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Moderate: the computer is a route, and the files live elsewhere'}
+      feedback: 'The files open from that computer, so reaching it can reach them.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Low, provided the password is too long for anyone to guess'}
+      feedback: 'A long password leaves the ports and the machine within reach, and it can be watched as it is typed.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Moderate: three layers still stand between a visitor and files'}
+      feedback: 'Layers that work on software and traffic can fail together once the device is in someone’s hands.'
+  explanation:
+  - {type: paragraph, text: 'Technical controls assume the attacker comes through the network or the login screen. A computer that anyone can touch, holding the way to sensitive files, is a high physical risk.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A bike shop’s waiting area has a wall jack for a network cable. Nobody remembers why it is there. The shop’s payment computer is on the office network.'}
+  stem:
+  - {type: paragraph, text: 'Which check would settle how to rate the jack?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Whether it is connected, and if so to which network'}
+      feedback: 'A dead jack leads nowhere. A live one on the office network gives a first step toward the payment computer.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Whether visitors are asked to sign in at the counter'}
+      feedback: 'A sign-in records who came. It says nothing about what the jack offers.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Whether the payment computer asks for a long password'}
+      feedback: 'That guards one computer but does not show whether the jack reaches its network.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Whether the jack was fitted by a licensed electrician'}
+      feedback: 'Who fitted it does not change what it connects to.'
+  explanation:
+  - {type: paragraph, text: 'The rating turns on what can be reached from the jack. Find that out before writing a level down.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s44
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A zoo’s map kiosk is an old computer sealed in a locked steel base. It is on no network and shows the public park map. A trustee wants it moved behind the desk.'}
+  stem:
+  - {type: paragraph, text: 'What should the risk note say?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Low risk, so it can stay where visitors use it now'}
+      feedback: 'It holds nothing private, leads nowhere and its ports are locked away.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Moderate risk, but it can stay where it is'}
+      feedback: 'The moderate level needs a way onward to other resources, and this has none.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'It should move, since people keep putting hands on it'}
+      feedback: 'Touching the screen is what it is for. The ports and drive are sealed in the base.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'High risk, since nothing limits who can walk up to it'}
+      feedback: 'Open access is high risk when what is exposed is sensitive. A public map is not.'
+  explanation:
+  - {type: paragraph, text: 'Little value and little chance of use make a low risk. Moving it would take the map from visitors and protect nothing.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-2-2-s45
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [2.2.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A veterinary clinic’s reception computer sits under the public side of the counter, its ports facing the waiting chairs. Its password is strong and its anti-malware is current.'}
+  stem:
+  - {type: paragraph, text: 'Which change deals with the exposed ports?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: 'Bolt the computer to the counter where it now stands'}
+      feedback: 'A bolt makes it harder to carry off. The ports still face the chairs.'
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: 'Move it into a locked cabinet on the staff side'}
+      feedback: 'Nobody in the waiting room can then reach a port to plug something in.'
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Point a camera along the chairs toward the computer'}
+      feedback: 'A camera may show who did it afterward. It does not stop a plug going in.'
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Set it to lock its screen after a minute without use'}
+      feedback: 'A screen lock does not stop a recorder or drive from being fitted to a port.'
+  explanation:
+  - {type: paragraph, text: 'A strong password and anti-malware lose much of their value to someone with a hand on the machine. Take away the reach.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
