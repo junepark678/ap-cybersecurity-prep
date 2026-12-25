@@ -13,12 +13,15 @@ export interface TrainerNav {
   /** False when there is nothing left to go back to, so the system may close the app. */
   back(): boolean;
   canGoBack(): boolean;
+  /** Asks `handler` before each step back; true means it dealt with it and the Trainer stays. Returns how to take it away. */
+  intercept(handler: () => boolean): () => void;
   subscribe(listener: () => void): () => void;
 }
 
 export function createTrainerNav(leave?: () => void): TrainerNav {
   let trail: Place[] = [];
   let left = false;
+  let guard: (() => boolean) | null = null;
   const listeners = new Set<() => void>();
   const move = (next: Place[]) => { trail = next; for (const listener of [...listeners]) listener(); };
   const nav: TrainerNav = {
@@ -28,12 +31,14 @@ export function createTrainerNav(leave?: () => void): TrainerNav {
       move(place === 'start' ? [] : place === 'set' ? [...trail, place] : [place]);
     },
     back() {
+      if (guard?.()) return true;
       if (trail.length) move(trail.slice(0, -1));
       else if (nav.canGoBack()) { left = true; leave!(); }
       else return false;
       return true;
     },
     canGoBack: () => trail.length > 0 || (!!leave && !left),
+    intercept(handler) { guard = handler; return () => { if (guard === handler) guard = null; }; },
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
   };
   return nav;

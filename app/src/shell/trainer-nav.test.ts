@@ -37,4 +37,20 @@ describe('the Trainer history', () => {
     nav.back();
     expect(seen).toEqual(['skills']);
   });
+
+  it('asks whoever guards the place before each step back, until the guard is taken away', () => {
+    const nav = createTrainerNav();
+    nav.go('set');
+    let asked = 0;
+    const stop = nav.intercept(() => { asked += 1; return asked < 3; });
+    expect([nav.back(), nav.back()]).toEqual([true, true]);
+    expect(nav.place()).toBe('set');
+    expect(nav.back(), 'the guard lets it pass').toBe(true);
+    expect(nav.place()).toBe('start');
+
+    nav.go('set');
+    stop();
+    nav.back();
+    expect([asked, nav.place()]).toEqual([3, 'start']);
+  });
 });
