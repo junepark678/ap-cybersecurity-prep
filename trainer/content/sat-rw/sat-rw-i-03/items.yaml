@@ -1706,7 +1706,7 @@ items:
         - {id: a, correct: false, content: [{type: paragraph, text: "The covered soil was cooler than the bare soil both at dawn, by 4 degrees, and in mid-afternoon, by 9."}], feedback: "At dawn the covered soil was the warmer one, 18°C against 14°C.", trap: misread}
         - {id: b, correct: true, content: [{type: paragraph, text: "The covered soil was 9 degrees cooler than the bare soil in mid-afternoon but 4 degrees warmer at dawn."}], feedback: "Cooler at the hot time and warmer at the cold time is evening out."}
         - {id: c, correct: false, content: [{type: paragraph, text: "Between dawn and mid-afternoon the covered soil warmed by only 7 degrees, from 18°C to 25°C."}], feedback: "Without the bare plot’s rise, there is nothing to show that 7 degrees is a small swing or that straw caused it.", trap: half-claim}
-        - {id: d, correct: false, content: [{type: paragraph, text: "At its warmest the covered soil reached only 25°C, which was 9 degrees below the peak of the bare soil."}], feedback: "True, but a straw cover that only cooled the soil would give this too.", trap: half-claim}
+        - {id: d, correct: false, content: [{type: paragraph, text: "At its warmest the covered soil reached only 25°C, while the bare soil went on to peak 9 degrees higher."}], feedback: "True, but a straw cover that only cooled the soil would give this too.", trap: half-claim}
     explanation: [{type: paragraph, text: "Simple cooling would leave the covered plot lower all day. It is lower at one end of the day and higher at the other."}]
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
