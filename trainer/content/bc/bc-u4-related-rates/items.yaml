@@ -1,0 +1,83 @@
+schema_version: 1
+skill: bc-u4-related-rates
+items:
+  - id: bc-u4-related-rates-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A kite stays 40 meters above the hand that holds its string, which is straight. Let \(x\) be the horizontal distance to the kite and \(s\) the length of string out, both in meters.'
+      - type: paragraph
+        text: 'Which equation holds at the moment when \(x = 30\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '5\frac{ds}{dt} = 3\frac{dx}{dt}'}], feedback: 'From \(s\frac{ds}{dt} = x\frac{dx}{dt}\) with \(x = 30\) and \(s = 50\).'}
+        - {id: b, correct: false, trap: wrong-relation, content: [{type: math-inline, tex: '3\frac{ds}{dt} = 5\frac{dx}{dt}'}], feedback: 'The two lengths are swapped: \(s\) goes with its own rate, and so does \(x\).'}
+        - {id: c, correct: false, trap: wrong-relation, content: [{type: math-inline, tex: '\frac{ds}{dt} = \frac{dx}{dt}'}], feedback: 'The string is the slanted side, so it lengthens more slowly than the horizontal distance grows.'}
+        - {id: d, correct: false, trap: numbers-before-rates, content: [{type: math-inline, tex: '\frac{ds}{dt} = 0'}], feedback: 'Putting in \(x = 30\) first makes \(s = 50\) look constant. Differentiate, then substitute.'}
+    explanation:
+      - type: paragraph
+        text: 'At every moment \(s^{2} = x^{2} + 40^{2}\). Differentiate in \(t\), then use \(x = 30\), where \(s = 50\).'
+      - type: math-display
+        tex: '2s\frac{ds}{dt} = 2x\frac{dx}{dt} \quad \Rightarrow \quad 50\frac{ds}{dt} = 30\frac{dx}{dt}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u4_related_rates:s01'}
+  - id: bc-u4-related-rates-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The radius \(r\) of a lozenge dissolving in a glass is measured in millimeters, and the time \(t\) in minutes. At \(t = 3\), \(\frac{dr}{dt} = -0.5\).'
+      - type: paragraph
+        text: 'What does this say?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'At 3 minutes the radius is shrinking at 0.5 millimeters per minute.'}], feedback: 'The derivative is a rate at that instant, and its sign says the radius is getting smaller.'}
+        - {id: b, correct: false, trap: rate-sign, content: [{type: paragraph, text: 'At 3 minutes the radius is growing at 0.5 millimeters per minute.'}], feedback: 'A negative rate means the quantity is getting smaller.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'In the first 3 minutes the radius shrinks 0.5 millimeters each minute.'}], feedback: 'The derivative tells the rate at one instant, not the rate over the 3 minutes before it.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'At 3 minutes the radius is 0.5 millimeters smaller than at the start.'}], feedback: 'This reads the rate as a change in length. It is a change in length for each minute.'}
+    explanation:
+      - type: paragraph
+        text: '\(\frac{dr}{dt}\) is in millimeters per minute. At the instant \(t = 3\) it is \(-0.5\), so the radius is decreasing at 0.5 millimeters per minute.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u4-related-rates-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A water trough is 10 feet long. Each end is a triangle with its point down, 3 feet wide across the top and 3 feet deep. Water runs in at 5 cubic feet per minute.'
+      - type: paragraph
+        text: 'At what rate, in square feet per minute, is the area of the water''s surface increasing when the water is 2 feet deep?'
+    answer:
+      kind: numeric
+      accept: ['5/2']
+      tolerance: null
+      entry: plain
+      unit: square feet per minute
+      near:
+        - {value: '1/4', feedback: 'This is how fast the depth rises, in feet per minute. The surface is 10 feet long and as wide as the water is deep.'}
+        - {value: '5/4', trap: wrong-relation, feedback: 'The end of the water is a triangle, so its area has a factor of one half.'}
+        - {value: '0', trap: wrong-relation, feedback: 'The surface gets wider as the water rises, because the ends narrow toward the bottom.'}
+    explanation:
+      - type: paragraph
+        text: 'The ends are similar triangles, so water \(h\) feet deep is \(h\) feet wide. Its volume is \(V = 10 \cdot \frac{1}{2}h^{2} = 5h^{2}\) and its surface is \(A = 10h\).'
+      - type: math-display
+        tex: '5 = 10h\frac{dh}{dt} = 20\frac{dh}{dt} \quad \Rightarrow \quad \frac{dh}{dt} = \frac{1}{4}'
+      - type: paragraph
+        text: 'So the surface grows at \(10 \cdot \frac{1}{4} = 2.5\) square feet per minute.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u4_related_rates:s03'}

@@ -1,0 +1,50 @@
+schema_version: 1
+skill: bc-u4-related-rates
+rev: 1
+title: Related rates
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'First write one equation that holds at every moment, not only at the moment asked: Pythagoras, similar triangles, or an area or volume formula.'
+  - type: paragraph
+    text: 'Keep as few variables as you can. Differentiate both sides with respect to \(t\); every changing quantity brings its own rate. Only then put in the values of the moment.'
+  - type: paragraph
+    text: 'A quantity that shrinks has a negative rate. Finish with units.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A boat is pulled toward a dock by a rope tied at deck level and drawn in over a pulley 5 meters higher. The rope is drawn in at 2 meters per second. How fast is the boat moving when it is 12 meters from the dock?'
+    steps:
+      - do: [{type: paragraph, text: 'With \(x\) the boat''s distance and \(z\) the rope''s length, \(x^{2} + 5^{2} = z^{2}\) at every moment.'}]
+        why: 'The height stays 5, so it can go in at once.'
+      - do: [{type: paragraph, text: 'Differentiate: \(2x\frac{dx}{dt} = 2z\frac{dz}{dt}\).'}]
+        why: 'Both lengths change, so each brings its rate.'
+      - do: [{type: paragraph, text: 'Now put in \(x = 12\), \(z = 13\) and \(\frac{dz}{dt} = -2\): \(12\frac{dx}{dt} = -26\).'}]
+        why: 'The rope gets shorter, so its rate is negative.'
+    answer: [{type: paragraph, text: 'The boat approaches the dock at \(\frac{13}{6}\) meters per second.'}]
+  - prompt:
+      - type: paragraph
+        text: 'Sand falls onto a cone-shaped pile whose height always equals its diameter, at \(16\pi\) cubic feet per minute. How fast is the height rising when it is 4 feet?'
+    steps:
+      - do: [{type: paragraph, text: 'The radius is \(\frac{h}{2}\), so \(V = \frac{1}{3}\pi\left(\frac{h}{2}\right)^{2}h = \frac{\pi}{12}h^{3}\).'}]
+        why: 'One variable is left before differentiating.'
+      - do: [{type: paragraph, text: 'Differentiate: \(\frac{dV}{dt} = \frac{\pi}{4}h^{2}\frac{dh}{dt}\).'}]
+        why: 'The power rule brings the rate of \(h\).'
+      - do: [{type: paragraph, text: 'Put in the moment: \(16\pi = 4\pi\frac{dh}{dt}\).'}]
+        why: 'The 4 feet go in only now.'
+    answer: [{type: paragraph, text: 'The height rises at 4 feet per minute.'}]
+traps:
+  - id: numbers-before-rates
+    wrong: 'Put in a value that is still changing before differentiating.'
+    right: 'Differentiate the equation first, then put in the values of the moment.'
+  - id: rate-factor-missing
+    wrong: 'Leave out a rate that the chain rule brings, or give one rate as another.'
+    right: 'Every changing quantity brings its own rate. Check which one is asked.'
+  - id: rate-sign
+    wrong: 'Give a shrinking or falling quantity a positive rate.'
+    right: 'Decreasing means negative, both going in and coming out.'
+  - id: wrong-relation
+    wrong: 'Use a formula for another shape, or miss the similar triangles that tie two lengths.'
+    right: 'Write what holds at every moment, and check it against the picture.'
+checks: [bc-u4-related-rates-s01, bc-u4-related-rates-s03]
+see_also: []
