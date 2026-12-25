@@ -1,0 +1,8 @@
+schema_version: 1
+id: steep
+kind: function-graph
+title: Graph of a line
+window: {x: [-2, 6], y: [-5, 9]}
+grid: {step: 1}
+curves:
+  - {id: line, expr: '5-(3/2)*x', domain: [-2, 6]}
