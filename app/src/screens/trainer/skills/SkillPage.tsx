@@ -1,8 +1,8 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { Icon } from '../../../components';
-import { fill } from '../../../text/trainer';
-import { bandNames, levelNames, programNames, skillsText } from '../../../text/trainer-skills';
+import { fill, programNames } from '../../../text/trainer';
+import { bandNames, levelNames, skillsText } from '../../../text/trainer-skills';
 import { explain } from '../../../trainer/explain';
 import type { FoldedState } from '../../../trainer/model';
 import type { TrainerIndex } from '../../../trainer/types';

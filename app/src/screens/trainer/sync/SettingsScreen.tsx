@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
-import { trainerText } from '../../../text/trainer';
-import { programNames, syncText } from '../../../text/trainer-sync';
+import { programNames, trainerText } from '../../../text/trainer';
+import { syncText } from '../../../text/trainer-sync';
 import type { EventLog, Line, Prefs, Program } from '../../../trainer/types';
 import { Button, Notice, Page } from '../layout';
 import { messages } from './messages';

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { fill, trainerText } from './trainer';
+import { fill, programNames, trainerText } from './trainer';
 import { reasonText, setText } from './trainer-set';
 import { bandNames, levelNames, skillsText } from './trainer-skills';
 import { startText } from './trainer-start';
-import { programNames, syncDetails, syncStates, syncText } from './trainer-sync';
+import { syncDetails, syncStates, syncText } from './trainer-sync';
 
 describe('the Trainer words (#531)', () => {
   const states = Object.values(syncStates).flatMap(state => Object.values<string>(state));

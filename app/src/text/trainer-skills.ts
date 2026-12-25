@@ -1,7 +1,4 @@
 /** The words of Skills, a skill's page, an old question, the end of a set and Activity (#535). */
-export const programNames = {
-  cy: 'Cybersecurity', bc: 'Calculus BC', 'sat-rw': 'Reading and Writing', 'sat-math': 'Math',
-} as const;
 export const bandNames = { shaky: 'Shaky', building: 'Building', solid: 'Solid', new: 'New' } as const;
 export const levelNames = { e: 'Easy', m: 'Medium', h: 'Hard' } as const;
 

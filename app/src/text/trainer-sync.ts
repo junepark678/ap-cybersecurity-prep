@@ -127,4 +127,3 @@ export const syncDetails = {
   never: 'It has not worked since the app was opened.',
 } as const;
 
-export const programNames = { cy: 'Cybersecurity', bc: 'Calculus BC', 'sat-rw': 'Reading and Writing', 'sat-math': 'Math' } as const;

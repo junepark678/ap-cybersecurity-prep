@@ -6,9 +6,9 @@ import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import './support/trainer-sync-boundary.ts';
-import { fill, trainerText } from '../src/text/trainer.ts';
+import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { startText } from '../src/text/trainer-start.ts';
-import { programNames, syncDetails, syncStates, syncText } from '../src/text/trainer-sync.ts';
+import { syncDetails, syncStates, syncText } from '../src/text/trainer-sync.ts';
 
 /**
  * Settings and Sync (#536). The harness mounts the real host over the real log, sync pass and sync setup; only the

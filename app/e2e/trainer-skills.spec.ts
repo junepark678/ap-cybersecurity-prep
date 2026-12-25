@@ -6,10 +6,10 @@ import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import './support/trainer-skills-boundary.ts';
-import { fill, trainerText } from '../src/text/trainer.ts';
+import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { startText } from '../src/text/trainer-start.ts';
-import { bandNames, programNames, skillsText } from '../src/text/trainer-skills.ts';
+import { bandNames, skillsText } from '../src/text/trainer-skills.ts';
 
 /**
  * Skills, one skill, an old question, the end of a set and Activity (#535). The harness mounts the real host over the

@@ -23,6 +23,8 @@ export const trainerText = {
   homeLead: 'Short sets on the skills that need work.',
 } as const;
 
+export const programNames = { cy: 'Cybersecurity', bc: 'Calculus BC', 'sat-rw': 'Reading and Writing', 'sat-math': 'Math' } as const;
+
 /** Fills the `{name}` places of a sentence. */
 export const fill = (sentence: string, values: Record<string, string | number>): string =>
   sentence.replace(/\{(\w+)\}/g, (place, name: string) => String(values[name] ?? place));
