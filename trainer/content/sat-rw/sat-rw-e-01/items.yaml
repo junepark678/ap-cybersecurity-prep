@@ -2440,3 +2440,245 @@ items:
   explanation: [{type: paragraph, text: "The goal is about telling species apart, so the answer is the group whose grains look alike."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: sat-rw-e-01-s101
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A midden is a heap or pit where a household or village threw its waste."}
+  - {type: paragraph, text: "• Shell middens, made mostly of discarded shells, are found on many coasts."}
+  - {type: paragraph, text: "• Middens may also hold fish bones, broken pots and ash."}
+  - {type: paragraph, text: "• Archaeologists study them to learn what people ate."}
+  - {type: paragraph, text: "• Some were added to for centuries and became large mounds."}
+  stem: [{type: paragraph, text: "The student wants to explain what a midden is to museum visitors who have never heard the word. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A midden is a rubbish heap or pit, a spot where a household or a whole village threw out its waste."}], feedback: "It says in everyday words what the thing is."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "By studying what middens hold, such as fish bones and broken pots, archaeologists learn what people ate."}], feedback: "This says what middens are useful for without saying what they are.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Some middens that were added to for hundreds of years grew in the end into mounds of great size."}], feedback: "A striking fact about some of them, which leaves the word unexplained.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Shell middens, which are found on many coasts, are made up mostly of the shells that people threw away."}], feedback: "It describes one kind of midden, so a visitor still does not know what the general word means.", trap: half-goal}
+  explanation: [{type: paragraph, text: "Visitors new to the word need the basic meaning before any use, size or kind of midden."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s102
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• Reef corals get much of their food from algae that live inside their tissues."}
+  - {type: paragraph, text: "• These algae also give a coral most of its color."}
+  - {type: paragraph, text: "• When the water stays unusually warm, a coral expels its algae."}
+  - {type: paragraph, text: "• The coral’s white skeleton then shows through its clear tissue."}
+  - {type: paragraph, text: "• A coral bleached in this way is still alive but short of food."}
+  - {type: paragraph, text: "• Some bleached corals recover if the water cools soon enough."}
+  stem: [{type: paragraph, text: "The student wants to explain why corals turn white when the sea stays too warm. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Reef corals get much of their food, and most of their color, from algae that live inside their tissues."}], feedback: "The algae are introduced, but warmth and whiteness are not.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Some corals that have been bleached by unusually warm water recover if the sea cools down soon enough."}], feedback: "Recovery comes afterward and does not explain the whiteness.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Corals that have turned white in warm water are still alive, though they are short of the food they need."}], feedback: "This is about the condition of a white coral, not how it came to be white.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Warmth that lasts makes corals expel the algae that color them, and their white skeletons then show through."}], feedback: "It traces the white to the loss of the algae and what that uncovers."}
+  explanation: [{type: paragraph, text: "Color comes from the algae and white from the skeleton, so losing the algae in the heat accounts for the change."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s103
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A forest has three marked trails."}
+  - {type: paragraph, text: "• Leashed dogs are allowed on the Creek Trail."}
+  - {type: paragraph, text: "• Dogs are not allowed on the Ridge Trail, where birds nest on the ground."}
+  - {type: paragraph, text: "• The Meadow Trail is closed until June."}
+  - {type: paragraph, text: "• The Creek Trail is 4 kilometers long."}
+  stem: [{type: paragraph, text: "The student wants to tell a visitor arriving with a dog in April which trail to take, and why not the others. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The Creek Trail, which is 4 kilometers long, is one of three marked trails that run through the forest."}], feedback: "The right trail appears with nothing about dogs or about the others.", trap: wrong-point}
+      - {id: b, correct: true, content: [{type: paragraph, text: "Take the Creek Trail with your dog on a leash, since the Ridge Trail bars dogs and the Meadow Trail is shut."}], feedback: "It names the trail to use and rules out the other two."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The Meadow Trail, one of the forest’s three marked trails, stays closed until June, and dogs may not use Ridge."}], feedback: "Two trails are ruled out, but the visitor is not told where to go.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Dogs may not go on the Ridge Trail, one of three marked trails, because birds there nest on the ground."}], feedback: "It warns the visitor off one trail and offers no other.", trap: half-goal}
+  explanation: [{type: paragraph, text: "The goal asks for a choice and reasons against the alternatives, which takes all three trails in one sentence."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s104
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A museum owns 40,000 objects."}
+  - {type: paragraph, text: "• About 800 of them are on display at any one time."}
+  - {type: paragraph, text: "• The rest are kept in storerooms."}
+  - {type: paragraph, text: "• Some objects are too fragile to be shown for long."}
+  - {type: paragraph, text: "• Each year about 100 of the objects on view are swapped for others."}
+  stem: [{type: paragraph, text: "The student wants to help readers grasp how small a share of the collection is on view. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The museum’s displays, which change a little every year, hold about 800 objects at any one time."}], feedback: "A count of things on view shows no share without the total.", trap: half-goal}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Some of the museum’s 40,000 objects are too fragile to be shown for long and are kept in storerooms."}], feedback: "It gives a reason for storage but says nothing of how much is stored.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "For every object a visitor can see, about 49 more are waiting out of sight in the storerooms."}], feedback: "It turns the two totals into a comparison a reader can feel."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Each year, about 100 of the roughly 800 objects on display are taken down and replaced with others."}], feedback: "This is the share of the display that changes, not of the collection that is shown.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "A share needs the part set against the whole. One seen for every 49 unseen does that in a form that is easy to picture."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s105
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A familiar saying holds that lightning never strikes the same place twice."}
+  - {type: paragraph, text: "• Tall, pointed structures are struck more often than their surroundings."}
+  - {type: paragraph, text: "• One very tall tower is struck about 20 times a year."}
+  - {type: paragraph, text: "• A strike does not make a spot any less likely to be hit again."}
+  - {type: paragraph, text: "• Lightning rods carry the current of a strike into the ground."}
+  stem: [{type: paragraph, text: "The student wants to correct the saying. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "There is a familiar saying, known to many people, that lightning never strikes the same place a second time."}], feedback: "This repeats the saying and does not dispute it.", trap: kind-mixup}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Lightning rods carry the current of a strike into the ground, whether the rod has been struck before or not."}], feedback: "It is about what happens to the current, not about whether strikes recur.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "Tall, pointed structures, such as very high towers, are struck by lightning more often than their surroundings."}], feedback: "Being struck more than nearby things is not the same as being struck repeatedly.", trap: wrong-point}
+      - {id: d, correct: true, content: [{type: paragraph, text: "Lightning can strike one place again and again: a single very tall tower is hit about 20 times a year."}], feedback: "It contradicts the saying and backs this with a case."}
+  explanation: [{type: paragraph, text: "A saying that something never happens is answered by showing that it does."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s106
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A farmer buried a single moisture sensor in a sandy patch near the house."}
+  - {type: paragraph, text: "• The sensor sends a reading every hour."}
+  - {type: paragraph, text: "• The 30-hectare field around it has both sandy patches and clay hollows."}
+  - {type: paragraph, text: "• Clay holds water much longer than sand does."}
+  - {type: paragraph, text: "• The farmer waters the whole field whenever the sensor reads dry."}
+  stem: [{type: paragraph, text: "The student wants to explain to the farmer why watering by this sensor may leave parts of the field too wet. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "A single sensor, however often it reports, measures the moisture at only one spot in a field of 30 hectares."}], feedback: "This is a fair worry, but it does not say why the error would be toward too much water.", trap: half-goal}
+      - {id: b, correct: true, content: [{type: paragraph, text: "The sensor’s sand dries out early, so water meant for it also goes to clay hollows that are still damp."}], feedback: "It joins where the sensor sits to what happens elsewhere when it sets the timing."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The field has both sandy patches and clay hollows, and clay holds on to water much longer than sand does."}], feedback: "The soils are contrasted, but the sensor and the watering never enter.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "Each hour the sensor sends a reading from the sandy patch near the house, and the farmer waters when it is dry."}], feedback: "This describes the routine without saying what goes wrong with it.", trap: kind-mixup}
+  explanation: [{type: paragraph, text: "Too much water arises because the signal to water comes from the soil that dries first and is applied to soil that dries later."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s107
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A small dam on the Tallis River no longer produces power and needs costly repairs."}
+  - {type: paragraph, text: "• A fishing club wants it removed so that fish can reach spawning grounds upstream."}
+  - {type: paragraph, text: "• People with homes on the pond behind the dam want it kept."}
+  - {type: paragraph, text: "• Removing the dam would drain the pond."}
+  - {type: paragraph, text: "• The county will decide next year."}
+  stem: [{type: paragraph, text: "The student wants to lay out the disagreement fairly for a reader who knows nothing about it. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A fishing club wants the dam gone so fish can get upstream; owners of homes on its pond, which would drain, want it kept."}], feedback: "Each side is named with what it wants and why that matters to it."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "A fishing club wants to remove a dam on the Tallis that makes no power, so that fish can reach their spawning grounds."}], feedback: "Only the club’s side is heard, with a point in its favor added.", trap: half-goal}
+      - {id: c, correct: false, content: [{type: paragraph, text: "The county will decide next year what to do with a small dam on the Tallis that needs costly repairs and makes no power."}], feedback: "It says that a decision is coming but not who disagrees or over what.", trap: wrong-point}
+      - {id: d, correct: false, content: [{type: paragraph, text: "People with homes on the pond want the dam kept, although it no longer makes power and would be costly to repair."}], feedback: "Only the owners are heard, and “although” counts against them.", trap: half-goal}
+  explanation: [{type: paragraph, text: "A fair account for a newcomer gives both parties and each one’s concern, without adding weight to either."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s108
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• The stairwell lights in an apartment building stay on all night."}
+  - {type: paragraph, text: "• Tenants pay for this electricity through a shared fee."}
+  - {type: paragraph, text: "• The landlord pays for bulbs and repairs."}
+  - {type: paragraph, text: "• Motion sensors would switch the lights on only when someone is on the stairs."}
+  - {type: paragraph, text: "• Installing sensors would cost about 400 dollars."}
+  - {type: paragraph, text: "• They would save about 300 dollars’ worth of electricity a year."}
+  stem: [{type: paragraph, text: "The student wants to persuade the landlord, who pays for bulbs but not for this electricity, to install sensors. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "Sensors would cost about 400 dollars and would then save about 300 dollars’ worth of electricity every year."}], feedback: "The saving is real, but it goes to the tenants who pay for the power.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "The 400 dollars that sensors would cost is less than the electricity that they would save over two years."}], feedback: "A quick payback sounds persuasive, yet the landlord is not the one paid back.", trap: wrong-point}
+      - {id: c, correct: true, content: [{type: paragraph, text: "With sensors the lights would burn far less of the time, so you would be buying and changing fewer bulbs."}], feedback: "It speaks to a cost that falls on the landlord."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "With motion sensors in place, the stairwell lights would come on only when somebody was using the stairs."}], feedback: "This says how sensors work and not what the landlord stands to gain.", trap: kind-mixup}
+  explanation: [{type: paragraph, text: "The reader to be won over pays for bulbs, so the gain to name is fewer bulbs, not cheaper power."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s109
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• A venomous animal injects its toxin, for example through fangs or a sting."}
+  - {type: paragraph, text: "• A poisonous animal harms those that touch or eat it."}
+  - {type: paragraph, text: "• Rattlesnakes are venomous."}
+  - {type: paragraph, text: "• Some frogs are poisonous."}
+  - {type: paragraph, text: "• Toxins of both kinds are studied in medical research."}
+  stem: [{type: paragraph, text: "The student wants to emphasize the difference between venomous and poisonous animals. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: true, content: [{type: paragraph, text: "A venomous animal injects its toxin, whereas a poisonous one does harm when it is touched or eaten."}], feedback: "It names both and contrasts how the toxin gets in."}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Rattlesnakes are venomous and some frogs are poisonous, so both kinds of creature carry toxins."}], feedback: "“Both” turns the sentence toward what they share.", trap: wrong-point}
+      - {id: c, correct: false, content: [{type: paragraph, text: "A venomous animal, such as a rattlesnake, has a way of injecting its toxin into another creature."}], feedback: "With no poisonous animal, no difference is drawn.", trap: half-goal}
+      - {id: d, correct: false, content: [{type: paragraph, text: "The toxins of venomous animals and of poisonous ones are alike studied in medical research."}], feedback: "This is a likeness in how people use them.", trap: wrong-point}
+  explanation: [{type: paragraph, text: "The two words differ in the route the toxin takes, and a contrast needs both sides."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: sat-rw-e-01-s110
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags: {lo: [], code: null}
+  passage:
+  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "• The Inca of South America kept records on knotted cords called quipus."}
+  - {type: paragraph, text: "• The knots on many quipus recorded numbers in a system based on ten."}
+  - {type: paragraph, text: "• Scholars can read these numbers."}
+  - {type: paragraph, text: "• Some quipus do not follow the pattern of the numerical ones."}
+  - {type: paragraph, text: "• Whether such cords recorded words or names is still debated."}
+  stem: [{type: paragraph, text: "The student wants to identify something about quipus that scholars still do not know. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+      - {id: a, correct: false, content: [{type: paragraph, text: "The Inca of South America kept their records on lengths of knotted cord that are known as quipus."}], feedback: "A plain introduction that raises no question.", trap: wrong-point}
+      - {id: b, correct: false, content: [{type: paragraph, text: "Some quipus do not follow the pattern of knots that is found on the ones that recorded numbers."}], feedback: "It is a known observation; the sentence does not say what remains unknown about them.", trap: half-goal}
+      - {id: c, correct: true, content: [{type: paragraph, text: "Scholars have not settled whether quipus that break the number pattern were used to record words."}], feedback: "It puts the open question and marks it as open."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "On many quipus, the knots recorded numbers in a system based on ten, which scholars are able to read."}], feedback: "This is something scholars do know.", trap: kind-mixup}
+  explanation: [{type: paragraph, text: "The notes separate what can be read from what is argued over. Only the question of words belongs to the second."}]
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
