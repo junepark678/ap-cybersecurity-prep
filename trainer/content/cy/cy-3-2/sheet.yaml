@@ -64,6 +64,120 @@ worked:
   answer:
   - type: paragraph
     text: The 09:00 entry, on both lines
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A museum’s wireless policy says visitor traffic is kept apart from staff devices. Which setting puts
+      that written rule into force?
+  - type: paragraph
+    text: 1. A sign at the desk that names the staff network as private
+  - type: paragraph
+    text: 2. A visitor network name that leads to its own segment
+  - type: paragraph
+    text: 3. A line added to the policy that repeats the rule
+  - type: paragraph
+    text: 4. A record of which visitors asked for the passphrase
+  steps:
+  - do:
+    - type: paragraph
+      text: Separate the written rule from whatever carries it out.
+    why: A policy says what must happen. A technical control makes it happen.
+  - do:
+    - type: paragraph
+      text: Look for the choice that changes where visitor traffic can go.
+    why: A sign, a second sentence and a record leave the traffic where it was.
+  answer:
+  - type: paragraph
+    text: 2. A visitor network name that leads to its own segment
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A dairy’s router policy asks for firmware on a release the vendor still supports. The router runs release
+      5.3, and the vendor supports 5.x until the end of next month. What should the audit record?
+  - type: paragraph
+    text: 1. A failure today, as a newer release exists
+  - type: paragraph
+    text: 2. A pass, with nothing further to plan
+  - type: paragraph
+    text: 3. A failure today, as support has an end date
+  - type: paragraph
+    text: 4. A pass today, with an update due before support ends
+  steps:
+  - do:
+    - type: paragraph
+      text: Test the line as written, on today’s date.
+    why: 5.x is still supported, so the router meets the line.
+  - do:
+    - type: paragraph
+      text: Look for anything that will change the result.
+    why: Support ends next month, and 5.3 would then fail the same line.
+  - do:
+    - type: paragraph
+      text: Record both facts.
+    why: A pass that has a known end date needs a planned change.
+  answer:
+  - type: paragraph
+    text: 4. A pass today, with an update due before support ends
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'A firm’s VPN checks these lines top first and stops at the first that fits. 1: Role is staff: admit.
+      2: Account closed: refuse. 3: Anything else: refuse. A former worker’s closed account, still marked staff,
+      gets in. Which change fixes it?'
+  - type: paragraph
+    text: 1. Move the closed account line above the staff line
+  - type: paragraph
+    text: 2. Move the last line above the staff line
+  - type: paragraph
+    text: 3. Delete the closed account line, which is not used
+  - type: paragraph
+    text: 4. Add a second staff line below the last line
+  steps:
+  - do:
+    - type: paragraph
+      text: Follow the closed account down the list.
+    why: Its role is staff, so line 1 fits and the list stops there.
+  - do:
+    - type: paragraph
+      text: Line 2 would refuse it but is not reached.
+    why: Order decides which line gets to speak.
+  - do:
+    - type: paragraph
+      text: Put the refusal first. Moving line 3 up would refuse staff and others alike.
+    why: Current staff still reach the staff line.
+  answer:
+  - type: paragraph
+    text: 1. Move the closed account line above the staff line
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'A printer lowers its access point’s power. The report reads: front counter usable, sidewalk none. Its
+      staff also work in a back bindery. What does the report leave unshown?'
+  - type: paragraph
+    text: 1. Whether the sidewalk can still receive with a phone
+  - type: paragraph
+    text: 2. Whether the front counter still has a signal
+  - type: paragraph
+    text: 3. Whether the signal still reaches the bindery
+  - type: paragraph
+    text: 4. Whether the power was lowered at all
+  steps:
+  - do:
+    - type: paragraph
+      text: 'List the places the aim depends on: each staff place and outside.'
+    why: The change must keep service inside as well as cut it outside.
+  - do:
+    - type: paragraph
+      text: 'Tick off what was read: the counter and the sidewalk.'
+    why: The bindery has no reading.
+  - do:
+    - type: paragraph
+      text: The farthest staff place is the one most likely to have lost out.
+    why: Without it the change cannot be judged.
+  answer:
+  - type: paragraph
+    text: 3. Whether the signal still reaches the bindery
 traps:
 - id: one-setting
   wrong: Expecting one wireless setting to do another one’s job.
