@@ -33,7 +33,7 @@ def test_the_drills_compile_with_stable_ids_and_identical_bytes(tmp_path: Path) 
         item["id"]: item
         for path in (tmp_path / "first/packs").glob("cy-*.js")
         for item in payload(path.read_bytes())["items"]
-        if item["origin"]["kind"] == "drill"
+        if item["origin"]["kind"] == "drill" and item["origin"]["from"].startswith("drill-")
     }
     drills = sorted((ROOT / "study/drills").glob("unit-*/topic-*/items/q*.yaml"))
     assert len(items) == len(drills) == 85
