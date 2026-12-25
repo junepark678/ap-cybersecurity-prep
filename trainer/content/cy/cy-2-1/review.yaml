@@ -128,3 +128,74 @@ reviews:
   note: 'level: medium; bank-detail changes offer a direct financial payoff; the page does not say that
     the changed details would route money to the crew, and it gives no benefit for changing public listings.'
   ruling: null
+- item: cy-2-1-t1e-010
+  rev: 1
+  hash: 5f119c2a9253d6efa511f46e2ee1f2625d4ed5b37f068921c1a75c1c21ba05d5
+  author: sonnet-5.6
+  solver: luna
+  given: '1600'
+  agrees: true
+  note: 'level: easy; fact: yearly frequency times cost per event; the figures are printed and the expected-yearly-loss
+    request is clear, with multiplication as the implied standard calculation.'
+  ruling: null
+- item: cy-2-1-t1e-027
+  rev: 1
+  hash: 98121c6aef0600606da71195016c539091c2afd0322897b50862d24a6c9e01e2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; fact: likely plus substantial maps to High; the complete rating rule is printed
+    and the requested risk is clear.'
+  ruling: null
+- item: cy-2-1-t1e-029
+  rev: 1
+  hash: 9399f97e22464c7358effb514da1759b7eb5082f47ece5a63a1089134cea3de7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; fact: possible plus minor maps to Low; the complete rating rule is printed and the
+    requested risk is clear.'
+  ruling: null
+- item: cy-2-1-t1h-018
+  rev: 1
+  hash: 76ead78e7d813baa5599659b094a55cf4eb33a9e55e1d503331b4cb284694e2d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; fact: likely substantial falls to possible substantial, High to Moderate; the
+    rating matrix and one-step changes are printed and the comparison is clear.'
+  ruling: null
+- item: cy-2-1-t1h-039
+  rev: 1
+  hash: b63201ae50c6c4d9a7cd799904e03fc88e89494f4321a46690319567c1688eb4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; fact: each fix costs more than its yearly avoided loss ($200 vs $300, $1,200 vs
+    $1,600, $2,000 vs $4,000); all figures and effects are printed and “furthest ahead over a year” clearly
+    asks for greatest net benefit.'
+  ruling: null
+- item: cy-2-1-t1m-016
+  rev: 1
+  hash: 2c76dfa1e570c0b8ba9185523d0393df8b3dce1ae50fd94f2ffa29521049e2cd
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; fact: tailgating is High, laptop theft Moderate, and server theft Low; the matrix
+    is complete and highest-to-lowest is clear.'
+  ruling: null
+- item: cy-2-1-t1m-001
+  rev: 1
+  hash: 727d1e54a75ee33f354a00a92204725711ccc642ce08108da20a523112bc4177
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; annual expected losses are $1,600, $800, $8,000, and $800; no unclear wording
+    or missing fact.'
+  ruling: null

@@ -101,3 +101,66 @@ reviews:
   note: 'level: medium; the ticket printer port suddenly learns 1,210 addresses, an implausible jump for
     that endpoint and a flooding pattern; the table is clear.'
   ruling: null
+- item: cy-3-5-t1e-024
+  rev: 1
+  hash: 0ca3a02cab093c7e293b583bc093ca3174097c9c9bc16502f6c2c4b3f4c71562
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; fact: within the stated 12:13:00–12:13:59 interval source .52 reaches four distinct
+    hosts; threshold, source, interval, and deduplication target are explicit, with inclusive endpoints
+    stated.'
+  ruling: null
+- item: cy-3-5-t1e-001
+  rev: 1
+  hash: 114dadf3cad915d6d5a0944dc1a99dd6b868f6e857d042c0d79cc374d4e7e1fe
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; fact: .25 has five distinct hosts and .18 has four within the stated minute; the
+    threshold and minute are printed and “which sources” clearly asks whether each triggers.'
+  ruling: null
+- item: cy-3-5-t1h-005
+  rev: 1
+  hash: 4e08bbb85b375b60567712bb64cb9407b68d4be24f31fbe8df3402f45aa022b7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; fact: neither source reaches four distinct ports on int-dns within any 60-second
+    span; the host, distinct-port threshold, and rolling window are printed, and first-alert timing is
+    clear.'
+  ruling: null
+- item: cy-3-5-t1h-036
+  rev: 1
+  hash: dc2d3b5ccc7db7a641d1059ac6d389c7d967dcca359b1cc3a581a4c8ec577beb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; fact: .52 reaches four distinct arena-ap ports by 13:30:09 within 26 seconds, while
+    .25 never reaches four on one host; threshold, host condition, window, and source question are explicit.'
+  ruling: null
+- item: cy-3-5-t1m-015
+  rev: 1
+  hash: 95506eaf41cfc0b920ecc3021bb1072858e6076f4565697ced5a647cb9b18a34
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; fact: .25 reaches its fifth distinct host at 15:20:03 within 24 seconds; the threshold
+    and rolling 60-second condition are printed, and “as soon as” makes the first threshold-crossing time
+    clear.'
+  ruling: null
+- item: cy-3-5-t1m-002
+  rev: 1
+  hash: 4df9874f02556dff0bacf526b7255a1ec07da5feebc8ba1cd7d8647f78b3dcfa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; fact: each source reaches four distinct hosts within its own 60-second span; the
+    threshold and rolling window are printed and the source question is clear.'
+  ruling: null
