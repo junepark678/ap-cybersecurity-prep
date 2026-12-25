@@ -35,7 +35,7 @@ import { openablePlans, readPlanCatalogue } from '../content/plan-catalogue';
 import { EXAM_PROFILES } from '../content/generated/profiles';
 import { isPlanFile, usePlanHost, type PlanHost } from './plan-host';
 import { maxPlanFileBytes } from '../storage/plan-attempts';
-import { downloadAttempt } from '../storage/files';
+import { downloadTrainerLog } from '../storage/files';
 import { TrainerHost } from './trainer-host';
 
 /** How much of an attempt file over the version 2 limit Home reads to tell a legacy file from any other. */
@@ -518,7 +518,7 @@ function useTrainer(): { home: HomeTrainer; screen: VNode | null } {
     if (!open && returning.current) buttonRef.current?.focus();
     returning.current = open;
   }, [open]);
-  return { home: { buttonRef, onOpen: () => setOpen(true) }, screen: open ? <TrainerHost onHome={() => setOpen(false)} saveFile={downloadAttempt} /> : null };
+  return { home: { buttonRef, onOpen: () => setOpen(true) }, screen: open ? <TrainerHost onHome={() => setOpen(false)} saveFile={downloadTrainerLog} /> : null };
 }
 
 /**

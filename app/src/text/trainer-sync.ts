@@ -103,7 +103,7 @@ export const syncStates = {
   off: { words: syncText.offLead, short: 'Off' },
   ready: { words: 'Up to date.', short: 'Up to date' },
   readyFrom: { words: 'Up to date. Last answers from {name}: {when}.', short: 'Up to date' },
-  waiting: { words: 'Your latest progress goes into the folder in a moment.', short: 'Writing' },
+  waiting: { words: 'Your latest progress goes into the folder in a moment.', short: 'Saving' },
   gap: { words: 'Some progress from {name} has not arrived ({count} records). Syncthing may still be copying.', short: 'Some progress missing' },
   gapOne: { words: 'Some progress from {name} has not arrived (1 record). Syncthing may still be copying.', short: 'Some progress missing' },
   review: { words: 'You chose a sync folder. It is not in use yet.', short: 'Not finished', action: 'Look at it' },
