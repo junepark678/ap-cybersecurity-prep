@@ -702,7 +702,6 @@ items:
       - type: paragraph
         text: Site names stop being turned into IP addresses
       feedback: DNS turns names into addresses, and it is not installed on this PC.
-      trap: one-clue
     - id: b
       correct: true
       content:
@@ -715,14 +714,12 @@ items:
       - type: paragraph
         text: Staff can no longer send files to the shop’s server
       feedback: Moving files would be FTP, which is not installed on it.
-      trap: one-clue
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Nothing yet, as the router hands out the addresses
+        text: 'Nothing yet: the router hands out the addresses'
       feedback: The passage says no other machine hands out addresses.
-      trap: half-route
   explanation:
   - type: paragraph
     text: Read which service is running. DHCP gives computers their settings, so its loss shows when a
@@ -758,21 +755,18 @@ items:
       - type: paragraph
         text: Whether the DHCP service gave the laptop an IP address
       feedback: The laptop reaches pages by address, so it has an address of its own.
-      trap: one-clue
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Whether the web service on nas-64 has stopped running
       feedback: Its pages open when the address is typed, so the service is running.
-      trap: one-clue
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Whether a firewall on nas-64 is blocking the laptop
       feedback: Traffic from the laptop already gets through when it uses the address.
-      trap: half-route
     - id: d
       correct: true
       content:
@@ -835,14 +829,12 @@ items:
       - type: paragraph
         text: Both, since files reached nas-64 from each of them
       feedback: The way the data moved does not decide the role. Who asked does.
-      trap: one-clue
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Neither, since a storage computer acts as a server
+        text: 'Neither: a storage computer acts as a server'
       feedback: A role belongs to an exchange. In line 1 this storage computer is the one asking.
-      trap: one-clue
   explanation:
   - type: paragraph
     text: The client is the side that makes the request. A computer can serve one machine and be a client
@@ -894,14 +886,12 @@ items:
       - type: paragraph
         text: Unit 1
       feedback: It is embedded, but with no network it is not an IoT object.
-      trap: one-clue
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Unit 2
       feedback: It is networked, but it is a general mobile computer.
-      trap: one-clue
     - id: c
       correct: false
       content:
@@ -958,7 +948,6 @@ items:
       - type: paragraph
         text: Line 1
       feedback: Turning a name into an address is the job of DNS.
-      trap: one-clue
     - id: b
       correct: false
       content:
@@ -1004,7 +993,7 @@ items:
     - - '1'
       - tower under the dispatch desk
     - - '2'
-      - scanner held to read parcels
+      - scanner held to read packages
     - - '3'
       - notebook taken home each night
     - - '4'
@@ -1028,7 +1017,6 @@ items:
       - type: paragraph
         text: Unit 2
       feedback: It travels, and it is also held in the hand.
-      trap: one-clue
     - id: c
       correct: true
       content:
@@ -1066,7 +1054,7 @@ items:
     items:
     - Tablet set into a fridge door, used to browse the web
     - Chip that times the lobby coffee machine
-    - Controller that levels the lift at each floor
+    - Controller that levels the elevator at each floor
     - Board that switches the boiler’s pump
   stem:
   - type: paragraph
@@ -1092,8 +1080,7 @@ items:
       content:
       - type: paragraph
         text: Entry 3
-      feedback: It runs a set job inside the lift, so it counts.
-      trap: one-clue
+      feedback: It runs a set job inside the elevator, so it counts.
     - id: d
       correct: false
       content:
@@ -1141,14 +1128,12 @@ items:
       - type: paragraph
         text: 3, 2, 1, 4
       feedback: The user types the address, so no name needs looking up.
-      trap: one-clue
     - id: b
       correct: false
       content:
       - type: paragraph
         text: 2, 1, 4
       feedback: The laptop starts with no settings, so it needs step 3 first.
-      trap: half-route
     - id: c
       correct: true
       content:
@@ -1161,7 +1146,6 @@ items:
       - type: paragraph
         text: 1, 4
       feedback: With no address of its own, the laptop cannot begin the transfer.
-      trap: half-route
   explanation:
   - type: paragraph
     text: Each service is used when its job is needed. DHCP sets the laptop up. DNS has nothing to do
@@ -1210,14 +1194,12 @@ items:
       - type: paragraph
         text: A rootkit hiding its process from the scan
       feedback: No process is needed. The unlisted plug does the recording.
-      trap: one-clue
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Fileless spyware held in the computer’s memory
       feedback: The stored keystrokes are in the plug, outside the computer.
-      trap: one-clue
   explanation:
   - type: paragraph
     text: Keys can be recorded by hardware as well as software, and a software scan does not look at cables.
@@ -1268,7 +1250,6 @@ items:
       - type: paragraph
         text: Line 3
       feedback: A link is opened, but nothing has yet been sent down it.
-      trap: one-clue
     - id: c
       correct: true
       content:
@@ -1281,7 +1262,6 @@ items:
       - type: paragraph
         text: Line 5
       feedback: This is the result of the order in line 4.
-      trap: one-clue
   explanation:
   - type: paragraph
     text: A trojan with remote control shows it when commands arrive from outside. Opening a link makes
@@ -1332,21 +1312,18 @@ items:
       - type: paragraph
         text: pos-07 and helpdesk-ws
       feedback: helpdesk-ws last ran it on April 29, before the date was met.
-      trap: one-clue
     - id: b
       correct: false
       content:
       - type: paragraph
         text: pos-07 and print-srv
       feedback: print-srv runs OS 12, so the first condition fails there.
-      trap: one-clue
     - id: c
       correct: false
       content:
       - type: paragraph
         text: The three computers, each of them
       feedback: Each needs OS 11 and a start on or after May 1.
-      trap: one-clue
     - id: d
       correct: true
       content:
@@ -1378,7 +1355,7 @@ items:
   - type: log
     rows:
     - n: 1
-      text: Mar 3 blohse opens parcel-form.exe
+      text: Mar 3 blohse opens package-form.exe
     - n: 2
       text: 'Mar 3 new service: remote-tool'
     - n: 3
@@ -1398,16 +1375,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Nothing, as the ransom was paid and the files are back
+        text: Nothing, with the ransom paid and the files back
       feedback: Paying returned the files. The tool installed on March 3 is still in place.
-      trap: half-route
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Reach the computer once blohse next opens the form
       feedback: The service is already installed and connecting. It needs no one to open the form again.
-      trap: half-route
     - id: c
       correct: true
       content:
@@ -1420,7 +1395,6 @@ items:
       - type: paragraph
         text: Encrypt nas-64 again but take no control of a computer
       feedback: remote-tool gives control of the computer it runs on, and it is still installed.
-      trap: one-clue
   explanation:
   - type: paragraph
     text: Restoring files undoes one effect. The remote access that was set up six days earlier is a separate
@@ -1456,21 +1430,18 @@ items:
       - type: paragraph
         text: A second scan of the saved files with newer signatures
       feedback: No file has been added or changed, so there is nothing new on disk for it to match.
-      trap: half-route
     - id: b
       correct: false
       content:
       - type: paragraph
         text: The install log for programs added during this month
       feedback: No file has been added this month. The sender is a tool the computer already had.
-      trap: half-route
     - id: c
       correct: false
       content:
       - type: paragraph
         text: A comparison of the scripting tool’s file with the maker’s
       feedback: No file has changed, and that includes the tool’s own.
-      trap: half-route
     - id: d
       correct: true
       content:
@@ -1518,7 +1489,6 @@ items:
       - type: paragraph
         text: Step 1
       feedback: Unplugged computers can no longer send copies.
-      trap: half-route
     - id: b
       correct: false
       content:
@@ -1548,8 +1518,8 @@ items:
     kind: blind
 - id: cy-4-1-s26
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.1.B
@@ -1578,7 +1548,6 @@ items:
       - type: paragraph
         text: Finding 1
       feedback: It is cut off, so nothing can travel from it now.
-      trap: one-clue
     - id: b
       correct: true
       content:
@@ -1597,7 +1566,6 @@ items:
       - type: paragraph
         text: Finding 4
       feedback: It could spread by itself, but a computer that is off sends nothing.
-      trap: one-clue
   explanation:
   - type: paragraph
     text: 'Two conditions must hold together: it spreads without help, and it can do so now.'
@@ -1629,16 +1597,15 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A keylogger, since it reports on what staff do
+        text: A keylogger that reports on what staff do
       feedback: A keylogger records keystrokes, and the tests show that this program records none.
       trap: one-clue
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: A logic bomb, since it sits waiting out of sight
+        text: A logic bomb that sits waiting out of sight
       feedback: It is not waiting. It has been sending lists.
-      trap: one-clue
     - id: c
       correct: true
       content:
@@ -1649,7 +1616,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A worm, since it sends things out from the PC
+        text: 'A worm: it sends things out from the PC'
       feedback: A worm sends copies of itself. This sends a record of activity.
       trap: one-clue
   explanation:
@@ -1662,8 +1629,8 @@ items:
     kind: blind
 - id: cy-4-1-s28
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 65
   tags:
     lo:
     - 4.1.C
@@ -1705,7 +1672,6 @@ items:
       - type: paragraph
         text: The disk, which the PC starts from before a stick
       feedback: The order lists USB first and the disk second.
-      trap: half-route
     - id: d
       correct: true
       content:
@@ -1747,7 +1713,6 @@ items:
       - type: paragraph
         text: The drive starts it as soon as it is plugged in
       feedback: That is automatic execution, which has been turned off.
-      trap: half-route
     - id: b
       correct: true
       content:
@@ -1760,14 +1725,12 @@ items:
       - type: paragraph
         text: The PC starts up from the drive after a restart
       feedback: The startup settings are locked to the disk.
-      trap: half-route
     - id: d
       correct: false
       content:
       - type: paragraph
         text: A visitor changes the startup order and reboots
       feedback: The startup settings are locked, so a visitor cannot change the order.
-      trap: half-route
   explanation:
   - type: paragraph
     text: Each setting closes one route. With autorun off, the remaining route is a person running what
@@ -1787,11 +1750,11 @@ items:
     code: 1.B
   passage:
   - type: paragraph
-    text: A caller posing as support talks a car wash clerk into reading out their password. It is long,
-      random and used nowhere else. The caller signs in from outside on the first try.
+    text: A library clerk signs in to the office PC, then leaves to shelve books. A visitor slips in and
+      copies the member list to a USB stick. The clerk’s password is long and used nowhere else.
   stem:
   - type: paragraph
-    text: Which control would most likely have stopped that sign-in?
+    text: Which control would most likely have stopped the copy?
   answer:
     kind: choice
     order: shuffle
@@ -1800,33 +1763,31 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A longer password drawing on more kinds of character
-      feedback: The clerk read it out. Its length made no difference.
+        text: A settings password that keeps the PC from starting off a stick
+      feedback: The PC was already running. The visitor did not restart it.
       trap: half-route
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: An account lockout after three wrong tries in a row
-      feedback: The first try was right, so no wrong tries were counted.
+        text: Autorun switched off, so a stick cannot start a program by itself
+      feedback: Nothing on the stick ran. The visitor copied a file by hand.
       trap: half-route
     - id: c
       correct: true
       content:
       - type: paragraph
-        text: A second check on a device the clerk has with them
-      feedback: Knowing the password would no longer be enough on its own.
+        text: A screen lock that asks for the password after two idle minutes
+      feedback: The visitor would have met a locked screen.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: A rule against using the same password on other sites
-      feedback: It was used nowhere else. The clerk gave it away directly.
-      trap: half-route
+        text: A code from the clerk’s phone asked for at each new sign-in
+      feedback: No new sign-in happened. The clerk’s session was still open.
   explanation:
   - type: paragraph
-    text: Social engineering obtains the secret itself. What helps is asking for something the secret
-      does not give.
+    text: The visitor used a session that was already open, so the control has to close that session.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1875,7 +1836,6 @@ items:
       - type: paragraph
         text: Rule 1
       feedback: Anyone is meant to reach the ticket page.
-      trap: half-route
     - id: b
       correct: true
       content:
@@ -1906,8 +1866,8 @@ items:
     hook: cy._topic_4_1:s31
 - id: cy-4-1-s32
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 4.1.C
@@ -1946,21 +1906,18 @@ items:
       - type: paragraph
         text: pos-07
       feedback: It was opened there, but a running scanner knows this trojan.
-      trap: half-route
     - id: b
       correct: false
       content:
       - type: paragraph
         text: helpdesk-ws
       feedback: No scanner runs there, but the file was saved and not opened.
-      trap: half-route
     - id: c
       correct: false
       content:
       - type: paragraph
         text: print-srv
       feedback: It was not opened, and a scanner is running.
-      trap: half-route
     - id: d
       correct: true
       content:
@@ -2002,14 +1959,12 @@ items:
       - type: paragraph
         text: Nothing that matters, since the PC holds no personal data
       feedback: It runs the vents and the watering, and those can be damaged.
-      trap: half-route
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Read the staff records that are kept on the shed PC
       feedback: The passage says it holds no personal data.
-      trap: half-route
     - id: c
       correct: true
       content:
@@ -2022,7 +1977,6 @@ items:
       - type: paragraph
         text: Nothing until a worker in the shed opens a sent file
       feedback: The flaw lets someone take over from the internet with no action in the shed.
-      trap: half-route
   explanation:
   - type: paragraph
     text: An unpatched flaw can give control of attached hardware, which matters even where there is no
@@ -2064,14 +2018,12 @@ items:
       - type: paragraph
         text: 3, 4, 2, 1
       feedback: Control comes from tripping the flaw, so step 2 is before step 4.
-      trap: half-route
     - id: b
       correct: false
       content:
       - type: paragraph
         text: 2, 3, 1, 4
       feedback: The service has to be found before anything can be sent to it.
-      trap: half-route
     - id: c
       correct: true
       content:
@@ -2084,7 +2036,6 @@ items:
       - type: paragraph
         text: 3, 2, 1, 4
       feedback: Here the records are copied through control of the server, which comes first.
-      trap: half-route
   explanation:
   - type: paragraph
     text: An exposed service is found, its flaw is used, and the control that results is what reaches
@@ -2096,8 +2047,8 @@ items:
     kind: blind
 - id: cy-4-1-s35
   rev: 1
-  difficulty: medium
-  est_seconds: 65
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo:
     - 4.1.C
@@ -2129,21 +2080,18 @@ items:
       - type: paragraph
         text: An outsider reached the service and got in at the second try
       feedback: Both sign-ins are recorded as failing.
-      trap: half-route
     - id: b
       correct: false
       content:
       - type: paragraph
         text: The firewall stopped the outsider before any sign-in
       feedback: The address connected and tried to sign in, so it was let through.
-      trap: half-route
     - id: c
       correct: false
       content:
       - type: paragraph
         text: A worker at home reached the service and mistyped twice
       feedback: The address is not one the shop uses.
-      trap: half-route
     - id: d
       correct: true
       content:
@@ -2183,16 +2131,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Patch it at once, since the flaw can be used at any time
+        text: 'Patch it at once: the flaw can be used at any time'
       feedback: The patch stops the pumps while swimmers are in.
-      trap: half-route
     - id: b
       correct: false
       content:
       - type: paragraph
         text: Leave the network as it is, and patch it after 22:00
       feedback: The controller stays reachable all afternoon.
-      trap: half-route
     - id: c
       correct: true
       content:
@@ -2205,7 +2151,6 @@ items:
       - type: paragraph
         text: Move the pumps to a spare controller and patch this one
       feedback: There is no spare controller.
-      trap: half-route
   explanation:
   - type: paragraph
     text: Removing the route does not need a restart. The patch can then be applied when stopping the
@@ -2252,7 +2197,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: High, as passers-by are able to set the flaw off often
+        text: 'High: passers-by are able to set the flaw off often'
       feedback: That settles likelihood. The harm is little, and the table gives Low for it.
       trap: half-rating
     - id: b
@@ -2261,7 +2206,6 @@ items:
       - type: paragraph
         text: Moderate, as the harm is serious but the attack unlikely
       feedback: The attack is frequent and the harm is a blank ad.
-      trap: half-rating
     - id: c
       correct: true
       content:
@@ -2311,7 +2255,6 @@ items:
       - type: paragraph
         text: Take the tablet off the public Wi-Fi it is now joined to
       feedback: Fewer people can reach it, which lowers likelihood.
-      trap: half-rating
     - id: b
       correct: true
       content:
@@ -2324,14 +2267,12 @@ items:
       - type: paragraph
         text: Patch the flaw that an outsider would use to get in
       feedback: That makes the attack less likely to work.
-      trap: half-rating
     - id: d
       correct: false
       content:
       - type: paragraph
         text: Keep the shift times on an office computer instead of on it
       feedback: The times are posted on the door, so moving them protects nothing.
-      trap: half-rating
   explanation:
   - type: paragraph
     text: Harm follows from what is on the device and what it does. Likelihood follows from how an attacker
@@ -2365,23 +2306,20 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Delete the record, since a Low needs no later look
+        text: 'Delete the record: a Low needs no later look'
       feedback: The rule looks at Low findings again in June.
-      trap: half-rating
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Rate it again now, since the display has been moved
+        text: Rate it again now that the display has been moved
       feedback: Nothing has changed since March, so it has not moved.
-      trap: half-rating
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Patch it tonight, since more people can now reach it
+        text: 'Patch it tonight: more people can now reach it'
       feedback: Nothing has changed, so no more people can reach it.
-      trap: half-rating
     - id: d
       correct: true
       content:
@@ -2482,14 +2420,12 @@ items:
       - type: paragraph
         text: Nothing, since moving a laptop adds no new weakness to it
       feedback: The weakness is the same, and far more people can now reach it.
-      trap: half-rating
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The harm has risen, as the laptop now sits where sales happen
+        text: The harm has risen now that it sits where sales happen
       feedback: Nothing says it now does the sales or holds anything new.
-      trap: half-rating
     - id: c
       correct: true
       content:
@@ -2502,7 +2438,6 @@ items:
       - type: paragraph
         text: The likelihood has fallen, as staff can now watch the laptop
       feedback: Watching the case does not stop someone on the Wi-Fi.
-      trap: half-rating
   explanation:
   - type: paragraph
     text: A rating rests on both halves. A change in who can reach a device reopens likelihood even when
@@ -2538,21 +2473,18 @@ items:
       - type: paragraph
         text: Which details about the staff the payroll PC stores
       feedback: It is already known that bank details would be exposed.
-      trap: half-rating
     - id: b
       correct: false
       content:
       - type: paragraph
         text: What harm the yard would suffer if the PC were lost
       feedback: 'The harm is printed: staff bank details would be exposed.'
-      trap: half-rating
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Whether the flaw has already had its patch installed
       feedback: The PC is described as having the flaw unpatched.
-      trap: half-rating
     - id: d
       correct: true
       content:
@@ -2583,7 +2515,7 @@ items:
   - type: table
     columns:
     - Finding
-    - Who can reach it
+    - Reachable by
     - Attack, harm
     rows:
     - - '1'
