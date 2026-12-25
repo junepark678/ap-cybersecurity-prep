@@ -36,6 +36,7 @@ from apcy.trainer.templates.bc._u6 import (
     scaled,
     two_by_two,
     value_typed,
+    when_asked,
 )
 
 SKILL = "bc-u6-improper"
@@ -669,4 +670,65 @@ TEMPLATES = [
     ),
 ]
 
-CHECKS: dict = {}
+def _whole_leak(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"Oil leaks from a tank at \\\(r\(t\) = (\d+)e\^\{-t/(\d+)\}\\\) liters per hour, where "
+        r"\\\(t\\\) is the time in hours since the leak began\.",
+        plain_text(q.stem[:1]),
+    )
+    start, slow = map(int, said.groups())
+    total = mpmath.quad(lambda t: start * mpmath.exp(-t / slow), [0, mpmath.inf])
+    return mpmath.nint(total * 10**9) / 10**9
+
+
+def _power_for(q) -> mpmath.mpf:
+    said = re.fullmatch(
+        r"For a constant \\\(p\\\), \\\(\\int_\{1\}\^\{\\infty\} \\frac\{1\}\{x\^\{p\}\}\\,dx = "
+        r"(\d+)\\\)\.",
+        plain_text(q.stem[:1]),
+    )
+    # With u = ln x the integral is that of e^((1 - p)u) from 0 on.
+    found = mpmath.findroot(
+        lambda p: mpmath.quad(lambda u: mpmath.exp((1 - p) * u), [0, mpmath.inf]) - int(said[1]),
+        mpmath.mpf("1.3"),
+    )
+    return mpmath.nint(found * 10**6) / 10**6
+
+
+def _both_converge(q) -> str:
+    """The option that holds at exactly the powers where both integrals stay finite."""
+    said = re.fullmatch(
+        r"Which describes all values of \\\(p\\\) for which both \\\(\\int_\{0\}\^\{1\} "
+        r"x\^\{-p\}\\,dx\\\) and \\\(\\int_\{1\}\^\{\\infty\} x\^\{-(\d+)p\}\\,dx\\\) converge\?",
+        plain_text(q.stem),
+    )
+    times = int(said[1])
+    means = {
+        r"\frac{1}{2} < p < 1": lambda p: Fraction(1, 2) < p < 1,
+        r"p > \frac{1}{2}": lambda p: p > Fraction(1, 2),
+        "p < 1": lambda p: p < 1,
+        "There is no such value of \\(p\\).": lambda p: False,
+    }
+
+    def stays(p: Fraction) -> bool:
+        # A power converges near 0 when it is above -1, and far out when it is below -1.
+        return -p > -1 and -times * p < -1
+
+    samples = [Fraction(n, 12) for n in range(-24, 37)]
+    right = []
+    for name, content in q.options.items():
+        holds = means[content[0].get("tex") or content[0]["text"]]
+        if all(holds(p) == stays(p) for p in samples):
+            right.append(name)
+    (name,) = right
+    return name
+
+
+CHECKS = {
+    "s02": when_asked(
+        "How many liters leak out if the leak goes on at this rate for all later time?",
+        _whole_leak,
+    ),
+    "s03": when_asked(r"What is \(p\)?", _power_for),
+    "s04": _both_converge,
+}
