@@ -8,7 +8,7 @@ import { DAY, foldLearner } from '../../../trainer/model';
 import { explain, type Explanation } from '../../../trainer/explain';
 import type { AnswerEvent, Line, TrainerIndex } from '../../../trainer/types';
 import { summarise } from '../summary/summary';
-import { isVoid, readHistory, type Answered, type History } from './history';
+import { isVoid, readHistory, setOf, type Answered, type History } from './history';
 import { arrange, dueWords, hasQuestions, pullingGroup, whyWords } from './model';
 
 const registry: Record<string, unknown> = {};
@@ -67,7 +67,11 @@ it('gives a page about one skill, one set or one answer the same as the whole lo
     expect([part.sets.get(set), of(part)]).toEqual([plan, of(whole)]);
     expect(summary(part)).toEqual(summary(whole));
   }
-  for (const entry of whole.answers.slice(-40)) expect({ ...readHistory(all, index, entry.id).answers.find(({ id }) => id === entry.id), repeated: entry.repeated, counts: entry.counts, first: entry.first }).toEqual(entry);
+  // A second answer in a set is one too when its page alone is read.
+  const twice = whole.answers.filter(({ repeated }) => repeated);
+  expect(twice.length).toBeGreaterThan(0);
+  for (const entry of [...whole.answers.slice(-40), ...twice.slice(-40)])
+    expect({ ...readHistory(all, index, setOf(all, entry.id)).answers.find(({ id }) => id === entry.id), first: entry.first }).toEqual(entry);
 });
 
 it('takes a question as withdrawn when any of its rows says so', () => {

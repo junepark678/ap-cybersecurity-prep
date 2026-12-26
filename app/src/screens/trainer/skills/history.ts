@@ -36,6 +36,12 @@ export function isVoid({ voids }: TrainerIndex, item: string, rev: number): bool
   return voids.some(({ id, revs }) => id === item && (revs === 'all' || revs.includes(rev)));
 }
 
+/** The set in which an answer was given, by the id of its record. */
+export function setOf(lines: readonly Line[], id: string): string {
+  const line = lines.find(found => found.id === id);
+  return line?.type === 'answer' ? (JSON.parse(line.raw) as AnswerEvent).set : id;
+}
+
 const READ = new Set(['answer', 'evidence', 'reset', 'set_start', 'sheet']);
 const MARKS = { item: '"item":"', skill: '"skill":"', set: '"set":"' } as const;
 /** A field of a line of an answer, without reading the rest of it: a long log has very many. No text can hold the mark, since its quotes are escaped. */
@@ -46,8 +52,9 @@ function field(raw: string, name: keyof typeof MARKS): string {
 
 /**
  * Reads `lines` in their merged order. Which records count is the rule of ADR 0010 section 3.8, as `foldLearner` applies
- * it: the model gives only how many, and `history.test.ts` holds the two together. With `about`, the id of a skill, a
- * set or a record, only the records that name it are sure to be there: most of a long log need not be parsed for them.
+ * it: the model gives only how many, and `history.test.ts` holds the two together. With `about`, the id of a skill or
+ * a set, only the records that name it are sure to be there: most of a long log need not be parsed for them. A single
+ * answer is read with its set (`setOf`), since an earlier answer in that set decides whether it counts.
  *
  * With `since`, only what was recorded from then on is given, each record exactly as in the whole history. That takes a
  * small part of the time, since the lines before it are looked at for the few things that reach past it.

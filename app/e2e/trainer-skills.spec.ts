@@ -216,7 +216,12 @@ test('an old question opens with the answer given, the feedback and the explanat
   await expect(page.getByText(skillsText.voided)).toBeVisible();
   await page.goBack();
   await missed.nth(5).click();
+  await expect(page.getByText(`${skillsText.gone} ${skillsText.stillCounts}`)).toBeVisible();
+  // Of two answers to one question in a set, as after a crash, only the first counts.
+  const [, , second] = await receive(page, setEvents([['cy-3-4-s09', 'cy-3-4', 'choice', 'a', true], ['cy-3-4-s09', 'cy-3-4', 'choice', 'a', true]], 'cd'.repeat(16)));
+  await go(page, `answer/${second}`);
   await expect(page.getByText(skillsText.gone)).toBeVisible();
+  await expect(page.getByText(skillsText.stillCounts)).toHaveCount(0);
 
   // The option that was chosen is no longer among the question's.
   const [, lost] = await receive(page, setEvents([['x-fxtrainer-020', 'bc-u3-chain', 'choice', 'e', false]], 'ef'.repeat(16)));
@@ -232,10 +237,10 @@ test('an old question opens with the answer given, the feedback and the explanat
   await page.locator('.AnswerRow').last().click();
   await expect(page.locator('.TrainerQuestion')).toBeVisible();
 
-  // Its pack cannot be read: it says so and can be tried again.
+  // Its pack cannot be read: it says so and can be tried again. From the beginning, since Start fetches packs ahead.
+  await page.route('**/trainer/packs/*', route => route.abort());
   await openHarness(page, appUrl);
   const [, first] = await receive(page, setEvents(MIXED));
-  await page.route('**/trainer/packs/*', route => route.abort());
   await go(page, `answer/${first}`);
   await expect(page.getByRole('status')).toContainText(skillsText.openFailed);
   await page.unroute('**/trainer/packs/*');

@@ -200,7 +200,7 @@ test('opens over 10,000 and 100,000 answers on a processor four times slower', a
       times.push(await page.evaluate(() => new Promise<number>(done => {
         const from = performance.now();
         window.progress!.nav.go('progress');
-        requestAnimationFrame(() => setTimeout(() => done(performance.now() - from)));
+        requestAnimationFrame(() => setTimeout(() => done(document.querySelector('.Numbers__better h2') ? performance.now() - from : Infinity)));
       })));
       await expect(first(page)).toBeVisible();
     }

@@ -50,7 +50,8 @@ export const skillsText = {
   // An old question.
   opening: 'Opening the question…',
   openFailed: 'The question could not be opened.',
-  gone: 'This question has been withdrawn or is not in this copy of the app. Your answer still counts.',
+  gone: 'This question has been withdrawn or is not in this copy of the app.',
+  stillCounts: 'Your answer still counts.',
   voided: 'This question was withdrawn because it had a mistake. Your answer to it does not count.',
   changed: 'This question has changed since you answered it.',
   optionGone: 'The option you chose is no longer in this question.',

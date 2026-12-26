@@ -15,7 +15,7 @@ import { useSetView } from '../set/hooks';
 import { itemFinder } from '../set/question';
 import { AnswerPage } from './AnswerPage';
 import { isoDay, midnight } from './days';
-import { readHistory, type History } from './history';
+import { readHistory, setOf, type History } from './history';
 import type { ProgressPlace } from './places';
 import { SkillList, type ListLeft } from './SkillList';
 import { SkillPage } from './SkillPage';
@@ -76,7 +76,8 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
   const openItem = useMemo(() => itemFinder(index, pack), [index, pack]);
   const [, id = ''] = place.split('/');
   // The list alone needs no single answers, and it is what has to open fast.
-  const history = useMemo(() => place === 'skills' || place === 'progress' ? null : readHistory(lines, index, id), [lines, index, place]);
+  const history = useMemo(() => place === 'skills' || place === 'progress' ? null
+    : readHistory(lines, index, place.startsWith('answer/') ? setOf(lines, id) : id), [lines, index, place]);
   // Progress looks at eight weeks, so it opens as fast over a log of years. Its parts know it again by this one object.
   const today = midnight(now);
   const recent = useMemo(() => {
