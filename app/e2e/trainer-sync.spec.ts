@@ -388,8 +388,12 @@ test('a folder that was deleted and made again is not called up to date until Sy
     if (back === 'the marker') await page.evaluate(() => { window.sync!.marker = true; });
     else await page.evaluate(at => window.sync!.other('Tablet', 9, 1, at), Date.UTC(2026, 11, 25, 8));
     await pass(page);
-    await expect(state).toContainText('Up to date.');
+    // Syncthing has the folder. What it lost of the other device is still not there, and that is said until it is (#687).
+    await expect(state).toContainText(fill(syncStates.lacks.words, PIXEL));
     await expect(state).not.toContainText(syncStates.unsynced.words);
+    await expect(state).not.toContainText('Up to date');
+    await state.getByRole('button', { name: syncText.writeAll, exact: true }).click();
+    await expect(state).toContainText('Up to date.');
   }
 });
 
