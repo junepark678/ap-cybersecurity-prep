@@ -601,7 +601,7 @@ items:
         trap: one-feature
         content:
         - type: paragraph
-          text: \(F\) has one value at every point.
+          text: \(F\) is the same at every point.
         feedback: The segments of different columns have different slopes.
     explanation:
     - type: paragraph
@@ -785,8 +785,8 @@ items:
         trap: sign-region
         content:
         - type: math-inline
-          tex: (-2, 3)
-        feedback: This one rises steeply, with slope 7/2, but the falling one with slope −4 is steeper.
+          tex: (-1, 3)
+        feedback: This one rises steeply, with slope 5/2, but the falling one with slope −4 is steeper.
       - id: c
         correct: false
         content:
@@ -987,7 +987,7 @@ items:
     - type: paragraph
       text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
     - type: paragraph
-      text: Which describes all values of \(y(0)\) for which the solution increases without bound?
+      text: Judging by the field, which describes all values of \(y(0)\) for which the solution increases without bound?
     answer:
       kind: choice
       order: shuffle
@@ -1160,7 +1160,7 @@ items:
       long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: −9/2, −3, −3/2, 0, 3/2, 3, 9/2; at y = 2: −3, −2, −1, 0, 1, 2, 3; at y = 1: −3/2, −1, −1/2, 0, 1/2, 1, 3/2; at y = 0: 0, 0, 0, 0, 0, 0, 0; at y = −1: 3/2, 1, 1/2, 0, −1/2, −1, −3/2; at y = −2: 3, 2, 1, 0, −1, −2, −3; at y = −3: 9/2, 3, 3/2, 0, −3/2, −3, −9/2.'
       caption: A slope field.
     - type: paragraph
-      text: The slope field of \(\frac{dy}{dx} = \frac{xy}{2}\) is shown. At which of these points does the solution through it have a relative minimum?
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown. At which of these points does the solution through it have a relative minimum?
     answer:
       kind: choice
       order: shuffle
@@ -1180,11 +1180,10 @@ items:
         feedback: 'The segments rise to its left and fall to its right: a relative maximum.'
       - id: c
         correct: false
-        trap: follow-point
         content:
         - type: math-inline
-          tex: (2, 0)
-        feedback: The solution here is the constant \(y = 0\), flat on both sides.
+          tex: (-2, 2)
+        feedback: The segment there has slope −2, so the solution is still falling.
       - id: d
         correct: false
         content:
@@ -1485,7 +1484,7 @@ items:
       long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: 2, 2, 2, 2, 2, 2, 2; at y = 2: 3/2, 3/2, 3/2, 3/2, 3/2, 3/2, 3/2; at y = 1: 1, 1, 1, 1, 1, 1, 1; at y = 0: 1/2, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2; at y = −1: 0, 0, 0, 0, 0, 0, 0; at y = −2: −1/2, −1/2, −1/2, −1/2, −1/2, −1/2, −1/2; at y = −3: −1, −1, −1, −1, −1, −1, −1.'
       caption: A slope field.
     - type: paragraph
-      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown.
+      text: The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown, and it goes on in the same pattern outside the picture.
     - type: paragraph
       text: If \(y = f(x)\) is a solution, which of these is certainly a solution too?
     answer:

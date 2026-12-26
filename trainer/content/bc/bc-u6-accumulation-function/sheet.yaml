@@ -128,7 +128,7 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: The function \(f\) is increasing for all \(x\), and \(g(x) = \int_{x}^{x+2} f(t)\,dt\). What must be true of \(g\)?
+    text: The function \(f\) is continuous and increasing for all \(x\), and \(g(x) = \int_{x}^{x+2} f(t)\,dt\). What must be true of \(g\)?
   - type: paragraph
     text: 1. \(g\) is decreasing
   - type: paragraph

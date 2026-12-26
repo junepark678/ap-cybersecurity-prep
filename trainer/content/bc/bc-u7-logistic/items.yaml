@@ -561,7 +561,6 @@ items:
       feedback: A positive rate shows that \(P\) rises, not how it bends.
     - id: c
       correct: false
-      trap: capacity-form
       content:
       - type: paragraph
         text: \(P\) stays below 600 for every \(t\), and \(\frac{dP}{dt}\) is 0 only at the two sizes \(P = 0\) and \(P = 600\).
@@ -613,14 +612,12 @@ items:
       feedback: \(U\) falls as \(P\) rises, so \(\frac{dU}{dt} = -\frac{dP}{dt}\).
     - id: c
       correct: false
-      trap: capacity-form
       content:
       - type: math-inline
         tex: \frac{dU}{dt} = -0.0005\left(1200 - U\right)\left(2400 - U\right)
       feedback: Since \(P = 1200 - U\), the factor \(1200 - P\) is \(U\), not \(2400 - U\).
     - id: d
       correct: false
-      trap: capacity-form
       content:
       - type: math-inline
         tex: \frac{dU}{dt} = 0.0005\left(1200 - U\right)\left(2400 - U\right)
@@ -658,7 +655,6 @@ items:
     unit: null
     near:
     - value: '1.2'
-      trap: capacity-form
       feedback: This is the slope of the right side. The chain rule multiplies it by \(\frac{dP}{dt} = 32\).
     - value: '32'
       feedback: This is \(\frac{dP}{dt}\). Differentiate once more.

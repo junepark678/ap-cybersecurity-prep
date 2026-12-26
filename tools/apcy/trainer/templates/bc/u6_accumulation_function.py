@@ -1310,11 +1310,12 @@ CHECKS = {
     "s09": when_asked(
         r"What is \(f(5)\)?",
         _check_slope_of_g,
-        r"The graph of \(g\) is shown, where \(g(x) = \int_{1}^{x} f(t)\,dt\).",
+        r"The graph of \(g\) is shown, where \(g(x) = \int_{1}^{x} f(t)\,dt\) and \(f\) is "
+        r"continuous for \(4 < x < 6\).",
     ),
     "s11": when_asked("Which of these orders is correct?", _check_order, G_FROM_0),
     "s12": when_asked(
-        r"For every \(x\) from 0 to 10, what is \(g(x) - h(x)\)?",
+        r"The difference \(g(x) - h(x)\) has the same value for every \(x\). What is that value?",
         _check_between,
         r"Let \(g(x) = \int_{0}^{x} f(t)\,dt\) and \(h(x) = \int_{6}^{x} f(t)\,dt\).",
     ),

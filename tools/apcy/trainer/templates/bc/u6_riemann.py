@@ -942,7 +942,7 @@ def _value(content: list) -> str:
     return content[0]["tex"]
 
 
-def _third_height(q) -> mpmath.mpf:
+def _fourth_height(q) -> mpmath.mpf:
     said = re.fullmatch(
         r"A midpoint sum with (\d+) equal subintervals is taken for "
         r"\\\(\\int_\{(\d+)\}\^\{(\d+)\} f\(x\)\\,dx\\\)\.",
@@ -951,7 +951,7 @@ def _third_height(q) -> mpmath.mpf:
     n, a, b = map(int, said.groups())
     read = []
     _sum("midpoint", lambda x: read.append(x) or x, a, b, n)
-    return read[2]
+    return read[3]
 
 
 def _exact_sums(q) -> str:
@@ -1077,7 +1077,7 @@ def _bounds(q) -> str:
         parts = [part.strip() for part in _value(content).split("<")]
         low = -mpmath.inf if parts[0] == "I" else mpmath.mpf(parts[0])
         high = mpmath.mpf(parts[-1])
-        if low <= least and most < high:
+        if low <= least and most <= high:
             right.append(name)
     return _one(right)
 
@@ -1110,8 +1110,8 @@ CHECKS = {
         r"\(\int_{0}^{4} f(x)\,dx\).",
     ),
     "s05": when_asked(
-        r"At what value of \(x\) is its third height read? Give a fraction or a decimal.",
-        _third_height,
+        r"At what value of \(x\) is its fourth height read? Give a fraction or a decimal.",
+        _fourth_height,
     ),
     "s06": when_asked(
         r"Sums with 4 equal subintervals are taken for \(\int_{1}^{9} f(x)\,dx\). Which two of "

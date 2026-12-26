@@ -276,7 +276,7 @@ items:
       long_description: The horizontal axis x runs from 0 to 8 and the vertical axis from −3 to 5. The graph of g is made of straight segments through the points (0, −2), (1, 0), (3, 4), (4, 4), (6, −2) and (8, 0).
       caption: The graph of g.
     - type: paragraph
-      text: The graph of \(g\) is shown, where \(g(x) = \int_{1}^{x} f(t)\,dt\).
+      text: The graph of \(g\) is shown, where \(g(x) = \int_{1}^{x} f(t)\,dt\) and \(f\) is continuous for \(4 < x < 6\).
     - type: paragraph
       text: What is \(f(5)\)?
     answer:
@@ -430,7 +430,7 @@ items:
     - type: paragraph
       text: Let \(g(x) = \int_{0}^{x} f(t)\,dt\) and \(h(x) = \int_{6}^{x} f(t)\,dt\).
     - type: paragraph
-      text: For every \(x\) from 0 to 10, what is \(g(x) - h(x)\)?
+      text: The difference \(g(x) - h(x)\) has the same value for every \(x\). What is that value?
     answer:
       kind: numeric
       accept:

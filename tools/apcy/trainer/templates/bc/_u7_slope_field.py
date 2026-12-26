@@ -507,21 +507,15 @@ def _parallel_lines(q) -> str:
 
 
 def _minimum_point(q) -> str:
-    f = _drawn_and_printed_in_words(q)
-    h = 1e-3
+    """A flat drawn segment with a falling one on its left and a rising one on its right."""
+    slopes = _slopes(q.stem[0])
     right = []
     for name, content in q.options.items():
         x, y = map(int, re.findall(r"-?\d+", _tex(content)))
-        if abs(f(x, y)) < 1e-9 and _step(f, x, y, -h) > y < _step(f, x, y, h):
+        flat = abs(slopes[x, y]) < 1e-2
+        if flat and slopes[x - 1, y] < -1e-2 and slopes[x + 1, y] > 1e-2:
             right.append(name)
     return _one(right)
-
-
-def _drawn_and_printed_in_words(q) -> Callable:
-    f = _function(_given(q))
-    if not _matches(f, _field(q.stem[0])):
-        raise ValueError("the figure is not of the printed equation")
-    return f
 
 
 def _rising_count(q) -> int:
@@ -700,7 +694,8 @@ CHECKS = {
         _flat_lines,
     ),
     "s27": when_asked(
-        r"Which describes all values of \(y(0)\) for which the solution increases without bound?",
+        r"Judging by the field, which describes all values of \(y(0)\) for which the solution "
+        "increases without bound?",
         _unbounded,
     ),
     "s28": when_asked("Which differential equation fits every row?", _table_equation),
@@ -710,7 +705,7 @@ CHECKS = {
         _parallel_lines,
     ),
     "s30": when_asked(
-        r"The slope field of \(\frac{dy}{dx} = \frac{xy}{2}\) is shown. At which of these points "
+        r"The slope field of \(\frac{dy}{dx} = F(x, y)\) is shown. At which of these points "
         "does the solution through it have a relative minimum?",
         _minimum_point,
     ),
