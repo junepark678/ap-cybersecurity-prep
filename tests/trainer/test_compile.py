@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -27,6 +28,11 @@ def digests(directory: Path) -> dict[str, str]:
 def test_the_whole_bank_is_compiled_by_a_gate() -> None:
     gates = (ROOT / "registry/gates.txt").read_text(encoding="utf-8").splitlines()
     assert "uv run apcy trainer compile -o build/trainer" in gates
+    # The gate holds the programs a release ships to what its build asks of them.
+    listed = (ROOT / "app/scripts/trainer-packs.mjs").read_text(encoding="utf-8")
+    programs = re.findall(r"'([a-z-]+)'", re.search(r"RELEASE_PROGRAMS = \[(.*)\]", listed)[1])
+    paths = " ".join(f"trainer/content/{program}" for program in programs)
+    assert f"uv run apcy trainer coverage --require-release {paths}" in gates
 
 
 def test_the_drills_compile_with_stable_ids_and_identical_bytes(tmp_path: Path) -> None:
