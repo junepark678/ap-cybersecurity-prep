@@ -133,10 +133,8 @@ items:
     unit: null
     near:
     - value: '12'
-      trap: ignored-point
       feedback: This starts at the marked point, \(x = 3\). The integral starts at 2.
     - value: '36'
-      trap: p-rule
       feedback: This is \(c\). The integral is \(\frac{c}{2}\).
   explanation:
   - type: paragraph
@@ -172,21 +170,18 @@ items:
       feedback: One function with the property and a divergent integral is enough.
     - id: b
       correct: false
-      trap: p-rule
       content:
       - type: paragraph
         text: \(\frac{1}{x^{2}}\) approaches 0, and \(\int_{1}^{\infty} \frac{dx}{x^{2}} = 1\) converges.
       feedback: This example agrees with the student, so it shows nothing against the claim.
     - id: c
       correct: false
-      trap: no-limit
       content:
       - type: paragraph
         text: A function that approaches 0 never equals 0, so the area under it has no end.
       feedback: \(\int_{1}^{\infty} \frac{dx}{x^{2}}\) is finite although the region has no end.
     - id: d
       correct: false
-      trap: no-limit
       content:
       - type: paragraph
         text: The limit of \(f\) says nothing until the value of \(f(1)\) is known.
@@ -230,21 +225,18 @@ items:
       feedback: \(x = 3\) lies inside \([2, 4]\), and \(f\) is unbounded there.
     - id: b
       correct: false
-      trap: ignored-point
       content:
       - type: math-inline
-        tex: \int_{0}^{2} f(x)\,dx
-      feedback: \(f\) is continuous and bounded on \([0, 2]\).
+        tex: \int_{0}^{1} f(x)\,dx
+      feedback: \(f\) is continuous and bounded on \([0, 1]\).
     - id: c
       correct: false
-      trap: ignored-point
       content:
       - type: math-inline
         tex: \int_{4}^{6} f(x)\,dx
       feedback: \(f\) is continuous and bounded on \([4, 6]\).
     - id: d
       correct: false
-      trap: ignored-point
       content:
       - type: math-inline
         tex: \int_{1}^{2} f(x)\,dx
@@ -281,21 +273,18 @@ items:
       feedback: This is the definition of the improper integral, and the limit fails.
     - id: b
       correct: false
-      trap: no-limit
       content:
       - type: paragraph
         text: \(\sin x\) has no limit as \(x \to \infty\), so its integral cannot converge.
       feedback: An integrand without a limit can still have a convergent integral, if its swings become narrow enough.
     - id: c
       correct: false
-      trap: no-limit
       content:
       - type: paragraph
         text: \(\sin x\) is positive and negative by turns, so the areas cannot settle.
       feedback: \(\int_{0}^{\infty} e^{-x} \sin x\,dx\) changes sign too, and it converges.
     - id: d
       correct: false
-      trap: no-limit
       content:
       - type: paragraph
         text: \(\int_{0}^{2\pi} \sin x\,dx = 0\), so the value would have to be 0.
@@ -336,13 +325,10 @@ items:
     unit: null
     near:
     - value: '2'
-      trap: ignored-point
       feedback: This is the part beyond 2 alone. Add the area under the segment.
     - value: '7'
-      trap: no-limit
       feedback: This is the area up to 2 alone. The part beyond 2 is \(\int_{2}^{\infty} \frac{16}{x^{3}}\,dx = 2\).
     - value: '11'
-      trap: p-rule
       feedback: The antiderivative of \(\frac{16}{x^{3}}\) is \(-\frac{8}{x^{2}}\), which gives 2 from 2 on, not 4.
   explanation:
   - type: paragraph
@@ -375,10 +361,8 @@ items:
     unit: null
     near:
     - value: '125'
-      trap: p-rule
       feedback: This is \(k^{3}\). Take the cube root.
     - value: '0.2'
-      trap: p-rule
       feedback: This is \(\frac{1}{k}\) for \(k = 5\). Solve \(k^{-3} = 0.008\) for \(k\).
   explanation:
   - type: paragraph
@@ -414,7 +398,6 @@ items:
       feedback: The two ends go to infinity independently.
     - id: b
       correct: false
-      trap: no-limit
       content:
       - type: paragraph
         text: It is 0, because \(x\) is odd and \(\int_{-b}^{b} x\,dx = 0\) for every number \(b > 0\), however large.
@@ -428,11 +411,10 @@ items:
       feedback: Neither is a number, so they cannot be added.
     - id: d
       correct: false
-      trap: no-limit
       content:
       - type: paragraph
-        text: It diverges, because \(x\) does not approach 0 as \(x \to \infty\).
-      feedback: The verdict is right, but the definition asks for a limit of the integral on each side.
+        text: It diverges, because an integral with two infinite limits never has a value.
+      feedback: \(\int_{-\infty}^{\infty} \frac{dx}{x^{2} + 1} = \pi\) has two infinite limits and a value. What fails here is each side on its own.
   explanation:
   - type: paragraph
     text: \(\int_{-\infty}^{\infty}\) is split at a point, and both parts must converge.
@@ -461,7 +443,6 @@ items:
     unit: null
     near:
     - value: '1.571'
-      trap: p-rule
       feedback: This is \(\arctan \sqrt{x}\) at the far end. With \(u = \sqrt{x}\), \(\frac{dx}{\sqrt{x}} = 2\,du\).
   explanation:
   - type: paragraph
@@ -474,7 +455,7 @@ items:
     hook: bc.u6_improper:s13
 - id: bc-u6-improper-s14
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 90
   tags:
     lo: []
@@ -500,13 +481,10 @@ items:
     unit: null
     near:
     - value: '-5'
-      trap: no-limit
       feedback: This takes \(f(x)\) to approach 0. It approaches 1.
     - value: '4'
-      trap: no-limit
       feedback: 'This subtracts in the other order. The limit comes first: \(1 - 5\).'
     - value: '1'
-      trap: ignored-point
       feedback: This is the limit of \(f\). \(f(2) = 5\) is subtracted.
   explanation:
   - type: paragraph
@@ -519,67 +497,82 @@ items:
     hook: bc.u6_improper:s14
 - id: bc-u6-improper-s16
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 100
   tags:
     lo: []
     code: null
   passage: null
   stem:
+  - type: math-display
+    tex: \int_{0}^{\infty} \frac{e^{-x}}{\left(1 - e^{-x}\right)^{2}}\,dx
   - type: paragraph
-    text: For a constant \(k\), \(\int_{0}^{\infty} e^{(k - 2)x}\,dx = 4\).
-  - type: paragraph
-    text: What is \(k\)? Give a fraction or a decimal.
+    text: Which statement about this integral is right?
   answer:
-    kind: numeric
-    accept:
-    - '1.75'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '2.25'
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'It diverges: the integral from \(a\) to 1 grows without bound as \(a \to 0^{+}\).'
+      feedback: An antiderivative is \(-\frac{1}{1 - e^{-x}}\), which has no finite limit at 0.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: 'It diverges: the integrand is unbounded near 0, and no unbounded integrand has a finite integral.'
+      feedback: \(\int_{0}^{1} \frac{dx}{\sqrt{x}} = 2\), with an integrand unbounded near 0.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: 'It converges: the integrand falls off like \(e^{-x}\), so the area far out is finite.'
+      feedback: The end far out is fine. The end at 0 has to converge by itself too.
+    - id: d
+      correct: false
       trap: no-limit
-      feedback: The integral is \(\frac{1}{2 - k}\), not \(\frac{1}{k - 2}\). With \(k > 2\) it diverges.
-    - value: '0.25'
-      trap: p-rule
-      feedback: This is \(2 - k\). Subtract it from 2.
+      content:
+      - type: paragraph
+        text: It converges to \(-1\), the limit of an antiderivative as \(x \to \infty\).
+      feedback: The value at the lower end is a limit too, and there the antiderivative has no finite one.
   explanation:
   - type: paragraph
-    text: For \(k < 2\) the integral is \(\frac{1}{2 - k}\), so \(2 - k = \frac{1}{4}\).
+    text: With \(u = 1 - e^{-x}\) the part from \(a\) to 1 is \(\left[-\frac{1}{u}\right]\), and \(\frac{1}{1 - e^{-a}}\) grows without bound.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: machine
-    hook: bc.u6_improper:s16
+    kind: blind
 - id: bc-u6-improper-s17
   rev: 1
   difficulty: hard
-  est_seconds: 110
+  est_seconds: 130
   tags:
     lo: []
     code: null
   passage: null
   stem:
+  - type: math-display
+    tex: \int_{e}^{\infty} \frac{\ln x}{x^{2}}\,dx
   - type: paragraph
-    text: \(f\) has a continuous derivative, \(f(2) = 1\), and \(f(x)\) increases without bound as \(x \to \infty\).
-  - type: paragraph
-    text: What is \(\int_{2}^{\infty} \frac{f'(x)}{1 + \left(f(x)\right)^{2}}\,dx\)? Give a decimal to three places.
+    text: What is the value of this integral? Give a decimal to three places.
   answer:
     kind: numeric
     accept:
-    - '0.785'
+    - '0.736'
     tolerance: '0.001'
     entry: plain
     unit: null
     near:
-    - value: '1.571'
-      trap: ignored-point
-      feedback: This is the limit of \(\arctan f(x)\). Subtract \(\arctan f(2) = \arctan 1\).
+    - value: '0.368'
+      feedback: This is \(\frac{1}{e}\), the term \(uv\) alone. \(\int_{e}^{\infty} \frac{dx}{x^{2}}\) is still to be added.
+    - value: '-0.736'
+      feedback: The integrand is positive, so the value is too. The value at \(e\) is subtracted from the limit, which is 0.
   explanation:
   - type: paragraph
-    text: An antiderivative is \(\arctan f(x)\), which approaches \(\frac{\pi}{2}\). So the value is \(\frac{\pi}{2} - \frac{\pi}{4} \approx 0.785\).
+    text: By parts an antiderivative is \(-\frac{\ln x + 1}{x}\). It approaches 0, since \(\frac{\ln x}{x} \to 0\), so the value is \(\frac{2}{e} \approx 0.736\).
   origin:
     kind: authored
     author: sonnet-5.6

@@ -190,25 +190,22 @@ items:
         feedback: Solving for \(dx\) leaves \(\frac{du}{2\sqrt{u}}\), which makes the integral no easier.
       - id: b
         correct: false
-        trap: wrong-rule
         content:
         - type: paragraph
-          text: \(u = x^{2}\) takes each positive value twice, so it can never be used as a substitution.
-        feedback: It is used often, as in \(\int x e^{x^{2}}\,dx\).
+          text: \(u = x^{2}\) has the same value at \(x\) and at \(-x\), so the integrand is even.
+        feedback: True, and it is not what stands in the way. What is missing is a factor \(x\) to go with \(dx\).
       - id: c
         correct: false
-        trap: wrong-rule
         content:
         - type: paragraph
           text: The exponent of \(e\) has to be linear before any substitution can be made.
         feedback: \(\int x e^{x^{2}}\,dx\) has a squared exponent and yields to \(u = x^{2}\).
       - id: d
         correct: false
-        trap: wrong-rule
         content:
         - type: paragraph
-          text: \(e^{x^{2}}\) is its own derivative, so there is nothing to substitute for.
-        feedback: Its derivative is \(2x e^{x^{2}}\).
+          text: The derivative of \(e^{x^{2}}\) is \(2x e^{x^{2}}\), so \(e^{x^{2}}\) is not its own antiderivative.
+        feedback: True, and it says only that the first guess fails. It does not say what the substitution lacks.
     explanation:
     - type: paragraph
       text: A substitution needs the derivative of the inside to stand in the integrand, up to a constant.
@@ -290,7 +287,6 @@ items:
         trap: wrong-rule
         feedback: This is \(\ln(8 - 2)\). The logarithms are subtracted, not the values.
       - value: '2.079'
-        trap: x-limits
         feedback: This is \(\ln 8\) alone. \(\ln 2\) is subtracted.
     explanation:
     - type: paragraph
@@ -453,21 +449,18 @@ items:
         feedback: 'Split at 0: each half goes from \(u = 1\) or \(u = 0\) to the other with its own sign of \(x\).'
       - id: b
         correct: false
-        trap: x-limits
         content:
         - type: paragraph
           text: \(u = x^{2}\) has the derivative 0 at \(x = 0\), so no substitution with it can be used on an interval that has 0 inside it.
         feedback: On \([0, 1]\) it holds 0 and works.
       - id: c
         correct: false
-        trap: x-limits
         content:
         - type: paragraph
           text: The integrand is even, so the two limits in \(u\) have to be 0 and 1.
         feedback: Those limits give one half of the integral only, and the statement does not say why.
       - id: d
         correct: false
-        trap: x-limits
         content:
         - type: paragraph
           text: \(x^{2}\) is never negative, so its integral cannot be 0, whatever the substitution.
@@ -508,13 +501,10 @@ items:
       unit: null
       near:
       - value: '17'
-        trap: leftover-x
         feedback: This is the area under the graph of \(g\). The integrand also has the factor \(g'(x)\).
       - value: '15'
-        trap: wrong-rule
         feedback: With \(u = g(x)\) the antiderivative is \(\frac{u^{2}}{2}\). This leaves out the 2.
       - value: '3'
-        trap: leftover-x
         feedback: This is \(g(4) - g(0)\). The factor \(g(x)\) is still there.
     explanation:
     - type: paragraph
@@ -559,7 +549,6 @@ items:
         trap: wrong-rule
         feedback: This is \(\ln 2\). The top is the derivative of \(f\), not of the whole bottom, so the antiderivative is an arctangent.
       - value: '0.5'
-        trap: wrong-rule
         feedback: This is \(\frac{1}{2} - 0\), from the values of \(\frac{f}{1 + f^{2}}\). With \(u = f(x)\) the integrand is \(\frac{1}{1 + u^{2}}\).
     explanation:
     - type: paragraph

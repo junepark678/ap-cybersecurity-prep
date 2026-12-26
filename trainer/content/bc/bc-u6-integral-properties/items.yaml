@@ -166,7 +166,6 @@ items:
     unit: null
     near:
     - value: '4'
-      trap: area-sign
       feedback: This is where \(f\) is 0. The integral is 0 where the area below the axis has made up the area above.
     - value: '11'
       trap: area-sign
@@ -243,7 +242,7 @@ items:
     hook: bc.u6_integral_properties:s07
 - id: bc-u6-integral-properties-s08
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 70
   tags:
     lo: []
@@ -264,25 +263,22 @@ items:
       feedback: So the integral is between \(1 \cdot 1\) and \(\sqrt{2} \cdot 1 < 1.5\).
     - id: b
       correct: false
-      trap: false-rule
       content:
       - type: paragraph
         text: The integrand is 1 at \(x = 0\) and \(\sqrt{2}\) at \(x = 1\), and an integral lies between its two end values.
       feedback: A function can leave the range of its end values in between. That it rises has to be said.
     - id: c
       correct: false
-      trap: false-rule
       content:
       - type: paragraph
         text: \(x^{4}\) is small on most of \([0, 1]\), so the integrand stays close to 1 there.
       feedback: This suggests a value and proves no bound.
     - id: d
       correct: false
-      trap: false-rule
       content:
       - type: paragraph
-        text: \(\sqrt{1 + x^{4}} \le 1 + x^{2}\), and \(\int_{0}^{1} \left(1 + x^{2}\right)\,dx = \frac{4}{3}\).
-      feedback: This gives the upper bound only. Nothing here shows that the integral is at least 1.
+        text: At the middle of the interval, \(x = \frac{1}{2}\), the integrand is about 1.03, which lies between 1 and 1.5.
+      feedback: 'True, and one height fixes no area: the integrand could be far from 1.03 elsewhere in the interval. A bound is needed at every x.'
   explanation:
   - type: paragraph
     text: If \(m \le f(x) \le M\) on \([a, b]\), then \(m(b - a) \le \int_{a}^{b} f \le M(b - a)\).
@@ -313,10 +309,8 @@ items:
     unit: null
     near:
     - value: '16'
-      trap: false-rule
       feedback: The difference of the two integrals is \(\int 2g\), so halve it.
     - value: '12'
-      trap: false-rule
       feedback: This is \(\int_{1}^{3} f(x)\,dx\).
   explanation:
   - type: paragraph
@@ -395,14 +389,12 @@ items:
       feedback: \((-x)^{3}\cos(-x) = -x^{3}\cos x\).
     - id: b
       correct: false
-      trap: false-rule
       content:
       - type: paragraph
         text: \(\cos x\) takes positive and negative values on \([-3, 3]\), and these cancel.
       feedback: \(\int_{-3}^{3} \cos x\,dx\) is not 0.
     - id: c
       correct: false
-      trap: false-rule
       content:
       - type: paragraph
         text: The integrand is 0 at \(x = 0\), in the middle of the interval.
@@ -424,7 +416,7 @@ items:
     kind: blind
 - id: bc-u6-integral-properties-s12
   rev: 1
-  difficulty: medium
+  difficulty: easy
   est_seconds: 60
   tags:
     lo: []
@@ -432,29 +424,43 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Suppose that \(\int_{2}^{6} f(x)\,dx = 13\).
+    text: \(f\) is continuous, and \(f(x) < 0\) for every \(x\) in \([1, 4]\).
   - type: paragraph
-    text: What is \(\int_{2}^{6} \left(2 f(x) - x\right)\,dx\)?
+    text: Which of these is positive?
   answer:
-    kind: numeric
-    accept:
-    - '10'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '22'
-      trap: constant-term
-      feedback: This subtracts the width, 4. It is \(x\) that is integrated, which gives 16.
-    - value: '-3'
-      trap: false-rule
-      feedback: This leaves out the 2 in front of \(f\).
-    - value: '42'
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \int_{4}^{1} f(x)\,dx
+      feedback: It is \(-\int_{1}^{4} f(x)\,dx\), and \(\int_{1}^{4} f\) is negative.
+    - id: b
+      correct: false
+      trap: area-sign
+      content:
+      - type: math-inline
+        tex: \int_{1}^{4} f(x)\,dx
+      feedback: The limits run upward and every value of f is negative.
+    - id: c
+      correct: false
       trap: interval-order
-      feedback: The integral of \(x\) is subtracted.
+      content:
+      - type: math-inline
+        tex: \int_{4}^{1} \left|f(x)\right|\,dx
+      feedback: \(\left|f\right|\) is positive, and the limits run downward.
+    - id: d
+      correct: false
+      trap: area-sign
+      content:
+      - type: math-inline
+        tex: \int_{1}^{4} 2 f(x)\,dx
+      feedback: Twice a negative integral is negative.
   explanation:
   - type: paragraph
-    text: \(2 \cdot 13 - \int_{2}^{6} x\,dx = 26 - 16 = 10\).
+    text: A negative integrand and limits that run downward give a positive value.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -463,7 +469,7 @@ items:
     hook: bc.u6_integral_properties:s12
 - id: bc-u6-integral-properties-s13
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 110
   tags:
     lo: []
@@ -492,7 +498,6 @@ items:
       trap: constant-term
       feedback: The 1 is added over a width of 8, from \(-4\) to 4.
     - value: '16'
-      trap: area-sign
       feedback: This is the right half alone. \(f\) is even, so the left half is as large.
     - value: '24'
       trap: constant-term
@@ -528,13 +533,11 @@ items:
     unit: null
     near:
     - value: '4'
-      trap: false-rule
       feedback: This takes \(f(6 - x) = f(x)\). The two add to 7.
     - value: '3'
       trap: constant-term
       feedback: This is \(7 - 4\). The 7 is added over a width of 3.
     - value: '38'
-      trap: interval-order
       feedback: 'This integrates 7 over \([0, 6]\). Both halves then count: \(\int_{3}^{6} f = \int_{0}^{3} (7 - f)\).'
   explanation:
   - type: paragraph
@@ -576,21 +579,18 @@ items:
       feedback: It lies between the areas under the two bounds, 8 and 16.
     - id: b
       correct: false
-      trap: false-rule
       content:
       - type: math-inline
         tex: '6'
       feedback: This is less than the area under the lower bound, 8.
     - id: c
       correct: false
-      trap: false-rule
       content:
       - type: math-inline
         tex: '17'
       feedback: This is more than the area under the upper bound, 16.
     - id: d
       correct: false
-      trap: false-rule
       content:
       - type: math-inline
         tex: '20'

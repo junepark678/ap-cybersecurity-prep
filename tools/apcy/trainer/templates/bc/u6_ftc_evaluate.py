@@ -908,13 +908,14 @@ def _of_a_derivative(q) -> mpmath.mpf:
     return deep.area(lambda x: mpmath.diff(f, x), deep.number(low), deep.number(high))
 
 
-def _product_rule_back(q) -> mpmath.mpf:
-    """The integral of (x g(x))' along a straight g through the two entries."""
-    values = deep.table(q)["g(x)"]
-    low, high, _, _ = deep.integral(deep.tex(q)[-1])
-    a, b = deep.number(low), deep.number(high)
-    slope = (values[b] - values[a]) / (b - a)
-    return deep.area(lambda x: values[a] + slope * (x - a) + x * slope, a, b)
+def _line_from_two_integrals(q) -> mpmath.mpf:
+    """The straight line with both integrals, at 0."""
+    found = re.findall(r"\\int_\{0\}\^\{(\d+)\} f\(x\)\\,dx = (\d+)", deep.said(q))
+    if len(found) != 2 or "is linear" not in deep.said(q):
+        raise ValueError("another function")
+    matrix = mpmath.matrix([[mpmath.mpf(int(h)) ** 2 / 2, int(h)] for h, _ in found])
+    _, start = mpmath.lu_solve(matrix, mpmath.matrix([int(v) for _, v in found]))
+    return mpmath.nint(start * 10**8) / 10**8
 
 
 def _half_change(q) -> mpmath.mpf:
@@ -951,10 +952,11 @@ CHECKS = {
     "s06": when_asked(
         r"What is \(\int_{1}^{5} f(x)\,dx\)?",
         _end_values,
-        r"The function \(F\) is an antiderivative of \(f\), and the graph shown is that of \(F\).",
+        r"The graph of the continuous function \(F\) is shown, and \(F'(x) = f(x)\) except at the "
+        "corners of the graph.",
     ),
     "s07": when_asked(
-        r"What is \(\int_{1}^{e} \left(\ln x + 1\right)\,dx\)? Give a decimal to three places.",
+        r"What is \(\int_{1}^{e^{2}} \left(\ln x + 1\right)\,dx\)? Give a decimal to three places.",
         _by_quadrature,
     ),
     "s11": when_asked(
@@ -968,7 +970,7 @@ CHECKS = {
         r"What is \(\int_{1}^{2} \frac{d}{dx}\left(x^{2} \cdot 2^{x}\right)\,dx\)?",
         _of_a_derivative,
     ),
-    "s13": when_asked(r"What is \(\int_{1}^{4} f(x)\,dx\)?", _product_rule_back),
+    "s13": when_asked(r"What is \(f(0)\)?", _line_from_two_integrals),
     "s14": when_asked(r"What is \(G(5)\)? Give a fraction or a decimal.", _half_change),
     "s15": when_asked(r"What is \(G(3)\)?", _with_a_term),
 }

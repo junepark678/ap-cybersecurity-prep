@@ -955,15 +955,21 @@ def _lost_to_cancelling(q) -> mpmath.mpf:
     return mpmath.nint((size - abs(graph_area(f, xs, int(low), int(high)))) * 10**8) / 10**8
 
 
-def _linear_in_f(q) -> mpmath.mpf:
-    """With a constant f that has the given integral."""
-    low, high, value = deep.shown(q, r"\\int_\{(\d+)\}\^\{(\d+)\} f\(x\)\\,dx = (-?\d+)")
-    a, z, body, _ = deep.integral(deep.tex(q)[-1])
-    if (a, z) != (low, high):
-        raise ValueError("another interval")
-    constant = mpmath.mpf(int(value)) / (int(high) - int(low))
-    found = re.fullmatch(r"\\left\((\d+) f\(x\) - x\\right\)", body)
-    return deep.area(lambda x: int(found[1]) * constant - x, int(low), int(high))
+def _the_positive_one(q) -> str:
+    """With a function that is negative on the whole interval."""
+    if r"f(x) < 0\)" not in deep.said(q):
+        raise ValueError("another sign")
+
+    def value(text):
+        low, high, body, _ = deep.integral(text)
+        inside = {
+            r"f(x)": lambda x: -1 - x**2,
+            r"2 f(x)": lambda x: -2 - 2 * x**2,
+            r"\left|f(x)\right|": lambda x: 1 + x**2,
+        }[body]
+        return mpmath.quad(inside, [deep.number(low), deep.number(high)])
+
+    return deep.one([name for name, c in q.options.items() if value(deep.option(c)) > 0])
 
 
 def _even_and_raised(q) -> mpmath.mpf:
@@ -1026,7 +1032,7 @@ CHECKS = {
         r"\(\left|\int_{0}^{6} f(x)\,dx\right|\)?",
         _lost_to_cancelling,
     ),
-    "s12": when_asked(r"What is \(\int_{2}^{6} \left(2 f(x) - x\right)\,dx\)?", _linear_in_f),
+    "s12": when_asked("Which of these is positive?", _the_positive_one),
     "s13": when_asked(
         r"What is \(\int_{-4}^{4} \left(f(x) + 1\right)\,dx\)?",
         _even_and_raised,

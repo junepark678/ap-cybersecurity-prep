@@ -182,7 +182,7 @@ items:
     long_description: 'The graph of F runs straight from each point to the next: (0, 2), (1, 4), (3, 6), (5, 1), (6, 3).'
     caption: The graph of F.
   - type: paragraph
-    text: The function \(F\) is an antiderivative of \(f\), and the graph shown is that of \(F\).
+    text: The graph of the continuous function \(F\) is shown, and \(F'(x) = f(x)\) except at the corners of the graph.
   - type: paragraph
     text: What is \(\int_{1}^{5} f(x)\,dx\)?
   answer:
@@ -194,7 +194,6 @@ items:
     unit: null
     near:
     - value: '17'
-      trap: lower-value
       feedback: This is the area under the graph shown. The graph is \(F\), so only its values at 1 and 5 are needed.
     - value: '3'
       trap: limit-order
@@ -223,24 +222,25 @@ items:
   - type: paragraph
     text: It is true that \(\frac{d}{dx}\left(x \ln x\right) = \ln x + 1\).
   - type: paragraph
-    text: What is \(\int_{1}^{e} \left(\ln x + 1\right)\,dx\)? Give a decimal to three places.
+    text: What is \(\int_{1}^{e^{2}} \left(\ln x + 1\right)\,dx\)? Give a decimal to three places.
   answer:
     kind: numeric
     accept:
-    - '2.718'
+    - '14.778'
     tolerance: '0.001'
     entry: plain
     unit: null
     near:
-    - value: '1.718'
-      trap: lower-value
+    - value: '13.778'
       feedback: This takes \(x \ln x\) to be 1 at \(x = 1\). There it is \(1 \cdot 0 = 0\).
-    - value: '1'
-      trap: wrong-antiderivative
+    - value: '2'
+      trap: no-antiderivative
       feedback: This puts the limits into \(\ln x + 1\). They go into the antiderivative, \(x \ln x\).
+    - value: '7.389'
+      feedback: This takes \(\ln e^{2}\) to be 1. It is 2.
   explanation:
   - type: paragraph
-    text: An antiderivative is \(x \ln x\), so the integral is \(e \cdot 1 - 1 \cdot 0 = e \approx 2.718\).
+    text: An antiderivative is \(x \ln x\), so the integral is \(e^{2} \cdot 2 - 1 \cdot 0 = 2e^{2} \approx 14.778\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -272,14 +272,12 @@ items:
       feedback: The integral is \(F(9) - F(3)\), which is 0.
     - id: b
       correct: false
-      trap: lower-value
       content:
       - type: math-inline
         tex: f(x) = 0 \text{ for } 3 \le x \le 9
       feedback: \(F\) may rise and then fall back, so \(f\) need not be 0.
     - id: c
       correct: false
-      trap: wrong-antiderivative
       content:
       - type: math-inline
         tex: f(3) = f(9)
@@ -331,7 +329,6 @@ items:
       feedback: The integral holds only the change after minute 2. The temperature at minute 2 is not in it.
     - id: c
       correct: false
-      trap: wrong-antiderivative
       content:
       - type: paragraph
         text: The average rate of change, in degrees per minute, from minute 2 to minute 10
@@ -376,21 +373,18 @@ items:
       feedback: A function with derivative 0 on an interval is constant there.
     - id: b
       correct: false
-      trap: lower-value
       content:
       - type: paragraph
         text: \(G(1) - F(1) = 7\), and 7 is a constant, so \(G(4) - F(4)\) is 7 too.
       feedback: A number found at one point says nothing about another point until \(G - F\) is known to be constant.
     - id: c
       correct: false
-      trap: wrong-antiderivative
       content:
       - type: paragraph
-        text: \(F' = G' = f\) on \([1, 4]\), so \(F\) and \(G\) are the same function there.
-      feedback: Their values at 1 differ, so they are not the same function.
+        text: Two antiderivatives of \(f\) on \([1, 4]\) that are equal at one point are equal on all of \([1, 4]\), so \(F = G\) there.
+      feedback: The rule is true, but \(F(1) = 2\) and \(G(1) = 9\), so these two are equal at no point.
     - id: d
       correct: false
-      trap: no-antiderivative
       content:
       - type: paragraph
         text: \(F\) and \(G\) are both continuous on \([1, 4]\), so their changes from 1 to 4 are equal.
@@ -431,13 +425,12 @@ items:
     unit: null
     near:
     - value: '66'
-      trap: lower-value
       feedback: This counts the part below the axis as arrivals. There visitors are leaving.
     - value: '10'
       trap: lower-value
       feedback: This is the change from minute 0 to minute 7. The planetarium held 40 visitors at the start.
     - value: '36'
-      trap: wrong-antiderivative
+      trap: no-antiderivative
       feedback: This adds \(r(7)\) to 40. The rate has to be added up over the time.
   explanation:
   - type: paragraph
@@ -471,7 +464,6 @@ items:
       trap: lower-value
       feedback: This is the value at the upper limit alone. At \(x = 1\) the function is 2.
     - value: '18'
-      trap: limit-order
       feedback: The value at the lower limit is subtracted, not added.
     - value: '-14'
       trap: limit-order
@@ -488,42 +480,33 @@ items:
 - id: bc-u6-ftc-evaluate-s13
   rev: 1
   difficulty: hard
-  est_seconds: 100
+  est_seconds: 120
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: An antiderivative of \(f\) is \(F(x) = x\,g(x)\), where \(g\) has the values in the table.
-  - type: table
-    columns:
-    - \(x\)
-    - \(1\)
-    - \(4\)
-    rows:
-    - - \(g(x)\)
-      - \(2\)
-      - \(5\)
+    text: The function \(f\) is linear, \(\int_{0}^{1} f(x)\,dx = 7\), and \(\int_{0}^{3} f(x)\,dx = 33\).
   - type: paragraph
-    text: What is \(\int_{1}^{4} f(x)\,dx\)?
+    text: What is \(f(0)\)?
   answer:
     kind: numeric
     accept:
-    - '18'
+    - '5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '3'
-      trap: wrong-antiderivative
-      feedback: This is \(g(4) - g(1)\). The antiderivative is \(x\,g(x)\), not \(g\).
-    - value: '20'
-      trap: lower-value
-      feedback: This is \(F(4)\) alone. \(F(1) = 2\) is subtracted.
+    - value: '7'
+      feedback: This is the average of \(f\) on \([0, 1]\), which is \(f(\frac{1}{2})\).
+    - value: '4'
+      feedback: This is the slope of \(f\). Put it back into one of the integrals.
+    - value: '9'
+      feedback: This is \(f(1)\). The question asks for \(f(0)\).
   explanation:
   - type: paragraph
-    text: \(F(4) - F(1) = 4 \cdot 5 - 1 \cdot 2 = 18\).
+    text: 'With \(f(x) = mx + c\): \(\frac{m}{2} + c = 7\) and \(\frac{9m}{2} + 3c = 33\), so \(m = 4\) and \(c = 5\).'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -561,10 +544,8 @@ items:
     unit: null
     near:
     - value: '16'
-      trap: wrong-antiderivative
       feedback: This adds the change in \(F\). \(F\) changes twice as fast as \(G\).
     - value: '5.5'
-      trap: lower-value
       feedback: This is half of \(F(5)\). Only the change in \(F\) is halved, and \(G\) starts at 9.
     - value: '3.5'
       trap: lower-value
@@ -600,10 +581,9 @@ items:
     unit: null
     near:
     - value: '5'
-      trap: wrong-antiderivative
       feedback: This takes \(G\) to change as \(F\) does. \(G'\) has the extra term \(2x\).
     - value: '9'
-      trap: wrong-antiderivative
+      trap: no-antiderivative
       feedback: This adds the change of \(2x\), which is 4. Add the integral of \(2x\), which is \(9 - 1 = 8\).
     - value: '14'
       trap: lower-value
@@ -642,21 +622,18 @@ items:
       feedback: \(F\) goes from 1 to 2 there, and the jump of 1 is counted as area.
     - id: b
       correct: false
-      trap: no-antiderivative
       content:
       - type: paragraph
         text: \(f\) is not continuous at \(x = 1\), so \(f\) has no integral from \(-1\) to 3.
       feedback: Both rules give 2 at \(x = 1\), so \(f\) is continuous.
     - id: c
       correct: false
-      trap: no-antiderivative
       content:
       - type: paragraph
-        text: \(f\) has a corner at \(x = 1\), so the theorem cannot be used for \(f\).
-      feedback: The theorem needs a continuous integrand, not a smooth one.
+        text: \(f\) has a corner at \(x = 1\), so no antiderivative of \(f\) has a second derivative there.
+      feedback: That is true and does no harm. The theorem needs a continuous integrand, not a smooth one.
     - id: d
       correct: false
-      trap: limit-order
       content:
       - type: paragraph
         text: \(F(-1)\) is positive, so it has to be added to \(F(3)\) instead of subtracted.

@@ -63,27 +63,27 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: Which is \(\int (2x + 1)e^{x}\,dx\)?
+    text: What is the value of the term \(uv\), taken from 0 to \(\pi\), when parts is used on \(\int_{0}^{\pi} x\cos x\,dx\) with \(u = x\)?
   - type: paragraph
-    text: 1. \((2x + 1)e^{x} + C\)
+    text: 1. \(\pi\)
   - type: paragraph
-    text: 2. \((x^{2} + x)e^{x} + C\)
+    text: 2. \(-\pi\)
   - type: paragraph
-    text: 3. \((2x + 3)e^{x} + C\)
+    text: 3. \(\frac{\pi^{2}}{2}\)
   - type: paragraph
-    text: 4. \((2x - 1)e^{x} + C\)
+    text: 4. \(0\)
   steps:
   - do:
     - type: paragraph
-      text: Take \(u = 2x + 1\) and \(dv = e^{x}\,dx\).
-    why: The linear factor disappears when it is differentiated.
+      text: \(dv = \cos x\,dx\) gives \(v = \sin x\).
+    why: \(v\) is an antiderivative of \(dv\).
   - do:
     - type: paragraph
-      text: \((2x + 1)e^{x} - \int 2e^{x}\,dx = (2x - 1)e^{x} + C\).
-    why: The integral left over is subtracted, with its 2.
+      text: \(\left[x \sin x\right]_{0}^{\pi} = \pi \cdot 0 - 0 = 0\).
+    why: Both ends give 0, so the whole value comes from the integral that is left.
   answer:
   - type: paragraph
-    text: 4. \((2x - 1)e^{x} + C\)
+    text: 4. \(0\)
 - level: medium
   prompt:
   - type: paragraph

@@ -906,23 +906,11 @@ def _change_to_the_line(q) -> mpmath.mpf:
     return lines["y"] - round(start)
 
 
-def _rate_of_decay(q) -> mpmath.mpf:
-    (shift,) = deep.shown(q, r"e\^\{\(k - (\d+)\)x\}")
-    (value,) = deep.shown(q, r"\\,dx = (\d+)\\\)")
-
-    def gap(k):
-        return mpmath.quad(lambda x: mpmath.exp((k - int(shift)) * x), [0, mpmath.inf]) - int(value)
-
-    return mpmath.nint(mpmath.findroot(gap, int(shift) - 0.3) * 10**8) / 10**8
-
-
-def _arctangent_tail(q) -> mpmath.mpf:
-    """With f(x) = f(a) + x - a, which increases without bound."""
-    at, start = deep.shown(q, r"f\((\d+)\) = (\d+)\\\)")
+def _log_tail(q) -> mpmath.mpf:
     low, high, body, _ = deep.integral(deep.tex(q)[-1])
-    if body != r"\frac{f'(x)}{1 + \left(f(x)\right)^{2}}" or low != at or high != r"\infty":
+    if high != r"\infty":
         raise ValueError("another integral")
-    return mpmath.quad(lambda x: 1 / (1 + (int(start) + x - int(at)) ** 2), [int(low), mpmath.inf])
+    return mpmath.quad(deep.function(body), [deep.number(low), mpmath.inf])
 
 
 CHECKS = {
@@ -960,16 +948,7 @@ CHECKS = {
         r"The graph shows \(f\) for \(x \ge 2\). \(f'\) is continuous, and the "
         r"dashed line is a horizontal asymptote.",
     ),
-    "s16": when_asked(
-        r"What is \(k\)? Give a fraction or a decimal.",
-        _rate_of_decay,
-        r"For a constant \(k\), \(\int_{0}^{\infty} e^{(k - 2)x}\,dx = 4\).",
-    ),
     "s17": when_asked(
-        r"What is \(\int_{2}^{\infty} \frac{f'(x)}{1 + \left(f(x)\right)^{2}}\,dx\)? Give a "
-        "decimal to three places.",
-        _arctangent_tail,
-        r"\(f\) has a continuous derivative, \(f(2) = 1\), and \(f(x)\) increases without bound "
-        r"as \(x \to \infty\).",
+        "What is the value of this integral? Give a decimal to three places.", _log_tail
     ),
 }

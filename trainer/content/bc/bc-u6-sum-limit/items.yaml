@@ -177,21 +177,18 @@ items:
       feedback: All the values between the ends cancel.
     - id: b
       correct: false
-      trap: width
       content:
       - type: paragraph
         text: For large \(n\) each left value equals the right value of the same subinterval.
       feedback: The two values come close and are not equal, and closeness of each term alone says nothing about n of them.
     - id: c
       correct: false
-      trap: wrong-limits
       content:
       - type: paragraph
         text: \(L_{n}\) is always below the integral and \(R_{n}\) always above it, so they close in on it.
       feedback: That holds for an increasing function only.
     - id: d
       correct: false
-      trap: width
       content:
       - type: paragraph
         text: The width \(\frac{b - a}{n}\) approaches 0, so \(L_{n}\) and \(R_{n}\) each approach 0.
@@ -252,37 +249,54 @@ items:
 - id: bc-u6-sum-limit-s09
   rev: 1
   difficulty: medium
-  est_seconds: 80
+  est_seconds: 90
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: What is \(\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\left(\frac{\pi k}{n}\right)\)? Give a decimal to three places.
+    text: For \(\lim_{n\to\infty}\sum_{k=1}^{n}\sqrt{2 + \frac{3k}{n}}\cdot\frac{3}{n}\), Noor writes \(\int_{2}^{5} \sqrt{x}\,dx\) and Eli writes \(\int_{2}^{5} \sqrt{2 + x}\,dx\).
+  - type: paragraph
+    text: Which statement is right?
   answer:
-    kind: numeric
-    accept:
-    - '0.637'
-    tolerance: '0.001'
-    entry: plain
-    unit: null
-    near:
-    - value: '2'
-      trap: width
-      feedback: This is \(\int_{0}^{\pi} \sin x\,dx\). The width here is \(\frac{1}{n}\), not \(\frac{\pi}{n}\).
-    - value: '0.318'
-      trap: wrong-limits
-      feedback: '\(\int_{0}^{1} \sin \pi x\,dx = \frac{2}{\pi}\), not \(\frac{1}{\pi}\): the cosine changes from 1 to \(-1\).'
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 'Only Noor: her \(x\) is \(2 + \frac{3k}{n}\).'
+      feedback: That \(x\) runs from 2 to 5 in steps of \(\frac{3}{n}\), and the height is \(\sqrt{x}\).
+    - id: b
+      correct: false
+      trap: inside-shift
+      content:
+      - type: paragraph
+        text: 'Only Eli: the 2 is printed under the root, so it has to stay there.'
+      feedback: Eli's limits already start at 2, so his integrand adds the 2 a second time.
+    - id: c
+      correct: false
+      trap: inside-shift
+      content:
+      - type: paragraph
+        text: 'Both: each integrates over an interval of length 3 that starts at 2, as the sum does.'
+      feedback: The intervals agree and the heights do not.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: 'Neither: with \(x = \frac{3k}{n}\) the limits are 0 and 3, and both wrote 2 and 5.'
+      feedback: That is one choice of \(x\). Noor's is \(2 + \frac{3k}{n}\), with limits 2 and 5.
   explanation:
   - type: paragraph
-    text: The limit is \(\int_{0}^{1} \sin \pi x\,dx = \frac{2}{\pi} \approx 0.637\).
+    text: With \(x = 2 + \frac{3k}{n}\) the integral is \(\int_{2}^{5} \sqrt{x}\,dx\). With \(x = \frac{3k}{n}\) it would be \(\int_{0}^{3} \sqrt{2 + x}\,dx\).
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: machine
-    hook: bc.u6_sum_limit:s09
+    kind: blind
 - id: bc-u6-sum-limit-s10
   rev: 1
   difficulty: easy
@@ -314,14 +328,12 @@ items:
       feedback: Each rectangle reaches from the curve up to the line.
     - id: b
       correct: false
-      trap: inside-shift
       content:
       - type: math-inline
         tex: \lim_{n\to\infty}\sum_{k=1}^{n}\left(\frac{k}{n}\right)^{2}\frac{1}{n}
       feedback: This is the area under the curve, which is not shaded.
     - id: c
       correct: false
-      trap: inside-shift
       content:
       - type: math-inline
         tex: \lim_{n\to\infty}\sum_{k=1}^{n}\left(1 - \frac{k}{n}\right)^{2}\frac{1}{n}
@@ -365,10 +377,8 @@ items:
       trap: wrong-limits
       feedback: This is half of the disk. The interval from 0 to 2 holds a quarter of it.
     - value: '4'
-      trap: width
       feedback: This is the square of side 2. The graph is an arc of a circle below it.
     - value: '1.571'
-      trap: width
       feedback: The factor \(\frac{2}{n}\) is the width \(dx\), so the limit is the integral itself, not half of it.
   explanation:
   - type: paragraph
@@ -382,31 +392,34 @@ items:
 - id: bc-u6-sum-limit-s12
   rev: 1
   difficulty: hard
-  est_seconds: 110
+  est_seconds: 140
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n + 3k}\)? Give a decimal to three places.
+    text: What is \(\lim_{n\to\infty}\sum_{k=n+1}^{3n}\left(1 + \frac{2k}{n}\right)^{2}\cdot\frac{2}{n}\)? Give a decimal to three places.
   answer:
     kind: numeric
     accept:
-    - '0.462'
+    - '105.333'
     tolerance: '0.001'
     entry: plain
     unit: null
     near:
-    - value: '1.386'
+    - value: '8.667'
+      trap: wrong-limits
+      feedback: This is \(\int_{1}^{3} x^{2}\,dx\). The first term has \(k = n + 1\) and the last \(k = 3n\), so \(x = 1 + \frac{2k}{n}\) runs from 3 to 7.
+    - value: '114'
+      trap: wrong-limits
+      feedback: This is \(\int_{1}^{7} x^{2}\,dx\). The sum starts at \(k = n + 1\), where \(x\) is close to 3.
+    - value: '32.667'
       trap: width
-      feedback: This is \(\ln 4\). With the width \(\frac{1}{n}\) the integrand is \(\frac{1}{1 + 3x}\), whose antiderivative has the factor \(\frac{1}{3}\).
-    - value: '0.693'
-      trap: inside-shift
-      feedback: This is \(\ln 2\), the limit for \(\frac{1}{n + k}\). The 3 stays with \(\frac{k}{n}\).
+      feedback: This is \(\int_{3}^{5} x^{2}\,dx\). There are \(2n\) terms of width \(\frac{2}{n}\), so the interval is 4 long.
   explanation:
   - type: paragraph
-    text: The sum is \(\sum \frac{1}{1 + 3k/n} \cdot \frac{1}{n}\), which approaches \(\int_{0}^{1} \frac{dx}{1 + 3x} = \frac{\ln 4}{3} \approx 0.462\).
+    text: 'With \(x = 1 + \frac{2k}{n}\) the width is \(\frac{2}{n}\) and \(x\) runs from 3 to 7: \(\int_{3}^{7} x^{2}\,dx = \frac{316}{3} \approx 105.333\).'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -478,10 +491,8 @@ items:
     unit: null
     near:
     - value: '1.718'
-      trap: width
       feedback: This is \(e - 1\). The integrand is \(x e^{x^{2}}\), and its antiderivative is \(\frac{1}{2}e^{x^{2}}\).
     - value: '1'
-      trap: inside-shift
       feedback: This is \(\int_{0}^{1} x e^{x}\,dx\). The exponent is \(x^{2}\).
   explanation:
   - type: paragraph
@@ -502,7 +513,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: For \(\lim_{n\to\infty}\sum_{k=1}^{n}\left(1 + \frac{k}{n}\right)\frac{1}{n}\), Ana writes \(\int_{1}^{2} x\,dx\) and Ben writes \(\int_{0}^{1} (1 + x)\,dx\).
+    text: For \(\lim_{n\to\infty}\sum_{k=1}^{n}\left(1 + \frac{k}{n}\right)\frac{1}{n}\), Mina writes \(\int_{1}^{2} x\,dx\) and Tomas writes \(\int_{0}^{1} (1 + x)\,dx\).
   - type: paragraph
     text: Which statement is right?
   answer:
@@ -520,18 +531,17 @@ items:
       trap: inside-shift
       content:
       - type: paragraph
-        text: 'Only Ana: \(x\) has to stand for everything inside the parentheses, so the integral has to run from 1 to 2.'
+        text: 'Only Mina: \(x\) has to stand for everything inside the parentheses, so the integral has to run from 1 to 2.'
       feedback: The choice of \(x\) is free, as long as the limits and the integrand follow it.
     - id: c
       correct: false
       trap: wrong-limits
       content:
       - type: paragraph
-        text: 'Only Ben: \(\frac{k}{n}\) runs from 0 to 1, so the limits have to be 0 and 1.'
-      feedback: Ana's \(x\) is \(1 + \frac{k}{n}\), which runs from 1 to 2.
+        text: 'Only Tomas: \(\frac{k}{n}\) runs from 0 to 1, so the limits have to be 0 and 1.'
+      feedback: Mina's \(x\) is \(1 + \frac{k}{n}\), which runs from 1 to 2.
     - id: d
       correct: false
-      trap: wrong-limits
       content:
       - type: paragraph
         text: Both, since any two integrals over intervals of width 1 are equal.
@@ -546,7 +556,7 @@ items:
     kind: blind
 - id: bc-u6-sum-limit-s16
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 100
   tags:
     lo: []
@@ -554,26 +564,27 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: For a number \(b > 0\), \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{2bk}{n}\cdot\frac{b}{n} = 49\).
+    text: For a number \(b > 0\), \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{6bk}{n}\cdot\frac{b}{n} = 75\).
   - type: paragraph
     text: What is \(b\)?
   answer:
     kind: numeric
     accept:
-    - '7'
+    - '5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '9.899'
-      trap: wrong-limits
-      feedback: This takes the limit to be \(\frac{b^{2}}{2}\). The heights are \(2x\), so the integral is \(b^{2}\).
-    - value: '24.5'
+    - value: '3.536'
+      feedback: This solves \(6b^{2} = 75\). The integral of \(6x\) from 0 to \(b\) is \(3b^{2}\).
+    - value: '12.247'
+      feedback: This takes the limit to be \(\frac{b^{2}}{2}\). The heights are \(6x\), so the integral is \(3b^{2}\).
+    - value: '12.5'
       trap: width
-      feedback: This solves \(2b = 49\). The width \(\frac{b}{n}\) brings in a second \(b\).
+      feedback: This solves \(6b = 75\). The width \(\frac{b}{n}\) brings in a second \(b\).
   explanation:
   - type: paragraph
-    text: The sum approaches \(\int_{0}^{b} 2x\,dx = b^{2}\), so \(b = 7\).
+    text: The sum approaches \(\int_{0}^{b} 6x\,dx = 3b^{2}\), so \(3b^{2} = 75\) and \(b = 5\).
   origin:
     kind: authored
     author: sonnet-5.6

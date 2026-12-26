@@ -93,51 +93,51 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: What is \(\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\ln\left(1 + \frac{k}{n}\right)\)?
+    text: A rod lies on \(0 \le x \le 4\), in metres, and has \(3\sqrt{x}\) kilograms per metre at \(x\). What is \(\lim_{n\to\infty}\sum_{k=1}^{n} 3\sqrt{\frac{4k}{n}}\cdot\frac{4}{n}\)?
   - type: paragraph
-    text: 1. \(\ln 2\)
+    text: 1. 6 kilograms per metre
   - type: paragraph
-    text: 2. \(2\ln 2 - 1\)
+    text: 2. 16 kilograms
   - type: paragraph
-    text: 3. \(\ln 2 - 1\)
+    text: 3. 24 kilograms
   - type: paragraph
-    text: 4. \(2\ln 2\)
+    text: 4. 4 kilograms
   steps:
   - do:
     - type: paragraph
-      text: Read it as \(\int_{1}^{2} \ln x\,dx\).
-    why: \(1 + \frac{k}{n}\) runs from 1 to 2 in steps of \(\frac{1}{n}\).
+      text: Each term is a mass per metre times a length \(\frac{4}{n}\), so it is the mass of a short piece, nearly.
+    why: The units of one term say what the sum adds up.
   - do:
     - type: paragraph
-      text: \(\left[x\ln x - x\right]_{1}^{2} = 2\ln 2 - 1\).
-    why: Both limits are put into both terms.
+      text: The limit is \(\int_{0}^{4} 3\sqrt{x}\,dx = \left[2x^{3/2}\right]_{0}^{4} = 16\).
+    why: The pieces together are the whole rod.
   answer:
   - type: paragraph
-    text: 2. \(2\ln 2 - 1\)
+    text: 2. 16 kilograms
 - level: hard
   prompt:
   - type: paragraph
-    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{\sqrt{4n^{2} - k^{2}}}\)?
+    text: What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\left(2 + \frac{2k - 1}{n}\right)\frac{2}{n}\)?
   - type: paragraph
-    text: 1. \(\frac{\pi}{6}\)
+    text: 1. \(6\)
   - type: paragraph
-    text: 2. \(\frac{\pi}{2}\)
+    text: 2. \(2\)
   - type: paragraph
-    text: 3. \(\frac{\pi}{12}\)
+    text: 3. \(4\)
   - type: paragraph
-    text: 4. \(\frac{\pi}{4}\)
+    text: 4. \(3\)
   steps:
   - do:
     - type: paragraph
-      text: 'Take \(n\) out of the root: each term is \(\frac{1}{\sqrt{4 - (k/n)^{2}}} \cdot \frac{1}{n}\).'
-    why: A Riemann sum needs a factor \(\frac{1}{n}\) and a function of \(\frac{k}{n}\).
+      text: \(2 + \frac{2k - 1}{n}\) is the middle of the \(k\)th of \(n\) pieces of width \(\frac{2}{n}\) that start at 2.
+    why: A sample point may lie anywhere in its piece, here half way.
   - do:
     - type: paragraph
-      text: \(\int_{0}^{1} \frac{dx}{\sqrt{4 - x^{2}}} = \arcsin \frac{1}{2} = \frac{\pi}{6}\).
-    why: The 4 becomes \(2^{2}\) inside the arcsine.
+      text: The pieces fill \([2, 4]\), so the limit is \(\int_{2}^{4} x\,dx = 6\).
+    why: The \(-1\) moves each point inside its piece and does not move the interval.
   answer:
   - type: paragraph
-    text: 1. \(\frac{\pi}{6}\)
+    text: 1. \(6\)
 - level: hard
   prompt:
   - type: paragraph

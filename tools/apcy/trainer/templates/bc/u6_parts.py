@@ -736,14 +736,25 @@ def _antiderivatives_in_turn(q) -> mpmath.mpf:
     return mpmath.nint(deep.area(lambda x: p(x) * f(x), 0, 1) * 10**8) / 10**8
 
 
+def _factor_behind_the_step(q) -> str:
+    """g from the two sides of the step: x g is the derivative of uv less v."""
+    right = q.stem[1]["tex"].split(" = ", 1)[1]
+    product, left_over = right.split(r" - \int ")
+    uv, v = deep.function(product), deep.function(left_over.removesuffix(r"\,dx"))
+    points = [mpmath.mpf(n) / 7 for n in (2, 5, 11)]
+
+    def fits(text):
+        g = deep.function(text)
+        return all(abs(x * g(x) - (mpmath.diff(uv, x) - v(x))) < 1e-8 for x in points)
+
+    return deep.one([name for name, c in q.options.items() if fits(deep.option(c))])
+
+
 CHECKS = {
     "s02": when_asked(r"What is \(\int_{0}^{2} f(x)\,dx\)?", _from_moment),
     "s03": _cycle,
     "s05": when_asked("Which of these is the result of that step?", _after_one_step),
-    "s09": when_asked(
-        r"What is \(\int_{0}^{1/2} \arcsin x\,dx\)? Give a decimal to three places.",
-        _integral_of_line,
-    ),
+    "s09": when_asked(r"What is \(g(x)\)?", _factor_behind_the_step),
     "s11": when_asked(
         r"What is \(\int_{0}^{1} x^{3} e^{x}\,dx\)? Give a decimal to three places.",
         _integral_of_line,

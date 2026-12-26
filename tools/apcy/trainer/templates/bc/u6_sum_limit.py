@@ -650,12 +650,6 @@ def _derivative_sum(q) -> mpmath.mpf:
     return change * mpmath.mpf(width) / reach
 
 
-def _sine_average(q) -> mpmath.mpf:
-    if _summand(q) != r"\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\left(\frac{\pi k}{n}\right)":
-        raise ValueError("another sum")
-    return _sum_limit(lambda n: sum(mpmath.sin(mpmath.pi * k / n) for k in range(1, n + 1)) / n)
-
-
 def _area_of_the_region(q) -> str:
     """The shaded area from the drawn polygon, against each option's sum."""
     block = q.stem[0]
@@ -694,11 +688,19 @@ def _quarter_disk(q) -> mpmath.mpf:
     return mpmath.quad(lambda x: mpmath.sqrt(radius - x**2), [0, reach]) * width / reach
 
 
-def _over_n_plus(q) -> mpmath.mpf:
-    (step,) = re.search(r"\\frac\{1\}\{n \+ (\d+)k\}", _summand(q)).groups()
-    return _sum_limit(
-        lambda n: mpmath.fsum(mpmath.mpf(1) / (n + int(step) * k) for k in range(1, n + 1))
+def _late_terms(q) -> mpmath.mpf:
+    found = re.search(
+        r"_\{k=n\+1\}\^\{(\d+)n\}\\left\((\d+) \+ \\frac\{(\d+)k\}\{n\}\\right\)\^\{(\d+)\}"
+        r"\\cdot\\frac\{(\d+)\}\{n\}",
+        deep.said(q),
     )
+    last, start, step, power, width = map(int, found.groups())
+
+    def total(n):
+        terms = range(n + 1, last * n + 1)
+        return mpmath.fsum((start + mpmath.mpf(step * k) / n) ** power for k in terms) * width / n
+
+    return _sum_limit(total)
 
 
 def _third_of_the_graph(q) -> mpmath.mpf:
@@ -750,11 +752,6 @@ CHECKS = {
         r"\frac{6}{n}\)?",
         _derivative_sum,
     ),
-    "s09": when_asked(
-        r"What is \(\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}\sin\left(\frac{\pi k}{n}\right)\)? "
-        "Give a decimal to three places.",
-        _sine_average,
-    ),
     "s10": when_asked("Which limit is its area?", _area_of_the_region),
     "s11": when_asked(
         r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\sqrt{4 - \left(\frac{2k}{n}\right)^{2}}"
@@ -762,9 +759,9 @@ CHECKS = {
         _quarter_disk,
     ),
     "s12": when_asked(
-        r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n + 3k}\)? Give a decimal to three "
-        "places.",
-        _over_n_plus,
+        r"What is \(\lim_{n\to\infty}\sum_{k=n+1}^{3n}"
+        r"\left(1 + \frac{2k}{n}\right)^{2}\cdot\frac{2}{n}\)? Give a decimal to three places.",
+        _late_terms,
     ),
     "s13": when_asked(
         r"What is \(\lim_{n\to\infty}\sum_{k=1}^{n} f\left(\frac{6k}{n}\right)\frac{2}{n}\)? "

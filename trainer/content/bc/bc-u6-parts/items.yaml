@@ -116,14 +116,12 @@ items:
       feedback: Parts subtracts \(\int v\,du\).
     - id: c
       correct: false
-      trap: product-rule
       content:
       - type: math-inline
         tex: \tan x - \int x\tan x\,dx
       feedback: The first term is \(uv = x\tan x\), and the integral is of \(v\,du = \tan x\,dx\).
     - id: d
       correct: false
-      trap: product-rule
       content:
       - type: math-inline
         tex: x\sec^{2} x - \int \sec^{2} x\,dx
@@ -169,11 +167,10 @@ items:
       feedback: In \(\int x \ln x\,dx\) the power is in \(dv\).
     - id: c
       correct: false
-      trap: product-rule
       content:
       - type: paragraph
-        text: With \(dv = x\,dx\) there is no antiderivative that could be used as \(v\) in the second step.
-      feedback: \(v = \frac{x^{2}}{2}\) is one. It only makes the integral worse.
+        text: Both choices are correct uses of the rule, so each gives a true equation.
+      feedback: True, and that is why the choice has to be judged by the integral that is left over.
     - id: d
       correct: false
       trap: product-rule
@@ -241,35 +238,51 @@ items:
     kind: blind
 - id: bc-u6-parts-s09
   rev: 1
-  difficulty: medium
-  est_seconds: 120
+  difficulty: easy
+  est_seconds: 60
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: What is \(\int_{0}^{1/2} \arcsin x\,dx\)? Give a decimal to three places.
+    text: One step of integration by parts, with \(u = x\), gave this.
+  - type: math-display
+    tex: \int x\,g(x)\,dx = \frac{x}{2}\sin 2x - \int \frac{1}{2}\sin 2x\,dx
+  - type: paragraph
+    text: What is \(g(x)\)?
   answer:
-    kind: numeric
-    accept:
-    - '0.128'
-    tolerance: '0.001'
-    entry: plain
-    unit: null
-    near:
-    - value: '0.262'
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \cos 2x
+      feedback: \(v = \frac{1}{2}\sin 2x\), and \(dv = \cos 2x\,dx\).
+    - id: b
+      correct: false
       trap: lost-constant
-      feedback: This is \(uv\) alone, \(\frac{1}{2} \cdot \frac{\pi}{6}\). The integral of \(v\,du\) is still to be subtracted.
-    - value: '0.396'
-      trap: parts-sign
-      feedback: \(\int \frac{x}{\sqrt{1 - x^{2}}}\,dx = -\sqrt{1 - x^{2}}\). This loses that minus sign.
-    - value: '1.128'
-      trap: lost-constant
-      feedback: At 0 the term \(\sqrt{1 - x^{2}}\) is 1, not 0.
+      content:
+      - type: math-inline
+        tex: 2\cos 2x
+      feedback: 'The derivative of \(\frac{1}{2}\sin 2x\) is \(\cos 2x\): the 2 from the inside cancels the \(\frac{1}{2}\).'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{1}{2}\sin 2x
+      feedback: This is \(v\). \(g\) is its derivative.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: x\cos 2x
+      feedback: The \(x\) is \(u\). It is already in front of \(g\).
   explanation:
   - type: paragraph
-    text: 'With \(u = \arcsin x\): \(\left[x \arcsin x + \sqrt{1 - x^{2}}\right]_{0}^{1/2} = \frac{\pi}{12} + \frac{\sqrt{3}}{2} - 1 \approx 0.128\).'
+    text: In \(uv - \int v\,du\) with \(u = x\), \(v = \frac{1}{2}\sin 2x\), so \(g = v'\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -343,7 +356,6 @@ items:
     unit: null
     near:
     - value: '-9'
-      trap: lost-constant
       feedback: This drops the term \(f(x)\cos x\) at the two ends.
     - value: '-10'
       trap: parts-sign
@@ -383,7 +395,6 @@ items:
       trap: lost-constant
       feedback: This is \(e^{2} - 1\). With \(t = \sqrt{x}\), \(dx = 2t\,dt\), so the integrand in \(t\) is \(2t e^{t}\).
     - value: '29.556'
-      trap: lost-constant
       feedback: This is \(4e^{2}\), the term \(uv\) at the top. \(\int 2e^{t}\,dt\) is still to be subtracted.
   explanation:
   - type: paragraph
@@ -419,21 +430,18 @@ items:
       feedback: So they cannot be canceled as if they were one number.
     - id: b
       correct: false
-      trap: product-rule
       content:
       - type: paragraph
         text: Parts cannot be used when \(dv = dx\), since there is only one factor.
       feedback: It is the usual way to integrate \(\ln x\).
     - id: c
       correct: false
-      trap: product-rule
       content:
       - type: paragraph
-        text: \(u = \frac{1}{x}\) has no derivative at \(x = 0\), so parts fails on every interval.
-      feedback: On an interval without 0 the step is valid.
+        text: \(\frac{1}{x}\) is not defined at \(x = 0\), so the student's equation holds only on an interval without 0.
+      feedback: True, and on such an interval the equation is right as it stands. The error comes after it.
     - id: d
       correct: false
-      trap: lost-constant
       content:
       - type: paragraph
         text: \(uv\) is \(x \cdot \frac{1}{x} = 1\) only for \(x > 0\), so the 1 should be left out.
@@ -466,10 +474,8 @@ items:
     unit: null
     near:
     - value: '0.333'
-      trap: product-rule
       feedback: This is \(\frac{\left(\ln x\right)^{3}}{3}\). There is no factor \(\frac{1}{x}\), so the power rule does not apply.
     - value: '2.718'
-      trap: lost-constant
       feedback: This is \(uv\) alone. \(\int_{1}^{e} 2\ln x\,dx = 2\) is still to be subtracted.
     - value: '4.718'
       trap: parts-sign
@@ -485,7 +491,7 @@ items:
     hook: bc.u6_parts:s15
 - id: bc-u6-parts-s16
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 130
   tags:
     lo: []
@@ -511,13 +517,10 @@ items:
     unit: null
     near:
     - value: '12.5'
-      trap: product-rule
       feedback: This is \(\int_{0}^{3} f(x)\,dx\). The integral of the inverse is the rest of the rectangle.
     - value: '-12.5'
-      trap: lost-constant
       feedback: \(\left[x f(x)\right]_{0}^{3} = 21\) comes first, and the integral of \(f\) is taken from it.
     - value: '2.5'
-      trap: lost-constant
       feedback: The rectangle is \(3 \cdot 7 - 0 \cdot 2 = 21\), not \(3 \cdot 5\).
   explanation:
   - type: paragraph
@@ -530,7 +533,7 @@ items:
     hook: bc.u6_parts:s16
 - id: bc-u6-parts-s17
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 60
   tags:
     lo: []
@@ -559,13 +562,10 @@ items:
     unit: null
     near:
     - value: '7.389'
-      trap: lost-constant
       feedback: This is the value at 2. At 0 the function \(e^{x} f(x)\) is 3, not 0.
     - value: '-2'
-      trap: product-rule
       feedback: This is \(f(2) - f(0)\). The function differentiated is \(e^{x} f(x)\).
     - value: '10.389'
-      trap: parts-sign
       feedback: The value at 0 is subtracted, not added.
   explanation:
   - type: paragraph
@@ -622,10 +622,8 @@ items:
     unit: null
     near:
     - value: '-3'
-      trap: lost-constant
       feedback: This stops after two rounds. \(\int p'' F_2\) is still left, and it is \(\left[p'' F_3\right]_{0}^{1}\).
     - value: '15'
-      trap: lost-constant
       feedback: 'The last term is taken at both ends: \(2 \cdot 9 - 2 \cdot 2 = 14\).'
     - value: '27'
       trap: parts-sign
