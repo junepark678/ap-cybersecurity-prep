@@ -66,18 +66,15 @@ with the Reserved Font Name “Source”.
 ## Linux AppImage
 
 The x86-64 Linux AppImage bundles unmodified Alpine Linux packages including
-musl, WebKitGTK, GTK, GLib, Mesa, LLVM and their runtime dependencies. The AppImage
+musl, WebKitGTK, GTK, GLib, Mesa and their runtime dependencies. The AppImage
 contains the package versions, source recipe commits and licence declarations in
 `usr/share/doc/practice-exam/ALPINE-PACKAGES.tsv`, with the standard SPDX texts
 and package-supplied notices alongside it. The web and locked Rust crate notices
 are in `THIRD-PARTY-LICENSES.txt`. The program also links the Rust standard
 library 1.100.1 (MIT OR Apache-2.0, The Rust Project contributors), whose texts
-are in the same file. The native review and release checks are recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
-
-WebKitGTK links to Flite, the Carnegie Mellon speech synthesis library,
-distributed under BSD-4-Clause.
-
-This product includes software developed by Carnegie Mellon University.
+are in the same file. The files `libgallium-*.so` and `libflite*.so.1` in
+`usr/lib` hold no code of Mesa or Flite: they are empty libraries of this program
+with the names that other libraries link. The native review and release checks are recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
 
 ## AppImage runtime
 

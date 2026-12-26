@@ -33,12 +33,11 @@ const APPIMAGE = env.APPIMAGE_FILE;
 const KIT = env.KIT ?? '/kit';
 const OUT = env.OUT ?? '/out';
 const SESSION = env.SESSION_KIND ?? 'x11';   // x11 | wayland
-const RENDERER = env.PRACTICE_EXAM_RENDERER ?? '';
 const TITLE = 'Practice Exam';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const now = () => Number(process.hrtime.bigint() / 1000000n);
 
-const result = { distro: env.DISTRO, session: SESSION, renderer: RENDERER || 'default', checks: {}, timings: {}, notes: [] };
+const result = { distro: env.DISTRO, session: SESSION, checks: {}, timings: {}, notes: [] };
 const check = (name, pass, detail) => {
   result.checks[name] = { pass: Boolean(pass), ...(detail === undefined ? {} : { detail }) };
   console.log(`${pass ? 'ok  ' : 'FAIL'} ${name}${detail === undefined ? '' : ' ' + JSON.stringify(detail)}`);
@@ -255,11 +254,6 @@ async function userLaunch() {
       ['practice-exam', 'WebKitNetworkPr', 'WebKitWebProces'].every((name) => audit.processes.includes(name)), audit.processes);
     check('processes: no host library or executable code is mapped', audit.foreignCode.length === 0 && audit.mappedFiles > 100,
       { mappedFiles: audit.mappedFiles, foreign: audit.foreignCode });
-    result.llvmpipeThreads = processes.map((proc) => {
-      let count = 0;
-      try { for (const task of readdirSync(`/proc/${proc.pid}/task`)) if (readFileSync(`/proc/${proc.pid}/task/${task}/comm`, 'utf8').includes('llvmpipe')) count += 1; } catch { /* gone */ }
-      return `${proc.comm}:${count}`;
-    });
     const environ = readFileSync(`/proc/${processes.find((p) => p.comm === 'practice-exam').pid}/environ`, 'latin1').split('\0');
     check('environment: no LD_LIBRARY_PATH or LD_PRELOAD is exported', !environ.some((line) => /^LD_(LIBRARY_PATH|PRELOAD)=/.test(line)));
 
@@ -333,7 +327,7 @@ async function catalogueSession(client) {
     }
   } else {
     const { pass, cards } = await checkFixtureCards(client);
-    check('page: both fixture exams are listed', pass, cards);
+    check('page: the fixture exams are listed', pass, cards);
   }
 }
 
@@ -355,6 +349,9 @@ async function firstSession(client) {
   check('page: document title is Practice Exam', page.title === TITLE, page.title);
   await catalogueSession(client);
   check('page: vendored fonts are loaded', page.fonts.length > 0, page.fonts);
+  // No Mesa driver is shipped, so the shell must refuse WebGL (platform.rs). A
+  // view that offers it loses its web process here and fails what follows.
+  check('page: there is no WebGL', await client.execute(`return !document.createElement('canvas').getContext('webgl')`));
 
   // Keys typed at the display server (xdotool, XTEST) must reach a focused field.
   await client.execute(`const field = document.createElement('input'); field.id = 'apcy-matrix-field';

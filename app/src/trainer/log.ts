@@ -53,13 +53,14 @@ function readLine(raw: string): Line | null {
   return { id, dev, seq, t, type, v, raw } as Line;
 }
 
-export function parseSegment(text: string): Segment {
+/** `held` are lines that have been read before, by their bytes: such a line is not read again. */
+export function parseSegment(text: string, held?: ReadonlyMap<string, Line>): Segment {
   const parts = text.split('\n');
   const torn = parts.pop() !== '';
   const lines: Line[] = [];
   let bad = 0, newer = 0;
   for (const raw of parts) {
-    const line = readLine(raw);
+    const line = held?.get(raw) ?? readLine(raw);
     if (!line) bad++;
     else {
       lines.push(line);
@@ -86,12 +87,12 @@ export function mergeLines(groups: Iterable<readonly Line[]>): Line[] {
 
 export const nextStamp = (now: number, last: number): number => Math.max(now, last + 1);
 
-/** A whole private file; none is empty text. */
-export async function readPrivate(store: PrivateStore, path: string): Promise<string> {
+/** A private file from `from` to its end: all of it by default. No file is empty text. */
+export async function readPrivate(store: PrivateStore, path: string, from = 0): Promise<string> {
   let text = '';
   try {
     for (;;) {
-      const part = await store.read(path, text.length, CHUNK);
+      const part = await store.read(path, from + text.length, CHUNK);
       text += part.text;
       if (part.eof) return text;
     }

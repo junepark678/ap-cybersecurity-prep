@@ -6,6 +6,9 @@ import { checkFixtureCards } from './fixture-cards.mjs';
 const fixtures = [
   { id: 'fx-mini', title: 'Fixture exam, mini' },
   { id: 'fx-full', title: 'Fixture exam, full' },
+  { id: 'cyber/1/fx-paper4', title: 'Synthetic Paper Four' },
+  { id: 'cyber/1/fx-branch', title: 'Synthetic Branching Plan' },
+  { id: 'cyber/1/fx-math', title: 'Synthetic Math Notation' },
 ];
 
 function clientFor(fixtures) {
@@ -38,21 +41,21 @@ function clientFor(fixtures) {
   };
 }
 
-test('accepts the two visible fixture cards in ID and title order', async () => {
+test('accepts the visible fixture cards in ID and title order', async () => {
   const result = await checkFixtureCards(clientFor(fixtures));
   assert.deepEqual(result, { pass: true, cards: fixtures.map(({ id, title }) => [id, title]) });
 });
 
 test('rejects a hidden heading even when it still returns the right title', async () => {
   for (const hidden of [{ rects: [] }, { visible: false }]) {
-    const result = await checkFixtureCards(clientFor([{ ...fixtures[0], ...hidden }, fixtures[1]]));
+    const result = await checkFixtureCards(clientFor([{ ...fixtures[0], ...hidden }, ...fixtures.slice(1)]));
     assert.equal(result.pass, false);
     assert.equal(result.cards[0], null);
   }
 });
 
 test('rejects swapped fixture IDs with the correct titles', async () => {
-  const cards = [{ ...fixtures[0], id: fixtures[1].id }, { ...fixtures[1], id: fixtures[0].id }];
+  const cards = [{ ...fixtures[0], id: fixtures[1].id }, { ...fixtures[1], id: fixtures[0].id }, ...fixtures.slice(2)];
   assert.equal((await checkFixtureCards(clientFor(cards))).pass, false);
 });
 
