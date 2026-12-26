@@ -6,7 +6,8 @@ import { foldLearner } from './model';
 import { createNextUp, type NextUp, type SetChoice } from './next-up';
 import { createSetController, type SetController, type SetView } from './set';
 import { syntheticIndex } from './simulate/content';
-import type { TrainerEvent } from './types';
+import { findItem } from './picker';
+import type { Pick, TrainerEvent } from './types';
 
 const HOUR = 3_600_000, MINUTE = 60_000;
 const right = { kind: 'choice', given: 'a', ok: true } as const, wrong = { kind: 'choice', given: 'b', ok: false } as const;
@@ -227,6 +228,22 @@ describe('an interruption', () => {
     expect(phases).not.toContain('ended');
   });
 
+  it.each(['the question is flagged', 'another program is chosen'])('gives no entry to another question that takes its place after hours away: %s', async why => {
+    const { open, wait, log, of } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    await sets.type('c');
+    const { pick: { item, rev, skill } } = at(sets, 'question');
+    if (why === 'the question is flagged') await log.append({ type: 'flag', item, rev, reason: 'hide', on: true });
+    else await nextUp.open({ ...all, program: skill.startsWith('sat-rw') ? 'cy' : 'sat-rw' });
+    expect(at(sets, 'question')).toMatchObject({ text: 'c', pick: { item } });
+    await sets.setHidden(true);
+    wait(13 * HOUR);
+    await sets.setHidden(false);
+    expect(at(sets, 'question').pick.item).not.toBe(item);
+    expect(at(sets, 'question').text).toBe('');
+    expect(of('answer')).toEqual([]);
+  });
+
   it('holds an answer that cannot be saved until a retry does', async () => {
     const { open, log, of } = device();
     const { nextUp } = await open(), { sets } = nextUp;
@@ -328,8 +345,106 @@ describe('the choice', () => {
   });
 });
 
+describe('a question that cannot be asked any more while it is on screen', () => {
+  /** What the other device, or a pack that goes, does to the question of that skill. */
+  const changes = {
+    'its program is switched off': async ({ log, index }: ReturnType<typeof device>, { skill }: Pick) => {
+      await log.append({ type: 'prefs', programs: { [index.skills.find(({ id }) => id === skill)!.program]: { on: false } } });
+    },
+    'its pack is taken away': async ({ deps }: ReturnType<typeof device>, { item }: Pick) => {
+      deps.index = { ...deps.index, pools: Object.fromEntries(Object.entries(deps.index.pools).map(([id, pool]) => [id, pool.filter(entry => !item.startsWith(entry.id))])) };
+    },
+    'both, and it is flagged': async (all: ReturnType<typeof device>, pick: Pick) => {
+      await changes['its program is switched off'](all, pick);
+      await changes['its pack is taken away'](all, pick);
+      await all.log.append({ type: 'flag', item: pick.item, rev: pick.rev, reason: 'hide', on: true });
+    },
+  };
+  const cases = Object.keys(changes) as (keyof typeof changes)[];
+
+  it.each(cases)('is saved as it was shown, and the next one goes by the new rules: %s', async change => {
+    const made = device(), { nextUp } = await made.open(), { sets } = nextUp;
+    const { pick, plan } = at(sets, 'question'), d = findItem(made.index, pick.skill, pick.item)!.d;
+    await changes[change](made, pick);
+    expect(at(sets, 'question').pick).toEqual(pick);
+    await sets.check(right);
+    expect(at(sets, 'checked')).toMatchObject({ saved: 'saved', pick: { item: pick.item }, plan });
+    expect(made.of('answer')).toMatchObject([{ set: plan.set, item: pick.item, rev: pick.rev, skill: pick.skill, d, ok: true }]);
+    const next = nextUp.coming()!;
+    expect(next.item).not.toBe(pick.item);
+    if (change !== 'its pack is taken away') expect(next.skill.slice(0, 3)).not.toBe(pick.skill.slice(0, 3));
+    expect(await nextUp.close()).toBe('set');
+  });
+
+  it.each(cases)('holds for one that the button has named: %s', async change => {
+    const made = device(), { nextUp } = await made.open(), { sets } = nextUp;
+    await sets.check(right);
+    const named = nextUp.coming()!;
+    await changes[change](made, named);
+    await sets.next();
+    expect(at(sets, 'question').pick.item).toBe(named.item);
+    await sets.check(wrong);
+    expect(at(sets, 'checked').saved).toBe('saved');
+    expect(made.of('answer')).toMatchObject([{}, { item: named.item, rev: named.rev, n: 2 }]);
+  });
+});
+
 describe('a set that was chosen elsewhere', () => {
   const chosen: SetChoice = { mode: 'skill', minutes: 5, program: null, skills: ['bc-u3-chain'] };
+
+  /** Every answer counts, in the set that it was given in. */
+  function apart({ of, log, index }: ReturnType<typeof device>, modes: string[]) {
+    const starts = of('set_start'), answers = of('answer');
+    expect(starts.map(({ mode }) => mode)).toEqual(modes);
+    expect(new Set(starts.map(({ set }) => set)).size).toBe(modes.length);
+    expect(new Set(answers.map(({ set, n }) => `${set} ${n}`)).size).toBe(answers.length);
+    const { skills } = foldLearner(log.lines(), index);
+    expect([...skills.values()].reduce((sum, { n }) => sum + n, 0)).toBe(answers.length);
+  }
+  const ways: [string, (skill: string) => SetChoice, 'ask'?][] = [
+    ['the practice of its skill', skill => ({ ...chosen, skills: [skill] })],
+    ['a few chosen skills', skill => ({ ...all, skills: [skill, 'bc-u3-chain', 'cy-3-4'] })],
+    ['a timed set', () => all],
+    ['a placement', () => ({ mode: 'placement', minutes: 5, program: 'cy', skills: [] })],
+    ['a focus session', skill => ({ mode: 'focus', minutes: 15, program: null, skills: [skill] })],
+    ['the quick checks of a sheet', skill => ({ ...chosen, skills: [skill] }), 'ask'],
+  ];
+
+  it.each(ways.flatMap(way => (['left', 'done', 'restarted'] as const).map(end => [way[0], end, way] as const)))('leaves the waiting question a set of its own: %s, %s', async (_, end, [, choice, ask]) => {
+    const made = device(), { open, wait } = made, { engine, nextUp } = await open();
+    const { pick, plan } = at(nextUp.sets, 'question'), elsewhere = choice(pick.skill);
+    await nextUp.sets.setHidden(true);
+    // As its page does, which loads the first question ahead.
+    engine.ahead(elsewhere);
+    expect(await engine.start(elsewhere, ask && [{ ask: pick.item, skill: pick.skill }])).toBe(true);
+    await engine.setHidden(false);
+    await engine.check(wrong);
+    if (end === 'done') {
+      wait(MINUTE);
+      await engine.end();
+    }
+    await engine.setHidden(true);
+    const back = end === 'restarted' ? (await open()).nextUp : nextUp;
+    await back.open(all);
+    await back.sets.setHidden(false);
+    // A timed set that is still open is Next up's to go on with, from the answer that is on screen.
+    if (back.sets.view().phase === 'checked') await back.sets.next();
+    await back.sets.check(right);
+    const last = at(back.sets, 'checked');
+    expect(last.saved).toBe('saved');
+    apart(made, elsewhere.mode === 'quick' && last.n === 2 ? ['quick'] : [elsewhere.mode, 'quick']);
+    // Nobody asked it elsewhere, so it is the question that waited, under the id that it had.
+    if (elsewhere.mode === 'placement') expect(last).toMatchObject({ pick: { item: pick.item }, plan });
+  });
+
+  it('takes a new id where the log knows the one of the waiting question', async () => {
+    const made = device(), { nextUp: { sets } } = await made.open();
+    await made.log.append({ type: 'set_start', ...at(sets, 'question').plan });
+    await sets.check(right);
+    expect(at(sets, 'checked').saved).toBe('saved');
+    apart(made, ['quick', 'quick']);
+  });
+
   it('is named and stays open until the first answer', async () => {
     const { open, of } = device();
     const { engine, nextUp } = await open();

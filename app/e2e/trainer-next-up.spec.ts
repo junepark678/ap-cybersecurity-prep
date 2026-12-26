@@ -591,6 +591,28 @@ test('a set of one skill keeps its end and its summary, and that leads back', as
   await expect(notice(page)).not.toContainText('is still open.');
 });
 
+test('a question that waited while its skill was practised elsewhere begins a set of its own', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { files: [], kept: about('cy-1-1') });
+  await page.goto(address(appUrl, 'phone'));
+  await button(page, `${nextText.start} ${nextText.startHolds}`).click();
+  const { skill, words } = await question(page);
+  await way(page, trainerText.skills).click();
+  await page.getByRole('button', { name: new RegExp(skill) }).first().click();
+  await button(page, skillsText.practise).click();
+  await miss(page);
+  await button(page, setText.leave).click();
+  await way(page, trainerText.start).click();
+  expect((await question(page)).words, 'that one has its answer').not.toBe(words);
+  await enter(page);
+  await check(page);
+  const answers = await own(page, 'answer'), sets = await own(page, 'set_start');
+  expect(sets.map(({ mode }) => mode)).toEqual(['skill', 'quick']);
+  expect(answers.map(({ set, n }) => [set, n])).toEqual(sets.map(({ set }) => [set, 1]));
+  expect(sets[0].set).not.toBe(sets[1].set);
+  await expect(page.locator('.TrainerExplanation__skill')).toHaveText(/^2 today/);
+});
+
 test('what sync brings does not change the question on screen', async ({ page, appUrl }) => {
   await page.setViewportSize({ width: 412, height: 915 });
   await device(page, { state: 'ready' });
