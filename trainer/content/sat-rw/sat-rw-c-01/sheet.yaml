@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-c-01
-rev: 2
+rev: 3
 title: Words in Context
 minutes: 5
 key_idea:
@@ -15,7 +15,7 @@ worked:
       - type: paragraph
         text: "The new bus schedule was meant to simplify the morning commute. Riders, however, found it so ______ that many began coming to the stop twenty minutes early, just in case."
       - type: paragraph
-        text: "Which choice best completes the text?"
+        text: "Which word or phrase best fits the blank?"
       - type: paragraph
         text: "1. detailed"
       - type: paragraph
@@ -38,7 +38,7 @@ worked:
       - type: paragraph
         text: "The editor’s changes were slight, but they were not idle: each one removed a word the author had used twice in a sentence."
       - type: paragraph
-        text: "As used in the text, “idle” most nearly means:"
+        text: "What does the word “idle” mean in the text?"
       - type: paragraph
         text: "1. lazy"
       - type: paragraph
@@ -61,7 +61,7 @@ more:
       - type: paragraph
         text: "Our librarian’s hand is wonderfully ______: children who are only just learning to read can make out every word on her shelf labels."
       - type: paragraph
-        text: "Which choice best completes the text?"
+        text: "Which word or phrase best fits the blank?"
       - type: paragraph
         text: "1. elaborate"
       - type: paragraph
@@ -83,7 +83,7 @@ more:
       - type: paragraph
         text: "By the third rehearsal the director’s notes had grown short. She mentioned the late entrance once and moved on, having no wish to labor a point that the actors had plainly taken."
       - type: paragraph
-        text: "As used in the text, “labor” most nearly means:"
+        text: "What does the word “labor” mean in the text?"
       - type: paragraph
         text: "1. work hard for"
       - type: paragraph
@@ -105,7 +105,7 @@ more:
       - type: paragraph
         text: "The inspector wrote that the rope of the playground swing was damaged. It was, but consider what she found. Of its three strands two had parted, and the third was down to a few threads that a child of four could have broken with one good push. Her word was, if anything, ______."
       - type: paragraph
-        text: "Which choice best completes the text?"
+        text: "Which word or phrase best fits the blank?"
       - type: paragraph
         text: "1. charitable"
       - type: paragraph
@@ -129,7 +129,7 @@ more:
       - type: paragraph
         text: "Becalmed far from any port with a single small can of lamp oil, the old sailor husbanded it: the lamp was lit for a few minutes at supper and put out before the plate was cleared."
       - type: paragraph
-        text: "As used in the text, “husbanded” most nearly means:"
+        text: "What does the word “husbanded” mean in the text?"
       - type: paragraph
         text: "1. hid away"
       - type: paragraph

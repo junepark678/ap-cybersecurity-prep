@@ -20,12 +20,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s02
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A parks office took away most of the litter bins along a forest trail and braced for a mess. Instead, the trail grew cleaner. Walkers who found no bin carried their wrappers home. Gone, too, were the heaped bins that had seemed to invite people to balance one more cup on top, where the next gust would take it."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -56,12 +56,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s04
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The summer we moved to the valley, I hated the freight train that rumbled through it at two each morning. I lay awake resenting it before it came and long after it had gone. By February I was still waking at two. Now, though, it was on the nights when the train ran late that I could not settle, and I did not drop off again until I had heard it go by."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -74,12 +74,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s05
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A year after one company let half of its staff work from home, a survey asked every one of them about the people they worked with. Those now working remotely reported knowing their own teammates as well as office employees did, and they traded about as many messages with them. Where they lagged was in contact with people in other departments: the sort of acquaintance that is picked up in hallways and lunch lines and is seldom arranged on purpose."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -92,12 +92,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s06
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A river crossing flat ground seldom runs straight for long. Water rounding a bend moves faster along the outer side, where it eats into the bank, and slower along the inner side, where it drops sand. The bend therefore swings wider year by year, until its two ends come close together. Then, often during a flood, the river breaks through the narrow neck of dry land and takes the shorter way, leaving the old loop behind as a curved lake."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -110,12 +110,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s07
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "My father repairs things that are not worth repairing. As a child I put this down to stinginess; later, earning money of my own and replacing whatever broke, I thought it a poor use of his evenings. Last month I watched him spend two hours on a toaster that could have been replaced for the price of a takeout dinner. He hummed the whole time. I would still have bought a new one. But I can no longer call those two hours wasted."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -128,12 +128,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s08
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "People hoping to tame floods have lately taken an interest in beavers. In a small upland stream the interest is well placed: behind a string of dams, storm water spreads out and soaks into the ground, and the peak reaches the village below hours later and lower. Yet ponds can take in only what they have room for. After weeks of rain they are already full, and water spills over the dams almost as fast as it arrives. A town that builds its flood plans around beavers is counting on the weather to leave the ponds some space."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -146,12 +146,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s09
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A school district gave every pupil a free city bus pass in the hope of cutting lateness. Lateness hardly changed, since most latecomers lived close enough to walk. What did change came after the last bell. Attendance at clubs rose, chiefly among pupils from the far edge of the district, who until then had had to leave at once to catch the only free school bus home. The district has not yet decided whether to pay for the passes again next year."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -182,12 +182,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s11
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "All that August my cousin Tilde made me practice her whistle, two notes up and one sliding down, while I counted the minutes until she would give up on me. She did not give up. By the last week I was whistling it at the dog, at the kettle and at my own reflection, and on the train home I did it twice for a stranger who had certainly not asked."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -200,12 +200,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s12
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Cork is the outer bark of the cork oak, and unlike most bark it can be taken from a living tree. In summer, workers cut into it with hatchets and lift it away in great curved sheets, taking care not to wound the thin living layer underneath. That layer then builds new cork. About nine years later the sheets are thick enough to cut again, and a well-treated tree may be harvested in this way for more than a century."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -254,12 +254,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s15
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A district moved the first bell at its high schools from half past seven to half past eight, chiefly so that students would arrive better rested. Surveys suggest that they do now sleep somewhat longer. The more striking change, though, appears in the records of the elementary schools, which share the same buses and had to start earlier to make room. Some parents had predicted yawning, tardy children. Teachers report no more dozing than before, and late arrivals have fallen by a third, perhaps because many working parents can now see their children onto the bus."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -272,12 +272,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s16
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Visitors to our quilting circle are told that we sew one square the wrong way round on purpose, out of humility, since only God makes perfect things. Some of the older women say this and mean it. I have sewn beside them for twenty years, however, and I notice that the wrong square generally turns up in quilts finished late, by tired hands, and that its humble purpose tends to be announced just after someone else has pointed it out."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -290,12 +290,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s17
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A sourdough starter is a paste of flour and water in which wild yeasts and bacteria live together. On a warm kitchen shelf they feed so quickly that the paste must be refreshed every day, with part of it thrown out and new flour stirred in, or they exhaust their food and weaken. In a refrigerator they slow almost to a halt, and a weekly feeding will do. The price of that convenience is time: a chilled starter generally needs a day or two of warmth and meals before it can raise a loaf well."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -326,12 +326,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s19
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For thirty years Oona held her choir with the tips of her fingers: a lifted thumb, and forty people breathed together. Since her shoulder failed she has sat among the altos and left the beat to a committee of nods and glances. Entrances are ragged now, and the slow pieces hurry. She winces, and last week her hand was halfway up before she caught it. Yet when the evening hymn was over she stayed in her seat, turned toward the woman beside her, whose low, rough voice she had never once picked out from the front, and asked whether they might sing it again."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -344,12 +344,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s20
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The shared tool shed on Linnet Row is often praised as a way of saving money, and for the households that joined with bare cupboards it plainly is one: a drill borrowed twice a year costs them a few coins in dues instead of the price of a drill. Those who already owned most of what they needed pay the same dues for the odd loan of a ladder, and several would come out ahead by buying one. Almost all of them have stayed. Ask why, and they talk less of ladders than of the half hour on a neighbor’s step that goes with returning one."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -362,12 +362,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s21
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Salt makers on warm coasts let the sea do most of their carrying and the weather most of their boiling. At high tide, seawater runs through a gate into a wide, shallow pond, where sun and wind begin to dry it. The thickened brine is then led into smaller and shallower pans. There it dries further until crystals form on the bottom, and workers rake them into heaps before rain can wash the harvest away."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -380,12 +380,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s22
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "I had agreed to lead the Saturday tour only because nobody else would, and I spent the week before it dreading the questions. The first one came from a small boy who wanted to know whether the stuffed badger had had a name. I had no idea. We made one up together, the others joined in, and by the second floor I was slowing down at every case in the hope that somebody would ask me something."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -416,12 +416,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s24
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A spring fire leaves a prairie black and bare from one horizon to the other. What has burned is chiefly last year’s dead growth, which had lain in a thick mat that shaded the ground and kept it cold. The living parts of most prairie grasses sit below the surface, out of the flames’ reach. Within weeks the bare dark soil has soaked up the sun, and the new shoots often stand taller and thicker than on land that did not burn."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -434,12 +434,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s25
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A market association put up a board listing what each stall charged for a dozen eggs, expecting shoppers to flock to the cheapest sellers and force the others to come down. The dearer stalls did lower their prices. What had not been foreseen was that several of the cheapest raised theirs, having learned for the first time how far below their neighbors they stood. A month later the prices clustered closely around a figure not far from the old average."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -452,12 +452,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s26
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "My grandfather told me to keep a garden notebook and to write down, above all, what died. Successes, he said, teach nothing, because one never knows which of twenty things caused them. I have obeyed him for years, and the pages on blighted tomatoes and drowned lavender have certainly saved me money. Still, when I want to know when to sow beans, it is a cheerful line about a good crop, entered one May against his advice, that I turn to."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -470,12 +470,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s27
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Every few years, thousands of people are asked to write down everything they eat for a week and send in the record. No one supposes that the pages show what was truly eaten: snacks go unrecorded, portions shrink on paper and the week of the survey is often a virtuous one. Researchers use the diaries all the same. Because these lapses are much alike from one survey to the next, a food that turns up half as often as it did ten years ago has very likely lost ground, even if nobody can say how much of it is eaten."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -506,12 +506,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s29
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The membership rolls of one city’s weavers’ guild enter a widow not as a master but as the holder of her late husband’s shop until a son should come of age. Read by themselves, the rolls suggest a caretaker, someone who kept the looms warm. The guild’s other books tell us what these caretakers did. They took on apprentices under their own names, were fined for faulty cloth, sued suppliers and, in several cases, ran the shop for twenty years after the son was grown."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -524,12 +524,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s30
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A desert dune can creep many meters in a year without any grain of sand making the journey with it. Wind rolls and bounces grains up the long, gentle slope that faces it. At the crest they drop into still air and slide down the steep face on the far side, where later arrivals soon bury them. There they rest, perhaps for years, while the dune passes over them, until the windward slope reaches the spot and uncovers them to be blown up and over once more."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -542,12 +542,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s31
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "All July my neighbor left zucchini on my step, and all July I smuggled them into other people’s cars. This morning the step was bare. I checked it twice, and then I walked next door to ask whether anything was wrong with the plants."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -596,12 +596,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s34
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Larger fish on a reef will hold still, mouths open, while a small striped wrasse picks the parasites from their skin and gills. It is a favorite example of cooperation, and the client does come away cleaner. The cleaner, however, would rather eat the client’s protective slime than its parasites, and now and then it takes a bite of that instead. The client flinches and may swim off to a rival station. The partnership holds, it seems, less through goodwill than because a cheated customer can leave."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -632,12 +632,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s36
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When a city fitted its crossings with timers that count down the seconds left to walk, the aim was to keep people from being caught halfway. In that it succeeded: fewer pedestrians were still in the road when the light changed. Cameras showed something else as well. Some drivers approaching on the green could read the timers too, and those who saw only two or three seconds remaining tended to speed up. A sign meant for people on foot had been telling people in cars how long they had."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -650,12 +650,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s37
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For centuries much of Europe wrote with an ink that began with a growth on oak leaves and twigs, a hard little ball the tree forms around the egg of a wasp. Crushed and soaked, these galls yield a brownish liquor rich in tannins. Adding an iron salt turns it dark, and a little gum keeps the particles from settling. The ink goes onto the page rather pale. Over the next hours the air works on the iron, and the letters deepen to black."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -686,12 +686,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s39
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For nine years Ilan carried the last stanza of a dead friend’s poem from one notebook to the next, certain that the English for it existed and that he had only to deserve it. He has stopped looking. The book goes to the printer in spring with four stanzas in two languages and the fifth in one, facing a white page. The publisher proposed a note to account for the gap, and Ilan returned the proofs without writing it. At readings now he gives the fifth stanza as she wrote it, in his poor accent, and goes on to thank the audience."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -704,12 +704,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s40
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Towns that rent goats to clear overgrown land like to say that the animals do the work of a crew with cutters. On a steep bank choked with bramble they do better than that, going where no machine can stand and costing less than the men on ropes who would replace them. A goat does not know which plants the town wants gone, though. On one hillside the herd stripped the young oaks planted the year before as cheerfully as the bramble around them, and left a tall invasive reed it disliked standing alone."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -758,12 +758,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s43
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A kite stays up because three pulls on it cancel one another. Its face is held at a slant to the wind, so that the moving air, turned downward as it strikes, pushes the kite up and away. The kite’s own weight drags it down. The string holds it back and down toward the hand that flies it. While these balance, the kite hangs almost still. Let the wind drop, and the upward push weakens until weight and string win."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -776,12 +776,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s44
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When a desert town agreed to shield its street lamps and turn down the brightest of them, it did so for the sake of the observatory on the ridge, whose astronomers had been losing faint stars in the glow. Some residents grumbled that they were being asked to stumble about for science. The lamps now throw their light down onto the pavement instead of out in every direction, and the complaints that reach the council are of a different kind: people want to know why the lamp by the clinic, not yet changed, still shines into their bedrooms."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -812,12 +812,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s46
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Milo had been promised snow for so long that when it came, at the end of his first northern winter, he was offended by it: a thin gray slush that soaked his shoes and looked nothing like the drifts in his books. He refused to go out. Later, from the window, he noticed that the flakes passing under the street lamp did not all fall. Some rose. He went for his wet shoes, and he was still standing under the lamp, face up, when his mother called him a second time."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -830,12 +830,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s47
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "People who miss the post like to say that a letter was better for taking a week to arrive, since the writer, knowing no quick correction was possible, weighed each line. There is something in this where the matter was a grief, a quarrel or a proposal, which a day’s reflection seldom harms. But most letters ever written asked when the cart would come or whether the money had arrived. For these the week was no discipline at all. It was simply a week, during which the sender did not know."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -866,12 +866,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s49
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For three centuries one mountain village rang its bell at dusk so that anyone still out on the slopes could find the way home, and the households took the duty in turn. Paved roads and lit windows long ago left the bell with nothing to guide, and a council proposed to end the rota. It was the oldest residents who objected, and not out of any love of the sound. The rota, they pointed out, brought every household to its neighbor’s door once a month to hand on the key, and some of those doors had no other caller."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -884,12 +884,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s50
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A heat pump does not make heat by burning anything. It moves heat from the outdoor air into the house, and so delivers several units of warmth for each unit of electricity it uses, which is why it is often recommended as a straight replacement for an old furnace. The figure assumes that the pump may run gently, supplying lukewarm water to large radiators. A leaky house with small radiators demands water nearly scalding, and to supply it the pump must labor so hard that much of its advantage goes. In such a house the walls and windows are the place to begin."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -902,12 +902,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s51
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The town library lends seeds as it lends books, with the difference that what comes back is never what went out. A borrower takes a packet of beans in April, grows them, eats most of the crop and lets a few pods dry on the vine, and in October returns a jar of their children. Plants that sulked in the valley’s short summer leave few descendants in those jars, while the ones that ripened early leave many. After a dozen seasons of this, the librarians say, the beans on the shelf are not quite the beans they bought."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -920,12 +920,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s52
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Turn a full bottle upside down and the ink pours; a fountain pen held the same way downward merely writes. Beneath the nib lies the feed, a ridged bar cut with narrow channels. Ink creeps along them as water creeps into a cloth, but it cannot leave the reservoir unless something takes its place. So, as a line is drawn and ink is pulled onto the paper, small bubbles of air slip back up a neighboring channel. The pen gives ink only as fast as it takes in air, and it takes in air only as ink is used."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -938,12 +938,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s53
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In her first season Ottilie made fun of the old stagehands for leaving one bare bulb burning in the empty theater, a light, they said, for whatever performed there after hours. She pointed out that it merely stopped people falling into the orchestra pit. That is still what she tells new apprentices. But on the closing night of her tenth year, when the bulb blew, she drove back across town at one in the morning to replace it, although no one would be in the building for a month."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -956,12 +956,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s54
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The city laid out its pocket parks on empty lots with children in mind: a patch of rubber matting, two swings and a bench for a parent. Where a lot faced a row of family houses, things went much as drawn. Elsewhere the swings hang still from morning to night. An observer who sits there through an afternoon sees the bench taken in turns by a night nurse eating, two old men with a chessboard and a courier charging a telephone, none of whom had anywhere nearby to sit before."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1028,12 +1028,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s58
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A primary school set up a compost heap so that lunch scraps would feed the garden instead of the landfill. Pupils took turns emptying the bucket and weighing it. Within a term the garden had less compost than planned, for an odd reason: children who had to carry the scraps, and read the number on the scale, had begun leaving much less food on their plates."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1064,12 +1064,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s60
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Some sea anemones in tide pools multiply without eggs. The animal begins to creep in two directions at once, one side of its base gripping the rock to the left and the other to the right. The column above is drawn out, a furrow deepens down its middle and at last the tissue parts. Each half rounds up, closes its wound and regrows what it lacks, so that within weeks two anemones with the same inheritance sit side by side. A rock covered in them may be, in this sense, one individual many times over."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1100,12 +1100,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s62
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Mira plays the triangle in the town orchestra, and friends assume she has the easy seat. In the slow movement of tonight’s symphony she strikes it four times. For the other eleven minutes she counts silent bars while sixty people play around her, and she cannot drift off: the first stroke comes alone, on a beat nobody will give her, and a late one cannot be taken back."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1136,12 +1136,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s64
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "An animal shelter used to ask new volunteers to come “whenever you can.” Hundreds signed up, and on most mornings a handful appeared. This year the form asks each person to pick one weekly hour or not to sign up at all. The list is now less than half as long, and some staff miss the old one, which looked so well in reports. The dogs, however, are being walked: nearly everyone who chose an hour turns up for it."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1154,12 +1154,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s65
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A hummingbird burns fuel so fast that a cold night could drain it before morning. Many species escape this by letting their body temperature fall far below its daytime level, a state called torpor, which saves a large share of the night’s energy. The saving has a price. A torpid bird cannot fly off at once; it may need many minutes of shivering to warm up, and a cat or snake that finds it meanwhile meets little resistance."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1172,12 +1172,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s66
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Ask my neighbor Delia the way to the clinic and she will tell you to go left where the feed store was, straight past the big elm that came down in the ice storm, and right at Harmon’s, which has been a bank for ten years. Newcomers thank her and then consult their telephones. The people who grew up here simply set off. When she speaks of the town she means all of it, the part that is gone included, and they can still see it too."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1208,12 +1208,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s68
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Banks that replace a separate line at each window with one line feeding all of them are sometimes thought to have made service faster. The tellers work no quicker, and when every window stays busy the average wait comes out much the same. What the single line removes is the sight of someone who arrived after you being served first because they happened to pick the luckier line. Customers describe the new arrangement as shorter, and they are wrong about the minutes. They are not wrong that something has improved, unless one holds that a wait is only its length."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1226,12 +1226,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s69
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Campers beside a lake often remark that voices from the far shore come through far more clearly at night, and they put it down to the quiet. There is something in that. But sound also travels faster in warm air than in cool. On a still evening the water chills the air just above it while the air higher up stays warm, so that sound setting off upward is bent back down toward the surface instead of escaping into the sky. On a night when a breeze too faint to be heard stirs the layers together, the far voices fade."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1244,12 +1244,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s70
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For two years Rafe let his daughter believe that he was letting her win at chess. When she took his queen he would nod, as though he had left it there for her, and say she was coming along. The fiction cost him nothing while it was true. It grew harder to keep up in the spring, when she began to take pieces he had very much meant to hold on to. Last night she beat him in nineteen moves. He looked at the board for some time, and then he asked her, in a voice he had not used with her before, what he ought to have done."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1316,12 +1316,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s74
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "My uncle Ferdie has been, for a few weeks each, a beekeeper, a maker of chairs and a student of Portuguese. The chair has three legs. I used to count these against him, as the family does. But watch him in the first week of anything, reading at breakfast, ringing strangers with questions, walking faster. He is not failing to finish. He has found the part of a thing that he likes, which is the beginning, and he goes back to it as often as he can."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1334,12 +1334,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s75
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The cellist Anneke Roos has said that she plays the slow dances more slowly at seventy-eight because she hears more in them now. Reviewers of her new recording have politely doubted this; old fingers, they suggest, are simply stiff. The trouble with that idea is the quick dances. Stiff fingers would spoil those first, yet she takes them as fast as she did at thirty, with every note in place."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1370,12 +1370,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s77
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A primary school took out its climbing frame and gave the children crates, planks and lengths of rope instead. The teachers on playground duty do not agree about the result. One points to the bridges and shops that appear and vanish, and to children who once stood about and now lead building crews. Another points to the quarrels over the longest plank, which are new and frequent. Both, it turns out, are describing the same children on the same afternoons, and neither wants the frame back."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1388,12 +1388,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s78
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "An archerfish knocks insects off overhanging leaves with a jet of water from its mouth. Light bends where water meets air, so an insect is not quite where it appears to be from below, and the fish must allow for this. It is tempting to call the whole performance inborn, since even young fish spit. Their first shots at a moving target go wide, however. They improve with practice, and a fish that has only watched a skilled neighbor does better on its first tries than one that has watched nothing."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1406,12 +1406,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s79
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A line of signal towers could pass a short message from the coast to the capital in under an hour, while a rider needed two days, and ministers who had seen it work spoke of doing away with couriers. Yet the towers’ signal arms had to be seen to be read, and morning mist in one valley could halt a dispatch for hours. The couriers were kept, and urgent orders often went by both."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1460,12 +1460,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s82
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In some forests, cicadas of one kind spend years underground and then come up all together, in numbers so large that the ground seems to move. Birds and squirrels gorge on them until they can eat no more. Millions of cicadas are still left over to mate and lay eggs. A cicada that came up alone, in some other year, would likely be eaten at once."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1478,12 +1478,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s83
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Children in village schools once worked their sums and copied their letters on slates, since paper was dear. A slate could be wiped with a sleeve and used again for years. That thrift suited parents and teachers well. It suits historians badly. The neat copybooks that survive were mostly written for show, at the end of a term, and the thousands of crooked, half-right attempts through which the pupils actually learned went back onto the sleeve."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1496,12 +1496,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s84
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Water that seeps into a crack in a rock swells as it freezes and can force the crack wider. One might expect the coldest places to suffer most. But a single freeze does its work once and then merely holds. To do more, the ice must thaw, let fresh water run deeper into the widened gap and freeze again. A cliff that hovers about the freezing point, thawing by day and freezing by night, may therefore shed more stone in a year than one that stays frozen from autumn to spring."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1532,12 +1532,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s86
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When our mother moved into the small apartment, my sister wanted the button tin sorted properly: horn in one pile, shell in another, the plastic thrown away. I kept holding up buttons and saying that this one was from the green coat, or that one from a school blazer. She said at that rate we would be there until June. We were there, as it happens, until after midnight, and somewhere in the third hour she picked a cheap red one out of the discard pile, said nothing and put it in her pocket."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1550,12 +1550,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s87
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A slime mold, which has no brain, can be set in a maze with food at two places. It spreads through every passage, then shrinks from the dead ends and thickens along a short route. Laid among food placed like towns on a map, it draws something like the roads between them. Run the same layout again, and it may settle on a somewhat longer web than before."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1568,12 +1568,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s88
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In the old quarter a blind window, a frame filled with brick, is commonly read as the mark of a householder who would rather sit in the dark than pay the window tax. The tax was real, and parish accounts record owners stopping up lights to fall below a higher rate. But builders also put blind windows into new houses where a chimney ran behind the wall, so that the front would stay evenly spaced, and several rows with such windows went up decades after the tax was gone. From the sidewalk the two kinds look alike."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1586,12 +1586,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s89
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A café set out two tip jars labeled “cats” and “dogs,” so that a coin cast a vote. Tips rose sharply in the first week, and the owner concluded that people like to be asked their opinion. By the sixth week the two jars together held no more than the old single jar had. When she switched the labels to “mountains” and “sea,” the coins came back, for a while."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1604,12 +1604,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s90
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The timetable gives the last bus no time to wait at the mill gate, and Dorota, who has been written up for it once, does not wait. She does, however, take the bend before the gate very slowly on Wednesdays and Fridays, when the old presser’s shift runs late, and she has been known to find something wrong with her mirror just past the stop. She will tell you that rules are rules, and that she would no more hold a bus for one man than for the mayor. She has not had a clear view in that mirror since April."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1640,12 +1640,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s92
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When the new college lawns were laid, the planners put in no paths at all. They waited through one winter and then looked at where the grass had been worn to mud. Students had cut a diagonal from the library to the dining hall and curved around a low wet corner. In spring the planners paved what they saw, and little new wearing has appeared since."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1694,12 +1694,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s95
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Asked in court when a boundary stone had been moved, the villagers seldom gave a year. One said it was the summer the church roof was leaded; another, two harvests before the great flood; a third, when her eldest was still carried. The judges did not treat this as ignorance. By asking a few neighbors what else had happened, they could set the events in order and often fix a date more firmly than one person’s memory of a number would have done."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1730,12 +1730,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s97
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Swahili took its word for a book, kitabu, from Arabic, where the first syllable is simply part of the word. In Swahili, though, many nouns begin with ki- in the singular and swap it for vi- in the plural: one chair is kiti, several are viti. Speakers heard the same opening in the new word and treated it alike. More than one book is vitabu, a form that Arabic never supplied."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1748,12 +1748,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s98
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Old Matthias is teaching the boy from next door to graft pear trees, though the boy’s family will move away at the end of the summer and pears grafted now will not fruit for five years. Matthias knows both things. He is particular about the angle of the cut and impatient with sloppy binding, as though something depended on it. When the boy asked who would pick the pears, Matthias said that whoever was hungry would, and showed him again how to seal the wound. The boy has begun practicing on willow, which grows, he has noticed, almost everywhere."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1766,12 +1766,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s99
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Insurance companies once nailed metal plaques to the houses they covered and kept fire crews of their own. It is often told that a crew arriving at a burning house with no plaque, or with a rival’s, would fold its arms and watch. The story is hard to square with the companies’ own books. Fire in a crowded street does not respect who has paid whom, and the ledgers show crews being paid for work at uninsured addresses beside insured ones. Whatever a crew may once have done at a lone house in a field, in town it had good reason to put water on nearly any flame."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1802,12 +1802,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s101
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The four of us dropped our chore schedule in October on the theory that adults would simply do what needed doing. For about a week they did. Since then the kitchen has been cleaned almost entirely by Priya, who notices crumbs sooner than anyone else can bring themselves to, and who on Sunday night got out a ruler and began drawing columns."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1838,12 +1838,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s103
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The rim of a tropical pitcher plant is famous as a trap: ants step onto it and slide into the pool below. Yet on a dry afternoon the same rim gives good footing, and ants stroll about on it, drink the nectar and leave. This looks like a wasted chance. But an ant that gets home fed lays a scent trail and returns with many nestmates. When rain or evening damp then makes the rim slick, there is a crowd on it, and they go in together."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1874,12 +1874,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s105
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Mrs. Adeyemi sorts every letter in the valley and knows who gets lawyers’ envelopes, who gets nothing and who has begun to write to someone in the city. People ask her things at the counter, sidelong. She answers about the weather, at length and with real interest, until they give up. It has not made her popular with the curious. It is, however, to her counter that people bring the parcel they do not want anyone to hear of."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1892,12 +1892,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s106
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In 1967 Sweden moved its traffic from the left side of the road to the right. New road signs could be put up in advance and kept under black plastic, and drivers could be prepared for months. The change of sides itself could not be spread out, for a district that switched early would have sent its drivers head-on into those next door. So early one September morning the whole country’s traffic stopped, crossed over and started again."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1910,12 +1910,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s107
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Builders speak of concrete “drying,” and a newly poured path does look like mud waiting to harden in the sun. The hardening is really a chemical reaction between cement and water, which binds the mix as it goes and continues for weeks. Water that evaporates early is water the reaction never gets, and that leaves the surface weak and apt to crumble into dust. So the mason covers the slab with wet cloth or sprinkles it, and in a hot wind works harder to keep it damp than to finish it. A path that looks dry soonest is not the one to envy."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1946,12 +1946,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s109
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For three hundred nights Bartholomew has played the porter who carries a trunk across the stage in the second act and says, “Careful with the corner.” Younger actors treat such parts as a wait for better ones. He did too, for the first month. Since then the trunk has been heavier or lighter according to the porter’s knees, the corner more or less precious, and once, after the porter had evidently had bad news, barely worth the warning. No one in the audience has remarked on any of it. He arrives an hour early to think about it."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1964,12 +1964,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s110
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A water utility wanted more households to use its leak alerts. For years it invited them to sign up, and about one in twelve did. Last year it signed everyone up and let them cancel, and nine in ten remain. The utility’s annual report calls this a tenfold rise in engagement. Its own figures show that the share of alerts opened, which had been high among those who once asked for them, is now very low, and that the number of leaks promptly repaired has grown only a little. Most people, it seems, did not cancel what they had never much noticed."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2018,12 +2018,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s113
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For a year after my mother died I tried to make her lentil soup. I had her pot and her spoon, and I rang two aunts, who contradicted each other. Mine was always wrong, too thick or too sharp. Somewhere along the way I started putting in a squeeze of orange, which she would never have done. My daughter, who was three when her grandmother died, asks for it by my name."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2072,12 +2072,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s116
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The city forbade anyone below a certain rank to wear fur at the collar. It forbade this again nine years later, and three times more before the century was out, each time with a higher fine and a longer list of furs, including some that the first law had not thought of. A reader of any one of these laws might picture a city where tradesmen went bare at the neck. A reader of all five is likely to picture something else."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2090,12 +2090,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s117
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On a summer evening a male firefly flashes a pattern peculiar to his species, and a female of his kind, waiting in the grass, answers after a set delay. The code lets partners find each other among several species flashing at once. Its very exactness can be turned against him. Females of certain larger fireflies can produce the replies of other species. A male who sees the right answer at the right interval flies down to it and is eaten. Being careful about the signal does not help him, for the signal is right."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2108,12 +2108,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s118
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In a village where few could read, the weekly newspaper came to the forge, and the smith’s eldest daughter read it aloud on Friday evenings. Through that one voice, people who could not spell their names came to have opinions about tariffs and about a war across the sea. It is pleasant to call this a window on the world. The reader, however, had an hour and a sheet that took three to get through. She gave the shipping prices short shrift and the murders their full length, and a listener who wished to know what parliament had done learned as much of it as she found bearable."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2126,12 +2126,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s119
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A food pantry that had handed out identical boxes began letting people choose from shelves, as in a shop. The volunteers disliked it. The line moves at half the speed, the popular tins run out by noon, and those who come late find odd leftovers where once they would have had a full box. All of this is true, and the last of it is serious. Yet the bins outside, which used to fill with unopened jars of things nobody in that household would eat, are now nearly empty, and the pantry is giving out less food to feed as many families. The board has voted to keep the shelves and to hold some stock back for the afternoon."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2144,12 +2144,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-01-s120
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In her first month of learning to tune pianos, Ines could not hear the slow throb between two strings that are almost, but not quite, at one pitch. By the third she could not stop hearing it. It is there in the school hall’s upright, in the hymn at her cousin’s wedding, and in a pianist she used to love who, it now turns out, records on an instrument nobody has looked at lately. She complains of this to her teacher, who has had the same complaint for forty years. Asked whether he would be rid of it, he goes on coiling a string, and asks her whether she would."}]
-    stem: [{type: paragraph, text: "Which choice best states the main idea of the text?"}]
+    stem: [{type: paragraph, text: "What is the main idea of the text?"}]
     answer:
       kind: choice
       order: shuffle

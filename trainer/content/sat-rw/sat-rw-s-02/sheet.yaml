@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-s-02
-rev: 2
+rev: 3
 title: Form, Structure, and Sense
 minutes: 5
 key_idea:
@@ -15,7 +15,7 @@ worked:
       - type: paragraph
         text: "The crate of glass jars that arrived on Monday with two cracked lids ______ still waiting to be opened."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English?"
+        text: "Select the option that completes the text in edited standard English."
       - type: paragraph
         text: "1. is"
       - type: paragraph
@@ -36,7 +36,7 @@ worked:
       - type: paragraph
         text: "Both of my neighbors keep bees, and in June the two ______ hives hum loudly enough to hear from the street."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English?"
+        text: "Select the option that completes the text in edited standard English."
       - type: paragraph
         text: "1. neighbors’"
       - type: paragraph
@@ -57,7 +57,7 @@ more:
   - level: easy
     prompt:
       - {type: paragraph, text: "The repair stand in the hallway of our building has lost one of ______ rubber grips."}
-      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "Select the option that completes the text in edited standard English."}
       - {type: paragraph, text: "1. it’s"}
       - {type: paragraph, text: "2. it"}
       - {type: paragraph, text: "3. its"}
@@ -73,7 +73,7 @@ more:
   - level: medium
     prompt:
       - {type: paragraph, text: "Rolled into a bundle no longer than a forearm and tied with its own cord, ______"}
-      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "Select the option that completes the text in edited standard English."}
       - {type: paragraph, text: "1. the camper found that the raincoat took up very little room."}
       - {type: paragraph, text: "2. there was room for the raincoat in a side pocket."}
       - {type: paragraph, text: "3. it took only a moment to pack the raincoat away."}
@@ -89,7 +89,7 @@ more:
   - level: hard
     prompt:
       - {type: paragraph, text: "Pinned to the board inside the door of the climbing gym, half hidden by a poster for last summer’s trip, ______ the lists of routes that will be taken down on Friday."}
-      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "Select the option that completes the text in edited standard English."}
       - {type: paragraph, text: "1. are"}
       - {type: paragraph, text: "2. is"}
       - {type: paragraph, text: "3. has been"}
@@ -105,7 +105,7 @@ more:
   - level: hard
     prompt:
       - {type: paragraph, text: "The habit of staring at the ice just ahead, which a new skater picks up in the first unsteady weeks and which every near fall then seems to reward, ______ far longer to lose than it took to form."}
-      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "Select the option that completes the text in edited standard English."}
       - {type: paragraph, text: "1. take"}
       - {type: paragraph, text: "2. taking"}
       - {type: paragraph, text: "3. to take"}

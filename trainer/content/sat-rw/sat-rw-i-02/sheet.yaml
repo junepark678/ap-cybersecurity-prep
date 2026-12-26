@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-i-02
-rev: 2
+rev: 3
 title: Inferences
 minutes: 5
 key_idea:
@@ -10,7 +10,7 @@ key_idea:
 worked:
   - prompt:
       - {type: paragraph, text: "Every spring the side of a pond under the willows loses its ice about a week after the open side. The two sides are equally deep, and no stream or pipe enters at either end. This suggests that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "Which ending follows most logically from the rest of the text?"}
       - {type: paragraph, text: "1. shade from the willows slows the thawing of that side"}
       - {type: paragraph, text: "2. the willows keep the water colder all through the year"}
       - {type: paragraph, text: "3. the open side is much shallower than the shaded one"}
@@ -25,7 +25,7 @@ worked:
     answer: [{type: paragraph, text: "shade from the willows slows the thawing of that side"}]
   - prompt:
       - {type: paragraph, text: "An app’s makers noticed that users who had switched on a daily reminder practiced more than users who had not. They then switched the reminder on for a randomly chosen half of new users. That half practiced no more than the other half. This suggests that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "Which ending follows most logically from the rest of the text?"}
       - {type: paragraph, text: "1. the users who chose reminders were already keener to practice"}
       - {type: paragraph, text: "2. reminders will raise practice once users have had more time"}
       - {type: paragraph, text: "3. reminders put people off practicing with the app"}
@@ -42,7 +42,7 @@ more:
   - level: easy
     prompt:
       - {type: paragraph, text: "A ripe banana gives off a gas that makes other fruit soften sooner. Lea puts one hard pear in a paper bag with a ripe banana, and a second pear, picked from the same tree on the same day, in a bag by itself. She leaves both bags on one shelf. It is therefore likely that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "Which ending follows most logically from the rest of the text?"}
       - {type: paragraph, text: "1. the pear in the bag by itself will never soften at all"}
       - {type: paragraph, text: "2. the pear beside the banana will soften first"}
       - {type: paragraph, text: "3. the banana will stay ripe longer beside the pear"}
@@ -56,7 +56,7 @@ more:
   - level: medium
     prompt:
       - {type: paragraph, text: "A certain vine flowers only in a year that has had both a hard winter and a wet spring. The one on Mr. Abara’s wall flowered last year. It has not flowered this year, although this spring was every bit as wet as the last. Assuming the rule holds for his vine, it follows that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "Which ending follows most logically from the rest of the text?"}
       - {type: paragraph, text: "1. the winter just past was not a hard one"}
       - {type: paragraph, text: "2. the winter that came before last year’s flowers was a hard one"}
       - {type: paragraph, text: "3. a wet spring is enough to bring the vine into flower"}
@@ -72,7 +72,7 @@ more:
   - level: hard
     prompt:
       - {type: paragraph, text: "A rehearsal room used to ring with echoes. In one week it was given both heavy curtains and a thick carpet, and the echoes stopped. Months later the carpet was taken away for cleaning while the curtains stayed up, and the room remained as quiet as before. Nothing else in the room had been changed. This suggests that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "Which ending follows most logically from the rest of the text?"}
       - {type: paragraph, text: "1. the carpet had no effect at all on the echoes when it was first laid"}
       - {type: paragraph, text: "2. the curtains alone would have stopped the echoes in an empty room of any size"}
       - {type: paragraph, text: "3. heavy curtains absorb more sound than any thick carpet can manage"}
@@ -88,7 +88,7 @@ more:
   - level: hard
     prompt:
       - {type: paragraph, text: "A museum counted more visits this year than last. It records separately the visits made with school groups, and these fell. Every visit is counted once, as either a school visit or some other kind, and the way of counting did not change. It follows that ______"}
-      - {type: paragraph, text: "Which choice most logically completes the text?"}
+      - {type: paragraph, text: "Which ending follows most logically from the rest of the text?"}
       - {type: paragraph, text: "1. visits outside school groups rose by more than the total did"}
       - {type: paragraph, text: "2. every other kind of visit to the museum rose during the year"}
       - {type: paragraph, text: "3. teachers have come to think less well of the museum than before"}

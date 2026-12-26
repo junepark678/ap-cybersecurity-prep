@@ -2,18 +2,18 @@ schema_version: 1
 skill: sat-rw-e-01
 items:
 - id: sat-rw-e-01-s01
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Honeybees live in colonies that can hold tens of thousands of workers."}
   - {type: paragraph, text: "• In a honeybee colony, a queen lays the eggs and the workers gather food for the young."}
   - {type: paragraph, text: "• A mason bee is a kind of solitary bee."}
   - {type: paragraph, text: "• A female mason bee builds her own nest, stocks it with food and lays her eggs in it."}
   - {type: paragraph, text: "• Both honeybees and mason bees pollinate fruit trees."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a difference between honeybees and mason bees. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a difference between honeybees and mason bees. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -26,18 +26,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s02
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A desire path is a trail that forms when people keep walking where no path has been provided."}
   - {type: paragraph, text: "• Desire paths often cut across corners."}
   - {type: paragraph, text: "• Some landscape designers wait a year before paving a new site, to see where such trails form."}
   - {type: paragraph, text: "• At one college, students walking from the library to the bus stop wore a diagonal trail across a lawn."}
   - {type: paragraph, text: "• The college later paved that trail."}
-  stem: [{type: paragraph, text: "The student wants to give an example of a desire path. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to give an example of a desire path. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -50,18 +50,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s03
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A lichen is a partnership between a fungus and an alga or a cyanobacterium."}
   - {type: paragraph, text: "• The alga or cyanobacterium makes food from sunlight."}
   - {type: paragraph, text: "• Lichens grow on rocks, bark and bare soil."}
   - {type: paragraph, text: "• Many lichens grow only a few millimeters a year."}
   - {type: paragraph, text: "• Scientists sometimes use the size of lichens to estimate how long a rock surface has been exposed."}
-  stem: [{type: paragraph, text: "The student wants to introduce lichens to an audience that has never heard of them. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to introduce lichens to an audience that has never heard of them. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -74,19 +74,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s04
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• An unglazed clay jar lets water seep slowly through its walls to the outside."}
   - {type: paragraph, text: "• As that water evaporates, it cools the jar and whatever is inside."}
   - {type: paragraph, text: "• A glazed jar does not let water through and cools its contents far less."}
   - {type: paragraph, text: "• People sweat to lose heat."}
   - {type: paragraph, text: "• Sweat cools the skin as it evaporates."}
   - {type: paragraph, text: "• Dogs lose much of their heat by panting."}
-  stem: [{type: paragraph, text: "The student wants to emphasize what an unglazed clay jar and a sweating person have in common. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize what an unglazed clay jar and a sweating person have in common. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -99,18 +99,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s05
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Many callers to a city’s service line hang up before anyone answers."}
   - {type: paragraph, text: "• A researcher wanted to know whether telling callers their place in line would change this."}
   - {type: paragraph, text: "• For eight weeks, each call was assigned at random to hear either the caller’s place in line or music alone."}
   - {type: paragraph, text: "• The average wait was the same for the two groups."}
   - {type: paragraph, text: "• Of the callers told their place, 22 percent hung up; of those who heard music alone, 35 percent did."}
-  stem: [{type: paragraph, text: "The student wants to present the main finding of the study. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to present the main finding of the study. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -123,19 +123,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s06
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Many pine cones open in dry weather and close in wet weather."}
   - {type: paragraph, text: "• The movement happens even in cones that are dead."}
   - {type: paragraph, text: "• Each scale of a cone has an outer layer and an inner layer."}
   - {type: paragraph, text: "• The fibers in the two layers run in different directions."}
   - {type: paragraph, text: "• As a scale dries, its outer layer shrinks more than its inner layer, which bends the scale outward."}
   - {type: paragraph, text: "• Open scales release seeds into dry air, where the seeds can travel farther."}
-  stem: [{type: paragraph, text: "The student wants to explain how a pine cone’s scales open. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain how a pine cone’s scales open. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -148,18 +148,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s07
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A team of ecologists wanted to estimate how far thrushes carry the seeds of berries they eat."}
   - {type: paragraph, text: "• The team fed captive thrushes berries mixed with small, harmless plastic beads and timed how long the beads took to pass through."}
   - {type: paragraph, text: "• The team then fitted wild thrushes with tags that recorded their positions every few minutes."}
   - {type: paragraph, text: "• Combining the two sets of measurements, the team estimated where seeds would be dropped."}
   - {type: paragraph, text: "• Most seeds were estimated to land more than 100 meters from the parent plant."}
-  stem: [{type: paragraph, text: "The student wants to describe the method the team used to estimate how far thrushes carry seeds. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to describe the method the team used to estimate how far thrushes carry seeds. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -172,18 +172,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s08
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Delia Morrow is a sculptor known for large works made of salvaged wood."}
   - {type: paragraph, text: "• Her early pieces used timbers from demolished barns."}
   - {type: paragraph, text: "• Low Water (2019) is one of her installations."}
   - {type: paragraph, text: "• It consists of about 400 old oars hung from a ceiling, their blades all at one height."}
   - {type: paragraph, text: "• Visitors walk beneath the blades and look up at them as if at the surface of a river."}
-  stem: [{type: paragraph, text: "The student wants to introduce Low Water to an audience already familiar with Morrow. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to introduce Low Water to an audience already familiar with Morrow. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -196,19 +196,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s09
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A regional archive holds about 90,000 glass photographic plates."}
   - {type: paragraph, text: "• Staff began scanning the plates at the start of 2011."}
   - {type: paragraph, text: "• By the end of 2017, they had scanned about 1,200."}
   - {type: paragraph, text: "• In 2018 the archive bought a second scanner."}
   - {type: paragraph, text: "• By the end of 2024, the total number scanned had reached about 4,500."}
   - {type: paragraph, text: "• Each plate is cleaned and scanned by hand, since glass can crack."}
-  stem: [{type: paragraph, text: "The student wants to emphasize that the pace of scanning has increased. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize that the pace of scanning has increased. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -221,19 +221,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s10
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A study tested whether an app helps secondary students learn vocabulary."}
   - {type: paragraph, text: "• Students decided for themselves whether to use the app."}
   - {type: paragraph, text: "• Those who did not use it served as the comparison group."}
   - {type: paragraph, text: "• All the students took a vocabulary test before and after the study period."}
   - {type: paragraph, text: "• App users improved more on the test than the comparison group did."}
   - {type: paragraph, text: "• The app had no measurable effect on reading speed."}
-  stem: [{type: paragraph, text: "The student wants to point out a limitation of the study’s design. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out a limitation of the study’s design. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -246,18 +246,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s11
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Bread rises when gas made by yeast is trapped in the dough."}
   - {type: paragraph, text: "• Sourdough relies on wild yeast and bacteria kept alive in a starter of flour and water."}
   - {type: paragraph, text: "• Many other breads use packaged baker’s yeast."}
   - {type: paragraph, text: "• Dough made with packaged yeast can be ready to bake in a few hours."}
   - {type: paragraph, text: "• Sourdough often takes a day or more."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a difference between sourdough and bread made with packaged yeast. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a difference between sourdough and bread made with packaged yeast. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -270,17 +270,17 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s12
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A night market is a market held after dark, usually outdoors."}
   - {type: paragraph, text: "• Its stalls sell cooked food, clothing and household goods."}
   - {type: paragraph, text: "• Many night markets set up in streets or parking lots that have other uses by day."}
   - {type: paragraph, text: "• In one town, the night market opens on Fridays from May to September."}
-  stem: [{type: paragraph, text: "The student wants to introduce night markets to readers who have never visited one. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to introduce night markets to readers who have never visited one. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -293,18 +293,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s13
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A beaver builds a dam of sticks and mud across a stream."}
   - {type: paragraph, text: "• The dam holds water back, making a pond where the beaver is safer from predators."}
   - {type: paragraph, text: "• A fish weir is a low fence of stakes or stones that people build across a stream."}
   - {type: paragraph, text: "• A weir usually lets water pass through."}
   - {type: paragraph, text: "• It steers fish into a spot where they are easy to catch."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a similarity between beaver dams and fish weirs. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a similarity between beaver dams and fish weirs. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -317,18 +317,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s14
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A city tried a bus-only lane on Alder Street for six months."}
   - {type: paragraph, text: "• Before the trial, buses took an average of 18 minutes to travel the street."}
   - {type: paragraph, text: "• During the trial, they took an average of 12 minutes."}
   - {type: paragraph, text: "• Car trips on the street took about a minute longer on average."}
   - {type: paragraph, text: "• Some shop owners worried that the lane would reduce parking."}
-  stem: [{type: paragraph, text: "The student wants to present what the trial showed about bus travel time. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to present what the trial showed about bus travel time. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -341,19 +341,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s15
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A siphon is a tube that can drain a tank over its rim."}
   - {type: paragraph, text: "• The tube must first be filled with liquid."}
   - {type: paragraph, text: "• Its outlet must be lower than the surface of the liquid in the tank."}
   - {type: paragraph, text: "• The liquid on the outlet side then forms a longer, heavier column than the liquid on the tank side, which keeps the flow going."}
   - {type: paragraph, text: "• The flow stops if air collects at the top of the tube."}
   - {type: paragraph, text: "• Gardeners use siphons to empty rain barrels."}
-  stem: [{type: paragraph, text: "The student wants to explain why a siphon keeps flowing once it has started. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why a siphon keeps flowing once it has started. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -366,18 +366,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s16
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A choir director wants every word of a song to be heard clearly."}
   - {type: paragraph, text: "• She has singers speak the text in rhythm before they sing it."}
   - {type: paragraph, text: "• She also has them whisper a difficult line to sharpen its consonants."}
   - {type: paragraph, text: "• The choir rehearses on Tuesday evenings."}
   - {type: paragraph, text: "• It has forty members."}
-  stem: [{type: paragraph, text: "The student wants to give an example of a technique the director uses to make words clear. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to give an example of a technique the director uses to make words clear. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -390,12 +390,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s17
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• The age of an old barn in a mountain valley was unknown."}
   - {type: paragraph, text: "• A tree adds one ring a year, wide in a good growing season and narrow in a poor one."}
   - {type: paragraph, text: "• Researchers drilled thin cores from the barn’s beams."}
@@ -403,7 +403,7 @@ items:
   - {type: paragraph, text: "• The last ring under the bark on one beam matched the year 1788."}
   - {type: paragraph, text: "• If the outer rings have been trimmed from a beam, its last ring shows only the earliest year of felling."}
   - {type: paragraph, text: "• They concluded that this tree was felled in 1788 or early 1789."}
-  stem: [{type: paragraph, text: "The student wants to explain why the researchers could date the felling itself, not just give the earliest year possible. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why the researchers could date the felling itself, not just give the earliest year possible. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -416,18 +416,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s18
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Braille represents letters with patterns of raised dots that are read by touch."}
   - {type: paragraph, text: "• A refreshable braille display raises and lowers small pins to form braille characters."}
   - {type: paragraph, text: "• It connects to a computer and shows text from the screen, usually one line at a time."}
   - {type: paragraph, text: "• A small team has developed a new display that shows ten lines at once."}
   - {type: paragraph, text: "• Several lines at once let a reader follow the layout of a table."}
-  stem: [{type: paragraph, text: "The student wants to present the new display to an audience already familiar with braille. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to present the new display to an audience already familiar with braille. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -440,18 +440,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s19
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A ship’s cook kept a diary on a long voyage in 1852."}
   - {type: paragraph, text: "• The fresh vegetables were gone by the third week."}
   - {type: paragraph, text: "• The cook recorded using the last egg in the sixth week."}
   - {type: paragraph, text: "• The flour lasted until the twelfth week."}
   - {type: paragraph, text: "• Salted meat remained when the ship reached port."}
-  stem: [{type: paragraph, text: "The student wants to emphasize the order in which supplies ran out. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize the order in which supplies ran out. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -464,18 +464,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s20
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A museum displays two quilts made in the same county."}
   - {type: paragraph, text: "• The first was made to keep a family warm and was pieced from worn-out work clothes."}
   - {type: paragraph, text: "• It stayed on a bed for decades."}
   - {type: paragraph, text: "• The second was sewn to be raffled to raise money for a school."}
   - {type: paragraph, text: "• It was made from new silk and has never been slept under."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a difference between the purposes for which the two quilts were made. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a difference between the purposes for which the two quilts were made. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -488,18 +488,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s21
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A compost pile is a heap of kitchen scraps and yard waste."}
   - {type: paragraph, text: "• Microbes feed on the material and break it down."}
   - {type: paragraph, text: "• As they feed, they give off heat."}
   - {type: paragraph, text: "• A large pile holds that heat, so its center can become much warmer than the air."}
   - {type: paragraph, text: "• Finished compost is dark and crumbly."}
-  stem: [{type: paragraph, text: "The student wants to explain why the center of a compost pile becomes warm. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why the center of a compost pile becomes warm. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -512,18 +512,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s22
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A tool library lends tools the way a public library lends books."}
   - {type: paragraph, text: "• Members pay a small yearly fee."}
   - {type: paragraph, text: "• They can borrow drills, ladders, saws and other equipment for up to a week."}
   - {type: paragraph, text: "• One neighborhood’s tool library began with donations from residents."}
   - {type: paragraph, text: "• It now has 200 members."}
-  stem: [{type: paragraph, text: "The student wants to introduce tool libraries to an audience that has not heard of them. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to introduce tool libraries to an audience that has not heard of them. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -536,19 +536,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s23
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Researchers wanted to know whether a nap helps people remember word pairs."}
   - {type: paragraph, text: "• Eighty volunteers learned 40 pairs at noon."}
   - {type: paragraph, text: "• A coin toss decided whether each volunteer then napped or stayed awake."}
   - {type: paragraph, text: "• At four o’clock, those who had napped recalled 29 pairs on average, and the others 23."}
   - {type: paragraph, text: "• All the volunteers had slept normally the night before."}
   - {type: paragraph, text: "• In the test, they saw the first word of each pair and wrote down the second."}
-  stem: [{type: paragraph, text: "The student wants to state what the study shows about the effect of the nap. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to state what the study shows about the effect of the nap. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -561,19 +561,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s24
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A true fresco is painted on wet plaster, and the color becomes part of the wall as the plaster sets."}
   - {type: paragraph, text: "• Slip is colored liquid clay used to decorate a pot before it is fired."}
   - {type: paragraph, text: "• In the kiln, the slip fuses with the surface of the pot."}
   - {type: paragraph, text: "• Fresco painters must work before their plaster dries."}
   - {type: paragraph, text: "• Slip is often brushed on when the pot is leather-hard."}
   - {type: paragraph, text: "• Both techniques were in use long before factory paints."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a similarity between true fresco and slip decoration. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a similarity between true fresco and slip decoration. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -586,18 +586,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s25
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Periwinkles and dog whelks are snails found on rocky shores."}
   - {type: paragraph, text: "• Periwinkles scrape algae from the surface of rocks."}
   - {type: paragraph, text: "• Dog whelks hunt barnacles and mussels."}
   - {type: paragraph, text: "• A dog whelk can bore a hole through a mussel’s shell."}
   - {type: paragraph, text: "• Both snails can seal their shells with a hard lid to keep from drying out."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a difference in how periwinkles and dog whelks feed. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a difference in how periwinkles and dog whelks feed. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -610,18 +610,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s26
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• The line dances of one mountain region have names that describe their movements."}
   - {type: paragraph, text: "• In “the heron,” dancers pause on one leg."}
   - {type: paragraph, text: "• In “the millwheel,” the line circles without stopping."}
   - {type: paragraph, text: "• The dances are performed at weddings."}
   - {type: paragraph, text: "• The oldest dancer present usually leads them."}
-  stem: [{type: paragraph, text: "The student wants to give an example of a dance whose name describes its movement. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to give an example of a dance whose name describes its movement. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -634,19 +634,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s27
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Forecasters release balloons carrying small instrument packages twice a day."}
   - {type: paragraph, text: "• A research team added an ozone sensor to some of these flights."}
   - {type: paragraph, text: "• The team wanted to find out whether ozone levels above a valley change after summer thunderstorms."}
   - {type: paragraph, text: "• They flew the sensor before and after 20 storms."}
   - {type: paragraph, text: "• After most of the storms, ozone near the ground was higher."}
   - {type: paragraph, text: "• At greater heights, readings before and after the storms were much the same."}
-  stem: [{type: paragraph, text: "The student wants to report the rise in ozone while making clear that it did not reach every height measured. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to report the rise in ozone while making clear that it did not reach every height measured. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -659,18 +659,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s28
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A food cooperative is a grocery store owned by its members."}
   - {type: paragraph, text: "• Anyone may shop at most cooperatives."}
   - {type: paragraph, text: "• Members buy a share, which gives them a vote."}
   - {type: paragraph, text: "• Members elect the board that hires the manager."}
   - {type: paragraph, text: "• Many cooperatives carry produce from local farms."}
-  stem: [{type: paragraph, text: "The student wants to introduce food cooperatives to newcomers, emphasizing what membership gives a person. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to introduce food cooperatives to newcomers, emphasizing what membership gives a person. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -683,18 +683,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s29
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Rosa Medrano wrote her first string quartet in 1961 and her last in 2004."}
   - {type: paragraph, text: "• The first follows the traditional plan of four separate movements."}
   - {type: paragraph, text: "• The last is a single movement lasting 30 minutes."}
   - {type: paragraph, text: "• The first draws on folk songs."}
   - {type: paragraph, text: "• Both were premiered by student ensembles."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a difference in the structure of the two quartets. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a difference in the structure of the two quartets. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -707,19 +707,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s30
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Fresh cocoa seeds taste bitter and have little chocolate flavor."}
   - {type: paragraph, text: "• Farmers heap the seeds with the sweet pulp around them and leave them for several days."}
   - {type: paragraph, text: "• Yeasts and then bacteria feed on the sugar in the pulp, producing heat and acid."}
   - {type: paragraph, text: "• The heat and acid kill the seed."}
   - {type: paragraph, text: "• The dead seed’s own enzymes then break proteins into compounds that become chocolate flavor during roasting."}
   - {type: paragraph, text: "• After fermentation, the seeds are dried so that they can be stored and shipped before roasting."}
-  stem: [{type: paragraph, text: "The student wants to explain how fermentation helps to produce chocolate flavor. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain how fermentation helps to produce chocolate flavor. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -732,18 +732,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s31
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• At a community seed swap, gardeners trade seeds they have saved."}
   - {type: paragraph, text: "• Many bring varieties that are hard to find in shops."}
   - {type: paragraph, text: "• One gardener brought seeds of a purple bean that her family has grown for sixty years."}
   - {type: paragraph, text: "• The swap is held each February."}
   - {type: paragraph, text: "• No money changes hands."}
-  stem: [{type: paragraph, text: "The student wants to give an example of a variety shared at the swap. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to give an example of a variety shared at the swap. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -756,19 +756,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s32
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Owls swallow small prey whole and later cough up pellets of bone and fur."}
   - {type: paragraph, text: "• Researchers wanted to know which small mammals lived on a stretch of farmland."}
   - {type: paragraph, text: "• Every month for a year, they collected pellets from beneath barn owl roosts there."}
   - {type: paragraph, text: "• In the lab, they pulled the pellets apart and identified each skull and jawbone."}
   - {type: paragraph, text: "• Voles made up more than half of the animals identified."}
   - {type: paragraph, text: "• A barn owl may cough up one or two pellets a day."}
-  stem: [{type: paragraph, text: "The student wants to describe how the researchers found out which small mammals lived on the farmland. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to describe how the researchers found out which small mammals lived on the farmland. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -781,19 +781,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s33
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A lighthouse lamp sends out light in all directions."}
   - {type: paragraph, text: "• A Fresnel lens surrounds the lamp with rings of glass prisms."}
   - {type: paragraph, text: "• The prisms bend light that would go up or down so that it travels out toward the horizon."}
   - {type: paragraph, text: "• This lets the lamp be seen from much farther away."}
   - {type: paragraph, text: "• A Fresnel lens is far thinner and lighter than a solid lens of the same power."}
   - {type: paragraph, text: "• Lighthouses with lenses of this kind still stand on many coasts."}
-  stem: [{type: paragraph, text: "The student wants to explain how a Fresnel lens makes a lamp visible from farther away. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain how a Fresnel lens makes a lamp visible from farther away. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -806,12 +806,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s34
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A city is weighing two plans for planting street trees."}
   - {type: paragraph, text: "• Plan A would plant 400 saplings at a total cost of 120,000 dollars."}
   - {type: paragraph, text: "• Plan B would plant 150 larger trees at a total cost of 90,000 dollars."}
@@ -819,7 +819,7 @@ items:
   - {type: paragraph, text: "• Plan A would cover twelve streets and Plan B five."}
   - {type: paragraph, text: "• Each total includes the cost of watering the trees for two years."}
   - {type: paragraph, text: "• Residents have asked for more shade near schools and bus stops."}
-  stem: [{type: paragraph, text: "The student wants to point out, for residents who want shade soon, a drawback of the plan that would reach more streets. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out, for residents who want shade soon, a drawback of the plan that would reach more streets. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -832,17 +832,17 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s35
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Glassblowing shapes hot glass by blowing air into it through a long metal pipe."}
   - {type: paragraph, text: "• The glassworker first gathers molten glass on one end of the pipe."}
   - {type: paragraph, text: "• Apprentices often spend months learning to keep the glass turning so that it does not sag."}
   - {type: paragraph, text: "• A studio in town offers weekend classes."}
-  stem: [{type: paragraph, text: "The student wants to introduce glassblowing to people who know nothing about it. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to introduce glassblowing to people who know nothing about it. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -855,18 +855,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s36
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A researcher compared one company’s tomato seed catalogues from 1900 and 2000."}
   - {type: paragraph, text: "• The 1900 catalogue listed 42 varieties."}
   - {type: paragraph, text: "• The 2000 catalogue listed 60."}
   - {type: paragraph, text: "• Only 5 of the varieties listed in 1900 appeared in 2000."}
   - {type: paragraph, text: "• A variety that a company stops listing may still be grown by gardeners."}
-  stem: [{type: paragraph, text: "The student wants to show that the company’s offerings were largely replaced, without claiming that old varieties were lost. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to show that the company’s offerings were largely replaced, without claiming that old varieties were lost. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -879,18 +879,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s37
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Swifts are birds that catch flying insects during the day."}
   - {type: paragraph, text: "• Many small bats catch flying insects at night."}
   - {type: paragraph, text: "• Swifts find their prey by sight."}
   - {type: paragraph, text: "• Many bats find their prey by listening for echoes of their own calls."}
   - {type: paragraph, text: "• Both feed while in flight."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a similarity between swifts and insect-eating bats. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a similarity between swifts and insect-eating bats. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -903,18 +903,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s38
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A mural painted in 1938 covers one wall of a post office."}
   - {type: paragraph, text: "• It shows farmworkers at harvest."}
   - {type: paragraph, text: "• In 2023, conservator Theo Amundsen cleaned it."}
   - {type: paragraph, text: "• The work removed layers of grime and two coats of later varnish."}
   - {type: paragraph, text: "• It uncovered a small dog that had been hidden under the dirt."}
-  stem: [{type: paragraph, text: "The student wants to tell an audience already familiar with the mural what its cleaning revealed. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to tell an audience already familiar with the mural what its cleaning revealed. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -927,17 +927,17 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s39
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A town library stopped charging late fees at the start of 2022."}
   - {type: paragraph, text: "• Some staff had predicted that borrowers would then be far more likely to return items late."}
   - {type: paragraph, text: "• In 2021, borrowers returned 9,000 items late, out of 60,000 loans."}
   - {type: paragraph, text: "• In 2023, they returned 10,500 items late, out of 75,000 loans."}
-  stem: [{type: paragraph, text: "The student wants to use the figures to test the staff’s prediction. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to use the figures to test the staff’s prediction. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -950,18 +950,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s40
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A diamond kite has a simple frame of two crossed sticks."}
   - {type: paragraph, text: "• A box kite has a frame shaped like a box that is open at both ends."}
   - {type: paragraph, text: "• A diamond kite usually needs a tail to stay steady."}
   - {type: paragraph, text: "• A box kite stays steady without one."}
   - {type: paragraph, text: "• Both fly by catching the wind."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a difference between diamond kites and box kites. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a difference between diamond kites and box kites. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -974,19 +974,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s41
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A slime mold is a single-celled organism that spreads out as it searches for food."}
   - {type: paragraph, text: "• Researchers wanted to see whether one could find a short route through a maze."}
   - {type: paragraph, text: "• They first let the mold spread until it filled the whole maze."}
   - {type: paragraph, text: "• They then placed oat flakes at the two exits."}
   - {type: paragraph, text: "• Over several hours, the mold withdrew from dead ends, leaving a thick tube along the shortest path."}
   - {type: paragraph, text: "• This mold is bright yellow, so its shape is easy to follow."}
-  stem: [{type: paragraph, text: "The student wants to describe how the researchers set up their test. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to describe how the researchers set up their test. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -999,17 +999,17 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s42
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• In paper marbling, colors are dropped onto a bath of thickened water, where they float."}
   - {type: paragraph, text: "• An artist drags a comb or stick through the floating colors to make patterns."}
   - {type: paragraph, text: "• A sheet of paper laid on the surface picks up the colors."}
   - {type: paragraph, text: "• No two sheets come out exactly alike."}
-  stem: [{type: paragraph, text: "The student wants to explain how a pattern gets from the bath onto paper. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain how a pattern gets from the bath onto paper. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1022,12 +1022,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s43
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Volunteers test the water at 30 sites on a river each month."}
   - {type: paragraph, text: "• In 2015, 6 of the sites had healthy oxygen levels."}
   - {type: paragraph, text: "• In 2024, 18 of them did."}
@@ -1035,7 +1035,7 @@ items:
   - {type: paragraph, text: "• There were 40 volunteers in 2015 and 90 in 2024."}
   - {type: paragraph, text: "• Fish and many water insects need water that holds plenty of oxygen."}
   - {type: paragraph, text: "• The volunteers have used the same kind of test kit every year."}
-  stem: [{type: paragraph, text: "The student wants to emphasize how the proportion of healthy sites changed. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize how the proportion of healthy sites changed. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1048,18 +1048,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s44
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Twelve lunar months fall about 11 days short of a solar year."}
   - {type: paragraph, text: "• One calendar with lunar months adds a whole month in some years so that its festivals stay in the same season."}
   - {type: paragraph, text: "• A solar year lasts about 365 and a quarter days."}
   - {type: paragraph, text: "• Another calendar, whose months ignore the moon, has 365 days and adds a day every fourth year."}
   - {type: paragraph, text: "• Without that day, its dates would slowly drift against the seasons."}
-  stem: [{type: paragraph, text: "The student wants to emphasize that the two calendars’ additions solve the same kind of problem. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize that the two calendars’ additions solve the same kind of problem. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1072,18 +1072,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s45
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A sign language, like a spoken one, can have regional varieties."}
   - {type: paragraph, text: "• Signers in different parts of a country may use different signs for the same thing."}
   - {type: paragraph, text: "• In one country, northern signers and southern signers have different signs for “bread.”"}
   - {type: paragraph, text: "• Schools for deaf children have often been where regional forms grew up."}
   - {type: paragraph, text: "• Signers from different regions usually understand one another."}
-  stem: [{type: paragraph, text: "The student wants to give an example of regional variation in a sign language. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to give an example of regional variation in a sign language. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1096,17 +1096,17 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s46
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A solar cooker uses sunlight to heat food without any fuel."}
   - {type: paragraph, text: "• A common type is a box with a clear lid and shiny panels that reflect sunlight inside."}
   - {type: paragraph, text: "• A box cooker can take two or three times as long as a stove."}
   - {type: paragraph, text: "• Aid groups have handed them out where firewood is scarce."}
-  stem: [{type: paragraph, text: "The student wants to introduce solar cookers to people who have never seen one. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to introduce solar cookers to people who have never seen one. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1119,18 +1119,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s47
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Biologists compared young rockfish at 12 kelp farms and in open water near each farm."}
   - {type: paragraph, text: "• They counted fish at every farm and its paired open-water site monthly for a year."}
   - {type: paragraph, text: "• At all 12 pairs, the farm had more young rockfish than the open water."}
   - {type: paragraph, text: "• The gap was slight at one pair, while some farms had five times as many fish."}
   - {type: paragraph, text: "• The study did not test whether farms add fish or only attract them from elsewhere."}
-  stem: [{type: paragraph, text: "The student wants to convey how consistent the difference in young rockfish was. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to convey how consistent the difference in young rockfish was. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1143,18 +1143,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s48
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Poet Tamsin Orr published a first collection in 2010 and a second in 2021."}
   - {type: paragraph, text: "• The first is made up mostly of short rhyming poems."}
   - {type: paragraph, text: "• The second is made up of long poems that do not rhyme."}
   - {type: paragraph, text: "• Both often describe the poet’s hometown."}
   - {type: paragraph, text: "• The second won a regional prize."}
-  stem: [{type: paragraph, text: "The student wants to emphasize how the form of the poems differs between the two collections. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize how the form of the poems differs between the two collections. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1167,19 +1167,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s49
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A study asked whether tending a school garden makes children more willing to eat vegetables."}
   - {type: paragraph, text: "• Ten classes were chosen at random to garden weekly, and ten others were not."}
   - {type: paragraph, text: "• At the start and end of the year, researchers weighed the vegetables each class left on its lunch trays."}
   - {type: paragraph, text: "• The gardening classes left less at the end than at the start."}
   - {type: paragraph, text: "• The other classes changed little."}
   - {type: paragraph, text: "• Every school in the study already served a vegetable at lunch each day."}
-  stem: [{type: paragraph, text: "The student wants to describe how the study measured whether children ate vegetables. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to describe how the study measured whether children ate vegetables. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1192,17 +1192,17 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s50
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Before paper tickets, riders on some tram lines paid with metal tokens."}
   - {type: paragraph, text: "• A rider bought a token at a booth and handed it to the conductor."}
   - {type: paragraph, text: "• Each line stamped its own design on its tokens."}
   - {type: paragraph, text: "• Collectors now seek out old ones."}
-  stem: [{type: paragraph, text: "The student wants to introduce tram tokens to readers who have never heard of them. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to introduce tram tokens to readers who have never heard of them. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1215,18 +1215,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s51
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Fireflies are beetles that make their own light."}
   - {type: paragraph, text: "• Males of different species flash in different patterns."}
   - {type: paragraph, text: "• One species gives a single short flash every few seconds."}
   - {type: paragraph, text: "• Another gives quick pairs of flashes."}
   - {type: paragraph, text: "• Females answer the males of their own species."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a difference between the flash patterns of two species. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a difference between the flash patterns of two species. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1239,18 +1239,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s52
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Adobe walls are built of sun-dried bricks made from clay, sand and straw."}
   - {type: paragraph, text: "• Straw bale walls are built of stacked bales covered in plaster."}
   - {type: paragraph, text: "• Thick adobe walls soak up heat by day and release it at night."}
   - {type: paragraph, text: "• Straw bales trap air and slow the passage of heat."}
   - {type: paragraph, text: "• Both kinds of wall must be protected from lasting damp."}
-  stem: [{type: paragraph, text: "The student wants to emphasize that the two kinds of wall have a need in common. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize that the two kinds of wall have a need in common. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1263,18 +1263,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s53
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Printmaker Joana Freitas makes woodcuts in several colors from a single block."}
   - {type: paragraph, text: "• She first carves away what should stay the white of the paper and prints every copy in the lightest color."}
   - {type: paragraph, text: "• She then carves more from the same block and prints a darker color on top."}
   - {type: paragraph, text: "• She repeats this, ending with the darkest color."}
   - {type: paragraph, text: "• Since the block is cut away at each stage, no more copies can be made afterward."}
-  stem: [{type: paragraph, text: "The student wants to describe the order in which Freitas adds colors to a print. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to describe the order in which Freitas adds colors to a print. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1287,19 +1287,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s54
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A surveyor’s field book from 1871 records measurements of a county’s boundaries."}
   - {type: paragraph, text: "• Local historians know it well as a source for where those boundaries ran."}
   - {type: paragraph, text: "• In its margins, the surveyor, Elias Thorne, also noted which birds he heard each morning."}
   - {type: paragraph, text: "• He walked the county’s edges through one spring and summer."}
   - {type: paragraph, text: "• Some of the species he named no longer breed in the county."}
   - {type: paragraph, text: "• The book is kept in the county archive."}
-  stem: [{type: paragraph, text: "The student wants to suggest to historians who already know the field book a further use for it. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to suggest to historians who already know the field book a further use for it. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1312,19 +1312,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s55
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A biologist set out to learn whether frogs near highways call at a higher pitch than frogs at quiet ponds."}
   - {type: paragraph, text: "• She recorded three species at 30 ponds."}
   - {type: paragraph, text: "• In every species, males near highways called at a higher pitch."}
   - {type: paragraph, text: "• The rise was large in two species and small, but consistent, in the third."}
   - {type: paragraph, text: "• The study did not test why the pitch differed."}
   - {type: paragraph, text: "• Traffic noise is made up mostly of low-pitched sound."}
-  stem: [{type: paragraph, text: "The student wants to state what the study found about the pitch of calls. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to state what the study found about the pitch of calls. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1337,18 +1337,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s56
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A weekly market has a single row of 40 stalls."}
   - {type: paragraph, text: "• Stalls near the entrance get the most shoppers."}
   - {type: paragraph, text: "• Each week, every seller moves one place toward the entrance."}
   - {type: paragraph, text: "• The seller nearest the entrance moves to the far end."}
   - {type: paragraph, text: "• Over 40 weeks, each seller has a turn in every spot."}
-  stem: [{type: paragraph, text: "The student wants to explain how the market shares out its best spots. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain how the market shares out its best spots. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1361,19 +1361,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s57
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• In some deserts, fog is an important source of water."}
   - {type: paragraph, text: "• Certain beetles tilt their bodies into the wind as fog rolls in."}
   - {type: paragraph, text: "• Tiny droplets collect on a beetle’s back, merge and roll down to its mouth."}
   - {type: paragraph, text: "• People in some dry places hang fine mesh nets on poles."}
   - {type: paragraph, text: "• Fog droplets stick to the mesh, merge and run down into a gutter."}
   - {type: paragraph, text: "• One large net can collect many liters in a day."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a similarity in how the beetles and the nets gather water. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a similarity in how the beetles and the nets gather water. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1386,12 +1386,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s58
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A tidal marsh of 40 hectares was reopened to the sea in 2012."}
   - {type: paragraph, text: "• Before then, a dike had kept salt water out."}
   - {type: paragraph, text: "• Marsh grasses covered 5 hectares in 2013."}
@@ -1400,7 +1400,7 @@ items:
   - {type: paragraph, text: "• The grasses trap mud and give young fish a place to shelter."}
   - {type: paragraph, text: "• Volunteers have mapped the edges of the grass on foot each survey year."}
   - {type: paragraph, text: "• The marsh lies behind a sandbar at the mouth of a small river."}
-  stem: [{type: paragraph, text: "The student wants to emphasize that the spread of marsh grasses has slowed. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize that the spread of marsh grasses has slowed. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1413,18 +1413,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s59
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Some museums offer aids for visitors who are blind or have low vision."}
   - {type: paragraph, text: "• A tactile map has raised lines that can be read by touch."}
   - {type: paragraph, text: "• One museum’s tactile map marks its staircases with a rough texture."}
   - {type: paragraph, text: "• Audio guides are another such aid."}
   - {type: paragraph, text: "• That museum added its map in 2019."}
-  stem: [{type: paragraph, text: "The student wants to give an example of how a tactile map can convey information through touch. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to give an example of how a tactile map can convey information through touch. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1437,18 +1437,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s60
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A baker wanted to know how long her wood oven stays hot after the fire is removed."}
   - {type: paragraph, text: "• She measured its temperature every hour."}
   - {type: paragraph, text: "• After one hour, it was at 260 degrees Celsius."}
   - {type: paragraph, text: "• After six hours, it was still at 180 degrees."}
   - {type: paragraph, text: "• Bread is usually baked at about 230 degrees."}
-  stem: [{type: paragraph, text: "The student wants to state what the baker found about how well the oven holds heat. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to state what the baker found about how well the oven holds heat. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1461,18 +1461,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s61
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Poets writing in Old English often used a figure of speech called a kenning."}
   - {type: paragraph, text: "• A kenning is a two-part phrase that names a thing indirectly, by way of something linked to it."}
   - {type: paragraph, text: "• “Whale-road” is a kenning for the sea."}
   - {type: paragraph, text: "• The sea appears often in this poetry, and it is named in many different ways."}
   - {type: paragraph, text: "• Modern translators differ over whether to keep kennings or to spell out what they mean."}
-  stem: [{type: paragraph, text: "The student wants to explain what a kenning is to a reader who has never met the term. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain what a kenning is to a reader who has never met the term. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1485,18 +1485,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s62
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Spreading salt on an icy road lowers the temperature at which water freezes."}
   - {type: paragraph, text: "• This lets ice melt even when the air is below 0 degrees Celsius."}
   - {type: paragraph, text: "• Rock salt does little once the road is colder than about minus 10 degrees."}
   - {type: paragraph, text: "• On the coldest nights, one town’s crews spread sand instead, to give tires grip."}
   - {type: paragraph, text: "• Salty water running off roads can harm plants beside them."}
-  stem: [{type: paragraph, text: "The student wants to emphasize a limit on how well salt works against ice. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize a limit on how well salt works against ice. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1509,19 +1509,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s63
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A new footbridge swayed from side to side on its opening day as crowds crossed it."}
   - {type: paragraph, text: "• A person walking pushes slightly sideways with each step."}
   - {type: paragraph, text: "• When a deck moves underfoot, walkers tend to adjust their steps to its motion."}
   - {type: paragraph, text: "• When many walkers step in time, their sideways pushes add together and make the sway grow."}
   - {type: paragraph, text: "• Engineers had tested the bridge for the weight of a full crowd."}
   - {type: paragraph, text: "• They later fitted dampers, devices that soak up movement."}
-  stem: [{type: paragraph, text: "The student wants to explain why the sway grew as people crossed the bridge. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why the sway grew as people crossed the bridge. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1534,18 +1534,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s64
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A town museum occupies a brick house built in 1890."}
   - {type: paragraph, text: "• The front door is reached by five stone steps."}
   - {type: paragraph, text: "• A side door on Cobbler’s Row opens at ground level."}
   - {type: paragraph, text: "• The museum is open from Tuesday to Sunday."}
   - {type: paragraph, text: "• Its collection includes tools once used at a local brickworks."}
-  stem: [{type: paragraph, text: "The student wants to tell a visitor who uses a wheelchair how to get into the museum. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to tell a visitor who uses a wheelchair how to get into the museum. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1558,18 +1558,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s65
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Many people believe that a camel’s hump is full of water."}
   - {type: paragraph, text: "• The hump is in fact mostly fat."}
   - {type: paragraph, text: "• The fat stores energy for times when food is scarce."}
   - {type: paragraph, text: "• Camels can drink a great deal of water very quickly."}
   - {type: paragraph, text: "• A hump may shrink and sag after a long stretch without food."}
-  stem: [{type: paragraph, text: "The student wants to correct a common belief about what a camel’s hump holds. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to correct a common belief about what a camel’s hump holds. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1582,18 +1582,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s66
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• The deepest known point of the ocean lies nearly 11 kilometers below the surface."}
   - {type: paragraph, text: "• The highest mountain on land rises about 8.8 kilometers above sea level."}
   - {type: paragraph, text: "• Sunlight fades almost entirely within the top kilometer of seawater."}
   - {type: paragraph, text: "• The pressure at the deepest point is more than a thousand times that at the surface."}
   - {type: paragraph, text: "• Only a small number of people have traveled there."}
-  stem: [{type: paragraph, text: "The student wants to help readers picture how deep the deepest point of the ocean is. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to help readers picture how deep the deepest point of the ocean is. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1606,19 +1606,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s67
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A historian interviewed 30 former workers of a textile mill that closed in 1968."}
   - {type: paragraph, text: "• The interviews were recorded between 2015 and 2017."}
   - {type: paragraph, text: "• The workers’ accounts of how the looms were tended agree closely."}
   - {type: paragraph, text: "• They gave several different years for a fire in the mill’s dye shed."}
   - {type: paragraph, text: "• A newspaper report dates the fire to 1951."}
   - {type: paragraph, text: "• Their memories include details of mill life found in no written record."}
-  stem: [{type: paragraph, text: "The student wants to point out a limit on what the interviews can be relied on for. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out a limit on what the interviews can be relied on for. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1631,18 +1631,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s68
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Of the 22 stops on a town’s Route 4 bus, only 3 have a bench."}
   - {type: paragraph, text: "• Route 4 buses come once every 30 minutes."}
   - {type: paragraph, text: "• Many riders over 65 use the route to reach a clinic."}
   - {type: paragraph, text: "• A bench costs about 900 dollars with installation."}
   - {type: paragraph, text: "• The town council sets the budget for benches and other street furniture."}
-  stem: [{type: paragraph, text: "The student wants to persuade the town council that more benches are needed on Route 4. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to persuade the town council that more benches are needed on Route 4. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1655,18 +1655,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s69
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• European eels leave rivers and swim toward a part of the Atlantic called the Sargasso Sea."}
   - {type: paragraph, text: "• Tags have let researchers follow some adults for part of the journey."}
   - {type: paragraph, text: "• Very young eel larvae have been caught in the Sargasso Sea."}
   - {type: paragraph, text: "• No one has ever watched eels spawn."}
   - {type: paragraph, text: "• Eel numbers have fallen sharply in recent decades."}
-  stem: [{type: paragraph, text: "The student wants to point to something about how eels breed that is still unknown. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point to something about how eels breed that is still unknown. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1679,19 +1679,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s70
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A transit agency is comparing diesel buses with electric ones."}
   - {type: paragraph, text: "• An electric bus costs about 300,000 dollars more to buy than a diesel bus."}
   - {type: paragraph, text: "• It costs much less each year to fuel and maintain."}
   - {type: paragraph, text: "• The agency estimates that over 12 years the savings would exceed the extra price."}
   - {type: paragraph, text: "• Electric buses are quieter than diesel buses."}
   - {type: paragraph, text: "• Some of the agency’s routes are too long for a bus to cover on one charge."}
-  stem: [{type: paragraph, text: "The student wants to grant a drawback of electric buses and then answer it. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to grant a drawback of electric buses and then answer it. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1704,19 +1704,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s71
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A sonnet is a poem of fourteen lines."}
   - {type: paragraph, text: "• Many sonnets change direction partway through, a shift called the volta."}
   - {type: paragraph, text: "• The change may be one of thought, of mood or of point of view."}
   - {type: paragraph, text: "• In sonnets of the Italian type, the volta often comes at the ninth line."}
   - {type: paragraph, text: "• In sonnets of the English type, it often comes at the final two lines."}
   - {type: paragraph, text: "• “Volta” is Italian for “turn.”"}
-  stem: [{type: paragraph, text: "The student wants to explain the word “volta” to a reader who knows what a sonnet is but has not met this term. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain the word “volta” to a reader who knows what a sonnet is but has not met this term. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1729,19 +1729,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s72
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A violin’s body is made of thin wooden plates glued together at their edges."}
   - {type: paragraph, text: "• Wood shrinks as it loses moisture and swells as it takes moisture up."}
   - {type: paragraph, text: "• In winter, heated indoor air is often very dry."}
   - {type: paragraph, text: "• The glued edges keep a plate from shrinking freely, so it is pulled tight as it dries."}
   - {type: paragraph, text: "• A plate under enough tension can split."}
   - {type: paragraph, text: "• Many players keep a small humidifier in the violin’s case."}
-  stem: [{type: paragraph, text: "The student wants to explain why a violin may crack in winter. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why a violin may crack in winter. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1754,19 +1754,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s73
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Seed banks dry and freeze seeds so that plants can be grown from them decades later."}
   - {type: paragraph, text: "• The seeds of most grain crops survive this treatment well."}
   - {type: paragraph, text: "• The seeds of many oaks, and of the avocado, die if they are dried."}
   - {type: paragraph, text: "• Such species must be kept as growing trees or as tissue in a laboratory."}
   - {type: paragraph, text: "• A large seed bank can hold hundreds of thousands of samples."}
   - {type: paragraph, text: "• Stored seeds are sprouted now and then to check that they are still alive."}
-  stem: [{type: paragraph, text: "The student wants to point out a limit on which plants can be preserved by drying and freezing their seeds. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out a limit on which plants can be preserved by drying and freezing their seeds. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1779,19 +1779,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s74
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A town pharmacy has installed lockers on its outside wall."}
   - {type: paragraph, text: "• A customer can ask for a filled prescription to be placed in one."}
   - {type: paragraph, text: "• The lockers open at any hour with a code sent by text message."}
   - {type: paragraph, text: "• The pharmacy counter is open on weekdays from 9 a.m. to 6 p.m."}
   - {type: paragraph, text: "• A pharmacist is available only while the counter is open."}
   - {type: paragraph, text: "• New prescriptions that call for a pharmacist’s advice cannot be placed in lockers."}
-  stem: [{type: paragraph, text: "The student wants to tell people who work nights what the lockers make possible while making clear that not everything can be done after hours. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to tell people who work nights what the lockers make possible while making clear that not everything can be done after hours. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1804,19 +1804,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s75
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• In 2016 a city widened a crowded road from two lanes to four."}
   - {type: paragraph, text: "• Planners expected trips along it to become much faster."}
   - {type: paragraph, text: "• For the first year, they did."}
   - {type: paragraph, text: "• By 2021, traffic on the road had nearly doubled."}
   - {type: paragraph, text: "• Trips then took about as long as before the widening."}
   - {type: paragraph, text: "• In 2022 the city opened a bicycle path nearby."}
-  stem: [{type: paragraph, text: "The student wants to show that the gain in speed did not last. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to show that the gain in speed did not last. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1829,19 +1829,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s76
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Mangroves are trees that grow in salt water along tropical coasts."}
   - {type: paragraph, text: "• Their tangled roots slow waves and trap mud."}
   - {type: paragraph, text: "• In one study, villages behind wide belts of mangroves suffered less flood damage in a storm than villages without them."}
   - {type: paragraph, text: "• Young fish and crabs shelter among the roots."}
   - {type: paragraph, text: "• Some mangrove forests have been cleared to make shrimp ponds."}
   - {type: paragraph, text: "• Mangroves can be replanted, but many young trees die."}
-  stem: [{type: paragraph, text: "The student wants to show readers who live far from any coast why mangroves matter to people. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to show readers who live far from any coast why mangroves matter to people. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1854,19 +1854,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s77
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• The upland village of Pellowdene was abandoned in the 1300s."}
   - {type: paragraph, text: "• One historian argues that a run of cold, wet summers ruined its harvests."}
   - {type: paragraph, text: "• Another argues that its people left for better-paid work in valley towns."}
   - {type: paragraph, text: "• Tree rings from the region show several poor growing seasons in the 1310s."}
   - {type: paragraph, text: "• Tax rolls show the village still paying tax in 1340."}
   - {type: paragraph, text: "• Both historians accept that it was empty by 1390."}
-  stem: [{type: paragraph, text: "The student wants to present the two historians’ disagreement without favoring either view. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to present the two historians’ disagreement without favoring either view. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1879,18 +1879,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s78
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Hares and rabbits look much alike, with long ears and strong hind legs."}
   - {type: paragraph, text: "• A rabbit is born blind and without fur, in a lined nest."}
   - {type: paragraph, text: "• A young hare is born with fur and with its eyes open."}
   - {type: paragraph, text: "• Many rabbits live in burrows."}
   - {type: paragraph, text: "• Hares usually rest above ground, in shallow hollows in the grass."}
-  stem: [{type: paragraph, text: "The student wants to point out a difference between newborn rabbits and newborn hares. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out a difference between newborn rabbits and newborn hares. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1903,18 +1903,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s79
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Albedo is the share of incoming sunlight that a surface reflects."}
   - {type: paragraph, text: "• Fresh snow has a high albedo, often above 0.8."}
   - {type: paragraph, text: "• Dark ocean water has a low albedo."}
   - {type: paragraph, text: "• When sea ice melts, darker water is exposed and absorbs more heat."}
   - {type: paragraph, text: "• That heat can melt still more ice."}
-  stem: [{type: paragraph, text: "The student wants to explain what “albedo” means to a reader who does not know the word. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain what “albedo” means to a reader who does not know the word. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1927,19 +1927,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s80
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Before alarm clocks were cheap, some workers paid a “knocker-upper” to wake them."}
   - {type: paragraph, text: "• A knocker-upper tapped on bedroom windows with a long pole."}
   - {type: paragraph, text: "• Many factory shifts began very early in the morning."}
   - {type: paragraph, text: "• A clock that could be set to ring was once costly for a working household."}
   - {type: paragraph, text: "• Alarm clocks grew much cheaper in the early twentieth century."}
   - {type: paragraph, text: "• Within a few decades, few knocker-uppers remained."}
-  stem: [{type: paragraph, text: "The student wants to identify why the job of knocker-upper died out. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to identify why the job of knocker-upper died out. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1952,18 +1952,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s81
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A line of poetry often ends at a natural pause."}
   - {type: paragraph, text: "• In enjambment, a sentence runs on past the end of a line without pausing."}
   - {type: paragraph, text: "• Enjambment can hurry a reader forward."}
   - {type: paragraph, text: "• It can also make the first word of the next line come as a surprise."}
   - {type: paragraph, text: "• The term comes from the French verb enjamber, “to stride over.”"}
-  stem: [{type: paragraph, text: "The student wants to tell a reader who has never heard the word what enjambment is. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to tell a reader who has never heard the word what enjambment is. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1976,19 +1976,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s82
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Many people think that summer comes when Earth is nearest the sun."}
   - {type: paragraph, text: "• Earth is in fact nearest the sun in early January."}
   - {type: paragraph, text: "• The seasons come mainly from the tilt of Earth’s axis."}
   - {type: paragraph, text: "• The half of the planet tilted toward the sun gets more direct light and longer days."}
   - {type: paragraph, text: "• When it is summer north of the equator, it is winter south of it."}
   - {type: paragraph, text: "• The distance to the sun changes by only a few percent over a year."}
-  stem: [{type: paragraph, text: "The student wants to correct the idea that distance from the sun causes the seasons. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to correct the idea that distance from the sun causes the seasons. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2001,12 +2001,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s83
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Weather radar sends out pulses that bounce off raindrops and snowflakes."}
   - {type: paragraph, text: "• The returning signal shows where precipitation is and how heavy it is."}
   - {type: paragraph, text: "• The beam leaves the antenna at a slight upward angle."}
@@ -2014,7 +2014,7 @@ items:
   - {type: paragraph, text: "• Far from the antenna, the beam may pass entirely above low clouds."}
   - {type: paragraph, text: "• Hills that stand in its path can block the beam."}
   - {type: paragraph, text: "• Radar pictures are renewed every few minutes."}
-  stem: [{type: paragraph, text: "The student wants to state a limit of weather radar that grows with distance from the antenna. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to state a limit of weather radar that grows with distance from the antenna. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2027,19 +2027,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s84
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A local nursery sells lavender, astilbe and epimedium."}
   - {type: paragraph, text: "• Lavender needs full sun and well-drained, dry soil."}
   - {type: paragraph, text: "• Astilbe grows in shade but needs soil that stays moist."}
   - {type: paragraph, text: "• Epimedium grows in shade and, once established, puts up with dry soil."}
   - {type: paragraph, text: "• Lavender is popular for its scent."}
   - {type: paragraph, text: "• Epimedium has small flowers in spring."}
-  stem: [{type: paragraph, text: "The student wants to recommend a plant to a gardener whose flower bed is both shaded and dry. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to recommend a plant to a gardener whose flower bed is both shaded and dry. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2052,18 +2052,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s85
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A city’s water pipes leak about 30 million liters a day."}
   - {type: paragraph, text: "• An Olympic swimming pool holds about 2.5 million liters."}
   - {type: paragraph, text: "• Many of the pipes are more than 80 years old."}
   - {type: paragraph, text: "• The network is 900 kilometers long."}
   - {type: paragraph, text: "• Crews replace about 5 kilometers of pipe each year."}
-  stem: [{type: paragraph, text: "The student wants to help residents picture how much water is being lost. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to help residents picture how much water is being lost. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2076,18 +2076,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s86
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Many leaves contain yellow pigments as well as green chlorophyll."}
   - {type: paragraph, text: "• In summer the chlorophyll hides the yellow."}
   - {type: paragraph, text: "• In autumn, many trees stop replacing chlorophyll as it breaks down."}
   - {type: paragraph, text: "• The yellow pigments then show."}
   - {type: paragraph, text: "• The red of some autumn leaves comes from pigments made at that time."}
-  stem: [{type: paragraph, text: "The student wants to explain why many leaves turn yellow in autumn. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why many leaves turn yellow in autumn. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2100,19 +2100,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s87
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Teenagers’ body clocks tend to run later than adults’ do."}
   - {type: paragraph, text: "• A district’s high school starts at 7:30 in the morning."}
   - {type: paragraph, text: "• A nearby school that moved its start to 8:30 found that students slept 40 minutes more, on average, on school nights."}
   - {type: paragraph, text: "• That school also recorded fewer late arrivals."}
   - {type: paragraph, text: "• A later start would require new bus schedules."}
   - {type: paragraph, text: "• Some parents worry about after-school jobs and sports."}
-  stem: [{type: paragraph, text: "The student wants to persuade a school board that doubts students would use a later start to get more sleep. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to persuade a school board that doubts students would use a later start to get more sleep. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2125,18 +2125,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s88
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A cat purrs by rapidly tensing muscles in its voice box."}
   - {type: paragraph, text: "• Cats often purr when they are content."}
   - {type: paragraph, text: "• They may also purr when injured or frightened."}
   - {type: paragraph, text: "• Researchers have not settled why cats purr in such different situations."}
   - {type: paragraph, text: "• One proposal is that purring helps to calm the cat."}
-  stem: [{type: paragraph, text: "The student wants to identify a question about purring that is still open. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to identify a question about purring that is still open. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2149,19 +2149,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s89
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A green roof is covered with a layer of soil and plants."}
   - {type: paragraph, text: "• It costs more to install than an ordinary flat roof."}
   - {type: paragraph, text: "• Its soil shields the waterproof layer beneath from sun, so that the layer can last much longer."}
   - {type: paragraph, text: "• It soaks up rain, so less water runs into storm drains."}
   - {type: paragraph, text: "• It can keep the rooms below cooler in summer."}
   - {type: paragraph, text: "• It needs weeding and inspection a few times a year."}
-  stem: [{type: paragraph, text: "The student wants to admit the higher price of a green roof and then suggest that some of it may be recovered. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to admit the higher price of a green roof and then suggest that some of it may be recovered. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2174,19 +2174,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s90
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• In the lost-wax method, an artist first models a figure in wax."}
   - {type: paragraph, text: "• The wax model is then coated in layers of a clay-like material, which hardens into a mold."}
   - {type: paragraph, text: "• The mold is heated, and the wax melts and drains out."}
   - {type: paragraph, text: "• Molten bronze is poured into the empty mold."}
   - {type: paragraph, text: "• After the metal cools, the mold is broken away."}
   - {type: paragraph, text: "• Each mold can therefore be used only once."}
-  stem: [{type: paragraph, text: "The student wants to describe what happens between the making of the wax model and the pouring of the bronze. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to describe what happens between the making of the wax model and the pouring of the bronze. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2199,18 +2199,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s91
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Parchment, a writing material made from animal skin, was costly."}
   - {type: paragraph, text: "• Scribes sometimes scraped the writing off a used sheet and wrote on it again."}
   - {type: paragraph, text: "• A manuscript page reused in this way is called a palimpsest."}
   - {type: paragraph, text: "• Traces of the erased writing often remain."}
   - {type: paragraph, text: "• Some can now be read with the help of ultraviolet light."}
-  stem: [{type: paragraph, text: "The student wants to explain what a palimpsest is to a reader who has not met the word. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain what a palimpsest is to a reader who has not met the word. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2223,19 +2223,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s92
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A design firm with 20 employees tried a four-day week for six months."}
   - {type: paragraph, text: "• The employees had asked for the trial."}
   - {type: paragraph, text: "• They knew that it would be ended if output fell."}
   - {type: paragraph, text: "• Output, measured by projects finished, stayed about the same."}
   - {type: paragraph, text: "• Employees reported feeling less tired."}
   - {type: paragraph, text: "• No other firm took part, and pay was unchanged."}
-  stem: [{type: paragraph, text: "The student wants to point out how the employees’ own stake in the trial could have affected what it showed about output. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out how the employees’ own stake in the trial could have affected what it showed about output. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2248,18 +2248,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s93
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• During baking, the starch in flour takes up water and loses its orderly structure."}
   - {type: paragraph, text: "• As bread cools and sits, the starch slowly returns to a more ordered form."}
   - {type: paragraph, text: "• This makes the crumb firm."}
   - {type: paragraph, text: "• It happens even in a sealed bag, where little water is lost."}
   - {type: paragraph, text: "• Warming a stale slice softens it for a while."}
-  stem: [{type: paragraph, text: "The student wants to explain why bread grows firm even when it is kept from drying out. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why bread grows firm even when it is kept from drying out. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2272,18 +2272,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s94
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A bakery sells 12 kinds of bread, three of which contain nuts."}
   - {type: paragraph, text: "• A rye made without nuts is its most popular loaf."}
   - {type: paragraph, text: "• All the breads are mixed in the same bowls and baked on the same trays."}
   - {type: paragraph, text: "• The bowls are washed between batches."}
   - {type: paragraph, text: "• Staff cannot promise that any loaf is free of traces of nuts."}
-  stem: [{type: paragraph, text: "The student wants to give a customer with a severe nut allergy the information that matters most in deciding whether to buy there. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to give a customer with a severe nut allergy the information that matters most in deciding whether to buy there. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2296,18 +2296,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s95
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• People often speak of the “dark side of the Moon.”"}
   - {type: paragraph, text: "• The Moon turns once on its axis in the time it takes to orbit Earth once."}
   - {type: paragraph, text: "• As a result, one side of it never faces Earth."}
   - {type: paragraph, text: "• That far side gets about as much sunlight as the near side does."}
   - {type: paragraph, text: "• A spacecraft first photographed the far side in 1959."}
-  stem: [{type: paragraph, text: "The student wants to correct the idea that the far side of the Moon is always dark. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to correct the idea that the far side of the Moon is always dark. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2320,18 +2320,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s96
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Two years ago a museum made admission free on the first Sunday of each month."}
   - {type: paragraph, text: "• Its directors hoped to draw people from neighborhoods whose residents seldom visited."}
   - {type: paragraph, text: "• Attendance on free Sundays was three times that of other Sundays."}
   - {type: paragraph, text: "• Surveys showed that most free-day visitors already came several times a year."}
   - {type: paragraph, text: "• The share of visitors from the seldom-visiting neighborhoods did not change."}
-  stem: [{type: paragraph, text: "The student wants to contrast what the directors hoped for with what happened. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to contrast what the directors hoped for with what happened. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2344,18 +2344,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s97
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Cattle leave many droppings on pasture."}
   - {type: paragraph, text: "• Dung beetles bury droppings in the soil, and some first roll them into balls."}
   - {type: paragraph, text: "• Burying dung returns nutrients to the ground."}
   - {type: paragraph, text: "• It also leaves flies fewer places to breed."}
   - {type: paragraph, text: "• Some beetles can roll balls many times their own weight."}
-  stem: [{type: paragraph, text: "The student wants to explain to a cattle farmer why dung beetles are worth protecting. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain to a cattle farmer why dung beetles are worth protecting. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2368,19 +2368,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s98
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A research team described a new species of jellyfish."}
   - {type: paragraph, text: "• Nia Ostrow, a technician, kept the first specimens alive in tanks for a year."}
   - {type: paragraph, text: "• The young of the species look very unlike the adults."}
   - {type: paragraph, text: "• Ostrow’s daily records showed the young changing into the adult form."}
   - {type: paragraph, text: "• Without those records, the young might have been taken for a different species."}
   - {type: paragraph, text: "• The team’s leader wrote the formal description."}
-  stem: [{type: paragraph, text: "The student wants to credit Ostrow with a specific contribution to the team’s work. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to credit Ostrow with a specific contribution to the team’s work. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2393,18 +2393,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s99
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A causeway links a small island to the mainland."}
   - {type: paragraph, text: "• The sea covers it for several hours around each high tide."}
   - {type: paragraph, text: "• The times of safe crossing change from day to day."}
   - {type: paragraph, text: "• They are posted at both ends of the causeway."}
   - {type: paragraph, text: "• Drivers who ignored them have had cars stranded."}
-  stem: [{type: paragraph, text: "The student wants to advise a visitor on what to do before driving to the island. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to advise a visitor on what to do before driving to the island. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2417,18 +2417,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s100
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Scientists drill cores of mud from the bottoms of lakes."}
   - {type: paragraph, text: "• Pollen trapped in the dated layers shows which plants grew around a lake in the past."}
   - {type: paragraph, text: "• Pine pollen and oak pollen are easy to tell apart."}
   - {type: paragraph, text: "• The pollen of many wild grasses looks nearly identical."}
   - {type: paragraph, text: "• Wind can carry pollen far from the plant that made it."}
-  stem: [{type: paragraph, text: "The student wants to point out a limit on how well pollen can tell one plant species from another. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out a limit on how well pollen can tell one plant species from another. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2441,18 +2441,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s101
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A midden is a heap or pit where a household or village threw its waste."}
   - {type: paragraph, text: "• Shell middens, made mostly of discarded shells, are found on many coasts."}
   - {type: paragraph, text: "• Middens may also hold fish bones, broken pots and ash."}
   - {type: paragraph, text: "• Archaeologists study them to learn what people ate."}
   - {type: paragraph, text: "• Some were added to for centuries and became large mounds."}
-  stem: [{type: paragraph, text: "The student wants to explain what a midden is to museum visitors who have never heard the word. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain what a midden is to museum visitors who have never heard the word. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2465,19 +2465,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s102
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Reef corals get much of their food from algae that live inside their tissues."}
   - {type: paragraph, text: "• These algae also give a coral most of its color."}
   - {type: paragraph, text: "• When the water stays unusually warm, a coral expels its algae."}
   - {type: paragraph, text: "• The coral’s white skeleton then shows through its clear tissue."}
   - {type: paragraph, text: "• A coral bleached in this way is still alive but short of food."}
   - {type: paragraph, text: "• Some bleached corals recover if the water cools soon enough."}
-  stem: [{type: paragraph, text: "The student wants to explain why corals turn white when the sea stays too warm. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why corals turn white when the sea stays too warm. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2490,18 +2490,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s103
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A forest has three marked trails."}
   - {type: paragraph, text: "• Leashed dogs are allowed on the Creek Trail."}
   - {type: paragraph, text: "• Dogs are not allowed on the Ridge Trail, where birds nest on the ground."}
   - {type: paragraph, text: "• The Meadow Trail is closed until June."}
   - {type: paragraph, text: "• The Creek Trail is 4 kilometers long."}
-  stem: [{type: paragraph, text: "The student wants to tell a visitor arriving with a dog in April which trail to take, and why not the others. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to tell a visitor arriving with a dog in April which trail to take, and why not the others. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2514,18 +2514,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s104
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A museum owns 40,000 objects."}
   - {type: paragraph, text: "• About 800 of them are on display at any one time."}
   - {type: paragraph, text: "• The rest are kept in storerooms."}
   - {type: paragraph, text: "• Some objects are too fragile to be shown for long."}
   - {type: paragraph, text: "• Each year about 100 of the objects on view are swapped for others."}
-  stem: [{type: paragraph, text: "The student wants to help readers grasp how small a share of the collection is on view. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to help readers grasp how small a share of the collection is on view. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2538,18 +2538,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s105
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A familiar saying holds that lightning never strikes the same place twice."}
   - {type: paragraph, text: "• Tall, pointed structures are struck more often than their surroundings."}
   - {type: paragraph, text: "• One very tall tower is struck about 20 times a year."}
   - {type: paragraph, text: "• A strike does not make a spot any less likely to be hit again."}
   - {type: paragraph, text: "• Lightning rods carry the current of a strike into the ground."}
-  stem: [{type: paragraph, text: "The student wants to correct the saying. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to correct the saying. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2562,18 +2562,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s106
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A farmer who wanted to save water buried a single moisture sensor in a sandy patch near the house."}
   - {type: paragraph, text: "• The sensor sends a reading every hour."}
   - {type: paragraph, text: "• The 30-hectare field around it has both sandy patches and clay hollows."}
   - {type: paragraph, text: "• Clay holds water much longer than sand does."}
   - {type: paragraph, text: "• The farmer waters the whole field whenever the sensor reads dry."}
-  stem: [{type: paragraph, text: "The student wants to explain to the farmer why watering by this sensor may leave parts of the field too wet. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain to the farmer why watering by this sensor may leave parts of the field too wet. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2586,18 +2586,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s107
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A small dam on the Tallis River no longer produces power and needs costly repairs."}
   - {type: paragraph, text: "• A fishing club wants it removed so that fish can reach spawning grounds upstream."}
   - {type: paragraph, text: "• People with homes on the pond behind the dam want it kept."}
   - {type: paragraph, text: "• Removing the dam would drain the pond."}
   - {type: paragraph, text: "• The county will decide next year after holding two public meetings."}
-  stem: [{type: paragraph, text: "The student wants to lay out the disagreement fairly for a reader who knows nothing about it. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to lay out the disagreement fairly for a reader who knows nothing about it. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2610,19 +2610,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s108
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• The stairwell lights in an apartment building stay on all night."}
   - {type: paragraph, text: "• Tenants pay for this electricity through a shared fee."}
   - {type: paragraph, text: "• The landlord pays for repairs and for bulbs, which burn out sooner the more hours they are lit."}
   - {type: paragraph, text: "• Motion sensors would switch the lights on only when someone is on the stairs."}
   - {type: paragraph, text: "• Installing sensors would cost about 400 dollars."}
   - {type: paragraph, text: "• They would save about 300 dollars’ worth of electricity a year."}
-  stem: [{type: paragraph, text: "The student wants to persuade the landlord, who pays for bulbs but not for this electricity, to install sensors. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to persuade the landlord, who pays for bulbs but not for this electricity, to install sensors. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2635,18 +2635,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s109
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A venomous animal injects its toxin, for example through fangs or a sting."}
   - {type: paragraph, text: "• A poisonous animal harms those that touch or eat it."}
   - {type: paragraph, text: "• Rattlesnakes are venomous."}
   - {type: paragraph, text: "• Some frogs are poisonous."}
   - {type: paragraph, text: "• Toxins of both kinds are studied in medical research."}
-  stem: [{type: paragraph, text: "The student wants to emphasize the difference between venomous and poisonous animals. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize the difference between venomous and poisonous animals. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2659,18 +2659,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s110
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• The Inca of South America kept records on knotted cords called quipus."}
   - {type: paragraph, text: "• The knots on many quipus recorded numbers in a system based on ten."}
   - {type: paragraph, text: "• Scholars can read these numbers."}
   - {type: paragraph, text: "• Some quipus do not follow the pattern of the numerical ones."}
   - {type: paragraph, text: "• Whether such cords recorded words or names is still debated."}
-  stem: [{type: paragraph, text: "The student wants to identify something about quipus that scholars still do not know. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to identify something about quipus that scholars still do not know. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2683,18 +2683,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s111
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A cantilever is a beam that is fixed at one end and free at the other."}
   - {type: paragraph, text: "• The weight that it carries is passed back to the fixed end."}
   - {type: paragraph, text: "• A diving board is a familiar example."}
   - {type: paragraph, text: "• Many balconies are built as cantilevers."}
   - {type: paragraph, text: "• No post is needed under the free end."}
-  stem: [{type: paragraph, text: "The student wants to explain what a cantilever is to a reader who has never heard the term. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain what a cantilever is to a reader who has never heard the term. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2707,19 +2707,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s112
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Towns once set their clocks by the sun, taking noon as the moment it stood highest."}
   - {type: paragraph, text: "• Noon therefore came a few minutes earlier or later in one town than in the next."}
   - {type: paragraph, text: "• For someone traveling by horse, the difference hardly mattered."}
   - {type: paragraph, text: "• Later, railways linked towns and ran to printed timetables."}
   - {type: paragraph, text: "• A timetable is confusing if every station keeps its own time."}
   - {type: paragraph, text: "• Many countries then adopted standard time."}
-  stem: [{type: paragraph, text: "The student wants to explain why the differences between town clocks came to matter. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain why the differences between town clocks came to matter. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2732,18 +2732,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s113
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A planetarium offers three shows for school groups."}
   - {type: paragraph, text: "• “First Stars” lasts 25 minutes and is meant for ages five to eight."}
   - {type: paragraph, text: "• “Moon Walk” lasts 30 minutes and is meant for ages nine to eleven."}
   - {type: paragraph, text: "• “Deep Sky” lasts an hour and is meant for ages twelve and up."}
   - {type: paragraph, text: "• Groups must book two weeks ahead."}
-  stem: [{type: paragraph, text: "The student wants to tell a teacher of seven-year-olds which show to book. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to tell a teacher of seven-year-olds which show to book. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2756,19 +2756,19 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s114
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A town put a small deposit on glass and plastic drink bottles, paid back when an empty one was returned."}
   - {type: paragraph, text: "• Officials expected litter from drink containers to fall sharply."}
   - {type: paragraph, text: "• Cans carried no deposit."}
   - {type: paragraph, text: "• Before the change, cans made up about half of the littered drink containers."}
   - {type: paragraph, text: "• A year later, littered bottles had fallen by 60 percent."}
   - {type: paragraph, text: "• The number of littered cans had not fallen."}
-  stem: [{type: paragraph, text: "The student wants to show how far the officials’ expectation about litter from drink containers was met. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to show how far the officials’ expectation about litter from drink containers was met. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2781,18 +2781,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s115
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A family on a hill farm has recorded each day’s rainfall since 1902."}
   - {type: paragraph, text: "• They read the same type of gauge in the same spot."}
   - {type: paragraph, text: "• No other rainfall record from the valley goes back before 1970."}
   - {type: paragraph, text: "• Scientists who study changes in rainfall need long records."}
   - {type: paragraph, text: "• The family’s entries are kept in notebooks."}
-  stem: [{type: paragraph, text: "The student wants to emphasize why the family’s record is valuable to scientists. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to emphasize why the family’s record is valuable to scientists. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2805,18 +2805,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s116
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• DNA barcoding names a species by reading a short stretch of its DNA."}
   - {type: paragraph, text: "• The reading is compared with a library of readings taken from specimens that experts have already identified."}
   - {type: paragraph, text: "• Even a single leg can be enough to identify an insect."}
   - {type: paragraph, text: "• Many tropical insect species are not yet in the library."}
   - {type: paragraph, text: "• A few species that separated recently share almost the same stretch."}
-  stem: [{type: paragraph, text: "The student wants to point out a limit that comes from the gaps in the reference library. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to point out a limit that comes from the gaps in the reference library. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2829,18 +2829,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s117
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• Sunlight takes a little over eight minutes to travel from the sun to Earth."}
   - {type: paragraph, text: "• The sun is about 150 million kilometers away."}
   - {type: paragraph, text: "• Light travels about 300,000 kilometers each second."}
   - {type: paragraph, text: "• Boiling an egg takes about eight minutes."}
   - {type: paragraph, text: "• Light from the nearest other star takes more than four years to arrive."}
-  stem: [{type: paragraph, text: "The student wants to help young readers picture how long sunlight takes to reach us by using something from daily life. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to help young readers picture how long sunlight takes to reach us by using something from daily life. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2853,18 +2853,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s118
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A field guide may use photographs or drawings to show each species."}
   - {type: paragraph, text: "• A photograph records one individual exactly."}
   - {type: paragraph, text: "• A drawing can take an artist many days."}
   - {type: paragraph, text: "• An artist can combine what is seen in many individuals into a typical one."}
   - {type: paragraph, text: "• A drawing can show in one view features that are rarely visible together."}
-  stem: [{type: paragraph, text: "The student wants to admit a strength of photographs and then explain why drawings can still be more useful for identifying species. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to admit a strength of photographs and then explain why drawings can still be more useful for identifying species. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2877,18 +2877,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s119
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A regional railway allows bicycles on the trains that run between its hill towns and the city."}
   - {type: paragraph, text: "• Each train has six bicycle spaces, which cannot be reserved."}
   - {type: paragraph, text: "• Full-size bicycles are not allowed on trains that arrive in the city between 7 and 9:30 on weekday mornings."}
   - {type: paragraph, text: "• Folding bicycles may be taken at any time."}
   - {type: paragraph, text: "• A bicycle ticket is free."}
-  stem: [{type: paragraph, text: "The student wants to warn a rider with a full-size bicycle who must be in the city by 9 on Monday what this means for the journey. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to warn a rider with a full-size bicycle who must be in the city by 9 on Monday what this means for the journey. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2901,18 +2901,18 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-01-s120
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
-  - {type: paragraph, text: "While researching a topic, a student has taken these notes:"}
+  - {type: paragraph, text: "A student has made these notes for a piece of writing:"}
   - {type: paragraph, text: "• A portable induction cooktop sits on a counter and plugs into an ordinary socket."}
   - {type: paragraph, text: "• It needs no installation."}
   - {type: paragraph, text: "• It heats only pans that a magnet sticks to."}
   - {type: paragraph, text: "• A built-in induction range must be wired in by an electrician."}
   - {type: paragraph, text: "• A cooktop’s glass surface stays cooler than a gas flame."}
-  stem: [{type: paragraph, text: "The student wants to explain to a renter, who is not allowed to change the kitchen, why a portable cooktop may suit them. Which choice most effectively uses information from the notes to accomplish this goal?"}]
+  stem: [{type: paragraph, text: "The student wants to explain to a renter, who is not allowed to change the kitchen, why a portable cooktop may suit them. Which version best draws on the notes to achieve this goal?"}]
   answer:
     kind: choice
     order: shuffle

@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-e-02
-rev: 3
+rev: 4
 title: Transitions
 minutes: 5
 key_idea:
@@ -15,7 +15,7 @@ worked:
       - type: paragraph
         text: "The shop’s first sign was lettered in pale yellow on a cream wall, and people walked past without seeing it. ______ the owner had it repainted in dark green."
       - type: paragraph
-        text: "Which choice completes the text with the most logical transition?"
+        text: "Which transition best fits the logic of the text?"
       - type: paragraph
         text: "1. As a result,"
       - type: paragraph
@@ -36,7 +36,7 @@ worked:
       - type: paragraph
         text: "Night trains are slower than flights, and the tickets are not always cheaper. Some travelers choose them anyway, and not from habit. ______ a night spent on the move is a night that costs no hotel room and no working day."
       - type: paragraph
-        text: "Which choice completes the text with the most logical transition?"
+        text: "Which transition best fits the logic of the text?"
       - type: paragraph
         text: "1. However,"
       - type: paragraph
@@ -57,7 +57,7 @@ more:
   - level: easy
     prompt:
       - {type: paragraph, text: "The gym’s heating failed on the night before the dance. ______ the dance was moved to the library, which was warm."}
-      - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
+      - {type: paragraph, text: "Which transition best fits the logic of the text?"}
       - {type: paragraph, text: "1. Similarly,"}
       - {type: paragraph, text: "2. For this reason,"}
       - {type: paragraph, text: "3. Still,"}
@@ -73,7 +73,7 @@ more:
   - level: medium
     prompt:
       - {type: paragraph, text: "Wide tires give a bicycle a softer ride over cobbled streets, since the extra air takes up the jolts. ______ they put more rubber on the ground, which helps them grip when the stones are wet."}
-      - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
+      - {type: paragraph, text: "Which transition best fits the logic of the text?"}
       - {type: paragraph, text: "1. What is more,"}
       - {type: paragraph, text: "2. As a result,"}
       - {type: paragraph, text: "3. Instead,"}
@@ -91,7 +91,7 @@ more:
   - level: hard
     prompt:
       - {type: paragraph, text: "Old photographs are often trusted as plain records of whatever stood in front of the camera. Many of them were arranged with some care, though, before the shutter was ever opened. ______ a street scene of the 1860s that looks like a lucky snapshot may show neighbors who were asked to hold still for several seconds, since anyone walking would have left a blur or nothing at all."}
-      - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
+      - {type: paragraph, text: "Which transition best fits the logic of the text?"}
       - {type: paragraph, text: "1. However,"}
       - {type: paragraph, text: "2. For example,"}
       - {type: paragraph, text: "3. Likewise,"}
@@ -109,7 +109,7 @@ more:
   - level: hard
     prompt:
       - {type: paragraph, text: "The advice to take a walk when a problem will not yield can sound like a polite way of giving up. It is easy to see why. Someone strolling round the park has no notes, no pencil and nothing to show for the half hour. ______ many people come back to the desk to find that the step which stopped them now looks plain."}
-      - {type: paragraph, text: "Which choice completes the text with the most logical transition?"}
+      - {type: paragraph, text: "Which transition best fits the logic of the text?"}
       - {type: paragraph, text: "1. For this reason,"}
       - {type: paragraph, text: "2. Nevertheless,"}
       - {type: paragraph, text: "3. In other words,"}

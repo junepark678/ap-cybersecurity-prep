@@ -2,7 +2,7 @@ schema_version: 1
 skill: sat-rw-i-03
 items:
   - id: sat-rw-i-03-s01
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -14,7 +14,7 @@ items:
           - ["2021", "64", "31"]
           - ["2022", "70", "28"]
           - ["2023", "68", "35"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the organizer’s belief?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the organizer’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -28,13 +28,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s02
-    rev: 2
+    rev: 3
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Hermit crabs live in empty snail shells and move to new ones as they grow. A biologist knows that a crab will turn down a shell whose opening is the wrong size. He proposes that weight also enters into the choice, since a crab must drag its home wherever it goes."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the biologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the biologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -48,13 +48,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s03
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a short story, the narrator remembers the stepfather who joined the household when the narrator was nine. A reader argues that the man showed his care for the child through what he did rather than what he said."}
-    stem: [{type: paragraph, text: "Which quotation from the story most effectively illustrates the reader’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the story best supports the reader’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -68,13 +68,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s04
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "One spring, the weekly market in a river town moved from the quay to a square up the hill. A local historian blames the water. The quay, she argues, had begun to flood so often that traders would no longer risk their goods there. Stallholders, in her account, had grown tired of spoiled stock. As evidence she points to the town’s account books, which record payment after payment for repairing flood damage at the quay. She adds that the hill square, far above the river, has never been flooded."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the historian’s explanation?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the historian’s explanation?"}]
     answer:
       kind: choice
       order: shuffle
@@ -88,7 +88,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s05
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -100,7 +100,7 @@ items:
           - ["Spring", "42", "45"]
           - ["Summer", "38", "14"]
           - ["Autumn", "30", "27"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the ecologist’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the ecologist’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -114,13 +114,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s06
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "At an ancient hillside settlement, archaeologists have uncovered a row of deep, stone-lined pits beside the houses. They think the pits were used to store grain through the winter."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the archaeologists’ idea?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the archaeologists’ idea?"}]
     answer:
       kind: choice
       order: shuffle
@@ -134,7 +134,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s07
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 100
     tags: {lo: [], code: null}
@@ -146,7 +146,7 @@ items:
           - ["Replaying games", "71", "48"]
           - ["Solving puzzles", "74", "66"]
           - ["Practice matches", "80", "50"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the coach’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the coach’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -160,13 +160,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s08
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A student is writing about a poem set in a field in January. The student argues that its speaker treats winter not as a time when life stops but as a time when life works on out of sight."}
-    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the poem best supports the student’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -180,7 +180,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s09
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -192,7 +192,7 @@ items:
           - ["A (lane added)", "34", "29"]
           - ["B (no lane)", "31", "26"]
           - ["C (no lane)", "40", "35"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the council member’s claim?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best weakens the council member’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -206,13 +206,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s10
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Late each summer, dead fish wash up on the shore of a shallow lake, showing no sign of injury or disease. Visitors blame boat fuel or a new drain, but tests of the water have found no trace of either. The lake’s manager points instead to the thick mats of algae that spread over parts of the surface. By day, algae give off more oxygen than they use, but after dark they only use it. The manager proposes that on warm, still nights the mats drain so much oxygen from the water that the fish beneath them suffocate."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the manager’s proposal?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the manager’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -226,7 +226,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s11
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
@@ -239,7 +239,7 @@ items:
           - ["Ladders", "80", "104"]
           - ["Saws", "95", "118"]
           - ["Sewing machines", "60", "52"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
     answer:
       kind: choice
       order: shuffle
@@ -253,13 +253,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s12
-    rev: 2
+    rev: 3
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Many caterpillars are covered in long, stiff hairs. An entomologist proposes that in one species the hairs matter mainly as a defense against ants, which cannot easily get a grip through them, and do little to protect against birds."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the entomologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the entomologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -273,13 +273,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s13
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "An old stone bridge and a village church tower stand twelve miles apart. Both went up at some time in the same century, but the parish papers of those years are lost, and no record says who built either one. Masons often cut a personal mark into the stones they had shaped, so that their work could be counted for pay. Some chose a plain cross or arrow; others devised shapes of their own. A local historian argues that the same team of masons worked on both."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -293,13 +293,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s14
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a novel, Wen wins a village race that he had entered for the first time. A student claims that Wen talks the victory down although he is in fact very proud of it."}
-    stem: [{type: paragraph, text: "Which quotation from the novel most effectively illustrates the student’s claim?"}]
+    stem: [{type: paragraph, text: "Which quotation from the novel best supports the student’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -313,7 +313,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s15
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -326,7 +326,7 @@ items:
           - ["−6", "70", "5"]
           - ["−10", "35", "0"]
           - ["−16", "4", "0"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the caretaker’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the caretaker’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -340,13 +340,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s16
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A music director compared the choirs in her region, all of which meet once a week. Those that rehearse for two hours at a time score higher at the spring festival than those that rehearse for one. She concludes that longer rehearsals make choirs sing better, and she advises weaker choirs to lengthen theirs."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the director’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the director’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -360,7 +360,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s17
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -373,7 +373,7 @@ items:
           - ["40", "68", "60"]
           - ["100", "62", "58"]
           - ["250", "55", "55"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the engineer’s argument?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the engineer’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -387,13 +387,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s18
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The coordinator of a food pantry believes that giving new helpers a name tag on their first day makes them more likely to come back."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the coordinator’s belief?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the coordinator’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -407,13 +407,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s19
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A writer on the history of crafts states that, until traders arrived with new recipes, scribes in one mountain kingdom could make black ink only from oak galls, the small growths found on oak leaves and twigs."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the writer’s statement?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the writer’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -427,7 +427,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s20
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -439,7 +439,7 @@ items:
           - ["6 a.m.", "16", "19", "22"]
           - ["Noon", "30", "31", "27"]
           - ["3 p.m.", "35", "36", "29"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
     answer:
       kind: choice
       order: shuffle
@@ -453,13 +453,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s21
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Most people who walk dogs on a certain town path clean up after them. A park warden believes that they do so chiefly because someone might be watching, rather than out of concern for how the path is left."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the warden’s belief?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the warden’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -473,7 +473,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s22
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
@@ -486,7 +486,7 @@ items:
           - ["15", "9"]
           - ["30", "15"]
           - ["60", "14"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the trainer’s report?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the trainer’s report?"}]
     answer:
       kind: choice
       order: shuffle
@@ -500,13 +500,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s23
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In the first act of a play, a lodger named Harriet announces that she will move out at the end of the month. She is still there in the third act. A critic argues that Harriet has no real doubt about leaving, and that what holds her is a habit of finding one more small thing to do first."}
-    stem: [{type: paragraph, text: "Which quotation from the play most effectively illustrates the critic’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the play best supports the critic’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -520,7 +520,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s24
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -533,7 +533,7 @@ items:
           - ["B", "1940", "70"]
           - ["C", "1975", "38"]
           - ["D", "2005", "12"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the botanist’s argument?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the botanist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -547,13 +547,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s25
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Farmers long ago cut stone-walled terraces into the hillsides of one mountain region. A geographer argues that the main purpose of the terraces was to carry off heavy rain before it could strip away the soil."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the geographer’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the geographer’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -567,7 +567,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s26
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
@@ -579,7 +579,7 @@ items:
           - ["Small", "30", "2.1"]
           - ["Medium", "30", "2.0"]
           - ["Large", "30", "2.1"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the maker’s claim?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best weakens the maker’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -593,13 +593,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s27
-    rev: 2
+    rev: 3
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "On some spring evenings, all the frogs of one pond start calling within a few minutes of one another, after hours in which hardly a sound has come from the reeds. Light rain is often falling when this happens, and people who live nearby say that the rain wakes the frogs. A zoologist doubts that the rain is what sets them off. In her view each frog is prompted by the calls of others, so that once a handful begin, the rest join in."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the zoologist’s view?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the zoologist’s view?"}]
     answer:
       kind: choice
       order: shuffle
@@ -613,13 +613,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s28
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A student is writing about a novel narrated by a woman who ran a village bakery for thirty years and has since retired. The student argues that she still measures time by the work of baking, even where the occasion has nothing to do with bread."}
-    stem: [{type: paragraph, text: "Which quotation from the novel most effectively illustrates the student’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the novel best supports the student’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -633,13 +633,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s29
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Before a town set benches along its main street, each with a small shelf of free books, people who liked to read outdoors had two places to go, the library steps and the park. Now reading on the street is a common sight, especially in the late afternoon. A council officer argues that the benches have created outdoor readers and not simply moved them from one spot to another."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the officer’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the officer’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -653,7 +653,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s30
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
@@ -666,7 +666,7 @@ items:
           - ["June 10", "10", "1.8"]
           - ["June 20", "12", "1.4"]
           - ["June 30", "13", "1.1"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the grower’s report?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the grower’s report?"}]
     answer:
       kind: choice
       order: shuffle
@@ -680,7 +680,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s31
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -692,7 +692,7 @@ items:
           - ["Under 20", "9", "3"]
           - ["20 to 40", "6", "3"]
           - ["Over 40", "3", "3"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the economist’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the economist’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -706,13 +706,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s32
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The young of one kind of caddisfly live in streams and build protective tubes around themselves from whatever lies nearby. A biologist says that, given a choice, they prefer light materials to heavy ones."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the biologist’s statement?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the biologist’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -726,13 +726,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s33
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A great horse cut into a chalk hillside stays white only if people clear away the creeping grass every few years. A guide tells visitors that the villagers below have cleared it without a long break ever since it was first cut."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the guide’s statement?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the guide’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -746,13 +746,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s34
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a ballad, a miller hands out flour to his neighbors through a hard winter and will not hear of a price. A student argues that these gifts are nevertheless loans, ones that he fully expects to see repaid."}
-    stem: [{type: paragraph, text: "Which quotation from the ballad most effectively illustrates the student’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the ballad best supports the student’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -766,7 +766,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s35
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -777,7 +777,7 @@ items:
         rows:
           - ["A (labels added)", "40", "22"]
           - ["B (no change)", "38", "30"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the nurse’s statement?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the nurse’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -791,13 +791,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s36
-    rev: 2
+    rev: 3
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "On some days many of the foraging bees in a hive stay indoors. A beekeeper suspects that a narrow, crowded entrance is what holds them back, and not any shortage of flowers outside."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the beekeeper’s suspicion?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the beekeeper’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -811,13 +811,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s37
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a story, a young apprentice goes to work for an old clockmaker. A student argues that the apprentice’s admiration for the master turns, by degrees, into a wish to outdo him."}
-    stem: [{type: paragraph, text: "Which quotation from the story most effectively illustrates the student’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the story best supports the student’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -831,13 +831,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s38
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "When wet mud dries in the sun, it shrinks and splits into many-sided pieces, and, other things being equal, a thicker layer of mud splits into larger pieces. Such patterns are sometimes preserved when a later flood buries them and the whole slowly turns to stone. A geologist finds unusually large pieces preserved in one layer of rock and infers that the mud there must have been unusually thick."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the geologist’s inference?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the geologist’s inference?"}]
     answer:
       kind: choice
       order: shuffle
@@ -851,7 +851,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s39
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -864,7 +864,7 @@ items:
           - ["Beans", "Yes", "20", "14"]
           - ["Peppers", "No", "100", "40"]
           - ["Peas", "No", "120", "60"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the cook’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the cook’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -878,13 +878,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s40
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A café keeps a stand of umbrellas that anyone may borrow without giving a name. The owner believes that most borrowers bring them back even when nobody would ever know if they did not."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the owner’s belief?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the owner’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -898,7 +898,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s41
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -911,7 +911,7 @@ items:
           - ["60", "3.4"]
           - ["90", "3.1"]
           - ["150", "2.0"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the forester’s report?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the forester’s report?"}]
     answer:
       kind: choice
       order: shuffle
@@ -925,13 +925,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s42
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Some of the students in a language class follow fast speech far better than others. Their teacher believes that listening to radio plays at home is what helps them learn to do it."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the teacher’s belief?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the teacher’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -945,13 +945,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s43
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Weavers in two valleys, divided by high mountains, weave a heavy wool cloth with the same pattern of stepped diamonds, in which each row is offset from the one below by a few threads. No one knows when weavers in either valley first produced it. An anthropologist argues that the pattern must have passed from one to the other, probably with the salt traders who crossed between them for centuries, because a design so intricate is unlikely to have been devised twice."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the anthropologist’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the anthropologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -965,7 +965,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s44
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -979,7 +979,7 @@ items:
           - ["2021", "60", "May 28"]
           - ["2022", "150", "June 4"]
           - ["2023", "100", "June 10"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the ecologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best weakens the ecologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -993,13 +993,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s45
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a long poem, a woman looks back on the spring when she went away to nurse her sister and her two grown sons sold the family orchard. A student argues that the speaker takes on herself the blame for what others did."}
-    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the poem best supports the student’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1013,7 +1013,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s46
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
@@ -1025,7 +1025,7 @@ items:
           - ["1", "No", "500", "60"]
           - ["2", "No", "520", "65"]
           - ["3", "Yes", "510", "150"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the center’s report?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the center’s report?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1039,13 +1039,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s47
-    rev: 2
+    rev: 3
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A gardener grows lettuces in several beds and waters some far more than others. Slugs feed on the leaves at night. She suspects that the damper a bed is, the more its lettuces will suffer."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the gardener’s suspicion?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the gardener’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1059,7 +1059,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s48
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -1072,7 +1072,7 @@ items:
           - ["36", "6"]
           - ["43", "4"]
           - ["50", "9"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the cook’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the cook’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1086,13 +1086,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s49
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A lecture hall that holds talks every week installed a loop that sends a speaker’s voice straight into hearing aids, though only into aids with a certain setting. That summer it also put in new loudspeakers. On the short forms handed out after each talk since then, people who wear hearing aids have more often reported that they can follow the talks. The manager believes that the loop, not the new loudspeakers, is responsible."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the manager’s belief?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the manager’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1106,13 +1106,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s50
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A sign in a hill village says that its oldest footpath was worn by shepherds, who drove their flocks up it to summer pasture long before the church was built."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the sign’s statement?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the sign’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1126,7 +1126,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s51
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
@@ -1137,7 +1137,7 @@ items:
         rows:
           - ["Young", "2.4", "2.5"]
           - ["Old", "1.0", "2.3"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the owner’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the owner’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1151,13 +1151,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s52
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a story, Mr. Abel likes to tell people that his garden needs no work from him. A student argues that the story exposes this boast as false without having anyone in it dispute what he says."}
-    stem: [{type: paragraph, text: "Which quotation from the story most effectively illustrates the student’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the story best supports the student’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1171,7 +1171,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s53
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
@@ -1184,7 +1184,7 @@ items:
           - ["2022", "Still", "350"]
           - ["2023", "Windy", "950"]
           - ["2024", "Still", "360"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the organizer’s statement?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the organizer’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1198,13 +1198,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s54
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A geologist wants to date the boulders dropped by an old rockfall that no written record mentions. One kind of lichen spreads outward in a rough circle from wherever it settles, so a wider patch should mean a surface that has been exposed for longer. The rate of spread is known to differ from place to place. Before relying on the method to put an age on the fall, she needs to know that in this valley the patches widen steadily with time."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly give the geologist grounds to rely on the method here?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to give the geologist grounds to rely on the method here?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1218,13 +1218,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s55
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A worker at a café believes that customers put more in the tip jar when it already holds coins, because the coins show them that other people tip."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the worker’s belief?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the worker’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1238,13 +1238,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s56
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "On many afternoons a family of river otters slides down one muddy bank, climbs back to the top and slides again, sometimes a dozen times in a row. A zoologist who has followed the family through a whole year proposes that the sliding is play and not some form of practice for getting food. As she uses the word, play is what an animal does only when nothing more pressing claims its time."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the zoologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the zoologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1258,13 +1258,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s57
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Before machines set type, a printer’s compositor placed every letter and space by hand, and many fell into small habits that readers hardly notice. Two posters printed in one town carry no printer’s name. The town then had several print shops, which competed for notices from the public hall, the market and the churches. A historian suspects that one compositor set both posters."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s suspicion?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1278,7 +1278,7 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s58
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
@@ -1291,7 +1291,7 @@ items:
           - ["No", "Hot", "31"]
           - ["Yes", "Cool", "45"]
           - ["Yes", "Hot", "80"]
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the dyer’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the dyer’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1305,13 +1305,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s59
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A student writes that in a poem about a cook working far from home, it is through taste that the cook feels the loss of home most sharply."}
-    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s statement?"}]
+    stem: [{type: paragraph, text: "Which quotation from the poem best supports the student’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1325,13 +1325,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s60
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A volunteer fire brigade that covers a scattered farming district began holding weekly drills in the spring of one year, practicing how to load the trucks and who should drive them. Over the next three years its crews, all of them people with other jobs, reached fires noticeably faster than they had in the year before the drills, and the chief gives the drills the credit. She has told the town that they were the best change made to the brigade in her time, and she wants money to run them twice a week."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the chief’s view?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the chief’s view?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1345,14 +1345,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s61
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A community radio station surveys its listeners twice a year and ranks its four evening programs by how many people hear each one. Its manager notes that between spring and autumn only one program climbed in the ranking: ______"}
       - {type: table, columns: ["Program", "Spring listeners", "Autumn listeners"], rows: [["Night Desk", "900", "860"], ["Garden Hour", "700", "620"], ["Old Records", "500", "660"], ["Open Mic", "400", "380"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1366,14 +1366,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s62
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A school offered free reading tutoring after classes but had more sign-ups than places, so names were drawn from a box: some pupils started in September, and the others were promised a place from January. All of them took the same reading test in September and again in January, marked by a teacher who did not know which group each child was in. Reading scores usually creep up over a term as children grow older, tutored or not. A teacher argues that the tutoring, and not merely the passing of a term, raised pupils’ scores."}
       - {type: table, columns: ["Group", "September score", "January score"], rows: [["Tutored", "41", "57"], ["Waiting", "42", "47"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the teacher’s argument?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the teacher’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1387,13 +1387,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s63
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A grower stroked one tray of bean seedlings with a soft brush every morning for three weeks and then stopped; a second tray was never touched. Her graph of average height has two lines. For three weeks the line for the brushed plants climbs less steeply than the other, and a gap of 4 centimeters opens. From week three to week six the two lines climb at the same rate and stay 4 centimeters apart. She concludes that brushing slows growth only while it goes on, and that the lost height is not made up afterward."}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the grower’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the graph best supports the grower’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1407,13 +1407,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s64
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "For forty years a village recorded its harvests in a single ledger. A historian believes that a second person took over the writing of it partway through."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s belief?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1427,13 +1427,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s65
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a memoir, a builder recalls learning to lay bricks from an aunt. A reviewer claims that the aunt taught by letting her pupil’s mistakes show themselves before she said anything about them."}
-    stem: [{type: paragraph, text: "Which quotation from the memoir most effectively illustrates the reviewer’s claim?"}]
+    stem: [{type: paragraph, text: "Which quotation from the memoir best supports the reviewer’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1447,13 +1447,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s66
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A distant star grows slightly fainter every few weeks, so something must be passing in front of it. The dimmings are shallow, about one part in a hundred, and each lasts a few days. Nothing that small can be seen directly at such a distance, so the object has to be judged by the light that gets past it. A solid planet blocks light of all colors equally, whereas a thin cloud of fine dust blocks more blue light than red. An astronomer argues that what crosses this star is a cloud of dust and not a planet."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the astronomer’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the astronomer’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1467,14 +1467,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s67
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A parcel firm with about forty vans gave its drivers software that plans their routes for them. The firm’s director claims that the software has shortened the drivers’ working day."}
       - {type: table, columns: ["Daily average per driver", "Before", "After"], rows: [["Distance driven (km)", "140", "118"], ["Stops made", "60", "61"], ["Hours on shift", "8.2", "8.9"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the director’s claim?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best weakens the director’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1488,13 +1488,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s68
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A set of old prints that hung for some forty years in a room lit by gas lamps has turned yellow, most of all in the blank margins around each picture. Paper of that period can also yellow with age on its own, as substances left in the wood pulp slowly break down. Gas flames, for their part, give off sulfur fumes that can make paper turn acid and brittle. A conservator argues that fumes from the lamps are the cause of the yellowing."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the conservator’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the conservator’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1508,14 +1508,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s69
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A museum tried short and long labels on the same exhibit on alternate days and asked visitors three questions as they moved on. A curator concludes that the long labels held people longer without teaching them more."}
       - {type: table, columns: ["Label", "Average time at exhibit (seconds)", "Questions right (of 3)"], rows: [["Short", "40", "1.8"], ["Long", "75", "1.8"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the curator’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the curator’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1529,13 +1529,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s70
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Pigeons crowd the main square of a town, where several food carts trade. The town council says that the carts are what draw the birds."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the council’s explanation?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the council’s explanation?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1549,14 +1549,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s71
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A farmer grew three kinds of bean side by side in a wet summer and again in a dry one. She concludes that which kind crops best depends on the weather."}
       - {type: table, columns: ["Kind of bean", "Wet summer (kg)", "Dry summer (kg)"], rows: [["Red", "30", "14"], ["Speckled", "24", "22"], ["White", "27", "18"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the farmer’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the farmer’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1570,13 +1570,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s72
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A low earth bank rings the top of a certain hill, enclosing a space about the size of two football fields. Hills ringed in this way are common in the region, and their purpose is disputed: some were plainly villages, others may have served as cattle pens or meeting places, and a few were never finished. This one has been surveyed from the air but only partly dug. An archaeologist thinks that people gathered inside it for only a few weeks each year and did not live there."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the archaeologist’s idea?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the archaeologist’s idea?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1590,14 +1590,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s73
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A charity mailed two versions of an appeal to 1,000 households each, drawn at random from the same list of past donors and sent on the same day. One letter was built on figures about hunger in the district; the other told the story of a single family, with their permission, and left the figures out. Each asked for whatever the reader could spare and suggested no sum. The story letter raised far more money. The charity’s director notes that this was chiefly because ______"}
       - {type: table, columns: ["Letter", "Households that gave", "Average gift ($)"], rows: [["Figures", "80", "30"], ["Story", "130", "31"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1611,13 +1611,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s74
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A historian quotes letters that a man wrote to his mother after leaving home at seventeen to work at a distant sawmill. He had gone against her wishes, having promised that the wages would be worth it and that he would send part of them home each month. The letters cover one long winter and were found, tied with string, among her things. The historian argues that he tries to sound content for his mother’s sake, but that his hardship shows through in spite of this."}
-    stem: [{type: paragraph, text: "Which quotation from the letters most effectively illustrates the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the letters best supports the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1631,13 +1631,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s75
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A pottery town sold its jugs, crocks and drain pipes up and down its region for a century, carrying them to market in carts packed with straw. The clay came from pits just outside the town, and whole families worked at the wheels and kilns. Its workshops began to close in the years after a new railway was laid, passing twelve miles away. A historian argues that the town declined because it was left off the line: its goods crawled to market by cart while those of rivals sped there by rail."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1651,14 +1651,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s76
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Many teenagers find it hard to fall asleep early, and some schools have answered by starting later. When one school moved its first lesson from 8:00 to 9:00, some parents predicted that students would only stay up later and gain nothing. Students wore sleep monitors on their wrists for two weeks in the spring before the change and again for two weeks the spring after. A researcher concludes that the later start gave them more sleep all the same."}
       - {type: table, columns: ["Average on school nights", "Before", "After"], rows: [["Fell asleep (p.m.)", "10:55", "11:15"], ["Woke (a.m.)", "6:05", "7:10"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the researcher’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the researcher’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1672,13 +1672,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s77
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Each spring the toads of one wood walk back to the pond where they hatched, passing other ponds on the way. A biologist suggests that they find it by its smell."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the biologist’s suggestion?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the biologist’s suggestion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1692,13 +1692,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s78
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A soil scientist recorded the temperature just below the surface of two neighboring plots, one covered with a thick layer of straw and one left bare, every hour of a cloudless summer day. On her graph the bare plot’s line peaks at 34°C at 3 p.m. The covered plot’s line climbs more slowly, reads only 27°C at that hour and goes on rising until 6 p.m., when it peaks at 33°C. She argues that the straw delays the soil’s hottest moment without doing much to lower it."}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the scientist’s argument?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the graph best supports the scientist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1712,14 +1712,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s79
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A bookshop set handwritten “staff choice” cards under some of its novels in May. The owner claims that the cards raised the sales of those novels."}
       - {type: table, columns: ["Novels", "April sales", "May sales"], rows: [["Given a card", "60", "84"], ["No card", "200", "280"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the owner’s claim?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best weakens the owner’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1733,13 +1733,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s80
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a play, two sisters are emptying the house where they grew up before it is sold. Jo, the elder, moves briskly from room to room with a list, deciding what is to be kept, given away or burned. Nell, the younger, arrived late, has not unpacked her bag and keeps saying that she will be on the first train home. A critic argues that Nell claims to feel nothing for the house while showing in what she does that she cannot let it go."}
-    stem: [{type: paragraph, text: "Which quotation from Nell most effectively illustrates the critic’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from Nell best supports the critic’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1753,14 +1753,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s81
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A historian compared household lists from three parts of one county. She writes that between 1850 and 1900 the share of households keeping a pig fell sharply everywhere except ______"}
       - {type: table, columns: ["District", "1850 (% with a pig)", "1900 (% with a pig)"], rows: [["Market town", "38", "9"], ["Mill village", "52", "21"], ["Upland parish", "71", "68"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1774,13 +1774,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s82
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The seeds of one desert flower lie in the soil for years and sprout only after a heavy downpour, never after a light shower. The habit is useful: a seedling that came up after a brief sprinkle would find the ground dry again within days and die before it could flower. How a seed can tell one kind of rain from another is less obvious, since even a light shower wets it thoroughly. A botanist proposes that a substance in the seed coat blocks sprouting until plenty of water has washed it out."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the botanist’s proposal?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the botanist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1794,14 +1794,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s83
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A historian compared daily wages in one town in 1610 and in 1660. She argues that porters, though they remained the worst paid of three trades, gained the most ground relative to what they had started with."}
       - {type: table, columns: ["Trade", "Daily wage in 1610 (pence)", "Daily wage in 1660 (pence)"], rows: [["Mason", "12", "18"], ["Weaver", "8", "11"], ["Porter", "5", "9"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1815,13 +1815,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s84
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Aphids trouble nearly everyone who grows roses, and remedies for them pass from one neighbor to the next. A gardening column says that planting lavender beside roses keeps aphids off them."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the column’s claim?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the column’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1835,13 +1835,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s85
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A student writes that in one short poem the speaker, riding home alone late at night after a long shift, feels that the city’s machines are keeping her company."}
-    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s statement?"}]
+    stem: [{type: paragraph, text: "Which quotation from the poem best supports the student’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1855,13 +1855,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s86
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Two lines of ancient footprints run side by side for some thirty meters across a slab of rock that was once soft mud beside open water. Such mud can hold a print for days before it hardens or is covered over, so two trails that lie together on the rock need not have been made in the same hour. Each line runs unbroken from one edge of the slab to the other. A researcher argues that the two animals were walking together, and did not merely cross the same ground at different times."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the researcher’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the researcher’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1875,13 +1875,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s87
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Records of when lakes freeze and thaw are among the longest that exist, because people on the shore wanted to know when the ice would bear a sled and when boats could go out again. A graph shows, for each winter of the past century, the day on which one lake froze over and the day on which its ice broke up. The line for freezing wanders from year to year but stays level overall, around mid-December. The line for break-up slopes steadily from late April down to early April. A climatologist concludes that the lake’s season under ice has shortened almost entirely at its spring end."}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the climatologist’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the graph best supports the climatologist’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1895,14 +1895,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s88
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "An office gave its staff desks that can be raised for standing. The office manager claims that the desks have cut the time that staff spend sitting over the whole day."}
       - {type: table, columns: ["Daily average", "Sitting before (hours)", "Sitting after (hours)"], rows: [["At work", "6.5", "5.5"], ["Outside work", "4.0", "5.2"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the manager’s claim?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best weakens the manager’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1916,13 +1916,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s89
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Cut tulips can droop within days in a warm room, and sellers look for ways to keep them upright. A florist says that they last longer if they spend their nights in a cold room."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the florist’s statement?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the florist’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1936,13 +1936,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s90
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A school began serving free breakfast to every student, and teachers’ ratings of attention in the first lesson rose. The principal argues that the food itself is the reason: hungry children cannot concentrate."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the principal’s explanation?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the principal’s explanation?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1956,14 +1956,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s91
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "This season a youth sports league had every one of its teams begin each practice with a new ten-minute warm-up. A coach says that injuries as a whole have fallen, and have not merely changed from one kind to another."}
       - {type: table, columns: ["Injuries in the league", "Last season", "This season"], rows: [["Muscle strains", "40", "22"], ["Ankle sprains", "30", "31"], ["Knee injuries", "14", "15"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the coach’s statement?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the coach’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1977,13 +1977,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s92
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "An old census of one northern town lists 412 adults on the streets around its ironworks. The furnaces there burned day and night, and men came from far off to tend them, many for a season or two only. The census clerk called at each house on a single evening and wrote down whoever the householder chose to name. A historian suspects that the count missed many lodgers, who often slept in shifts and paid no rates of their own."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s suspicion?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1997,14 +1997,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s93
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A historian of books counted the pamphlets printed in one city over two decades. She points out that although religious pamphlets became a smaller part of the trade, this was not because fewer of them were printed: ______"}
       - {type: table, columns: ["Decade", "All pamphlets", "Religious pamphlets"], rows: [["1640s", "400", "240"], ["1650s", "900", "360"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2018,13 +2018,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s94
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A historian has been reading the speeches of one small town’s mayor. She notes that a speech thanking the volunteers who clear the town’s footpaths also presses them to take on more work."}
-    stem: [{type: paragraph, text: "Which quotation from the speech most effectively illustrates the historian’s point?"}]
+    stem: [{type: paragraph, text: "Which quotation from the speech best supports the historian’s point?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2038,13 +2038,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s95
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "At one library, some children read aloud to a visiting dog once a week and others read aloud to an adult. A graph of the minutes each group chose to read has two lines. In the first week the dog group’s line stands at 20 minutes and the other at 11. The dog group’s line then falls week by week while the other stays level, and from week 6 the two run together at 11. A librarian argues that the dog’s effect was one of novelty."}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the librarian’s argument?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the graph best supports the librarian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2058,14 +2058,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s96
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "An engineer washed one row of solar panels every week and left a matching row unwashed. She concludes that washing is worth the trouble only in the dusty months."}
       - {type: table, columns: ["Month", "Washed row (kWh)", "Unwashed row (kWh)"], rows: [["January (rainy)", "210", "208"], ["April (rainy)", "340", "337"], ["July (dusty)", "420", "355"], ["October (dusty)", "330", "290"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the engineer’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the engineer’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2079,13 +2079,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s97
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A hardware shop on a busy street took down its faded board this spring and put up a large, bright sign, at some expense. Sales there had been flat for two years. The owner claims that the new sign over the door has brought in more customers."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the owner’s claim?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the owner’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2099,13 +2099,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s98
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A portrait shows a merchant and his wife with a small child standing between them, the child’s hand resting on a fold of the wife’s skirt. The family has long said that the three sat for it together. Painters of that time varnished a picture only once the paint had dried right through, often a year or more after it was finished. An art historian argues that the child was added to this portrait long after the couple had been painted."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2119,13 +2119,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s99
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Foxes in one city now let people come within a few paces of them. An ecologist argues that this boldness comes from being fed by residents."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the ecologist’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the ecologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2139,13 +2139,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s100
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "An essayist is often quoted on the pleasures of walking. A scholar argues that the essayist prizes walking not for helping her to think, as is commonly said, but for stopping her from thinking."}
-    stem: [{type: paragraph, text: "Which quotation from the essay most effectively illustrates the scholar’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the essay best supports the scholar’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2159,14 +2159,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s101
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A reviewer charged four e-book readers fully, left them overnight in a freezing shed and checked them in the morning. She reports that the one keeping the largest share of its charge was not the one with the most hours of reading left: ______"}
       - {type: table, columns: ["Reader", "Charge left (%)", "Hours of reading left"], rows: [["Finch", "92", "18"], ["Heron", "70", "25"], ["Lark", "81", "16"], ["Wren", "60", "12"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2180,14 +2180,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s102
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Many flowers of one woodland plant wither without ever filling a seed pod, and the reason matters to anyone who hopes to restore it to woods where it has grown scarce. An ecologist wondered whether the plant sets few seeds because bees visit it too seldom or because it is short of water. She gave some plants extra pollen by hand, some extra water, some both, and left others alone. She concludes that seed set is held back by too few visits and not by lack of water."}
       - {type: table, columns: ["Treatment", "Seeds per flower"], rows: [["None", "11"], ["Extra water", "12"], ["Extra pollen", "24"], ["Extra pollen and water", "25"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the ecologist’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the ecologist’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2201,13 +2201,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s103
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Members of one gym pay for a whole year at once, and they join, and so pay, in every month of the year. Gym owners have long noticed that people who pay in advance often come eagerly at first and then drift away, and the usual explanation is simply that good intentions weaken. An economist suspects something more particular: that what gets members through the door is the sting of a recent payment, which fades as the months pass."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the economist’s suspicion?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the economist’s suspicion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2221,13 +2221,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s104
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A row of ancient post holes crosses a hillside, pointing roughly to the place on the horizon where the sun rises at midsummer. There are eleven holes, spaced evenly over some sixty meters, and charcoal from two of them shows that the posts stood about four thousand years ago. No houses or graves have been found nearby to suggest what else the posts might have been for. An archaeologist argues that the line of posts was laid out to mark that sunrise."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the archaeologist’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the archaeologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2241,13 +2241,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s105
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Some beetles roll balls of dung away from the pile in nearly straight lines, even on moonless nights. A zoologist proposes that they steer by the stars."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the zoologist’s proposal?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the zoologist’s proposal?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2261,13 +2261,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s106
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "In a novel, a music teacher has for years given every Thursday to a gifted pupil who now says that she will give up playing. A reader argues that the teacher’s first thought is for what he himself will lose, not for the pupil."}
-    stem: [{type: paragraph, text: "Which quotation from the novel most effectively illustrates the reader’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the novel best supports the reader’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2281,14 +2281,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s107
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A firm set a shorter limit on the length of its meetings. A director claims that staff now spend less of the week in meetings than they did before."}
       - {type: table, columns: ["Per person each week", "Before", "After"], rows: [["Meetings attended", "8", "17"], ["Average length (minutes)", "60", "30"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the director’s claim?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best weakens the director’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2302,14 +2302,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s108
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Many apps that teach a language count the days in a row on which a user has opened them and send a warning before the run is broken. Their makers hope that this will help people learn, though opening an app is not the same as studying. One such app sent these “streak” reminders to half of its new users, chosen at random, and gave everyone the same short test a month later. A designer concludes that the reminders changed how often people opened the app without improving what they learned."}
       - {type: table, columns: ["Users", "Days used in first month", "Test score after the month"], rows: [["With reminders", "22", "54"], ["Without reminders", "13", "54"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the designer’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the designer’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2323,13 +2323,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s109
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "People often ask their baker how to keep bread from going stale. One baker tells customers that a loaf stays soft longer wrapped in cloth than sealed in a plastic bag."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the baker’s statement?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the baker’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2343,13 +2343,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s110
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Many of the songbirds beside one busy footpath nest on or near the ground, where a passing walker or dog can drive a parent off its eggs. Watchers checked each nest every few days through two springs. A graph shows the share of nests that raised young at various distances from the path. The share climbs steeply from 20% beside the path to 60% at 50 meters, and the line then runs flat out to 200 meters. A warden concludes that the path harms nesting only close to it."}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the graph to support the warden’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the graph best supports the warden’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2363,14 +2363,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s111
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A town museum that used to close at five began staying open until nine on Fridays. Its director says that the late opening has reached people who had not visited before."}
       - {type: table, columns: ["When surveyed", "First visit ever (%)", "Had visited before (%)"], rows: [["Weekend days", "18", "82"], ["Friday evenings", "57", "43"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the director’s statement?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the director’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2384,13 +2384,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s112
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The slow movement of one composer’s string quartet differs in style from the other three movements. A music historian believes that it was written some years after them, to replace an earlier slow movement."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s belief?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s belief?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2404,14 +2404,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s113
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Two neighboring towns recorded how much water households used. One fitted water meters at the start of 2019; the other fitted none. A planner says that the meters cut water use but that the effect had largely worn off by 2022: ______"}
       - {type: table, columns: ["Year", "Town with meters (liters per person per day)", "Town without (liters per person per day)"], rows: [["2018", "150", "152"], ["2019", "128", "151"], ["2020", "134", "150"], ["2022", "148", "151"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to complete the statement?"}]
+    stem: [{type: paragraph, text: "Which ending do the data in the table support best?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2425,13 +2425,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s114
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A student argues that the speaker of a poem, whose brother has died, cannot yet bring himself to part with the brother’s things, though he knows that he should."}
-    stem: [{type: paragraph, text: "Which quotation from the poem most effectively illustrates the student’s argument?"}]
+    stem: [{type: paragraph, text: "Which quotation from the poem best supports the student’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2445,13 +2445,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s115
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The males of one kind of lizard have bright blue throats, which they show off by raising their chins and bobbing their heads. A hawk can easily pick out the blue against gray rock. A zoologist argues that the color serves to attract mates."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly weaken the zoologist’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to weaken the zoologist’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2465,14 +2465,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s116
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A town put new bicycle racks outside its train station. A councilor claims that the racks have made a bicycle left at the station more likely to be stolen, and points to the rise in thefts there."}
       - {type: table, columns: ["At the station", "Year before the racks", "Year after the racks"], rows: [["Bicycles parked on an average day", "100", "300"], ["Bicycles reported stolen in the year", "30", "45"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to weaken the councilor’s claim?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best weakens the councilor’s claim?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2486,13 +2486,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s117
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A historian says that the diary of a woman who planted an orchard late in life shows that she did not mind that she might never taste its fruit."}
-    stem: [{type: paragraph, text: "Which quotation from the diary most effectively illustrates the historian’s statement?"}]
+    stem: [{type: paragraph, text: "Which quotation from the diary best supports the historian’s statement?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2506,13 +2506,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s118
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "The tax lists of one upland village, where oats and sheep were nearly the whole living, name forty households in 1690 and only twenty-two in 1700. Harvests failed badly between those years, and the parish spent more on bread for the poor than it ever had before. It has generally been assumed that hunger and fever killed the missing families. The burial register for the decade is lost, so their deaths cannot be counted. A historian argues instead that most of them moved away."}
-    stem: [{type: paragraph, text: "Which finding, if true, would most directly support the historian’s argument?"}]
+    stem: [{type: paragraph, text: "Which finding, if true, would do the most to support the historian’s argument?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2526,13 +2526,13 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s119
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A library that had long heard grumbling about scraping chairs and clicking heels carpeted its second floor over one summer and left the first and third floors bare. A bar chart shows the number of complaints about noise on each floor in the term before and the term after. The pairs of bars read 30 and 29 for the first floor, 32 and 14 for the second, and 12 and 11 for the third. A librarian concludes that the carpet reduced complaints where it was laid."}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the chart to support the librarian’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the chart best supports the librarian’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2546,14 +2546,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-i-03-s120
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "A grower compared flooding her fields with watering them through drip lines, for two crops. She concludes that drip lines save water without costing any yield for only one of the crops."}
       - {type: table, columns: ["Crop and method", "Water used (units)", "Yield (tonnes)"], rows: [["Onions, flooded", "100", "40"], ["Onions, drip lines", "60", "31"], ["Tomatoes, flooded", "100", "55"], ["Tomatoes, drip lines", "65", "56"]]}
-    stem: [{type: paragraph, text: "Which choice most effectively uses data from the table to support the grower’s conclusion?"}]
+    stem: [{type: paragraph, text: "Which use of the data in the table best supports the grower’s conclusion?"}]
     answer:
       kind: choice
       order: shuffle
