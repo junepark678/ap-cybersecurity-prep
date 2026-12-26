@@ -600,7 +600,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: At \(t = 2\), particle \(A\) is at \(x = 5\) with velocity 4, and particle \(B\) is at \(x = 14\) with velocity 3. Both move on the same line.
+    text: At \(t = 2\), particle \(A\) is at \(x = 5\) with velocity 4, and particle \(B\) is at \(x = 14\) with velocity 3. Both move on the same line, and \(t\) is in seconds.
   - type: paragraph
     text: How is the distance between them changing at \(t = 2\)?
   answer:
@@ -655,7 +655,7 @@ items:
   - type: paragraph
     text: A particle moves along the \(x\)-axis with position \(x(t) = t^{2} - 6t + 5\) for \(t \ge 0\).
   - type: paragraph
-    text: For which times is it moving toward the origin?
+    text: Which describes all the times at which it is moving toward the origin?
   answer:
     kind: choice
     order: shuffle

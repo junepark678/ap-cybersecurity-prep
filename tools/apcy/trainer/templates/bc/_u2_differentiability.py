@@ -234,7 +234,7 @@ def _s14(q) -> str:
     said, *asked = page(
         q,
         FIG,
-        r"The curved part of the graph is the parabola \\\(y = x\^\{2\}\\\)\. At which one of "
+        r"The curved part of the graph is the parabola \\\(y = x\^\{2\}\\\)\. At which of "
         + rf"{X}, {X} and {X} is \\\(f\\\) differentiable\?",
     )
     end = r"\((-?\d+), (-?\d+)\)"
@@ -260,17 +260,20 @@ def _s14(q) -> str:
         if abs(left - right) < Fraction(1, 1000):
             smooth.append(x)
     (only,) = smooth
-    return str(only)
+    return option(q, rf"At \\\(x = {only}\\\) only")
 
 
 def _s15(q) -> str:
-    said, one, two = page(
+    left_out_one, left_out_two, said, one, two = page(
         q,
-        r"The function \\\(f\\\) is continuous for all \\\(x\\\)\. "
-        r"The graph of \\\(f'\\\) is shown\.",
+        r"The function \\\(f\\\) is continuous for all \\\(x\\\)\. The graph shows "
+        r"\\\(f'\(x\)\\\) for every \\\(x\\\) from \\\(-?\d+\\\) to -?\d+ except "
+        rf"{X} and {X}, where it says nothing\.",
         FIG,
         rf"At which of {X} and {X} is \\\(f\\\) not differentiable\?",
     )
+    if {left_out_one, left_out_two} != {one, two}:
+        raise ValueError("the points asked for are not the ones the graph leaves out")
     pieces = graphs(said)["f'"]
     broken = [x for x in (one, two) if len(set(sides(pieces, int(x)))) > 1]
     if len(broken) == 1:
@@ -289,21 +292,25 @@ def _s16(q) -> str:
 
 
 def _s17(q) -> str:
-    at, one, two, rows, asked = page(
+    _, said, at = page(
         q,
-        r"A function \\\(g\\\) is continuous at \\\(x = (\d+)\\\)\. The table shows the quotient "
-        r"\\\(\\frac\{g\((\d+) \+ h\) - g\((\d+)\)\}\{h\}\\\)\. As \\\(h\\\) gets closer to 0, the "
-        r"quotient stays positive and grows without bound\.",
-        r"(TABLE .*)",
-        rf"Which describes the graph of \\\(g\\\) at {X}\?",
+        r"(The graph of \\\(f\\\) is shown\.)",
+        FIG,
+        r"Consider three statements about \\\(x = (\d+)\\\)\. I: \\\(f\\\) has a limit there\. "
+        r"II: \\\(f\\\) is continuous there\. III: \\\(f\\\) is differentiable there\. "
+        r"Which are true\?",
     )
-    if len({at, one, two, asked}) != 1:
-        raise ValueError("different points")
-    steps, values = table(rows)
-    pairs = sorted((abs(float(h)), float(v), float(h)) for h, v in zip(steps[1:], values[1:]))
-    if not all(v > 0 for _, v, _ in pairs) or not pairs[0][1] > pairs[-1][1]:
-        raise ValueError("not growing positive quotients")
-    return option(q, "It has a vertical tangent line and rises on both sides.")
+    pieces = graphs(said.split("; a single closed point")[0] + ".")["f"]
+    found = re.search(r"a single closed point at \((\d+), (\d+)\)", said)
+    at = int(at)
+    left, right = graph_side(pieces, at, -1), graph_side(pieces, at, 1)
+    value = int(found[2]) if int(found[1]) == at else graph_value(pieces, at)
+    if left != right:
+        return option(q, "None of them")
+    if value != left:
+        return option(q, "I only")
+    slopes = _graph_slopes(pieces, at)
+    return option(q, "I, II and III" if slopes[0] == slopes[1] else "I and II only")
 
 
 def _s18(q) -> str:
@@ -367,11 +374,11 @@ def _s22(q) -> str:
     at, value, asked = page(
         q,
         r"It is known that \\\(f'\((\d+)\) = -?\d+\\\) and \\\(f\(\1\) = (-?\d+)\\\)\.",
-        r"What is \\\(\\lim_\{x \\to (\d+)\} f\(x\)\\\)\?",
+        r"What is \\\(\\lim_\{x \\to (\d+)\} \\left\(f\(x\) \+ x\\right\)\\\)\?",
     )
     if at != asked:
         raise ValueError("another point")
-    return value
+    return str(int(value) + int(asked))
 
 
 def _real_power(base, top: int, bottom: int):
@@ -630,6 +637,26 @@ def _s40(q) -> str:
     return option(q, rf"The one-sided slopes at {at} are {int(one)} and {int(two)}\.")
 
 
+def _s23(q) -> str:
+    table_, at = page(
+        q,
+        r"(.*)",
+        r"Which is true of \\\(f\\\) at \\\(x = (\d+)\\\)\?",
+    )
+    _, rows = read_cases(formulas([q.stem[0]])[0])
+    left, right = (mathread.read_expr(formula) for formula, _ in rows)
+    at = int(at)
+    with mpmath.workdps(60):
+        one, two = left(x=at), right(x=at)
+        if abs(one - two) > mpmath.mpf("1e-30"):
+            return option(q, r"It is neither continuous nor differentiable\.")
+        a = mpmath.diff(lambda x: left(x=x), at)
+        b = mpmath.diff(lambda x: right(x=x), at)
+    if abs(a - b) > mpmath.mpf("1e-20"):
+        return option(q, r"It is continuous but not differentiable\.")
+    return option(q, r"It is continuous and differentiable\.")
+
+
 CHECKS = {
     "s02": _s02,
     "s04": _s04,
@@ -661,4 +688,5 @@ CHECKS = {
     "s37": _s37,
     "s39": _s39,
     "s40": _s40,
+    "s23": _s23,
 }

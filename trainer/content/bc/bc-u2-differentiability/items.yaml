@@ -615,7 +615,7 @@ items:
 - id: bc-u2-differentiability-s14
   rev: 1
   difficulty: medium
-  est_seconds: 70
+  est_seconds: 75
   tags:
     lo: []
     code: null
@@ -628,21 +628,38 @@ items:
     long_description: 'The graph of f has four parts: a straight segment from (−3, −1) to (−1, 1); the parabola y = x² from (−1, 1) to (1, 1); a straight segment from (1, 1) to (2, 3); a straight segment from (2, 3) to (4, 1).'
     caption: The graph of f.
   - type: paragraph
-    text: The curved part of the graph is the parabola \(y = x^{2}\). At which one of \(x = -1\), \(x = 1\) and \(x = 2\) is \(f\) differentiable?
+    text: The curved part of the graph is the parabola \(y = x^{2}\). At which of \(x = -1\), \(x = 1\) and \(x = 2\) is \(f\) differentiable?
   answer:
-    kind: numeric
-    accept:
-    - '1'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '-1'
-      feedback: The line arrives with slope 1, and the parabola leaves with slope \(-2\).
-      trap: by-appearance
-    - value: '2'
-      feedback: The slope is 2 before \(x = 2\) and \(-1\) after it.
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
       trap: one-side
+      content:
+      - type: paragraph
+        text: At \(x = -1\) only
+      feedback: At \(-1\) the segment has slope 1 and the parabola has slope \(-2\).
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(x = 1\) only
+      feedback: The parabola arrives at 1 with slope 2 and the segment leaves with slope 2.
+    - id: c
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: At \(x = 2\) only
+      feedback: At 2 the slopes of the two segments differ. At 1 the parabola's slope matches the segment.
+    - id: d
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: At \(x = 1\) and \(x = 2\)
+      feedback: 'At 2 the graph has a corner: the two segments have different slopes.'
   explanation:
   - type: paragraph
     text: At \(x = 1\) the parabola has slope \(2 \cdot 1 = 2\), and the next segment has slope 2, so they join smoothly. At \(-1\) and at 2 the slopes differ.
@@ -662,10 +679,10 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The function \(f\) is continuous for all \(x\). The graph of \(f'\) is shown.
+    text: The function \(f\) is continuous for all \(x\). The graph shows \(f'(x)\) for every \(x\) from \(-1\) to 5 except \(x = 1\) and \(x = 3\), where it says nothing.
   - type: figure
     src: figures/slope-hole.svg
-    sha256: da85795b70286e52d2d1ec4d90646d1ca185bfcc53789381375c2acfb8838f97
+    sha256: 84df888f1828a87ade3dcd0e10dd35e20f8a5f85485f1d551844c203ff527503
     alt: Graph of f prime with a missing point at x = 1 and a jump at x = 3.
     long_description: 'The graph of f'' is made of straight segments: from (−1, 0) to (1, 2), closed at its left end and open at its right end; from (1, 2) to (3, 0), open at its left end and open at its right end; from (3, 2) to (5, 3), open at its left end and closed at its right end.'
     caption: The graph of f'.
@@ -724,7 +741,7 @@ items:
     text: The graph of \(f'\) is shown.
   - type: figure
     src: figures/slope-corner.svg
-    sha256: 6c71278d5e3f46aed887b903bbd354ea1a011cfebed5a2a1ddbb3a24b67bcf02
+    sha256: 5bd3ecff92adbdbe72116b542eb48fe57cbb4ee89e0603f0bbf0d14909647b4c
     alt: Graph of f prime made of two segments that meet in a corner at x = 2.
     long_description: 'The graph of f'' is made of straight segments: from (0, 3) to (2, 1), closed at its left end; from (2, 1) to (5, 2), closed at its right end.'
     caption: The graph of f'.
@@ -772,64 +789,57 @@ items:
     hook: bc._u2_differentiability:s16
 - id: bc-u2-differentiability-s17
   rev: 1
-  difficulty: medium
-  est_seconds: 80
+  difficulty: easy
+  est_seconds: 60
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: A function \(g\) is continuous at \(x = 5\). The table shows the quotient \(\frac{g(5 + h) - g(5)}{h}\). As \(h\) gets closer to 0, the quotient stays positive and grows without bound.
-  - type: table
-    columns:
-    - \(h\)
-    - '-0.001'
-    - '-0.000001'
-    - '0.000001'
-    - '0.001'
-    rows:
-    - - quotient
-      - '100'
-      - '10000'
-      - '10000'
-      - '100'
+    text: The graph of \(f\) is shown.
+  - type: figure
+    src: figures/three-facts.svg
+    sha256: 2b73c6747a076072c09ec1d471645cd09f59e55b23cfd7bab1e814fbde19df69
+    alt: 'Graph of f: two segments that meet at an open circle at x = 3, and a filled point below it.'
+    long_description: 'The graph of f is made of straight segments: from (0, 1) to (3, 3), closed at its left end and open at its right end; from (3, 3) to (5, 2), open at its left end and closed at its right end; a single closed point at (3, 1).'
+    caption: The graph of f.
   - type: paragraph
-    text: Which describes the graph of \(g\) at \(x = 5\)?
+    text: 'Consider three statements about \(x = 3\). I: \(f\) has a limit there. II: \(f\) is continuous there. III: \(f\) is differentiable there. Which are true?'
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
-      trap: one-side
-      content:
-      - type: paragraph
-        text: 'It has a cusp: it falls into the point and rises out of it.'
-      feedback: A fall would give negative quotients on the left.
-    - id: b
       correct: true
       content:
       - type: paragraph
-        text: It has a vertical tangent line and rises on both sides.
-      feedback: The slopes are huge and positive on each side.
-    - id: c
+        text: I only
+      feedback: Both sides approach 3, but the value at 3 is 1.
+    - id: b
       correct: false
-      trap: assumed-more
+      trap: continuity-skipped
       content:
       - type: paragraph
-        text: It has a corner, because the two sides have the same values.
-      feedback: A corner has two finite slopes. These grow without bound.
+        text: I and II only
+      feedback: The filled point gives \(f(3) = 1\), which is not the limit 3, so \(f\) is not continuous.
+    - id: c
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: I, II and III
+      feedback: The two segments approach the same point, but the value is elsewhere.
     - id: d
       correct: false
       trap: assumed-more
       content:
       - type: paragraph
-        text: It has a tangent line of slope 10000 at the point.
-      feedback: The entries keep growing as \(h\) shrinks, so 10000 is not where they settle.
+        text: None of them
+      feedback: The limit does not use the value at 3, and both sides approach the same height.
   explanation:
   - type: paragraph
-    text: Slopes that grow without bound and stay positive on both sides mean a graph that stands vertical as it passes through. So \(g\) has no derivative at 5.
+    text: Both sides approach 3, so the limit exists. \(f(3) = 1\) differs from it, so \(f\) is not continuous, and so not differentiable.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1043,26 +1053,28 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: It is known that \(f'(4) = 5\) and \(f(4) = -3\).
+    text: It is known that \(f'(4) = 7\) and \(f(4) = -3\).
   - type: paragraph
-    text: What is \(\lim_{x \to 4} f(x)\)?
+    text: What is \(\lim_{x \to 4} \left(f(x) + x\right)\)?
   answer:
     kind: numeric
     accept:
-    - '-3'
+    - '1'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '5'
-      feedback: This is the slope at 4. The limit of \(f\) is its value, because \(f\) is continuous there.
+    - value: '11'
+      feedback: This takes the slope 7 as the limit of \(f\). The limit of \(f\) is its value, \(-3\), because \(f\) is continuous there.
       trap: assumed-more
-    - value: '0'
-      feedback: A limit of 0 belongs to \(f(x) - f(4)\), not to \(f(x)\).
+    - value: '4'
+      feedback: This takes the limit of \(f\) to be 0. A limit of 0 belongs to \(f(x) - f(4)\), not to \(f(x)\).
       trap: continuity-skipped
+    - value: '-3'
+      feedback: This is the limit of \(f\) alone. Add the limit of \(x\), which is 4.
   explanation:
   - type: paragraph
-    text: A function with a derivative at 4 is continuous there, so \(\lim_{x \to 4} f(x) = f(4) = -3\).
+    text: A function with a derivative at 4 is continuous there, so \(\lim_{x \to 4} f(x) = f(4) = -3\). The limit of the sum is \(-3 + 4 = 1\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1071,56 +1083,57 @@ items:
     hook: bc._u2_differentiability:s22
 - id: bc-u2-differentiability-s23
   rev: 1
-  difficulty: easy
-  est_seconds: 40
+  difficulty: medium
+  est_seconds: 80
   tags:
     lo: []
     code: null
   passage: null
   stem:
+  - type: math-display
+    tex: f(x) = \begin{cases} e^{x} & x \le 0 \\ \cos x & x > 0 \end{cases}
   - type: paragraph
-    text: The function \(g\) is not continuous at \(x = 1\).
-  - type: paragraph
-    text: Which statement must be true?
+    text: Which is true of \(f\) at \(x = 0\)?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
       correct: false
-      trap: assumed-more
+      trap: one-side
       content:
       - type: paragraph
-        text: \(g(1)\) is not defined.
-      feedback: A function can jump and still have a value.
+        text: It is continuous and differentiable.
+      feedback: The values agree, but \(e^{0} = 1\) is the slope on the left and \(-\sin 0 = 0\) on the right.
     - id: b
       correct: false
       trap: assumed-more
       content:
       - type: paragraph
-        text: \(g'(x)\) grows without bound as \(x \to 1\).
-      feedback: A jump between two flat pieces has slopes 0 nearby.
+        text: It is differentiable but not continuous.
+      feedback: A function with a derivative at a point is continuous there, so this cannot happen.
     - id: c
-      correct: false
-      trap: assumed-more
-      content:
-      - type: paragraph
-        text: The limits of \(g\) from the left and the right at 1 differ.
-      feedback: A moved point also breaks continuity with equal one-sided limits.
-    - id: d
       correct: true
       content:
       - type: paragraph
-        text: \(g\) is not differentiable at \(x = 1\).
-      feedback: A derivative at a point would force continuity there.
+        text: It is continuous but not differentiable.
+      feedback: Both formulas give 1, and the slopes are 1 and 0.
+    - id: d
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: It is neither continuous nor differentiable.
+      feedback: \(e^{0} = 1\) and \(\cos 0 = 1\), so the pieces meet.
   explanation:
   - type: paragraph
-    text: Differentiable implies continuous. So a function that is not continuous at 1 cannot be differentiable there.
+    text: \(e^{0} = \cos 0 = 1\), so the pieces meet. The derivative is \(e^{x}\) on the left and \(-\sin x\) on the right, which give 1 and 0 at \(x = 0\).
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: blind
+    kind: machine
+    hook: bc._u2_differentiability:s23
 - id: bc-u2-differentiability-s24
   rev: 1
   difficulty: easy
@@ -1307,8 +1320,8 @@ items:
       trap: by-appearance
       content:
       - type: paragraph
-        text: The slope changes sign at \(x = 2\).
-      feedback: A smooth curve such as \(y = (x - 2)^{2}\) changes sign of slope there too.
+        text: The graph falls to the left of 2 and rises to the right of it.
+      feedback: A smooth curve can fall and then rise, as a parabola does. What matters is whether the two slopes agree.
     - id: b
       correct: false
       trap: by-appearance

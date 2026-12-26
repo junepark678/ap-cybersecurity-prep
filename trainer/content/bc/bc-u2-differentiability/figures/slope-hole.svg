@@ -38,7 +38,7 @@
 <text x="38" y="66" text-anchor="end">3</text>
 <text x="38" y="34" text-anchor="end">4</text>
 <text x="142" y="223" font-style="italic">x</text>
-<text x="12" y="110" font-style="italic">y</text>
+<text x="12" y="110" font-style="italic">f'</text>
 </g>
 <g clip-path="url(#plot)">
 <polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="46,158 110,94"/>

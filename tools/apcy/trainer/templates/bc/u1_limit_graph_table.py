@@ -856,16 +856,18 @@ def _s05(q) -> str:
 
 
 def _s06(q) -> str:
-    start, rows, asked = page(
+    start, rows, _ = page(
         q,
         r"The table gives values of \\\(f\\\) at points near \\\(x = (-?\d+)\\\)\.",
         r"(TABLE .*)",
-        r"What can be estimated about \\\(\\lim_\{x \\to (-?\d+)\} f\(x\)\\\) from this table\?",
+        r"(What does this table let you estimate\?)",
     )
     header = read_table(rows)[0][1:]
-    if start != asked or not all(float(x) > int(asked) for x in header):
-        raise ValueError("the table is not one-sided about the point asked for")
-    return option(q, r"Nothing yet, because no entry shows the left side\.")
+    if not all(float(x) > int(start) for x in header):
+        raise ValueError("the table is not one-sided about its point")
+    values = [float(x) for x in read_table(rows)[1][1:]]
+    return option(q, rf"Only the right-hand limit, .*as about {round(values[-1])}: no entry lies to "
+                  rf"the left of {start}\.")
 
 
 def _s08(q) -> str:

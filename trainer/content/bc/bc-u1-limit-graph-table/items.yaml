@@ -189,7 +189,7 @@ items:
         - '7.03'
         - '7.003'
     - type: paragraph
-      text: What can be estimated about \(\lim_{x \to 2} f(x)\) from this table?
+      text: What does this table let you estimate?
     answer:
       kind: choice
       order: shuffle
@@ -198,28 +198,28 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Nothing yet, because no entry shows the left side.
+          text: 'Only the right-hand limit, \(\lim_{x \to 2^{+}} f(x)\), as about 7: no entry lies to the left of 2.'
         feedback: Every input is above 2. The entries only suggest a right-hand limit of 7.
       - id: b
         correct: false
         trap: wrong-side
         content:
         - type: paragraph
-          text: It is about 7, because the entries approach 7.
+          text: 'The limit \(\lim_{x \to 2} f(x)\), as about 7: the entries approach 7.'
         feedback: That estimates \(\lim_{x \to 2^{+}} f(x)\). The left side could head elsewhere.
       - id: c
         correct: false
         trap: nearest-entry
         content:
         - type: paragraph
-          text: It is about 7.003, because \(2.001\) is nearest to 2.
+          text: 'The limit \(\lim_{x \to 2} f(x)\), as about 7.003: 2.001 is nearest to 2.'
         feedback: This copies the nearest entry, and still from one side only.
       - id: d
         correct: false
         trap: value-not-limit
         content:
         - type: paragraph
-          text: It does not exist, because the table has no value at \(x = 2\).
+          text: 'That \(\lim_{x \to 2} f(x)\) does not exist: the table has no value at \(x = 2\).'
         feedback: A limit needs no value at the point.
     explanation:
     - type: paragraph
@@ -558,9 +558,9 @@ items:
     stem:
     - type: figure
       src: figures/two-jumps.svg
-      sha256: d05c29bf45bc6f672a3c4a364d9a5892288d61403aee40b378c526d03b6c4744
+      sha256: f21c7a6359657915701591643a5b05b2fcbbef3e2ccc8b09769765ac2d8d4a7a
       alt: Graphs of f and g, each with a jump at x = 2.
-      long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (−1, 1) to (2, 4), closed at its left end and open at its right end; from (2, 1) to (5, −2), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (−1, −4) to (2, −1), closed at its left end and open at its right end; from (2, 2) to (5, 2), closed at its left end and closed at its right end.'
+      long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (−1, 1) to (2, 4), closed at its left end and closed at its right end; from (2, 1) to (5, −2), open at its left end and closed at its right end. The graph of g is made of straight segments: from (−1, −4) to (2, −1), closed at its left end and open at its right end; from (2, 2) to (5, 2), closed at its left end and closed at its right end.'
       caption: The graphs of f (solid) and g (dashed).
     - type: paragraph
       text: Which describes \(\lim_{x \to 2} \left(f(x) + g(x)\right)\)?
@@ -583,11 +583,11 @@ items:
         feedback: 'Both sides of the sum give 3: \(4 + (-1)\) on the left and \(1 + 2\) on the right.'
       - id: c
         correct: false
-        trap: limit-laws
+        trap: value-not-limit
         content:
         - type: paragraph
           text: It equals 6.
-        feedback: This adds all four one-sided limits. Each side is a sum of its own.
+        feedback: This adds the values \(f(2) = 4\) and \(g(2) = 2\). The limit follows each side, and both sides of the sum head to 3.
       - id: d
         correct: false
         trap: limit-laws
@@ -615,9 +615,9 @@ items:
     stem:
     - type: figure
       src: figures/matched.svg
-      sha256: 72ee2a6fb04dbb3c0426a29998597c27591f8141dec763ec04ee02527802841f
+      sha256: 606c0bc7e11fc461ee67c8230389280b46ddb48cf9a2c0d9a5cd8d1b5de77f72
       alt: Graphs of f and g, each with a jump at x = 1.
-      long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (−1, 3) to (1, 5), closed at its left end and open at its right end; from (1, 1) to (4, 1), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (−1, 0) to (1, 1), closed at its left end and open at its right end; from (1, 3) to (4, 4), closed at its left end and closed at its right end.'
+      long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (−1, 3) to (1, 5), closed at its left end and closed at its right end; from (1, 1) to (4, 1), open at its left end and closed at its right end. The graph of g is made of straight segments: from (−1, 0) to (1, 1), closed at its left end and open at its right end; from (1, 3) to (4, 4), closed at its left end and closed at its right end.'
       caption: The graphs of f (solid) and g (dashed).
     - type: paragraph
       text: For what value of the constant \(c\) does \(\lim_{x \to 1} \left(f(x) + c g(x)\right)\) exist?
@@ -673,14 +673,14 @@ items:
         trap: limit-laws
         content:
         - type: paragraph
-          text: It does not exist, because \(f\) has no limit at 1.
-        feedback: A jump in \(f\) does not decide the quotient. Look at its sign and size on each side.
+          text: The two sides of the quotient behave differently, because \(f\) jumps at 1.
+        feedback: A jump in \(f\) does not decide the quotient. On each side it is large and positive.
       - id: b
         correct: false
         trap: wrong-side
         content:
         - type: paragraph
-          text: It does not exist, because one side is \(\infty\) and the other \(-\infty\).
+          text: One side is \(\infty\) and the other is \(-\infty\).
         feedback: The sign of \(g\) changes at 1, and so does the sign of \(f\). The two changes cancel.
       - id: c
         correct: false

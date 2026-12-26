@@ -69,7 +69,7 @@ more:
   - type: paragraph
     text: 2. \(\lim_{t \to 3} P(t)\)
   - type: paragraph
-    text: 3. \(\lim_{t \to 2^{+}} P(t)\) only
+    text: 3. Both \(\lim_{t \to 2} P(t)\) and \(\lim_{t \to 3} P(t)\)
   - type: paragraph
     text: 4. Neither \(\lim_{t \to 2} P(t)\) nor \(\lim_{t \to 3} P(t)\)
   steps:
@@ -79,7 +79,7 @@ more:
     why: A step function is constant away from its jumps.
   - do:
     - type: paragraph
-      text: At \(t = 2\) the sides are 4 and 7, so the first fails. Both one-sided limits exist at 2, so the third is wrong. The fourth forgets \(t = 3\).
+      text: At \(t = 2\) the sides are 4 and 7, so the first fails, and the third fails with it. The fourth forgets \(t = 3\).
     why: Check the sides at each point on its own.
   answer:
   - type: paragraph

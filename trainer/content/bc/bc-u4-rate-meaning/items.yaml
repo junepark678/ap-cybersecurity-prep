@@ -577,15 +577,15 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The graph shows the amount of water \(W(t)\) in a tank, in liters, after \(t\) minutes.
+    text: The graph shows the mass \(W(t)\) of wheat in a grain store, in tonnes, after \(t\) days.
   - type: figure
     src: figures/tank.svg
-    sha256: 5d2b9dc218b8ed9aa3c90a7d39d8bd146fd937427bfd0708f9ae68f0af008c9f
-    alt: 'Graph of the amount of water W against time t: falling slowly, falling steeply, falling slowly, then rising.'
+    sha256: 131da107447e147186fc68b5e2232d54d58c0c4fddc25375a216ddbff127b6d8
+    alt: 'Graph of the mass of wheat W against time t: falling slowly, falling steeply, falling slowly, then rising.'
     long_description: 'The graph of W is made of straight segments: from (0, 8) to (2, 7), closed at its left end; from (2, 7) to (3, 3); from (3, 3) to (6, 2); from (6, 2) to (8, 6), closed at its right end.'
-    caption: Water in a tank, in liters.
+    caption: Wheat in a grain store, in tonnes.
   - type: paragraph
-    text: At which time is water leaving the tank fastest?
+    text: At which time is wheat leaving the store fastest?
   answer:
     kind: choice
     order: shuffle
@@ -596,27 +596,27 @@ items:
       content:
       - type: paragraph
         text: \(t = 1\)
-      feedback: Water leaves slowly there, half a liter per minute.
+      feedback: Wheat leaves slowly there, half a liter per day.
     - id: b
       correct: true
       content:
       - type: paragraph
         text: \(t = 2.5\)
-      feedback: The graph falls most steeply there, 4 liters per minute.
+      feedback: The graph falls most steeply there, 4 tonnes per day.
     - id: c
       correct: false
       trap: amount-for-rate
       content:
       - type: paragraph
         text: \(t = 5\)
-      feedback: The tank is nearly at its lowest, but it drains slowly there.
+      feedback: The store is nearly at its lowest, but it drains slowly there.
     - id: d
       correct: false
       trap: wrong-direction
       content:
       - type: paragraph
         text: \(t = 7\)
-      feedback: The amount is rising there, so water is coming in.
+      feedback: The amount is rising there, so wheat is coming in.
   explanation:
   - type: paragraph
     text: The rate is the slope of \(W\). The steepest fall is from \(t = 2\) to 3.
@@ -941,7 +941,7 @@ items:
 - id: bc-u4-rate-meaning-s20
   rev: 1
   difficulty: medium
-  est_seconds: 70
+  est_seconds: 80
   tags:
     lo: []
     code: null
@@ -956,41 +956,27 @@ items:
     long_description: 'The graph of V'' is made of straight segments: from (0, 3) to (2, 1), closed at its left end; from (2, 1) to (3, −2); from (3, −2) to (5, −1); from (5, −1) to (6, 0), closed at its right end.'
     caption: Graph of V'.
   - type: paragraph
-    text: At which time is the number of visitors increasing?
+    text: At what rate, in visitors per minute, is the number of visitors changing at \(t = 4\)?
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: false
+    kind: numeric
+    accept:
+    - '-2.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-1.5'
+      feedback: This is the reading of the graph, in hundreds per hour.
+      trap: wrong-unit
+    - value: '-150'
+      feedback: This is the change in visitors per hour. Divide by 60.
+      trap: wrong-unit
+    - value: '2.5'
+      feedback: The graph is below the axis at 4, so the number is falling.
       trap: wrong-direction
-      content:
-      - type: paragraph
-        text: \(t = 4\)
-      feedback: The rate is rising at 4, but it is negative, so visitors are leaving.
-    - id: b
-      correct: false
-      trap: wrong-direction
-      content:
-      - type: paragraph
-        text: \(t = 2.5\)
-      feedback: \(V'\) is negative there.
-    - id: c
-      correct: true
-      content:
-      - type: paragraph
-        text: \(t = 1\)
-      feedback: There \(V'(1) > 0\), although the rate is falling.
-    - id: d
-      correct: false
-      trap: amount-for-rate
-      content:
-      - type: paragraph
-        text: \(t = 5.5\)
-      feedback: The graph rises at 5.5 and is still below zero.
   explanation:
   - type: paragraph
-    text: The graph is of the rate. \(V\) increases where \(V'\) is above the axis, and only \(t = 1\) is there.
+    text: At \(t = 4\) the graph reads \(-1.5\) hundred, which is \(-150\) visitors per hour, or \(-2.5\) per minute.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1059,62 +1045,55 @@ items:
 - id: bc-u4-rate-meaning-s22
   rev: 1
   difficulty: medium
-  est_seconds: 75
+  est_seconds: 70
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: The graph shows the number of members \(N(t)\) of a club, in hundreds, \(t\) years after it opened.
-  - type: figure
-    src: figures/members.svg
-    sha256: d26e80e90717cbbe22735d8eb0f0cf4f8bc833bc5c7bd4c8daf84b651b0f4220
-    alt: 'Graph of N against t: a smooth rise from t = 0 to t = 4 and a smooth fall from t = 4 to t = 8.'
-    long_description: The graph of N passes through (0, 1), (2, 4), (4, 7), (6, 4) and (8, 1). It rises ever more steeply from t = 0 to 2, rises ever more gently from 2 to 4, falls ever more steeply from 4 to 6 and falls ever more gently from 6 to 8.
-    caption: The number of members N, in hundreds, t years after opening.
+    text: An oil well has given \(Q(t)\) barrels of oil \(t\) days after it opened, and \(Q''(40) = -3\).
   - type: paragraph
-    text: On which interval is the number rising, and more and more slowly?
+    text: Which sentence says this?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: On day 40, the total amount of oil that the well has given is falling by 3 barrels each day.
+      feedback: This reads \(Q''\) as \(Q'\). A total of oil given cannot fall.
+    - id: b
       correct: true
       content:
       - type: paragraph
-        text: \(2 < t < 4\)
-      feedback: The graph rises there and flattens.
-    - id: b
-      correct: false
-      trap: wrong-direction
-      content:
-      - type: paragraph
-        text: \(0 < t < 2\)
-      feedback: The graph rises there ever more steeply.
+        text: On day 40, the rate at which oil comes out is falling by 3 barrels per day each day.
+      feedback: \(Q''\) is the rate of change of the rate \(Q'\).
     - id: c
       correct: false
-      trap: wrong-direction
+      trap: instant-not-span
       content:
       - type: paragraph
-        text: \(4 < t < 6\)
-      feedback: The number is falling there.
+        text: On day 40, the well gives 3 barrels per day less than it gave on its first day.
+      feedback: A second derivative is about one time, not a comparison with the start.
     - id: d
       correct: false
-      trap: wrong-direction
+      trap: amount-for-rate
       content:
       - type: paragraph
-        text: \(6 < t < 8\)
-      feedback: The graph is flattening there, but the number is falling.
+        text: On day 40, the well gives 3 barrels per day, and that rate is falling.
+      feedback: The number 3 belongs to the change of the rate, not to the rate \(Q'(40)\).
   explanation:
   - type: paragraph
-    text: Rising means a positive slope, and more slowly means the slope gets smaller. Both hold on \(2 < t < 4\).
+    text: \(Q'\) is in barrels per day. Its own rate, \(Q''\), is in barrels per day each day, and the minus sign says that \(Q'\) is falling.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: machine
-    hook: bc._u4_rate_meaning:s22
+    kind: blind
 - id: bc-u4-rate-meaning-s23
   rev: 1
   difficulty: medium
@@ -1125,7 +1104,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The mass \(M(t)\) of a culture, in grams, is measured after \(t\) days, and \(M''\) is negative throughout. The table gives \(M\) and \(M'\) at three times.
+    text: The table gives the mass \(M(t)\), in grams, of a culture after \(t\) days, and its rate \(M'(t)\), in grams per day.
   - type: table
     columns:
     - \(t\)
@@ -1134,49 +1113,35 @@ items:
     - '3'
     rows:
     - - \(M(t)\)
-      - '20'
+      - '21'
       - '29'
-      - '35'
+      - '34'
     - - \(M'(t)\)
-      - '11'
-      - '7'
-      - '4'
+      - '9'
+      - '6'
+      - '5'
   - type: paragraph
-    text: Which is a sound conclusion about the culture at \(t = 2\)?
+    text: At the rate it has at \(t = 2\), how many hours does the culture take to gain 2 grams?
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: false
-      trap: wrong-direction
-      content:
-      - type: paragraph
-        text: It is shrinking, because \(M'\) is getting smaller.
-      feedback: A falling rate that is still positive means slower growth, not loss.
-    - id: b
-      correct: false
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: 1/3
+      feedback: This is the time in days. Multiply by 24.
+      trap: wrong-unit
+    - value: '48'
+      feedback: 'This takes 1 day for each gram: \(2 \cdot 24\). The rate is 6 grams per day.'
       trap: amount-for-rate
-      content:
-      - type: paragraph
-        text: It is growing, because \(M(2)\) is positive.
-      feedback: A mass is positive whether it rises or falls.
-    - id: c
-      correct: false
-      trap: wrong-direction
-      content:
-      - type: paragraph
-        text: It is growing faster and faster, because \(M\) keeps rising.
-      feedback: '\(M'''' < 0\): the growth slows.'
-    - id: d
-      correct: true
-      content:
-      - type: paragraph
-        text: It is growing, because \(M'(2)\) is positive.
-      feedback: The sign of the first derivative says whether the mass rises.
+    - value: '3'
+      feedback: This is how many times 2 grams fit into a day's growth, not a number of hours.
+      trap: wrong-unit
   explanation:
   - type: paragraph
-    text: \(M'(2) = 7 > 0\), so the mass is rising. \(M'' < 0\) says it rises more slowly as time goes on.
+    text: At \(t = 2\) the rate is 6 grams per day. Two grams take \(\frac{2}{6}\) of a day, which is 8 hours.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1193,7 +1158,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A tank holds \(V(t)\) liters at time \(t\) minutes. At the moment \(c\) when it holds 500 liters, it is draining at 8 liters per minute.
+    text: A hopper holds \(V(t)\) kilograms of gravel at time \(t\) minutes. At the moment \(c\) when it holds 500 kilograms, it is losing 8 kilograms per minute.
   - type: paragraph
     text: Which says this?
   answer:
@@ -1206,7 +1171,7 @@ items:
       content:
       - type: paragraph
         text: \(V'(500) = -8\)
-      feedback: 500 is an amount of liters, not a time.
+      feedback: 500 is an mass in kilograms, not a time.
     - id: b
       correct: false
       trap: amount-for-rate
@@ -1226,10 +1191,10 @@ items:
       content:
       - type: paragraph
         text: \(V(c) = 500\) and \(V'(c) = 8\)
-      feedback: Draining means the amount falls.
+      feedback: Losing means the amount falls.
   explanation:
   - type: paragraph
-    text: The amount is \(V(c) = 500\). Draining at 8 liters per minute means \(V'(c) = -8\).
+    text: The amount is \(V(c) = 500\). Losing 8 kilograms per minute means \(V'(c) = -8\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1328,60 +1293,47 @@ items:
     kind: blind
 - id: bc-u4-rate-meaning-s27
   rev: 1
-  difficulty: medium
-  est_seconds: 75
+  difficulty: hard
+  est_seconds: 90
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: A car's fuel economy at a steady speed of \(v\) kilometers per hour is \(E(v)\) kilometers per liter, and \(E'(90) = -0.2\).
+    text: A workshop's revenue is \(R(n)\) dollars after it has made \(n\) lamps, and \(n(t)\) lamps have been made by hour \(t\). It is known that \(n(5) = 40\), \(n'(5) = 6\), \(R'(5) = 20\) and \(R'(40) = 12\).
   - type: paragraph
-    text: Which is the best reading of this?
+    text: At what rate, in dollars per hour, is the revenue rising at \(t = 5\)?
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: false
+    kind: numeric
+    accept:
+    - '72'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '120'
+      feedback: This is \(R'(5) \cdot n'(5)\). The input of \(R\) is a number of lamps, and at hour 5 that number is 40.
+      trap: wrong-unit
+    - value: '12'
+      feedback: This is in dollars per lamp. Multiply by the lamps per hour.
+      trap: wrong-unit
+    - value: '480'
+      feedback: This is \(R'(40) \cdot n(5)\), with the number of lamps for their rate.
       trap: amount-for-rate
-      content:
-      - type: paragraph
-        text: At 90 km/h, the car goes about 0.2 kilometers on each liter, which is its fuel economy there.
-      feedback: \(E'(90)\) is a rate of change, not the economy.
-    - id: b
-      correct: false
-      trap: wrong-unit
-      content:
-      - type: paragraph
-        text: At 90 km/h, the car is slowing down by 0.2 km/h each second.
-      feedback: The derivative is with respect to speed, not time.
-    - id: c
-      correct: false
-      trap: wrong-unit
-      content:
-      - type: paragraph
-        text: Each hour at 90 km/h lowers the economy by 0.2 km per liter.
-      feedback: The input is speed, not time.
-    - id: d
-      correct: true
-      content:
-      - type: paragraph
-        text: Near 90 km/h, each extra km/h lowers the economy by about 0.2 km per liter.
-      feedback: The input is speed, so the rate is per km/h.
   explanation:
   - type: paragraph
-    text: \(E'(90)\) is the change of economy for each unit of speed, at 90 km/h.
+    text: 'Dollars per lamp times lamps per hour gives dollars per hour: \(R''(40) \cdot n''(5) = 12 \cdot 6 = 72\).'
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: blind
+    kind: machine
+    hook: bc._u4_rate_meaning:s27
 - id: bc-u4-rate-meaning-s28
   rev: 1
   difficulty: medium
-  est_seconds: 70
+  est_seconds: 80
   tags:
     lo: []
     code: null
@@ -1403,27 +1355,26 @@ items:
       - '-45'
       - '-10'
   - type: paragraph
-    text: At which of these times is the number of herons changing fastest?
+    text: At the listed time when the number of herons is changing fastest, what is \(n'(t)\), in birds per week?
   answer:
     kind: numeric
     accept:
-    - '8'
+    - '-45'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '2'
+    - value: '30'
       feedback: 30 is the largest entry, but 45 birds a week, falling, is a faster change.
       trap: wrong-direction
-    - value: '11'
-      feedback: The number falls slowly there.
-      trap: wrong-direction
     - value: '45'
-      feedback: This is the size of the rate. The question asks for the time.
-      trap: amount-for-rate
+      feedback: The number is falling then, so the rate is negative.
+      trap: wrong-direction
+    - value: '8'
+      feedback: This is the time. The question asks for the rate then.
   explanation:
   - type: paragraph
-    text: How fast the number changes is \(|n'(t)|\), which is largest, 45, at \(t = 8\).
+    text: How fast a quantity changes is the size of its rate. The largest size is 45, at \(t = 8\), where \(n'(8) = -45\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1440,13 +1391,13 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The graph shows the cost \(C(q)\), in thousands of dollars, of making \(q\) hundred items.
+    text: The graph shows the energy \(C(q)\), in megawatt-hours, that a data center uses to handle \(q\) million requests.
   - type: figure
     src: figures/cost.svg
-    sha256: b428c3550c9b3fdf837f2cd42f57c92bec1130d5b192553a9d403336e74a381a
-    alt: 'Graph of cost C against quantity q: rising, and ever more steeply.'
+    sha256: f6306b7431cfc82a330300e184902573666c58d291b5a27ba6e148ac17c86737
+    alt: 'Graph of energy C against quantity q: rising, and ever more steeply.'
     long_description: The graph of C passes through (0, 1), (2, 2), (4, 5), (6, 10) and (8, 17), and rises ever more steeply.
-    caption: The cost C of making q hundred items.
+    caption: The energy C used for q million requests.
   - type: paragraph
     text: Which is true about \(C'(2)\) and \(C'(6)\)?
   answer:
@@ -1458,31 +1409,31 @@ items:
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: '\(C''(6) > C''(2)\): making 600 items costs more in all than making 200 items does.'
-      feedback: That compares total costs, not the rates.
+        text: '\(C''(6) > C''(2)\): handling 6 million requests takes more energy in all than handling 2 million.'
+      feedback: That compares total energys, not the rates.
     - id: b
       correct: true
       content:
       - type: paragraph
-        text: '\(C''(6) > C''(2)\): near 600 items, each more item costs more than near 200.'
-      feedback: The graph is steeper at 6, and the slope is the cost per item.
+        text: '\(C''(6) > C''(2)\): near 6 million requests, each further million takes more energy than near 2 million.'
+      feedback: The graph is steeper at 6, and the slope is the energy per million requests.
     - id: c
       correct: false
       trap: wrong-direction
       content:
       - type: paragraph
-        text: '\(C''(2) > C''(6)\): the first items cost the most each.'
+        text: '\(C''(2) > C''(6)\): the first requests take the most energy each.'
       feedback: The graph is flatter at 2.
     - id: d
       correct: false
       trap: wrong-direction
       content:
       - type: paragraph
-        text: '\(C''(6) = C''(2)\): the cost rises in both places.'
+        text: '\(C''(6) = C''(2)\): the energy rises in both places.'
       feedback: Both slopes are positive, but their sizes differ.
   explanation:
   - type: paragraph
-    text: \(C'\) is the slope, the extra cost for each extra item near that output. The graph is steeper at \(q = 6\).
+    text: \(C'\) is the slope, the extra energy for each extra million requests near that output. The graph is steeper at \(q = 6\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1499,13 +1450,13 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The graph shows \(R(t)\), the rate at which water flows into a tank, in liters per minute. No water leaves.
+    text: The graph shows \(R(t)\), the rate at which cars enter a parking garage, in cars per minute. No car leaves.
   - type: figure
     src: figures/inflow.svg
-    sha256: f2211356d0ca5e1e5f98777e9772dc6875a95f64b7218a1ad6e24df5a65335e0
+    sha256: 240fc639d68eedc403bab0b2f1b1572303112c2badec68d934c5f9ca481e6c5c
     alt: 'Graph of the rate R against time t: level, then falling, then level.'
     long_description: 'The graph of R is made of straight segments: from (0, 8) to (2, 8), closed at its left end; from (2, 8) to (4, 2); from (4, 2) to (6, 2), closed at its right end.'
-    caption: Inflow rate R, in liters per minute.
+    caption: Entry rate R, in cars per minute.
   - type: paragraph
     text: Which is correct about \(t = 3\)?
   answer:
@@ -1516,32 +1467,32 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Water is flowing in, and the inflow rate falls by 3 liters per minute each minute.
+        text: Cars are entering, and the entry rate falls by 3 cars per minute each minute.
       feedback: \(R(3) = 5\) is positive and the slope of \(R\) is \(-3\).
     - id: b
       correct: false
       trap: wrong-direction
       content:
       - type: paragraph
-        text: Water is flowing out of the tank, at a rate of 3 liters per minute at that very moment.
-      feedback: A falling \(R\) is a slower inflow. \(R(3)\) is still positive.
+        text: Cars are leaving the garage, at a rate of 3 cars per minute at that very moment.
+      feedback: A falling \(R\) is a slower entry. \(R(3)\) is still positive.
     - id: c
       correct: false
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: The amount of water is falling by 3 liters each minute.
+        text: The number of cars inside is falling by 3 each minute.
       feedback: The slope of \(R\) is about the rate, not the amount.
     - id: d
       correct: false
       trap: wrong-unit
       content:
       - type: paragraph
-        text: Water is flowing in at 3 liters per minute, and the inflow rate is rising.
+        text: Cars are entering at 3 cars per minute, and the entry rate is rising.
       feedback: \(R(3) = 5\), and the graph falls there.
   explanation:
   - type: paragraph
-    text: \(R\) is the rate of change of the amount. \(R(3) = 5 > 0\), so the amount rises, while the slope \(-3\) says the inflow weakens.
+    text: \(R\) is the rate of change of the amount. \(R(3) = 5 > 0\), so the amount rises, while the slope \(-3\) says the entry weakens.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1550,7 +1501,7 @@ items:
     hook: bc._u4_rate_meaning:s30
 - id: bc-u4-rate-meaning-s31
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 80
   tags:
     lo: []
@@ -1602,7 +1553,7 @@ items:
     kind: blind
 - id: bc-u4-rate-meaning-s32
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 85
   tags:
     lo: []
@@ -1610,7 +1561,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A town's population is \(P(t)\) after \(t\) years, and at \(t = 6\) the value of \(\frac{P'(t)}{P(t)}\) is 0.03.
+    text: A colony of bees numbers \(P(t)\) after \(t\) weeks, and at \(t = 6\) the value of \(\frac{P'(t)}{P(t)}\) is 0.03.
   - type: paragraph
     text: Which is the best reading of this?
   answer:
@@ -1622,31 +1573,31 @@ items:
       trap: wrong-unit
       content:
       - type: paragraph
-        text: At year 6 the town is growing at 0.03 people per year.
-      feedback: The rate was divided by the population, so it is a share, not a count.
+        text: At week 6 the colony is growing at 0.03 bees per week.
+      feedback: The rate was divided by the number of bees, so it is a share, not a count.
     - id: b
       correct: false
       trap: instant-not-span
       content:
       - type: paragraph
-        text: At year 7 the town will be exactly 3 percent larger than it was at year 6, no more and no less.
+        text: At week 7 the colony will be exactly 3 percent larger than it was at week 6, no more and no less.
       feedback: The value holds at one instant. The rate can change over the year.
     - id: c
       correct: true
       content:
       - type: paragraph
-        text: At year 6 the town is growing at a rate of 3 percent of its current size per year.
-      feedback: Dividing the rate by the size gives a share of the size per year.
+        text: At week 6 the colony is growing at a rate of 3 percent of its current size per week.
+      feedback: Dividing the rate by the size gives a share of the size per week.
     - id: d
       correct: false
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: At year 6 the town has grown by 3 percent since year 0.
+        text: At week 6 the colony has grown by 3 percent since week 0.
       feedback: This is a total change, not a rate.
   explanation:
   - type: paragraph
-    text: '\(\frac{P''(6)}{P(6)}\) is the rate of growth per person already there: 0.03 per year, or 3 percent per year.'
+    text: '\(\frac{P''(6)}{P(6)}\) is the rate of growth per person already there: 0.03 per week, or 3 percent per week.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1662,9 +1613,9 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Making \(x\) chairs costs \(C(x)\) dollars, with \(C(100) = 8000\) and \(C'(100) = 50\).
+    text: A truck uses \(C(x)\) milliliters of fuel to drive \(x\) kilometers, with \(C(100) = 8000\) and \(C'(100) = 50\).
   - type: paragraph
-    text: What happens to the average cost per chair, \(\frac{C(x)}{x}\), as \(x\) increases past 100?
+    text: What happens to the average fuel per kilometer, \(\frac{C(x)}{x}\), as \(x\) increases past 100?
   answer:
     kind: choice
     order: shuffle
@@ -1675,30 +1626,30 @@ items:
       content:
       - type: paragraph
         text: It rises, because \(C'(100)\) is positive.
-      feedback: A positive marginal cost makes the total rise, not the average.
+      feedback: A positive rate makes the total rise, not the average.
     - id: b
       correct: true
       content:
       - type: paragraph
-        text: It falls, because one more chair costs less than the average so far.
+        text: It falls, because one more kilometer takes less fuel than the average so far.
       feedback: \(C'(100) = 50\) is below the average of 80.
     - id: c
       correct: false
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: It rises, because each extra chair adds to the total cost, and so to the cost of every chair.
-      feedback: The average rises only if the added cost is above the average.
+        text: It rises, because each extra kilometer adds to the total fuel, and so to the fuel for every kilometer.
+      feedback: The average rises only if the added fuel is above the average.
     - id: d
       correct: false
       trap: wrong-unit
       content:
       - type: paragraph
         text: It falls, because \(C'(100)\) is less than \(C(100)\).
-      feedback: A cost per chair is compared with the average, 80, not with the total.
+      feedback: A fuel per kilometer is compared with the average, 80, not with the total.
   explanation:
   - type: paragraph
-    text: The average is \(\frac{8000}{100} = 80\) dollars. The next chair costs about 50, which is below it, so the average falls.
+    text: The average is \(\frac{8000}{100} = 80\) dollars. The next kilometer fuels about 50, which is below it, so the average falls.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1715,9 +1666,9 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Water flows into a tank at \(R(t) = t^{2} + 4t\) liters per minute and drains at \(S(t) = 10t\) liters per minute.
+    text: People enter a stadium at \(R(t) = t^{2} + 4t\) people per minute and leave at \(S(t) = 10t\) people per minute.
   - type: paragraph
-    text: Which describes the amount of water at \(t = 2\)?
+    text: Which describes the number of people inside at \(t = 2\)?
   answer:
     kind: choice
     order: shuffle
@@ -1760,7 +1711,7 @@ items:
     hook: bc._u4_rate_meaning:s34
 - id: bc-u4-rate-meaning-s35
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 100
   tags:
     lo: []
@@ -1813,50 +1764,35 @@ items:
 - id: bc-u4-rate-meaning-s36
   rev: 1
   difficulty: hard
-  est_seconds: 100
+  est_seconds: 80
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: A town has 5000 people and grows by 100 people per year. Its area is 20 square kilometers and grows by 1 square kilometer per year.
+    text: A cooperative has 5000 members and gains 100 members per year. It has 20 branches and opens 1 branch per year.
   - type: paragraph
-    text: Is the number of people per square kilometer rising or falling now?
+    text: At what rate, in members per branch per year, is the number of members per branch changing now?
   answer:
-    kind: choice
-    order: shuffle
-    options:
-    - id: a
-      correct: false
+    kind: numeric
+    accept:
+    - '-7.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '100'
+      feedback: This is the yearly gain in members, not the change per branch.
       trap: amount-for-rate
-      content:
-      - type: paragraph
-        text: Rising, because 100 new people arrive for each new square kilometer that the town adds each year.
-      feedback: The new ground takes 100 people per square kilometer, fewer than the 250 there now.
-    - id: b
-      correct: false
+    - value: '7.5'
+      feedback: 'The sign matters: the average is falling.'
       trap: wrong-direction
-      content:
-      - type: paragraph
-        text: Rising, because the population grows.
-      feedback: A quotient also depends on its bottom.
-    - id: c
-      correct: true
-      content:
-      - type: paragraph
-        text: Falling, because the area grows by a larger fraction of itself than the population does.
-      feedback: The area grows 5 percent a year, the population 2 percent.
-    - id: d
-      correct: false
-      trap: wrong-direction
-      content:
-      - type: paragraph
-        text: Unchanged, because both grow.
-      feedback: Both growing does not keep their quotient fixed.
+    - value: '5'
+      feedback: This is \(\frac{100}{20}\). The number of branches is changing too.
   explanation:
   - type: paragraph
-    text: 'The density is \(250\) people per square kilometer. A ratio falls when the bottom grows by the larger share: \(\frac{1}{20}\) is more than \(\frac{100}{5000}\).'
+    text: The number per branch is \(\frac{M}{B}\), with rate \(\frac{M' B - M B'}{B^{2}} = \frac{100 \cdot 20 - 5000 \cdot 1}{400} = -7.5\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1875,7 +1811,7 @@ items:
   - type: paragraph
     text: A climber takes \(t(h)\) hours to reach a height of \(h\) meters, and \(t'(3000) > t'(1000) > 0\).
   - type: paragraph
-    text: What does this say?
+    text: What does the comparison \(t'(3000) > t'(1000)\) say?
   answer:
     kind: choice
     order: shuffle
@@ -1917,60 +1853,66 @@ items:
     kind: blind
 - id: bc-u4-rate-meaning-s38
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 80
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: The table gives the height \(h(t)\) of a plant, its rate \(h'(t)\) and the second derivative \(h''(t)\).
+    text: A conveyor has moved \(A(t)\) kilograms of ore \(t\) minutes after it started.
   - type: table
     columns:
     - \(t\)
-    - '1'
-    - '3'
-    - '5'
-    - '7'
+    - '0'
+    - '8'
+    - '11'
+    - '13'
+    - '20'
     rows:
-    - - \(h(t)\)
-      - '4'
-      - '9'
-      - '13'
-      - '12'
-    - - \(h'(t)\)
-      - '3'
-      - '2'
-      - '-1'
-      - '1'
-    - - \(h''(t)\)
-      - '1'
-      - '-1'
-      - '-2'
-      - '2'
+    - - \(A(t)\)
+      - '0'
+      - '150'
+      - '240'
+      - '300'
+      - '520'
   - type: paragraph
-    text: At which of these times is the plant getting taller, but more and more slowly?
+    text: Which is the best estimate, from the table, of what is happening at minute 12?
   answer:
-    kind: numeric
-    accept:
-    - '3'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '5'
-      feedback: '\(h''(5) < 0\): the plant is getting shorter there.'
-      trap: wrong-direction
-    - value: '1'
-      feedback: '\(h''''(1) > 0\): the growth speeds up.'
-      trap: wrong-direction
-    - value: '7'
-      feedback: '\(h''(7) > 0\) and \(h''''(7) > 0\): taller, and faster.'
-      trap: wrong-direction
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: The conveyor is moving ore at about 23 kilograms per minute.
+      feedback: This is the average since the start, near \(\frac{300}{13}\). Use the two entries around 12.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The conveyor is moving ore at about 30 kilograms per minute.
+      feedback: The nearest entries give \(\frac{300 - 240}{13 - 11} = 30\).
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: About 30 kilograms of ore have been moved since the start.
+      feedback: 30 is a rate. The amount by then is near 270 kilograms.
+    - id: d
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: The rate of moving ore is rising by about 30 kilograms per minute each minute.
+      feedback: This reads \(A'\) as \(A''\).
   explanation:
   - type: paragraph
-    text: Taller means \(h' > 0\), and more slowly means \(h'' < 0\). Only \(t = 3\) has both.
+    text: Around 12 the table gives 240 at 11 and 300 at 13, so \(A'(12) \approx \frac{60}{2} = 30\) kilograms per minute.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1979,7 +1921,7 @@ items:
     hook: bc._u4_rate_meaning:s38
 - id: bc-u4-rate-meaning-s39
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 100
   tags:
     lo: []
@@ -1987,10 +1929,10 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The table gives, for two towns, the population \(P\) and its rate of change \(P'\), in people per year.
+    text: The table gives, for two video channels, the number of subscribers \(P\) and its rate of change \(P'\), in subscribers per month.
   - type: table
     columns:
-    - town
+    - channel
     - \(P\)
     - \(P'\)
     rows:
@@ -2011,31 +1953,31 @@ items:
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: Town A adds more people each year, and grows by a larger percent.
+        text: Channel A adds more subscribers each month, and grows by a larger percent.
       feedback: 'Percent growth is \(\frac{P''}{P}\): 2 percent for A, 4 percent for B.'
     - id: b
       correct: false
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: Town B adds more people each year, and grows by a larger percent.
+        text: Channel B adds more subscribers each month, and grows by a larger percent.
       feedback: The rates \(P'\) are 200 for A and 80 for B.
     - id: c
       correct: false
       trap: wrong-unit
       content:
       - type: paragraph
-        text: Town B adds more people each year, and town A grows by a larger percent.
+        text: Channel B adds more subscribers each month, and channel A grows by a larger percent.
       feedback: This has both comparisons the wrong way round.
     - id: d
       correct: true
       content:
       - type: paragraph
-        text: Town A adds more people each year, and town B grows by a larger percent.
-      feedback: 200 against 80 people, but 4 percent against 2 percent.
+        text: Channel A adds more subscribers each month, and channel B grows by a larger percent.
+      feedback: 200 against 80 subscribers, but 4 percent against 2 percent.
   explanation:
   - type: paragraph
-    text: 'People per year is \(P''\): A adds 200, B adds 80. Percent per year is \(\frac{P''}{P}\): 0.02 for A and 0.04 for B.'
+    text: 'People per month is \(P''\): A adds 200, B adds 80. Percent per month is \(\frac{P''}{P}\): 0.02 for A and 0.04 for B.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -2052,9 +1994,9 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A tank's water level is \(h(t)\) meters after \(t\) hours, and \(h\) is differentiable.
+    text: A greenhouse's temperature is \(h(t)\) degrees Celsius after \(t\) hours, and \(h\) is differentiable.
   - type: paragraph
-    text: Which justifies that the level did not change from \(t = 3\) to \(t = 5\)?
+    text: Which justifies that the temperature stayed the same at every moment from \(t = 3\) to \(t = 5\)?
   answer:
     kind: choice
     order: shuffle
@@ -2065,7 +2007,7 @@ items:
       content:
       - type: paragraph
         text: \(h(3) = h(5)\).
-      feedback: The level can rise and fall in between.
+      feedback: The temperature can rise and fall in between.
     - id: b
       correct: false
       trap: instant-not-span
@@ -2078,7 +2020,7 @@ items:
       content:
       - type: paragraph
         text: \(h'(t) = 0\) for all \(t\) with \(3 < t < 5\).
-      feedback: A zero rate on the whole interval keeps the level the same.
+      feedback: A zero rate on the whole interval keeps the temperature the same.
     - id: d
       correct: false
       trap: amount-for-rate

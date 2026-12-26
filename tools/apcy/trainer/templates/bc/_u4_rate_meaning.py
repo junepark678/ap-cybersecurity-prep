@@ -106,20 +106,24 @@ def _options_at(q) -> dict:
     }
 
 
+def _decimal(value: Fraction) -> str:
+    """A terminating value as the exam writes it."""
+    return str(value.numerator) if value.denominator == 1 else f"{float(value):g}"
+
+
 def _s13(q) -> str:
     _, said = page(
         q,
-        r"(The graph shows the amount of water \\\(W\(t\)\\\) in a "
-        r"tank, in liters, after \\\(t\\\) "
-        r"minutes\.)",
+        r"(The graph shows the mass \\\(W\(t\)\\\) of wheat in a grain store, in tonnes, after "
+        r"\\\(t\\\) days\.)",
         FIG,
-        r"At which time is water leaving the tank fastest\?",
+        r"At which time is wheat leaving the store fastest\?",
     )
     pieces = graphs(said)["W"]
     times = _options_at(q)
     fastest = min(times, key=lambda t: _slope(pieces, t))
     if _slope(pieces, fastest) >= 0:
-        raise ValueError("no water leaves")
+        raise ValueError("no wheat leaves")
     return times[fastest]
 
 
@@ -162,16 +166,16 @@ def _s15(q) -> str:
 
 
 def _s20(q) -> str:
-    said, _ = page(
+    said, at = page(
         q,
         r"The graph shows \\\(V'\(t\)\\\), the rate of change of the number of visitors "
         r"\\\(V\(t\)\\\) in a museum, in hundreds per hour\.",
         FIG,
-        r"(At which time is the number of visitors increasing\?)",
+        r"At what rate, in visitors per minute, is the number of visitors changing at "
+        r"\\\(t = (\d+)\\\)\?",
     )
-    pieces = graphs(said)["V'"]
-    (only,) = (name for t, name in _options_at(q).items() if graph_value(pieces, t) > 0)
-    return only
+    per_hour = 100 * graph_value(graphs(said)["V'"], int(at))
+    return _decimal(Fraction(per_hour) / 60)
 
 
 def _s21(q) -> str:
@@ -193,42 +197,17 @@ def _s21(q) -> str:
     return only
 
 
-def _s22(q) -> str:
-    said, _ = page(
-        q,
-        r"The graph shows the number of members \\\(N\(t\)\\\) of a club, in hundreds, \\\(t\\\) "
-        r"years after it opened\.",
-        FIG,
-        r"(On which interval is the number rising, and more and more slowly\?)",
-    )
-    points = [
-        (int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", said.split("It rises")[0])
-    ]
-    good = []
-    for (x1, y1), (x2, y2) in zip(points, points[1:], strict=False):
-        words = re.search(
-            rf"(rises|falls) ever more (steeply|gently) (?:from )?(?:t = )?{x1} to {x2}", said
-        )
-        rises = y2 > y1 and words[1] == "rises" if words else y2 > y1
-        if rises and words and words[2] == "gently":
-            good.append(rf"\\\({x1} < t < {x2}\\\)")
-    (only,) = good
-    return option(q, only)
-
-
 def _s23(q) -> str:
-    _, rows, at = page(
+    _, rows, at, grams = page(
         q,
-        r"(The mass \\\(M\(t\)\\\) of a culture, in grams, is measured after \\\(t\\\) days, and "
-        r"\\\(M''\\\) is negative throughout\. The table gives \\\(M\\\) and \\\(M'\\\) at three "
-        r"times\.)",
+        r"(The table gives the mass \\\(M\(t\)\\\), in grams, of a culture after \\\(t\\\) days, "
+        r"and its rate \\\(M'\(t\)\\\), in grams per day\.)",
         r"(TABLE .*)",
-        r"Which is a sound conclusion about the culture at \\\(t = (\d+)\\\)\?",
+        r"At the rate it has at \\\(t = (\d+)\\\), how many hours does the culture take to gain "
+        r"(\d+) grams\?",
     )
     header, _, rates = table(rows)
-    if not int(rates[header.index(at)]) > 0:
-        raise ValueError("not growing")
-    return option(q, rf"It is growing, because \\\(M'\({at}\)\\\) is positive\.")
+    return _decimal(Fraction(int(grams), int(rates[header.index(at)])) * 24)
 
 
 def _s25(q) -> str:
@@ -250,73 +229,72 @@ def _s28(q) -> str:
         r"(The table gives \\\(n'\(t\)\\\), the rate of change of the number of herons in a marsh, "
         r"in birds per week, at four times\.)",
         r"(TABLE .*)",
-        r"At which of these times is the number of herons changing fastest\?",
+        r"At the listed time when the number of herons is changing fastest, what is "
+        r"\\\(n'\(t\)\\\), in birds per week\?",
     )
-    header, rates = table(rows)
-    speeds = {t: abs(int(v)) for t, v in zip(header[1:], rates[1:], strict=True)}
-    return max(speeds, key=speeds.get)
+    _, rates = table(rows)
+    return str(max(map(int, rates[1:]), key=abs))
 
 
 def _s29(q) -> str:
     said, one, two = page(
         q,
-        r"The graph shows the cost \\\(C\(q\)\\\), in thousands of dollars, of making \\\(q\\\) "
-        r"hundred items\.",
+        r"The graph shows the energy \\\(C\(q\)\\\), in megawatt-hours, that a data center uses "
+        r"to handle \\\(q\\\) million requests\.",
         FIG,
         r"Which is true about \\\(C'\((\d+)\)\\\) and \\\(C'\((\d+)\)\\\)\?",
     )
-    points = {int(x): int(y) for x, y in re.findall(r"\((\d+), (\d+)\)", said)}
-    if "rises ever more steeply" not in said or not int(one) < int(two):
-        raise ValueError("not a convex rising graph")
-    if not points[int(two)] > points[int(one)]:
-        raise ValueError("the cost does not rise")
-    return option(q, rf"\\\(C'\({two}\) > C'\({one}\)\\\): near {two}00 items, each more item .*")
+    points = sorted((int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", said))
+    steps = [
+        Fraction(y2 - y1, x2 - x1) for (x1, y1), (x2, y2) in zip(points, points[1:], strict=False)
+    ]
+    if not int(one) < int(two) or not all(0 < a < b for a, b in zip(steps, steps[1:], strict=False)):
+        raise ValueError("the points do not rise ever more steeply")
+    return option(q, rf"\\\(C'\({two}\) > C'\({one}\)\\\): near {two} million requests, .*")
 
 
 def _s30(q) -> str:
     said, at = page(
         q,
-        r"The graph shows \\\(R\(t\)\\\), the rate at which water flows into a tank, in liters per "
-        r"minute\. No water leaves\.",
+        r"The graph shows \\\(R\(t\)\\\), the rate at which cars enter a parking garage, in cars "
+        r"per minute\. No car leaves\.",
         FIG,
         r"Which is correct about \\\(t = (\d+)\\\)\?",
     )
     pieces = graphs(said)["R"]
     value, slope = graph_value(pieces, int(at)), _slope(pieces, int(at))
     if not (value > 0 > slope):
-        raise ValueError("not a weakening inflow")
+        raise ValueError("not a weakening entry")
     return option(
         q,
-        rf"Water is flowing in, and the inflow rate falls by {-slope} liters per minute each "
-        r"minute\.",
+        rf"Cars are entering, and the entry rate falls by {-slope} cars per minute each minute\.",
     )
 
 
 def _s33(q) -> str:
     at, total, again, marginal = page(
         q,
-        r"Making \\\(x\\\) chairs costs \\\(C\(x\)\\\) dollars, "
-        r"with \\\(C\((\d+)\) = (\d+)\\\) and "
-        r"\\\(C'\((\d+)\) = (\d+)\\\)\.",
-        r"What happens to the average cost per chair, \\\(\\frac\{C\(x\)\}\{x\}\\\), as \\\(x\\\) "
-        r"increases past \d+\?",
+        r"A truck uses \\\(C\(x\)\\\) milliliters of fuel to drive \\\(x\\\) kilometers, "
+        r"with \\\(C\((\d+)\) = (\d+)\\\) and \\\(C'\((\d+)\) = (\d+)\\\)\.",
+        r"What happens to the average fuel per kilometer, \\\(\\frac\{C\(x\)\}\{x\}\\\), as "
+        r"\\\(x\\\) increases past \d+\?",
     )
     if at != again or f"increases past {at}?" not in plain_text([q.stem[-1]]):
-        raise ValueError("another output")
+        raise ValueError("another distance")
     step = Fraction(1, 1000)
     before = Fraction(int(total), int(at))
     after = (int(total) + int(marginal) * step) / (int(at) + step)
     if not after < before:
         raise ValueError("the average does not fall")
-    return option(q, r"It falls, because one more chair costs less than the average so far\.")
+    return option(q, r"It falls, because one more kilometer takes less fuel than the average so far\.")
 
 
 def _s34(q) -> str:
     inflow, outflow, at = page(
         q,
-        r"Water flows into a tank at \\\(R\(t\) = (.*)\\\) liters per minute and drains at "
-        r"\\\(S\(t\) = (.*)\\\) liters per minute\.",
-        r"Which describes the amount of water at \\\(t = (\d+)\\\)\?",
+        r"People enter a stadium at \\\(R\(t\) = (.*)\\\) people per minute and leave at "
+        r"\\\(S\(t\) = (.*)\\\) people per minute\.",
+        r"Which describes the number of people inside at \\\(t = (\d+)\\\)\?",
     )
     into = function_of_x(inflow.replace("t", "x"))
     out = function_of_x(outflow.replace("t", "x"))
@@ -330,56 +308,74 @@ def _s34(q) -> str:
 
 
 def _s36(q) -> str:
-    people, more, area, wider = map(
+    members, more, branches, opened = map(
         int,
         page(
             q,
-            r"A town has (\d+) people and grows by (\d+) people per year\. Its area is (\d+) "
-            r"square kilometers and grows by (\d+) square kilometers? per year\.",
-            r"Is the number of people per square kilometer rising or falling now\?",
+            r"A cooperative has (\d+) members and gains (\d+) members per year\. It has (\d+) "
+            r"branches and opens (\d+) branch(?:es)? per year\.",
+            r"At what rate, in members per branch per year, is the number of members per branch "
+            r"changing now\?",
         ),
     )
-    step = Fraction(1, 1000)
-    if not (people + more * step) / (area + wider * step) < Fraction(people, area):
-        raise ValueError("the density does not fall")
-    return option(q, r"Falling, because the area grows by a larger fraction .*")
+    step = Fraction(1, 10**9)
+    change = (Fraction(members + more * step, 1) / (branches + opened * step)) - Fraction(
+        members, branches
+    )
+    return _decimal(Fraction(round(change / step * 1000), 1000))
 
 
 def _s38(q) -> str:
-    _, rows = page(
+    _, rows, at = page(
         q,
-        r"(The table gives the height \\\(h\(t\)\\\) of a plant, its rate \\\(h'\(t\)\\\) and the "
-        r"second derivative \\\(h''\(t\)\\\)\.)",
+        r"(A conveyor has moved \\\(A\(t\)\\\) kilograms of ore \\\(t\\\) minutes after it "
+        r"started\.)",
         r"(TABLE .*)",
-        r"At which of these times is the plant getting taller, but more and more slowly\?",
+        r"Which is the best estimate, from the table, of what is happening at minute (\d+)\?",
     )
-    header, _, first, second = table(rows)
-    (only,) = (
-        t for t, a, b in zip(header[1:], first[1:], second[1:], strict=True) if int(a) > 0 > int(b)
-    )
-    return only
+    header, values = table(rows)
+    pairs = [(int(t), int(v)) for t, v in zip(header[1:], values[1:], strict=True)]
+    low = max(pair for pair in pairs if pair[0] < int(at))
+    high = min(pair for pair in pairs if pair[0] > int(at))
+    rate = Fraction(high[1] - low[1], high[0] - low[0])
+    return option(q, rf"The conveyor is moving ore at about {rate} kilograms per minute\.")
 
 
 def _s39(q) -> str:
     _, rows = page(
         q,
-        r"(The table gives, for two towns, the population \\\(P\\\) and its rate of change "
-        r"\\\(P'\\\), in people per year\.)",
+        r"(The table gives, for two video channels, the number of subscribers \\\(P\\\) and its "
+        r"rate of change \\\(P'\\\), in subscribers per month\.)",
         r"(TABLE .*)",
         r"Which comparison is right\?",
     )
-    towns = {row[0]: (int(row[1]), int(row[2])) for row in table(rows)[1:]}
-    more = max(towns, key=lambda n: towns[n][1])
-    share = max(towns, key=lambda n: Fraction(towns[n][1], towns[n][0]))
+    channels = {row[0]: (int(row[1]), int(row[2])) for row in table(rows)[1:]}
+    more = max(channels, key=lambda n: channels[n][1])
+    share = max(channels, key=lambda n: Fraction(channels[n][1], channels[n][0]))
     if more == share:
         return option(
-            q, rf"Town {more} adds more people each year, and grows by a larger percent\."
+            q, rf"Channel {more} adds more subscribers each month, and grows by a larger percent\."
         )
     return option(
         q,
-        rf"Town {more} adds more people each year, "
-        rf"and (?:town )?{share} grows by a larger percent\.",
+        rf"Channel {more} adds more subscribers each month, "
+        rf"and (?:channel )?{share} grows by a larger percent\.",
     )
+
+
+def _s27(q) -> str:
+    said, at = page(
+        q,
+        r"A workshop's revenue is \\\(R\(n\)\\\) dollars after it has made \\\(n\\\) lamps, and "
+        r"\\\(n\(t\)\\\) lamps have been made by hour \\\(t\\\)\. It is known that (.*)\.",
+        r"At what rate, in dollars per hour, is the revenue rising at \\\(t = (\d+)\\\)\?",
+    )
+    known = {
+        (name, int(x)): int(v)
+        for name, x, v in re.findall(r"\\\((n|n'|R')\((\d+)\) = (\d+)\\\)", said)
+    }
+    at = int(at)
+    return str(known["R'", known["n", at]] * known["n'", at])
 
 
 CHECKS = {
@@ -392,7 +388,6 @@ CHECKS = {
     "s15": _s15,
     "s20": _s20,
     "s21": _s21,
-    "s22": _s22,
     "s23": _s23,
     "s25": _s25,
     "s28": _s28,
@@ -403,4 +398,5 @@ CHECKS = {
     "s36": _s36,
     "s38": _s38,
     "s39": _s39,
+    "s27": _s27,
 }

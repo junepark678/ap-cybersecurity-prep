@@ -107,24 +107,28 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: All that is known of \(k\) is that \(|k(x)| \le x^{2}\) for every \(x\). Which follows?
+    text: For which constants \(c\) is \(f(x) = |x^{2} - c|\) differentiable for every \(x\)?
   - type: paragraph
-    text: 1. \(k'(0)\) does not exist, since nothing gives a formula.
+    text: 1. \(c = 0\) only
   - type: paragraph
-    text: 2. \(k\) is continuous at 0, but \(k'(0)\) need not exist.
+    text: 2. \(c < 0\) only
   - type: paragraph
-    text: 3. \(k'(0)\) exists, but it need not be 0.
+    text: 3. Every constant \(c\)
   - type: paragraph
-    text: 4. \(k'(0) = 0\).
+    text: 4. Exactly \(c \le 0\)
   steps:
   - do:
     - type: paragraph
-      text: 'Put \(x = 0\): \(|k(0)| \le 0\), so \(k(0) = 0\).'
-    why: The bound pins down the value at 0.
+      text: If \(c < 0\), then \(x^{2} - c > 0\) everywhere and \(f(x) = x^{2} - c\).
+    why: An inside that never changes sign leaves no corner.
   - do:
     - type: paragraph
-      text: Then \(\left|\frac{k(h) - k(0)}{h}\right| \le \frac{h^{2}}{|h|} = |h|\), which goes to 0. So \(k'(0) = 0\). The fourth choice. The other three miss that the quotient itself is squeezed.
-    why: The quotient, not only the function, is squeezed.
+      text: If \(c = 0\), then \(f(x) = x^{2}\). If \(c > 0\), the inside changes sign at \(\pm\sqrt{c}\) with slope \(\pm 2\sqrt{c}\), which makes corners.
+    why: A corner needs a sign change with a slope that is not 0.
+  - do:
+    - type: paragraph
+      text: 'So the answer is \(c \le 0\): the fourth choice. The first two each drop one case, and the third forgets the corners.'
+    why: Test the three cases of the sign of \(c\).
   answer:
   - type: paragraph
     text: The fourth choice.

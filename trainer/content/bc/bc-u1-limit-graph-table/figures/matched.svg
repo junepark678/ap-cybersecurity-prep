@@ -49,8 +49,8 @@
 <text class="curve-label" x="167.6" y="148.4" text-anchor="start" fill="#111111" font-style="italic">f</text>
 <text class="curve-label" x="167.6" y="65.2" text-anchor="start" fill="#111111" font-style="italic">g</text>
 <circle class="mark" cx="46" cy="94" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" cx="110" cy="30" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" cx="110" cy="158" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" cx="110" cy="30" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" cx="110" cy="158" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="206" cy="158" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="46" cy="190" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="110" cy="158" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>

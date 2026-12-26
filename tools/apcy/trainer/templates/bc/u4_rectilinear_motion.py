@@ -867,7 +867,7 @@ def _s13(q) -> str:
         r"At \\\(t = (\d+)\\\), "
         r"particle \\\(A\\\) is at \\\(x = (-?\d+)\\\) with velocity (-?\d+), "
         r"and particle \\\(B\\\) is at \\\(x = (-?\d+)\\\) with velocity (-?\d+)\. Both move on "
-        r"the same line\.",
+        r"the same line, and \\\(t\\\) is in seconds\.",
         r"How is the distance between them changing at \\\(t = (\d+)\\\)\?",
     )
     if at != asked:
@@ -891,7 +891,10 @@ def _printed_position(said: str):
 
 def _s14(q) -> str:
     formula = _printed_position(plain_text([q.stem[0]]))
-    match(r"For which times is it moving toward the origin\?", plain_text([q.stem[-1]]))
+    match(
+        r"Which describes all the times at which it is moving toward the origin\?",
+        plain_text([q.stem[-1]]),
+    )
     f = function_of_x(formula.replace("t", "x"))
     with mpmath.workdps(30):
         times = [mpmath.mpf(k) / 20 + mpmath.mpf("0.013") for k in range(0, 200)]

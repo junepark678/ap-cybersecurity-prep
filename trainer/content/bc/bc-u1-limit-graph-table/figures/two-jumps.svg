@@ -61,8 +61,8 @@
 <text class="curve-label" x="231.6" y="206" text-anchor="start" fill="#111111" font-style="italic">f</text>
 <text class="curve-label" x="231.6" y="116.4" text-anchor="start" fill="#111111" font-style="italic">g</text>
 <circle class="mark" cx="78" cy="158" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" cx="174" cy="62" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" cx="174" cy="158" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" cx="174" cy="62" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" cx="174" cy="158" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="270" cy="254" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="78" cy="318" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="174" cy="222" r="4.5" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>

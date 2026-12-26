@@ -33,24 +33,24 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: A car needs \(D(s)\) meters to stop from a speed of \(s\) kilometers per hour, and \(D'(60) = 1.2\). Which is the best reading?
+    text: \(D(t)\) is the reading of a car's odometer, the total distance driven, after \(t\) hours. Which can never be true?
   - type: paragraph
-    text: 1. Near 60 km/h, each extra km/h adds about 1.2 meters to the stopping distance.
+    text: 1. \(D'(2) < 0\)
   - type: paragraph
-    text: 2. From 60 km/h the car stops in 1.2 meters.
+    text: 2. \(D'(2) = 0\)
   - type: paragraph
-    text: 3. At 60 km/h the car is losing 1.2 km/h each meter.
+    text: 3. \(D''(2) < 0\)
   - type: paragraph
-    text: 4. Each meter adds 1.2 km/h to the speed.
+    text: 4. \(D''(2) > 0\)
   steps:
   - do:
     - type: paragraph
-      text: \(D'\) is meters of stopping distance for each km/h of speed.
-    why: Output units over input units.
+      text: An odometer adds distance and never takes it back, so \(D\) never falls.
+    why: Ask what the quantity itself can do.
   - do:
     - type: paragraph
-      text: So the first choice. The second reads a rate as a distance, the third and fourth turn the rate upside down.
-    why: The input is the speed.
+      text: 'So \(D'' < 0\) is impossible: the first choice. A parked car gives \(D'' = 0\), and braking or speeding up gives \(D'''' < 0\) or \(D'''' > 0\).'
+    why: The sign of the second derivative is about the speed.
   answer:
   - type: paragraph
     text: The first choice.
@@ -105,24 +105,24 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A shop sells \(N(p)\) umbrellas per week at a price of \(p\) dollars, with \(N'(p) < 0\) and \(N''(p) > 0\). Which describes a rise in price?
+    text: People arrive at a fair at \(r(t)\) people per hour, and nobody leaves. The rate \(r\) is greatest at \(t = 3\), where \(r(3) = 40\). Which is true at \(t = 3\)?
   - type: paragraph
-    text: 1. Sales rise, by more for each further dollar.
+    text: 1. The number of people inside is greatest.
   - type: paragraph
-    text: 2. Sales fall, by more for each further dollar.
+    text: 2. No one is arriving at that moment.
   - type: paragraph
-    text: 3. Sales rise, by less for each further dollar.
+    text: 3. The number inside stops growing.
   - type: paragraph
-    text: 4. Sales fall, by less for each further dollar.
+    text: 4. The number inside is growing as fast as it ever does.
   steps:
   - do:
     - type: paragraph
-      text: '\(N'' < 0\): as the price goes up, sales go down.'
-    why: The first derivative gives the direction of the quantity.
+      text: \(r\) is the rate of the number inside, and \(r(3) = 40\) is positive, so the number is still growing.
+    why: A greatest rate is not a greatest amount.
   - do:
     - type: paragraph
-      text: '\(N'''' > 0\): the negative rate rises toward 0, so each further dollar loses fewer sales. The fourth choice. The others get one of the two signs wrong.'
-    why: The second derivative is about the rate.
+      text: The fourth choice. The first and third would need the rate to fall to 0, and the second reads \(r'(3) = 0\) as \(r(3) = 0\).
+    why: Keep the amount, its rate and the change of the rate apart.
   answer:
   - type: paragraph
     text: The fourth choice.

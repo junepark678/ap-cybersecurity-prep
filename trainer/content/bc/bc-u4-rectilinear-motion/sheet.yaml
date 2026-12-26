@@ -107,24 +107,24 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A particle has position \(x(t) = \cos t\) for \(0 < t < 2\pi\). When is it moving right and slowing down?
+    text: Two particles on a line have positions \(p(t) = t^{2} - 4t\) and \(q(t) = t^{2} - 2t\) for \(t \ge 0\). When are they moving in opposite directions?
   - type: paragraph
-    text: 1. \(0 < t < \frac{\pi}{2}\)
+    text: 1. \(0 < t < 1\)
   - type: paragraph
-    text: 2. \(\frac{\pi}{2} < t < \pi\)
+    text: 2. \(t > 2\)
   - type: paragraph
-    text: 3. \(\pi < t < \frac{3\pi}{2}\)
+    text: 3. \(0 < t < 4\)
   - type: paragraph
-    text: 4. \(\frac{3\pi}{2} < t < 2\pi\)
+    text: 4. \(1 < t < 2\)
   steps:
   - do:
     - type: paragraph
-      text: \(v = -\sin t\) is positive only for \(\pi < t < 2\pi\).
-    why: Moving right needs a positive velocity.
+      text: The velocities are \(2t - 4\) and \(2t - 2\).
+    why: A direction is the sign of a velocity.
   - do:
     - type: paragraph
-      text: '\(a = -\cos t\) must be negative to slow a rightward motion, so \(\cos t > 0\): \(\frac{3\pi}{2} < t < 2\pi\). The fourth choice. The third is moving right but speeding up, and the first two are moving left.'
-    why: Slowing down means opposite signs.
+      text: Their signs differ only for \(1 < t < 2\), where \(p\) moves left and \(q\) moves right. The fourth choice. Before 1 both move left, after 2 both move right, and the third compares positions.
+    why: Compare signs, not sizes or positions.
   answer:
   - type: paragraph
     text: The fourth choice.
