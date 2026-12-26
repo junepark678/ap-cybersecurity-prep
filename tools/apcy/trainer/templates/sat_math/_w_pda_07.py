@@ -40,8 +40,8 @@ def _s22(q):
 def _s23(q):
     n = says(
         q,
-        "In a study of a new way to learn spelling, chance forms two groups of # "
-        "volunteers, one for the new way and one for the old. Later, # more people who "
+        "In a study of a new way to learn spelling, chance forms two groups, each of "
+        "# volunteers, one for the new way and one for the old. Later, # more people who "
         "asked for the new way join its group.",
         "For how many of the people in the study was the way of learning decided by chance?",
     )
@@ -118,12 +118,12 @@ def _s36(q):
 def _s37(q):
     n = says(
         q,
-        "Group | How people were placed | Percent who improved / Tutoring | By chance | #% "
-        "/ No tutoring | By chance | #% / Tutoring | Chose it | #%",
+        "Group | How people were placed | Percent who improved / Tutoring | Chose it | #% "
+        "/ Tutoring | By chance | #% / No tutoring | By chance | #%",
         "By how many percentage points did the share who improved rise in a way that the "
         "study can call an effect of tutoring?",
     )
-    a, b, _ = n
+    _, a, b = n
     return a - b
 
 
@@ -182,11 +182,11 @@ def _s53(q):
         q,
         "Group | Method | Time of class | Percent who passed / # | New | Morning | #% / # "
         "| Old | Morning | #% / # | New | Evening | #% / # | Old | Evening | #%",
-        "Students were placed in groups # to # by chance. In the morning classes, by how "
+        "Students were placed in groups # to # by chance. In the evening classes, by how "
         "many percentage points does the share who passed differ between the methods?",
     )
-    _, p1, _, p2, _, _, _, _ = n[:8]
-    return p1 - p2
+    _, _, _, _, _, p3, _, p4 = n[:8]
+    return p3 - p4
 
 
 def _s54(q):

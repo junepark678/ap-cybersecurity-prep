@@ -723,7 +723,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In a study of a new way to learn spelling, chance forms two groups of 60 volunteers, one for the new way and one for the old. Later, 30 more people who asked for the new way join its group.
+      text: In a study of a new way to learn spelling, chance forms two groups, each of 60 volunteers, one for the new way and one for the old. Later, 30 more people who asked for the new way join its group.
     - type: paragraph
       text: For how many of the people in the study was the way of learning decided by chance?
     answer:
@@ -1467,14 +1467,14 @@ items:
       - Percent who improved
       rows:
       - - Tutoring
+        - Chose it
+        - 61%
+      - - Tutoring
         - By chance
         - 40%
       - - No tutoring
         - By chance
         - 28%
-      - - Tutoring
-        - Chose it
-        - 61%
     - type: paragraph
       text: By how many percentage points did the share who improved rise in a way that the study can call an effect of tutoring?
     answer:
@@ -1912,7 +1912,7 @@ items:
       kind: blind
   - id: sat-m-pda-07-s46
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 80
     tags:
       lo: []
@@ -1963,7 +1963,7 @@ items:
       kind: blind
   - id: sat-m-pda-07-s47
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 80
     tags:
       lo: []
@@ -2064,7 +2064,7 @@ items:
       kind: blind
   - id: sat-m-pda-07-s49
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags:
       lo: []
@@ -2182,8 +2182,8 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Adults who exercise more choose stairs and, for that reason, have lower pressure.
-        feedback: Exercise would raise stair use and lower pressure.
+          text: Adults who exercise often outside work are the ones who tend to choose the stairs.
+        feedback: Exercise outside work would then go with both the stairs and lower blood pressure, without the stairs being the cause.
       - id: b
         correct: false
         content:
@@ -2200,8 +2200,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Elevators in the buildings were all checked in the same week.
-        feedback: This is tied to neither stair use nor blood pressure.
+          text: In buildings with slow elevators, more adults take the stairs.
+        feedback: This explains who takes the stairs, but it is tied to nothing that lowers blood pressure, so it explains no gap.
     explanation:
     - type: paragraph
       text: Another explanation needs a factor tied to both the habit and the outcome.
@@ -2263,7 +2263,7 @@ items:
       hook: sat_math._w_pda_07:s52
   - id: sat-m-pda-07-s53
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 110
     tags:
       lo: []
@@ -2294,26 +2294,26 @@ items:
         - Evening
         - 55%
     - type: paragraph
-      text: Students were placed in groups 1 to 4 by chance. In the morning classes, by how many percentage points does the share who passed differ between the methods?
+      text: Students were placed in groups 1 to 4 by chance. In the evening classes, by how many percentage points does the share who passed differ between the methods?
     answer:
       kind: numeric
       accept:
-      - '9'
+      - '3'
       tolerance: null
       entry: sat
       unit: null
       near:
       - value: '19'
         feedback: This compares group 1 with group 4, which differ in time as well.
-      - value: '3'
-        feedback: This compares the two evening groups.
+      - value: '9'
+        feedback: This compares the two morning groups. The question asks about the evening classes.
       - value: '16'
         feedback: This compares the new method in the morning and in the evening, which is about time.
     explanation:
     - type: paragraph
       text: 'Compare groups that differ in method only:'
     - type: math-display
-      tex: 74 - 65 = 9
+      tex: 58 - 55 = 3
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2344,7 +2344,7 @@ items:
         - 45%
       - - Y
         - Chance
-        - '80'
+        - '800'
         - 55%
         - 50%
     - type: paragraph
@@ -2499,7 +2499,7 @@ items:
       hook: sat_math._w_pda_07:s56
   - id: sat-m-pda-07-s57
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags:
       lo: []
@@ -2554,7 +2554,7 @@ items:
       hook: sat_math._w_pda_07:s57
   - id: sat-m-pda-07-s58
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags:
       lo: []
@@ -2623,7 +2623,7 @@ items:
       hook: sat_math._w_pda_07:s58
   - id: sat-m-pda-07-s59
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 90
     tags:
       lo: []
@@ -2744,7 +2744,7 @@ items:
       kind: blind
   - id: sat-m-pda-07-s61
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 100
     tags:
       lo: []

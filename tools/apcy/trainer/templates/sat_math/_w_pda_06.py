@@ -253,9 +253,9 @@ def _s31(q):
         q,
         "Horizontal axis: Answer. Vertical axis: Number of adults. Adults by answer: Yes: "
         "#; No: #.",
-        "The graph shows a random sample of adults in a region. The margin of error is # "
-        "percentage points. What is the least plausible percent of all adults in the "
-        "region who keep a garden?",
+        "A random sample of adults in a region was asked whether they keep a garden. The "
+        "graph shows their answers. The margin of error is # percentage points. What is "
+        "the smallest plausible percent of all adults in the region who keep a garden?",
     )
     yes, no, margin = n
     return yes * 100 / (yes + no) - margin
@@ -338,7 +338,8 @@ def _s36(q):
         {
             f"{plausible} but none is certain.": True,
             f"The true percent for all drivers must lie from {low}% to {high}%.": False,
-            f"It is {share}% of all drivers, give or take {margin} drivers.": False,
+            f"Values from {low}% to {high}% are plausible for the drivers in the sample, "
+            "but none is certain.": False,
             sure: False,
         },
     )
@@ -350,7 +351,7 @@ def _s37(q):
         "A school has # students. In a random sample of them, the mean number of hours of "
         "volunteer work last year was #, with a margin of error of # hour.",
         "The greatest plausible total number of volunteer hours for all the students is "
-        "how much more than the least plausible total?",
+        "how much more than the smallest plausible total?",
     )
     everyone, mean, margin = n
     return everyone * (mean + margin) - everyone * (mean - margin)
@@ -536,7 +537,9 @@ def _s51(q):
             "The data do not show whether 3,000 or more would use it.": low < need <= high,
             "At least 3,000 would use it, since 58% of 5,500 is 3,190.": low >= need,
             "Fewer than 3,000 would use it, since 54% of 5,500 is 2,970.": high < need,
-            "Enough would use it, as 58% is more than one half.": low >= need,
+            "The data do not show whether more than half of the residents would use it.": (
+                share - margin <= 50 < share + margin
+            ),
         },
     )
 
@@ -582,7 +585,8 @@ def _s55(q):
     n = says(
         q,
         "A tenants' group has # members. In a random sample of # of them, # said they rent "
-        "by the month. Suppose that every member answers the same question.",
+        "by the month. Suppose that every member answers the same question, and the sampled "
+        "members answer as they did before.",
         "The greatest possible number of members who could say they do not rent by the "
         "month is how much greater than the best estimate of that number, based on the "
         "sample?",

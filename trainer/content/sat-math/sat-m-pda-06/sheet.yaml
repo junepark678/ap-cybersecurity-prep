@@ -7,7 +7,7 @@ key_idea:
   - type: paragraph
     text: 'First ask what group the estimate is about: the whole group the random sample came from. Write the range, estimate minus margin to estimate plus margin. Its values are plausible for that group’s percent or mean, not certain, and they say nothing about single members.'
   - type: paragraph
-    text: 'For a count, apply the margin to the percent or mean first, then multiply by the size of the group. A range that crosses a line such as one half, or a gap smaller than the margins, settles nothing. A range wholly on one side, or a gap wider than both margins together, does. A larger random sample gives a smaller margin.'
+    text: 'For a count, apply the margin to the percent or mean first, then multiply by the size of the group. A range that crosses a line such as one half, or a gap smaller than the margins, settles nothing. A range wholly on one side, or a gap wider than both margins together, does. A larger random sample gives a smaller margin, and so do values that are less spread out.'
 worked:
   - prompt:
       - type: paragraph

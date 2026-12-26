@@ -518,7 +518,7 @@ items:
       unit: null
       near:
       - value: '44'
-        feedback: This is the least plausible percent.
+        feedback: This is the smallest plausible percent.
       - value: '48.41'
         feedback: This adds 3 percent of 47. The margin is 3 percentage points.
       - value: '53'
@@ -801,7 +801,7 @@ items:
       - value: '47'
         feedback: This adds 3 to Pine's bar. Read the bar for Elm.
       - value: '35'
-        feedback: This is the least plausible percent.
+        feedback: This is the smallest plausible percent.
     explanation:
     - type: paragraph
       text: The Elm bar is at 38%.
@@ -1168,7 +1168,7 @@ items:
       alt: Bar graph of the yes and no answers of a random sample of adults.
       long_description: 'Horizontal axis: Answer. Vertical axis: Number of adults. Adults by answer: Yes: 220; No: 180.'
     - type: paragraph
-      text: The graph shows a random sample of adults in a region. The margin of error is 5 percentage points. What is the least plausible percent of all adults in the region who keep a garden?
+      text: A random sample of adults in a region was asked whether they keep a garden. The graph shows their answers. The margin of error is 5 percentage points. What is the smallest plausible percent of all adults in the region who keep a garden?
     answer:
       kind: numeric
       accept:
@@ -1419,9 +1419,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: It is 45% of all drivers, give or take 4 drivers.
-        trap: margin-misused
-        feedback: The margin is in percentage points, not in drivers.
+          text: Values from 41% to 49% are plausible for the drivers in the sample, but none is certain.
+        trap: wrong-subject
+        feedback: The percent in the sample is known to be 45%. The range is about all the drivers of the country.
       - id: d
         correct: false
         content:
@@ -1450,7 +1450,7 @@ items:
     - type: paragraph
       text: A school has 3,000 students. In a random sample of them, the mean number of hours of volunteer work last year was 6.4, with a margin of error of 0.4 hour.
     - type: paragraph
-      text: The greatest plausible total number of volunteer hours for all the students is how much more than the least plausible total?
+      text: The greatest plausible total number of volunteer hours for all the students is how much more than the smallest plausible total?
     answer:
       kind: numeric
       accept:
@@ -1463,7 +1463,6 @@ items:
         trap: margin-misused
         feedback: This is the margin times the students, half the distance between the two totals.
       - value: '0.8'
-        trap: margin-misused
         feedback: This is the difference of the two means. Multiply it by the number of students.
       - value: '20400'
         feedback: This is the greatest plausible total.
@@ -1512,15 +1511,14 @@ items:
         content:
         - type: paragraph
           text: 3% of the city's workers were left out of the sample.
-        trap: margin-misused
         feedback: Far more than 3% are usually left out of a sample.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: The percent for all of the city's workers is known to be exactly 33%, not 30%.
-        trap: exact-value
-        feedback: The margin reaches both ways and fixes no value.
+          text: It is plausible that only about 3% of all the city's workers bring lunch from home.
+        trap: margin-misused
+        feedback: 3 is how far the true percent may plausibly be from 30%. It is not the percent itself.
     explanation:
     - type: paragraph
       text: The margin of error measures the uncertainty that comes from using a sample.
@@ -1725,7 +1723,6 @@ items:
         content:
         - type: paragraph
           text: Step 3
-        trap: margin-misused
         feedback: Adding is right here. The number being added went wrong earlier.
       - id: d
         correct: false
@@ -2120,8 +2117,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Enough would use it, as 58% is more than one half.
-        feedback: The mark is 3,000 of 5,500, about 55%, not one half.
+          text: The data do not show whether more than half of the residents would use it.
+        feedback: They do show that, since every plausible share, from 54% to 62%, is above one half. What stays open is 3,000, which is about 55% of the residents.
     explanation:
     - type: paragraph
       text: \(0.54 \cdot 5500 = 2970\) and \(0.62 \cdot 5500 = 3410\).
@@ -2277,7 +2274,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A tenants' group has 640 members. In a random sample of 80 of them, 60 said they rent by the month. Suppose that every member answers the same question.
+      text: A tenants' group has 640 members. In a random sample of 80 of them, 60 said they rent by the month. Suppose that every member answers the same question, and the sampled members answer as they did before.
     - type: paragraph
       text: The greatest possible number of members who could say they do not rent by the month is how much greater than the best estimate of that number, based on the sample?
     answer:
@@ -2470,7 +2467,7 @@ items:
         trap: margin-misused
         feedback: This adds 5 to the estimated total. The margin is in percentage points of each school.
       - value: '720'
-        feedback: This is the least plausible number.
+        feedback: This is the smallest plausible number.
     explanation:
     - type: paragraph
       text: The upper ends are 40% and 55%.
