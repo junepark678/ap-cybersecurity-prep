@@ -5,14 +5,17 @@
   .ChoosePage.TrainerPage { scroll-padding: 5rem 0 7rem; }
   .ChoosePage__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ChoosePage .TrainerPage__body { padding: var(--trainer-space-1) 0 var(--trainer-space-2); }
+  .ChoosePage .SheetSearch { max-width: var(--trainer-measure); padding-bottom: var(--trainer-space-2); }
+  .ChoosePage__found { color: var(--trainer-ink-quiet); overflow-wrap: anywhere; }
+  .ChoosePage__found:empty { display: none; }
   .ChooseProgram { max-width: var(--grid); }
-  .ProgramFilter ~ .ChooseProgram { padding-top: var(--trainer-space-2); }
+  .ProgramFilter ~ .ChooseProgram, .SheetSearch ~ .ChooseProgram { padding-top: var(--trainer-space-2); }
   .ChooseProgram ~ .ChooseProgram { padding-top: var(--trainer-space-4); }
   .ChooseGroup + .ChooseGroup { padding-top: var(--trainer-space-1); }
 
   /* The whole row is the target: its box lies in one line with the boxes of the tiles below. */
   .ChooseHead { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--trainer-space-2); min-height: var(--trainer-touch); padding-right: 11px; }
-  .ChooseHead :is(h2, h3) { min-width: 0; overflow-wrap: break-word; }
+  .ChooseHead :is(h2, h3) { min-width: 0; padding-block: 4px; overflow-wrap: break-word; }
   .Trainer .ChooseHead h3 { margin: 0; font-size: var(--trainer-body); font-weight: var(--weight-medium); line-height: var(--trainer-body-line); }
   .ChooseWhole { flex: none; display: flex; align-items: center; gap: 8px; min-width: var(--trainer-touch); min-height: var(--trainer-touch); color: var(--trainer-ink-quiet); font-size: var(--trainer-small); cursor: pointer; }
   .ChooseWhole input, .SkillTile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }

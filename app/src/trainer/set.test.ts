@@ -322,7 +322,8 @@ describe('what comes next, said ahead', () => {
 
   it('stands while time passes until it is asked for again, and then speaks of what is due by then', async () => {
     const { open, wait } = device(), set = open();
-    const few = { ...quick, skills: [index.skills[0].id] };
+    // Not a set of several chosen skills: there every second question goes to the one that has waited longest, whatever the day (C47).
+    const few = quick;
     for (let n = 0; n < 12; n++) {
       await set.start(few);
       for (let last = false; !last;) { await set.check({ ...answer, ok: n % 4 > 0 }); wait(60_000); last = at(set, 'checked').last; await set.next(); }

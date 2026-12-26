@@ -10,7 +10,7 @@ const PROGRAMS: readonly Program[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
 /** How far ahead of its own clock the log may stamp a record, after one from a faster device (ADR 0010 section 3.6). */
 const AHEAD = 5 * 60_000;
 type Bucket = 'weak' | 'due' | 'new' | 'stretch';
-const RHYTHM: readonly Bucket[] = ['weak', 'due', 'weak', 'new', 'due', 'weak', 'due', 'new', 'weak', 'stretch'];
+const RHYTHM: readonly Bucket[] = ['weak', 'due', 'new', 'weak', 'due', 'new', 'weak', 'due', 'new', 'stretch'];
 const FALLBACK: readonly Bucket[] = ['weak', 'due', 'new', 'stretch'];
 
 export interface PoolItem { item: string; rev: number; d: Difficulty }
@@ -161,8 +161,14 @@ function levelFor(state: LearnerState, skill: string, done: readonly DoneAnswer[
 }
 
 /**
+ * What the first, third, fifth, seventh and ninth slot ask in a set of several chosen skills (C47). It has no place for a
+ * new skill: one never asked comes in the slots between, which go to the one that has waited longest.
+ */
+const AMONG_CHOSEN: readonly Bucket[] = ['weak', 'weak', 'due', 'due', 'weak'];
+
+/**
  * Among several chosen skills (C47): one pool, whatever their programs, and none of the last two asked while another has
- * a question. Every second slot goes by the rhythm, and the others to the skill that has waited longest, so that a
+ * a question. Every second slot goes by `AMONG_CHOSEN`, and the others to the skill that has waited longest, so that a
  * weak one comes more often and none is forgotten. What was asked before this set counts, by the log.
  */
 function amongChosen(
@@ -178,7 +184,7 @@ function amongChosen(
   if (slot % 2) return best(free, skill => skill.id, set, skill => [...askedAt(skill), skill.order]).id;
   const members = (bucket: Bucket) => free.filter(skill => inBucket(bucket, state.skills.get(skill.id)!, asOf));
   // Every skill is in one of the four.
-  const bucket = [RHYTHM[slot], ...FALLBACK].find(wanted => members(wanted).length)!;
+  const bucket = [AMONG_CHOSEN[slot / 2], ...FALLBACK].find(wanted => members(wanted).length)!;
   return best(members(bucket), skill => skill.id, set,
     skill => bucketRank(bucket, skill, state, inSet.filter(id => id === skill.id).length, asOf)).id;
 }
@@ -204,9 +210,14 @@ export function nextPick(
     return turn ? pick(turn.skill, turn.level, 'placement') : null;
   }
 
-  const chosen = plan.skills.length > 0;
-  const skills = index.skills.filter(skill => chosen ? plan.skills.includes(skill.id)
+  const listed = plan.skills.length > 0;
+  const skills = index.skills.filter(skill => listed ? plan.skills.includes(skill.id)
     : plan.program ? skill.program === plan.program : state.prefs.programs[skill.program].on);
+  // Whole programs chosen together are no list: between them the shares and the exam dates decide, as rule 2 says (C47).
+  const touched = new Set(skills.map(skill => skill.program));
+  const whole = touched.size > 1
+    && index.skills.every(skill => !touched.has(skill.program) || plan.skills.includes(skill.id) || !available(skill.id));
+  const chosen = listed && !whole;
 
   // Rule 1. One retry a skill in a set, so a missed retry does not come round again.
   const missed = done[done.length - 3];
@@ -216,7 +227,7 @@ export function nextPick(
   }
 
   const candidates = skills.filter(skill => available(skill.id));
-  if (plan.skills.length > 1) {
+  if (chosen && plan.skills.length > 1) {
     const skill = amongChosen(candidates, state, plan.set, (fnv1a(plan.set) + done.length) % RHYTHM.length, done, asOf);
     return skill === null ? null : pick(skill, levelFor(state, skill, done), 'chosen');
   }
