@@ -341,11 +341,14 @@ export function releaseSteps(ctx) {
         const answers = logs[0].answers;
         assert.equal(answers.length, 2 * PER_DEVICE, 'every answer of the fortnight, and no other');
         const perDay = {}, result = { right: 0, wrong: 0, unknown: 0 };
-        for (const { t, ok, given } of answers) {
+        for (const { t, raw } of answers) {
+          // What was submitted and how it was judged is in the stored line, not on the merged record.
+          const { ok, given } = JSON.parse(raw);
           perDay[localDay(t, zone)] = (perDay[localDay(t, zone)] ?? 0) + 1;
           result[ok ? 'right' : given === null ? 'unknown' : 'wrong'] += 1;
         }
         assert.equal(Object.keys(perDay).length, DAYS, 'the answers are dated on 14 days');
+        assert.ok(Object.values(result).every(count => count > 0), 'right answers, wrong ones and "I don\'t know" all occur');
         note('answers by day, as dated in the log', perDay);
         note('answers in the log: right, wrong, "I don\'t know"', result);
         const sets = logs[0].records.filter(({ type }) => type === 'set_start').map(({ raw }) => JSON.parse(raw));
