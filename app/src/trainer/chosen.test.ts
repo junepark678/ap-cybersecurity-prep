@@ -112,6 +112,11 @@ describe('one question of several chosen skills', () => {
     expect(Array.from({ length: 10 }, (_, slot) => ask(list, slot)).every(pick => pick.why === 'chosen')).toBe(true);
   });
 
+  it('keeps two of the five slots of the rhythm for a due skill, and none for a new one, which waits for a slot between', () => {
+    const known: Record<string, Partial<SkillState>> = { [A]: weak(5), [B]: { ...solid(6), dueAt: NOW - DAY }, [C]: { n: 1, dueAt: NOW + DAY, lastT: NOW - 7 * DAY, step: 1 }, [D]: solid(1), 'bc-u1-ivt': solid(2) };
+    expect(Array.from({ length: 10 }, (_, slot) => first(known, slot)!.skill)).toEqual([A, C, A, C, B, C, B, C, A, C]);
+  });
+
   it('is not of the two that were asked last, by the log, whatever their strength or their program’s share', () => {
     const known = { [A]: weak(0.1), [B]: weak(0.2), [C]: solid(3), [D]: solid(4) };
     for (let slot = 0; slot < 10; slot++) expect([C, D], `slot ${slot}`).toContain(first(known, slot)!.skill);

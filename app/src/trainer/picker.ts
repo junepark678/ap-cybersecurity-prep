@@ -161,8 +161,14 @@ function levelFor(state: LearnerState, skill: string, done: readonly DoneAnswer[
 }
 
 /**
+ * What the first, third, fifth, seventh and ninth slot ask in a set of several chosen skills (C47). It has no place for a
+ * new skill: one never asked comes in the slots between, which go to the one that has waited longest.
+ */
+const AMONG_CHOSEN: readonly Bucket[] = ['weak', 'weak', 'due', 'due', 'weak'];
+
+/**
  * Among several chosen skills (C47): one pool, whatever their programs, and none of the last two asked while another has
- * a question. Every second slot goes by the rhythm, and the others to the skill that has waited longest, so that a
+ * a question. Every second slot goes by `AMONG_CHOSEN`, and the others to the skill that has waited longest, so that a
  * weak one comes more often and none is forgotten. What was asked before this set counts, by the log.
  */
 function amongChosen(
@@ -178,7 +184,7 @@ function amongChosen(
   if (slot % 2) return best(free, skill => skill.id, set, skill => [...askedAt(skill), skill.order]).id;
   const members = (bucket: Bucket) => free.filter(skill => inBucket(bucket, state.skills.get(skill.id)!, asOf));
   // Every skill is in one of the four.
-  const bucket = [RHYTHM[slot], ...FALLBACK].find(wanted => members(wanted).length)!;
+  const bucket = [AMONG_CHOSEN[slot / 2], ...FALLBACK].find(wanted => members(wanted).length)!;
   return best(members(bucket), skill => skill.id, set,
     skill => bucketRank(bucket, skill, state, inSet.filter(id => id === skill.id).length, asOf)).id;
 }
