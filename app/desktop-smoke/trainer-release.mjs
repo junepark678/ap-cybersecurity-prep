@@ -195,6 +195,10 @@ export function releaseSteps(ctx) {
     await side.go('Skills');
     return side.page(async () => {
       await press(NAMES.activity);
+      // The table of skills shows fewer rows on a phone than on a wide page until all are asked for.
+      await wait(1000);
+      find(NAMES.showAll)?.click();
+      await wait(300);
       const read = () => {
         const body = document.querySelector('.TrainerPage__body').cloneNode(true);
         // Saving the log as a file is offered on the desktop only.

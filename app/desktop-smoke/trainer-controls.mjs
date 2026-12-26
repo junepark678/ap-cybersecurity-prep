@@ -21,6 +21,7 @@ export const NAMES = {
   practiseChosen: /^Practise (all skills|\d+ skills?)$/,
   practiseOne: /^Practise this skill$/,
   activity: /^(Activity|Progress)$/,
+  showAll: /^Show all \d+$/,
   exportTitle: /^Your answers as a file$/,
 };
 
