@@ -431,6 +431,10 @@ describe('the report', () => {
     expect(text()).toBeDefined();
     await answerWrong(on);
     expect(await written(on.pass)).toBe(false);
+    // Only the report waits: the answers are in the folder.
+    const [[own, month]] = [...on.store.files].filter(([path]) => path.startsWith('trainer/own/'));
+    expect(month).toContain('"type":"answer"');
+    expect(on.shared.get(`v1/${on.log.dev}/${own.split('/').pop()}`)).toBe(month);
     on.wait(9 * 60_000);
     expect(await written(on.pass)).toBe(false);
     on.wait(60_000);
