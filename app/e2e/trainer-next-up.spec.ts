@@ -615,10 +615,13 @@ test('a question that waited while its skill was practised elsewhere begins a se
   await device(page, { files: [], kept: about('cy-1-1') });
   await page.goto(address(appUrl, 'phone'));
   await button(page, `${nextText.start} ${nextText.startHolds}`).click();
-  const { skill, words } = await question(page);
+  const { skill } = await question(page);
   await way(page, trainerText.skills).click();
   await page.getByRole('button', { name: new RegExp(skill) }).first().click();
   await button(page, skillsText.practise).click();
+  await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
+  // Often the one that waited, and sometimes another: the id of the set decides.
+  const { words } = await question(page);
   await miss(page);
   await button(page, setText.leave).click();
   await way(page, trainerText.start).click();
