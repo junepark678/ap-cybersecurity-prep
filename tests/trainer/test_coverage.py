@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 from apcy.trainer import cli, coverage, templates
 from apcy.trainer.load import load
@@ -107,3 +109,23 @@ def test_require_full_fails_on_a_gap(
     assert cli.main(["coverage", SKILL]) == 0
     assert cli.main(["coverage", SKILL, "--require-full"]) == 1
     assert "1 skills are below their targets" in capsys.readouterr().err
+
+
+def test_withdrawn_questions_are_not_counted(tree: Tree, monkeypatch: pytest.MonkeyPatch) -> None:
+    def variants(skill: str, only: object = None) -> list[dict]:
+        return [
+            {"id": f"{skill}-t{key}{level[0]}-001", "difficulty": level, "rev": 1}
+            for key in (1, 2)
+            for level in ("easy", "medium")
+            if skill == SKILL
+        ]
+
+    monkeypatch.setattr(templates, "variants", variants)
+    tree.items(SKILL, [make_item(SKILL, number) for number in range(1, 31)])
+    gone = [f"{SKILL}-s01", f"{SKILL}-t2e-001", f"{SKILL}-t2m-001"]
+    rows = [{"id": ident, "revs": "all", "reason": "mock", "void": False} for ident in gone]
+    (tree.root / "trainer/withdrawn.yaml").write_text(json.dumps({"withdrawn": rows}))
+    assert lines(tree, SKILL)[0] == (
+        f"{SKILL}: hand-written 29 (easy 0, medium 29, hard 0), templates 1, sheet no; "
+        "gap: 1 items and 1 template (or 31 items alone), sheet"
+    )

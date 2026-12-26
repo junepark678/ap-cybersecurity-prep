@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 import pytest
 import yaml
-from apcy.trainer import cli, review
+from apcy.trainer import cli, review, templates
 from apcy.trainer.load import load
 from conftest import Tree, make_item, paragraph
 
@@ -253,3 +254,34 @@ def test_an_item_with_three_options_gets_a_message_and_no_sheet(
     assert "no solve sheet: fix the" in capsys.readouterr().err
     entry = {"item": f"{SKILL}-s01", "hash": "0" * 12, "answer": "A"}
     assert answers(tree, entry)
+
+
+def test_a_withdrawn_variant_is_not_asked_and_the_next_one_stands_in(
+    tree: Tree, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def variants(skill: str, only: object = None) -> list[dict]:
+        stem = paragraph("What is the value of x?")
+        return [
+            {"id": f"{skill}-t1m-{number:03d}", "rev": 1, "difficulty": "medium", "stem": stem}
+            for number in (1, 2, 3)
+            if skill == SKILL
+        ]
+
+    def sample() -> list[str]:
+        bank, _ = load(tree.root)
+        return [item.id for item in review.chosen_variants(bank.skills[SKILL])]
+
+    def withdraw(*ids: str) -> None:
+        rows = [{"id": ident, "revs": "all", "reason": "mock", "void": False} for ident in ids]
+        (tree.root / "trainer/withdrawn.yaml").write_text(json.dumps({"withdrawn": rows}))
+
+    monkeypatch.setattr(templates, "variants", variants)
+    tree.items(SKILL, [make_item(SKILL)])
+    (first,) = sample()
+    withdraw(first)
+    (second,) = sample()
+    assert second != first
+    withdraw(first, second)
+    assert sample() not in ([first], [second])
+    withdraw(*(f"{SKILL}-t1m-{number:03d}" for number in (1, 2, 3)))
+    assert sample() == []

@@ -93,7 +93,7 @@ def build(bank: Bank) -> dict[str, bytes]:
         for skill in skills:
             mine = []
             for item in skill.items:
-                if bank.withdrawal(item.id, item.data["rev"]):
+                if item.withdrawn:
                     continue
                 data = {"skill": skill.id, **copy.deepcopy(item.data)}
                 _move_figures(skill, block_lists(data), files)

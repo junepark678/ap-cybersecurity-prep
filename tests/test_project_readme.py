@@ -104,7 +104,7 @@ def test_trainer_counts_hold_released_programs_only(tmp_path):
     shutil.copyfile(SCRIPT, script)
     lock = {
         "items": {"cy-1-1-d01": {"rev": 1}, "cy-1-1-s01": {"rev": 2}, "cy-1-1-s02": {"rev": 1}},
-        "templates": {"ports": {"count": 4, "version": 2}},
+        "templates": {"t1": {"count": 4, "version": 2}},
     }
     skills = [
         {"id": "cy-1-1", "program": "cy"},
@@ -115,7 +115,7 @@ def test_trainer_counts_hold_released_programs_only(tmp_path):
     withdrawn = """withdrawn:
 - {id: cy-1-1-s01, revs: [2]}
 - {id: cy-1-1-s02, revs: [2]}
-- {id: cy-1-1-ports-003, revs: all}
+- {id: cy-1-1-t1m-003, revs: all}
 """
     for name, content in (
         (RELEASE, "export const RELEASE_PROGRAMS = ['cy'];\n"),

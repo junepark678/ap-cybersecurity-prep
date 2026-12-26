@@ -258,7 +258,8 @@ model line different from the author's, and a ruling wherever `agrees` is false.
 
 The `hash` in a review row covers what the solver is asked and the key (the passage, the stem, the options with which one is correct, or the accepted answers with their tolerance, entry rule, unit, normalization and format) and leaves out feedback, explanation, traps and near answers, so correcting those costs no new solve, while `lock.json` keeps its own hash of everything the learner reads.
 
-`withdrawn.yaml` rows: `{id, revs: all | [1], reason: wrong-key | unclear | out-of-scope, void: true | false}`. A template variant can be withdrawn alone.
+`withdrawn.yaml` rows: `{id, revs: all | [1], reason: wrong-key | unclear | out-of-scope | mock, void: true | false}`. A template variant can be withdrawn alone.
+`mock` means that the question gave away a mock question. A withdrawn revision is in no pack, count or blind-solver sample; the next variant stands in the sample for its question.
 
 ### 3.4 Template interface (Python)
 

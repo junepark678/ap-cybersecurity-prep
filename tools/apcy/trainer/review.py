@@ -79,13 +79,15 @@ def _question(data: dict[str, Any]) -> str:
 
 def chosen_variants(skill: Skill) -> list[Item]:
     """The variants a blind solver is asked: one for each level of each template and each question
-    that level asks."""
+    that level asks. A withdrawn variant is not asked, and the next one stands for its question."""
 
     def rank(item: Item) -> str:
         return digest([item.id, item.data.get("rev")])
 
     chosen: dict[tuple[str, str], Item] = {}
     for item in skill.of("template"):
+        if item.withdrawn:
+            continue
         asked = (item.id.rsplit("-", 1)[0], _question(item.data))
         if asked not in chosen or rank(item) < rank(chosen[asked]):
             chosen[asked] = item
