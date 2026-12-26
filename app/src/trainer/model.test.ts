@@ -177,7 +177,7 @@ describe('arrival order', () => {
       start(three, late + 10, PHONE), answer(late + 11, true, 'h', { set: three, dev: PHONE }), start(three, late + 12), end(three, late + 13, PHONE), start(three, late + 14),
       // A reset reaches back, and to what comes later under a lower `seq`.
       reset(S, { [PC]: made - 3 }, late + 20), answer(late + 21, false, 'm', { seq: 5 }), answer(late + 22, true),
-      line({ type: 'prefs', minutes: 10, stars: { [S]: true } }, late + 30), evidence(late + 31, false, 'e'), { ...twice, t: twice.t + 1, seq: 1 }, twice
+      line({ type: 'prefs', minutes: 10, stars: { [S]: true } }, late + 30), evidence(late + 31, false, 'e'), twice, { ...answer(late + 34, false), id: twice.id }
     ].sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
     const parse = vi.spyOn(JSON, 'parse');
     let folds = 0, short = 0;
@@ -193,6 +193,12 @@ describe('arrival order', () => {
       }
     }
     parse.mockRestore();
+    // One that arrives after those that come later.
+    for (const last of lines.filter(({ type }) => type === 'evidence' || type === 'flag')) {
+      const others = lines.filter(other => other !== last);
+      fold(others);
+      expect(text(fold([...others, last]))).toBe(text(fold(lines, { ...index })));
+    }
     // The reset, and what is odd above, have some of them read it all.
     expect(short).toBeGreaterThan(folds / 3);
   });
