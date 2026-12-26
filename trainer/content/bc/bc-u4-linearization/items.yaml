@@ -232,7 +232,7 @@ items:
     kind: machine
     hook: bc.u4_linearization:s05
 - id: bc-u4-linearization-s06
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags:
@@ -260,7 +260,7 @@ items:
       content:
       - type: paragraph
         text: \(x = 4.5\)
-      feedback: 'A value below 5 is not favoured: 4.5 is farther from 5 than 5.2.'
+      feedback: 'A value below 5 is not favored: 4.5 is farther from 5 than 5.2.'
     - id: c
       correct: false
       trap: wrong-line
@@ -338,3 +338,372 @@ items:
   check:
     kind: machine
     hook: bc.u4_linearization:s07
+- id: bc-u4-linearization-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Why is the tangent line at \(a\) a good estimate of \(f\) only near \(a\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Because the tangent line lies below the graph wherever the graph is concave up.
+      feedback: That says on which side the line lies, not why the gap grows with the distance from \(a\).
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Because the slope of \(f\) changes as \(x\) moves away from \(a\), and the line keeps the slope \(f'(a)\).
+      feedback: The line keeps one slope, so the gap grows as the slope of \(f\) moves away from it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Because a tangent line meets the graph at one point only.
+      feedback: A tangent line can meet the graph again. What counts is how fast the slope of \(f\) changes.
+    - id: d
+      correct: false
+      trap: wrong-slope
+      content:
+      - type: paragraph
+        text: Because the line has the wrong slope at \(a\).
+      feedback: At \(a\) the slopes agree.
+  explanation:
+  - type: paragraph
+    text: A straight line cannot follow a turning graph far.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-linearization-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: To estimate \(\sqrt[4]{15}\) with a tangent line, at which \(a\) is the line best taken?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(a = 16\)
+      feedback: 16 is close to 15 and \(\sqrt[4]{16} = 2\).
+    - id: b
+      correct: false
+      trap: wrong-step
+      content:
+      - type: paragraph
+        text: \(a = 1\)
+      feedback: It is far from 15.
+    - id: c
+      correct: false
+      trap: wrong-line
+      content:
+      - type: paragraph
+        text: \(a = 15\)
+      feedback: \(\sqrt[4]{15}\) is what is wanted.
+    - id: d
+      correct: false
+      trap: wrong-step
+      content:
+      - type: paragraph
+        text: \(a = 81\)
+      feedback: It has an exact root but lies far from 15.
+  explanation:
+  - type: paragraph
+    text: Pick a near point with an easy value.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_linearization:s09
+- id: bc-u4-linearization-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f(2) = 9\), and the tangent line at 2 gives \(f(2.1) \approx 9.6\). What is \(f'(2)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0.6'
+      feedback: That is the change in \(f\). Divide it by the change in \(x\).
+      trap: wrong-step
+    - value: '96'
+      feedback: \(f'(2) \ne \frac{9.6}{0.1}\).
+      trap: wrong-slope
+  explanation:
+  - type: paragraph
+    text: \(9 + 0.1 f'(2) = 9.6\). So the answer is \(6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_linearization:s10
+- id: bc-u4-linearization-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f''(x) > 0\) for \(x < 1\) and \(f''(x) < 0\) for \(x > 1\). The tangent line at \(x = 1\) is used to estimate \(f(1.2)\). Which is true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: over-under
+      content:
+      - type: paragraph
+        text: It is an underestimate, since the graph is concave up to the left of 1.
+      feedback: The left side is not between 1 and 1.2.
+    - id: b
+      correct: false
+      trap: over-under
+      content:
+      - type: paragraph
+        text: It is exact, since 1 is an inflection point.
+      feedback: The graph bends away after 1.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: It is an overestimate, since the graph is concave down between 1 and 1.2.
+      feedback: The graph lies below its tangent there.
+    - id: d
+      correct: false
+      trap: over-under
+      content:
+      - type: paragraph
+        text: It is an underestimate, since the graph is concave down there.
+      feedback: A concave down graph lies below its tangents.
+  explanation:
+  - type: paragraph
+    text: The bend between the point and the target decides.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-linearization-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f\) and \(g\) have the same tangent line at \(x = 0\). Near 0 both curve upward.
+  - type: figure
+    src: figures/bend.svg
+    sha256: 9e13de58b6b79a595bcf0cb95013cd2d1b5b1e2c1a729407c055510b13c76239
+    alt: Two curves through the origin with the same slope.
+    long_description: Both curves pass through (0, 0) with slope 1. The graph of g, dashed, bends away from the common tangent line much faster than the graph of f.
+    caption: The graphs of f (solid) and g (dashed).
+  - type: paragraph
+    text: Whose value at \(x = 1\) is closer to the tangent estimate?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: over-under
+      content:
+      - type: paragraph
+        text: The value of \(g\)
+      feedback: \(g\) bends away faster.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The value of \(f\)
+      feedback: \(f\) bends less, so it stays nearer the line.
+    - id: c
+      correct: false
+      trap: wrong-line
+      content:
+      - type: paragraph
+        text: Both are equally close
+      feedback: The tangent line is the same, but the bends differ.
+    - id: d
+      correct: false
+      trap: over-under
+      content:
+      - type: paragraph
+        text: Neither, since the line lies above both
+      feedback: Both curves lie above the line.
+  explanation:
+  - type: paragraph
+    text: Less bending means a smaller error.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-linearization-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows \(f'\), the derivative of \(f\), and \(f(2) = -1\).
+  - type: figure
+    src: figures/zero.svg
+    sha256: 3ef2e804e19bdc01a727260d6227926c39076ba08970adaec8594184f093b022
+    alt: Graph of the derivative of f, made of straight segments.
+    long_description: 'The graph of f'' is made of straight segments: from (0, 1) to (2, 2), closed at its left end; from (2, 2) to (5, 5), closed at its right end.'
+    caption: Graph of f', the derivative of f.
+  - type: paragraph
+    text: Using the tangent line to the graph of \(f\) at 2, at which \(x\) does the estimate of \(f\) equal 2?
+  answer:
+    kind: numeric
+    accept:
+    - 7/2
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: 1/2
+      feedback: \(-1 + 2(x - 2) = 2\) gives \(x - 2 = \frac{3}{2}\), added to 2.
+      trap: wrong-step
+    - value: 5/2
+      feedback: The distance to cover is \(2 - (-1) = 3\), not 1.
+      trap: wrong-step
+    - value: '5'
+      feedback: This takes the slope of the drawn graph, 1, for the slope of the tangent. The drawn graph is \(f'\), so the slope of \(f\) at 2 is its height there, 2.
+    - value: '2'
+      feedback: This reads the height of the drawn graph as \(f(2)\). The graph shows \(f'\), and \(f(2) = -1\).
+  explanation:
+  - type: paragraph
+    text: \(f'(2) = 2\), so \(-1 + 2(x - 2) = 2\). So the answer is \(\frac{7}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_linearization:s13
+- id: bc-u4-linearization-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(h(x) = f(x^{2})\). The table gives values of \(f\) and \(f'\).
+  - type: table
+    columns:
+    - \(x\)
+    - '2'
+    - '4'
+    rows:
+    - - \(f(x)\)
+      - '3'
+      - '5'
+    - - \(f'(x)\)
+      - '6'
+      - '2'
+  - type: paragraph
+    text: Using the tangent line at \(x = 2\), what is \(h(2.1)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5.8'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5.2'
+      feedback: \(h'(2) = f'(4) \cdot 4\), not \(f'(4)\).
+      trap: wrong-slope
+    - value: '7.4'
+      feedback: \(f'(4)\) is wanted, not \(f'(2)\).
+      trap: wrong-slope
+  explanation:
+  - type: paragraph
+    text: \(h(2) = f(4) = 5\) and \(h'(2) = 4 f'(4) = 8\), so \(5 + 0.8 = 5.8\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_linearization:s14
+- id: bc-u4-linearization-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f(3) = 7\) and \(f'(3) = 4\). Let \(g\) be the inverse of \(f\). Using a tangent line, what is \(g(7.2)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '3.05'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3.8'
+      feedback: \(g'(7) = \frac{1}{f'(3)}\), not \(f'(3)\).
+      trap: wrong-slope
+    - value: '7.05'
+      feedback: The line is based at \((7, 3)\).
+      trap: wrong-line
+  explanation:
+  - type: paragraph
+    text: \(g(7) = 3\) and \(g'(7) = \frac{1}{4}\), so \(3 + 0.05 = 3.05\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_linearization:s15

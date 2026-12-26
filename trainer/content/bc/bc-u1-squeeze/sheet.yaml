@@ -31,6 +31,119 @@ worked:
       - do: [{type: paragraph, text: 'Both bounds tend to 0.'}]
         why: 'That is what the squeeze theorem needs.'
     answer: [{type: paragraph, text: '0'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(-x^{2} \le f(x) \le x^{2}\) for all \(x\). What is \(\lim_{x \to 0} f(x)\)?
+  - type: paragraph
+    text: 1. 0
+  - type: paragraph
+    text: 2. 1
+  - type: paragraph
+    text: 3. It cannot be found.
+  - type: paragraph
+    text: 4. \(-1\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Both bounds go to 0.
+    why: Look at the bounds where \(x\) goes.
+  - do:
+    - type: paragraph
+      text: So \(f\) goes to 0 too. So the first choice.
+    why: That is the squeeze theorem.
+  - do:
+    - type: paragraph
+      text: \(1\) and \(-1\) are not between bounds that both go to 0, and nothing is left unknown.
+    why: The bounds meet, so the value is fixed.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is \(\lim_{x \to 2} \frac{\sin(x - 2)}{x^{2} - 4}\)?
+  - type: paragraph
+    text: 1. \(1\)
+  - type: paragraph
+    text: 2. \(\frac{1}{4}\)
+  - type: paragraph
+    text: 3. \(0\)
+  - type: paragraph
+    text: 4. It does not exist.
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Factor: \(\frac{\sin(x - 2)}{x - 2} \cdot \frac{1}{x + 2}\).'
+    why: Make the angle and the factor below it match.
+  - do:
+    - type: paragraph
+      text: 'The first factor goes to \(1\) and the second to \(\frac{1}{4}\): the second choice.'
+    why: Each factor has its own limit.
+  - do:
+    - type: paragraph
+      text: \(1\) forgets the factor \(\frac{1}{x + 2}\), \(0\) takes \(\sin 0 = 0\) over a number that is not 0, and the form \(\frac{0}{0}\) does not mean the limit is missing.
+    why: The bottom goes to 0 too.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\lim_{x \to \infty} x \sin\left(\frac{1}{x}\right)\)?
+  - type: paragraph
+    text: 1. \(0\)
+  - type: paragraph
+    text: 2. \(\infty\)
+  - type: paragraph
+    text: 3. \(1\)
+  - type: paragraph
+    text: 4. It does not exist.
+  steps:
+  - do:
+    - type: paragraph
+      text: Put \(u = \frac{1}{x}\). As \(x \to \infty\), \(u \to 0\).
+    why: Change the variable.
+  - do:
+    - type: paragraph
+      text: 'The expression is \(\frac{\sin u}{u} \to 1\): the third choice.'
+    why: This is the standard limit.
+  - do:
+    - type: paragraph
+      text: \(0\) sees \(\sin\frac{1}{x} \to 0\) and forgets the factor \(x\), \(\infty\) lets the factor \(x\) win, and \(\sin \frac{1}{x}\) does not swing here, since \(\frac{1}{x}\) goes to 0.
+    why: Both factors matter together.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(\cos x \le \frac{f(x)}{x^{2}} \le 2 - \cos x\) for \(x \neq 0\). What is \(\lim_{x \to 0} \frac{f(x)}{x}\)?
+  - type: paragraph
+    text: 1. 1
+  - type: paragraph
+    text: 2. 2
+  - type: paragraph
+    text: 3. It cannot be found.
+  - type: paragraph
+    text: 4. 0
+  steps:
+  - do:
+    - type: paragraph
+      text: Both bounds of \(\frac{f(x)}{x^{2}}\) go to 1.
+    why: Squeeze what the bounds are about.
+  - do:
+    - type: paragraph
+      text: Then \(\frac{f(x)}{x} = x \cdot \frac{f(x)}{x^{2}} \to 0 \cdot 1\). So the fourth choice.
+    why: Then use the product rule.
+  - do:
+    - type: paragraph
+      text: \(1\) is the limit of \(\frac{f(x)}{x^{2}}\), not of \(\frac{f(x)}{x}\); \(2\) is the value of the upper bound at \(\frac{\pi}{2}\), not at 0; and it can be found.
+    why: Keep apart what was squeezed and what is asked.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
 traps:
   - id: argument-not-matched
     wrong: 'Use a standard limit without matching the angle: drop a square, a half or a coefficient.'

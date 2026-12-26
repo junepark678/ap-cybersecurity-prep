@@ -33,6 +33,119 @@ worked:
       - do: [{type: paragraph, text: 'The degrees are equal, so \(y = 1\) is the horizontal asymptote at both ends.'}]
         why: 'A quotient of polynomials has the same level left and right.'
     answer: [{type: paragraph, text: '\(x = -2\) and \(y = 1\)'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: What is \(\lim_{x \to \infty} \frac{7}{x^{2} + 1}\)?
+  - type: paragraph
+    text: 1. 7
+  - type: paragraph
+    text: 2. \(\infty\)
+  - type: paragraph
+    text: 3. 0
+  - type: paragraph
+    text: 4. 1
+  steps:
+  - do:
+    - type: paragraph
+      text: The top stays 7 and the bottom grows without bound.
+    why: Compare the growth of the two.
+  - do:
+    - type: paragraph
+      text: So the quotient goes to 0; 7 is the value at 0. So the third choice.
+    why: A fixed number over a growing one vanishes.
+  - do:
+    - type: paragraph
+      text: \(\infty\) would need the top to grow faster than the bottom, and \(1\) would need both to grow alike.
+    why: Each wrong choice pictures another growth.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Which describes \(\lim_{x \to -\infty} x^{2} e^{x}\)?
+  - type: paragraph
+    text: 1. It is \(\infty\).
+  - type: paragraph
+    text: 2. It is \(-\infty\).
+  - type: paragraph
+    text: 3. It does not exist.
+  - type: paragraph
+    text: 4. It is \(0\).
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Put \(x = -t\): the expression is \(\frac{t^{2}}{e^{t}}\) with \(t \to \infty\).'
+    why: Turn the left end into a right end.
+  - do:
+    - type: paragraph
+      text: \(e^{t}\) outgrows every power, so the quotient goes to \(0\), the fourth choice.
+    why: An exponential beats a power.
+  - do:
+    - type: paragraph
+      text: \(\infty\) lets \(x^{2}\) win, \(-\infty\) puts a minus sign on a square, and "does not exist" stops at the form \(\infty \cdot 0\), which still has a value.
+    why: Compare the growth of the two factors.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\lim_{x \to \infty} \left(\sqrt{x^{2} + 4x} - x\right)\)?
+  - type: paragraph
+    text: 1. \(2\)
+  - type: paragraph
+    text: 2. \(0\)
+  - type: paragraph
+    text: 3. \(\infty\)
+  - type: paragraph
+    text: 4. \(4\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Multiply and divide by \(\sqrt{x^{2} + 4x} + x\): the expression is \(\frac{4x}{\sqrt{x^{2} + 4x} + x}\).'
+    why: Turn the difference into a quotient.
+  - do:
+    - type: paragraph
+      text: 'Divide by \(x\): \(\frac{4}{\sqrt{1 + \frac{4}{x}} + 1} \to 2\). So the first choice.'
+    why: Then the bottom goes to 2.
+  - do:
+    - type: paragraph
+      text: \(0\) says the root and \(x\) are nearly equal and cancel, \(\infty\) looks at the root alone, and \(4\) forgets that the bottom goes to 2.
+    why: Two large terms may differ by a number.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which describes the vertical asymptotes of \(y = \frac{x^{2} - 4}{x^{2} - 4x + 4}\)?
+  - type: paragraph
+    text: '1. None: there is only a hole at \(x = 2\).'
+  - type: paragraph
+    text: 2. The line \(x = 2\) only
+  - type: paragraph
+    text: 3. The line \(x = -2\) only
+  - type: paragraph
+    text: 4. The lines \(x = 2\) and \(x = -2\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Factor: \(\frac{(x - 2)(x + 2)}{(x - 2)^{2}} = \frac{x + 2}{x - 2}\) for \(x \neq 2\).'
+    why: One factor cancels, one stays below.
+  - do:
+    - type: paragraph
+      text: 'At 2 the top goes to 4 and the bottom to 0, so \(x = 2\) is an asymptote: the second choice.'
+    why: Cancelling once does not remove a double zero of the bottom.
+  - do:
+    - type: paragraph
+      text: '"None" stops at the cancelled factor, \(x = -2\) is a zero of the top where the value is 0, and naming both lines counts that zero too.'
+    why: Check each candidate in the reduced fraction.
+  answer:
+  - type: paragraph
+    text: The second choice.
 traps:
   - id: wrong-comparison
     wrong: 'Read the limit off the constants or the size of an exponent, or take \(\frac{\infty}{\infty}\) as 0 or 1.'

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="226" height="262" viewBox="0 0 226 262" role="img" font-family="sans-serif" font-size="12">
+<title>The graph of f</title>
+<defs><clipPath id="plot"><rect x="46" y="30" width="160" height="192"/></clipPath><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#555555" stroke-width="1.2"/></pattern></defs>
+<rect width="226" height="262" fill="#ffffff"/>
+<g id="frame">
+<g class="grid" stroke="#d0d0d0" stroke-width="0.6">
+<line x1="46" y1="30" x2="46" y2="222"/>
+<line x1="78" y1="30" x2="78" y2="222"/>
+<line x1="110" y1="30" x2="110" y2="222"/>
+<line x1="142" y1="30" x2="142" y2="222"/>
+<line x1="174" y1="30" x2="174" y2="222"/>
+<line x1="206" y1="30" x2="206" y2="222"/>
+<line x1="46" y1="222" x2="206" y2="222"/>
+<line x1="46" y1="190" x2="206" y2="190"/>
+<line x1="46" y1="158" x2="206" y2="158"/>
+<line x1="46" y1="126" x2="206" y2="126"/>
+<line x1="46" y1="94" x2="206" y2="94"/>
+<line x1="46" y1="62" x2="206" y2="62"/>
+<line x1="46" y1="30" x2="206" y2="30"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="46" y1="222" x2="206" y2="222"/>
+<line x1="46" y1="30" x2="46" y2="222"/>
+<rect x="46" y="30" width="160" height="192" stroke-width="1"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="46" y="238">0</text>
+<text x="78" y="238">1</text>
+<text x="110" y="238">2</text>
+<text x="142" y="238">3</text>
+<text x="174" y="238">4</text>
+<text x="206" y="238">5</text>
+<text x="38" y="226" text-anchor="end">0</text>
+<text x="38" y="194" text-anchor="end">1</text>
+<text x="38" y="162" text-anchor="end">2</text>
+<text x="38" y="130" text-anchor="end">3</text>
+<text x="38" y="98" text-anchor="end">4</text>
+<text x="38" y="66" text-anchor="end">5</text>
+<text x="38" y="34" text-anchor="end">6</text>
+<text x="126" y="255" font-style="italic">x</text>
+<text x="12" y="126" font-style="italic">y</text>
+</g>
+<g clip-path="url(#plot)">
+<polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="46,94 142,190"/>
+<polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="142,190 206,62"/>
+</g>
+<circle class="mark" cx="46" cy="94" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" cx="206" cy="62" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+</g>
+</svg>

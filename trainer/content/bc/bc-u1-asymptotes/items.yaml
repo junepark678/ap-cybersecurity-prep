@@ -129,3 +129,464 @@ items:
         text: 'The graph of \(\arctan\) has two horizontal asymptotes, \(y = \frac{\pi}{2}\) on the right and \(y = -\frac{\pi}{2}\) on the left. So \(f\) has two as well: \(y = -2\) on the right and \(y = 4\) on the left.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u1_asymptotes:s05'}
+  - id: bc-u1-asymptotes-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown, with the lines that it approaches drawn dashed.
+    - type: figure
+      src: figures/lines.svg
+      sha256: feafb7e936d4d8e972191ada485a9a63e072960fa092fa6f586a1b4762f9cc36
+      alt: Graph of f nearing a vertical line at x = 1 and the horizontal dashed line y = 2.
+      long_description: 'The graph of f is a falling curve right of x = 1: it passes through (2, 3), (3, 2.5) and (6, 2.2), climbs without bound as x comes to 1 from the right, and nears the dashed line y = 2 as x grows. The lines x = 1 and y = 2 are drawn dashed.'
+      caption: The graph of f (solid) and the lines it approaches (dashed).
+    - type: paragraph
+      text: Which pair of equations gives its asymptotes?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 2\) and \(y = 1\)
+        feedback: The vertical line is at an \(x\)-value and the flat line at a \(y\)-value.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x = 1\) and \(y = 2\)
+        feedback: The curve climbs beside \(x = 1\) and flattens toward \(y = 2\).
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 2\) and \(y = 0\)
+        feedback: The curve climbs beside \(x = 1\), and it flattens toward the dashed line, not the axis.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 0\) and \(y = 2\)
+        feedback: The curve climbs beside \(x = 1\), not beside the \(y\)-axis.
+    explanation:
+    - type: paragraph
+      text: An asymptote is a line approached, here \(x = 1\) and \(y = 2\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-asymptotes-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(y = \frac{\sin x}{x}\) crosses the line \(y = 0\) again and again. Why is \(y = 0\) still a horizontal asymptote?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Because \(\lim_{x \to \infty} \frac{\sin x}{x} = 0\).
+        feedback: Only the limit at infinity decides.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Because a graph may cross an asymptote only a few times.
+        feedback: There is no limit on the number of crossings.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Because \(\sin x\) approaches 0 as \(x \to \infty\).
+        feedback: \(\sin x\) approaches no number.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Because the graph never reaches the line in the end.
+        feedback: It reaches it infinitely often.
+    explanation:
+    - type: paragraph
+      text: \(\left|\frac{\sin x}{x}\right| \le \frac{1}{x}\), which goes to 0.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-asymptotes-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives values of \(g\). \(g\) keeps the trend shown at each end.
+    - type: table
+      columns:
+      - \(x\)
+      - '-1000'
+      - '-100'
+      - '10'
+      - '100'
+      - '1000'
+      rows:
+      - - \(g(x)\)
+        - '-1.999'
+        - '-1.99'
+        - '3.2'
+        - '4.02'
+        - '4.002'
+    - type: paragraph
+      text: Which number is \(\lim_{x \to \infty} g(x)\), judging by the table?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '-2'
+        feedback: This is the trend at the left end.
+        trap: one-end
+      - value: '1'
+        feedback: The two ends are read apart, not averaged.
+    explanation:
+    - type: paragraph
+      text: For large positive \(x\) the values approach 4.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_asymptotes:s08
+  - id: bc-u1-asymptotes-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown. As the graph leaves the picture it keeps nearing the same heights.
+    - type: figure
+      src: figures/two-sides.svg
+      sha256: 18ce7bbbf81f173ba4aa058b2a3980575890ec35593233524716e8445f8c5b3b
+      alt: Graph of f, rising from a level of −1 on the left to a level of 2 on the right.
+      long_description: The graph of f rises all the way. Far to the left it is nearly level at height −1, it passes through (0, 0.5), and far to the right it is nearly level at height 2.
+      caption: The graph of f.
+    - type: paragraph
+      text: What is \(\lim_{x \to \infty} f(-x)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-1'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '2'
+        feedback: 'As \(x \to \infty\), \(-x\) goes to \(-\infty\): read the left end.'
+        trap: one-end
+      - value: '-2'
+        feedback: This changes the sign of the right level instead of the input.
+    explanation:
+    - type: paragraph
+      text: \(f(-x)\) runs through the left end of the graph, where the level is \(-1\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-asymptotes-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which function has both the vertical asymptote \(x = 2\) and the horizontal asymptote \(y = 3\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: bottom-zero
+        content:
+        - type: paragraph
+          text: \(\frac{3x - 6}{x - 2}\)
+        feedback: Here \(x - 2\) cancels, so there is no vertical asymptote.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\frac{3x + 1}{x - 2}\)
+        feedback: The bottom is 0 at 2 and the ratio of the leading terms is 3.
+      - id: c
+        correct: false
+        trap: lost-sign
+        content:
+        - type: paragraph
+          text: \(\frac{3x - 6}{x + 2}\)
+        feedback: The bottom is 0 at \(-2\), so its vertical asymptote is \(x = -2\). At 2 it is the top that is 0.
+      - id: d
+        correct: false
+        trap: wrong-comparison
+        content:
+        - type: paragraph
+          text: \(\frac{3x^{2} + 1}{x - 2}\)
+        feedback: The top grows faster, so there is no horizontal asymptote.
+    explanation:
+    - type: paragraph
+      text: Check the bottom for the vertical line and the degrees for the horizontal one.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_asymptotes:s10
+  - id: bc-u1-asymptotes-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(f(x) = \arctan\left(\frac{1}{x - 2}\right)\). Why is \(x = 2\) not a vertical asymptote of \(f\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The one-sided limits at 2 are finite numbers.
+        feedback: They are \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f\) is defined at 2.
+        feedback: \(f(2)\) does not exist, since it needs \(\frac{1}{0}\).
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: A zero in a bottom never gives a vertical asymptote on its own.
+        feedback: It often does, when the function grows without bound.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f\) is continuous at 2.
+        feedback: The two sides differ, so it has a jump.
+    explanation:
+    - type: paragraph
+      text: A vertical asymptote needs values that grow without bound, and \(\arctan\) stays between \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-asymptotes-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: How many vertical asymptotes does the graph of \(y = \frac{1}{\ln((x^{2} - 5)^{2})}\) have?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '6'
+        feedback: Near \(x = \pm \sqrt{5}\) the logarithm goes to \(-\infty\), so \(y\) goes to 0 there.
+        trap: bottom-zero
+      - value: '2'
+        feedback: '\((x^{2} - 5)^{2} = 1\) means \(x^{2} - 5 = 1\) or \(-1\): both count.'
+    explanation:
+    - type: paragraph
+      text: The logarithm is 0 where \(x^{2} = 4\) or 6, which gives four lines. At \(x = \pm \sqrt{5}\) the fraction goes to 0.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_asymptotes:s12
+  - id: bc-u1-asymptotes-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f(x) = \frac{ax + b}{x + d}\) has the graph shown, with its asymptotes dashed.
+    - type: figure
+      src: figures/hyperbola.svg
+      sha256: f0a87c4f58b4cc8417b6b6233c11bba42d17c82543bed8349fb6c5778b512e42
+      alt: Graph of one branch of f with a vertical asymptote at x = 2 and a dashed line at y = 3.
+      long_description: One branch of the graph of f is shown, falling through (3, 7), (4, 5) and (6, 4). It climbs without bound as x comes to 2 from the right and nears the dashed line y = 3. The lines x = 2 and y = 3 are drawn dashed.
+      caption: The graph of f (solid) and its asymptotes (dashed).
+    - type: paragraph
+      text: The graph passes through \((6, 4)\). What is \(f(10)\)?
+    answer:
+      kind: numeric
+      accept:
+      - 7/2
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 11/3
+        feedback: This takes \(d = 2\). A vertical asymptote at 2 means \(x - 2\) in the bottom, so \(d = -2\).
+        trap: lost-sign
+      - value: '3'
+        feedback: That is the level approached, not the value at 10.
+    explanation:
+    - type: paragraph
+      text: \(f(x) = 3 + \frac{k}{x - 2}\), and \(f(6) = 4\) gives \(k = 4\), so \(f(10) = 3 + \frac{4}{8} = \frac{7}{2}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_asymptotes:s13
+  - id: bc-u1-asymptotes-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which describes the graph of \(y = e^{1/x}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: one-end
+        content:
+        - type: paragraph
+          text: It has \(y = 1\) as horizontal asymptote and grows without bound on both sides of \(x = 0\).
+        feedback: On the left \(e^{1/x}\) goes to 0.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: It has \(y = 1\) as horizontal asymptote and grows without bound only as \(x\) comes to 0 from the right.
+        feedback: From the left, \(\frac{1}{x} \to -\infty\) and \(e^{1/x} \to 0\).
+      - id: c
+        correct: false
+        trap: wrong-comparison
+        content:
+        - type: paragraph
+          text: It has \(y = 0\) as horizontal asymptote and grows without bound only as \(x\) comes to 0 from the right.
+        feedback: As \(x \to \infty\), \(\frac{1}{x} \to 0\) and \(e^{0} = 1\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: It has \(y = 0\) as horizontal asymptote and grows without bound on both sides of \(x = 0\).
+        feedback: As \(x \to \infty\) or \(x \to -\infty\), \(\frac{1}{x} \to 0\) and \(e^{0} = 1\). Just left of 0 the exponent is large and negative, so the values go to 0 there.
+    explanation:
+    - type: paragraph
+      text: 'Look at \(\frac{1}{x}\) first: \(0\) at both ends, \(+\infty\) and \(-\infty\) at the two sides of 0.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-asymptotes-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous and \(\lim_{x \to \infty} f(x) = 5\). Let \(g(x) = f\left(\frac{1}{x}\right)\) for \(x > 0\). What happens to \(g(x)\) as \(x\) comes to 0 from the right?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: It approaches 5.
+        feedback: \(\frac{1}{x} \to \infty\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: It grows without bound, so \(x = 0\) is a vertical asymptote.
+        feedback: The input of \(f\) grows without bound, not the output.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: It approaches \(f(0)\).
+        feedback: The input is \(\frac{1}{x}\), which does not go to 0.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: It approaches \(\frac{1}{5}\).
+        feedback: The reciprocal is taken of the input, not of the output.
+    explanation:
+    - type: paragraph
+      text: As \(x \to 0^{+}\), \(\frac{1}{x} \to \infty\), and \(f\) approaches 5 there.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_asymptotes:s15

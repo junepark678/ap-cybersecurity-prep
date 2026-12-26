@@ -107,3 +107,492 @@ items:
         tex: 'f(5) = f(2) + 4 \cdot (5 - 2) = 19'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u2_average_vs_instant:s04'}
+  - id: bc-u2-average-vs-instant-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown.
+    - type: figure
+      src: figures/bend.svg
+      sha256: d2a2f05e6e7066a2f771d2b3dcddfe2193616e8ee433087c23a727fa624d4b2e
+      alt: Curve rising ever more steeply from the origin.
+      long_description: The graph of f rises ever more steeply through (0, 0), (2, 1) and (4, 4).
+      caption: The graph of f.
+    - type: paragraph
+      text: Which of these rates of change of \(f\) is greatest?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: average-for-instant
+        content:
+        - type: paragraph
+          text: On the average from \(x = 0\) to \(x = 4\)
+        feedback: That averages in the flat start.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: At the instant \(x = 4\)
+        feedback: The curve is steepest at its right end.
+      - id: c
+        correct: false
+        trap: average-for-instant
+        content:
+        - type: paragraph
+          text: On the average from \(x = 2\) to \(x = 4\)
+        feedback: The secant is less steep than the tangent at 4.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: At the instant \(x = 2\)
+        feedback: The curve is less steep there.
+    explanation:
+    - type: paragraph
+      text: On a curve that bends upward, the tangent at the end beats every secant ending there.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s05
+  - id: bc-u2-average-vs-instant-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Why can the instantaneous rate of change at \(a\) not be found by putting \(b = a\) into \(\frac{f(b) - f(a)}{b - a}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The quotient then reads \(\frac{0}{0}\), so the value that it approaches as \(b\) nears \(a\) is taken.
+        feedback: A rate at one instant is a limit.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The quotient is then 0, and a rate of 0 would mean that \(f\) is constant.
+        feedback: \(\frac{0}{0}\) is not 0.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The rate at \(a\) can differ from every average rate on an interval that starts at \(a\).
+        feedback: 'True of many functions, and it does not say what goes wrong with \(b = a\): the quotient then reads \(\frac{0}{0}\).'
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: An average rate and a rate at an instant have different units.
+        feedback: Both are output units per input unit.
+    explanation:
+    - type: paragraph
+      text: Both the change and the width vanish.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-average-vs-instant-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives average rates of change of \(f\) on intervals from 2 to \(2 + h\).
+    - type: table
+      columns:
+      - \(h\)
+      - '1'
+      - '0.1'
+      - '0.01'
+      - '-0.01'
+      rows:
+      - - rate
+        - '7.5'
+        - '6.15'
+        - '6.015'
+        - '5.985'
+    - type: paragraph
+      text: What is the best estimate of the instantaneous rate of change at 2?
+    answer:
+      kind: numeric
+      accept:
+      - '6'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '6.015'
+        feedback: 'This is the rate for \(h = 0.01\) alone. From the other side it is 5.985, and the two close in on 6.'
+        trap: wrong-interval
+      - value: '7.5'
+        feedback: That is the rate for the widest interval.
+        trap: wrong-interval
+      - value: '2'
+        feedback: 2 is the point, not the rate.
+    explanation:
+    - type: paragraph
+      text: From both sides the rates close in on 6.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s07
+  - id: bc-u2-average-vs-instant-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graphs show the distances of two printers' heads from their starts, \(p(t)\) and \(q(t)\), in centimeters, \(t\) seconds after they start.
+    - type: figure
+      src: figures/heads.svg
+      sha256: 8a1a321be9a9c7c9600a00dddc82b4830b05715ff1785dfee7f6c6591b307b73
+      alt: Two distance graphs with the same start and end.
+      long_description: 'The graph of p is made of straight segments: from (0, 0) to (2, 1), closed at its left end; from (2, 1) to (4, 5), closed at its right end. The graph of q is made of straight segments: from (0, 0) to (2, 3), closed at its left end; from (2, 3) to (4, 5), closed at its right end.'
+      caption: The graphs of p (solid) and q (dashed).
+    - type: paragraph
+      text: Both have the same average rate on \(0 \le t \le 4\). Which head is moving faster at \(t = 3\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: change-not-divided
+        content:
+        - type: paragraph
+          text: \(q\), since its graph is higher there.
+        feedback: Height is the distance, not the speed.
+      - id: b
+        correct: false
+        trap: average-for-instant
+        content:
+        - type: paragraph
+          text: Neither, since their average rates are equal.
+        feedback: An average says nothing about one instant.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(p\), since its graph is steeper there.
+        feedback: Slope 2 against slope 1.
+      - id: d
+        correct: false
+        trap: wrong-interval
+        content:
+        - type: paragraph
+          text: \(q\), since it went farther in the first two seconds.
+        feedback: The question is about \(t = 3\).
+    explanation:
+    - type: paragraph
+      text: Read the slope of each at 3.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s08
+  - id: bc-u2-average-vs-instant-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) and a secant line, dashed, are shown.
+    - type: figure
+      src: figures/parallel-tangent.svg
+      sha256: 22f40b755dca9d969b0f48ccf0913889019100ba69574ccff3cc9c790bb316d6
+      alt: Graph of f with a dashed secant line and four marked points.
+      long_description: 'The graph of f rises ever more steeply from (0, 0) to (6, 6). A dashed straight line joins these two points. Four points are marked on the graph: A(1, 0.03), B(2, 0.22), C(3.46, 1.15) and D(5, 3.47).'
+      caption: The graph of f and a secant line, dashed.
+    - type: paragraph
+      text: At which marked point, judging by the graph, is the tangent line parallel to the secant line?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(A\)
+        feedback: At \(A\) the curve is nearly flat, much less steep than the line.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(C\)
+        feedback: There the curve rises about as steeply as the dashed line.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(B\)
+        feedback: At \(B\) the curve rises more slowly than the line.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(D\)
+        feedback: At \(D\) the curve rises much more steeply than the line.
+    explanation:
+    - type: paragraph
+      text: The secant has slope \(\frac{6 - 0}{6 - 0} = 1\). A tangent line parallel to it has slope 1, so look for the point where the curve rises one unit for each unit across. That is at \(C\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s09
+  - id: bc-u2-average-vs-instant-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The average rate of change of \(f\) on \([1, 5]\) is 0. Nothing else is known. What follows?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(1) = f(5)\)
+        feedback: The change divided by 4 is 0.
+      - id: b
+        correct: false
+        trap: average-for-instant
+        content:
+        - type: paragraph
+          text: \(f'(c) = 0\) for some \(c\) in \((1, 5)\).
+        feedback: That needs continuity and a derivative.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f\) is constant on \([1, 5]\).
+        feedback: It may rise and come back.
+      - id: d
+        correct: false
+        trap: values-averaged
+        content:
+        - type: paragraph
+          text: \(f(1) + f(5) = 0\)
+        feedback: The change is a difference, not a sum.
+    explanation:
+    - type: paragraph
+      text: An average rate knows only the two ends.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-average-vs-instant-s11
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A parabola is the graph of \(f\), with \(f(1) = 3\), \(f(7) = 63\) and \(f'(1) = 4\). What is \(f'(7)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '16'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '10'
+        feedback: This is the average rate of change on \([1, 7]\), which a parabola takes at the middle, \(x = 4\). At \(x = 7\) it is steeper.
+        trap: average-for-instant
+      - value: '4'
+        feedback: This is the slope at \(x = 1\), carried to \(x = 7\). The slope of a parabola changes.
+    explanation:
+    - type: paragraph
+      text: The average rate on \([1, 7]\) is \(\frac{63 - 3}{6} = 10\). For a parabola this is \(f'(4)\), the slope at the middle. The slope changes evenly, by \(6\) from 1 to 4 and by \(6\) again from 4 to 7, so \(f'(7) = 16\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s11
+  - id: bc-u2-average-vs-instant-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The secant line to \(y = \frac{1}{x^{2}}\) through the points with \(x = 2\) and \(x = b\), where \(b > 0\), has slope \(-\frac{1}{18}\).
+    - type: paragraph
+      text: What is \(b\)?
+    answer:
+      kind: numeric
+      accept:
+      - '6'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: -3/2
+        feedback: This is the other root of the equation, and \(b\) is positive.
+    explanation:
+    - type: paragraph
+      text: The slope is \(-\frac{b + 2}{4b^{2}}\), so \(2b^{2} - 9b - 18 = 0\) and the positive root is \(b = 6\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s12
+  - id: bc-u2-average-vs-instant-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For every \(h \neq 0\), the average rate of change of \(f\) on the interval from 2 to \(2 + h\) is \(h^{2} + 3h + 5\). What is \(f(4) - f(2)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '30'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '15'
+        feedback: This is the average rate. Multiply by the length 2.
+      - value: '5'
+        feedback: This is the rate at the instant 2.
+        trap: average-for-instant
+      - value: '10'
+        feedback: This multiplies the rate at the instant 2, which is 5, by the length 2. The average rate on the interval is 15.
+        trap: average-for-instant
+    explanation:
+    - type: paragraph
+      text: With \(h = 2\) the rate is \(4 + 6 + 5 = 15\), and the change is \(15 \cdot 2 = 30\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s13
+  - id: bc-u2-average-vs-instant-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The average rate of change of \(f\) on \([0, 4]\) is 5. Let \(g(x) = f(2x) + x\). What is the average rate of change of \(g\) on \([0, 2]\)?
+    answer:
+      kind: numeric
+      accept:
+      - '11'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '6'
+        feedback: \(f(2x)\) changes as much as \(f\), over half the length.
+        trap: wrong-interval
+      - value: '21'
+        feedback: The change of \(f\) is divided by the length 2 too.
+        trap: change-not-divided
+    explanation:
+    - type: paragraph
+      text: \(g(2) - g(0) = f(4) - f(0) + 2 = 22\), over the length 2. So the answer is \(11\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s14
+  - id: bc-u2-average-vs-instant-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For every \(t > 0\), the average rate of change of \(f\) on \([0, t]\) is \(3t + 2\). What is the instantaneous rate of change of \(f\) at \(t = 2\)?
+    answer:
+      kind: numeric
+      accept:
+      - '14'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '8'
+        feedback: This is the average rate on \([0, 2]\).
+        trap: average-for-instant
+      - value: '3'
+        feedback: That is the rate of change of the average, not of \(f\).
+        trap: average-for-instant
+    explanation:
+    - type: paragraph
+      text: \(f(t) - f(0) = t(3t + 2)\), so \(f'(t) = 6t + 2\). So the answer is \(14\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_average_vs_instant:s15

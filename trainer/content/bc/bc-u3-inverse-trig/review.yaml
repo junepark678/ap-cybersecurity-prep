@@ -112,3 +112,49 @@ reviews:
   agrees: true
   note: 'level: medium; h''=f''/(1+f^2), using f(3)=-1 and f''(3)=4; no unclear wording.'
   ruling: null
+- item: bc-u3-inverse-trig-s06
+  rev: 1
+  hash: df18b5265d1be9e23d8f56ea2665925b1392b1b2ce571de3024c9f151f33aad4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the principal arcsin range is [-pi/2, pi/2], where cosine is nonnegative.'
+  ruling: null
+- item: bc-u3-inverse-trig-s11
+  rev: 1
+  hash: 7a88caeeab6189f986f64256ccd56580c90e5ada3df5527e66d480ecc45029d1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; their derivatives are opposite, so the derivative of the sum is zero.'
+  ruling: null
+- item: bc-u3-inverse-trig-s08
+  rev: 1
+  hash: b74c76f6f113e09f05e1e4f3465be7d537858d2b88f9dad4004f67cf8f7a025a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; (arccos x)′=−1/sqrt(1−x²), negative throughout the stated open interval.'
+  ruling: null
+- item: bc-u3-inverse-trig-s09
+  rev: 1
+  hash: 50c1e90dde8f82f59e7b3959ce3d9f5fb978e8c10e50a1b44ea4f5d9e79e0d02
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the derivative 1/(1+x²) has maximum 1 at zero and stays positive for every finite
+    x, so no slope is zero.'
+  ruling: null
+- item: bc-u3-inverse-trig-s13
+  rev: 1
+  hash: 3df40a208fe67b9ac0fe333e40b68face05707b91a83fc4d02313e03e5a9c87c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; arcsin requires eˣ≤1, and its derivative is finite only when eˣ<1, giving x<0.'
+  ruling: null

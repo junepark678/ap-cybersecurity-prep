@@ -85,3 +85,40 @@ reviews:
   agrees: true
   note: 'level: easy; 3f(2)^2f''(2) = 3 times 3^2 times 3 = 81; no unclear wording or missing fact.'
   ruling: null
+- item: bc-u3-chain-s04
+  rev: 1
+  hash: 429499a330e6f53101de3a2df0a4d72f2148f5834e2cd695c08fc74490fb1419
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the chain rule multiplies by the inner rate 3.'
+  ruling: null
+- item: bc-u3-chain-s07
+  rev: 1
+  hash: 3d3d3fca2faf5abe14c239b69951d2363da57a29ee2f27a02f2fd5ed67ff1131
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; convert degrees to radians in the sine argument, contributing the factor π/180.'
+  ruling: null
+- item: bc-u3-chain-s09
+  rev: 1
+  hash: b0c390b69aad950b3d247562a5d99f6c913dc1624fd8c904be22da74e5913aad
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the chain rule gives f''(g(2))g''(2)=0; option A is not implied because g''(2)=0
+    alone does not make g locally constant.'
+  ruling: null
+- item: bc-u3-chain-s15
+  rev: 1
+  hash: 90a4ed711903842a5721eb37be5e63b9b31db43e3bb091b0f4d5dbb11adf4a7e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the outer derivative contributes 1/(2√x) and f''(√x)=g(x).'
+  ruling: null

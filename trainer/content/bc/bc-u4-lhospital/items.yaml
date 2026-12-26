@@ -279,3 +279,435 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: bc-u4-lhospital-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graphs of \(f\) and \(g\) are shown.
+  - type: figure
+    src: figures/zeros.svg
+    sha256: 3eb2f03bc657963d4a3b85d89cf22f16cfb9b4adafb68498f7057f684dc73df2
+    alt: Graphs of f and g made of straight segments.
+    long_description: 'The graph of f is made of straight segments: from (0, −2) to (6, 4), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (0, 2) to (2, 0), closed at its left end; from (2, 0) to (6, 2), closed at its right end.'
+    caption: The graphs of f (solid) and g (dashed).
+  - type: paragraph
+    text: At which \(x\) may L'Hospital's rule be tried for \(\lim \frac{f(x)}{g(x)}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: At \(x = 0\)
+      feedback: \(f = -2\) and \(g = 2\) there.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(x = 2\)
+      feedback: Both graphs are on the axis there.
+    - id: c
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: At \(x = 4\)
+      feedback: \(f = 2\) and \(g = 1\) there.
+    - id: d
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: At \(x = 6\)
+      feedback: Neither is zero there.
+  explanation:
+  - type: paragraph
+    text: The rule needs \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_lhospital:s07
+- id: bc-u4-lhospital-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: 'A student writes: Line 1: \(\lim_{x \to 0} \frac{1 - \cos x}{x^{2} + x}\). Line 2: \(= \lim_{x \to 0} \frac{\sin x}{2x + 1}\). Line 3: \(= \lim_{x \to 0} \frac{\cos x}{2}\). Line 4: \(= \frac{1}{2}\). Which is the first wrong line?'
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Line 3
+      feedback: Line 2 has the form \(\frac{0}{1}\), so the rule may not be used again.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Line 1
+      feedback: It is the limit as given.
+    - id: c
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: Line 2
+      feedback: Line 1 is \(\frac{0}{0}\), so one use is right.
+    - id: d
+      correct: false
+      trap: steps-miscounted
+      content:
+      - type: paragraph
+        text: Line 4
+      feedback: It follows from line 3.
+  explanation:
+  - type: paragraph
+    text: Line 2 already has the value 0.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-lhospital-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\lim_{x \to 0^{+}} \frac{\ln x}{1/x}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: \(-\infty\)
+      feedback: The bottom grows faster than the top.
+    - id: b
+      correct: false
+      trap: inner-derivative
+      content:
+      - type: paragraph
+        text: \(-1\)
+      feedback: Differentiating \(\frac{1}{x}\) gives \(-\frac{1}{x^{2}}\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(1\)
+      feedback: The quotient of derivatives is \(-x\).
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(0\)
+      feedback: The rule gives \(\frac{1/x}{-1/x^{2}} = -x\).
+  explanation:
+  - type: paragraph
+    text: The form is \(\frac{-\infty}{\infty}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_lhospital:s09
+- id: bc-u4-lhospital-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\lim_{x \to \infty} \frac{\ln \sqrt{x^{3} + 1}}{\ln(x^{4})}\)?
+  answer:
+    kind: numeric
+    accept:
+    - 3/8
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: 3/4
+      feedback: 'The square root gives the factor \(\frac{1}{2}\): \(\ln \sqrt{u} = \frac{1}{2} \ln u\).'
+      trap: inner-derivative
+    - value: '0'
+      feedback: Both logarithms grow without bound.
+      trap: form-not-checked
+  explanation:
+  - type: paragraph
+    text: The quotient of the derivatives is \(\frac{3x^{2}}{2(x^{3} + 1)} \cdot \frac{x}{4}\), which tends to \(\frac{3}{8}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_lhospital:s10
+- id: bc-u4-lhospital-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student differentiates top and bottom of \(\lim_{x \to \infty} \frac{\cos x}{x}\). Why may L'Hospital's rule not be used here?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Because \(\frac{\cos x}{x}\) swings up and down forever and so has no limit as \(x \to \infty\).
+      feedback: 'The quotient does have a limit: it lies between \(-\frac{1}{x}\) and \(\frac{1}{x}\), so it goes to 0.'
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Because the top stays between \(-1\) and 1, so the form is neither \(\frac{0}{0}\) nor \(\frac{\infty}{\infty}\).
+      feedback: Only the bottom grows without bound.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Because the rule holds only as \(x\) approaches a number, not as \(x \to \infty\).
+      feedback: The rule covers limits at infinity.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Because the bottom grows without bound instead of going to 0, and the rule is only for a bottom that goes to 0.
+      feedback: A bottom that grows without bound is fine for the rule, if the top grows without bound too.
+  explanation:
+  - type: paragraph
+    text: Check the form before using the rule.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-lhospital-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(f\) and \(g\) are differentiable with continuous derivatives. The table gives some of their values.
+  - type: table
+    columns:
+    - \(x\)
+    - '1'
+    - '2'
+    rows:
+    - - \(f(x)\)
+      - '3'
+      - '0'
+    - - \(g(x)\)
+      - '4'
+      - '0'
+    - - \(f'(x)\)
+      - '5'
+      - '7'
+    - - \(g'(x)\)
+      - '8'
+      - '2'
+  - type: paragraph
+    text: What is \(\lim_{x \to 1} \frac{f(x)}{g(x)} + \lim_{x \to 2} \frac{f(x)}{g(x)}\)?
+  answer:
+    kind: numeric
+    accept:
+    - 17/4
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: 33/8
+      feedback: The rule is used at \(x = 1\) too, where the form is not \(\frac{0}{0}\). There the limit is \(\frac{3}{4}\).
+      trap: form-not-checked
+    - value: 7/2
+      feedback: This is the limit at 2 alone. The limit at 1 counts too.
+  explanation:
+  - type: paragraph
+    text: At 1 the quotient goes to \(\frac{3}{4}\). At 2 the form is \(\frac{0}{0}\), so the limit is \(\frac{7}{2}\). The sum is \(\frac{17}{4}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_lhospital:s12
+- id: bc-u4-lhospital-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For which whole number \(n\) is \(\lim_{x \to 0} \frac{e^{x} - 1 - x}{x^{n}}\) a number that is not 0?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1'
+      feedback: For \(n = 1\) the limit is 0.
+      trap: steps-miscounted
+    - value: '3'
+      feedback: For \(n = 3\) the quotient grows without bound.
+      trap: steps-miscounted
+  explanation:
+  - type: paragraph
+    text: Two uses give \(\frac{e^{x}}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_lhospital:s13
+- id: bc-u4-lhospital-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student uses L'Hospital's rule on \(\lim_{x \to \infty} \frac{x}{\sqrt{16x^{2} + 9}}\) and after two uses has the first quotient again. Which is true of the limit?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: It does not exist, because the rule never ends.
+      feedback: That the rule goes round says nothing about the limit. It only means another method is needed.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: It is \(\frac{1}{4}\).
+      feedback: Divide top and bottom by \(x\).
+    - id: c
+      correct: false
+      trap: not-top-and-bottom
+      content:
+      - type: paragraph
+        text: It is \(4\).
+      feedback: This is the quotient turned over.
+    - id: d
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: It is \(0\).
+      feedback: Top and bottom grow at the same rate, so the quotient does not go to 0.
+  explanation:
+  - type: paragraph
+    text: For \(x > 0\), \(\frac{x}{\sqrt{16x^{2} + 9}} = \frac{1}{\sqrt{16 + \frac{9}{x^{2}}}} \to \frac{1}{4}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._q622_u4_lhospital:s14
+- id: bc-u4-lhospital-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graphs of \(f\) and \(g\) are shown. The graph of \(g\) touches the \(x\)-axis at \(x = 2\).
+  - type: figure
+    src: figures/touch.svg
+    sha256: 5e3b81103b5a609f765cc77fc1d71c9101d2e24293d801b68681d8d7335d2a2a
+    alt: A falling line and a parabola meeting at (2, 0).
+    long_description: The graph of f is a line falling through (2, 0). The graph of g is a parabola with lowest point (2, 0).
+    caption: The graphs of f (solid) and g (dashed).
+  - type: paragraph
+    text: What is \(\lim_{x \to 2^{+}} \frac{f(x)}{g(x)}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\infty\)
+      feedback: To the right of 2, \(f\) is negative and \(g\) is positive.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(-\infty\)
+      feedback: After one use the quotient is \(\frac{f'}{g'}\), with \(f' < 0\) and \(g' \to 0^{+}\).
+    - id: c
+      correct: false
+      trap: steps-miscounted
+      content:
+      - type: paragraph
+        text: \(0\)
+      feedback: The bottom goes to 0 faster than the top.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(-\frac{1}{2}\)
+      feedback: This divides the slope of \(f\) by the second derivative of \(g\). Both are differentiated the same number of times.
+  explanation:
+  - type: paragraph
+    text: \(f\) changes sign and \(g\) stays positive, with \(g\) much smaller than \(f\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

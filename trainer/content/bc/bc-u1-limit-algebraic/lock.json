@@ -11,6 +11,54 @@
   "bc-u1-limit-algebraic-s03": {
    "hash": "00cf693d4ad92e780d09388bd0009638a315ac06bf6b909e19b76bfb64b78bf3",
    "rev": 1
+  },
+  "bc-u1-limit-algebraic-s04": {
+   "hash": "10a8654f66c2bc829b32b6da1c4b6c871b813dddd72c9954e03fe56b46a5124c",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s05": {
+   "hash": "ad94f90fb90c44310025813448ef15c6b320ce3e0ad351dd463d6036963bf154",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s06": {
+   "hash": "742cd19ef5a161ac6ae5067f1e2edc0478c0e062020b1d122e8b0c86e70be60c",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s07": {
+   "hash": "5102f9f0a8d0cfd5978038ca549ea2aa013dc58e733bc60af693d40ccc484923",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s08": {
+   "hash": "3747c2bf303bbdbfefe57955bb2d2ebf58e8da0d712d5a9def18556b21c2c900",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s09": {
+   "hash": "05bb79df62a49934e59b0e34c585a3ed49e36126276e542b2b5895dd42aa52a6",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s10": {
+   "hash": "db33ca7d190bff9e4c1626c564b41d161e605449fdde1f1c2dca9ba798463239",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s11": {
+   "hash": "3c8059807f59b0e5470617ee2d1d13a3811548424465b8c8fa2b7a839fe6ef93",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s12": {
+   "hash": "eec2156a0dda6d6ef6d9369efe08c263509eca2980cc8dd2d581ddc2dac76da9",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s13": {
+   "hash": "9c1ef4c950dad718199d424209308888e072c4b3994e607755ebb3d2f1cc127a",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s14": {
+   "hash": "d610f4ef39b56bbb2242b2fc2caabfc3d6bbef840f8d002562a5c6e1b429c077",
+   "rev": 1
+  },
+  "bc-u1-limit-algebraic-s15": {
+   "hash": "e6059d2d6c52eb7f3acdacd20161aa4ec855c502167b7b36795b87fcc08bbba6",
+   "rev": 1
   }
  },
  "schema_version": 1,

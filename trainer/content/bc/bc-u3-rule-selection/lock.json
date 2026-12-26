@@ -19,6 +19,46 @@
   "bc-u3-rule-selection-s05": {
    "hash": "6d9f96b525626956a81c188e769c657e1006cfacb4611c89f9f54c19fc984d20",
    "rev": 1
+  },
+  "bc-u3-rule-selection-s06": {
+   "hash": "71c9f992d03793feb6b7cbe58436de27fd8a97b2e3e17b5619182920dcd74e28",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s07": {
+   "hash": "9690686fce8405bc2d3003babad1f7159ae0da972f4302ff1f19c3f53fd9201d",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s08": {
+   "hash": "c1fc8006ce270d0fab9092f7a2fe36ca10584749faba35a11e989afa120ac364",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s09": {
+   "hash": "a0ec552bf104dd835d4ebead5aedffe768cb88d8de18430cb48df2160321f5d9",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s10": {
+   "hash": "ca6a5af446db0979167829cd42c9ae0b06cc875014ae0c9ff4b01e2dedb41d0c",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s11": {
+   "hash": "4d093011a28636ac62ffeaa6a55158af0550ad713c4ddbd7474c475a82dfd5a6",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s12": {
+   "hash": "ee852b279655f40bedc3b023e79335e82687ba431481ac4d0af56ab0aa0e2fc6",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s13": {
+   "hash": "20e763e39a2ad1d859460aed3abf625c55c861a39a929244f6352b385966d587",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s14": {
+   "hash": "6b45ea548764cc64994f5ecd321ce4a261fb198250d3a99603e6b120328b70b2",
+   "rev": 1
+  },
+  "bc-u3-rule-selection-s15": {
+   "hash": "83950c9b6a2cae4d4995866c11e676b938ae8ccaaaf17a93ed697641fa2dc5a0",
+   "rev": 1
   }
  },
  "schema_version": 1,

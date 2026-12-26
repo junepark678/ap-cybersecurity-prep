@@ -43,6 +43,119 @@ worked:
       - do: [{type: paragraph, text: 'Choice 3 reads the slope at \(x\), and choice 4 lost the square.'}]
         why: 'The slope of \(f\) is needed at \(g(x)\), where \(f\) equals \(x\).'
     answer: [{type: paragraph, text: 'Choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(f\) is decreasing and differentiable, \(f(2) = 5\), \(f'(2) = -4\), and \(g\) is its inverse. What is \(g'(5)\)?
+  - type: paragraph
+    text: 1. \(-\frac{1}{4}\)
+  - type: paragraph
+    text: 2. \(\frac{1}{4}\)
+  - type: paragraph
+    text: 3. \(-4\)
+  - type: paragraph
+    text: 4. \(-\frac{1}{5}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g(5) = 2\), so \(g'(5) = \frac{1}{f'(2)}\).
+    why: Turn the pair around.
+  - do:
+    - type: paragraph
+      text: This is \(-\frac{1}{4}\), the first choice. A decreasing function has a decreasing inverse.
+    why: The reciprocal keeps the sign.
+  - do:
+    - type: paragraph
+      text: \(\frac{1}{4}\) drops the sign, \(-4\) forgets the reciprocal, and \(-\frac{1}{5}\) takes the value 5 instead of the slope.
+    why: The slope is \(f'\) at \(g(5)\).
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(f(t)\) is the distance in kilometers after \(t\) hours, with \(f'(2) = 60\), and \(g\) is the inverse of \(f\). What does \(g'(f(2))\) mean?
+  - type: paragraph
+    text: 1. \(60\) hours per kilometer
+  - type: paragraph
+    text: 2. \(\frac{1}{60}\) hour per kilometer
+  - type: paragraph
+    text: 3. \(\frac{1}{60}\) kilometer per hour
+  - type: paragraph
+    text: 4. \(60\) kilometers per hour
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g\) gives the time for a distance, so \(g'\) is hours per kilometer.
+    why: The inverse swaps input and output, and their units.
+  - do:
+    - type: paragraph
+      text: \(g'(f(2)) = \frac{1}{f'(2)} = \frac{1}{60}\) hour per kilometer, the second choice.
+    why: Slopes of inverses are reciprocals.
+  - do:
+    - type: paragraph
+      text: \(60\) hours per kilometer forgets the reciprocal, \(\frac{1}{60}\) kilometer per hour keeps the old units, and \(60\) kilometers per hour is \(f'(2)\) itself.
+    why: Both number and unit turn over.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(g\) is the inverse of \(f\), with \(g(x) = x^{3}\) for all \(x\). What is \(f'(8)\)?
+  - type: paragraph
+    text: 1. 192
+  - type: paragraph
+    text: 2. 12
+  - type: paragraph
+    text: 3. \(\frac{1}{12}\)
+  - type: paragraph
+    text: 4. \(\frac{1}{192}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g(2) = 8\), so \(f(8) = 2\).
+    why: Here the roles are swapped.
+  - do:
+    - type: paragraph
+      text: \(f'(8) = \frac{1}{g'(2)} = \frac{1}{12}\). So the third choice.
+    why: Use the slope of the other function.
+  - do:
+    - type: paragraph
+      text: \(192\) is the slope \(g'(8)\) of the other function, \(12\) is \(g'(2)\) without the reciprocal, and \(\frac{1}{192}\) is the reciprocal of \(g'(8)\) at the wrong point.
+    why: The slope of \(g\) is taken at \(g\)'s own input, 2.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(f\) is increasing with \(f(0) = 0\) and \(f'(0) = 2\), and \(g\) is its inverse. What is \(\lim_{x \to 0} \frac{g(x)}{x}\)?
+  - type: paragraph
+    text: 1. \(2\)
+  - type: paragraph
+    text: 2. \(0\)
+  - type: paragraph
+    text: 3. It cannot be found.
+  - type: paragraph
+    text: 4. \(\frac{1}{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g(0) = 0\), so the quotient is \(\frac{g(x) - g(0)}{x - 0}\).
+    why: Recognize a difference quotient.
+  - do:
+    - type: paragraph
+      text: Its limit is \(g'(0) = \frac{1}{f'(0)} = \frac{1}{2}\), the fourth choice.
+    why: The inverse's slope is the reciprocal.
+  - do:
+    - type: paragraph
+      text: \(2\) is the slope of \(f\), \(0\) reads \(g(x) \to 0\) and ignores the bottom, and the value does not need \(g\) in closed form.
+    why: A \(\frac{0}{0}\) form can be a derivative.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
 traps:
   - id: wrong-point
     wrong: 'Read \(f''\) at the number given to \(g\).'

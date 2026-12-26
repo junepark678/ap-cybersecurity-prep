@@ -165,3 +165,51 @@ reviews:
   agrees: true
   note: 'level: medium; One-sided limits at -5 are 7 and -7; reread D. Question values: x=-5.'
   ruling: null
+- item: bc-u1-continuity-s06
+  rev: 1
+  hash: 53932d6872ed7c0e314d62a5fe93da47fd231720637bc77967a153ebfb51b2c6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; continuity at a domain endpoint uses the limit from inside the interval; no unclear
+    wording.'
+  ruling: null
+- item: bc-u1-continuity-s07
+  rev: 1
+  hash: b98d4b26bb77ac45da80cf82c14066be79e4fff786318b5d72d9ca3df9852d9b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; e^{|x|} is a composition of continuous functions everywhere; the other denominators
+    or tangent have real-domain breaks.'
+  ruling: null
+- item: bc-u1-continuity-s10
+  rev: 1
+  hash: 90954099b81e560c816b38e1674d37e1ad3bb973b71474fb50e0b96320e1187e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; both one-sided limits equal 1 and f(1)=1; option B states all three conditions.'
+  ruling: null
+- item: bc-u1-continuity-s12
+  rev: 1
+  hash: fc5d884d09a534910ae96735fb88d185e0b838c3cd99e1b3e30dad11bbac08b3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the jump of f at input 1 is reached when x^2=1, so x=-1 and x=1; option C matches.'
+  ruling: null
+- item: bc-u1-continuity-s14
+  rev: 1
+  hash: 31f6189421389635c25f50698e86c999ac989662ffa3c9d7f3518cfc6bedb694
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; if f+g and f were continuous, their difference g would be continuous, contradiction;
+    option B gives this proof.'
+  ruling: null

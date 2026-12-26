@@ -555,3 +555,1414 @@ items:
   check:
     kind: machine
     hook: bc._u2_differentiability:s12
+- id: bc-u2-differentiability-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/corner-or-break.svg
+    sha256: 1046e07e17b9fd2d0407853e99e2060a7c181dd86560728ab7ff231096428ca0
+    alt: Graph of f with a jump at x = -1, a corner at x = 1, an open circle at x = 2 and a filled point above it.
+    long_description: 'The graph of f is made of straight segments: from (−3, 0) to (−1, 2), closed at its left end and open at its right end; from (−1, 0) to (1, 2), closed at its left end; from (1, 2) to (2, 1), open at its right end; from (2, 1) to (4, 2), open at its left end and closed at its right end; a single closed point at (2, 3).'
+    caption: The graph of f.
+  - type: paragraph
+    text: At which of these values of \(x\) is \(f\) continuous but not differentiable?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: \(x = -1\)
+      feedback: The graph jumps there, so it is not continuous.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(x = 1\)
+      feedback: The segments meet there with slopes 1 and \(-1\).
+    - id: c
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: \(x = 2\)
+      feedback: The filled point is off the line, so the graph is not continuous.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(x = 3\)
+      feedback: The segment runs straight through, so the slope there is the same from both sides.
+  explanation:
+  - type: paragraph
+    text: A corner has no break and two different slopes. That is \(x = 1\); at \(x = -1\) and \(x = 2\) the graph is not continuous.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s13
+- id: bc-u2-differentiability-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/joins.svg
+    sha256: f8a0aab75e0c9483a05ffa2f784eb6ae7c5b7650934a063f3eb73fb313bc26cf
+    alt: Graph of f made of a line, a curved part and two more lines.
+    long_description: 'The graph of f has four parts: a straight segment from (−3, −1) to (−1, 1); the parabola y = x² from (−1, 1) to (1, 1); a straight segment from (1, 1) to (2, 3); a straight segment from (2, 3) to (4, 1).'
+    caption: The graph of f.
+  - type: paragraph
+    text: The curved part of the graph is the parabola \(y = x^{2}\). At which of \(x = -1\), \(x = 1\) and \(x = 2\) is \(f\) differentiable?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: At \(x = -1\) only
+      feedback: At \(-1\) the segment has slope 1 and the parabola has slope \(-2\).
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(x = 1\) only
+      feedback: The parabola arrives at 1 with slope 2 and the segment leaves with slope 2.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: At \(x = 2\) only
+      feedback: At 2 the slopes of the two segments differ. At 1 the parabola's slope matches the segment.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: At \(x = 1\) and \(x = 2\)
+      feedback: 'At 2 the graph has a corner: the two segments have different slopes.'
+  explanation:
+  - type: paragraph
+    text: At \(x = 1\) the parabola has slope \(2 \cdot 1 = 2\), and the next segment has slope 2, so they join smoothly. At \(-1\) and at 2 the slopes differ.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s14
+- id: bc-u2-differentiability-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous for all \(x\). The graph shows \(f'(x)\) for every \(x\) from \(-1\) to 5 except \(x = 1\) and \(x = 3\), where it says nothing.
+  - type: figure
+    src: figures/slope-hole.svg
+    sha256: 84df888f1828a87ade3dcd0e10dd35e20f8a5f85485f1d551844c203ff527503
+    alt: Graph of f prime with a missing point at x = 1 and a jump at x = 3.
+    long_description: 'The graph of f'' is made of straight segments: from (−1, 0) to (1, 2), closed at its left end and open at its right end; from (1, 2) to (3, 0), open at its left end and open at its right end; from (3, 2) to (5, 3), open at its left end and closed at its right end.'
+    caption: The graph of f'.
+  - type: paragraph
+    text: At which of \(x = 1\) and \(x = 3\) is \(f\) not differentiable?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: At both of them
+      feedback: At 1 the slopes approach 2 from both sides. With \(f\) continuous, \(f'(1) = 2\).
+    - id: b
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: At \(x = 1\) only
+      feedback: At 1 the two sides agree. At 3 they differ, 0 and 2.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: At neither of them
+      feedback: At 3 the graph of \(f'\) jumps, so \(f\) has a corner there.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(x = 3\) only
+      feedback: At 3 the slopes of \(f\) approach 0 from the left and 2 from the right.
+  explanation:
+  - type: paragraph
+    text: 'Where \(f\) is continuous and \(f''\) approaches one number from both sides, \(f\) has that derivative: \(f''(1) = 2\). At 3 the sides approach 0 and 2, so \(f\) has a corner.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s15
+- id: bc-u2-differentiability-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph of \(f'\) is shown.
+  - type: figure
+    src: figures/slope-corner.svg
+    sha256: 5bd3ecff92adbdbe72116b542eb48fe57cbb4ee89e0603f0bbf0d14909647b4c
+    alt: Graph of f prime made of two segments that meet in a corner at x = 2.
+    long_description: 'The graph of f'' is made of straight segments: from (0, 3) to (2, 1), closed at its left end; from (2, 1) to (5, 2), closed at its right end.'
+    caption: The graph of f'.
+  - type: paragraph
+    text: Which is true at \(x = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(f\) is not differentiable there, because of the corner.
+      feedback: The corner is on the graph of \(f'\), not on the graph of \(f\).
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Both \(f\) and \(f'\) are differentiable there.
+      feedback: The slopes of \(f'\) are \(-1\) and \(\frac{1}{3}\) at 2.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) is differentiable there, but \(f'\) is not.
+      feedback: \(f'(2) = 1\) exists, and \(f'\) has a corner at 2.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) is not continuous there.
+      feedback: \(f\) has a derivative at 2, so it is continuous there.
+  explanation:
+  - type: paragraph
+    text: The graph shown is \(f'\). It has a value at 2, so \(f\) is differentiable there. The corner means that \(f'\) itself has no derivative at 2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s16
+- id: bc-u2-differentiability-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph of \(f\) is shown.
+  - type: figure
+    src: figures/three-facts.svg
+    sha256: 2b73c6747a076072c09ec1d471645cd09f59e55b23cfd7bab1e814fbde19df69
+    alt: 'Graph of f: two segments that meet at an open circle at x = 3, and a filled point below it.'
+    long_description: 'The graph of f is made of straight segments: from (0, 1) to (3, 3), closed at its left end and open at its right end; from (3, 3) to (5, 2), open at its left end and closed at its right end; a single closed point at (3, 1).'
+    caption: The graph of f.
+  - type: paragraph
+    text: 'Consider three statements about \(x = 3\). I: \(f\) has a limit there. II: \(f\) is continuous there. III: \(f\) is differentiable there. Which are true?'
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: I only
+      feedback: Both sides approach 3, but the value at 3 is 1.
+    - id: b
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: I and II only
+      feedback: The filled point gives \(f(3) = 1\), which is not the limit 3, so \(f\) is not continuous.
+    - id: c
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: I, II and III
+      feedback: The two segments approach the same point, but the value is elsewhere.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: None of them
+      feedback: The limit does not use the value at 3, and both sides approach the same height.
+  explanation:
+  - type: paragraph
+    text: Both sides approach 3, so the limit exists. \(f(3) = 1\) differs from it, so \(f\) is not continuous, and so not differentiable.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s17
+- id: bc-u2-differentiability-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/to-fold.svg
+    sha256: c73ef1c30d983e8784a04a01c6ba8f628c30fef805663e94b62b394bd311a612
+    alt: Graph of f that crosses the x-axis twice and has three corners.
+    long_description: 'The graph of f is made of straight segments: from (−4, 2) to (−2, −2), closed at its left end; from (−2, −2) to (0, 2); from (0, 2) to (2, 1); from (2, 1) to (4, 3), closed at its right end.'
+    caption: The graph of f.
+  - type: paragraph
+    text: Let \(g(x) = |f(x)|\). At how many values of \(x\) with \(-4 < x < 4\) is \(g\) not differentiable?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      feedback: These are the corners of \(f\). The absolute value also folds the graph where \(f\) crosses the axis.
+      trap: by-appearance
+    - value: '2'
+      feedback: These are the places where \(f\) crosses the axis. The corners of \(f\) remain corners of \(g\).
+    - value: '4'
+      feedback: 'Count the corner at \(x = -2\) as well: \(g\) has one there too.'
+  explanation:
+  - type: paragraph
+    text: \(g\) has a corner where \(f\) crosses the axis, at \(x = -3\) and \(x = -1\), and keeps the corners of \(f\) at \(x = -2\), 0 and 2. That makes 5.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s18
+- id: bc-u2-differentiability-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/two-corners.svg
+    sha256: bfcb5ef74788c893bd7a784cb732073f55f49ea14d4d2e23f769ab0e83fd3062
+    alt: Graphs of f and g, each with a corner at x = 2.
+    long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (0, 0) to (2, 2), closed at its left end; from (2, 2) to (3, 4), closed at its right end. The graph of g is made of straight segments: from (0, −1) to (2, 3), closed at its left end; from (2, 3) to (4, 5), closed at its right end.'
+    caption: The graphs of f (solid) and g (dashed).
+  - type: paragraph
+    text: Let \(s(x) = f(x) + g(x)\). What is \(s'(2)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: It does not exist, because neither \(f'(2)\) nor \(g'(2)\) does.
+      feedback: 'Add the slopes on each side before judging: both sums are 3.'
+    - id: b
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: '4'
+      feedback: This adds the slope of \(f\) on one side to that of \(g\) on the other.
+    - id: c
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: '1'
+      feedback: This is the slope of \(g\) on the right. The sum needs \(f\) as well.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: '3'
+      feedback: The slopes add to \(1 + 2 = 3\) on the left and to \(2 + 1 = 3\) on the right.
+  explanation:
+  - type: paragraph
+    text: The slopes of \(f\) are 1 and 2, and those of \(g\) are 2 and 1. The sum has slope 3 from both sides, and it is continuous, so \(s'(2) = 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s19
+- id: bc-u2-differentiability-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/left-slope.svg
+    sha256: 0221cf61035bb223fa5938f393a7527a83cc9e0dab2c9024c1245ab59b8198b8
+    alt: Graph of f made of two segments with a corner at x = 3.
+    long_description: 'The graph of f is made of straight segments: from (0, 4) to (3, 1), closed at its left end; from (3, 1) to (5, 5), closed at its right end.'
+    caption: The graph of f.
+  - type: paragraph
+    text: What is \(\lim_{h \to 0^{-}} \frac{f(3 + h) - f(3)}{h}\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: This is the slope on the right. \(h \to 0^{-}\) takes points to the left of 3.
+      trap: one-side
+    - value: '1'
+      feedback: This is the size of \(f(3)\), or the slope with its sign lost. The graph falls on the left.
+  explanation:
+  - type: paragraph
+    text: 'The quotient for \(h < 0\) is the slope of the segment left of 3, which falls 3 over a run of 3: \(-1\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s20
+- id: bc-u2-differentiability-s21
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/steep.svg
+    sha256: 8c1deeaf24af5461aaf4a992e6d8e74df74209b3536021f6484200193e446273
+    alt: Graph of g, a rising curve that stands vertical at one point.
+    long_description: The graph of g rises everywhere. It passes through (−2, −2.9), (0, −2), (1, 0), (2, 2) and (4, 2.9), and it is steeper the closer it is to x = 1, where it stands vertical.
+    caption: The graph of g.
+  - type: paragraph
+    text: The graph of \(g\) is shown. At which of these values of \(x\) is \(g\) continuous but not differentiable?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(x = 0\)
+      feedback: The graph is smooth there, with a finite slope.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(x = 1\)
+      feedback: The graph is unbroken and stands vertical there.
+    - id: c
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(x = -1\)
+      feedback: The graph is smooth there, only flatter than near 1.
+    - id: d
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(x = 3\)
+      feedback: The graph is smooth there, with a finite slope.
+  explanation:
+  - type: paragraph
+    text: A derivative is a finite slope. Where the graph stands vertical, the slope grows without bound, so \(g'(1)\) does not exist.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s21
+- id: bc-u2-differentiability-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 30
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: It is known that \(f'(4) = 7\) and \(f(4) = -3\).
+  - type: paragraph
+    text: What is \(\lim_{x \to 4} \left(f(x) + x f(x)\right)\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-15'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '35'
+      feedback: This takes the slope 7 as the limit of \(f\). The limit of \(f\) is its value, \(-3\), because \(f\) is continuous there.
+      trap: assumed-more
+    - value: '0'
+      feedback: This takes the limit of \(f\) to be 0. A limit of 0 belongs to \(f(x) - f(4)\), not to \(f(x)\).
+    - value: '-12'
+      feedback: This is the limit of \(x f(x)\) alone. Add the limit of \(f(x)\).
+  explanation:
+  - type: paragraph
+    text: A function with a derivative at 4 is continuous there, so \(\lim_{x \to 4} f(x) = f(4) = -3\) and \(\lim_{x \to 4} x f(x) = 4 \cdot (-3) = -12\). The limit is \(-3 - 12 = -15\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s22
+- id: bc-u2-differentiability-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: f(x) = \begin{cases} e^{x} & x \le 0 \\ \cos x & x > 0 \end{cases}
+  - type: paragraph
+    text: Which is true of \(f\) at \(x = 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: It is continuous and differentiable.
+      feedback: The values agree, but \(e^{0} = 1\) is the slope on the left and \(-\sin 0 = 0\) on the right.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: It is differentiable but not continuous.
+      feedback: A function with a derivative at a point is continuous there, so this cannot happen.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: It is continuous but not differentiable.
+      feedback: Both formulas give 1, and the slopes are 1 and 0.
+    - id: d
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: It is neither continuous nor differentiable.
+      feedback: \(e^{0} = 1\) and \(\cos 0 = 1\), so the pieces meet.
+  explanation:
+  - type: paragraph
+    text: \(e^{0} = \cos 0 = 1\), so the pieces meet. The derivative is \(e^{x}\) on the left and \(-\sin x\) on the right, which give 1 and 0 at \(x = 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s23
+- id: bc-u2-differentiability-s24
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these can happen at \(x = 6\) for some function \(f\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: \(f\) is differentiable there and not continuous there.
+      feedback: A derivative at a point gives continuity there.
+    - id: b
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: \(f'(6)\) exists and \(f(6)\) does not.
+      feedback: The quotient that defines \(f'(6)\) uses \(f(6)\).
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) is continuous there and not differentiable there.
+      feedback: A corner does this.
+    - id: d
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: \(f'(6)\) exists and the limits of \(f\) from the two sides differ.
+      feedback: A derivative needs the values from both sides to approach \(f(6)\).
+  explanation:
+  - type: paragraph
+    text: Continuity does not give a derivative, as at a corner, while a derivative does give continuity.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u2-differentiability-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = (x - 2)^{\frac{2}{3}}\).
+  - type: paragraph
+    text: Which describes the graph of \(f\) at \(x = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: A vertical tangent line that the graph rises through
+      feedback: The function is not negative, so it falls into the point before it rises.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: A cusp
+      feedback: The slopes are large and negative on the left, large and positive on the right.
+    - id: c
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: A corner with slopes \(-1\) and 1
+      feedback: The slope \(\frac{2}{3}(x - 2)^{-\frac{1}{3}}\) grows without bound, not to 1.
+    - id: d
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: A horizontal tangent line
+      feedback: The function has its least value 0 at 2, but the slopes do not go to 0.
+  explanation:
+  - type: paragraph
+    text: 'The derivative \(\frac{2}{3}(x - 2)^{-\frac{1}{3}}\) goes to \(-\infty\) from the left and to \(\infty\) from the right, while \(f\) is continuous: a cusp.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s25
+- id: bc-u2-differentiability-s26
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/equal-slopes.svg
+    sha256: 42b278b78fd77dd4413a29e33e5f9d10b7599a7c9910a55a9b634d15bc669e10
+    alt: Graph of f in two parallel segments with a jump at x = 1.
+    long_description: 'The graph of f is made of straight segments: from (−1, 1) to (1, 3), closed at its left end and open at its right end; from (1, 1) to (3, 3), closed at its left end and closed at its right end.'
+    caption: The graph of f.
+  - type: paragraph
+    text: Which explains why \(f'(1)\) does not exist?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) is not continuous at \(x = 1\).
+      feedback: A jump stops the derivative, whatever the slopes are.
+    - id: b
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: The two pieces have different slopes.
+      feedback: Both pieces have slope 1.
+    - id: c
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(f\) has a corner at \(x = 1\).
+      feedback: A corner is a place without a jump.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f(1)\) is not defined.
+      feedback: The filled point gives \(f(1) = 1\).
+  explanation:
+  - type: paragraph
+    text: The graph jumps at 1, so \(f\) is not continuous there and cannot have a derivative, although both pieces have slope 1.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s26
+- id: bc-u2-differentiability-s27
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/why-corner.svg
+    sha256: 7ff6b0c19674593ddab59119bd62fa6b2d7e49cdcb156693b4249f7bc1c0777e
+    alt: Graph of f made of two segments that meet at (2, 0).
+    long_description: 'The graph of f is made of straight segments: from (0, 2) to (2, 0), closed at its left end; from (2, 0) to (4, 4), closed at its right end.'
+    caption: The graph of f.
+  - type: paragraph
+    text: Which shows that \(f\) is not differentiable at \(x = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: The graph falls to the left of 2 and rises to the right of it.
+      feedback: A smooth curve can fall and then rise, as a parabola does. What matters is whether the two slopes agree.
+    - id: b
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(f(2) = 0\), the least value of \(f\).
+      feedback: A smooth graph can have a least value too.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) is not continuous at \(x = 2\).
+      feedback: The two segments meet at \((2, 0)\), so there is no break.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The slope is \(-1\) just left of 2 and 2 just right of it.
+      feedback: Two different one-sided slopes leave no derivative.
+  explanation:
+  - type: paragraph
+    text: A derivative needs the slopes from both sides to agree. Here they are \(-1\) and 2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s27
+- id: bc-u2-differentiability-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: f(x) = \begin{cases} ax + b & x \le 2 \\ x^{3} & x > 2 \end{cases}
+  - type: paragraph
+    text: The function \(f\) is differentiable at \(x = 2\). What is \(b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-16'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '8'
+      feedback: 'This takes \(b\) to be the value \(2^{3}\). The line must also carry the term \(ax\): \(2a + b = 8\).'
+      trap: continuity-skipped
+    - value: '12'
+      feedback: 'That is \(a\). Now use \(2a + b = 8\).'
+    - value: '-4'
+      feedback: 'This uses \(a + b = 8\). The line at \(x = 2\) has the value \(2a + b\).'
+  explanation:
+  - type: paragraph
+    text: The slopes agree when \(a = 3 \cdot 2^{2} = 12\), and the values agree when \(2a + b = 8\), so \(b = -16\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s28
+- id: bc-u2-differentiability-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which function is differentiable at \(x = 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \((x^{2})^{\frac{1}{2}}\)
+      feedback: It is equal to \(|x|\), with slopes \(-1\) and 1 at 0.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \((x^{3})^{\frac{1}{3}}\)
+      feedback: It is equal to \(x\) for every \(x\), with slope 1.
+    - id: c
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: \(x + |x|\)
+      feedback: Its slopes at 0 are 0 and 2.
+    - id: d
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(x^{\frac{1}{5}}\)
+      feedback: Its slope grows without bound at 0.
+  explanation:
+  - type: paragraph
+    text: 'Simplify first: \((x^{3})^{\frac{1}{3}} = x\), which is differentiable everywhere. \((x^{2})^{\frac{1}{2}} = |x|\) has a corner.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s29
+- id: bc-u2-differentiability-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = ((x - 1)^{3} (x^{2} - 16)(x^{2} - 49))^{\frac{1}{3}}\).
+  - type: paragraph
+    text: At how many values of \(x\) is \(f\) not differentiable?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      feedback: 'This counts \(x = 1\) too. The factor \((x - 1)^{3}\) leaves the cube root as \(x - 1\), so \(f\) is smooth there.'
+      trap: by-appearance
+    - value: '0'
+      feedback: 'A cube root is defined everywhere, but its slope grows without bound where a single factor inside is 0.'
+      trap: by-appearance
+  explanation:
+  - type: paragraph
+    text: At \(x = \pm 4\) and \(x = \pm 7\) one factor inside is 0 and the slope grows without bound. At \(x = 1\) the cube of \(x - 1\) comes out of the root, and \(f\) stays differentiable.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s30
+- id: bc-u2-differentiability-s31
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: f(x) = \begin{cases} x^{2} \sin\left(\frac{1}{x}\right) & x \ne 0 \\ 0 & x = 0 \end{cases}
+  - type: paragraph
+    text: Which statement about \(f\) at \(x = 0\) is correct?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(f'(0)\) does not exist, because \(\sin\left(\frac{1}{x}\right)\) has no limit.
+      feedback: The factor in the quotient is \(h\), which drives the product to 0.
+    - id: b
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: \(f\) is not continuous at 0.
+      feedback: \(|f(x)| \le x^{2}\), so \(f(x)\) goes to 0.
+    - id: c
+      correct: false
+      trap: assumed-more
+      content:
+      - type: paragraph
+        text: \(f'(0) = 1\)
+      feedback: This takes \(\frac{\sin u}{u} \to 1\) where \(u = \frac{1}{h}\) grows, not goes to 0.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f'(0) = 0\)
+      feedback: The quotient is \(h \sin\left(\frac{1}{h}\right)\), which goes to 0.
+  explanation:
+  - type: paragraph
+    text: 'Use the definition: \(\frac{f(h) - f(0)}{h} = h \sin\left(\frac{1}{h}\right)\). Its size is at most \(|h|\), so the limit is 0.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s31
+- id: bc-u2-differentiability-s32
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: g(x) = \begin{cases} x \sin\left(\frac{1}{x}\right) & x \ne 0 \\ 0 & x = 0 \end{cases}
+  - type: paragraph
+    text: The function \(g\) is continuous at \(x = 0\). Which statement explains why \(g'(0)\) does not exist?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(\sin\left(\frac{1}{x}\right)\) is not defined at \(x = 0\), so \(g\) has no slope there.
+      feedback: \(g(0) = 0\) is defined. The definition of the derivative decides.
+    - id: b
+      correct: false
+      trap: assumed-more
+      content:
+      - type: paragraph
+        text: \(g\) lies between \(-|x|\) and \(|x|\), so it has a corner at 0.
+      feedback: Being squeezed between two lines gives continuity, not a corner.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\frac{g(h) - g(0)}{h} = \sin\left(\frac{1}{h}\right)\), and this has no limit as \(h \to 0\).
+      feedback: The definition of the derivative gives a quotient that keeps swinging.
+    - id: d
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: The limit of \(g\) from the right differs from the limit from the left.
+      feedback: Both limits are 0.
+  explanation:
+  - type: paragraph
+    text: The quotient at 0 is \(\sin\left(\frac{1}{h}\right)\), which takes 1 and \(-1\) as close to 0 as we like, so it has no limit.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s32
+- id: bc-u2-differentiability-s33
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(m(x)\) be the larger of \(x^{3}\) and \(12x - 16\).
+  - type: paragraph
+    text: At how many values of \(x\) is \(m\) not differentiable?
+  answer:
+    kind: numeric
+    accept:
+    - '1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '2'
+      feedback: The graphs meet at \(x = 2\) and \(x = -4\), but at 2 they touch with equal slopes.
+      trap: by-appearance
+    - value: '0'
+      feedback: At \(x = -4\) the slopes are 48 and 12, and \(m\) passes from one graph to the other.
+    - value: '3'
+      feedback: The two graphs meet at only two values of \(x\).
+  explanation:
+  - type: paragraph
+    text: \(x^{3} - 12x + 16 = (x - 2)^{2}(x + 4)\). At \(x = -4\) the larger function changes, with slopes 12 and 48. At \(x = 2\) the line only touches the cubic, so \(m\) stays smooth. So the answer is \(1\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s33
+- id: bc-u2-differentiability-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(g\) is continuous at \(x = 2\) but not differentiable there, and \(g(2) = 5\). Let \(f(x) = (x - 2) g(x)\).
+  - type: paragraph
+    text: What can be said about \(f'(2)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It is 5.
+      feedback: The quotient \(\frac{f(2 + h) - f(2)}{h}\) equals \(g(2 + h)\), which goes to 5.
+    - id: b
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: It does not exist, because \(g'(2)\) does not.
+      feedback: The product rule does not apply, and the definition still gives a limit.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: It is 0.
+      feedback: The factor \(x - 2\) is 0 at 2, but the derivative of \(x - 2\) is 1.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: It cannot be found without a formula for \(g\).
+      feedback: Only the value \(g(2)\) and continuity are needed.
+  explanation:
+  - type: paragraph
+    text: \(\frac{f(2 + h) - f(2)}{h} = \frac{h \, g(2 + h)}{h} = g(2 + h)\), and continuity gives the limit \(g(2) = 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s34
+- id: bc-u2-differentiability-s35
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(g\) is differentiable for all \(x\). Let \(f(x) = g(|x|)\).
+  - type: paragraph
+    text: When is \(f\) differentiable at \(x = 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Exactly when \(g(0) = 0\)
+      feedback: Adding a constant to \(g\) does not change its slopes.
+    - id: b
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: Exactly when \(g'(0) > 0\)
+      feedback: Then the slopes \(-g'(0)\) and \(g'(0)\) differ.
+    - id: c
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: Always, because \(g\) is differentiable
+      feedback: \(|x|\) is not differentiable at 0, and \(g(x) = x\) shows it.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Exactly when \(g'(0) = 0\)
+      feedback: The slopes of \(f\) at 0 are \(-g'(0)\) and \(g'(0)\).
+  explanation:
+  - type: paragraph
+    text: For \(x > 0\), \(f(x) = g(x)\), and for \(x < 0\), \(f(x) = g(-x)\). The one-sided slopes are \(g'(0)\) and \(-g'(0)\), equal only when \(g'(0) = 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u2-differentiability-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is differentiable for all \(x \ne 2\), and \(f'(x)\) approaches 4 from both sides of 2.
+  - type: paragraph
+    text: Which extra fact makes it certain that \(f'(2) = 4\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: \(f\) is defined at \(x = 2\).
+      feedback: A value off the curve, such as a jump, leaves no derivative.
+    - id: b
+      correct: false
+      trap: assumed-more
+      content:
+      - type: paragraph
+        text: \(f'\) is increasing on each side of 2.
+      feedback: A jump in \(f\) can happen with any increasing \(f'\).
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) is continuous at \(x = 2\).
+      feedback: Then the slopes of nearby chords are slopes of the curve, so they approach 4.
+    - id: d
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: \(f(2) = 4\).
+      feedback: The value of \(f\) at 2 need not agree with its limit.
+  explanation:
+  - type: paragraph
+    text: Slopes can approach 4 on both sides while \(f\) jumps at 2, so \(f\) need not be differentiable. If \(f\) is continuous at 2, then \(f'(2)\) equals the limit of \(f'\), which is 4.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u2-differentiability-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = \begin{cases} x^{p} & x > 0 \\ 0 & x \le 0 \end{cases}\), where \(p\) is a positive constant.
+  - type: paragraph
+    text: Which describes all \(p\) for which \(f\) is differentiable at \(x = 0\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: All \(p > 0\)
+      feedback: Every \(p > 0\) gives continuity, but not equal slopes.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(p > 1\)
+      feedback: The right-hand quotient \(h^{p - 1}\) goes to 0, matching the left side.
+    - id: c
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: \(p \ge 1\)
+      feedback: At \(p = 1\) the slopes are 0 and 1.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(p \ge 2\)
+      feedback: \(p = \frac{3}{2}\) works too, since \(h^{\frac{1}{2}}\) goes to 0.
+  explanation:
+  - type: paragraph
+    text: The quotient from the right is \(\frac{h^{p}}{h} = h^{p - 1}\), and from the left it is 0. They agree when \(h^{p - 1} \to 0\), that is, when \(p > 1\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s37
+- id: bc-u2-differentiability-s38
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these limits, if it exists, guarantees that \(f\) is continuous at \(x = 5\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\lim_{h \to 0} \frac{f(5 + h) - f(5)}{h}\)
+      feedback: This limit is the derivative at 5.
+    - id: b
+      correct: false
+      trap: assumed-more
+      content:
+      - type: paragraph
+        text: \(\lim_{h \to 0} \frac{f(5 + h) - f(5 - h)}{2h}\)
+      feedback: 'This never uses \(f(5)\): it is 0 for any even function about 5, even with a jump in value there.'
+    - id: c
+      correct: false
+      trap: continuity-skipped
+      content:
+      - type: paragraph
+        text: \(\lim_{x \to 5} f(x)\)
+      feedback: A limit can differ from \(f(5)\).
+    - id: d
+      correct: false
+      trap: one-side
+      content:
+      - type: paragraph
+        text: \(\lim_{h \to 0^{+}} \frac{f(5 + h) - f(5)}{h}\)
+      feedback: A right-hand derivative says nothing about the left side.
+  explanation:
+  - type: paragraph
+    text: The quotient with \(f(5)\) in it exists only if \(f(5 + h) - f(5)\) goes to 0 from both sides. The symmetric quotient can exist while \(f(5)\) is wrong.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u2-differentiability-s39
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/squared.svg
+    sha256: e55478205b2960c9612349c890dad6d5e511b7bbc9557c1bef073d637417f7f0
+    alt: Graph of f made of straight segments with four corners, two of them on the x-axis.
+    long_description: 'The graph of f is made of straight segments: from (0, 1) to (1, 0), closed at its left end; from (1, 0) to (3, 2); from (3, 2) to (5, 0); from (5, 0) to (6, 3); from (6, 3) to (7, 2), closed at its right end.'
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph of \(f\) has corners at \(x = 1\), \(3\), \(5\) and \(6\). Let \(q(x) = (f(x))^{2}\). At which of these four values is \(q\) differentiable?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(x = 1\) and \(x = 5\) only
+      feedback: 'There \(f = 0\), so both one-sided slopes \(2 f f''\) of \(q\) are 0.'
+    - id: b
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: At \(x = 3\) and \(x = 6\) only
+      feedback: 'This has it the wrong way round: where \(f \ne 0\) the two slopes \(2 f f''\) still differ.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: At none of the four
+      feedback: 'A corner of \(f\) need not stay: where \(f = 0\) the slope of \(q\) is 0 from both sides.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: At all of the four
+      feedback: 'Squaring does not remove a corner where \(f \ne 0\).'
+  explanation:
+  - type: paragraph
+    text: \(q'(x) = 2 f(x) f'(x)\) on each side. At \(x = 1\) and \(x = 5\), \(f = 0\), so both one-sided slopes are 0. At 3 and 6, \(f \ne 0\) and the slopes differ.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s39
+- id: bc-u2-differentiability-s40
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: f(x) = \begin{cases} x + 2 & x < 1 \\ 3x & x \ge 1 \end{cases}
+  - type: paragraph
+    text: Which explains why \(f\) is not differentiable at \(x = 1\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) is not continuous at \(x = 1\).
+      feedback: Both pieces give 3 at \(x = 1\).
+    - id: b
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(f\) is given by two formulas.
+      feedback: Two formulas can join smoothly, so this decides nothing.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The one-sided slopes at 1 are 1 and 3.
+      feedback: The two pieces meet, with a corner.
+    - id: d
+      correct: false
+      trap: by-appearance
+      content:
+      - type: paragraph
+        text: \(f(1)\) comes from the second formula only.
+      feedback: Which piece gives the value does not matter once the pieces meet.
+  explanation:
+  - type: paragraph
+    text: Both formulas give 3 at \(x = 1\), so \(f\) is continuous. The slopes 1 and 3 differ, so there is a corner.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u2_differentiability:s40

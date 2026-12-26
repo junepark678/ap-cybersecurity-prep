@@ -35,6 +35,115 @@ worked:
       - do: [{type: paragraph, text: 'Set them equal: \(k + 1 = 8 - k\).'}]
         why: 'Continuity asks for equal values, not equal slopes.'
     answer: [{type: paragraph, text: '\(k = \frac{7}{2}\)'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Is \(f(x) = \frac{x}{x^{2} + 1}\) continuous for all real \(x\)?
+  - type: paragraph
+    text: 1. No, it breaks at \(x = -1\).
+  - type: paragraph
+    text: 2. Yes, the bottom is never 0.
+  - type: paragraph
+    text: 3. No, it breaks at \(x = 0\).
+  - type: paragraph
+    text: 4. No, it breaks at \(x = 1\).
+  steps:
+  - do:
+    - type: paragraph
+      text: A quotient of polynomials breaks only where the bottom is 0.
+    why: Look at the bottom.
+  - do:
+    - type: paragraph
+      text: \(x^{2} + 1 \ge 1\), and a zero top is no break. So the second choice.
+    why: A zero on top is a value of 0.
+  - do:
+    - type: paragraph
+      text: 'No point of the line is a break, so the choices naming \(x = -1\), \(x = 0\) or \(x = 1\) are wrong: the bottom is 2, 1 and 2 there.'
+    why: Test the named points in the bottom.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(f(x) = x + k\) for \(x < 0\), \(f(x) = x^{2} + 1\) for \(0 \le x < 2\), and \(f(x) = kx\) for \(x \ge 2\). Which describes the constants \(k\) for which \(f\) is continuous for all \(x\)?
+  - type: paragraph
+    text: 1. \(k = 1\) only
+  - type: paragraph
+    text: 2. \(k = \frac{5}{2}\) only
+  - type: paragraph
+    text: 3. No value of \(k\)
+  - type: paragraph
+    text: 4. \(k = 1\) and \(k = \frac{5}{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: At \(x = 0\) the pieces agree only if \(k = 1\).
+    why: Look at the first joint.
+  - do:
+    - type: paragraph
+      text: At \(x = 2\) they agree only if \(2k = 5\), that is \(k = \frac{5}{2}\). One \(k\) cannot be both, so the third choice.
+    why: Both joints must hold with the same constant.
+  - do:
+    - type: paragraph
+      text: \(k = 1\) mends only the first joint, \(k = \frac{5}{2}\) only the second, and listing both treats them as separate answers for one function.
+    why: A choice of constant is one choice for the whole line.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(f\) has a jump at 0 from \(-1\) to 1, and \(f(0) = 1\). Which function is continuous at 0?
+  - type: paragraph
+    text: 1. \(f(x) + x\)
+  - type: paragraph
+    text: 2. \(2 f(x)\)
+  - type: paragraph
+    text: 3. \(f(x) - 1\)
+  - type: paragraph
+    text: 4. \(f(x)^{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Squaring turns both \(-1\) and 1 into 1, and \(f(0)^{2} = 1\).
+    why: A function of a jumping function can lose the jump.
+  - do:
+    - type: paragraph
+      text: Adding, doubling or shifting keeps a jump. So the fourth choice.
+    why: These do not make two different values equal.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(g(x) = \sqrt{x^{2} - 4x + c}\). Which describes all constants \(c\) for which \(g\) is continuous on the whole real line?
+  - type: paragraph
+    text: 1. \(c \ge 4\)
+  - type: paragraph
+    text: 2. \(c > 4\)
+  - type: paragraph
+    text: 3. \(c \le 4\)
+  - type: paragraph
+    text: 4. Every \(c\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The inside is \((x - 2)^{2} + c - 4\).
+    why: Find the least value of the inside.
+  - do:
+    - type: paragraph
+      text: It is never negative when \(c \ge 4\); equality is fine under a root. So the first choice.
+    why: A root allows 0.
+  - do:
+    - type: paragraph
+      text: \(c > 4\) works too but leaves out \(c = 4\); \(c \le 4\) makes the inside negative near 2 when \(c < 4\); and not every \(c\) works.
+    why: Compare each set with the least value of the inside.
+  answer:
+  - type: paragraph
+    text: The first choice.
 traps:
   - id: match-values
     wrong: 'At a joint, set the slopes of the two pieces equal, or some other quantity.'

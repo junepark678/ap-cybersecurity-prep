@@ -101,3 +101,61 @@ reviews:
   note: 'level: easy; Derivative definition for sin x at pi has h->0 and numerator sin(pi+h)-sin(pi);
     reread C. Question values: sin(x), a=pi.'
   ruling: null
+- item: bc-u2-definition-s07
+  rev: 1
+  hash: ae1ac0e34c23e89216270fed77d23dc6d2848c2e605d217ac48dae401171ce28
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; limits use h ne 0, where canceling h makes the expressions equal.'
+  ruling: null
+- item: bc-u2-definition-s10
+  rev: 1
+  hash: 5145b6c28ecfb4456d77803197c2dfba1fdf64fa92d9f921385c7599b1cba675
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; factor the quotient into the difference quotient with step h^2 times h, giving
+    f\u2032(a)h and limit 0.'
+  ruling: null
+- item: bc-u2-definition-s05
+  rev: 1
+  hash: f9ed5f0ce0046eca69d96046d8ecf7ac1cbe778c5b51fd097b890ea4ff826342
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the quotient is the secant slope from x=2 to x=4, exactly the line through B and
+    C.'
+  ruling: null
+- item: bc-u2-definition-s06
+  rev: 1
+  hash: 5616617cb37e4a32485f3f6c38b2bc426b6590a91e8103ede7a4f12e0b0a5b78
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the symmetric numerator is approximately 2h f′(3), so dividing by h gives 2f′(3),
+    which need not equal f′(3).'
+  ruling: null
+- item: bc-u2-definition-s08
+  rev: 1
+  hash: ccd85bcfd277560f488aa3940417ed2d96a288dc643a998170ed58bfd1433125
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; x=4+h makes h=x-4 and sends h→0 to x→4.'
+  ruling: null
+- item: bc-u2-definition-s15
+  rev: 1
+  hash: 2fbb41ead854c39e1ccd0047d1dbcaa78a33cc2c136cde1b9da778a8ed359fa4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; rationalizing the denominator contributes the factor sqrt(x)+sqrt(a), tending
+    to 2sqrt(a).'
+  ruling: null

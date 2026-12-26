@@ -105,3 +105,529 @@ items:
         text: 'Continuity at 5 is the single equation \(\lim_{x \to 5} f(x) = f(5)\). Each other statement leaves one of its parts open.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: bc-u1-continuity-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown.
+    - type: figure
+      src: figures/ends.svg
+      sha256: 92bcbe47e06da7a7d5f8fcf6cf849d0bc72b3e6fb63ea620c078207f46719213
+      alt: Graph of f in three pieces with jumps at x = 1 and x = 3.
+      long_description: 'The graph of f is made of straight segments: from (−1, 1) to (1, 2), closed at its left end and open at its right end; from (1, 3) to (3, 3), closed at its left end and closed at its right end; from (3, 1) to (5, 2), open at its left end and closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: On which of these intervals is \(f\) continuous?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: value-not-compared
+        content:
+        - type: paragraph
+          text: \(-1 < x \le 1\)
+        feedback: At 1 the value \(f(1) = 3\) is not where the left piece arrives.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(1 \le x \le 3\)
+        feedback: The filled dots belong to this piece at both ends.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(-1 < x < 3\)
+        feedback: This interval crosses the jump at 1.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(-1 < x \le 3\)
+        feedback: This crosses the jump at 1, and ends on the value 3 where nothing jumps back.
+    explanation:
+    - type: paragraph
+      text: On \([1, 3]\) the graph is one unbroken segment that includes both ends.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_continuity:s05
+  - id: bc-u1-continuity-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(\sqrt{x}\) is called continuous on \(0 \le x \le 4\), although \(\lim_{x \to 0} \sqrt{x}\) from both sides does not exist. Why is this correct?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: At the endpoint 0, only the limit from inside the interval is asked for.
+        feedback: \(\lim_{x \to 0^{+}} \sqrt{x} = 0 = \sqrt{0}\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The limit from the left is 0 as well, so both one-sided limits agree.
+        feedback: \(\sqrt{x}\) is not defined for \(x < 0\).
+      - id: c
+        correct: false
+        trap: value-not-compared
+        content:
+        - type: paragraph
+          text: The limit from the left is not needed, since having the value 0 at 0 is enough.
+        feedback: A value can stand apart from the graph.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The limit from the left is not needed, because endpoints are never checked.
+        feedback: They are checked from one side.
+    explanation:
+    - type: paragraph
+      text: Continuity on a closed interval uses one-sided limits at its ends.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-continuity-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which of these functions is continuous for all real \(x\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: zero-of-bottom
+        content:
+        - type: paragraph
+          text: \(\frac{1}{e^{x} - 1}\)
+        feedback: The bottom is 0 at 0.
+      - id: b
+        correct: false
+        trap: zero-of-bottom
+        content:
+        - type: paragraph
+          text: \(\frac{1}{x^{2} - 4}\)
+        feedback: The bottom is 0 at \(\pm 2\).
+      - id: c
+        correct: false
+        trap: zero-of-bottom
+        content:
+        - type: paragraph
+          text: \(\tan x\)
+        feedback: It is not defined at \(\frac{\pi}{2}\).
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(e^{|x|}\)
+        feedback: \(|x|\) is continuous everywhere, and so is the exponential of it.
+    explanation:
+    - type: paragraph
+      text: A composite of functions that are continuous everywhere is continuous everywhere.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-continuity-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives limits and values of \(f\) at three points.
+    - type: table
+      columns:
+      - \(a\)
+      - '1'
+      - '2'
+      - '3'
+      rows:
+      - - \(\lim_{x \to a^{-}} f(x)\)
+        - '5'
+        - '4'
+        - '7'
+      - - \(f(a)\)
+        - '5'
+        - '6'
+        - '2'
+      - - \(\lim_{x \to a^{+}} f(x)\)
+        - '5'
+        - '4'
+        - '7'
+    - type: paragraph
+      text: At which point can \(f\) be made continuous by changing its value to 4?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 1\)
+        feedback: There the function is continuous already.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 3\)
+        feedback: Both sides approach 7 there, so the new value would have to be 7.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x = 2\)
+        feedback: Both sides approach 4 and only the value differs.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: At none of them
+        feedback: At 2 both limits are 4.
+    explanation:
+    - type: paragraph
+      text: A removable discontinuity has equal one-sided limits. At 2 they are 4 and \(f(2) = 6\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_continuity:s08
+  - id: bc-u1-continuity-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: f(x) = \begin{cases} x^{2} & x \le k \\ 5x - 6 & x > k \end{cases}
+    - type: paragraph
+      text: What is the sum of the squares of all values of \(k\) for which \(f\) is continuous for all \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '13'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '25'
+        feedback: This squares the sum of the two values. Square each, then add.
+      - value: '4'
+        feedback: There are two values of \(k\), and both count.
+    explanation:
+    - type: paragraph
+      text: 'The pieces must meet at \(k\): \(k^{2} = 5k - 6\), so \(k = 2\) or \(k = 3\), and \(4 + 9 = 13\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_continuity:s09
+  - id: bc-u1-continuity-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: f(x) = \begin{cases} x^{2} & x < 1 \\ 2x - 1 & x \ge 1 \end{cases}
+    - type: paragraph
+      text: Which shows that \(f\) is continuous at \(x = 1\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Both one-sided limits at 1 are 1, and \(f(1) = 1\).
+        feedback: These are the three things to compare.
+      - id: b
+        correct: false
+        trap: value-not-compared
+        content:
+        - type: paragraph
+          text: Each piece is a polynomial, so each piece is continuous.
+        feedback: Two continuous pieces can still leave a jump between them.
+      - id: c
+        correct: false
+        trap: match-values
+        content:
+        - type: paragraph
+          text: Each piece is a polynomial with slope 2 at \(x = 1\), so the pieces fit.
+        feedback: Slopes say nothing about whether the pieces meet.
+      - id: d
+        correct: false
+        trap: value-not-compared
+        content:
+        - type: paragraph
+          text: Each piece is a polynomial, and \(f(1) = 1\) comes from the second one.
+        feedback: The first piece must also arrive at 1.
+    explanation:
+    - type: paragraph
+      text: Continuity at a point compares both one-sided limits with the value.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-continuity-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown. Let \(g(x) = \frac{1}{f(x) - 2}\).
+    - type: figure
+      src: figures/level.svg
+      sha256: bc431d956b32c5ea5544383147271b68337a11f2e496a6d487540b8123f7ac24
+      alt: Graph of f in three segments with a jump at x = 4.
+      long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 2), closed at its left end and closed at its right end; from (2, 2) to (4, 3), open at its right end; from (4, 1) to (6, 3), closed at its left end and closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: At how many points of \(0 < x < 6\) is \(g\) discontinuous?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        feedback: This counts only the jump of \(f\). \(g\) also breaks where the bottom is 0.
+        trap: zero-of-bottom
+      - value: '2'
+        feedback: \(f(x) = 2\) at two points, and \(f\) also jumps.
+        trap: zero-of-bottom
+    explanation:
+    - type: paragraph
+      text: \(g\) breaks where \(f(x) = 2\), at \(x = 2\) and \(x = 5\), and where \(f\) jumps, at \(x = 4\). So the answer is \(3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_continuity:s11
+  - id: bc-u1-continuity-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown, and \(h(x) = f(x^{2})\) for \(-2 < x < 2\).
+    - type: figure
+      src: figures/inner-jump.svg
+      sha256: 269b35826e108d00d8466e8f00a3eb210495910fbccbe2ce1a1f8ffab3f6fa69
+      alt: Graph of f with a jump at x = 1.
+      long_description: 'The graph of f is made of straight segments: from (0, 1) to (1, 2), closed at its left end and open at its right end; from (1, 4) to (4, 3), closed at its left end and closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: At which values of \(x\) is \(h\) discontinuous?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 1\) only
+        feedback: \((-1)^{2}\) is also 1.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 0\) only
+        feedback: \(h(x) = f(x^{2})\) approaches \(f(0)\) from the right on both sides of 0.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x = -1\) and \(x = 1\)
+        feedback: \(x^{2}\) passes 1 at both.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: At no point
+        feedback: \(f\) jumps at 1, and \(x^{2}\) crosses 1.
+    explanation:
+    - type: paragraph
+      text: '\(h\) breaks where the inner value crosses the jump of \(f\): where \(x^{2} = 1\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-continuity-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For how many integers \(k\) is \(f(x) = \frac{1}{x^{2} + kx + 25}\) continuous for all real \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '19'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '21'
+        feedback: At \(k = \pm 10\) the bottom has a zero.
+      - value: '9'
+        feedback: Negative values of \(k\) count too, and so does 0.
+    explanation:
+    - type: paragraph
+      text: The bottom has no real zero when \(k^{2} - 100 < 0\), so \(k = -9, \ldots, 9\). So the answer is \(19\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_continuity:s13
+  - id: bc-u1-continuity-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is continuous at 2 and \(g\) is not continuous at 2. Which is true of \(f + g\) at 2, and why?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 'It is not continuous: otherwise \(g = (f + g) - f\) would be continuous.'
+        feedback: A difference of continuous functions is continuous.
+      - id: b
+        correct: false
+        trap: jumps-can-cancel
+        content:
+        - type: paragraph
+          text: It can be continuous, because a jump of \(g\) can be cancelled by \(f\).
+        feedback: \(f\) has no jump at 2 to cancel it with.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: It is continuous, because \(f\) is.
+        feedback: One continuous term is not enough.
+      - id: d
+        correct: false
+        trap: jumps-can-cancel
+        content:
+        - type: paragraph
+          text: It is not continuous, because a sum is continuous only if both terms are.
+        feedback: Two jumps can cancel, so the reason is wrong.
+    explanation:
+    - type: paragraph
+      text: If \(f + g\) were continuous at 2, then so would be \((f + g) - f = g\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-continuity-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is continuous for all real \(x\), and \(f(4) = 7\).
+    - type: math-display
+      tex: \lim_{x \to 3} \left(x f\left(\frac{x^{2} - 9}{x - 3} - 2\right) + x\right)
+    - type: paragraph
+      text: What is this limit?
+    answer:
+      kind: numeric
+      accept:
+      - '24'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '15'
+        feedback: 'This stops at the limit of the inside, 4. \(f\) still has to be applied: \(3 f(4) + 3\).'
+      - value: '32'
+        feedback: Both factors \(x\) go to 3, not to 4.
+      - value: '10'
+        feedback: The factor \(x\) goes to 3 and multiplies \(f(4)\).
+    explanation:
+    - type: paragraph
+      text: The inside goes to \(6 - 2 = 4\), and \(f\) is continuous, so the limit is \(3 f(4) + 3 = 24\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_continuity:s15

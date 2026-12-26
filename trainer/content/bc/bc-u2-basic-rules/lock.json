@@ -19,6 +19,46 @@
   "bc-u2-basic-rules-s05": {
    "hash": "12d29763e239453e9a3377ceec4691273190a8b2364c1fa79456d1aa6ab03777",
    "rev": 1
+  },
+  "bc-u2-basic-rules-s06": {
+   "hash": "33ca56fdd0355cc909d47bd1d58db4431d30cd6f34464bc506dd92e564a72b3a",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s07": {
+   "hash": "a59941b2974ffcc01b48d3aeeb93bd31f01e859e9e43bc9635bff6abcc8d86cd",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s08": {
+   "hash": "2a536207f02195e6a72569a7719396352eb23d75547978a02e7bd42cbe4806ed",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s09": {
+   "hash": "5c11c70677acc689967919668ad448047214f98df398247f7d32e1c9abb9f882",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s10": {
+   "hash": "7886e97d8120ef6540408051dc8cb754a1ca84d22eeccd6783b8df5bb30c5a1c",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s11": {
+   "hash": "a5d42e6cdfcc7fccdb170632c171519e872eda4c2aef915d236b50a0fc13779d",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s12": {
+   "hash": "b1c022828f347978294184b0c310f14242e9b1973d4fe11f8502fa5a4ceb48ef",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s13": {
+   "hash": "68d9fbf9763d18a4202e5d144fb6df8d6df5b8621f89fa93f86f97bb0d9e0e40",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s14": {
+   "hash": "f652ec7cf584bbd7d7007787d5032d57e3995dd1298832b410451933b7966393",
+   "rev": 1
+  },
+  "bc-u2-basic-rules-s15": {
+   "hash": "176fb7a14c1420ae3290ad91ad5a47c1830915bf672c96d45e8a91632c0e22cd",
+   "rev": 1
   }
  },
  "schema_version": 1,

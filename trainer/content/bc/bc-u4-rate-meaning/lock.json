@@ -47,6 +47,118 @@
   "bc-u4-rate-meaning-s12": {
    "hash": "3d0de938e68dca047b288ef82a70f9f7678fc2bc4c9e15912da1953198fe750d",
    "rev": 1
+  },
+  "bc-u4-rate-meaning-s13": {
+   "hash": "b7f79dc22f1545134f7ac0ea7012f55e8e71625d2fdf52cb52abbb6f9191403e",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s14": {
+   "hash": "b6782cb0ba60ac0f382b94cf3bfac97fed030cac213e543d94ea57a5d6dfb0ef",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s15": {
+   "hash": "361a7271da72d469a2e3a306045d6495a1d207cdc57aa414dad41ccc3ecf3292",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s16": {
+   "hash": "01188f4881aaf346c29fb6efbcef462e91c11cca0580f18cb0aa3de5add20944",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s17": {
+   "hash": "1300bd205242233d545894cb263b5295fb49cb423bda46baf9100478b0f1f88c",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s18": {
+   "hash": "28448979669c93669a89cfea5db8ba6442d32b3cb2ebb5f3060453fa6fd3f5eb",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s19": {
+   "hash": "9f94a7559a096545a2d9d1b3f91ffa30433d95dcfac5d9c7a2f1bfa7515a7d51",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s20": {
+   "hash": "dbbca677c5306ed1ca3aaed1c7707a2ea6eb60e2cfe314f462891298fe50c12b",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s21": {
+   "hash": "060f6f596a77d2046a1805e3bbc185054d5f3102c35b6d419f8637b45b9ecce9",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s22": {
+   "hash": "f043b7350f4038b0c32647323cd7a0db38019b657b1ad67cb6620c97d559e350",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s23": {
+   "hash": "9691ec46182dfd309b56d4f11511a85a1294d87a14cacf1308f5cc2a02828f15",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s24": {
+   "hash": "cf7ba7f3c93a99074cba640144ea1fe580fecfc15ee5e8c57d3fcbb3e44d024d",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s25": {
+   "hash": "63d1c70e88d72f4cd6b16b07b0c0adcc2390d4fa8780ef51b6cc562f8471151c",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s26": {
+   "hash": "2b65eed0de4f5a6d904e35e43235e15dd485aff2ea2a3f85b99758d597330324",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s27": {
+   "hash": "a18e0b03f50bd9b107cc75822f72217c8d4430002f3ac5ee2cb6765465cdee5a",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s28": {
+   "hash": "b76067c91cb0f9f725bad2d08b970b56ae20ccce68eeca528149eb739ed02d2c",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s29": {
+   "hash": "9c1cea164d7e634f88a608285e4e9d6343e43905e75299f180b74df854269392",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s30": {
+   "hash": "cab1d9a02d28c24601431cf80776fd673b33bb2a5d83fdea4cb26969e2aac96f",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s31": {
+   "hash": "fbb1a93da69e08a1c89f650e7d759de253edfecba03b57618d5e9f68584d5945",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s32": {
+   "hash": "91867c47cf0c209210e69a1401f4eb0f778686b39396ab3a743d96b1c14bc928",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s33": {
+   "hash": "d6e72906db87ca7e3ee683e7fbe27c377320d71a1ab48dcfbb68da41d85a9c52",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s34": {
+   "hash": "563ba427e0d2751082189436ced6f1f488e6d8c37d5fae39d3a67dfa8e2f5eb2",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s35": {
+   "hash": "f8d7054cb32eb5dd1e3e9e7fdf7ac7d524c4ce21c5ed5b4e97d5fc09009e31bb",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s36": {
+   "hash": "fdcc54a1eab2aed006ce870100d8ef006ad97d90bda754a403a515322842615d",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s37": {
+   "hash": "c452e66081d6b6bb64dc903d027cab183950ef1e9cd174c10a0fbe7a84882dda",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s38": {
+   "hash": "a6d0444b38ac7beb6e80c65054cafe115a9cd921ad2e219e08b10281020c6954",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s39": {
+   "hash": "16baf8c1007c0795d27554ed3c2f86994da4154c08457d6b98e74cbced177bd6",
+   "rev": 1
+  },
+  "bc-u4-rate-meaning-s40": {
+   "hash": "dd04383c49732d3631ce5253cdff2faecb522058174b61aa61ce5b4bca9b62d9",
+   "rev": 1
   }
  },
  "schema_version": 1,

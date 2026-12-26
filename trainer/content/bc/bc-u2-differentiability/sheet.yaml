@@ -31,6 +31,107 @@ worked:
       - do: [{type: paragraph, text: 'So \(g''(2)\) does not exist, although the slope is 1 everywhere nearby.'}]
         why: 'The quotient \(\frac{g(2 + h) - 5}{h}\) grows without bound.'
     answer: [{type: paragraph, text: 'No.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Let \(f(x) = |x| + x^{2}\). Which is \(f'(3)\)?
+  - type: paragraph
+    text: 1. 7
+  - type: paragraph
+    text: 2. 5
+  - type: paragraph
+    text: 3. It does not exist, because of the absolute value.
+  - type: paragraph
+    text: 4. 6
+  steps:
+  - do:
+    - type: paragraph
+      text: Near 3, \(x\) is positive, so \(|x| = x\) and \(f(x) = x + x^{2}\).
+    why: An absolute value only matters where its inside changes sign.
+  - do:
+    - type: paragraph
+      text: \(f'(x) = 1 + 2x\), so \(f'(3) = 7\). The first choice. The second takes \(-1 + 2x\), the third looks at the whole function, and the fourth forgets \(|x|\).
+    why: Test the point asked for, not the formula's look.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(f\) is differentiable at 2 with \(f(2) = 1\) and \(f'(2) = 4\). Let \(g(x) = f(x)\) for \(x \le 2\) and \(g(x) = 4x - 7\) for \(x > 2\). Which is true of \(g\) at 2?
+  - type: paragraph
+    text: 1. It is not continuous, because \(g\) changes formula.
+  - type: paragraph
+    text: 2. It is differentiable, with \(g'(2) = 4\).
+  - type: paragraph
+    text: 3. It is continuous but not differentiable.
+  - type: paragraph
+    text: 4. It cannot be decided without \(f\).
+  steps:
+  - do:
+    - type: paragraph
+      text: The line gives \(4 \cdot 2 - 7 = 1 = f(2)\), so there is no break.
+    why: Check the values first.
+  - do:
+    - type: paragraph
+      text: The slopes are \(f'(2) = 4\) and 4, so \(g'(2) = 4\). The second choice. The first and third are wrong, and the fourth asks for more than is needed.
+    why: A tangent line continues a curve smoothly.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Let \(g(x) = x|x|\). Which describes \(g\) at \(x = 0\)?
+  - type: paragraph
+    text: 1. \(g'(0)\) does not exist.
+  - type: paragraph
+    text: 2. \(g''(0) = 0\).
+  - type: paragraph
+    text: 3. \(g'(0) = 0\), and \(g''(0)\) does not exist.
+  - type: paragraph
+    text: 4. \(g'(0) = 0\), and \(g''(0) = 2\).
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g(x) = x^{2}\) for \(x \ge 0\) and \(-x^{2}\) for \(x < 0\), so \(g'(x) = 2|x|\). Then \(g'(0) = 0\).
+    why: Differentiate each side, then check the join.
+  - do:
+    - type: paragraph
+      text: \(2|x|\) has slopes \(-2\) and 2 at 0, so \(g''(0)\) does not exist. The third choice. The first stops at the absolute value, the second averages the two slopes, and the fourth takes one side.
+    why: A function can be differentiable once but not twice.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which describes all constants \(c\) for which \(f(x) = |x^{2} - c|\) is differentiable for every \(x\)?
+  - type: paragraph
+    text: 1. \(c = 0\)
+  - type: paragraph
+    text: 2. \(c < 0\)
+  - type: paragraph
+    text: 3. Every constant \(c\)
+  - type: paragraph
+    text: 4. \(c \le 0\)
+  steps:
+  - do:
+    - type: paragraph
+      text: If \(c < 0\), then \(x^{2} - c > 0\) everywhere and \(f(x) = x^{2} - c\).
+    why: An inside that never changes sign leaves no corner.
+  - do:
+    - type: paragraph
+      text: If \(c = 0\), then \(f(x) = x^{2}\). If \(c > 0\), the inside changes sign at \(\pm\sqrt{c}\) with slope \(\pm 2\sqrt{c}\), which makes corners.
+    why: A corner needs a sign change with a slope that is not 0.
+  - do:
+    - type: paragraph
+      text: 'So the answer is \(c \le 0\): the fourth choice. The first two each drop one case, and the third forgets the corners.'
+    why: Test the three cases of the sign of \(c\).
+  answer:
+  - type: paragraph
+    text: The fourth choice.
 traps:
   - id: assumed-more
     wrong: 'Take more from a fact than it gives, such as a continuous derivative, or a limit from one table entry.'

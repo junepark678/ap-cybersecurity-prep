@@ -81,3 +81,518 @@ items:
         text: 'So the surface grows at \(10 \cdot \frac{1}{4} = 2.5\) square feet per minute.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u4_related_rates:s03'}
+  - id: bc-u4-related-rates-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Two cars drive toward a crossing on roads at right angles. Car \(A\) is \(x\) and car \(B\) is \(y\) from the crossing, and \(s\) is the distance between them. Before either arrives, which of \(\frac{dx}{dt}\), \(\frac{dy}{dt}\) and \(\frac{ds}{dt}\) are negative?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: rate-sign
+        content:
+        - type: paragraph
+          text: Only \(\frac{dx}{dt}\) and \(\frac{dy}{dt}\)
+        feedback: With both cars nearer, \(s\) shrinks too.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: All three
+        feedback: All three distances are shrinking.
+      - id: c
+        correct: false
+        trap: rate-sign
+        content:
+        - type: paragraph
+          text: None of them
+        feedback: A shrinking distance has a negative rate.
+      - id: d
+        correct: false
+        trap: rate-sign
+        content:
+        - type: paragraph
+          text: Only \(\frac{ds}{dt}\)
+        feedback: Each car gets nearer to the crossing.
+    explanation:
+    - type: paragraph
+      text: A rate is negative when the quantity decreases.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u4-related-rates-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a related rates problem, why are the measured values put in only after differentiating?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Because a quantity that changes is not a constant, and putting in its value first would freeze it.
+        feedback: Its rate would be lost.
+      - id: b
+        correct: false
+        trap: numbers-before-rates
+        content:
+        - type: paragraph
+          text: Because putting numbers in first would make the derivative much harder to work out.
+        feedback: They would make it easier and wrong.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Because the given rates hold only at that moment, while the measured values hold all the time.
+        feedback: The values belong to that moment too. What changes has to stay a letter until the relation is differentiated.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Because no number may be put in before differentiating, not even a fixed length.
+        feedback: A fixed length is a constant and may go in at once. Only what changes has to stay a letter.
+    explanation:
+    - type: paragraph
+      text: Differentiate the relation for every time, then use the moment.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u4-related-rates-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A shop's weekly revenue is \(R = p q\), where \(p\) is the price in dollars and \(q\) the number sold each week. Now \(p = 8\) and \(q = 500\), the price rises by \(\frac{1}{2}\) dollar per week and sales fall by 40 per week each week. Which describes \(R\) now?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: rate-sign
+        content:
+        - type: paragraph
+          text: It is rising by 570 dollars per week each week.
+        feedback: Sales fall, so their term is \(8 \cdot (-40) = -320\), not \(+320\).
+      - id: b
+        correct: false
+        trap: wrong-relation
+        content:
+        - type: paragraph
+          text: It is falling by 20 dollars per week each week.
+        feedback: 'This multiplies the two rates: \(\frac{1}{2} \cdot (-40)\).'
+      - id: c
+        correct: false
+        trap: rate-factor-missing
+        content:
+        - type: paragraph
+          text: It is rising by 250 dollars per week each week.
+        feedback: The second term of the product is missing.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: It is falling by 70 dollars per week each week.
+        feedback: \(\frac{dR}{dt} = 500 \cdot \frac{1}{2} + 8 \cdot (-40) = -70\).
+    explanation:
+    - type: paragraph
+      text: Differentiate the product.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s06
+  - id: bc-u4-related-rates-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Water runs into a basin at \(6\) cubic meters per minute and leaks out at \(1\) cubic meter per minute. The table gives the area \(A(h)\) of the water surface, in square meters, at depth \(h\) meters.
+    - type: table
+      columns:
+      - \(h\)
+      - '1'
+      - '2'
+      - '3'
+      rows:
+      - - \(A(h)\)
+        - '4'
+        - '8'
+        - '12'
+    - type: paragraph
+      text: How fast, in meters per minute, is the depth rising when \(h = 2\)?
+    answer:
+      kind: numeric
+      accept:
+      - 5/8
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 3/4
+        feedback: The leak takes away 1 cubic meter per minute.
+        trap: wrong-relation
+      - value: '40'
+        feedback: \(\frac{dV}{dt} = A(h) \frac{dh}{dt}\), so divide.
+        trap: wrong-relation
+    explanation:
+    - type: paragraph
+      text: \(\frac{dV}{dt} = 6 - 1 = 5\), so \(\frac{dh}{dt} = \frac{5}{8}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s07
+  - id: bc-u4-related-rates-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A ladder 10 feet long slides down a wall. Its foot moves out at 2 feet per second. How fast, in square feet per second, is the area of the triangle under the ladder changing when the foot is 6 feet out?
+    answer:
+      kind: numeric
+      accept:
+      - 7/2
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: -7/2
+        feedback: Here the base grows faster than the height shrinks, so the area grows.
+        trap: rate-sign
+      - value: '8'
+        feedback: The second term of the product is missing.
+        trap: rate-factor-missing
+    explanation:
+    - type: paragraph
+      text: The height is 8 and falls at \(\frac{3}{2}\), so \(\frac{dA}{dt} = \frac{1}{2}(2 \cdot 8 - 6 \cdot \frac{3}{2}) = \frac{7}{2}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s08
+  - id: bc-u4-related-rates-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A searchlight at \(L\) is \(5\) km from the point \(N\) of a straight shore nearest to it, and it turns at \(3\) radians per minute.
+    - type: figure
+      src: figures/searchlight.svg
+      sha256: 53e917ef029c645e50e6ebea394c3caa79a3c9a0df4d82879b17acb880691ebc
+      alt: Triangle with the light L above the point N of the shore and the spot S along it.
+      long_description: A solid segment runs down from L to N, labeled 5 km. A solid segment runs right from N to S, labeled shore. A solid segment runs down and right from L to S, labeled θ.
+      caption: Not to scale. θ is the angle at L.
+    - type: paragraph
+      text: How fast, in km per minute, does the lit spot \(S\) move along the shore when \(\theta = \frac{\pi}{4}\)?
+    answer:
+      kind: numeric
+      accept:
+      - '30'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '15'
+        feedback: \(\frac{d}{d\theta} \tan\theta = \sec^{2}\theta = 2\) at \(\frac{\pi}{4}\).
+        trap: rate-factor-missing
+      - value: '10'
+        feedback: The turning rate must multiply.
+        trap: rate-factor-missing
+    explanation:
+    - type: paragraph
+      text: With \(x = NS = 5 \tan\theta\), \(\frac{dx}{dt} = 5 \sec^{2}\theta \cdot 3 = 30\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s09
+  - id: bc-u4-related-rates-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Water runs at a constant rate into a cone that stands on its point. Why does the depth rise more and more slowly?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-relation
+        content:
+        - type: paragraph
+          text: The inflow slows down as the cone fills.
+        feedback: The inflow is constant.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The pressure of the water pushes back.
+        feedback: Depth and volume are linked by geometry only.
+      - id: c
+        correct: false
+        trap: rate-factor-missing
+        content:
+        - type: paragraph
+          text: The volume of water in the cone grows ever more slowly, since there is less room left.
+        feedback: The volume grows at the constant rate.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: The water surface widens as the depth grows, so each unit of volume adds less depth.
+        feedback: \(\frac{dV}{dt} = A \frac{dh}{dt}\) with \(A\) growing.
+    explanation:
+    - type: paragraph
+      text: A wider surface needs more water per unit of height.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u4-related-rates-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph shows the radius \(r\), in centimeters, of a circle over time \(t\), in seconds.
+    - type: figure
+      src: figures/radius.svg
+      sha256: 6b3107f5c2607e1a7ff2c4b57815ae0a0da754cceee452339da1d448a1836b12
+      alt: Graph of the radius against time.
+      long_description: 'The graph of r is made of straight segments: from (0, 1) to (2, 5), closed at its left end; from (2, 5) to (6, 5), closed at its right end.'
+      caption: The radius r against the time t.
+    - type: paragraph
+      text: At \(t = 1\) the area grows at \(k \pi\) square centimeters per second. What is \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '6'
+        feedback: 'One factor is missing: \(\frac{dA}{dt} = 2\pi r \frac{dr}{dt}\), with \(r = 3\) and \(\frac{dr}{dt} = 2\).'
+        trap: rate-factor-missing
+      - value: '9'
+        feedback: This is \(r^{2}\).
+        trap: wrong-relation
+    explanation:
+    - type: paragraph
+      text: \(r = 3\) and \(r' = 2\), so \(k = 2 \cdot 3 \cdot 2\). So the answer is \(12\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s11
+  - id: bc-u4-related-rates-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A cone-shaped funnel, point down, is 6 cm high with a top radius of 3 cm. It drains into a cylindrical jar of radius 5 cm. When the water in the funnel is 4 cm deep, its depth falls at 2 cm per second. How fast, in cm per second, does the level in the jar rise?
+    answer:
+      kind: numeric
+      accept:
+      - 8/25
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '2'
+        feedback: The jar is wider than the water surface in the funnel.
+        trap: wrong-relation
+      - value: 18/25
+        feedback: The funnel's water radius at depth 4 is 2, not the top radius 3.
+        trap: numbers-before-rates
+    explanation:
+    - type: paragraph
+      text: The water radius is 2, so the funnel loses \(\pi \cdot 4 \cdot 2 = 8\pi\), and \(25\pi \frac{dh}{dt} = 8\pi\). So the answer is \(\frac{8}{25}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s12
+  - id: bc-u4-related-rates-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A ball drops from \(64\) feet, with height \(64 - 16t^{2}\). A lamp \(64\) feet high stands \(20\) feet from the path of the ball, level with its start.
+    - type: figure
+      src: figures/lamp-and-ball.svg
+      sha256: a5ed74726221cfdb6fb919d807ce9a45adcbd5e03988b5aed90bf172b1963c7f
+      alt: The lamp L at the top of a post, the path of the ball from A down to the ground, the ball B and its shadow S.
+      long_description: A solid segment runs up from O to L, labeled 64 ft. A dashed segment runs right from L to A, labeled 20 ft. A dashed segment runs down from B to P, labeled path. A solid segment runs down and right from L to B. A solid segment runs down and right from B to S, labeled light. A solid segment runs right from O to S.
+      caption: Not to scale. A is where the ball starts, B the ball and S its shadow.
+    - type: paragraph
+      text: At what speed, in feet per second, does the ball's shadow move on the ground at \(t = 1\)?
+    answer:
+      kind: numeric
+      accept:
+      - '160'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '32'
+        feedback: That is the speed of the ball itself.
+        trap: wrong-relation
+      - value: '80'
+        feedback: The shadow is at \(\frac{20 \cdot 64}{64 - y}\), which is \(\frac{80}{t^{2}}\).
+        trap: rate-factor-missing
+    explanation:
+    - type: paragraph
+      text: The shadow is \(x = \frac{20 \cdot 64}{16 t^{2}} = \frac{80}{t^{2}}\) feet from the lamp post, so \(\lvert x' \rvert = \frac{160}{t^{3}}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s13
+  - id: bc-u4-related-rates-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A cylinder has radius \(r\) and height \(h\), with \(r\) growing and \(h\) shrinking so that \(\frac{dh}{dt} = -\frac{dr}{dt}\). At what value of \(\frac{r}{h}\) is its volume not changing?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        feedback: 'Differentiate both factors of \(r^{2} h\): \(2 r r'' h\) and \(r^{2} h''\).'
+        trap: rate-factor-missing
+      - value: 1/2
+        feedback: The ratio is upside down.
+        trap: wrong-relation
+    explanation:
+    - type: paragraph
+      text: \(V' = \pi r (2h - r) r' = 0\) when \(r = 2h\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s14
+  - id: bc-u4-related-rates-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph shows the floor of a pool from the side, with \(x\) and the height \(h\) in meters. The pool is 8 meters wide, measured at right angles to this view, and water is pumped in at 24 cubic meters per minute.
+    - type: figure
+      src: figures/pool.svg
+      sha256: 0eb6b035301d358adaac07d54bb5607e9c724aaee18df93bbfc709a4ba8f0aed
+      alt: Pool floor rising from the deep end.
+      long_description: 'The graph of h is made of straight segments: from (0, 0) to (6, 3), closed at its left end; from (6, 3) to (10, 3), closed at its right end.'
+      caption: The floor of the pool, seen from the side.
+    - type: paragraph
+      text: The bottom at \(x = 0\) is the lowest point, and the floor rises to the flat shelf at height 3 for \(x \ge 6\). How fast, in meters per minute, does the depth above the lowest point rise when it is 2 meters?
+    answer:
+      kind: numeric
+      accept:
+      - 3/4
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 3/10
+        feedback: The water surface at this depth is 4 meters long, not 10.
+        trap: wrong-relation
+      - value: 3/2
+        feedback: 'The cross-section of the water is a triangle: \(V = 8 h^{2}\).'
+        trap: rate-factor-missing
+    explanation:
+    - type: paragraph
+      text: At depth \(h\) the surface is \(2h\) long, so \(V = 8 h^{2}\) and \(V' = 16 h h' = 24\). So the answer is \(\frac{3}{4}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u4_related_rates:s15

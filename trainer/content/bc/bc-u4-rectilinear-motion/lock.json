@@ -27,6 +27,38 @@
   "bc-u4-rectilinear-motion-s07": {
    "hash": "d247c965cdf6c12523f97e90690f8665ce18c17aaa6374791b55f3a3ef2a4688",
    "rev": 1
+  },
+  "bc-u4-rectilinear-motion-s08": {
+   "hash": "5c81a188789a3c54787adf6e5e4534d6847fa0cc09b81c831993fb192bc370c8",
+   "rev": 1
+  },
+  "bc-u4-rectilinear-motion-s09": {
+   "hash": "86ceda6258407b13659dcd1017c4663479fcdbd6587c8c646a2f13000970766d",
+   "rev": 1
+  },
+  "bc-u4-rectilinear-motion-s10": {
+   "hash": "b1180e009ada6775f3f6d4cecb7484755b089c58814986ecddc7438b6b8a8303",
+   "rev": 1
+  },
+  "bc-u4-rectilinear-motion-s11": {
+   "hash": "a9c52d3898bd132a90a506ac6ce6f82c74eb710841feaa9cc66697a16bdd8659",
+   "rev": 1
+  },
+  "bc-u4-rectilinear-motion-s12": {
+   "hash": "4520544c4482d75cc1a175203f3d012f9b4eda54e82f6833030e6fc73ea11b04",
+   "rev": 1
+  },
+  "bc-u4-rectilinear-motion-s13": {
+   "hash": "be9989b7541299311a8606000e6e0d368b830056aba92f99367ff2e071c5fc43",
+   "rev": 1
+  },
+  "bc-u4-rectilinear-motion-s14": {
+   "hash": "b13c758ba4a65b54563a68f095632b82f5edc924e1281f65e50200482097eb8a",
+   "rev": 1
+  },
+  "bc-u4-rectilinear-motion-s15": {
+   "hash": "a32ad303e04c204c72f81427f274e0c51ac2fd535c63d0f9ff8725bb10516242",
+   "rev": 1
   }
  },
  "schema_version": 1,

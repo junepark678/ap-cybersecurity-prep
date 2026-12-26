@@ -109,3 +109,42 @@ reviews:
   note: 'level: medium; Bounds tend to -3/2 and -1/2, so a limit is not forced but if it exists lies between;
     reread C. Question values: x->infinity, bounds (-3x+4)/(2x+4) and (-x^2-9)/(2x^2+4).'
   ruling: null
+- item: bc-u1-squeeze-s08
+  rev: 1
+  hash: 8ea89198647775203b7a2340fa3615388417c5895f59330183cb27165ebf3769
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; multiplication by negative x reverses the inequalities, giving bounds -|x| and
+    |x|; option C.'
+  ruling: null
+- item: bc-u1-squeeze-s09
+  rev: 1
+  hash: 2d55bf94a332d219193a6bd7a43bcb0ad0ecfbfb4467ad65790cc8478a761aee
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the constant bounds -1 and 1 have different limits, so they do not squeeze to one
+    value; option D.'
+  ruling: null
+- item: bc-u1-squeeze-s12
+  rev: 1
+  hash: 889c2463df068ab01d62b4f6e8e64c3035dbc858fddf1d6569046efd70ebeb8f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; sin(x degrees)=sin(πx/180), so the limit is π/180; option C.'
+  ruling: null
+- item: bc-u1-squeeze-s13
+  rev: 1
+  hash: d77be105c2a05b43db1f816407be1ade60996c6d9c17d78ff99afda257b3ac8c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the inner argument has magnitude at most x², hence the numerator divided by x tends
+    to 0; option C.'
+  ruling: null

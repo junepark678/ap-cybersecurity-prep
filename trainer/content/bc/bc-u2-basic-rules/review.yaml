@@ -127,3 +127,21 @@ reviews:
   agrees: true
   note: 'level: easy; 3·10ˣ differentiates to 3·10ˣ ln 10 and 3x² to 6x (C).'
   ruling: null
+- item: bc-u2-basic-rules-s06
+  rev: 1
+  hash: adb9779e0182aecc6b6bcb88c4c25c88b3f323cfefc014a04a0f05050d695ad7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; e^2 is a fixed number independent of x, so its derivative is zero.'
+  ruling: null
+- item: bc-u2-basic-rules-s10
+  rev: 1
+  hash: 6c1e896e403ce6c477af65d6a608b73b77c62328bb6c001b73525370438a633a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the power rule differentiates powers of the variable base, while here x is the exponent.'
+  ruling: null
