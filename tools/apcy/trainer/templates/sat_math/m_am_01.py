@@ -5,8 +5,8 @@ function and the vertex from vertex form (easy); a least or greatest value, a ve
 and the constant that a zero fixes (medium); and a value found through the symmetry of a parabola
 or through its intercepts (hard). ``t2`` is about models: an exponential model in words and a value
 after some periods (easy); a rule for a table and the top of a thrown object's path (medium); and a
-period given in one unit with time in another, or an exponential function through two points two
-steps apart (hard).
+temperature that closes on the temperature of the room, or an exponential function through two
+points two steps apart (hard).
 
 Why the hard forms are hard, each by the first reading that fails or the two ideas it joins:
 
@@ -14,14 +14,15 @@ Why the hard forms are hard, each by the first reading that fails or the two ide
   the two equal values give the axis, and the axis gives one constant.
 * ``_from_intercepts``: taking the leading coefficient as 1 is the first reading and is wrong;
   the y-intercept fixes it, and the x-intercepts give the axis.
-* ``_time_unit``: the period goes straight into the exponent at first reading, but it is in
-  another unit than t.
+* ``_toward_room``: the ratio of the two temperatures is taken for the factor at first reading,
+  but the factor belongs to the difference from the temperature of the room.
 * ``_two_points``: the ratio of the two values is taken for the factor of one step, but the two
   points are two steps apart.
 
 ``draw`` starts from the answer. The solvers go the other way: a parabola is fitted to three exact
 values of the printed function, a model is compared with the story at several times, and an
-exponential function is searched for through the printed points.
+exponential function is searched for through the printed points. A temperature is followed one
+period at a time.
 """
 
 from __future__ import annotations
@@ -29,10 +30,12 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from fractions import Fraction
+from functools import cache
 from random import Random
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
+    COUNT,
     Choices,
     Draft,
     Option,
@@ -48,6 +51,7 @@ from apcy.trainer.templates.sat_math import _common as c
 
 SKILL = "sat-m-am-01"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
+T2_VERSION = 2
 
 
 def _quadratic(a: int, b: int, constant: int) -> str:
@@ -678,115 +682,109 @@ def _top(rng: Random) -> Draft:
 
 # -- t2, hard ----------------------------------------------------------------------
 
-# (what the function gives, the unit of t, what doubles, the unit of the answer, the exponent,
-# its numbers): "rate" prints k in the exponent kt, "period" prints m in the exponent t/m.
-SCENES = (
-    (
-        r"The function \(f\) gives the number of bacteria on a sponge \(t\) hours after it is "
-        "washed.",
-        "hour",
-        "the number of bacteria",
-        "minute",
-        "rate",
-        (2, 3, 4, 6),
-    ),
-    (
-        r"The function \(f\) gives the mass, in grams, of a yeast sample \(t\) hours after it is "
-        "set out.",
-        "hour",
-        "the mass",
-        "minute",
-        "period",
-        (2, 3, 4),
-    ),
-    (
-        r"The function \(f\) gives the number of insects in a field \(t\) weeks after they are "
-        "first counted.",
-        "week",
-        "the number of insects",
-        "day",
-        "period",
-        (2, 3, 4, 5),
-    ),
-    (
-        r"The function \(f\) gives the area, in square meters, that water lilies cover on a lake "
-        r"\(t\) days after they are planted.",
-        "day",
-        "the area",
-        "week",
-        "period",
-        (14, 21, 28, 35),
-    ),
-    (
-        r"The function \(f\) gives the value, in dollars, of an investment \(t\) months after it "
-        "is made.",
-        "month",
-        "the value",
-        "year",
-        "period",
-        (96, 108, 120, 144),
-    ),
-    (
-        r"The function \(f\) gives the number of readers of a newsletter \(t\) years after it "
-        "starts.",
-        "year",
-        "the number of readers",
-        "month",
-        "rate",
-        (2, 3, 4),
-    ),
+# (the story, whether the thing cools, the temperatures it can start at)
+BODIES = (
+    ("A bowl of soup is set down in a room", True, (70, 95)),
+    ("A cup of tea is set down in a room", True, (70, 95)),
+    ("A loaf of bread is taken out of an oven into a room", True, (60, 95)),
+    ("A bottle of juice is taken out of a refrigerator into a room", False, (2, 8)),
+    ("A carton of milk is taken out of a refrigerator into a room", False, (2, 8)),
 )
-# each unit of time in minutes, with months of 30 days and years of 12 months
-MINUTES = {"minute": 1, "hour": 60, "day": 1440, "week": 10080, "month": 43200, "year": 518400}
-PERIOD = r"What is the value of \(n\)?"
+LATER = r"What is the temperature, in degrees Celsius, after # minutes?"
+# (the factor, how many periods). A factor of one half after two periods would put the key halfway
+# between two printed temperatures.
+STEPS = (
+    (Fraction(1, 2), 3),
+    (Fraction(1, 3), 2),
+    (Fraction(2, 3), 2),
+    (Fraction(3, 4), 2),
+    (Fraction(4, 5), 2),
+    (Fraction(2, 3), 3),
+)
 
 
-def _time_unit(rng: Random) -> Draft:
-    """The function is printed, and how long one doubling takes is asked in another unit."""
-    story, unit, noun, asked, kind, numbers = rng.choice(SCENES)
-    factor, verb, naming = rng.choice(((2, "doubles", "doubling"), (3, "triples", "tripling")))
-    number = rng.choice(numbers)
-    a = rng.randint(2, 40) * 10
-    period = Fraction(1, number) if kind == "rate" else Fraction(number)  # in units of t
-    per = Fraction(MINUTES[unit], MINUTES[asked])  # how many asked units make one unit of t
-    key = period * per
-    exponent = f"{number}t" if kind == "rate" else rf"\frac{{t}}{{{number}}}"
-    one = (
-        rf"one {naming} takes \(\frac{{1}}{{{number}}}\) of a {unit}"
-        if kind == "rate"
-        else f"one {naming} takes {number} {unit}s"
-    )
+def _toward_room(rng: Random) -> Draft:
+    """The difference from the room's temperature, not the temperature, is what shrinks."""
+    body, cools, (low, high) = rng.choice(BODIES)
+    ratio, n = rng.choice(STEPS)
+    room, start = rng.randint(16, 26), rng.randint(low, high)
+    way = 1 if cools else -1
+    gap = way * (start - room)
+    part = ratio.denominator**n
+    if gap % part:
+        raise Reject("whole temperatures")
+    middle = int(room + way * gap * ratio)
+    key = int(room + way * gap * ratio**n)
+    period = rng.choice((4, 5, 6, 8, 10))
+    printed = (room, start, middle, period, n * period)
+    # One sum or difference of two printed numbers must not give the key.
+    plain = {a + sign * b for a in printed for b in printed for sign in (1, -1)}
+    if key in plain or key in printed:
+        raise Reject("a temperature that can be told")
+    drop = abs(middle - room)
+    lost = Fraction(gap - drop, gap)
     slips = [
         (
-            number,
-            f"{number} is the coefficient of t: that many periods pass in each {unit}."
-            if kind == "rate"
-            else f"This is the period in {unit}s. The question asks for {asked}s.",
-            "period",
+            Fraction(middle**n, start ** (n - 1)),
+            f"This multiplies the temperature by {middle}/{start} each time. The factor belongs "
+            f"to the difference from {room}, not to the temperature.",
         ),
         (
-            number * per if kind == "rate" else period / per,
-            "The exponent counts periods, so a period is the change in t that raises it by 1."
-            if kind == "rate"
-            else f"The change from {unit}s to {asked}s goes the other way.",
-            "period",
+            abs(key - room),
+            f"This is the difference from the room's temperature after {n * period} minutes, not "
+            "the temperature.",
+            "asked",
+        ),
+        (
+            room + way * gap * lost**n,
+            "This takes the part of the difference that is lost as the factor. The factor is the "
+            f"part that is left, {drop}/{gap}.",
+            "model",
+        ),
+        (
+            room + way * gap * ratio ** (n - 1),
+            f"This is the temperature after {(n - 1) * period} minutes. {n * period} minutes are "
+            f"{n} periods of {period} minutes.",
         ),
     ]
+    steady = start - n * (start - middle)
+    if way * (steady - room) > 0:  # past the room's temperature nobody would believe it
+        slips.insert(
+            2,
+            (
+                steady,
+                "This takes off or adds the same number of degrees each time. The difference is "
+                "multiplied by a factor, so the steps get smaller.",
+                "model",
+            ),
+        )
+    change = "warmer" if cools else "colder"
+    factor = f"{ratio.numerator}/{ratio.denominator}"
+    left = key - room if cools else room - key
+    sign = "+" if cools else "-"
     return Draft(
         stem=[
-            paragraph(story),
-            math(rf"f(t) = {a} \cdot {factor}^{{{exponent}}}", display=True),
-            paragraph(rf"According to this model, {noun} {verb} every \(n\) {asked}s."),
-            paragraph(PERIOD),
+            paragraph(
+                f"{body} that stays at {room}°C. The difference between its temperature and the "
+                f"room's temperature is multiplied by the same factor every {period} minutes."
+            ),
+            paragraph(f"It is at {start}°C at first and at {middle}°C after {period} minutes."),
+            paragraph(LATER.replace("#", str(n * period))),
         ],
         answer=c.typed(key, slips),
         explanation=[
             paragraph(
-                f"The exponent grows by 1 for each period, so {one}. In {asked}s that is "
-                f"{mathwrite.number(key)}."
+                f"It starts {gap} degrees {change} than the room, and after {period} minutes it is "
+                f"{abs(middle - room)} degrees {change}, so the factor is {factor}. "
+                f"{n * period} minutes are {n} periods:"
+            ),
+            math(
+                rf"{gap} \cdot \left(\frac{{{ratio.numerator}}}{{{ratio.denominator}}}\right)"
+                rf"^{{{n}}} = {left}, \quad {room} {sign} {left} = {key}",
+                display=True,
             ),
         ],
-        identity=f"unit {noun} {a} {factor} {number}",
+        identity=f"toward {room} {start} {middle} {n}",
     )
 
 
@@ -843,11 +841,26 @@ def _two_points(rng: Random) -> Draft:
 T2 = {
     "easy": (_growth_model, _after_periods),
     "medium": (_table_rule, _top),
-    "hard": (_time_unit, _two_points),
+    "hard": (_toward_room, _two_points),
 }
 
 
+@cache
+def _starts(level: str) -> dict:
+    """The states in which the build hands t2 its variants, each with the variant's number."""
+    seeds = (f"{SKILL}/t2{level}/{T2_VERSION}/{n}" for n in range(1, COUNT + 1))
+    return {Random(seed).getstate(): number for number, seed in enumerate(seeds, 1)}
+
+
+def _first_stream(level: str, rng: Random) -> None:
+    """The build seeds a variant with the template's version. Seed it as version 1 did, so that
+    the forms that did not change since then print as they did."""
+    if number := _starts(level).get(rng.getstate()):
+        rng.seed(f"{SKILL}/t2{level}/1/{number}")
+
+
 def draw_models(rng: Random, level: str) -> Draft:
+    _first_stream(level, rng)
     return c.drawn(T2[level], rng)
 
 
@@ -1049,32 +1062,32 @@ def _solve_growth(q: Printed) -> list[str]:
     return _judge_models(q, Fraction(start), 1 + way * Fraction(int(percent), 100), Fraction(1))
 
 
-def _solve_time_unit(q: Printed) -> Fraction:
-    """The times are tried until one has doubled or tripled the amount at the start."""
-    stories = "|".join(re.escape(row[0]) for row in SCENES)
-    nouns = "|".join(row[2] for row in SCENES)
-    _expect(
-        q,
-        stories,
-        rf"According to this model, (?:{nouns}) (?:doubles|triples) every \\\(n\\\) [a-z]+s\.",
-        re.escape(PERIOD),
+def _solve_toward_room(q: Printed) -> Fraction:
+    """The temperature is followed one period at a time: each takes the difference from the room's
+    temperature in the same proportion as the first one did."""
+    bodies = "|".join(re.escape(row[0]) for row in BODIES)
+    _expect(q, r".+", r".+", re.escape(LATER).replace(re.escape("#"), r"\d+"))
+    room, period = map(
+        int,
+        re.fullmatch(
+            rf"(?:{bodies}) that stays at (\d+)°C\. The difference between its temperature and "
+            r"the room's temperature is multiplied by the same factor every (\d+) minutes\.",
+            q.stem[0]["text"],
+        ).groups(),
     )
-    unit = re.search(r"\\\(t\\\) (\w+?)s after", q.stem[0]["text"])[1]
-    verb, asked = re.search(
-        r"(doubles|triples) every \\\(n\\\) (\w+?)s\.", q.stem[2]["text"]
-    ).groups()
-    expression = _right_side(q.stem[1]["tex"])
-    wanted = {"doubles": 2, "triples": 3}[verb] * c.value(expression, t=0)
-
-    def reaches(t: Fraction) -> bool:
-        try:
-            return c.value(expression, t=t) == wanted
-        except mathread.ReadError:  # a power that is not a fraction
-            return False
-
-    times = {Fraction(n, d) for d in range(1, 7) for n in range(1, 151)}
-    (period,) = [t for t in times if reaches(t)]
-    return period * MINUTES[unit] / MINUTES[asked]
+    start, middle, after = map(
+        int,
+        re.fullmatch(
+            r"It is at (\d+)°C at first and at (\d+)°C after (\d+) minutes\.", q.stem[1]["text"]
+        ).groups(),
+    )
+    minutes = int(re.search(r"after (\d+) minutes\?", q.stem[-1]["text"])[1])
+    if after != period or minutes % period or not (start - middle) * (middle - room) > 0:
+        raise ValueError("a temperature that does not close on the room's")
+    at = Fraction(start)
+    for _ in range(minutes // period):
+        at = room + (at - room) * Fraction(middle - room, start - room)
+    return at
 
 
 def _solve_periods(q: Printed) -> Fraction:
@@ -1131,8 +1144,8 @@ def solve_models(q: Printed):
         return _solve_table(q)
     if text == DEFINES:
         return _solve_growth(q)
-    if text == PERIOD:
-        return _solve_time_unit(q)
+    if re.fullmatch(re.escape(LATER).replace(re.escape("#"), r"\d+"), text):
+        return _solve_toward_room(q)
     if text.startswith(("How many will there be", "How many milligrams are left")):
         return _solve_periods(q)
     if "greatest height" in text:
@@ -1152,7 +1165,7 @@ TEMPLATES = [
     ),
     Template(
         "t2",
-        1,
+        T2_VERSION,
         ("easy", "medium", "hard"),
         draw_models,
         solve_models,
