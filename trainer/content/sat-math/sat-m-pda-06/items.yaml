@@ -344,13 +344,13 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: An estimate, from 80 members drawn at random, of the share of all who bank by phone
+          text: The share of all 5,000 members who bank by phone, judged from 80 drawn at random
         feedback: A figure for the whole group, worked out from a part of it, has a margin.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: How many of those 80 drawn members say that they bank by phone
+          text: The count of members, among the 80 drawn at random, who say they bank by phone
         trap: wrong-subject
         feedback: This counts what the 80 said. Nothing is estimated.
       - id: c
@@ -363,7 +363,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The share of the 80 drawn members with a savings account, from its records
+          text: Out of the 80 members picked by chance, the share with a savings account, from its records
         trap: wrong-subject
         feedback: This is a fact about the 80 alone, read from the records.
     explanation:
@@ -542,9 +542,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The claim is now proven, since 90 seconds is inside the range of means.
+          text: A true mean of 96 seconds is plausible, so the claim is not.
         trap: exact-value
-        feedback: A value inside the range is possible. So are many others.
+        feedback: Both 96 and 90 are plausible. One plausible value does not rule out another.
       - id: d
         correct: false
         content:
@@ -587,9 +587,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: It is plausible that 69% to 73% of all adults agree, as the margin says.
+          text: It is plausible that 69% to 73% of the site's readers agree, as the margin says.
         trap: wrong-subject
-        feedback: That would hold for a random sample. These readers chose to vote.
+        feedback: That would need readers drawn at random. The voters chose to vote.
       - id: c
         correct: false
         content:
@@ -644,9 +644,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The share who hold a passport has risen by 3 points between the surveys.
+          text: Chance alone cannot produce a 3-point gap between two random samples of 400.
         trap: ignore-overlap
-        feedback: A gap this small between two samples can come from chance alone.
+        feedback: Two random samples often differ by this much. 55% lies between 47% and 57%.
       - id: d
         correct: false
         content:
@@ -897,7 +897,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Adults of Birch County, too, plausibly have a share from 26% to 34%.
+          text: Adults of Birch County plausibly have a share from 26% to 34%.
         feedback: No adult of Birch County could be drawn.
       - id: c
         correct: false
@@ -1112,8 +1112,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: A shipment mean above 9,500 hours is the only plausible kind.
-        feedback: Values from 9,200 up are plausible, so the mean need not pass 9,500.
+          text: A mean life above 9,700 hours is quite plausible for its lamps.
+        feedback: The plausible means stop at 9,600 hours.
       - id: d
         correct: false
         content:
@@ -1443,9 +1443,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Certainly the whole country's figure is within 4 drivers of the 45% that was found.
+          text: It is plausible that the whole country's figure is within 4 drivers of the 45% found.
         trap: margin-misused
-        feedback: The margin is in percentage points, and it gives no certain range.
+        feedback: The margin is 4 percentage points of all the drivers, not 4 drivers.
     explanation:
     - type: paragraph
       text: The range holds the plausible values for the whole population.
@@ -1521,7 +1521,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: 3% of the workers who were asked gave a wrong answer.
+          text: About 3% of the workers who were asked may have given a wrong answer.
         feedback: A margin of error is not a count of mistakes.
       - id: c
         correct: false
@@ -2598,9 +2598,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Exactly 8.5% of the containers in the port are damaged.
-        trap: exact-value
-        feedback: Averaging two estimates gives another estimate, not an exact share.
+          text: The two weeks cannot be compared, since they may not have checked the same containers.
+        feedback: Both are random samples of the same containers, so their estimates can be compared.
     explanation:
     - type: paragraph
       text: The difference of 1 point is inside the margin of error.

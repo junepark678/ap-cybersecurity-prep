@@ -1256,8 +1256,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: A good night's sleep lifts a student's mood and helps memory in class.
-        feedback: This ties two things together, but neither is breakfast or attendance.
+          text: A morning meal gives students the energy to get up and come to every class.
+        feedback: This says breakfast is the cause, which the question rules out.
     explanation:
     - type: paragraph
       text: A third factor tied to both can create a link.
@@ -1300,15 +1300,15 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Six stores are too few to show any link at all between staff and sales.
-        feedback: A link was seen. What is missing is a trial of added staff.
+          text: Six stores are too few, so watch a few hundred stores before deciding.
+        feedback: More stores would still only be watched. Watching does not show what added staff do.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Watching all six stores is enough to show what added staff would do.
+          text: The claim holds if the six stores were drawn at random from the whole chain.
         trap: size-fixes
-        feedback: Watching every store is still not the same as trying extra staff in one.
+        feedback: A random draw widens whom the link describes. It does not show that staff bring sales.
     explanation:
     - type: paragraph
       text: The data show an association. Adding staff was never tried as a treatment.
@@ -1658,9 +1658,9 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Cause can be shown, but only for the 500 who were asked.
+          text: Among the 500 asked it may show a link, though not beyond them, and no cause.
         trap: randomness-mixed
-        feedback: The sample was random, and nothing was assigned.
+        feedback: The 500 were drawn at random, so a link seen in them speaks for the state's nurses.
       - id: d
         correct: false
         content:

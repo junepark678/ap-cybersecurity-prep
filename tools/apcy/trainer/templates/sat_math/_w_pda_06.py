@@ -172,7 +172,8 @@ def _s29(q):
         {
             "The mean life of its lamps is plausibly more than 9,000 hours.": low > 9000,
             "Each one of the lamps in the shipment will last at least 9,200 hours of use.": False,
-            "A shipment mean above 9,500 hours is the only plausible kind.": low >= 9500,
+            "A mean life above 9,700 hours is quite plausible for its lamps.": mean + margin
+            >= 9700,
             "Its lamps average exactly 9,400 hours.": False,
         },
     )
@@ -275,8 +276,8 @@ def _s36(q):
     share, margin = n
     low, high = share - margin, share + margin
     plausible = f"Values from {low}% to {high}% are plausible for all drivers,"
-    sure = f"Certainly the whole country's figure is within {margin} drivers"
-    sure += f" of the {share}% that was found."
+    drivers = f"It is plausible that the whole country's figure is within {margin} drivers"
+    drivers += f" of the {share}% found."
     return statements(
         q,
         {
@@ -284,7 +285,7 @@ def _s36(q):
             f"The true percent for all drivers must lie from {low}% to {high}%.": False,
             f"Values from {low}% to {high}% are plausible for the drivers in the sample, "
             "but none is certain.": False,
-            sure: False,
+            drivers: False,
         },
     )
 
@@ -618,7 +619,8 @@ def _s61(q):
             usual: inside,
             newer: not inside,
             "Damage rose by 1 percentage point during the week.": not inside,
-            "Exactly 8.5% of the containers in the port are damaged.": False,
+            "The two weeks cannot be compared, since they may not have checked the same "
+            "containers.": False,
         },
     )
 
