@@ -331,9 +331,6 @@ def test_the_table_is_only_for_the_program_it_names(tree: Tree) -> None:
 @pytest.mark.parametrize(
     "rows",
     [
-        [("Which one is it?", "Which is it?"), ("Which of them is it?", "Which is it?")],
-        [("Does {x} hold?", "Is {x} true?"), ("Which one is it?", "Is that true?")],
-        [("Which {x} is it?", "Name the {x}.")] * 2,
         [("Does {x} show {y}?", "Is {y} shown by {x}?")],
         [("Does {x} hold?", "Does it hold?")],
     ],

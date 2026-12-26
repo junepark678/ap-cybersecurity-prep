@@ -37,7 +37,6 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
-from itertools import product
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -104,75 +103,36 @@ def blind_items(skill: Skill) -> list[Item]:
     return [*filter(needs_solve, skill.items), *chosen_variants(skill)]
 
 
-def _shapes(row: Any) -> list[tuple[str, str | None]]:
-    """The text a row's new line holds before and after its open part, for each listed word; the
-    second is None for a line without one. Refuses a row that could be read two ways."""
+def _line(row: Any) -> tuple[re.Pattern[str], str]:
+    """A row's new line as a pattern, beside its old line. Refuses a row whose lines differ in
+    their parts or whose new line could be cut in two ways."""
     if not isinstance(row, dict) or not {"old", "new"} <= set(row) <= {"old", "new", "words"}:
         raise ValueError("a row is {old, new, words}")
     old, new, words = row["old"], row["new"], row.get("words", {})
     names = PART.findall(new)
     if sorted(names) != sorted(set(PART.findall(old))) or len(names) != len(set(names)):
         raise ValueError(f"{new!r}: old and new must hold the same parts, each once")
-    open_parts = [name for name in names if name not in words]
-    if len(open_parts) > 1:
+    if len(set(names) - set(words)) > 1:
         raise ValueError(f"{new!r}: a part could be cut in two ways")
     for name, listed in words.items():
         if any(a != b and (b.startswith(a) or b.endswith(a)) for a in listed for b in listed):
             raise ValueError(f"{new!r}: a word of {name} begins or ends another")
     pieces = PART.split(new)
-    shapes = [(pieces[0], None)]
-    for name, literal in zip(pieces[1::2], pieces[2::2], strict=True):
-        if name in open_parts:
-            shapes = [(before, literal) for before, _ in shapes]
-            continue
-        shapes = [
-            (before + word + literal, None) if after is None else (before, after + word + literal)
-            for (before, after), word in product(shapes, words[name])
-        ]
-    return shapes
-
-
-def _same_line(one: tuple[str, str | None], other: tuple[str, str | None]) -> bool:
-    """Whether some finished line has both shapes."""
-    if one[1] is None:
-        one, other = other, one
-    (before, after), (start, end) = one, other
-    if after is None:
-        return before == start
-    if end is None:
-        return (
-            len(start) > len(before + after) and start.startswith(before) and start.endswith(after)
-        )
-    return (before.startswith(start) or start.startswith(before)) and (
-        after.endswith(end) or end.endswith(after)
-    )
-
-
-def _line(row: dict[str, Any]) -> tuple[re.Pattern[str], str]:
-    words, pieces = row.get("words", {}), PART.split(row["new"])
     pattern = re.escape(pieces[0])
     for name, literal in zip(pieces[1::2], pieces[2::2], strict=True):
         choice = "|".join(map(re.escape, words[name])) if name in words else ".+"
         pattern += f"(?P<{name}>{choice})" + re.escape(literal)
-    return re.compile(pattern), row["old"]
+    return re.compile(pattern), old
 
 
 def read_lines(path: Path) -> dict[str, Any]:
     """The table: its program, and for each of `LINE_LISTS` the new line's pattern beside the old
-    line. Raises ValueError or LoadError for a table that cannot be read one way only."""
+    line. Raises ValueError or LoadError for a table with a row that is refused."""
     data = read_yaml(path)
     if not isinstance(data, dict) or set(data) != {"schema_version", "program", *LINE_LISTS}:
         raise ValueError(f"expected {{schema_version, program, {', '.join(LINE_LISTS)}}}")
-    table: dict[str, Any] = {"program": data["program"]}
-    for part in LINE_LISTS:
-        seen: list[tuple[str, str | None]] = []
-        for row in data[part]:
-            shapes = _shapes(row)
-            if any(_same_line(shape, earlier) for shape in shapes for earlier in seen):
-                raise ValueError(f"{row['new']!r}: two rows give this line")
-            seen += shapes
-        table[part] = [_line(row) for row in data[part]]
-    return table
+    lines = {part: [_line(row) for row in data[part]] for part in LINE_LISTS}
+    return {"program": data["program"], **lines}
 
 
 def _lines(skill: Skill, report: Report | None = None) -> dict[str, Any] | None:
