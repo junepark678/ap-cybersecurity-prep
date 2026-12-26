@@ -609,25 +609,25 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'For a positive constant \(k\), the coefficient of \(x^{4}\) in the Maclaurin series for \(f(x) = \cos(kx)\) is \(\dfrac{2}{3}\).'
+      'text': 'For a positive constant \(k\), the coefficient of \(x^{4}\) in the Maclaurin series for \(f(x) = \cos(kx)\) is \(\dfrac{27}{8}\).'
     - 'type': 'paragraph'
       'text': 'What is \(k\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '2'
+      - '3'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '16'
+      - 'value': '81'
         'feedback': 'This is k⁴. Take the fourth root.'
-      - 'value': '1.682'
+      - 'value': '2.523'
         'trap': 'factorial'
         'feedback': 'This takes k⁴ over 12. The divisor is 4!, which is 24.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\dfrac{k^{4}}{4!} = \dfrac{2}{3}\) gives \(k^{4} = 16\).'
+      'text': '\(\dfrac{k^{4}}{4!} = \dfrac{27}{8}\) gives \(k^{4} = 81\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

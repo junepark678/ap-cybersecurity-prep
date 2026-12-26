@@ -352,30 +352,32 @@ items:
       'text': 'The figure shows part of a polar curve \(r = f(\theta)\) and the line tangent to it where \(\theta = \dfrac{\pi}{2}\).'
     - 'type': 'figure'
       'src': 'figures/tangent-axis.svg'
-      'sha256': '52d9305a2f073ae226d8c700ea348aa95a449d23aea3d5bd79e8f713ee2cc681'
+      'sha256': 'ebce5310bee509da1ce01a617a633d7931ec70bcf01abedb44e6a0672e699527'
       'alt': 'A polar curve crossing the positive y-axis, with the tangent line there.'
-      'long_description': 'A polar curve crosses the positive y-axis at (0, 4), where θ = π/2. The tangent line drawn there passes through (0, 4) and (8, 0).'
+      'long_description': 'A polar curve crosses the positive y-axis at (0, 4), where θ = π/2. The tangent line drawn there passes through (0, 4) and (12, 0).'
     - 'type': 'paragraph'
       'text': 'What is \(f''\left(\dfrac{\pi}{2}\right)\)?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or a decimal to three places.'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '2'
-      'tolerance': null
+      - '4/3'
+      'tolerance': '0.001'
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '-1/2'
+      - 'value': '-1/3'
         'trap': 'r-not-y'
         'feedback': 'This is the slope of the line, dy/dx. At π/2 it equals −f′/f.'
-      - 'value': '-2'
+      - 'value': '-4/3'
         'feedback': 'At π/2, dy/dx = f′/(−f). The minus sign belongs to dx/dθ.'
-      - 'value': '8'
+      - 'value': '12'
         'trap': 'upside-down'
-        'feedback': 'This is f′ = slope divided by f, upside down.'
+        'feedback': 'This divides f by the slope. Multiply them: f′ = −f · dy/dx.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'At \(\dfrac{\pi}{2}\), \(\dfrac{dy}{dx} = -\dfrac{f''}{f}\). The slope is \(-\dfrac{1}{2}\) and \(f = 4\), so \(f'' = 2\).'
+      'text': 'At \(\dfrac{\pi}{2}\), \(\dfrac{dy}{dx} = -\dfrac{f''}{f}\). The slope is \(-\dfrac{1}{3}\) and \(f = 4\), so \(f'' = \dfrac{4}{3}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

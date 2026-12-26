@@ -46,6 +46,6 @@ CHECKS = {
             "For a positive constant \\\\\\(k\\\\\\), the coefficient of \\\\\\(x\\^\\{4\\}\\\\\\) in the Maclaurin series for \\\\\\(f\\(x\\) = \\\\cos\\(kx\\)\\\\\\) is \\\\\\(\\\\dfrac\\{(-?\\d+(?:\\.\\d+)?)\\}\\{(-?\\d+(?:\\.\\d+)?)\\}\\\\\\)\\.",
             "What is \\\\\\(k\\\\\\)\\?",
         ],
-        lambda n, q: root(lambda k: diff(lambda x: mp.cos(k * x), 0, 4) / 24 - n[0] / n[1], 1, 3),
+        lambda n, q: root(lambda k: diff(lambda x: mp.cos(k * x), 0, 4) / 24 - n[0] / n[1], 1, 5),
     ),
 }

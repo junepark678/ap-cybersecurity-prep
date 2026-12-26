@@ -30,6 +30,7 @@ CHECKS = {
             "The figure shows part of a polar curve \\\\\\(r = f\\(\\\\theta\\)\\\\\\) and the line tangent to it where \\\\\\(\\\\theta = \\\\dfrac\\{\\\\pi\\}\\{2\\}\\\\\\)\\.",
             "A polar curve crosses the positive y\\-axis at \\(0, (-?\\d+(?:\\.\\d+)?)\\), where θ = π/2\\. The tangent line drawn there passes through \\(0, 4\\) and \\((-?\\d+(?:\\.\\d+)?), 0\\)\\.",
             "What is \\\\\\(f'\\\\left\\(\\\\dfrac\\{\\\\pi\\}\\{2\\}\\\\right\\)\\\\\\)\\?",
+            "Give a fraction or a decimal to three places\\.",
         ],
         lambda n, q: -((0 - n[0]) / n[1]) * n[0],
     ),

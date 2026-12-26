@@ -591,34 +591,34 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The graphs show \(r = f(\theta)\), solid, and \(r = g(\theta)\), dashed. Each function has the form \(a + b\cos\theta\).'
+      'text': 'The graphs show \(r = f(\theta)\), solid, and \(r = g(\theta)\), dashed. The function \(f\) has the form \(a + b\cos\theta\), and \(g\) is constant.'
     - 'type': 'figure'
       'src': 'figures/theta-r.svg'
-      'sha256': 'b11de23e42cd26a0237a68a0919d76aa2434e67622ee05cb9bc357476087defb'
+      'sha256': '3d8451d2fa0691915ece55562e051a454df93aa8c5f42bf2238a3007eb84392b'
       'alt': 'Graphs of r = f(θ) and r = g(θ) against θ from 0 to π. They cross at π/2.'
-      'long_description': 'Graphs with θ across. f, solid, falls from 5 at θ = 0 through 3 at θ = π/2 to 1 at θ = π. g, dashed, rises from 1 at θ = 0 through 3 at θ = π/2 to 5 at θ = π. Both are of the form a + b cos θ.'
+      'long_description': 'Graphs with θ across. f, solid, falls from 5 at θ = 0 through 3 at θ = π/2 to 1 at θ = π, and has the form a + b cos θ. g, dashed, is level at the height 3.'
     - 'type': 'paragraph'
       'text': 'What is the total area of the regions between the two polar curves for \(0 \le \theta \le \pi\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '24'
+      - '12'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '0'
+      - 'value': '3.142'
         'trap': 'wrong-region'
-        'feedback': 'Which curve is outer changes at π/2. One integral lets the two parts cancel.'
-      - 'value': '12'
-        'feedback': 'This is one of the two parts.'
-        'trap': 'wrong-region'
-      - 'value': '48'
+        'feedback': 'Which curve is outer changes at π/2. One integral lets parts of the two regions cancel.'
+      - 'value': '7.571'
+        'trap': 'missed-points'
+        'feedback': 'This is one of the two regions.'
+      - 'value': '24'
         'trap': 'wrong-limits'
         'feedback': 'This leaves out the factor one half.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(f = 3 + 2\cos\theta\) and \(g = 3 - 2\cos\theta\), so \(f^{2} - g^{2} = 24\cos\theta\). \(\dfrac{1}{2}\int_{0}^{\pi} |24\cos\theta| \, d\theta = 24\).'
+      'text': '\(f = 3 + 2\cos\theta\) and \(g = 3\), so \(f^{2} - g^{2} = 12\cos\theta + 4\cos^{2}\theta\), which changes sign at \(\dfrac{\pi}{2}\). The two areas are \(6 + \dfrac{\pi}{2}\) and \(6 - \dfrac{\pi}{2}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

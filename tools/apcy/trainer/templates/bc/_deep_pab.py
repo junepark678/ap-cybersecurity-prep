@@ -51,18 +51,12 @@ CHECKS = {
     ),
     "s14": asked(
         [
-            "The graphs show \\\\\\(r = f\\(\\\\theta\\)\\\\\\), solid, and \\\\\\(r = g\\(\\\\theta\\)\\\\\\), dashed\\. Each function has the form \\\\\\(a \\+ b\\\\cos\\\\theta\\\\\\)\\.",
-            "Graphs with θ across\\. f, solid, falls from (-?\\d+(?:\\.\\d+)?) at θ = 0 through (-?\\d+(?:\\.\\d+)?) at θ = π/2 to (-?\\d+(?:\\.\\d+)?) at θ = π\\. g, dashed, rises from (-?\\d+(?:\\.\\d+)?) at θ = 0 through 3 at θ = π/2 to (-?\\d+(?:\\.\\d+)?) at θ = π\\. Both are of the form a \\+ b cos θ\\.",
+            "The graphs show \\\\\\(r = f\\(\\\\theta\\)\\\\\\), solid, and \\\\\\(r = g\\(\\\\theta\\)\\\\\\), dashed\\. The function \\\\\\(f\\\\\\) has the form \\\\\\(a \\+ b\\\\cos\\\\theta\\\\\\), and \\\\\\(g\\\\\\) is constant\\.",
+            "Graphs with θ across\\. f, solid, falls from (-?\\d+(?:\\.\\d+)?) at θ = 0 through (-?\\d+(?:\\.\\d+)?) at θ = π/2 to (-?\\d+(?:\\.\\d+)?) at θ = π, and has the form a \\+ b cos θ\\. g, dashed, is level at the height (-?\\d+(?:\\.\\d+)?)\\.",
             "What is the total area of the regions between the two polar curves for \\\\\\(0 \\\\le \\\\theta \\\\le \\\\pi\\\\\\)\\?",
         ],
         lambda n, q: quad(
-            lambda t: (
-                abs(
-                    (n[1] + (n[0] - n[2]) / 2 * mp.cos(t)) ** 2
-                    - (n[1] - (n[4] - n[3]) / 2 * mp.cos(t)) ** 2
-                )
-                / 2
-            ),
+            lambda t: abs((n[1] + (n[0] - n[2]) / 2 * mp.cos(t)) ** 2 - n[3] ** 2) / 2,
             0,
             mp.pi / 2,
             mp.pi,
