@@ -463,7 +463,7 @@ items:
         'feedback': 'This divides the wrong way round.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\dfrac{dr}{dt} = \dfrac{dr}{d\theta} \cdot \dfrac{d\theta}{dt}\), so \(12 = 3 \dfrac{d\theta}{dt}\).'
+      'text': '\(\dfrac{dr}{dt} = \dfrac{dr}{d\theta} \cdot \dfrac{d\theta}{dt}\), so \(12 = 3 \dfrac{d\theta}{dt}\) and \(\dfrac{d\theta}{dt} = 4\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

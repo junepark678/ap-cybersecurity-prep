@@ -373,7 +373,7 @@ items:
         'feedback': 'This takes alternating signs. Every nonzero coefficient is +2.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(f(x) = 2(1 + x^{2} + x^{4} + \cdots) = \dfrac{2}{1 - x^{2}}\).'
+      'text': '\(f(x) = 2(1 + x^{2} + x^{4} + \cdots) = \dfrac{2}{1 - x^{2}}\), which is \(\dfrac{8}{3}\) at \(x = \dfrac{1}{2}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
