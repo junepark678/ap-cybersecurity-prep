@@ -1119,3 +1119,52 @@ reviews:
   agrees: true
   note: 'level: easy'
   ruling: null
+- item: sat-rw-s-02-s37
+  rev: 2
+  hash: 2cbda1c0fdf574634ebd7dbd44ba72e8eb63db129d61605ca7827d0fbfdd25f5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-s-02-s62
+  rev: 2
+  hash: adcafbe6130b6fdea0526003029dcf50220fca2bcdd6816e79f7b23a27e9b2ab
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-s-02-s76
+  rev: 2
+  hash: 11cbe456114ad5f782e960d03c7e25b14455a83936c74b3819b174cff77a1f17
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: easy; clear'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: With "grow" the last part is a full sentence joined to the one before by only a comma. "Growing"
+      makes it a description of how the limb forms.
+- item: sat-rw-s-02-s83
+  rev: 2
+  hash: 87eb572b5b85b3610fe38a89dc61dcddbe4a4dc5ea4817e05361fac171d3fd2f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-s-02-s92
+  rev: 2
+  hash: bf58469c1f5a4907a873ed1e1d3c9516a56c3325cd48bf2e36b7ea0198a60c0d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null

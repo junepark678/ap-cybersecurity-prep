@@ -1377,3 +1377,195 @@ reviews:
   agrees: true
   note: 'level: easy'
   ruling: null
+- item: sat-rw-c-01-s04
+  rev: 3
+  hash: c8c54a24549000a90233f9c81abf7a8e452b4f8822964da536f7fdaee01208b6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; wording: clear. Here “discharged” means fulfilled or settled the obligations. “Made
+    a start on” (B) conflicts with “only then” and the completed tasks; “unloaded” (C) is a physical sense
+    and does not fit the repayment and promises; “set free” (D) could describe the result of having no
+    obligations, but the sentence says he fulfilled them, not that he released someone or something.'
+  ruling: null
+- item: sat-rw-c-01-s01
+  rev: 2
+  hash: 906c2e11409da2a417e406b56b88aeab2dace8d37fff1f95dfac16940ecf3c99
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s02
+  rev: 2
+  hash: 6da7d0388a3fda1f3ad1e40e1ca92cab9302dd46c373dbe7f0be0f64d88b241d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s06
+  rev: 2
+  hash: efa815f42a075cee10e57e5c0d87b3882e8acd35c818d9d71871c762e9f0f4a9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s16
+  rev: 2
+  hash: c29d5a8fd1ab82cfb77eda6fbd379861cdf596be21b22a3edd9cdd81da46a38b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s25
+  rev: 2
+  hash: e1c78335c60e1d328f48d78bab30e9af8f069af22ed83d4d071c810583aef28c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-c-01-s30
+  rev: 2
+  hash: 411193a983bbccddf16ad9d2542a25ce6a43445c19c537320de628a35801acb4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s38
+  rev: 2
+  hash: aac9ac204e8d8f0cee20ae30b05b6eb5fb0e9652404d47ab7fe1047a49aa85ed
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-c-01-s61
+  rev: 2
+  hash: 81eba54bcc1becd6de58f2fb5da287c732f2b3cf268017cdaee70341168f821f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-c-01-s69
+  rev: 2
+  hash: d9f1d61f35159ac57fa922a483706d731c51b84fc4757c49b62e25341c81ac68
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s75
+  rev: 2
+  hash: b394ef5e5730832e5b9b5cbc9fe0a3f2dc66ec2dc2bed8f3395b258c4a1a48f9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-c-01-s86
+  rev: 2
+  hash: a634360bee5000bad33c9341e691567adc0910a8f3c3440fc48905c928683c01
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-c-01-s95
+  rev: 2
+  hash: 7e57be5d53681810803fddaad04d8a4183dc637659ee175b2380b876801fd178
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-c-01-s99
+  rev: 2
+  hash: 4742b9b11379d7b3e6404d529ddcd573730eba215d0050b74f98e1a860e63560
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-c-01-s102
+  rev: 2
+  hash: 1c6d37876619ebc0faec9568d90ed260e6b2a33b0063c71133e7948c767a8c53
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s123
+  rev: 2
+  hash: d1507058828e202f4652f33df1a0482bd4cc358f4a477cad91c1c11ae2d9c4a6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s129
+  rev: 2
+  hash: 5a87c808c89e870c837ce813f5111e6edcf4ba4a5acac12b9ce5c83d5a82fd67
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-c-01-s130
+  rev: 2
+  hash: 1f0bbb2b2eb5378062a2a38d3aefcfeb7471c9b34aa74fdf9449a90e3d0eb32a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s136
+  rev: 2
+  hash: 8f1c07546545e162db85f501128471d36f39419dd54f05177a867c029d792b34
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s141
+  rev: 2
+  hash: 812f2b7929ba2e9297f7bce91309a0df23f37abce4baf296b8be9e634b78195f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-c-01-s145
+  rev: 2
+  hash: 6ebd0fcc62896afbf2dcf9e58b5a09197cb4cdd58af04dfab1ac249f4a4d2bd0
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
