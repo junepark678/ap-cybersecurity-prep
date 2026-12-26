@@ -84,12 +84,12 @@ def variants(skill: str, **options) -> list[dict]:
 
 @pytest.fixture(scope="module")
 def ports() -> engine.Build:
-    """The drills' ports alone, built afresh with the other templates of their skills. Every xdist
-    worker that runs one of their tests builds them, so the rest of the bank stays out: `apcy
-    trainer compile` proves it."""
+    """The drills' ports alone, built with the other templates of their skills, or read where those
+    are kept: every xdist worker that runs one of their tests asks for them. The rest of the bank
+    stays out: `apcy trainer compile` proves it."""
     modules = map(engine.load, engine.discover())
     skills = {m.SKILL for m in modules if any(t.drill for t in m.TEMPLATES)}
-    built = engine.build(skills, cache=None, processes=4)
+    built = engine.build(skills, processes=4)
     assert built.failures == []
     ported = {
         skill: [item for item in items if item["origin"]["kind"] == "drill"]
