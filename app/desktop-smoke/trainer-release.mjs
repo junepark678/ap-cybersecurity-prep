@@ -469,6 +469,9 @@ export function releaseSteps(ctx) {
       const after = phoneState();
       note('phone: lines new right after the first start', kept('phone', before, after));
       // Where the new build opens with a question by itself, the same question is looked for; then the way by Start.
+      // An update may reword a question, so it is known again by its set, its item and its number. What reads differently is listed.
+      const reworded = list => before.words.filter(line => line.length > 30 && !list.includes(line));
+      const numbered = list => list.find(line => /^Question \d/.test(line));
       // The switch and its words have the same name; only the switch can be checked.
       const named = (await ctx.device.screen()).filter(node => node.app === PACKAGE && NAMES.nextUp.test(node.words));
       const on = named.find(node => node.checked);
