@@ -60,6 +60,7 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; max-width: var(--trainer-measure); padding: 4px 6px 4px 14px;
     border: 1px solid var(--trainer-rule); border-radius: var(--trainer-radius-small); background: var(--trainer-quiet);
   }
+  .TrainerNotice + .TrainerNotice { margin-top: var(--trainer-space-1); }
   .TrainerNotice .Icon { align-self: flex-start; width: 20px; height: 20px; margin-top: 10px; color: var(--colour-danger); }
   .TrainerNotice .Icon--check { color: var(--trainer-ink-quiet); }
   .TrainerNotice p { flex: 1 1 12rem; padding: 8px 0; }

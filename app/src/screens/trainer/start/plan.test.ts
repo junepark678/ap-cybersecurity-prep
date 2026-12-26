@@ -3,8 +3,10 @@ import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { DEVICE, LEARNERS, NOW, type LearnerName } from '../../../testing/trainer-learners';
-import type { LearnerState, TrainerIndex } from '../../../trainer/types';
-import { emptyWords, leadWords, outlook, resumeWords, startWords } from './plan';
+import { foldLearner } from '../../../trainer/model';
+import { applyPrefs, type PrefsChange } from '../../../trainer/prefs';
+import type { LearnerState, Line, TrainerIndex } from '../../../trainer/types';
+import { addedUnasked, emptyWords, leadWords, outlook, resumeWords, startWords } from './plan';
 
 const registry: Record<string, unknown> = {};
 runInNewContext(readFileSync(resolve(import.meta.dirname, '../../../../e2e/fixtures/trainer/compiled/index.js'), 'utf8'), { self: { APCY_DATA: registry } });
@@ -102,5 +104,33 @@ describe('continuing a set', () => {
     const open = learner('interrupted').openSets.get(DEVICE)!;
     expect(resumeWords(open, index).name).toBe('Continue, 4 done');
     expect(resumeWords({ ...open, done: [] }, index).name).toBe('Continue, none done yet');
+  });
+});
+
+describe('whether to say that Calculus BC has come', () => {
+  const goals = (change: PrefsChange): Line =>
+    ({ type: 'prefs', v: 1, id: '0'.repeat(32), dev: DEVICE, seq: 1, t: NOW, raw: JSON.stringify({ type: 'prefs', v: 1, ...change }) });
+  const told = (lines: Line[], bank = index) => {
+    const state = foldLearner([], index);
+    for (const { raw } of lines) state.prefs = applyPrefs(state.prefs, JSON.parse(raw) as PrefsChange);
+    return addedUnasked(state, bank, lines);
+  };
+
+  it('says it while no record of the goals names the program, whatever else they say', () => {
+    expect(told([])).toBe(true);
+    expect(told([goals({ programs: { cy: { on: false } }, minutes: 10 })])).toBe(true);
+  });
+
+  it.each<[string, PrefsChange]>([
+    ['switched off', { programs: { bc: { on: false } } }],
+    ['switched on', { programs: { bc: { on: true } } }],
+    ['dated', { programs: { bc: { exam: '2027-05-10' } } }],
+  ])('says nothing once the learner has %s it', (_, change) => { expect(told([goals(change)])).toBe(false); });
+
+  it('says nothing after a question of it, and in a copy of the app without its questions', () => {
+    const state = foldLearner([], index);
+    state.seen.set('bc-u3-chain-s01', { t: NOW, ok: false });
+    expect(addedUnasked(state, index, [])).toBe(false);
+    expect(told([], { ...index, pools: { 'sat-rw-c-01': index.pools['sat-rw-c-01'] } })).toBe(false);
   });
 });

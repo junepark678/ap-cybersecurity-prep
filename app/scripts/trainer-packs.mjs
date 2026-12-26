@@ -15,12 +15,12 @@ import { walk } from './check-no-python-files.mjs';
  * program. The change that lands a program's last content adds its name. Were the list empty, the desktop release would
  * carry no Trainer and a Trainer-only release would be refused.
  */
-export const RELEASE_PROGRAMS = ['cy', 'sat-rw', 'sat-math'];
+export const RELEASE_PROGRAMS = ['cy', 'bc', 'sat-rw', 'sat-math'];
 
 export const FIXTURE_BANK = resolve(import.meta.dirname, '../e2e/fixtures/trainer/compiled');
 
 /** Bytes. `embedded` is what Tauri adds to the program: each file as its own Brotli stream at quality 9. */
-export const LIMITS = { raw: 40_000_000, pack: 4_000_000, index: 1_000_000, embedded: 8_000_000 };
+export const LIMITS = { raw: 40_000_000, pack: 5_000_000, index: 1_000_000, embedded: 8_000_000 };
 
 // A question or stimulus id of a mock exam, which the Trainer never shows.
 const MOCK_ID = /\b(?:exam|bc|sat)-[1-5](?:-[a-z0-9]+)*-[qs]\d{2}\b/;

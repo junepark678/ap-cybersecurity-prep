@@ -343,7 +343,8 @@ test('a folder that is itself in trouble is what Start says, not the missing pac
   await ask(page, ['x-mine-001', 'cy-1-1']);
   await expect(body(page)).toContainText('Made-up question 1 of the mine pack.');
   await page.evaluate(() => { window.dropped!.state('missing'); return window.dropped!.restart(); });
-  const notice = page.locator('.TrainerNotice');
+  // The whole notice area: this learner began without Calculus BC, and Start says that too.
+  const notice = page.locator('.TrainerPage__notice');
   await expect(notice).toContainText(syncStates.missing.words);
   const resume = page.getByRole('button', { name: new RegExp(`^${startText.resume}`) });
   // The wait ends with the pass, far inside the five seconds a silent folder is given.
