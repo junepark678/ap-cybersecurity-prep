@@ -329,3 +329,337 @@ items:
         text: 'All three converge. With every term made positive they are p-series with \(p = \dfrac{1}{3}\), \(\dfrac{3}{2}\) and 3. Only the first of these diverges, so only the first series is conditional.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_absolute_conditional:s09'}
+  - 'id': 'bc-u10-absolute-conditional-s10'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Consider the two series below.'
+    - 'type': 'math-display'
+      'tex': 'P = \sum \frac{(-1)^{n}}{\sqrt{n}}, \qquad Q = \sum \frac{(-1)^{n}}{n^{2}}'
+    - 'type': 'paragraph'
+      'text': 'Which one converges conditionally, with its reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Only \(P\): it converges by the alternating series test, and \(\sum \dfrac{1}{\sqrt{n}}\) diverges.'
+        'feedback': 'Both halves of the definition hold for P. The sizes of Q have a sum.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'abs-test'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Only \(Q\): it converges by the alternating series test, and \(\sum \dfrac{1}{n^{2}}\) converges.'
+        'feedback': 'A convergent series of sizes makes the convergence absolute.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'sizes-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Both: they converge by the alternating series test, and their signs alternate.'
+        'feedback': 'Alternating signs do not decide the kind of convergence.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'terms-zero'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Neither: the sizes of \(P\) and \(Q\) go to 0, so both converge absolutely.'
+        'feedback': 'Sizes going to 0 does not give them a sum.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\sum n^{-1/2}\) is a p-series with \(p = \dfrac{1}{2}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-absolute-conditional-s11'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table tells which of the series diverge and which converge.'
+    - 'type': 'table'
+      'columns':
+      - 'series'
+      - '\(\sum a_{n}\)'
+      - '\(\sum |a_{n}|\)'
+      'rows':
+      - - 'A'
+        - 'converges'
+        - 'converges'
+      - - 'B'
+        - 'converges'
+        - 'diverges'
+      - - 'C'
+        - 'diverges'
+        - 'diverges'
+    - 'type': 'paragraph'
+      'text': 'Which series converges conditionally?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'B only'
+        'feedback': 'It converges, but its sizes have no sum.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'abs-test'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'A only'
+        'feedback': 'A converges absolutely.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'sizes-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'A and B'
+        'feedback': 'Conditional means not absolute.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'abs-test'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'B and C'
+        'feedback': 'C does not converge at all.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Conditional convergence: the series converges and the series of sizes does not.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-absolute-conditional-s12'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows partial sums of a series with \(a_{n} \le 0\) for every \(n\), and they approach \(-3\).'
+    - 'type': 'figure'
+      'src': 'figures/negative-terms.svg'
+      'sha256': 'a933e0aa9d10fcd05666b74d355822c840bbd1231bb01cecaefdf1e2cf167022'
+      'alt': 'Plot of the partial sums of a series with no positive terms, falling toward −3.'
+      'long_description': 'Partial sums S_n for n = 1 to 10 of a series whose terms are all 0 or negative. They fall and level off toward the dashed line at height −3, and the plot goes on in the same way.'
+    - 'type': 'paragraph'
+      'text': 'How does the series converge, and why?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Absolutely, since the sizes are \(-a_{n}\), and their partial sums approach 3.'
+        'feedback': 'With one sign the sizes add up to the size of the sum.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'sizes-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Conditionally, since the terms are negative and only a series of positive terms can converge absolutely.'
+        'feedback': 'Absolute convergence is about sizes, which are never negative.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'sizes-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Conditionally, since the series converges and its sum is negative.'
+        'feedback': 'The sign of the sum does not decide.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'abs-test'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It cannot be said from partial sums, since \(\sum |a_{n}|\) is not shown.'
+        'feedback': 'It is the partial sums with the sign changed.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\sum |a_{n}| = -\sum a_{n} = 3\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-absolute-conditional-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The series \(\sum a_{n}\) converges conditionally. Let \(P\) be the series of its positive terms alone.'
+    - 'type': 'paragraph'
+      'text': 'What must \(P\) do, and why?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Diverge: if it converged, the negative terms would give a convergent series too, and then \(\sum |a_{n}|\) would converge.'
+        'feedback': 'Each part would be a difference of convergent series.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'abs-test'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Converge, since it is part of a series that converges.'
+        'feedback': 'Part of a conditionally convergent series need not converge.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'terms-zero'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Diverge, since its terms are positive and so cannot approach 0.'
+        'feedback': 'The terms do approach 0.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'terms-zero'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Converge, since its terms approach 0.'
+        'feedback': 'Terms that go to 0 do not give a sum.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'With \(P\) convergent, \(N = \sum a_{n} - P\) converges, and then \(\sum |a_{n}| = P - N\) converges, against the assumption.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-absolute-conditional-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(p \ge 0\).'
+    - 'type': 'paragraph'
+      'text': 'For which \(p\) does \(\sum_{n=2}^{\infty} \dfrac{(-1)^{n}}{n (\ln n)^{p}}\) converge conditionally?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0 \le p \le 1'
+        'feedback': 'The sizes have a sum only for p above 1.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'sizes-not-tested'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0 \le p < 1'
+        'feedback': 'At p = 1 the sizes are 1/(n ln n), whose sum diverges.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'sizes-not-tested'
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'p > 1'
+        'feedback': 'For p above 1 the convergence is absolute.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'sizes-not-tested'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0 < p \le 1'
+        'feedback': 'At p = 0 the series is the alternating harmonic series.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The series converges for every \(p \ge 0\), and \(\sum \dfrac{1}{n (\ln n)^{p}}\) converges exactly when \(p > 1\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-absolute-conditional-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The series \(\sum a_{n}\) converges conditionally.'
+    - 'type': 'paragraph'
+      'text': 'Which statement need not be true?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum a_{n}^{2}\) converges.'
+        'feedback': 'With a_n = (−1)^n/√n the squares are 1/n.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'terms-zero'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\lim a_{n} = 0\)'
+        'feedback': 'Every convergent series has this.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'abs-test'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum |a_{n}|\) diverges.'
+        'feedback': 'That is the definition of conditional.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'abs-test'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum (-a_{n})\) converges conditionally.'
+        'feedback': 'Changing all the signs keeps both kinds of convergence.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'For \(a_{n} = \dfrac{(-1)^{n}}{\sqrt{n}}\) the squares give the harmonic series.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'

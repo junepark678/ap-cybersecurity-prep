@@ -1,0 +1,44 @@
+"""Machine checks of the deeper hand-written questions of bc-u10-ratio."""
+
+# ruff: noqa: E501
+
+import mpmath as mp
+
+from apcy.trainer.templates.bc._deep625 import asked
+
+CHECKS = {
+    "s05": asked(
+        [
+            "The figure shows the first terms of a series\\. The ratio of each term to the one before stays the same for every later term\\.",
+            "Points \\(n, a_n\\): \\(1, (-?\\d+(?:\\.\\d+)?)\\), \\(2, (-?\\d+(?:\\.\\d+)?)\\), \\(3, (-?\\d+(?:\\.\\d+)?)\\) and \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\.",
+            "What is \\\\\\(\\\\lim_\\{n \\\\to \\\\infty\\} \\\\left\\|\\\\dfrac\\{a_\\{n\\+1\\}\\}\\{a_\\{n\\}\\}\\\\right\\|\\\\\\)\\?",
+        ],
+        lambda n, q: n[1] / n[0],
+    ),
+    "s08": asked(
+        [
+            "For \\\\\\(n \\\\ge 1\\\\\\),",
+            "a_\\{n\\} = \\\\frac\\{1 \\\\cdot 3 \\\\cdot 5 \\\\cdots \\(2n\\-1\\)\\}\\{n! \\\\cdot (-?\\d+(?:\\.\\d+)?)\\^\\{n\\}\\}",
+            "What is \\\\\\(\\\\lim_\\{n \\\\to \\\\infty\\} \\\\dfrac\\{a_\\{n\\+1\\}\\}\\{a_\\{n\\}\\}\\\\\\)\\?",
+            "Give a fraction or a decimal to three places\\.",
+        ],
+        lambda n, q: mp.limit(lambda k: (2 * k + 1) / ((k + 1) * n[0]), mp.inf),
+    ),
+    "s09": asked(
+        [
+            "For \\\\\\(n \\\\ge 1\\\\\\),",
+            "a_\\{n\\} = \\\\frac\\{(-?\\d+(?:\\.\\d+)?)\\^\\{n\\}\\}\\{2\\^\\{2n\\+1\\} \\+ n\\}",
+            "What is \\\\\\(\\\\lim_\\{n \\\\to \\\\infty\\} \\\\dfrac\\{a_\\{n\\+1\\}\\}\\{a_\\{n\\}\\}\\\\\\)\\?",
+        ],
+        lambda n, q: (lambda a: a(201) / a(200))(
+            lambda k: n[0] ** k / (mp.mpf(2) ** (2 * k + 1) + k)
+        ),
+    ),
+    "s14": asked(
+        [
+            "The ratio \\\\\\(\\\\dfrac\\{a_\\{n\\+1\\}\\}\\{a_\\{n\\}\\}\\\\\\) of a sequence of positive numbers approaches \\\\\\(\\\\dfrac\\{(-?\\d+(?:\\.\\d+)?)\\}\\{(-?\\d+(?:\\.\\d+)?)\\}\\\\\\)\\. Let \\\\\\(b_\\{n\\} = a_\\{2n\\}\\\\\\)\\.",
+            "What is \\\\\\(\\\\lim \\\\dfrac\\{b_\\{n\\+1\\}\\}\\{b_\\{n\\}\\}\\\\\\)\\?",
+        ],
+        lambda n, q: (n[0] / n[1]) ** 2,
+    ),
+}
