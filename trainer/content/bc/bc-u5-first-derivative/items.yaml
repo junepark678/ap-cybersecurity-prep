@@ -676,7 +676,7 @@ items:
         - '3'
     - type: paragraph
       text: |-
-        The derivative \(f'\) is continuous on \([1, 9]\). The table gives some of its values. Which must be true?
+        The derivative \(f'\) is continuous on \([1, 9]\). The table gives some of its values. What must be true?
     answer:
       kind: choice
       order: shuffle

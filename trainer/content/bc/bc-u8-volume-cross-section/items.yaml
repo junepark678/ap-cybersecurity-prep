@@ -382,7 +382,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A solid whose cross sections perpendicular to the \(x\)-axis are squares has volume \(\int_{0}^{2} \left(4 - x^{2}\right)^{2}\,dx\). Which region can be its base?
+    text: A solid whose cross sections perpendicular to the \(x\)-axis are squares has volume \(\int_{0}^{2} \left(4 - x^{2}\right)^{2}\,dx\). Which of these can be the base of the solid?
   answer:
     kind: choice
     order: shuffle

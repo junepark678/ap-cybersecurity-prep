@@ -764,8 +764,8 @@ items:
   - type: table
     columns:
     - Hours
-    - Cars that enter
-    - Cars that leave
+    - People who enter
+    - People who leave
     rows:
     - - \([0, 2]\)
       - '80'
@@ -780,7 +780,7 @@ items:
       - '15'
       - '55'
   - type: paragraph
-    text: Cars enter and leave a parking garage, with \(t\) in hours. The rate of entering is greater than the rate of leaving for \(0 < t < 2\) and \(4 < t < 7\), and less for \(2 < t < 4\) and \(7 < t < 9\). Which is a complete reason that the garage holds the most cars at \(t = 2\)?
+    text: People enter and leave a food court, with \(t\) in hours. The rate of entering is greater than the rate of leaving for \(0 < t < 2\) and \(4 < t < 7\), and less for \(2 < t < 4\) and \(7 < t < 9\). Which is a complete reason that the food court holds the most people at \(t = 2\)?
   answer:
     kind: choice
     order: shuffle
@@ -790,26 +790,25 @@ items:
       trap: end-or-turn
       content:
       - type: paragraph
-        text: At \(t = 2\) the rate of entering less the rate of leaving changes from positive to negative, so the number of cars stops rising there.
+        text: At \(t = 2\) the rate of entering less the rate of leaving changes from positive to negative, so the number of people stops rising there.
       feedback: True, and it gives a relative maximum. There is another at \(t = 7\).
     - id: b
       correct: false
-      trap: end-or-turn
       content:
       - type: paragraph
-        text: From \(t = 0\) to \(t = 2\) more cars enter than leave, and from \(t = 2\) to \(t = 4\) more cars leave than enter.
-      feedback: True, and it says nothing about the gain from 4 to 7.
+        text: More people enter from \(t = 0\) to \(t = 2\) than in any other interval of the table, so there are most at \(t = 2\).
+      feedback: From 4 to 7, 90 enter, more than 80. And those who leave count too.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: From \(t = 0\) to \(t = 2\) the number of cars grows by more than it grows from \(t = 4\) to \(t = 7\).
+        text: From \(t = 0\) to \(t = 2\) the number of people grows by more than it grows from \(t = 4\) to \(t = 7\).
       feedback: True, and two gains do not compare the two numbers. The loss between them counts too.
     - id: d
       correct: true
       content:
       - type: paragraph
-        text: The number rises up to \(t = 2\), and from \(t = 2\) to \(t = 7\), where it peaks again, more cars leave than enter.
+        text: The number rises up to \(t = 2\), and from \(t = 2\) to \(t = 7\), where it peaks again, more people leave than enter.
       feedback: It compares the number at 2 with the start and with the only other peak. After 7 it falls.
   explanation:
   - type: paragraph

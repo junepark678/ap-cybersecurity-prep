@@ -395,7 +395,7 @@ items:
     long_description: The graph of v is drawn through the points (0, 2), (3, 2), (4, 0), (5, -5), (6, 0), (7, 5) and (8, 5), with straight segments.
     caption: The velocity v(t). The horizontal axis shows the time t.
   - type: paragraph
-    text: A particle moves along a line with the velocity \(v(t)\) shown for \(0 \le t \le 8\). In which half of the time does it travel farther?
+    text: A particle moves along a line with the velocity \(v(t)\) shown for \(0 \le t \le 8\). In which half does it travel the greater distance?
   answer:
     kind: choice
     order: shuffle
@@ -436,7 +436,7 @@ items:
     hook: bc.u8_motion_integral:s10
 - id: bc-u8-motion-integral-s11
   rev: 1
-  difficulty: medium
+  difficulty: easy
   est_seconds: 90
   tags:
     lo: []
@@ -705,7 +705,7 @@ items:
     long_description: The graph of v is drawn through the points (0, 2), (1, 2), (2, 0), (3, -2), (4, 0), (5, 2), (6, 2), (7, 0), (8, -2) and (9, -2), with straight segments.
     caption: The velocity v(t). The horizontal axis shows the time t.
   - type: paragraph
-    text: A particle moves along the \(x\)-axis with the velocity \(v(t)\) shown for \(0 \le t \le 9\). Which is a complete reason that it is farthest to the right at \(t = 7\)?
+    text: A particle moves along the \(x\)-axis with the velocity \(v(t)\) shown for \(0 \le t \le 9\). Which is a complete reason that the particle is farthest right at \(t = 7\)?
   answer:
     kind: choice
     order: shuffle
@@ -720,8 +720,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The area between the graph and the axis from \(t = 4\) to \(t = 7\) is larger than the area between them from \(t = 0\) to \(t = 2\).
-      feedback: True, and between these two times the particle moves back. The area below the axis from 2 to 4 has to be counted.
+        text: From \(t = 2\) to \(t = 4\) the particle goes back farther than it came from \(t = 0\) to \(t = 2\), and then it moves right until \(t = 7\).
+      feedback: It goes back 2, which is less than the 3 it came. Going back far at first would also not put 7 ahead of 2.
     - id: c
       correct: false
       content:

@@ -958,7 +958,7 @@ CHECKS = {
     ),
     "s10": asked(
         r"A solid whose cross sections perpendicular to the \(x\)-axis are squares has volume "
-        r"\(\int_{§}^{§} \left(§\right)^{2}\,dx\). Which region can be its base?",
+        r"\(\int_{§}^{§} \left(§\right)^{2}\,dx\). Which of these can be the base of the solid?",
         check=_s10,
     ),
     "s11": asked(

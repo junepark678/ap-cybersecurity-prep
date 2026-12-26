@@ -888,7 +888,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The function \(f\) is continuous for all \(x\), \(f(1) = 3\), and \(f(x)\) tends to 0 as \(x \to \infty\) and as \(x \to -\infty\). Which must be true?
+    text: The function \(f\) is continuous for all \(x\), \(f(1) = 3\), and \(f(x)\) tends to 0 as \(x \to \infty\) and as \(x \to -\infty\). Which of these statements must be true?
   answer:
     kind: choice
     order: shuffle
