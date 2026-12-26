@@ -10,7 +10,7 @@ CHECKS = {
     "s05": asked(
         [
             "The figure shows the first terms of a series\\. The ratio of each term to the one before stays the same for every later term\\.",
-            "Points \\(n, a_n\\): \\(1, (-?\\d+(?:\\.\\d+)?)\\), \\(2, (-?\\d+(?:\\.\\d+)?)\\), \\(3, (4)\\) and \\(4, (2)\\)\\.",
+            "Points \\(n, a_n\\): \\(1, (-?\\d+(?:\\.\\d+)?)\\), \\(2, (-?\\d+(?:\\.\\d+)?)\\), \\(3, (4)\\) and \\(4, (2)\\)\\. Plot of the first four terms of a series: 16, 8, 4 and 2\\.",
             "What is \\\\\\(\\\\lim_\\{n \\\\to \\\\infty\\} \\\\left\\|\\\\dfrac\\{a_\\{n\\+1\\}\\}\\{a_\\{n\\}\\}\\\\right\\|\\\\\\)\\?",
         ],
         lambda n, q: n[1] / n[0],

@@ -272,8 +272,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'The sequence converges to 1, and the series diverges, since each term is smaller than the one before.'
-        'feedback': 'The terms do get smaller, but series with falling terms can converge. The limit 1 is what decides.'
+          'text': 'The series converges to 1, since the sequence of its terms converges to 1, and a series has the same limit as its terms.'
+        'feedback': 'The limit of the terms is not the sum of the series.'
       - 'id': 'd'
         'correct': false
         'trap': 'terms-zero'
@@ -452,8 +452,8 @@ items:
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': '0'
-        'feedback': 'The terms go to 0, which does not give the sum.'
+          'tex': '\ln 4'
+        'feedback': 'This keeps only part of the factors at the start and loses the sign.'
       - 'id': 'c'
         'correct': false
         'content':
@@ -580,8 +580,8 @@ items:
       'hook': 'bc._deep_basics:s13'
   - 'id': 'bc-u10-series-basics-s14'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -611,7 +611,7 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'It may converge or diverge, depending on the signs of the terms.'
+          'text': 'It may converge or diverge, depending on the signs of the terms, since alternating signs can give a sum to a series of any terms.'
         'feedback': 'Signs cannot help when the terms grow in size.'
       - 'id': 'd'
         'correct': false

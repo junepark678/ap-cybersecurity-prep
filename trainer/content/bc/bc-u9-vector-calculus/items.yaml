@@ -308,35 +308,35 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The graphs show the two components of \(r''(t)\), and \(r(0) = \left\langle 2, 5 \right\rangle\).'
+      'text': 'The graphs show the two components of \(r''(t)\), and \(r(0) = \left\langle 3, 5 \right\rangle\).'
     - 'type': 'figure'
       'src': 'figures/derivative-components.svg'
-      'sha256': 'd8946bc4a4882c6988e99ababeba9b4d58760b93e6e3632a4f64141ae4e1c2f0'
+      'sha256': '2461c8cf2d05eddcea86f1aedf6e7f70cac5692edbaf9bdad98788cc25511918'
       'alt': 'Graphs of the components x′(t) and y′(t) of r′(t) from t = 0 to t = 4.'
-      'long_description': 'Axes with t across. The first component of r′(t), solid, is the straight line from (0, 1) to (4, 1). The second component, dashed, is the straight segment from (0, -2) to (2, 2) followed by the straight segment from (2, 2) to (4, 2).'
+      'long_description': 'Axes with t across. The first component of r′(t), solid, is the straight line from (0, 1) to (4, 1). The second component, dashed, is the straight segment from (0, -2) to (2, 2) followed by the straight segment from (2, 2) to (4, 4).'
     - 'type': 'paragraph'
       'text': 'What is the second component of \(r(4)\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '9'
+      - '11'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '4'
+      - 'value': '6'
         'trap': 'wrong-constant'
         'feedback': 'This is the signed area alone. Add the starting value 5.'
-      - 'value': '7'
+      - 'value': '9'
         'feedback': 'This adds the value of the second component of r′ at t = 4 to the start. Use the area.'
-      - 'value': '6'
+      - 'value': '7'
         'trap': 'mixed-components'
         'feedback': 'This is the first component of r(4).'
-      - 'value': '11'
+      - 'value': '13'
         'feedback': 'The part below the axis counts as negative.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The area under the dashed graph is \(0 + 4 = 4\) after the part below the axis cancels the part above on \([0, 2]\). So the component is \(5 + 4 = 9\).'
+      'text': 'The area under the dashed graph is \(0 + 6 = 6\) after the part below the axis cancels the part above on \([0, 2]\). So the component is \(5 + 6 = 11\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -394,8 +394,8 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u9-vector-calculus-s11'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -457,7 +457,6 @@ items:
         'feedback': 'Rolle''s theorem holds for one function at a time.'
       - 'id': 'b'
         'correct': false
-        'trap': 'mixed-components'
         'content':
         - 'type': 'paragraph'
           'text': 'Yes: each component takes the same value at 0 and at 2, so by Rolle''s theorem \(r''\) is the zero vector at some point.'
@@ -470,7 +469,6 @@ items:
         'feedback': 'A differentiable function is continuous.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-order'
         'content':
         - 'type': 'paragraph'
           'text': 'Yes: \(r(2) - r(0)\) is the zero vector, so the average rate of change is zero, and the derivative takes its average value somewhere.'
@@ -493,27 +491,27 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'A vector function has \(r''(t) = \left\langle kt, 6t^{2} \right\rangle\) and \(r(0) = \left\langle 0, 1 \right\rangle\), where \(k\) is a constant. The point \(r(2)\) lies on the line \(y = 3x - 1\).'
+      'text': 'A vector function has \(r''(t) = \left\langle kt, 6t^{2} \right\rangle\) and \(r(0) = \left\langle 0, 1 \right\rangle\), where \(k\) is a constant. The point \(r(2)\) lies on the line \(y = 4x - 5\).'
     - 'type': 'paragraph'
       'text': 'What is k?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '3'
+      - '11/4'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '25/6'
+      - 'value': '29/8'
         'feedback': 'This puts r′(2) on the line. The point is r(2).'
-      - 'value': '17/6'
-        'feedback': 'This leaves the −1 out of the line.'
-      - 'value': '8/3'
+      - 'value': '17/8'
+        'feedback': 'This leaves the −5 out of the line.'
+      - 'value': '21/8'
         'trap': 'wrong-constant'
         'feedback': 'This starts the second component at 0 instead of 1.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(r(2) = \left\langle 2k, 17 \right\rangle\), so \(17 = 3 \cdot 2k - 1\) and \(k = 3\).'
+      'text': '\(r(2) = \left\langle 2k, 17 \right\rangle\), so \(17 = 4 \cdot 2k - 5\) and \(k = \dfrac{11}{4}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -522,8 +520,8 @@ items:
       'hook': 'bc._deep_vc:s13'
   - 'id': 'bc-u9-vector-calculus-s14'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null

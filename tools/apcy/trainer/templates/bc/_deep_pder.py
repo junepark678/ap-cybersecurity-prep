@@ -20,7 +20,7 @@ CHECKS = {
     "s09": asked(
         [
             "The figure shows a polar curve \\\\\\(r = f\\(\\\\theta\\)\\\\\\) for \\\\\\(0 \\\\le \\\\theta \\\\le \\\\dfrac\\{\\\\pi\\}\\{2\\}\\\\\\)\\.",
-            "A polar curve starts at the point on the positive x\\-axis at distance (-?\\d+(?:\\.\\d+)?) from the pole, marked at θ = 0, and ends at the point on the positive y\\-axis at distance (-?\\d+(?:\\.\\d+)?) from the pole, marked at θ = π/2\\.",
+            "A polar curve starts at the point on the positive x\\-axis at distance (-?\\d+(?:\\.\\d+)?) from the pole, marked at θ = 0, and ends at the point on the positive y\\-axis at distance (-?\\d+(?:\\.\\d+)?) from the pole, marked at θ = π/2\\. A polar curve from angle 0 to π/2 with its two end points marked\\.",
             "What is the average rate of change of \\\\\\(r\\\\\\) with respect to \\\\\\(\\\\theta\\\\\\) over this interval\\?",
         ],
         lambda n, q: option(q, (n[1] - n[0]) / (mp.pi / 2)),
@@ -28,7 +28,7 @@ CHECKS = {
     "s10": asked(
         [
             "The figure shows part of a polar curve \\\\\\(r = f\\(\\\\theta\\)\\\\\\) and the line tangent to it where \\\\\\(\\\\theta = \\\\dfrac\\{\\\\pi\\}\\{2\\}\\\\\\)\\.",
-            "A polar curve crosses the positive y\\-axis at \\(0, (-?\\d+(?:\\.\\d+)?)\\), where θ = π/2\\. The tangent line drawn there passes through \\(0, 4\\) and \\((-?\\d+(?:\\.\\d+)?), 0\\)\\.",
+            "A polar curve crosses the positive y\\-axis at \\(0, (-?\\d+(?:\\.\\d+)?)\\), where θ = π/2\\. The tangent line drawn there passes through \\(0, 4\\) and \\((-?\\d+(?:\\.\\d+)?), 0\\)\\. A polar curve crossing the positive y\\-axis, with the tangent line there\\.",
             "What is \\\\\\(f'\\\\left\\(\\\\dfrac\\{\\\\pi\\}\\{2\\}\\\\right\\)\\\\\\)\\?",
             "Give a fraction or a decimal to three places\\.",
         ],

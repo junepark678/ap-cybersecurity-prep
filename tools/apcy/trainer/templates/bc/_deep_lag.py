@@ -32,7 +32,7 @@ CHECKS = {
     "s15": asked(
         [
             "The figure shows where the graph of \\\\\\(f'''\\\\\\) lies on \\\\\\(\\[0, 1\\]\\\\\\)\\. The degree\\-2 Taylor polynomial of \\\\\\(f\\\\\\) about 0 has \\\\\\(P_\\{2\\}\\(1\\) = (-?\\d+(?:\\.\\d+)?)\\\\\\)\\.",
-            "Axes for f′′′ against x\\. A band over 0 ≤ x ≤ 1, between the heights (-?\\d+(?:\\.\\d+)?) and (6), is shaded\\. The graph of f′′′ lies in this band\\.",
+            "Axes for f′′′ against x\\. A band over 0 ≤ x ≤ 1, between the heights (-?\\d+(?:\\.\\d+)?) and (6), is shaded\\. The graph of f′′′ lies in this band\\. A shaded band between the heights 2 and 6 over the interval from 0 to 1\\.",
             "What is the least value that \\\\\\(f\\(1\\)\\\\\\) can be\\?",
             "Give a fraction or a decimal to three places\\.",
         ],

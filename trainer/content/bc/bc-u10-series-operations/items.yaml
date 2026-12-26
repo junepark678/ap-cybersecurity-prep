@@ -483,28 +483,28 @@ items:
       'rows':
       - - '\(a_{n}\)'
         - '2'
-        - '5'
+        - '7'
         - '-3'
-        - '4'
+        - '5'
     - 'type': 'paragraph'
       'text': 'What is the coefficient of \(x^{3}\) in the Maclaurin series for \(g\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '8'
+      - '11'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '4'
+      - 'value': '5'
         'feedback': 'This is the coefficient of f alone. Multiply by 1 + x + x² + x³ + ⋯ and collect x³.'
-      - 'value': '14'
+      - 'value': '17'
         'feedback': 'Keep the sign of the negative coefficient.'
-      - 'value': '-4'
+      - 'value': '8'
         'feedback': 'Dividing by 1 − x multiplies by the geometric series, not by 1 − x.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(g(x) = f(x)(1 + x + x^{2} + \cdots)\), so the coefficient is \(2 + 5 - 3 + 4 = 8\).'
+      'text': '\(g(x) = f(x)(1 + x + x^{2} + \cdots)\), so the coefficient is \(2 + 7 - 3 + 5 = 11\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -513,8 +513,8 @@ items:
       'hook': 'bc._deep_so:s13'
   - 'id': 'bc-u10-series-operations-s14'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -562,8 +562,8 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u10-series-operations-s15'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null

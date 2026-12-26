@@ -976,6 +976,13 @@ def _row(q) -> list[Fraction]:
     return [Fraction(str(v)) for v in table["rows"][0][1:]]
 
 
+def _headed(q, columns, label: str) -> None:
+    """The table counts its columns as the question says and names its row."""
+    (table,) = [b for b in q.stem if b["type"] == "table"]
+    if table["columns"] != [r"\(n\)", *map(str, columns)] or table["rows"][0][0] != label:
+        raise ValueError("another table")
+
+
 def _by_value(q, fits) -> str:
     (only,) = [i for i, content in q.options.items() if fits(Fraction(content[0]["tex"]))]
     return only
@@ -996,7 +1003,16 @@ def _s07(q) -> Fraction:
 
 
 def _s08(q) -> Fraction:
-    sums = dict(_points(q))
+    points = _points(q)
+    (figure,) = [b for b in q.stem if b["type"] == "figure"]
+    sums = dict(points)
+    if [n for n, _ in points] != list(range(1, len(points) + 1)):
+        raise ValueError("the points are not numbered in order")
+    if f"from 1 to {len(points)}:" not in figure["long_description"]:
+        raise ValueError("another count of points")
+    jumps = [b - a for (_, a), (_, b) in zip(points, points[1:])]
+    if not all(a * b < 0 and abs(b) < abs(a) for a, b in zip(jumps, jumps[1:])):
+        raise ValueError("not an alternating series with falling sizes")
     used = int(re.search(r"S_\{(\d+)\}", plain_text(q.stem[-1:]))[1])
     return abs(sums[used + 1] - sums[used])
 
@@ -1017,6 +1033,7 @@ def _s11(q) -> Fraction:
     at = Fraction(re.search(r"P_\{3\}\((0\.\d+)\)", asked_line)[1])
     if len(set(re.findall(r"0\.\d+", plain_text(q.stem)))) != 1:
         raise ValueError("two different points are named")
+    _headed(q, range(5), r"\(f^{(n)}(0)\)")
     values = _row(q)
     order = int(re.search(r"P_\{(\d+)\}", asked_line)[1]) + 1
     return abs(values[order]) * at**order / factorial(order)
@@ -1033,6 +1050,7 @@ def _s12(q) -> Fraction:
 
 
 def _s13(q) -> Fraction:
+    _headed(q, range(1, 7), r"\(b_{n}\)")
     sizes = _row(q)
     start = next(
         n for n in range(len(sizes)) if all(a >= b for a, b in zip(sizes[n:], sizes[n + 1 :]))
@@ -1050,6 +1068,17 @@ def _s15(q) -> Fraction:
     ):
         raise ValueError("other partial sums are named")
     return abs(term.exact(n=high)) / 2
+
+
+def _with_alt(alt: str, check: Callable) -> Callable:
+    """``check``, refused when the figure says another thing to a screen reader."""
+
+    def read(q):
+        if [block["alt"] for block in q.stem if block["type"] == "figure"] != [alt]:
+            raise ValueError("another figure")
+        return check(q)
+
+    return read
 
 
 CHECKS = {
@@ -1119,17 +1148,23 @@ CHECKS = {
         _s12,
     ),
     "s13": when_asked(
-        r"The table gives the sizes \\\(b_\{n\}\\\) of the first six terms of .*\. After "
+        r"The table gives the sizes \\\(b_\{n\}\\\) of the first six terms of "
+        r"\\\(\\sum_\{n=1\}\^\{\\infty\} \(-1\)\^\{n\+1\} b_\{n\}\\\)\. After "
         r"\\\(b_\{6\}\\\) the sizes keep decreasing to 0\.\n"
         r"What is the least \\\(N\\\) for which the alternating series error bound gives "
         r"\\\(\|S - S_\{N\}\| \\le b_\{N\+1\}\\\)\?",
         _s13,
     ),
     "s15": when_asked(
-        r"For \\\(S = \\sum.*\\\), the number halfway between \\\(S_\{\d+\}\\\) and "
+        r"For \\\(S = \\sum_\{n=1\}\^\{\\infty\} .*\\\), the number halfway between "
+        r"\\\(S_\{\d+\}\\\) and "
         r"\\\(S_\{\d+\}\\\) is used as an estimate\.\n"
         r"Knowing that \\\(S\\\) lies between \\\(S_\{\d+\}\\\) and \\\(S_\{\d+\}\\\), what is "
         r"the least bound for the error of this estimate\?",
         _s15,
     ),
 }
+CHECKS["s08"] = _with_alt(
+    "The first six partial sums of an alternating series, plotted as points.",
+    CHECKS["s08"],
+)

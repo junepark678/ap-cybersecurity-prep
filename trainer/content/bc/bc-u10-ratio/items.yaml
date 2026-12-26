@@ -466,7 +466,6 @@ items:
         'feedback': 'True, but positive terms can have a finite sum.'
       - 'id': 'd'
         'correct': false
-        'trap': 'not-the-limit'
         'content':
         - 'type': 'paragraph'
           'text': 'It diverges, since the limit of the ratio is greater than 1.'
@@ -594,8 +593,8 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u10-ratio-s14'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null

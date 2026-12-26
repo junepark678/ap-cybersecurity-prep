@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Callable
 from fractions import Fraction
 
 import mpmath
@@ -267,6 +268,17 @@ def _check_s14(q) -> str:
     )
 
 
+def _with_alt(alt: str, check: Callable) -> Callable:
+    """``check``, refused when the figure says another thing to a screen reader."""
+
+    def read(q):
+        if [block["alt"] for block in q.stem if block["type"] == "figure"] != [alt]:
+            raise ValueError("another figure")
+        return check(q)
+
+    return read
+
+
 CHECKS = {
     "s01": when_asked(
         [
@@ -393,3 +405,8 @@ CHECKS = {
         _check_s14,
     ),
 }
+CHECKS["s08"] = _with_alt(
+    "Graph of r = f(θ) against θ from 0 to π: level at 4 on the first half and level "
+    "at 2 on the second half.",
+    CHECKS["s08"],
+)

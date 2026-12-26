@@ -299,29 +299,29 @@ items:
       'text': 'The figure shows the first three partial sums of a geometric series.'
     - 'type': 'figure'
       'src': 'figures/partial-sums.svg'
-      'sha256': 'a17b67111b7b7ca7466becfda577a0e62540a57bedd25a6f36c5d5b2989a3b23'
-      'alt': 'Plot of the first three partial sums of a series: 8, 12 and 14.'
-      'long_description': 'Points plotted against n. The first partial sum is 8 at n = 1, the second is 12 at n = 2, and the third is 14 at n = 3.'
+      'sha256': 'c40e34398f5fdbe5d529beb790ffef9d0f16bf1a33c2fdd48647f84a81cbbcc6'
+      'alt': 'Plot of the first three partial sums of a series: 16, 28 and 37.'
+      'long_description': 'Points plotted against n. The first partial sum is 16 at n = 1, the second is 28 at n = 2, and the third is 37 at n = 3.'
     - 'type': 'paragraph'
       'text': 'What is the sum of the series?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '16'
+      - '64'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '15'
-        'feedback': 'The next jump is 1, but jumps continue after it.'
-      - 'value': '14'
+      - 'value': '43.75'
+        'feedback': 'The next jump is 6.75, but jumps continue after it.'
+      - 'value': '37'
         'feedback': 'This is the third partial sum. The series goes on.'
-      - 'value': '8'
+      - 'value': '16'
         'trap': 'first-term'
         'feedback': 'This is the first term.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The terms are 8, 4, 2, so the ratio is \(\dfrac{1}{2}\) and the sum is 16.'
+      'text': 'The terms are 16, 12, 9, so the ratio is \(\dfrac{3}{4}\) and the sum is 64.'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -420,7 +420,7 @@ items:
     - 'type': 'paragraph'
       'text': 'For the series below, let \(S\) be its sum and \(S_{N}\) the sum of its first \(N\) terms.'
     - 'type': 'math-display'
-      'tex': '8 + 4 + 2 + 1 + \cdots'
+      'tex': '12 + 6 + 3 + 1.5 + \cdots'
     - 'type': 'paragraph'
       'text': 'What is the least \(N\) with \(S - S_{N} < 0.1\)?'
     'answer':
@@ -435,10 +435,10 @@ items:
         'feedback': 'This asks for the next term to be under 0.1. All the terms left out add up to twice the next one.'
       - 'value': '9'
         'trap': 'first-term'
-        'feedback': 'Count the first term, 8, as term number 1.'
+        'feedback': 'Count the first term, 12, as term number 1.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(S - S_{N} = \dfrac{16}{2^{N}}\), which is below 0.1 first at \(N = 8\).'
+      'text': '\(S - S_{N} = \dfrac{24}{2^{N}}\), which is below 0.1 first at \(N = 8\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -483,7 +483,6 @@ items:
         'feedback': 'The signs do agree, but a cannot be as large as we like: a = 6(1 − r) stays below 12.'
       - 'id': 'd'
         'correct': false
-        'trap': 'sign'
         'content':
         - 'type': 'paragraph'
           'text': '\(6 < a < 12\), since a first term can be above 6 only with a negative ratio.'
@@ -576,8 +575,8 @@ items:
       'hook': 'bc._deep_geo:s14'
   - 'id': 'bc-u10-geometric-s15'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null

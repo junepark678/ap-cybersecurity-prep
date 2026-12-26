@@ -18,7 +18,7 @@ CHECKS = {
     "s08": asked(
         [
             "The figure shows the first three partial sums of a geometric series\\.",
-            "Points plotted against n\\. The first partial sum is (-?\\d+(?:\\.\\d+)?) at n = 1, the second is (-?\\d+(?:\\.\\d+)?) at n = 2, and the third is (14) at n = 3\\.",
+            "Points plotted against n\\. The first partial sum is (-?\\d+(?:\\.\\d+)?) at n = 1, the second is (-?\\d+(?:\\.\\d+)?) at n = 2, and the third is (37) at n = 3\\. Plot of the first three partial sums of a series: 16, 28 and 37\\.",
             "What is the sum of the series\\?",
         ],
         lambda n, q: n[0] / (1 - (n[1] - n[0]) / n[0]),
@@ -33,7 +33,7 @@ CHECKS = {
     "s10": asked(
         [
             "The figure shows squares, each joining the midpoints of the sides of the one before\\.",
-            "A square with side (-?\\d+(?:\\.\\d+)?)\\. Inside it a second square joins the midpoints of its sides, a third joins the midpoints of the second, and so on without end\\.",
+            "A square with side (-?\\d+(?:\\.\\d+)?)\\. Inside it a second square joins the midpoints of its sides, a third joins the midpoints of the second, and so on without end\\. Squares nested inside one another, each joining the midpoints of the sides of the one before\\.",
             "What is the sum of the areas of all the squares\\?",
         ],
         lambda n, q: n[0] ** 2 * mp.nsum(lambda k: mp.mpf(1) / 2**k, [0, mp.inf]),
@@ -41,11 +41,11 @@ CHECKS = {
     "s11": asked(
         [
             "For the series below, let \\\\\\(S\\\\\\) be its sum and \\\\\\(S_\\{N\\}\\\\\\) the sum of its first \\\\\\(N\\\\\\) terms\\.",
-            "8 \\+ 4 \\+ 2 \\+ 1 \\+ \\\\cdots",
+            "12 \\+ 6 \\+ 3 \\+ 1\\.5 \\+ \\\\cdots",
             "What is the least \\\\\\(N\\\\\\) with \\\\\\(S \\- S_\\{N\\} < (-?\\d+(?:\\.\\d+)?)\\\\\\)\\?",
         ],
         lambda n, q: next(
-            N for N in range(1, 60) if 16 - sum(mp.mpf(8) / 2**k for k in range(N)) < float(n[0])
+            N for N in range(1, 60) if 24 - sum(mp.mpf(12) / 2**k for k in range(N)) < float(n[0])
         ),
     ),
     "s13": asked(
@@ -66,7 +66,7 @@ CHECKS = {
     "s15": asked(
         [
             "The figure shows rectangles under the curve \\\\\\(y = 2\\^\\{\\-x\\}\\\\\\)\\.",
-            "The curve y = 2 to the power −x, with rectangles of width (-?\\d+(?:\\.\\d+)?) side by side from x = 0 on, continuing without end\\. Each rectangle has the height of the curve at its left edge\\.",
+            "The curve y = 2 to the power −x, with rectangles of width (-?\\d+(?:\\.\\d+)?) side by side from x = 0 on, continuing without end\\. Each rectangle has the height of the curve at its left edge\\. Rectangles of width 2 under a falling curve y = 2\\^\\(\\-x\\)\\.",
             "What is the total area of all the rectangles\\?",
             "Give a fraction or a decimal to three places\\.",
         ],

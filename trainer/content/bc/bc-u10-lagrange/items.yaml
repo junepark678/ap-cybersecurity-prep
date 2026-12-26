@@ -294,7 +294,7 @@ items:
         'correct': true
         'content':
         - 'type': 'math-inline'
-          'tex': '1.53'
+          'tex': '1.47'
         'feedback': 'It is 0.03 from the estimate.'
       - 'id': 'b'
         'correct': false
@@ -350,7 +350,7 @@ items:
         'trap': 'max-m'
         'content':
         - 'type': 'paragraph'
-          'text': '\(f\) has \(f''''''(0) = 0\) only, since the bound uses the derivative at the center.'
+          'text': '\(f\) is known only to have \(f''''''(0) = 0\), since the Lagrange bound is made from the third derivative of \(f\) at the center and from nothing else.'
         'feedback': 'The bound uses the largest third derivative between 0 and x.'
       - 'id': 'c'
         'correct': false
@@ -460,28 +460,28 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': '\(P_{2}\) is the degree-2 Taylor polynomial of \(f\) about 0, and \(|f''''''(x)| \le 12\) on \([0, 1]\). The integral \(\int_{0}^{1} P_{2}(x)\,dx\) is used for \(\int_{0}^{1} f(x)\,dx\).'
+      'text': '\(P_{2}\) is the degree-2 Taylor polynomial of \(f\) about 0, and \(|f''''''(x)| \le 36\) on \([0, 1]\). The integral \(\int_{0}^{1} P_{2}(x)\,dx\) is used for \(\int_{0}^{1} f(x)\,dx\).'
     - 'type': 'paragraph'
       'text': 'What is the smallest bound for the error that follows?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '0.5'
+      - '1.5'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '2'
+      - 'value': '6'
         'trap': 'degree'
         'feedback': 'Integrate the bound Mx³/3!.'
-      - 'value': '12'
+      - 'value': '36'
         'feedback': 'This is M.'
-      - 'value': '3'
+      - 'value': '9'
         'trap': 'factorial'
-        'feedback': 'This integrates 12x³ and divides by no factorial.'
+        'feedback': 'This integrates 36x³ and divides by no factorial.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\int_{0}^{1} \dfrac{12x^{3}}{6}\,dx = \dfrac{1}{2}\).'
+      'text': '\(\int_{0}^{1} \dfrac{36x^{3}}{6}\,dx = \dfrac{3}{2}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -536,7 +536,7 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'No, since the factorial for degree 3 is larger than for degree 2.'
+          'text': 'No, since the factorial in the bound for degree 3 is 24, and the factorial in the bound for degree 2 is only 6.'
         'feedback': 'The factorial is only one part of the bound.'
     'explanation':
     - 'type': 'paragraph'

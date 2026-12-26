@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import itertools
 import re
+from collections.abc import Callable
 from fractions import Fraction
 from math import ceil, floor, gcd, isqrt
 from random import Random
@@ -1174,6 +1175,17 @@ def _s14(q) -> Fraction:
     return Fraction(only)
 
 
+def _with_alt(alt: str, check: Callable) -> Callable:
+    """``check``, refused when the figure says another thing to a screen reader."""
+
+    def read(q):
+        if [block["alt"] for block in q.stem if block["type"] == "figure"] != [alt]:
+            raise ValueError("another figure")
+        return check(q)
+
+    return read
+
+
 CHECKS = {
     "s05": when_asked(r"Which of these series converges for every real number \\\(x\\\)\?", _s05),
     "s02": when_asked(
@@ -1228,3 +1240,12 @@ CHECKS = {
         _s14,
     ),
 }
+CHECKS["s07"] = _with_alt(
+    "A number line with the interval from −11 to −3 marked: a filled dot at −11 and "
+    "an open dot at −3.",
+    CHECKS["s07"],
+)
+CHECKS["s13"] = _with_alt(
+    "A number line with the interval from −9 to 9 marked, with open dots at both ends.",
+    CHECKS["s13"],
+)

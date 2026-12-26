@@ -252,32 +252,35 @@ items:
       'text': 'The interval of convergence of a power series is shown.'
     - 'type': 'figure'
       'src': 'figures/line-radius.svg'
-      'sha256': '605576e627d076b97b052c4cd18cf651eb7ff4c112c0a848ac14b206ed7978e0'
-      'alt': 'A number line with the interval from −7 to 3 marked: a filled dot at −7 and an open dot at 3.'
-      'long_description': 'A number line from −9 to 7. A thick bar joins a filled dot at −7 to an open dot at 3.'
+      'sha256': 'e3ce4c975a0c9f079fe97f3bc03e3ed0aec51c48293b3548e00f11b3e5bfc188'
+      'alt': 'A number line with the interval from −11 to −3 marked: a filled dot at −11 and an open dot at −3.'
+      'long_description': 'A number line from −13 to 1. A thick bar joins a filled dot at −11 to an open dot at −3.'
       'caption': 'Where the series converges.'
     - 'type': 'paragraph'
       'text': 'What is the radius of convergence of the series?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '5'
+      - '4'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '10'
+      - 'value': '8'
         'trap': 'not-solved'
         'feedback': 'This is the length of the interval. The radius is half of it.'
       - 'value': '3'
         'trap': 'wrong-center'
-        'feedback': 'This is the right end. The radius is measured from the middle of the interval.'
+        'feedback': 'This is the distance from 0 to the right end. The radius is measured from the middle of the interval.'
       - 'value': '7'
+        'trap': 'wrong-center'
+        'feedback': 'This is the distance from 0 to the center of the interval, not half of its length.'
+      - 'value': '11'
         'trap': 'wrong-center'
         'feedback': 'This is the distance from 0 to the left end. The center is not 0.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The interval runs from \(-7\) to \(3\), so its length is 10 and the radius is 5. The dots do not change the radius.'
+      'text': 'The interval runs from \(-11\) to \(-3\), so its length is 8 and the radius is 4. The dots do not change the radius.'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -438,7 +441,7 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u10-interval-s11'
     'rev': 1
-    'difficulty': 'hard'
+    'difficulty': 'medium'
     'est_seconds': 130
     'tags':
       'lo': []

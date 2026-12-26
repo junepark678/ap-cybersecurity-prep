@@ -10,7 +10,7 @@ CHECKS = {
             "A curve is given by \\\\\\(x = t\\^\\{2\\}\\\\\\) and \\\\\\(y = t\\^\\{3\\} \\+ kt\\\\\\) with \\\\\\(t > 0\\\\\\), where \\\\\\(k\\\\\\) is a constant\\. At \\\\\\(t = (-?\\d+(?:\\.\\d+)?)\\\\\\), \\\\\\(\\\\dfrac\\{d\\^\\{2\\}y\\}\\{dx\\^\\{2\\}\\} = 0\\\\\\)\\.",
             "What is k\\?",
         ],
-        lambda n, q: root(lambda k: diff(lambda t: (3 * t**2 + k) / (2 * t), n[0]), 0.5, 10),
+        lambda n, q: root(lambda k: diff(lambda t: (3 * t**2 + k) / (2 * t), n[0]), 0.5, 40),
     ),
     "s11": asked(
         [
@@ -24,7 +24,7 @@ CHECKS = {
                 - n[0] / n[1]
             ),
             0.5,
-            6,
+            20,
         ),
     ),
     "s12": asked(

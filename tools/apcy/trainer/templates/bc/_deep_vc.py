@@ -8,7 +8,7 @@ CHECKS = {
     "s06": asked(
         [
             "Let \\\\\\(r\\(t\\) = \\\\left\\\\langle f\\(t\\), g\\(t\\) \\\\right\\\\rangle\\\\\\)\\. The graph of \\\\\\(f\\\\\\) is solid and the graph of \\\\\\(g\\\\\\) is dashed\\.",
-            "Two straight lines on axes with t across\\. f\\(t\\), solid, goes through \\(0, (5)\\) and \\(4, (1)\\)\\. g\\(t\\), dashed, goes through \\(0, (-?\\d+(?:\\.\\d+)?)\\) and \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\.",
+            "Two straight lines on axes with t across\\. f\\(t\\), solid, goes through \\(0, (5)\\) and \\(4, (1)\\)\\. g\\(t\\), dashed, goes through \\(0, (-?\\d+(?:\\.\\d+)?)\\) and \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\. Graphs of the two components f and g of a vector function, two straight lines\\.",
             "What is the second component of \\\\\\(r'\\((2)\\)\\\\\\)\\?",
         ],
         lambda n, q: (n[3] - n[2]) / 4,
@@ -23,12 +23,20 @@ CHECKS = {
     ),
     "s09": asked(
         [
-            "The graphs show the two components of \\\\\\(r'\\(t\\)\\\\\\), and \\\\\\(r\\(0\\) = \\\\left\\\\langle (2), (-?\\d+(?:\\.\\d+)?) \\\\right\\\\rangle\\\\\\)\\.",
-            "Axes with t across\\. The first component of r′\\(t\\), solid, is the straight line from \\(0, (1)\\) to \\(4, (1)\\)\\. The second component, dashed, is the straight segment from \\(0, (-?\\d+(?:\\.\\d+)?)\\) to \\(2, (-?\\d+(?:\\.\\d+)?)\\) followed by the straight segment from \\(2, 2\\) to \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\.",
+            "The graphs show the two components of \\\\\\(r'\\(t\\)\\\\\\), and \\\\\\(r\\(0\\) = \\\\left\\\\langle (3), (-?\\d+(?:\\.\\d+)?) \\\\right\\\\rangle\\\\\\)\\.",
+            "Axes with t across\\. The first component of r′\\(t\\), solid, is the straight line from \\(0, (1)\\) to \\(4, (1)\\)\\. The second component, dashed, is the straight segment from \\(0, (-?\\d+(?:\\.\\d+)?)\\) to \\(2, (-?\\d+(?:\\.\\d+)?)\\) followed by the straight segment from \\(2, 2\\) to \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\. Graphs of the components x′\\(t\\) and y′\\(t\\) of r′\\(t\\) from t = 0 to t = 4\\.",
             "What is the second component of \\\\\\(r\\(4\\)\\\\\\)\\?",
         ],
         lambda n, q: (
-            n[1] + quad(lambda t: n[4] + (n[5] - n[4]) * t / 2 if t < 2 else n[6], 0, 2, 4)
+            n[1]
+            + quad(
+                lambda t: (
+                    n[4] + (n[5] - n[4]) * t / 2 if t < 2 else n[5] + (n[6] - n[5]) * (t - 2) / 2
+                ),
+                0,
+                2,
+                4,
+            )
         ),
     ),
     "s11": asked(
@@ -57,7 +65,7 @@ CHECKS = {
     "s14": asked(
         [
             "The graph shows the first component of \\\\\\(r\\(t\\)\\\\\\)\\.",
-            "The first component of r\\(t\\) is graphed against t\\. It is the straight segment from \\(0, (-?\\d+(?:\\.\\d+)?)\\) to \\(2, (-?\\d+(?:\\.\\d+)?)\\) followed by the straight segment from \\(2, 0\\) to \\(5, (-?\\d+(?:\\.\\d+)?)\\)\\.",
+            "The first component of r\\(t\\) is graphed against t\\. It is the straight segment from \\(0, (-?\\d+(?:\\.\\d+)?)\\) to \\(2, (-?\\d+(?:\\.\\d+)?)\\) followed by the straight segment from \\(2, 0\\) to \\(5, (-?\\d+(?:\\.\\d+)?)\\)\\. Graph of the first component of r\\(t\\) from t = 0 to t = 5, shaped like a V\\.",
             "What is the first component of \\\\\\(\\\\int_\\{0\\}\\^\\{5\\} r\\(t\\) \\\\, dt\\\\\\)\\?",
         ],
         lambda n, q: quad(

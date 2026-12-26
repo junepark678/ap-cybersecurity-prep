@@ -360,10 +360,11 @@ items:
         'feedback': 'This makes (c − 2)² equal to 2.'
       - 'id': 'd'
         'correct': false
+        'trap': 'square-of-difference'
         'content':
         - 'type': 'math-inline'
-          'tex': '8'
-        'feedback': 'This is c².'
+          'tex': '2 + 2\sqrt{2}'
+        'feedback': 'This finds 8 and then reads it as (c − 2)², not as c².'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\pi c^{2} - 4\pi = 4\pi\) gives \(c^{2} = 8\).'
@@ -526,11 +527,11 @@ items:
         'feedback': 'This is one of the four parts.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-limits'
+        'trap': 'wrong-region'
         'content':
         - 'type': 'math-inline'
-          'tex': '\frac{4\pi}{3} + 2\sqrt{3}'
-        'feedback': 'This leaves out the factor one half.'
+          'tex': '\frac{\pi}{3} + \frac{\sqrt{3}}{2}'
+        'feedback': 'This is one of the four parts, without the factor one half.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'The curves meet where \(\cos 2\theta = \dfrac{1}{2}\), at \(\theta = \pm\dfrac{\pi}{6}\) for the petal on the right.'

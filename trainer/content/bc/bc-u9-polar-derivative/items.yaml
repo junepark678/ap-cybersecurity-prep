@@ -409,14 +409,12 @@ items:
         'feedback': 'Only the terms with f′ are left, and f′ cancels.'
       - 'id': 'b'
         'correct': false
-        'trap': 'r-not-y'
         'content':
         - 'type': 'paragraph'
           'text': 'The point is the pole, and the slope of a polar curve at any point is the slope of the ray from the pole to that point.'
         'feedback': 'That holds at the pole. Elsewhere the curve usually crosses the ray.'
       - 'id': 'c'
         'correct': false
-        'trap': 'r-not-y'
         'content':
         - 'type': 'paragraph'
           'text': 'Since \(x = r\cos\theta\) and \(y = r\sin\theta\), the quotient \(\dfrac{y}{x}\) is \(\tan\theta\), and the slope is that quotient.'
@@ -492,27 +490,27 @@ items:
       'rows':
       - - '\(\dfrac{\pi}{3}\)'
         - '-1'
-        - '\(1\sqrt{3}\)'
+        - '\(5\sqrt{3}\)'
     - 'type': 'paragraph'
       'text': 'What is \(f''\left(\dfrac{\pi}{3}\right)\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '1'
+      - '7'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '2'
+      - 'value': '8.718'
         'feedback': 'This is the length of the vector of the two derivatives. It is not dr/dθ.'
       - 'value': '-1'
         'trap': 'r-not-y'
         'feedback': 'This takes dx/dθ for dr/dθ.'
-      - 'value': '-2'
+      - 'value': '-8'
         'feedback': 'This solves for dr/dθ with the sign of one sine term wrong.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(x'' = f''\cos\theta - f\sin\theta\) and \(y'' = f''\sin\theta + f\cos\theta\). So \(f'' = x''\cos\theta + y''\sin\theta = -\dfrac{1}{2} + \dfrac{3}{2} = 1\).'
+      'text': '\(x'' = f''\cos\theta - f\sin\theta\) and \(y'' = f''\sin\theta + f\cos\theta\). So \(f'' = x''\cos\theta + y''\sin\theta = -\dfrac{1}{2} + \dfrac{15}{2} = 7\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

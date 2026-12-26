@@ -33,7 +33,7 @@ CHECKS = {
     "s12": asked(
         [
             "The figure shows \\\\\\(r = 2\\\\cos 2\\\\theta\\\\\\) and \\\\\\(r = 1\\\\\\)\\.",
-            "The rose r = 2 cos 2θ has four petals of length 2 along the axes\\. The circle r = 1 is centered at the pole\\. The four parts of the petals that lie outside the circle are shaded\\.",
+            "The rose r = 2 cos 2θ has four petals of length 2 along the axes\\. The circle r = 1 is centered at the pole\\. The four parts of the petals that lie outside the circle are shaded\\. A four\\-petaled rose and the circle of radius 1\\. The parts of the petals outside the circle are shaded\\.",
             "What is the total area of the shaded regions\\?",
         ],
         lambda n, q: option(
@@ -52,7 +52,7 @@ CHECKS = {
     "s14": asked(
         [
             "The graphs show \\\\\\(r = f\\(\\\\theta\\)\\\\\\), solid, and \\\\\\(r = g\\(\\\\theta\\)\\\\\\), dashed\\. The function \\\\\\(f\\\\\\) has the form \\\\\\(a \\+ b\\\\cos\\\\theta\\\\\\), and \\\\\\(g\\\\\\) is constant\\.",
-            "Graphs with θ across\\. f, solid, falls from (-?\\d+(?:\\.\\d+)?) at θ = 0 through (-?\\d+(?:\\.\\d+)?) at θ = π/2 to (-?\\d+(?:\\.\\d+)?) at θ = π, and has the form a \\+ b cos θ\\. g, dashed, is level at the height (-?\\d+(?:\\.\\d+)?)\\.",
+            "Graphs with θ across\\. f, solid, falls from (-?\\d+(?:\\.\\d+)?) at θ = 0 through (-?\\d+(?:\\.\\d+)?) at θ = π/2 to (-?\\d+(?:\\.\\d+)?) at θ = π, and has the form a \\+ b cos θ\\. g, dashed, is level at the height (-?\\d+(?:\\.\\d+)?)\\. Graphs of r = f\\(θ\\) and r = g\\(θ\\) against θ from 0 to π\\. They cross at π/2\\.",
             "What is the total area of the regions between the two polar curves for \\\\\\(0 \\\\le \\\\theta \\\\le \\\\pi\\\\\\)\\?",
         ],
         lambda n, q: quad(
@@ -65,7 +65,7 @@ CHECKS = {
     "s15": asked(
         [
             "The shaded region is bounded by the spiral \\\\\\(r = \\\\theta\\\\\\), \\\\\\(0 \\\\le \\\\theta \\\\le \\\\pi\\\\\\), the circle \\\\\\(r = \\\\pi\\\\\\) and the positive x\\-axis\\.",
-            "The spiral r = θ for 0 ≤ θ ≤ π starts at the pole and ends on the negative x\\-axis\\. The half circle centered at the pole with the same end point runs above it, from the positive x\\-axis to the negative x\\-axis\\. The region bounded by the half circle, the spiral and the positive x\\-axis is shaded\\.",
+            "The spiral r = θ for 0 ≤ θ ≤ π starts at the pole and ends on the negative x\\-axis\\. The half circle centered at the pole with the same end point runs above it, from the positive x\\-axis to the negative x\\-axis\\. The region bounded by the half circle, the spiral and the positive x\\-axis is shaded\\. The spiral r = θ and part of the circle that meets it on the negative x\\-axis\\. The region between them above the x\\-axis is shaded\\.",
             "Its area is \\\\\\(k\\\\pi\\^\\{3\\}\\\\\\)\\. What is \\\\\\(k\\\\\\)\\?",
             "Give a fraction or a decimal to three places\\.",
         ],

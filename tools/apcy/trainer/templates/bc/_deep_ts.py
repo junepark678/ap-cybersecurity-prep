@@ -18,7 +18,7 @@ CHECKS = {
     "s10": asked(
         [
             "The figure shows the first five coefficients of the Maclaurin series of \\\\\\(f\\\\\\)\\.",
-            "Points \\(n, c_n\\), where c_n is the coefficient of x to the n in the Maclaurin series of f\\. c_0 = (1), c_1 = (2), c_2 = (1\\.5), c_3 = (-?\\d+(?:\\.\\d+)?), c_4 = (\\-1)\\.",
+            "Points \\(n, c_n\\), where c_n is the coefficient of x to the n in the Maclaurin series of f\\. c_0 = (1), c_1 = (2), c_2 = (1\\.5), c_3 = (-?\\d+(?:\\.\\d+)?), c_4 = (\\-1\\.25)\\. Plot of the Maclaurin coefficients c_n of a function for n from 0 to 4\\.",
             "What is \\\\\\(f'''\\(0\\)\\\\\\)\\?",
         ],
         lambda n, q: 6 * n[3],
@@ -35,10 +35,10 @@ CHECKS = {
         [
             "The function \\\\\\(f\\\\\\) equals its Taylor series about \\\\\\(x = 1\\\\\\) for every \\\\\\(x\\\\\\)\\. The table gives \\\\\\(f\\^\\{\\(n\\)\\}\\(1\\)\\\\\\), and the pattern continues\\.",
             "\\\\\\(n\\\\\\) \\| 0 \\| 1 \\| 2 \\| 3 \\| 4 \\| \\\\\\(f\\^\\{\\(n\\)\\}\\(1\\)\\\\\\) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (4) \\| (8) \\| (16)",
-            "What is \\\\\\(f\\\\left\\(1 \\+ \\\\dfrac\\{\\\\ln 3\\}\\{2\\}\\\\right\\)\\\\\\)\\?",
+            "What is \\\\\\(f\\\\left\\(1 \\+ \\\\ln 5\\\\right\\)\\\\\\)\\?",
         ],
         lambda n, q: mp.nsum(
-            lambda k: (n[1] / n[0]) ** k * (mp.log(3) / 2) ** k / mp.factorial(k), [0, mp.inf]
+            lambda k: (n[1] / n[0]) ** k * mp.log(5) ** k / mp.factorial(k), [0, mp.inf]
         ),
     ),
     "s15": asked(

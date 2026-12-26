@@ -361,27 +361,27 @@ items:
     - 'type': 'paragraph'
       'text': 'The second-degree Taylor polynomial of \(f\) about \(x = 1\) is below.'
     - 'type': 'math-display'
-      'tex': 'P(x) = 4 + 3(x - 1) - 5(x - 1)^{2}'
+      'tex': 'P(x) = 4 + 7(x - 1) - 6(x - 1)^{2}'
     - 'type': 'paragraph'
-      'text': 'Using \(P''\), what is the estimate of \(f''(1.1)\)?'
+      'text': 'Using \(P''\), what is the estimate of \(f''(1.2)\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '2'
+      - '4.6'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '4.25'
-        'feedback': 'This is P(1.1), an estimate of f, not of f′.'
-      - 'value': '2.5'
-        'feedback': 'The derivative of −5(x − 1)² is −10(x − 1).'
-      - 'value': '3'
+      - 'value': '5.16'
+        'feedback': 'This is P(1.2), an estimate of f, not of f′.'
+      - 'value': '5.8'
+        'feedback': 'The derivative of −6(x − 1)² is −12(x − 1).'
+      - 'value': '7'
         'trap': 'wrong-center'
         'feedback': 'This is f′(1).'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(P''(x) = 3 - 10(x - 1)\), so \(P''(1.1) = 2\).'
+      'text': '\(P''(x) = 7 - 12(x - 1)\), so \(P''(1.2) = 4.6\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -486,8 +486,8 @@ items:
       'hook': 'bc._deep_tp:s12'
   - 'id': 'bc-u10-taylor-polynomial-s13'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -607,10 +607,11 @@ items:
         'feedback': 'The second derivative test is silent, but the cubic term decides.'
       - 'id': 'd'
         'correct': false
+        'trap': 'coefficient-as-derivative'
         'content':
         - 'type': 'paragraph'
-          'text': 'A relative maximum, since \(f(0) = 5\) is the constant of the polynomial.'
-        'feedback': 'A constant term says nothing about neighbors.'
+          'text': 'A relative maximum, since \(f''(0) = 0\) and the coefficient 2 is positive.'
+        'feedback': 'A maximum goes with a negative second derivative, and here the second derivative at 0 is 0.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(f(x) - 5 \approx 2x^{3}\).'

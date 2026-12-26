@@ -285,7 +285,7 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': '\(e^{0} = 1\), so the function takes the value 1 at the center, which fixes each coefficient.'
+          'text': '\(e^{0} = 1\), so the function takes the value 1 at the center, and that one value fixes every coefficient of the series about it.'
         'feedback': 'The value at 0 fixes the constant term only.'
     'explanation':
     - 'type': 'paragraph'
@@ -348,9 +348,9 @@ items:
       'text': 'The figure shows the first five coefficients of the Maclaurin series of \(f\).'
     - 'type': 'figure'
       'src': 'figures/coefficient-plot.svg'
-      'sha256': '41112f63ec0df7fb27b22f0697b8b550e3f392f293f46e607afd93a991d85eb7'
+      'sha256': '00418f204e35f7fbddb4a9c5e877a5a20831970796eda16f9979b00c916e68e1'
       'alt': 'Plot of the Maclaurin coefficients c_n of a function for n from 0 to 4.'
-      'long_description': 'Points (n, c_n), where c_n is the coefficient of x to the n in the Maclaurin series of f. c_0 = 1, c_1 = 2, c_2 = 1.5, c_3 = -0.5, c_4 = -1.'
+      'long_description': 'Points (n, c_n), where c_n is the coefficient of x to the n in the Maclaurin series of f. c_0 = 1, c_1 = 2, c_2 = 1.5, c_3 = -0.5, c_4 = -1.25.'
     - 'type': 'paragraph'
       'text': 'What is \(f''''''(0)\)?'
     'answer':
@@ -367,7 +367,7 @@ items:
       - 'value': '-1.5'
         'trap': 'factorial'
         'feedback': 'Multiply by 3! = 6, not by 3.'
-      - 'value': '-24'
+      - 'value': '-30'
         'feedback': 'This is the fourth derivative.'
       - 'value': '-1/12'
         'trap': 'factorial'
@@ -427,7 +427,7 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'The terms stop at the cube because the table stops at \(n = 3\).'
+          'text': 'The terms stop at the cube only because the table stops at \(n = 3\), and a longer table would give the series more terms.'
         'feedback': 'The table does stop there, but a table can stop before the derivatives do.'
       - 'id': 'd'
         'correct': false
@@ -498,8 +498,8 @@ items:
       'hook': 'bc._deep_ts:s12'
   - 'id': 'bc-u10-taylor-series-s13'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -536,8 +536,8 @@ items:
         'trap': 'center'
         'content':
         - 'type': 'math-inline'
-          'tex': 'x - \dfrac{x^{3}}{3!} + \dfrac{x^{5}}{5!} - \cdots'
-        'feedback': 'This is the series about 0. The powers must be of x − π/2.'
+          'tex': '(x - \pi/2) - (x - \pi/2)^{3} + (x - \pi/2)^{5} - \cdots'
+        'feedback': 'This moves the series of sin x about 0 to the new center and leaves out the factorials.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\sin x = \cos\left(x - \dfrac{\pi}{2}\right)\).'
@@ -573,26 +573,26 @@ items:
         - '8'
         - '16'
     - 'type': 'paragraph'
-      'text': 'What is \(f\left(1 + \dfrac{\ln 3}{2}\right)\)?'
+      'text': 'What is \(f\left(1 + \ln 5\right)\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '3'
+      - '25'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '1.732'
+      - 'value': '5'
         'trap': 'power'
         'feedback': 'This takes f(x) = e^(x−1). The derivatives double, so the exponent is 2(x − 1).'
-      - 'value': '9'
-        'trap': 'power'
-        'feedback': 'The exponent is 2 times ln 3 over 2, which is ln 3.'
-      - 'value': '2.099'
-        'feedback': 'The terms are divided by factorials and grow with powers of 2(x − 1).'
+      - 'value': '4.219'
+        'feedback': 'This stops after the term with x − 1. The series goes on.'
+      - 'value': '184.726'
+        'trap': 'center'
+        'feedback': 'This takes the exponent 2x. The series is about 1, so it is 2(x − 1).'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(f(x) = \sum \dfrac{2^{n}(x-1)^{n}}{n!} = e^{2(x-1)}\), and \(e^{\ln 3} = 3\).'
+      'text': '\(f(x) = \sum \dfrac{2^{n}(x-1)^{n}}{n!} = e^{2(x-1)}\), and \(e^{2 \ln 5} = 25\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -601,8 +601,8 @@ items:
       'hook': 'bc._deep_ts:s14'
   - 'id': 'bc-u10-taylor-series-s15'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null

@@ -550,13 +550,13 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'Let \(a_{n} = \dfrac{n + 3}{n^{3} - 4}\) for \(n \ge 2\).'
+      'text': 'Let \(a_{n} = \dfrac{n + 5}{n^{3} - 6}\) for \(n \ge 2\).'
     - 'type': 'paragraph'
       'text': 'What is the least whole number \(C\) with \(a_{n} \le \dfrac{C}{n^{2}}\) for every \(n \ge 2\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '5'
+      - '14'
       'tolerance': null
       'entry': 'plain'
       'unit': null
@@ -564,12 +564,12 @@ items:
       - 'value': '1'
         'trap': 'wrong-compare'
         'feedback': 'This is the limit of n²a_n. The first terms are far above it.'
-      - 'value': '2'
+      - 'value': '4'
         'trap': 'wrong-compare'
-        'feedback': 'At n = 2 the product n²a_n is larger than at n = 3.'
+        'feedback': 'This starts at n = 3. At n = 2 the product n²a_n is 14.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(n^{2}a_{n}\) is 5 at \(n = 2\) and smaller after that.'
+      'text': '\(n^{2}a_{n}\) is 14 at \(n = 2\) and smaller after that.'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -578,8 +578,8 @@ items:
       'hook': 'bc._deep_comp:s13'
   - 'id': 'bc-u10-comparison-s14'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null

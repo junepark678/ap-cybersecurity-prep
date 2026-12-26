@@ -213,8 +213,8 @@ items:
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': '\int_{1}^{\infty} \dfrac{3}{x^{2}} \, dx'
-        'feedback': 'That integral goes with 3/n². The test uses the terms as they are.'
+          'tex': '\int_{1}^{\infty} \dfrac{3}{(2x)^{2}+1} \, dx'
+        'feedback': 'This squares 2x alone. The whole of 2x + 1 is squared.'
       - 'id': 'c'
         'correct': false
         'content':
@@ -330,7 +330,7 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'Every term is smaller than \(\dfrac{1}{n}\), and \(\sum \dfrac{1}{n}\) diverges.'
+          'text': 'Every term \(\dfrac{1}{2n+1}\) is smaller than the term \(\dfrac{1}{n}\), and \(\sum \dfrac{1}{n}\) diverges, so a series that stays below the harmonic series has to diverge with it.'
         'feedback': 'Being below a divergent series shows nothing.'
     'explanation':
     - 'type': 'paragraph'
@@ -542,8 +542,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'No \(c > 0\)'
-        'feedback': 'For c small the terms fall faster than 1/n.'
+          'text': '\(\dfrac{1}{e} < c < 1\)'
+        'feedback': 'Then −1 < ln c < 0, so the power of n below is less than 1 and the series diverges.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(c^{\ln n} = e^{\ln c \ln n} = n^{\ln c}\), which converges exactly when \(\ln c < -1\).'

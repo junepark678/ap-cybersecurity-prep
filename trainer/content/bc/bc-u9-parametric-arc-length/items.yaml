@@ -241,9 +241,9 @@ items:
       'text': 'The figure shows a curve with its two end points.'
     - 'type': 'figure'
       'src': 'figures/two-ends.svg'
-      'sha256': '92788955232e849c8cb6830720c630f0fe5c908017db5f8f622aa26929003e8e'
-      'alt': 'A curve from the point (1, 2) to the point (7, 10).'
-      'long_description': 'A smooth curve starts at the point (1, 2) and ends at the point (7, 10), wandering above and below the straight line between them.'
+      'sha256': 'c9b3b333e63ec296d14bca9fac8c2f62de5209254b6106294cfefca57397cd81'
+      'alt': 'A curve from the point (−2, −1) to the point (4, 7).'
+      'long_description': 'A smooth curve starts at the point (-2, -1) and ends at the point (4, 7), wandering above and below the straight line between them.'
     - 'type': 'paragraph'
       'text': 'What can the length of the curve not be smaller than?'
     'answer':
@@ -405,7 +405,7 @@ items:
         'trap': 'sum-not-root'
         'content':
         - 'type': 'paragraph'
-          'text': 'It is at most 14, since \(|x''| \le 3\) and \(|y''| \le 4\), so the speed is at most \(3 + 4\).'
+          'text': 'It is at most 14, since \(|x''| \le 3\) and \(|y''| \le 4\), so the speed is at most \(3 + 4\) and the integral over 2 units of time is at most 14.'
         'feedback': '14 is a bound, but the speed is at most 5, which gives a smaller one. The root is taken of the squares.'
       - 'id': 'd'
         'correct': false
@@ -511,8 +511,8 @@ items:
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': '\frac{13\sqrt{13}}{27}'
-        'feedback': 'This is one half of the curve, with the value at the lower limit left out.'
+          'tex': '\frac{26\sqrt{13} + 16}{27}'
+        'feedback': 'This adds the value at the lower limit instead of taking it away.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\int_{-1}^{1} |t|\sqrt{4 + 9t^{2}} \, dt = 2 \cdot \dfrac{13^{3/2} - 8}{27}\).'
@@ -549,7 +549,7 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'It is \(\sqrt{2}\), since every point lies on the segment \(x + y = 1\), whose ends are \((1, 0)\) and \((0, 1)\).'
+          'text': 'It is \(\sqrt{2}\), since every point lies on the segment \(x + y = 1\), from \((1, 0)\) to \((0, 1)\), and the length of a curve is the length of the points it covers.'
         'feedback': 'The set of points has length √2, but the curve covers it twice.'
       - 'id': 'c'
         'correct': false
@@ -574,31 +574,31 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u9-parametric-arc-length-s14'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'A curve is given by \(x = \dfrac{t^{3}}{3} - t\), \(y = t^{2}\). Its length for \(0 \le t \le T\) is 12.'
+      'text': 'A curve is given by \(x = \dfrac{t^{3}}{3} - t\), \(y = t^{2}\). Its length for \(0 \le t \le T\) is \(\dfrac{76}{3}\).'
     - 'type': 'paragraph'
       'text': 'What is \(T\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '3'
+      - '4'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '3.464'
+      - 'value': '5.033'
         'trap': 'no-derivative'
-        'feedback': 'This solves T² = 12, the change in y alone.'
+        'feedback': 'This solves T² = 76/3, the change in y alone.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\((x'')^{2} + (y'')^{2} = (t^{2} - 1)^{2} + 4t^{2} = (t^{2} + 1)^{2}\). So \(\dfrac{T^{3}}{3} + T = 12\), and \(T = 3\).'
+      'text': '\((x'')^{2} + (y'')^{2} = (t^{2} - 1)^{2} + 4t^{2} = (t^{2} + 1)^{2}\). So \(\dfrac{T^{3}}{3} + T = \dfrac{76}{3}\), and \(T = 4\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -650,8 +650,8 @@ items:
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': '\int_{0}^{3} \sqrt{4t^{2} + \left(3t^{2} - 3\right)^{2}} \, dt'
-        'feedback': '3 is the x-coordinate of the crossing point, not its time.'
+          'tex': '\int_{0}^{\sqrt{3}} \sqrt{4t^{2} + \left(3t^{2} - 3t\right)^{2}} \, dt'
+        'feedback': 'This is half of the loop, and the derivative of −3t keeps a t that it does not have.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'The crossing point \((3, 0)\) is reached when \(t^{2} = 3\).'

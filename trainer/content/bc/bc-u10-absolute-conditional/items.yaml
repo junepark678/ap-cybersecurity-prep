@@ -372,8 +372,8 @@ items:
         'trap': 'sizes-not-tested'
         'content':
         - 'type': 'paragraph'
-          'text': 'Both: their terms approach 0 and their signs alternate.'
-        'feedback': 'Both facts are true and neither looks at the sum of the sizes.'
+          'text': 'Both: they converge by the alternating series test, and \(\sum \dfrac{1}{n^{2}}\) converges.'
+        'feedback': 'That sum is about Q alone, and it makes Q converge absolutely.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\sum n^{-1/2}\) is a p-series with \(p = \dfrac{1}{2}\).'
@@ -489,11 +489,11 @@ items:
         'feedback': 'True, but terms that approach 0 do not give their sizes a sum.'
       - 'id': 'd'
         'correct': false
-        'trap': 'abs-test'
+        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'paragraph'
-          'text': 'It cannot be said from partial sums, since \(\sum |a_{n}|\) is not shown.'
-        'feedback': 'It is the partial sums with the sign changed.'
+          'text': 'Conditionally, since the terms approach 0 and their partial sums have a limit.'
+        'feedback': 'Those are facts about the series itself. The kind of convergence depends on the sum of the sizes.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\sum |a_{n}| = -\sum a_{n} = 3\).'
@@ -604,8 +604,8 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u10-absolute-conditional-s15'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null

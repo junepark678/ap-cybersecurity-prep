@@ -395,25 +395,25 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'A curve is given by \(x = t^{2}\) and \(y = t^{3} + kt\) with \(t > 0\), where \(k\) is a constant. At \(t = 1\), \(\dfrac{d^{2}y}{dx^{2}} = 0\).'
+      'text': 'A curve is given by \(x = t^{2}\) and \(y = t^{3} + kt\) with \(t > 0\), where \(k\) is a constant. At \(t = 2\), \(\dfrac{d^{2}y}{dx^{2}} = 0\).'
     - 'type': 'paragraph'
       'text': 'What is k?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '3'
+      - '12'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '-3'
-        'feedback': 'The derivative of k/(2t) is negative, so the equation is 3/2 − k/2 = 0.'
-      - 'value': '-6'
-        'trap': 'second-ratio'
-        'feedback': 'This sets d²y/dt² equal to 0.'
+      - 'value': '-12'
+        'feedback': 'The derivative of k/(2t) is −k/(2t²), so the equation is 3/2 − k/8 = 0.'
+      - 'value': '3'
+        'trap': 'wrong-point'
+        'feedback': 'This puts t = 1 into the derivative. The question is about t = 2.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\dfrac{dy}{dx} = \dfrac{3t}{2} + \dfrac{k}{2t}\). Its derivative \(\dfrac{3}{2} - \dfrac{k}{2t^{2}}\) is 0 at \(t = 1\) when \(k = 3\).'
+      'text': '\(\dfrac{dy}{dx} = \dfrac{3t}{2} + \dfrac{k}{2t}\). Its derivative \(\dfrac{3}{2} - \dfrac{k}{2t^{2}}\) is 0 at \(t = 2\) when \(k = 12\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -422,8 +422,8 @@ items:
       'hook': 'bc._deep_ps:s10'
   - 'id': 'bc-u9-parametric-second-s11'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -432,24 +432,24 @@ items:
     - 'type': 'paragraph'
       'text': 'A curve is given by \(x = t^{2}\) and \(y = t^{5}\).'
     - 'type': 'paragraph'
-      'text': 'For which \(t > 0\) is \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{15}{2}\)?'
+      'text': 'For which \(t > 0\) is \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{45}{2}\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '2'
+      - '6'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '1'
+      - 'value': '1.732'
         'trap': 'not-divided'
-        'feedback': 'This sets the derivative of dy/dx with respect to t equal to 15/2. Divide it by dx/dt first.'
-      - 'value': '3/4'
+        'feedback': 'This sets the derivative of dy/dx with respect to t equal to 45/2. Divide it by dx/dt first.'
+      - 'value': '1.31'
         'trap': 'second-ratio'
         'feedback': 'This divides y″(t) by x″(t) instead.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\dfrac{dy}{dx} = \dfrac{5t^{3}}{2}\), so \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{15t^{2}/2}{2t} = \dfrac{15t}{4}\), which is \(\dfrac{15}{2}\) at \(t = 2\).'
+      'text': '\(\dfrac{dy}{dx} = \dfrac{5t^{3}}{2}\), so \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{15t^{2}/2}{2t} = \dfrac{15t}{4}\), which is \(\dfrac{45}{2}\) at \(t = 6\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -582,8 +582,8 @@ items:
         'feedback': 'This takes d²y/dt² to be d²y/dx².'
       - 'value': '12'
         'feedback': 'This takes d²y/dx² times (dx/dt)² and leaves out the term with d²x/dt².'
-      - 'value': '26'
-        'feedback': 'The term with d²x/dt² is subtracted in the formula, so add 4, not 24 and 2.'
+      - 'value': '10'
+        'feedback': 'This takes 4 from 24. Solving the formula for y″ adds the term with x″.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\dfrac{d^{2}y}{dx^{2}} = \dfrac{y'''' x'' - y'' x''''}{(x'')^{3}}\), so \(3 = \dfrac{2y'''' - 4}{8}\) and \(y'''' = 14\).'

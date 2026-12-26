@@ -11,14 +11,14 @@ CHECKS = {
         [
             "The second\\-degree Taylor polynomial of \\\\\\(f\\\\\\) about \\\\\\(x = 1\\\\\\) is below\\.",
             "P\\(x\\) = (4) \\+ (-?\\d+(?:\\.\\d+)?)\\(x \\- 1\\) \\- (-?\\d+(?:\\.\\d+)?)\\(x \\- 1\\)\\^\\{2\\}",
-            "Using \\\\\\(P'\\\\\\), what is the estimate of \\\\\\(f'\\(1\\.1\\)\\\\\\)\\?",
+            "Using \\\\\\(P'\\\\\\), what is the estimate of \\\\\\(f'\\((-?\\d+(?:\\.\\d+)?)\\)\\\\\\)\\?",
         ],
-        lambda n, q: diff(lambda x: n[0] + n[1] * (x - 1) - n[2] * (x - 1) ** 2, 1.1),
+        lambda n, q: diff(lambda x: n[0] + n[1] * (x - 1) - n[2] * (x - 1) ** 2, n[3]),
     ),
     "s11": asked(
         [
             "The graph of \\\\\\(f'\\\\\\) is a line near 1, and \\\\\\(f\\(1\\) = (-?\\d+(?:\\.\\d+)?)\\\\\\)\\.",
-            "A graph of f′, the derivative of f\\. It is a straight line through the points \\(1, (-?\\d+(?:\\.\\d+)?)\\) and \\(3, (-?\\d+(?:\\.\\d+)?)\\)\\.",
+            "A graph of f′, the derivative of f\\. It is a straight line through the points \\(1, (-?\\d+(?:\\.\\d+)?)\\) and \\(3, (-?\\d+(?:\\.\\d+)?)\\)\\. Graph of f′, a straight line near x = 1\\.",
             "Which is the second\\-degree Taylor polynomial of \\\\\\(f\\\\\\) about \\\\\\(x = 1\\\\\\)\\?",
         ],
         lambda n, q: next(

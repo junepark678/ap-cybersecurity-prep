@@ -6,6 +6,7 @@ Each check works from the printed velocity by numbers.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from fractions import Fraction
 
 import mpmath
@@ -143,6 +144,8 @@ def _s06(q) -> str:
 
 def _s07(q) -> str:
     rows = _rows(q)
+    if any(b[0] <= a[0] for a, b in zip(rows, rows[1:])):
+        raise ValueError("the times do not rise")
     fastest = max(rows, key=lambda row: mpmath.hypot(row[1], row[2]))
     return _pick(q, fastest[0])
 
@@ -222,6 +225,17 @@ def _s15(q) -> Fraction:
         return _simple(place, "1e-8")
 
 
+def _with_alt(alt: str, check: Callable) -> Callable:
+    """``check``, refused when the figure says another thing to a screen reader."""
+
+    def read(q):
+        if [block["alt"] for block in q.stem if block["type"] == "figure"] != [alt]:
+            raise ValueError("another figure")
+        return check(q)
+
+    return read
+
+
 CHECKS = {
     "s01": when_asked(
         [LEAD + r"\.", r"What is the speed of the particle at \\\(t = \d+\\\)\?"], _s01
@@ -298,3 +312,7 @@ CHECKS = {
         _s15,
     ),
 }
+CHECKS["s06"] = _with_alt(
+    "Graphs of x′(t), solid, and y′(t), dashed, for t from 0 to 6, each made of straight segments.",
+    CHECKS["s06"],
+)
