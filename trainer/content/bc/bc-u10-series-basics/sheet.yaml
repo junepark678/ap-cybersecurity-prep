@@ -96,7 +96,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(\dfrac{n}{2n+100} \to \dfrac{1}{2}\), not 0: choice 1.'
-    'why': 'Small early terms say nothing, and the limit here is not 0.'
+    'why': 'Small early terms say nothing, so choice 2 is wrong. Choice 3 takes a limit of the terms for a sum of the series, and choice 4 is wrong, since the terms approach 1/2 and not 0.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 1.'
@@ -144,7 +144,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'That grows without bound: choice 3.'
-    'why': 'Choice 1 reads too much into terms that go to 0, and choice 4 is wrong about the terms.'
+    'why': 'Choice 1 reads too much into terms that go to 0, choice 2 keeps the −1 of the partial sum and drops the root that grows, and choice 4 is wrong about the terms.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 3.'

@@ -104,7 +104,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'The smallest is \(\dfrac{1}{81}\): choice 2. Factorials win for large \(n\), but not yet at \(n = 4\).'
-    'why': 'Which term falls fastest in the long run does not decide one early term.'
+    'why': 'Choice 1, choice 3 and choice 4 have the fourth sizes 1/24, 1/64 and 1/40, each larger than 1/81. A term that falls fast in the long run need not be smallest early.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 2.'

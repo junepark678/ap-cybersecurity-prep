@@ -129,7 +129,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'The points \((4, -16)\) and \((4, 16)\) are different, so there are 3 points: choice 4.'
-    'why': 'Equal x-coordinates do not make two points one.'
+    'why': 'Choice 1 counts the vertical tangent alone and choice 2 the horizontal tangents alone. Choice 3 has one point too many: each of the three times gives one point.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'

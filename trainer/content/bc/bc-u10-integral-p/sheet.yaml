@@ -74,7 +74,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(p \le 1\) means divergence: choice 1.'
-    'why': 'The terms do approach 0, which decides nothing.'
+    'why': 'Choice 2 takes terms that go to 0 as enough, choice 3 asks only for p above 0, and choice 4 is wrong, since the terms do go to 0.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 1.'
@@ -122,7 +122,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'It converges for \(q > 1\): choice 4.'
-    'why': 'The others have q of 1 or less, or an ln n on top.'
+    'why': 'Choice 1 is above the harmonic series, and choice 2 and choice 3 have q = 1 and q = 1/2, neither above 1.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'
@@ -146,7 +146,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'The term behaves like \(n^{2 - 7/2} = n^{-3/2}\): choice 2.'
-    'why': 'Choice 4 subtracts 2 from 7 without the root.'
+    'why': 'Choice 1 has the wrong power and choice 3 is false: the terms fall like n^(−3/2). Choice 4 subtracts 2 from 7 without taking the root.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 2.'

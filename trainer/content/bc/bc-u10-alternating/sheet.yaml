@@ -74,7 +74,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(e^{-n}\) does both: choice 2.'
-    'why': 'The sizes of the other three approach 1, approach 1 and grow without bound.'
+    'why': 'The sizes in choice 1 and choice 3 approach 1, and those in choice 4 grow without bound.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 2.'
@@ -98,7 +98,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(\arctan n \to \dfrac{\pi}{2}\): choice 4.'
-    'why': 'The other three go to 0.'
+    'why': 'The sizes in choice 1, choice 2 and choice 3 all go to 0, so this test says nothing about them.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'
@@ -146,7 +146,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'The sizes go to 0 and decrease from \(n = 2\) on, so it converges: choice 1.'
-    'why': 'A rise at the start changes nothing. Choice 3 is true of the sizes but says nothing about the alternating series.'
+    'why': 'A rise at the start changes nothing, so choice 2 is wrong. Choice 3 is true of the sizes but says nothing about the alternating series, and choice 4 is false, since the terms go to 0.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 1.'

@@ -147,7 +147,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'At \(t = 1\): \(C_{1} = 3\) and \(2 + C_{2} = 3\), so \(C_{2} = 1\): choice 4.'
-    'why': 'The given time is 1, not 0, so the constant is not the given value.'
+    'why': 'Choice 1 has no constants, choice 2 takes r(1) for the constants, and choice 3 differentiates the first component instead of integrating it.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'

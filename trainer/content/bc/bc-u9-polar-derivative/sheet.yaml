@@ -77,7 +77,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(x'' = 3\cos\theta - 3\theta\sin\theta = -3\) at \(\pi\): choice 3.'
-    'why': 'Choice 1 loses the sign of cos π, and the others treat x as r.'
+    'why': 'Choice 1 loses the sign of cos π, choice 2 is x itself at π, and choice 4 is r there.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 3.'
