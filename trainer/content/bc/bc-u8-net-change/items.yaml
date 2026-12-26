@@ -239,27 +239,27 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Water enters a tank at 12 liters per minute and leaves at \(2t\) liters per minute. What is the average rate of change of the amount of water, in liters per minute, from \(t = 0\) to \(t = 6\)?
+    text: Water enters a tank at 20 liters per minute and leaves at \(3t\) liters per minute. What is the average rate of change of the amount of water, in liters per minute, from \(t = 0\) to \(t = 4\)?
   answer:
     kind: numeric
     accept:
-    - '6'
+    - '14'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '36'
+    - value: '56'
       trap: rate-for-amount
-      feedback: This is the change in the amount. Divide it by the 6 minutes.
-    - value: '12'
+      feedback: This is the change in the amount. Divide it by the 4 minutes.
+    - value: '20'
       trap: rates-added
       feedback: This is only the rate in.
-    - value: '0'
+    - value: '8'
       trap: rate-for-amount
-      feedback: This is the rate of change at \(t = 6\) alone.
+      feedback: This is the rate of change at \(t = 4\) alone.
   explanation:
   - type: paragraph
-    text: The change is \(\int_{0}^{6} (12 - 2t)\,dt = 72 - 36 = 36\), so the average rate is \(\frac{36}{6} = 6\).
+    text: The change is \(\int_{0}^{4} (20 - 3t)\,dt = 80 - 24 = 56\), so the average rate is \(\frac{56}{4} = 14\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -319,7 +319,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A tank holds 24 liters at \(t = 0\). Water enters at 10 liters per minute and leaves at \(2t\) liters per minute. At what time \(t > 0\) is the tank first empty?
+    text: A tank holds 48 liters at \(t = 0\). Water enters at 8 liters per minute and leaves at \(2t\) liters per minute. At what time \(t > 0\) is the tank first empty?
   answer:
     kind: numeric
     accept:
@@ -328,15 +328,15 @@ items:
     entry: plain
     unit: null
     near:
-    - value: '5'
+    - value: '4'
       trap: end-or-turn
       feedback: At this time the amount is largest.
-    - value: '2.4'
-      trap: rate-for-amount
-      feedback: Water also enters and leaves at the same time.
+    - value: '8'
+      trap: initial-amount
+      feedback: At this time the tank holds 48 liters again. Set the whole amount equal to 0, not only the change.
   explanation:
   - type: paragraph
-    text: The amount is \(24 + 10t - t^{2} = (12 - t)(2 + t)\), which is 0 at \(t = 12\).
+    text: The amount is \(48 + 8t - t^{2} = (12 - t)(4 + t)\), which is 0 at \(t = 12\).
   origin:
     kind: authored
     author: sonnet-5.6

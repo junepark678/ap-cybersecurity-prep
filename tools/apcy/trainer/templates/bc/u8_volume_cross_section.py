@@ -76,9 +76,9 @@ PAIRS = {
             r"The radius is \(\frac{{s}}{{2}}\), so the area is \(\frac{{\pi}}{{8}}s^{{2}}\).",
         ),
         (
-            "a semicircle with its radius in the base",
-            r"\frac{{\pi}}{{2}}",
-            r"The radius is \(s\), so the area is \(\frac{{\pi}}{{2}}s^{{2}}\).",
+            "a quarter circle with a radius in the base",
+            r"\frac{{\pi}}{{4}}",
+            r"The radius is \(s\), so the area is \(\frac{{\pi}}{{4}}s^{{2}}\).",
         ),
     ),
     "triangle": (
@@ -291,7 +291,8 @@ def _measures(kind: str, n: int, axis: str) -> tuple:
 def _m_between(rng: Random) -> Draft:
     """One of four shapes on a region between two graphs, cut across either axis."""
     kind = rng.choice(tuple(SIZES))
-    n = rng.choice(SIZES[kind])
+    # the larger cubic region gives numbers such as 5832/35
+    n = 2 if kind == "cube" else rng.choice(SIZES[kind])
     shape = rng.choice(("semicircle", "equilateral", "square", "leg"))
     axis = rng.choice("xy")
     other = "y" if axis == "x" else "x"
@@ -476,11 +477,6 @@ def _h_height(rng: Random) -> Draft:
             SHAPE,
         ),
         (Fraction(k**3, 3), "This squares the side. A rectangle is side times height.", SHAPE),
-        (
-            Fraction(k * (k + j)),
-            "The area of a rectangle is the side times the height, not their sum.",
-            SHAPE,
-        ),
     ]
     factor = rf"\left({height}\right)"
     return number(
@@ -604,7 +600,7 @@ def _area_of(line: str) -> tuple:
         # the side of a square is its diagonal over root 2
         "a square with a diagonal in the base": lambda s: (s / mpmath.sqrt(2)) ** 2,
         "a semicircle with its diameter in the base": lambda s: mpmath.pi * (s / 2) ** 2 / 2,
-        "a semicircle with its radius in the base": lambda s: mpmath.pi * s**2 / 2,
+        "a quarter circle with a radius in the base": lambda s: mpmath.pi * s**2 / 4,
         "an isosceles right triangle with a leg in the base": lambda s: s * s / 2,
         # legs s / sqrt 2
         "an isosceles right triangle with its hypotenuse in the base": lambda s: (
@@ -745,7 +741,9 @@ def _s08(q, found) -> Fraction:
     meetings = _meetings(f, level)
     reach = meetings[-1]
     # the diameter at height y runs between the two points of the graph
-    half = lambda y: mpmath.findroot(lambda x: f(x) - y, (mpmath.mpf(0), reach), solver="bisect")  # noqa: E731
+    half = lambda y: mpmath.findroot(  # noqa: E731
+        lambda x: f(x) - y, (mpmath.mpf(0), reach + 1), solver="bisect"
+    )
     area = lambda y: mpmath.pi * half(y) ** 2 / 2  # noqa: E731
     return _exact(mpmath.quad(area, [mpmath.mpf("0.000001"), level]) / mpmath.pi)
 
@@ -781,8 +779,8 @@ CHECKS = {
     ),
     "s06": asked(
         r"The base of a solid is the region under \(y = §\) and above the \(x\)-axis for "
-        r"\(0 \le x \le b\). The sections across the \(x\)-axis are squares, and the solid holds "
-        r"\(§\) cubic units. Find \(b\).",
+        r"\(0 \le x \le b\). Its cross sections perpendicular to the \(x\)-axis are squares, and "
+        r"its volume is \(§\). What is \(b\)?",
         check=_s06,
     ),
     "s07": asked(

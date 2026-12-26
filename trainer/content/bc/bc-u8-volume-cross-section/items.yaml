@@ -220,7 +220,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The base of a solid is the region under \(y = x\) and above the \(x\)-axis for \(0 \le x \le b\). The sections across the \(x\)-axis are squares, and the solid holds \(72\) cubic units. Find \(b\).
+    text: The base of a solid is the region under \(y = x\) and above the \(x\)-axis for \(0 \le x \le b\). Its cross sections perpendicular to the \(x\)-axis are squares, and its volume is \(72\). What is \(b\)?
   answer:
     kind: numeric
     accept:
@@ -304,27 +304,27 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The base of a solid is the region enclosed by \(y = x^{2}\) and \(y = 4\). Its cross sections perpendicular to the \(y\)-axis are semicircles with their diameters in the base. The volume is \(k\pi\). What is \(k\)?
+    text: The base of a solid is the region enclosed by \(y = x^{2}\) and \(y = 6\). Its cross sections perpendicular to the \(y\)-axis are semicircles with their diameters in the base. The volume is \(k\pi\). What is \(k\)?
   answer:
     kind: numeric
     accept:
-    - '4'
+    - '9'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '16'
+    - value: '36'
       trap: diameter-as-radius
       feedback: The side is the diameter, so halve it for the radius.
-    - value: '8'
+    - value: '18'
       trap: diameter-as-radius
       feedback: This is for full circles. A semicircle has half of the area.
-    - value: '1'
+    - value: '2.25'
       trap: side-length
       feedback: The section runs from \(x = -\sqrt{y}\) to \(x = \sqrt{y}\), which is twice \(\sqrt{y}\).
   explanation:
   - type: paragraph
-    text: At height \(y\) the diameter is \(2\sqrt{y}\), so the area is \(\frac{\pi}{8}\left(2\sqrt{y}\right)^{2} = \frac{\pi y}{2}\) and \(V = \int_{0}^{4} \frac{\pi y}{2}\,dy = 4\pi\).
+    text: At height \(y\) the diameter is \(2\sqrt{y}\), so the area is \(\frac{\pi}{8}\left(2\sqrt{y}\right)^{2} = \frac{\pi y}{2}\) and \(V = \int_{0}^{6} \frac{\pi y}{2}\,dy = 9\pi\).
   origin:
     kind: authored
     author: sonnet-5.6

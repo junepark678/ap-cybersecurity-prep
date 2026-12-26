@@ -93,8 +93,8 @@ items:
     hook: bc.u8_area:s02
 - id: bc-u8-area-s03
   rev: 1
-  difficulty: medium
-  est_seconds: 100
+  difficulty: easy
+  est_seconds: 80
   tags:
     lo: []
     code: null

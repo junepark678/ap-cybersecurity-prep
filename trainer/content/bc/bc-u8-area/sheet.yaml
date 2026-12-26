@@ -47,7 +47,7 @@ worked:
   - do:
     - type: paragraph
       text: Each part is a triangle of area \(\frac{1}{2}\).
-    why: The total is 1, choice 2, not 2.
+    why: The total is 1, choice 2. Choice 3 forgets the half in the area of a triangle.
   answer:
   - type: paragraph
     text: 'Choice 2: 1.'

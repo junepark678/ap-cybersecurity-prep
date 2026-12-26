@@ -91,13 +91,11 @@ def _mean(terms: dict, a: int, b: int) -> Fraction:
 def _e_poly(rng: Random) -> Draft:
     a = rng.choice((0, 0, 1, -1, 2))
     b = a + rng.randint(2, 6)
-    terms = {2: rng.choice((0, 1, 3)), 1: rng.randint(-6, 8), 0: rng.randint(-5, 9)}
-    if not terms[2] and not terms[1]:
-        raise Reject("a constant")
+    terms = {2: rng.choice((1, 3)), 1: rng.randint(-6, 8), 0: rng.randint(-5, 9)}
     mean = _mean(terms, a, b)
     ends = (_value(terms, a) + _value(terms, b)) / 2
     rate = (_value(terms, b) - _value(terms, a)) / (b - a)
-    if mean == ends and terms[2]:
+    if mean == ends:
         raise Reject("the ends give it")
     slips = [
         (
@@ -116,7 +114,9 @@ def _e_poly(rng: Random) -> Draft:
         slips,
         work(
             "The average value is the integral divided by the length of the interval.",
-            rf"{_average_of(a, b, rf'({shown})')} = {mathwrite.number(mean)}",
+            rf"{_average_of(a, b, mathwrite.group(shown))} = "
+            rf"\frac{{1}}{{{b - a}}} \cdot {mathwrite.number(mean * (b - a))} = "
+            rf"{mathwrite.number(mean)}",
         ),
         identity=f"poly {terms[2]} {terms[1]} {a} {b}",
     )
@@ -269,8 +269,8 @@ def _m_given(rng: Random) -> Draft:
         key,
         slips,
         [
-            rf"\(\int_{{{a}}}^{{{b}}} f(x)\,dx = {b - a} \cdot {average}\), the average times the "
-            "length.",
+            rf"\(\int_{{{a}}}^{{{b}}} f(x)\,dx = {b - a} \cdot {mathwrite.group(str(average))}\), "
+            "the average times the length.",
             rf"The constant adds \({c} \cdot {b - a}\), for \({key}\) in all.",
         ],
         identity=f"given {a} {b} {average} {c}",
@@ -303,6 +303,7 @@ def _h_where(rng: Random) -> Draft:
         a = 0
         shown = r"\sqrt{x}"
         average = rf"\frac{{2}}{{3}}\sqrt{{{b}}}"
+        at_c = r"\sqrt{c}"
         slips = [
             (Fraction(b, 2), "This is the middle of the interval.", CONFUSED),
             (Fraction(2 * b, 3), r"Square the factor \(\frac{2}{3}\) too.", None),
@@ -328,6 +329,7 @@ def _h_where(rng: Random) -> Draft:
         if 0 < other < b:
             raise Reject("two such numbers")
         average = mathwrite.number(mean)
+        at_c = mathwrite.polynomial({2: 3, 1: p}, "c")
         slips = [
             (Fraction(b, 2), "This is the middle of the interval.", CONFUSED),
             (other, "This solves the equation but lies outside the interval.", None),
@@ -339,7 +341,8 @@ def _h_where(rng: Random) -> Draft:
         slips,
         work(
             "Find the average value and solve f(c) equal to it.",
-            rf"f(c) = {average} \text{{ gives }} c = {c}",
+            rf"{_average_of(a, b, mathwrite.group(shown))} = {average}",
+            rf"{at_c} = {average} \text{{ gives }} c = {c}",
         ),
         identity="where root" if shown == r"\sqrt{x}" else f"where {shown} {b}",
     )

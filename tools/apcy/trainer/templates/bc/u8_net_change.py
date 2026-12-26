@@ -3,8 +3,9 @@ r"""Variants for Calculus BC, ``bc-u8-net-change``.
 ``t1`` mixes typed numbers and choices of an expression about an amount that changes. Easy: the
 amount after a polynomial rate has acted; the amount or the number that came or went, with one
 rate in or out. Medium: an amount with a rate in and a rate out; with a rate that changes its
-formula; a quantity of two rates. Hard: the time in a closed interval at which the amount is least
-or greatest; a quantity that starts from an amount known at a time other than 0.
+formula; a quantity of two rates. Hard: the least or greatest amount in a closed interval, reached
+at an end or where the rates are equal; a quantity that starts from an amount known at a time other
+than 0.
 
 In each choice form the askable questions share one set of options, and for each of them two of
 the others are one slip away (the start left out, a wrong sign, a rate left out, a wrong limit).
@@ -37,32 +38,33 @@ RATE = "rate-for-amount"
 AT_END = "end-or-turn"
 
 
-# (the amount's sentence, the sentence of one rate in, of two rates, the unit counted)
+# (the amount's sentence, the sentence of one rate in, of two rates, what is counted as a clause and
+# as a noun)
 SCENES = (
     (
         r"At \(t = {p}\) a tank holds {a} liters of water.",
         r"Water flows in at \(r(t) = {r}\) liters per minute.",
         r"Water flows in at \(r(t) = {r}\) liters per minute and out at \(s(t) = {s}\) liters per "
         r"minute.",
-        "liters in the tank",
+        ("liters are in the tank", "liters in the tank"),
     ),
     (
         r"At \(t = {p}\) a warehouse holds {a} boxes.",
         r"Boxes arrive at \(r(t) = {r}\) boxes per hour.",
         r"Boxes arrive at \(r(t) = {r}\) boxes per hour and leave at \(s(t) = {s}\) boxes per "
         r"hour.",
-        "boxes in the warehouse",
+        ("boxes are in the warehouse", "boxes in the warehouse"),
     ),
     (
         r"At \(t = {p}\) a town has {a} people.",
         r"People move in at \(r(t) = {r}\) people per year.",
         r"Births add \(r(t) = {r}\) people per year and deaths remove \(s(t) = {s}\) people per "
         r"year.",
-        "people in the town",
+        ("people are in the town", "people in the town"),
     ),
 )
-HOW_MANY = r"How many {what} are there at \(t = {t}\)?"
-WHEN = r"At what time \(t\) in \([0, {end}]\) is the number of {what} {kind}?"
+HOW_MANY = r"How many {what} at \(t = {t}\)?"
+MOST = r"What is the {kind} number of {what} for \(0 \le t \le {end}\)?"
 PIECES = (
     r"At \(t = 0\) a tank holds {a} liters of water. Water flows in at \(r(t) = {first}\) liters "
     r"per minute for \(0 \le t \le {h}\), and at {after} liters per minute after that."
@@ -129,13 +131,13 @@ def _e_amount(rng: Random) -> Draft:
     return number(
         [
             scene[0].format(p=0, a=start) + " " + scene[1].format(r=_shown(rate)),
-            HOW_MANY.format(what=scene[3], t=end),
+            HOW_MANY.format(what=scene[3][0], t=end),
         ],
         key,
         slips,
         work(
             "The amount is the starting amount plus the integral of the rate.",
-            rf"{start} + {_integral(0, end, rf'\left({_shown(rate)}\right)')} = "
+            rf"{start} + {_integral(0, end, mathwrite.group(_shown(rate)))} = "
             rf"{mathwrite.number(key)}",
         ),
         identity=f"amount {rate} {end}",
@@ -155,11 +157,11 @@ def _four_of(stem: list, rows: list, asked: int, step: str, identity: str) -> Dr
 def _e_four(rng: Random) -> Draft:
     rate = _rate(rng)
     shown = _shown(rate)
-    body = rf"\left({shown}\right)"
+    body = mathwrite.group(shown)
     end, start = rng.randint(2, 6), rng.choice((200, 350, 500, 800, 1200))
     number_of = rng.randrange(len(SCENES))
     scene = SCENES[number_of]
-    what = scene[3].split()[0]
+    what = scene[3][1].split()[0]
     # 0: the amount with a rate in, 1: the amount with a rate out, 2: how much came or went
     asked = rng.randrange(3)
     into = asked == 0 if asked < 2 else rng.random() < 0.5
@@ -181,7 +183,7 @@ def _e_four(rng: Random) -> Draft:
     sentence = scene[1].format(r=shown) if into else OUT[number_of].format(s=shown)
     moved = "come in" if into else "go out"
     question = (
-        rf"the number of {scene[3]} at \(t = {end}\)"
+        rf"the number of {scene[3][1]} at \(t = {end}\)"
         if asked < 2
         else rf"the number of {what} that {moved} from \(t = 0\) to \(t = {end}\)"
     )
@@ -222,7 +224,7 @@ def _m_two_rates(rng: Random) -> Draft:
     return number(
         [
             scene[0].format(p=0, a=start) + " " + scene[2].format(r=_shown(into), s=_shown(out)),
-            HOW_MANY.format(what=scene[3], t=end),
+            HOW_MANY.format(what=scene[3][0], t=end),
         ],
         key,
         slips,
@@ -258,7 +260,7 @@ def _m_pieces(rng: Random) -> Draft:
     return number(
         [
             PIECES.format(a=start, first=mathwrite.term(k, "t"), h=h, after=after),
-            HOW_MANY.format(what="liters in the tank", t=end),
+            HOW_MANY.format(what="liters are in the tank", t=end),
         ],
         key,
         slips,
@@ -292,10 +294,10 @@ def _m_four(rng: Random) -> Draft:
     into, out, k, turn = _two_linear(rng)
     end, start = rng.randint(2, 8), rng.choice((200, 350, 500, 800, 1200))
     scene = rng.choice(SCENES)
-    what = scene[3].split()[0]
+    what, _, place = scene[3][1].partition(" ")
     r, s = _shown(into), _shown(out)
-    net = _integral(0, end, rf"\left(\left({r}\right) - \left({s}\right)\right)")
-    gross = _integral(0, end, rf"\left({r}\right)")
+    net = _integral(0, end, rf"\left({r} - {mathwrite.group(s)}\right)")
+    gross = _integral(0, end, mathwrite.group(r))
     rows = [
         (f"{start} + {net}", "This is the start plus the net change.", LEFT_OUT),
         (net, "This is the net change alone, without the start.", LEFT_OUT),
@@ -308,10 +310,10 @@ def _m_four(rng: Random) -> Draft:
     ]
     asked = rng.randrange(4)
     question = (
-        rf"the number of {scene[3]} at \(t = {end}\)",
+        rf"the number of {scene[3][1]} at \(t = {end}\)",
         rf"the change in the number of {what} from \(t = 0\) to \(t = {end}\)",
         rf"the number of {what} that come in from \(t = 0\) to \(t = {end}\)",
-        rf"the number of {scene[3]} there would be at \(t = {end}\) if none went out",
+        rf"the number of {what} that would be {place} at \(t = {end}\) if none went out",
     )[asked]
     step = (
         f"The amount is the {start} at the start plus the integral of the rate in less the rate "
@@ -332,10 +334,14 @@ def _m_four(rng: Random) -> Draft:
 # -- hard -------------------------------------------------------------------
 
 
-def _h_when(rng: Random) -> Draft:
+def _h_most(rng: Random) -> Draft:
     into, out, k, turn = _two_linear(rng)
-    end = turn + rng.randint(1, 6)
+    # in half of the draws the last end wins and not the turn; the first end is printed as the start
     kind = rng.choice(("least", "greatest"))
+    if (kind == "least") == (k > 0):
+        end = turn + rng.randint(1, 6)
+    else:
+        end = 2 * turn + rng.randint(1, 4)
     start = rng.choice((200, 350, 500, 800, 1200))
     scene = rng.choice(SCENES)
     change = lambda t: Fraction(k * t * t, 2) - k * turn * t  # noqa: E731
@@ -345,26 +351,38 @@ def _h_when(rng: Random) -> Draft:
     found = [t for t, v in at.items() if v == best]
     if len(found) != 1:
         raise Reject("two times")
-    key = found[0]
+    if any(value.denominator != 1 for value in at.values()):
+        raise Reject("a part of a box")
+    key = start + best
     slips = [
-        (turn, "At this time the rates are equal. Compare the amount there with the ends.", AT_END),
-        (end, "Compare the amount at this end with the others.", AT_END),
-        (0, "Compare the amount at this end with the others.", AT_END),
+        (
+            start + at[turn],
+            "This is the amount where the rates are equal. Compare it with the ends.",
+            AT_END,
+        ),
+        (
+            start + at[end],
+            rf"This is the amount at \(t = {end}\). Compare it with the others.",
+            AT_END,
+        ),
+        (start, r"This is the amount at \(t = 0\). Compare it with the others.", AT_END),
+        (best, "This is the change. Add the amount at the start.", LEFT_OUT),
     ]
+    slips = [slip for slip in slips if slip[0] != key]
     return number(
         [
             scene[0].format(p=0, a=start) + " " + scene[2].format(r=_shown(into), s=_shown(out)),
-            WHEN.format(end=end, what=scene[3], kind=kind),
+            MOST.format(end=end, what=scene[3][1], kind=kind),
         ],
         key,
         slips,
         work(
             rf"The amount changes at the rate \(r - s\), which is 0 at \(t = {turn}\). Compare "
-            "that time with both ends.",
+            "the amount then with the amounts at both ends.",
             rf"A(0) = {start},\quad A({turn}) = {mathwrite.number(start + at[turn])},\quad "
             rf"A({end}) = {mathwrite.number(start + at[end])}",
         ),
-        identity=f"when {k > 0} {turn} {end} {kind}",
+        identity=f"most {k} {turn} {end} {kind}",
     )
 
 
@@ -374,9 +392,9 @@ def _h_four(rng: Random) -> Draft:
     q = p + rng.randint(2, 5)
     known = rng.choice((200, 350, 500, 800, 1200))
     scene = rng.choice(SCENES)
-    what = scene[3].split()[0]
+    what = scene[3][1].split()[0]
     r, s = _shown(into), _shown(out)
-    body = rf"\left(\left({r}\right) - \left({s}\right)\right)"
+    body = rf"\left({r} - {mathwrite.group(s)}\right)"
     between, early = _integral(p, q, body), _integral(0, q, body)
     # 0: a later amount, 1: an earlier one, 2: the change between
     asked = rng.randrange(3)
@@ -395,8 +413,8 @@ def _h_four(rng: Random) -> Draft:
         ),
     ]
     question = (
-        rf"the number of {scene[3]} at \(t = {q}\)",
-        rf"the number of {scene[3]} at \(t = {p}\)",
+        rf"the number of {scene[3][1]} at \(t = {q}\)",
+        rf"the number of {scene[3][1]} at \(t = {p}\)",
         rf"the change in the number of {what} from \(t = {p}\) to \(t = {q}\)",
     )[asked]
     step = (
@@ -419,7 +437,7 @@ def _h_four(rng: Random) -> Draft:
 _T1 = {
     "easy": (_e_amount, _e_four),
     "medium": (_m_two_rates, _m_pieces, _m_four),
-    "hard": (_h_when, _h_four),
+    "hard": (_h_most, _h_four),
 }
 
 
@@ -464,7 +482,7 @@ def _quantity(line: str, time: int, amount: int, into, out):
     net = _net(into, out)
     total = lambda f, a, b: mpmath.quad(f, [a, b])  # noqa: E731
     if found := re.fullmatch(
-        r"the number of \w+ in the \w+ there would be at \\\(t = (\d+)\\\) if none went out",
+        r"the number of \w+ that would be in the \w+ at \\\(t = (\d+)\\\) if none went out",
         line,
     ):
         return amount + total(into, time, int(found[1]))
@@ -511,25 +529,24 @@ def solve(q: Printed):
             int(found[3]),
             int(found[4]),
         )
-        end = int(match(r"How many liters in the tank are there at \\\(t = (\d+)\\\)\?", last)[1])
+        end = int(match(r"How many liters are in the tank at \\\(t = (\d+)\\\)\?", last)[1])
         speed = lambda t: rate(t) if t <= turn else after  # noqa: E731
         return _exact(amount + mpmath.quad(speed, [0, turn, end]))
     time, amount, into, out = _scene(first)
     if found := re.fullmatch(r"Which expression gives (.+)\?", last):
         return _agreeing(q, _quantity(found[1], time, amount, into, out))
     net = _net(into, out)
-    if found := re.fullmatch(r"How many .+ are there at \\\(t = (\d+)\\\)\?", last):
+    if found := re.fullmatch(r"How many \w+ are in the \w+ at \\\(t = (\d+)\\\)\?", last):
         return _exact(amount + mpmath.quad(net, [time, int(found[1])]))
     found = match(
-        r"At what time \\\(t\\\) in \\\(\[0, (\d+)\]\\\) is the number of .+ (least|greatest)\?",
+        r"What is the (least|greatest) number of \w+ in the \w+ for \\\(0 \\le t \\le (\d+)\\\)\?",
         last,
     )
-    end = int(found[1])
+    end = int(found[2])
     points = [end * (i + mpmath.mpf("0.3719")) / 200 for i in range(200)]
     times = [mpmath.mpf(0), mpmath.mpf(end), *(t for t, _ in sign_changes(net, points))]
-    pick = min if found[2] == "least" else max
-    best = pick(times, key=lambda t: mpmath.quad(net, [0, t]))
-    return settled(best)
+    pick = min if found[1] == "least" else max
+    return settled(pick(amount + mpmath.quad(net, [0, t]) for t in times))
 
 
 TEMPLATES = [

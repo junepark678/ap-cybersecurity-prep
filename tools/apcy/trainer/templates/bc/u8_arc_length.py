@@ -188,7 +188,8 @@ def _m_root(rng: Random) -> Draft:
                 SQUARE,
             ),
         ]
-        step = r"1 + (y')^{2} = \left(x^{2} + 1\right)^{2}"
+        step = r"y' = x\sqrt{x^{2} + 2},\quad 1 + (y')^{2} = \left(x^{2} + 1\right)^{2}"
+        inside = r"\left(x^{2} + 1\right)"
     else:
         cube = lambda v: int(mpmath.nint(mpmath.sqrt(v))) ** 3  # noqa: E731
         key = Fraction(2 * (cube(high) - cube(low)), 3)
@@ -209,7 +210,10 @@ def _m_root(rng: Random) -> Draft:
             slips.append(
                 (Fraction(2 * cube(high), 3), "Subtract the value at the lower limit.", None)
             )
-        step = r"1 + (y')^{2} = 1 + x" if kind == "plain" else r"1 + (y')^{2} = 1 + (x - 1) = x"
+        step, inside = {
+            "plain": (r"y' = \sqrt{x},\quad 1 + (y')^{2} = 1 + x", r"\sqrt{1 + x}"),
+            "moved": (r"y' = \sqrt{x - 1},\quad 1 + (y')^{2} = 1 + (x - 1) = x", r"\sqrt{x}"),
+        }[kind]
     return number(
         [LENGTH.format(curve, "x", a, "x", b)],
         key,
@@ -217,7 +221,7 @@ def _m_root(rng: Random) -> Draft:
         work(
             "Differentiate, then simplify what stands under the root.",
             step,
-            rf"\text{{length}} = {mathwrite.number(key)}",
+            rf"\int_{{{a}}}^{{{b}}} {inside}\,dx = {mathwrite.number(key)}",
         ),
         identity=f"root {kind} {a} {b}",
         places=True,
@@ -246,18 +250,31 @@ def _m_four(rng: Random) -> Draft:
 # -- hard -------------------------------------------------------------------
 
 
-# (curve in x or y, the length's primitive as {power: coefficient})
+# (curve in x or y, the length's primitive as {power: coefficient}, the two terms of the slope)
 SQUARES = (
-    (r"\frac{%s^{3}}{6} + \frac{1}{2%s}", {3: Fraction(1, 6), -1: Fraction(-1, 2)}),
-    (r"\frac{%s^{4}}{8} + \frac{1}{4%s^{2}}", {4: Fraction(1, 8), -2: Fraction(-1, 4)}),
-    (r"\frac{%s^{3}}{3} + \frac{1}{4%s}", {3: Fraction(1, 3), -1: Fraction(-1, 4)}),
+    (
+        r"\frac{%s^{3}}{6} + \frac{1}{2%s}",
+        {3: Fraction(1, 6), -1: Fraction(-1, 2)},
+        (r"\frac{%s^{2}}{2}", r"\frac{1}{2%s^{2}}"),
+    ),
+    (
+        r"\frac{%s^{4}}{8} + \frac{1}{4%s^{2}}",
+        {4: Fraction(1, 8), -2: Fraction(-1, 4)},
+        (r"\frac{%s^{3}}{2}", r"\frac{1}{2%s^{3}}"),
+    ),
+    (
+        r"\frac{%s^{3}}{3} + \frac{1}{4%s}",
+        {3: Fraction(1, 3), -1: Fraction(-1, 4)},
+        (r"%s^{2}", r"\frac{1}{4%s^{2}}"),
+    ),
 )
 
 
 def _h_perfect(rng: Random) -> Draft:
     which = rng.randrange(3)
-    pattern, primitive = SQUARES[which]
+    pattern, primitive, slope = SQUARES[which]
     var = rng.choice(("x", "x", "y"))
+    one, two = (part % var for part in slope)
     a = rng.randint(1, 2)
     b = a + rng.randint(1, 4)
     name = "y" if var == "x" else "x"
@@ -282,7 +299,8 @@ def _h_perfect(rng: Random) -> Draft:
         slips,
         work(
             "1 plus the slope squared is the square of a sum, so the root comes out.",
-            rf"\text{{length}} = {mathwrite.number(key)}",
+            rf"1 + \left({one} - {two}\right)^{{2}} = \left({one} + {two}\right)^{{2}}",
+            rf"\int_{{{a}}}^{{{b}}} \left({one} + {two}\right)\,d{var} = {mathwrite.number(key)}",
         ),
         identity=f"square {which} {a} {b}",
         places=True,

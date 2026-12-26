@@ -77,9 +77,8 @@ def _e_line(rng: Random) -> Draft:
     key = Fraction(gap**3, 6)
     slips = [
         (-key, "An area is positive: subtract the lower graph from the upper one.", ORDER),
-        (_whole(line, r, s), "This is the area under the line. Subtract the parabola.", REGION),
-        (_whole(curve, r, s), "This is the area under the parabola. Subtract one graph.", REGION),
-        (Fraction(gap**2, 2), "The difference of the two graphs is a parabola, not a line.", None),
+        (_whole(line, r, s), "This is the integral of the line alone.", REGION),
+        (_whole(curve, r, s), "This is the integral of the parabola alone.", REGION),
     ]
     one = "y = " + mathwrite.polynomial(curve)
     two = "y = " + mathwrite.polynomial(line)
@@ -90,7 +89,8 @@ def _e_line(rng: Random) -> Draft:
         work(
             "Find where the graphs meet, then integrate the upper one less the lower one.",
             rf"x = {r} \text{{ and }} x = {s}",
-            rf"\text{{area}} = {mathwrite.number(key)}",
+            rf"{_integral(r, s, mathwrite.polynomial({2: -1, 1: p, 0: q}))} = "
+            rf"{mathwrite.number(key)}",
         ),
         identity=f"line {r} {s} {lead}",
         places=True,
@@ -146,8 +146,8 @@ def _m_two(rng: Random) -> Draft:
             rf"The difference of the two graphs has \({times}x^{{2}}\) in it.",
             None,
         ),
-        (_whole(high, r, s), "This is the area under one graph. Subtract the other.", REGION),
-        (_whole(low, r, s), "This is the area under one graph. Subtract the other.", REGION),
+        (_whole(high, r, s), "This is the integral of one graph. Subtract the other.", REGION),
+        (_whole(low, r, s), "This is the integral of one graph. Subtract the other.", REGION),
     ]
     graphs = ["y = " + mathwrite.polynomial(low), "y = " + mathwrite.polynomial(high)]
     rng.shuffle(graphs)
@@ -158,7 +158,8 @@ def _m_two(rng: Random) -> Draft:
         work(
             "Find where the graphs meet, then integrate the upper one less the lower one.",
             rf"x = {r} \text{{ and }} x = {s}",
-            rf"\text{{area}} = {mathwrite.number(key)}",
+            rf"{_integral(r, s, mathwrite.polynomial(_minus(high, low)))} = "
+            rf"{mathwrite.number(key)}",
         ),
         identity=f"two {r} {s}",
         places=True,
@@ -184,8 +185,8 @@ def _m_dy(rng: Random) -> Draft:
             r"These limits are values of \(x\). The integral is in \(y\).",
             VARIABLE,
         ),
-        (_whole(line, r, s), r"This is the area from the \(y\)-axis to the line.", REGION),
-        (_whole(curve, r, s), r"This is the area from the \(y\)-axis to the parabola.", REGION),
+        (_whole(line, r, s), "This is the integral of the line alone.", REGION),
+        (_whole(curve, r, s), "This is the integral of the parabola alone.", REGION),
     ]
     one = "x = " + mathwrite.polynomial(curve, "y")
     two = "x = " + mathwrite.polynomial(line, "y")
@@ -197,7 +198,8 @@ def _m_dy(rng: Random) -> Draft:
             "Integrate in y: the right graph less the left one, between the y-values where they "
             "meet.",
             rf"y = {r} \text{{ and }} y = {s}",
-            rf"\text{{area}} = {mathwrite.number(key)}",
+            rf"{_integral(r, s, mathwrite.polynomial(between, 'y'), 'y')} = "
+            rf"{mathwrite.number(key)}",
         ),
         identity=f"dy {r} {s}",
         places=True,
@@ -234,6 +236,7 @@ def _h_split(rng: Random) -> Draft:
         slips,
         work(
             rf"The graphs cross at \(x = {k}\): integrate the upper less the lower on each side.",
+            rf"{_integral(0, k, f'{k * k} - x^{{2}}')} + {_integral(k, b, f'x^{{2}} - {k * k}')}",
             rf"{mathwrite.number(first)} + {mathwrite.number(second)} = {mathwrite.number(key)}",
         ),
         identity=f"split {Fraction(b, k)}",
@@ -259,7 +262,8 @@ def _h_odd(rng: Random) -> Draft:
         slips,
         work(
             rf"The graphs meet at \(x = -{k}\), \(0\) and \({k}\), and they change places at 0.",
-            rf"\text{{area}} = 2 \cdot {mathwrite.number(key / 2)} = {mathwrite.number(key)}",
+            rf"2{_integral(0, k, mathwrite.polynomial(_minus(line, cubic)))} = "
+            rf"2 \cdot {mathwrite.number(key / 2)} = {mathwrite.number(key)}",
         ),
         identity="odd",
     )

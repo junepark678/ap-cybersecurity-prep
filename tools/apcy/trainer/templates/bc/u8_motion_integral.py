@@ -1,14 +1,14 @@
 r"""Variants for Calculus BC, ``bc-u8-motion-integral``.
 
 ``t1`` mixes typed numbers and choices of an expression about a particle on a line. Easy: a later
-position from the velocity and a starting position; distance, displacement or the distance between
-two positions. Medium: the total distance of a particle that turns once; a position before or
-after the known one, or the displacement. Hard: a position from the acceleration; the greatest
-distance from the start; the three quantities of the easy form where the velocity has to be found
-from the acceleration.
+position from the velocity and a starting position; distance, displacement, the distance between
+two positions or the average velocity. Medium: the total distance of a particle that turns once; a
+position before or after the known one, or the displacement. Hard: a position from the acceleration;
+the greatest distance from the start; the first three quantities of the easy form where the velocity
+has to be found from the acceleration.
 
-In each choice form three questions share one set of options, and for each of them two of the
-others are one slip away (an absolute value in the wrong place, a sign, a missing start).
+In each choice form three or four questions share one set of options, and for each of them two of
+the others are one slip away (an absolute value in the wrong place, a sign, a missing start).
 
 ``draw`` integrates polynomials by formula, split at the turn. ``solve`` reads the printed
 velocity or acceleration, finds the turns by numbers and integrates by quadrature; from an
@@ -146,9 +146,11 @@ def _four_quantities(
     high: int,
     step: tuple,
     identity: str,
+    named_last: tuple | None = None,
 ) -> Draft:
     """Distance, the distance between two positions and displacement of one velocity. ``last``
-    is the option that is never asked for, and ``step`` the lines that give the velocity."""
+    is the fourth option, asked for only where ``named_last`` gives its name and why it is right.
+    ``step`` holds the lines that give the velocity."""
     signed = rf"{_integral(low, high, _plain(body))}"
     expressions = (
         _integral(low, high, _moving(body)),
@@ -171,7 +173,17 @@ def _four_quantities(
         raise Reject("two quantities of one value")
     if values[2] >= 0 or values[0] <= -values[2] + mpmath.mpf("1e-6"):
         raise Reject("the three quantities need a turn and a negative displacement")
-    asked = rng.randrange(3)
+    asked = rng.randrange(4 if named_last else 3)
+    if asked == 3:
+        name, why = named_last
+        rows = [(rf"\({last[0]}\)", why, None)]
+        rows += [(rf"\({expressions[i]}\)", named[i], last[2]) for i in (2, 1, 0)]
+        return four(
+            [first, WHICH.format(name, low, high)],
+            rows,
+            work(why, last[0]),
+            identity=f"{identity} {asked}",
+        )
     question = (
         WHICH.format("total distance traveled", low, high),
         APART.format(low, high),
@@ -200,8 +212,17 @@ def _e_four(rng: Random) -> Draft:
         AVERAGE,
     )
     step = (rf"The velocity changes sign at \(t = {turn}\), between {low} and {high}.",)
+    why = f"The average velocity is the displacement divided by the time {high - low}."
     return _four_quantities(
-        rng, MOVES.format(shown), shown, mean, low, high, step, f"four {shown} {low} {high}"
+        rng,
+        MOVES.format(shown),
+        shown,
+        mean,
+        low,
+        high,
+        step,
+        f"four {shown} {low} {high}",
+        ("average velocity", why),
     )
 
 
@@ -225,6 +246,8 @@ def _m_total(rng: Random) -> Draft:
         slips,
         work(
             rf"The velocity changes sign at \(t = {turn}\). Integrate each part and add the sizes.",
+            rf"{_integral(0, turn, _plain(shown))} = {mathwrite.number(first)}",
+            rf"{_integral(turn, end, _plain(shown))} = {mathwrite.number(second)}",
             rf"\left|{mathwrite.number(first)}\right| + \left|{mathwrite.number(second)}\right| = "
             rf"{mathwrite.number(key)}",
         ),
@@ -289,6 +312,7 @@ def _h_accel(rng: Random) -> Draft:
     a_shown = mathwrite.linear(lead, last, "t") if lead else str(last)
     twice = Fraction(lead * end**3, 6) + Fraction(last * end**2, 2)
     key = start + speed * end + twice
+    place = {3: Fraction(lead, 6), 2: Fraction(last, 2), 1: speed, 0: start}
     slips = [
         (start + twice, r"The first integral needs the constant \(v(0)\).", START),
         (speed * end + twice, r"Add the starting position \(x(0)\).", START),
@@ -308,6 +332,7 @@ def _h_accel(rng: Random) -> Draft:
         work(
             "Integrate twice, fixing each constant from its value at 0.",
             rf"v(t) = {mathwrite.polynomial({2: Fraction(lead, 2), 1: last, 0: speed}, 't')}",
+            rf"x(t) = {mathwrite.polynomial(place, 't')}",
             rf"x({end}) = {mathwrite.number(key)}",
         ),
         identity=f"accel {lead} {last} {speed} {end}",
@@ -334,8 +359,8 @@ def _h_far(rng: Random) -> Draft:
         slips,
         work(
             "The distance from the start is largest at a turn or at an end.",
-            rf"x({turn}) - x(0) = {mathwrite.number(first)}",
-            rf"x({end}) - x(0) = {mathwrite.number(total)}",
+            rf"x({turn}) - x(0) = {_integral(0, turn, _plain(shown))} = {mathwrite.number(first)}",
+            rf"x({end}) - x(0) = {_integral(0, end, _plain(shown))} = {mathwrite.number(total)}",
         ),
         identity=f"far {shown} {end}",
         places=True,
@@ -618,7 +643,7 @@ CHECKS = {
         GRAPH, r"What is the displacement of the particle from \(t = 0\) to \(t = 8\)?", check=_s01
     ),
     "s03": asked(
-        r"A toy car starts to move along a straight track. Its velocity \(v(t)\) is drawn below.",
+        r"A toy car moves along a straight track. Its velocity \(v(t)\) is drawn below.",
         r"How far in all does the car travel from \(t = 0\) to \(t = 8\)?",
         check=_s03,
     ),

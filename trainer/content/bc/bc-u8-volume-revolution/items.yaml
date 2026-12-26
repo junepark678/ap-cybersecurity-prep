@@ -213,25 +213,25 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Let \(R\) be the unbounded region between the graph of \(y = \frac{4}{x}\) and the \(x\)-axis for \(x \ge 2\). \(R\) is revolved about the \(x\)-axis.
+      text: Let \(R\) be the unbounded region between the graph of \(y = \frac{6}{x}\) and the \(x\)-axis for \(x \ge 2\). \(R\) is revolved about the \(x\)-axis.
     - type: paragraph
       text: The volume of the solid is \(k\pi\). What is \(k\)?
     answer:
       kind: numeric
       accept:
-      - '8'
+      - '18'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '2'
+      - value: '3'
         trap: radius-not-squared
-        feedback: 'The coefficient must be squared too: \(\left(\frac{4}{x}\right)^{2} = \frac{16}{x^{2}}\).'
-      - value: '16'
+        feedback: 'The coefficient must be squared too: \(\left(\frac{6}{x}\right)^{2} = \frac{36}{x^{2}}\).'
+      - value: '36'
         feedback: The region starts at \(x = 2\), not at \(x = 1\).
     explanation:
     - type: paragraph
-      text: Each cut is a disk of radius \(\frac{4}{x}\). The volume is \(\pi \lim_{b \to \infty} \int_{2}^{b} \frac{16}{x^{2}}\,dx = \pi \lim_{b \to \infty}\left(8 - \frac{16}{b}\right) = 8\pi\).
+      text: Each cut is a disk of radius \(\frac{6}{x}\). The volume is \(\pi \lim_{b \to \infty} \int_{2}^{b} \frac{36}{x^{2}}\,dx = \pi \lim_{b \to \infty}\left(18 - \frac{36}{b}\right) = 18\pi\).
     origin:
       kind: authored
       author: sonnet-5.6

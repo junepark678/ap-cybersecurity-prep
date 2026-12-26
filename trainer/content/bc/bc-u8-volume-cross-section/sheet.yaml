@@ -7,7 +7,7 @@ key_idea:
 - type: paragraph
   text: The volume is the integral of the cross-section area, along the axis the cross sections are perpendicular to.
 - type: paragraph
-  text: Find the length of a section across the base, as upper less lower or right less left, then apply the area formula of the shape named. A semicircle on that length has it as diameter.
+  text: First find the side \(s\) of a section across the base, as upper less lower or right less left. The areas are \(s^{2}\) for a square, \(\frac{\pi}{8}s^{2}\) for a semicircle with diameter \(s\), \(\frac{\sqrt{3}}{4}s^{2}\) for an equilateral triangle, and for an isosceles right triangle \(\frac{1}{2}s^{2}\) on a leg or \(\frac{1}{4}s^{2}\) on the hypotenuse.
 worked:
 - prompt:
   - type: paragraph
