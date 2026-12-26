@@ -166,14 +166,12 @@ def _s29(q):
         "Which claim about the whole shipment is best supported?",
     )
     _, mean, margin = n
-    low = mean - margin
     return statements(
         q,
         {
-            "The mean life of its lamps is plausibly more than 9,000 hours.": low > 9000,
-            "Each one of the lamps in the shipment will last at least 9,200 hours of use.": False,
-            "A mean life above 9,700 hours is quite plausible for its lamps.": mean + margin
-            >= 9700,
+            "The mean life of its lamps is surely more than 9,000 hours.": False,
+            "Each one of the lamps in the shipment will last at least 9,000 hours of use.": False,
+            "A mean life above 9,700 hours is plausible for its lamps.": mean + margin > 9700,
             "Its lamps average exactly 9,400 hours.": False,
         },
     )

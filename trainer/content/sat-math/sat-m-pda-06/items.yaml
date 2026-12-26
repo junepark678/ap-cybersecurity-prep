@@ -519,7 +519,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A help line says that callers wait 90 seconds on average. For a random sample of calls, the mean wait was 96 seconds, with a margin of error of 8 seconds.
+      text: A help line says that callers wait 90 seconds on average. For a random sample of calls, the mean wait was 102 seconds, with a margin of error of 8 seconds.
     - type: paragraph
       text: Which statement is best supported?
     answer:
@@ -527,34 +527,35 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: It is plausible that the claim is true, since 90 seconds is inside the range.
-        feedback: The range runs from 88 to 104 seconds, and 90 is in it.
-      - id: b
         correct: false
         content:
         - type: paragraph
+          text: It is plausible that the claim is true, since 90 seconds is inside the range.
+        trap: margin-misused
+        feedback: 102 − 8 is 94, so 90 seconds is below the whole range.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
           text: There is good reason to doubt the claim, as 90 seconds is outside the range.
-        feedback: 96 − 8 is 88, so 90 seconds is inside the range.
+        feedback: The range runs from 94 to 110 seconds, and 90 is not in it.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: A true mean of 96 seconds is plausible, so the claim is not.
-        trap: exact-value
-        feedback: Both 96 and 90 are plausible. One plausible value does not rule out another.
+          text: Every caller waits at least 94 seconds, so each wait is longer than claimed.
+        trap: wrong-subject
+        feedback: The range is for the mean. Single callers may wait much less.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: A mean above 90 seconds in the sample shows that the claim is false.
+          text: Any sample mean above 90 seconds is enough to show that the claim is false.
         trap: ignore-overlap
-        feedback: The mean of all calls may well differ from the mean of the sample.
+        feedback: A sample mean just above 90 could well come from calls whose mean is 90. The margin decides.
     explanation:
     - type: paragraph
-      text: The plausible means run from 88 to 104 seconds. The claimed 90 is one of them, which does not prove it.
+      text: The plausible means run from 94 to 110 seconds. The claimed 90 is not one of them, which is good reason to doubt it, though not a proof.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -880,7 +881,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A random sample of 400 adults of Alder County gives an estimate that 30% have flown in the past year, with a margin of error of 4 percentage points. Next to it lies Birch County, with about as many adults.
+      text: Alder County and Birch County lie side by side and have about as many adults. A random sample of 400 adults, drawn from the adults of the two counties taken together, gives an estimate that 30% have flown in the past year, with a margin of error of 4 percentage points.
     - type: paragraph
       text: Which statement is best supported?
     answer:
@@ -888,23 +889,24 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
+        correct: false
         content:
         - type: paragraph
           text: The range 26% to 34% is plausible for all adults of Alder County.
-        feedback: The sample was drawn from them.
+        feedback: The sample was drawn from both counties together. Alder County alone may differ.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Adults of Birch County plausibly have a share from 26% to 34%.
-        feedback: No adult of Birch County could be drawn.
+          text: Exactly 30% of all the adults in the two counties have flown in the past year.
+        trap: exact-value
+        feedback: 30% is the estimate from 400 adults. The share for everyone may differ.
       - id: c
-        correct: false
+        correct: true
         content:
         - type: paragraph
           text: For the two counties taken together, 26% to 34% is a plausible share.
-        feedback: Half of those adults had no chance to be drawn.
+        feedback: The sample was drawn from exactly that group.
       - id: d
         correct: false
         content:
@@ -914,7 +916,7 @@ items:
         feedback: 'The share among the 400 is known: it is 30%.'
     explanation:
     - type: paragraph
-      text: 'The range is for the group the sample was drawn from: the adults of Alder County.'
+      text: 'The range is for the group the sample was drawn from: the adults of the two counties taken together.'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1088,7 +1090,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A maker tests a random sample of 80 lamps from a large shipment. Their mean life is 9,400 hours, with a margin of error of 200 hours.
+      text: A maker tests a random sample of 80 lamps from a large shipment. Their mean life is 9,400 hours, with a margin of error of 400 hours.
     - type: paragraph
       text: Which claim about the whole shipment is best supported?
     answer:
@@ -1096,24 +1098,25 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
+        correct: false
         content:
         - type: paragraph
-          text: The mean life of its lamps is plausibly more than 9,000 hours.
-        feedback: Plausible means run from 9,200 to 9,600, all above 9,000.
+          text: The mean life of its lamps is surely more than 9,000 hours.
+        trap: exact-value
+        feedback: The plausible means run from 9,000 to 9,800, and a margin gives no certainty.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Each one of the lamps in the shipment will last at least 9,200 hours of use.
+          text: Each one of the lamps in the shipment will last at least 9,000 hours of use.
         trap: wrong-subject
         feedback: The range is for the mean. Single lamps can fail much sooner.
       - id: c
-        correct: false
+        correct: true
         content:
         - type: paragraph
-          text: A mean life above 9,700 hours is quite plausible for its lamps.
-        feedback: The plausible means stop at 9,600 hours.
+          text: A mean life above 9,700 hours is plausible for its lamps.
+        feedback: The plausible means reach up to 9,800 hours.
       - id: d
         correct: false
         content:
@@ -1123,7 +1126,7 @@ items:
         feedback: 9,400 is the sample's mean, an estimate for the shipment.
     explanation:
     - type: paragraph
-      text: The plausible range for the shipment's mean is 9,200 to 9,600 hours.
+      text: The plausible range for the shipment's mean is 9,000 to 9,800 hours, so some plausible values lie above 9,700.
     origin:
       kind: authored
       author: sonnet-5.6
