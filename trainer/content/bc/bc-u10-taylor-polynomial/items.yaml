@@ -339,8 +339,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'C, since it stays closest to \(f\) for every \(x\).'
-        'feedback': 'The polynomial is fixed by the derivatives at 0, and C bends the wrong way there.'
+          'text': 'C, since it has the value, the slope and the bend of \(f\) at 0.'
+        'feedback': 'C has the value and the slope of f at 0, but it bends downward where f bends upward.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'The second-degree Taylor polynomial has \(P(0) = f(0)\), \(P''(0) = f''(0)\) and \(P''''(0) = f''''(0)\).'
@@ -377,7 +377,6 @@ items:
       - 'value': '5.8'
         'feedback': 'The derivative of −6(x − 1)² is −12(x − 1).'
       - 'value': '7'
-        'trap': 'wrong-center'
         'feedback': 'This is f′(1).'
     'explanation':
     - 'type': 'paragraph'
@@ -555,7 +554,7 @@ items:
       'near':
       - 'value': '3'
         'feedback': 'This is the second-degree polynomial of f at 1. Integrate it.'
-      - 'value': '29/6'
+      - 'value': '23/6'
         'feedback': 'The constant term of g is g(0) = 0, not f(0).'
       - 'value': '19/6'
         'trap': 'no-factorial'
@@ -581,7 +580,7 @@ items:
     - 'type': 'paragraph'
       'text': 'The third-degree Taylor polynomial of \(f\) about 0 is \(P(x) = 5 + 2x^{3}\).'
     - 'type': 'paragraph'
-      'text': 'What does \(f\) have at \(x = 0\)?'
+      'text': 'What does \(f\) have at \(x = 0\), and why?'
     'answer':
       'kind': 'choice'
       'order': 'shuffle'
@@ -607,11 +606,10 @@ items:
         'feedback': 'The second derivative test is silent, but the cubic term decides.'
       - 'id': 'd'
         'correct': false
-        'trap': 'coefficient-as-derivative'
         'content':
         - 'type': 'paragraph'
-          'text': 'A relative maximum, since \(f''(0) = 0\) and the coefficient 2 is positive.'
-        'feedback': 'A maximum goes with a negative second derivative, and here the second derivative at 0 is 0.'
+          'text': 'Neither a relative maximum nor a relative minimum, since \(f''''(0) = 0\), and that rules out both.'
+        'feedback': 'The verdict holds, but not for this reason: \(x^{4}\) has second derivative 0 at 0 and a relative minimum there. Here the cubic term changes sign, and that decides.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(f(x) - 5 \approx 2x^{3}\).'

@@ -470,7 +470,6 @@ items:
         'feedback': 'Split it into the sum of n/n! and the sum of 1/n!. Each is e.'
       - 'id': 'b'
         'correct': false
-        'trap': 'first-index'
         'content':
         - 'type': 'math-inline'
           'tex': 'e + 1'
@@ -519,7 +518,6 @@ items:
         'feedback': 'The derivatives at π/2 are 1, 0, −1, 0, so this is the pattern of the cosine.'
       - 'id': 'b'
         'correct': false
-        'trap': 'center'
         'content':
         - 'type': 'math-inline'
           'tex': '(x - \pi/2) - \dfrac{(x - \pi/2)^{3}}{3!} + \dfrac{(x - \pi/2)^{5}}{5!} - \cdots'
@@ -533,7 +531,6 @@ items:
         'feedback': 'Divide each derivative by the factorial.'
       - 'id': 'd'
         'correct': false
-        'trap': 'center'
         'content':
         - 'type': 'math-inline'
           'tex': '(x - \pi/2) - (x - \pi/2)^{3} + (x - \pi/2)^{5} - \cdots'
@@ -583,7 +580,6 @@ items:
       'unit': null
       'near':
       - 'value': '5'
-        'trap': 'power'
         'feedback': 'This takes f(x) = e^(x−1). The derivatives double, so the exponent is 2(x − 1).'
       - 'value': '4.219'
         'feedback': 'This stops after the term with x − 1. The series goes on.'

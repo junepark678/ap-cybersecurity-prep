@@ -362,8 +362,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'Nothing, since a bound can be 0 while the error is large.'
-        'feedback': 'The error is never above the bound.'
+          'text': 'Only that the error is small, since a bound says how large the error can be, not what it is.'
+        'feedback': 'That holds for a positive bound. An error whose size is at most 0 is exactly 0, so here the bound does say what the error is.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(|f(x) - P_{2}(x)| \le 0\).'
@@ -396,7 +396,6 @@ items:
       'unit': null
       'near':
       - 'value': '0.045'
-        'trap': 'degree'
         'feedback': 'This uses the degree-1 bound.'
       - 'value': '0.027'
         'trap': 'factorial'
@@ -460,28 +459,29 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': '\(P_{2}\) is the degree-2 Taylor polynomial of \(f\) about 0, and \(|f''''''(x)| \le 36\) on \([0, 1]\). The integral \(\int_{0}^{1} P_{2}(x)\,dx\) is used for \(\int_{0}^{1} f(x)\,dx\).'
+      'text': '\(P_{2}\) is the degree-2 Taylor polynomial of \(f\) about 0, and \(|f''''''(x)| \le 24\) on \([0, 2]\). The integral \(\int_{1}^{2} P_{2}(x)\,dx\) is used for \(\int_{1}^{2} f(x)\,dx\).'
     - 'type': 'paragraph'
       'text': 'What is the smallest bound for the error that follows?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '1.5'
+      - '15'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '6'
-        'trap': 'degree'
-        'feedback': 'Integrate the bound Mx³/3!.'
-      - 'value': '36'
-        'feedback': 'This is M.'
-      - 'value': '9'
+      - 'value': '32'
+        'feedback': 'This is the bound Mx³/3! at x = 2 alone. The error of the integral is at most the integral of that bound from 1 to 2.'
+      - 'value': '16'
+        'feedback': 'This integrates the bound from 0, or takes the bound of the next degree at x = 2. The integral runs from 1 to 2, which gives 16 − 1.'
+      - 'value': '4'
+        'feedback': 'This is the bound Mx³/3! at x = 1 alone. Integrate it from 1 to 2.'
+      - 'value': '90'
         'trap': 'factorial'
-        'feedback': 'This integrates 36x³ and divides by no factorial.'
+        'feedback': 'This integrates 24x³ and divides by no factorial.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\int_{0}^{1} \dfrac{36x^{3}}{6}\,dx = \dfrac{3}{2}\).'
+      'text': 'For \(1 \le x \le 2\) the error of \(P_{2}(x)\) is at most \(\dfrac{24x^{3}}{3!} = 4x^{3}\), and \(\int_{1}^{2} 4x^{3}\,dx = 16 - 1 = 15\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

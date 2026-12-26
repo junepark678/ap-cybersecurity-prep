@@ -139,7 +139,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'The series converges at \(x = 1\), so the sum is \(\arctan 1 = \dfrac{\pi}{4}\): choice 3.'
-    'why': 'Choice 1 is the alternating harmonic series.'
+    'why': 'Choice 1 is the sum of the alternating harmonic series, \(1 - \dfrac{1}{2} + \dfrac{1}{3} - \cdots\). Choice 2 is where \(\arctan x\) goes far to the right, not its value at 1, and choice 4 is the first term alone.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 3.'

@@ -91,7 +91,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'So the coefficient is \(\dfrac{e^{2}}{n!}\) with powers of \(x - 2\): choice 2.'
-    'why': 'Choice 1 keeps the values at 0, and choice 3 keeps the powers of x.'
+    'why': 'Choice 1 keeps the values at 0, and choice 3 keeps the powers of x. Choice 4 is the series of \(e^{2(x-2)}\), whose derivatives at 2 are \(2^{n}\).'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 2.'
@@ -139,7 +139,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(\sum \dfrac{x^{n}}{n} = -\ln(1 - x)\): choice 4.'
-    'why': 'Choice 3 has alternating signs.'
+    'why': 'Choice 3 has alternating signs. Choice 1 has the coefficient 1 on every power, which needs \(f^{(n)}(0) = n!\), and choice 2 has \(\dfrac{1}{n!}\), which needs every derivative to be 1.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'

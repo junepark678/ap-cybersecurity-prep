@@ -261,7 +261,6 @@ items:
         'trap': 'chain'
         'feedback': 'Raise the −2 to the power 3 as well.'
       - 'value': '-30'
-        'trap': 'power'
         'feedback': 'Multiply by (−2)³ = −8, not by 3 · (−2).'
     'explanation':
     - 'type': 'paragraph'
@@ -300,18 +299,16 @@ items:
         'trap': 'chain'
         'content':
         - 'type': 'paragraph'
-          'text': 'Put \(u = x^{3}\) and change the signs of the terms of odd degree in \(u\), since the sign of the bottom changed.'
-        'feedback': 'This gives the right terms but changes a series by hand, without a reason for it.'
+          'text': 'Put \(u = x^{3}\): then \(|u| < 1\) exactly when \(|x| < 1\).'
+        'feedback': 'The interval is right, but this gives \(1 + x^{3} + x^{6} + \cdots\), the series of \(\dfrac{1}{1 - x^{3}}\). The bottom here is \(1 + x^{3}\), so \(u\) is \(-x^{3}\).'
       - 'id': 'c'
         'correct': false
-        'trap': 'power'
         'content':
         - 'type': 'paragraph'
           'text': 'Cube each term of the series for \(\dfrac{1}{1 + x}\), since \(x^{3}\) stands where \(x\) stood.'
         'feedback': 'Cubing the terms also cubes their signs and is not the same as putting in x³.'
       - 'id': 'd'
         'correct': false
-        'trap': 'power'
         'content':
         - 'type': 'paragraph'
           'text': 'Differentiate the series for \(\dfrac{1}{1 - x}\) twice, which raises the powers by 3.'
@@ -480,12 +477,14 @@ items:
       - '1'
       - '2'
       - '3'
+      - '4'
       'rows':
       - - '\(a_{n}\)'
         - '2'
         - '7'
         - '-3'
         - '5'
+        - '10'
     - 'type': 'paragraph'
       'text': 'What is the coefficient of \(x^{3}\) in the Maclaurin series for \(g\)?'
     'answer':
@@ -502,9 +501,11 @@ items:
         'feedback': 'Keep the sign of the negative coefficient.'
       - 'value': '8'
         'feedback': 'Dividing by 1 − x multiplies by the geometric series, not by 1 − x.'
+      - 'value': '21'
+        'feedback': 'This adds the whole row. The term with x⁴ cannot give x³, so stop at the coefficient of x³.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(g(x) = f(x)(1 + x + x^{2} + \cdots)\), so the coefficient is \(2 + 7 - 3 + 5 = 11\).'
+      'text': '\(g(x) = f(x)(1 + x + x^{2} + \cdots)\). The terms of \(f\) up to \(x^{3}\) each give one term with \(x^{3}\), so the coefficient is \(2 + 7 - 3 + 5 = 11\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

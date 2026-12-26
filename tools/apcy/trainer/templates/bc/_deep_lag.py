@@ -6,6 +6,15 @@ import mpmath as mp
 
 from apcy.trainer.templates.bc._deep625 import asked
 
+
+def _s13(n, q):
+    """The integral of the bound M x^3 / 3! over the interval of the two integrals."""
+    m, end, low, high, low_again, high_again = n
+    if (low, high) != (low_again, high_again) or not 0 <= low < high <= end:
+        raise ValueError("the two integrals differ, or leave the interval of the bound")
+    return mp.quad(lambda t: m * t**3 / 6, [low, high])
+
+
 CHECKS = {
     "s11": asked(
         [
@@ -24,10 +33,10 @@ CHECKS = {
     ),
     "s13": asked(
         [
-            "\\\\\\(P_\\{2\\}\\\\\\) is the degree\\-2 Taylor polynomial of \\\\\\(f\\\\\\) about 0, and \\\\\\(\\|f'''\\(x\\)\\| \\\\le (-?\\d+(?:\\.\\d+)?)\\\\\\) on \\\\\\(\\[0, 1\\]\\\\\\)\\. The integral \\\\\\(\\\\int_\\{0\\}\\^\\{1\\} P_\\{2\\}\\(x\\)\\\\,dx\\\\\\) is used for \\\\\\(\\\\int_\\{0\\}\\^\\{1\\} f\\(x\\)\\\\,dx\\\\\\)\\.",
+            "\\\\\\(P_\\{2\\}\\\\\\) is the degree\\-2 Taylor polynomial of \\\\\\(f\\\\\\) about 0, and \\\\\\(\\|f'''\\(x\\)\\| \\\\le (-?\\d+(?:\\.\\d+)?)\\\\\\) on \\\\\\(\\[0, (\\d+)\\]\\\\\\)\\. The integral \\\\\\(\\\\int_\\{(\\d+)\\}\\^\\{(\\d+)\\} P_\\{2\\}\\(x\\)\\\\,dx\\\\\\) is used for \\\\\\(\\\\int_\\{(\\d+)\\}\\^\\{(\\d+)\\} f\\(x\\)\\\\,dx\\\\\\)\\.",
             "What is the smallest bound for the error that follows\\?",
         ],
-        lambda n, q: mp.quad(lambda t: n[0] * t**3 / 6, [0, 1]),
+        _s13,
     ),
     "s15": asked(
         [

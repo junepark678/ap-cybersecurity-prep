@@ -101,7 +101,7 @@ see_also: []
 - 'level': 'hard'
   'prompt':
   - 'type': 'paragraph'
-    'text': 'An error bound of \(0.004\) is attached to the estimate \(2.3\). Which interval must contain the value?'
+    'text': 'An error bound of \(0.004\) is attached to the estimate \(2.3\). Which is the smallest interval that must contain the value?'
   - 'type': 'paragraph'
     'text': '1. \([2.3, 2.304]\)'
   - 'type': 'paragraph'
@@ -119,6 +119,10 @@ see_also: []
     - 'type': 'paragraph'
       'text': 'So the value is in \([2.296, 2.304]\): choice 3.'
     'why': 'The first two assume a sign.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 4 contains the value too, but it reaches \(0.04\) to each side, ten times the bound.'
+    'why': 'A wider interval is true and says less than the bound allows.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 3.'
@@ -142,7 +146,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(\dfrac{5}{24} > 0.1\), so it is not guaranteed: choice 4.'
-    'why': 'Choice 3 uses 5!.'
+    'why': 'Choice 3 divides by 5!, choice 1 by 3! and choice 2 by nothing. A bound above 0.1 does not show that the error is above 0.1, so the answer is not a plain no.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'

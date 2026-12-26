@@ -143,7 +143,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'At \(x = \dfrac{1}{2}\), \(u = 1\): \(1 - \dfrac{1}{6}\), choice 4.'
-    'why': 'The others do not put the whole of 2x into each term.'
+    'why': 'Choice 1 divides the cube by 3 and not by 3!. Choices 2 and 3 do not put the whole of 2x into each term.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'
