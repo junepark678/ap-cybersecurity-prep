@@ -381,7 +381,7 @@ def _h_inner(rng: Random) -> Draft:
         # An even factor takes the 2 of the root's derivative with it.
         halved = (k // 2, "", root) if k % 2 == 0 else (k, "", rf"2{root}")
         correct = {"inner": halved, "square": kx}
-        said = rf"The derivative of \({root}\) is \(\frac{{{k}}}{{2{root}}}\)."
+        said = rf"The derivative of \({root}\) is \(\frac{{{halved[0]}}}{{{halved[2]}}}\)."
         inner = [
             ((1, "", rf"2{root}"), f"{said} The {k} is missing.", LOST),
             ((k, "", root), f"{said} The one half is missing.", LOST),
