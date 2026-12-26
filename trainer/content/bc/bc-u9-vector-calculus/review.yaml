@@ -1,0 +1,187 @@
+schema_version: 1
+skill: bc-u9-vector-calculus
+reviews:
+- item: bc-u9-vector-calculus-t1e-030
+  rev: 1
+  hash: e12e404d23259882d25cb35aa4e5fb308802de3e0d5a14602e1933d09622f5e1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: easy; differentiate each component separately; wording is clear
+  ruling: null
+- item: bc-u9-vector-calculus-t2e-011
+  rev: 1
+  hash: 78d0a49cc392a380f2e5d5ec11a322f0a49a1c42ffb3f609e0e2e1c2e51109ac
+  author: sonnet-5.6
+  solver: luna
+  given: '18'
+  agrees: true
+  note: 'level: easy; the first component of r double-prime is 6t, so evaluate at 3.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2e-019
+  rev: 1
+  hash: 092b3c15f4e90bb44be03f73e2d60289dff85314b5325918b58eeb2aa27df98e
+  author: sonnet-5.6
+  solver: luna
+  given: '-48'
+  agrees: true
+  note: 'level: easy; the first component of r double-prime is 24t, so evaluate at -2.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2e-036
+  rev: 1
+  hash: 4e6e421f06dc0c65fbb5c715d3421961d89a90d5a76e6b9cacc5d21c9896f5ce
+  author: sonnet-5.6
+  solver: luna
+  given: 4/3
+  agrees: true
+  note: 'level: easy; differentiate 4 ln t to get 4/t, then evaluate at 3.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2e-001
+  rev: 1
+  hash: efd10d841912c434ba3a63fa6f130a28859cb21c65c9478cddb27596804b53a1
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: easy; differentiate the first component and evaluate 3t^2 - 4 at -2.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2e-012
+  rev: 1
+  hash: eaa4a61e006e8eb3c603dfff44f07418e76c4cccdb22e4ca4c0785e2013d2d83
+  author: sonnet-5.6
+  solver: luna
+  given: '104'
+  agrees: true
+  note: 'level: easy; the second component of r double-prime is 12t^2 - 4, evaluated at 3.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2e-022
+  rev: 1
+  hash: a96a473bc593f9ea0ff952216d253d4ffb94f611746a66429425c6177d756cc7
+  author: sonnet-5.6
+  solver: luna
+  given: '146'
+  agrees: true
+  note: 'level: easy; the second component of r double-prime is 36t^2 + 2, evaluated at -2.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2e-031
+  rev: 1
+  hash: 108d750b1694dfecc0f0d8ff609c0b59c05115ee5cca99c0ee135187bc5a1c8e
+  author: sonnet-5.6
+  solver: luna
+  given: -12/25
+  agrees: true
+  note: 'level: easy; differentiate 12/t to get -12/t^2, then evaluate at 5.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2e-037
+  rev: 1
+  hash: e3f479a76a4c44aade85f4123e1e56dabb4aa8a84175a7a8e320fd47aaedb2c5
+  author: sonnet-5.6
+  solver: luna
+  given: '-16'
+  agrees: true
+  note: 'level: easy; differentiate the second component and evaluate 8t^3 + 8t at -1.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2h-033
+  rev: 1
+  hash: 3b7b6f2f8cf3c86a5fb049b517735a99529fdb7d655fdb552b6c9dc02e93ec4a
+  author: sonnet-5.6
+  solver: luna
+  given: '25'
+  agrees: true
+  note: 'level: hard; integrate x double-prime, use the endpoint change to determine the integration constant,
+    then evaluate x-prime at 2.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2h-031
+  rev: 1
+  hash: 6865a9733abe38cd73cf1ee1072787bb8359250ae2aea403daf06c34f20b8129
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: medium; integrate x double-prime, use x-prime(0), then integrate from the known x(1) to
+    x(2).'
+  ruling: null
+- item: bc-u9-vector-calculus-t2h-008
+  rev: 1
+  hash: f5431848972e419bc7e6b6be281246bff65343da32685d3b8dd992808af23fbd
+  author: sonnet-5.6
+  solver: luna
+  given: '-9'
+  agrees: true
+  note: 'level: medium; the y endpoint change fixes the integration constant in y-prime = -8t + C.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2h-025
+  rev: 1
+  hash: 30d9d7ce44dd5164964bfa7a67b041ea06e216b9dbb82037ac82ce24d6b4b190
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; integrate y double-prime, apply y-prime(0), then use y(1) to find y(2).'
+  ruling: null
+- item: bc-u9-vector-calculus-t2m-014
+  rev: 1
+  hash: 368d8a9523795037ef2d80622596d05f7ddd67127547f20bf55e5a55e47fe204
+  author: sonnet-5.6
+  solver: luna
+  given: '275'
+  agrees: true
+  note: 'level: medium; integrate 6t^2 + 4t - 5 from 0 to 5.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2m-001
+  rev: 1
+  hash: 398a2bfc0504f9485793f836f97c94ae826c9a1251f35bfa2eb1401ea0d8f829
+  author: sonnet-5.6
+  solver: luna
+  given: '28'
+  agrees: true
+  note: 'level: medium; chain rule gives 2t f-prime(t^2), and f-prime(4) = 7.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2m-032
+  rev: 1
+  hash: 6ac7d9a83fa207b4c391e986770e2476a170918edc4baf4f65a982794cad713c
+  author: sonnet-5.6
+  solver: luna
+  given: '12'
+  agrees: true
+  note: 'level: medium; integrate 24/(t + 1)^2 over 0 to 1.'
+  ruling: null
+- item: bc-u9-vector-calculus-t2m-020
+  rev: 1
+  hash: 6b5b2e6078c8160e9b5074b39d701cbe30f8333172c57265f97a0ea850be8e51
+  author: sonnet-5.6
+  solver: luna
+  given: '-20'
+  agrees: true
+  note: 'level: medium; product rule gives g(3) + 3g-prime(3) = -5 - 15.'
+  ruling: null
+- item: bc-u9-vector-calculus-t1e-024
+  rev: 1
+  hash: ec18bad6771cdd77d20596ed3ffcc9b92f1a9b6a12fdf9d6908207b6583896e7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; differentiate each component twice to obtain <-9cos(3t), 6t>; no wording issue.'
+  ruling: null
+- item: bc-u9-vector-calculus-t1h-014
+  rev: 1
+  hash: 17c519d1e6c06f94a2bf83166c170239eff31b39da93509fe8ac9c01bdbd6935
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; integrate each component twice and apply both initial vectors to get <sin(4t)-6t-1,
+    e^(2t)-3t+4>.'
+  ruling: null
+- item: bc-u9-vector-calculus-t1m-039
+  rev: 1
+  hash: eda578c85c81133f0430c7165451ca1dbfce09771a1385d62885c0a7d9fd166b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; integrate each component and use r(0)=<-1,4> to set the constants, giving option
+    D.'
+  ruling: null

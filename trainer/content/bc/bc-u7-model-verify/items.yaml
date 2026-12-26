@@ -155,3 +155,511 @@ items:
     text: At 0 this is \(2B = 10\), so \(B = 5\).
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u7_model_verify:s06'}
+- id: bc-u7-model-verify-s07
+  rev: 1
+  difficulty: easy
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives values of a function \(y\) and of its derivative at four points.
+  - type: table
+    columns:
+    - \(x\)
+    - \(0\)
+    - \(1\)
+    - \(2\)
+    - \(3\)
+    rows:
+    - - \(y\)
+      - \(1\)
+      - \(3\)
+      - \(5\)
+      - \(4\)
+    - - \(\frac{dy}{dx}\)
+      - \(2\)
+      - \(5\)
+      - \(7\)
+      - \(5\)
+  - type: paragraph
+    text: At one of these values of \(x\) the table shows that \(y\) does not satisfy \(\frac{dy}{dx} = 2y - x\). Which value?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0'
+      feedback: At \(x = 0\) both sides are 2.
+    - value: '1'
+      feedback: At \(x = 1\) both sides are 5.
+    - value: '3'
+      feedback: At \(x = 3\) both sides are 5.
+  explanation:
+  - type: paragraph
+    text: At \(x = 2\) the right side is \(2 \cdot 5 - 2 = 8\), and the derivative there is 7.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_model_verify:s07
+- id: bc-u7-model-verify-s08
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/rate-line.svg
+    sha256: f16b21e0859521a98dc732ddb323edbd71035bb6bb660d2f5a00541520c4cfa8
+    alt: Graph of dy/dt against y made of straight segments, y from 0 to 4.
+    long_description: 'The graph of dy/dt against y runs straight from each point to the next: (0, 6), (3, 0), (4, −2).'
+    caption: The graph of dy/dt against y.
+  - type: paragraph
+    text: The graph shows \(\frac{dy}{dt}\) against \(y\).
+  - type: paragraph
+    text: Which equation does it show?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dt} = 6 - 2y
+      feedback: It is 6 at \(y = 0\) and 0 at \(y = 3\).
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dt} = 6 - y
+      feedback: This is 0 at \(y = 6\), not at 3.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: \frac{dy}{dt} = 3 - \frac{y}{2}
+      feedback: This takes the two intercepts the other way round.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: '\frac{dy}{dt} = y - 6'
+      feedback: This is \(-6\) at \(y = 0\), and the graph is above the axis there.
+  explanation:
+  - type: paragraph
+    text: The line has intercept 6 and slope \(-2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_model_verify:s08
+- id: bc-u7-model-verify-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Ana claims that \(y = x^{2} - 1\) solves \(\frac{dy}{dx} = 2xy\).
+  - type: paragraph
+    text: Which statement shows that the claim is false?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(x = 2\), \(y' = 4\) and \(2xy = 12\), so the two sides differ.
+      feedback: A solution must satisfy the equation at every point, so one failure is enough.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: At \(x = 0\) both sides are 0, so the equation holds there for a reason other than being solved.
+      feedback: Agreement at a point is no evidence against a claim.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y\) is 0 at \(x = 1\), and a solution of this equation can never be 0.
+      feedback: \(y = 0\) for every \(x\) is a solution, so a solution can be 0.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The right side of the equation holds \(y\), and \(y' = 2x\) holds no \(y\).
+      feedback: A derivative written without y can still satisfy an equation that has y.
+  explanation:
+  - type: paragraph
+    text: Put \(y\) and \(y'\) into both sides and compare.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-model-verify-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A sugar cube dissolves and keeps its shape. Its volume \(V\) decreases at a rate proportional to its surface area. Here \(k\) is a positive constant.
+  - type: paragraph
+    text: Which equation describes \(V\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: \frac{dV}{dt} = -kV^{2/3}
+      feedback: A side is \(V^{1/3}\), and the area of six faces is proportional to its square.
+    - id: b
+      correct: false
+      trap: rate-words
+      content:
+      - type: math-inline
+        tex: \frac{dV}{dt} = -kV
+      feedback: This makes the rate proportional to the volume, not to the area.
+    - id: c
+      correct: false
+      trap: rate-words
+      content:
+      - type: math-inline
+        tex: \frac{dV}{dt} = -kV^{1/3}
+      feedback: \(V^{1/3}\) is a side. The area goes as its square.
+    - id: d
+      correct: false
+      trap: rate-words
+      content:
+      - type: math-inline
+        tex: '\frac{dV}{dt} = -\frac{k}{V^{1/3}}'
+      feedback: 'Proportional to the area means that the area is a factor, not a divisor, and \(V^{1/3}\) is a side, not the area.'
+  explanation:
+  - type: paragraph
+    text: With side \(s = V^{1/3}\) the surface area is \(6s^{2} = 6V^{2/3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-model-verify-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A function \(y\) satisfies \(x\,\frac{dy}{dx} = n y\) for a constant \(n\). The table shows one point of its graph.
+  - type: table
+    columns:
+    - \(x\)
+    - \(y\)
+    - \(\frac{dy}{dx}\)
+    rows:
+    - - \(2\)
+      - \(12\)
+      - \(18\)
+  - type: paragraph
+    text: What is \(n\)?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '1.5'
+      feedback: This is \(\frac{dy/dx}{y}\). The factor \(x = 2\) is missing.
+    - value: '0.75'
+      feedback: 'This is \(\frac{18}{12 \cdot 2}\). \(x\) multiplies the derivative: \(2 \cdot 18 = 12n\).'
+  explanation:
+  - type: paragraph
+    text: \(2 \cdot 18 = n \cdot 12\), so \(n = 3\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_model_verify:s11
+- id: bc-u7-model-verify-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: \(y = \frac{1}{x + c}\) is a solution of \(\frac{dy}{dx} = -y^{2}\) for every constant \(c\).
+  - type: paragraph
+    text: Which argument shows this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\frac{dy}{dx} = -\frac{1}{(x + c)^{2}}\), and this is \(-y^{2}\) whatever \(c\) is.
+      feedback: Both sides are computed for a general c and agree.
+    - id: b
+      correct: false
+      trap: constant-role
+      content:
+      - type: paragraph
+        text: \(y = \frac{1}{x}\) solves it, and adding a constant to a solution gives another solution.
+      feedback: 'Adding to \(y\) does not: \(\frac{1}{x} + c\) fails.'
+    - id: c
+      correct: false
+      trap: sign-check
+      content:
+      - type: paragraph
+        text: Each of these functions decreases, and \(-y^{2}\) is never positive.
+      feedback: Agreeing in sign does not make the two sides equal.
+    - id: d
+      correct: false
+      trap: constant-role
+      content:
+      - type: paragraph
+        text: \(c\) is a constant, so its derivative is 0 and it can be left out of \(y\) before differentiating.
+      feedback: \(c\) stands inside a quotient and stays in the derivative.
+  explanation:
+  - type: paragraph
+    text: A function solves the equation when the derivative equals the right side identically.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-model-verify-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = \sqrt{4 - x^{2}}
+  - type: paragraph
+    text: What is the largest interval on which this function is a solution of \(\frac{dy}{dx} = -\frac{x}{y}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: -2 < x < 2
+      feedback: Here \(y > 0\), and \(y' = -\frac{x}{y}\).
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: -2 \le x \le 2
+      feedback: 'The function is defined here, but at \(x = \pm 2\) it has \(y = 0\): the right side has no value and the curve is vertical.'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 0 < x < 2
+      feedback: 'It is a solution here, and also for \(-2 < x \le 0\): a solution may rise.'
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: 0 < x \le 2
+      feedback: 'At \(x = 2\) the equation has no right side, and the function is also a solution for \(-2 < x \le 0\).'
+  explanation:
+  - type: paragraph
+    text: \(y' = -\frac{x}{\sqrt{4 - x^{2}}} = -\frac{x}{y}\) wherever \(y > 0\). At the ends the equation has no right side.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u7-model-verify-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A quantity \(A\) changes at a rate proportional to \(100 - A\) and inversely proportional to the time \(t\). One moment is shown.
+  - type: table
+    columns:
+    - \(t\)
+    - \(A\)
+    - \(\frac{dA}{dt}\)
+    rows:
+    - - \(2\)
+      - \(40\)
+      - \(9\)
+  - type: paragraph
+    text: What is the constant of proportionality? Give a fraction or a decimal.
+  answer:
+    kind: numeric
+    accept:
+    - '0.3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0.45'
+      trap: rate-words
+      feedback: This uses \(A = 40\) where \(100 - A = 60\) belongs.
+    - value: '0.075'
+      trap: rate-words
+      feedback: 'Inversely proportional means \(t\) divides: \(9 = \frac{k \cdot 60}{2}\).'
+  explanation:
+  - type: paragraph
+    text: \(\frac{dA}{dt} = \frac{k(100 - A)}{t}\), so \(9 = 30k\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_model_verify:s14
+- id: bc-u7-model-verify-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For every constant \(c\), let \(y = cx - \frac{c^{2}}{4}\).
+  - type: paragraph
+    text: Which differential equation do all these functions satisfy?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: y = x\,\frac{dy}{dx} - \frac{1}{4}\left(\frac{dy}{dx}\right)^{2}
+      feedback: \(\frac{dy}{dx} = c\), so put \(\frac{dy}{dx}\) in place of \(c\).
+    - id: b
+      correct: false
+      trap: constant-role
+      content:
+      - type: math-inline
+        tex: y = x\,\frac{dy}{dx}
+      feedback: This loses the term \(-\frac{c^{2}}{4}\).
+    - id: c
+      correct: false
+      trap: constant-role
+      content:
+      - type: math-inline
+        tex: y = x\,\frac{dy}{dx} - \frac{1}{4}\,\frac{d^{2}y}{dx^{2}}
+      feedback: \(c^{2}\) is the square of the first derivative, not the second derivative.
+    - id: d
+      correct: false
+      trap: constant-role
+      content:
+      - type: math-inline
+        tex: 'y = x\,\frac{dy}{dx} + \frac{1}{4}\,\frac{d^{2}y}{dx^{2}}'
+      feedback: 'The term \(-\frac{c^{2}}{4}\) keeps its minus, and \(c^{2}\) is the square of the first derivative, not the second derivative.'
+  explanation:
+  - type: paragraph
+    text: Differentiate to find what c stands for, then remove it.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u7_model_verify:s15
+- id: bc-u7-model-verify-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/curve.svg
+    sha256: fff9c306d810c1f6e2008fb7fc0d147483a8589cc2c33be45da13fafd8e6ed98
+    alt: A curve that falls to a lowest point and then rises through the origin.
+    long_description: For x from −4 to 1. The curve lies just below the x-axis at the left, falls to a lowest point at x = −1, where y is about −0.37, rises through (0, 0), and climbs steeply to about 2.7 at x = 1.
+    caption: The graph of a function y.
+  - type: paragraph
+    text: The graph shows a function \(y\).
+  - type: paragraph
+    text: Which observation shows that \(y\) does not satisfy \(\frac{dy}{dx} = y\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(x = -1\) the slope is 0 but \(y\) is not 0.
+      feedback: The equation says that the slope equals the height, at every point.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: For \(x > 0\) the curve rises faster and faster, and a solution of the equation rises at a steady rate.
+      feedback: '\(y = e^{x}\) solves it and rises faster and faster: the slope of a solution equals its height.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The curve is below the axis for some \(x\), where the equation allows no solution.
+      feedback: \(y = -e^{x}\) solves it and is below the axis.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The curve falls on part of the graph, and a solution of \(\frac{dy}{dx} = y\) never falls.
+      feedback: \(y = -e^{x}\) falls everywhere.
+  explanation:
+  - type: paragraph
+    text: A horizontal tangent needs \(y = 0\) under this equation.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

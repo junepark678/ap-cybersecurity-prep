@@ -1,0 +1,23 @@
+schema_version: 1
+id: sport
+kind: bar-graph
+title: School sports
+x_label: School
+y_label: Percent of sample
+y:
+  min: 0
+  max: 50
+  step: 10
+categories:
+- Oak
+- Pine
+- Elm
+series:
+- id: s0
+  label: Percent
+  values:
+  - 32
+  - 44
+  - 38
+scale: 4
+value_labels: true

@@ -142,3 +142,42 @@ reviews:
   agrees: true
   note: 'level: easy; the derivative of arctan x is 1/(1+x squared).'
   ruling: null
+- item: bc-u6-ftc-evaluate-s10
+  rev: 1
+  hash: fbbec856b22a8a383057923c046b1a3d6b5bf36c828457c22460ef6ba0181ec4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; (G−F)′=0 makes G−F constant, so its endpoint change is zero; D is wrong because
+    the functions differ at 1 (9 versus 2).'
+  ruling: null
+- item: bc-u6-ftc-evaluate-s16
+  rev: 1
+  hash: 097425f034355252fa46e6e05f8c8a98e31a841174d10164147fae5a3f6fa7e7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the proposed F jumps from left limit 1 to value 2 at x=1, so it is not an antiderivative
+    across the interval.'
+  ruling: null
+- item: bc-u6-ftc-evaluate-s08
+  rev: 1
+  hash: d6dd5760c85fcd3d078dc28e5f9243cfa8520b4dcd94310c08bd6ae5308028eb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the fundamental theorem gives integral from 3 to 9 of f = F(9)-F(3)=0; no ambiguity.'
+  ruling: null
+- item: bc-u6-ftc-evaluate-s09
+  rev: 1
+  hash: e6490f42c149fe6762195a67ecab6017ff70bce93d3c5617ce42fa3dc8b84189
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; integrating a rate of temperature change from minute 2 to 10 gives the net temperature
+    change; no ambiguity.'
+  ruling: null

@@ -1,0 +1,171 @@
+schema_version: 1
+skill: bc-u9-parametric-derivative
+items:
+  - id: bc-u9-parametric-derivative-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve is given by the parametric equations below.'
+      - type: math-display
+        tex: 'x = t^{2} - 6t, \quad y = t^{2} + 4t'
+      - type: paragraph
+        text: 'At which of these values of \(t\) is the line tangent to the curve vertical?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '3'}]
+          feedback: '\(\frac{dx}{dt} = 2t - 6\) is 0 there and \(\frac{dy}{dt}\) is not.'
+        - id: b
+          correct: false
+          trap: upside-down
+          content: [{type: math-inline, tex: '-2'}]
+          feedback: 'Here \(\frac{dy}{dt} = 0\), so the tangent line is horizontal.'
+        - id: c
+          correct: false
+          trap: not-divided
+          content: [{type: math-inline, tex: '6'}]
+          feedback: 'Here \(x = 0\). The direction of the tangent comes from the derivatives.'
+        - id: d
+          correct: false
+          trap: not-divided
+          content: [{type: math-inline, tex: '-4'}]
+          feedback: 'Here \(y = 0\). The direction of the tangent comes from the derivatives.'
+    explanation:
+      - type: paragraph
+        text: 'A vertical tangent needs \(\frac{dx}{dt} = 0\) with \(\frac{dy}{dt} \ne 0\).'
+      - type: math-display
+        tex: '2t - 6 = 0, \quad t = 3, \quad \frac{dy}{dt} = 10'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_derivative:s01'}
+  - id: bc-u9-parametric-derivative-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve is given by the parametric equations below.'
+      - type: math-display
+        tex: 'x = e^{2t}, \quad y = t^{2} + 3t'
+      - type: paragraph
+        text: 'What is \(\frac{dy}{dx}\) at \(t = 0\)?'
+    answer:
+      kind: numeric
+      accept: ['3/2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2/3', trap: upside-down, feedback: 'This is \(\frac{dx}{dy}\).'}
+        - {value: '3', trap: not-divided, feedback: 'This is \(\frac{dy}{dt}\) alone.'}
+    explanation:
+      - type: math-display
+        tex: '\frac{dy}{dx} = \frac{2t + 3}{2e^{2t}}, \quad \text{which is } \frac{3}{2} \text{ at } t = 0'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_derivative:s02'}
+  - id: bc-u9-parametric-derivative-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve has \(x = t^{3} + t\) and \(y = g(t)\), where \(g\) is differentiable, \(g(1) = 4\) and \(g''(1) = -6\).'
+      - type: paragraph
+        text: 'Which is an equation of the line tangent to the curve at \(t = 1\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: 'y - 4 = -\frac{3}{2}\left(x - 2\right)'}]
+          feedback: 'The point is (2, 4) and the slope is \(\frac{-6}{4}\).'
+        - id: b
+          correct: false
+          trap: upside-down
+          content: [{type: math-inline, tex: 'y - 4 = -\frac{2}{3}\left(x - 2\right)'}]
+          feedback: 'The point is right, but the slope is \(\frac{dx}{dy}\).'
+        - id: c
+          correct: false
+          trap: wrong-time
+          content: [{type: math-inline, tex: 'y - 2 = -\frac{3}{2}\left(x - 4\right)'}]
+          feedback: 'The slope is right, but the two coordinates of the point are exchanged.'
+        - id: d
+          correct: false
+          trap: upside-down
+          content: [{type: math-inline, tex: 'y - 2 = -\frac{2}{3}\left(x - 4\right)'}]
+          feedback: 'The coordinates are exchanged and the slope is \(\frac{dx}{dy}\).'
+    explanation:
+      - type: paragraph
+        text: 'At \(t = 1\), \(x = 2\) and \(y = 4\). The slope is \(\frac{g''(1)}{x''(1)} = \frac{-6}{4}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_derivative:s03'}
+  - id: bc-u9-parametric-derivative-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve is given by the parametric equations below.'
+      - type: math-display
+        tex: 'x = t^{2} - 2t, \quad y = t^{3} - 3t^{2} - t + 3'
+      - type: paragraph
+        text: 'The curve passes through one point at two different times. What is the slope of the line tangent to the curve there at the later time?'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-2', trap: wrong-time, feedback: 'This is the slope at the earlier time.'}
+        - {value: '8', trap: not-divided, feedback: 'This is \(\frac{dy}{dt}\) alone. Divide by \(\frac{dx}{dt}\).'}
+        - {value: '1/2', trap: upside-down, feedback: 'This is \(\frac{dx}{dy}\).'}
+    explanation:
+      - type: paragraph
+        text: 'Equal values of \(x\) at two times \(a\) and \(b\) need \(a + b = 2\). Put \(a = 1 + u\) and \(b = 1 - u\). Then \(y = u^{3} - 4u\), which is equal for \(u\) and \(-u\) only when it is 0, so \(u = 2\) and the times are \(-1\) and 3.'
+      - type: math-display
+        tex: '\frac{dy}{dx} = \frac{3t^{2} - 6t - 1}{2t - 2}, \quad \text{which is } 2 \text{ at } t = 3'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_derivative:s04'}
+  - id: bc-u9-parametric-derivative-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve is given by the parametric equations below.'
+      - type: math-display
+        tex: 'x = t^{2}, \quad y = t^{3}'
+      - type: paragraph
+        text: 'For which \(a > 0\) does the line tangent to the curve at \(t = a\) meet the \(y\)-axis at \((0, -32)\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '64', feedback: 'This is \(a^{3}\). The question asks for \(a\).'}
+        - {value: '16', feedback: 'This is \(x = a^{2}\). The question asks for \(a\).'}
+    explanation:
+      - type: paragraph
+        text: 'The slope at \(t = a\) is \(\frac{3a^{2}}{2a} = \frac{3a}{2}\). The line meets the \(y\)-axis at \(a^{3} - \frac{3a}{2}a^{2} = -\frac{a^{3}}{2}\).'
+      - type: math-display
+        tex: '-\frac{a^{3}}{2} = -32, \quad a = 4'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_derivative:s05'}

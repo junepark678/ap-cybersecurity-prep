@@ -32,8 +32,9 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._shared import decimal, typed, work
-from apcy.trainer.templates.bc._u6 import by_level, options, unread, when_asked
+from apcy.trainer.templates.bc._u6 import by_level, options, read_graph, unread, when_asked
 
 SKILL = "bc-u7-exponential-model"
 AUTHOR = "sonnet-5.6"
@@ -749,6 +750,73 @@ def _salt_level(q) -> mpmath.mpf:
     return _round(mpmath.findroot(lambda s: rate(S=s), 1))
 
 
+def _slope_of_the_log(q) -> mpmath.mpf:
+    g, xs = read_graph(SKILL, q.stem[0])
+    return (g(xs[-1]) - g(xs[0])) / (xs[-1] - xs[0])
+
+
+def _doubling_equation(q) -> str:
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    start, end = curve[0], curve[-1]
+    k = (mpmath.log(end[1]) - mpmath.log(start[1])) / (end[0] - start[0])
+
+    def same(text):
+        rate = text.split(" = ", 1)[1].removesuffix(r"\,y").removesuffix(r" \cdot y")
+        return abs(deep.number(rate) - k) < 0.01
+
+    return deep.pick(q, same)
+
+
+def _doubled_rate(q) -> mpmath.mpf:
+    (start,) = deep.shown(q, r"y\(0\) = (\d+)")
+    (first,) = deep.shown(q, r"grows at (\d+) units per hour\. ")
+    (later,) = deep.shown(q, r"grow at (\d+) units")
+    k = mpmath.mpf(int(first)) / int(start)
+
+    def gap(t):
+        return k * int(start) * mpmath.exp(k * t) - int(later)
+
+    return mpmath.nint(mpmath.findroot(gap, 3) * 1000) / 1000
+
+
+def _percent_each_hour(q) -> mpmath.mpf:
+    (half,) = deep.shown(q, r"half-life of (\d+) hours")
+    k = mpmath.findroot(lambda k: mpmath.exp(-k * int(half)) - mpmath.mpf(1) / 2, 0.2)
+    return mpmath.nint((1 - mpmath.exp(-k)) * 100 * 1000) / 1000
+
+
+def _per_hour(q) -> mpmath.mpf:
+    """The growth factor of one day, taken over 24 equal hours."""
+    k = mpmath.mpf(deep.shown(q, r"k = (\d+\.\d+)")[0])
+    if "in days" not in deep.said(q) or "in hours" not in deep.said(q):
+        raise ValueError("other units")
+    return mpmath.nint(mpmath.log(mpmath.exp(k) ** (mpmath.mpf(1) / 24)) * 10**8) / 10**8
+
+
+def _time_to_triple(q) -> mpmath.mpf:
+    g, xs = read_graph(SKILL, q.stem[0])
+    deep.shown(q, r"three times its starting value")
+    factor = 3
+    k = g(xs[-1]) / xs[-1]
+    time = mpmath.quad(lambda y: 1 / (k * y), [1, factor])
+    return mpmath.nint(time * 1000) / 1000
+
+
+def _room(q) -> mpmath.mpf:
+    head, row = deep.rows(q)
+    a, b, c = map(deep.number, row[1:])
+    first, second, third = map(deep.number, head[1:])
+    if second - first != third - second:
+        raise ValueError("unequal times")
+    return mpmath.findroot(lambda r: (b - r) ** 2 - (a - r) * (c - r), 20)
+
+
+def _greatest_amount(q) -> mpmath.mpf:
+    (body,) = deep.shown(q, r"Q\(t\) = (.*?)\\\) milligrams")
+    f = deep.function(body)
+    return mpmath.nint(mpmath.findroot(lambda t: mpmath.diff(f, t), 5) * 1000) / 1000
+
+
 CHECKS = {
     "s02": when_asked(r"What is \(k\)?", _from_percent),
     "s03": when_asked(r"With \(t\) in hours, what is \(k\) in \(\frac{dN}{dt} = kN\)?", _per_cell),
@@ -757,4 +825,27 @@ CHECKS = {
         _fund_floor,
     ),
     "s05": when_asked(r"What value does \(S\) approach as \(t\) increases?", _salt_level),
+    "s06": when_asked(r"What is \(k\)? Give a fraction or a decimal.", _slope_of_the_log),
+    "s07": when_asked("Which equation does it satisfy?", _doubling_equation),
+    "s09": when_asked(
+        "After how many hours does it grow at 12 units per hour? Give a decimal to three places.",
+        _doubled_rate,
+        r"A quantity satisfies \(\frac{dy}{dt} = ky\) with \(y(0) = 40\). At \(t "
+        r"= 0\) it grows at 6 units per hour.",
+    ),
+    "s11": when_asked(
+        "What percent of the amount present is lost in one hour? Give a decimal to three places.",
+        _percent_each_hour,
+    ),
+    "s12": when_asked(r"What is \(m\)? Give a fraction or a decimal.", _per_hour),
+    "s13": when_asked(
+        r"After how many days is \(y\) three times its starting value? Give a decimal to three "
+        "places.",
+        _time_to_triple,
+    ),
+    "s14": when_asked("What is the temperature of the hall, in degrees?", _room),
+    "s15": when_asked(
+        "After how many hours is the amount of dye greatest? Give a decimal to three places.",
+        _greatest_amount,
+    ),
 }

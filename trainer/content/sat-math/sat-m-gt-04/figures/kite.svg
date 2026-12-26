@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="401.22" height="264" viewBox="0 0 401.22 264" role="img" font-family="sans-serif" font-size="14">
+<title>Two lines from P that touch a circle</title>
+<rect width="401.22" height="264" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="22" data-xmin="-10.2372" data-ymax="4">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two lines from P that touch a circle</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="O" cx="269.22" cy="136" r="88"/>
+<line class="segment" data-from="P" data-to="A" x1="44" y1="136" x2="234.83" y2="55"/>
+<line class="segment" data-from="P" data-to="B" x1="44" y1="136" x2="234.83" y2="217"/>
+<line class="segment" data-from="O" data-to="A" x1="269.22" y1="136" x2="234.83" y2="55"/>
+<line class="segment" data-from="O" data-to="B" x1="269.22" y1="136" x2="234.83" y2="217"/>
+<path class="angle-arc" data-at="P" data-from="A" data-to="B" d="M 62.41 128.19 A 20 20 0 0 1 62.41 143.81"/>
+<path class="angle-arc" data-at="O" data-from="A" data-to="B" d="M 261.4 117.59 A 20 20 0 0 0 261.4 154.41"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="P" cx="44" cy="136" r="3"/>
+<circle class="vertex" data-id="O" cx="269.22" cy="136" r="3"/>
+<circle class="vertex" data-id="A" cx="234.83" cy="55" r="3"/>
+<circle class="vertex" data-id="B" cx="234.83" cy="217" r="3"/>
+<text class="point-label" data-id="P" x="30" y="141">P</text>
+<text class="point-label" data-id="O" x="283.22" y="141">O</text>
+<text class="point-label" data-id="A" x="245.28" y="50.68">A</text>
+<text class="point-label" data-id="B" x="240.92" y="234.61">B</text>
+<text class="angle-label" data-at="P" data-from="A" data-to="B" x="80" y="141">46°</text>
+<text class="angle-label" data-at="O" data-from="A" data-to="B" x="233.22" y="141">x°</text>
+</g>
+</g>
+</svg>

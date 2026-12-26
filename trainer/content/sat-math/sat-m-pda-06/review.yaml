@@ -48,3 +48,72 @@ reviews:
   note: 'level: medium; 52% ±4 points is 48%–56%, crossing 50%; option A says the sample cannot settle
     a majority.'
   ruling: null
+- item: sat-m-pda-06-s17
+  rev: 1
+  hash: c58ef1c943a4b5240364fb63a553741a1acf6ab4bcacbc72c949b30af31b2a4d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; 102 ± 8 gives 94 to 110, which excludes 90; D is wrong because 90 is outside that
+    range.'
+  ruling: null
+- item: sat-m-pda-06-s25
+  rev: 1
+  hash: c74595dba4dcab453823ff99f962716deacc4b4756075c6f4217361779df10ee
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; 30% ± 4 percentage points gives 26% to 34% for both counties combined; D is wrong
+    because the sample does not estimate Alder County alone.'
+  ruling: null
+- item: sat-m-pda-06-s18
+  rev: 1
+  hash: 1539c73fa61831368e8419809535b7a224e25ca63075cd4ff360eb2ad40f8147
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; random draw and nearly complete response support inference to site holders; D
+    is wrong because respondents were sampled at random and nearly all replied.'
+  ruling: null
+- item: sat-m-pda-06-s19
+  rev: 1
+  hash: 2f2d6b92d056e61895de4e3f25d1875ed2b195650500ac26f7b8b0ba34c0e07e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; 61% is beyond 52% ± 5 points (47%–57%), so it is surprising; D is wrong because
+    independent random samples can differ by chance.'
+  ruling: null
+- item: sat-m-pda-06-s13
+  rev: 1
+  hash: a196a7d96a3680480660a19804c751b4508e5b257a6c4404b30262ce66394d61
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; only the population share estimated from a random sample needs sampling uncertainty;
+    A concerns a sampled count, and C is a full-record count.'
+  ruling: null
+- item: sat-m-pda-06-s38
+  rev: 1
+  hash: ee2e83a32d3a48d99baec0a8a0895f6caa461fa06c7c40e3cff7dbb871e8fdeb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; 30% ± 3 percentage points gives a plausible 27% to 33%; C mistakes the margin for
+    the estimate.'
+  ruling: null
+- item: sat-m-pda-06-s22
+  rev: 1
+  hash: d18397ccd88287f64cfb4baf7f18bdc1a996c2085fe62e2a85b9e3d0ea0dbea2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the given sample mean says exactly that the 120 sampled students averaged 6.8 books.'
+  ruling: null

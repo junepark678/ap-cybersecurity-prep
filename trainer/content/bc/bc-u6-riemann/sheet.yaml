@@ -62,3 +62,104 @@ checks:
 - bc-u6-riemann-s01
 - bc-u6-riemann-s04
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: 'A trapezoidal sum with 10 equal subintervals is written as half the width times a sum of values of \(f\), some of them taken twice. How many values are taken twice?'
+  - type: paragraph
+    text: '1. \(11\)'
+  - type: paragraph
+    text: '2. \(9\)'
+  - type: paragraph
+    text: '3. \(10\)'
+  - type: paragraph
+    text: '4. \(5\)'
+  steps:
+  - do:
+    - type: paragraph
+      text: '10 subintervals have 11 ends, from \(x_0\) to \(x_{10}\).'
+    why: 'Count the points first, then ask how many trapezoids use each.'
+  - do:
+    - type: paragraph
+      text: 'Each of the 9 inner points is the right end of one trapezoid and the left end of the next.'
+    why: 'The first and the last point belong to one trapezoid only.'
+  answer:
+  - type: paragraph
+    text: '2. \(9\)'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: 'The expression \(4\left(f(3) + f(7) + f(11)\right)\) is a midpoint sum with 3 equal subintervals for \(\int_{a}^{b} f(x)\,dx\). What are \(a\) and \(b\)?'
+  - type: paragraph
+    text: '1. \(a = 3\), \(b = 11\)'
+  - type: paragraph
+    text: '2. \(a = 3\), \(b = 15\)'
+  - type: paragraph
+    text: '3. \(a = -1\), \(b = 11\)'
+  - type: paragraph
+    text: '4. \(a = 1\), \(b = 13\)'
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The factor 4 is the width of a subinterval, and 3, 7 and 11 are middles.'
+    why: 'Read the width and the points from the expression before looking for the ends.'
+  - do:
+    - type: paragraph
+      text: 'The ends lie half a width outside the outer middles: \(3 - 2 = 1\) and \(11 + 2 = 13\).'
+    why: 'Taking 3 or 11 as an end would read it as a left or a right sum.'
+  answer:
+  - type: paragraph
+    text: '4. \(a = 1\), \(b = 13\)'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is linear and \(f(0) = 1\). A midpoint sum with 3 equal subintervals for \(\int_{0}^{6} f(x)\,dx\) is 24. What is \(f(6)\)?
+  - type: paragraph
+    text: 1. \(7\)
+  - type: paragraph
+    text: 2. \(4\)
+  - type: paragraph
+    text: 3. \(3\)
+  - type: paragraph
+    text: 4. \(8\)
+  steps:
+  - do:
+    - type: paragraph
+      text: For a linear function a midpoint sum is exact, so the integral is 24.
+    why: This turns the sum into an area that is easy to write.
+  - do:
+    - type: paragraph
+      text: The integral is \(6 \cdot \frac{1 + f(6)}{2}\), so \(1 + f(6) = 8\).
+    why: The region under a line is a trapezoid.
+  answer:
+  - type: paragraph
+    text: 1. \(7\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Take \(f(x) = x^{2}\) with 4 equal subintervals of \([-2, 2]\). How do the left sum \(L\), the right sum \(R\) and \(I = \int_{-2}^{2} f(x)\,dx\) compare?
+  - type: paragraph
+    text: 1. \(L < I < R\)
+  - type: paragraph
+    text: 2. \(L = R < I\)
+  - type: paragraph
+    text: 3. \(L = R > I\)
+  - type: paragraph
+    text: 4. \(R < I < L\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(f(-2) = f(2)\), so \(R - L = 0\).
+    why: The function falls and then rises, so the rule for a rising function does not apply.
+  - do:
+    - type: paragraph
+      text: With equal ends the trapezoidal sum equals both of them.
+    why: It is the average of the left and right sums.
+  - do:
+    - type: paragraph
+      text: The graph is concave up, so the trapezoidal sum is too large.
+    why: The bend settles the trapezoidal sum, and through it the other two here.
+  answer:
+  - type: paragraph
+    text: 3. \(L = R > I\)

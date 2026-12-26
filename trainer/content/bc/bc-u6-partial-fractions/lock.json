@@ -15,6 +15,54 @@
   "bc-u6-partial-fractions-s04": {
    "hash": "e048cfdc63ee8edfae823c96d37b037021d7aff1de725434e875adf8418e9a44",
    "rev": 1
+  },
+  "bc-u6-partial-fractions-s05": {
+   "hash": "34fe3c515f0dfab288e9f2f80a3c3e735ccdc5718dc3cd06558619a76064c43d",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s06": {
+   "hash": "4cbced9ae56b776bcf227bc69e381a296c9ec17e5f66ce5147b31afc0a3f9e56",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s07": {
+   "hash": "cc7a72707aa6967bf0135daa6298d5d96e12cade09fc4a2b98f44e6932e63a5c",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s08": {
+   "hash": "a63650e115fb209576053a7f0d55d208d05bf4b12046e9e5d25447f871434616",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s09": {
+   "hash": "10509e99d4f6ae7b52eaa3df30629390453d6fb56ab858d8e56ef2de22a39377",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s10": {
+   "hash": "6156f311351956e48813651e648e7209e1e9301ac31e7e9503ccc04cb508c045",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s11": {
+   "hash": "ec93a76f88ea7da764bde5352705c17c7e503c8bdbbda863908db0550c168fe9",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s12": {
+   "hash": "8d8b99999d5c5dc70a97ac29b261a6d1b352eb6dcd20891dff53e150b373710f",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s13": {
+   "hash": "2780628d13ad0ffddc326768c99ccb7f0025ffb27fcab3dfb6ee0b0ff7e0d440",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s14": {
+   "hash": "044b37409348feebff0e280aedb03da5f5e45cd502acd29053683746e1e677e6",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s15": {
+   "hash": "418f513db8a9d80d4bf057704181b4d42544c2548fa75a648c6ef777e186531f",
+   "rev": 1
+  },
+  "bc-u6-partial-fractions-s16": {
+   "hash": "ea99915ab22916fbbe2a7827d801503e241d633c0c4f6e1127a71b579d003bf9",
+   "rev": 1
   }
  },
  "schema_version": 1,

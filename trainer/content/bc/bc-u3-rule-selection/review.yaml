@@ -1,0 +1,137 @@
+schema_version: 1
+skill: bc-u3-rule-selection
+reviews:
+- item: bc-u3-rule-selection-s05
+  rev: 1
+  hash: 3758b761e69cc5d1cb30512409728dd4e293bfb4e5769d2d7557f925fd8d2360
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; chain rule gives 3(fg)^2 times the product-rule derivative f''g+fg''.'
+  ruling: null
+- item: bc-u3-rule-selection-t1e-007
+  rev: 1
+  hash: 31aee4b2dcd6b2cf7cfdfe4cfbd6fd4ebecd83ffdbe463f6c1686f95759955a6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; ln^6(x) is an outer sixth power applied to ln(x), so start with chain rule.'
+  ruling: null
+- item: bc-u3-rule-selection-t1h-030
+  rev: 1
+  hash: e151450f4de9a5aa387f1f69104a0f0f3e5f25be8e9c9dc218449b4476314a5c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the outermost operation is ln applied to the whole product, so start with chain
+    rule.'
+  ruling: null
+- item: bc-u3-rule-selection-t1h-034
+  rev: 1
+  hash: 606a03d23c1ab11bf1d3707c0c5be2e0be51883e4fea7af381c323781920a996
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; work outside in: power chain rule, quotient rule, then chain rule on f(3x).'
+  ruling: null
+- item: bc-u3-rule-selection-t1m-014
+  rev: 1
+  hash: 7d6a7528b51526529c39b9ccd1fb54879e1171e182b5212ca4faa51aef4a493e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; as written, the outermost operation divides f(7x) by x^2+2, so start with quotient
+    rule.'
+  ruling: null
+- item: bc-u3-rule-selection-t1m-017
+  rev: 1
+  hash: 78e91e8031b22a307279a6bc0ef09017abc43f37ff5825ce2444fe77f68c6e94
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; as written, the outermost operation is a quotient, and differentiating its numerator
+    needs chain rule.'
+  ruling: null
+- item: bc-u3-rule-selection-t2e-003
+  rev: 1
+  hash: e528238f7d95eb71778d5a3f309018012d104a16d74d8f1037678a80ce85ef68
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: medium; h''(1)=2f''(2)+3, and the table gives f''(2)=2.'
+  ruling: null
+- item: bc-u3-rule-selection-t2e-026
+  rev: 1
+  hash: 934b4ad58c2a9f229beefe24d48d04cbc8987c129d719dc4c7de2fa7304b878e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; chain rule multiplies 5(g+f)^4 by the derivative g''+f''.'
+  ruling: null
+- item: bc-u3-rule-selection-t2h-024
+  rev: 1
+  hash: 6c1620808db565e70e84d73780ea19b8dd6d4198398818cfcf3d6492d9fef5e6
+  author: sonnet-5.6
+  solver: luna
+  given: -9/2
+  agrees: false
+  note: 'level: hard; differentiate the outer square and inner quotient; at x=2, g=3 and g''=-3 give -9/2.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: A slip of the solver in the quotient. With g(2) = 3 and g'(2) = -3 the inner derivative is -9/4,
+      and 2 times 3/2 times -9/4 is -27/4.
+- item: bc-u3-rule-selection-t2h-035
+  rev: 1
+  hash: 79c017ad38e2b2315214b9462bcc08b1106b7d5d03aa130afd55a417af6de0d3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; product rule applies to x^5 sqrt(e^(2x)), and chain rule gives derivative e^(2x)/sqrt(e^(2x))
+    for the root.'
+  ruling: null
+- item: bc-u3-rule-selection-t2h-034
+  rev: 1
+  hash: a4afe65cef6076a367d88f920de92025bb180b829b679c78f2c69a1ced95730c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; chain rule outside and quotient rule inside give the numerator derivative 7x^4g''(7x)-4x^3g(7x).'
+  ruling: null
+- item: bc-u3-rule-selection-t2m-023
+  rev: 1
+  hash: f908acc62f9c2ccb497eb2f01e9259ce97c39c2d79423407706466b6856d4e57
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; product and chain rules give h''(2)=f(4)+4f''(4)=2+8.'
+  ruling: null
+- item: bc-u3-rule-selection-t2m-028
+  rev: 1
+  hash: 24d9766dc5965365c3f94f45b1396ec0368d3c70e87fa02d230cbeb4ea2de8bb
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; product rule gives 2xe^(x^5) plus x^2 times 5x^4e^(x^5).'
+  ruling: null
+- item: bc-u3-rule-selection-t2m-022
+  rev: 1
+  hash: 822ac663a8b6300af6cb03283b97fceb924b873b977fc63f26c15f4c2668933c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; quotient rule on g(x)^3/f(x) gives the displayed numerator over f(x)^2.'
+  ruling: null

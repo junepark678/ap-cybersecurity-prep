@@ -1,0 +1,28 @@
+schema_version: 1
+id: assembly
+kind: line-graph
+title: Six days of assembly
+x_label: Day
+y_label: Assembly time (minutes)
+y:
+  min: 0
+  max: 65
+  step: 5
+categories:
+- Mon
+- Tue
+- Wed
+- Thu
+- Fri
+- Sat
+series:
+- id: s0
+  label: Time
+  values:
+  - 25
+  - 35
+  - 20
+  - 40
+  - 30
+  - 60
+scale: 5

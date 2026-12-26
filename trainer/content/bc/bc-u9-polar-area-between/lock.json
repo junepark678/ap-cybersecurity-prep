@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u9-polar-area-between-s01": {
+   "hash": "9fcfd06b765f6e0aa5889afac5bba1575cc8ae1f18a6470d0426b8262076e33c",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s02": {
+   "hash": "17f9fef3cf47a13d1e84a681038f83b46a6e37609467622a40717c484e05464f",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s03": {
+   "hash": "146f55599baedec19a324cd49be1522b0965a7197e61425aaabbfbcc5261d376",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s04": {
+   "hash": "fef0ed8e48646f62496f781920eb6a6e0dd857de3058167dcd1228252a48630a",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s05": {
+   "hash": "b0bd80ca37ff20340c80e37372e94e5599b8d1a076d0526b1c2f18b6fb97d431",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u9-polar-area-between",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "027a69672073ccae76bb578d01e1e641b0f8528f7ded6c7a0c005d2c7e3752b4",
+   "version": 1
+  },
+  "t2": {
+   "count": 100,
+   "digest": "30934966d41aee14de779515279aae761ab8c04a270c05c75d42c0259f357177",
+   "version": 1
+  }
+ }
+}

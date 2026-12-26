@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="347.2" height="397.09" viewBox="0 0 347.2 397.09" role="img" font-family="sans-serif" font-size="14">
+<title>Three circles that touch each other</title>
+<rect width="347.2" height="397.09" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="-2.8" data-ymax="9.8788">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Three circles that touch each other</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="A" cx="111.2" cy="285.09" r="48"/>
+<circle class="round" data-center="B" cx="231.2" cy="285.09" r="72"/>
+<circle class="round" data-center="C" cx="140" cy="144" r="96"/>
+<line class="segment" data-from="A" data-to="B" x1="111.2" y1="285.09" x2="231.2" y2="285.09"/>
+<line class="segment" data-from="B" data-to="C" x1="231.2" y1="285.09" x2="140" y2="144"/>
+<line class="segment" data-from="A" data-to="C" x1="111.2" y1="285.09" x2="140" y2="144"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="111.2" cy="285.09" r="3"/>
+<circle class="vertex" data-id="B" cx="231.2" cy="285.09" r="3"/>
+<circle class="vertex" data-id="C" cx="140" cy="144" r="3"/>
+<text class="point-label" data-id="A" x="101.04" y="299.72">A</text>
+<text class="point-label" data-id="B" x="242.84" y="297.87">B</text>
+<text class="point-label" data-id="C" x="136.98" y="135.33">C</text>
+<text class="segment-label" data-from="A" data-to="B" x="171.2" y="303.09">5</text>
+<text class="segment-label" data-from="B" data-to="C" x="197.36" y="210.95">7</text>
+<text class="segment-label" data-from="A" data-to="C" x="111.88" y="215.75">6</text>
+</g>
+</g>
+</svg>

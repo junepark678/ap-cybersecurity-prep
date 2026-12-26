@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="232" viewBox="0 0 412 232" role="img" font-family="sans-serif" font-size="14">
+<title>Two segments from a point to a parallel line</title>
+<rect width="412" height="232" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="36" data-xmin="0" data-ymax="4">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two segments from a point to a parallel line</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="M1" data-to="P" x1="44" y1="48" x2="188" y2="48"/>
+<line class="segment" data-from="P" data-to="M2" x1="188" y1="48" x2="368" y2="48"/>
+<line class="segment" data-from="N1" data-to="Q" x1="44" y1="192" x2="111.43" y2="192"/>
+<line class="segment" data-from="Q" data-to="R" x1="111.43" y1="192" x2="317.67" y2="192"/>
+<line class="segment" data-from="R" data-to="N2" x1="317.67" y1="192" x2="368" y2="192"/>
+<line class="segment" data-from="P" data-to="Q" x1="188" y1="48" x2="111.43" y2="192"/>
+<line class="segment" data-from="P" data-to="R" x1="188" y1="48" x2="317.67" y2="192"/>
+<path class="angle-arc" data-at="P" data-from="M1" data-to="Q" d="M 168 48 A 20 20 0 0 0 178.61 65.66"/>
+<path class="angle-arc" data-at="R" data-from="P" data-to="Q" d="M 304.29 177.14 A 20 20 0 0 0 297.67 192"/>
+<path class="angle-arc" data-at="P" data-from="Q" data-to="R" d="M 178.61 65.66 A 20 20 0 0 0 201.38 62.86"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="P" cx="188" cy="48" r="3"/>
+<circle class="vertex" data-id="Q" cx="111.43" cy="192" r="3"/>
+<circle class="vertex" data-id="R" cx="317.67" cy="192" r="3"/>
+<text class="point-label" data-id="P" x="185.03" y="39.32">P</text>
+<text class="point-label" data-id="Q" x="99.71" y="204.66">Q</text>
+<text class="point-label" data-id="R" x="326.41" y="207.94">R</text>
+<text class="angle-label" data-at="P" data-from="M1" data-to="Q" x="157.14" y="71.54">62°</text>
+<text class="angle-label" data-at="R" data-from="P" data-to="Q" x="284.78" y="182.36">48°</text>
+<text class="angle-label" data-at="P" data-from="Q" data-to="R" x="192.39" y="88.73">x°</text>
+</g>
+</g>
+</svg>

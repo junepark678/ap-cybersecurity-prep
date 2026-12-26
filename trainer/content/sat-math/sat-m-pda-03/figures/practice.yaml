@@ -1,0 +1,26 @@
+schema_version: 1
+id: practice
+kind: bar-graph
+title: Hours of practice last week
+x_label: Hours
+y_label: Number of players
+y:
+  min: 0
+  max: 9
+  step: 1
+categories:
+- '1'
+- '2'
+- '3'
+- '4'
+- '5'
+series:
+- id: s0
+  label: Players
+  values:
+  - 2
+  - 7
+  - 5
+  - 6
+  - 1
+scale: 30

@@ -51,6 +51,139 @@ worked:
       - do: [{type: paragraph, text: 'Rule out 560 dollars. It is the predicted price after 1 year.'}]
         why: 'The question asks for the drop.'
     answer: [{type: paragraph, text: '40 dollars, choice 3.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: The function p(d) = 40 · 2^d models how many people have heard a rumor d days after it starts. What does the 40 stand for?
+  - type: paragraph
+    text: 1. 40 more people hear the rumor each day
+  - type: paragraph
+    text: 2. 40 people had heard it when it started
+  - type: paragraph
+    text: 3. the number of people doubles every 40 days
+  - type: paragraph
+    text: 4. 40 people had heard it after 1 day
+  steps:
+  - do:
+    - type: paragraph
+      text: Put d = 0. Since 2^0 = 1, p(0) = 40. That is the number at the start, choice 2.
+    why: In start · factor^d, the start is what is there before any change.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. The number is multiplied by 2 each day, so the daily rise is not always 40.
+    why: A fixed number added each day would make a linear model.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. The exponent is d itself, so the number doubles every day.
+    why: The time of one doubling is read from the exponent.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. After 1 day the number is 40 · 2 = 80.
+    why: Test a claim about one day by putting in d = 1.
+  answer:
+  - type: paragraph
+    text: 40 people had heard it when it started, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A line of best fit is h = 4 + 2.5w, where h is a height in meters and w is a time in weeks. Which equation gives the same height c in centimeters?
+  - type: paragraph
+    text: 1. c = 400 + 2.5w
+  - type: paragraph
+    text: 2. c = 4 + 250w
+  - type: paragraph
+    text: 3. c = 0.04 + 0.025w
+  - type: paragraph
+    text: 4. c = 400 + 250w
+  steps:
+  - do:
+    - type: paragraph
+      text: 'A height in centimeters is 100 times the height in meters, so multiply the whole right side by 100: c = 400 + 250w, choice 4.'
+    why: Both the start and the weekly rise are lengths.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. It converts the start and leaves the rise in meters.
+    why: The 2.5 is meters per week.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. It converts the rise and leaves the start in meters.
+    why: At week 0 it would give a height of 4 centimeters.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. It divides by 100, which turns centimeters into meters.
+    why: A smaller unit needs a larger number.
+  answer:
+  - type: paragraph
+    text: c = 400 + 250w, choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A line of best fit for the mass of tortoises of different ages passes through (2, 14) and (10, 46), where the first number is the age in years and the second is the mass in kilograms. One measured tortoise gives the point (6, 36). By what percent is its mass greater than the mass the line predicts for its age?
+  - type: paragraph
+    text: 1. 20%
+  - type: paragraph
+    text: 2. 6%
+  - type: paragraph
+    text: 3. 16.7%
+  - type: paragraph
+    text: 4. 120%
+  steps:
+  - do:
+    - type: paragraph
+      text: The line rises 32 kilograms in 8 years, 4 a year, so at 6 years it predicts 14 + 4 · 4 = 30 kilograms.
+    why: The prediction comes from the line, not from the measured point.
+  - do:
+    - type: paragraph
+      text: 'The measured 36 is 6 more than 30, and 6 ÷ 30 = 0.2: 20%, choice 1.'
+    why: A percent greater than a prediction is taken of the prediction.
+  - do:
+    - type: paragraph
+      text: Rule out 6%. It takes the 6 kilograms for a percent.
+    why: A difference in kilograms still has to be compared with the 30.
+  - do:
+    - type: paragraph
+      text: Rule out 16.7%. It divides 6 by 36, the measured mass.
+    why: The comparison is with what the line predicts.
+  - do:
+    - type: paragraph
+      text: Rule out 120%. The measured mass is 120% of the prediction.
+    why: It is 20% greater.
+  answer:
+  - type: paragraph
+    text: 20% greater, choice 1.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A town model says that the number of bicycles is multiplied by 1.2 every 2 years. By what percent does it grow over 6 years?
+  - type: paragraph
+    text: 1. 60%
+  - type: paragraph
+    text: 2. 44%
+  - type: paragraph
+    text: 3. 72.8%
+  - type: paragraph
+    text: 4. 172.8%
+  steps:
+  - do:
+    - type: paragraph
+      text: Six years hold three periods of 2 years, so the factor is 1.2 · 1.2 · 1.2 = 1.728. That is an increase of 72.8%, choice 3.
+    why: Each period multiplies what the one before has left.
+  - do:
+    - type: paragraph
+      text: Rule out 60%. It adds 20% three times.
+    why: The second and third rises are taken of a larger number.
+  - do:
+    - type: paragraph
+      text: Rule out 44%. It uses two periods, which is only 4 years.
+    why: Count how many periods the time holds.
+  - do:
+    - type: paragraph
+      text: Rule out 172.8%. That is the new number as a percent of the old one.
+    why: The growth is what is above 100%.
+  answer:
+  - type: paragraph
+    text: 72.8%, choice 3.
 traps:
   - id: kind-mixed
     wrong: 'Add where the change multiplies, or multiply where the same amount is added.'

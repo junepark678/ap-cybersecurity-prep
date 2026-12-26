@@ -78,3 +78,29 @@ reviews:
   agrees: true
   note: 'level: medium; u=ln x changes bounds to 0 and 4, giving integral of u from 0 to 4; no ambiguity.'
   ruling: null
+- item: bc-u6-substitution-s07
+  rev: 1
+  hash: 4824206d7f7fd1e418fcdec87d034f5339dc3717b8429b7b092e6a21be913c42
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: d. level: medium; du=2x dx but there is no x factor in the integrand; D is also
+    defensible because the derivative of e^(x^2) is not e^(x^2), though it does not state the substitution
+    mismatch.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver marks the key and calls a second option defensible too. That option is a true sentence
+      about the integrand, but it does not say why this substitution fails, which is what the question
+      asks. Its feedback says so.
+- item: bc-u6-substitution-s13
+  rev: 1
+  hash: 73e5f42745d65667dfceacef690d0b31393c1676511448adcaef955c41b1bfbf
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; x^2 is not one-to-one across [-1,1], and x has opposite signs on the two halves,
+    so the substitution must split the interval; no ambiguity.'
+  ruling: null

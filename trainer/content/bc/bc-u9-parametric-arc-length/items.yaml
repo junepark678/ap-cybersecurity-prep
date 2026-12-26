@@ -1,0 +1,176 @@
+schema_version: 1
+skill: bc-u9-parametric-arc-length
+items:
+  - id: bc-u9-parametric-arc-length-s01
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A point has \(x = 3\cos 2t\) and \(y = 3\sin 2t\) at time \(t\), for \(0 \le t \le 2\pi\).'
+      - type: paragraph
+        text: 'What is \(\int_{0}^{2\pi} \sqrt{x''(t)^{2} + y''(t)^{2}}\,dt\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '12\pi'}]
+          feedback: 'The speed is 6 all the time, so the integral is \(6 \cdot 2\pi\). It counts both trips round the circle.'
+        - id: b
+          correct: false
+          trap: chain-factor
+          content: [{type: math-inline, tex: '6\pi'}]
+          feedback: 'This is the length of the circle. The point goes round it twice, and the integral counts each time.'
+        - id: c
+          correct: false
+          trap: lost-size
+          content: [{type: math-inline, tex: '0'}]
+          feedback: 'This is the distance between the two ends. The integrand is a speed, which is never negative.'
+        - id: d
+          correct: false
+          trap: sum-not-root
+          content: [{type: math-inline, tex: '72\pi'}]
+          feedback: 'The square root is missing: 36 is the square of the speed.'
+    explanation:
+      - type: math-display
+        tex: '\sqrt{\left(-6\sin 2t\right)^{2} + \left(6\cos 2t\right)^{2}} = 6, \quad \int_{0}^{2\pi} 6 \, dt = 12\pi'
+      - type: paragraph
+        text: 'The circle has length \(6\pi\) and the two ends are the same point. The integral is neither: it is the distance the point travels, and it equals the length of a curve only when nothing is gone over twice.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_arc_length:s01'}
+  - id: bc-u9-parametric-arc-length-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The curve \(x = 3\cos 2t\), \(y = 3\sin 2t\), for \(0 \le t \le \pi\), is a circle traced once.'
+      - type: paragraph
+        text: 'Its length is \(k\pi\). What is k?'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '3', trap: chain-factor, feedback: 'The inside \(2t\) brings a factor 2 to both derivatives.'}
+        - {value: '36', trap: sum-not-root, feedback: 'The square root is still to be taken.'}
+    explanation:
+      - type: math-display
+        tex: '\int_{0}^{\pi} \sqrt{36\sin^{2} 2t + 36\cos^{2} 2t}\,dt = 6\pi'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_arc_length:s02'}
+  - id: bc-u9-parametric-arc-length-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve has \(x = e^{t} - t\) and \(y = 4e^{t/2}\) for \(0 \le t \le \ln 3\).'
+      - type: paragraph
+        text: 'Which of these is its length?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '2 + \ln 3'}]
+          feedback: 'The root is \(e^{t} + 1\). Its integral is \(e^{t} + t\), which rises by \(2 + \ln 3\).'
+        - id: b
+          correct: false
+          trap: no-derivative
+          content: [{type: math-inline, tex: '2 - \ln 3'}]
+          feedback: 'This is the change in \(x\), not the length: it integrates \(e^{t} - 1\) alone.'
+        - id: c
+          correct: false
+          trap: chain-factor
+          content: [{type: math-inline, tex: '3 + \ln 3'}]
+          feedback: 'At the lower limit \(e^{0}\) is 1, not 0, so 1 is taken away.'
+        - id: d
+          correct: false
+          trap: no-derivative
+          content: [{type: math-inline, tex: '3 - \ln 3'}]
+          feedback: 'Two things went wrong: this integrates \(e^{t} - 1\), which is only \(\frac{dx}{dt}\), and it takes \(e^{0}\) as 0.'
+    explanation:
+      - type: paragraph
+        text: '\(\left(e^{t} - 1\right)^{2} + \left(2e^{t/2}\right)^{2} = \left(e^{t} + 1\right)^{2}\).'
+      - type: math-display
+        tex: '\int_{0}^{\ln 3} \left(e^{t} + 1\right)\,dt = \left(3 - 1\right) + \ln 3 = 2 + \ln 3'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_arc_length:s03'}
+  - id: bc-u9-parametric-arc-length-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve has \(x = \cos t + t\sin t\) and \(y = \sin t - t\cos t\) for \(0 \le t \le \pi\).'
+      - type: paragraph
+        text: 'Which of these is its length?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: math-inline, tex: '\frac{\pi^{2}}{2}'}]
+          feedback: 'The derivatives are \(t\cos t\) and \(t\sin t\), so the integrand is \(t\).'
+        - id: b
+          correct: false
+          trap: sum-not-root
+          content: [{type: math-inline, tex: '\pi'}]
+          feedback: 'This takes the integrand to be 1, the size of the pair without the factor \(t\).'
+        - id: c
+          correct: false
+          trap: chain-factor
+          content: [{type: math-inline, tex: '\pi^{2}'}]
+          feedback: 'The integral of \(t\) has a factor of one half.'
+        - id: d
+          correct: false
+          trap: no-derivative
+          content: [{type: math-inline, tex: '2\pi'}]
+          feedback: 'This is the length of a circle of radius 1, which is not this curve.'
+    explanation:
+      - type: math-display
+        tex: '\int_{0}^{\pi} \sqrt{t^{2}\cos^{2} t + t^{2}\sin^{2} t}\,dt = \int_{0}^{\pi} t\,dt = \frac{\pi^{2}}{2}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_arc_length:s04'}
+  - id: bc-u9-parametric-arc-length-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A curve has \(x = t - \sin t\) and \(y = 1 - \cos t\) for \(0 \le t \le 2\pi\).'
+      - type: paragraph
+        text: 'What is its length?'
+    answer:
+      kind: numeric
+      accept: ['8']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '0', trap: lost-size, feedback: 'A curve that is traced has a length above 0. The integrand is \(2\sin\frac{t}{2}\), with half the angle, and it is positive on the whole interval.'}
+        - {value: '4', trap: chain-factor, feedback: 'The integral of \(\sin\frac{t}{2}\) has a factor of 2.'}
+    explanation:
+      - type: paragraph
+        text: 'The sum of the squares is \(2 - 2\cos t = 4\sin^{2}\frac{t}{2}\), so the integrand is \(2\sin\frac{t}{2}\).'
+      - type: math-display
+        tex: '\int_{0}^{2\pi} 2\sin\frac{t}{2}\,dt = 8'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u9_parametric_arc_length:s05'}

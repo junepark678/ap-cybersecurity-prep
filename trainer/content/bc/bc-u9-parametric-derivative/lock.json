@@ -1,0 +1,38 @@
+{
+ "items": {
+  "bc-u9-parametric-derivative-s01": {
+   "hash": "3c70ec0a88ae4a7df8b90206b9644560d68f5a92300b35297b9de8661b2cad16",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s02": {
+   "hash": "02b4ab8f7e117ab03da92cbc0624a91b68dd6ccbfeb19648d9c503ffc31e0470",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s03": {
+   "hash": "3cb6de7570e577b761f4744bb84314129338f0cd71f6688f501dece02db93893",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s04": {
+   "hash": "78d2bf3e329f2ee7ecc8f2101efd6e17d9b13775df338c029b69efe47e4d8c9c",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s05": {
+   "hash": "b365299ba58db5888bc8f75a4af0a048d47c944361447857dea219e968aad4d5",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u9-parametric-derivative",
+ "templates": {
+  "t1": {
+   "count": 80,
+   "digest": "b55c3cb1153dc8898702474ef45e16397cc690a46f95c523a137ac4552c0be8f",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "abf69b980f548e14dd08844cebf9824d162a17376e2e141d77409198e4ae8fb2",
+   "version": 1
+  }
+ }
+}

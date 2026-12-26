@@ -1,0 +1,58 @@
+schema_version: 1
+id: fan
+kind: geometry
+title: Two segments from a point to a parallel line
+scale: 36
+points:
+- id: M1
+  x: 0
+  y: 4
+- id: M2
+  x: 9
+  y: 4
+- id: N1
+  x: 0
+  y: 0
+- id: N2
+  x: 9
+  y: 0
+- id: P
+  x: 4
+  y: 4
+  label: P
+- id: Q
+  x: '1.873'
+  y: 0
+  label: Q
+- id: R
+  x: '7.602'
+  y: 0
+  label: R
+segments:
+- from: M1
+  to: P
+- from: P
+  to: M2
+- from: N1
+  to: Q
+- from: Q
+  to: R
+- from: R
+  to: N2
+- from: P
+  to: Q
+- from: P
+  to: R
+angles:
+- at: P
+  from: M1
+  to: Q
+  label: 62°
+- at: R
+  from: P
+  to: Q
+  label: 48°
+- at: P
+  from: Q
+  to: R
+  label: x°

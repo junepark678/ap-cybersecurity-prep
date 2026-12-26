@@ -1,0 +1,49 @@
+schema_version: 1
+id: two-disks
+kind: geometry
+title: Two circles in a rectangle
+scale: 26
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 12
+  y: 0
+  label: B
+- id: C
+  x: 12
+  y: 6
+  label: C
+- id: D
+  x: 0
+  y: 6
+  label: D
+- id: P
+  x: 3
+  y: 3
+- id: Q
+  x: 9
+  y: 3
+- id: R
+  x: 3
+  y: 6
+- id: S
+  x: 9
+  y: 6
+segments:
+- from: A
+  to: B
+  label: '12'
+- from: B
+  to: C
+- from: C
+  to: D
+- from: D
+  to: A
+circles:
+- center: P
+  radius: 3
+- center: Q
+  radius: 3

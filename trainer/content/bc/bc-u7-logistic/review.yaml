@@ -172,3 +172,22 @@ reviews:
   note: 'level: hard; at y=640<K=800 the derivative is positive, while y''''=f''(640)y''<0 since 640>K/2;
     no ambiguity.'
   ruling: null
+- item: bc-u7-logistic-s10
+  rev: 1
+  hash: ef5f1749697b3811790491e48d4a9af292f509e86aa115e48f4a78c80f649ea6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; P rises from 50 toward 400 and passes 200, where the logistic rate reaches its
+    maximum and starts falling; B overclaims about every solution.'
+  ruling: null
+- item: bc-u7-logistic-s14
+  rev: 1
+  hash: b64defe0dc76bc43ad6107d9684ed788185f5f0517a2362560c56fa427f980d1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; P rises from 400 toward 600 while the rate graph falls over that range, so P''''=(d(rate)/dP)P''<0.'
+  ruling: null

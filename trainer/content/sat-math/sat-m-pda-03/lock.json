@@ -27,6 +27,102 @@
   "sat-m-pda-03-s07": {
    "hash": "57f4dea2737479da4a39537777a3575b7fe224ea88ab7a0f51bdb451b157976c",
    "rev": 1
+  },
+  "sat-m-pda-03-s08": {
+   "hash": "0c47515c5b13797ce350dfb286802f560ba888d0d2829b8a35b22e8cd82e3d8d",
+   "rev": 1
+  },
+  "sat-m-pda-03-s09": {
+   "hash": "d0f408683a6734751ff704f4278d022ac8b8952a1297514ad430b5cb96303a12",
+   "rev": 1
+  },
+  "sat-m-pda-03-s10": {
+   "hash": "6d32430a3803bdee3749f891fda5ba3429eec950be888ad9972291ed4da7cec8",
+   "rev": 1
+  },
+  "sat-m-pda-03-s11": {
+   "hash": "286b8f5fa917fa215dca37aa51f763e4679f6fcf8b7d080e8d067aff7151eb66",
+   "rev": 1
+  },
+  "sat-m-pda-03-s12": {
+   "hash": "041db96b2234b2337c32aa6a268e1b0003af046632d5d788da327e837af3aa97",
+   "rev": 1
+  },
+  "sat-m-pda-03-s13": {
+   "hash": "dfd23a5b7ee319a658e7fb8690daf0ecc719054903f4ccd4c3c8ae871b4e92e7",
+   "rev": 1
+  },
+  "sat-m-pda-03-s14": {
+   "hash": "5892ccfe629a55b52c44639453ada631c7ebe5dfb1900c0ff8de0711cdb49815",
+   "rev": 1
+  },
+  "sat-m-pda-03-s15": {
+   "hash": "69fa679bcc9c42be92c99440292d61de0995c13a4939f51a7fe9a6b206f36361",
+   "rev": 1
+  },
+  "sat-m-pda-03-s16": {
+   "hash": "0f9e6ede6f5a6aa98a376092966fd1e148d2c978627cc22e60a267cb6c33a033",
+   "rev": 1
+  },
+  "sat-m-pda-03-s17": {
+   "hash": "9f3433bf88d028d2fc40856ae767fd4bc1b5fa185a7f8d1c29ad57cfa5e4792d",
+   "rev": 1
+  },
+  "sat-m-pda-03-s18": {
+   "hash": "c98b4a9889231b6c5bb55bf88a122795ae26e2825e158c5fda704cd51ec181a4",
+   "rev": 1
+  },
+  "sat-m-pda-03-s19": {
+   "hash": "1255ffdea2ece798d1a836df5f0c25aa414ec533ad5b51bf55411e16418d5129",
+   "rev": 1
+  },
+  "sat-m-pda-03-s20": {
+   "hash": "7fb86e78e7747f7562be5211ebdecba7e5c82d8f3d4d5f8e15a1a8e1e74ccaf2",
+   "rev": 1
+  },
+  "sat-m-pda-03-s21": {
+   "hash": "ded17b0cb5fcad1410d9b46f0daa12e41bd58f808538968602ee97a244d479b5",
+   "rev": 1
+  },
+  "sat-m-pda-03-s22": {
+   "hash": "cf12d164507131826bb5a8bcded3ac19ea732fd1e21c6f040e18a71f86bb9a5b",
+   "rev": 1
+  },
+  "sat-m-pda-03-s23": {
+   "hash": "2372ec4d88ecb53cf984a270a11b642f3eaf5974675127c1f3c534487464bbca",
+   "rev": 1
+  },
+  "sat-m-pda-03-s24": {
+   "hash": "7a107ab25275c81b1f9c638922ad5551cdcbe3c55072147cf8a2c37836f1bc54",
+   "rev": 1
+  },
+  "sat-m-pda-03-s25": {
+   "hash": "7f7b5077a6853f39ce6d37326cfe804aa214456c78a622dfc1ab7df7385ff768",
+   "rev": 1
+  },
+  "sat-m-pda-03-s26": {
+   "hash": "00ee613ec57457c246bedc93ab17e551508240dc8cef4fff77f17c460498f74d",
+   "rev": 1
+  },
+  "sat-m-pda-03-s27": {
+   "hash": "61b3132d7d02ed2c9a902b668bd25435271be19af8232795a88c237188b923c9",
+   "rev": 1
+  },
+  "sat-m-pda-03-s28": {
+   "hash": "4e45d7bf18305e7e677cf3f55b9d0b6bd0ad0d14cce962b5dd88e4cb87d8f797",
+   "rev": 1
+  },
+  "sat-m-pda-03-s29": {
+   "hash": "0aa58be8f61f93e206ee1b65b99b6c2f5a05cb81cbc8ca5ad9fee65d08ca55ca",
+   "rev": 1
+  },
+  "sat-m-pda-03-s30": {
+   "hash": "e864faeca11c76a5914a0676fa4c7d0121ae94429970089103703a184a52c773",
+   "rev": 1
+  },
+  "sat-m-pda-03-s31": {
+   "hash": "b17be8e0ee17f8975f375c44cccdd714769fd1473c444aa25778c6c68ef56e8f",
+   "rev": 1
   }
  },
  "schema_version": 1,

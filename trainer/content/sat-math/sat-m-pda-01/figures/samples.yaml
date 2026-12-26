@@ -1,0 +1,24 @@
+schema_version: 1
+id: samples
+kind: bar-graph
+title: Masses of four samples
+x_label: Sample
+y_label: Mass (grams)
+y:
+  min: 0
+  max: 120
+  step: 10
+categories:
+- P
+- Q
+- R
+- S
+series:
+- id: s0
+  label: Mass
+  values:
+  - 90
+  - 120
+  - 60
+  - 100
+scale: 2

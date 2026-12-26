@@ -1,0 +1,48 @@
+schema_version: 1
+id: dart
+kind: geometry
+title: An arrowhead shape
+scale: 32
+points:
+- id: B
+  x: 0
+  y: 0
+  label: B
+- id: C
+  x: 10
+  y: 0
+  label: C
+- id: A
+  x: '5.683'
+  y: '10.69'
+  label: A
+- id: D
+  x: '5.107'
+  y: '2.602'
+  label: D
+segments:
+- from: A
+  to: B
+- from: B
+  to: D
+- from: D
+  to: C
+- from: C
+  to: A
+angles:
+- at: A
+  from: B
+  to: C
+  label: 50°
+- at: B
+  from: A
+  to: D
+  label: x°
+- at: C
+  from: D
+  to: A
+  label: 40°
+- at: D
+  from: B
+  to: C
+  label: 125°

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="394" height="394" viewBox="0 0 394 394" role="img" font-family="sans-serif" font-size="14">
+<title>Circle with center O and points A, B, C</title>
+<rect width="394" height="394" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="17" data-xmin="-9" data-ymax="9">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Circle with center O and points A, B, C</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="O" cx="197" cy="201" r="153"/>
+<line class="segment" data-from="O" data-to="A" x1="197" y1="201" x2="98.65" y2="318.2"/>
+<line class="segment" data-from="O" data-to="B" x1="197" y1="201" x2="295.35" y2="318.2"/>
+<line class="segment" data-from="C" data-to="A" x1="197" y1="48" x2="98.65" y2="318.2"/>
+<line class="segment" data-from="C" data-to="B" x1="197" y1="48" x2="295.35" y2="318.2"/>
+<path class="angle-arc" data-at="C" data-from="A" data-to="B" d="M 190.16 66.79 A 20 20 0 0 0 203.84 66.79"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="O" cx="197" cy="201" r="3"/>
+<circle class="vertex" data-id="A" cx="98.65" cy="318.2" r="3"/>
+<circle class="vertex" data-id="B" cx="295.35" cy="318.2" r="3"/>
+<circle class="vertex" data-id="C" cx="197" cy="48" r="3"/>
+<text class="point-label" data-id="O" x="197" y="192">O</text>
+<text class="point-label" data-id="A" x="88.68" y="333.03">A</text>
+<text class="point-label" data-id="B" x="305.32" y="333.03">B</text>
+<text class="point-label" data-id="C" x="197" y="39">C</text>
+<text class="segment-label" data-from="O" data-to="A" x="158.55" y="272.6">9</text>
+<text class="angle-label" data-at="C" data-from="A" data-to="B" x="197" y="89">40°</text>
+</g>
+</g>
+</svg>

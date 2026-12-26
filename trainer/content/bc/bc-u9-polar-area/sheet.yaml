@@ -1,0 +1,58 @@
+schema_version: 1
+skill: bc-u9-polar-area
+rev: 1
+title: Area enclosed by a polar curve
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Find the angles that trace the region exactly once. Zeros of \(r\) mark the ends of a petal or a loop, and a negative \(r\) plots on the opposite side of the pole.'
+  - type: paragraph
+    text: 'Then integrate half of \(r^{2}\) over those angles. With symmetry you may take one of two matching halves and drop the \(\frac{1}{2}\). If no option has your limits, look for a symmetric half.'
+  - type: math-display
+    tex: 'A = \frac{1}{2}\int_{\alpha}^{\beta} r^{2} \, d\theta'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the area inside the inner loop of \(r = 2 - 4\sin\theta\).'
+    steps:
+      - do: [{type: paragraph, text: 'Solve \(r = 0\): \(\sin\theta = \frac{1}{2}\), so \(\theta = \frac{\pi}{6}\) and \(\theta = \frac{5\pi}{6}\).'}]
+        why: 'A loop starts and ends at the pole.'
+      - do: [{type: paragraph, text: 'Between them \(\sin\theta > \frac{1}{2}\), so \(r < 0\): this is the inner loop.'}]
+        why: 'A negative \(r\) draws the small loop for this curve.'
+      - do: [{type: paragraph, text: 'Integrate \(\frac{1}{2}\left(4 - 16\sin\theta + 16\sin^{2}\theta\right)\) from \(\frac{\pi}{6}\) to \(\frac{5\pi}{6}\), using \(\sin^{2}\theta = \frac{1}{2}\left(1 - \cos 2\theta\right)\).'}]
+        why: 'The square of sine needs the double angle identity.'
+    answer: [{type: math-display, tex: 'A = 4\pi - 6\sqrt{3}'}]
+  - prompt:
+      - type: paragraph
+        text: 'Which integral gives the area of the circle \(r = 5\sin\theta\)?'
+      - type: paragraph
+        text: '1. \(\frac{1}{2}\int_{0}^{\pi} 25\sin^{2}\theta \, d\theta\)'
+      - type: paragraph
+        text: '2. \(\int_{0}^{\pi} 25\sin^{2}\theta \, d\theta\)'
+      - type: paragraph
+        text: '3. \(\frac{1}{2}\int_{0}^{2\pi} 25\sin^{2}\theta \, d\theta\)'
+      - type: paragraph
+        text: '4. \(\frac{1}{2}\int_{0}^{\frac{\pi}{4}} 25\sin^{2}\theta \, d\theta\)'
+    steps:
+      - do: [{type: paragraph, text: 'The curve leaves the pole at \(\theta = 0\) and is back at \(\theta = \pi\), so choice 1 sweeps it once.'}]
+        why: 'The zeros of \(r\) give the limits.'
+      - do: [{type: paragraph, text: 'Choice 2 has no \(\frac{1}{2}\) over the whole region, so it is twice the area.'}]
+        why: 'Drop the half only when the limits cover one of two matching halves.'
+      - do: [{type: paragraph, text: 'Choice 3 goes round twice, and choice 4 stops before the circle closes.'}]
+        why: 'For \(\pi < \theta < 2\pi\) the value of \(r\) is negative and repeats the circle.'
+    answer: [{type: paragraph, text: 'Choice 1.'}]
+traps:
+  - id: wrong-limits
+    wrong: 'Use limits that trace too little, too much or another part, often 0 to \(2\pi\) by habit.'
+    right: 'Find where \(r = 0\) or where the curve closes, and check the sign of \(r\) in between.'
+  - id: loop-mix
+    wrong: 'Trace the other loop, or add or keep a loop that the region leaves out.'
+    right: 'Say which \(\theta\) draw each loop, then add or subtract to match the shading.'
+  - id: one-half
+    wrong: 'Leave out the \(\frac{1}{2}\), or halve twice.'
+    right: 'Half of \(r^{2}\) over the whole region; no half over one of two matching halves.'
+  - id: r-not-squared
+    wrong: 'Integrate \(r\) instead of \(r^{2}\), or square a given \(r^{2}\) again.'
+    right: 'The integrand is \(r^{2}\), and \(r^{2}\) is used as given.'
+checks: [bc-u9-polar-area-s02, bc-u9-polar-area-s01]
+see_also: []

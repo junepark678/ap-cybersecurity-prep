@@ -186,3 +186,1082 @@ items:
       - {type: math-display, tex: '90 \div 9 = 10'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_pda_03:s07'}
+  - id: sat-m-pda-03-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/pods.svg
+      sha256: f5d27c1fce37e49966804c162ab6643327b1db8c1cc247f269e8a071b0cb5d6a
+      alt: Bar graph of the number of pods with 3, 4, 5 and 6 peas.
+      long_description: 'Horizontal axis: Number of peas. Vertical axis: Number of pods. Pods by number of peas: 3: 4; 4: 9; 5: 8; 6: 3.'
+    - type: paragraph
+      text: What fraction of the pods have more than 4 peas?
+    answer:
+      kind: numeric
+      accept:
+      - 11/24
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 5/6
+        feedback: This counts the pods with exactly 4 peas as well. More than 4 means 5 or 6.
+      - value: '11'
+        feedback: This is the number of pods. The question asks for the fraction of all 24.
+      - value: 11/18
+        trap: count-or-value
+        feedback: This divides by 3 + 4 + 5 + 6, the sum of the labels. There are 24 pods.
+    explanation:
+    - type: paragraph
+      text: There are \(4 + 9 + 8 + 3 = 24\) pods, and \(8 + 3 = 11\) have more than 4 peas.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s08
+  - id: sat-m-pda-03-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which of these lists of numbers has the greatest standard deviation?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 10, 15, 20, 25, 30
+        feedback: 'These numbers lie farthest from their mean: up to 10 away.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 40, 41, 42, 43, 44
+        trap: center-mixed
+        feedback: 'These numbers are large, but they are close together: none is more than 2 from the mean.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 50, 50, 50, 50, 50
+        trap: center-mixed
+        feedback: All five are equal, so the standard deviation is 0.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 1, 3, 5, 7, 9
+        feedback: These are spread more than 40 to 44, but no number is more than 4 from the mean.
+    explanation:
+    - type: paragraph
+      text: Standard deviation measures how far the values are from their mean. The first list is the most spread out.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s09
+  - id: sat-m-pda-03-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The 18 households on a street own a mean of 1.5 bicycles each.
+    - type: paragraph
+      text: How many bicycles do the households own in all?
+    answer:
+      kind: numeric
+      accept:
+      - '27'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '12'
+        trap: wrong-count
+        feedback: This divides 18 by 1.5. The mean is the total divided by 18, so the total is 18 times the mean.
+      - value: '19.5'
+        feedback: This adds the mean to the number of households.
+    explanation:
+    - type: paragraph
+      text: 'The total is the number of households times the mean:'
+    - type: math-display
+      tex: 18 \cdot 1.5 = 27
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s10
+  - id: sat-m-pda-03-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/assembly.svg
+      sha256: ea37fcde642de05b81bbc14487b7a029a6d0455a19e6db8576346ea2c6b65f70
+      alt: Line graph of the time it took to assemble a cabinet on six days.
+      long_description: 'Horizontal axis: Day. Vertical axis: Assembly time (minutes). Time by day: Mon: 25; Tue: 35; Wed: 20; Thu: 40; Fri: 30; Sat: 60.'
+    - type: paragraph
+      text: What is the median of the six assembly times, in minutes?
+    answer:
+      kind: numeric
+      accept:
+      - '32.5'
+      - 65/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '30'
+        trap: not-sorted
+        feedback: This takes the two days in the middle, Wednesday and Thursday. Put the times in order first.
+      - value: '35'
+        trap: center-mixed
+        feedback: This is the mean of the six times. The median is the middle of the times in order.
+      - value: '40'
+        feedback: This is the range, the longest time less the shortest.
+    explanation:
+    - type: paragraph
+      text: In order the times are 20, 25, 30, 35, 40 and 60.
+    - type: math-display
+      tex: \frac{30 + 35}{2} = 32.5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s11
+  - id: sat-m-pda-03-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For which of these lists is the mean greater than the median?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 2, 3, 4, 5, 16
+        feedback: 'The mean is 30 ÷ 5 = 6 and the median is 4: the large value pulls the mean up.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 2, 12, 13, 14, 15
+        trap: center-mixed
+        feedback: The small value pulls the mean down to 11.2, below the median of 13.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 3, 5, 7, 9, 11
+        feedback: These are evenly spaced, so the mean and the median are both 7.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 1, 9, 10, 10, 10
+        trap: center-mixed
+        feedback: The mean is 8 and the median is 10.
+    explanation:
+    - type: paragraph
+      text: A value far above the others raises the mean but not the median.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s12
+  - id: sat-m-pda-03-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Machine
+      - Mean length (cm)
+      - Standard deviation (cm)
+      rows:
+      - - A
+        - '30.0'
+        - '0.9'
+      - - B
+        - '30.1'
+        - '0.2'
+      - - C
+        - '29.9'
+        - '0.5'
+      - - D
+        - '30.0'
+        - '0.4'
+    - type: paragraph
+      text: Four machines cut rods. Which machine cuts rods that are the closest to one another in length?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Machine B
+        feedback: The smallest standard deviation means the lengths differ least from one another.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Machine A
+        trap: center-mixed
+        feedback: A has the largest standard deviation, so its rods differ the most, though their mean is 30.0.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Machine D
+        trap: center-mixed
+        feedback: D's mean is 30.0, but the mean does not say how much the rods differ.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Machine C
+        trap: center-mixed
+        feedback: C has the smallest mean length, which says nothing about how alike the rods are.
+    explanation:
+    - type: paragraph
+      text: How alike the lengths are is measured by the standard deviation, and B's is smallest.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s13
+  - id: sat-m-pda-03-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The 31 pumpkins at a show all have different masses.
+    - type: paragraph
+      text: How many of the pumpkins are heavier than the pumpkin with the median mass?
+    answer:
+      kind: numeric
+      accept:
+      - '15'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '16'
+        feedback: This counts the median pumpkin as well. It is not heavier than itself.
+      - value: '15.5'
+        feedback: 'This halves 31. A count is a whole number: one pumpkin is the median, and the other 30 split evenly.'
+      - value: '30'
+        feedback: This is every pumpkin but the median one. Half of them are lighter.
+    explanation:
+    - type: paragraph
+      text: The median is the 16th mass in order. The other 30 pumpkins are split evenly, 15 lighter and 15 heavier.
+    - type: math-display
+      tex: \frac{31 - 1}{2} = 15
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s14
+  - id: sat-m-pda-03-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/sleep.svg
+      sha256: cdd251859404b555bd753addd6f934211ef7f3a098e9982d46c49f7507f36b60
+      alt: Bar graph of the hours of sleep reported in group X and group Y.
+      long_description: 'Horizontal axis: Hours of sleep. Vertical axis: Number of people. Group X by hours of sleep: 6: 8; 7: 3; 8: 3; 9: 1. Group Y by hours of sleep: 6: 1; 7: 3; 8: 4; 9: 7.'
+    - type: paragraph
+      text: By how many hours is the median of group Y greater than the median of group X?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        trap: count-or-value
+        feedback: This compares the hours with the tallest bars. The median is the 8th of the 15 values.
+      - value: '0'
+        trap: count-or-value
+        feedback: This takes the middle category, between 7 and 8, for both groups.
+    explanation:
+    - type: paragraph
+      text: Each group has 15 people, so the median is the 8th value. In X it is 6, and in Y it is 8.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s15
+  - id: sat-m-pda-03-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A set of values has a mean of 20 and a standard deviation of 4. A new set is made by multiplying every value by 3 and then subtracting 5.
+    - type: paragraph
+      text: What is the standard deviation of the new set?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '7'
+        trap: center-mixed
+        feedback: This also subtracts 5. Taking the same amount from every value moves them together and leaves the spread.
+      - value: '4'
+        feedback: Subtracting leaves the spread, but multiplying by 3 stretches it.
+      - value: '55'
+        trap: center-mixed
+        feedback: This is the mean of the new set.
+    explanation:
+    - type: paragraph
+      text: Multiplying by 3 makes every distance from the mean 3 times as great; subtracting 5 changes no distance.
+    - type: math-display
+      tex: 3 \cdot 4 = 12
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s16
+  - id: sat-m-pda-03-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A list is 12, 15, 15, 18, 20.
+    - type: paragraph
+      text: Which number, when added to the list, leaves the median the same and makes the range greater?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '8'
+        feedback: 'With 8 the list is 8, 12, 15, 15, 18, 20: the median is still 15 and the range grows from 8 to 12.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: '25'
+        feedback: 25 makes the range greater, but the median becomes 16.5.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '19'
+        feedback: 19 is inside the list's range, and the median becomes 16.5.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: '14'
+        feedback: 14 leaves the median at 15, but it lies inside the list, so the range stays 8.
+    explanation:
+    - type: paragraph
+      text: A new smallest value below 12 makes the range greater, and with 8 the two middle values are both 15.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s17
+  - id: sat-m-pda-03-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Time (minutes)
+      - Number of students
+      rows:
+      - - 10 to 19
+        - '4'
+      - - 20 to 29
+        - '9'
+      - - 30 to 39
+        - '7'
+    - type: paragraph
+      text: The table shows the times, in whole minutes, that 20 students took to finish a puzzle. What is the least possible mean of the 20 times, in minutes?
+    answer:
+      kind: numeric
+      accept:
+      - '21.5'
+      - 43/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '26'
+        trap: center-mixed
+        feedback: This uses the middle of each group. The least mean uses the smallest time in each.
+      - value: '20'
+        trap: wrong-count
+        feedback: This averages 10, 20 and 30 without the numbers of students.
+      - value: '30.5'
+        feedback: This uses the greatest time in each group, which gives the greatest possible mean.
+    explanation:
+    - type: paragraph
+      text: 'The mean is least when every time is the smallest in its group:'
+    - type: math-display
+      tex: \frac{4 \cdot 10 + 9 \cdot 20 + 7 \cdot 30}{20} = 21.5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s18
+  - id: sat-m-pda-03-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The mean of 7 numbers is 20. Each of the 3 greatest of them is then increased by 14.
+    - type: paragraph
+      text: What is the mean of the 7 numbers after that?
+    answer:
+      kind: numeric
+      accept:
+      - '26'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '34'
+        trap: wrong-count
+        feedback: This adds 14 to the mean. Only 3 of the 7 numbers went up.
+      - value: '62'
+        trap: wrong-count
+        feedback: This adds the whole increase of 42 to the mean. It is shared among 7 numbers.
+      - value: '22'
+        feedback: This adds 14 once, shared among the 7 numbers. Three numbers each went up by 14.
+    explanation:
+    - type: paragraph
+      text: The total goes up by \(3 \cdot 14 = 42\), and the mean by \(42 \div 7 = 6\).
+    - type: math-display
+      tex: 20 + 6 = 26
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s19
+  - id: sat-m-pda-03-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The hourly pay, in dollars, of five workers is 12, 13, 13, 14 and 38.
+    - type: paragraph
+      text: If the 38 is removed from the list, which of these changes by the greatest amount?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The range
+        feedback: The range falls from 26 to 2, by 24 dollars.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The mean
+        trap: center-mixed
+        feedback: 'The mean falls from 18 to 13, by 5 dollars: less than the range.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The median
+        trap: center-mixed
+        feedback: The median is 13 before and after.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The mode
+        feedback: 13 is the most frequent value before and after.
+    explanation:
+    - type: paragraph
+      text: One far value moves the range the most, the mean less and the median and mode not at all here.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s20
+  - id: sat-m-pda-03-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/rain.svg
+      sha256: 698a214d988ed9c75259eca6627e204452c1b9533a83cd1d2fcc3e76e13e2bad
+      alt: Line graph of the monthly rainfall from January to June.
+      long_description: 'Horizontal axis: Month. Vertical axis: Rainfall (millimeters). Rain by month: Jan: 40; Feb: 70; Mar: 90; Apr: 50; May: 30; Jun: 20.'
+    - type: paragraph
+      text: In how many of the six months was the rainfall greater than the mean monthly rainfall for the six months?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        feedback: This counts April, whose rainfall equals the mean. Greater than the mean leaves it out.
+      - value: '50'
+        feedback: This is the mean itself. Count the months above it.
+      - value: '4'
+        feedback: This counts the months that are not above the mean.
+    explanation:
+    - type: paragraph
+      text: The mean is \(300 \div 6 = 50\) millimeters. Only February and March are above it.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s21
+  - id: sat-m-pda-03-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Number of errors
+      - Morning shifts
+      - Evening shifts
+      rows:
+      - - '0'
+        - '1'
+        - '7'
+      - - '1'
+        - '2'
+        - '3'
+      - - '2'
+        - '4'
+        - '2'
+      - - '3'
+        - '8'
+        - '1'
+    - type: paragraph
+      text: The table shows the number of errors found in each of 28 shifts. What is the median number of errors for all 28 shifts together?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '1.5'
+        feedback: This is the middle of the error numbers 0 to 3, and also halfway between the two shifts' medians, 3 and 0. Add the two columns and count to the middle of all 28 shifts.
+      - value: '3'
+        feedback: This is the median of the morning shifts only.
+      - value: '0'
+        feedback: This is the median of the evening shifts only.
+    explanation:
+    - type: paragraph
+      text: Together there are 8, 5, 6 and 9 shifts with 0 to 3 errors. In order, the 14th and the 15th shift both have 2 errors, so the median is 2.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s22
+  - id: sat-m-pda-03-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The mean of 5 consecutive even integers is 30.
+    - type: paragraph
+      text: What is the greatest of the 5 integers?
+    answer:
+      kind: numeric
+      accept:
+      - '34'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '38'
+        feedback: This adds 8 to the mean. The greatest is 4 above the middle one.
+      - value: '32'
+        feedback: This takes the integers to be one apart. Even integers are 2 apart.
+      - value: '30'
+        trap: center-mixed
+        feedback: This is the middle integer, which equals the mean.
+    explanation:
+    - type: paragraph
+      text: The middle integer is the mean, 30, so the integers are 26, 28, 30, 32 and 34.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s23
+  - id: sat-m-pda-03-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A club's 15 members have a mean score of 72 in a game. Some new players join, and each of them scores 90.
+    - type: paragraph
+      text: What is the least number of new players that makes the mean score of all the players at least 80?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '7'
+        feedback: This divides the 120 missing points by 18, the gap from 72 to 90. Each new player adds only 10 above 80.
+      - value: '2'
+        trap: wrong-count
+        feedback: This divides the 120 missing points by 90. A new player also counts in the number of players.
+      - value: '8'
+        feedback: 8 is the rise in the mean that is wanted, not a number of players.
+    explanation:
+    - type: paragraph
+      text: The 15 members are \(15 \cdot 8 = 120\) points short of a mean of 80, and each new player brings 10 points above 80.
+    - type: math-display
+      tex: 120 \div 10 = 12
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s24
+  - id: sat-m-pda-03-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a school, the mean score of the students in group A is 80, the mean score of the students in group B is 90, and the mean score of all the students in both groups is 88.
+    - type: paragraph
+      text: The number of students in group B is how many times the number in group A?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 1/4
+        trap: wrong-count
+        feedback: This gives group A in terms of B. The overall mean is nearer 90, so group B is the larger.
+      - value: '1'
+        trap: wrong-count
+        feedback: This takes the groups to be equal. Then the mean of all would be 85.
+      - value: '8'
+        feedback: 8 is the distance from 80 to 88. It has to be compared with the distance from 88 to 90.
+    explanation:
+    - type: paragraph
+      text: 'Group A is 8 below the overall mean and group B is 2 above it. The totals balance:'
+    - type: math-display
+      tex: 8a = 2b, \text{ so } b = 4a
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s25
+  - id: sat-m-pda-03-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Number of suitcases
+      - Number of passengers
+      rows:
+      - - '1'
+        - a
+      - - '2'
+        - '8'
+      - - '3'
+        - b
+      - - '4'
+        - '5'
+    - type: paragraph
+      text: The table summarizes the suitcases of 30 passengers. The mean number of suitcases per passenger is 2.5. What is the value of \(b\)?
+    answer:
+      kind: numeric
+      accept:
+      - '11'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '17'
+        feedback: This is a + b. A second equation, from the mean, separates them.
+      - value: '6'
+        feedback: This is the value of a.
+      - value: '75'
+        feedback: This is the total number of suitcases.
+    explanation:
+    - type: paragraph
+      text: 'There are 30 passengers: \(a + b = 17\). There are \(30 \cdot 2.5 = 75\) suitcases: \(a + 16 + 3b + 20 = 75\), so \(a + 3b = 39\).'
+    - type: math-display
+      tex: 2b = 22, \quad b = 11
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s26
+  - id: sat-m-pda-03-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 85
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A data set has 11 different values. Each of the 5 smallest values is decreased by 2, and each of the 5 greatest is increased by 2.
+    - type: paragraph
+      text: 'Which of the following changes: the mean, the median or the standard deviation?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The standard deviation only
+        feedback: The total and the middle value stay, while the values move farther from the mean.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The mean only
+        trap: center-mixed
+        feedback: Five values go down by 2 and five go up by 2, so the total and the mean stay.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Both the mean and the median
+        trap: center-mixed
+        feedback: The changes cancel in the total, and the middle value is not touched.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The median only
+        trap: center-mixed
+        feedback: The middle value is one of the values that does not change.
+    explanation:
+    - type: paragraph
+      text: The changes add to 0, and the middle value is untouched. The values on both sides move farther out.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s27
+  - id: sat-m-pda-03-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/practice.svg
+      sha256: 82b00ca36f57a3dc33ce80c513c7e191de0911a68cced5a7b6da45e5e96cac25
+      alt: Bar graph of the number of players who practiced 1, 2, 3, 4 or 5 hours.
+      long_description: 'Horizontal axis: Hours. Vertical axis: Number of players. Players by hours: 1: 2; 2: 7; 3: 5; 4: 6; 5: 1.'
+    - type: paragraph
+      text: Then 8 more players report, and each of them practiced 5 hours. What is the median number of hours for all the players?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        trap: wrong-count
+        feedback: This is the median before the 8 players are added.
+      - value: '5'
+        feedback: This is the value the new players share. Count to the middle of all 29.
+      - value: '15'
+        trap: count-or-value
+        feedback: 15 is the position of the median, not a number of hours.
+    explanation:
+    - type: paragraph
+      text: 'There are now 29 players, so the median is the 15th value. The bars hold 2, 7, 5 and 6 up to 4 hours: the 15th value is 4.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s28
+  - id: sat-m-pda-03-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A student's 10 quiz scores have a mean of 70. Without the lowest score, the mean of the other 9 is 73. Without the highest score, the mean of the other 9 is 68.
+    - type: paragraph
+      text: What is the range of the 10 scores?
+    answer:
+      kind: numeric
+      accept:
+      - '45'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '5'
+        feedback: This is the difference of the two means of 9. Find the two scores that were left out.
+      - value: '43'
+        feedback: This is the lowest score. Take it from the highest.
+      - value: '88'
+        feedback: This is the highest score. Take the lowest from it.
+    explanation:
+    - type: paragraph
+      text: The lowest score is \(700 - 9 \cdot 73 = 43\) and the highest is \(700 - 9 \cdot 68 = 88\).
+    - type: math-display
+      tex: 88 - 43 = 45
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s29
+  - id: sat-m-pda-03-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 95
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: One data set has 9 values and a median of 20. A second data set has 9 values and a median of 30. The 18 values are put together.
+    - type: paragraph
+      text: Which of the following must be true of the median of the 18 values?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: At least 20 and at most 30
+        feedback: At least half of all the values are 20 or more, and at least half are 30 or less.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Halfway between the two medians, at 25
+        trap: wrong-count
+        feedback: This can happen, but it need not. Medians of parts are not averaged.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Equal to 20, the smaller median
+        feedback: This can happen, but the values above the medians can push it higher.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Possibly less than 20
+        feedback: Nine of the 18 values would have to be below 20, but each set has at most four values below 20.
+    explanation:
+    - type: paragraph
+      text: Each set has at least 5 values at or below its median and 5 at or above. So the combined middle cannot fall outside 20 to 30.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s30
+  - id: sat-m-pda-03-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The mean of some numbers is 15. When the number 40 is added to them, the mean becomes 20.
+    - type: paragraph
+      text: How many numbers were there before 40 was added?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '8'
+        feedback: This divides 40 by the rise of 5. The 40 first has to fill the old mean of 15.
+      - value: '5'
+        trap: wrong-count
+        feedback: This is the count after 40 is added.
+      - value: '20'
+        feedback: This is 40 − 20, how far the new number is above the new mean. Share it in steps of 5.
+    explanation:
+    - type: paragraph
+      text: 'Let \(n\) be the old count:'
+    - type: math-display
+      tex: 15n + 40 = 20(n + 1)
+    - type: paragraph
+      text: So \(5n = 20\) and \(n = 4\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_03:s31

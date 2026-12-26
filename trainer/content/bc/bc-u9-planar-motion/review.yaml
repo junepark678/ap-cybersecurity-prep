@@ -1,0 +1,107 @@
+schema_version: 1
+skill: bc-u9-planar-motion
+reviews:
+- item: bc-u9-planar-motion-t1m-027
+  rev: 1
+  hash: 502dc033b97de918dfafff4cf610432a15f4b01910e248876666a51ea9144d57
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; endpoint displacement is the vector of the two velocity integrals, whose norm
+    is option D; no wording issue.'
+  ruling: null
+- item: bc-u9-planar-motion-t1m-032
+  rev: 1
+  hash: c904086bb4c50ba6ac3ac38f0d43a3b124dc8499cd6eda3e5d6211ef4aff7ed0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; differentiate the position coordinates and integrate the speed sqrt(36sin^2(6t)+(3t^2-2)^2)
+    from 1 to 2.'
+  ruling: null
+- item: bc-u9-planar-motion-t2h-025
+  rev: 1
+  hash: c4ace615c210b6ae21c1232c8126af4765f639679c1e6294154197acb4dcf536
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; speed squared is 25(t-4)^2+25, minimized at the allowed time t=4, giving speed
+    5.'
+  ruling: null
+- item: bc-u9-planar-motion-t2h-036
+  rev: 1
+  hash: 05c2392fd4fd29197f9962f6c16a5f74e6d035acc8ec9d33ce0405f23f2e81f7
+  author: sonnet-5.6
+  solver: luna
+  given: '240'
+  agrees: true
+  note: 'level: hard; velocity is (24,18)(t-2)(t-4), so integrate 30 times the absolute quadratic over
+    its sign-changing interval to get 240.'
+  ruling: null
+- item: bc-u9-planar-motion-t1e-008
+  rev: 1
+  hash: 3489e2b237fbf837bcf0db1f5f12ba482c91a5ce6db2aeb4ef86dea154dbcfbe
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; velocity at t=1 is ⟨−24,−5⟩, so motion is left and down.'
+  ruling: null
+- item: bc-u9-planar-motion-t2e-022
+  rev: 1
+  hash: 219bd16c0faa4f4a9cb1f024675fb93f7f420306a6848dec7c6c4e08031cdd04
+  author: sonnet-5.6
+  solver: luna
+  given: '13'
+  agrees: true
+  note: 'level: medium; speed is the magnitude of the derivative ⟨2t−16,3t²−17⟩; at t=2 this is √(12²+5²)=13.'
+  ruling: null
+- item: bc-u9-planar-motion-t2e-001
+  rev: 1
+  hash: 918c61a02d7a39de56b340905806204693882fd4e9fa80b5c8c420ffe70a34d1
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: easy; velocity at t=1 is ⟨15,−8⟩, whose magnitude is 17.'
+  ruling: null
+- item: bc-u9-planar-motion-t2m-020
+  rev: 1
+  hash: 734a1eb7ea6a29c779c504c27636bfe763a9bd0e11c033aa1f5b6116777a9fbc
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; rest requires both velocity components zero; their common factor t−5 makes t=5
+    the shared zero.'
+  ruling: null
+- item: bc-u9-planar-motion-t2m-002
+  rev: 1
+  hash: 299f995c16d98e1396f6bf8145be8a7c0b053e508ebcc6a62d7fc3801ea9efc0
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; integrate acceleration to v=⟨8−4t,30−3t²⟩; at t=3 this is ⟨−4,3⟩ with speed 5.'
+  ruling: null
+- item: bc-u9-planar-motion-t2m-006
+  rev: 1
+  hash: f739fe8f7ccbf6e6906f966d50bf234237d33719941d071fb62dd4becd5fd7e0
+  author: sonnet-5.6
+  solver: luna
+  given: '-37'
+  agrees: true
+  note: 'level: medium; x(3)=5+∫₀³(−3t²−5)dt=5−27−15=−37.'
+  ruling: null
+- item: bc-u9-planar-motion-t2m-008
+  rev: 1
+  hash: 04f74342e292f3f2a357aabf1bcf03b01576c1b59f138b76cdcd34e61908b177
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: easy; y(2)=−1+∫₀²(2t+3)dt=−1+4+6=9.'
+  ruling: null
