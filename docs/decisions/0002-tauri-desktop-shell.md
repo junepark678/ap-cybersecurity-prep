@@ -1,6 +1,6 @@
 # 0002: Tauri 2 desktop shell
 
-- Status: accepted (2026-12-17), issue #112. Amended 2026-12-20 in #132, 2026-12-21 for #362 R10 and 2026-12-25 in #522.
+- Status: accepted (2026-12-17), issue #112. Amended 2026-12-20 in #132, 2026-12-21 for #362 R10, 2026-12-25 in #522 and 2026-12-26 in #679.
 - Amends: [0001](0001-exam-app-architecture.md) (every change is listed in section 10)
 - Applies to: every issue in series B, and the release issues A7.2 to A7.4
 - Room: clean. Written from the repository, issues #112 and #71, the Tauri 2.13.1 configuration schema and the published `tauri`, `tauri-runtime-wry` and `wry` sources, and the Linux spikes in section 11. No reference material was read.
@@ -549,3 +549,10 @@ The user asked on 2026-12-25 for "an Android app" and to "make progress able to 
 - **Storage (section 4).** Mock attempts stay in `localStorage` under the rules above. The Trainer's log is files under `trainer/` in the app data directory, appended with `fsync` by our own commands, because an answer must survive a kill once the page shows it as saved. Section 4 (b) kept that door open. Neither store reads the other's data.
 - **Two instances.** Without a session bus two instances can run (section 4). They share one private log. `append` with an expected size detects the other's write, and the log then reads it before trying again (0010 section 3.6).
 - **Still no network.** No account, telemetry, remote scoring or update check. The app writes files into a folder; moving them between devices is another program's work.
+
+## Amendment 2026-12-26: no Mesa driver in the AppImage
+
+- **D6, graphics.** CPU painting is the only mode; `PRACTICE_EXAM_RENDERER` is removed. The web view offers no WebGL. GTK and WebKit still ask GLX and EGL for a display at every start and get none; AppRun keeps `LIBGL_ALWAYS_SOFTWARE=1`, so that Mesa tries no driver for the GPUs of the host.
+- **D13, size.** Alpine's `libEGL` and `libGL` link Mesa's driver (`libgallium`), which links LLVM. The build compiles a library with the driver's name and symbols, each returning 0, and ships it instead, so LLVM and SPIRV-Tools are not shipped either. No Alpine package is rebuilt or changed. With the Flite libraries below and blocks of 128 KiB, the AppImage goes from 158 MB to 92 MB.
+- **D8, notices.** The same for Flite, the speech synthesis library WebKit links: no Flite code is shipped, so its acknowledgement goes. Calling `speechSynthesis` ends the web process.
+- **What would break.** Anything that needs a GL context ends the web process. WebGL is turned off for that reason. The launch matrix passes on X11 and on Plasma Wayland.

@@ -144,11 +144,6 @@ while read -r id; do
   fi
 done < "$R/licence-ids.txt"
 
-if grep -q '^flite[[:space:]]' "$R/alpine-packages.tsv"; then
-  mkdir -p "$DOC/licenses/flite"
-  grep -Fx 'This product includes software developed by Carnegie Mellon University.' \
-    /src/NOTICE.md > "$DOC/licenses/flite/ADVERTISING.txt"
-fi
 # Keep the pinned outer runtime's own attribution alongside the SPDX texts.
 mkdir -p "$DOC/appimage-runtime"
 cp /spike/runtime-policy.json "$DOC/appimage-runtime/components.json"
@@ -177,7 +172,8 @@ appimage-runtime/       components, notices and source links for the outer runti
 Source for a package: https://gitlab.alpinelinux.org/alpine/aports at the listed
 commit holds its build recipe, which names and checksums the upstream source.
 The libraries are used unmodified and loaded dynamically from usr/lib, so any
-of them can be replaced by a compatible build.
+of them can be replaced by a compatible build. libgallium and libflite* are not
+Mesa's and Flite's: they are empty libraries of this program with those names.
 EOF
 echo "packages: $(($(wc -l < "$R/alpine-packages.tsv") - 1)), identifiers: $(wc -l < "$R/licence-ids.txt"), not on the SPDX list: $(wc -l < "$R/licence-unknown.txt")"
 echo "package licence folders: $(ls "$DOC/licenses" | wc -l), SPDX texts: $(ls "$DOC/spdx" | wc -l)"

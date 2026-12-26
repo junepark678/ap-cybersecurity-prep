@@ -3,6 +3,10 @@ import { isDeepStrictEqual } from 'node:util';
 const expectedCards = [
   ['fx-mini', 'Fixture exam, mini'],
   ['fx-full', 'Fixture exam, full'],
+  // The fixture plans of the program that Home opens on (FIXTURE_PLANS in plan-catalogue.mjs).
+  ['cyber/1/fx-paper4', 'Synthetic Paper Four'],
+  ['cyber/1/fx-branch', 'Synthetic Branching Plan'],
+  ['cyber/1/fx-math', 'Synthetic Math Notation'],
 ];
 
 // WebDriver runs this function in the fixture app's Home screen.
