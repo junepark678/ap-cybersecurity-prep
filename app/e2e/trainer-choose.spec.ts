@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { build } from 'esbuild';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
@@ -127,7 +128,8 @@ test('three skills chosen: twenty questions are of these three and change betwee
   expect(asked).toHaveLength(20);
   expect(new Set(asked)).toEqual(new Set(Object.values(THREE)));
   // Twice in a row at most, for as long as another of the three has a question that was not asked today.
-  const pools: Record<string, number> = await page.evaluate(ids => Object.fromEntries(ids.map(id => [id, (window as unknown as { APCY_DATA: Record<string, { pools: Record<string, unknown[]> }> }).APCY_DATA['trainer/index'].pools[id].length])), Object.values(THREE));
+  const { pools: all } = runInNewContext(`${INDEX}; self.APCY_DATA['trainer/index']`, { self: {} }) as { pools: Record<string, unknown[]> };
+  const pools = Object.fromEntries(Object.values(THREE).map(id => [id, all[id].length]));
   const left = (skill: string, before: number) => pools[skill] - asked.slice(0, before).filter(id => id === skill).length;
   expect(asked.filter((skill, i) => skill === asked[i - 1] && skill === asked[i - 2] && Object.keys(pools).some(other => other !== skill && left(other, i) > 0)), asked.join(' ')).toEqual([]);
   expect(asked.slice(0, 15).filter((skill, i) => skill === asked[i - 1] && skill === asked[i - 2])).toEqual([]);
