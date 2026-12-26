@@ -104,6 +104,11 @@ const nothing = (index: TrainerIndex): Base => ({
 });
 /** Only spares work: the state is the same with and without it. */
 let base: Base | null = null;
+/** What is kept, apart from the state that the same fold handed out: whoever holds that may write to it. */
+const kept = (from: Base): Base => ({
+  ...from, flagged: new Set(from.flagged), seen: new Map(from.seen), recent: [...from.recent],
+  runs: new Map([...from.runs].map(([set, { done, lastT }]) => [set, { done: [...done], lastT }]))
+});
 /** With more new lines than this the whole log is read again, and the next fold goes on from its end. */
 const MANY = 2000;
 
@@ -123,13 +128,15 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
   if (grown) return grown.state;
   const whole = goOn(nothing(index), [...lines].sort(order))!;
   // A part of the log, such as a set's summary folds, does not take the place of the whole.
-  if (base?.index !== index || lines.length >= base.lines.length) base = whole.base;
+  if (base?.index !== index || lines.length >= base.lines.length) base = kept(whole.base);
   return whole.state;
 }
 
 /** The fold of `from` and then `lines`, or null when one of these changes what an earlier line counts for. */
 function goOn(from: Base, lines: readonly Line[]): { state: FoldedState; base: Base } | null {
-  const { index, resets } = from;
+  const { index } = from;
+  // Only a fold from nothing meets a reset, and it gathers them in a map of its own: `from` may be kept, and is never written to.
+  const resets = from.lines.length ? from.resets : new Map<string, Map<string, number>>();
   const tallies = new Map([...from.tallies].map(([id, tally]) => [id, { ...tally }]));
   const voided = new Set(index.voids.flatMap(({ id, revs }) => revs === 'all' ? [id] : revs.map(rev => `${id}@${rev}`)));
 
@@ -239,6 +246,7 @@ function goOn(from: Base, lines: readonly Line[]): { state: FoldedState; base: B
 
   return {
     state: { skills, facts, groupRate: rates, seen, flagged, openSets, recent, prefs },
+    // To be kept only after a whole fold: after going on, `lines` and `sets` are those of the new lines alone.
     base: {
       index, lines, tallies, resets, flagged, prefs, starts, runs, seen, recent,
       sets: new Set([...shown.keys(), ...ended, ...starts.map(({ plan }) => plan.set)])
