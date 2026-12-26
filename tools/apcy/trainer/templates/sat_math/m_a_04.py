@@ -769,16 +769,13 @@ def _shared_case(sign: int, rng: Random) -> Draft:
             "This sets the two right sides equal. The second left side is a multiple of the first, "
             "so the second right side has to be the same multiple of the first.",
         ),
+        (
+            (t - q) / (s * p - r),
+            rf"Only the term in k was multiplied by \({mathwrite.number(s)}\). The number "
+            f"{q} has to be multiplied too.",
+            "lost-sign",
+        ),
     ]
-    if r != s * p:
-        slips.append(
-            (
-                (t - q) / (s * p - r),
-                rf"Only the term in k was multiplied by \({mathwrite.number(s)}\). The number "
-                f"{q} has to be multiplied too.",
-                "lost-sign",
-            )
-        )
     if p != s * r:
         slips.append(
             (
