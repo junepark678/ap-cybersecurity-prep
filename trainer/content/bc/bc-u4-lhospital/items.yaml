@@ -292,9 +292,9 @@ items:
     text: The graphs of \(f\) and \(g\) are shown.
   - type: figure
     src: figures/zeros.svg
-    sha256: 357f2f1084c8df7fa71e62caec6ea9b10d437c192e62b17a460a1d2d5c6df43d
+    sha256: 3eb2f03bc657963d4a3b85d89cf22f16cfb9b4adafb68498f7057f684dc73df2
     alt: Graphs of f and g made of straight segments.
-    long_description: 'The graph of f is made of straight segments: from (0, −2) to (6, 4), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (0, 2) to (2, 0), closed at its left end; from (2, 0) to (6, 4), closed at its right end.'
+    long_description: 'The graph of f is made of straight segments: from (0, −2) to (6, 4), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (0, 2) to (2, 0), closed at its left end; from (2, 0) to (6, 2), closed at its right end.'
     caption: The graphs of f (solid) and g (dashed).
   - type: paragraph
     text: At which \(x\) may L'Hospital's rule be tried for \(\lim \frac{f(x)}{g(x)}\)?
@@ -321,7 +321,7 @@ items:
       content:
       - type: paragraph
         text: At \(x = 4\)
-      feedback: \(f = 2\) and \(g = 2\) there.
+      feedback: \(f = 2\) and \(g = 1\) there.
     - id: d
       correct: false
       trap: form-not-checked

@@ -50,8 +50,8 @@
 <polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="78,222 142,126"/>
 <polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="142,126 206,62"/>
 </g>
-<text class="curve-label" x="180.4" y="98.8" text-anchor="start" fill="#111111" font-style="italic">p</text>
-<text class="curve-label" x="180.4" y="73.2" text-anchor="start" fill="#111111" font-style="italic">q</text>
+<text class="curve-label" x="183.6" y="138.8" text-anchor="start" fill="#111111" font-style="italic">p</text>
+<text class="curve-label" x="142" y="100.4" text-anchor="start" fill="#111111" font-style="italic">q</text>
 <circle class="mark" cx="78" cy="222" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="206" cy="62" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="78" cy="222" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>

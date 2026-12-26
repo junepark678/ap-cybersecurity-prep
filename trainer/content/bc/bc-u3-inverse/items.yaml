@@ -364,7 +364,7 @@ items:
       text: The graph of the increasing function \(f\) is shown with points \(A\) and \(B\). \(g\) is the inverse of \(f\).
     - type: figure
       src: figures/two-steeps.svg
-      sha256: 57dde8d7b20a5a0f4939ce26b9d7b447bfe921aa5db7e0a3116d13d4762a7c2d
+      sha256: 20aba7f4b12c4499fc2ca686642f4c5a8306451760a31fd21cc4c96bc8033128
       alt: Rising curve with points A and B.
       long_description: The graph of f rises ever more steeply from (0, 0) through A(1, 0.75) and B(3, 3.75) to (4, 6).
       caption: The graph of f.

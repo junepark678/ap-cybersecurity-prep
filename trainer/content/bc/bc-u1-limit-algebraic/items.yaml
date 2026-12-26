@@ -569,7 +569,7 @@ items:
       text: The graphs of the polynomials \(p\) and \(q\) are shown. Each crosses or touches the \(x\)-axis at \(x = 3\).
     - type: figure
       src: figures/orders.svg
-      sha256: 352bcbab30dcd1554aae39ca35ecba9e393bca88b03d7898d0bb13d8406c83be
+      sha256: 24c71743eee762d0f97fe4bf78c04bc25a684374415ae4d1b575f6c259cf4fd0
       alt: Graph of p touching the axis at 3 and graph of q crossing it there.
       long_description: The graph of p is a parabola that touches the x-axis at (3, 0) from above, through (1, 2) and (5, 2). The graph of q, drawn dashed, is a line through (0, −2.4), (3, 0) and (6, 2.4).
       caption: The graphs of p (solid) and q (dashed).

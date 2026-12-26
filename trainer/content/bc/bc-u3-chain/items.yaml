@@ -236,7 +236,7 @@ items:
       text: The graphs of \(f\) and \(g\) are shown.
     - type: figure
       src: figures/compose.svg
-      sha256: 47a077518c36ecdcee1a944f9bef8ed8014bd63d5909cd14c355f77138a1bcff
+      sha256: 3db54db7a0f2e9d04eb5ce718df64ab4596036c4c143fe1d3acae8234d9b6308
       alt: Graphs of f and g made of straight segments.
       long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 1), closed at its left end; from (2, 1) to (5, 7), closed at its right end. The graph of g is made of straight segments: from (0, 1) to (4, 5), closed at its left end and closed at its right end.'
       caption: The graphs of f (solid) and g (dashed).

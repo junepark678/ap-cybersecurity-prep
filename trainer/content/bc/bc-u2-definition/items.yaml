@@ -127,7 +127,7 @@ items:
       text: The graph of \(f\) is shown with three marked points \(A\) at \(x = 1\), \(B\) at \(x = 2\) and \(C\) at \(x = 4\).
     - type: figure
       src: figures/secant.svg
-      sha256: 9be37729c3104cabc4f54b154ddcf103ac6b773bd899dd458119f3c9799ba1ec
+      sha256: 6018e960ce6866db6f37c8a3ce90a309031dff4393bb00f7423de348640a385e
       alt: Rising curve with three marked points.
       long_description: The graph of f is a rising curve through (0, 0), A(1, 0.3), B(2, 1.2) and C(4, 4.8).
       caption: The graph of f.

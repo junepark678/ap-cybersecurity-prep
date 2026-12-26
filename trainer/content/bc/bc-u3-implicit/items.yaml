@@ -263,10 +263,10 @@ items:
       text: The curve shown has points \(P\), \(Q\), \(R\) and \(S\).
     - type: figure
       src: figures/loop.svg
-      sha256: 2eed94c9e166f81650369c7395eea740415dbf976966737f99ea8ed0f9791f5d
+      sha256: 4e51de0fd473e8aca60042854bcdf09be1eab9b3fe72527eee3b6cf717727ac5
       alt: A circle of radius 2 about the origin.
       long_description: The curve is the circle of radius 2 about the origin. P is (1.2, 1.6), Q is (−1.2, 1.6), R is (1.2, −1.6) and S is (0, 2).
-      caption: The graphs of top (solid) and bottom (dashed).
+      caption: The graph of the curve.
     - type: paragraph
       text: At which of these points is \(\frac{dy}{dx}\) negative?
     answer:

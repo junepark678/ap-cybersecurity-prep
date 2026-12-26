@@ -53,13 +53,13 @@
 <g clip-path="url(#plot)">
 <polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="78,254 270,62"/>
 <polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="78,126 142,190"/>
-<polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="142,190 270,62"/>
+<polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="142,190 270,126"/>
 </g>
-<text class="curve-label" x="193.2" y="124.4" text-anchor="start" fill="#111111" font-style="italic">f</text>
-<text class="curve-label" x="218.8" y="98.8" text-anchor="start" fill="#111111" font-style="italic">g</text>
+<text class="curve-label" x="238" y="78" text-anchor="start" fill="#111111" font-style="italic">f</text>
+<text class="curve-label" x="106.8" y="135.6" text-anchor="start" fill="#111111" font-style="italic">g</text>
 <circle class="mark" cx="78" cy="254" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="270" cy="62" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="78" cy="126" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" cx="270" cy="62" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" cx="270" cy="126" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 </g>
 </svg>

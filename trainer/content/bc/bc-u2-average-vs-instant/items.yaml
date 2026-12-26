@@ -277,7 +277,7 @@ items:
       text: The graphs show the distances of two printers' heads from their starts, \(p(t)\) and \(q(t)\), in centimeters.
     - type: figure
       src: figures/heads.svg
-      sha256: e055bdb4f3e5a3befca1bec6529226835bcaad2e69e40689c73686076e2f496c
+      sha256: 32a421fdaf23a45b82ffc2125af81e1e42de6b82a16ea78df74fb72b538d9eba
       alt: Two distance graphs with the same start and end.
       long_description: 'The graph of p is made of straight segments: from (0, 0) to (2, 1), closed at its left end; from (2, 1) to (4, 5), closed at its right end. The graph of q is made of straight segments: from (0, 0) to (2, 3), closed at its left end; from (2, 3) to (4, 5), closed at its right end.'
       caption: The graphs of p (solid) and q (dashed).
