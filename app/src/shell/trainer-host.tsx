@@ -5,7 +5,7 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, loadAhead, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
@@ -18,9 +18,9 @@ import { foldLearner } from '../trainer/model';
 import { createBank, type Bank } from '../trainer/packs';
 import { programsWithQuestions } from '../trainer/picker';
 import { hasPrefs, latestPrefs, type NewPrefs } from '../trainer/prefs';
-import { createSetController, type SetController, type Step } from '../trainer/set';
+import { createSetController, type Resumable, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, Program, SetPlan, TrainerIndex } from '../trainer/types';
 import { appVersion } from './version';
 import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
@@ -300,7 +300,7 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
   const state = useMemo(() => fold(log.lines(), index), [log, fold, index, version]);
 
   // The controller also counts the draft's time, which the log does not hold.
-  const [open, setOpen] = useState<OpenSet | null | undefined>(undefined);
+  const [open, setOpen] = useState<Resumable | null | undefined>(undefined);
   useLayoutEffect(() => {
     let here = true;
     void sets.resumable().catch(() => null).then(found => { if (here) setOpen(found); });
@@ -339,13 +339,18 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
     log.append(ADDED_OFF).then(toTitle, () => setFailed('changeFailed'));
   }
   // An answer that could not be saved is tried once more first: no set starts over it.
-  const start = () => begin(async () => { await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); });
+  const quick: Omit<SetPlan, 'set'> = { mode: 'quick', minutes, program: null, skills: [] };
+  const start = () => begin(async () => { await sets.retry(); return sets.start(quick); });
   // A set with nothing left to ask ends as it is continued, and the set screen leads to its end.
   const [resuming, setResuming] = useState(false);
   const resume = () => begin(async () => {
     setResuming(true);
     try { return await sets.resume() || sets.view().phase === 'ended'; } finally { setResuming(false); }
   });
+
+  // The questions behind the button, while the learner looks at the page. Decided anew with each tick, so that it does not
+  // stay with what was due yesterday.
+  useEffect(() => { if (open !== undefined) loadAhead(index, backend.pack, open ? open.skill : sets.ahead(quick)?.skill); }, [index, open, minutes, state, now]);
 
   const fresh = isNew(log.lines(), state) && startWords(outlook(state, index, now), minutes) !== null;
   const programs = programsWithQuestions(index);
@@ -376,7 +381,7 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
       mocks={finished.filter(attempt => !used.has(attempt)).length} notice={notice}
       // What the page asks about has its answer once goals have arrived, also when it is their arrival that closes the page.
       onSave={async change => { if (!hasPrefs(log.lines())) await log.append(change); }}
-      onStart={save => go(() => begin(async () => { await save(); await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); }))}
+      onStart={save => go(() => begin(async () => { await save(); await sets.retry(); return sets.start(quick); }))}
       onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
       onOpen={place => place === 'join' ? join() : nav.go(place)} />;
   }

@@ -20,6 +20,12 @@ export function optionOrder(set: string, item: TrainerItem): Choice[] {
 
 const packOf = (index: TrainerIndex, skill: string) => index.packs.find(({ skills }) => skills.includes(skill))?.id;
 
+/** Loads the pack of the skill that comes next. One that does not load is asked for again when it is needed. */
+export function loadAhead(index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>, skill: string | undefined): void {
+  const group = skill && packOf(index, skill);
+  if (group) pack(group).catch(() => {});
+}
+
 /** Finds a question that was asked before, as it is now. Null when this copy of the app does not hold it. */
 export const itemFinder = (index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>) => async (skill: string, item: string): Promise<TrainerItem | null> => {
   const group = packOf(index, skill);
