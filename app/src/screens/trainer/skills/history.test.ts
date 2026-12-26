@@ -8,7 +8,7 @@ import { DAY, foldLearner } from '../../../trainer/model';
 import { explain, type Explanation } from '../../../trainer/explain';
 import type { AnswerEvent, Line, TrainerIndex } from '../../../trainer/types';
 import { summarise } from '../summary/summary';
-import { isVoid, readHistory, type Answered } from './history';
+import { isVoid, readHistory, type Answered, type History } from './history';
 import { arrange, dueWords, hasQuestions, pullingGroup, whyWords } from './model';
 
 const registry: Record<string, unknown> = {};
@@ -61,9 +61,11 @@ it('gives a page about one skill, one set or one answer the same as the whole lo
   for (const [set, plan] of [...whole.sets].slice(-40)) {
     // Whether a question was seen before is not known from one set, and no such page asks it.
     const part = readHistory(all, index, set);
-    const of = ({ answers }: { answers: Answered[] }) => answers.filter(({ answer }) => answer?.set === set).map(entry => ({ ...entry, first: null }));
+    const plain = (answers: Answered[]) => answers.map(entry => ({ ...entry, first: null }));
+    const of = ({ answers }: { answers: Answered[] }) => plain(answers.filter(({ answer }) => answer?.set === set));
+    const summary = (history: History) => { const made = summarise(all, index, history, set); return { ...made, answers: plain(made.answers) }; };
     expect([part.sets.get(set), of(part)]).toEqual([plan, of(whole)]);
-    expect(summarise(all, index, part, set)).toEqual(summarise(all, index, whole, set));
+    expect(summary(part)).toEqual(summary(whole));
   }
   for (const entry of whole.answers.slice(-40)) expect({ ...readHistory(all, index, entry.id).answers.find(({ id }) => id === entry.id), repeated: entry.repeated, counts: entry.counts, first: entry.first }).toEqual(entry);
 });
