@@ -7,11 +7,11 @@ import { setText } from '../../../text/trainer-set';
 import { createItems, numberProblem, optionOrder, shortcut } from './question';
 
 const registry: Record<string, unknown> = {};
-for (const file of ['index', 'packs/cy-u1', 'packs/cy-u3'])
+for (const file of ['index', 'packs/cy-1-1', 'packs/cy-1-2', 'packs/cy-3-4'])
   runInNewContext(readFileSync(resolve(import.meta.dirname, `../../../../e2e/fixtures/trainer/compiled/${file}.js`), 'utf8'), { self: { APCY_DATA: registry } });
 const index = registry['trainer/index'] as TrainerIndex;
 const packOf = (id: string) => registry[`trainer/pack/${id}`] as TrainerPack;
-const item = (id: string): TrainerItem => [...packOf('cy-u1').items, ...packOf('cy-u3').items].find(found => found.id === id)!;
+const item = (id: string): TrainerItem => [...packOf('cy-1-1').items, ...packOf('cy-1-2').items, ...packOf('cy-3-4').items].find(found => found.id === id)!;
 const ids = (set: string, id = 'x-fxtrainer-001') => optionOrder(set, item(id)).map(option => option.id).join('');
 
 describe('the order of the options (#532)', () => {
@@ -35,14 +35,14 @@ describe('the order of the options (#532)', () => {
 describe('the questions at hand', () => {
   const pick = { item: 'x-fxtrainer-001', rev: 1, skill: 'cy-1-1', why: 'new' as const };
 
-  it('are there at once when the pack is loaded, also for another skill of the group', async () => {
+  it('are there at once when the pack is loaded', async () => {
     const asked: string[] = [];
     const items = createItems(index, async group => { asked.push(group); return packOf(group); });
     expect(items.ready(pick)).toBeUndefined();
     await items.load(pick);
     expect(items.ready(pick)?.id).toBe(pick.item);
-    expect(items.ready({ ...pick, item: 'x-fxtrainer-007', skill: 'cy-1-2' })?.id).toBe('x-fxtrainer-007');
-    expect(asked).toEqual(['cy-u1']);
+    expect(items.ready({ ...pick, item: 'x-fxtrainer-007', skill: 'cy-1-2' })).toBeUndefined();
+    expect(asked).toEqual(['cy-1-1']);
   });
 
   it('are null when the pack holds no such question, and a pack that failed can be asked for again', async () => {

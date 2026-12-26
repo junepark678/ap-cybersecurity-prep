@@ -56,6 +56,16 @@ android {
         includeInApk = false
         includeInBundle = false
     }
+    // The app is in English: the libraries' strings in 74 other languages are 143 KB of the resource table.
+    androidResources {
+        localeFilters += "en"
+    }
+    // Files that only kotlin-reflect and a debugger read.
+    packaging {
+        resources {
+            excludes += listOf("kotlin/**", "DebugProbesKt.bin", "kotlin-tooling-metadata.json")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8

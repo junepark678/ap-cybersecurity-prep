@@ -12,9 +12,8 @@ const repo = resolve(app, '..');
 const temporary = mkdtempSync(join(tmpdir(), 'trainer build-'));
 afterAll(() => rmSync(temporary, { recursive: true, force: true }));
 
-interface Skill { id: string; program: string; group: string }
+interface Skill { id: string; program: string }
 const skills: Skill[] = JSON.parse(readFileSync(join(repo, 'trainer/skills.json'), 'utf8')).skills;
-const groups = [...new Set(skills.map(skill => skill.group))];
 
 const put = (file: string, text: string) => {
   mkdirSync(resolve(file, '..'), { recursive: true });
@@ -24,36 +23,31 @@ const list = (root: string) => readdirSync(root, { recursive: true, withFileType
   .filter(file => file.isFile()).map(file => relative(root, join(file.parentPath, file.name)).replace(/\\/g, '/')).sort();
 
 const programs = [...new Set(skills.map(skill => skill.program))];
-const groupsOf = (of: string[]) => [...new Set(skills.filter(skill => of.includes(skill.program)).map(skill => skill.group))];
 
-interface BankOptions { of?: string[]; onePerGroup?: boolean; without?: string; noSheet?: string; stem?: string }
+interface BankOptions { of?: string[]; without?: string; noSheet?: string; stem?: string }
 
 /**
- * A made-up bank in the compiler's form for the programs `of`: one question and a sheet for each of their skills, or
- * with `onePerGroup` for the first skill of each group only, which still gives every group its pack.
+ * A made-up bank in the compiler's form for the programs `of`: one question and a sheet for each of their skills,
+ * but none for the skill `without` and no sheet for `noSheet`.
  */
-function bank(name: string, { of = programs, onePerGroup = false, without = '', noSheet = '', stem = 'Type 1.' }: BankOptions = {}) {
+function bank(name: string, { of = programs, without = '', noSheet = '', stem = 'Type 1.' }: BankOptions = {}) {
   const root = join(temporary, name);
   const pools: Record<string, unknown[]> = {};
   const sheets: unknown[] = [];
-  const packs = groupsOf(of).filter(group => group !== without).map(group => {
-    const members = skills.filter(skill => skill.group === group);
-    const items = (onePerGroup ? members.slice(0, 1) : members).map(skill => {
-      pools[skill.id] = [{ id: `${skill.id}-s01`, rev: 1, d: 'e', s: 30 }];
-      if (skill.id !== noSheet) sheets.push({ skill: skill.id, rev: 1, title: 'Sheet', minutes: 3 });
-      return {
-        skill: skill.id, id: `${skill.id}-s01`, rev: 1, difficulty: 'easy', est_seconds: 30,
-        tags: skill.program === 'cy' ? { lo: ['1.1.A'], code: '1.A' } : { lo: [], code: null }, passage: null,
-        stem: [{ type: 'paragraph', text: stem }],
-        answer: { kind: 'numeric', accept: ['1'], tolerance: null, entry: 'plain', unit: null, near: [] },
-        explanation: [{ type: 'paragraph', text: 'It is 1.' }],
-        origin: { kind: 'authored', author: 'synthetic' }, check: { kind: 'blind' },
-      };
-    });
-    const text = trainerScript(`trainer/pack/${group}`, { format: 1, id: group, sheets: [], items });
-    put(join(root, 'packs', `${group}.js`), text);
-    return { id: group, program: members[0].program, file: `packs/${group}.js`,
-      hash: createHash('sha256').update(text).digest('hex'), skills: items.map(item => item.skill) };
+  const packs = skills.filter(skill => of.includes(skill.program) && skill.id !== without).map(({ id, program }) => {
+    pools[id] = [{ id: `${id}-s01`, rev: 1, d: 'e', s: 30 }];
+    if (id !== noSheet) sheets.push({ skill: id, rev: 1, title: 'Sheet', minutes: 3 });
+    const item = {
+      skill: id, id: `${id}-s01`, rev: 1, difficulty: 'easy', est_seconds: 30,
+      tags: program === 'cy' ? { lo: ['1.1.A'], code: '1.A' } : { lo: [], code: null }, passage: null,
+      stem: [{ type: 'paragraph', text: stem }],
+      answer: { kind: 'numeric', accept: ['1'], tolerance: null, entry: 'plain', unit: null, near: [] },
+      explanation: [{ type: 'paragraph', text: 'It is 1.' }],
+      origin: { kind: 'authored', author: 'synthetic' }, check: { kind: 'blind' },
+    };
+    const text = trainerScript(`trainer/pack/${id}`, { format: 1, id, sheets: [], items: [item] });
+    put(join(root, 'packs', `${id}.js`), text);
+    return { id, program, file: `packs/${id}.js`, hash: createHash('sha256').update(text).digest('hex'), skills: [id] };
   });
   put(join(root, 'index.js'), trainerScript('trainer/index',
     { format: 1, content_version: '00000000', skills: skills.filter(skill => of.includes(skill.program)), packs, pools, sheets, voids: [] }));
@@ -150,21 +144,20 @@ it('releases one finished program alone and refuses packs of any other', () => {
   const dist = join(temporary, 'one program');
   const run = release(bank('rw', { of: ['sat-rw'] }), dist, { of: ['sat-rw'] });
   expect(run.status, run.stderr).toBe(0);
-  expect(list(join(dist, 'trainer/packs'))).toEqual(groupsOf(['sat-rw']).map(group => `${group}.js`).sort());
+  expect(list(join(dist, 'trainer/packs'))).toEqual(skills.filter(({ program }) => program === 'sat-rw').map(({ id }) => `${id}.js`).sort());
   expect(check('--trainer-only', '--programs=sat-rw', dist).status).toBe(0);
-  expect(check('--trainer-only', '--programs=sat-rw,sat-math', dist).stderr).toMatch(/missing sat-m-a/);
+  expect(check('--trainer-only', '--programs=sat-rw,sat-math', dist).stderr).toMatch(/20 lack something: sat-m-a-01/);
 }, 60_000);
 
-it('releases the Trainer alone only with all the group packs, and checks the finished tree', () => {
-  expect(groups).toHaveLength(23);
+it('releases the Trainer alone only with the pack of every skill, and checks the finished tree', () => {
   const dist = join(temporary, 'release');
   const run = release(bank('complete'), dist);
   expect(run.status, run.stderr).toBe(0);
-  expect(run.stdout).toContain('Trainer bank 23 packs');
+  expect(run.stdout).toContain('Trainer bank 128 packs');
   expect(readFileSync(join(dist, 'licences/index.js'), 'utf8')).toContain('{"name":"a-crate","version":"1.0.0","licence":"MIT","texts":');
   // The version in the page names the commit.
   expect(readFileSync(join(dist, 'app.js'), 'utf8')).toMatch(/0\.1\.0-\d+ \([0-9a-f]{7}\)/);
-  expect(list(join(dist, 'trainer/packs'))).toHaveLength(23);
+  expect(list(join(dist, 'trainer/packs'))).toHaveLength(128);
   expectNoMockContent(dist);
 
   const refused = (args: string[], message: RegExp) => {
@@ -177,16 +170,16 @@ it('releases the Trainer alone only with all the group packs, and checks the fin
   put(join(dist, 'exams/catalog.js'), '');
   refused(['--trainer-only', all, dist], /not part of a Trainer-only release: exams\/catalog\.js/);
   rmSync(join(dist, 'exams'), { recursive: true });
-  const pack = join(dist, 'trainer/packs/bc-u3.js');
+  const pack = join(dist, 'trainer/packs/bc-u3-chain.js');
   const text = readFileSync(pack, 'utf8');
   put(pack, text.replace('It is 1.', 'It is 2.'));
-  refused([all, dist], /bc-u3\.js does not have the hash in the index/);
+  refused([all, dist], /bc-u3-chain\.js does not have the hash in the index/);
   put(pack, text);
   put(join(dist, 'trainer/packs/extra.js'), text);
   refused([all, dist], /packs\/extra\.js is not in the index/);
   rmSync(join(dist, 'trainer/packs/extra.js'));
   rmSync(pack);
-  refused([all, dist], /packs\/bc-u3\.js is missing/);
+  refused([all, dist], /packs\/bc-u3-chain\.js is missing/);
   rmSync(join(dist, 'trainer'), { recursive: true });
   refused(['--trainer-only', dist], /lacks the Trainer bank/);
 }, 60_000);
@@ -194,14 +187,13 @@ it('releases the Trainer alone only with all the group packs, and checks the fin
 it.each<[string, () => string | undefined, RegExp, string[]?]>([
   ['no compiled bank', () => undefined, /needs a compiled bank/],
   ['no finished program', () => bank('unfinished'), /needs a finished program/, []],
-  ['a group without its pack', () => bank('short', { without: 'sat-rw-s' }), /all 23 group packs; missing sat-rw-s/],
-  ['one question for each group', () => bank('thin', { onePerGroup: true }), /questions and a sheet for every skill; 105 lack/],
+  ['a skill without its pack', () => bank('short', { without: 'sat-rw-s-01' }), /a pack with questions and a sheet for every skill; 1 lack something: sat-rw-s-01/],
   ['a skill without its sheet', () => bank('sheetless', { of: ['sat-rw'], noSheet: 'sat-rw-i-01' }),
-    /every skill; 1 lack one or both: sat-rw-i-01/, ['sat-rw']],
-  ['a pack of an unfinished program', () => bank('more'), /pack cy-u1 is not part of a release of sat-rw/, ['sat-rw']],
+    /every skill; 1 lack something: sat-rw-i-01/, ['sat-rw']],
+  ['a pack of an unfinished program', () => bank('more'), /pack cy-1-1 is not part of a release of sat-rw/, ['sat-rw']],
   ['a mock question id in it', () => bank('mock', { stem: 'This is bc-1-mcq-a-q05.' }), /holds the mock exam id bc-1-mcq-a-q05/],
   ['the fixture in it', () => bank('fixture', { stem: 'Ask fx-trainer.' }), /fixture content in packs\//],
-  ['the fixture bank itself', () => FIXTURE_BANK, /all 23 group packs/],
+  ['the fixture bank itself', () => FIXTURE_BANK, /every skill; 116 lack something/],
 ])('refuses a release with %s, before writing anything', (_name, root, message, of) => {
   const dist = join(temporary, 'refused');
   const run = release(root(), dist, { of });
@@ -217,6 +209,6 @@ it('asks the same of a desktop release once that carries the Trainer', () => {
 }, 60_000);
 
 it('refuses a bank over its size limits', () => {
-  const files = new Map([['index.js', Buffer.alloc(10)], ['packs/bc-u3.js', Buffer.alloc(5_000_001)]]);
-  expect(() => bankSizes({ files, index: { packs: [] } })).toThrow(/pack size 5000001 bytes is over/);
+  const files = new Map([['index.js', Buffer.alloc(10)], ['packs/bc-u3-chain.js', Buffer.alloc(1_500_001)]]);
+  expect(() => bankSizes({ files, index: { packs: [] } })).toThrow(/pack size 1500001 bytes is over/);
 });

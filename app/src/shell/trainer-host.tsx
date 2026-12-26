@@ -27,7 +27,7 @@ import { appVersion } from './version';
 import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
 
-/** What the Trainer runs on. `pack` reads one group's questions. */
+/** What the Trainer runs on. `pack` reads one skill's questions. */
 export interface TrainerBackend {
   /** The questions, and the set that runs over them. Both are null when the build carries no questions. */
   index: TrainerIndex | null;
@@ -36,7 +36,7 @@ export interface TrainerBackend {
   next?: { up: NextUp; device: NextSwitch } | null;
   /** What was chosen here to practise. */
   choice?: Note;
-  /** Reads the questions of a group, the dropped ones among them. */
+  /** Reads the questions of a skill, the dropped ones among them. */
   pack: TrainerPackLoader['pack'];
   /** The questions as they now are: `index` with the dropped packs of the sync folder. */
   bank?: Bank;
@@ -254,15 +254,35 @@ function useBank(backend: TrainerBackend | null): TrainerIndex | null {
 /** Where the learner reads or thinks for longer than a screen waits: a question, a focus session and a sheet. */
 const staysOn = (place: Place): boolean => place === 'set' || isInSet(place) || place.startsWith('sheet/');
 
-/** Keeps the screen on while such a page is open and in view. Where that cannot be had, the screen goes off as it always does. */
+/** A device put down on a question does not stay lit for good: after this long without a touch or a key, the screen may go off. */
+export const IDLE_MS = 10 * 60_000;
+
+/**
+ * Holds the screen on while the page is in view and somebody uses it, and says so only when that changes. The returned
+ * function lets the screen go.
+ */
+export function holdScreen(keep: (on: boolean) => void, page: Document): () => void {
+  let held = false;
+  let idle: ReturnType<typeof setTimeout> | undefined;
+  const hold = (on: boolean) => { if (on !== held) keep(held = on); };
+  const read = () => {
+    clearTimeout(idle);
+    hold(!page.hidden);
+    if (held) idle = setTimeout(hold, IDLE_MS, false);
+  };
+  const signs = ['visibilitychange', 'pointerdown', 'keydown', 'wheel', 'scroll'];
+  for (const sign of signs) page.addEventListener(sign, read, { capture: true, passive: true });
+  read();
+  return () => {
+    clearTimeout(idle);
+    for (const sign of signs) page.removeEventListener(sign, read, { capture: true });
+    hold(false);
+  };
+}
+
+/** Keeps the screen on while such a page is open and in use. Where that cannot be had, the screen goes off as it always does. */
 function Awake({ device }: { device: DeviceHost }) {
-  useEffect(() => {
-    const keep = (on: boolean) => { void device.keepAwake(on).catch(() => {}); };
-    const read = () => keep(!document.hidden);
-    read();
-    document.addEventListener('visibilitychange', read);
-    return () => { document.removeEventListener('visibilitychange', read); keep(false); };
-  }, [device]);
+  useEffect(() => holdScreen(on => { void device.keepAwake(on).catch(() => {}); }, document), [device]);
   return null;
 }
 

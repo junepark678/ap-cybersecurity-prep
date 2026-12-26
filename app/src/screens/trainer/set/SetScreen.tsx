@@ -22,7 +22,7 @@ export interface SetScreenProps {
   sets: SetController;
   index: TrainerIndex;
   /** Loads the questions of a group. */
-  pack: (group: string) => Promise<TrainerPack>;
+  pack: (skill: string) => Promise<TrainerPack>;
   onFlag: (record: FlagRecord) => Promise<unknown>;
   /** The set is over. Its end has a page of its own. */
   onEnd: (set: string) => void;
