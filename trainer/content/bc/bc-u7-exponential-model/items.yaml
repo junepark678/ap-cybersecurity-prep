@@ -159,7 +159,6 @@ items:
     unit: null
     near:
     - value: '0.4'
-      trap: linear-growth
       feedback: The line falls, so the constant is negative.
     - value: '-2.5'
       trap: wrong-ratio
@@ -260,7 +259,6 @@ items:
       feedback: A solution \(y = Ce^{kt}\) is multiplied by \(e^{k}\) in each unit of time.
     - id: b
       correct: false
-      trap: linear-growth
       content:
       - type: paragraph
         text: The value of \(y\) rises in every step, and it rises faster when it is larger.
@@ -274,7 +272,6 @@ items:
       feedback: Increasing differences also come from a quadratic. Their ratios are what matter.
     - id: d
       correct: false
-      trap: wrong-ratio
       content:
       - type: paragraph
         text: All the values are positive and none is zero, as for an exponential.
@@ -345,18 +342,16 @@ items:
       feedback: So the ratio at any time is the ratio at the start.
     - id: b
       correct: false
-      trap: linear-growth
       content:
       - type: paragraph
-        text: Both rates are \(0.3y\), so \(A\) and \(B\) always change by the same amount.
-      feedback: The amounts differ, since the two values differ.
+        text: 'At \(t = 0\) the rate of \(A\) is three times the rate of \(B\), since the rates are \(0.3A(0)\) and \(0.3B(0)\).'
+      feedback: 'True, but it speaks of one moment only. The argument has to hold at every time.'
     - id: c
       correct: false
-      trap: ignored-level
       content:
       - type: paragraph
-        text: \(A\) starts three times as high and so it stays three times as high, as any quantity does.
-      feedback: Under \(\frac{dy}{dt} = -0.3y + 6\) the ratio changes.
+        text: 'Both \(A\) and \(B\) increase at every time, and \(A\) starts above \(B\).'
+      feedback: 'True, and it shows only that both rise. Under \(\frac{dy}{dt} = 0.3y + 6\) both would rise as well, and the ratio would change.'
     - id: d
       correct: false
       trap: linear-growth
@@ -411,33 +406,32 @@ items:
 - id: bc-u7-exponential-model-s12
   rev: 1
   difficulty: medium
-  est_seconds: 90
+  est_seconds: 75
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: \(y\) satisfies \(\frac{dy}{dt} = ky\) with \(y(0) = 5\) and \(y'(0) = 2\).
+    text: A colony satisfies \(\frac{dN}{dt} = kN\), where \(t\) is in days and \(k = 0.72\). With the time \(u\) counted in hours, the same colony satisfies \(\frac{dN}{du} = mN\).
   - type: paragraph
-    text: What is \(y''(0)\)? Give a fraction or a decimal.
+    text: What is \(m\)? Give a fraction or a decimal.
   answer:
     kind: numeric
     accept:
-    - '0.8'
+    - '0.03'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '2'
-      trap: linear-growth
-      feedback: This is \(y'(0)\). Differentiating again gives another factor \(k = 0.4\).
-    - value: '0.16'
-      trap: wrong-ratio
-      feedback: This is \(k^{2}\). Multiply it by \(y(0) = 5\).
+    - value: '17.28'
+      trap: time-scale
+      feedback: This is \(24k\). One hour is a small part of a day, so the rate per hour is smaller than the rate per day.
+    - value: '0.72'
+      feedback: \(k\) has the unit 1 per day. Counted in hours, the number changes.
   explanation:
   - type: paragraph
-    text: \(k = \frac{2}{5}\), and \(y'' = k y' = 0.4 \cdot 2 = 0.8\).
+    text: \(u = 24t\), so \(\frac{dN}{du} = \frac{1}{24}\frac{dN}{dt} = \frac{0.72}{24}N\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -460,7 +454,7 @@ items:
     long_description: 'The graph of dy/dt against y runs straight from each point to the next: (0, 0), (8, 2).'
     caption: The graph of dy/dt against y.
   - type: paragraph
-    text: The graph shows \(\frac{dy}{dt}\) against \(y\), with \(t\) in days.
+    text: A positive quantity \(y\) changes at a rate proportional to \(y\). The graph shows \(\frac{dy}{dt}\) against \(y\) for \(0 \le y \le 8\), with \(t\) in days.
   - type: paragraph
     text: After how many days is \(y\) three times its starting value? Give a decimal to three places.
   answer:
@@ -496,7 +490,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A metal casting stands in a hall of constant temperature, and its temperature obeys Newton's law of cooling. The table gives three readings.
+    text: A metal casting cools in a hall of constant temperature. Its temperature falls at a rate proportional to the difference between it and the temperature of the hall. The table gives three readings.
   - type: table
     columns:
     - minutes
@@ -505,28 +499,27 @@ items:
     - \(20\)
     rows:
     - - degrees
-      - \(90\)
-      - \(66\)
-      - \(54\)
+      - \(105\)
+      - \(51\)
+      - \(33\)
   - type: paragraph
     text: What is the temperature of the hall, in degrees?
   answer:
     kind: numeric
     accept:
-    - '42'
+    - '24'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '48'
-      trap: ignored-level
-      feedback: 'This continues one step: \(54 - 6\). The differences keep halving after that too.'
-    - value: '30'
+    - value: '27'
+      feedback: 'This continues one step: \(33 - 6\). The falls go on after that too, each a third of the one before.'
+    - value: '15'
       trap: linear-growth
-      feedback: This lets the fall of 12 go on for two more steps. The falls halve each time.
+      feedback: 'This lets the fall of 18 happen once more. Each fall is a third of the one before.'
   explanation:
   - type: paragraph
-    text: 'The excess over the hall temperature \(R\) is multiplied by one factor: \((66 - R)^{2} = (90 - R)(54 - R)\), so \(R = 42\).'
+    text: 'The excess over the hall temperature \(R\) is multiplied by one factor: \((51 - R)^{2} = (105 - R)(33 - R)\), so \(R = 24\).'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -543,9 +536,9 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A drug in the blood has the amount \(Q(t) = 100\left(e^{-0.1t} - e^{-0.2t}\right)\) milligrams, \(t\) hours after it is taken.
+    text: A dye seeps into a basin of water and breaks down there. The basin holds \(Q(t) = 100\left(e^{-0.1t} - e^{-0.2t}\right)\) milligrams of dye, \(t\) hours after the seeping begins.
   - type: paragraph
-    text: When is the amount greatest? Give a decimal to three places.
+    text: After how many hours is the amount of dye greatest? Give a decimal to three places.
   answer:
     kind: numeric
     accept:
@@ -558,7 +551,6 @@ items:
       trap: time-scale
       feedback: This is \(\ln 2\). The exponents give \(e^{0.1t} = 2\), so \(t = 10\ln 2\).
     - value: '13.863'
-      trap: wrong-ratio
       feedback: This solves \(e^{0.1t} = 4\). \(Q'(t) = 0\) gives \(e^{0.1t} = \frac{0.2}{0.1} = 2\).
   explanation:
   - type: paragraph

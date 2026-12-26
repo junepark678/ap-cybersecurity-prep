@@ -140,21 +140,18 @@ items:
       feedback: The top must have a lower degree than the bottom, so divide first.
     - id: b
       correct: false
-      trap: wrong-constant
       content:
       - type: paragraph
         text: \(x^{2}\) has a repeated factor, so the right side needs a term with \(x^{2}\) below.
       feedback: The factors of the top do not set the form. The factors of the bottom do.
     - id: c
       correct: false
-      trap: wrong-constant
       content:
       - type: paragraph
         text: The bottom has two factors and the top has degree 2, so three fractions are needed.
       feedback: No third fraction over a linear factor exists here. What is missing is a constant term.
     - id: d
       correct: false
-      trap: wrong-root
       content:
       - type: paragraph
         text: The left side is never negative, but a sum of two such fractions takes both signs.
@@ -329,10 +326,9 @@ items:
     unit: null
     near:
     - value: '4.616'
-      trap: wrong-constant
+      trap: wrong-root
       feedback: This exchanges \(A\) and \(B\). The \(A\) belongs to \(\ln(x - 1)\).
     - value: '2.773'
-      trap: log-rule
       feedback: This is \(4\ln 2\), the first term alone. Add \(5\ln\frac{4}{3}\).
   explanation:
   - type: paragraph
@@ -380,7 +376,7 @@ items:
     hook: bc.u6_partial_fractions:s10
 - id: bc-u6-partial-fractions-s11
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 120
   tags:
     lo: []
@@ -403,25 +399,22 @@ items:
       feedback: \(\ln\frac{b - 1}{b + 1} \to 0\), although each logarithm grows without bound.
     - id: b
       correct: false
-      trap: log-rule
       content:
       - type: paragraph
         text: An integral of a difference is never the difference of the integrals on an infinite interval.
       feedback: It is when both integrals converge.
     - id: c
       correct: false
-      trap: wrong-root
       content:
       - type: paragraph
         text: The fraction \(\frac{1}{x - 1}\) is not defined at \(x = 1\), which lies next to the interval.
       feedback: The point 1 is outside the interval from 2 on.
     - id: d
       correct: false
-      trap: log-rule
       content:
       - type: paragraph
-        text: The two terms approach 0 as \(x\) grows, so the two integrals cannot be taken one at a time and then compared.
-      feedback: They approach 0 at the same rate, and no comparison is needed.
+        text: '\(\frac{1}{x - 1}\) is larger than \(\frac{1}{x + 1}\) for every \(x \ge 2\), so the two integrals can never be equal.'
+      feedback: 'The first fraction is the larger one, and that is why the integral is positive. It does not say why the two parts cannot be taken one at a time: each of them diverges.'
   explanation:
   - type: paragraph
     text: \(\int_{2}^{b} = \ln\frac{b - 1}{b + 1} + \ln 3\).
@@ -450,10 +443,9 @@ items:
     unit: null
     near:
     - value: '0.303'
-      trap: log-rule
       feedback: This puts the limits in \(x\) into the antiderivative in \(u\). With \(u = e^{x}\) they become 1 and 3.
     - value: '-0.182'
-      trap: wrong-constant
+      trap: wrong-root
       feedback: \(\frac{1}{(u + 1)(u + 2)} = \frac{1}{u + 1} - \frac{1}{u + 2}\). This has the two signs exchanged.
   explanation:
   - type: paragraph
@@ -474,24 +466,23 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: What is \(\int_{2}^{3} \frac{x^{3}}{x^{2} - 1}\,dx\)? Give a decimal to three places.
+    text: What is \(\int_{2}^{3} \frac{x^{3} + 2}{x^{2} - 1}\,dx\)? Give a decimal to three places.
   answer:
     kind: numeric
     accept:
-    - '2.990'
+    - '3.396'
     tolerance: '0.001'
     entry: plain
     unit: null
     near:
-    - value: '0.490'
-      trap: wrong-constant
-      feedback: This is the logarithm alone. The quotient \(x\) adds \(\frac{9 - 4}{2}\).
-    - value: '3.481'
-      trap: wrong-constant
-      feedback: \(\frac{x}{x^{2} - 1}\) is half of \(\frac{1}{x - 1} + \frac{1}{x + 1}\). This leaves out the half.
+    - value: '0.896'
+      feedback: 'This is the two logarithms alone. The top has the higher degree, so divide first: the quotient \(x\) adds \(\frac{9 - 4}{2}\).'
+    - value: '2.585'
+      trap: wrong-root
+      feedback: 'This exchanges the two constants. \(\frac{3}{2}\) stands over \(x - 1\) and \(-\frac{1}{2}\) over \(x + 1\).'
   explanation:
   - type: paragraph
-    text: \(\frac{x^{3}}{x^{2} - 1} = x + \frac{x}{x^{2} - 1}\), so the value is \(\frac{5}{2} + \frac{1}{2}\ln\frac{8}{3} \approx 2.990\).
+    text: '\(\frac{x^{3} + 2}{x^{2} - 1} = x + \frac{x + 2}{x^{2} - 1} = x + \frac{3/2}{x - 1} - \frac{1/2}{x + 1}\), so the value is \(\frac{5}{2} + \frac{3}{2}\ln 2 - \frac{1}{2}\ln\frac{4}{3} \approx 3.396\).'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -520,7 +511,6 @@ items:
     unit: null
     near:
     - value: '1.099'
-      trap: log-rule
       feedback: This takes \(k = 1\). The logarithms cancel at the far end only when \(k = 3\).
     - value: '-3.296'
       trap: log-rule
@@ -565,21 +555,18 @@ items:
       feedback: Just right of \(-1\), \(f\) is large and positive; just right of 2 it is large and negative.
     - id: b
       correct: false
-      trap: wrong-constant
       content:
       - type: paragraph
         text: \(A > 0\) and \(B > 0\)
       feedback: Then \(f\) would run up without bound just right of 2.
     - id: c
       correct: false
-      trap: wrong-constant
       content:
       - type: paragraph
         text: \(A < 0\) and \(B > 0\)
       feedback: This is the graph upside down.
     - id: d
       correct: false
-      trap: wrong-constant
       content:
       - type: paragraph
         text: \(A < 0\) and \(B < 0\)

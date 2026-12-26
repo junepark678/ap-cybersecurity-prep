@@ -158,41 +158,51 @@ items:
 - id: bc-u7-model-verify-s07
   rev: 1
   difficulty: easy
-  est_seconds: 45
+  est_seconds: 75
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: A quantity \(y\) satisfies \(\frac{dy}{dt} = k y\) for a constant \(k\). The table shows three moments.
+    text: The table gives values of a function \(y\) and of its derivative at four points.
   - type: table
     columns:
-    - \(y\)
-    - \(5\)
-    - \(10\)
-    - \(20\)
+    - \(x\)
+    - \(0\)
+    - \(1\)
+    - \(2\)
+    - \(3\)
     rows:
-    - - \(\frac{dy}{dt}\)
-      - \(2\)
+    - - \(y\)
+      - \(1\)
+      - \(3\)
+      - \(5\)
       - \(4\)
-      - \(8\)
+    - - \(\frac{dy}{dx}\)
+      - \(2\)
+      - \(5\)
+      - \(7\)
+      - \(5\)
   - type: paragraph
-    text: What is \(k\)? Give a fraction or a decimal.
+    text: At one of these values of \(x\) the table shows that \(y\) does not satisfy \(\frac{dy}{dx} = 2y - x\). Which value?
   answer:
     kind: numeric
     accept:
-    - '0.4'
+    - '2'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '2.5'
-      trap: lost-factor
-      feedback: This is \(\frac{y}{dy/dt}\). \(k\) is the rate divided by the quantity.
+    - value: '0'
+      feedback: At \(x = 0\) both sides are 2.
+    - value: '1'
+      feedback: At \(x = 1\) both sides are 5.
+    - value: '3'
+      feedback: At \(x = 3\) both sides are 5.
   explanation:
   - type: paragraph
-    text: Each column gives \(k = \frac{2}{5} = \frac{4}{10} = 0.4\).
+    text: At \(x = 2\) the right side is \(2 \cdot 5 - 2 = 8\), and the derivative there is 7.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -230,24 +240,21 @@ items:
       feedback: It is 6 at \(y = 0\) and 0 at \(y = 3\).
     - id: b
       correct: false
-      trap: sign-check
       content:
       - type: math-inline
         tex: \frac{dy}{dt} = 6 - y
       feedback: This is 0 at \(y = 6\), not at 3.
     - id: c
       correct: false
-      trap: lost-factor
       content:
       - type: math-inline
         tex: \frac{dy}{dt} = 3 - \frac{y}{2}
       feedback: This takes the two intercepts the other way round.
     - id: d
       correct: false
-      trap: sign-check
       content:
       - type: math-inline
-        tex: \frac{dy}{dt} = 2y - 6
+        tex: '\frac{dy}{dt} = y - 6'
       feedback: This is \(-6\) at \(y = 0\), and the graph is above the axis there.
   explanation:
   - type: paragraph
@@ -283,21 +290,18 @@ items:
       feedback: A solution must satisfy the equation at every point, so one failure is enough.
     - id: b
       correct: false
-      trap: sign-check
       content:
       - type: paragraph
         text: At \(x = 0\) both sides are 0, so the equation holds there for a reason other than being solved.
       feedback: Agreement at a point is no evidence against a claim.
     - id: c
       correct: false
-      trap: sign-check
       content:
       - type: paragraph
         text: \(y\) is 0 at \(x = 1\), and a solution of this equation can never be 0.
       feedback: \(y = 0\) for every \(x\) is a solution, so a solution can be 0.
     - id: d
       correct: false
-      trap: rate-words
       content:
       - type: paragraph
         text: The right side of the equation holds \(y\), and \(y' = 2x\) holds no \(y\).
@@ -342,7 +346,7 @@ items:
       feedback: This makes the rate proportional to the volume, not to the area.
     - id: c
       correct: false
-      trap: lost-factor
+      trap: rate-words
       content:
       - type: math-inline
         tex: \frac{dV}{dt} = -kV^{1/3}
@@ -352,8 +356,8 @@ items:
       trap: rate-words
       content:
       - type: math-inline
-        tex: \frac{dV}{dt} = -\frac{k}{V^{2/3}}
-      feedback: Proportional to the area means the area is a factor, not a divisor.
+        tex: '\frac{dV}{dt} = -\frac{k}{V^{1/3}}'
+      feedback: 'Proportional to the area means that the area is a factor, not a divisor, and \(V^{1/3}\) is a side, not the area.'
   explanation:
   - type: paragraph
     text: With side \(s = V^{1/3}\) the surface area is \(6s^{2} = 6V^{2/3}\).
@@ -393,10 +397,8 @@ items:
     unit: null
     near:
     - value: '1.5'
-      trap: lost-factor
       feedback: This is \(\frac{dy/dx}{y}\). The factor \(x = 2\) is missing.
     - value: '0.75'
-      trap: lost-factor
       feedback: 'This is \(\frac{18}{12 \cdot 2}\). \(x\) multiplies the derivative: \(2 \cdot 18 = 12n\).'
   explanation:
   - type: paragraph
@@ -461,43 +463,53 @@ items:
     kind: blind
 - id: bc-u7-model-verify-s13
   rev: 1
-  difficulty: hard
-  est_seconds: 110
+  difficulty: medium
+  est_seconds: 90
   tags:
     lo: []
     code: null
   passage: null
   stem:
+  - type: math-display
+    tex: y = \sqrt{4 - x^{2}}
   - type: paragraph
-    text: \(y = e^{rx}\) is a solution of \(y'' + y' - 12y = 0\) for two values of \(r\).
-  - type: paragraph
-    text: By how much does the larger value exceed the smaller?
+    text: What is the largest interval on which this function is a solution of \(\frac{dy}{dx} = -\frac{x}{y}\)?
   answer:
-    kind: numeric
-    accept:
-    - '7'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '-1'
-      trap: lost-factor
-      feedback: This is the sum of the two values, 3 and \(-4\).
-    - value: '-12'
-      trap: lost-factor
-      feedback: This is their product.
-    - value: '1'
-      trap: sign-check
-      feedback: The values are 3 and \(-4\), and \(3 - (-4)\) is 7.
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: -2 < x < 2
+      feedback: Here \(y > 0\), and \(y' = -\frac{x}{y}\).
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: -2 \le x \le 2
+      feedback: 'The function is defined here, but at \(x = \pm 2\) it has \(y = 0\): the right side has no value and the curve is vertical.'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: 0 < x < 2
+      feedback: 'It is a solution here, and also for \(-2 < x \le 0\): a solution may rise.'
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: 0 < x \le 2
+      feedback: 'At \(x = 2\) the equation has no right side, and the function is also a solution for \(-2 < x \le 0\).'
   explanation:
   - type: paragraph
-    text: \(r^{2} + r - 12 = 0\) gives \(r = 3\) or \(r = -4\).
+    text: \(y' = -\frac{x}{\sqrt{4 - x^{2}}} = -\frac{x}{y}\) wherever \(y > 0\). At the ends the equation has no right side.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: machine
-    hook: bc.u7_model_verify:s13
+    kind: blind
 - id: bc-u7-model-verify-s14
   rev: 1
   difficulty: hard
@@ -585,8 +597,8 @@ items:
       trap: constant-role
       content:
       - type: math-inline
-        tex: \frac{dy}{dx} = x - \frac{1}{2}\,\frac{dy}{dx}
-      feedback: This differentiates with respect to \(c\) as if it were \(y\).
+        tex: 'y = x\,\frac{dy}{dx} + \frac{1}{4}\,\frac{d^{2}y}{dx^{2}}'
+      feedback: 'The term \(-\frac{c^{2}}{4}\) keeps its minus, and \(c^{2}\) is the square of the first derivative, not the second derivative.'
   explanation:
   - type: paragraph
     text: Differentiate to find what c stands for, then remove it.
@@ -598,7 +610,7 @@ items:
     hook: bc.u7_model_verify:s15
 - id: bc-u7-model-verify-s16
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 110
   tags:
     lo: []
@@ -627,21 +639,18 @@ items:
       feedback: The equation says that the slope equals the height, at every point.
     - id: b
       correct: false
-      trap: sign-check
       content:
       - type: paragraph
-        text: The curve passes through \((0, 0)\), and an exponential never does.
-      feedback: \(y = 0\) solves \(\frac{dy}{dx} = y\) and passes through the origin.
+        text: For \(x > 0\) the curve rises faster and faster, and a solution of the equation rises at a steady rate.
+      feedback: '\(y = e^{x}\) solves it and rises faster and faster: the slope of a solution equals its height.'
     - id: c
       correct: false
-      trap: sign-check
       content:
       - type: paragraph
         text: The curve is below the axis for some \(x\), where the equation allows no solution.
       feedback: \(y = -e^{x}\) solves it and is below the axis.
     - id: d
       correct: false
-      trap: sign-check
       content:
       - type: paragraph
         text: The curve falls on part of the graph, and a solution of \(\frac{dy}{dx} = y\) never falls.

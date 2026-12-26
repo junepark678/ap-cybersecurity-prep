@@ -784,6 +784,24 @@ def _time_to_reach(q) -> mpmath.mpf:
     return graph_area(u, ys, int(start), int(end))
 
 
+def _rest_value(q) -> mpmath.mpf:
+    """The starting value at which the right side is 0 for every x."""
+    f = deep.rate(deep.tex(q)[0].split("=", 1)[1])
+    if "constant function" not in deep.said(q):
+        raise ValueError("another question")
+    return mpmath.findroot(lambda y: f(mpmath.mpf("0.3"), y), 1)
+
+
+def _companion(q) -> mpmath.mpf:
+    """Both solutions solved with the constant g that takes u to its given value."""
+    a, b, c = (
+        mpmath.mpf(v) for v in deep.shown(q, r"u\(0\) = (\d+).*v\(0\) = (\d+).*u\(2\) = (\d+)")
+    )
+    shift = int(deep.shown(q, r"g\(x\)\\left\(y \+ (\d+)\\right\)")[0])
+    g = mpmath.findroot(lambda g: (a + shift) * mpmath.exp(2 * g) - shift - c, 0.5)
+    return mpmath.nint(((b + shift) * mpmath.exp(2 * g) - shift) * 10**8) / 10**8
+
+
 CHECKS = {
     "s01": when_asked("Which of these differential equations is separable?", _separable),
     "s03": when_asked(
@@ -795,7 +813,7 @@ CHECKS = {
         _left_end,
     ),
     "s05": when_asked(r"What is \(\ln\frac{y(4)}{y(0)}\)?", _area_of_h),
-    "s08": when_asked(r"What is \(y\left(\frac{\pi}{6}\right)\)?", _value_later),
+    "s08": when_asked(r"What is \(v(2)\)?", _companion),
     "s09": when_asked(
         "Which one?", _which_curve, "The curve shown is a solution of one of these equations."
     ),
@@ -813,7 +831,11 @@ CHECKS = {
         _constant_of_square,
         r"\(y\) satisfies \(\frac{dy}{dx} = k y^{2}\) for a constant \(k\).",
     ),
-    "s15": when_asked(r"What is \(y(1)\)? Give a decimal to three places.", _value_later),
+    "s15": when_asked(
+        r"For one value of \(y(0)\) the solution is a constant function. What is that value? "
+        "Give a fraction or a decimal.",
+        _rest_value,
+    ),
     "s16": when_asked(
         r"At what value of \(x\) is \(y = 4\)?",
         _time_to_reach,

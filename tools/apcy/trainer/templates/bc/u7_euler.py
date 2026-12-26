@@ -39,10 +39,8 @@ from apcy.trainer.templates.bc._u6 import (
     _Y_TICK,
     _scale,
     by_level,
-    graph_area,
     joined,
     options,
-    read_graph,
     unread,
     when_asked,
 )
@@ -686,11 +684,20 @@ def _slope_of_the_step(q) -> mpmath.mpf:
     return (y1 - y0) / (x1 - x0)
 
 
-def _short_of_the_integral(q) -> mpmath.mpf:
-    g, xs = read_graph(SKILL, q.stem[0])
-    (at,) = deep.shown(q, r"much is \\\(y\((\d+)\)\\\)")
-    (n,) = deep.shown(q, r"with (\d+) equal steps")
-    return graph_area(g, xs, 0, int(at)) - _euler(lambda x, y: g(x), 0, 0, int(at), int(n))
+def _from_the_grid(q) -> mpmath.mpf:
+    """The steps, each with its slope from the row and column of the point reached."""
+    head, *body = deep.rows(q)
+    across = [deep.number(cell.split("=")[1]) for cell in head[1:]]
+    slope = {
+        (x, deep.number(row[0].split("=")[1])): deep.number(value)
+        for row in body
+        for x, value in zip(across, row[1:])
+    }
+    x, y = mpmath.mpf(0), deep.number(deep.shown(q, r"y\(0\) = (\d+)")[0])
+    step = mpmath.mpf(1) / int(deep.shown(q, r"with (\d+) steps")[0])
+    while x < 1:
+        x, y = x + step, y + step * slope[x, y]
+    return y
 
 
 def _limit_of_the_estimates(q) -> mpmath.mpf:
@@ -776,10 +783,7 @@ CHECKS = {
     ),
     "s08": when_asked(r"What is the value of \(\frac{dy}{dx}\) at \((0, 2)\)?", _slope_of_the_step),
     "s10": when_asked(
-        r"By how much is \(y(4)\) greater than the value that Euler's method with 4 equal steps "
-        "gives?",
-        _short_of_the_integral,
-        r"\(\frac{dy}{dx} = g(x)\) with \(y(0) = 2\), where the graph of \(g\) is " r"shown.",
+        r"What does Euler's method with 2 steps of equal size give for \(y(1)\)?", _from_the_grid
     ),
     "s11": when_asked(
         r"What number do the estimates approach as \(n \to \infty\)? Give a decimal to three "
@@ -789,10 +793,11 @@ CHECKS = {
         r"\(\frac{dy}{dx} = y\), \(y(0) = 1\).",
     ),
     "s12": when_asked(
-        r"What is the estimate of \(f(3)\) minus \(f(3)\)?",
+        r"What is \(E - f(3)\)?",
         _tangent_less_curve,
         r"The graph shows a solution \(f\) and its tangent line at \(x = 1\). One "
-        r"step of Euler's method goes from \(x = 1\) to \(x = 3\).",
+        r"step of Euler's method goes from \(x = 1\) to \(x = 3\) and gives the estimate "
+        r"\(E\) of \(f(3)\).",
     ),
     "s13": when_asked(
         r"What is the largest \(h\) for which no value is negative? Give a decimal to three "

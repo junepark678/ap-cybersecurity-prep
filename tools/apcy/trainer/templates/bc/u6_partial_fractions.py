@@ -663,7 +663,8 @@ CHECKS = {
         _value_of_the_integral,
     ),
     "s13": when_asked(
-        r"What is \(\int_{2}^{3} \frac{x^{3}}{x^{2} - 1}\,dx\)? Give a decimal to three places.",
+        r"What is \(\int_{2}^{3} \frac{x^{3} + 2}{x^{2} - 1}\,dx\)? Give a decimal to three "
+        "places.",
         _value_of_the_integral,
     ),
     "s14": when_asked("What is its value? Give a decimal to three places.", _the_convergent_one),

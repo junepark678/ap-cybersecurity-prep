@@ -36,7 +36,7 @@
 <circle class="mark" cx="136" cy="210" r="3.6" fill="#111111"/>
 <circle class="mark" cx="316" cy="50" r="3.6" fill="#111111"/>
 <line class="tangent" x1="91" y1="230" x2="316" y2="130" stroke="#111111" stroke-width="1.8" stroke-dasharray="7 4"/>
-<text x="120" y="200" fill="#111111">(1, 0.5)</text>
+<text x="126" y="196" text-anchor="end" fill="#111111">(1, 0.5)</text>
 <text x="264" y="50" fill="#111111">(3, 4.5)</text>
 <text x="266" y="124" fill="#111111">(3, 2.5)</text>
 <text x="54" y="18" fill="#111111" font-style="italic">y</text>

@@ -71,27 +71,35 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: \(\frac{dy}{dx} = \frac{\cos x}{2y}\) with \(y(0) = 1\) and \(y > 0\). Which is \(y\)?
+    text: \(y\) satisfies \(\frac{dy}{dt} = \sqrt{y}\) with \(y(0) = 4\). Which is \(y\) for \(t \ge 0\)?
   - type: paragraph
-    text: 1. \(1 + \sin x\)
+    text: 1. \(\left(t + 2\right)^{2}\)
   - type: paragraph
-    text: 2. \(\sqrt{\sin x}\)
+    text: 2. \(\frac{t^{2}}{4} + 4\)
   - type: paragraph
-    text: 3. \(\sqrt{1 + \sin x}\)
+    text: 3. \(\left(\frac{t}{2} + 2\right)^{2}\)
   - type: paragraph
-    text: 4. \(\sqrt{1 - \sin x}\)
+    text: 4. \(\left(\frac{t}{2} + 4\right)^{2}\)
   steps:
   - do:
     - type: paragraph
-      text: 'Separate: \(2y\,dy = \cos x\,dx\), so \(y^{2} = \sin x + C\).'
-    why: Each side then holds one variable.
+      text: \(y^{-1/2}\,dy = dt\)
+    why: The root moves to the side that has dy.
   - do:
     - type: paragraph
-      text: \(C = 1\), and \(y > 0\) takes the positive root.
-    why: The constant is found before the root is taken.
+      text: \(2\sqrt{y} = t + C\)
+    why: The constant joins at the integration.
+  - do:
+    - type: paragraph
+      text: \(C = 4\)
+    why: At \(t = 0\) the left side is \(2\sqrt{4}\).
+  - do:
+    - type: paragraph
+      text: \(y = \left(\frac{t}{2} + 2\right)^{2}\)
+    why: Halve before squaring, so the constant is squared with the rest.
   answer:
   - type: paragraph
-    text: 3. \(\sqrt{1 + \sin x}\)
+    text: 3. \(\left(\frac{t}{2} + 2\right)^{2}\)
 - level: medium
   prompt:
   - type: paragraph

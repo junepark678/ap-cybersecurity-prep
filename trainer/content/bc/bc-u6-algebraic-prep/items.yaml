@@ -164,25 +164,22 @@ items:
       feedback: It nears 1 far out, and at 0 it is 2.
     - id: b
       correct: false
-      trap: bad-algebra
       content:
       - type: math-inline
         tex: 1 + \frac{2}{x + 1}
       feedback: At 0 this is 3.
     - id: c
       correct: false
-      trap: bad-algebra
       content:
       - type: math-inline
         tex: 1 - \frac{1}{x + 1}
       feedback: At 0 this is 0, and it rises on each side of \(-1\).
     - id: d
       correct: false
-      trap: lost-constant
       content:
       - type: math-inline
-        tex: \frac{1}{x + 1}
-      feedback: This nears 0 far out, not 1.
+        tex: '1 - \frac{2}{x + 1}'
+      feedback: 'At 0 this is \(-1\), and it rises on each side of \(-1\).'
   explanation:
   - type: paragraph
     text: The graph nears \(y = 1\), and \(f(0) = 2\).
@@ -215,7 +212,6 @@ items:
       trap: wrong-method
       feedback: This is \(\frac{\tan^{3} x}{3}\). There is no factor \(\sec^{2} x\), so write \(\tan^{2} x = \sec^{2} x - 1\).
     - value: '1'
-      trap: lost-constant
       feedback: This is \(\int \sec^{2} x\,dx\). The \(-1\) is still to be integrated.
   explanation:
   - type: paragraph
@@ -259,29 +255,35 @@ items:
     hook: bc.u6_algebraic_prep:s08
 - id: bc-u6-algebraic-prep-s09
   rev: 1
-  difficulty: medium
-  est_seconds: 100
+  difficulty: hard
+  est_seconds: 120
   tags:
     lo: []
     code: null
   passage: null
   stem:
+  - type: math-display
+    tex: \int_{0}^{1} \frac{1}{1 + e^{-x}}\,dx
   - type: paragraph
-    text: What is \(\int_{1}^{4} \frac{\left(\sqrt{x} - 1\right)^{2}}{x}\,dx\)? Give a decimal to three places.
+    text: What is the value of this integral? Give a decimal to three places.
   answer:
     kind: numeric
     accept:
-    - '0.386'
-    tolerance: '0.001'
+    - '0.620'
+    tolerance: 0.001
     entry: plain
     unit: null
     near:
-    - value: '4.386'
+    - value: '1.313'
+      feedback: This is \(\ln(1 + e)\) alone. At \(x = 0\) the antiderivative is \(\ln 2\), not 0.
+    - value: '2.718'
       trap: bad-algebra
-      feedback: This squares term by term. \(\left(\sqrt{x} - 1\right)^{2} = x - 2\sqrt{x} + 1\).
+      feedback: This integrates \(1 + e^{x}\). A sum in a bottom does not split off term by term.
+    - value: '0.380'
+      feedback: This is \(\int_{0}^{1} \frac{dx}{1 + e^{x}}\). Multiply the top and the bottom by \(e^{x}\).
   explanation:
   - type: paragraph
-    text: The integrand is \(1 - 2x^{-1/2} + \frac{1}{x}\), so the value is \(\ln 4 - 1 \approx 0.386\).
+    text: The integrand equals \(\frac{e^{x}}{e^{x} + 1}\), so the value is \(\ln(e + 1) - \ln 2 \approx 0.620\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -308,7 +310,6 @@ items:
     unit: null
     near:
     - value: '3.386'
-      trap: bad-algebra
       feedback: \(\frac{x^{3}}{x^{2} + 4} = x - \frac{4x}{x^{2} + 4}\), with a minus.
     - value: '-0.773'
       trap: lost-constant
@@ -355,7 +356,7 @@ items:
     hook: bc.u6_algebraic_prep:s11
 - id: bc-u6-algebraic-prep-s12
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 100
   tags:
     lo: []
@@ -385,7 +386,6 @@ items:
       feedback: A sum in a bottom does not split.
     - id: c
       correct: false
-      trap: wrong-method
       content:
       - type: paragraph
         text: \(\frac{e^{x}}{e^{x} + 1}\) is always less than 1, so subtracting it from 1 keeps the integrand positive.
@@ -425,7 +425,6 @@ items:
     unit: null
     near:
     - value: '6'
-      trap: bad-algebra
       feedback: This takes the root to be \(x^{2} - 1\) everywhere. For \(x < 1\) it is \(1 - x^{2}\).
   explanation:
   - type: paragraph
@@ -461,21 +460,18 @@ items:
       feedback: \(\frac{a + b}{c} = \frac{a}{c} + \frac{b}{c}\), and no such rule holds for \(\frac{a}{b + c}\).
     - id: b
       correct: false
-      trap: bad-algebra
       content:
       - type: paragraph
         text: The second fraction has a lower degree on top than below, and such a fraction cannot be split in any way.
       feedback: \(\frac{x}{x^{2} - 1}\) splits into two fractions over \(x - 1\) and \(x + 1\).
     - id: c
       correct: false
-      trap: bad-algebra
       content:
       - type: paragraph
         text: The bottom \(x^{2} + 1\) is never 0, so the second fraction is already as simple as possible.
       feedback: Never being 0 says nothing about which rules of fractions hold.
     - id: d
       correct: false
-      trap: wrong-method
       content:
       - type: paragraph
         text: The first fraction has one term below, so its integral is a logarithm and the other is not.
@@ -519,7 +515,6 @@ items:
       trap: bad-algebra
       feedback: 'This squares term by term: \(\left(\frac{4}{3}x + 1\right)^{2}\) also has the term \(\frac{8}{3}x\).'
     - value: '81'
-      trap: wrong-method
       feedback: This is the square of \(\int_{0}^{3} g = 9\). Square first, then integrate.
   explanation:
   - type: paragraph
@@ -560,9 +555,9 @@ items:
     - value: '0.785'
       trap: lost-constant
       feedback: This is \(\arctan 1\). The form \(\frac{1}{u^{2} + 4}\) brings the factor \(\frac{1}{2}\) and \(\arctan\frac{u}{2}\).
-    - value: '0.347'
+    - value: '0.693'
       trap: wrong-method
-      feedback: This is \(\frac{1}{2}\ln 2\), from \(\ln q(x)\). The top is not the derivative of \(q\).
+      feedback: 'This is \(\ln 2\), from \(\ln q(x)\). The top is not the derivative of \(q\).'
   explanation:
   - type: paragraph
     text: The lowest point gives \(q(x) = (x - 1)^{2} + 4\), so the value is \(\left[\frac{1}{2}\arctan\frac{x - 1}{2}\right]_{1}^{3} = \frac{\pi}{8} \approx 0.393\).

@@ -646,6 +646,10 @@ def _over_the_quadratic(q) -> mpmath.mpf:
     return mpmath.quad(lambda x: 1 / (a * x**2 + b * x + c), [int(low), int(high)])
 
 
+def _printed_integral(q) -> mpmath.mpf:
+    return deep.definite(deep.tex(q)[0])
+
+
 CHECKS = {
     "s01": when_asked(r"Which of these equations is true for every \(x > 0\)?", _true_equation),
     "s03": when_asked(r"What is \(\int_{1}^{4} \frac{3x + 1}{\sqrt{x}}\,dx\)?", _over_a_root),
@@ -668,9 +672,7 @@ CHECKS = {
         _by_quadrature,
     ),
     "s09": when_asked(
-        r"What is \(\int_{1}^{4} \frac{\left(\sqrt{x} - 1\right)^{2}}{x}\,dx\)? Give a decimal "
-        "to three places.",
-        _by_quadrature,
+        "What is the value of this integral? Give a decimal to three places.", _printed_integral
     ),
     "s10": when_asked(
         r"What is \(\int_{0}^{2} \frac{x^{3}}{x^{2} + 4}\,dx\)? Give a decimal to three places.",

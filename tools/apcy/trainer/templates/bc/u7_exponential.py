@@ -785,11 +785,12 @@ def _percent_each_hour(q) -> mpmath.mpf:
     return mpmath.nint((1 - mpmath.exp(-k)) * 100 * 1000) / 1000
 
 
-def _second_derivative_at_start(q) -> mpmath.mpf:
-    (start,) = deep.shown(q, r"y\(0\) = (\d+)")
-    (slope,) = deep.shown(q, r"y'\(0\) = (\d+)")
-    k = mpmath.mpf(int(slope)) / int(start)
-    return mpmath.nint(mpmath.diff(lambda t: int(start) * mpmath.exp(k * t), 0, 2) * 10**6) / 10**6
+def _per_hour(q) -> mpmath.mpf:
+    """The growth factor of one day, taken over 24 equal hours."""
+    k = mpmath.mpf(deep.shown(q, r"k = (\d+\.\d+)")[0])
+    if "in days" not in deep.said(q) or "in hours" not in deep.said(q):
+        raise ValueError("other units")
+    return mpmath.nint(mpmath.log(mpmath.exp(k) ** (mpmath.mpf(1) / 24)) * 10**8) / 10**8
 
 
 def _time_to_triple(q) -> mpmath.mpf:
@@ -836,9 +837,7 @@ CHECKS = {
         "What percent of the amount present is lost in one hour? Give a decimal to three places.",
         _percent_each_hour,
     ),
-    "s12": when_asked(
-        r"What is \(y''(0)\)? Give a fraction or a decimal.", _second_derivative_at_start
-    ),
+    "s12": when_asked(r"What is \(m\)? Give a fraction or a decimal.", _per_hour),
     "s13": when_asked(
         r"After how many days is \(y\) three times its starting value? Give a decimal to three "
         "places.",
@@ -846,6 +845,7 @@ CHECKS = {
     ),
     "s14": when_asked("What is the temperature of the hall, in degrees?", _room),
     "s15": when_asked(
-        "When is the amount greatest? Give a decimal to three places.", _greatest_amount
+        "After how many hours is the amount of dye greatest? Give a decimal to three places.",
+        _greatest_amount,
     ),
 }

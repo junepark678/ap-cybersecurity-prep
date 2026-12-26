@@ -117,7 +117,7 @@ items:
   check: {kind: machine, hook: 'bc.u7_separable:s04'}
 - id: bc-u7-separable-s05
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 70
   tags:
     lo: []
@@ -143,10 +143,8 @@ items:
     unit: null
     near:
     - value: '-3'
-      trap: bad-separation
       feedback: This is \(h(4)\). The change in \(\ln y\) is the integral of \(h\) from 0 to 4.
     - value: '-7'
-      trap: bad-separation
       feedback: This is \(h(4) - h(0)\). Since \(\frac{1}{y}\frac{dy}{dx} = h(x)\), \(h\) is integrated.
   explanation:
   - type: paragraph
@@ -194,7 +192,6 @@ items:
       feedback: \(e^{x - y}\) is a quotient, not a difference.
     - id: d
       correct: false
-      trap: bad-separation
       content:
       - type: math-inline
         tex: \ln y\,dy = x\,dx
@@ -209,7 +206,7 @@ items:
     kind: blind
 - id: bc-u7-separable-s07
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 70
   tags:
     lo: []
@@ -230,21 +227,18 @@ items:
       feedback: \(x + y\) is not 0 along either line.
     - id: b
       correct: false
-      trap: bad-separation
       content:
       - type: paragraph
         text: The right side is a sum with a plus sign in it, and the right side of a separable equation never has one.
       feedback: \(xy + x = x(y + 1)\) has a plus sign and is separable.
     - id: c
       correct: false
-      trap: bad-separation
       content:
       - type: paragraph
         text: The variables \(x\) and \(y\) both appear on the right side.
       feedback: Both appear in \(\frac{dy}{dx} = xy\), which is separable.
     - id: d
       correct: false
-      trap: bad-separation
       content:
       - type: paragraph
         text: Its solutions are not exponential functions of \(x\).
@@ -259,31 +253,35 @@ items:
     kind: blind
 - id: bc-u7-separable-s08
   rev: 1
-  difficulty: medium
-  est_seconds: 110
+  difficulty: hard
+  est_seconds: 120
   tags:
     lo: []
     code: null
   passage: null
   stem:
   - type: paragraph
-    text: \(\frac{dy}{dx} = y^{2}\cos x\) with \(y(0) = 1\).
+    text: The functions \(u\) and \(v\) both satisfy \(\frac{dy}{dx} = g(x)\left(y + 1\right)\), where \(g\) is continuous. Also \(u(0) = 1\), \(v(0) = 4\) and \(u(2) = 7\).
   - type: paragraph
-    text: What is \(y\left(\frac{\pi}{6}\right)\)?
+    text: What is \(v(2)\)?
   answer:
     kind: numeric
     accept:
-    - '2'
+    - '19'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '1.5'
-      trap: bad-separation
-      feedback: This is \(1 + \sin\frac{\pi}{6}\). The left side integrates to \(-\frac{1}{y}\), not to \(y\).
+    - value: '10'
+      feedback: This keeps \(v - u\) equal to 3. The two solutions keep the ratio of \(y + 1\), not the difference.
+    - value: '28'
+      trap: constant-place
+      feedback: This keeps the ratio \(\frac{v}{u} = 4\). The quantity that is multiplied by \(e^{\int g}\) is \(y + 1\).
+    - value: '20'
+      feedback: This is \(v(2) + 1\).
   explanation:
   - type: paragraph
-    text: \(-\frac{1}{y} = \sin x - 1\), so \(y = \frac{1}{1 - \sin x}\).
+    text: \(y + 1 = Ce^{\int g}\), so \(\frac{v + 1}{u + 1} = \frac{5}{2}\) at every \(x\), and \(v(2) = \frac{5}{2} \cdot 8 - 1 = 19\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -328,7 +326,6 @@ items:
       feedback: This gives \(4x^{2} + y^{2} = C\), an ellipse higher than wide.
     - id: c
       correct: false
-      trap: constant-place
       content:
       - type: math-inline
         tex: \frac{dy}{dx} = -\frac{x}{y}
@@ -338,7 +335,7 @@ items:
       trap: branch-sign
       content:
       - type: math-inline
-        tex: \frac{dy}{dx} = \frac{x}{4y}
+        tex: '\frac{dy}{dx} = \frac{4x}{y}'
       feedback: This rises for positive x and y, and the curve falls.
   explanation:
   - type: paragraph
@@ -413,7 +410,6 @@ items:
     unit: null
     near:
     - value: '6.083'
-      trap: bad-separation
       feedback: This takes \(y^{2} = 25 + 12\). The left side integrates to \(\frac{y^{2}}{2}\), so \(y^{2} = 25 + 24\).
     - value: '4.899'
       trap: constant-place
@@ -429,7 +425,7 @@ items:
     hook: bc.u7_separable:s11
 - id: bc-u7-separable-s12
   rev: 1
-  difficulty: hard
+  difficulty: easy
   est_seconds: 110
   tags:
     lo: []
@@ -452,25 +448,22 @@ items:
       feedback: It is the solution through \((0, 3)\).
     - id: b
       correct: false
-      trap: bad-separation
       content:
       - type: paragraph
-        text: \(C\) may be taken as \(-\infty\), which makes \(y - 3 = 0\) at every \(x\).
-      feedback: \(C\) is a real number. The solution \(y = 3\) is found from the equation itself.
+        text: \(\ln|y - 3|\) has no value at \(y = 3\), so the condition \(y(0) = 3\) cannot be put into the student's formula.
+      feedback: 'True, and it is why the student''s formula never reaches the point. The error is that the formula does not hold every solution: the division left out \(y = 3\).'
     - id: c
       correct: false
-      trap: branch-sign
       content:
       - type: paragraph
         text: The absolute value may be dropped once both sides are integrated, and then the curve with \(C = 0\) passes through \((0, 3)\).
       feedback: \(C = 0\) gives \(y - 3 = \pm e^{x^{2}}\), which is never 0.
     - id: d
       correct: false
-      trap: bad-separation
       content:
       - type: paragraph
-        text: The logarithm belongs on the right side, and then \(x = 0\) gives \(y = 3\).
-      feedback: The separation and integration are right up to the point where y = 3 is excluded.
+        text: At \(x = 0\) the slope \(2x(y - 3)\) is 0 for every \(y\), so a condition at \(x = 0\) cannot single out one solution.
+      feedback: 'The slope is 0 there on every solution, and still each starting value has its own solution: \(y = 3 + Ae^{x^{2}}\) with \(A = y(0) - 3\).'
   explanation:
   - type: paragraph
     text: Check for constant solutions before dividing.
@@ -501,7 +494,6 @@ items:
     unit: null
     near:
     - value: '1.571'
-      trap: bad-separation
       feedback: This is \(\frac{\pi}{2}\), where \(\sin x\) is 1. Here \(y = \sin(x^{2})\).
   explanation:
   - type: paragraph
@@ -543,10 +535,8 @@ items:
     unit: null
     near:
     - value: '0.305'
-      trap: bad-separation
       feedback: This is \(\frac{\ln 2.5}{3}\), the constant for \(\frac{dy}{dx} = ky\). Here the rate is \(ky^{2}\).
     - value: '1'
-      trap: bad-separation
       feedback: This is \(\frac{5 - 2}{3}\), an average rate.
   explanation:
   - type: paragraph
@@ -559,34 +549,32 @@ items:
     hook: bc.u7_separable:s14
 - id: bc-u7-separable-s15
   rev: 1
-  difficulty: hard
-  est_seconds: 130
+  difficulty: easy
+  est_seconds: 60
   tags:
     lo: []
     code: null
   passage: null
   stem:
+  - type: math-display
+    tex: \frac{dy}{dx} = \left(2y - 7\right)\cos x
   - type: paragraph
-    text: \(\frac{dy}{dx} = 3x^{2}(y + 1)\) with \(y(0) = 1\).
-  - type: paragraph
-    text: What is \(y(1)\)? Give a decimal to three places.
+    text: For one value of \(y(0)\) the solution is a constant function. What is that value? Give a fraction or a decimal.
   answer:
     kind: numeric
     accept:
-    - '4.437'
-    tolerance: '0.001'
+    - '3.5'
+    tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '3.718'
-      trap: constant-place
-      feedback: 'This is \(e + 1\): the constant is added after the exponential. It multiplies it: \(y + 1 = 2e^{x^{3}}\).'
-    - value: '5.437'
-      trap: constant-place
-      feedback: This is \(2e\), the value of \(y + 1\).
+    - value: '7'
+      feedback: Then the right side is \(7\cos x\), and \(y\) changes.
+    - value: '0'
+      feedback: Then the right side is \(-7\cos x\), so \(y\) does not stay at 0.
   explanation:
   - type: paragraph
-    text: \(\ln|y + 1| = x^{3} + \ln 2\), so \(y(1) = 2e - 1 \approx 4.437\).
+    text: A constant solution has \(\frac{dy}{dx} = 0\) at every \(x\), so \(2y - 7 = 0\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -621,10 +609,8 @@ items:
     unit: null
     near:
     - value: '1'
-      trap: bad-separation
       feedback: This is \(u(4)\). Separating gives \(x = \int_{1}^{4} u(y)\,dy\).
     - value: '-1'
-      trap: bad-separation
       feedback: This is \(u(4) - u(1)\). The equation \(u(y)\,dy = dx\) is integrated.
   explanation:
   - type: paragraph

@@ -656,11 +656,13 @@ def _sine_part(q) -> mpmath.mpf:
     return _round(b)
 
 
-def _constant_from_rows(q) -> mpmath.mpf:
-    head, row = deep.rows(q)
-    ratios = {deep.number(r) / deep.number(y) for y, r in zip(head[1:], row[1:])}
-    (ratio,) = ratios
-    return ratio
+def _failing_row(q) -> mpmath.mpf:
+    """The only x at which the two sides of the printed equation differ."""
+    values = deep.table(q)
+    heights, slopes = values["y"], values[r"\frac{dy}{dx}"]
+    f = deep.rate(deep.tex(q)[-1].split("=", 1)[1])
+    (x,) = [x for x in heights if f(x, heights[x]) != slopes[x]]
+    return x
 
 
 def _line_of_the_graph(q) -> str:
@@ -677,17 +679,6 @@ def _from_one_point(q) -> mpmath.mpf:
     head, row = deep.rows(q)
     x, y, slope = map(deep.number, row)
     return mpmath.findroot(lambda n: x * slope - n * y, 1)
-
-
-def _roots_apart(q) -> mpmath.mpf:
-    """The two exponents at which e^{rx} leaves no remainder at x = 0."""
-    (middle, last) = deep.shown(q, r"y'' \+ (\d*)y' - (\d+)y = 0")
-
-    def left(r):
-        return r**2 + int(middle or 1) * r - int(last)
-
-    found = [mpmath.findroot(left, start) for start in (10, -10)]
-    return mpmath.nint((found[0] - found[1]) * 10**6) / 10**6
 
 
 def _constant_over_time(q) -> mpmath.mpf:
@@ -725,14 +716,17 @@ def _family_equation(q) -> str:
 CHECKS = {
     "s05": _value_of_c,
     "s06": when_asked(r"What is \(B\) for that solution?", _sine_part),
-    "s07": when_asked(r"What is \(k\)? Give a fraction or a decimal.", _constant_from_rows),
+    "s07": when_asked(
+        r"At one of these values of \(x\) the table shows that \(y\) does not satisfy "
+        r"\(\frac{dy}{dx} = 2y - x\). Which value?",
+        _failing_row,
+    ),
     "s08": when_asked(
         "Which equation does it show?",
         _line_of_the_graph,
         r"The graph shows \(\frac{dy}{dt}\) against \(y\).",
     ),
     "s11": when_asked(r"What is \(n\)?", _from_one_point),
-    "s13": when_asked("By how much does the larger value exceed the smaller?", _roots_apart),
     "s14": when_asked(
         "What is the constant of proportionality? Give a fraction or a decimal.",
         _constant_over_time,

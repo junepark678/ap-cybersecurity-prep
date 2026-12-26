@@ -172,21 +172,19 @@ items:
       feedback: Each step reads \(x + y\) where it starts.
     - id: b
       correct: false
-      trap: old-slope
       content:
       - type: paragraph
-        text: A second step that used the same slope again would have to leave the value of \(y\) just where the first step put it.
-      feedback: It would change \(y\) by the same amount again.
+        text: 'The first step ends at a point that is, in general, not on the solution curve.'
+      feedback: 'True, and it is why the later slopes are only estimates. It is not the reason for a new slope: the equation gives a slope for each point, and the point has changed.'
     - id: c
       correct: false
       trap: old-slope
       content:
       - type: paragraph
-        text: The first slope is exact only at the start, and every later slope is exact too.
-      feedback: Later slopes are read at estimated points, so they are not the solution's.
+        text: 'Each step takes its slope at the point where that step ends, and the two steps end at different points.'
+      feedback: 'Each step takes the slope at the point where it starts. The second step starts where the first one ended, and that is why it reads a new slope.'
     - id: d
       correct: false
-      trap: step-size
       content:
       - type: paragraph
         text: The step size gets smaller after each step, so the slope has to change.
@@ -230,21 +228,18 @@ items:
       feedback: The slopes of the segments are 1, 2 and 4, the value of \(y\) where each starts.
     - id: b
       correct: false
-      trap: old-slope
       content:
       - type: math-inline
         tex: \frac{dy}{dx} = x + 1
       feedback: This gives the slopes 1, 2 and 3.
     - id: c
       correct: false
-      trap: old-slope
       content:
       - type: math-inline
         tex: \frac{dy}{dx} = x^{2} + 1
       feedback: This gives the slopes 1, 2 and 5.
     - id: d
       correct: false
-      trap: old-slope
       content:
       - type: math-inline
         tex: \frac{dy}{dx} = 2x + 1
@@ -283,7 +278,6 @@ items:
       trap: step-size
       feedback: This is the change in \(y\). Divide it by the step, 0.4.
     - value: '8.5'
-      trap: step-size
       feedback: This is \(\frac{3.4}{0.4}\). Only the change in \(y\), 1.4, is divided by the step.
   explanation:
   - type: paragraph
@@ -326,14 +320,12 @@ items:
       feedback: Each step reads the slope where it starts, not where it ends.
     - id: c
       correct: false
-      trap: old-slope
       content:
       - type: paragraph
         text: The trapezoidal sum of \(g\) on \([a, b]\) with \(n\) subintervals
       feedback: A step uses one slope, not the average of two.
     - id: d
       correct: false
-      trap: old-slope
       content:
       - type: paragraph
         text: The integral \(\int_{a}^{b} g(x)\,dx\), for every \(n\)
@@ -355,33 +347,48 @@ items:
     code: null
   passage: null
   stem:
-  - type: figure
-    src: figures/rate.svg
-    sha256: 8a24c33642c718cb72e3e344fb080bbf82ae5747a9fe3e81ebf62c4839930fe7
-    alt: Graph of g made of straight segments, x from 0 to 4.
-    long_description: 'The graph of g runs straight from each point to the next: (0, 1), (2, 7), (4, 4).'
-    caption: The graph of g.
   - type: paragraph
-    text: \(\frac{dy}{dx} = g(x)\) with \(y(0) = 2\), where the graph of \(g\) is shown.
+    text: \(\frac{dy}{dx} = F(x, y)\) with \(y(0) = 1\). The table gives values of \(F(x, y)\).
+  - type: table
+    columns:
+    - \(F(x, y)\)
+    - \(x = 0\)
+    - \(x = 0.5\)
+    - \(x = 1\)
+    rows:
+    - - \(y = 1\)
+      - \(2\)
+      - \(3\)
+      - \(4\)
+    - - \(y = 2\)
+      - \(4\)
+      - \(6\)
+      - \(7\)
+    - - \(y = 3\)
+      - \(8\)
+      - \(9\)
+      - \(10\)
   - type: paragraph
-    text: By how much is \(y(4)\) greater than the value that Euler's method with 4 equal steps gives?
+    text: What does Euler's method with 2 steps of equal size give for \(y(1)\)?
   answer:
     kind: numeric
     accept:
-    - '1.5'
+    - '5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '19'
+    - value: '3.5'
+      feedback: 'The second slope is \(F(0.5, 2)\): the first step has moved \(y\) to 2, so read the row \(y = 2\).'
+    - value: '3'
       trap: old-slope
-      feedback: This is the exact change in \(y\). Subtract the change from Euler's method, 17.5.
-    - value: '17.5'
-      trap: old-slope
-      feedback: This is the change that Euler's method gives. The exact change is 19.
+      feedback: This uses the slope \(F(0, 1) = 2\) for both steps.
+    - value: '12'
+      trap: step-size
+      feedback: Each slope is multiplied by the step size 0.5 before it is added.
   explanation:
   - type: paragraph
-    text: \(y(4) = 2 + 19 = 21\), and Euler's method gives \(2 + (1 + 4 + 7 + 5.5) = 19.5\).
+    text: \(y_1 = 1 + 0.5 \cdot F(0, 1) = 2\), and \(y_2 = 2 + 0.5 \cdot F(0.5, 2) = 5\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -423,7 +430,7 @@ items:
     hook: bc.u7_euler:s11
 - id: bc-u7-euler-s12
   rev: 1
-  difficulty: medium
+  difficulty: easy
   est_seconds: 90
   tags:
     lo: []
@@ -432,14 +439,14 @@ items:
   stem:
   - type: figure
     src: figures/tangent.svg
-    sha256: 635aeef9d66f961cabb14095a5dd7f5e894bcac6d5284db604a6d3d9d867a923
+    sha256: 6684ee3f25bdb49d84f479c5192a8f6936825244803d7f3c80858a9b98369ae0
     alt: A rising curve and a dashed tangent line that touches it at x = 1.
     long_description: The solid curve y = f(x) rises through (1, 0.5) and ends at (3, 4.5). The dashed line touches it at (1, 0.5) and ends at (3, 2.5).
     caption: A solution and a tangent line.
   - type: paragraph
-    text: The graph shows a solution \(f\) and its tangent line at \(x = 1\). One step of Euler's method goes from \(x = 1\) to \(x = 3\).
+    text: The graph shows a solution \(f\) and its tangent line at \(x = 1\). One step of Euler's method goes from \(x = 1\) to \(x = 3\) and gives the estimate \(E\) of \(f(3)\).
   - type: paragraph
-    text: What is the estimate of \(f(3)\) minus \(f(3)\)?
+    text: What is \(E - f(3)\)?
   answer:
     kind: numeric
     accept:
@@ -449,11 +456,9 @@ items:
     unit: null
     near:
     - value: '2'
-      trap: concave-side
-      feedback: This subtracts the estimate from the value. The estimate, 2.5, comes first.
+      feedback: 'This is \(f(3) - E\). The estimate, 2.5, comes first.'
     - value: '2.5'
-      trap: old-slope
-      feedback: This is the estimate. Subtract \(f(3) = 4.5\).
+      feedback: 'This is the estimate \(E\). Subtract \(f(3) = 4.5\).'
   explanation:
   - type: paragraph
     text: One step follows the tangent line to 2.5, and the curve is at 4.5.
@@ -485,10 +490,8 @@ items:
     unit: null
     near:
     - value: '0.667'
-      trap: step-size
       feedback: Up to this size the values shrink in size, but they change sign after \(h = \frac{1}{3}\).
     - value: '0.25'
-      trap: step-size
       feedback: The first value does not set the size. Each step multiplies \(y\) by \(1 - 3h\).
   explanation:
   - type: paragraph
@@ -527,11 +530,10 @@ items:
       trap: concave-side
       content:
       - type: paragraph
-        text: \(y' = 1 + y^{2}\) is positive, so the solution is increasing and each step falls short of it.
-      feedback: An increasing solution that is concave down is overestimated.
+        text: \(y' = 1 + y^{2}\) is positive, so \(y\) goes up, and Euler's method always ends below a function that goes up.
+      feedback: \(y = \sqrt{x}\) goes up for \(x > 0\), and from \(x = 1\) a step of Euler's method ends above it.
     - id: c
       correct: false
-      trap: concave-side
       content:
       - type: paragraph
         text: \(1 + y^{2}\) is at least 1, so the true slope is larger than every slope that the method uses.
@@ -622,7 +624,6 @@ items:
     unit: null
     near:
     - value: '0.64'
-      trap: step-size
       feedback: This takes the difference to be \(\frac{h}{2}\). Two steps give \(2\left(1 + \frac{h}{2}\right)^{2}\).
   explanation:
   - type: paragraph
