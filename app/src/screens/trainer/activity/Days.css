@@ -4,8 +4,10 @@
   .ActivityTable :is(th, td) { height: 32px; padding: 0; font-weight: var(--weight-regular); text-align: left; }
   .ActivityTable thead th { color: var(--trainer-ink-quiet); font-size: var(--trainer-small); overflow-wrap: anywhere; }
   .ActivityTable :is(th, td):nth-child(3) { text-align: right; }
+  /* For large text on a phone. */
+  .ActivityTable thead th:first-child { width: 46%; }
+  .ActivityTable thead th:nth-child(3) { width: 24%; }
   .Days { container-type: inline-size; }
-  /* Large text on a phone gives each column a third. */
   @container (min-width: 16em) {
     .ActivityTable thead th:first-child { width: 7.5rem; }
     .ActivityTable thead th:nth-child(3) { width: 4.5rem; }

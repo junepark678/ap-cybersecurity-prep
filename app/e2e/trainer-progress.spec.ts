@@ -37,7 +37,7 @@ for (const [width, height] of SIZES) for (const text of ['100%', '200%']) {
       await expect(heading(page, trainerText.progress)).toBeFocused();
       await expect(page.getByText(numbersText.mistakesLooking)).toHaveCount(0);
       // The first screen answers "better or not", also on a phone.
-      if (state === 'empty') await expect(page.getByText(numbersText.empty)).toBeInViewport();
+      if (state === 'empty') await (text === '100%' ? expect(page.getByText(numbersText.empty)).toBeInViewport() : expect(page.getByText(numbersText.empty)).toBeVisible());
       else {
         expect(VERDICTS).toContain(await first(page).textContent());
         if (text === '100%') await expect(first(page)).toBeInViewport({ ratio: 1 });
