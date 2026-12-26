@@ -9,6 +9,7 @@ import { hasPrefs, prefsChange, type NewPrefs } from '../../../trainer/prefs';
 import type { LearnerState, Line, Prefs, Program, TrainerIndex } from '../../../trainer/types';
 import { Programs } from '../goals/Programs';
 import { Page } from '../layout';
+import type { Choice } from '../start/choice';
 import { outlook, startWords } from '../start/plan';
 import { SetButton } from '../start/StartScreen';
 import { holdings, type SyncSetup } from '../sync/setup';
@@ -43,6 +44,8 @@ export interface Asked { prefs: Prefs | null; tried: { prefs: Prefs; change: New
 
 export interface WelcomeProps {
   state: LearnerState; index: TrainerIndex; lines: readonly Line[]; now: number;
+  /** What is asked, for a learner with these goals: a choice can have been made on the grid already. */
+  choice(state: LearnerState): Choice;
   /** The programs this copy of the app has questions for. */
   programs: readonly Program[];
   asked: Asked;
@@ -65,7 +68,7 @@ export interface WelcomeProps {
  * Start for a learner who has not begun. It is one page and asks for nothing: either button leads to a question. What is
  * chosen here is written only as the learner goes on, so that nothing competes with the goals of another device.
  */
-export function Welcome({ state, index, lines, now, programs, asked, sync, mocks, notice, nextUp, onSave, onStart, onPlacement, onOpen }: WelcomeProps) {
+export function Welcome({ state, index, lines, choice, now, programs, asked, sync, mocks, notice, nextUp, onSave, onStart, onPlacement, onOpen }: WelcomeProps) {
   const view = useSync(sync);
   const inUse = !!view && !view.review && !!view.pass && view.pass.folder !== 'off';
   // The first look at the folder takes a moment, and may bring the goals along.
@@ -106,7 +109,7 @@ export function Welcome({ state, index, lines, now, programs, asked, sync, mocks
     {view && !inUse ? row(goalsText.elsewhere, goalsText.elsewhereWhy, () => onOpen('join')) : null}
     {mocks ? row(goalsText.mocks, goalsText.mocksWhy, () => onOpen('mocks')) : null}
   </>;
-  const words = startWords(outlook({ ...state, prefs }, index, now), prefs.minutes);
+  const then = { ...state, prefs }, words = startWords(outlook(then, index, now, choice(then)), prefs.minutes);
   const one = on.length === 1 ? on[0] : null;
   const holds = one ? fill(goalsText.placementHolds, { count: placementLength(index, one) })
     : fill(goalsText.placementHoldsAny, { count: Math.max(0, ...on.map(program => placementLength(index, program))) });

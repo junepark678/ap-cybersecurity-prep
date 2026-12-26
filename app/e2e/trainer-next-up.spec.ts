@@ -7,6 +7,7 @@ import { expectFits } from './support/trainer-page.ts';
 import type {} from './support/trainer-native.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { chooseText } from '../src/text/trainer-choose.ts';
+import { goalsText } from '../src/text/trainer-goals.ts';
 import { nextText } from '../src/text/trainer-next.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
@@ -393,6 +394,79 @@ test('the choice changes an untouched question at once and leaves one that is be
   await button(page, chooseText.all).click();
   await page.goBack();
   await expect(asked(page, chooseText.all)).toBeVisible();
+});
+
+/** With the switch off and that choice made on the grid. */
+const timed = (...skills: string[]) => ({ 'apcy:next-up': 'off', 'apcy:trainer-choice': JSON.stringify({ program: null, skills, t: NOW }) });
+const begun = async (page: Page) => (await own(page, 'set_start')).map(({ mode, program, skills }) => ({ mode, program, skills }));
+const quick = (...skills: string[]) => ({ mode: 'quick', program: null, skills });
+/** Lets five minutes go by on a question. The clock takes no more than five minutes for one step, so it goes a minute at a time. */
+const outstay = async (page: Page) => { for (let k = 0; k < 6; k++) await page.clock.fastForward(MINUTE); };
+
+test('the first set of a new learner, and the first question of Next up, are of what was chosen on the grid', async ({ page, context, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { files: [], kept: timed('cy-1-2') });
+  await page.goto(address(appUrl, 'phone'));
+  await expect(page.getByText(goalsText.lead)).toBeVisible();
+  await button(page, /^Start 5 minutes: /).click();
+  await question(page);
+  expect(await begun(page)).toEqual([quick('cy-1-2')]);
+
+  const other = await context.newPage();
+  await other.setViewportSize({ width: 412, height: 915 });
+  await device(other, { files: [], kept: { ...about('cy-1-2') } });
+  await other.goto(address(appUrl, 'phone'));
+  await button(other, `${nextText.start} ${nextText.startHolds}`).click();
+  expect((await question(other)).skill).toBe('Suspicious Website Logins');
+  await enter(other);
+  await expect.poll(() => begun(other)).toEqual([quick('cy-1-2')]);
+});
+
+test('Start counts what is chosen, and another set at the end of one is of what is chosen by then', async ({ page, appUrl }) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { kept: timed() });
+  await page.goto(address(appUrl, 'phone'));
+  await expect(button(page, /^Start 5 minutes: \d+ .*(due|weak)/)).toBeVisible();
+  await button(page, /^Start 5 minutes: /).click();
+  await miss(page);
+  await button(page, setText.leave).click();
+  await asked(page, chooseText.all).click();
+  for (const name of ['Understanding Social Engineering', 'Suspicious Website Logins']) await page.locator('.SkillTile', { hasText: name }).click();
+  await page.goBack();
+  await button(page, /^Continue, /).click();
+  await expect(verdict(page).or(entry(page)).first()).toBeVisible();
+  if (await verdict(page).count()) await onward(page);
+  await question(page);
+  await outstay(page);
+  await miss(page);
+  await button(page, setText.finish).click();
+  await button(page, 'Another 5 minutes').click();
+  await question(page);
+  const [first, second] = await begun(page);
+  expect(first).toEqual(quick());
+  expect({ ...second, skills: [...second.skills as string[]].sort() }).toEqual(quick('cy-1-1', 'cy-1-2'));
+
+  // With no more to say than that it is new, and nothing of what is due elsewhere.
+  await button(page, setText.leave).click();
+  await expect(asked(page, chooseText.all)).toHaveCount(0);
+});
+
+test('what was chosen follows a placement', async ({ page, appUrl }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { files: [], kept: timed('cy-1-2') });
+  await page.goto(address(appUrl, 'phone'));
+  await button(page, new RegExp(`^${goalsText.placement}: `)).click();
+  await button(page, new RegExp(fill(goalsText.placementOf, { program: programNames['sat-rw'] }))).click();
+  for (let n = 1; n <= 40 && !await page.getByRole('heading', { name: goalsText.placementDone }).count(); n++) {
+    await miss(page);
+    await button(page, setText.next).or(button(page, setText.finish)).click();
+    await expect(verdict(page)).toHaveCount(0);
+  }
+  await button(page, 'Start 5 minutes').click();
+  await question(page);
+  expect((await begun(page)).slice(1)).toEqual([quick('cy-1-2')]);
 });
 
 test('a set of one skill keeps its end and its summary, and that leads back', async ({ page, appUrl }) => {

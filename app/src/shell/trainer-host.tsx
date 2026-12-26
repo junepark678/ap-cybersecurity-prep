@@ -451,7 +451,7 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
   const join = () => { asked.held = true; nav.go('join'); };
   if (fresh) {
     const used = usedMocks(log.lines());
-    return <Welcome state={state} index={index} lines={log.lines()} now={now} programs={programs} asked={asked} sync={backend.sync ?? null}
+    return <Welcome state={state} index={index} lines={log.lines()} choice={then => currentChoice(log.lines(), choices, then, index)} now={now} programs={programs} asked={asked} sync={backend.sync ?? null}
       mocks={finished.filter(attempt => !used.has(attempt)).length} notice={notice}
       // What the page asks about has its answer once goals have arrived, also when it is their arrival that closes the page.
       onSave={async change => { if (!hasPrefs(log.lines())) await log.append(change); }}
@@ -462,7 +462,7 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
           await next!.up.open(nextSet(fold(log.lines(), index), index, log.lines(), choices));
           setVersion(value => value + 1);
         } catch { setFailed('changeFailed'); }
-      } : () => begin(async () => { await save(); await sets.retry(); return sets.start(quick); }))}
+      } : () => begin(async () => { await save(); await sets.retry(); return sets.start(nextSet(fold(log.lines(), index), index, log.lines(), choices, chosen === null ? {} : { minutes: chosen })); }))}
       onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
       onOpen={place => place === 'join' ? join() : nav.go(place)} />;
   }

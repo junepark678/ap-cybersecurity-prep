@@ -24,6 +24,14 @@ describe('the set that is offered next', () => {
     expect(nextSet(state, index, log.lines(), note, { minutes: 20 })).toMatchObject({ minutes: 20, program: 'sat-rw' });
   });
 
+  it('is what is chosen by the end of a set, not what that set began with', () => {
+    const note = memory();
+    expect(nextSet(state, index, log.lines(), note, { after: after({}) })).toEqual({ mode: 'quick', minutes: 2, program: null, skills: [] });
+    keepChoice(note, log.lines(), 5, { program: null, skills: ['cy-3-4', 'bc-u3-chain'] });
+    const then = nextSet(state, index, log.lines(), note, { after: after({}) });
+    expect({ ...then, skills: [...then.skills].sort() }).toEqual({ mode: 'quick', minutes: 2, program: null, skills: ['bc-u3-chain', 'cy-3-4'] });
+  });
+
   it('is another of the same kind after a set, and what was chosen after a placement', () => {
     const note = memory();
     keepChoice(note, log.lines(), 5, { program: 'sat-rw', skills: [] });
