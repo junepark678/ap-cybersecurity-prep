@@ -12,6 +12,7 @@ from apcy.trainer.templates.bc._q622 import (
     graph_value,
     graphs,
     lim,
+    need,
     page,
     row,
     slope_at,
@@ -21,9 +22,10 @@ from apcy.trainer.templates.bc._q622 import (
 def _s09(q) -> str:
     a, b, c = page(
         q,
-        r"For\ small\ \\\(h\ \\neq\ 0\\\),\ \\\(f\((.+?)\ \+\ h\)\ \-\ f\(2\)\ =\ \\frac\{(.+?)h\ \+\ h\^\{2\}\}\{(.+?)\ \+\ h\}\\\)\.\ What\ is\ \\\(f'\(2\)\\\)\?",
+        r"For\ small\ \\\(h\ \\neq\ 0\\\),\ \\\(f\((.+?)\ \+\ h\)\ \-\ f\(2\)\ =\ h\ \+\ \\frac\{(.+?)h\ \+\ h\^\{2\}\}\{(.+?)\ \+\ h\}\\\)\.\ What\ is\ \\\(f'\(2\)\\\)\?",
     )
-    return answer(q, frac(lim(lambda h: (int(b) * h + h * h) / (int(c) + h) / h, 0)))
+    need(int(a) == 2)
+    return answer(q, frac(lim(lambda h: (h + (int(b) * h + h * h) / (int(c) + h)) / h, 0)))
 
 
 def _s11(q) -> str:
@@ -58,6 +60,7 @@ def _s13(q) -> str:
         r"FIGURE (.*)",
         r"What\ is\ \\\(\\lim_\{x\ \\to\ 3\}\ \\frac\{x\ f\(3\)\ \-\ (.+?)\ f\(x\)\}\{x\ \-\ 3\}\\\)\?",
     )
+    need(int(a) == 3)
     return answer(
         q, frac(Fraction(2) - int(b) * Fraction(5)) if "through (3, 2) and (3.4, 4)" in g else "no"
     )

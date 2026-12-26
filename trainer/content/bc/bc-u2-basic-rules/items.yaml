@@ -384,7 +384,6 @@ items:
         feedback: The derivative of \(2^{x}\) is \(2^{x} \ln 2\).
       - id: c
         correct: false
-        trap: exponent-slip
         content:
         - type: paragraph
           text: The exponent is not a whole number.
@@ -510,9 +509,6 @@ items:
       - value: '40'
         feedback: This treats the derivative as \(k \cdot x\).
         trap: exponent-slip
-      - value: '6'
-        feedback: The derivative is \(k x^{k - 1}\).
-        trap: exponent-slip
     explanation:
     - type: paragraph
       text: \(k \cdot 2^{k - 1} = 80\), and \(5 \cdot 16 = 80\).
@@ -551,7 +547,6 @@ items:
       near:
       - value: '0'
         feedback: The derivative of \(f - \frac{x^{2}}{2}\) is \(f' - x\), not \(f'\).
-        trap: rewrite-first
       - value: '1'
         feedback: Follow the line \(y = x\) across all three segments.
     explanation:

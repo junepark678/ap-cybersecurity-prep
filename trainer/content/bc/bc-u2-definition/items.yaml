@@ -328,24 +328,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: For small \(h \neq 0\), \(f(2 + h) - f(2) = \frac{4h + h^{2}}{3 + h}\). What is \(f'(2)\)?
+      text: For small \(h \neq 0\), \(f(2 + h) - f(2) = h + \frac{4h + h^{2}}{3 + h}\). What is \(f'(2)\)?
     answer:
       kind: numeric
       accept:
-      - 4/3
+      - 7/3
       tolerance: '0.001'
       entry: plain
       unit: null
       near:
-      - value: '4'
-        feedback: Divide by \(h\) first, and then keep the bottom \(3 + h\).
+      - value: '5'
+        feedback: 'This drops the bottom: \(3 + h\) goes to 3, not to 1.'
         trap: lost-factor
       - value: '0'
         feedback: This is the limit of the difference, not of the quotient.
         trap: value-for-derivative
     explanation:
     - type: paragraph
-      text: \(\frac{f(2 + h) - f(2)}{h} = \frac{4 + h}{3 + h} \to \frac{4}{3}\).
+      text: \(\frac{f(2 + h) - f(2)}{h} = 1 + \frac{4 + h}{3 + h} \to \frac{7}{3}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -464,22 +464,22 @@ items:
       - '2'
       rows:
       - - \(f'(x)\)
-        - '6'
+        - '7'
         - '9'
       - - \(g'(x)\)
-        - '4'
+        - '3'
         - '5'
     - type: paragraph
       text: What is \(\lim_{h \to 0} \frac{f(1 + 2h) - f(1)}{g(1 + h) - g(1)}\)?
     answer:
       kind: numeric
       accept:
-      - '3'
-      tolerance: null
+      - 14/3
+      tolerance: '0.001'
       entry: plain
       unit: null
       near:
-      - value: 3/2
+      - value: 7/3
         feedback: The top changes input by \(2h\), so it tends to \(2 f'(1) h\).
         trap: lost-factor
       - value: 18/5
@@ -487,7 +487,7 @@ items:
         trap: value-for-derivative
     explanation:
     - type: paragraph
-      text: 'Divide top and bottom by \(h\): \(\frac{2 f''(1)}{g''(1)} = \frac{12}{4}\).'
+      text: 'Divide top and bottom by \(h\): \(\frac{2 f''(1)}{g''(1)} = \frac{14}{3}\).'
     origin:
       kind: authored
       author: sonnet-5.6

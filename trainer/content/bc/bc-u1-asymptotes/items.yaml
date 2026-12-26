@@ -154,7 +154,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: bottom-zero
         content:
         - type: paragraph
           text: \(x = 2\) and \(y = 1\)
@@ -167,11 +166,10 @@ items:
         feedback: The curve climbs beside \(x = 1\) and flattens toward \(y = 2\).
       - id: c
         correct: false
-        trap: wrong-comparison
         content:
         - type: paragraph
-          text: \(x = 1\) and \(y = 0\)
-        feedback: The curve flattens toward the dashed line, not toward the axis.
+          text: \(x = 2\) and \(y = 0\)
+        feedback: The curve climbs beside \(x = 1\), and it flattens toward the dashed line, not the axis.
       - id: d
         correct: false
         content:
@@ -215,7 +213,6 @@ items:
         feedback: There is no limit on the number of crossings.
       - id: c
         correct: false
-        trap: wrong-comparison
         content:
         - type: paragraph
           text: Because \(\sin x\) approaches 0 as \(x \to \infty\).
@@ -275,7 +272,6 @@ items:
         trap: one-end
       - value: '1'
         feedback: The two ends are read apart, not averaged.
-        trap: one-end
     explanation:
     - type: paragraph
       text: For large positive \(x\) the values approach 4.
@@ -400,7 +396,6 @@ items:
         feedback: They are \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\).
       - id: b
         correct: false
-        trap: bottom-zero
         content:
         - type: paragraph
           text: \(f\) is defined at 2.
@@ -435,27 +430,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: How many vertical asymptotes does the graph of \(y = \frac{1}{\ln(x^{2} - 3)}\) have?
+      text: How many vertical asymptotes does the graph of \(y = \frac{1}{\ln((x^{2} - 5)^{2})}\) have?
     answer:
       kind: numeric
       accept:
-      - '2'
+      - '4'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '4'
-        feedback: Near \(x = \pm \sqrt{3}\) the logarithm goes to \(-\infty\), so \(y\) goes to 0 there.
+      - value: '6'
+        feedback: Near \(x = \pm \sqrt{5}\) the logarithm goes to \(-\infty\), so \(y\) goes to 0 there.
         trap: bottom-zero
-      - value: '0'
-        feedback: The logarithm is 0 where \(x^{2} - 3 = 1\).
-        trap: bottom-zero
-      - value: '1'
-        feedback: Both signs of \(x\) work.
+      - value: '2'
+        feedback: '\((x^{2} - 5)^{2} = 1\) means \(x^{2} - 5 = 1\) or \(-1\): both count.'
         trap: one-end
     explanation:
     - type: paragraph
-      text: The bottom is 0 at \(x = \pm 2\). At the ends of the domain, \(\pm \sqrt{3}\), the fraction goes to 0.
+      text: The logarithm is 0 where \(x^{2} = 4\) or 6, which gives four lines. At \(x = \pm \sqrt{5}\) the fraction goes to 0.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -489,8 +481,8 @@ items:
       entry: plain
       unit: null
       near:
-      - value: 23/8
-        feedback: A vertical asymptote at 2 means \(x - 2\) in the bottom, so \(d = -2\).
+      - value: 11/3
+        feedback: This takes \(d = 2\). A vertical asymptote at 2 means \(x - 2\) in the bottom, so \(d = -2\).
         trap: lost-sign
       - value: '3'
         feedback: That is the level approached, not the value at 10.
@@ -576,7 +568,6 @@ items:
         feedback: \(\frac{1}{x} \to \infty\).
       - id: b
         correct: false
-        trap: bottom-zero
         content:
         - type: paragraph
           text: It grows without bound, so \(x = 0\) is a vertical asymptote.

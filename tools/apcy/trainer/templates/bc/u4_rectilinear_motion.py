@@ -924,7 +924,7 @@ def _s15(q) -> str:
         slowest = min(
             mpmath.diff(lambda s: x(t=s, k=0), mpmath.mpf(n) / 100) for n in range(0, 1001)
         )
-    return str(int(mpmath.nint(-slowest)))
+    return f"{float(mpmath.nint(-slowest * 10) / 10):g}"
 
 
 CHECKS = {

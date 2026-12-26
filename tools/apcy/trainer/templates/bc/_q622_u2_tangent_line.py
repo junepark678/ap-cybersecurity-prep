@@ -5,7 +5,18 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, bisect, frac, page, row
+from apcy.trainer.templates.bc._q622 import (
+    Fraction,
+    answer,
+    bisect,
+    frac,
+    lies,
+    need,
+    options_where,
+    page,
+    points,
+    row,
+)
 
 
 def _s07(q) -> str:
@@ -15,6 +26,7 @@ def _s07(q) -> str:
         r"FIGURE (.*)",
         r"What\ is\ \\\(f'\(2\)\\\)\?",
     )
+    need(lies(points(g)[:3], lambda x: x * x / 4 + 1))
     return answer(q, "1" if "(0, 0), (2, 2) and (4, 4)" in g and a == "2" else "no")
 
 
@@ -23,26 +35,36 @@ def _s09(q) -> str:
         q,
         r"The\ table\ gives\ values\ of\ a\ differentiable\ function\ \\\(f\\\)\.",
         r"(TABLE .*)",
-        r"At\ which\ \\\(a\\\)\ does\ the\ tangent\ line\ to\ the\ graph\ of\ \\\(f\\\)\ pass\ through\ the\ origin\?",
+        r"At\ which\ of\ these\ points\ of\ the\ graph\ of\ \\\(f\\\)\ does\ the\ tangent\ line\ pass\ through\ the\ origin\?",
     )
     return answer(
-        q, str(next(a for a in row(t, "f(a)") if row(t, "f(a)")[a] == a * row(t, "f'(a)")[a]))
+        q,
+        options_where(
+            q,
+            lambda o: (lambda a: row(t, "f(a)")[a] == a * row(t, "f'(a)")[a])(
+                int(o.split(",")[0].strip("( "))
+            ),
+        ),
     )
 
 
 def _s10(q) -> str:
     a, b = page(
         q,
-        r"The\ tangent\ lines\ to\ \\\(y\ =\ x\^\{2\}\\\)\ at\ \\\(x\ =\ (.+?)\\\)\ and\ at\ \\\(x\ =\ (.+?)\\\)\ meet\ at\ one\ point\.\ What\ is\ its\ \\\(x\\\)\-coordinate\?",
+        r"The\ tangent\ lines\ to\ \\\(y\ =\ x\^\{2\}\ \+\ x\\\)\ at\ \\\(x\ =\ (.+?)\\\)\ and\ at\ \\\(x\ =\ (.+?)\\\)\ meet\ at\ one\ point\.\ What\ is\ its\ \\\(y\\\)\-coordinate\?",
     )
     return answer(
         q,
         frac(
-            bisect(
-                lambda x: (2 * int(a) * x - int(a) ** 2) - (2 * int(b) * x - int(b) ** 2),
+            (2 * int(a) + 1)
+            * bisect(
+                lambda x: (
+                    ((2 * int(a) + 1) * x - int(a) ** 2) - ((2 * int(b) + 1) * x - int(b) ** 2)
+                ),
                 int(a),
                 int(b),
             )
+            - int(a) ** 2
         ),
     )
 

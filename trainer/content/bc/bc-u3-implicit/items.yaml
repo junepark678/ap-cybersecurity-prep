@@ -322,14 +322,12 @@ items:
       options:
       - id: a
         correct: false
-        trap: solving-slip
         content:
         - type: paragraph
           text: \(x^{2} - y^{2} = 25\)
         feedback: Here \(y' = \frac{x}{y}\).
       - id: b
         correct: false
-        trap: product-rule
         content:
         - type: paragraph
           text: \(x y = 25\)
@@ -389,7 +387,6 @@ items:
         feedback: \(25 + 3 = 28\), so the point is on the curve.
       - id: d
         correct: false
-        trap: point-slip
         content:
         - type: paragraph
           text: \((1, 5)\)
@@ -420,7 +417,7 @@ items:
       options:
       - id: a
         correct: false
-        trap: solving-slip
+        trap: point-slip
         content:
         - type: paragraph
           text: \((1, 2)\)
@@ -488,7 +485,6 @@ items:
         feedback: This swaps the two curves.
       - id: d
         correct: false
-        trap: product-rule
         content:
         - type: paragraph
           text: \(-2\) and \(2\)
@@ -525,14 +521,12 @@ items:
         feedback: It has two branches there.
       - id: b
         correct: false
-        trap: solving-slip
         content:
         - type: paragraph
           text: The slope is \(\frac{0}{0}\), so it equals 1.
         feedback: \(\frac{0}{0}\) has no value.
       - id: c
         correct: false
-        trap: solving-slip
         content:
         - type: paragraph
           text: The slope is 0, since the right side is 0.
@@ -561,24 +555,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: At how many points of the curve \(y^{2} = (x - 1)^{2}(x + 2)\) is the tangent line horizontal?
+      text: At how many points of the curve \(y^{2} = (x^{2} - 1)^{2}(x + 3)\) is the tangent line horizontal?
     answer:
       kind: numeric
       accept:
-      - '2'
+      - '4'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '3'
-        feedback: At \((1, 0)\) both \(y\) and the slope formula's top are 0, and two branches cross with slopes \(\pm \sqrt{3}\).
+      - value: '6'
+        feedback: At \(x = \pm 1\) both \(y\) and the top of the slope formula are 0, and two branches cross with slopes that are not 0.
         trap: solving-slip
-      - value: '1'
-        feedback: At \(x = -1\) there are two points, \(y = \pm 2\).
+      - value: '2'
+        feedback: Each such \(x\) gives two points, \(y\) and \(-y\).
         trap: point-slip
     explanation:
     - type: paragraph
-      text: '\(y'' = \frac{3x^{2} - 3}{2y}\): at \(x = -1\) the two points \(y = \pm 2\); at \(x = 1\) the branches cross.'
+      text: \(y' = \frac{(x^{2} - 1)(5x^{2} + 12x - 1)}{2y}\). The roots of \(5x^{2} + 12x - 1\) give two values of \(x\) with two points each.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -605,13 +599,13 @@ items:
       - - \(g'(u)\)
         - '5'
         - '4'
-        - '1'
+        - '2'
     - type: paragraph
       text: What is \(\frac{dy}{dx}\) at that point?
     answer:
       kind: numeric
       accept:
-      - '-1'
+      - -3/4
       tolerance: null
       entry: plain
       unit: null
@@ -619,12 +613,12 @@ items:
       - value: -1/2
         feedback: \(g'\) is taken at \(y = 3\), not at \(x = 2\).
         trap: point-slip
-      - value: '-3'
-        feedback: Differentiating \(g(y)\) gives \(g'(y) y'\).
+      - value: -5/2
+        feedback: This takes the derivative of \(g(y)\) to be \(g'(y)\). The chain rule gives \(g'(y) y'\).
         trap: chain-factor
     explanation:
     - type: paragraph
-      text: \(y + x y' + g'(y) y' = 0\), so \(y' = -\frac{3}{2 + 1}\).
+      text: \(y + x y' + g'(y) y' = 0\), so \(y' = -\frac{3}{2 + 2}\).
     origin:
       kind: authored
       author: sonnet-5.6

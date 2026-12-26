@@ -35,13 +35,13 @@ def _s06(q) -> str:
 
 
 def _s07(q) -> str:
-    a, t = page(
+    a, b, t = page(
         q,
-        r"Water\ runs\ into\ a\ basin\ at\ \\\((.+?)\\\)\ cubic\ meters\ per\ minute\.\ The\ table\ gives\ the\ area\ \\\(A\(h\)\\\)\ of\ the\ water\ surface,\ in\ square\ meters,\ at\ depth\ \\\(h\\\)\ meters\.",
+        r"Water\ runs\ into\ a\ basin\ at\ \\\((.+?)\\\)\ cubic\ meters\ per\ minute\ and\ leaks\ out\ at\ \\\((.+?)\\\)\ cubic\ meter\ per\ minute\.\ The\ table\ gives\ the\ area\ \\\(A\(h\)\\\)\ of\ the\ water\ surface,\ in\ square\ meters,\ at\ depth\ \\\(h\\\)\ meters\.",
         r"(TABLE .*)",
         r"How\ fast\ is\ the\ depth\ rising\ when\ \\\(h\ =\ 2\\\)\?",
     )
-    return answer(q, frac(Fraction(int(a), int(row(t, "A(h)")[2]))))
+    return answer(q, frac(Fraction(int(a) - int(b), int(row(t, "A(h)")[2]))))
 
 
 def _s08(q) -> str:

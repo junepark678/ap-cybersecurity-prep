@@ -142,7 +142,6 @@ items:
         feedback: A limit looks only at the values around the point.
       - id: b
         correct: false
-        trap: zero-over-zero
         content:
         - type: paragraph
           text: They are one and the same function at every \(x\), since the factor \(x - 3\) cancels in the quotient.
@@ -155,7 +154,6 @@ items:
         feedback: \(f\) is not defined at 3.
       - id: d
         correct: false
-        trap: zero-over-zero
         content:
         - type: paragraph
           text: Both have the value 6 at 3.
@@ -185,14 +183,12 @@ items:
       options:
       - id: a
         correct: false
-        trap: zero-over-zero
         content:
         - type: paragraph
           text: \(\lim_{x \to 2} \frac{x^{2} - 4}{x + 2}\)
         feedback: The top is 0 and the bottom is 4, so the limit is 0.
       - id: b
         correct: false
-        trap: zero-over-zero
         content:
         - type: paragraph
           text: \(\lim_{x \to 2} \frac{x^{2} + 4}{x - 2}\)
@@ -228,25 +224,25 @@ items:
     passage: null
     stem:
     - type: math-display
-      tex: \lim_{x \to -2} \frac{x^{2} - 4}{x - 2}
+      tex: \lim_{x \to -4} \frac{x^{2} - 4}{x - 6}
     - type: paragraph
       text: What is this limit?
     answer:
       kind: numeric
       accept:
-      - '0'
+      - -6/5
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '-4'
-        feedback: Cancelling gives \(x + 2\). At \(-2\) that is 0; \(-4\) is \(x - 2\).
-        trap: zero-over-zero
-      - value: '4'
-        feedback: 'Substitute first: the bottom is not 0 here.'
+      - value: 6/5
+        feedback: The bottom is \(-4 - 6 = -10\), which is negative.
+      - value: '2'
+        feedback: \((-4)^{2}\) is 16, not \(-16\).
+        trap: lost-sign
     explanation:
     - type: paragraph
-      text: The bottom is \(-4\) and the top is 0, so the limit is 0. A zero top alone needs no work.
+      text: 'The bottom is \(-10\), not 0, so substitute: \(\frac{16 - 4}{-10} = -\frac{6}{5}\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -283,7 +279,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: zero-over-zero
         content:
         - type: paragraph
           text: \(\frac{f(x)}{h(x) + 1}\)
@@ -302,7 +297,6 @@ items:
         feedback: The product of the limits is \(0 \cdot 5 = 0\).
       - id: d
         correct: false
-        trap: zero-over-zero
         content:
         - type: paragraph
           text: \(\frac{g(x)}{h(x)}\)
@@ -350,7 +344,6 @@ items:
         feedback: Limits of 0 are allowed in the product rule.
       - id: d
         correct: false
-        trap: terms-not-factors
         content:
         - type: paragraph
           text: 'Nothing is wrong: 0 times any number is 0.'
@@ -373,7 +366,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Suppose that \(\lim_{x \to 0} \frac{f(x)}{x} = 3\).
+      text: Suppose that \(\lim_{x \to 0} \frac{f(x)}{x} = 5\).
     - type: math-display
       tex: \lim_{x \to 0} \frac{x^{2} + f(x)}{f(x) - x}
     - type: paragraph
@@ -381,7 +374,7 @@ items:
     answer:
       kind: numeric
       accept:
-      - 3/2
+      - 5/4
       tolerance: null
       entry: plain
       unit: null
@@ -389,11 +382,11 @@ items:
       - value: '1'
         feedback: 'The \(x\) in the bottom cannot be dropped: it is as large as \(f(x)\).'
         trap: terms-not-factors
-      - value: '-3'
-        feedback: After dividing by \(x\) the bottom goes to \(3 - 1\), not to \(-1\).
+      - value: '-5'
+        feedback: After dividing by \(x\) the bottom goes to \(5 - 1\), not to \(-1\).
     explanation:
     - type: paragraph
-      text: 'Divide the top and the bottom by \(x\): \(\frac{x + \frac{f(x)}{x}}{\frac{f(x)}{x} - 1} \to \frac{3}{3 - 1}\).'
+      text: 'Divide the top and the bottom by \(x\): \(\frac{x + \frac{f(x)}{x}}{\frac{f(x)}{x} - 1} \to \frac{5}{5 - 1}\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -423,15 +416,15 @@ items:
         - '6'
         - '9'
       - - \(B(x)\)
-        - '5'
-        - '-3'
+        - '4'
+        - '-5'
         - '1'
     - type: paragraph
-      text: What is \(\lim_{x \to 2} \frac{p(x)}{q(x)}\)?
+      text: What is \(\lim_{x \to 2} \frac{x p(x)}{q(x)}\)?
     answer:
       kind: numeric
       accept:
-      - '-2'
+      - -12/5
       tolerance: null
       entry: plain
       unit: null
@@ -439,12 +432,14 @@ items:
       - value: '0'
         feedback: '\(p(2) = 0\), but so is \(q(2)\): cancel \(x - 2\) first.'
         trap: zero-over-zero
-      - value: '2'
+      - value: 12/5
         feedback: \(B(2)\) is negative.
         trap: lost-sign
+      - value: -6/5
+        feedback: This is the limit of \(\frac{p}{q}\) alone. The factor \(x\) goes to 2.
     explanation:
     - type: paragraph
-      text: 'Cancel \(x - 2\): the limit is \(\frac{A(2)}{B(2)} = \frac{6}{-3} = -2\).'
+      text: 'Cancel \(x - 2\): the limit is \(2 \cdot \frac{A(2)}{B(2)} = 2 \cdot \frac{6}{-5} = -\frac{12}{5}\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -461,26 +456,26 @@ items:
     passage: null
     stem:
     - type: math-display
-      tex: \lim_{x \to 0^{-}} \frac{\sqrt{x^{4} + 4x^{2}}}{x}
+      tex: \lim_{x \to 0^{-}} \frac{\sqrt{x^{4} + 9x^{2}}}{x}
     - type: paragraph
       text: What is this limit?
     answer:
       kind: numeric
       accept:
-      - '-2'
+      - '-3'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '2'
+      - value: '3'
         feedback: \(\sqrt{x^{2}} = |x|\), which is \(-x\) for \(x < 0\).
         trap: lost-sign
       - value: '0'
-        feedback: \(x^{4}\) is the smaller term near 0; \(4x^{2}\) leads.
+        feedback: \(x^{4}\) is the smaller term near 0; \(9x^{2}\) leads.
         trap: terms-not-factors
     explanation:
     - type: paragraph
-      text: \(\sqrt{x^{4} + 4x^{2}} = |x| \sqrt{x^{2} + 4}\), and \(\frac{|x|}{x} = -1\) on the left. The limit is \(-2\).
+      text: \(\sqrt{x^{4} + 9x^{2}} = |x| \sqrt{x^{2} + 9}\), and \(\frac{|x|}{x} = -1\) on the left. The limit is \(-3\).
     origin:
       kind: authored
       author: sonnet-5.6

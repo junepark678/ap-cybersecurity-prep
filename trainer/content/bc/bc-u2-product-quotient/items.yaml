@@ -140,7 +140,7 @@ items:
       options:
       - id: a
         correct: false
-        trap: factor-derivative
+        trap: derivative-of-each
         content:
         - type: paragraph
           text: \(x = 3\)
@@ -195,14 +195,12 @@ items:
         feedback: These two terms are the large ones.
       - id: b
         correct: false
-        trap: derivative-of-each
         content:
         - type: paragraph
           text: The product of the two changes is the whole change, but only for linear functions.
         feedback: Even for \(f = g = x\) the change of \(x^{2}\) is \(2x\,\Delta x + (\Delta x)^{2}\).
       - id: c
         correct: false
-        trap: quotient-order
         content:
         - type: paragraph
           text: The product rule divides by \(g^{2}\).
@@ -251,7 +249,6 @@ items:
         feedback: A product has a sum and no bottom.
       - id: c
         correct: false
-        trap: bottom-not-squared
         content:
         - type: paragraph
           text: \(\frac{f(x)}{x^{2}}\)
@@ -328,7 +325,6 @@ items:
         trap: factor-derivative
       - value: '0'
         feedback: One term of the derivative has no factor \(x - 1\).
-        trap: derivative-of-each
       - value: '1'
         feedback: That is the product of the derivatives.
         trap: derivative-of-each
@@ -380,7 +376,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(g^{2}\) is positive, so the quotient rises.
+          text: \(g^{2} > 0\), so the quotient rises.
         feedback: The bottom alone decides no sign.
     explanation:
     - type: paragraph
@@ -407,7 +403,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: derivative-of-each
         content:
         - type: paragraph
           text: \(f'(a) = g'(a)\)
@@ -416,11 +411,10 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(f'(a) = g'(a) = 0\)
-        feedback: One way, but not the only one.
+          text: \(\frac{f'(a)}{g'(a)} = \frac{g(a)}{f(a)}\)
+        feedback: 'The cross-multiplying went wrong: \(f'' g = f g''\) puts \(f\) under \(f''\).'
       - id: c
         correct: false
-        trap: quotient-order
         content:
         - type: paragraph
           text: \(f'(a) g'(a) = f(a) g(a)\)
@@ -468,10 +462,8 @@ items:
       near:
       - value: '2'
         feedback: There \(f\) is 0, but the derivative of the product is not.
-        trap: factor-derivative
       - value: '5'
         feedback: There \(g\) is 0, but the derivative of the product is not.
-        trap: factor-derivative
     explanation:
     - type: paragraph
       text: \(f = x - 2\) and \(g = 5 - x\), so \((fg)' = (5 - x) - (x - 2) = 7 - 2x\).
@@ -491,24 +483,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Let \(h = \frac{f}{g}\). It is known that \(h(1) = 3\), \(h'(1) = 1/2\), \(f'(1) = 5\) and \(g'(1) = 1\). What is \(g(1)\)?
+      text: Let \(h = \frac{f}{g}\). It is known that \(h(1) = 3\), \(h'(1) = 1/4\), \(f'(1) = 11\) and \(g'(1) = 2\). What is \(g(1)\)?
     answer:
       kind: numeric
       accept:
-      - '4'
+      - '20'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '10'
-        feedback: \(h'\) is not \(\frac{f'}{g'}\).
-        trap: derivative-of-each
-      - value: '1'
-        feedback: 'Use \(f = h g\): then \(f'' = h'' g + h g''\).'
+      - value: '44'
+        feedback: 'This leaves out the term \(h g''\): \(f'' = h'' g + h g''\).'
+        trap: factor-derivative
+      - value: '68'
+        feedback: \(f = h g\) is a product, so the two terms of \(f'\) are added.
         trap: quotient-order
     explanation:
     - type: paragraph
-      text: \(f = h g\), so \(5 = \frac{1}{2} g + 3 \cdot 1\) and \(g(1) = 4\).
+      text: \(f = h g\), so \(11 = \frac{1}{4} g + 3 \cdot 2\) and \(g(1) = 20\).
     origin:
       kind: authored
       author: sonnet-5.6

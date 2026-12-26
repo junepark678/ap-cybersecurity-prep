@@ -133,7 +133,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: value-not-limit
         content:
         - type: paragraph
           text: \(x = -2\)
@@ -198,7 +197,7 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: 'Only the right-hand limit, \(\lim_{x \to 2^{+}} f(x)\), as about 7: no entry lies to the left of 2.'
+          text: 'Only \(\lim_{x \to 2^{+}} f(x)\), as about 7: no entry is left of 2.'
         feedback: Every input is above 2. The entries only suggest a right-hand limit of 7.
       - id: b
         correct: false
@@ -324,7 +323,6 @@ items:
         feedback: Two different one-sided limits rule out a limit.
       - id: d
         correct: false
-        trap: wrong-side
         content:
         - type: paragraph
           text: The graph rises on both sides of \(x = 3\), so it never settles.
@@ -361,7 +359,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: wrong-side
         content:
         - type: paragraph
           text: It is \(\infty\).
@@ -426,27 +423,27 @@ items:
         - '6.03'
         - '6.3'
     - type: paragraph
-      text: Suppose that \(\lim_{x \to 4} \left(f(x) + kx\right) = 18\) for a constant \(k\). What is the best estimate of \(k\)?
+      text: Suppose that \(\lim_{x \to 4} \left(f(x) + kx\right) = 20\) for a constant \(k\). What is the best estimate of \(k\)?
     answer:
       kind: numeric
       accept:
-      - '3'
+      - 7/2
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: 17/4
+      - value: 19/4
         feedback: This uses \(f(4) = 1\). The limit uses the height the entries head to, 6.
         trap: value-not-limit
-      - value: '12'
-        feedback: \(6 + 4k = 18\) gives \(4k = 12\). Divide by 4.
+      - value: '14'
+        feedback: \(6 + 4k = 20\) gives \(4k = 14\). Divide by 4.
         trap: limit-laws
       - value: '6'
         feedback: This is the limit of \(f\). The question asks for \(k\).
         trap: limit-laws
     explanation:
     - type: paragraph
-      text: The entries put \(\lim_{x \to 4} f(x)\) at 6, whatever \(f(4)\) is. Then \(6 + 4k = 18\), so \(k = 3\).
+      text: The entries put \(\lim_{x \to 4} f(x)\) at 6, whatever \(f(4)\) is. Then \(6 + 4k = 20\), so \(k = \frac{7}{2}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -486,7 +483,6 @@ items:
         trap: value-not-limit
       - value: '1'
         feedback: Check both places where one segment ends and another starts elsewhere, at \(x = -2\) and \(x = 3\).
-        trap: wrong-side
     explanation:
     - type: paragraph
       text: 'The limit fails only where the two sides head to different heights: at \(x = -2\) (2 and 0) and at \(x = 3\) (3 and 1).'
@@ -631,13 +627,11 @@ items:
       near:
       - value: '-2'
         feedback: Set \(5 + c \cdot 1\) equal to \(1 + c \cdot 3\), and keep the signs while collecting \(c\).
-        trap: limit-laws
       - value: 1/2
         feedback: The multiple \(c\) is on \(g\), not on \(f\).
         trap: limit-laws
       - value: '4'
         feedback: This is the size of the jump of \(f\) alone. The jump of \(g\) must cancel it.
-        trap: wrong-side
     explanation:
     - type: paragraph
       text: 'The limit exists when both sides agree: \(5 + c = 1 + 3c\), so \(c = 2\).'
@@ -677,7 +671,6 @@ items:
         feedback: A jump in \(f\) does not decide the quotient. On each side it is large and positive.
       - id: b
         correct: false
-        trap: wrong-side
         content:
         - type: paragraph
           text: One side is \(\infty\) and the other is \(-\infty\).

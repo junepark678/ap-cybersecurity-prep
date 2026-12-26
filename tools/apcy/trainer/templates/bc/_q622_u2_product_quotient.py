@@ -8,15 +8,16 @@ from __future__ import annotations
 from apcy.trainer.templates.bc._q622 import (
     Fraction,
     answer,
-    bisect,
     d,
     frac,
     graph_side,
     graph_value,
     graphs,
-    mpmath,
+    lies,
+    need,
     options_where,
     page,
+    points,
     slope_at,
 )
 
@@ -50,6 +51,7 @@ def _s08(q) -> str:
         q,
         r"\\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\((.+?)\)\ =\ (.+?)\\\)\.\ What\ is\ the\ derivative\ of\ \\\(f\(x\)\ \\cdot\ f\(x\)\\\)\ at\ \\\(x\ =\ 2\\\)\?",
     )
+    need(int(a) == int(b) == 2)
     return answer(q, str(2 * int(v) * int(w)))
 
 
@@ -73,16 +75,11 @@ def _s12(q) -> str:
     return answer(
         q,
         frac(
-            bisect(
-                lambda x: d(
-                    lambda t: (
-                        (t + mpmath.mpf(float(graph_value(graphs(g)["f"], 0))))
-                        * (mpmath.mpf(float(graph_value(graphs(g)["g"], 0))) - t)
-                    ),
-                    x,
-                ),
-                0,
-                5,
+            (lambda m, n, f0, g0: -(m * g0 + f0 * n) / (2 * m * n))(
+                slope_at(graphs(g)["f"], 2),
+                slope_at(graphs(g)["g"], 2),
+                graph_value(graphs(g)["f"], 0),
+                graph_value(graphs(g)["g"], 0),
             )
         ),
     )
@@ -103,6 +100,7 @@ def _s14(q) -> str:
         r"FIGURE (.*)",
         r"At\ which\ marked\ point\ is\ the\ derivative\ of\ \\\(\\frac\{f\(x\)\}\{x\}\\\)\ positive\?",
     )
+    need(lies(points(g), lambda x: (x - 2) ** 2 / 4 + 2))
     return answer(
         q,
         options_where(
@@ -125,6 +123,7 @@ def _s15(q) -> str:
         r"FIGURE (.*)",
         r"On\ which\ of\ these\ intervals\ is\ \\\(\\frac\{1\}\{f\(x\)\}\\\)\ increasing\ throughout\?",
     )
+    need(lies(points(g), lambda x: (x - 3) ** 2 / 2 - 3))
     return answer(
         q,
         options_where(

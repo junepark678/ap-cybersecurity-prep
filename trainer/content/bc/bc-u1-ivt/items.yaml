@@ -379,7 +379,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: outside-range
         content:
         - type: paragraph
           text: \(f(x) = 1.5\)
@@ -392,7 +391,6 @@ items:
         feedback: The graph jumps from 2 to 4.
       - id: c
         correct: false
-        trap: outside-range
         content:
         - type: paragraph
           text: \(f(x) = 4.5\)
@@ -435,21 +433,18 @@ items:
         feedback: The theorem says nothing against values outside the end values.
       - id: b
         correct: false
-        trap: outside-range
         content:
         - type: paragraph
           text: \(f(x) = 2\) for no \(x\) in \((1, 4)\).
         feedback: 2 lies between the end values, so it must be taken.
       - id: c
         correct: false
-        trap: outside-range
         content:
         - type: paragraph
           text: \(f(x) = 3\) for no \(x\) in \((1, 4)\).
         feedback: 3 lies between the end values, so it must be taken.
       - id: d
         correct: false
-        trap: outside-range
         content:
         - type: paragraph
           text: \(f(x) = 2.5\) for no \(x\) in \((1, 4)\).
@@ -479,7 +474,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: more-than-promised
         content:
         - type: paragraph
           text: \(p(x) = x^{5} - x - 1\) is continuous on \([1, 2]\), being a polynomial.
@@ -493,7 +487,6 @@ items:
         feedback: Without continuity a sign change need not give a zero.
       - id: c
         correct: false
-        trap: wrong-level
         content:
         - type: paragraph
           text: \(p'(x) = 5x^{4} - 1\) is positive on \([1, 2]\).
@@ -549,7 +542,7 @@ items:
         feedback: 2 lies between \(-1\) and 5.
       - id: d
         correct: false
-        trap: outside-range
+        trap: wrong-level
         content:
         - type: paragraph
           text: \(f(3) = 0\)
@@ -689,14 +682,12 @@ items:
       options:
       - id: a
         correct: false
-        trap: wrong-level
         content:
         - type: paragraph
           text: There is a \(c\) in \((a, b)\) with \(f'(c) = N\).
         feedback: That concerns slopes, and needs a derivative.
       - id: b
         correct: false
-        trap: more-than-promised
         content:
         - type: paragraph
           text: There is a \(c\) in \((a, b)\) where \(f\) is greatest.
@@ -752,7 +743,7 @@ items:
         - '9'
         - '5'
     - type: paragraph
-      text: On which interval must \(f(g(x)) = 8\) have a solution?
+      text: On which interval must \(f(g(x)) = 4\) have a solution?
     answer:
       kind: choice
       order: shuffle
@@ -763,14 +754,14 @@ items:
         content:
         - type: paragraph
           text: \((2, 3)\)
-        feedback: \(f(g(x))\) runs from 9 to \(f(1) = 7\), which does not surround 8.
+        feedback: \(f(g(x))\) runs from 9 to \(f(1) = 7\), which does not surround 4.
       - id: b
         correct: false
         trap: wrong-level
         content:
         - type: paragraph
           text: \((3, 4)\)
-        feedback: \(f(g(x))\) runs from 7 to 5.
+        feedback: \(f(g(x))\) runs from 7 to 5, which does not surround 4.
       - id: c
         correct: true
         content:
@@ -803,7 +794,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous on \([0, 6]\). The table gives some values. Let \(h(x) = (x - 3) f(x)\).
+      text: \(f\) is continuous on \([0, 6]\). The table gives some values. Let \(h(x) = (x^{2} - 9) f(x)\).
     - type: table
       columns:
       - \(x\)
@@ -828,13 +819,13 @@ items:
       unit: null
       near:
       - value: '2'
-        feedback: These are the zeros of \(f\). The factor \(x - 3\) adds one.
+        feedback: These are the zeros of \(f\). The factor \(x^{2} - 9\) adds one, at \(x = 3\).
         trap: wrong-level
       - value: '1'
         feedback: \(f\) changes sign twice, between 0 and 2 and between 4 and 6.
     explanation:
     - type: paragraph
-      text: \(f\) has a zero in \((0, 2)\) and in \((4, 6)\), and \(h(3) = 0\) besides.
+      text: \(f\) has a zero in \((0, 2)\) and in \((4, 6)\), and \(h(3) = 0\) besides, since \(3^{2} = 9\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -864,7 +855,6 @@ items:
         feedback: The theorem is used on the difference.
       - id: b
         correct: false
-        trap: skipped-continuity
         content:
         - type: paragraph
           text: \(p\) and \(q\) are continuous and increasing, so their graphs must cross.
@@ -878,7 +868,6 @@ items:
         feedback: The theorem does not say at which time.
       - id: d
         correct: false
-        trap: wrong-level
         content:
         - type: paragraph
           text: \(p'\) and \(q'\) differ somewhere, so the swimmers were level.
@@ -908,14 +897,12 @@ items:
       options:
       - id: a
         correct: false
-        trap: skipped-continuity
         content:
         - type: paragraph
           text: \(f\) can take 3 somewhere, after a short rise.
         feedback: A rise from 2 to 3 passes 2.5, which is not an integer.
       - id: b
         correct: false
-        trap: more-than-promised
         content:
         - type: paragraph
           text: \(f(9) = 9\)
@@ -962,7 +949,6 @@ items:
       near:
       - value: 5/4
         feedback: This is the midpoint of \([1, 1.5]\), where \(f\) does not change sign.
-        trap: wrong-level
       - value: 3/2
         feedback: This is the middle of \([1, 2]\), which is not the shortest.
       - value: 7/4
@@ -985,36 +971,37 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous on \([0, 4]\), with the values in the table.
+      text: \(f\) is continuous on \([0, 6]\), with the values in the table.
     - type: table
       columns:
       - \(x\)
       - '0'
-      - '2'
-      - '4'
+      - '3'
+      - '6'
       rows:
       - - \(f(x)\)
-        - '1'
         - '8'
-        - '3'
+        - '25'
+        - '11'
     - type: paragraph
-      text: For how many integers \(k\) does the theorem guarantee at least two solutions of \(f(x) = k\)?
+      text: For how many integers \(k\) does the theorem guarantee at least two solutions of \(f(x) = k\) in \((0, 6)\)?
     answer:
       kind: numeric
       accept:
-      - '4'
+      - '13'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '6'
-        feedback: These are the integers between \(f(0)\) and \(f(2)\). The value must also be passed on the way down.
+      - value: '16'
+        feedback: These are the integers between \(f(0)\) and \(f(3)\). The value must also be passed on the way down.
         trap: outside-range
-      - value: '2'
-        feedback: 'The overlap runs from 3 to 8: count 4, 5, 6, 7.'
+      - value: '14'
+        feedback: At \(k = 11\) the way down reaches the value only at the end, \(x = 6\).
+        trap: outside-range
     explanation:
     - type: paragraph
-      text: '\(k\) must lie strictly between 1 and 8 and between 3 and 8: \(k = 4, 5, 6, 7\).'
+      text: '\(k\) must lie strictly between 8 and 25 and between 11 and 25: \(k = 12, \ldots, 24\), which is 13 integers.'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1044,7 +1031,6 @@ items:
         feedback: Nothing is known at the ends themselves.
       - id: b
         correct: false
-        trap: wrong-level
         content:
         - type: paragraph
           text: It needs a derivative, which is not given.
@@ -1109,7 +1095,6 @@ items:
         feedback: The theorem on all of \([0, 4]\) needs continuity on all of it.
       - id: c
         correct: false
-        trap: outside-range
         content:
         - type: paragraph
           text: The value 2 is not between \(f(0)\) and \(f(4)\).
@@ -1238,7 +1223,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous and its only zeros are at \(x = -2\), 1 and 4. Also \(f(0) = -3\), \(f(2) = 5\) and \(f(5) = 1\). How many of \(f(-1)\), \(f(3)\) and \(f(4.5)\) are positive?
+      text: \(f\) is continuous and its only zeros are at \(x = -5\), 1 and 4. Also \(f(0) = -3\), \(f(2.5) = 7\) and \(f(5) = 1\). How many of \(f(-1)\), \(f(3)\) and \(f(4.5)\) are positive?
     answer:
       kind: numeric
       accept:
@@ -1271,24 +1256,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous, \(f(1) = 2\) and \(f(4) = 36\). For how many integers \(k\) does the theorem guarantee a solution of \(f(x) = kx\) in \((1, 4)\)?
+      text: \(f\) is continuous, \(f(1) = 2\) and \(f(4) = 40\). For how many integers \(k\) does the theorem guarantee a solution of \(f(x) = kx\) in \((1, 4)\)?
     answer:
       kind: numeric
       accept:
-      - '6'
+      - '7'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '33'
+      - value: '37'
         feedback: These are the integers between \(f(1)\) and \(f(4)\). The right side \(kx\) changes with \(x\).
         trap: wrong-level
-      - value: '7'
-        feedback: At \(k = 2\) and \(k = 9\) the solution is at an end, not inside.
+      - value: '8'
+        feedback: At \(k = 2\) the solution is at \(x = 1\), an end, not inside.
         trap: outside-range
     explanation:
     - type: paragraph
-      text: '\(f(x) - kx\) is \(2 - k\) at 1 and \(36 - 4k\) at 4: opposite signs for \(2 < k < 9\).'
+      text: '\(f(x) - kx\) is \(2 - k\) at 1 and \(40 - 4k\) at 4: opposite signs for \(2 < k < 10\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1305,24 +1290,23 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous on \([0, \infty)\), \(f(0) = 10\) and \(\lim_{x \to \infty} f(x) = 2\). For how many integers \(k\) is a solution of \(f(x) = k\) with \(x \ge 0\) guaranteed?
+      text: \(f\) is continuous on \([0, \infty)\), \(f(0) = 10\) and \(\lim_{x \to \infty} f(x) = -2.5\). For how many integers \(k\) is a solution of \(f(x) = k\) with \(x \ge 0\) guaranteed?
     answer:
       kind: numeric
       accept:
-      - '8'
+      - '13'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '7'
+      - value: '12'
         feedback: 10 itself is taken, at \(x = 0\).
         trap: outside-range
-      - value: '9'
-        feedback: 2 is only approached and may never be taken.
-        trap: more-than-promised
+      - value: '10'
+        feedback: 'Values below 0 count too: \(k = -2\), \(-1\) and 0 are reached.'
     explanation:
     - type: paragraph
-      text: \(f\) takes 10 and comes as close to 2 as wanted, so it takes \(3, \ldots, 10\).
+      text: \(f\) takes 10 and comes as close to 2 as wanted, so it takes \(-2, \ldots, 10\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1346,39 +1330,37 @@ items:
       options:
       - id: a
         correct: false
-        trap: wrong-level
         content:
         - type: paragraph
-          text: \(f(2) = 3\) and \(f(4) = 3\)
-        feedback: The values go up past 1 once and down past 1 once.
+          text: \(f(2) = 3\) and \(f(5) = 3\)
+        feedback: The list 0, 3, 2, 3, 0 goes up past 1 once and down past 1 once.
       - id: b
         correct: true
         content:
         - type: paragraph
-          text: \(f(2) = 0\) and \(f(4) = 3\)
+          text: \(f(1) = 3\) and \(f(2) = 0\)
         feedback: The values pass 1 four times.
       - id: c
         correct: false
-        trap: wrong-level
         content:
         - type: paragraph
           text: \(f(1) = 0\) and \(f(5) = 0\)
         feedback: Still only one rise and one fall past 1.
       - id: d
         correct: false
-        trap: wrong-level
         content:
         - type: paragraph
           text: \(f(1) = 1.5\) and \(f(5) = 3\)
         feedback: Again one rise and one fall past 1.
     explanation:
     - type: paragraph
-      text: With \(f(2) = 0\) the list 0, 0, 2, 3, 0 crosses 1 between 0 and 3 several times.
+      text: With \(f(1) = 3\) and \(f(2) = 0\) the list 0, 3, 0, 2, 0 passes 1 four times.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: blind
+      kind: machine
+      hook: bc._q622_u1_ivt:s35
   - id: bc-u1-ivt-s36
     rev: 1
     difficulty: hard
@@ -1482,7 +1464,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: outside-range
         content:
         - type: paragraph
           text: No, since no reading is 50 liters.
@@ -1552,7 +1533,6 @@ items:
       near:
       - value: '1'
         feedback: 'Speed is the size of the velocity: \(-5\) counts as well as 5.'
-        trap: wrong-level
       - value: '2'
         feedback: Check \(v = 5\) and \(v = -5\) in every gap of the table.
     explanation:
@@ -1606,7 +1586,6 @@ items:
         feedback: This is \((12, 20)\). There is a shorter gap with a change of sign.
       - value: '1'
         feedback: Between 4 and 5 both values are negative.
-        trap: outside-range
     explanation:
     - type: paragraph
       text: The sign changes on \((5, 9)\), length 4, and on \((12, 20)\), length 8.

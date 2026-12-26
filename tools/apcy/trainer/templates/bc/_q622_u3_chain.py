@@ -8,14 +8,18 @@ from __future__ import annotations
 from apcy.trainer.templates.bc._q622 import (
     Fraction,
     answer,
+    covers,
     d,
     fn,
     frac,
     graph_value,
     graphs,
+    lies,
     mpmath,
+    need,
     options_where,
     page,
+    points,
     slope_at,
 )
 
@@ -99,6 +103,10 @@ def _s13(q) -> str:
         r"\\\(f\\\)\ has\ period\ (.+?),\ so\ \\\(f\(x\ \+\ 4\)\ =\ f\(x\)\\\)\.\ The\ graph\ shows\ one\ period\.\ What\ is\ the\ derivative\ of\ \\\(f\((.+?)x\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
         r"FIGURE (.*)",
     )
+    need(
+        covers(graphs(g)["f"], 0, int(p))
+        and graph_value(graphs(g)["f"], 0) == graph_value(graphs(g)["f"], int(p))
+    )
     return answer(q, frac(int(m) * slope_at(graphs(g)["f"], (int(m) * int(a)) % int(p))))
 
 
@@ -109,6 +117,7 @@ def _s14(q) -> str:
         r"FIGURE (.*)",
         r"On\ which\ of\ these\ intervals\ is\ \\\(f\(x\)\^\{2\}\\\)\ increasing\ throughout\?",
     )
+    need(lies(points(g), lambda x: (x - 2) ** 2 / 2 - 2))
     return answer(
         q,
         options_where(

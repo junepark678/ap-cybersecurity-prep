@@ -31,21 +31,20 @@ def _s05(q) -> str:
         options_where(
             q,
             lambda t: (
-                (
-                    lambda lo, hi: (
-                        all(
-                            graph_side(graphs(g)["f"], x, s) == graph_value(graphs(g)["f"], x)
-                            for x, s in ((lo, 1), (hi, -1))
-                        )
-                        and not any(
-                            graph_side(graphs(g)["f"], c, -1) != graph_side(graphs(g)["f"], c, 1)
-                            for c in (1, 3)
-                            if lo < c < hi
-                        )
+                lambda lo, one, two, hi, f: (
+                    all(graph_side(f, x, s) is not None for x, s in ((lo, 1), (hi, -1)))
+                    and all(
+                        graph_side(f, c, -1) == graph_value(f, c) == graph_side(f, c, 1)
+                        for c in range(lo + 1, hi)
                     )
-                )(int(t[:2].strip()), int(t.split()[-1]))
-                if re.fullmatch(r"-?\d+ \\le x \\le \d+", t)
-                else False
+                    and (one == "<" or graph_side(f, lo, 1) == graph_value(f, lo))
+                    and (two == "<" or graph_side(f, hi, -1) == graph_value(f, hi))
+                )
+            )(
+                *(lambda m: (int(m[1]), m[2], m[3], int(m[4])))(
+                    re.fullmatch(r"(-?[0-9]+) (<|\\le) x (<|\\le) (-?[0-9]+)", t)
+                ),
+                graphs(g)["f"],
             ),
         ),
     )
@@ -125,12 +124,12 @@ def _s15(q) -> str:
     a, v, b, s, c, t = page(
         q,
         r"The\ function\ \\\(f\\\)\ is\ continuous\ for\ all\ real\ \\\(x\\\),\ and\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\.",
-        r"\\lim_\{x\ \\to\ (.+?)\}\ x\ f\\left\(\\frac\{x\^\{2\}\ \-\ (.+?)\}\{x\ \-\ (.+?)\}\ \-\ (.+?)\\right\)",
+        r"\\lim_\{x\ \\to\ (.+?)\}\ x\ f\\left\(\\frac\{x\^\{2\}\ \-\ (.+?)\}\{x\ \-\ (.+?)\}\ \-\ (.+?)\\right\)\ \+\ x",
         r"What\ is\ this\ limit\?",
     )
     return answer(
         q,
-        str(int(b) * int(v))
+        str(int(b) * int(v) + int(b))
         if lim(lambda x: (x**2 - int(s)) / (x - int(c)) - int(t), int(b)) == int(a)
         or abs(lim(lambda x: (x**2 - int(s)) / (x - int(c)) - int(t), int(b)) - int(a)) < 1e-9
         else "unknown",

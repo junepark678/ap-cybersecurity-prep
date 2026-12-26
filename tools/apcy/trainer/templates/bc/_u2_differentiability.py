@@ -373,11 +373,11 @@ def _s22(q) -> str:
     at, value, asked = page(
         q,
         r"It is known that \\\(f'\((\d+)\) = -?\d+\\\) and \\\(f\(\1\) = (-?\d+)\\\)\.",
-        r"What is \\\(\\lim_\{x \\to (\d+)\} \\left\(f\(x\) \+ x\\right\)\\\)\?",
+        r"What is \\\(\\lim_\{x \\to (\d+)\} \\left\(f\(x\) \+ x f\(x\)\\right\)\\\)\?",
     )
     if at != asked:
         raise ValueError("another point")
-    return str(int(value) + int(asked))
+    return str(int(value) * (1 + int(asked)))
 
 
 def _real_power(base, top: int, bottom: int):
@@ -602,19 +602,21 @@ def _s39(q) -> str:
         r"The graph of \\\(f\\\) has corners at \\\(x = (\d+)\\\), "
         r"\\\((\d+)\\\), \\\((\d+)\\\) and "
         r"\\\((\d+)\\\)\. Let \\\(q\(x\) = \(f\(x\)\)\^\{2\}\\\)\. "
-        r"At how many of these four values "
+        r"At which of these four values "
         r"is \\\(q\\\) differentiable\?",
     )
     pieces = graphs(said)["f"]
-    count = 0
+    smooth = []
     for x in map(Fraction, points):
         left, right = (
             (graph_value(pieces, x + side * NEAR) ** 2 - graph_value(pieces, x) ** 2)
             / (side * NEAR)
             for side in (-1, 1)
         )
-        count += abs(left - right) < Fraction(1, 1000)
-    return str(count)
+        if abs(left - right) < Fraction(1, 1000):
+            smooth.append(x)
+    one, two = smooth
+    return option(q, rf"At \\\(x = {one}\\\) and \\\(x = {two}\\\) only")
 
 
 def _s40(q) -> str:

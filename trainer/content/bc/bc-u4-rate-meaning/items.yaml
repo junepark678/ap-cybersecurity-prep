@@ -596,7 +596,7 @@ items:
       content:
       - type: paragraph
         text: \(t = 1\)
-      feedback: Wheat leaves slowly there, half a liter per day.
+      feedback: Wheat leaves slowly there, half a tonne per day.
     - id: b
       correct: true
       content:
@@ -912,7 +912,6 @@ items:
       feedback: The rate is negative, not the amount.
     - id: b
       correct: false
-      trap: wrong-direction
       content:
       - type: paragraph
         text: \(f'(5) < f'(3)\)
@@ -1113,35 +1112,31 @@ items:
     - '3'
     rows:
     - - \(M(t)\)
-      - '21'
-      - '29'
-      - '34'
+      - '31'
+      - '47'
+      - '70'
     - - \(M'(t)\)
-      - '9'
-      - '6'
-      - '5'
+      - '23'
+      - '16'
+      - '13'
   - type: paragraph
-    text: At the rate it has at \(t = 2\), how many hours does the culture take to gain 2 grams?
+    text: At the rate it has at \(t = 2\), how many hours does the culture take to gain 34 grams?
   answer:
     kind: numeric
     accept:
-    - '8'
+    - '51'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: 1/3
-      feedback: This is the time in days. Multiply by 24.
+    - value: '17/8'
+      feedback: 'This is the time in days. Multiply by 24.'
       trap: wrong-unit
-    - value: '48'
-      feedback: 'This takes 1 day for each gram: \(2 \cdot 24\). The rate is 6 grams per day.'
-      trap: amount-for-rate
-    - value: '3'
-      feedback: This is how many times 2 grams fit into a day's growth, not a number of hours.
-      trap: wrong-unit
+    - value: '816'
+      feedback: 'This takes 1 day for each gram: \(34 \cdot 24\). The rate is 16 grams per day.'
   explanation:
   - type: paragraph
-    text: At \(t = 2\) the rate is 6 grams per day. Two grams take \(\frac{2}{6}\) of a day, which is 8 hours.
+    text: At \(t = 2\) the rate is 16 grams per day. Gaining 34 grams takes \(\frac{34}{16}\) of a day, which is 51 hours.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1171,7 +1166,7 @@ items:
       content:
       - type: paragraph
         text: \(V'(500) = -8\)
-      feedback: 500 is an mass in kilograms, not a time.
+      feedback: 500 is a mass in kilograms, not a time.
     - id: b
       correct: false
       trap: amount-for-rate
@@ -1301,25 +1296,27 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A workshop's revenue is \(R(n)\) dollars after it has made \(n\) lamps, and \(n(t)\) lamps have been made by hour \(t\). It is known that \(n(5) = 40\), \(n'(5) = 6\), \(R'(5) = 20\) and \(R'(40) = 12\).
+    text: A workshop's revenue is \(R(n)\) dollars after it has made \(n\) lamps, and \(n(t)\) lamps have been made by hour \(t\). It also spends 25 dollars every hour. It is known that \(n(5) = 40\), \(n'(5) = 6\), \(R'(5) = 20\) and \(R'(40) = 12\).
   - type: paragraph
-    text: At what rate, in dollars per hour, is the revenue rising at \(t = 5\)?
+    text: At what rate, in dollars per hour, is its profit rising at \(t = 5\)?
   answer:
     kind: numeric
     accept:
-    - '72'
+    - '47'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '120'
-      feedback: This is \(R'(5) \cdot n'(5)\). The input of \(R\) is a number of lamps, and at hour 5 that number is 40.
+    - value: '95'
+      feedback: 'This is \(R''(5) \cdot n''(5) - 25\). The input of \(R\) is a number of lamps, and at hour 5 that number is 40.'
       trap: wrong-unit
-    - value: '12'
-      feedback: This is in dollars per lamp. Multiply by the lamps per hour.
+    - value: '72'
+      feedback: 'This is how fast the revenue rises. Take away the 25 dollars spent each hour.'
+    - value: '-13'
+      feedback: '\(R''(40)\) is in dollars per lamp. Multiply by the lamps per hour before taking away 25.'
       trap: wrong-unit
-    - value: '480'
-      feedback: This is \(R'(40) \cdot n(5)\), with the number of lamps for their rate.
+    - value: '455'
+      feedback: 'This is \(R''(40) \cdot n(5) - 25\), with the number of lamps for their rate.'
       trap: amount-for-rate
   explanation:
   - type: paragraph
@@ -1410,7 +1407,7 @@ items:
       content:
       - type: paragraph
         text: '\(C''(6) > C''(2)\): handling 6 million requests takes more energy in all than handling 2 million.'
-      feedback: That compares total energys, not the rates.
+      feedback: That compares total amounts of energy, not the rates.
     - id: b
       correct: true
       content:
@@ -1419,14 +1416,12 @@ items:
       feedback: The graph is steeper at 6, and the slope is the energy per million requests.
     - id: c
       correct: false
-      trap: wrong-direction
       content:
       - type: paragraph
         text: '\(C''(2) > C''(6)\): the first requests take the most energy each.'
       feedback: The graph is flatter at 2.
     - id: d
       correct: false
-      trap: wrong-direction
       content:
       - type: paragraph
         text: '\(C''(6) = C''(2)\): the energy rises in both places.'
@@ -1485,7 +1480,6 @@ items:
       feedback: The slope of \(R\) is about the rate, not the amount.
     - id: d
       correct: false
-      trap: wrong-unit
       content:
       - type: paragraph
         text: Cars are entering at 3 cars per minute, and the entry rate is rising.
@@ -1532,7 +1526,6 @@ items:
       feedback: This turns the unit of \(f'(p)\) upside down.
     - id: c
       correct: false
-      trap: amount-for-rate
       content:
       - type: paragraph
         text: Tickets
@@ -1581,7 +1574,7 @@ items:
       content:
       - type: paragraph
         text: At week 7 the colony will be exactly 3 percent larger than it was at week 6, no more and no less.
-      feedback: The value holds at one instant. The rate can change over the year.
+      feedback: The value holds at one instant. The rate can change over the week.
     - id: c
       correct: true
       content:
@@ -1784,7 +1777,6 @@ items:
     near:
     - value: '100'
       feedback: This is the yearly gain in members, not the change per branch.
-      trap: amount-for-rate
     - value: '7.5'
       feedback: 'The sign matters: the average is falling.'
       trap: wrong-direction
@@ -1905,7 +1897,6 @@ items:
       feedback: 30 is a rate. The amount by then is near 270 kilograms.
     - id: d
       correct: false
-      trap: amount-for-rate
       content:
       - type: paragraph
         text: The rate of moving ore is rising by about 30 kilograms per minute each minute.
@@ -1964,7 +1955,6 @@ items:
       feedback: The rates \(P'\) are 200 for A and 80 for B.
     - id: c
       correct: false
-      trap: wrong-unit
       content:
       - type: paragraph
         text: Channel B adds more subscribers each month, and channel A grows by a larger percent.
@@ -2023,7 +2013,6 @@ items:
       feedback: A zero rate on the whole interval keeps the temperature the same.
     - id: d
       correct: false
-      trap: amount-for-rate
       content:
       - type: paragraph
         text: \(h''(t) = 0\) for all \(t\) with \(3 < t < 5\).

@@ -598,7 +598,6 @@ items:
       feedback: The filled point is off the line, so the graph is not continuous.
     - id: d
       correct: false
-      trap: by-appearance
       content:
       - type: paragraph
         text: \(x = 3\)
@@ -635,7 +634,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: one-side
       content:
       - type: paragraph
         text: At \(x = -1\) only
@@ -648,14 +646,12 @@ items:
       feedback: The parabola arrives at 1 with slope 2 and the segment leaves with slope 2.
     - id: c
       correct: false
-      trap: by-appearance
       content:
       - type: paragraph
         text: At \(x = 2\) only
       feedback: At 2 the slopes of the two segments differ. At 1 the parabola's slope matches the segment.
     - id: d
       correct: false
-      trap: continuity-skipped
       content:
       - type: paragraph
         text: At \(x = 1\) and \(x = 2\)
@@ -708,7 +704,6 @@ items:
       feedback: At 1 the two sides agree. At 3 they differ, 0 and 2.
     - id: c
       correct: false
-      trap: assumed-more
       content:
       - type: paragraph
         text: At neither of them
@@ -760,7 +755,6 @@ items:
       feedback: The corner is on the graph of \(f'\), not on the graph of \(f\).
     - id: b
       correct: false
-      trap: assumed-more
       content:
       - type: paragraph
         text: Both \(f\) and \(f'\) are differentiable there.
@@ -773,7 +767,6 @@ items:
       feedback: \(f'(2) = 1\) exists, and \(f'\) has a corner at 2.
     - id: d
       correct: false
-      trap: by-appearance
       content:
       - type: paragraph
         text: \(f\) is not continuous there.
@@ -832,7 +825,6 @@ items:
       feedback: The two segments approach the same point, but the value is elsewhere.
     - id: d
       correct: false
-      trap: assumed-more
       content:
       - type: paragraph
         text: None of them
@@ -876,10 +868,8 @@ items:
       trap: by-appearance
     - value: '2'
       feedback: These are the places where \(f\) crosses the axis. The corners of \(f\) remain corners of \(g\).
-      trap: one-side
     - value: '4'
       feedback: 'Count the corner at \(x = -2\) as well: \(g\) has one there too.'
-      trap: by-appearance
   explanation:
   - type: paragraph
     text: \(g\) has a corner where \(f\) crosses the axis, at \(x = -3\) and \(x = -1\), and keeps the corners of \(f\) at \(x = -2\), 0 and 2. That makes 5.
@@ -976,7 +966,6 @@ items:
       trap: one-side
     - value: '1'
       feedback: This is the size of \(f(3)\), or the slope with its sign lost. The graph falls on the left.
-      trap: by-appearance
   explanation:
   - type: paragraph
     text: 'The quotient for \(h < 0\) is the slope of the segment left of 3, which falls 3 over a run of 3: \(-1\).'
@@ -1055,23 +1044,22 @@ items:
   - type: paragraph
     text: It is known that \(f'(4) = 7\) and \(f(4) = -3\).
   - type: paragraph
-    text: What is \(\lim_{x \to 4} \left(f(x) + x\right)\)?
+    text: What is \(\lim_{x \to 4} \left(f(x) + x f(x)\right)\)?
   answer:
     kind: numeric
     accept:
-    - '1'
+    - '-15'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '11'
-      feedback: This takes the slope 7 as the limit of \(f\). The limit of \(f\) is its value, \(-3\), because \(f\) is continuous there.
+    - value: '35'
+      feedback: 'This takes the slope 7 as the limit of \(f\). The limit of \(f\) is its value, \(-3\), because \(f\) is continuous there.'
       trap: assumed-more
-    - value: '4'
-      feedback: This takes the limit of \(f\) to be 0. A limit of 0 belongs to \(f(x) - f(4)\), not to \(f(x)\).
-      trap: continuity-skipped
-    - value: '-3'
-      feedback: This is the limit of \(f\) alone. Add the limit of \(x\), which is 4.
+    - value: '0'
+      feedback: 'This takes the limit of \(f\) to be 0. A limit of 0 belongs to \(f(x) - f(4)\), not to \(f(x)\).'
+    - value: '-12'
+      feedback: 'This is the limit of \(x f(x)\) alone. Add the limit of \(f(x)\).'
   explanation:
   - type: paragraph
     text: A function with a derivative at 4 is continuous there, so \(\lim_{x \to 4} f(x) = f(4) = -3\). The limit of the sum is \(-3 + 4 = 1\).
@@ -1107,7 +1095,6 @@ items:
       feedback: The values agree, but \(e^{0} = 1\) is the slope on the left and \(-\sin 0 = 0\) on the right.
     - id: b
       correct: false
-      trap: assumed-more
       content:
       - type: paragraph
         text: It is differentiable but not continuous.
@@ -1216,7 +1203,7 @@ items:
       feedback: The slopes are large and negative on the left, large and positive on the right.
     - id: c
       correct: false
-      trap: assumed-more
+      trap: by-appearance
       content:
       - type: paragraph
         text: A corner with slopes \(-1\) and 1
@@ -1280,7 +1267,6 @@ items:
       feedback: A corner is a place without a jump.
     - id: d
       correct: false
-      trap: continuity-skipped
       content:
       - type: paragraph
         text: \(f(1)\) is not defined.
@@ -1331,7 +1317,6 @@ items:
       feedback: A smooth graph can have a least value too.
     - id: c
       correct: false
-      trap: continuity-skipped
       content:
       - type: paragraph
         text: \(f\) is not continuous at \(x = 2\).
@@ -1361,29 +1346,27 @@ items:
   passage: null
   stem:
   - type: math-display
-    tex: f(x) = \begin{cases} ax + b & x \le 1 \\ x^{3} & x > 1 \end{cases}
+    tex: f(x) = \begin{cases} ax + b & x \le 2 \\ x^{3} & x > 2 \end{cases}
   - type: paragraph
-    text: The function \(f\) is differentiable at \(x = 1\). What is \(b\)?
+    text: The function \(f\) is differentiable at \(x = 2\). What is \(b\)?
   answer:
     kind: numeric
     accept:
-    - '-2'
+    - '-16'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '1'
-      feedback: 'This takes \(b\) to be the value \(1^{3}\). The line must also carry the term \(ax\): \(a + b = 1\).'
+    - value: '8'
+      feedback: 'This takes \(b\) to be the value \(2^{3}\). The line must also carry the term \(ax\): \(2a + b = 8\).'
       trap: continuity-skipped
-    - value: '3'
-      feedback: That is \(a\). Now use \(a + b = 1\).
-      trap: continuity-skipped
-    - value: '2'
-      feedback: \(a + b = 1\) with \(a = 3\) gives a negative \(b\).
-      trap: one-side
+    - value: '12'
+      feedback: 'That is \(a\). Now use \(2a + b = 8\).'
+    - value: '-4'
+      feedback: 'This uses \(a + b = 8\). The line at \(x = 2\) has the value \(2a + b\).'
   explanation:
   - type: paragraph
-    text: The slopes agree when \(a = 3\), and the values agree when \(a + b = 1\), so \(b = -2\).
+    text: The slopes agree when \(a = 3 \cdot 2^{2} = 12\), and the values agree when \(2a + b = 8\), so \(b = -16\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1451,26 +1434,26 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Let \(f(x) = (x^{2} - 4)^{\frac{1}{3}}\).
+    text: Let \(f(x) = ((x - 1)^{3} (x^{2} - 16)(x^{2} - 49))^{\frac{1}{3}}\).
   - type: paragraph
     text: At how many values of \(x\) is \(f\) not differentiable?
   answer:
     kind: numeric
     accept:
-    - '2'
+    - '4'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '1'
-      feedback: The inside \(x^{2} - 4\) is 0 at two values of \(x\).
-      trap: one-side
+    - value: '5'
+      feedback: 'This counts \(x = 1\) too. The factor \((x - 1)^{3}\) leaves the cube root as \(x - 1\), so \(f\) is smooth there.'
+      trap: by-appearance
     - value: '0'
-      feedback: A cube root is defined everywhere, but its slope grows without bound where the inside is 0.
+      feedback: 'A cube root is defined everywhere, but its slope grows without bound where a single factor inside is 0.'
       trap: by-appearance
   explanation:
   - type: paragraph
-    text: A cube root has a vertical tangent line where its inside crosses 0 with a nonzero slope. That happens at \(x = -2\) and \(x = 2\).
+    text: At \(x = \pm 4\) and \(x = \pm 7\) one factor inside is 0 and the slope grows without bound. At \(x = 1\) the cube of \(x - 1\) comes out of the root, and \(f\) stays differentiable.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1593,7 +1576,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Let \(m(x)\) be the larger of \(x^{3}\) and \(3x - 2\).
+    text: Let \(m(x)\) be the larger of \(x^{3}\) and \(12x - 16\).
   - type: paragraph
     text: At how many values of \(x\) is \(m\) not differentiable?
   answer:
@@ -1605,14 +1588,12 @@ items:
     unit: null
     near:
     - value: '2'
-      feedback: The graphs meet at \(x = 1\) and \(x = -2\), but at 1 they touch with equal slopes.
+      feedback: The graphs meet at \(x = 2\) and \(x = -4\), but at 2 they touch with equal slopes.
       trap: by-appearance
     - value: '0'
-      feedback: At \(x = -2\) the slopes are 12 and 3, and \(m\) passes from one graph to the other.
-      trap: continuity-skipped
+      feedback: At \(x = -4\) the slopes are 48 and 12, and \(m\) passes from one graph to the other.
     - value: '3'
       feedback: The two graphs meet at only two values of \(x\).
-      trap: assumed-more
   explanation:
   - type: paragraph
     text: \(x^{3} - 3x + 2 = (x - 1)^{2}(x + 2)\). At \(x = -2\) the larger function changes, with slopes 3 and 12. At \(x = 1\) the line only touches the cubic, so \(m\) stays smooth.
@@ -1654,14 +1635,12 @@ items:
       feedback: The product rule does not apply, and the definition still gives a limit.
     - id: c
       correct: false
-      trap: assumed-more
       content:
       - type: paragraph
         text: It is 0.
       feedback: The factor \(x - 2\) is 0 at 2, but the derivative of \(x - 2\) is 1.
     - id: d
       correct: false
-      trap: continuity-skipped
       content:
       - type: paragraph
         text: It cannot be found without a formula for \(g\).
@@ -1694,7 +1673,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: assumed-more
       content:
       - type: paragraph
         text: Exactly when \(g(0) = 0\)
@@ -1818,7 +1796,6 @@ items:
       feedback: At \(p = 1\) the slopes are 0 and 1.
     - id: d
       correct: false
-      trap: assumed-more
       content:
       - type: paragraph
         text: \(p \ge 2\) only
@@ -1898,24 +1875,36 @@ items:
     long_description: 'The graph of f is made of straight segments: from (0, 1) to (1, 0), closed at its left end; from (1, 0) to (3, 2); from (3, 2) to (5, 0); from (5, 0) to (6, 3); from (6, 3) to (7, 2), closed at its right end.'
     caption: The graph of f.
   - type: paragraph
-    text: The graph of \(f\) has corners at \(x = 1\), \(3\), \(5\) and \(6\). Let \(q(x) = (f(x))^{2}\). At how many of these four values is \(q\) differentiable?
+    text: The graph of \(f\) has corners at \(x = 1\), \(3\), \(5\) and \(6\). Let \(q(x) = (f(x))^{2}\). At which of these four values is \(q\) differentiable?
   answer:
-    kind: numeric
-    accept:
-    - '2'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '0'
-      feedback: Where \(f = 0\) the slope of \(q\) is \(2 f f' = 0\) from both sides.
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(x = 1\) and \(x = 5\) only
+      feedback: 'There \(f = 0\), so both one-sided slopes \(2 f f''\) of \(q\) are 0.'
+    - id: b
+      correct: false
       trap: by-appearance
-    - value: '4'
-      feedback: Where \(f \ne 0\) the two slopes \(2 f f'\) still differ.
-      trap: assumed-more
-    - value: '1'
-      feedback: Both corners on the axis give a smooth \(q\).
-      trap: one-side
+      content:
+      - type: paragraph
+        text: At \(x = 3\) and \(x = 6\) only
+      feedback: 'This has it the wrong way round: where \(f \ne 0\) the two slopes \(2 f f''\) still differ.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: At none of the four
+      feedback: 'A corner of \(f\) need not stay: where \(f = 0\) the slope of \(q\) is 0 from both sides.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: At all of the four
+      feedback: 'Squaring does not remove a corner where \(f \ne 0\).'
   explanation:
   - type: paragraph
     text: \(q'(x) = 2 f(x) f'(x)\) on each side. At \(x = 1\) and \(x = 5\), \(f = 0\), so both one-sided slopes are 0. At 3 and 6, \(f \ne 0\) and the slopes differ.
@@ -1944,7 +1933,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: continuity-skipped
       content:
       - type: paragraph
         text: \(f\) is not continuous at \(x = 1\).

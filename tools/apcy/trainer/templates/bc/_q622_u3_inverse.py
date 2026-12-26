@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, frac, page
+from apcy.trainer.templates.bc._q622 import Fraction, answer, frac, need, page, points
 
 
 def _s08(q) -> str:
@@ -36,6 +36,7 @@ def _s13(q) -> str:
         q,
         r"\\\(f\\\)\ is\ increasing,\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\(6\)\ =\ (.+?)\\\)\.\ Let\ \\\(h\(x\)\ =\ f\((.+?)x\)\\\)\ and\ let\ \\\(k\\\)\ be\ the\ inverse\ of\ \\\(h\\\)\.\ What\ is\ \\\(k'\(7\)\\\)\?",
     )
+    need(int(a) == 6)
     return answer(q, frac(Fraction(1, int(m) * int(c))) if b == "7" else "no")
 
 
@@ -45,6 +46,11 @@ def _s14(q) -> str:
         r"The\ graph\ of\ the\ decreasing\ function\ \\\(f\\\)\ and\ its\ tangent\ line\ at\ \\\(\(2,\ 3\)\\\),\ dashed,\ are\ shown\.",
         r"FIGURE (.*)",
         r"\\\(g\\\)\ is\ the\ inverse\ of\ \\\(f\\\)\.\ What\ is\ the\ derivative\ of\ \\\(x\ g\(x\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
+    )
+    need(
+        (2, 3) in points(g)[:3]
+        and [y for _, y in points(g)[:3]] == sorted((y for _, y in points(g)[:3]), reverse=True)
+        and [x for x, _ in points(g)[:3]] == sorted({x for x, _ in points(g)[:3]})
     )
     return answer(
         q, frac(2 + int(a) * Fraction(1, -2)) if "(1, 5), (2, 3) and (3, 1)" in g else "no"
@@ -56,6 +62,7 @@ def _s15(q) -> str:
         q,
         r"\\\(f\\\)\ is\ increasing\ with\ inverse\ \\\(g\\\),\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\(1\)\ =\ (.+?)\\\)\.\ What\ is\ the\ derivative\ of\ \\\(g\(x\^\{2\}\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
     )
+    need(int(a) == 1)
     return answer(q, frac(Fraction(2 * int(e), int(c))) if int(e) ** 2 == int(b) else "no")
 
 

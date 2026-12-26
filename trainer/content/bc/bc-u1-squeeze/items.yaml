@@ -161,7 +161,6 @@ items:
       near:
       - value: '2'
         feedback: 2 is where \(x\) goes. The limit is the height where the bounds meet.
-        trap: bounds-do-not-meet
       - value: '0'
         feedback: This is a value of the lower bound at an end.
     explanation:
@@ -305,7 +304,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: bounds-do-not-meet
         content:
         - type: paragraph
           text: The squeeze theorem cannot use constant bounds.
@@ -347,26 +345,25 @@ items:
     passage: null
     stem:
     - type: math-display
-      tex: \lim_{x \to 0} \frac{\arcsin(4x)}{3x}
+      tex: \lim_{x \to 0} \frac{x + \arcsin(4x)}{3x}
     - type: paragraph
       text: What is this limit?
     answer:
       kind: numeric
       accept:
-      - 4/3
+      - 5/3
       tolerance: '0.001'
       entry: plain
       unit: null
       near:
-      - value: 3/4
-        feedback: The quotient is upside down.
-        trap: argument-not-matched
-      - value: 1/3
+      - value: 2/3
         feedback: \(\arcsin(4x)\) behaves like \(4x\), not like \(x\).
         trap: argument-not-matched
+      - value: 4/3
+        feedback: This is the arcsine part alone. The \(x\) on top adds \(\frac{1}{3}\).
     explanation:
     - type: paragraph
-      text: With \(u = \arcsin(4x)\), \(x = \frac{\sin u}{4}\), so the quotient is \(\frac{4}{3} \cdot \frac{u}{\sin u} \to \frac{4}{3}\).
+      text: \(\frac{x}{3x} = \frac{1}{3}\), and with \(u = \arcsin(4x)\) the other part is \(\frac{4}{3} \cdot \frac{u}{\sin u} \to \frac{4}{3}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -404,18 +401,17 @@ items:
         feedback: Only where \(g\) goes to 0 is \(f\) pressed against 3.
       - id: b
         correct: false
-        trap: argument-not-matched
         content:
         - type: paragraph
           text: \(\lim_{x \to 3} f(x) = 1\)
         feedback: This swaps the point and the value.
       - id: c
         correct: false
-        trap: bounds-do-not-meet
+        trap: argument-not-matched
         content:
         - type: paragraph
-          text: \(f(x) = 3\) for all \(x\)
-        feedback: Away from 1 the bound leaves room.
+          text: \(\lim_{x \to 3} f(x) = 3\)
+        feedback: The bound is 0 at 1, not at 3.
       - id: d
         correct: false
         content:
@@ -542,26 +538,26 @@ items:
     passage: null
     stem:
     - type: math-display
-      tex: \lim_{x \to 0} \frac{x^{2} \cos \frac{1}{x} + \sin(6x)}{3x}
+      tex: \lim_{x \to 0} \frac{x^{2} \cos \frac{1}{x} + \sin(6x) + x}{3x}
     - type: paragraph
       text: What is this limit?
     answer:
       kind: numeric
       accept:
-      - '2'
-      tolerance: null
+      - 7/3
+      tolerance: '0.001'
       entry: plain
       unit: null
       near:
-      - value: '6'
+      - value: '7'
         feedback: The bottom is \(3x\), not \(x\).
         trap: argument-not-matched
-      - value: 7/3
+      - value: 8/3
         feedback: \(\frac{x^{2} \cos(1/x)}{3x}\) goes to 0, not to \(\frac{1}{3}\).
         trap: oscillation-misjudged
     explanation:
     - type: paragraph
-      text: 'Split: \(\frac{x}{3} \cos \frac{1}{x} \to 0\) by squeezing and \(\frac{\sin 6x}{3x} \to 2\).'
+      text: 'Split: \(\frac{x}{3} \cos \frac{1}{x} \to 0\) by squeezing, \(\frac{\sin 6x}{3x} \to 2\) and \(\frac{x}{3x} = \frac{1}{3}\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -578,25 +574,24 @@ items:
     passage: null
     stem:
     - type: math-display
-      tex: \lim_{x \to \infty} \frac{6x + \sin x}{2x - \cos x}
+      tex: \lim_{x \to \infty} \frac{15x + \sin x}{\sqrt{9x^{2} + \cos x}}
     - type: paragraph
       text: What is this limit?
     answer:
       kind: numeric
       accept:
-      - '3'
+      - '5'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '6'
-        feedback: The bottom has leading term \(2x\).
-      - value: '0'
-        feedback: Both the top and the bottom grow like \(x\).
-        trap: oscillation-misjudged
+      - value: 5/3
+        feedback: \(\sqrt{9x^{2}}\) is \(3x\), not \(9x\).
+      - value: '15'
+        feedback: The bottom grows like \(3x\) and cannot be dropped.
     explanation:
     - type: paragraph
-      text: 'Divide by \(x\): \(\frac{6 + \sin x / x}{2 - \cos x / x}\), and both small terms are squeezed to 0.'
+      text: 'Divide by \(x > 0\): \(\frac{15 + \sin x / x}{\sqrt{9 + \cos x / x^{2}}}\), and both small terms are squeezed to 0.'
     origin:
       kind: authored
       author: sonnet-5.6

@@ -58,10 +58,10 @@ def _s07(q) -> str:
 def _s10(q) -> str:
     a, b = page(
         q,
-        r"\\lim_\{x\ \\to\ 0\}\ \\frac\{\\arcsin\((.+?)x\)\}\{(.+?)x\}",
+        r"\\lim_\{x\ \\to\ 0\}\ \\frac\{x\ \+\ \\arcsin\((.+?)x\)\}\{(.+?)x\}",
         r"What\ is\ this\ limit\?",
     )
-    return answer(q, lim(lambda x: mpmath.asin(int(a) * x) / (int(b) * x), 0))
+    return answer(q, lim(lambda x: (x + mpmath.asin(int(a) * x)) / (int(b) * x), 0))
 
 
 def _s11(q) -> str:
@@ -77,22 +77,26 @@ def _s11(q) -> str:
 def _s14(q) -> str:
     a, b = page(
         q,
-        r"\\lim_\{x\ \\to\ 0\}\ \\frac\{x\^\{2\}\ \\cos\ \\frac\{1\}\{x\}\ \+\ \\sin\((.+?)x\)\}\{(.+?)x\}",
+        r"\\lim_\{x\ \\to\ 0\}\ \\frac\{x\^\{2\}\ \\cos\ \\frac\{1\}\{x\}\ \+\ \\sin\((.+?)x\)\ \+\ x\}\{(.+?)x\}",
         r"What\ is\ this\ limit\?",
     )
     return answer(
-        q, lim(lambda x: (x**2 * mpmath.cos(1 / x) + mpmath.sin(int(a) * x)) / (int(b) * x), 0)
+        q, lim(lambda x: (x**2 * mpmath.cos(1 / x) + mpmath.sin(int(a) * x) + x) / (int(b) * x), 0)
     )
 
 
 def _s15(q) -> str:
     a, b = page(
         q,
-        r"\\lim_\{x\ \\to\ \\infty\}\ \\frac\{(.+?)x\ \+\ \\sin\ x\}\{(.+?)x\ \-\ \\cos\ x\}",
+        r"\\lim_\{x\ \\to\ \\infty\}\ \\frac\{(.+?)x\ \+\ \\sin\ x\}\{\\sqrt\{(.+?)x\^\{2\}\ \+\ \\cos\ x\}\}",
         r"What\ is\ this\ limit\?",
     )
     return answer(
-        q, lim(lambda x: (int(a) * x + mpmath.sin(x)) / (int(b) * x - mpmath.cos(x)), mpmath.inf)
+        q,
+        lim(
+            lambda x: (int(a) * x + mpmath.sin(x)) / mpmath.sqrt(int(b) * x**2 + mpmath.cos(x)),
+            mpmath.inf,
+        ),
     )
 
 

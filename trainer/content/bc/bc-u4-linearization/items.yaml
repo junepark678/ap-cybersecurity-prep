@@ -448,24 +448,24 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: \(f(2) = 7\), and the tangent line at 2 gives \(f(2.1) \approx 7.5\). What is \(f'(2)\)?
+    text: \(f(2) = 9\), and the tangent line at 2 gives \(f(2.1) \approx 9.6\). What is \(f'(2)\)?
   answer:
     kind: numeric
     accept:
-    - '5'
+    - '6'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '0.5'
+    - value: '0.6'
       feedback: That is the change in \(f\). Divide it by the change in \(x\).
       trap: wrong-step
-    - value: '75'
-      feedback: \(f'(2) \ne \frac{7.5}{0.1}\).
+    - value: '96'
+      feedback: \(f'(2) \ne \frac{9.6}{0.1}\).
       trap: wrong-slope
   explanation:
   - type: paragraph
-    text: \(7 + 0.1 f'(2) = 7.5\).
+    text: \(9 + 0.1 f'(2) = 9.6\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -535,7 +535,7 @@ items:
     text: \(f\) and \(g\) have the same tangent line at \(x = 0\). Near 0 both curve upward.
   - type: figure
     src: figures/bend.svg
-    sha256: 7a1aa8f09f2ff68e46429c775074048aef21e1a15061b6f2ee8603e16cc73fd4
+    sha256: 9e13de58b6b79a595bcf0cb95013cd2d1b5b1e2c1a729407c055510b13c76239
     alt: Two curves through the origin with the same slope.
     long_description: Both curves pass through (0, 0) with slope 1. The graph of g, dashed, bends away from the common tangent line much faster than the graph of f.
     caption: The graphs of f (solid) and g (dashed).

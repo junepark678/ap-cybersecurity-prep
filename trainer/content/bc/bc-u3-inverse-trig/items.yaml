@@ -269,11 +269,11 @@ items:
         feedback: Its derivative is positive.
       - id: b
         correct: false
-        trap: wrong-rule
+        trap: no-inner-derivative
         content:
         - type: paragraph
-          text: \(\arctan x\)
-        feedback: Its derivative is positive.
+          text: \(-\arctan(-x)\)
+        feedback: 'The two minus signs cancel: the slope is positive.'
       - id: c
         correct: false
         trap: no-inner-derivative
@@ -388,11 +388,10 @@ items:
         feedback: The inner derivative is missing, and \((e^{x})^{2} = e^{2x}\).
       - id: d
         correct: false
-        trap: wrong-rule
         content:
         - type: paragraph
-          text: \(\frac{e^{x}}{\sqrt{1 - e^{2x}}}\)
-        feedback: That is the rule for \(\arcsin\).
+          text: \(\frac{1}{1 + x^{2}}\)
+        feedback: This is the slope of \(\arctan\) taken at \(x\), not at \(u = e^{x}\).
     explanation:
     - type: paragraph
       text: Outer rule times inner derivative.
@@ -434,14 +433,14 @@ items:
         trap: wrong-rule
         content:
         - type: paragraph
-          text: Their derivatives are equal.
-        feedback: Then the sum would grow.
+          text: Their derivatives are equal, so the two functions add to a constant.
+        feedback: Equal derivatives make the difference constant, not the sum.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: The sum is 0 at every point.
-        feedback: It is \(\frac{\pi}{2}\).
+          text: Each of the two functions adds a constant amount on the whole interval.
+        feedback: Neither one is constant.
     explanation:
     - type: paragraph
       text: \(\frac{1}{\sqrt{1 - x^{2}}} - \frac{1}{\sqrt{1 - x^{2}}} = 0\).
@@ -507,7 +506,6 @@ items:
         feedback: At 0 the derivative has 0 below.
       - id: b
         correct: false
-        trap: no-inner-derivative
         content:
         - type: paragraph
           text: All \(x\)
@@ -523,8 +521,8 @@ items:
         trap: wrong-rule
         content:
         - type: paragraph
-          text: \(-1 < x < 1\)
-        feedback: The condition is on \(e^{x}\), not on \(x\).
+          text: \(x \le 1\)
+        feedback: This puts the condition of \(\arcsin\) on \(x\), not on \(e^{x}\).
     explanation:
     - type: paragraph
       text: \(f'(x) = \frac{e^{x}}{\sqrt{1 - e^{2x}}}\).
@@ -561,7 +559,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: wrong-rule
         content:
         - type: paragraph
           text: \(\frac{10}{\sqrt{3}}\)

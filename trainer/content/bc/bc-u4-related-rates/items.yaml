@@ -240,7 +240,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Water runs into a basin at \(6\) cubic meters per minute. The table gives the area \(A(h)\) of the water surface, in square meters, at depth \(h\) meters.
+      text: Water runs into a basin at \(6\) cubic meters per minute and leaks out at \(1\) cubic meter per minute. The table gives the area \(A(h)\) of the water surface, in square meters, at depth \(h\) meters.
     - type: table
       columns:
       - \(h\)
@@ -257,20 +257,20 @@ items:
     answer:
       kind: numeric
       accept:
-      - 3/4
+      - 5/8
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: 6/4
-        feedback: The area at \(h = 2\) is 8, not 4.
+      - value: 3/4
+        feedback: The leak takes away 1 cubic meter per minute.
         trap: wrong-relation
-      - value: '48'
+      - value: '40'
         feedback: \(\frac{dV}{dt} = A(h) \frac{dh}{dt}\), so divide.
         trap: wrong-relation
     explanation:
     - type: paragraph
-      text: \(\frac{dh}{dt} = \frac{6}{8}\).
+      text: \(\frac{dV}{dt} = 6 - 1 = 5\), so \(\frac{dh}{dt} = \frac{5}{8}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -321,24 +321,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A searchlight 3 km from a straight shore turns at 2 radians per minute. How fast, in km per minute, does the lit spot move along the shore when the beam makes an angle of \(\frac{\pi}{4}\) with the line from the light to the nearest point of the shore?
+      text: A searchlight 5 km from a straight shore turns at 3 radians per minute. How fast, in km per minute, does the lit spot move along the shore when the beam makes an angle of \(\frac{\pi}{4}\) with the line from the light to the nearest point of the shore?
     answer:
       kind: numeric
       accept:
-      - '12'
+      - '30'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '6'
+      - value: '15'
         feedback: \(\frac{d}{d\theta} \tan\theta = \sec^{2}\theta = 2\) at \(\frac{\pi}{4}\).
         trap: rate-factor-missing
-      - value: '3'
+      - value: '10'
         feedback: The turning rate must multiply.
         trap: rate-factor-missing
     explanation:
     - type: paragraph
-      text: \(x = 3 \tan\theta\), so \(\frac{dx}{dt} = 3 \sec^{2}\theta \cdot 2 = 12\).
+      text: \(x = 5 \tan\theta\), so \(\frac{dx}{dt} = 5 \sec^{2}\theta \cdot 3 = 30\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -446,11 +446,11 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A cone-shaped funnel, point down, is 6 cm high with a top radius of 3 cm. It drains into a cylindrical jar of radius 4 cm. When the water in the funnel is 4 cm deep, its depth falls at 2 cm per second. How fast, in cm per second, does the level in the jar rise?
+      text: A cone-shaped funnel, point down, is 6 cm high with a top radius of 3 cm. It drains into a cylindrical jar of radius 5 cm. When the water in the funnel is 4 cm deep, its depth falls at 2 cm per second. How fast, in cm per second, does the level in the jar rise?
     answer:
       kind: numeric
       accept:
-      - 1/2
+      - 8/25
       tolerance: null
       entry: plain
       unit: null
@@ -458,12 +458,12 @@ items:
       - value: '2'
         feedback: The jar is wider than the water surface in the funnel.
         trap: wrong-relation
-      - value: 9/8
+      - value: 18/25
         feedback: The funnel's water radius at depth 4 is 2, not the top radius 3.
         trap: numbers-before-rates
     explanation:
     - type: paragraph
-      text: The water radius is 2, so the funnel loses \(\pi \cdot 4 \cdot 2 = 8\pi\), and \(16\pi \frac{dh}{dt} = 8\pi\).
+      text: The water radius is 2, so the funnel loses \(\pi \cdot 4 \cdot 2 = 8\pi\), and \(25\pi \frac{dh}{dt} = 8\pi\).
     origin:
       kind: authored
       author: sonnet-5.6

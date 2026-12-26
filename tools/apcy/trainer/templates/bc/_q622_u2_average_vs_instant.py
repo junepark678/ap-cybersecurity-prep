@@ -6,14 +6,18 @@
 from __future__ import annotations
 
 from apcy.trainer.templates.bc._q622 import (
+    Fraction,
     answer,
     bisect,
     d,
     frac,
+    graph_value,
     graphs,
     mpmath,
+    need,
     options_where,
     page,
+    points,
     row,
     slope_at,
 )
@@ -25,6 +29,12 @@ def _s05(q) -> str:
         r"The\ graph\ of\ \\\(f\\\)\ is\ shown\.",
         r"FIGURE (.*)",
         r"Which\ of\ these\ rates\ of\ change\ of\ \\\(f\\\)\ is\ greatest\?",
+    )
+    need(
+        (lambda s: s == sorted(set(s)))(
+            [(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(points(g), points(g)[1:])]
+        )
+        and points(g)[0][0] == 0
     )
     return answer(
         q,
@@ -41,6 +51,7 @@ def _s07(q) -> str:
         r"(TABLE .*)",
         r"What\ is\ the\ best\ estimate\ of\ the\ instantaneous\ rate\ of\ change\ at\ 2\?",
     )
+    need((lambda r: abs(r[-1] - r[-2]) < Fraction(1, 10))(list(row(t, "rate").values())))
     return answer(
         q,
         str(
@@ -56,6 +67,7 @@ def _s08(q) -> str:
         r"FIGURE (.*)",
         r"Both\ have\ the\ same\ average\ rate\ on\ \\\(0\ \\le\ t\ \\le\ 4\\\)\.\ Which\ head\ is\ moving\ faster\ at\ \\\(t\ =\ 3\\\)\?",
     )
+    need(all(graph_value(graphs(g)["p"], x) == graph_value(graphs(g)["q"], x) for x in (0, 4)))
     return answer(
         q,
         (
@@ -67,16 +79,18 @@ def _s08(q) -> str:
 
 
 def _s09(q) -> str:
-    c, a = page(
+    c, a, r = page(
         q,
-        r"Let\ \\\(f\(x\)\ =\ x\^\{2\}\ \-\ (.+?)x\\\)\.\ For\ which\ \\\(b\ >\ (.+?)\\\)\ is\ the\ average\ rate\ of\ change\ of\ \\\(f\\\)\ on\ \\\(\[1,\ b\]\\\)\ equal\ to\ 0\?",
+        r"Let\ \\\(f\(x\)\ =\ x\^\{2\}\ \-\ (.+?)x\\\)\.\ For\ which\ \\\(b\ >\ (.+?)\\\)\ is\ the\ average\ rate\ of\ change\ of\ \\\(f\\\)\ on\ \\\(\[1,\ b\]\\\)\ equal\ to\ (.+?)\?",
     )
     return answer(
         q,
         frac(
             bisect(
-                lambda b: (b * b - int(c) * b) - (int(a) ** 2 - int(c) * int(a)),
-                int(c) / 2,
+                lambda b: (
+                    (b * b - int(c) * b) - (int(a) ** 2 - int(c) * int(a)) - int(r) * (b - int(a))
+                ),
+                int(c),
                 3 * int(c),
             )
         ),
@@ -92,16 +106,19 @@ def _s11(q) -> str:
 
 
 def _s12(q) -> str:
-    a, c = page(
+    a, c, e = page(
         q,
-        r"The\ secant\ line\ to\ \\\(y\ =\ \\frac\{1\}\{x\}\\\)\ through\ the\ points\ with\ \\\(x\ =\ (.+?)\\\)\ and\ \\\(x\ =\ b\\\)\ has\ slope\ \\\(\-\\frac\{1\}\{(.+?)\}\\\)\.",
+        r"The\ secant\ line\ to\ \\\(y\ =\ \\frac\{1\}\{x\^\{2\}\}\\\)\ through\ the\ points\ with\ \\\(x\ =\ (.+?)\\\)\ and\ \\\(x\ =\ b\\\),\ where\ \\\(b\ >\ 0\\\),\ has\ slope\ \\\(\-\\frac\{(.+?)\}\{(.+?)\}\\\)\.",
         r"What\ is\ \\\(b\\\)\?",
     )
     return answer(
         q,
         frac(
             bisect(
-                lambda b: (1 / b - mpmath.mpf(1) / int(a)) / (b - int(a)) + mpmath.mpf(1) / int(c),
+                lambda b: (
+                    (1 / b**2 - mpmath.mpf(1) / int(a) ** 2) / (b - int(a))
+                    + mpmath.mpf(int(c)) / int(e)
+                ),
                 int(a) + mpmath.mpf("0.001"),
                 100,
             )

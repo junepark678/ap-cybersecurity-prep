@@ -448,24 +448,24 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: What is \(\lim_{x \to \infty} \frac{\ln(3x)}{\ln(x^{4} + 1)}\)?
+    text: What is \(\lim_{x \to \infty} \frac{\ln \sqrt{x^{3} + 1}}{\ln(x^{4})}\)?
   answer:
     kind: numeric
     accept:
-    - 1/4
+    - 3/8
     tolerance: null
     entry: plain
     unit: null
     near:
     - value: 3/4
-      feedback: 'The derivative of \(\ln(3x)\) is \(\frac{1}{x}\): the 3 cancels.'
+      feedback: 'The square root gives the factor \(\frac{1}{2}\): \(\ln \sqrt{u} = \frac{1}{2} \ln u\).'
       trap: inner-derivative
     - value: '0'
       feedback: Both logarithms grow without bound.
       trap: form-not-checked
   explanation:
   - type: paragraph
-    text: The quotient of the derivatives is \(\frac{x^{4} + 1}{4x^{4}}\), which tends to \(\frac{1}{4}\).
+    text: The quotient of the derivatives is \(\frac{3x^{2}}{2(x^{3} + 1)} \cdot \frac{x}{4}\), which tends to \(\frac{3}{8}\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -491,7 +491,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Because the top swings forever, so it has no derivative that the rule could use.
+        text: Because the top swings up and down forever, so it has no derivative at all that the rule could use there.
       feedback: \(\cos x\) is differentiable.
     - id: b
       correct: true
@@ -598,16 +598,16 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: \(f\) is differentiable with \(f(2) = 5\) and \(f'(2) = 3\). What is \(\lim_{x \to 2} \frac{x f(2) - 2 f(x)}{x - 2}\)?
+    text: \(f\) is differentiable with \(f(2) = 5\) and \(f'(2) = 7\). What is \(\lim_{x \to 2} \frac{x f(2) - 2 f(x)}{x - 2}\)?
   answer:
     kind: numeric
     accept:
-    - '-1'
+    - '-9'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '-3'
+    - value: '-7'
       feedback: This is \(-f'(2)\) alone. The top has derivative \(f(2) - 2 f'(x)\).
       trap: not-top-and-bottom
     - value: '5'
@@ -615,7 +615,7 @@ items:
       trap: inner-derivative
   explanation:
   - type: paragraph
-    text: 'The form is \(\frac{0}{0}\): the limit is \(f(2) - 2 f''(2) = -1\).'
+    text: 'The form is \(\frac{0}{0}\): the limit is \(f(2) - 2 f''(2) = -9\).'
   origin:
     kind: authored
     author: sonnet-5.6

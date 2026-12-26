@@ -5,7 +5,17 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import answer, d, frac, graph_value, graphs, page, slope_at
+from apcy.trainer.templates.bc._q622 import (
+    answer,
+    d,
+    frac,
+    graph_value,
+    graphs,
+    need,
+    page,
+    re,
+    slope_at,
+)
 
 
 def _s06(q) -> str:
@@ -65,6 +75,10 @@ def _s14(q) -> str:
         r"The\ graph\ shows\ \\\(f\(x\)\ =\ a\ \\sin\(bx\)\\\)\ with\ \\\(b\ >\ 0\\\)\.",
         r"FIGURE (.*)",
         r"What\ is\ the\ (.+?)\ derivative\ of\ \\\(f\\\)\ at\ \\\(x\ =\ 0\\\)\?",
+    )
+    need(
+        re.findall(r"-?[0-9]+|π", g.replace("−", "-"))
+        == ["0", "0", "3", "π", "4", "0", "π", "2", "-3", "3", "π", "4", "0", "π"]
     )
     return answer(q, str(3 * 2**5) if "maximum of 3 at x = π/4" in g and o == "fifth" else "no")
 

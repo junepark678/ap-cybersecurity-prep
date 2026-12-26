@@ -153,7 +153,6 @@ items:
         feedback: The inner rate multiplies the outer one.
       - id: c
         correct: false
-        trap: product-not-composite
         content:
         - type: paragraph
           text: Because \(f(3x) = 3 f(x)\) for every \(f\).
@@ -196,18 +195,16 @@ items:
         feedback: Outer derivative \(\cos(x^{2})\) times inner derivative \(2x\).
       - id: b
         correct: false
-        trap: product-not-composite
         content:
         - type: paragraph
           text: \(\sin^{2} x\)
         feedback: Its derivative is \(2 \sin x \cos x\).
       - id: c
         correct: false
-        trap: product-not-composite
         content:
         - type: paragraph
-          text: \(x^{2} \sin x\)
-        feedback: A product has two terms.
+          text: \(\cos^{2} x\)
+        feedback: Its derivative is \(-2 \cos x \sin x\).
       - id: d
         correct: false
         content:
@@ -255,7 +252,6 @@ items:
         trap: outer-at-x
       - value: '1'
         feedback: This is \(g'(1.5)\) alone.
-        trap: product-not-composite
     explanation:
     - type: paragraph
       text: \(g(1.5) = 2.5\), and \(f'(2.5) \cdot g'(1.5) = 2 \cdot 1\).
@@ -289,7 +285,6 @@ items:
         feedback: The rule needs radians.
       - id: b
         correct: false
-        trap: inside-not-times
         content:
         - type: paragraph
           text: \(\frac{180}{\pi} \cos x^{\circ}\)
@@ -304,8 +299,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(\cos\left(\frac{\pi}{180}\right)\)
-        feedback: The angle stays in the cosine.
+          text: \(\frac{180}{\pi} \cos x\)
+        feedback: The angle stays in degrees, and the factor is upside down.
     explanation:
     - type: paragraph
       text: The inner function \(\frac{\pi x}{180}\) has derivative \(\frac{\pi}{180}\).
@@ -352,8 +347,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(3 \cdot 2^{3x}\)
-        feedback: The base is not \(e\).
+          text: \(3x \cdot 2^{3x - 1}\)
+        feedback: This is the power rule, which is for a variable in the base.
     explanation:
     - type: paragraph
       text: \((b^{u})' = b^{u} \ln b \cdot u'\).
@@ -386,14 +381,12 @@ items:
         feedback: A product with a zero factor.
       - id: b
         correct: false
-        trap: inside-not-times
         content:
         - type: paragraph
           text: Because \(f'(g(2))\) is then 0 as well.
         feedback: \(f'\) at \(g(2)\) can be anything.
       - id: c
         correct: false
-        trap: outer-at-x
         content:
         - type: paragraph
           text: Because \(g(2) = 0\).
@@ -443,7 +436,6 @@ items:
         feedback: \(f'\) is taken at \(x^{2} = 4\), not at 2.
       - id: c
         correct: false
-        trap: inside-not-times
         content:
         - type: paragraph
           text: \(\sqrt{65} + 4\)
@@ -487,7 +479,6 @@ items:
         trap: inner-dropped
       - value: '6'
         feedback: Factors multiply.
-        trap: inside-not-times
       - value: '3'
         feedback: Only the outermost derivative is taken here.
         trap: inner-dropped
@@ -521,7 +512,6 @@ items:
       near:
       - value: '16'
         feedback: This differentiates \(x^{2}\) at 8.
-        trap: outer-at-x
       - value: '4'
         feedback: Differentiating the left side gives \(f'(x^{3}) \cdot 3x^{2}\).
         trap: inner-dropped
@@ -601,7 +591,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: product-not-composite
         content:
         - type: paragraph
           text: \(2 < x < 4\)
@@ -616,8 +605,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(1 < x < 3\)
-        feedback: The sign of the product changes at 2.
+          text: \(2 < x < 3\)
+        feedback: There \(f < 0\) and \(f' > 0\), so \(f^{2}\) falls.
       - id: d
         correct: true
         content:

@@ -9,14 +9,17 @@ from apcy.trainer.templates.bc._q622 import (
     Fraction,
     answer,
     bisect,
+    covers,
     d,
     fn,
     frac,
     graph_value,
     graphs,
     mpmath,
+    need,
     options_where,
     page,
+    points,
     slope_at,
 )
 
@@ -27,6 +30,13 @@ def _s07(q) -> str:
         r"The\ graphs\ of\ \\\(f\\\)\ and\ \\\(g\\\)\ are\ shown\.\ They\ are\ a\ fixed\ distance\ apart\.",
         r"FIGURE (.*)",
         r"What\ is\ \\\(f'\(x\)\ \-\ g'\(x\)\\\)\?",
+    )
+    need(
+        len(points(g)) == 6
+        and all(
+            a[0] == b[0] and abs(a[1] - b[1] - 2) < 1e-9
+            for a, b in zip(points(g)[:3], points(g)[3:])
+        )
     )
     return answer(q, (r"0 at every \(x\)" if "the same parabola 2 units lower" in g else "no"))
 
@@ -97,6 +107,7 @@ def _s14(q) -> str:
         r"FIGURE (.*)",
         r"At\ how\ many\ points\ of\ \\\(0\ <\ x\ <\ 6\\\)\ does\ \\\(f\(x\)\ \-\ \\frac\{x\^\{2\}\}\{2\}\\\)\ have\ a\ horizontal\ tangent\?",
     )
+    need(covers(graphs(g)["f'"], 0, 6))
     return answer(
         q,
         str(

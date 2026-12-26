@@ -345,7 +345,6 @@ items:
       feedback: Crossing does not matter.
     - id: b
       correct: false
-      trap: tangent-or-normal
       content:
       - type: paragraph
         text: A tangent line only has to meet the curve exactly once, and this line does that.
@@ -358,7 +357,6 @@ items:
       feedback: A line with slope 0 need not cross.
     - id: d
       correct: false
-      trap: tangent-or-normal
       content:
       - type: paragraph
         text: It is not a tangent line, since a tangent cannot cross.
@@ -401,24 +399,35 @@ items:
       - '2'
       - '1'
   - type: paragraph
-    text: At which \(a\) does the tangent line to the graph of \(f\) pass through the origin?
+    text: At which of these points of the graph of \(f\) does the tangent line pass through the origin?
   answer:
-    kind: numeric
-    accept:
-    - '3'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '1'
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \((1, 3)\)
       feedback: There the tangent is \(y = 4x - 1\).
-      trap: value-or-intercept
-    - value: '2'
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \((2, 5)\)
       feedback: There the tangent is \(y = 2x + 1\).
-      trap: wrong-point
-    - value: '4'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \((4, 5)\)
       feedback: There the tangent is \(y = x + 1\).
-      trap: wrong-slope
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \((3, 6)\)
+      feedback: There the tangent is \(y = 2x\).
   explanation:
   - type: paragraph
     text: 'The tangent passes through \((0, 0)\) when \(f(a) = a f''(a)\): \(6 = 3 \cdot 2\).'
@@ -438,23 +447,23 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The tangent lines to \(y = x^{2}\) at \(x = -1\) and at \(x = 5\) meet at one point. What is its \(x\)-coordinate?
+    text: The tangent lines to \(y = x^{2} + x\) at \(x = -2\) and at \(x = 6\) meet at one point. What is its \(y\)-coordinate?
   answer:
     kind: numeric
     accept:
-    - '2'
+    - '-10'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '4'
-      feedback: \(-1 + 5\) is twice the answer.
-    - value: '-5'
-      feedback: That is the \(y\)-coordinate.
+    - value: '-12'
+      feedback: 'This leaves out the term \(x\): the slopes are \(2a + 1\).'
+    - value: '2'
+      feedback: That is the \(x\)-coordinate.
       trap: value-or-intercept
   explanation:
   - type: paragraph
-    text: The lines are \(y = -2x - 1\) and \(y = 10x - 25\), which meet at \(x = 2\).
+    text: The lines are \(y = -3x - 4\) and \(y = 13x - 36\), which meet at \((2, -10)\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -478,7 +487,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: tangent-or-normal
       content:
       - type: paragraph
         text: A tangent line must meet the curve twice.
@@ -491,7 +499,6 @@ items:
       feedback: Meeting once says nothing about slope.
     - id: c
       correct: false
-      trap: value-or-intercept
       content:
       - type: paragraph
         text: A tangent line must pass through the origin, which this line does not do at all.
@@ -603,24 +610,24 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Two lines are tangent to both \(y = x^{2}\) and \(y = -x^{2} + 6x - 5\). What is the product of their slopes?
+    text: Two lines are tangent to both \(y = x^{2}\) and \(y = -x^{2} + 10x - 13\). What is the product of their slopes?
   answer:
     kind: numeric
     accept:
-    - '8'
+    - '24'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '6'
-      feedback: This is the sum of the slopes 2 and 4.
+    - value: '10'
+      feedback: This is the sum of the slopes 4 and 6.
       trap: wrong-slope
-    - value: '2'
-      feedback: This multiplies the points of tangency, 1 and 2, not the slopes.
+    - value: '6'
+      feedback: This multiplies the points of tangency, 2 and 3, not the slopes.
       trap: wrong-point
   explanation:
   - type: paragraph
-    text: '\(y = 2ax - a^{2}\) touches the second curve when \(a = 1\) or \(a = 2\): slopes 2 and 4.'
+    text: '\(y = 2ax - a^{2}\) touches the second curve when \(a = 2\) or \(a = 3\): slopes 4 and 6.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -637,23 +644,23 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: \(P\) is the point \((1, -3)\), below the parabola \(y = x^{2}\). What is the sum of the slopes of the two tangent lines through \(P\)?
+    text: \(P\) is the point \((2, -5)\), below the parabola \(y = x^{2}\). What is the sum of the slopes of the two tangent lines through \(P\)?
   answer:
     kind: numeric
     accept:
-    - '4'
+    - '8'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '2'
-      feedback: This is the sum of the points of tangency, \(-1\) and \(3\), not of the slopes.
+    - value: '4'
+      feedback: This is the sum of the points of tangency, \(-1\) and \(5\), not of the slopes.
       trap: wrong-slope
-    - value: '-12'
+    - value: '-20'
       feedback: This is the product of the two slopes.
   explanation:
   - type: paragraph
-    text: The tangent at \(a\) passes through \((1, -4)\) when \(a^{2} - 2a - 3 = 0\), so \(a = -1\) or \(3\). The slopes \(-2\) and \(6\) add to 4.
+    text: The tangent at \(a\) passes through \((2, -5)\) when \(a^{2} - 4a - 5 = 0\), so \(a = -1\) or \(5\). The slopes \(-2\) and \(10\) add to 8.
   origin:
     kind: authored
     author: sonnet-5.6

@@ -49,7 +49,7 @@ def _s09(q) -> str:
 def _s10(q) -> str:
     a, b = page(
         q,
-        r"What\ is\ \\\(\\lim_\{x\ \\to\ \\infty\}\ \\frac\{\\ln\((.+?)x\)\}\{\\ln\(x\^\{(.+?)\}\ \+\ 1\)\}\\\)\?",
+        r"What\ is\ \\\(\\lim_\{x\ \\to\ \\infty\}\ \\frac\{\\ln\ \\sqrt\{x\^\{(.+?)\}\ \+\ 1\}\}\{\\ln\(x\^\{(.+?)\}\)\}\\\)\?",
     )
     return answer(
         q,
@@ -58,8 +58,9 @@ def _s10(q) -> str:
                 int(
                     mpmath.nint(
                         1000
-                        * mpmath.log(int(a) * mpmath.mpf(10) ** 100000)
-                        / mpmath.log(mpmath.mpf(10) ** (100000 * int(b)) + 1)
+                        * mpmath.log(mpmath.mpf(10) ** (100000 * int(a)) + 1)
+                        / 2
+                        / mpmath.log(mpmath.mpf(10) ** (100000 * int(b)))
                     )
                 ),
                 1000,

@@ -16,9 +16,34 @@ from apcy.trainer.templates.bc._depth622 import graphs, page, table
 from apcy.trainer.templates.bc._shared import function_of_x, graph_side, graph_value
 
 __all__ = [
-    "Fraction", "answer", "bisect", "blows", "d", "fn", "frac", "graph_side", "graph_value", "graphs",  # noqa: E501
-    "lim", "mpmath", "options_where", "page", "re", "row", "slope_at", "table", "tables", "tex",
+    "Fraction", "answer", "bisect", "blows", "covers", "d", "fn", "frac", "graph_side", "graph_value", "graphs",  # noqa: E501
+    "lies", "lim", "mpmath", "need", "options_where", "page", "points", "re", "row", "slope_at", "table", "tables", "tex",  # noqa: E501
 ]  # fmt: skip
+
+
+def need(holds: bool) -> None:
+    """Refuse a page whose parts no longer agree with each other."""
+    if not holds:
+        raise ValueError("the parts of the question disagree")
+
+
+def points(said: str) -> list[tuple[float, float]]:
+    """Every point that a figure description names, in order."""
+    number = r"(-?\d+(?:\.\d+)?)"
+    return [
+        (float(x), float(y))
+        for x, y in re.findall(rf"\({number}, {number}\)", said.replace("\u2212", "-"))
+    ]
+
+
+def lies(found: list, curve) -> bool:
+    """Whether every named point is on the curve."""
+    return bool(found) and all(abs(curve(x) - y) < 1e-9 for x, y in found)
+
+
+def covers(pieces: list, low, high) -> bool:
+    """Whether a graph without holes runs from one end to the other."""
+    return min(piece[0] for piece in pieces) == low and max(piece[2] for piece in pieces) == high
 
 
 def fn(tex: str, variable: str = "x"):

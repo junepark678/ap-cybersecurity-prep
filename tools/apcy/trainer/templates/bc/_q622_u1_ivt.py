@@ -5,7 +5,15 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import answer, graph_value, graphs, options_where, page, row
+from apcy.trainer.templates.bc._q622 import (
+    answer,
+    graph_value,
+    graphs,
+    need,
+    options_where,
+    page,
+    row,
+)
 
 
 def _s15(q) -> str:
@@ -15,6 +23,7 @@ def _s15(q) -> str:
         r"FIGURE (.*)",
         r"Here\ \\\(f\(1\)\ =\ 1\\\)\ and\ \\\(f\(5\)\ =\ 5\\\)\.\ Which\ equation\ has\ no\ solution\ in\ \\\(\(1,\ 5\)\\\)\?",
     )
+    need(graph_value(graphs(g, True)["f"], 1) == 1 and graph_value(graphs(g, True)["f"], 5) == 5)
     return answer(
         q,
         options_where(
@@ -45,6 +54,10 @@ def _s19(q) -> str:
         r"FIGURE (.*)",
         r"Which\ value\ does\ \\\(f\\\)\ certainly\ take\ at\ some\ \\\(x\\\)\ in\ \\\(\(2,\ 5\)\\\)\?",
     )
+    need(
+        [graph_value(graphs(g, True)["f"], x) is None for x in (2, 3, 4, 5)]
+        == [False, True, True, False]
+    )
     return answer(
         q,
         options_where(q, lambda t: False)
@@ -53,7 +66,7 @@ def _s19(q) -> str:
             next(
                 v
                 for v in (0, 1, 4, 7)
-                if graph_value(graphs(g)["f"], 2) < v < graph_value(graphs(g)["f"], 5)
+                if graph_value(graphs(g, True)["f"], 2) < v < graph_value(graphs(g, True)["f"], 5)
             )
         ),
     )
@@ -70,15 +83,15 @@ def _s22(q) -> str:
         q,
         options_where(q, lambda o: False)
         if False
-        else next(
-            (
+        else (lambda s: s[0] if len(s) == 1 else "not one")(
+            [
                 rf"\(({a}, {a + 1})\)"
                 for a in (1, 2, 3)
                 if (row(t, "f(x)")[row(t, "g(x)")[a]] - int(k))
                 * (row(t, "f(x)")[row(t, "g(x)")[a + 1]] - int(k))
                 < 0
-            ),
-            "On none of these",
+            ]
+            or ["On none of these"]
         ),
     )
 
@@ -86,7 +99,7 @@ def _s22(q) -> str:
 def _s23(q) -> str:
     c, t = page(
         q,
-        r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ 6\]\\\)\.\ The\ table\ gives\ some\ values\.\ Let\ \\\(h\(x\)\ =\ \(x\ \-\ (.+?)\)\ f\(x\)\\\)\.",
+        r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ 6\]\\\)\.\ The\ table\ gives\ some\ values\.\ Let\ \\\(h\(x\)\ =\ \(x\^\{2\}\ \-\ (.+?)\)\ f\(x\)\\\)\.",
         r"(TABLE .*)",
         r"What\ is\ the\ least\ number\ of\ zeros\ that\ \\\(h\\\)\ can\ have\ on\ \\\(\[0,\ 6\]\\\)\?",
     )
@@ -98,7 +111,7 @@ def _s23(q) -> str:
                 for a, b in zip(list(row(t, "f(x)").values()), list(row(t, "f(x)").values())[1:])
                 if a * b < 0
             )
-            + (0 if int(c) in row(t, "f(x)") and row(t, "f(x)")[int(c)] == 0 else 1)
+            + (0 if row(t, "f(x)").get(int(int(c) ** 0.5)) == 0 else 1)
         ),
     )
 
@@ -106,9 +119,9 @@ def _s23(q) -> str:
 def _s27(q) -> str:
     (t,) = page(
         q,
-        r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ 4\]\\\),\ with\ the\ values\ in\ the\ table\.",
+        r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ 6\]\\\),\ with\ the\ values\ in\ the\ table\.",
         r"(TABLE .*)",
-        r"For\ how\ many\ integers\ \\\(k\\\)\ does\ the\ theorem\ guarantee\ at\ least\ two\ solutions\ of\ \\\(f\(x\)\ =\ k\\\)\?",
+        r"For\ how\ many\ integers\ \\\(k\\\)\ does\ the\ theorem\ guarantee\ at\ least\ two\ solutions\ of\ \\\(f\(x\)\ =\ k\\\)\ in\ \\\(\(0,\ 6\)\\\)\?",
     )
     return answer(
         q,
@@ -116,8 +129,8 @@ def _s27(q) -> str:
             sum(
                 1
                 for k in range(-50, 50)
-                if (row(t, "f(x)")[0] - k) * (row(t, "f(x)")[2] - k) < 0
-                and (row(t, "f(x)")[2] - k) * (row(t, "f(x)")[4] - k) < 0
+                if (row(t, "f(x)")[0] - k) * (row(t, "f(x)")[3] - k) < 0
+                and (row(t, "f(x)")[3] - k) * (row(t, "f(x)")[6] - k) < 0
             )
         ),
     )
@@ -130,6 +143,7 @@ def _s31(q) -> str:
         r"(TABLE .*)",
         r"At\ the\ least,\ at\ how\ many\ values\ of\ \\\(x\\\)\ is\ \\\(f\(x\)\\\)\ equal\ to\ \\\((.+?)\\\)\ or\ to\ the\ opposite\ of\ \\\(2\\\)\?",
     )
+    need(not {int(a), -int(a)} & set(row(t, "f(x)").values()))
     return answer(
         q,
         str(
@@ -146,7 +160,7 @@ def _s31(q) -> str:
 def _s32(q) -> str:
     a, b, c = page(
         q,
-        r"\\\(f\\\)\ is\ continuous\ and\ its\ only\ zeros\ are\ at\ \\\(x\ =\ \-2\\\),\ 1\ and\ 4\.\ Also\ \\\(f\(0\)\ =\ (.+?)\\\),\ \\\(f\(2\)\ =\ (.+?)\\\)\ and\ \\\(f\(5\)\ =\ (.+?)\\\)\.\ How\ many\ of\ \\\(f\(\-1\)\\\),\ \\\(f\(3\)\\\)\ and\ \\\(f\(4\.5\)\\\)\ are\ positive\?",
+        r"\\\(f\\\)\ is\ continuous\ and\ its\ only\ zeros\ are\ at\ \\\(x\ =\ \-5\\\),\ 1\ and\ 4\.\ Also\ \\\(f\(0\)\ =\ (.+?)\\\),\ \\\(f\(2\.5\)\ =\ (.+?)\\\)\ and\ \\\(f\(5\)\ =\ (.+?)\\\)\.\ How\ many\ of\ \\\(f\(\-1\)\\\),\ \\\(f\(3\)\\\)\ and\ \\\(f\(4\.5\)\\\)\ are\ positive\?",
     )
     return answer(q, str(sum(1 for v in (int(a), int(b), int(c)) if v > 0)))
 
@@ -164,7 +178,36 @@ def _s34(q) -> str:
         q,
         r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ \\infty\)\\\),\ \\\(f\(0\)\ =\ (.+?)\\\)\ and\ \\\(\\lim_\{x\ \\to\ \\infty\}\ f\(x\)\ =\ (.+?)\\\)\.\ For\ how\ many\ integers\ \\\(k\\\)\ is\ a\ solution\ of\ \\\(f\(x\)\ =\ k\\\)\ with\ \\\(x\ \\ge\ 0\\\)\ guaranteed\?",
     )
-    return answer(q, str(sum(1 for k in range(-99, 100) if int(b) < k <= int(a))))
+    return answer(q, str(sum(1 for k in range(-99, 100) if float(b) < k <= int(a))))
+
+
+def _s35(q) -> str:
+    page(
+        q,
+        r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ 6\]\\\),\ with\ \\\(f\(0\)\ =\ 0\\\),\ \\\(f\(3\)\ =\ 2\\\)\ and\ \\\(f\(6\)\ =\ 0\\\)\.\ Which\ further\ pair\ of\ values\ guarantees\ at\ least\ three\ solutions\ of\ \\\(f\(x\)\ =\ 1\\\)\?",
+    )
+    return answer(
+        q,
+        options_where(
+            q,
+            lambda o: (lambda v: sum((a - 1) * (b - 1) < 0 for a, b in zip(v, v[1:])) >= 3)(
+                [
+                    y
+                    for _, y in sorted(
+                        {
+                            0: 0,
+                            3: 2,
+                            6: 0,
+                            **{
+                                int(a): float(b)
+                                for a, b in __import__("re").findall(r"f\((\d)\) = ([0-9.]+)", o)
+                            },
+                        }.items()
+                    )
+                ]
+            ),
+        ),
+    )
 
 
 def _s36(q) -> str:
@@ -218,6 +261,7 @@ def _s38(q) -> str:
         r"(TABLE .*)",
         r"What\ is\ the\ least\ number\ of\ times\ at\ which\ the\ speed\ of\ the\ cart\ must\ equal\ (.+?)\ meters\ per\ second\?",
     )
+    need(not {int(s), -int(s)} & set(row(t, "v(t)").values()))
     return answer(
         q,
         str(
@@ -238,6 +282,7 @@ def _s39(q) -> str:
         r"(TABLE .*)",
         r"What\ is\ the\ length\ of\ the\ shortest\ interval\ between\ table\ points\ on\ which\ a\ solution\ of\ \\\(f\(x\)\ =\ (.+?)\\\)\ is\ guaranteed\?",
     )
+    need(int(k) not in row(t, "f(x)").values())
     return answer(
         q,
         str(
@@ -263,6 +308,7 @@ CHECKS = {
     "s32": _s32,
     "s33": _s33,
     "s34": _s34,
+    "s35": _s35,
     "s36": _s36,
     "s37": _s37,
     "s38": _s38,

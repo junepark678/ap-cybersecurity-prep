@@ -228,7 +228,7 @@ items:
         trap: too-few
         content:
         - type: paragraph
-          text: Their difference can be any constant, and only a constant.
+          text: Their difference can only be a constant, the one thing with derivative 0.
         feedback: A term \(mx\) also vanishes after two derivatives.
       - id: c
         correct: false
@@ -321,7 +321,6 @@ items:
         feedback: \(f' = -e^{-x}\) and \(f'' = e^{-x}\).
       - id: d
         correct: false
-        trap: chain-factor
         content:
         - type: paragraph
           text: \(e^{2x}\)
@@ -408,10 +407,9 @@ items:
         feedback: \(2f f'\) is a product of two functions.
       - id: b
         correct: false
-        trap: chain-factor
         content:
         - type: paragraph
-          text: A factor \(f'\), from the chain rule on \(f''\).
+          text: A factor \(f'\), from the chain rule on \(f''\) in \(2 f f''\).
         feedback: The chain rule was used once, for the first derivative.
       - id: c
         correct: false
@@ -424,8 +422,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The term \(2f'\), from the derivative of 2.
-        feedback: A constant factor adds no term.
+          text: A factor \(f'\), from the chain rule on \(f^{2}\) once more.
+        feedback: That factor is already in \(2 f f'\).
     explanation:
     - type: paragraph
       text: \((f^{2})' = 2 f f'\), and then \(2 (f')^{2} + 2 f f''\).
@@ -455,7 +453,6 @@ items:
       near:
       - value: '-24'
         feedback: The inner derivative \(-1\) turns the sign each time, so the signs cancel.
-        trap: chain-factor
       - value: '1'
         feedback: 'Each step also brings down a factor: \(4!\).'
         trap: too-few
@@ -481,7 +478,7 @@ items:
       text: The graph shows \(f'\), the derivative of \(f\).
     - type: figure
       src: figures/product.svg
-      sha256: 15db179a4bd68caf3bf5fdfecade32fb47506a4e7d87c6473de6ed337b58a417
+      sha256: ef8e5b4020b221c330cd12cd9df3ecdbe16cb38f06035bbc42c8f12eaed56c4b
       alt: Height 4 up to x = 2, then a falling segment.
       long_description: 'The graph of d is made of straight segments: from (0, 4) to (2, 4), closed at its left end; from (2, 4) to (6, −4), closed at its right end.'
       caption: The graph of d.
@@ -539,7 +536,6 @@ items:
       near:
       - value: '3'
         feedback: Each derivative brings out a factor \(b = 2\).
-        trap: chain-factor
       - value: '48'
         feedback: That is four factors of 2, not five.
         trap: too-few

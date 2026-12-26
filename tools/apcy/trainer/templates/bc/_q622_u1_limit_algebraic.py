@@ -68,9 +68,9 @@ def _s11(q) -> str:
         q,
         r"\\\(p\(x\)\ =\ \(x\ \-\ 2\)\ A\(x\)\\\)\ and\ \\\(q\(x\)\ =\ \(x\ \-\ 2\)\ B\(x\)\\\),\ where\ \\\(A\\\)\ and\ \\\(B\\\)\ are\ continuous\.\ The\ table\ gives\ some\ of\ their\ values\.",
         r"(TABLE .*)",
-        r"What\ is\ \\\(\\lim_\{x\ \\to\ (.+?)\}\ \\frac\{p\(x\)\}\{q\(x\)\}\\\)\?",
+        r"What\ is\ \\\(\\lim_\{x\ \\to\ (.+?)\}\ \\frac\{x\ p\(x\)\}\{q\(x\)\}\\\)\?",
     )
-    return answer(q, frac(row(t, "A(x)")[int(a)] / row(t, "B(x)")[int(a)]))
+    return answer(q, frac(int(a) * row(t, "A(x)")[int(a)] / row(t, "B(x)")[int(a)]))
 
 
 def _s12(q) -> str:

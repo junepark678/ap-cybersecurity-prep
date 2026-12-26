@@ -368,18 +368,20 @@ def _s39(q) -> str:
 
 
 def _s27(q) -> str:
-    said, at = page(
+    spent, said, at = page(
         q,
         r"A workshop's revenue is \\\(R\(n\)\\\) dollars after it has made \\\(n\\\) lamps, and "
-        r"\\\(n\(t\)\\\) lamps have been made by hour \\\(t\\\)\. It is known that (.*)\.",
-        r"At what rate, in dollars per hour, is the revenue rising at \\\(t = (\d+)\\\)\?",
+        r"\\\(n\(t\)\\\) lamps have been made by hour \\\(t\\\)\. It also spends (\d+) "
+        r"dollars every hour\. "
+        r"It is known that (.*)\.",
+        r"At what rate, in dollars per hour, is its profit rising at \\\(t = (\d+)\\\)\?",
     )
     known = {
         (name, int(x)): int(v)
         for name, x, v in re.findall(r"\\\((n|n'|R')\((\d+)\) = (\d+)\\\)", said)
     }
     at = int(at)
-    return str(known["R'", known["n", at]] * known["n'", at])
+    return str(known["R'", known["n", at]] * known["n'", at] - int(spent))
 
 
 CHECKS = {

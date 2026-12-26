@@ -384,7 +384,6 @@ items:
       feedback: The graph is highest there, but level, so the particle is at rest.
     - id: d
       correct: false
-      trap: wrong-derivative
       content:
       - type: paragraph
         text: \(5 < t < 8\)
@@ -472,7 +471,6 @@ items:
       trap: wrong-derivative
     - value: '-8'
       feedback: This is the change of velocity from 3 to 5. Divide it by the 2 seconds.
-      trap: wrong-derivative
     - value: '4'
       feedback: The velocity is falling there, so the slope is negative.
       trap: sign-reading
@@ -706,29 +704,28 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A particle moves along the \(x\)-axis with position \(x(t) = t^{3} - 6t^{2} + kt\) for \(t \ge 0\), where \(k\) is a constant.
+    text: A particle moves along the \(x\)-axis with position \(x(t) = 2t^{3} - 15t^{2} + kt\) for \(t \ge 0\), where \(k\) is a constant.
   - type: paragraph
     text: What is the least value of \(k\) for which the particle never moves to the left?
   answer:
     kind: numeric
     accept:
-    - '12'
+    - '37.5'
     tolerance: null
     entry: plain
     unit: null
     near:
     - value: '0'
-      feedback: This looks only at the start, \(v(0) = k\). The velocity is least at \(t = 2\).
-      trap: turns-missed
-    - value: '9'
-      feedback: This keeps the particle from going left of the origin. Moving left is about the sign of \(v\).
+      feedback: 'This looks only at the start, \(v(0) = k\). The velocity is least at \(t = \frac{5}{2}\).'
+    - value: '28.125'
+      feedback: 'This keeps the particle from going left of the origin. Moving left is about the sign of \(v\).'
       trap: wrong-derivative
-    - value: '-12'
-      feedback: \(v(2) = -12 + k\), so \(k\) must be at least 12.
+    - value: '-37.5'
+      feedback: '\(v(\frac{5}{2}) = k - \frac{75}{2}\), so \(k\) must be at least 37.5.'
       trap: sign-reading
   explanation:
   - type: paragraph
-    text: \(v(t) = 3t^{2} - 12t + k\) is least where \(a = 6t - 12 = 0\), at \(t = 2\). There \(v = k - 12\), and \(v \ge 0\) needs \(k \ge 12\).
+    text: 'The velocity \(6t^{2} - 30t + k\) is least at \(t = \frac{5}{2}\), where it is \(k - 37.5\). It is never negative when \(k \ge 37.5\).'
   origin:
     kind: authored
     author: sonnet-5.6

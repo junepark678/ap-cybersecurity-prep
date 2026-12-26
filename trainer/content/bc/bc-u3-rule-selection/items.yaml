@@ -637,8 +637,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(4 f(x) g(x)\)
-        feedback: The second term is subtracted.
+          text: \(-4 f(x) g(x)\)
+        feedback: 'This gives both terms a minus sign: only the second is subtracted.'
       - id: d
         correct: false
         trap: inner-rule-first

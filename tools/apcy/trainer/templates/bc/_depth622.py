@@ -61,14 +61,26 @@ def table(said: str) -> list[list[str]]:
     ]
 
 
-def graphs(said: str) -> dict[str, list]:
-    """The pieces of every graph that a figure description lists."""
+def graphs(said: str, gaps: bool = False) -> dict[str, list]:
+    """The pieces of every graph that a figure description lists.
+
+    A graph is a function: its pieces neither overlap nor, unless ``gaps``, leave a hole in x, and
+    at a joint at most one value is drawn.
+    """
     found = re.findall(
         r"The graph of (\w'?) is made of straight segments: (.*?)\.(?= The graph of |$)", said
     )
     if not found:
         raise ValueError(f"no graph in {said!r}")
-    return {name: segments("x: " + pieces + ".") for name, pieces in found}
+    drawn = {name: segments("x: " + pieces + ".") for name, pieces in found}
+    for pieces in drawn.values():
+        lines = sorted(piece for piece in pieces if piece[0] != piece[2])
+        for one, two in zip(lines, lines[1:]):
+            if two[0] < one[2] or (two[0] > one[2] and not gaps):
+                raise ValueError("the pieces do not join")
+        for x in ends(pieces):
+            graph_value(pieces, x)
+    return drawn
 
 
 def sides(pieces: list, x) -> tuple:

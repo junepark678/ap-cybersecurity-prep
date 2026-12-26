@@ -11,9 +11,12 @@ from apcy.trainer.templates.bc._q622 import (
     blows,
     fn,
     frac,
+    lies,
     mpmath,
+    need,
     options_where,
     page,
+    points,
     row,
 )
 
@@ -44,22 +47,16 @@ def _s10(q) -> str:
 def _s12(q) -> str:
     (c,) = page(
         q,
-        r"How\ many\ vertical\ asymptotes\ does\ the\ graph\ of\ \\\(y\ =\ \\frac\{1\}\{\\ln\(x\^\{2\}\ \-\ (.+?)\)\}\\\)\ have\?",
+        r"How\ many\ vertical\ asymptotes\ does\ the\ graph\ of\ \\\(y\ =\ \\frac\{1\}\{\\ln\(\(x\^\{2\}\ \-\ (.+?)\)\^\{2\}\)\}\\\)\ have\?",
     )
     return answer(
         q,
         str(
             sum(
                 1
-                for x in (
-                    mpmath.sqrt(int(c) + 1),
-                    -mpmath.sqrt(int(c) + 1),
-                    mpmath.sqrt(int(c)),
-                    -mpmath.sqrt(int(c)),
-                )
+                for x in [s * mpmath.sqrt(int(c) + e) for s in (1, -1) for e in (1, -1, 0)]
                 if any(
-                    x * x + side * x * 1e-9 > int(c)
-                    and blows(lambda z: 1 / mpmath.log(z * z - int(c)), x, side)
+                    blows(lambda z: 1 / mpmath.log((z * z - int(c)) ** 2), x, side)
                     for side in (-1, 1)
                 )
             )
@@ -74,6 +71,7 @@ def _s13(q) -> str:
         r"FIGURE (.*)",
         r"The\ graph\ passes\ through\ \\\(\((.+?),\ (.+?)\)\\\)\.\ What\ is\ \\\(f\((.+?)\)\\\)\?",
     )
+    need(lies(points(g), lambda x: 3 + 4 / (x - 2)))
     return answer(
         q,
         frac(3 + (int(py) - 3) * (int(px) - 2) / Fraction(int(at) - 2))
