@@ -56,6 +56,6 @@ export async function carry(
     const text = stored.filter(line => line.dev === dev)
       .sort((a, b) => a.seq - b.seq || (a.raw < b.raw ? -1 : 1))
       .map(line => `${line.raw}\n`).join('');
-    await publish(pass, path, text, () => pass.folder.replace(path, text, file?.text.length ?? 0), forced);
+    await publish(pass, path, text, () => pass.folder.replace(path, text, file?.text.length ?? 0), { forced });
   }
 }

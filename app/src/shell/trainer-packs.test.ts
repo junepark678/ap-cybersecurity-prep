@@ -2,7 +2,7 @@
 // set controller and the report, over a folder and a private store in memory.
 import Ajv2020 from 'ajv/dist/2020.js';
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readDroppedPack } from '../content/dropped-pack';
 import type { TrainerIndex, TrainerItem, TrainerPack } from '../content/generated/trainer';
 import { createSync } from '../sync/engine';
@@ -71,6 +71,8 @@ async function app(kept = device()) {
   return {
     log, store, folder, shared, shelf, bank, sync, sets, loads,
     pass: () => { kept.wait(1000); return sync.run(); },
+    /** A pass that brings the report up to date: ten minutes after the last one that did. */
+    told: () => { kept.wait(10 * 60_000); return sync.run(); },
     wait: kept.wait,
     restart: () => app(kept),
     drop(name: string, value: unknown) { shared.set(`packs/${name}.json`, typeof value === 'string' ? value : JSON.stringify(value)); },
@@ -228,7 +230,7 @@ describe('removing or replacing a pack', () => {
     on.drop('mine', PACK);
     await on.pass();
     await answerWrong(on);
-    await on.pass();
+    await on.told();
     const before = foldLearner(on.log.lines(), on.bank.index()).skills.get('cy-1-2');
     expect(before).toMatchObject({ n: 2, misses: 2 });
     expect(on.report().missed.map(({ item, trap }) => [item, trap])).toEqual([['x-mine-003', 'router-for-firewall'], ['x-mine-002', 'second-for-first']]);
@@ -238,7 +240,7 @@ describe('removing or replacing a pack', () => {
     expect(foldLearner(on.log.lines(), on.bank.index()).skills.get('cy-1-2')).toEqual(before);
     // The misses are still named, each with the trap the last report gave it.
     await on.log.append({ type: 'prefs', minutes: 10 });
-    await on.pass();
+    await on.told();
     expect(on.report().missed.map(({ item, trap }) => [item, trap])).toEqual([['x-mine-003', 'router-for-firewall'], ['x-mine-002', 'second-for-first']]);
   });
 
@@ -263,7 +265,7 @@ describe('removing or replacing a pack', () => {
     await on.pass();
     await answerWrong(on);
     on.drop('mine', { ...PACK, items: PACK.items.map((item: TrainerItem) => ({ ...item, rev: 2 })) });
-    await on.pass();
+    await on.told();
     expect(on.report().missed.map(({ trap }) => trap)).toEqual([null, null]);
   });
 });
@@ -381,7 +383,7 @@ describe('the report', () => {
     const sets = on.sets();
     await sets.start(QUICK, asks(['x-mine-003', 'cy-1-2']));
     await sets.check({ kind: 'short', given: 'my secret words', ok: false });
-    await on.pass();
+    await on.told();
     const report = on.report();
     expect(validReport(report), JSON.stringify(validReport.errors)).toBe(true);
     expect(report.goals).toMatchObject({ minutes: 10, stars: ['cy-1-2'], programs: { cy: { on: true, exam: '2027-05-10' } } });
@@ -409,12 +411,94 @@ describe('the report', () => {
     await createSync({ log: on.log, store: on.store, folder: on.folder, clock: () => 1_900_000_000_000, report: createReport({ log: on.log, index: on.bank.index, pack: on.bank.pack }) }).run();
     expect(writes).toBe(1);
     await answerWrong(on);
-    await on.pass();
+    await on.told();
     await on.pass();
     expect(writes).toBe(2);
     on.shared.delete(`reports/${on.log.dev}.json`);
-    await on.pass();
+    await on.told();
     expect(writes).toBe(3);
+  });
+
+  it('waits for ten minutes of use, for the app to be left, or to be asked for everything', async () => {
+    const on = await app();
+    const text = () => on.shared.get(`reports/${on.log.dev}.json`);
+    const written = async (how: () => Promise<void>) => {
+      const before = text();
+      await how();
+      return text() !== before;
+    };
+    on.drop('mine', PACK);
+    await on.pass();
+    expect(text()).toBeDefined();
+    await answerWrong(on);
+    expect(await written(on.pass)).toBe(false);
+    // Only the report waits: the answers are in the folder.
+    const [[own, month]] = [...on.store.files].filter(([path]) => path.startsWith('trainer/own/'));
+    expect(month).toContain('"type":"answer"');
+    expect(on.shared.get(`v1/${on.log.dev}/${own.split('/').pop()}`)).toBe(month);
+    on.wait(9 * 60_000);
+    expect(await written(on.pass)).toBe(false);
+    on.wait(60_000);
+    expect(await written(on.pass)).toBe(true);
+
+    // Left with a change the report does not hold, although the folder has every answer.
+    on.sync.visible(true);
+    await on.sync.run();
+    await on.log.append({ type: 'prefs', minutes: 10 });
+    expect(await written(on.pass)).toBe(false);
+    expect(await written(async () => { on.sync.visible(false); await on.sync.run(); })).toBe(true);
+    expect(on.report().goals.minutes).toBe(10);
+    // Left again with nothing new: no pass at all.
+    on.sync.visible(true);
+    await on.sync.run();
+    let lists = 0;
+    const list = on.folder.list;
+    on.folder.list = () => { lists++; return list(); };
+    on.sync.visible(false);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(lists).toBe(0);
+    on.sync.stop();
+
+    await on.log.append({ type: 'prefs', minutes: 15 });
+    expect(await written(on.pass)).toBe(false);
+    expect(await written(() => on.sync.writeEverything())).toBe(true);
+
+    // The clock is set back to before the last report: the ten minutes start again.
+    await on.log.append({ type: 'prefs', minutes: 25 });
+    on.wait(10 * 60_000);
+    expect(await written(on.pass)).toBe(true);
+    await on.log.append({ type: 'prefs', minutes: 15 });
+    on.wait(-5 * 60_000);
+    expect(await written(on.pass)).toBe(true);
+
+    // The app ends with the report behind, without being left: the next start writes it.
+    await on.log.append({ type: 'prefs', minutes: 20 });
+    expect(await written(on.pass)).toBe(false);
+    const next = await on.restart();
+    await next.pass();
+    expect(next.report().goals.minutes).toBe(20);
+  });
+
+  it('takes the learner a screen has folded, and does not read the log from its beginning for it', async () => {
+    const first = await app();
+    first.drop('mine', PACK);
+    await first.pass();
+    await answerWrong(first);
+    // After a start the whole log is folded once. From there on a fold reads only what has come since.
+    const on = await first.restart();
+    await on.pass();
+    const old = on.log.lines().filter(({ type }) => type === 'set_start' || type === 'answer').map(({ raw }) => raw);
+    expect(old).toHaveLength(3);
+    await on.log.append({ type: 'prefs', minutes: 10 });
+    // As Start does when the log changes.
+    foldLearner(on.log.lines(), on.bank.index());
+    const parse = vi.spyOn(JSON, 'parse');
+    await on.told();
+    const read = parse.mock.calls.map(([text]) => text);
+    parse.mockRestore();
+    expect(on.report().goals.minutes).toBe(10);
+    // The two answers are read for the list of the missed ones, the start of the set for nothing.
+    expect(read.filter(text => old.includes(text))).toEqual(old.filter(text => text.includes('"answer"')).reverse());
   });
 
   it('that cannot be written is an error of the pass, which the next one makes good', async () => {
@@ -427,5 +511,15 @@ describe('the report', () => {
     await on.pass();
     expect(on.sync.state.error).toBeNull();
     expect(on.report().format).toBe(1);
+
+    // Later too, with no ten minutes gone by since the last report.
+    await on.log.append({ type: 'prefs', minutes: 10 });
+    on.folder.replace = async path => { throw nativeFailure(path.startsWith('reports/') ? 'no-space' : 'io'); };
+    await on.sync.writeEverything();
+    expect(on.sync.state.error).toBe('no-space');
+    on.folder.replace = replace;
+    await on.pass();
+    expect(on.sync.state.error).toBeNull();
+    expect(on.report().goals.minutes).toBe(10);
   });
 });

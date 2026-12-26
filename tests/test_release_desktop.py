@@ -79,7 +79,6 @@ def package(folder: Path, rust: bytes, expected: dict):
         {
             _DOC + "ALPINE-PACKAGES.tsv": alpine,
             _DOC + notice: b"package notice",
-            _DOC + "licenses/flite/ADVERTISING.txt": b"acknowledgement",
             "usr/share/example": b"package data",
         }
     )
@@ -878,9 +877,9 @@ def test_intake_of_real_alpine_appimage(tmp_path):
     paths = desktop_files(root, commit)
     assert len(paths) == 18
     bundle = next(path for path in paths if path.name == IMAGE)
-    assert bundle.stat().st_size > 100_000_000
+    assert 80_000_000 < bundle.stat().st_size < 95_000_000  # without a Mesa driver and Flite
     inventory = json.loads(bundle.with_name("appimage-inventory.json").read_bytes())
-    assert len(inventory["binaries"]) >= 170
+    assert len(inventory["binaries"]) >= 150
     assert any("webkit2gtk" in owner for owner in inventory["binaries"].values())
 
 
@@ -918,7 +917,7 @@ def test_notice_gate_on_real_alpine_appdir(tmp_path):
         package_notice,
         "ALPINE-PACKAGES.tsv",
         "THIRD-PARTY-LICENSES.txt",
-        "spdx/BSD-4-Clause.txt",
+        "spdx/BSD-3-Clause.txt",
         "appimage-runtime/ATTRIBUTION.txt",
         *runtime_notices,
     ):

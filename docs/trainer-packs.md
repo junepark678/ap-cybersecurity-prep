@@ -82,8 +82,11 @@ With the repository at hand, `apcy` checks a pack as hard as the built-in bank. 
 repository; `~/packs-work` stands for any directory outside every git checkout, and `~/apcy-sync`
 for your sync folder.
 
-1. **See what is weak.** The app writes `reports/<device>.json` into the folder. This turns them into
-   one page: weak skills, missed questions with their traps, goals. It refuses to write inside a git
+1. **See what is weak.** The app writes `reports/<device>.json` into the folder: when it starts, when
+   you leave it on a phone, and every ten minutes while it is open. After you close the window on a
+   computer the report can be up to ten minutes behind. **Write everything I have** on **Sync**
+   writes it at once, so press that first if you have just answered. This turns the reports into one
+   page: weak skills, missed questions with their traps, goals. It refuses to write inside a git
    checkout.
 
    ```sh

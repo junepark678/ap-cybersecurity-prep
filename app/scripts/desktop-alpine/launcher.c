@@ -14,7 +14,7 @@
  *   programs. Children that belong to the AppDir get the same arguments from
  *   libapcy-relocate.so.
  * - The variables set below only point the bundled GTK stack at its own data
- *   and modules. PRACTICE_EXAM_RENDERER=cpu|gl is the one user switch. */
+ *   and modules. */
 #define _GNU_SOURCE
 #include <errno.h>
 #include <limits.h>
@@ -25,9 +25,6 @@
 
 #ifndef PROGRAM
 #define PROGRAM "practice-exam"
-#endif
-#ifndef RENDERER
-#define RENDERER "cpu"
 #endif
 #ifndef ICU_VERSION
 #error "ICU_VERSION must name the folder under usr/share/icu"
@@ -106,29 +103,15 @@ int main(int argc, char **argv) {
   unsetenv("GST_PLUGIN_PATH");
   setenv("GST_REGISTRY_FORK", "no", 1);
   setenv("GST_REGISTRY_UPDATE", "no", 1);
-  /* Graphics. Alpine's WebKitGTK links Mesa, so Mesa is in the AppDir either
-   * way; it is pinned to its software rasteriser so no host GPU driver is ever
-   * involved. PRACTICE_EXAM_RENDERER picks how WebKit paints:
-   *   cpu  no compositing, no GL context at all (the default)
-   *   gl   accelerated compositing on the bundled llvmpipe */
+  /* Painting is on the CPU: no compositing and no GL context. The AppDir holds
+   * no Mesa driver (build.sh), so there is nothing else to choose. GTK and
+   * WebKit still ask GLX and EGL for a display at every start. Software only
+   * makes them fail at once, without a try at the host's GPUs, and the folder
+   * that does not exist keeps Mesa from reading the host's driver options. */
   setenv("LIBGL_ALWAYS_SOFTWARE", "1", 1);
-  setenv("GALLIUM_DRIVER", "llvmpipe", 1);
-  own("LIBGL_DRIVERS_PATH", "/usr/lib/dri");
-  own("GBM_BACKENDS_PATH", "/usr/lib/gbm");
-  own("DRIRC_CONFIGDIR", "/usr/share/drirc.d");   /* not the host's Mesa defaults */
-  setenv("MESA_SHADER_CACHE_DISABLE", "true", 1);
-  const char *renderer = getenv("PRACTICE_EXAM_RENDERER");
-  if (!renderer || !*renderer) renderer = RENDERER;
-  if (!strcmp(renderer, "gl")) {
-    unsetenv("WEBKIT_DISABLE_COMPOSITING_MODE");
-    unsetenv("WEBKIT_DISABLE_DMABUF_RENDERER");
-  } else if (!strcmp(renderer, "cpu")) {
-    setenv("WEBKIT_DISABLE_COMPOSITING_MODE", "1", 1);
-    setenv("WEBKIT_DISABLE_DMABUF_RENDERER", "1", 1);
-  } else {
-    fprintf(stderr, PROGRAM ": PRACTICE_EXAM_RENDERER must be cpu or gl\n");
-    return 127;
-  }
+  own("DRIRC_CONFIGDIR", "/usr/share/drirc.d");
+  setenv("WEBKIT_DISABLE_COMPOSITING_MODE", "1", 1);
+  setenv("WEBKIT_DISABLE_DMABUF_RENDERER", "1", 1);
 
   char **out = calloc((size_t) argc + 10, sizeof *out);
   if (!out) fail("out of memory");
