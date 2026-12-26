@@ -34,15 +34,17 @@ export function isVoid({ voids }: TrainerIndex, item: string, rev: number): bool
 
 /**
  * Reads `lines` in their merged order. Which records count is the rule of ADR 0010 section 3.8, as `foldLearner` applies
- * it: the model gives only how many, and `history.test.ts` holds the two together.
+ * it: the model gives only how many, and `history.test.ts` holds the two together. With `about`, the id of a skill, a
+ * set or a record, only the records that name it are sure to be there: most of a long log need not be parsed for them.
  */
-export function readHistory(lines: readonly Line[], index: TrainerIndex): History {
+export function readHistory(lines: readonly Line[], index: TrainerIndex, about = ''): History {
   const known = new Set(index.skills.map(({ id }) => id));
   const history: History = { answers: [], sheets: [], sets: new Map() };
   const resets = new Map<string, number>();
   const records: [Line, TrainerEvent][] = [];
   for (const line of lines) {
     if (line.v !== 1 || !['answer', 'evidence', 'reset', 'set_start', 'sheet'].includes(line.type)) continue;
+    if (line.type !== 'reset' && !line.raw.includes(about)) continue;
     const record = JSON.parse(line.raw) as TrainerEvent;
     records.push([line, record]);
     if (record.type === 'reset') for (const [dev, seq] of Object.entries(record.upto)) {

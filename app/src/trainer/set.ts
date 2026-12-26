@@ -4,13 +4,18 @@ import type { PrivateStore } from '../native/types';
 import { draftFile, type Draft } from './draft';
 import { findItem, nextPick } from './picker';
 import type {
-  AnswerEvent, Difficulty, DoneAnswer, EventLog, FoldLearner, LearnerState, NewEvent, OpenSet, Pick, SetPlan, TrainerIndex
+  AnswerEvent, Difficulty, DoneAnswer, EventLog, FoldLearner, LearnerState, Line, NewEvent, OpenSet, Pick, SetPlan, TrainerIndex
 } from './types';
 
 /** How long after the last sign of life an interrupted set is offered again. */
 const RESUME_MS = 12 * 60 * 60 * 1000;
 /** The most one step of the clock adds, so that a lid closed with no `hidden` event is not time at work. */
 const STEP_MS = 5 * 60 * 1000;
+/** How long what was decided ahead holds, so that a page left open over night asks for what is due in the morning. */
+const AHEAD_MS = 60 * 60 * 1000;
+/** Records that have no say in which question comes. */
+const SILENT = new Set(['device', 'set_start', 'set_end', 'sheet']);
+const telling = (lines: readonly Line[]): Line[] => lines.filter(({ type }) => !SILENT.has(type));
 /** How much counted time a killed app may lose, while someone reads the clock. */
 const KEEP_MS = 10_000;
 /** A set never ends on time before this many questions, so that a slow first one does not make a set of one. */
@@ -38,6 +43,10 @@ export type EndReason = 'done' | 'time' | 'left';
  * names a skill whose further worked examples are offered when no question is left. It comes after all others.
  */
 export type Step = { read: string } | { ask: string; skill: string } | { more: string };
+/** What a set goes on to, and its own steps that are left then. */
+interface Following { next: Pick | { read: string } | { more: string[] } | null; left: Step[] | null }
+/** What was decided, from what, and the learner as they were then. */
+interface Decision { of: string; index: TrainerIndex; lines: readonly Line[]; at: number; state: LearnerState; found: Following }
 export type SetView =
   | { phase: 'idle' }
   /** The focus sheet of `skill` is open. `next` goes on: to that many quick checks, and `more` is whether another sheet follows them. */
@@ -51,12 +60,26 @@ export type SetView =
   | { phase: 'timeup'; plan: SetPlan; answers: readonly DoneAnswer[] }
   | { phase: 'ended'; plan: SetPlan; reason: EndReason; answers: readonly DoneAnswer[]; ms: number; saved: Saved };
 
-/** `own`: it asks only the questions it was begun with, as the quick checks of a sheet do. */
-export type Resumable = OpenSet & { own: boolean };
+/**
+ * What comes in the set of `plan`. `pick` is the question. It is null when the sheet of `skill` is read first.
+ */
+export interface Coming { plan: SetPlan; skill: string; pick: Pick | null }
+
+/**
+ * `own`: it asks only the questions it was begun with, as the quick checks of a sheet do. `coming`: what `resume` will
+ * show, null when that is no question and no sheet.
+ */
+export type Resumable = OpenSet & { own: boolean; coming: Coming | null };
 
 export interface SetController {
   view(): SetView;
   subscribe(listener: () => void): () => void;
+  /**
+   * What comes next, decided now: with a choice, the first question of the set that `start(choice)` would begin; without
+   * one, what `next` goes on to once the answer on screen is saved. Null when nothing does. `start` and `next` ask just
+   * this, unless an answer, a flag, the goals or the questions have changed in between. It writes nothing.
+   */
+  ahead(choice?: Omit<SetPlan, 'set'>): Coming | null;
   /** The set this device can continue. One left alone for over 12 hours is closed as `left` instead. */
   resumable(): Promise<Resumable | null>;
   /**
@@ -125,6 +148,11 @@ export function createSetController(deps: SetDeps): SetController {
   let kept = 0;
   /** Counts up with every change that makes a draft write still waiting its turn pointless. */
   let latest = 0;
+  /** What was decided last. */
+  let decided: Decision | null = null;
+  /** The id the next set will have. The picker goes by it. */
+  let setId: string | null = null;
+  const nextSet = (): string => setId ??= random(16);
   let tail: Promise<unknown> = Promise.resolve();
 
   /** One call at a time, so that a second tap finds the state the first one left. */
@@ -188,6 +216,16 @@ export function createSetController(deps: SetDeps): SetController {
   async function leave(set: string, ms: number): Promise<void> {
     await log.append({ type: 'set_end', set, reason: 'left', ms });
   }
+  /**
+   * The question that was on screen, to be put back. Null when it is flagged or gone from the bank, and when it already has
+   * an answer: such a draft is dropped (section 3.6) and only its time counts.
+   */
+  const leftOpen = (draft: SetDraft | null, answered: readonly DoneAnswer[]): Pick | null => {
+    if (!draft || draft.item === null || answered.some(answer => answer.item === draft.item)) return null;
+    const { item: id, skill, why } = draft;
+    const item = fold(log.lines(), deps.index).flagged.has(id) ? undefined : findItem(deps.index, skill, id);
+    return item ? { item: item.item, rev: item.rev, skill, why } : null;
+  };
   async function openSet(): Promise<{ open: OpenSet; draft: SetDraft | null } | null> {
     const open = ownOpen();
     // With no set left to continue, nothing is left waiting for a pack.
@@ -232,35 +270,55 @@ export function createSetController(deps: SetDeps): SetController {
   }
 
   /** The question a step asks, or undefined when it was answered, is flagged or is gone from the bank. */
-  const stepItem = ({ ask: id, skill }: { ask: string; skill: string }, answered: readonly DoneAnswer[]) =>
-    known.flagged.has(id) || answered.some(answer => answer.item === id) ? undefined : findItem(deps.index, skill, id);
+  const stepItem = (state: LearnerState, { ask: id, skill }: { ask: string; skill: string }, answered: readonly DoneAnswer[]) =>
+    state.flagged.has(id) || answered.some(answer => answer.item === id) ? undefined : findItem(deps.index, skill, id);
 
   /** What follows `answered`, and the steps left after it: first the set's own steps, then the picker, then the worked examples. */
-  function following(plan: SetPlan, answered: readonly DoneAnswer[], own: Step[] | null): { next: Pick | { read: string } | { more: string[] } | null; left: Step[] | null } {
+  function following(state: LearnerState, plan: SetPlan, answered: readonly DoneAnswer[], own: Step[] | null): Following {
     const left = [...own ?? []];
     for (let step = left[0]; step && !('more' in step); step = left[0]) {
       left.shift();
       if ('read' in step) return { next: step, left };
-      const item = stepItem(step, answered);
+      const item = stepItem(state, step, answered);
       if (item) return { next: { item: item.item, rev: item.rev, skill: step.skill, why: 'chosen' }, left };
     }
     const more = left.flatMap(step => 'more' in step ? [step.more] : []);
-    const pick = stepsOnly(plan, own) ? null : nextPick(known, deps.index, plan, answered, clock());
+    const pick = stepsOnly(plan, own) ? null : nextPick(state, deps.index, plan, answered, clock());
     return { next: pick ?? (more.length ? { more } : null), left: own && left };
+  }
+
+  /**
+   * Decides what the set of `plan` goes on to after `answered`, for the page before it and for the set itself. A decision
+   * stands until something it was made from has changed; time alone does not count, except where one is made ahead anew.
+   */
+  function decide(plan: SetPlan, answered: readonly DoneAnswer[], own: Step[] | null, anew = false): Decision {
+    const of = JSON.stringify([plan.set, plan.mode, plan.program, plan.skills, answered.length, own]);
+    const lines = log.lines(), { index } = deps;
+    if (decided && decided.of === of && decided.index === index && !(anew && Math.abs(clock() - decided.at) >= AHEAD_MS)) {
+      if (decided.lines === lines) return decided;
+      const before = telling(decided.lines), now = telling(lines);
+      if (before.length === now.length && before.every((line, i) => line === now[i])) return decided;
+    }
+    const state = fold(lines, index);
+    return decided = { of, index, lines, at: clock(), state, found: following(state, plan, answered, own) };
+  }
+  function coming(plan: SetPlan, answered: readonly DoneAnswer[], own: Step[] | null): Coming | null {
+    const { next } = decide(plan, answered, own, true).found;
+    return !next || 'more' in next ? null : 'read' in next ? { plan, skill: next.read, pick: null } : { plan, skill: next.skill, pick: next };
   }
 
   async function read(plan: SetPlan, skill: string): Promise<void> {
     tick();
     const own = steps ?? [], sheet = own.findIndex(step => 'read' in step);
-    const checks = (sheet < 0 ? own : own.slice(0, sheet)).filter(step => 'ask' in step && stepItem(step, done)).length;
+    const checks = (sheet < 0 ? own : own.slice(0, sheet)).filter(step => 'ask' in step && stepItem(known, step, done)).length;
     show({ phase: 'reading', plan, skill, checks, more: sheet >= 0 });
     await saveDraft();
   }
 
   /** Shows what comes next, with the learner read afresh. The caller has judged the time. */
   async function advance(plan: SetPlan): Promise<void> {
-    known = fold(log.lines(), deps.index);
-    const { next, left } = following(plan, done, steps);
+    const { state, found: { next, left } } = decide(plan, done, steps);
+    known = state;
     steps = left;
     if (!next) return finish(plan, 'done');
     if ('more' in next) {
@@ -296,7 +354,7 @@ export function createSetController(deps: SetDeps): SetController {
     // Both judged now and not again, so that `next` does what the screen said it would.
     over = timeUp(plan, n);
     const answered = { item: asked.item, skill: asked.skill, d, ok, why: asked.why };
-    const { next } = following(plan, [...done, answered], steps);
+    const { next } = following(known, plan, [...done, answered], steps);
     const last = !next || (over && (plan.mode !== 'focus' || 'more' in next));
     show({ phase: 'checked', plan, pick: asked, n, given, ok, saved: 'saving', last });
     await save();
@@ -306,26 +364,39 @@ export function createSetController(deps: SetDeps): SetController {
     view: () => view,
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
 
+    ahead(choice) {
+      if (choice) return coming({ set: nextSet(), ...choice }, [], null);
+      return view.phase === 'checked' && !unsaved() && !view.last && !over ? coming(view.plan, done, steps) : null;
+    },
+
     // A set on screen is not one to close, however long it has been open. One out of sight is, also in an app that kept running.
     resumable: () => queued(async () => {
       const seen = running();
       if (seen && hidden && clock() - hiddenAt > RESUME_MS && !unsaved()) await finish(seen.plan, 'left');
       const now = running();
-      const found = now ? { open: ownOpen(), left: steps } : await openSet().then(kept => ({ open: kept?.open, left: kept?.draft?.steps ?? null }));
-      return found.open ? { ...found.open, own: stepsOnly(found.open.plan, found.left) } : null;
+      const kept = now ? null : await openSet();
+      const open = now ? ownOpen() : kept?.open;
+      if (!open) return null;
+      const { plan, done: answered } = open, left = now ? steps : kept?.draft?.steps ?? null;
+      const pick = !now ? leftOpen(kept?.draft ?? null, answered) : now.phase === 'question' ? now.pick : null;
+      const sheet = !now ? kept?.draft?.reading : now.phase === 'reading' ? now.skill : null;
+      return {
+        ...open, own: stepsOnly(plan, left),
+        coming: pick ? { plan, skill: pick.skill, pick } : sheet ? { plan, skill: sheet, pick: null } : coming(plan, answered, left)
+      };
     }),
 
     start: (choice, own) => queued(async () => {
       if (unsaved()) return false;
-      const plan: SetPlan = { set: random(16), ...choice };
-      known = fold(log.lines(), deps.index);
-      const { next: first, left: rest } = following(plan, [], own ? [...own] : null);
+      const plan: SetPlan = { set: nextSet(), ...choice };
+      const { state, found: { next: first, left: rest } } = decide(plan, [], own ? [...own] : null);
       if (!first || 'more' in first) return false;
+      setId = null;
       lacking = null;
-      const state = known;
+      known = state;
       // This device's open set, whether it is on screen or was left behind, ends here.
       tick();
-      const current = running(), left = state.openSets.get(log.dev);
+      const current = running(), left = ownOpen();
       if (current) await leave(current.plan.set, elapsed);
       else if (left) await leave(left.plan.set, storedMs(left.plan.set, await draftOf(left.plan.set)));
       // Closed now, so nothing of it stays on screen even if the new set cannot be written.
@@ -373,14 +444,10 @@ export function createSetController(deps: SetDeps): SetController {
         await read(plan, draft.reading);
         return true;
       }
-      // A draft whose question already has an answer is dropped (section 3.6); only its time was wanted.
-      if (draft && draft.item !== null && !done.some(a => a.item === draft.item)) {
-        const item = known.flagged.has(draft.item) ? undefined : findItem(deps.index, draft.skill, draft.item);
-        if (item) {
-          const pick = { item: item.item, rev: item.rev, skill: draft.skill, why: draft.why };
-          await ask(plan, pick, draft.given ?? '', draft.spent);
-          return true;
-        }
+      const left = leftOpen(draft, done);
+      if (draft && left) {
+        await ask(plan, left, draft.given ?? '', draft.spent);
+        return true;
       }
       if (timeUp(plan, done.length)) await halt(plan);
       else await advance(plan);

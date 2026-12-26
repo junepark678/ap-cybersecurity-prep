@@ -63,7 +63,7 @@ Each template and level yields up to 40 fixed, numbered variants (C32). The gate
 | Content packs | Would need code | Same JSON |
 | Supply | Unlimited | About 11,000 questions. At 100 a day that is over three months without a repeat. Raising the 40 is a one-number change (C32). |
 
-The cost is size: about 12 MB of JSON before compression, loaded one group at a time. TE0.5 holds a budget.
+The cost is size: about 12 MB of JSON before compression, loaded one skill at a time [C42]. TE0.5 holds a budget.
 
 **Independent check.** `draw(rng, level)` builds a question and its key by construction. `solve(printed)` lives in another function, receives only what the
 learner sees (no parameters, key or explanation), and must use a different method: a numeric derivative, quadrature, a partial sum, a brute-force count,
@@ -280,7 +280,7 @@ so it is reproducible, and variants whose printed text repeats are rejected. `ap
 
 ```
 dist/trainer/index.js            registers APCY_DATA["trainer/index"]
-dist/trainer/packs/<group>.js    registers APCY_DATA["trainer/pack/<group>"]
+dist/trainer/packs/<skill>.js    registers APCY_DATA["trainer/pack/<skill>"]
 dist/trainer/figures/<skill>/<name>.svg
 ```
 
@@ -299,14 +299,14 @@ interface TrainerPack { format: 1; id: string; items: TrainerItem[]; sheets: Tra
 // TrainerItem = the authored item of 3.3 plus `skill: string`.
 ```
 
-The index is small enough to load at start, and picking never needs a pack. A dropped pack is the same `TrainerPack` as plain JSON.
+A compiled pack holds one skill, which is all that a question or a sheet needs, and its `skills` name that one [C42]. The index is small enough to load at start, and picking never needs a pack. A dropped pack is the same `TrainerPack` as plain JSON.
 
 Rulings from the #523 review (2026-12-25):
 
 - **Every compiled item carries `skill`.** Authored `items.yaml` names the skill once at the top and the compiler copies it onto each item. A dropped pack has no index, so its pool entries are built from its items: `skill`, `id`, `rev`, `difficulty`, `est_seconds`.
 - **Figure paths.** Authored `src` is `figures/<name>.svg`, relative to the skill's directory. The compiler writes `figures/<skill>/<name>.svg` into the pack.
 - **Block sets.** Chosen by the skill prefix: `cy-` uses `blocks.schema.json`, `bc-` and `sat-` use the block set of `versioned-plan.schema.json`. The schemas refer to those two definitions and do not copy them. This holds for items, sheets and packs.
-- **Pack item ids** keep the pattern `x-[a-z0-9]{1,24}-\d{3}`, so the id of a dropped pack has no hyphen. A compiled group pack has the id of its group, such as `sat-rw-i`, and keeps its hyphens.
+- **Pack item ids** keep the pattern `x-[a-z0-9]{1,24}-\d{3}`, so the id of a dropped pack has no hyphen. A compiled pack has the id of its skill, such as `sat-rw-i-01`, and keeps its hyphens [C42].
 - **Order** runs across the whole program for all four programs (Cybersecurity 1 to 24).
 
 Sheet: `{schema_version, skill, rev, title, minutes, key_idea: blocks, worked: [{prompt: blocks, steps: [{do: blocks, why: text}], answer: blocks}], more?: [{level: easy|medium|hard, prompt, steps, answer as in worked}], traps: [{id, wrong: text, right: text}], checks: [item id x 2-3], see_also: [skill]}`.
@@ -519,6 +519,8 @@ A skill is a candidate only if it has a pickable item (rule 6).
 
 `why` names the slot that chose the skill. In a set that names skills it is `chosen` for every question but a retry, whose `why` is `retry` as in any set. In placement it is `placement`.
 
+What comes next is decided ahead, so that its pack and its drawings are loaded before it is asked for: on **Start** for the first question, on the feedback for the next one. `ahead` of the set controller says it and writes nothing. That question is asked, unless an answer, a flag, the goals, another choice or the bank has changed since; then it is chosen again and may have to be waited for. Time alone changes it only on **Start**, where it is decided anew after an hour (#676).
+
 A set ends after the question that crosses its time, but not before its second answer, so that one slow question does not make a set of one. A placement set has no time limit. The time is judged when an answer is checked: `next` ends the set exactly when that screen said it was the last, so reading the feedback ends nothing and a set can run over by one question. `resume` judges the time anew. One step of the clock adds at most 5 minutes, so that a lid closed without a `hidden` event is not counted as work.
 
 Placement: a placement set names its program and has at most 12 questions, at most 3 a group [C15]. First one question per group, in curriculum order. Then each next question goes to the group whose `groupRate` is nearest 0.5. Distances within 1e-9 of each other are a tie, and ties go in curriculum order. The skill is the one in the group with the fewest answers in `done`, then the lowest `n`, then curriculum order. Difficulty runs per group: medium first, then one level up after a right answer and one down after a miss, counted from the level of the question that was asked, which rule 5 may have moved from the one wanted. Skippable at any point. Its answers are ordinary `answer` records.
@@ -574,7 +576,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. The template pilots added C33, and the goals and mock exams (TU0.4) C34 and C35, the dropped packs (TS0.3) C36, the deeper pool of material (TD0.1) C37, the mix of written and template questions (TD0.2) C38, the folder states on a real phone (TS0.5) C39, offering Calculus BC (TD0.21) C40 and C41, and choosing skills on a grid (TO0.7) C47. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. The template pilots added C33, and the goals and mock exams (TU0.4) C34 and C35, the dropped packs (TS0.3) C36, the deeper pool of material (TD0.1) C37, the mix of written and template questions (TD0.2) C38, the folder states on a real phone (TS0.5) C39, offering Calculus BC (TD0.21) C40 and C41, one pack for each skill (TO0.1) C42, and choosing skills on a grid (TO0.7) C47. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -618,6 +620,7 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C39 | A folder deleted in Android's files app was `no-permission`, and any folder that could be written was "Up to date" | It is `missing` where that can be seen, and `marker` tells whether Syncthing keeps the folder, or on Linux one above it. Before any progress is there, `nested` goes by the same marker, for `apcy-sync` or the only folder that has one | A learner deleted the folder on the phone, was told that access had been withdrawn, chose a new one, and read "Up to date" while Syncthing had stopped on its missing marker and copied nothing |
 | C40 | One pack of a release may have 4,000,000 bytes. Section 3.6 says the release that adds a program has to ask about it, and not how | 5,000,000. The added program is on from the start, and **Start** says so, with **Turn it off**, until a record of the goals names the program or one of its questions is answered | Unit 10 of Calculus BC has 4,680,711 bytes. `loader.pack` takes it a median of 178 ms with four times CPU slowdown, against 300 ms |
 | C41 | Rule 2 went by the share of the last 50 answers alone | A program that gave both of the last two answers goes behind the others that are on (section 3.9) | A program new to a long history, or switched on again after a long time, came in one run until it had its share: 26, 17, 15 and 11 questions in a row for four synthetic learners with Calculus BC new, and the window of 50 then brought such a run round again and again. The longest run of one program is now 2, and Calculus BC has its share at question 37, 25, 25 and 21 instead of 25, 17, 23 and 17. Over 200 days with all four programs on, the weak, due and new shares of four synthetic learners moved by less than 1.5 points. The cost: of 300 synthetic learners of two programs at 5 minutes a day from an empty log, 94 left a skill unmet after six weeks, before 75 |
+| C42 | A compiled pack holds the skills of a group. One pack of a release may have 5,000,000 bytes (C40), all files 40,000,000 | It holds one skill. One pack may have 1,500,000 bytes, all files 80,000,000. The 8,000,000 compressed bytes inside the program stay | A question needs one skill, and up to 12 others were loaded with it. With four times CPU slowdown the first question of a skill of Calculus BC unit 10 took a median of 227 ms and now takes 21 ms, and all the packs of a set of ten questions 576 ms and now 151 ms. The largest pack goes from 4,680,711 bytes to 770,835. All files had 37,889,370 bytes, so the next batch would have met that limit, which measures nothing a learner feels. The cost: the program holds 0.16 MB more, since less text is compressed together, and nearly every question of a set now loads a pack |
 | C47 | Any set of chosen skills went by the shares of the programs and the rhythm, without rule 4, as practice of one skill needs | Several chosen skills are one pool whatever their programs, neither of the last two asked comes next, and every second slot goes to the one that has waited longest (section 3.9). A set begun from **Start** may hold `skills`: its `mode` stays `quick`, which is how the choice is told from the practice of one skill | Skills can be chosen on a grid. 60 synthetic learners were asked twenty questions each, in sets of four, of 2, 3, 5 and 10 chosen skills. Of one program and with an empty log, one skill came up to 17 times in a row, and of ten skills 3.1 were never asked; of two programs, with a log in which one of them was rare, up to 17 times and 3.9. Now a skill comes at most twice in a row, and only when two are chosen, and one learner of the 240 with ten skills was not asked one of them. The weakest of ten gets 12 to 14% of the questions, where an even share is 10% |
 
 **Known limits**

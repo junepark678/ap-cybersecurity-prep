@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { TrainerIndex, TrainerPack, TrainerSheet } from '../../../trainer/types';
 
-export type ReadPack = (group: string) => Promise<TrainerPack>;
+export type ReadPack = (skill: string) => Promise<TrainerPack>;
 
 /** The sheet of a skill, or null when its pack holds none. Rejects when the pack cannot be loaded. */
 export async function loadSheet(index: TrainerIndex, pack: ReadPack, skill: string): Promise<TrainerSheet | null> {
-  const group = index.packs.find(({ skills }) => skills.includes(skill));
-  return group ? (await pack(group.id)).sheets.find(sheet => sheet.skill === skill) ?? null : null;
+  const held = index.packs.find(({ skills }) => skills.includes(skill));
+  return held ? (await pack(held.id)).sheets.find(sheet => sheet.skill === skill) ?? null : null;
 }
 
 /** `sheet` is undefined until it is loaded, and null when there is none. */
