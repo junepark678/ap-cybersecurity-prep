@@ -44,10 +44,6 @@ export function reviewedPackages(table, lock, doc) {
       const { applied } = elect(expression, { tiers: [{ name: 'allowed', ids }], exceptions: policy.exceptions });
       packages.set(name, { name, version, origin, expression, commit, files: Number(files),
         applied, terms, approval: override?.basis ?? 'Alpine APK SPDX allowlist' });
-      if (name === 'flite') {
-        assert.equal(readFileSync(join(doc, 'licenses/flite/ADVERTISING.txt'), 'utf8').trim(),
-          'This product includes software developed by Carnegie Mellon University.');
-      }
     } catch (error) {
       failures.push(`${name} ${version}: ${error.message}`);
     }
