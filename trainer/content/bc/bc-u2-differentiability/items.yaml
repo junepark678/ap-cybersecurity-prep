@@ -890,7 +890,7 @@ items:
   stem:
   - type: figure
     src: figures/two-corners.svg
-    sha256: f5887560326d1a1d46e6bd09f8c52a3f1ffd8bd487246bdb2e5accffa8887109
+    sha256: bfcb5ef74788c893bd7a784cb732073f55f49ea14d4d2e23f769ab0e83fd3062
     alt: Graphs of f and g, each with a corner at x = 2.
     long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (0, 0) to (2, 2), closed at its left end; from (2, 2) to (3, 4), closed at its right end. The graph of g is made of straight segments: from (0, −1) to (2, 3), closed at its left end; from (2, 3) to (4, 5), closed at its right end.'
     caption: The graphs of f (solid) and g (dashed).
