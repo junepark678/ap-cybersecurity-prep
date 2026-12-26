@@ -1,6 +1,7 @@
 import { placementLength } from '../welcome/placement';
-import type { LearnerState, OpenSet, PoolEntry, Program, Skill, SkillState, TrainerIndex } from '../../../trainer/types';
+import type { LearnerState, Line, OpenSet, PoolEntry, Program, Skill, SkillState, TrainerIndex } from '../../../trainer/types';
 import { programsWithQuestions } from '../../../trainer/picker';
+import { namesProgram } from '../../../trainer/prefs';
 import { fill } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
 import { startText } from '../../../text/trainer-start';
@@ -90,6 +91,18 @@ export function resumeWords({ done, plan }: OpenSet, index: TrainerIndex): Actio
   const holds = done.length ? fill(startText.done, { count: done.length }) : startText.noneDone;
   return { action: startText.resume, holds, name: `${startText.resume}, ${holds}` };
 }
+
+/** The program that releases came to hold after the other three. */
+export const ADDED_PROGRAM: Program = 'bc';
+
+/**
+ * Whether a learner who has begun is to be told that the added program is in their sets. A program is on until a record
+ * of the goals says otherwise (ADR 0010 section 3.6), so one who began without it has it on unasked. A record that
+ * names it, or an answered question of it, ends this.
+ */
+export const addedUnasked = ({ prefs, seen }: LearnerState, index: TrainerIndex, lines: readonly Line[]): boolean =>
+  prefs.programs[ADDED_PROGRAM].on && programsWithQuestions(index).includes(ADDED_PROGRAM) && !namesProgram(lines, ADDED_PROGRAM)
+  && ![...seen.keys()].some(item => item.startsWith(`${ADDED_PROGRAM}-`));
 
 /** What is said in place of the Start button's words when there is nothing to ask. */
 export const emptyWords = ({ prefs }: LearnerState, index: TrainerIndex): string =>

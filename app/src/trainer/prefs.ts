@@ -29,6 +29,9 @@ export const latestPrefs = (lines: readonly Line[]): Prefs =>
   lines.filter(isPrefs).reduce((prefs, { raw }) => applyPrefs(prefs, JSON.parse(raw) as PrefsEvent), defaultPrefs());
 /** Whether the learner has set goals, here or on a device whose records have arrived. */
 export const hasPrefs = (lines: readonly Line[]): boolean => lines.some(isPrefs);
+/** Whether any record of the goals says something of `program`: on or off, or its exam date. */
+export const namesProgram = (lines: readonly Line[], program: Program): boolean =>
+  lines.filter(isPrefs).some(({ raw }) => (JSON.parse(raw) as PrefsEvent).programs?.[program] !== undefined);
 
 /** The record that leads from one state of the goals to another, or null when nothing changed. */
 export function prefsChange(before: Prefs, after: Prefs): NewPrefs | null {

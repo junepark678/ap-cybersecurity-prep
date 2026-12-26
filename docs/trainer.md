@@ -202,6 +202,12 @@ when their files were made together, and another one after an update.
 Update both devices. Until you do, the older one may say that another device
 uses a newer Trainer.
 
+An update may bring a program. **Calculus BC** is one: it arrives switched on,
+and **Start** says so until you have answered one of its questions. Its new
+skills then come first in your sets, so that it catches up with the others. If
+you are not preparing for it, press **Turn it off** there. **Settings**
+switches it on again.
+
 ## Add your own questions
 
 A *pack* is one file of questions that you write. It needs the sync folder.
@@ -254,12 +260,13 @@ come first.
 | Your last answer is not saved. If the app closes before it is, that answer is lost. | Press **Stay**. Free some space, then press **Try again**. |
 | Your last answer or change is not saved yet. Do not close the app. | Free some space, then press **Try again**. |
 | The end of this set is not saved yet. | Free some space, then press **Try again**. Your answers are saved. |
-| This change is not saved yet. | On **Settings**, press **Try again**. |
+| This change is not saved yet. | On **Settings** or **Start**, press **Try again**. |
 | Your progress could not be opened. Nothing was deleted. | Press **Try again**. If it stays, free some space and restart the device. Do not uninstall the app or delete its files: that deletes your progress. |
 | The set did not start, because it could not be saved.<br>The questions did not start. | Free some space, then press **Try again**. |
 | The set length could not be saved. | Free some space, then choose the length again. |
 | This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Leave** and start a new set. |
 | This question is not in this version of the app. Leave, and start a new set. | Do that. The question came from a pack that is gone, or from another version. |
+| … is new here, and your sets include it. | An update brought this program. Keep it, or press **Turn it off**. **Settings** switches it on again. |
 | No program is switched on. | Turn one on in **Settings**. |
 | There are no questions for the programs that are switched on.<br>There are no sheets for the programs that are switched on. | Turn on another program in **Settings**. |
 | This copy of the app has no Trainer questions. | Ask the person who gave you the file for another one. |

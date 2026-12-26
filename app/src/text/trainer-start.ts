@@ -37,6 +37,11 @@ export const startText = {
   arrived: 'This device now has your progress from {names}.',
   arrivedSeen: 'OK',
 
+  /** To a learner who began before the program came, with the way to be rid of it. */
+  added: '{program} is new here, and your sets include it.',
+  addedOff: 'Turn it off',
+
+  changeFailed: 'This change is not saved yet.',
   startFailed: 'The set did not start, because it could not be saved.',
   packMissing: 'The pack with your last question has not loaded yet. Try Continue later, or start a new set.',
   lengthFailed: 'The set length could not be saved.',
