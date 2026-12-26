@@ -387,3 +387,348 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: bc-u5-implicit-behavior-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A curve has \(\frac{dy}{dx} = \frac{N}{D}\). The table gives the continuous functions \(N\) and \(D\) at four points of the curve. At which point is the tangent line certainly vertical?
+  - type: table
+    columns:
+    - Point
+    - \(N\)
+    - \(D\)
+    rows:
+    - - P
+      - '0'
+      - '2'
+    - - Q
+      - '3'
+      - '0'
+    - - R
+      - '0'
+      - '0'
+    - - S
+      - '4'
+      - '4'
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: dy-dx-flipped
+      content:
+      - type: paragraph
+        text: P
+      feedback: At P the slope is \(\frac{0}{2} = 0\), so the tangent is horizontal.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Q
+      feedback: The top is not 0 and the bottom is 0.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: R
+      feedback: '\(\frac{0}{0}\) decides nothing: the tangent may be level, slanted or vertical.'
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: S
+      feedback: At S the slope is 1.
+  explanation:
+  - type: paragraph
+    text: A tangent is vertical where \(D = 0\) and \(N \ne 0\). Only Q has this.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-implicit-behavior-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The curve \(x^{2} + xy + y^{2} = 7\) crosses the \(x\)-axis at two points. What is true of the tangent lines there?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Both have slope \(-2\).
+      feedback: At \(y = 0\), \(\frac{dy}{dx} = -\frac{2x}{x} = -2\).
+    - id: b
+      correct: false
+      trap: dy-dx-flipped
+      content:
+      - type: paragraph
+        text: Both have slope \(-\frac{1}{2}\).
+      feedback: 'This turns the fraction over: \(\frac{dy}{dx} = -\frac{2x + y}{x + 2y}\).'
+    - id: c
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: Both have slope 2.
+      feedback: |-
+        Moving the terms without \(y'\) across the equals sign changes their sign.
+    - id: d
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: One has slope 2 and the other \(-2\).
+      feedback: Both the top and the bottom change sign with \(x\), so the quotient stays the same.
+  explanation:
+  - type: paragraph
+    text: |-
+      Differentiating gives \(2x + y + x y' + 2y y' = 0\), so \(y' = -\frac{2x + y}{x + 2y}\). At \((\pm\sqrt{7}, 0)\) this is \(-2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-implicit-behavior-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: On the curve \(x y^{2} = 8\), \(\frac{dy}{dx} = -\frac{y}{2x}\). Why does the curve have no horizontal tangent line?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: dy-dx-flipped
+      content:
+      - type: paragraph
+        text: The bottom, \(2x\), is never 0 at a point of the curve.
+      feedback: True, and it shows that there is no vertical tangent, not that there is no level one.
+    - id: b
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: \(x\) is positive on the curve, so the slope is negative at every point of it.
+      feedback: Where \(y < 0\) the slope is positive.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The curve is not the graph of one function of \(x\), so no tangent of it is level.
+      feedback: A circle is not the graph of one function either, and it has level tangents.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The top is 0 only if \(y = 0\), and no point of the curve has \(y = 0\).
+      feedback: \(x \cdot 0^{2} = 0\), not 8.
+  explanation:
+  - type: paragraph
+    text: A level tangent needs \(y = 0\). Then \(x y^{2} = 0 \ne 8\), so no point of the curve qualifies.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-implicit-behavior-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For the part of the curve \(x = y^{2} - 4\) with \(y < 0\), which describes \(y\) as a function of \(x\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: Decreasing, and concave down
+      feedback: \(\frac{dy}{dx} = \frac{1}{2y}\) is negative, but \(\frac{d^{2}y}{dx^{2}} = -\frac{1}{4y^{3}}\) is positive for \(y < 0\).
+    - id: b
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: Increasing, and concave up
+      feedback: \(\frac{dy}{dx} = \frac{1}{2y}\) is negative when \(y < 0\).
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Decreasing, and concave up
+      feedback: The lower half of a parabola that opens to the right falls and bends up.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Increasing, and concave down
+      feedback: This is the upper half, \(y > 0\).
+  explanation:
+  - type: paragraph
+    text: |-
+      \(1 = 2y\,y'\) gives \(y' = \frac{1}{2y} < 0\). Then \(y'' = -\frac{y'}{2y^{2}} = -\frac{1}{4y^{3}} > 0\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-implicit-behavior-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: On the curve \(y^{2} = x^{2}(x + 3)\), \(\frac{dy}{dx} = \frac{3x^{2} + 6x}{2y}\). Which is true at \((0, 0)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The tangent line is horizontal, since the top of \(\frac{dy}{dx}\) is 0.
+      feedback: The bottom is 0 too, and \(\frac{0}{0}\) decides nothing.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Two branches cross there, with slopes \(\sqrt{3}\) and \(-\sqrt{3}\).
+      feedback: \(y = \pm x\sqrt{x + 3}\), and each branch has its own slope.
+    - id: c
+      correct: false
+      trap: dy-dx-flipped
+      content:
+      - type: paragraph
+        text: The tangent line is vertical, since the bottom of \(\frac{dy}{dx}\) is 0.
+      feedback: The top is 0 too, so this does not follow.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: No branch has a tangent line there, since \(\frac{dy}{dx}\) is \(\frac{0}{0}\).
+      feedback: The formula fails to give a value, but each smooth branch still has a slope.
+  explanation:
+  - type: paragraph
+    text: Near 0 the curve is \(y = x\sqrt{x + 3}\) together with \(y = -x\sqrt{x + 3}\). Their slopes at 0 are \(\sqrt{3}\) and \(-\sqrt{3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-implicit-behavior-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 140
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The curve \(x^{2} + kxy + y^{2} = 7\), where \(k > 0\), has a horizontal tangent line at a point with \(y = 4\). What is \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - 3/2
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: 9/4
+      feedback: This is \(k^{2}\). The question asks for \(k\).
+    - value: -3/2
+      feedback: The question gives \(k > 0\).
+  explanation:
+  - type: paragraph
+    text: \(\frac{dy}{dx} = -\frac{2x + ky}{kx + 2y}\) is 0 when \(x = -\frac{ky}{2} = -2k\). The curve then gives \(4k^{2} - 8k^{2} + 16 = 7\), so \(k = \frac{3}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_implicit_behavior:s15
+- id: bc-u5-implicit-behavior-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A curve through \((2, 7)\) has \(\frac{dy}{dx} = \frac{4 - 2x}{2y - 6}\). Which shows that \(y\) has a relative maximum at this point?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: slope-sign
+      content:
+      - type: paragraph
+        text: The top, \(4 - 2x\), changes from positive to negative as \(x\) passes 2.
+      feedback: The same curve passes through \((2, -1)\). There the top changes the same way, but \(2y - 6 < 0\) and \(y\) has a minimum.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{dy}{dx} = 0\) at \((2, 7)\), and the point is on the curve.
+      feedback: A level tangent may also belong to a minimum or to neither.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Near \((2, 7)\), \(2y - 6 > 0\), so \(\frac{dy}{dx}\) goes from positive to negative.
+      feedback: The sign of the whole quotient is what matters.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Near \((2, 7)\), \(2y - 6 > 0\), so \(y\) is increasing up to that point.
+      feedback: The sign of \(\frac{dy}{dx}\) also needs the sign of \(4 - 2x\).
+  explanation:
+  - type: paragraph
+    text: Near \((2, 7)\) the bottom is positive and \(4 - 2x\) goes from positive to negative, so \(\frac{dy}{dx}\) does too.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
