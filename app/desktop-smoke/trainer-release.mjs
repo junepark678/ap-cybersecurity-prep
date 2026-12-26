@@ -482,13 +482,15 @@ export function releaseSteps(ctx) {
       // An update may reword a question, so it is known again by its set, its item and its number. What reads differently is listed.
       const reworded = list => before.words.filter(line => line.length > 30 && !list.includes(line));
       const numbered = list => list.find(line => /^Question \d/.test(line));
-      // The switch and its words have the same name; only the switch can be checked.
-      const named = (await ctx.device.screen()).filter(node => node.app === PACKAGE && NAMES.nextUp.test(node.words));
-      const on = named.find(node => node.checked);
-      note('phone: opens', on ? 'with Next up on' : named.length ? 'on Start, with a Next up switch that is off' : 'on Start');
+      // With Next up on, Start itself holds a question, under its skill's name and without a number. With it off, Start
+      // holds none. The accessibility tree names the switch and marks it checked on two nodes, so the question decides.
+      const nodes = (await ctx.device.screen()).filter(node => node.app === PACKAGE);
+      const label = nodes.find(node => NAMES.nextUp.test(node.words));
+      const on = label && nodes.some(node => NAMES.dontKnow.test(node.words));
+      note('phone: opens', on ? 'with Next up on, at a question' : label ? 'on Start, with a Next up switch that is off' : 'on Start');
       if (on) {
         note('phone: lines of the waiting question not on the first screen', reworded(opened));
-        ctx.device.touch(on);
+        ctx.device.touch(nodes.find(node => node.checked) ?? label);
         await sleep(1500);
       }
       if (!await onScreen(NAMES.dontKnow)) await tapping(NAMES.resume);
