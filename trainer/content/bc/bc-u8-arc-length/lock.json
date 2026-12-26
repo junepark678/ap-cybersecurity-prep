@@ -27,6 +27,46 @@
   "bc-u8-arc-length-s07": {
    "hash": "ec1e185091a7323af2eec75efadde8abd3cdb1c0b77310343d1b45c435415a62",
    "rev": 1
+  },
+  "bc-u8-arc-length-s08": {
+   "hash": "a8c2a289660cbf3e25c7ba705a3a4c3fddb65bb51bf736b76eb2dfdd0cf722ff",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s09": {
+   "hash": "4fd8ffe0a0272addc0286afda28cdd625b23af8c97ffb4feebca45e7944ecbae",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s10": {
+   "hash": "dd0452810e194435d5c71d5c5d4d207572ec1b08f352c3141a63b114264c01f9",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s11": {
+   "hash": "d8e07b268fb138d859e32822732de375e0a56f4882dacdb0f0d88f2d738cd02e",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s12": {
+   "hash": "091ff089cc318a411996d8957134ede79716576c3f6ac255f3ba5bd6545c4ca0",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s13": {
+   "hash": "58fa33d2f3f23610002cc97267ab9974b33d781a5ee290d162da4b425fc030da",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s14": {
+   "hash": "8e7538ffd5d1b4572f5d874d3449103e291d81f9e7e57b27aaf7c04e8604c986",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s15": {
+   "hash": "9180c3012b458d35571aa23d4ab6210ff253014341c80c73332ed2e0596994f7",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s16": {
+   "hash": "134976afd8124f47fe0fe11bb6ddac272b5e520a097a104a55685f75fb867208",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s17": {
+   "hash": "98e123155a57092c794d3292fc0ea9855d8cea52984fe92293f63c83abd7ed65",
+   "rev": 1
   }
  },
  "schema_version": 1,

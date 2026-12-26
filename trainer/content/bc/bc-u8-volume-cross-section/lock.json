@@ -31,6 +31,38 @@
   "bc-u8-volume-cross-section-s08": {
    "hash": "f9f2ce9e7e7b1bcb64d79334082191e08b191092a4df5e1160b68491b0b1eac0",
    "rev": 1
+  },
+  "bc-u8-volume-cross-section-s09": {
+   "hash": "230209a6d996e41f4994dbd34e3dfae69515be2122d92345051798f0852bebbe",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s10": {
+   "hash": "8952a51bef60b51d6b96962f64e6491a8189ae80d06996d4978e6ebecfd60224",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s11": {
+   "hash": "3d5df38cc7417477bba5b8d78b5072c4028c11d8b0808ab2a7fb06fe002d7a4d",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s12": {
+   "hash": "c3997fc4cf7a39e592d3f666f5f51ee988634947740557b7b68f1db9610f96fe",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s13": {
+   "hash": "7c922e3e2df630801a5e4a1a5e9d2935b8a57e8a11a8e2f9283b03fda35c6e51",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s14": {
+   "hash": "3a734ce200269300e10351d6e211547ff0acf3c01b6fc4e48ab82e171ec99291",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s15": {
+   "hash": "58527d7a1b91592a6c333ce02f0f8d89ef6c610347400da0f677e36de377302c",
+   "rev": 1
+  },
+  "bc-u8-volume-cross-section-s16": {
+   "hash": "d4b049f6f2d95587bbbec6fab6ee7ab369c3b8a4676620767bd3738fa49bf06e",
+   "rev": 1
   }
  },
  "schema_version": 1,

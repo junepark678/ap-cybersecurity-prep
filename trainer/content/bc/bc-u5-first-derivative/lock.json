@@ -47,6 +47,26 @@
   "bc-u5-first-derivative-s12": {
    "hash": "a5885c4fa8a24b06f486bba090f56cc25cded73142b2945b69166aed64bde415",
    "rev": 1
+  },
+  "bc-u5-first-derivative-s13": {
+   "hash": "692dc4c741407cc84adc066bdbb0c696ae60cb0ce7e2491bacb7c0a5cf61acea",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s14": {
+   "hash": "9ae4241705b2c43a0e2adced39dd5c3e1901ec70075a3cb428c42b3f675f22cc",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s15": {
+   "hash": "e5ace047044f379fc2468e6f60c95d5993e13a387047bfde61ff5360594810d5",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s16": {
+   "hash": "ca5b3da96c955e8d3f460a8fb2d90a59cef403821084151e993f7e15a9698bfd",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s17": {
+   "hash": "5e1e57aeef24e10868ef9c524b3ed2b4b114705397edeaf2eed477b6c2ba4615",
+   "rev": 1
   }
  },
  "schema_version": 1,
