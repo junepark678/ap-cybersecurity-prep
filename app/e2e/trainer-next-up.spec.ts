@@ -5,7 +5,8 @@ import { expect, test } from './fixtures.ts';
 import { appRoot } from './support/paths.ts';
 import { expectFits } from './support/trainer-page.ts';
 import type {} from './support/trainer-native.ts';
-import { fill, trainerText } from '../src/text/trainer.ts';
+import { fill, programNames, trainerText } from '../src/text/trainer.ts';
+import { chooseText } from '../src/text/trainer-choose.ts';
 import { nextText } from '../src/text/trainer-next.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { skillsText } from '../src/text/trainer-skills.ts';
@@ -78,6 +79,8 @@ async function question(page: Page) {
   await expect(verdict(page)).toHaveCount(0);
   return { skill: await title(page).innerText(), words: await page.locator('.TrainerQuestion').innerText() };
 }
+/** The control that says what is asked. */
+const asked = (page: Page, words: string) => button(page, fill(nextText.choose, { choice: words }));
 /** Chooses the first option, or types a 1, with one tap, and leaves it unchecked. */
 async function enter(page: Page) {
   if (await page.locator('.TrainerChoiceRow').count()) await page.locator('[data-option]').first().click();
@@ -307,8 +310,15 @@ test('the first page of a new learner leads into it', async ({ page, appUrl }) =
 test('twenty questions are of the chosen program, after a restart and on the other device too', async ({ page, context, appUrl }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 412, height: 915 });
-  await device(page, { kept: { 'apcy:trainer-choice': JSON.stringify({ program: 'sat-rw', skills: [], t: NOW }) } });
+  await device(page);
   await page.goto(address(appUrl, 'phone'));
+  await question(page);
+  await asked(page, chooseText.all).click();
+  await page.getByRole('checkbox', { name: fill(chooseText.allOf, { name: programNames['sat-rw'] }), exact: true }).uncheck({ force: true });
+  await button(page, chooseText.all).click();
+  await page.getByRole('checkbox', { name: fill(chooseText.allOf, { name: programNames['sat-rw'] }), exact: true }).check({ force: true });
+  await way(page, trainerText.start).click();
+  await expect(asked(page, programNames['sat-rw'])).toBeVisible();
   for (let n = 1; n <= 20; n++) {
     if (n === 8) {
       // The note goes, and the log remembers.
@@ -344,6 +354,38 @@ test('twenty questions are of the chosen program, after a restart and on the oth
   await button(other, setText.dontKnow).click();
   await expect(verdict(other)).toBeVisible();
   expect(await own(other, 'set_start')).toMatchObject([{ program: 'sat-rw' }]);
+});
+
+test('the choice changes an untouched question at once and leaves one that is begun, in both ways', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page);
+  await page.goto(address(appUrl, 'phone'));
+  await question(page);
+  const tile = (name: string) => page.locator('.SkillTile', { hasText: name });
+  await asked(page, chooseText.all).click();
+  await expect(title(page)).toHaveText(chooseText.title);
+  await tile('Words in Context').click();
+  await button(page, chooseText.goOne).click();
+  expect((await question(page)).skill).toBe('Words in Context');
+  await expect(asked(page, 'Words in Context')).toBeVisible();
+  expect(await own(page, 'set_start'), 'only looked at so far').toHaveLength(0);
+
+  await enter(page);
+  await asked(page, 'Words in Context').click();
+  await tile('Words in Context').click();
+  await tile('Central Ideas and Details').click();
+  await page.goBack();
+  expect((await question(page)).skill, 'begun, so it stays').toBe('Words in Context');
+  await check(page);
+  expect(await coming(page)).toBe('Central Ideas and Details');
+
+  // The same control is on Start with the switch off.
+  await move(page).click();
+  await button(page, setText.leave).click();
+  await asked(page, 'Central Ideas and Details').click();
+  await button(page, chooseText.all).click();
+  await page.goBack();
+  await expect(asked(page, chooseText.all)).toBeVisible();
 });
 
 test('a set of one skill keeps its end and its summary, and that leads back', async ({ page, appUrl }) => {

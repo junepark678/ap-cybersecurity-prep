@@ -322,7 +322,7 @@ describe('what comes next, said ahead', () => {
 
   it('stands while time passes until it is asked for again, and then speaks of what is due by then', async () => {
     const { open, wait } = device(), set = open();
-    const few = { ...quick, skills: index.skills.slice(0, 4).map(({ id }) => id) };
+    const few = { ...quick, program: 'sat-rw' } as const;
     for (let n = 0; n < 12; n++) {
       await set.start(few);
       for (let last = false; !last;) { await set.check({ ...answer, ok: n % 4 > 0 }); wait(60_000); last = at(set, 'checked').last; await set.next(); }

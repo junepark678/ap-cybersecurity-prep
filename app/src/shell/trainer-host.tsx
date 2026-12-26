@@ -5,7 +5,7 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, choiceNote, choiceWords, createItems, createSheetMemory, currentChoice, emptyWords, FocusScreen, Goals, hasProgress, isEverything, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, nextSet, nextSwitch, NextUpPage, Notice, outlook, PacksScreen, Page, Progress, questionNote, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, choiceNote, choiceWords, Choose, createItems, createSheetMemory, currentChoice, emptyWords, FocusScreen, Goals, hasProgress, isEverything, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, nextSet, nextSwitch, NextUpPage, Notice, outlook, PacksScreen, Page, Progress, questionNote, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type NextSwitch, type Note, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
@@ -199,10 +199,10 @@ export function TrainerHost({ onHome, byItself = false, saveFile, mocks, open = 
   /** What follows a set, or what Start offers. */
   const following = (after?: SetPlan) => {
     const { log, fold, choice } = backend as TrainerBackend, lines = log.lines();
-    return nextSet(fold(lines, index!), index!, lines, choice ?? NO_NOTE, { after });
+    return nextSet(fold(lines, index!), index!, lines, choice ?? OWN_NOTE, { after });
   };
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  const at = place === 'set' || isInSet(place) ? null : place === 'join' || place === 'placement' ? 'start' : place === 'sync' || place === 'packs' || place === 'licences' || isGoals(place) ? 'settings' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
+  const at = place === 'set' || isInSet(place) ? null : place === 'join' || place === 'placement' ? 'start' : place === 'sync' || place === 'packs' || place === 'licences' || isGoals(place) ? 'settings' : place === 'choose' ? 'skills' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
   return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
@@ -234,6 +234,9 @@ export function TrainerHost({ onHome, byItself = false, saveFile, mocks, open = 
             // Start says why the open placement was not gone on with.
             else if (here) nav.go('start');
           }} />
+      : place === 'choose' ? !index || !backend.sets ? message(trainerText.noQuestions)
+        : <Choose index={index} log={backend.log} fold={backend.fold} clock={backend.clock} note={backend.choice ?? OWN_NOTE} program={list.current.program} onBack={nav.back} onSettings={() => nav.go('settings')}
+          onPractise={async plan => { if (nextOn) nav.go('start'); else await startSet(backend.sets!, nav, plan); }} />
       : isProgress(place) ? !index || !backend.sets ? message(trainerText.noQuestions)
         : <Progress place={place} index={index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}
           pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} next={following} onNextUp={nextOn ? () => nav.go('start') : undefined} saveFile={saveFile} openSheet={skill => nav.go(`sheet/${skill}`)} />
@@ -298,8 +301,8 @@ async function openPlacement({ sets, log }: TrainerBackend, program: Program): P
   return sets.start({ mode: 'placement', minutes: latestPrefs(log.lines()).minutes, program, skills: [] });
 }
 
-/** Where nothing was chosen. */
-const NO_NOTE: Note = { read: () => null, write() {} };
+/** Where the backend was given none. */
+const OWN_NOTE = choiceNote();
 
 /** One object, so that trying again writes it once. */
 const ADDED_OFF: NewPrefs = { type: 'prefs', programs: { [ADDED_PROGRAM]: { on: false } } };
@@ -319,7 +322,7 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
   useLayoutEffect(() => log.subscribe(() => setVersion(value => value + 1)), [log]);
   const state = useMemo(() => fold(log.lines(), index), [log, fold, index, version]);
 
-  const { next } = backend, choices = backend.choice ?? NO_NOTE;
+  const { next } = backend, choices = backend.choice ?? OWN_NOTE;
   const choice = currentChoice(log.lines(), choices, state, index);
   const [on, setOn] = useState(() => !!next?.device.on());
   const [news, setNews] = useState(() => on && hasProgress(log.lines()) && next!.device.news());
@@ -444,10 +447,10 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
   }
   if (on) return <NextUpPage nextUp={next!.up} index={index} pack={backend.pack} choice={nextSet(state, index, log.lines(), choices)} words={choiceWords(choice, index)}
     notice={<>{stays ? <Notice>{nextText.unsavedSwitch}</Notice> : null}{notice}</>}
-    news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
+    news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
     onSwitchOff={() => { void turn(false); }} onOther={() => go(resume)} onSettings={() => nav.go('settings')} />;
   return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes} notice={notice} resuming={resuming}
-    choice={choice} choiceWords={choiceWords(choice, index)} switched={switched.current} onSwitch={next ? () => { void turn(true); } : undefined}
+    choice={choice} choiceWords={choiceWords(choice, index)} onChoose={() => nav.go('choose')} switched={switched.current} onSwitch={next ? () => { void turn(true); } : undefined}
     onMinutes={choose} onStart={() => go(start)} onContinue={() => go(resume)} onSettings={() => nav.go('settings')} />;
 }
 
@@ -474,7 +477,7 @@ export function mountTrainer(element: HTMLElement): void {
     // to wait for a pack that comes with the first look into the sync folder: the page then says so.
     const { next, index, log, choice } = backend, lines = log.lines(), state = index && backend.fold(lines, index);
     const asks = !next?.device.on() || !state ? backend.sets?.resumable() : isNew(lines, state) && !next.up.waiting() ? null
-      : Promise.race([next.up.open(nextSet(state, index!, lines, choice ?? NO_NOTE)), new Promise(done => { setTimeout(done, 1000); })]);
+      : Promise.race([next.up.open(nextSet(state, index!, lines, choice ?? OWN_NOTE)), new Promise(done => { setTimeout(done, 1000); })]);
     if (phone) void Promise.resolve(asks).then(() => requestAnimationFrame(() => requestAnimationFrame(() => phone.ready())));
     return backend;
   }

@@ -152,6 +152,37 @@ function rankPrograms(
   return ranked;
 }
 
+/** Rule 5: the level that fits the strength, as its place in `LEVELS`, one lower after two misses in this set. */
+function levelFor(state: LearnerState, skill: string, done: readonly DoneAnswer[]): number {
+  const { strength } = state.skills.get(skill)!;
+  const misses = done.filter(answer => answer.skill === skill && !answer.ok).length;
+  const level = strength < 0.5 ? 0 : strength < 0.75 ? 1 : 2;
+  return Math.max(0, misses >= 2 ? level - 1 : level);
+}
+
+/**
+ * Among several chosen skills (C47): one pool, whatever their programs, and none of the last two asked while another has
+ * a question. Every second slot goes by the rhythm, and the others to the skill that has waited longest, so that a
+ * weak one comes more often and none is forgotten. What was asked before this set counts, by the log.
+ */
+function amongChosen(
+  skills: readonly Skill[], state: LearnerState, set: string, slot: number, done: readonly DoneAnswer[], asOf: number
+): string | null {
+  const inSet = done.map(answer => answer.skill);
+  // One asked in this set comes after all others; one never asked is zero.
+  const askedAt = ({ id }: Skill): number[] => [inSet.lastIndexOf(id), state.skills.get(id)!.lastT ?? 0];
+  const lately = skills.filter(({ id }) => inSet.includes(id) || state.skills.get(id)!.lastT)
+    .sort((a, b) => { const [x, y] = [askedAt(a), askedAt(b)]; return y[0] - x[0] || y[1] - x[1]; });
+  const free = [2, 1, 0].map(count => skills.filter(skill => !lately.slice(0, count).includes(skill))).find(left => left.length);
+  if (!free) return null;
+  if (slot % 2) return best(free, skill => skill.id, set, skill => [...askedAt(skill), skill.order]).id;
+  const members = (bucket: Bucket) => free.filter(skill => inBucket(bucket, state.skills.get(skill.id)!, asOf));
+  // Every skill is in one of the four.
+  const bucket = [RHYTHM[slot], ...FALLBACK].find(wanted => members(wanted).length)!;
+  return best(members(bucket), skill => skill.id, set,
+    skill => bucketRank(bucket, skill, state, inSet.filter(id => id === skill.id).length, asOf)).id;
+}
+
 export function nextPick(
   state: LearnerState, index: TrainerIndex, plan: SetPlan, done: readonly DoneAnswer[], asOf: number
 ): Pick | null {
@@ -185,6 +216,10 @@ export function nextPick(
   }
 
   const candidates = skills.filter(skill => available(skill.id));
+  if (plan.skills.length > 1) {
+    const skill = amongChosen(candidates, state, plan.set, (fnv1a(plan.set) + done.length) % RHYTHM.length, done, asOf);
+    return skill === null ? null : pick(skill, levelFor(state, skill, done), 'chosen');
+  }
   const programs = PROGRAMS.filter(program => skills.some(skill => skill.program === program));
   // The set id says where in the rhythm a set starts, so that short sets reach every slot over time.
   const slot = RHYTHM[(fnv1a(plan.set) + done.length) % RHYTHM.length];
@@ -202,10 +237,7 @@ export function nextPick(
         const asked = (id: string) => done.filter(answer => answer.skill === id).length;
         const skill = best(members, member => member.id, plan.set,
           member => bucketRank(bucket, member, state, asked(member.id), asOf));
-        const known = state.skills.get(skill.id)!;
-        const misses = done.filter(answer => answer.skill === skill.id && !answer.ok).length;
-        const level = known.strength < 0.5 ? 0 : known.strength < 0.75 ? 1 : 2;
-        return pick(skill.id, Math.max(0, misses >= 2 ? level - 1 : level), chosen ? 'chosen' : bucket);
+        return pick(skill.id, levelFor(state, skill.id, done), chosen ? 'chosen' : bucket);
       }
     }
   }

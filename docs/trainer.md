@@ -90,7 +90,8 @@ a set that you begin under **Skills** end with their summary either way.
 
 The other pages:
 
-- **Skills**: every skill with its strength and when it is due.
+- **Skills**: every skill with its strength and when it is due. **Choose
+  skills** opens the grid described below.
 - **Sheets**: the key idea, a worked example and common traps of a skill. Some
   hold more: open **More worked examples** below the quick checks. A focus
   session reads a sheet and then asks questions, for 15 to 45 minutes.
@@ -99,6 +100,27 @@ The other pages:
 
 **Placement**, on the first page or in **Settings**, asks a few questions from
 every unit to see where to begin. It has no time limit.
+
+### Choose what to practise
+
+Without a choice, the Trainer picks from all the skills of your programs. To
+practise only some of them:
+
+1. Press the line that says what is asked, such as **All skills**: over the
+   question, or on **Start** above the button. **Choose skills** under **Skills**
+   opens the same page. Every skill is a tile with its strength: **Shaky**,
+   **Building**, **Solid** or **New**.
+2. Tap the tiles you want. **All** beside a unit or a program takes all of it.
+   The row at the top shows one program at a time and leaves your choice as it is.
+3. Press **Practise 3 skills**. The number is that of your choice.
+
+With several skills, the questions change between them and leave none out. The
+same skill comes three times in a row only when the others have no question left.
+
+Your choice stays when you leave the page or close the app. With **Next up** on,
+the next question follows it at once; one that you have begun to answer stays
+until it is answered. Your other device has the choice once you have answered a
+question of it. **All skills** ends it.
 
 ## Share progress between the two
 

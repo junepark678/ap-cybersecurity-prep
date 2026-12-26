@@ -24,7 +24,7 @@ describe('the Trainer words (#531)', () => {
 
   it('never call the area or a sitting "practice", which names another feature', () => {
     // The verb on a skill's button is no name.
-    expect(words.filter(value => /practi[cs]e/i.test(value))).toEqual([skillsText.practise]);
+    expect(words.filter(value => /practi[cs]e/i.test(value))).toEqual([skillsText.practise, chooseText.goAll, chooseText.goOne, chooseText.go]);
   });
 
   it('give no score, percentage, prediction or streak', () => {
