@@ -408,8 +408,8 @@ def _h_ln(rng: Random) -> Draft:
         ),
         (
             Fraction(2 * c + a, 2 * c),
-            r"In the quotient rule the term \(f'(x)\) has in its numerator was added, not "
-            "subtracted.",
+            r"The minus sign of the quotient rule belongs to every term of the numerator of "
+            r"\(f'(x)\), not only the first.",
             None,
         ),
         (

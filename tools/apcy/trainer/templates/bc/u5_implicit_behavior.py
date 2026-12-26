@@ -138,12 +138,7 @@ def _e_level(rng: Random) -> Draft:
     slips = [
         (x, r"This is the \(x\)-coordinate of that point.", None),
         (-y, r"That point is in another quadrant: there \(y\) has the other sign.", None),
-        (
-            m * y * (n - m * m),
-            r"Put \(x\) back into the equation of the curve and solve for \(y\).",
-            CHECK,
-        ),
-        ((n - m * m) * t * t, "This is the right side of the equation.", None),
+        (t * t, r"This is \(y^{2}\). Take the square root for the quadrant.", None),
     ]
     return number(
         [CURVE.format(equation), LEVEL_Y.format(quadrant)],
@@ -275,7 +270,7 @@ def _h_second(rng: Random) -> Draft:
         (-key, r"The sign is wrong: the denominator \(mx - ny\) is taken at the point.", None),
         (Fraction(1, m * x), r"The denominator of the slope has two terms.", None),
         (0, r"The slope is 0 there, but the slope is still changing.", None),
-        (Fraction(1, y), r"Put both coordinates into the denominator.", None),
+        (Fraction(1, -n * y), r"Put both coordinates into the denominator.", None),
         (below, "This is the denominator. The second derivative is 1 divided by it.", None),
     ]
     bottom = mathwrite.signed_sum([(m, "x"), (-n, "y")])
@@ -311,12 +306,6 @@ def _h_parallel(rng: Random) -> Draft:
     slips = [
         (x, r"This is the \(x\)-coordinate of that point.", None),
         (-y, r"That point is in another quadrant: there \(y\) has the other sign.", None),
-        (
-            y * slope,
-            r"This puts the slope into the equation of the line. The point is on the curve.",
-            CHECK,
-        ),
-        (x - m * y, r"This is the numerator of the slope, not a coordinate.", None),
     ]
     return number(
         [
