@@ -9,7 +9,7 @@ CHECKS = {
         [
             "The graphs of \\\\\\(x\\(t\\)\\\\\\) and \\\\\\(y\\(t\\)\\\\\\) for a curve are lines\\. \\\\\\(x\\(t\\)\\\\\\) is solid and \\\\\\(y\\(t\\)\\\\\\) is dashed\\.",
             "Two straight lines on axes with t across\\. x\\(t\\), solid, goes through \\(1, (-?\\d+(?:\\.\\d+)?)\\) and \\(3, (-?\\d+(?:\\.\\d+)?)\\)\\. y\\(t\\), dashed, goes through \\(1, (-?\\d+(?:\\.\\d+)?)\\) and \\(3, (-?\\d+(?:\\.\\d+)?)\\)\\.",
-            "What is the slope of the curve at \\\\\\(t = (-?\\d+(?:\\.\\d+)?)\\\\\\)\\?",
+            "What is the slope of the curve at \\\\\\(t = (2)\\\\\\)\\?",
         ],
         lambda n, q: ((n[3] - n[2]) / 2) / ((n[1] - n[0]) / 2),
     ),
@@ -38,7 +38,7 @@ CHECKS = {
     "s11": asked(
         [
             "The table gives points of a curve for three times\\.",
-            "(-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?)",
+            "\\\\\\(t\\\\\\) \\| \\\\\\(x\\(t\\)\\\\\\) \\| \\\\\\(y\\(t\\)\\\\\\) \\| (2) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (3) \\| (5) \\| (13) \\| (4) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?)",
             "Using the times 2 and 4, what is the best estimate of the slope of the curve at \\\\\\(t = 3\\\\\\)\\?",
         ],
         lambda n, q: (n[8] - n[2]) / (n[7] - n[1]),

@@ -313,14 +313,12 @@ items:
         'feedback': 'r rises by 3 while θ rises by π/2.'
       - 'id': 'b'
         'correct': false
-        'trap': 'r-not-y'
         'content':
         - 'type': 'math-inline'
           'tex': '-\frac{5}{2}'
         'feedback': 'This is the slope of the chord between the two points in the xy-plane.'
       - 'id': 'c'
         'correct': false
-        'trap': 'missing-term'
         'content':
         - 'type': 'math-inline'
           'tex': '3'
@@ -354,7 +352,7 @@ items:
       'text': 'The figure shows part of a polar curve \(r = f(\theta)\) and the line tangent to it where \(\theta = \dfrac{\pi}{2}\).'
     - 'type': 'figure'
       'src': 'figures/tangent-axis.svg'
-      'sha256': 'c22f704465218b7bd2351749919db02d3594c494659caf4db30d74dec3a253a7'
+      'sha256': '52d9305a2f073ae226d8c700ea348aa95a449d23aea3d5bd79e8f713ee2cc681'
       'alt': 'A polar curve crossing the positive y-axis, with the tangent line there.'
       'long_description': 'A polar curve crosses the positive y-axis at (0, 4), where θ = π/2. The tangent line drawn there passes through (0, 4) and (8, 0).'
     - 'type': 'paragraph'
@@ -504,7 +502,6 @@ items:
       'unit': null
       'near':
       - 'value': '2'
-        'trap': 'r-not-y'
         'feedback': 'This is the length of the vector of the two derivatives. It is not dr/dθ.'
       - 'value': '-1'
         'trap': 'r-not-y'
@@ -552,14 +549,12 @@ items:
         'feedback': 'The point also turns upward, which can raise y.'
       - 'id': 'c'
         'correct': false
-        'trap': 'missing-term'
         'content':
         - 'type': 'paragraph'
           'text': '\(y\) decreases, and \(x\) may increase or decrease.'
         'feedback': 'This swaps the two coordinates.'
       - 'id': 'd'
         'correct': false
-        'trap': 'missing-term'
         'content':
         - 'type': 'paragraph'
           'text': '\(x\) decreases and \(y\) increases, since the angle of the point is increasing.'
@@ -594,13 +589,10 @@ items:
       'unit': null
       'near':
       - 'value': '4'
-        'trap': 'upside-down'
         'feedback': 'This counts every zero of dx/dθ. At one of them dy/dθ is 0 too, and the tangent there is not vertical.'
       - 'value': '2'
-        'trap': 'missing-term'
         'feedback': 'The points at 2π/3 and 4π/3 are two, and there is one more.'
       - 'value': '1'
-        'trap': 'missing-term'
         'feedback': 'This counts only the point on the x-axis.'
     'explanation':
     - 'type': 'paragraph'

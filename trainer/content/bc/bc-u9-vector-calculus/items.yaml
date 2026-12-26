@@ -168,7 +168,7 @@ items:
       'text': 'Let \(r(t) = \left\langle f(t), g(t) \right\rangle\). The graph of \(f\) is solid and the graph of \(g\) is dashed.'
     - 'type': 'figure'
       'src': 'figures/components.svg'
-      'sha256': 'dd5e8e42d7eda8b5870399b182122d372d270a8d9559c1d3e34515cae304d386'
+      'sha256': 'fbba726e2f7a748f9bacdec2f092637a073bb0f2ede41b821a1e5073b0f8dae9'
       'alt': 'Graphs of the two components f and g of a vector function, two straight lines.'
       'long_description': 'Two straight lines on axes with t across. f(t), solid, goes through (0, 5) and (4, 1). g(t), dashed, goes through (0, -2) and (4, 4).'
     - 'type': 'paragraph'
@@ -235,21 +235,18 @@ items:
         'feedback': 'Each component is its change from t = 1 to t = 3.'
       - 'id': 'b'
         'correct': false
-        'trap': 'wrong-order'
         'content':
         - 'type': 'math-inline'
-          'tex': '\left\langle 14, 14 \right\rangle'
-        'feedback': 'This adds the values at the two times. The integral of a derivative is a difference.'
+          'tex': '\left\langle -3, 2 \right\rangle'
+        'feedback': 'This divides the change by 2 and subtracts in the wrong order.'
       - 'id': 'c'
         'correct': false
-        'trap': 'wrong-order'
         'content':
         - 'type': 'math-inline'
           'tex': '\left\langle -6, 4 \right\rangle'
         'feedback': 'This subtracts the value at t = 3 from the value at t = 1.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-order'
         'content':
         - 'type': 'math-inline'
           'tex': '\left\langle 3, -2 \right\rangle'
@@ -289,10 +286,8 @@ items:
         'trap': 'wrong-constant'
         'feedback': 'This is 1 + 3: it takes b and d to be the values of the first piece at t = 1. Match the slopes first.'
       - 'value': '-1'
-        'trap': 'mixed-components'
         'feedback': 'This is b alone.'
       - 'value': '8'
-        'trap': 'wrong-order'
         'feedback': 'This is a + c, the slopes.'
     'explanation':
     - 'type': 'paragraph'
@@ -333,7 +328,6 @@ items:
         'trap': 'wrong-constant'
         'feedback': 'This is the signed area alone. Add the starting value 5.'
       - 'value': '7'
-        'trap': 'wrong-order'
         'feedback': 'This adds the value of the second component of r′ at t = 4 to the start. Use the area.'
       - 'value': '6'
         'trap': 'mixed-components'
@@ -374,7 +368,6 @@ items:
         'feedback': 'A vector function has a derivative only when each component has one.'
       - 'id': 'b'
         'correct': false
-        'trap': 'mixed-components'
         'content':
         - 'type': 'paragraph'
           'text': '\(r\) is differentiable there, since its second component has a derivative and its first is continuous.'
@@ -383,11 +376,10 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': '\(r\) is not differentiable there, since its first component is 0 at 2, and a component cannot be differentiated where it is 0.'
-        'feedback': 'A zero value prevents nothing; t² has a derivative at 0.'
+          'text': '\(r\) is differentiable there, since both components have one-sided derivatives at 2.'
+        'feedback': 'They do, but the two sides of the first component do not agree.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-order'
         'content':
         - 'type': 'paragraph'
           'text': '\(r\) is differentiable there, since both components are continuous at 2.'
@@ -424,7 +416,6 @@ items:
       'unit': null
       'near':
       - 'value': '4'
-        'trap': 'wrong-order'
         'feedback': 'This is k. Put it into the first component.'
       - 'value': '64/3'
         'trap': 'mixed-components'
@@ -514,7 +505,6 @@ items:
       'unit': null
       'near':
       - 'value': '25/6'
-        'trap': 'wrong-order'
         'feedback': 'This puts r′(2) on the line. The point is r(2).'
       - 'value': '17/6'
         'feedback': 'This leaves the −1 out of the line.'
@@ -557,7 +547,6 @@ items:
       'unit': null
       'near':
       - 'value': '5'
-        'trap': 'wrong-constant'
         'feedback': 'This counts the part before t = 2 as negative. The graph is above the axis there.'
       - 'value': '2'
         'trap': 'wrong-order'

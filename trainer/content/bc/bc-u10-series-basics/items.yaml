@@ -147,7 +147,20 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'Consider the series \(\sum_{n=1}^{\infty} (-1)^{n}\).'
+      'text': 'The table gives the first four terms of a series.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      'rows':
+      - - '\(a_{n}\)'
+        - '3'
+        - '-1'
+        - '2'
+        - '-4'
     - 'type': 'paragraph'
       'text': 'Which list gives its first four partial sums?'
     'answer':
@@ -158,31 +171,31 @@ items:
         'correct': true
         'content':
         - 'type': 'math-inline'
-          'tex': '-1,\; 0,\; -1,\; 0'
+          'tex': '3,\; 2,\; 4,\; 0'
         'feedback': 'Each partial sum adds the next term to the one before.'
       - 'id': 'b'
         'correct': false
         'trap': 'partial-as-term'
         'content':
         - 'type': 'math-inline'
-          'tex': '-1,\; 1,\; -1,\; 1'
+          'tex': '3,\; -1,\; 2,\; -4'
         'feedback': 'These are the terms, not the sums.'
       - 'id': 'c'
         'correct': false
         'trap': 'index'
         'content':
         - 'type': 'math-inline'
-          'tex': '0,\; -1,\; 0,\; -1'
-        'feedback': 'The first partial sum is the first term, −1.'
+          'tex': '0,\; 3,\; 2,\; 4'
+        'feedback': 'The first partial sum is the first term, not 0.'
       - 'id': 'd'
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': '-1,\; -2,\; -3,\; -4'
-        'feedback': 'The signs of the terms alternate.'
+          'tex': '3,\; 4,\; 6,\; 10'
+        'feedback': 'The terms are added with their signs.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(S_{1} = -1\), \(S_{2} = 0\), \(S_{3} = -1\), \(S_{4} = 0\).'
+      'text': '\(3\), \(3 - 1 = 2\), \(2 + 2 = 4\), \(4 - 4 = 0\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -217,8 +230,6 @@ items:
       - 'value': '3'
         'trap': 'partial-as-term'
         'feedback': 'This is the sum of the series, the limit of the partial sums.'
-      - 'value': '1'
-        'feedback': 'A ratio of the jumps is not asked. The jumps, which are the terms, shrink to nothing.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'The terms are the jumps between partial sums, and they go to 0.'
@@ -253,18 +264,16 @@ items:
         'feedback': 'A sequence and a series of its terms have different limits.'
       - 'id': 'b'
         'correct': false
-        'trap': 'partial-as-term'
         'content':
         - 'type': 'paragraph'
           'text': 'Both converge to 1, since the terms of the series approach 1.'
         'feedback': 'Adding terms near 1 forever gives no finite sum.'
       - 'id': 'c'
         'correct': false
-        'trap': 'partial-as-term'
         'content':
         - 'type': 'paragraph'
-          'text': 'Both diverge, since \(a_{n}\) is greater than 1 for every \(n\).'
-        'feedback': 'The sequence has the limit 1.'
+          'text': 'The sequence converges to 1, and the series diverges, since each term is smaller than the one before.'
+        'feedback': 'The terms do get smaller, but series with falling terms can converge. The limit 1 is what decides.'
       - 'id': 'd'
         'correct': false
         'trap': 'terms-zero'
@@ -304,8 +313,6 @@ items:
       - 'value': '9'
         'trap': 'index'
         'feedback': 'S₉ is exactly 0.9, and the sum must be greater.'
-      - 'value': '1'
-        'feedback': 'This is a term above 0.9, but no term is that large.'
       - 'value': '3'
         'trap': 'partial-as-term'
         'feedback': 'This compares the term with 0.1. Add the terms.'
@@ -343,18 +350,16 @@ items:
         'feedback': 'Subtracting a convergent series keeps convergence.'
       - 'id': 'b'
         'correct': false
-        'trap': 'terms-zero'
         'content':
         - 'type': 'paragraph'
           'text': 'It may converge, since the divergence of \(b_{n}\) can be cancelled by \(a_{n}\).'
         'feedback': 'A convergent series cannot cancel a divergence.'
       - 'id': 'c'
         'correct': false
-        'trap': 'terms-zero'
         'content':
         - 'type': 'paragraph'
-          'text': 'It diverges, since a sum with one divergent part has terms that do not approach 0.'
-        'feedback': 'The terms can approach 0, as for two harmonic-like parts.'
+          'text': 'It diverges, since \(\sum a_{n}\) converges and so \(a_{n} \to 0\).'
+        'feedback': 'The terms do approach 0, but that does not show what the sum of the two series does.'
       - 'id': 'd'
         'correct': false
         'trap': 'terms-zero'
@@ -380,7 +385,16 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'A series has \(\sum_{n=1}^{\infty} a_{n} = 13\), \(a_{1} = 4\) and \(a_{2} = 2\).'
+      'text': 'A series has \(\sum_{n=1}^{\infty} a_{n} = 13\). The table gives its first two partial sums.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '1'
+      - '2'
+      'rows':
+      - - '\(S_{n}\)'
+        - '4'
+        - '6'
     - 'type': 'paragraph'
       'text': 'What is \(\sum_{n=1}^{\infty} 2a_{n+2}\)?'
     'answer':
@@ -394,14 +408,17 @@ items:
       - 'value': '26'
         'trap': 'index'
         'feedback': 'This doubles the whole series. The new one starts with a₃.'
+      - 'value': '6'
+        'trap': 'partial-as-term'
+        'feedback': '4 and 6 are partial sums, not terms. The first two terms add up to 6.'
       - 'value': '18'
         'trap': 'index'
-        'feedback': 'Both a₁ and a₂ are left out.'
+        'feedback': 'This leaves out a₁ only. Leave out a₂ too.'
       - 'value': '7'
         'feedback': 'Double the remaining sum.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The sum runs through \(a_{3}, a_{4}, \dots\), so it is \(2(13 - 4 - 2) = 14\).'
+      'text': 'The sum runs through \(a_{3}, a_{4}, \dots\), so it is \(2(13 - S_{2}) = 14\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -433,7 +450,6 @@ items:
         'feedback': 'The partial sums are logarithms that collapse to ln((N+1)/(2N)).'
       - 'id': 'b'
         'correct': false
-        'trap': 'terms-zero'
         'content':
         - 'type': 'math-inline'
           'tex': '0'
@@ -485,7 +501,6 @@ items:
         'feedback': 'Bounded partial sums need not have a limit.'
       - 'id': 'b'
         'correct': false
-        'trap': 'partial-as-term'
         'content':
         - 'type': 'paragraph'
           'text': 'Yes: a bounded sequence of partial sums has a limit.'
@@ -501,8 +516,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'No: partial sums that are bounded must grow without bound somewhere.'
-        'feedback': 'Bounded means they do not.'
+          'text': 'No: a series can diverge although its terms approach 0, as \(\sum \dfrac{1}{n}\) does.'
+        'feedback': 'True, but the partial sums of that series are not bounded, so it does not answer this.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'A series converges when its partial sums have a limit.'
@@ -553,7 +568,7 @@ items:
         'feedback': 'Two terms stay at the start, b₁ and b₂.'
       - 'value': '10'
         'trap': 'index'
-        'feedback': 'Two terms at the far end approach 2 each, so subtract 4.'
+        'feedback': 'Only one end term is subtracted. Two terms at the far end approach 2 each.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(S_{N} = b_{1} + b_{2} - b_{N+1} - b_{N+2} \to 7 + 5 - 4 = 8\).'
@@ -588,7 +603,6 @@ items:
         'feedback': 'a_n goes to 0 in a convergent series.'
       - 'id': 'b'
         'correct': false
-        'trap': 'terms-zero'
         'content':
         - 'type': 'paragraph'
           'text': 'It converges, since it is built from a convergent series.'
@@ -601,11 +615,10 @@ items:
         'feedback': 'Signs cannot help when the terms grow in size.'
       - 'id': 'd'
         'correct': false
-        'trap': 'terms-zero'
         'content':
         - 'type': 'paragraph'
-          'text': 'It diverges only when \(a_{n}\) is positive.'
-        'feedback': 'The size of 1/a_n grows whatever the signs.'
+          'text': 'It diverges, since \(\dfrac{1}{a_{n}}\) is never 0.'
+        'feedback': 'True, but the terms of a convergent series can also be never 0. They must fail to approach 0.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(a_{n} \to 0\) gives \(\left|\dfrac{1}{a_{n}}\right| \to \infty\).'
@@ -639,14 +652,12 @@ items:
         'feedback': 'Both kinds of partial sums approach the same number.'
       - 'id': 'b'
         'correct': false
-        'trap': 'partial-as-term'
         'content':
         - 'type': 'paragraph'
           'text': 'Nothing, since the odd partial sums are not given.'
         'feedback': 'They follow from the even ones and the terms.'
       - 'id': 'c'
         'correct': false
-        'trap': 'partial-as-term'
         'content':
         - 'type': 'paragraph'
           'text': 'It converges to 2, since the two kinds of partial sums share the total.'

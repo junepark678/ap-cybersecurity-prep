@@ -31,9 +31,9 @@ CHECKS = {
     ),
     "s15": asked(
         [
-            "The figure shows the graph of \\\\\\(f'''\\\\\\)\\. The degree\\-2 Taylor polynomial of \\\\\\(f\\\\\\) about 0 has \\\\\\(P_\\{2\\}\\(1\\) = (-?\\d+(?:\\.\\d+)?)\\\\\\)\\.",
-            "Graph of f′′′ on 0 ≤ x ≤ 1\\. It rises along a line from the value (-?\\d+(?:\\.\\d+)?) at x = 0 to the value (-?\\d+(?:\\.\\d+)?) at x = 1\\.",
-            "What is the least value that \\\\\\(f\\(1\\)\\\\\\) can be, given only that \\\\\\(f''' \\\\\\) lies between the two values shown\\?",
+            "The figure shows where the graph of \\\\\\(f'''\\\\\\) lies on \\\\\\(\\[0, 1\\]\\\\\\)\\. The degree\\-2 Taylor polynomial of \\\\\\(f\\\\\\) about 0 has \\\\\\(P_\\{2\\}\\(1\\) = (-?\\d+(?:\\.\\d+)?)\\\\\\)\\.",
+            "Axes for f′′′ against x\\. A band over 0 ≤ x ≤ 1, between the heights (-?\\d+(?:\\.\\d+)?) and (6), is shaded\\. The graph of f′′′ lies in this band\\.",
+            "What is the least value that \\\\\\(f\\(1\\)\\\\\\) can be\\?",
             "Give a fraction or a decimal to three places\\.",
         ],
         lambda n, q: n[0] + n[1] / 6,

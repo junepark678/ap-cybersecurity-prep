@@ -361,7 +361,6 @@ items:
         'feedback': 'With dx/dt positive, the curve is concave up where its slope increases.'
       - 'id': 'b'
         'correct': false
-        'trap': 'sign-of-dx'
         'content':
         - 'type': 'paragraph'
           'text': '\(t < 2\) and \(t > 5\)'
@@ -539,7 +538,6 @@ items:
         'feedback': 'A zero without a change of sign is not an inflection point.'
       - 'id': 'c'
         'correct': false
-        'trap': 'sign-of-dx'
         'content':
         - 'type': 'paragraph'
           'text': 'No: \(\dfrac{dx}{dt}\) is never 0, so the curve has no points of inflection anywhere.'
@@ -583,7 +581,6 @@ items:
         'trap': 'not-divided'
         'feedback': 'This takes d²y/dt² to be d²y/dx².'
       - 'value': '12'
-        'trap': 'second-ratio'
         'feedback': 'This takes d²y/dx² times (dx/dt)² and leaves out the term with d²x/dt².'
       - 'value': '26'
         'feedback': 'The term with d²x/dt² is subtracted in the formula, so add 4, not 24 and 2.'
@@ -634,7 +631,6 @@ items:
         'feedback': 'The slope is y′/x′, and it falls when x′ grows faster than y′ in proportion.'
       - 'id': 'd'
         'correct': false
-        'trap': 'sign-of-dx'
         'content':
         - 'type': 'paragraph'
           'text': 'No: the concavity depends only on the sign of \(\dfrac{dx}{dt}\), which is not given.'

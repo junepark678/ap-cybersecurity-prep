@@ -325,7 +325,6 @@ items:
         'feedback': 'The polynomial matches f and its first two derivatives at 0.'
       - 'id': 'b'
         'correct': false
-        'trap': 'no-factorial'
         'content':
         - 'type': 'paragraph'
           'text': 'A, since it touches \(f\) at 0 with the same slope.'
@@ -340,8 +339,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'B, since it stays closest to \(f\) for every \(x\).'
-        'feedback': 'B is the right curve, but the polynomial is fixed by the derivatives at 0, not by closeness everywhere.'
+          'text': 'C, since it stays closest to \(f\) for every \(x\).'
+        'feedback': 'The polynomial is fixed by the derivatives at 0, and C bends the wrong way there.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'The second-degree Taylor polynomial has \(P(0) = f(0)\), \(P''(0) = f''(0)\) and \(P''''(0) = f''''(0)\).'
@@ -374,10 +373,8 @@ items:
       'unit': null
       'near':
       - 'value': '4.25'
-        'trap': 'coefficient-as-derivative'
         'feedback': 'This is P(1.1), an estimate of f, not of f′.'
       - 'value': '2.5'
-        'trap': 'chain-lost'
         'feedback': 'The derivative of −5(x − 1)² is −10(x − 1).'
       - 'value': '3'
         'trap': 'wrong-center'
@@ -435,11 +432,10 @@ items:
         'feedback': 'The powers are of x − 1.'
       - 'id': 'd'
         'correct': false
-        'trap': 'coefficient-as-derivative'
         'content':
         - 'type': 'math-inline'
-          'tex': '3 + 4(x-1) + 2(x-1)^{2}'
-        'feedback': 'This uses the value of f′ for the second derivative. Take the slope of the graph.'
+          'tex': '3 + 4x - 3x^{2}'
+        'feedback': 'The powers are of x − 1, and the second derivative is divided by 2!.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(f''(1) = 4\) and \(f''''(1) = \dfrac{-2 - 4}{3 - 1} = -3\).'
@@ -478,7 +474,6 @@ items:
       - 'value': '25'
         'feedback': 'This is f(3) = P(3). Differentiate first.'
       - 'value': '10'
-        'trap': 'coefficient-as-derivative'
         'feedback': 'This is P″(x).'
     'explanation':
     - 'type': 'paragraph'

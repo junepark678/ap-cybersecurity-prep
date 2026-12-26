@@ -262,7 +262,6 @@ items:
         'feedback': 'A geometric series has one fixed ratio.'
       - 'id': 'b'
         'correct': false
-        'trap': 'wrong-ratio'
         'content':
         - 'type': 'paragraph'
           'text': 'The terms do not all have the same denominator.'
@@ -275,7 +274,6 @@ items:
         'feedback': 'Equal first terms would fit a ratio of 1. It is the third term, 3/8, that breaks it.'
       - 'id': 'd'
         'correct': false
-        'trap': 'no-convergence'
         'content':
         - 'type': 'paragraph'
           'text': 'The limit of the ratio of consecutive terms is \(\dfrac{1}{2}\), not 0.'
@@ -315,7 +313,6 @@ items:
       'unit': null
       'near':
       - 'value': '15'
-        'trap': 'first-term'
         'feedback': 'The next jump is 1, but jumps continue after it.'
       - 'value': '14'
         'feedback': 'This is the third partial sum. The series goes on.'
@@ -435,7 +432,6 @@ items:
       'unit': null
       'near':
       - 'value': '7'
-        'trap': 'first-term'
         'feedback': 'This asks for the next term to be under 0.1. All the terms left out add up to twice the next one.'
       - 'value': '9'
         'trap': 'first-term'
@@ -484,8 +480,8 @@ items:
         'trap': 'no-convergence'
         'content':
         - 'type': 'paragraph'
-          'text': '\(a > 0\)'
-        'feedback': 'A ratio below −1 gives no sum, so a is bounded.'
+          'text': '\(a > 6\)'
+        'feedback': 'This allows negative ratios only, and then lets them pass −1.'
       - 'id': 'd'
         'correct': false
         'trap': 'sign'
@@ -526,7 +522,6 @@ items:
         'trap': 'sign'
         'feedback': 'This takes the ratio 1/2 only. The ratio −1/2 works as well.'
       - 'value': '12'
-        'trap': 'first-term'
         'feedback': 'The first term and the second add up to 12.'
       - 'value': '32'
         'trap': 'no-convergence'
@@ -567,7 +562,6 @@ items:
         'trap': 'wrong-ratio'
         'feedback': 'This takes every ratio to be one half. After 3 comes 2, not 1.5.'
       - 'value': '9'
-        'trap': 'first-term'
         'feedback': 'This adds only the first of the two patterns, or only the first two terms.'
       - 'value': '18'
         'trap': 'wrong-ratio'
@@ -610,7 +604,6 @@ items:
       'unit': null
       'near':
       - 'value': '4/3'
-        'trap': 'first-term'
         'feedback': 'Each rectangle is 2 wide.'
       - 'value': '4'
         'trap': 'wrong-ratio'

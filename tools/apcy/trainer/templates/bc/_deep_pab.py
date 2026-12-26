@@ -18,7 +18,7 @@ CHECKS = {
     "s08": asked(
         [
             "The table gives two radii at the midpoints of three equal parts of \\\\\\(0 \\\\le \\\\theta \\\\le \\\\pi\\\\\\)\\.",
-            "outer r \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| inner r \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?)",
+            "\\\\\\(\\\\theta\\\\\\) \\| \\\\\\(\\\\dfrac\\{\\\\pi\\}\\{6\\}\\\\\\) \\| \\\\\\(\\\\dfrac\\{\\\\pi\\}\\{2\\}\\\\\\) \\| \\\\\\(\\\\dfrac\\{5\\\\pi\\}\\{6\\}\\\\\\) \\| outer r \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| inner r \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?)",
             "Using a midpoint sum, what is the estimate of the area between the two curves\\?",
         ],
         lambda n, q: option(q, sum(n[i] ** 2 - n[i + 3] ** 2 for i in range(3)) * mp.pi / 6),

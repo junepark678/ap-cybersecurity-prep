@@ -356,7 +356,6 @@ items:
         'feedback': 'Both halves of the definition hold for P. The sizes of Q have a sum.'
       - 'id': 'b'
         'correct': false
-        'trap': 'abs-test'
         'content':
         - 'type': 'paragraph'
           'text': 'Only \(Q\): it converges by the alternating series test, and \(\sum \dfrac{1}{n^{2}}\) converges.'
@@ -370,11 +369,11 @@ items:
         'feedback': 'Alternating signs do not decide the kind of convergence.'
       - 'id': 'd'
         'correct': false
-        'trap': 'terms-zero'
+        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'paragraph'
-          'text': 'Neither: the sizes of \(P\) and \(Q\) go to 0, so both converge absolutely.'
-        'feedback': 'Sizes going to 0 does not give them a sum.'
+          'text': 'Both: their terms approach 0 and their signs alternate.'
+        'feedback': 'Both facts are true and neither looks at the sum of the sizes.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\sum n^{-1/2}\) is a p-series with \(p = \dfrac{1}{2}\).'
@@ -423,11 +422,10 @@ items:
         'feedback': 'It converges, but its sizes have no sum.'
       - 'id': 'b'
         'correct': false
-        'trap': 'abs-test'
         'content':
         - 'type': 'paragraph'
-          'text': 'A only'
-        'feedback': 'A converges absolutely.'
+          'text': 'A and C'
+        'feedback': 'A converges absolutely and C does not converge.'
       - 'id': 'c'
         'correct': false
         'trap': 'sizes-not-tested'
@@ -437,7 +435,6 @@ items:
         'feedback': 'Conditional means not absolute.'
       - 'id': 'd'
         'correct': false
-        'trap': 'abs-test'
         'content':
         - 'type': 'paragraph'
           'text': 'B and C'
@@ -480,18 +477,16 @@ items:
         'feedback': 'With one sign the sizes add up to the size of the sum.'
       - 'id': 'b'
         'correct': false
-        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'paragraph'
           'text': 'Conditionally, since the terms are negative and only a series of positive terms can converge absolutely.'
         'feedback': 'Absolute convergence is about sizes, which are never negative.'
       - 'id': 'c'
         'correct': false
-        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'paragraph'
-          'text': 'Conditionally, since the series converges and its sum is negative.'
-        'feedback': 'The sign of the sum does not decide.'
+          'text': 'Absolutely, since the terms approach 0.'
+        'feedback': 'True, but terms that approach 0 do not give their sizes a sum.'
       - 'id': 'd'
         'correct': false
         'trap': 'abs-test'
@@ -532,18 +527,16 @@ items:
         'feedback': 'Each part would be a difference of convergent series.'
       - 'id': 'b'
         'correct': false
-        'trap': 'abs-test'
         'content':
         - 'type': 'paragraph'
           'text': 'Converge, since it is part of a series that converges.'
         'feedback': 'Part of a conditionally convergent series need not converge.'
       - 'id': 'c'
         'correct': false
-        'trap': 'terms-zero'
         'content':
         - 'type': 'paragraph'
-          'text': 'Diverge, since its terms are positive and so cannot approach 0.'
-        'feedback': 'The terms do approach 0.'
+          'text': 'Diverge, since \(\sum a_{n}\) converges and \(a_{n} \to 0\).'
+        'feedback': 'Both are true of absolutely convergent series too, where P converges.'
       - 'id': 'd'
         'correct': false
         'trap': 'terms-zero'
@@ -584,7 +577,6 @@ items:
         'feedback': 'The sizes have a sum only for p above 1.'
       - 'id': 'b'
         'correct': false
-        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'math-inline'
           'tex': '0 \le p < 1'
@@ -598,11 +590,10 @@ items:
         'feedback': 'For p above 1 the convergence is absolute.'
       - 'id': 'd'
         'correct': false
-        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'math-inline'
-          'tex': '0 < p \le 1'
-        'feedback': 'At p = 0 the series is the alternating harmonic series.'
+          'tex': 'p \ge 0'
+        'feedback': 'For p above 1 the sizes have a sum, so the convergence is absolute there.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'The series converges for every \(p \ge 0\), and \(\sum \dfrac{1}{n (\ln n)^{p}}\) converges exactly when \(p > 1\).'
@@ -636,21 +627,18 @@ items:
         'feedback': 'With a_n = (−1)^n/√n the squares are 1/n.'
       - 'id': 'b'
         'correct': false
-        'trap': 'terms-zero'
         'content':
         - 'type': 'paragraph'
           'text': '\(\lim a_{n} = 0\)'
         'feedback': 'Every convergent series has this.'
       - 'id': 'c'
         'correct': false
-        'trap': 'abs-test'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum |a_{n}|\) diverges.'
         'feedback': 'That is the definition of conditional.'
       - 'id': 'd'
         'correct': false
-        'trap': 'abs-test'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum (-a_{n})\) converges conditionally.'

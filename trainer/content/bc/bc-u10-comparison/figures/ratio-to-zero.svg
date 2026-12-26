@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="258" viewBox="0 0 396 258" role="img" font-family="sans-serif" font-size="14">
+<title>Plot of a_n over b_n falling toward 0</title>
+<rect width="396" height="258" fill="#ffffff"/>
+<line x1="50" y1="210" x2="50" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="79.09" y1="210" x2="79.09" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="108.18" y1="210" x2="108.18" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="137.27" y1="210" x2="137.27" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="166.36" y1="210" x2="166.36" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="195.45" y1="210" x2="195.45" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="224.55" y1="210" x2="224.55" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="253.64" y1="210" x2="253.64" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="282.73" y1="210" x2="282.73" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="311.82" y1="210" x2="311.82" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="340.91" y1="210" x2="340.91" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="370" y1="210" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="210" x2="370" y2="210" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="150" x2="370" y2="150" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="90" x2="370" y2="90" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="30" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="210" x2="370" y2="210" stroke="#111111" stroke-width="1.4"/>
+<line x1="50" y1="210" x2="50" y2="30" stroke="#111111" stroke-width="1.4"/>
+<text x="50" y="228" text-anchor="middle" fill="#111111">0</text>
+<text x="108.18" y="228" text-anchor="middle" fill="#111111">2</text>
+<text x="166.36" y="228" text-anchor="middle" fill="#111111">4</text>
+<text x="224.55" y="228" text-anchor="middle" fill="#111111">6</text>
+<text x="282.73" y="228" text-anchor="middle" fill="#111111">8</text>
+<text x="340.91" y="228" text-anchor="middle" fill="#111111">10</text>
+<text x="42" y="215" text-anchor="end" fill="#111111">0</text>
+<text x="42" y="155" text-anchor="end" fill="#111111">1</text>
+<text x="42" y="95" text-anchor="end" fill="#111111">2</text>
+<text x="42" y="35" text-anchor="end" fill="#111111">3</text>
+<text x="210" y="248" text-anchor="middle" fill="#111111" font-style="italic">n</text>
+<text x="20" y="18" text-anchor="start" fill="#111111" font-style="italic">a_n / b_n</text>
+<circle cx="79.09" cy="66" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="108.18" cy="109.2" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="137.27" cy="139.44" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="166.36" cy="160.61" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="195.45" cy="175.43" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="224.55" cy="185.8" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="253.64" cy="193.06" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="282.73" cy="198.14" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="311.82" cy="201.7" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="340.91" cy="204.19" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+</svg>

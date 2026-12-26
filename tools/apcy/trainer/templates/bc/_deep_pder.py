@@ -9,7 +9,7 @@ from apcy.trainer.templates.bc._deep625 import asked, diff, option
 CHECKS = {
     "s08": asked(
         [
-            "A polar curve \\\\\\(r = f\\(\\\\theta\\)\\\\\\) has \\\\\\(f\\\\left\\(\\\\dfrac\\{\\\\pi\\}\\{4\\}\\\\right\\) = (-?\\d+(?:\\.\\d+)?)\\\\\\) and \\\\\\(f'\\\\left\\(\\\\dfrac\\{\\\\pi\\}\\{4\\}\\\\right\\) = (-?\\d+(?:\\.\\d+)?)\\\\\\)\\.",
+            "A polar curve \\\\\\(r = f\\(\\\\theta\\)\\\\\\) has \\\\\\(f\\\\left\\(\\\\dfrac\\{\\\\pi\\}\\{4\\}\\\\right\\) = (3)\\\\\\) and \\\\\\(f'\\\\left\\(\\\\dfrac\\{\\\\pi\\}\\{4\\}\\\\right\\) = (-?\\d+(?:\\.\\d+)?)\\\\\\)\\.",
             "What is the slope of the curve at \\\\\\(\\\\theta = \\\\dfrac\\{\\\\pi\\}\\{4\\}\\\\\\)\\?",
         ],
         lambda n, q: (
@@ -47,7 +47,7 @@ CHECKS = {
     "s13": asked(
         [
             "A polar curve \\\\\\(r = f\\(\\\\theta\\)\\\\\\), with \\\\\\(x = r\\\\cos\\\\theta\\\\\\) and \\\\\\(y = r\\\\sin\\\\theta\\\\\\), has these derivatives at one angle\\.",
-            "\\\\\\(\\\\dfrac\\{\\\\pi\\}\\{3\\}\\\\\\) \\| (-?\\d+(?:\\.\\d+)?) \\| \\\\\\((-?\\d+(?:\\.\\d+)?)\\\\sqrt\\{3\\}\\\\\\)",
+            "\\\\\\(\\\\theta\\\\\\) \\| \\\\\\(\\\\dfrac\\{dx\\}\\{d\\\\theta\\}\\\\\\) \\| \\\\\\(\\\\dfrac\\{dy\\}\\{d\\\\theta\\}\\\\\\) \\| \\\\\\(\\\\dfrac\\{\\\\pi\\}\\{3\\}\\\\\\) \\| (-?\\d+(?:\\.\\d+)?) \\| \\\\\\((-?\\d+(?:\\.\\d+)?)\\\\sqrt\\{3\\}\\\\\\)",
             "What is \\\\\\(f'\\\\left\\(\\\\dfrac\\{\\\\pi\\}\\{3\\}\\\\right\\)\\\\\\)\\?",
         ],
         lambda n, q: n[0] * mp.cos(mp.pi / 3) + n[1] * mp.sqrt(3) * mp.sin(mp.pi / 3),

@@ -255,8 +255,8 @@ items:
       'unit': null
       'near':
       - 'value': '40'
-        'trap': 'power'
         'feedback': 'An odd power of a negative number is negative.'
+        'trap': 'chain'
       - 'value': '-10'
         'trap': 'chain'
         'feedback': 'Raise the −2 to the power 3 as well.'
@@ -364,10 +364,8 @@ items:
       'unit': null
       'near':
       - 'value': '-4/7'
-        'trap': 'power'
         'feedback': 'This uses the coefficients of x³. Near 0 the lowest powers decide.'
       - 'value': '0'
-        'trap': 'constant'
         'feedback': 'The constant terms are both 0, which gives 0/0 and not a limit.'
     'explanation':
     - 'type': 'paragraph'
@@ -400,7 +398,6 @@ items:
       'unit': null
       'near':
       - 'value': '3/2'
-        'trap': 'power'
         'feedback': 'This is the sum of the geometric series. Differentiate it to bring down the n.'
       - 'value': '3/4'
         'trap': 'power'
@@ -446,7 +443,6 @@ items:
         'feedback': 'This is the sum without the n below.'
       - 'id': 'c'
         'correct': false
-        'trap': 'power'
         'content':
         - 'type': 'math-inline'
           'tex': '\ln \dfrac{3}{2}'
@@ -501,12 +497,10 @@ items:
       'unit': null
       'near':
       - 'value': '4'
-        'trap': 'power'
         'feedback': 'This is the coefficient of f alone. Multiply by 1 + x + x² + x³ + ⋯ and collect x³.'
       - 'value': '14'
         'feedback': 'Keep the sign of the negative coefficient.'
       - 'value': '-4'
-        'trap': 'power'
         'feedback': 'Dividing by 1 − x multiplies by the geometric series, not by 1 − x.'
     'explanation':
     - 'type': 'paragraph'
@@ -542,21 +536,18 @@ items:
         'feedback': 'Each term becomes the term before it, and the constant term drops out.'
       - 'id': 'b'
         'correct': false
-        'trap': 'ends'
         'content':
         - 'type': 'paragraph'
           'text': 'Differentiating a power series twice leaves its radius of convergence the same, so the function is unchanged.'
         'feedback': 'The radius is kept, but that says nothing about the sum.'
       - 'id': 'c'
         'correct': false
-        'trap': 'power'
         'content':
         - 'type': 'paragraph'
           'text': 'Every term is an even function, and the second derivative of an even function equals the function.'
         'feedback': 'x² is even, and its second derivative is 2.'
       - 'id': 'd'
         'correct': false
-        'trap': 'chain'
         'content':
         - 'type': 'paragraph'
           'text': 'The factorials grow so fast that the two derivatives make no difference in the limit.'
@@ -591,7 +582,6 @@ items:
       'unit': null
       'near':
       - 'value': '0'
-        'trap': 'constant'
         'feedback': 'This adds the series of ln(1 + x) and ln(1 − x). The logarithm of a quotient is their difference.'
       - 'value': '1/5'
         'feedback': 'Both series give an x⁵ term.'

@@ -10,7 +10,7 @@ CHECKS = {
     "s06": asked(
         [
             "The table gives three terms of a geometric series \\\\\\(\\\\sum_\\{n=1\\}\\^\\{\\\\infty\\} a_\\{n\\}\\\\\\)\\.",
-            "\\\\\\(a_\\{n\\}\\\\\\) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| \\\\\\(\\\\dfrac\\{(-?\\d+(?:\\.\\d+)?)\\}\\{(-?\\d+(?:\\.\\d+)?)\\}\\\\\\)",
+            "\\\\\\(n\\\\\\) \\| 2 \\| 3 \\| 4 \\| \\\\\\(a_\\{n\\}\\\\\\) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| \\\\\\(\\\\dfrac\\{(16)\\}\\{(3)\\}\\\\\\)",
             "What is the sum of the series\\?",
         ],
         lambda n, q: (n[0] / (n[1] / n[0])) / (1 - n[1] / n[0]),
@@ -18,7 +18,7 @@ CHECKS = {
     "s08": asked(
         [
             "The figure shows the first three partial sums of a geometric series\\.",
-            "Points plotted against n\\. The first partial sum is (-?\\d+(?:\\.\\d+)?) at n = 1, the second is (-?\\d+(?:\\.\\d+)?) at n = 2, and the third is (-?\\d+(?:\\.\\d+)?) at n = 3\\.",
+            "Points plotted against n\\. The first partial sum is (-?\\d+(?:\\.\\d+)?) at n = 1, the second is (-?\\d+(?:\\.\\d+)?) at n = 2, and the third is (14) at n = 3\\.",
             "What is the sum of the series\\?",
         ],
         lambda n, q: n[0] / (1 - (n[1] - n[0]) / n[0]),

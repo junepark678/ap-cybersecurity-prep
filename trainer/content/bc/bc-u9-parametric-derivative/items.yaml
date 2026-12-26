@@ -182,7 +182,7 @@ items:
       'text': 'The graphs of \(x(t)\) and \(y(t)\) for a curve are lines. \(x(t)\) is solid and \(y(t)\) is dashed.'
     - 'type': 'figure'
       'src': 'figures/xy-graphs.svg'
-      'sha256': '99dec0a5504a27ed2d3b171a6bd24378f7759c13479eb451e6b4ebfe9ffee3f9'
+      'sha256': '63c97d354ef68d7e1feb4de8c42620c510418500484d01aa5a350368e7d7baab'
       'alt': 'Graphs of x(t) and y(t) for t from 0 to 4, two line segments.'
       'long_description': 'Two straight lines on axes with t across. x(t), solid, goes through (1, 2) and (3, 6). y(t), dashed, goes through (1, 5) and (3, -1).'
     - 'type': 'paragraph'
@@ -235,12 +235,10 @@ items:
       'unit': null
       'near':
       - 'value': '5'
-        'trap': 'wrong-time'
         'feedback': 'This is where the line meets the y-axis. Put x = 4 into the line.'
       - 'value': '13'
         'feedback': 'The line has slope −2, so subtract 2x.'
       - 'value': '1.5'
-        'trap': 'wrong-time'
         'feedback': 'This finds x where y = 2. The point has x = 4.'
     'explanation':
     - 'type': 'paragraph'
@@ -278,7 +276,6 @@ items:
       - 'value': '-2'
         'feedback': 'This puts the point of the curve, not the slope, into the line.'
       - 'value': '-4'
-        'trap': 'both-zero'
         'feedback': 'This sets dx/dt to 0, which makes the tangent vertical.'
     'explanation':
     - 'type': 'paragraph'
@@ -302,7 +299,7 @@ items:
       'text': 'A curve is shown with its tangent line at the point \(P\), where \(t = 1\).'
     - 'type': 'figure'
       'src': 'figures/tangent.svg'
-      'sha256': '749afc13d4e5d4cee9dacec84a97747bb603921c659ecc0a2c8e9d90f25c8c44'
+      'sha256': '36962a483de7ec1391770510f4937d310052cc4006fd13d8efefcbb61c98ac48'
       'alt': 'A curve with its tangent line at the point where t = 1.'
       'long_description': 'A curve in the xy-plane bends upward through the point (2, 3), marked P, where t = 1. The straight line tangent there is drawn through (0, 6) and (4, 0).'
     - 'type': 'paragraph'
@@ -363,14 +360,12 @@ items:
         'feedback': 'Some parametric curves do, but not this one: x only rises, so it takes each value once.'
       - 'id': 'c'
         'correct': false
-        'trap': 'both-zero'
         'content':
         - 'type': 'paragraph'
           'text': '\(y\) is an increasing function of \(x\), since \(x\) and \(y\) both depend on the same parameter.'
         'feedback': 'A shared parameter says nothing about the direction. The signs of x'' and y'' do.'
       - 'id': 'd'
         'correct': false
-        'trap': 'not-divided'
         'content':
         - 'type': 'paragraph'
           'text': 'The curve is concave down, since \(y\) falls while \(x\) rises.'
@@ -463,7 +458,6 @@ items:
       'unit': null
       'near':
       - 'value': '1'
-        'trap': 'wrong-time'
         'feedback': 'This takes the middle time. Set the slope dy/dx equal to the slope of the chord.'
       - 'value': '3/4'
         'trap': 'upside-down'
@@ -507,7 +501,6 @@ items:
       'unit': null
       'near':
       - 'value': '7/3'
-        'trap': 'not-divided'
         'feedback': 'This is where the two graphs cross, so the slope is 1 there.'
       - 'value': '3'
         'trap': 'upside-down'
@@ -547,13 +540,10 @@ items:
       'unit': null
       'near':
       - 'value': '-2'
-        'trap': 'wrong-time'
         'feedback': 'Changing the sign of t mirrors the curve. The slopes must multiply to −1.'
       - 'value': '-1/2'
-        'trap': 'wrong-time'
         'feedback': 'This takes the negative reciprocal of the time, not of the slope.'
       - 'value': '-1/3'
-        'trap': 'not-divided'
         'feedback': 'This is the slope the second line must have. Now solve dy/dx = −1/3 for t.'
     'explanation':
     - 'type': 'paragraph'
@@ -604,21 +594,18 @@ items:
         'feedback': 'The intermediate value theorem gives the zero, and y'' tells that the tangent is vertical and not undefined.'
       - 'id': 'b'
         'correct': false
-        'trap': 'wrong-time'
         'content':
         - 'type': 'paragraph'
           'text': 'No: the table shows no time at which \(x''(t) = 0\), so nothing places a zero between the listed times.'
         'feedback': 'A continuous function that goes from 1 to −1 takes the value 0 on the way.'
       - 'id': 'c'
         'correct': false
-        'trap': 'both-zero'
         'content':
         - 'type': 'paragraph'
           'text': 'Yes: \(y''\) goes from 5 down to 3, so the curve turns back there, and the tangent is vertical at the turn.'
         'feedback': 'A change in the size of y'' does not turn the curve sideways. Vertical tangents come from x'' = 0.'
       - 'id': 'd'
         'correct': false
-        'trap': 'upside-down'
         'content':
         - 'type': 'paragraph'
           'text': 'No: \(y''\) is never 0, so the curve has no point where its tangent changes direction.'

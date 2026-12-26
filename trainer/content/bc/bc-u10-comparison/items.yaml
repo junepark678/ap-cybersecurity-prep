@@ -293,7 +293,6 @@ items:
         'feedback': 'Terms above those of a divergent series give a divergent series.'
       - 'id': 'b'
         'correct': false
-        'trap': 'wrong-compare'
         'content':
         - 'type': 'paragraph'
           'text': 'It converges, since \(n \cdot a_{n}\) stays between two numbers, so \(a_{n}\) goes to 0.'
@@ -357,7 +356,6 @@ items:
         'feedback': 'The harmonic series diverges, and so does this one.'
       - 'id': 'b'
         'correct': false
-        'trap': 'wrong-compare'
         'content':
         - 'type': 'paragraph'
           'text': 'It converges, since the limit of \(a_{n}/b_{n}\) is finite.'
@@ -370,7 +368,6 @@ items:
         'feedback': '3 is the limit of the ratio of terms, not a sum.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-direction'
         'content':
         - 'type': 'paragraph'
           'text': 'Nothing, since the ratio is greater than 1.'
@@ -393,7 +390,12 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The terms \(a_{n}\) and \(b_{n}\) are positive, \(\lim_{n \to \infty} \dfrac{a_{n}}{b_{n}} = 0\), and \(\sum b_{n}\) converges.'
+      'text': 'The terms \(a_{n}\) and \(b_{n}\) are positive, and \(\sum b_{n}\) converges. The figure shows \(\dfrac{a_{n}}{b_{n}}\).'
+    - 'type': 'figure'
+      'src': 'figures/ratio-to-zero.svg'
+      'sha256': 'bb112d5b38bfbf9521f6fa968e9d5a69893a871ec595ea4db9d8431b3df6ca10'
+      'alt': 'Plot of a_n over b_n falling toward 0.'
+      'long_description': 'Points (n, a_n/b_n) for n = 1 to 10. The first is at height 2.4 and each is lower than the one before, falling toward 0. The plot goes on in the same way.'
     - 'type': 'paragraph'
       'text': 'Which conclusion comes with a correct reason?'
     'answer':
@@ -414,14 +416,12 @@ items:
         'feedback': 'That form of the test does not apply, but direct comparison does.'
       - 'id': 'c'
         'correct': false
-        'trap': 'wrong-compare'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum a_{n}\) converges, since \(a_{n}\) goes to 0 faster than any series of positive terms needs.'
         'feedback': 'Going to 0 is not enough for a sum.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-direction'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum a_{n}\) diverges, since the two series do not behave alike.'
@@ -516,21 +516,18 @@ items:
         'feedback': 'Each term is positive and smaller than a term of the given series.'
       - 'id': 'b'
         'correct': false
-        'trap': 'wrong-compare'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum \sqrt{a_{n}}\)'
         'feedback': 'With a = 1/n² this is the harmonic series.'
       - 'id': 'c'
         'correct': false
-        'trap': 'wrong-direction'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum \dfrac{1}{1 + a_{n}}\)'
         'feedback': 'These terms approach 1.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-compare'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum \dfrac{a_{n}}{n^{-2} + a_{n}}\)'
@@ -604,7 +601,6 @@ items:
         'feedback': 'Without positive terms a ratio near 1 decides nothing.'
       - 'id': 'b'
         'correct': false
-        'trap': 'wrong-compare'
         'content':
         - 'type': 'paragraph'
           'text': 'The limit of the ratio must be less than 1, and here it equals 1.'
@@ -613,11 +609,10 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'The test needs both series to converge before it is used.'
-        'feedback': 'The test is used to find out whether one converges.'
+          'text': 'The terms \(a_{n}\) do not decrease in size at every step, so the test says nothing.'
+        'feedback': 'They do not, but the limit comparison test asks for no decrease.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-compare'
         'content':
         - 'type': 'paragraph'
           'text': 'The terms \(b_{n}\) do not approach 0 fast enough to be compared with.'

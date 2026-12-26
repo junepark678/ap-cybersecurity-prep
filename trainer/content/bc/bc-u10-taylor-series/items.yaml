@@ -227,14 +227,12 @@ items:
         'feedback': 'The series of cos x has terms of both signs.'
       - 'id': 'c'
         'correct': false
-        'trap': 'power'
         'content':
         - 'type': 'paragraph'
           'text': '\(\cos x\) has period \(2\pi\), which is an even multiple of \(\pi\).'
         'feedback': 'Sine has the same period and only odd powers.'
       - 'id': 'd'
         'correct': false
-        'trap': 'power'
         'content':
         - 'type': 'paragraph'
           'text': 'The derivative of \(\cos x\) is \(-\sin x\), and differentiating changes even powers into odd ones.'
@@ -285,7 +283,6 @@ items:
         'feedback': 'Many sequences go to 0.'
       - 'id': 'd'
         'correct': false
-        'trap': 'center'
         'content':
         - 'type': 'paragraph'
           'text': '\(e^{0} = 1\), so the function takes the value 1 at the center, which fixes each coefficient.'
@@ -328,7 +325,6 @@ items:
         'trap': 'factorial'
         'feedback': 'Divide by 3! = 6, not by 3.'
       - 'value': '-1/64'
-        'trap': 'power'
         'feedback': 'This is the coefficient of (x − 4)², from the second derivative.'
     'explanation':
     - 'type': 'paragraph'
@@ -372,7 +368,6 @@ items:
         'trap': 'factorial'
         'feedback': 'Multiply by 3! = 6, not by 3.'
       - 'value': '-24'
-        'trap': 'power'
         'feedback': 'This is the fourth derivative.'
       - 'value': '-1/12'
         'trap': 'factorial'
@@ -424,7 +419,6 @@ items:
         'feedback': 'A polynomial is its own Taylor series about any center.'
       - 'id': 'b'
         'correct': false
-        'trap': 'center'
         'content':
         - 'type': 'paragraph'
           'text': 'It equals \(p(x)\) only near \(x = 1\), since a Taylor series is an approximation near its center.'
@@ -433,8 +427,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'It has infinitely many terms, since every Taylor series does, but they become small.'
-        'feedback': 'Terms with a zero derivative are zero.'
+          'text': 'The terms stop at the cube because the table stops at \(n = 3\).'
+        'feedback': 'The table does stop there, but a table can stop before the derivatives do.'
       - 'id': 'd'
         'correct': false
         'content':
@@ -483,18 +477,16 @@ items:
         'feedback': 'The sum of n/n! is e, not 1.'
       - 'id': 'c'
         'correct': false
-        'trap': 'first-index'
         'content':
         - 'type': 'math-inline'
           'tex': 'e'
         'feedback': 'This is the sum of 1/n! alone.'
       - 'id': 'd'
         'correct': false
-        'trap': 'first-index'
         'content':
         - 'type': 'math-inline'
-          'tex': '2e - 1'
-        'feedback': 'The sum of n/n! starts with the term 0, and its other terms give all of e.'
+          'tex': 'e - 1'
+        'feedback': 'This is the sum of 1/n! from n = 1 on.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\sum \dfrac{n}{n!} = \sum_{n=1}^{\infty} \dfrac{1}{(n-1)!} = e\), and \(\sum \dfrac{1}{n!} = e\).'
@@ -544,8 +536,8 @@ items:
         'trap': 'center'
         'content':
         - 'type': 'math-inline'
-          'tex': '1 - \dfrac{x^{2}}{2!} + \dfrac{x^{4}}{4!} - \cdots'
-        'feedback': 'The powers must be of x − π/2.'
+          'tex': 'x - \dfrac{x^{3}}{3!} + \dfrac{x^{5}}{5!} - \cdots'
+        'feedback': 'This is the series about 0. The powers must be of x − π/2.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\sin x = \cos\left(x - \dfrac{\pi}{2}\right)\).'
@@ -597,7 +589,6 @@ items:
         'trap': 'power'
         'feedback': 'The exponent is 2 times ln 3 over 2, which is ln 3.'
       - 'value': '2.099'
-        'trap': 'factorial'
         'feedback': 'The terms are divided by factorials and grow with powers of 2(x − 1).'
     'explanation':
     - 'type': 'paragraph'
@@ -630,7 +621,6 @@ items:
       'unit': null
       'near':
       - 'value': '16'
-        'trap': 'power'
         'feedback': 'This is k⁴. Take the fourth root.'
       - 'value': '1.682'
         'trap': 'factorial'

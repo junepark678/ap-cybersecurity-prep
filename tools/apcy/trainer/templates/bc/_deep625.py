@@ -20,7 +20,8 @@ NUMBER = r"(-?\d+(?:\.\d+)?)"
 
 def _text(block: dict) -> str:
     if block["type"] == "table":
-        return " | ".join(str(cell) for row in block["rows"] for cell in row)
+        cells = [*block["columns"], *(cell for row in block["rows"] for cell in row)]
+        return " | ".join(str(cell) for cell in cells)
     if block["type"] == "figure":
         return block["long_description"]
     return block.get("text") or block.get("tex") or ""

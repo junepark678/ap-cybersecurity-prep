@@ -8,8 +8,8 @@ CHECKS = {
     "s06": asked(
         [
             "Let \\\\\\(r\\(t\\) = \\\\left\\\\langle f\\(t\\), g\\(t\\) \\\\right\\\\rangle\\\\\\)\\. The graph of \\\\\\(f\\\\\\) is solid and the graph of \\\\\\(g\\\\\\) is dashed\\.",
-            "Two straight lines on axes with t across\\. f\\(t\\), solid, goes through \\(0, (-?\\d+(?:\\.\\d+)?)\\) and \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\. g\\(t\\), dashed, goes through \\(0, (-?\\d+(?:\\.\\d+)?)\\) and \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\.",
-            "What is the second component of \\\\\\(r'\\((-?\\d+(?:\\.\\d+)?)\\)\\\\\\)\\?",
+            "Two straight lines on axes with t across\\. f\\(t\\), solid, goes through \\(0, (5)\\) and \\(4, (1)\\)\\. g\\(t\\), dashed, goes through \\(0, (-?\\d+(?:\\.\\d+)?)\\) and \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\.",
+            "What is the second component of \\\\\\(r'\\((2)\\)\\\\\\)\\?",
         ],
         lambda n, q: (n[3] - n[2]) / 4,
     ),
@@ -23,8 +23,8 @@ CHECKS = {
     ),
     "s09": asked(
         [
-            "The graphs show the two components of \\\\\\(r'\\(t\\)\\\\\\), and \\\\\\(r\\(0\\) = \\\\left\\\\langle (-?\\d+(?:\\.\\d+)?), (-?\\d+(?:\\.\\d+)?) \\\\right\\\\rangle\\\\\\)\\.",
-            "Axes with t across\\. The first component of r′\\(t\\), solid, is the straight line from \\(0, (-?\\d+(?:\\.\\d+)?)\\) to \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\. The second component, dashed, is the straight segment from \\(0, (-?\\d+(?:\\.\\d+)?)\\) to \\(2, (-?\\d+(?:\\.\\d+)?)\\) followed by the straight segment from \\(2, 2\\) to \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\.",
+            "The graphs show the two components of \\\\\\(r'\\(t\\)\\\\\\), and \\\\\\(r\\(0\\) = \\\\left\\\\langle (2), (-?\\d+(?:\\.\\d+)?) \\\\right\\\\rangle\\\\\\)\\.",
+            "Axes with t across\\. The first component of r′\\(t\\), solid, is the straight line from \\(0, (1)\\) to \\(4, (1)\\)\\. The second component, dashed, is the straight segment from \\(0, (-?\\d+(?:\\.\\d+)?)\\) to \\(2, (-?\\d+(?:\\.\\d+)?)\\) followed by the straight segment from \\(2, 2\\) to \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\.",
             "What is the second component of \\\\\\(r\\(4\\)\\\\\\)\\?",
         ],
         lambda n, q: (

@@ -517,14 +517,12 @@ items:
         'feedback': 'What f does between whole numbers plays no part.'
       - 'id': 'b'
         'correct': false
-        'trap': 'not-decreasing'
         'content':
         - 'type': 'paragraph'
           'text': 'No: \(f\) is not decreasing, so the sizes do not decrease.'
         'feedback': 'Only the sizes at whole numbers matter.'
       - 'id': 'c'
         'correct': false
-        'trap': 'not-decreasing'
         'content':
         - 'type': 'paragraph'
           'text': 'No: the test needs a function that is differentiable and decreasing for all \(x \ge 1\).'

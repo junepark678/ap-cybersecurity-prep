@@ -236,7 +236,6 @@ items:
         'feedback': 'Both areas have the factor, so their difference has it too.'
       - 'id': 'c'
         'correct': false
-        'trap': 'wrong-region'
         'content':
         - 'type': 'paragraph'
           'text': 'A square is never negative, so the integral cannot tell which curve is outer.'
@@ -348,7 +347,6 @@ items:
         'feedback': 'π(c² − 4) = 4π.'
       - 'id': 'b'
         'correct': false
-        'trap': 'square-of-difference'
         'content':
         - 'type': 'math-inline'
           'tex': '4'
@@ -388,7 +386,7 @@ items:
       'text': 'The figure shows the circles \(r = 2\) and \(r = 4\cos\theta\).'
     - 'type': 'figure'
       'src': 'figures/two-circles.svg'
-      'sha256': 'f99d3a9122cfbf679273383587414ff7e2abea189f44de1bb4dd14eafe3c8bb1'
+      'sha256': 'c7cb33d8713875bf594a4a99d71e093745881b53836c7beecf10d3e0cce75620'
       'alt': 'Two overlapping circles with three regions labeled I, II and III.'
       'long_description': 'The circle r = 2, centered at the pole, and the circle r = 4 cos θ, centered at (2, 0), overlap. Region I is inside r = 2 only, on the left. Region II is inside both. Region III is inside r = 4 cos θ only, on the right.'
     - 'type': 'paragraph'
@@ -421,7 +419,6 @@ items:
         'feedback': 'Region III needs a difference of squares between −π/3 and π/3.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-limits'
         'content':
         - 'type': 'paragraph'
           'text': 'II and III together'
@@ -614,8 +611,8 @@ items:
         'trap': 'wrong-region'
         'feedback': 'Which curve is outer changes at π/2. One integral lets the two parts cancel.'
       - 'value': '12'
-        'trap': 'missed-points'
         'feedback': 'This is one of the two parts.'
+        'trap': 'wrong-region'
       - 'value': '48'
         'trap': 'wrong-limits'
         'feedback': 'This leaves out the factor one half.'

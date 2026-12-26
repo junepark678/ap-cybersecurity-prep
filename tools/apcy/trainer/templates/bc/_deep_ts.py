@@ -18,7 +18,7 @@ CHECKS = {
     "s10": asked(
         [
             "The figure shows the first five coefficients of the Maclaurin series of \\\\\\(f\\\\\\)\\.",
-            "Points \\(n, c_n\\), where c_n is the coefficient of x to the n in the Maclaurin series of f\\. c_0 = (-?\\d+(?:\\.\\d+)?), c_1 = (-?\\d+(?:\\.\\d+)?), c_2 = (-?\\d+(?:\\.\\d+)?), c_3 = (-?\\d+(?:\\.\\d+)?), c_4 = (-?\\d+(?:\\.\\d+)?)\\.",
+            "Points \\(n, c_n\\), where c_n is the coefficient of x to the n in the Maclaurin series of f\\. c_0 = (1), c_1 = (2), c_2 = (1\\.5), c_3 = (-?\\d+(?:\\.\\d+)?), c_4 = (\\-1)\\.",
             "What is \\\\\\(f'''\\(0\\)\\\\\\)\\?",
         ],
         lambda n, q: 6 * n[3],
@@ -34,7 +34,7 @@ CHECKS = {
     "s14": asked(
         [
             "The function \\\\\\(f\\\\\\) equals its Taylor series about \\\\\\(x = 1\\\\\\) for every \\\\\\(x\\\\\\)\\. The table gives \\\\\\(f\\^\\{\\(n\\)\\}\\(1\\)\\\\\\), and the pattern continues\\.",
-            "\\\\\\(f\\^\\{\\(n\\)\\}\\(1\\)\\\\\\) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?)",
+            "\\\\\\(n\\\\\\) \\| 0 \\| 1 \\| 2 \\| 3 \\| 4 \\| \\\\\\(f\\^\\{\\(n\\)\\}\\(1\\)\\\\\\) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (4) \\| (8) \\| (16)",
             "What is \\\\\\(f\\\\left\\(1 \\+ \\\\dfrac\\{\\\\ln 3\\}\\{2\\}\\\\right\\)\\\\\\)\\?",
         ],
         lambda n, q: mp.nsum(

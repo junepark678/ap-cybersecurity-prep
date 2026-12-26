@@ -211,14 +211,12 @@ items:
         'feedback': 'The function takes the terms'' values at the whole numbers.'
       - 'id': 'b'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'math-inline'
           'tex': '\int_{1}^{\infty} \dfrac{3}{x^{2}} \, dx'
         'feedback': 'That integral goes with 3/n². The test uses the terms as they are.'
       - 'id': 'c'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'math-inline'
           'tex': '\int_{0}^{1} \dfrac{3}{(2x+1)^{2}} \, dx'
@@ -267,18 +265,16 @@ items:
         'feedback': 'The integral is infinitely many areas of 1.'
       - 'id': 'b'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'paragraph'
           'text': 'It converges, since \(f(x) \to 0\).'
         'feedback': 'A function going to 0 need not give a finite area.'
       - 'id': 'c'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'paragraph'
-          'text': 'It converges to 1, since each area is 1.'
-        'feedback': 'The areas add.'
+          'text': 'It diverges, since \(f(x) > 0\) for every \(x\).'
+        'feedback': 'True, but positive terms can have a finite sum. The areas are what decide.'
       - 'id': 'd'
         'correct': false
         'content':
@@ -354,9 +350,14 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The series \(\sum_{n=1}^{\infty} \dfrac{1}{n^{p}}\) converges.'
+      'text': 'The figure shows a positive, decreasing, continuous function \(f\).'
+    - 'type': 'figure'
+      'src': 'figures/tail-area.svg'
+      'sha256': '8bc1bc6bfb375ef821ffed71c82aa75e3712babe816bdf0f02f3bc7483fe9dcd'
+      'alt': 'Graph of a positive decreasing curve from x = 1 on, with the area under it shaded.'
+      'long_description': 'A positive, decreasing, continuous curve y = f(x) for x ≥ 1, starting at the point (1, 2). The region under it from x = 1 on, without end, is shaded and has area 3.'
     - 'type': 'paragraph'
-      'text': 'Which series must also converge?'
+      'text': 'Which of these can be \(\sum_{n=1}^{\infty} f(n)\)?'
     'answer':
       'kind': 'choice'
       'order': 'shuffle'
@@ -365,32 +366,30 @@ items:
         'correct': true
         'content':
         - 'type': 'math-inline'
-          'tex': '\sum \dfrac{1}{n^{(p+1)/2}}'
-        'feedback': 'p > 1 gives (p + 1)/2 > 1.'
+          'tex': '4.2'
+        'feedback': 'The sum lies between the integral 3 and f(1) + 3 = 5.'
       - 'id': 'b'
         'correct': false
-        'trap': 'p-boundary'
+        'trap': 'conditions'
         'content':
         - 'type': 'math-inline'
-          'tex': '\sum \dfrac{1}{n^{p/2}}'
-        'feedback': 'With p = 1.5 the exponent is 0.75.'
+          'tex': '3'
+        'feedback': 'This is the integral. The sum is larger.'
       - 'id': 'c'
         'correct': false
-        'trap': 'p-boundary'
         'content':
         - 'type': 'math-inline'
-          'tex': '\sum \dfrac{1}{n^{p - 1/2}}'
-        'feedback': 'With p = 1.2 the exponent is 0.7.'
+          'tex': '2.5'
+        'feedback': 'The sum is larger than the integral 3.'
       - 'id': 'd'
         'correct': false
-        'trap': 'p-boundary'
         'content':
         - 'type': 'math-inline'
-          'tex': '\sum \dfrac{1}{n^{2 - p}}'
-        'feedback': 'For p > 1 the exponent is below 1.'
+          'tex': '5.6'
+        'feedback': 'The sum is at most f(1) + 3 = 5.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The series converges exactly when \(p > 1\), and then \(\dfrac{p+1}{2} > 1\).'
+      'text': '\(\int_{1}^{\infty} f < \sum_{n=1}^{\infty} f(n) < f(1) + \int_{1}^{\infty} f\), so the sum lies between 3 and 5.'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -426,14 +425,12 @@ items:
         'feedback': 'The rectangles cover the area under the curve.'
       - 'id': 'b'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'math-inline'
           'tex': 'f(1) + f(2) + f(3) + f(4) < \int_{1}^{5} f(x) \, dx'
         'feedback': 'The rectangles reach above the curve.'
       - 'id': 'c'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'math-inline'
           'tex': 'f(2) + f(3) + f(4) + f(5) > \int_{1}^{5} f(x) \, dx'
@@ -465,7 +462,7 @@ items:
       'text': 'The graph shows \(y = g(p)\).'
     - 'type': 'figure'
       'src': 'figures/exponent-graph.svg'
-      'sha256': '5412b966702a0e9eda413c39a506931cb10f80a03d30792cb1d350c5af11a5d8'
+      'sha256': 'abe70eedaf77d6183212a4e56b2f17f864f91315fb69c54e032391116b57c21e'
       'alt': 'Graph of y = g(p), a parabola opening upward.'
       'long_description': 'A graph of y = g(p) against p, a parabola opening upward. Its lowest point is (2, −2). It passes through (-1, 1) and (5, 1), and it crosses the p-axis near p = −0.4 and p = 4.4.'
     - 'type': 'paragraph'
@@ -482,14 +479,12 @@ items:
         'feedback': 'The series converges when the exponent g(p) is greater than 1.'
       - 'id': 'b'
         'correct': false
-        'trap': 'p-boundary'
         'content':
         - 'type': 'paragraph'
           'text': '\(p < -0.4\) or \(p > 4.4\)'
         'feedback': 'This asks for g(p) > 0. An exponent between 0 and 1 gives divergence.'
       - 'id': 'c'
         'correct': false
-        'trap': 'p-boundary'
         'content':
         - 'type': 'paragraph'
           'text': '\(-1 < p < 5\)'
@@ -533,21 +528,18 @@ items:
         'feedback': 'c^(ln n) = n^(ln c), a p-series with p = −ln c.'
       - 'id': 'b'
         'correct': false
-        'trap': 'log-factor'
         'content':
         - 'type': 'paragraph'
           'text': '\(0 < c < 1\)'
         'feedback': 'This treats the series as geometric, but the exponent is ln n.'
       - 'id': 'c'
         'correct': false
-        'trap': 'p-boundary'
         'content':
         - 'type': 'paragraph'
           'text': '\(0 < c < e\)'
         'feedback': 'The exponent must be below −1, so ln c < −1.'
       - 'id': 'd'
         'correct': false
-        'trap': 'log-factor'
         'content':
         - 'type': 'paragraph'
           'text': 'No \(c > 0\)'
@@ -583,10 +575,10 @@ items:
       'near':
       - 'value': '10'
         'trap': 'p-boundary'
-        'feedback': 'Each end value gives the exponent 1 or −1, where the series diverges.'
+        'feedback': 'One end value, where an exponent is exactly 1, is counted.'
       - 'value': '11'
         'trap': 'p-boundary'
-        'feedback': 'Both ends, where an exponent is exactly 1, are left out.'
+        'feedback': 'Both end values, where an exponent is exactly 1, are counted.'
       - 'value': '13'
         'feedback': 'This counts the k that satisfy only the second condition.'
     'explanation':
@@ -623,21 +615,18 @@ items:
         'feedback': '∫f(2x) dx is half of the integral of f from 2 on, which diverges.'
       - 'id': 'b'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum f(n^{2})\)'
         'feedback': 'With f(x) = 1/x this is the sum of 1/n².'
       - 'id': 'c'
         'correct': false
-        'trap': 'p-boundary'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum f(n)^{2}\)'
         'feedback': 'With f(x) = 1/x this is the sum of 1/n².'
       - 'id': 'd'
         'correct': false
-        'trap': 'p-boundary'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum \dfrac{f(n)}{n}\)'

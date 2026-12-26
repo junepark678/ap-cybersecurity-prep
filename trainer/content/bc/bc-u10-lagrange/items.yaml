@@ -278,10 +278,10 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'A Taylor polynomial gives the estimate \(1.5\) for \(f(b)\), and the error is at most \(0.02\). The figure shows this.'
+      'text': 'A Taylor polynomial gives an estimate for \(f(b)\). The figure shows the estimate and the Lagrange error bound on each side of it.'
     - 'type': 'figure'
       'src': 'figures/estimate-bound.svg'
-      'sha256': '0e6e2ffa3e524679e329e1bff244f6162b1ae7fe7227d35a1a6724fe5f3f056d'
+      'sha256': 'f27783198e9a415037ed3b38077b36628ddb5a5dfbe7ffc3eb2ffc0735cb9763'
       'alt': 'Number line with an estimate at 1.5 and an interval of half-width 0.02 around it.'
       'long_description': 'A number line from 1.46 to 1.54. A dot marks the estimate 1.5, and a bar with end marks reaches 0.02 to each side of it.'
     - 'type': 'paragraph'
@@ -354,11 +354,10 @@ items:
         'feedback': 'The bound uses the largest third derivative between 0 and x.'
       - 'id': 'c'
         'correct': false
-        'trap': 'degree'
         'content':
         - 'type': 'paragraph'
-          'text': '\(f\) is a constant, since a bound of 0 means that nothing changes.'
-        'feedback': 'A line or parabola also has bound 0.'
+          'text': '\(f\) is a polynomial of degree at most 2, since \(P_{2}\) is one.'
+        'feedback': 'P₂ is a polynomial for every f. The bound of 0 is what makes f equal to it.'
       - 'id': 'd'
         'correct': false
         'content':
@@ -439,10 +438,8 @@ items:
         'trap': 'degree'
         'feedback': 'The power is the degree plus 1.'
       - 'value': '2'
-        'trap': 'degree'
         'feedback': 'The distance enters as a fourth power.'
       - 'value': '4'
-        'trap': 'degree'
         'feedback': 'The distance enters as a fourth power.'
     'explanation':
     - 'type': 'paragraph'
@@ -478,11 +475,10 @@ items:
         'trap': 'degree'
         'feedback': 'Integrate the bound Mx³/3!.'
       - 'value': '12'
-        'trap': 'factorial'
         'feedback': 'This is M.'
       - 'value': '3'
         'trap': 'factorial'
-        'feedback': 'The factorial is 3! = 6, and then integrate.'
+        'feedback': 'This integrates 12x³ and divides by no factorial.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\int_{0}^{1} \dfrac{12x^{3}}{6}\,dx = \dfrac{1}{2}\).'
@@ -526,21 +522,18 @@ items:
         'feedback': 'The bounds are about 26.7 and 8.'
       - 'id': 'b'
         'correct': false
-        'trap': 'degree'
         'content':
         - 'type': 'paragraph'
           'text': 'No, since a higher degree always gives a better bound.'
         'feedback': 'A larger derivative can outgrow the factorial.'
       - 'id': 'c'
         'correct': false
-        'trap': 'factorial'
         'content':
         - 'type': 'paragraph'
           'text': 'Yes, since 40 is larger than 6.'
         'feedback': 'The bound has powers and factorials too.'
       - 'id': 'd'
         'correct': false
-        'trap': 'factorial'
         'content':
         - 'type': 'paragraph'
           'text': 'No, since the factorial for degree 3 is larger than for degree 2.'
@@ -563,14 +556,14 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The figure shows the graph of \(f''''''\). The degree-2 Taylor polynomial of \(f\) about 0 has \(P_{2}(1) = 4\).'
+      'text': 'The figure shows where the graph of \(f''''''\) lies on \([0, 1]\). The degree-2 Taylor polynomial of \(f\) about 0 has \(P_{2}(1) = 4\).'
     - 'type': 'figure'
       'src': 'figures/third-bound.svg'
-      'sha256': 'da81382bf27cc9449074ef17328931d24045408c8a08b7d757c1f0868d33ddf9'
-      'alt': 'Graph of the third derivative of f on the interval from 0 to 1, rising from 2 to 6.'
-      'long_description': 'Graph of f′′′ on 0 ≤ x ≤ 1. It rises along a line from the value 2 at x = 0 to the value 6 at x = 1.'
+      'sha256': '68148f94512ce2300d0e6455d1749e6c5d0fa8ec1ad00a5b23fd71dce3504bba'
+      'alt': 'A shaded band between the heights 2 and 6 over the interval from 0 to 1.'
+      'long_description': 'Axes for f′′′ against x. A band over 0 ≤ x ≤ 1, between the heights 2 and 6, is shaded. The graph of f′′′ lies in this band.'
     - 'type': 'paragraph'
-      'text': 'What is the least value that \(f(1)\) can be, given only that \(f'''''' \) lies between the two values shown?'
+      'text': 'What is the least value that \(f(1)\) can be?'
     - 'type': 'paragraph'
       'text': 'Give a fraction or a decimal to three places.'
     'answer':
@@ -582,13 +575,11 @@ items:
       'unit': null
       'near':
       - 'value': '5'
-        'trap': 'max-m'
         'feedback': 'This takes the larger value, which gives the greatest value.'
       - 'value': '6'
         'trap': 'factorial'
         'feedback': 'Divide by 3! as well.'
       - 'value': '3'
-        'trap': 'max-m'
         'feedback': 'f'''''' is positive, so f(1) is above P₂(1).'
     'explanation':
     - 'type': 'paragraph'

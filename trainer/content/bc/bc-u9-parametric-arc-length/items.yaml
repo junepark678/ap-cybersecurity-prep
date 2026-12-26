@@ -215,10 +215,11 @@ items:
         'feedback': 'These are the derivatives of the right curve taken as coordinates.'
       - 'id': 'd'
         'correct': false
+        'trap': 'no-derivative'
         'content':
         - 'type': 'paragraph'
-          'text': '\(x = t^{4}\), \(y = 9t\)'
-        'feedback': 'Here the derivatives are 4t³ and 9.'
+          'text': '\(x = 4t^{2}\), \(y = 9\)'
+        'feedback': 'These are the two terms under the root taken as coordinates.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\((x'')^{2} + (y'')^{2} = 4t^{2} + 9\) for \(x'' = 2t\), \(y'' = 3\).'
@@ -260,7 +261,6 @@ items:
         'trap': 'sum-not-root'
         'feedback': 'Take the square root of 6² + 8².'
       - 'value': '8'
-        'trap': 'lost-size'
         'feedback': 'This is the change in y alone.'
     'explanation':
     - 'type': 'paragraph'
@@ -303,14 +303,12 @@ items:
         'feedback': 'The factor 9 comes out of the square root as 3.'
       - 'id': 'c'
         'correct': false
-        'trap': 'chain-factor'
         'content':
         - 'type': 'math-inline'
           'tex': 'L + 3'
         'feedback': 'A constant added to the coordinates would leave L; a factor multiplies it.'
       - 'id': 'd'
         'correct': false
-        'trap': 'chain-factor'
         'content':
         - 'type': 'math-inline'
           'tex': '6L'
@@ -350,10 +348,8 @@ items:
       'unit': null
       'near':
       - 'value': '11.705'
-        'trap': 'lost-size'
         'feedback': 'This is the straight distance between the ends. Add the length of each piece.'
       - 'value': '18'
-        'trap': 'chain-factor'
         'feedback': 'This adds the two speeds 5 and 13 without the times.'
       - 'value': '7'
         'trap': 'sum-not-root'
@@ -451,25 +447,22 @@ items:
         'feedback': 'With t = 2u these are the same points, each passed once.'
       - 'id': 'b'
         'correct': false
-        'trap': 'chain-factor'
         'content':
         - 'type': 'paragraph'
           'text': '\(x = 2u\), \(y = 4u^{2}\), \(0 \le u \le 2\)'
         'feedback': 'Now t = 2u runs to 4, so the curve goes farther.'
       - 'id': 'c'
         'correct': false
-        'trap': 'lost-size'
         'content':
         - 'type': 'paragraph'
           'text': '\(x = t^{2}\), \(y = t^{4}\), \(0 \le t \le 2\)'
         'feedback': 'Here x runs to 4, not 2.'
       - 'id': 'd'
         'correct': false
-        'trap': 'no-derivative'
         'content':
         - 'type': 'paragraph'
-          'text': '\(x = t\), \(y = 2t^{2}\), \(0 \le t \le 1\)'
-        'feedback': 'This is another curve: y is twice x².'
+          'text': '\(x = t^{2}\), \(y = t^{4}\), \(0 \le t \le 4\)'
+        'feedback': 'Here x runs to 16.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'Putting \(t = 2u\) changes only how fast the points are passed.'
@@ -510,7 +503,6 @@ items:
         'feedback': 'This takes √(t²) as t, so the two halves cancel. It is |t|.'
       - 'id': 'c'
         'correct': false
-        'trap': 'lost-size'
         'content':
         - 'type': 'math-inline'
           'tex': '\frac{13\sqrt{13} - 8}{27}'
@@ -519,8 +511,8 @@ items:
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': '\frac{26\sqrt{13}}{27}'
-        'feedback': 'The lower limit gives 8, which is not 0.'
+          'tex': '\frac{13\sqrt{13}}{27}'
+        'feedback': 'This is one half of the curve, with the value at the lower limit left out.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\int_{-1}^{1} |t|\sqrt{4 + 9t^{2}} \, dt = 2 \cdot \dfrac{13^{3/2} - 8}{27}\).'
@@ -555,14 +547,12 @@ items:
         'feedback': 'x + y = 1 throughout, and x goes from 1 to 0 and back to 1.'
       - 'id': 'b'
         'correct': false
-        'trap': 'lost-size'
         'content':
         - 'type': 'paragraph'
           'text': 'It is \(\sqrt{2}\), since every point lies on the segment \(x + y = 1\), whose ends are \((1, 0)\) and \((0, 1)\).'
         'feedback': 'The set of points has length √2, but the curve covers it twice.'
       - 'id': 'c'
         'correct': false
-        'trap': 'lost-size'
         'content':
         - 'type': 'paragraph'
           'text': 'It is 0, since the point ends where it starts, at \((1, 0)\).'

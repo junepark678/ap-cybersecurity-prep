@@ -14,5 +14,4 @@
 <line x1="155" y1="55.5" x2="155" y2="43.5" stroke="#111111" stroke-width="1.6"/>
 <line x1="323" y1="55.5" x2="323" y2="43.5" stroke="#111111" stroke-width="1.6"/>
 <circle cx="239" cy="49.5" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text x="239" y="26" text-anchor="middle" fill="#111111">estimate, error at most 0.02</text>
 </svg>
