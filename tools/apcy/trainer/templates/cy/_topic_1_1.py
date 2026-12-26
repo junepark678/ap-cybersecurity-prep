@@ -2,8 +2,7 @@
 
 The topic has no template, so this file's name starts with ``_``. Each check reads the printed
 question and works the rule through by itself: a rating or score rule against the message, a rule
-list from the top against the request, a table of accounts against what was given away, and a set
-of times against a clock that runs fast.
+list from the top against the request, and a set of times against a clock that runs fast.
 """
 
 from __future__ import annotations
@@ -123,20 +122,6 @@ def _s30(q) -> str:
     return str(total)
 
 
-def _s39(q) -> str:
-    """The one account whose written rating is not the one the two rules give."""
-    (table,) = [block for block in q.passage if block["type"] == "table"]
-    wrong = []
-    for account, asks, got, rating in table["rows"]:
-        name, holds = account.split(": ")
-        likelihood = "High" if set(asks.split(", ")) <= set(got.split(", ")) else "Low"
-        impact = "High" if re.search(r"money|bank|addresses", holds) else "Low"
-        if rating != f"{likelihood}, {impact}":
-            wrong.append(name)
-    (name,) = wrong
-    return _option(q, rf"^{name}$")
-
-
 def _s41(q) -> str:
     wrong = re.search(r"runs (\d+) minutes (fast|slow)", _text(q))
     ahead = int(wrong[1]) if wrong[2] == "fast" else -int(wrong[1])
@@ -217,7 +202,6 @@ CHECKS = {
     "s30": _s30,
     "s33": _s33,
     "s37": _s37,
-    "s39": _s39,
     "s40": _s40,
     "s41": _s41,
 }

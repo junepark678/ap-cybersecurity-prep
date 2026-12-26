@@ -1682,51 +1682,41 @@ items:
   est_seconds: 90
   tags:
     lo: [1.1.C]
-    code: 1.D
+    code: 1.B
   passage:
-  - {type: paragraph, text: 'After a week of scam calls, a dance school writes down the risk to each
-      account. Likelihood is High if the callers were given everything that the sign-in asks for,
-      otherwise Low. Impact is High if the account can move money or shows other people’s details,
-      otherwise Low. Each rating is written as likelihood, then impact.'}
-  - type: table
-    columns: [Account, Sign-in asks, Callers got, Rating]
-    rows:
-    - ['Payroll: bank details of staff', 'password, code', password, 'Low, High']
-    - ['Timetable: class times', password, password, 'High, Low']
-    - ['Refunds: sends money', code, code, 'Low, High']
-    - ['Pupils: home addresses', password, password, 'High, High']
+  - {type: paragraph, text: 'A caller running a “village history” survey gets a beekeeper’s full name, birth date, childhood street and first dog’s name. Nothing is opened or installed, and the beekeeper gives away no password or code.'}
+  - {type: paragraph, text: 'A seed shop’s website lets anyone who gives that street and dog name choose a new password for the beekeeper’s account. The old password came from a password tool, so nobody could guess it.'}
   stem:
-  - {type: paragraph, text: 'Which account is rated wrongly?'}
+  - {type: paragraph, text: 'Using those four facts and nothing else, what can the caller not do?'}
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Get into the seed shop account and leave the old password working'}
+      feedback: 'This is out of reach. The way in from these facts is to choose a new password, and that ends the old one. The beekeeper would find that theirs had stopped working.'
+    - id: b
       correct: false
       trap: password-only
       content:
-      - {type: paragraph, text: Payroll}
-      feedback: A code is still missing, so Low is right, and the bank details make impact High.
-    - id: b
+      - {type: paragraph, text: 'Shut the beekeeper out of their own account at the seed shop'}
+      feedback: 'The caller can. Choosing a new password ends the old one, so the beekeeper is locked out. The old one is not needed for that.'
+    - id: c
       correct: false
       content:
-      - {type: paragraph, text: Timetable}
-      feedback: The password is all it asks, and class times move no money and show nobody’s details.
-    - id: c
-      correct: true
-      content:
-      - {type: paragraph, text: Refunds}
-      feedback: A code is all it asks, and the callers were given one, so likelihood is High.
+      - {type: paragraph, text: 'Pass as the beekeeper on a phone line that checks name and birth date'}
+      feedback: 'The caller can. They hold both things the line checks, and whoever answers cannot tell that the wrong person is giving them.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Pupils}
-      feedback: The password opens it, and home addresses are other people’s details.
+      - {type: paragraph, text: 'Read what is stored in the beekeeper’s account at the seed shop'}
+      feedback: 'The caller can. After choosing a new password they are inside the account, and can see whatever it holds.'
   explanation:
-  - {type: paragraph, text: 'Read each row against both rules. Refunds asks for a code alone, so the
-      code that was given away is everything it asks for. Its likelihood is High, not Low.'}
+  - {type: paragraph, text: 'Facts about a person let someone else pose as them and answer the questions that reset a password. They do not reveal the password in use. A reset replaces it, so its owner finds that the old one no longer works.'}
   origin: {kind: authored, author: sonnet-5.6}
-  check: {kind: machine, hook: 'cy._topic_1_1:s39'}
+  check: {kind: blind}
 - id: cy-1-1-s40
   rev: 1
   difficulty: hard

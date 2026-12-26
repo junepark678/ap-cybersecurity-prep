@@ -530,10 +530,9 @@ items:
     lo: [2.4.A]
     code: 3.A
   passage:
-  - {type: paragraph, text: 'A bakery has motion sensors, cameras, door contacts and card readers. Each
-      writes its own lines in the night record.'}
+  - {type: paragraph, text: 'A stamp dealer protects the back room of the shop in four ways.'}
   stem:
-  - {type: paragraph, text: 'Which line could have come from a motion sensor alone?'}
+  - {type: paragraph, text: 'Which one is there to notice an intruder rather than to keep one out?'}
   answer:
     kind: choice
     order: shuffle
@@ -541,27 +540,25 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Something moved in the storeroom at 02:14'}
-      feedback: A motion sensor reports that there was movement, and where and when.
+      - {type: paragraph, text: 'A camera with someone watching its feed'}
+      feedback: 'Its job is to show a person what is happening. It holds nobody back, but someone learns that an intruder is there.'
     - id: b
       correct: false
-      trap: more-than-shown
       content:
-      - {type: paragraph, text: 'A man in a gray jacket was in the storeroom'}
-      feedback: A sensor does not see who or what moved. That takes a picture.
+      - {type: paragraph, text: 'A steel bar dropped across the rear door'}
+      feedback: 'The bar keeps that door from being pushed open. It sends no word to anyone that somebody tried.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Badge 31 opened the storeroom at 02:14'}
-      feedback: A badge number comes from a card reader.
+      - {type: paragraph, text: 'Wire mesh bolted over the side window'}
+      feedback: 'Mesh stops a person from climbing in through the window. Nobody is told when someone pulls at it.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'The storeroom door stood open for 40 seconds'}
-      feedback: A door contact reports whether a door is open. A motion sensor does not.
+      - {type: paragraph, text: 'A deadbolt on the door from the shop'}
+      feedback: 'A deadbolt holds the door shut. It has no way to let the dealer know that someone is trying it.'
   explanation:
-  - {type: paragraph, text: 'A motion sensor tells that something moved. It does not tell who it was or
-      how they got in.'}
+  - {type: paragraph, text: 'Cameras, guards, motion sensors and employees are ways to notice a physical attack. Bars, mesh and locks are there to stop one from succeeding.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s14
