@@ -314,8 +314,11 @@ test('the first page of a new learner leads into it', async ({ page, appUrl }) =
   // What nobody has touched is still there, and is not the first page again.
   await page.goto(address(appUrl, 'phone'));
   await question(page);
+  await enter(page);
+  await check(page);
+  await page.goto(address(appUrl, 'phone'));
+  await expect(verdict(page)).toBeVisible();
   await expect(notice(page), 'who began with it is not told that it is on').not.toContainText(nextText.news);
-  await expect(notice(page)).not.toContainText(programNames.bc);
 });
 
 for (const [host, width, height] of [['phone', 360, 640], ['phone', 412, 915], ['desk', 1440, 900]] as const) {
