@@ -346,21 +346,18 @@ items:
         content:
         - type: paragraph
           text: 3, 4, 8
-        trap: wrong-pair
         feedback: 3 plus 4 is 7, less than 8.
       - id: c
         correct: false
         content:
         - type: paragraph
           text: 6, 6, 12
-        trap: stops-early
         feedback: 6 plus 6 is exactly 12, so the three would lie flat.
       - id: d
         correct: false
         content:
         - type: paragraph
           text: 2, 9, 13
-        trap: wrong-pair
         feedback: 2 plus 9 is 11, less than 13.
     explanation:
     - type: paragraph
@@ -406,14 +403,12 @@ items:
         content:
         - type: paragraph
           text: An obtuse triangle
-        trap: equal-or-supplementary
         feedback: No angle is above 90 degrees.
       - id: d
         correct: false
         content:
         - type: paragraph
           text: An isosceles triangle
-        trap: wrong-pair
         feedback: No two of 35, 55 and 90 are equal.
     explanation:
     - type: paragraph
@@ -537,7 +532,6 @@ items:
         content:
         - type: paragraph
           text: '100'
-        trap: wrong-pair
         feedback: Two angles of 100 would pass 180.
       - id: c
         correct: false
@@ -551,7 +545,6 @@ items:
         content:
         - type: paragraph
           text: '50'
-        trap: equal-or-supplementary
         feedback: This halves 100 instead of the 80 left over.
     explanation:
     - type: paragraph
@@ -590,10 +583,8 @@ items:
         trap: equal-or-supplementary
         feedback: This takes the sum from 180. The angle at V opens to the right, where the two given angles add.
       - value: '15'
-        trap: wrong-pair
         feedback: This subtracts one given angle from the other.
       - value: '50'
-        trap: stops-early
         feedback: This takes the angle at V to equal the angle at B alone.
     explanation:
     - type: paragraph
@@ -672,13 +663,10 @@ items:
       unit: null
       near:
       - value: '60'
-        trap: wrong-pair
         feedback: This treats the figure's angles as adding to 360, as in a four-sided one.
       - value: '180'
-        trap: wrong-pair
         feedback: This adds to 720, the sum for six sides.
       - value: '108'
-        trap: stops-early
         feedback: This takes all five angles to be equal.
     explanation:
     - type: paragraph
@@ -834,7 +822,6 @@ items:
         trap: stops-early
         feedback: This adds only the two halves, 6 and 5. The third side, CD, matches AB.
       - value: '40'
-        trap: wrong-pair
         feedback: This adds the perimeters of both triangles.
     explanation:
     - type: paragraph
@@ -910,13 +897,11 @@ items:
       unit: null
       near:
       - value: '7.5'
-        trap: equal-or-supplementary
         feedback: This divides 180 by 24. The exterior angles add to 360.
       - value: '156'
         trap: stops-early
         feedback: This is the measure of each interior angle.
       - value: '17'
-        trap: wrong-pair
         feedback: This adds two sides, as in the interior angle sum.
     explanation:
     - type: paragraph
@@ -1067,7 +1052,7 @@ items:
     stem:
     - type: figure
       src: figures/trap.svg
-      sha256: 9a327a74ef9b1578d17e4ed01510cf28cf1855122753bc32eb3ca982f62f72e2
+      sha256: e72f7d8cfce55b51b47cf4092a6768a4b07b7cb28d0df4a81096555bec2e0971
       alt: Four-sided figure ABCD with parallel sides AB and CD and both diagonals.
       long_description: The labelled points are A, B, C, D and E. Segment AB is labelled 12. Segment BC has no label. Segment CD is labelled 8. Segment DA has no label. Segment AE has no label. Segment EC has no label. Segment BE has no label. Segment ED has no label.
     - type: paragraph
@@ -1127,10 +1112,8 @@ items:
         trap: stops-early
         feedback: This is the sum of the two base angles of triangle ADE.
       - value: '150'
-        trap: wrong-pair
         feedback: This is angle DAE, at the other corner.
       - value: '45'
-        trap: wrong-pair
         feedback: This treats DE as a diagonal of the square.
     explanation:
     - type: paragraph

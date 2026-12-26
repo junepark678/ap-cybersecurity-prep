@@ -217,7 +217,7 @@ items:
         feedback: This is the number of seedlings. The question asks for the fraction of all 24.
       - value: 11/18
         trap: count-or-value
-        feedback: This divides by 4 + 5 + 9 or another sum of labels. There are 24 seedlings.
+        feedback: This divides by 3 + 4 + 5 + 6, the sum of the labels. There are 24 seedlings.
     explanation:
     - type: paragraph
       text: There are \(4 + 9 + 8 + 3 = 24\) seedlings, and \(8 + 3 = 11\) have more than 4 leaves.
@@ -302,7 +302,6 @@ items:
         trap: wrong-count
         feedback: This divides 18 by 1.5. The mean is the total divided by 18, so the total is 18 times the mean.
       - value: '19.5'
-        trap: center-mixed
         feedback: This adds the mean to the number of households.
     explanation:
     - type: paragraph
@@ -501,7 +500,7 @@ items:
       unit: null
       near:
       - value: '14'
-        feedback: This adds 2 to 12. The new number must lift all three means from 10 to 12, 6 in all.
+        feedback: This adds 2 to 12. All three numbers must average 12, so the new one brings 2 for each of them, 6 above 10.
       - value: '2'
         trap: center-mixed
         feedback: This is the rise in the mean.
@@ -640,7 +639,7 @@ items:
         content:
         - type: paragraph
           text: '14'
-        feedback: 14 keeps the median at 14.5, not 15, and leaves the range alone.
+        feedback: 14 leaves the median at 15, but it lies inside the list, so the range stays 8.
     explanation:
     - type: paragraph
       text: A new smallest value below 12 makes the range greater, and with 8 the two middle values are both 15.

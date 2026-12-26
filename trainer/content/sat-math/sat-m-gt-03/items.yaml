@@ -1140,9 +1140,9 @@ items:
       - value: '17'
         trap: pythagoras-slip
         feedback: This goes along the length and then up, on two straight stretches.
-      - value: '18'
+      - value: '13'
         trap: wrong-quantity
-        feedback: This takes one face's diagonal and then an edge.
+        feedback: This is the diagonal of the 12 by 5 face. It ends at a corner 4 inches short of the far one.
     explanation:
     - type: paragraph
       text: Unfold two faces into one rectangle. The three ways give \(\sqrt{12^2 + 9^2}\), \(\sqrt{16^2 + 5^2}\) and \(\sqrt{17^2 + 4^2}\).

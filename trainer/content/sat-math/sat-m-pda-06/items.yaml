@@ -1096,7 +1096,6 @@ items:
         content:
         - type: paragraph
           text: A shipment mean above 9,500 hours is the only plausible kind.
-        trap: ignore-overlap
         feedback: Values from 9,200 up are plausible, so the mean need not pass 9,500.
       - id: d
         correct: false
@@ -1335,8 +1334,8 @@ items:
       near:
       - value: '82'
         feedback: This adds the two catches and takes away the marked ones. Use the share of marked turtles.
-      - value: '82.5'
-        feedback: This mixes the counts. The share marked in the sample, 1 in 5, is the share marked in the pond.
+      - value: '200'
+        feedback: This is the number of unmarked turtles that the share suggests. The 50 marked ones are in the pond too.
       - value: '10'
         feedback: This takes a fifth of the 50. The 50 are a fifth of the pond.
     explanation:
@@ -1855,9 +1854,8 @@ items:
       near:
       - value: '3200'
         feedback: This uses the estimates, 58% and 42%, without the margin.
-      - value: '1100'
-        trap: margin-misused
-        feedback: This takes 55% − 50%, plus a half point. The opponents are 45%.
+      - value: '1000'
+        feedback: This compares the 55% with one half. The opponents are 45%, and the two sides differ by twice that many.
       - value: '2600'
         trap: margin-misused
         feedback: This lowers the supporters by 3 points but leaves the opponents at 42%. They add to 100%.
@@ -1944,10 +1942,8 @@ items:
       near:
       - value: '3'
         feedback: With a margin of 3 the range starts at 50%, which is not above 50%.
-      - value: '52'
-        feedback: This is the lower end for a margin of 1.
       - value: '5'
-        feedback: This is 53 less 48. The lower end must stay above 50.
+        feedback: This takes the margin to be the whole width of the range. The margin is the distance on each side of 53%.
     explanation:
     - type: paragraph
       text: The lower end is \(53 - m\), and \(53 - m > 50\) means \(m < 3\).
@@ -2249,7 +2245,6 @@ items:
         content:
         - type: paragraph
           text: '130'
-        trap: exact-value
         feedback: This would mean that all 800 others say no. It is unlikely but possible.
       - id: c
         correct: false
@@ -2569,7 +2564,7 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Two samples differing this much is ordinary, as 9% fits the first range.
+          text: A difference this small between samples is ordinary, as 9% fits the first range.
         feedback: Samples vary by chance, and 9% lies within 6% to 10%.
       - id: b
         correct: false

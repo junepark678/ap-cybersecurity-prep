@@ -666,7 +666,7 @@ def _s61(q):
     return statements(
         q,
         {
-            "Two samples differing this much is ordinary, as 9% fits the first range.": inside,
+            "A difference this small between samples is ordinary, as 9% fits the first range.": inside,
             newer: not inside,
             "Damage rose by 1 percentage point during the week.": not inside,
             "Exactly 8.5% of the containers in the port are damaged.": False,

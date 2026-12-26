@@ -14,15 +14,15 @@ points:
   label: B
 - id: C
   x: 9
-  y: 10
+  y: 15
   label: C
 - id: D
   x: 1
-  y: 10
+  y: 15
   label: D
 - id: E
   x: '5.4'
-  y: 6
+  y: 9
   label: E
 segments:
 - from: A

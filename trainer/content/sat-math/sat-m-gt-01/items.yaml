@@ -476,7 +476,6 @@ items:
         content:
         - type: paragraph
           text: '90'
-        trap: missing-part
         feedback: This takes the two to hold the same. A cone narrows to a point.
     explanation:
     - type: paragraph
@@ -713,9 +712,9 @@ items:
       - value: '120'
         trap: missing-part
         feedback: This counts the three rectangles only.
-      - value: '288'
+      - value: '216'
         trap: missing-part
-        feedback: This takes each end as 6 times 8 times 2 halves. A right triangle is half of that rectangle.
+        feedback: This takes each end to be 6 by 8, without the one half. A right triangle is half of that rectangle.
     explanation:
     - type: paragraph
       text: Each end has area \(\frac{1}{2} \cdot 6 \cdot 8 = 24\).

@@ -1118,8 +1118,8 @@ items:
         feedback: This takes 10% off 5,500 and adds 10% to 3,600. The percents are of last year's sales.
       - value: '9100'
         feedback: This is the total for this year. The two changes do not cancel.
-      - value: '9800'
-        trap: wrong-factor
+      - value: '9290'
+        trap: wrong-base
         feedback: This takes 110% of 5,500 and 90% of 3,600 once more, instead of going back a year.
     explanation:
     - type: paragraph

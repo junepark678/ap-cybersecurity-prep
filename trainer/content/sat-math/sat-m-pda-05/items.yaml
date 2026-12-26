@@ -244,7 +244,6 @@ items:
         content:
         - type: paragraph
           text: Add 2 chips of each color
-        trap: wrong-part
         feedback: Then there are 6 red among 16 chips. Equal additions do not make equal numbers.
       - id: d
         correct: false

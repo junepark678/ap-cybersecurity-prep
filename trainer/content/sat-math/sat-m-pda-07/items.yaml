@@ -1334,7 +1334,6 @@ items:
         content:
         - type: paragraph
           text: There is no link here, since two stores with six staff sell unlike amounts.
-        trap: randomness-mixed
         feedback: The points still rise from left to right.
       - id: d
         correct: false
@@ -2543,7 +2542,7 @@ items:
       - value: '3'
         feedback: This counts study L, whose volunteers speak only for themselves.
       - value: '1'
-        feedback: Both K and M drew at random and let people choose.
+        feedback: This counts only one of K and M. Both drew at random and let people choose.
     explanation:
     - type: paragraph
       text: Studies K and M drew at random but did not assign.

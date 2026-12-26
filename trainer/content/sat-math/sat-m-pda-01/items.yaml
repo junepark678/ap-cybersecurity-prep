@@ -229,7 +229,6 @@ items:
       - value: '80'
         feedback: This is the gap after 8 hours. The question asks for the gap in one hour.
       - value: '50'
-        trap: added-difference
         feedback: This adds the two rates. The question asks how many more.
     explanation:
     - type: paragraph
@@ -341,7 +340,6 @@ items:
         trap: wrong-way
         feedback: This divides the density by the mass. Divide the mass by the density.
       - value: '132.3'
-        trap: added-difference
         feedback: This takes the density away from the mass. Count how many times 2.7 grams fit into 135.
     explanation:
     - type: paragraph
@@ -977,7 +975,6 @@ items:
       unit: null
       near:
       - value: 13/2
-        trap: part-not-whole
         feedback: 'This averages 9 and 4. Ratios cannot be averaged like that: find the grams of salt and water in each.'
       - value: '6'
         feedback: This averages 9 and 4 by the masses mixed. Count the salt and the water themselves.
@@ -1019,7 +1016,6 @@ items:
       unit: null
       near:
       - value: '1750'
-        trap: part-not-whole
         feedback: This averages the two densities. The second area is more than twice as large as the first, so it counts more.
       - value: '3500'
         trap: added-difference
@@ -1169,10 +1165,8 @@ items:
       unit: null
       near:
       - value: 45/2
-        trap: part-not-whole
         feedback: This divides 900 by 40 liters a minute, the rate of both hoses together.
       - value: '60'
-        trap: part-not-whole
         feedback: This is the time hose A alone would take.
       - value: '72'
         feedback: This takes 550 ÷ 20 as the rate of both hoses. For the first 10 minutes only A was running.
@@ -1268,7 +1262,6 @@ items:
         content:
         - type: paragraph
           text: $9
-        trap: one-unit
         feedback: This lets the wheel turn once for each turn of the pedals.
       - id: c
         correct: false
@@ -1329,7 +1322,6 @@ items:
         content:
         - type: paragraph
           text: $11
-        trap: one-unit
         feedback: This is the number of batches of 24 rolls. A tray holds 60.
       - id: d
         correct: false
@@ -1337,7 +1329,7 @@ items:
         - type: paragraph
           text: $21
         trap: one-unit
-        feedback: This takes 4.5 ounces for the flour of one batch of 24. It is the weight of one cup, and a batch takes 1.5.
+        feedback: This reads the 80 ounces in the bag as 80 cups. A tray takes 3.75 cups, and each cup weighs 4.5 ounces.
     explanation:
     - type: paragraph
       text: The bag holds \(5 \cdot 16 \div 4.5\), about 17.8 cups. A tray of 60 rolls takes \(1.5 \cdot 2.5 = 3.75\) cups.
@@ -1380,7 +1372,7 @@ items:
         trap: one-unit
         feedback: This takes the watch to be 4 seconds behind, not 4 minutes.
       - value: '20'
-        feedback: This divides 180 hours by 9 instead of 24. A day has 24 hours.
+        feedback: This divides the 60 losses of 4 seconds by the 3 hours each takes. 60 losses take 60 · 3 = 180 hours.
     explanation:
     - type: paragraph
       text: 4 minutes is 240 seconds, which is 60 times 4 seconds, so it takes \(60 \cdot 3 = 180\) hours.
