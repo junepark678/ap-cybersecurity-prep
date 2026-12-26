@@ -650,23 +650,24 @@ def _s22(q, found) -> str:
 
 
 def _s24(q, found) -> str:
-    spec = yaml.safe_load((CONTENT / SKILL / "figures" / "touch-and-two.yaml").read_text())
+    spec = yaml.safe_load((CONTENT / SKILL / "figures" / "positive-slope.yaml").read_text())
     drawn = expr.compile_expr(spec["curves"][0]["expr"], ("x",))
+    low, high, top, bottom = (float(found[i]) for i in (1, 2, 3, 4))
+    xs = [low + 0.01 * i for i in range(int(round((high - low) * 100)) + 1)]
+    heights = [drawn(x) for x in xs]
+    if min(heights) <= 0:
+        raise ValueError("the derivative does not stay above the axis")
+    turns = [
+        (round(x, 2), now > before)
+        for x, before, now, after in zip(xs[1:], heights, heights[1:], heights[2:])
+        if (now - before) * (after - now) <= 0 and now != before
+    ]
+    if turns != [(top, True), (bottom, False)]:
+        raise ValueError(f"other high and low points: {turns}")
     step = 1e-4
-    up, down, touch = (float(found[i]) for i in (1, 2, 3))
-    for zero, before in ((up, -1), (down, 1)):
-        if not (
-            abs(drawn(zero)) < 1e-9 and drawn(zero - 0.1) * before > 0 > drawn(zero + 0.1) * before
-        ):
-            raise ValueError("the graph does not cross the axis that way there")
-    if not (abs(drawn(touch)) < 1e-9 and drawn(touch - 0.1) < 0 and drawn(touch + 0.1) < 0):
-        raise ValueError("the graph does not touch the axis there")
     off = {}
-    for letter, f in _graphs("fall-choices").items():
-        off[letter] = max(
-            abs((f(x + step) - f(x - step)) / (2 * step) - drawn(x))
-            for x in (-3.5 + 0.1 * i for i in range(63))
-        )
+    for letter, f in _graphs("bend-choices").items():
+        off[letter] = max(abs((f(x + step) - f(x - step)) / (2 * step) - drawn(x)) for x in xs)
     (letter,) = [letter for letter, worst in off.items() if worst < 0.05]
     return _letter(q, letter)
 
@@ -706,8 +707,8 @@ CHECKS = {
         check=_s22,
     ),
     "s24": asked(
-        r"The graph of \(f'\), the derivative of \(f\), is shown. It crosses the axis at \(x "
-        r"= §\) and at \(x = §\), and touches it at \(x = §\).",
+        r"The graph of \(f'\), the derivative of \(f\), is shown for \(§ \le x \le §\). It stays "
+        r"above the \(x\)-axis, with a high point at \(x = §\) and a low point at \(x = §\).",
         r"Which graph could be the graph of \(f\)?",
         check=_s24,
     ),

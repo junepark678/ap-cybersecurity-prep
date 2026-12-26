@@ -1301,19 +1301,19 @@ items:
   passage: null
   stem:
   - type: figure
-    src: figures/touch-and-two.svg
-    sha256: c807cb39db943c0f30c31a70bcda908916f98fc7ac085375e390733c41b1de9c
-    alt: The graph of a derivative that rises through the x-axis, falls back through it, and later comes up to touch it from below.
-    long_description: The graph of f′ rises from below the axis and crosses it upward at x = −3, crosses it downward at x = 0, comes up from below to touch it at x = 2, and falls again.
+    src: figures/positive-slope.svg
+    sha256: 9a6812d2935e57bdc5871e768718e3de221f581ffe0b7c491fef8df9bbc1b5c7
+    alt: The graph of a derivative that stays above the x-axis while it rises, falls and rises again.
+    long_description: The graph of f′ stays above the x-axis. It rises to a high point at x = 2, falls to a low point at x = 5 that is still above the axis, and rises again.
     caption: The graph of f′.
   - type: paragraph
     text: |-
-      The graph of \(f'\), the derivative of \(f\), is shown. It crosses the axis at \(x = -3\) and at \(x = 0\), and touches it at \(x = 2\).
+      The graph of \(f'\), the derivative of \(f\), is shown for \(0 \le x \le 7\). It stays above the \(x\)-axis, with a high point at \(x = 2\) and a low point at \(x = 5\).
   - type: figure
-    src: figures/fall-choices.svg
-    sha256: 0525aadd28ea81689df24eebd380ab29bbc8a424c0dd2aa2427b9da54dd153c4
-    alt: Four candidate graphs, A to D, on the interval from −3.5 to 2.8.
-    long_description: Graph A falls to a low point at x = −3, rises to a high point at x = 0 and then falls all the way. Graph B falls to a low point at x = −3, rises to a high point at x = 0, falls, is level for a moment at x = 2 and falls again. Graph C falls to a low point at x = −3, rises to a high point at x = 0, falls to a low point at x = 2 and rises. Graph D rises through the x-axis at x = −3, crosses it downward at x = 0, comes up to touch it at x = 2 and falls.
+    src: figures/bend-choices.svg
+    sha256: 0928ab7dee37fc77241c328a0a3b9b9defd54ab42034e5faf90e0efe41afe647
+    alt: Four candidate graphs, A to D, on the interval from 0 to 7.
+    long_description: Graph A rises all the way, bending downward up to x = 2, upward from there to x = 5 and downward after that. Graph B rises all the way, bending upward up to x = 2, downward from there to x = 5 and upward after that. Graph C rises to a high point at x = 2, falls to a low point at x = 5 and rises again. Graph D rises all the way, bending upward up to x = 2 and downward from there to the right end.
     caption: Graphs A to D.
   - type: paragraph
     text: Which graph could be the graph of \(f\)?
@@ -1327,32 +1327,32 @@ items:
       - type: paragraph
         text: Graph A
       feedback: |-
-        It is still falling at \(x = 2\), but \(f'(2) = 0\) makes the graph of \(f\) level there.
+        It is least steep at 2 and steepest at 5. \(f'\) is greatest at 2 and smallest at 5, so it is the other way round.
     - id: b
       correct: true
       content:
       - type: paragraph
         text: Graph B
-      feedback: It turns up at −3, turns down at 0, and is level at 2 without turning.
+      feedback: It rises all the way, is steepest at 2 and least steep at 5, and changes its bend at both.
     - id: c
-      correct: false
-      content:
-      - type: paragraph
-        text: Graph C
-      feedback: |-
-        It rises after 2, but \(f' < 0\) there. \(f'\) touches 0 without changing sign, so \(f\) does not turn.
-    - id: d
       correct: false
       trap: slope-not-height
       content:
       - type: paragraph
+        text: Graph C
+      feedback: |-
+        This has the shape of \(f'\) itself and falls from 2 to 5. There \(f' > 0\), so \(f\) rises.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
         text: Graph D
       feedback: |-
-        This is the graph of \(f'\) itself. It rises before \(-3\), where \(f\) must fall.
+        It keeps flattening after 5. \(f'\) rises again there, so \(f\) gets steeper and bends upward.
   explanation:
   - type: paragraph
     text: |-
-      \(f'\) changes from negative to positive at \(-3\) and from positive to negative at 0, so \(f\) has a low point at \(-3\) and a high point at 0. At 2 the sign of \(f'\) stays negative, so \(f\) is level there and goes on falling.
+      \(f' > 0\), so \(f\) rises all the way. \(f'\) rises up to 2, falls from 2 to 5 and rises after 5, so the graph of \(f\) bends up, then down, then up. The turns of \(f'\) are changes of bend of \(f\).
   origin:
     kind: authored
     author: sonnet-5.6
