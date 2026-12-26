@@ -66,6 +66,17 @@ From version code 29971511 to 29971768, 283 s, passed.
 - Phone: `/proc/net/{tcp,tcp6,udp,udp6}` held no line of the app's user, in 46 samples over the update and in the samples of both fortnights.
 - Desktop: the container had one interface, `lo`. Under `strace`, 20 s from the start of the release app without automation, and a set of 12 answers in it, showed no internet socket, `connect` or `send`.
 
+## Cold start
+
+The signed release APKs for x86_64 on the emulator, old (version code 29971511) and new (29971768) in turn, two rounds. Each was freshly installed, one start was thrown away, then came 8 cold starts with a force-stop between: 16 starts of each build. The one-minute load of the machine was 5 to 8. The page is drawn when Android logs "Fully drawn", which the app reports itself. TotalTime is from `am start -W` and ends at the first window.
+
+| Build | Page drawn, median (range) | TotalTime, median (range) |
+| --- | --- | --- |
+| Old | 823 ms (760 to 875) | 141 ms (119 to 210) |
+| New | 803 ms (408 to 928) | 143 ms (118 to 288) |
+
+The new app starts in the time the old one took. Its slowest start was 928 ms against 875 ms. Five of its 16 starts were drawn after 408 to 438 ms and the others after 769 to 928 ms, and why was not looked into. This is the first page of a new learner, so it does not show a start with a long log or one that opens at a question.
+
 ## How it was run
 
 `tools/trainer-sync-proof.sh` with the steps `update`, `two-weeks` and `no-network` (`app/desktop-smoke/trainer-release.mjs`), on the Android emulator (API 37) and on the desktop app in a container that has only loopback, each with a throwaway profile. The two sides share a folder through Syncthing.
