@@ -458,6 +458,14 @@ describe('the report', () => {
     expect(await written(on.pass)).toBe(false);
     expect(await written(() => on.sync.writeEverything())).toBe(true);
 
+    // The clock is set back to before the last report: the ten minutes start again.
+    await on.log.append({ type: 'prefs', minutes: 25 });
+    on.wait(10 * 60_000);
+    expect(await written(on.pass)).toBe(true);
+    await on.log.append({ type: 'prefs', minutes: 15 });
+    on.wait(-5 * 60_000);
+    expect(await written(on.pass)).toBe(true);
+
     // The app ends with the report behind, without being left: the next start writes it.
     await on.log.append({ type: 'prefs', minutes: 20 });
     expect(await written(on.pass)).toBe(false);

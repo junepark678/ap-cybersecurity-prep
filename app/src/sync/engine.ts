@@ -114,7 +114,8 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     await missingLines(pass, press);
     // Step 7: after the import, so that it also covers what has just arrived. Not after each answer: it is for the
     // desktop tool that writes new questions, and each version of it is a file for the synchroniser to send.
-    if (!report || !(all || pass.forced || leaving || now < reported || now - reported >= REPORT_EVERY)) return;
+    // A pass that reads everything writes it too: the first one after a start, and that of "Write everything I have".
+    if (!report || !(all || leaving || now < reported || now - reported >= REPORT_EVERY)) return;
     const lines = log.lines();
     await report.write(folder, scanned.entries, all).then(() => { reported = now; told = lines; }, pass.fail);
   }
