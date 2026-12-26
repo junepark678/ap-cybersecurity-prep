@@ -12,6 +12,7 @@ export const NAMES = {
   skip: /^Skip/,
   resume: /^Continue, /,
   startTimed: /^Start \d+ minutes/,
+  startNew: /^Start with /,
   startFirst: /^Start($|[:,] )/,
   done: /^Done$/,
   nextUp: /^Next up$/,
@@ -57,7 +58,7 @@ const atQuestion = async fresh => {
       find(NAMES.goOn)?.click();
       continue;
     }
-    const way = find(NAMES.openTrainer) || find(NAMES.skip) || find(NAMES.done) || (fresh ? null : find(NAMES.resume)) || find(NAMES.startTimed) || find(NAMES.startFirst) || find(NAMES.resume);
+    const way = find(NAMES.openTrainer) || find(NAMES.skip) || find(NAMES.done) || (fresh ? null : find(NAMES.resume)) || find(NAMES.startTimed) || find(NAMES.startNew) || find(NAMES.startFirst) || find(NAMES.resume);
     way?.click();
     if (way) await wait(300);
   }
