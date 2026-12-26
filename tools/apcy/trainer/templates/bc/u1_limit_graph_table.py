@@ -35,9 +35,11 @@ from apcy.trainer.templates.bc._depth622 import (
     option,
     page,
     sides,
-    value,
 )
 from apcy.trainer.templates.bc._depth622 import table as read_table
+from apcy.trainer.templates.bc._depth622 import (
+    value as height_at,
+)
 from apcy.trainer.templates.bc._shared import (
     INF,
     MINUS_INF,
@@ -848,7 +850,7 @@ def _s05(q) -> str:
     for name, content in q.options.items():
         x = int(match(r"\\\(x = (-?\d+)\\\)", plain_text(content))[1])
         left, right = sides(pieces, x)
-        here = value(pieces, x)
+        here = height_at(pieces, x)
         if left == right and here is not None and here != left:
             good.append(name)
     (only,) = good
@@ -892,10 +894,10 @@ def _quotient(said: str, at: int) -> str:
     signs = []
     for side in (-1, 1):
         step = Fraction(side, 10**6)
-        top = value(drawn_["f"], at + step)
-        bottom = value(drawn_["g"], at + step)
+        top = height_at(drawn_["f"], at + step)
+        bottom = height_at(drawn_["g"], at + step)
         if (
-            value(drawn_["g"], at) != 0
+            height_at(drawn_["g"], at) != 0
             or bottom == 0
             or top == 0
             or abs(bottom) > Fraction(1, 1000)
@@ -960,9 +962,9 @@ def _s12(q) -> str:
         r"What is \\\(\\lim_\{x \\to (-?\d+)\^\{-\}\} f\(g\(x\)\)\\\)\?",
     )
     g, f = graphs(g)["g"], graphs(f)["f"]
-    inner = {value(g, int(at) - Fraction(1, 10**k)) for k in (3, 6, 9)}
+    inner = {height_at(g, int(at) - Fraction(1, 10**k)) for k in (3, 6, 9)}
     (level,) = inner
-    return str(value(f, level))
+    return str(height_at(f, level))
 
 
 def _s13(q) -> str:
