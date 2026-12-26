@@ -202,6 +202,54 @@ describe('arrival order', () => {
     // The reset, and what is odd above, have some of them read it all.
     expect(short).toBeGreaterThan(folds / 3);
   });
+
+  it('leaves the fold it goes on from as it was, for the next log that goes on from it', () => {
+    const start = (set: string, at: number) => line({ type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] }, at);
+    const late = 400 * DAY, item = `${S}-s88`, [one, two] = [hex(9101), hex(9102)];
+    const lines = [...history(), start(one, late), answer(late + 1, true, 'm', { set: one, item })].sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+    // Two ways the same log may grow: answers to its open set, a flag, a new set and goals, or one answer.
+    const first = [
+      answer(late + 10, false, 'm', { set: one }), line({ type: 'flag', item, rev: 1, reason: 'wrong', on: true }, late + 11), start(two, late + 12),
+      answer(late + 13, true, 'h', { set: two, skill: FAR }), line({ type: 'prefs', minutes: 9 }, late + 14)
+    ];
+    const second = [answer(late + 20, true, 'e', { set: one, skill: NEAR })];
+    for (const [a, b] of [[first, second], [second, first]]) {
+      const whole = text(fold([...lines, ...b], { ...index }));
+      fold(lines);
+      fold([...lines, ...a]);
+      expect(text(fold([...lines, ...b]))).toBe(whole);
+    }
+  });
+
+  it('takes nothing from one log to the next after an empty one', () => {
+    const counted = answer(10, true), wipe = reset('all', { [PC]: counted.seq }, 20);
+    fold([], { ...index });
+    fold([]);
+    expect(fold([counted, wipe]).skills.get(S)!.n).toBe(0);
+    expect(fold([counted]).skills.get(S)!.n).toBe(1);
+  });
+
+  it('reads the whole log when a set is started whose end it has', () => {
+    const set = hex(9201);
+    const ended = [answer(1, true), line({ type: 'set_end', set, reason: 'left', ms: 1 }, 2)];
+    fold(ended, { ...index });
+    fold(ended);
+    expect(fold([...ended, line({ type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] }, 3)]).openSets.size).toBe(0);
+  });
+
+  it('keeps nothing that the holder of a state can write to', () => {
+    const set = hex(9301), late = 400 * DAY;
+    const lines = [...history(), line({ type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] }, late), answer(late + 1, true, 'm', { set })]
+      .sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+    const more = [...lines, answer(late + 2, false, 'h', { set })];
+    const whole = text(fold(more, { ...index }));
+    const state = fold(lines);
+    state.seen.set(`${S}-s99`, { t: 1, ok: false });
+    state.flagged.add(`${S}-s99`);
+    state.recent.push('bc');
+    state.openSets.get(PC)!.done.push({ item: `${S}-s99`, skill: S, d: 'm', ok: false, why: 'due' });
+    expect(text(fold(more))).toBe(whole);
+  });
 });
 
 describe('what is not counted', () => {

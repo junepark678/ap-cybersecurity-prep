@@ -22,7 +22,6 @@ type AssetKind = keyof VersionedManifest['asset_hashes'];
 type QuestionItem = VersionedQuestions['items'][number];
 /** A content block of a v2 stem, as the generated schema types spell it. */
 export type VersionedBlock = QuestionItem['stem'][number];
-/** A written part of a paper item (#360): its letter, which is its identity, and its own stem. */
 
 /**
  * An item's written parts by letter: the manifest names them, and a question asset or an authoring plan holds each
