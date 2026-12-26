@@ -20,6 +20,7 @@ export const NAMES = {
   practiseChosen: /^Practise (all skills|\d+ skills?)$/,
   practiseOne: /^Practise this skill$/,
   activity: /^(Activity|Progress)$/,
+  exportTitle: /^Your answers as a file$/,
 };
 
 /** Runs in the page of either app, before the body that uses it. */

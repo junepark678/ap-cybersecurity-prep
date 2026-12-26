@@ -189,12 +189,25 @@ export function releaseSteps(ctx) {
       return [...document.querySelectorAll('.TrainerList li')].filter(shown).map(row => row.innerText.replace(/\s+/g, ' ').trim());
     });
   }
+  /** The page of days and numbers, Activity or Progress by build: its whole text, whatever the width of the screen shows of it. */
   async function activityPage(side) {
     await side.go('Skills');
     return side.page(async () => {
       await press(NAMES.activity);
-      await wait(1000);
-      const text = document.querySelector('.TrainerPage__body')?.innerText.replace(/[ \t]+/g, ' ').trim();
+      const read = () => {
+        const body = document.querySelector('.TrainerPage__body').cloneNode(true);
+        // Saving the log as a file is offered on the desktop only.
+        for (const title of body.querySelectorAll('h2')) if (NAMES.exportTitle.test(title.textContent)) (title.closest('section') ?? title.parentElement).remove();
+        return body.textContent.replace(/\s+/g, ' ').trim();
+      };
+      // Parts of it wait for questions to load.
+      let text = '';
+      for (let again = 0; again < 30; again += 1) {
+        await wait(700);
+        const now = read();
+        if (now && now === text) break;
+        text = now;
+      }
       find(/^Back$/)?.click();
       await wait(300);
       return text;
@@ -227,7 +240,7 @@ export function releaseSteps(ctx) {
     assert.deepEqual(rows[1], rows[0], 'the Skills pages show the same');
     for (const side of sides) activity.push(await activityPage(side));
     assert.ok(activity[0], 'the Activity page has a text');
-    assert.equal(activity[1], activity[0], 'the Activity pages show the same');
+    assert.equal(activity[1], activity[0], 'the pages of days and numbers show the same');
     for (const side of sides) counted.push(await syncCount(side, held));
     note(`${label}: Skills rows equal on both`, rows[0].length);
     note(`${label}: Activity page, the same on both`, activity[0].slice(0, 1500));
