@@ -653,17 +653,19 @@ def _s24(q, found) -> str:
     spec = yaml.safe_load((CONTENT / SKILL / "figures" / "touch-and-two.yaml").read_text())
     drawn = expr.compile_expr(spec["curves"][0]["expr"], ("x",))
     step = 1e-4
-    touch, down, up = (float(found[i]) for i in (1, 2, 3))
+    down, up, touch = (float(found[i]) for i in (1, 2, 3))
+    for zero, before in ((down, 1), (up, -1)):
+        if not (
+            abs(drawn(zero)) < 1e-9 and drawn(zero - 0.1) * before > 0 > drawn(zero + 0.1) * before
+        ):
+            raise ValueError("the graph does not cross the axis that way there")
     if not (abs(drawn(touch)) < 1e-9 and drawn(touch - 0.1) > 0 and drawn(touch + 0.1) > 0):
         raise ValueError("the graph does not touch the axis there")
-    for zero in (down, up):
-        if not (abs(drawn(zero)) < 1e-9 and drawn(zero - 0.1) * drawn(zero + 0.1) < 0):
-            raise ValueError("the graph does not cross the axis there")
     off = {}
     for letter, f in _graphs("rise-choices").items():
         off[letter] = max(
             abs((f(x + step) - f(x - step)) / (2 * step) - drawn(x))
-            for x in (-2.9 + 0.1 * i for i in range(63))
+            for x in (-2.4 + 0.1 * i for i in range(64))
         )
     (letter,) = [letter for letter, worst in off.items() if worst < 0.05]
     return _letter(q, letter)
@@ -704,8 +706,8 @@ CHECKS = {
         check=_s22,
     ),
     "s24": asked(
-        r"The graph of \(f'\), the derivative of \(f\), is shown. It touches the axis at \(x "
-        r"= §\) and crosses it at \(x = §\) and at \(x = §\).",
+        r"The graph of \(f'\), the derivative of \(f\), is shown. It crosses the axis at \(x "
+        r"= §\) and at \(x = §\), and touches it at \(x = §\).",
         r"Which graph could be the graph of \(f\)?",
         check=_s24,
     ),

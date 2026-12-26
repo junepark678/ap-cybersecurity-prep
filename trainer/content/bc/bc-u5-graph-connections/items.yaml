@@ -1302,18 +1302,18 @@ items:
   stem:
   - type: figure
     src: figures/touch-and-two.svg
-    sha256: 3155f4b0648f70a55a2beb130fc093235eedada9ee700309129ba62fd8f170a1
-    alt: The graph of a derivative that falls to touch the x-axis, rises, dips below the axis and rises again.
-    long_description: The graph of f′ falls from above the axis to touch it at x = −2, rises above it, crosses it downward at x = 1, has a low point near x = 2, and crosses it upward at x = 3.
+    sha256: 26180fc78cd540965c50530ac937a0b23e0410d86be2c8bb406ef89d85e74741
+    alt: The graph of a derivative that falls through the x-axis, turns back up through it, and later comes down to touch it.
+    long_description: The graph of f′ falls from above the axis and crosses it downward at x = −2, crosses it upward at x = 0, rises and falls to touch it at x = 3, and rises again.
     caption: The graph of f′.
   - type: paragraph
     text: |-
-      The graph of \(f'\), the derivative of \(f\), is shown. It touches the axis at \(x = -2\) and crosses it at \(x = 1\) and at \(x = 3\).
+      The graph of \(f'\), the derivative of \(f\), is shown. It crosses the axis at \(x = -2\) and at \(x = 0\), and touches it at \(x = 3\).
   - type: figure
     src: figures/rise-choices.svg
-    sha256: aef01663109a8b63230b61de316feb7d8bb7147a06fa2ad64d0bc0abd97d6b88
-    alt: Four candidate graphs, A to D, on the interval from −3 to 3.4.
-    long_description: Graph A rises steeply all the way to a high point near x = 1, falls a little to a low point near x = 3 and rises again. Graph B rises, is level for a moment near x = −2, rises to a high point near x = 1, falls to a low point near x = 3 and rises a little. Graph C falls to a low point near x = −2, rises to a high point near x = 1, falls to a low point near x = 3 and rises a little. Graph D falls to touch the x-axis at x = −2, rises, crosses the axis downward at x = 1, and crosses it upward at x = 3.
+    sha256: bdd48a331c226ff5dfb194c5e740656c7d61675f21e016fa2d4911d3c0dd3a52
+    alt: Four candidate graphs, A to D, on the interval from −2.5 to 4.
+    long_description: Graph A rises to a high point near x = −2, falls to a low point near x = 0 and then rises all the way. Graph B rises to a high point near x = −2, falls to a low point near x = 0, rises, is level for a moment near x = 3 and rises again. Graph C rises to a high point near x = −2, falls to a low point near x = 0, rises to a second high point near x = 3 and falls. Graph D falls through the x-axis at x = −2, crosses it upward at x = 0, comes down to touch it at x = 3 and rises again.
     caption: Graphs A to D.
   - type: paragraph
     text: Which graph could be the graph of \(f\)?
@@ -1327,20 +1327,20 @@ items:
       - type: paragraph
         text: Graph A
       feedback: |-
-        It is rising steeply at \(x = -2\), but \(f'(-2) = 0\) makes the graph of \(f\) level there.
+        It is still climbing at \(x = 3\), but \(f'(3) = 0\) makes the graph of \(f\) level there.
     - id: b
       correct: true
       content:
       - type: paragraph
         text: Graph B
-      feedback: It rises, is level at −2 without turning, turns down at 1 and turns up at 3.
+      feedback: It turns down at −2, turns up at 0, and is level at 3 without turning.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: Graph C
       feedback: |-
-        It falls before \(-2\), but \(f' > 0\) there. \(f'\) touches 0 without changing sign, so \(f\) does not turn.
+        It falls after 3, but \(f' > 0\) there. \(f'\) touches 0 without changing sign, so \(f\) does not turn.
     - id: d
       correct: false
       trap: slope-not-height
@@ -1352,7 +1352,7 @@ items:
   explanation:
   - type: paragraph
     text: |-
-      \(f' \ge 0\) up to 1, with a zero at \(-2\), so \(f\) rises and is only level there. \(f' < 0\) from 1 to 3 and \(f' > 0\) after 3, so \(f\) has a high point at 1 and a low point at 3.
+      \(f'\) changes from positive to negative at \(-2\) and from negative to positive at 0, so \(f\) has a high point at \(-2\) and a low point at 0. At 3 the sign of \(f'\) stays positive, so \(f\) is level there and goes on rising.
   origin:
     kind: authored
     author: sonnet-5.6
