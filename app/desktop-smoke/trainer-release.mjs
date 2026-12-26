@@ -429,7 +429,8 @@ export function releaseSteps(ctx) {
     try {
       note('phone: previous release', `${versionOf()} ${sha256(options['previous-apk']).slice(0, 16)}`);
       ctx.device.launch();
-      await tapping(NAMES.startFirst, { within: 60_000 });
+      // A first start offers a set of the usual length under its choices.
+      await tapping(NAMES.startTimed, { within: 60_000 });
       await tapping(NAMES.leave);
       // Short sets, so that a whole one is soon done.
       await tapping(/^2 min$/);
