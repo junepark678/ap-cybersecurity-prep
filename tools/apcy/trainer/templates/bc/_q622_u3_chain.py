@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 from apcy.trainer.templates.bc._q622 import (
+    Fraction,
     answer,
     d,
     fn,
@@ -42,8 +43,8 @@ def _s06(q) -> str:
     return answer(
         q,
         frac(
-            slope_at(graphs(g)["f"], graph_value(graphs(g)["g"], int(a)))
-            * slope_at(graphs(g)["g"], int(a))
+            slope_at(graphs(g)["f"], graph_value(graphs(g)["g"], Fraction(a)))
+            * slope_at(graphs(g)["g"], Fraction(a))
         ),
     )
 

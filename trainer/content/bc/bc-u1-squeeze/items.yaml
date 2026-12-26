@@ -578,25 +578,25 @@ items:
     passage: null
     stem:
     - type: math-display
-      tex: \lim_{x \to \infty} \frac{2x + \sin x}{x - \cos x}
+      tex: \lim_{x \to \infty} \frac{6x + \sin x}{2x - \cos x}
     - type: paragraph
       text: What is this limit?
     answer:
       kind: numeric
       accept:
-      - '2'
+      - '3'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '1'
-        feedback: This is \(\frac{\sin x}{-\cos x}\) in disguise; the terms with \(x\) lead.
-        trap: oscillation-misjudged
+      - value: '6'
+        feedback: The bottom has leading term \(2x\).
       - value: '0'
         feedback: Both the top and the bottom grow like \(x\).
+        trap: oscillation-misjudged
     explanation:
     - type: paragraph
-      text: 'Divide by \(x\): \(\frac{2 + \sin x / x}{1 - \cos x / x}\), and both small terms are squeezed to 0.'
+      text: 'Divide by \(x\): \(\frac{6 + \sin x / x}{2 - \cos x / x}\), and both small terms are squeezed to 0.'
     origin:
       kind: authored
       author: sonnet-5.6

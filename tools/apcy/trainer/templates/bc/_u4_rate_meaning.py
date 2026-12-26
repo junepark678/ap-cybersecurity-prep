@@ -224,16 +224,16 @@ def _s25(q) -> str:
 
 
 def _s28(q) -> str:
-    _, rows = page(
+    _, rows, when = page(
         q,
         r"(The table gives \\\(n'\(t\)\\\), the rate of change of the number of herons in a marsh, "
         r"in birds per week, at four times\.)",
         r"(TABLE .*)",
-        r"At the listed time when the number of herons is changing fastest, what is "
-        r"\\\(n'\(t\)\\\), in birds per week\?",
+        r"At the listed time when the number of herons is changing fastest, "
+        r"how many more birds per week is it changing by than at \\\(t = (\d+)\\\)\?",
     )
-    _, rates = table(rows)
-    return str(max(map(int, rates[1:]), key=abs))
+    times, rates = table(rows)
+    return str(max(abs(int(r)) for r in rates[1:]) - abs(int(rates[times.index(when)])))
 
 
 def _s29(q) -> str:

@@ -481,7 +481,7 @@ items:
       text: The graph shows \(f'\), the derivative of \(f\).
     - type: figure
       src: figures/product.svg
-      sha256: a825a9c36bef25bb3e15c78a3915ea759aa8d6a0d6fd4831375ebbffa9d58038
+      sha256: 15db179a4bd68caf3bf5fdfecade32fb47506a4e7d87c6473de6ed337b58a417
       alt: Height 4 up to x = 2, then a falling segment.
       long_description: 'The graph of d is made of straight segments: from (0, 4) to (2, 4), closed at its left end; from (2, 4) to (6, −4), closed at its right end.'
       caption: The graph of d.
@@ -523,7 +523,7 @@ items:
       text: The graph shows \(f(x) = a \sin(bx)\) with \(b > 0\).
     - type: figure
       src: figures/sine.svg
-      sha256: a6680e5dfb19f7c2d1592f70a8df0e5e95d977f1f988a1e584157abfaf51a15e
+      sha256: 963bbaa812e35b56bad746ced490773166de6062f12707a200dadb0ae828546c
       alt: One period of a sine curve with height 3.
       long_description: The graph is a sine curve that rises from (0, 0) to a maximum of 3 at x = π/4, returns to 0 at π/2, falls to −3 at 3π/4 and returns to 0 at π.
       caption: The graph of f.

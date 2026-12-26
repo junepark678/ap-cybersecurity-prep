@@ -951,26 +951,25 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous, \(f(1) < 0 < f(2)\), \(f(1.5) < 0\) and \(f(1.75) > 0\). The shortest interval between these points that must hold a zero has which left end?
+      text: \(f\) is continuous, \(f(1) < 0 < f(2)\), \(f(1.5) < 0\) and \(f(1.75) > 0\). What is the midpoint of the shortest interval between these points that must hold a zero?
     answer:
       kind: numeric
       accept:
-      - '1.5'
+      - 13/8
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '1'
-        feedback: \(f(1.5)\) is still negative, so the sign changes later.
+      - value: 5/4
+        feedback: This is the midpoint of \([1, 1.5]\), where \(f\) does not change sign.
         trap: wrong-level
-      - value: '1.75'
-        feedback: 'There \(f\) is already positive: that is the right end.'
-      - value: '1.25'
-        feedback: Only the listed points are known.
-        trap: more-than-promised
+      - value: 3/2
+        feedback: This is the middle of \([1, 2]\), which is not the shortest.
+      - value: 7/4
+        feedback: This is an end of the interval.
     explanation:
     - type: paragraph
-      text: The sign changes between 1.5 and 1.75.
+      text: The sign changes between 1.5 and 1.75, with midpoint \(\frac{13}{8}\).
     origin:
       kind: authored
       author: sonnet-5.6

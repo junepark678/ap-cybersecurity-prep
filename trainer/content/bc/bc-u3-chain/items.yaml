@@ -241,7 +241,7 @@ items:
       long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 1), closed at its left end; from (2, 1) to (5, 7), closed at its right end. The graph of g is made of straight segments: from (0, 1) to (4, 5), closed at its left end and closed at its right end.'
       caption: The graphs of f (solid) and g (dashed).
     - type: paragraph
-      text: What is the derivative of \(f(g(x))\) at \(x = 2\)?
+      text: What is the derivative of \(f(g(x))\) at \(x = 1.5\)?
     answer:
       kind: numeric
       accept:
@@ -251,14 +251,14 @@ items:
       unit: null
       near:
       - value: 1/2
-        feedback: This is \(f'(2)\) times \(g'(2)\). \(f'\) is taken at \(g(2)\).
+        feedback: This is \(f'(1.5)\) times \(g'(1.5)\). \(f'\) is taken at \(g(1.5)\).
         trap: outer-at-x
       - value: '1'
-        feedback: This is \(g'(2)\) alone.
+        feedback: This is \(g'(1.5)\) alone.
         trap: product-not-composite
     explanation:
     - type: paragraph
-      text: \(g(2) = 3\), and \(f'(3) \cdot g'(2) = 2 \cdot 1\).
+      text: \(g(1.5) = 2.5\), and \(f'(2.5) \cdot g'(1.5) = 2 \cdot 1\).
     origin:
       kind: authored
       author: sonnet-5.6

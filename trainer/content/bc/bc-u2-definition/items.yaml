@@ -507,7 +507,7 @@ items:
       text: The line tangent to the graph of \(f\) at \(x = 3\) is shown.
     - type: figure
       src: figures/touch.svg
-      sha256: 2c771fcc16b920077ed2a7eefc86b14067e898f044227b472d61e624a7ddfb74
+      sha256: 9cefb047b65788b6adc4881c23de6a2ba0553567c14c48d3e1dc9fca79754d5e
       alt: A straight line through (3, 2) with slope 5.
       long_description: The line passes through (3, 2) and (3.4, 4).
       caption: The graph of t.

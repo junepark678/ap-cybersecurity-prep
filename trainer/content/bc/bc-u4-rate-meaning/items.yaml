@@ -1355,26 +1355,26 @@ items:
       - '-45'
       - '-10'
   - type: paragraph
-    text: At the listed time when the number of herons is changing fastest, what is \(n'(t)\), in birds per week?
+    text: At the listed time when the number of herons is changing fastest, how many more birds per week is it changing by than at \(t = 5\)?
   answer:
     kind: numeric
     accept:
-    - '-45'
+    - '33'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '30'
-      feedback: 30 is the largest entry, but 45 birds a week, falling, is a faster change.
+    - value: '18'
+      feedback: This takes 30 as the fastest change. A rate of -45 is faster, though it is a fall.
+      trap: wrong-direction
+    - value: '-57'
+      feedback: Compare the sizes of the two rates, 45 and 12, not the signed values.
       trap: wrong-direction
     - value: '45'
-      feedback: The number is falling then, so the rate is negative.
-      trap: wrong-direction
-    - value: '8'
-      feedback: This is the time. The question asks for the rate then.
+      feedback: This is the size of the fastest rate. Compare it with the rate at 5.
   explanation:
   - type: paragraph
-    text: How fast a quantity changes is the size of its rate. The largest size is 45, at \(t = 8\), where \(n'(8) = -45\).
+    text: How fast a quantity changes is the size of its rate. The largest size is 45, at \(t = 8\), where \(n'(8) = -45\). At \(t = 5\) the size is 12, so the difference is 33.
   origin:
     kind: authored
     author: sonnet-5.6

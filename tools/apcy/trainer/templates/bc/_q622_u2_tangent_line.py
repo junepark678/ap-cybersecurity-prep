@@ -73,12 +73,14 @@ def _s13(q) -> str:
 def _s14(q) -> str:
     b, c = page(
         q,
-        r"Two\ lines\ are\ tangent\ to\ both\ \\\(y\ =\ x\^\{2\}\\\)\ and\ \\\(y\ =\ \-x\^\{2\}\ \+\ (.+?)x\ \-\ (.+?)\\\)\.\ What\ is\ the\ sum\ of\ their\ slopes\?",
+        r"Two\ lines\ are\ tangent\ to\ both\ \\\(y\ =\ x\^\{2\}\\\)\ and\ \\\(y\ =\ \-x\^\{2\}\ \+\ (.+?)x\ \-\ (.+?)\\\)\.\ What\ is\ the\ product\ of\ their\ slopes\?",
     )
     return answer(
         q,
         frac(
-            sum(2 * a for a in range(-20, 21) if (2 * a - int(b)) ** 2 - 4 * (int(c) - a * a) == 0)
+            (lambda s: 4 * s[0] * s[1])(
+                [a for a in range(-20, 21) if (2 * a - int(b)) ** 2 - 4 * (int(c) - a * a) == 0]
+            )
         ),
     )
 

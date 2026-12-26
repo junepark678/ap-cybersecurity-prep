@@ -535,7 +535,7 @@ items:
     text: \(f\) and \(g\) have the same tangent line at \(x = 0\). Near 0 both curve upward.
   - type: figure
     src: figures/bend.svg
-    sha256: a8c602f4290ff9544a01cfe657d81193a3a32a27dccf0bc3d23bb168a8d5eae1
+    sha256: 7a1aa8f09f2ff68e46429c775074048aef21e1a15061b6f2ee8603e16cc73fd4
     alt: Two curves through the origin with the same slope.
     long_description: Both curves pass through (0, 0) with slope 1. The graph of g, dashed, bends away from the common tangent line much faster than the graph of f.
     caption: The graphs of f (solid) and g (dashed).

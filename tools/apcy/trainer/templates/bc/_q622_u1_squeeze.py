@@ -86,12 +86,14 @@ def _s14(q) -> str:
 
 
 def _s15(q) -> str:
-    (a,) = page(
+    a, b = page(
         q,
-        r"\\lim_\{x\ \\to\ \\infty\}\ \\frac\{(.+?)x\ \+\ \\sin\ x\}\{x\ \-\ \\cos\ x\}",
+        r"\\lim_\{x\ \\to\ \\infty\}\ \\frac\{(.+?)x\ \+\ \\sin\ x\}\{(.+?)x\ \-\ \\cos\ x\}",
         r"What\ is\ this\ limit\?",
     )
-    return answer(q, lim(lambda x: (int(a) * x + mpmath.sin(x)) / (x - mpmath.cos(x)), mpmath.inf))
+    return answer(
+        q, lim(lambda x: (int(a) * x + mpmath.sin(x)) / (int(b) * x - mpmath.cos(x)), mpmath.inf)
+    )
 
 
 CHECKS = {"s06": _s06, "s07": _s07, "s10": _s10, "s11": _s11, "s14": _s14, "s15": _s15}

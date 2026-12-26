@@ -344,23 +344,23 @@ items:
     - type: math-display
       tex: f(x) = \begin{cases} x^{2} & x \le k \\ 5x - 6 & x > k \end{cases}
     - type: paragraph
-      text: What is the sum of all values of \(k\) for which \(f\) is continuous for all \(x\)?
+      text: What is the sum of the squares of all values of \(k\) for which \(f\) is continuous for all \(x\)?
     answer:
       kind: numeric
       accept:
-      - '5'
+      - '13'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '6'
-        feedback: This is the product of the two values of \(k\). Add them.
-      - value: '2'
-        feedback: 'There are two values of \(k\): the pieces meet twice.'
+      - value: '25'
+        feedback: This squares the sum of the two values. Square each, then add.
+      - value: '4'
+        feedback: There are two values of \(k\), and both count.
         trap: match-values
     explanation:
     - type: paragraph
-      text: 'The pieces must meet at \(k\): \(k^{2} = 5k - 6\), so \(k = 2\) or \(k = 3\).'
+      text: 'The pieces must meet at \(k\): \(k^{2} = 5k - 6\), so \(k = 2\) or \(k = 3\), and \(4 + 9 = 13\).'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -614,27 +614,27 @@ items:
     - type: paragraph
       text: The function \(f\) is continuous for all real \(x\), and \(f(4) = 7\).
     - type: math-display
-      tex: \lim_{x \to 3} f\left(\frac{x^{2} - 9}{x - 3} - 2\right)
+      tex: \lim_{x \to 3} x f\left(\frac{x^{2} - 9}{x - 3} - 2\right)
     - type: paragraph
       text: What is this limit?
     answer:
       kind: numeric
       accept:
-      - '7'
+      - '21'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '6'
-        feedback: This is the limit of the inside before 2 is taken away, not a value of \(f\).
+      - value: '12'
+        feedback: This stops at the limit of the inside, 4, and multiplies by 3. \(f\) still has to be applied.
         trap: value-not-compared
-      - value: '4'
-        feedback: This is the limit of the inside. \(f\) still has to be applied.
-      - value: '3'
-        feedback: 3 is where \(x\) goes, not where the inside goes.
+      - value: '28'
+        feedback: The factor \(x\) goes to 3, not to 4.
+      - value: '7'
+        feedback: The factor \(x\) goes to 3 and multiplies \(f(4)\).
     explanation:
     - type: paragraph
-      text: The inside goes to \(6 - 2 = 4\), and \(f\) is continuous, so the limit is \(f(4) = 7\).
+      text: The inside goes to \(6 - 2 = 4\), and \(f\) is continuous, so the limit is \(3 f(4) = 21\).
     origin:
       kind: authored
       author: sonnet-5.6

@@ -77,9 +77,9 @@ def _s09(q) -> str:
     p, a, b = page(
         q,
         r"f\(x\)\ =\ \\begin\{cases\}\ x\^\{(.+?)\}\ \&\ x\ \\le\ k\ \\\\\ (.+?)x\ \-\ (.+?)\ \&\ x\ >\ k\ \\end\{cases\}",
-        r"What\ is\ the\ sum\ of\ all\ values\ of\ \\\(k\\\)\ for\ which\ \\\(f\\\)\ is\ continuous\ for\ all\ \\\(x\\\)\?",
+        r"What\ is\ the\ sum\ of\ the\ squares\ of\ all\ values\ of\ \\\(k\\\)\ for\ which\ \\\(f\\\)\ is\ continuous\ for\ all\ \\\(x\\\)\?",
     )
-    return answer(q, str(int(a)))
+    return answer(q, str(sum(k * k for k in range(-20, 21) if k ** int(p) == int(a) * k - int(b))))
 
 
 def _s11(q) -> str:
@@ -125,12 +125,12 @@ def _s15(q) -> str:
     a, v, b, s, c, t = page(
         q,
         r"The\ function\ \\\(f\\\)\ is\ continuous\ for\ all\ real\ \\\(x\\\),\ and\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\.",
-        r"\\lim_\{x\ \\to\ (.+?)\}\ f\\left\(\\frac\{x\^\{2\}\ \-\ (.+?)\}\{x\ \-\ (.+?)\}\ \-\ (.+?)\\right\)",
+        r"\\lim_\{x\ \\to\ (.+?)\}\ x\ f\\left\(\\frac\{x\^\{2\}\ \-\ (.+?)\}\{x\ \-\ (.+?)\}\ \-\ (.+?)\\right\)",
         r"What\ is\ this\ limit\?",
     )
     return answer(
         q,
-        v
+        str(int(b) * int(v))
         if lim(lambda x: (x**2 - int(s)) / (x - int(c)) - int(t), int(b)) == int(a)
         or abs(lim(lambda x: (x**2 - int(s)) / (x - int(c)) - int(t), int(b)) - int(a)) < 1e-9
         else "unknown",
