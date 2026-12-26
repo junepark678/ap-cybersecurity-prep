@@ -108,6 +108,8 @@ const STATES: Record<string, Case> = {
   unsynced: { from: 'alone', make: async page => { await page.evaluate(() => { window.sync!.marker = false; }); await pass(page); }, says: syncStates.unsynced.words, short: syncStates.unsynced.short, onStart: false },
   waiting: { from: 'ready', make: page => page.evaluate(() => window.sync!.answer()), says: syncStates.waiting.words, short: syncStates.waiting.short, onStart: false },
   gap: { from: 'gap', says: fill(syncStates.gap.words, { ...PIXEL, count: 3 }), short: syncStates.gap.short, onStart: false },
+  // The folder was emptied: this device's own part is back at once, the other device's is not.
+  lacks: { from: 'ready', make: async page => { await page.evaluate(() => window.sync!.folder.files.clear()); await pass(page); }, says: fill(syncStates.lacks.words, PIXEL), short: syncStates.lacks.short, onStart: false },
   missing: { from: 'ready', make: setFolder('missing'), says: syncStates.missing.words, button: syncStates.missing.action, short: syncStates.missing.short, onStart: true },
   'no-permission-android': { from: 'ready', options: '&platform=android', make: setFolder('no-permission'), says: syncStates.withdrawn.words, button: syncStates.withdrawn.action, short: syncStates.withdrawn.short, onStart: true },
   'no-permission-linux': { from: 'ready', make: setFolder('no-permission'), says: syncStates.denied.words, button: syncStates.denied.action, short: syncStates.denied.short, onStart: true },
@@ -473,6 +475,24 @@ test('"Write everything I have" puts back what the folder lost', async ({ page, 
   await page.evaluate(() => { window.sync!.folder.files.clear(); window.sync!.folder.fail('append', 'io'); });
   await button(page, syncText.writeAll).click();
   await expect(body(page)).toContainText(syncText.notAllWritten);
+});
+
+test('a folder that lacks what another device wrote has "Write everything I have" beside the words, which ends it (#687)', async ({ page, appUrl }) => {
+  await openSync(page, appUrl, 'ready');
+  await expect(body(page)).toContainText('46 answers');
+  const state = body(page).locator('.TrainerSync__state');
+  await expect(state.locator('.TrainerSync__lead')).toHaveText(STATES.ready.says);
+  await expect(state.getByRole('button')).toHaveCount(0);
+  await page.evaluate(() => window.sync!.folder.files.clear());
+  await pass(page);
+  await expect(state.locator('.TrainerSync__lead')).toHaveText(fill(syncStates.lacks.words, PIXEL));
+  await expect(page.locator('.TrainerPage')).not.toContainText('Up to date');
+  await expect(notice(page)).toBeEmpty();
+  expect((await folderFiles(page)).map(([path]) => path.replace(/[0-9a-f]{16}/g, 'dev'))).toEqual(['v1/dev/2026-12.jsonl']);
+  await state.getByRole('button', { name: syncText.writeAll, exact: true }).click();
+  await expect(state.locator('.TrainerSync__lead')).toHaveText(STATES.ready.says);
+  await expect(state.getByRole('button')).toHaveCount(0);
+  expect((await folderFiles(page)).map(([path]) => path.replace(/[0-9a-f]{16}/g, 'dev')).sort()).toEqual(['v1/dev/2026-12.jsonl', 'v1/dev/carry-dev.jsonl']);
 });
 
 test('Stop syncing keeps the progress here and the files there, and says both', async ({ page, appUrl }) => {
