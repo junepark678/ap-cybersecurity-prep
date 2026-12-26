@@ -147,13 +147,21 @@ export function releaseSteps(ctx) {
         await wait(800);
         return { by: 'the grid', skills: chosen.map(box => label(box).split(',')[0]) };
       }
-      const rows = [...document.querySelectorAll('.SkillRow')];
-      const row = rows[Math.floor(picks[0] * rows.length)];
-      const skill = row.querySelector('.SkillRow__title').textContent;
-      row.click();
-      await press(NAMES.practiseOne);
-      await wait(800);
-      return { by: 'the page of one skill', skills: [skill] };
+      // Not every skill of every build has questions yet: the next one that has is taken.
+      for (let tried = 0, at = -1; tried < 20; tried += 1) {
+        const rows = await until(() => { const all = [...document.querySelectorAll('.SkillRow')]; return all.length && all; }, 'the list of skills');
+        if (at < 0) at = Math.floor(picks[0] * rows.length);
+        const row = rows[(at + tried) % rows.length];
+        const skill = row.querySelector('.SkillRow__title').textContent;
+        row.click();
+        await wait(500);
+        const practiseIt = find(NAMES.practiseOne);
+        if (!practiseIt) { await press(/^Back$/); await wait(300); continue; }
+        practiseIt.click();
+        await wait(800);
+        return { by: 'the page of one skill', skills: [skill] };
+      }
+      throw new Error('the page: no skill with questions was found');
     }, picks);
     for (let done = 0; done < count; done += 1) await side.page(async kind => respond(kind), rng() < 0.7 ? 'right' : 'wrong');
     if (how.by === 'the grid') {
@@ -315,6 +323,7 @@ export function releaseSteps(ctx) {
         await setNextUp(phone, false);
         await setNextUp(desktop, false);
         const { logs } = await agree('end', desktop);
+        note('content version, the same in both apps', (await desktop.index()).content_version);
         const answers = logs[0].answers;
         assert.equal(answers.length, 2 * PER_DEVICE, 'every answer of the fortnight, and no other');
         const perDay = {}, result = { right: 0, wrong: 0, unknown: 0 };
