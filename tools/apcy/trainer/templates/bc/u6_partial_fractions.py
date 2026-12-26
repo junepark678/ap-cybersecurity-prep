@@ -30,6 +30,8 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import nonzero, work
+from apcy.trainer.templates.bc import _deep as deep
+from apcy.trainer.templates.bc._u6 import _CONTENT
 from apcy.trainer.templates.bc._u6 import (
     INTEGRAL_IS,
     by_level,
@@ -531,8 +533,119 @@ def _chosen(q) -> str:
     return name
 
 
+
+def _form_of_the_graph(q) -> str:
+    """The option whose bottoms are 0 at the dashed lines."""
+    _, _ = deep.drawn_points(SKILL, q.stem[0])
+    raw = (_CONTENT / SKILL / q.stem[0]["src"]).read_text()
+    poles = sorted(int(at) for at in re.findall(r'class="dashed-x" data-at="(-?\d+)"', raw))
+
+    def same(text):
+        bottoms = re.findall(r"\\frac\{[AB]\}\{x ([+-]) (\d+)\}", text)
+        return sorted(int(n) if sign == "-" else -int(n) for sign, n in bottoms) == poles
+
+    return deep.pick(q, same)
+
+
+def _pole_from_residue(q) -> mpmath.mpf:
+    (top,) = deep.shown(q, r"\\frac\{(\d+)\}\{x\^\{2\} - a\^\{2\}\}")
+    (value,) = deep.shown(q, r"A = ([\d.]+)")
+    near = lambda a: int(top) / (a**2 * (1 + mpmath.mpf("1e-12")) ** 2 - a**2) * a * mpmath.mpf("1e-12")
+    return mpmath.nint(mpmath.findroot(lambda a: near(a) - mpmath.mpf(value), 5) * 1000) / 1000
+
+
+def _given_ratio(q) -> mpmath.mpf:
+    """k from the two constants, each found at two points."""
+    (five,) = deep.shown(q, r"\\frac\{kx \+ (\d+)\}\{\(x - 1\)\(x \+ 2\)\}")
+    (ratio,) = deep.shown(q, r"B = (\d+)A")
+
+    def constants(k):
+        f = lambda x: (k * x + int(five)) / ((x - 1) * (x + 2))
+        rows = [[mpmath.mpf(1) / (x - 1), mpmath.mpf(1) / (x + 2)] for x in (3, 5)]
+        return mpmath.lu_solve(mpmath.matrix(rows), mpmath.matrix([f(3), f(5)]))
+
+    def gap(k):
+        a, b = constants(k)
+        return b - int(ratio) * a
+
+    return mpmath.nint(mpmath.findroot(gap, 1) * 10**6) / 10**6
+
+
+def _from_two_values(q) -> mpmath.mpf:
+    values = deep.table(q)["f(x)"]
+    rows = [[1 / (x - 1), 1 / (x + 1)] for x in values]
+    a, b = mpmath.lu_solve(mpmath.matrix(rows), mpmath.matrix(list(values.values())))
+    low, high, _, _ = deep.integral(deep.tex(q)[-1])
+    return deep.area(lambda x: a / (x - 1) + b / (x + 1), int(low), int(high))
+
+
+def _upper_limit(q) -> mpmath.mpf:
+    (printed,) = [t for t in deep.tex(q) if r"\int" in t]
+    low, _, body, _ = deep.integral(printed)
+    (value,) = deep.shown(q, r"= \\ln ([\d.]+)")
+    bottom = re.fullmatch(r"\\frac\{1\}\{x\(x - (\d+)\)\}", body)
+    f = lambda x: 1 / (x * (x - int(bottom[1])))
+    gap = lambda k: mpmath.quad(f, [int(low), k]) - mpmath.log(mpmath.mpf(value))
+    return mpmath.nint(mpmath.findroot(gap, 3) * 10**6) / 10**6
+
+
+def _value_of_the_integral(q) -> mpmath.mpf:
+    return deep.definite(deep.tex(q)[-1])
+
+
+def _the_convergent_one(q) -> mpmath.mpf:
+    (right,) = deep.shown(q, r"\\frac\{k\}\{x - 1\} - \\frac\{(\d+)\}\{x \+ 1\}")
+    k = int(right)
+    return mpmath.quad(lambda x: k / (x - 1) - k / (x + 1), [2, 10, mpmath.inf])
+
+
+def _signs_of_the_constants(q) -> str:
+    curves, _ = deep.drawn_points(SKILL, q.stem[0])
+    left, middle, right = curves
+    first = mpmath.sign(middle[0][1])
+    second = mpmath.sign(right[0][1])
+
+    def same(text):
+        a, b = re.findall(r"[AB] ([<>]) 0", text)
+        return (1 if a == ">" else -1) == first and (1 if b == ">" else -1) == second
+
+    return deep.pick(q, same)
+
+
+def _from_the_marked_point(q) -> mpmath.mpf:
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    c = [y * x * (x - 4) for x, y in curve]
+    if max(c) - min(c) > 0.3:
+        raise ValueError("the curve is not of this form")
+    c = mpmath.nint(sum(c) / len(c))
+    low, high, _, _ = deep.integral(deep.tex(q)[-1])
+    return deep.area(lambda x: c / (x * (x - 4)), int(low), int(high))
+
+
 CHECKS = {
     "s02": when_asked(r"What is \(A\)?", _constant_over),
     "s03": _chosen,
     "s04": when_asked(r"What is \(k\)?", _log_of_k),
+    "s06": when_asked(r"Which form can \(f(x)\) have, for constants \(A\) and \(B\)?", _form_of_the_graph),
+    "s07": when_asked(r"What is \(a\)?", _pole_from_residue),
+    "s08": when_asked(r"What is \(k\)?", _given_ratio),
+    "s09": when_asked(
+        r"What is \(\int_{2}^{3} f(x)\,dx\)? Give a decimal to three places.", _from_two_values
+    ),
+    "s10": when_asked(r"What is \(k\)?", _upper_limit),
+    "s12": when_asked(
+        r"What is \(\int_{0}^{\ln 3} \frac{e^{x}}{\left(e^{x} + 1\right)\left(e^{x} + "
+        r"2\right)}\,dx\)? Give a decimal to three places.",
+        _value_of_the_integral,
+    ),
+    "s13": when_asked(
+        r"What is \(\int_{2}^{3} \frac{x^{3}}{x^{2} - 1}\,dx\)? Give a decimal to three places.",
+        _value_of_the_integral,
+    ),
+    "s14": when_asked("What is its value? Give a decimal to three places.", _the_convergent_one),
+    "s15": when_asked(r"Which gives the signs of \(A\) and \(B\)?", _signs_of_the_constants),
+    "s16": when_asked(
+        r"What is \(\int_{5}^{8} f(x)\,dx\)? Give a decimal to three places.",
+        _from_the_marked_point,
+    ),
 }

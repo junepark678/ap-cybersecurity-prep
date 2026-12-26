@@ -102,3 +102,473 @@ items:
     tex: \left[\frac{1}{2}\arctan \frac{x + 1}{2}\right]_{-1}^{1} = \frac{1}{2}\left(\frac{\pi}{4} - 0\right) = \frac{\pi}{8}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'bc.u6_algebraic_prep:s04'}
+- id: bc-u6-algebraic-prep-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{1} \frac{e^{2x} - 1}{e^{x} - 1}\,dx\)? Take the integrand's limit at 0 as its value there. Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '2.718'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '1.718'
+      trap: bad-algebra
+      feedback: This is \(\int_{0}^{1} e^{x}\,dx\). The quotient is \(e^{x} + 1\).
+  explanation:
+  - type: paragraph
+    text: \(e^{2x} - 1 = (e^{x} - 1)(e^{x} + 1)\), so the integral is \(\int_{0}^{1} (e^{x} + 1)\,dx = e \approx 2.718\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s05
+- id: bc-u6-algebraic-prep-s06
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/shifted.svg
+    sha256: 00830b68752375712a8ecf7855c50db54939b4bf857dac6d40b29f01542883e7
+    alt: A graph with a dashed vertical line at x = −1, through the points (0, 2) and (−2, 0).
+    long_description: Two falling branches on either side of the dashed line x = −1. The right one passes through (0, 2) and nears the height 1 far to the right. The left one passes through (−2, 0) and nears the height 1 far to the left.
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph of \(f\) is shown.
+  - type: paragraph
+    text: Which form of \(f(x)\) is ready to integrate and matches the graph?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: 1 + \frac{1}{x + 1}
+      feedback: It nears 1 far out, and at 0 it is 2.
+    - id: b
+      correct: false
+      trap: bad-algebra
+      content:
+      - type: math-inline
+        tex: 1 + \frac{2}{x + 1}
+      feedback: At 0 this is 3.
+    - id: c
+      correct: false
+      trap: bad-algebra
+      content:
+      - type: math-inline
+        tex: 1 - \frac{1}{x + 1}
+      feedback: At 0 this is 0, and it rises on each side of \(-1\).
+    - id: d
+      correct: false
+      trap: lost-constant
+      content:
+      - type: math-inline
+        tex: \frac{1}{x + 1}
+      feedback: This nears 0 far out, not 1.
+  explanation:
+  - type: paragraph
+    text: The graph nears \(y = 1\), and \(f(0) = 2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s06
+- id: bc-u6-algebraic-prep-s07
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{\pi/4} \tan^{2} x\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.215'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.333'
+      trap: wrong-method
+      feedback: This is \(\frac{\tan^{3} x}{3}\). There is no factor \(\sec^{2} x\), so write \(\tan^{2} x = \sec^{2} x - 1\).
+    - value: '1'
+      trap: lost-constant
+      feedback: This is \(\int \sec^{2} x\,dx\). The \(-1\) is still to be integrated.
+  explanation:
+  - type: paragraph
+    text: \(\int_{0}^{\pi/4} \left(\sec^{2} x - 1\right) dx = 1 - \frac{\pi}{4} \approx 0.215\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s07
+- id: bc-u6-algebraic-prep-s08
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{1} \frac{\left(e^{x} + 1\right)^{2}}{e^{x}}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '4.350'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '2.350'
+      trap: bad-algebra
+      feedback: 'This drops the middle term: \(\left(e^{x} + 1\right)^{2}\) has \(2e^{x}\), which leaves 2 after the division.'
+  explanation:
+  - type: paragraph
+    text: The integrand is \(e^{x} + 2 + e^{-x}\), so the value is \(e - e^{-1} + 2 \approx 4.350\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s08
+- id: bc-u6-algebraic-prep-s09
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{1}^{4} \frac{\left(\sqrt{x} - 1\right)^{2}}{x}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.386'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '4.386'
+      trap: bad-algebra
+      feedback: This squares term by term. \(\left(\sqrt{x} - 1\right)^{2} = x - 2\sqrt{x} + 1\).
+  explanation:
+  - type: paragraph
+    text: The integrand is \(1 - 2x^{-1/2} + \frac{1}{x}\), so the value is \(\ln 4 - 1 \approx 0.386\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s09
+- id: bc-u6-algebraic-prep-s10
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{2} \frac{x^{3}}{x^{2} + 4}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.614'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '3.386'
+      trap: bad-algebra
+      feedback: \(\frac{x^{3}}{x^{2} + 4} = x - \frac{4x}{x^{2} + 4}\), with a minus.
+    - value: '-0.773'
+      trap: lost-constant
+      feedback: \(\int \frac{4x}{x^{2} + 4}\,dx = 2\ln(x^{2} + 4)\), not \(4\ln(x^{2} + 4)\).
+  explanation:
+  - type: paragraph
+    text: \(\left[\frac{x^{2}}{2} - 2\ln(x^{2} + 4)\right]_{0}^{2} = 2 - 2\ln 2 \approx 0.614\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s10
+- id: bc-u6-algebraic-prep-s11
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{\pi/3}^{\pi/2} \frac{1}{1 + \cos x}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.423'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.405'
+      trap: wrong-method
+      feedback: This is \(-\ln(1 + \cos x)\). The top is not the derivative of the bottom.
+  explanation:
+  - type: paragraph
+    text: 'Multiply by \(\frac{1 - \cos x}{1 - \cos x}\): the integrand is \(\csc^{2} x - \csc x \cot x\), with antiderivative \(\csc x - \cot x\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s11
+- id: bc-u6-algebraic-prep-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student writes \(\int \frac{dx}{e^{x} + 1} = \int \left(1 - \frac{e^{x}}{e^{x} + 1}\right) dx\).
+  - type: paragraph
+    text: Which reason makes this step both right and useful?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The top 1 equals \((e^{x} + 1) - e^{x}\), and the new fraction has the derivative of its bottom on top.
+      feedback: So the result is \(x - \ln(e^{x} + 1) + C\).
+    - id: b
+      correct: false
+      trap: bad-algebra
+      content:
+      - type: paragraph
+        text: The bottom is a sum, so the fraction may be split into \(\frac{1}{e^{x}} + 1\), which is then rearranged.
+      feedback: A sum in a bottom does not split.
+    - id: c
+      correct: false
+      trap: wrong-method
+      content:
+      - type: paragraph
+        text: \(\frac{e^{x}}{e^{x} + 1}\) is always less than 1, so subtracting it from 1 keeps the integrand positive.
+      feedback: This is true and does not show that the two sides are equal or that the new one is easier.
+    - id: d
+      correct: false
+      trap: wrong-method
+      content:
+      - type: paragraph
+        text: The top and the bottom have the same degree, so long division must come first.
+      feedback: The terms are powers of \(e\), not of \(x\), and the step is not a division by a polynomial.
+  explanation:
+  - type: paragraph
+    text: Adding and subtracting \(e^{x}\) on top changes nothing and makes a logarithm appear.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-algebraic-prep-s13
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is \(\int_{0}^{3} \sqrt{x^{4} - 2x^{2} + 1}\,dx\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '7.333'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '6'
+      trap: bad-algebra
+      feedback: This takes the root to be \(x^{2} - 1\) everywhere. For \(x < 1\) it is \(1 - x^{2}\).
+  explanation:
+  - type: paragraph
+    text: The root is \(\left|x^{2} - 1\right|\), so the value is \(\frac{2}{3} + \frac{20}{3} = \frac{22}{3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s13
+- id: bc-u6-algebraic-prep-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student splits \(\frac{x^{2} + 1}{x}\) into \(\frac{x^{2}}{x} + \frac{1}{x}\) but may not split \(\frac{x}{x^{2} + 1}\) into \(\frac{x}{x^{2}} + \frac{x}{1}\).
+  - type: paragraph
+    text: Which statement gives the reason?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Dividing a sum by a number divides each term, but dividing by a sum does not divide by each term.
+      feedback: \(\frac{a + b}{c} = \frac{a}{c} + \frac{b}{c}\), and no such rule holds for \(\frac{a}{b + c}\).
+    - id: b
+      correct: false
+      trap: bad-algebra
+      content:
+      - type: paragraph
+        text: The second fraction has a lower degree on top, so it cannot be split in any way.
+      feedback: \(\frac{x}{x^{2} - 1}\) splits into two fractions over \(x - 1\) and \(x + 1\).
+    - id: c
+      correct: false
+      trap: bad-algebra
+      content:
+      - type: paragraph
+        text: The bottom \(x^{2} + 1\) is never 0, so the second fraction is already as simple as possible.
+      feedback: Never being 0 says nothing about which rules of fractions hold.
+    - id: d
+      correct: false
+      trap: wrong-method
+      content:
+      - type: paragraph
+        text: The first fraction has one term below, so its integral is a logarithm and the other is not.
+      feedback: Both integrals hold a logarithm.
+  explanation:
+  - type: paragraph
+    text: Only the top of a fraction splits term by term.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u6-algebraic-prep-s15
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/line.svg
+    sha256: a42f5c828651394e56fc7a66be065059c9aa12d60a7525395428268e71f02c3a
+    alt: Graph of a linear function g with the points (0, 1) and (3, 5) marked.
+    long_description: A straight segment from (0, 1) to (3, 5).
+    caption: The graph of g.
+  - type: paragraph
+    text: The graph of the linear function \(g\) is shown.
+  - type: paragraph
+    text: What is \(\int_{0}^{3} \left(g(x)\right)^{2}\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '31'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '27'
+      trap: bad-algebra
+      feedback: 'This squares term by term: \(\left(\frac{4}{3}x + 1\right)^{2}\) also has the term \(\frac{8}{3}x\).'
+    - value: '81'
+      trap: wrong-method
+      feedback: This is the square of \(\int_{0}^{3} g = 9\). Square first, then integrate.
+  explanation:
+  - type: paragraph
+    text: \(g(x) = \frac{4}{3}x + 1\), and \(\int_{0}^{3} \left(\frac{16}{9}x^{2} + \frac{8}{3}x + 1\right) dx = 16 + 12 + 3 = 31\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s15
+- id: bc-u6-algebraic-prep-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/parabola.svg
+    sha256: 17850bbe1b1bb367740122ca769df7a6e4efd7b673dade22cb9142a874d8f70c
+    alt: Graph of a quadratic q, lowest at (1, 4), through (3, 8).
+    long_description: A parabola that opens upward, with its lowest point at (1, 4). It passes through (3, 8) and (−1, 8).
+    caption: The graph of q.
+  - type: paragraph
+    text: The graph of the quadratic function \(q\) is shown.
+  - type: paragraph
+    text: What is \(\int_{1}^{3} \frac{dx}{q(x)}\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '0.393'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '0.785'
+      trap: lost-constant
+      feedback: This is \(\arctan 1\). The form \(\frac{1}{u^{2} + 4}\) brings the factor \(\frac{1}{2}\) and \(\arctan\frac{u}{2}\).
+    - value: '0.347'
+      trap: wrong-method
+      feedback: This is \(\frac{1}{2}\ln 2\), from \(\ln q(x)\). The top is not the derivative of \(q\).
+  explanation:
+  - type: paragraph
+    text: The lowest point gives \(q(x) = (x - 1)^{2} + 4\), so the value is \(\left[\frac{1}{2}\arctan\frac{x - 1}{2}\right]_{1}^{3} = \frac{\pi}{8} \approx 0.393\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u6_algebraic_prep:s16

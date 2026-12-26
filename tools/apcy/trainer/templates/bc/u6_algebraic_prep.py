@@ -31,6 +31,7 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import nonzero, work
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._u6 import (
     INTEGRAL_IS,
     by_level,
@@ -606,8 +607,85 @@ def _multiple_of_pi(q) -> mpmath.mpf:
     return mpmath.nint(mathread.read_integral(said[1]) / mpmath.pi * 10**9) / 10**9
 
 
+
+def _by_quadrature(q) -> mpmath.mpf:
+    low, high, body, _ = deep.integral(deep.tex(q)[-1])
+    f = deep.function(body)
+    a, z = deep.number(low), deep.number(high)
+    # A removable gap at an end and a kink inside are stepped around.
+    return mpmath.quad(f, [a, *(c for c in (mpmath.mpf(1),) if a < c < z), z])
+
+
+def _form_of_the_graph(q) -> str:
+    curves, _ = deep.drawn_points(SKILL, q.stem[0])
+    points = [point for curve in curves for point in curve]
+
+    def same(text):
+        f = deep.function(text)
+        return all(abs(f(mpmath.mpf(x)) - y) < 0.05 for x, y in points)
+
+    return deep.pick(q, same)
+
+
+def _square_of_the_line(q) -> mpmath.mpf:
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    (x0, y0), (x1, y1) = curve[0], curve[-1]
+    y0, y1, x0, x1 = (mpmath.nint(mpmath.mpf(v) * 100) / 100 for v in (y0, y1, x0, x1))
+    low, high, _, _ = deep.integral(deep.tex(q)[-1])
+    return deep.area(lambda x: (y0 + (y1 - y0) * (x - x0) / (x1 - x0)) ** 2, int(low), int(high))
+
+
+def _over_the_quadratic(q) -> mpmath.mpf:
+    """The quadratic through three of the drawn points."""
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    chosen = [curve[0], curve[len(curve) // 2], curve[-1]]
+    matrix = mpmath.matrix([[x**2, x, 1] for x, _ in chosen])
+    a, b, c = (mpmath.nint(v) for v in mpmath.lu_solve(matrix, mpmath.matrix([y for _, y in chosen])))
+    (low,), (high,) = [(v,) for v in deep.shown(q, r"\\int_\{(\d+)\}\^\{(\d+)\}")]
+    return mpmath.quad(lambda x: 1 / (a * x**2 + b * x + c), [int(low), int(high)])
+
+
 CHECKS = {
     "s01": when_asked(r"Which of these equations is true for every \(x > 0\)?", _true_equation),
     "s03": when_asked(r"What is \(\int_{1}^{4} \frac{3x + 1}{\sqrt{x}}\,dx\)?", _over_a_root),
     "s04": when_asked(r"What is \(k\)?", _multiple_of_pi),
+    "s05": when_asked(
+        r"What is \(\int_{0}^{1} \frac{e^{2x} - 1}{e^{x} - 1}\,dx\)? Take the integrand's limit "
+        "at 0 as its value there. Give a decimal to three places.",
+        _by_quadrature,
+    ),
+    "s06": when_asked(
+        r"Which form of \(f(x)\) is ready to integrate and matches the graph?", _form_of_the_graph
+    ),
+    "s07": when_asked(
+        r"What is \(\int_{0}^{\pi/4} \tan^{2} x\,dx\)? Give a decimal to three places.",
+        _by_quadrature,
+    ),
+    "s08": when_asked(
+        r"What is \(\int_{0}^{1} \frac{\left(e^{x} + 1\right)^{2}}{e^{x}}\,dx\)? Give a decimal "
+        "to three places.",
+        _by_quadrature,
+    ),
+    "s09": when_asked(
+        r"What is \(\int_{1}^{4} \frac{\left(\sqrt{x} - 1\right)^{2}}{x}\,dx\)? Give a decimal "
+        "to three places.",
+        _by_quadrature,
+    ),
+    "s10": when_asked(
+        r"What is \(\int_{0}^{2} \frac{x^{3}}{x^{2} + 4}\,dx\)? Give a decimal to three places.",
+        _by_quadrature,
+    ),
+    "s11": when_asked(
+        r"What is \(\int_{\pi/3}^{\pi/2} \frac{1}{1 + \cos x}\,dx\)? Give a decimal to three places.",
+        _by_quadrature,
+    ),
+    "s13": when_asked(
+        r"What is \(\int_{0}^{3} \sqrt{x^{4} - 2x^{2} + 1}\,dx\)? Give a decimal to three places.",
+        _by_quadrature,
+    ),
+    "s15": when_asked(r"What is \(\int_{0}^{3} \left(g(x)\right)^{2}\,dx\)?", _square_of_the_line),
+    "s16": when_asked(
+        r"What is \(\int_{1}^{3} \frac{dx}{q(x)}\)? Give a decimal to three places.",
+        _over_the_quadratic,
+    ),
 }
