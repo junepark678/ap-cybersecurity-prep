@@ -244,6 +244,36 @@ describe('an interruption', () => {
     expect(of('answer')).toEqual([]);
   });
 
+  it('drops an answer that was pressed on the old question while another one took its place', async () => {
+    const { open, wait, log, of } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    await sets.type('a');
+    const { pick: { item, rev } } = at(sets, 'question');
+    await log.append({ type: 'flag', item, rev, reason: 'unclear', on: true });
+    await sets.setHidden(true);
+    wait(13 * HOUR);
+    const back = sets.setHidden(false);
+    expect(at(sets, 'question').pick.item, 'still on screen while its set ends').toBe(item);
+    await Promise.all([back, sets.check(right)]);
+    const next = at(sets, 'question');
+    expect(next.pick.item).not.toBe(item);
+    expect(next.text).toBe('');
+    expect(of('answer')).toEqual([]);
+    await sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ item: next.pick.item, given: 'b' }]);
+  });
+
+  it.each([['the same version', 0, 'c'], ['a newer version', 1, '']])('comes back after a restart with what was entered for it: %s of the question', async (_, newer, text) => {
+    const { open, index, wait } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    await sets.type('c');
+    const { pick: { item, rev, skill } } = at(sets, 'question');
+    await sets.setHidden(true);
+    index.pools[skill].find(({ id }) => id === item)!.rev += newer;
+    wait(HOUR);
+    expect(at((await open()).nextUp.sets, 'question')).toMatchObject({ text, pick: { item, rev: rev + newer } });
+  });
+
   it('holds an answer that cannot be saved until a retry does', async () => {
     const { open, log, of } = device();
     const { nextUp } = await open(), { sets } = nextUp;

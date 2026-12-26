@@ -446,7 +446,9 @@ export function createSetController(deps: SetDeps): SetController {
       }
       const left = leftOpen(draft, done);
       if (draft && left) {
-        await ask(plan, left, draft.given ?? '', draft.spent);
+        // What was entered was meant for the options as they stood. A newer version of the question may mean another thing by them.
+        const same = draft.item !== null && draft.rev === left.rev;
+        await ask(plan, left, same ? draft.given ?? '' : '', draft.spent);
         return true;
       }
       if (timeUp(plan, done.length)) await halt(plan);

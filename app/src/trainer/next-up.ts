@@ -306,11 +306,21 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
   }
   const give = ({ kind, given, ok }: NonNullable<Extract<Cover, { kind: 'question' }>['answer']>) =>
     given === null ? engine.dontKnow(kind) : engine.check({ kind, given, ok });
-  const answer = (what: NonNullable<Extract<Cover, { kind: 'question' }>['answer']>): Promise<void> => queued(async () => {
-    if (cover?.kind === 'feedback' || (cover && cover.answer)) return;
-    if (await begin()) await give(what);
-    else change(cover as Extract<Cover, { kind: 'question' }>, { answer: what });
-  });
+  /** The question on screen, which an answer is meant for. */
+  const asked = (): string | null => {
+    const now = shown();
+    return now.phase === 'question' ? `${now.pick.item} ${now.pick.rev}` : null;
+  };
+  const answer = (what: NonNullable<Extract<Cover, { kind: 'question' }>['answer']>): Promise<void> => {
+    const of = asked();
+    return queued(async () => {
+      if (cover?.kind === 'feedback' || (cover && cover.answer)) return;
+      // Back after a night, another question may have taken its place while Check was pressed. It gets no answer of the old one.
+      if (asked() !== of) return;
+      if (await begin()) await give(what);
+      else change(cover as Extract<Cover, { kind: 'question' }>, { answer: what });
+    });
+  };
 
   /** Whether that set is one that Next up goes on with. Start and Next up begin those of this mode, and nothing else does (`choice.ts`). */
   const ours = (plan: SetPlan): boolean => plan.mode === 'quick';
