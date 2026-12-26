@@ -480,8 +480,8 @@ def _s51(q):
         q,
         {
             "The data do not show whether 3,000 or more would use it.": low < need <= high,
-            "At least 3,000 would use it, since 58% of 5,500 is 3,190.": low >= need,
-            "Fewer than 3,000 would use it, since 54% of 5,500 is 2,970.": high < need,
+            "At least 3,000 would use it, since even 56% of 5,500 is 3,080.": low >= need,
+            "Exactly 3,300 would use it, since 60% of 5,500 is 3,300.": False,
             "The data do not show whether more than half of the residents would use it.": (
                 share - margin <= 50 < share + margin
             ),
@@ -610,15 +610,16 @@ def _s61(q):
         "containers were added or removed. Which conclusion is best supported?",
     )
     _, first, margin, _, second, _ = n
-    inside = abs(second - first) <= margin
-    usual = "A difference this small between samples is ordinary, as 9% fits the first range."
+    apart = abs(second - first) > 2 * margin
+    small = "A difference this small between samples is ordinary, as it is only 3 "
+    small += "percentage points."
     newer = "The second sample, being newer, shows that the first week's estimate was wrong."
     return statements(
         q,
         {
-            usual: inside,
-            newer: not inside,
-            "Damage rose by 1 percentage point during the week.": not inside,
+            small: not apart,
+            newer: False,
+            "Damage rose during the week, since the two ranges do not meet.": apart,
             "The two weeks cannot be compared, since they may not have checked the same "
             "containers.": False,
         },

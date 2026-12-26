@@ -472,7 +472,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A school sends a survey about homework to all 900 of its families. Only 70 families send it back.
+      text: A school has 900 families. It hands a survey about homework to the 200 families who come to its spring concert, and nearly all of them fill it in.
     - type: paragraph
       text: What is the most serious reason the answers may not describe the families of the school?
     answer:
@@ -480,23 +480,23 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: Those who sent it back may differ from those who did not.
-        feedback: Families with strong feelings are likelier to answer.
-      - id: b
         correct: false
         content:
         - type: paragraph
+          text: Those who sent it back may differ from those who did not.
+        feedback: Nearly all who got it filled it in, so few are missing. The trouble is who got it.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
           text: No random draw decided which families were given the survey.
-        feedback: All 900 were sent the survey, so there was no draw to get wrong.
+        feedback: Families who come to a concert may differ from those who stay home.
       - id: c
         correct: false
         content:
         - type: paragraph
           text: A person who asked face to face may have steered the answers.
-        feedback: The survey was sent and returned. No one asked face to face.
+        feedback: The families filled in a survey. No one asked them face to face.
       - id: d
         correct: false
         content:
@@ -505,7 +505,7 @@ items:
         feedback: The question is about the families of this school only.
     explanation:
     - type: paragraph
-      text: When people choose whether to answer, the answers can lean one way.
+      text: When chance does not decide who is asked, those asked can differ from the rest.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -571,7 +571,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Among the children of an elementary school, those with larger shoe sizes tend to read better.
+      text: In a large survey, adults who use a walking stick report knee pain more often than adults who do not.
     - type: paragraph
       text: Which of these most likely explains the link?
     answer:
@@ -582,29 +582,30 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Older children have larger feet and have had more reading lessons.
-        feedback: Age goes with both, so feet and reading rise together.
+          text: Knee pain leads many adults to start using a stick.
+        feedback: Here the pain comes first and the stick follows.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Taller children have larger feet and can run faster than others.
-        feedback: Height goes with foot size, but running is not tied to reading here.
+          text: Leaning on a stick strains the knees and brings on the pain.
+        trap: cause-claimed
+        feedback: This reads the link as the stick's doing. People mostly take up a stick because walking already hurts.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Children with many books at home read better and know more words.
-        feedback: Books may help reading, but nothing ties them to shoe size.
+          text: Adults with a stick are more willing to answer a survey.
+        feedback: This would change who replies. It does not tie the stick to knee pain.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Children who sleep well are calmer in class and remember more.
-        feedback: This is tied to nothing about the size of a child's feet.
+          text: Walking sticks have become cheaper over the last ten years.
+        feedback: A price says nothing about who has knee pain.
     explanation:
     - type: paragraph
-      text: A third thing tied to both quantities can produce a link between them.
+      text: 'A link can run the other way round from the first guess: the pain comes first, and it brings the stick.'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1277,7 +1278,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Among six stores of one chain, those with more staff on duty have higher daily sales. A manager says that adding staff to a small store will raise its sales.
+      text: A chain has 40 small stores. For one month, chance chose 20 of them to get more staff on duty. Daily sales rose far more in those 20 stores than in the other 20. A manager says that more staff raises the sales of the chain's small stores.
     - type: paragraph
       text: What is the best reply?
     answer:
@@ -1285,35 +1286,34 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: Busy stores may be given more staff, so sales may drive the staffing instead.
-        feedback: A link does not show which quantity drives the other.
-      - id: b
         correct: false
         content:
         - type: paragraph
-          text: The claim holds, as the stores with more staff on duty sell more each day.
-        trap: cause-claimed
-        feedback: This shows a link, not that staff bring the sales.
+          text: Busy stores may be given more staff, so sales may drive the staffing instead.
+        feedback: Chance chose which stores got more staff, so how busy they were did not decide it.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: The claim holds, as the stores that were given more staff gained far more in sales.
+        feedback: Chance formed the two groups, so the extra gain can be credited to the staff.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Six stores are too few, so watch a few hundred stores before deciding.
+          text: Forty stores are too few, so watch a few hundred stores before deciding.
         trap: size-fixes
-        feedback: More stores would still only be watched. Watching does not show what added staff do.
+        feedback: Watching more stores would show only a link. Here chance chose who got more staff.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: The claim holds if the six stores were drawn at random from the whole chain.
+          text: Only stores drawn at random from a longer list could support the claim.
         trap: randomness-mixed
-        feedback: A random draw widens whom the link describes. It does not show that staff bring sales.
+        feedback: The 40 are all of the chain's small stores, so no draw is needed.
     explanation:
     - type: paragraph
-      text: The data show an association. Adding staff was never tried as a treatment.
+      text: Chance decided which stores got more staff, so a large gap between the two groups can be called an effect of the staff.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1636,7 +1636,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A study draws 500 of a state's nurses at random and records how much coffee each one drinks and how alert each one feels. No one is told how much to drink.
+      text: A study draws 500 of a state's nurses at random, and all of them take part. For a week, chance decides how many cups of coffee each one drinks a day. Those given more cups feel more alert.
     - type: paragraph
       text: Which statement about this study is true?
     answer:
@@ -1644,25 +1644,25 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: It can describe the state's nurses but cannot show cause.
-        feedback: Random selection, no assignment.
-      - id: b
         correct: false
         content:
         - type: paragraph
+          text: It can describe the state's nurses but cannot show cause.
+        trap: randomness-mixed
+        feedback: Chance set the amounts, so a difference can be called an effect.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
           text: Its results show cause, and they hold for the state's nurses.
-        trap: cause-claimed
-        feedback: Nurses chose their own coffee, so cause is not shown.
+        feedback: The nurses were drawn at random, and chance set the amounts.
       - id: c
         correct: false
         content:
         - type: paragraph
           text: Among the 500 asked it may show a link, though not beyond them, and no cause.
         trap: randomness-mixed
-        feedback: The 500 were drawn at random, so a link seen in them speaks for the state's nurses.
+        feedback: The 500 were drawn at random, and chance set the amounts. The study reaches further on both counts.
       - id: d
         correct: false
         content:
@@ -1672,7 +1672,7 @@ items:
         feedback: A random sample speaks for the group it was drawn from.
     explanation:
     - type: paragraph
-      text: Selection was random, so the group is described. Assignment was not, so no cause is shown.
+      text: Selection was random, so the result describes the state's nurses. Assignment was random too, so the difference is an effect of the coffee.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1941,9 +1941,9 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A building manager wants the view of the residents who have no parking space about a new package locker.
+      text: In a trial, chance splits 60 adults with dry hands into two groups, one for each of two hand creams. A nurse, who knows which cream each person used, then scores by eye how dry their hands look.
     - type: paragraph
-      text: Which plan is most likely to give a representative sample?
+      text: Which change would make it surer that a gap in scores comes from the creams?
     answer:
       kind: choice
       order: shuffle
@@ -1952,29 +1952,31 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Number only the residents who lack a space and draw 40 of the numbers.
-        feedback: Each resident in the group asked about has the same chance.
+          text: Have the hands scored by someone who does not know which cream was used.
+        feedback: Then a scorer's hopes for one cream cannot move the scores.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Give every resident of the building a number and draw 40 of them.
-        feedback: Many of those drawn would have a parking space.
+          text: Draw the 60 adults at random from all the adults of a city.
+        trap: randomness-mixed
+        feedback: This widens whom the result describes. The nurse would still know who used what.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Draw 40 residents at random from the list of those with a space.
-        feedback: This samples the other group.
+          text: Let each adult pick the cream that seems right for their own hands.
+        trap: cause-claimed
+        feedback: Then the groups may differ before any cream is used.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Ask the first 40 residents without a space who answer an email.
-        feedback: Those who answer first chose themselves.
+          text: Give all 60 adults the same new cream and score their hands twice.
+        feedback: With one cream there is nothing to compare it with.
     explanation:
     - type: paragraph
-      text: Draw at random from a list of exactly the group asked about.
+      text: A scorer who knows the groups may judge one of them more kindly, without meaning to.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2081,40 +2083,40 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A teacher gives a new method to the morning class and the old one to the afternoon class. The morning class scores higher.
+      text: A school lets chance place each student in one of two groups. One group is taught with a new method in the morning, and the other with the old method in the afternoon. The morning group scores higher.
     - type: paragraph
-      text: Which change would best let the teacher credit the method?
+      text: Which change would best let the school credit the method?
     answer:
       kind: choice
       order: shuffle
       options:
       - id: a
-        correct: true
+        correct: false
         content:
         - type: paragraph
           text: Let chance place each student in one of the two methods.
-        feedback: Then time of day and ability are mixed evenly between the methods.
+        feedback: Chance has already done this. The methods are still taught at different times of day.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Toss a coin to decide which class gets the new method.
-        feedback: The classes would still differ in time of day and in who is in them.
+          text: Toss a coin to decide which group gets the new method.
+        feedback: Whichever group wins the toss, the methods would still be taught at different times of day.
       - id: c
-        correct: false
+        correct: true
         content:
         - type: paragraph
-          text: Give the new method to the afternoon class in place of the morning one.
-        feedback: Swapping which class gets it leaves whole classes in place.
+          text: Teach both groups at the same time of day.
+        feedback: Then time of day can no longer explain a gap between the methods.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Compare the classes on a second, harder test.
-        feedback: Another test does not change how the groups were formed.
+          text: Compare the two groups on a second, harder test.
+        feedback: Another test does not remove the difference in time of day.
     explanation:
     - type: paragraph
-      text: Chance must place the students, not just pick which existing group gets the method.
+      text: Chance made the groups alike, but the time of day still goes with the method.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2130,9 +2132,9 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Adults who take the stairs at work are found to have lower blood pressure than adults who take the elevator.
+      text: Adults who take the stairs at work are found to have lower blood pressure than adults who take the elevator. A reader says that this is only because stair users exercise more outside work.
     - type: paragraph
-      text: Which of these, if true, gives another explanation for the link?
+      text: Which finding, if true, would count most against exercise outside work being the whole explanation?
     answer:
       kind: choice
       order: shuffle
@@ -2141,30 +2143,29 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Adults who exercise often outside work are the ones who tend to choose the stairs.
-        feedback: Exercise outside work would then go with both the stairs and lower blood pressure, without the stairs being the cause.
+          text: Among adults who never exercise outside work, stair users still have lower pressure.
+        feedback: Exercise outside work cannot make this gap, since none of these adults does any.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: People who eat little salt tend to have lower blood pressure than others.
-        feedback: Salt is tied to blood pressure here, but not to who takes the stairs.
+          text: Adults who exercise often outside work are the ones who tend to choose the stairs.
+        feedback: 'This supports the reader: exercise goes with taking the stairs.'
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: In buildings with slow elevators, more adults take the stairs.
-        feedback: This explains who takes the stairs, but it is tied to nothing that lowers blood pressure, so it explains no gap.
+          text: Lower blood pressure is common among those who exercise outside work.
+        feedback: 'This supports the reader too: exercise goes with lower pressure.'
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Climbing a few flights works the heart and so brings blood pressure down.
-        trap: cause-claimed
-        feedback: This says the stairs are the cause, which is not another explanation.
+          text: In buildings with slow elevators, more adults take the stairs.
+        feedback: This tells who takes the stairs. It says nothing about exercise or pressure.
     explanation:
     - type: paragraph
-      text: Another explanation needs a factor tied to both the habit and the outcome.
+      text: To test whether exercise is the whole reason, compare people who do not differ in it. A gap that remains needs another reason.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2180,7 +2181,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A researcher draws 500 adults of a county at random and offers each of them a free app that stores passwords. Of them, 180 choose to use it. A year later, those who used it had fewer accounts broken into than the other 320.
+      text: A researcher draws 500 adults of a county at random, and chance picks 250 of them to be offered a free app that stores passwords. Only 180 of the 250 use it. A year later, the 250 who were offered the app, users or not, had fewer accounts broken into than the other 250.
     - type: paragraph
       text: Which statement is best supported?
     answer:
@@ -2188,35 +2189,34 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: Among the county's adults, using the app goes with fewer break-ins to accounts.
-        feedback: The 500 speak for the county, and they chose whether to use the app.
-      - id: b
         correct: false
         content:
         - type: paragraph
-          text: The app prevents break-ins for the county's adults, since chance picked the 500.
-        trap: cause-claimed
-        feedback: Chance picked who was offered the app, not who used it.
+          text: Among the county's adults, using the app goes with fewer break-ins, but no cause is shown.
+        trap: randomness-mixed
+        feedback: Chance chose who was offered the app, so the gap between the two groups of 250 can be called an effect of the offer.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: Offering the app lowers break-ins for the county's adults, since chance chose who was offered it.
+        feedback: The two groups were formed by chance, from adults drawn at random in the county.
       - id: c
         correct: false
         content:
         - type: paragraph
           text: A link can be claimed only for the 180, since they chose to use the app.
         trap: randomness-mixed
-        feedback: The 500 were drawn at random, so what is seen among them speaks for the county.
+        feedback: The study compares the groups that chance formed, not users with others. The 500 speak for the county.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: For the 180 the app prevented break-ins, though maybe not for other adults.
-        trap: cause-claimed
-        feedback: Those who chose the app may be more careful in other ways too.
+          text: For the 180 the app prevented break-ins, but nothing follows for the county's other adults.
+        feedback: The 180 are not compared by themselves, and the 500 were drawn from the whole county.
     explanation:
     - type: paragraph
-      text: Random selection lets the link speak for the county. The adults chose whether to use the app, so no cause is shown.
+      text: 'Compare the groups that chance formed: all 250 offered the app against the 250 not offered. Some did not use it, but the offer itself was given by chance.'
     origin:
       kind: authored
       author: sonnet-5.6

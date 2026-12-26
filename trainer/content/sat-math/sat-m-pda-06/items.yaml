@@ -570,7 +570,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A news site asks its readers to vote on whether stores should close on holidays. Of 4,000 votes, 71% say yes, and the site prints a margin of error of 2 percentage points.
+      text: A news site draws 4,000 of its account holders at random and asks them to vote on whether stores should close on holidays. Nearly all of them vote, and 71% say yes. The site prints a margin of error of 2 percentage points.
     - type: paragraph
       text: Which statement about this report is correct?
     answer:
@@ -578,33 +578,33 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: The margin cannot make up for the sample, since the voters chose themselves.
-        feedback: A margin covers the luck of a random draw, and no draw was made.
-      - id: b
         correct: false
         content:
         - type: paragraph
-          text: It is plausible that 69% to 73% of the site's readers agree, as the margin says.
-        trap: wrong-subject
-        feedback: That would need readers drawn at random. The voters chose to vote.
+          text: The margin cannot make up for the sample, since the voters chose themselves.
+        feedback: The 4,000 were picked by a random draw, and nearly all voted. They did not choose themselves.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: It is plausible that 69% to 73% of the site's account holders agree, as the margin says.
+        feedback: The sample was drawn at random from them, and nearly all replied.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: With twice as many votes, the margin would shrink and the estimate be sound.
-        feedback: More votes from people who choose themselves lean the same way.
+          text: Only with twice as many votes would the margin shrink enough to make the estimate sound.
+        feedback: The estimate is sound already, since the draw was random. More votes would only narrow the range.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: A random draw of 400 adults would be a worse guide, as its margin is wider.
-        feedback: A small random sample can speak for all adults; these votes cannot.
+          text: Among all adults of the country, from 69% to 73% plausibly agree.
+        trap: wrong-subject
+        feedback: Only account holders could be drawn. Other adults may differ.
     explanation:
     - type: paragraph
-      text: A margin of error does not repair a sample that chose itself.
+      text: A random draw from the account holders, with nearly all of them replying, lets the range speak for the account holders.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -620,7 +620,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A random sample of 400 adults of a country gives an estimate that 52% hold a passport, with a margin of error of 5 percentage points. The next day, a second random sample of 400 of its adults gives 55%.
+      text: A random sample of 400 adults of a country gives an estimate that 52% hold a passport, with a margin of error of 5 percentage points. The next day, a second random sample of 400 of its adults gives 61%.
     - type: paragraph
       text: What does the second result show?
     answer:
@@ -628,35 +628,35 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: This is an ordinary result, lying within the range from the first sample.
-        feedback: 55% is between 47% and 57%.
-      - id: b
         correct: false
         content:
         - type: paragraph
-          text: So high a figure is surprising, lying outside the first sample's range.
+          text: This is an ordinary result, lying within the range from the first sample.
         trap: margin-misused
-        feedback: The range runs up to 57%, so 55% is inside it.
+        feedback: The range runs from 47% to 57%, so 61% is outside it.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: So high a figure is surprising, lying outside the first sample's range.
+        feedback: 61% is above 57%, the upper end of the range.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Chance alone cannot produce a 3-point gap between two random samples of 400.
-        trap: ignore-overlap
-        feedback: Two random samples often differ by this much. 55% lies between 47% and 57%.
+          text: Chance alone cannot produce a 9-point gap between two random samples of 400.
+        trap: exact-value
+        feedback: Chance can still produce it, though rarely. A margin of error marks plausible values, not hard limits.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: The first sample must have been badly drawn, since it did not give 55%.
+          text: The first sample must have been badly drawn, since it did not give 61%.
         trap: exact-value
-        feedback: Two random samples rarely agree exactly.
+        feedback: Two random samples rarely agree exactly, and a surprise does not show which one is off.
     explanation:
     - type: paragraph
-      text: The first sample makes 47% to 57% plausible. Another random sample will usually land near there, not on the same figure.
+      text: The first sample makes 47% to 57% plausible. 61% lies well above that, which is a surprise for a second sample of the same adults.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2095,15 +2095,15 @@ items:
       hook: sat_math._w_pda_06:s50
   - id: sat-m-pda-06-s51
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 90
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A garden will be built if at least 3,000 of a district's 5,500 residents would use it. In a random sample, 58% said they would, with a margin of error of 4 percentage points.
+      text: A garden will be built if at least 3,000 of a district's 5,500 residents would use it. In a random sample, 60% said they would, with a margin of error of 4 percentage points.
     - type: paragraph
       text: Which conclusion is best supported?
     answer:
@@ -2111,34 +2111,33 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: The data do not show whether 3,000 or more would use it.
-        feedback: Plausible numbers run from 2,970 to 3,410, which crosses 3,000.
-      - id: b
         correct: false
         content:
         - type: paragraph
-          text: At least 3,000 would use it, since 58% of 5,500 is 3,190.
-        trap: ignore-overlap
-        feedback: 3,190 is only the estimate. The lower end, 2,970, is below 3,000.
+          text: The data do not show whether 3,000 or more would use it.
+        feedback: Plausible numbers run from 3,080 to 3,520, and all of them are above 3,000.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: At least 3,000 would use it, since even 56% of 5,500 is 3,080.
+        feedback: The lowest plausible number is still above 3,000.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Fewer than 3,000 would use it, since 54% of 5,500 is 2,970.
-        trap: ignore-overlap
-        feedback: 2,970 is one plausible value among many above it.
+          text: Exactly 3,300 would use it, since 60% of 5,500 is 3,300.
+        trap: exact-value
+        feedback: 3,300 is only the estimate. Plausible numbers run from 3,080 to 3,520.
       - id: d
         correct: false
         content:
         - type: paragraph
           text: The data do not show whether more than half of the residents would use it.
-        feedback: They do show that, since every plausible share, from 54% to 62%, is above one half. What stays open is 3,000, which is about 55% of the residents.
+        feedback: They do show that, since every plausible share, from 56% to 64%, is above one half.
     explanation:
     - type: paragraph
-      text: \(0.54 \cdot 5500 = 2970\) and \(0.62 \cdot 5500 = 3410\).
+      text: The plausible shares run from 56% to 64%, which is 3,080 to 3,520 residents. All of these reach 3,000.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2546,8 +2545,8 @@ items:
       hook: sat_math._w_pda_06:s60
   - id: sat-m-pda-06-s61
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 90
     tags:
       lo: []
       code: null
@@ -2561,13 +2560,13 @@ items:
       - Margin of error (percentage points)
       rows:
       - - First
-        - '500'
+        - 5,000
         - 8%
-        - '2'
+        - '1'
       - - Second
-        - '500'
-        - 9%
-        - '2'
+        - 5,000
+        - 11%
+        - '1'
     - type: paragraph
       text: Each week a random sample of the containers stored in a port was checked. No containers were added or removed. Which conclusion is best supported?
     answer:
@@ -2575,25 +2574,24 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
+        correct: false
         content:
         - type: paragraph
-          text: A difference this small between samples is ordinary, as 9% fits the first range.
-        feedback: Samples vary by chance, and 9% lies within 6% to 10%.
+          text: A difference this small between samples is ordinary, as it is only 3 percentage points.
+        trap: ignore-overlap
+        feedback: 3 points is more than the two margins together, so the ranges do not meet.
       - id: b
         correct: false
         content:
         - type: paragraph
           text: The second sample, being newer, shows that the first week's estimate was wrong.
-        trap: exact-value
-        feedback: Neither estimate is exact. They differ by less than the margin.
+        feedback: Both estimates can be good ones, since each is about its own week.
       - id: c
-        correct: false
+        correct: true
         content:
         - type: paragraph
-          text: Damage rose by 1 percentage point during the week.
-        trap: ignore-overlap
-        feedback: The samples are too close to show a real change.
+          text: Damage rose during the week, since the two ranges do not meet.
+        feedback: The first range is 7% to 9% and the second is 10% to 12%.
       - id: d
         correct: false
         content:
@@ -2602,7 +2600,7 @@ items:
         feedback: Both are random samples of the same containers, so their estimates can be compared.
     explanation:
     - type: paragraph
-      text: The difference of 1 point is inside the margin of error.
+      text: The first week's plausible values are 7% to 9%, and the second week's are 10% to 12%. No value is in both, so a real rise is supported.
     origin:
       kind: authored
       author: sonnet-5.6
