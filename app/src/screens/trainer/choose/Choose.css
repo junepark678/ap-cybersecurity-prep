@@ -5,8 +5,11 @@
   .ChoosePage.TrainerPage { scroll-padding: 5rem 0 7rem; }
   .ChoosePage__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ChoosePage .TrainerPage__body { padding: var(--trainer-space-1) 0 var(--trainer-space-2); }
+  .ChoosePage .SheetSearch { max-width: var(--trainer-measure); padding-bottom: var(--trainer-space-2); }
+  .ChoosePage__found { color: var(--trainer-ink-quiet); overflow-wrap: anywhere; }
+  .ChoosePage__found:empty { display: none; }
   .ChooseProgram { max-width: var(--grid); }
-  .ProgramFilter ~ .ChooseProgram { padding-top: var(--trainer-space-2); }
+  .ProgramFilter ~ .ChooseProgram, .SheetSearch ~ .ChooseProgram { padding-top: var(--trainer-space-2); }
   .ChooseProgram ~ .ChooseProgram { padding-top: var(--trainer-space-4); }
   .ChooseGroup + .ChooseGroup { padding-top: var(--trainer-space-1); }
 

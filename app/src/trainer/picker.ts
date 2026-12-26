@@ -204,9 +204,14 @@ export function nextPick(
     return turn ? pick(turn.skill, turn.level, 'placement') : null;
   }
 
-  const chosen = plan.skills.length > 0;
-  const skills = index.skills.filter(skill => chosen ? plan.skills.includes(skill.id)
+  const listed = plan.skills.length > 0;
+  const skills = index.skills.filter(skill => listed ? plan.skills.includes(skill.id)
     : plan.program ? skill.program === plan.program : state.prefs.programs[skill.program].on);
+  // Whole programs chosen together are no list: between them the shares and the exam dates decide, as rule 2 says (C47).
+  const touched = new Set(skills.map(skill => skill.program));
+  const whole = touched.size > 1
+    && index.skills.every(skill => !touched.has(skill.program) || plan.skills.includes(skill.id) || !available(skill.id));
+  const chosen = listed && !whole;
 
   // Rule 1. One retry a skill in a set, so a missed retry does not come round again.
   const missed = done[done.length - 3];
@@ -216,7 +221,7 @@ export function nextPick(
   }
 
   const candidates = skills.filter(skill => available(skill.id));
-  if (plan.skills.length > 1) {
+  if (chosen && plan.skills.length > 1) {
     const skill = amongChosen(candidates, state, plan.set, (fnv1a(plan.set) + done.length) % RHYTHM.length, done, asOf);
     return skill === null ? null : pick(skill, levelFor(state, skill, done), 'chosen');
   }

@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fill, programNames, trainerText } from './trainer';
-import { chooseText } from './trainer-choose';
+import { chooseText, unitNames } from './trainer-choose';
 import { goalsText } from './trainer-goals';
 import { licencesText } from './trainer-licences';
 import { packsText } from './trainer-packs';
@@ -14,7 +15,7 @@ describe('the Trainer words (#531)', () => {
   const states = Object.values(syncStates).flatMap(state => Object.values<string>(state));
   const { flagReasons, ...set } = setText;
   const { needs, ...sheets } = sheetText;
-  const words: string[] = [...Object.values({ ...trainerText, ...startText, ...set, ...flagReasons, ...reasonText, ...bandNames, ...levelNames, ...skillsText, ...goalsText, ...licencesText, ...packsText, ...chooseText }), ...Object.values(sheets), ...Object.values(needs), ...Object.values(syncText).flat(), ...states, ...Object.values(syncDetails), ...Object.values(programNames)];
+  const words: string[] = [...Object.values({ ...trainerText, ...startText, ...set, ...flagReasons, ...reasonText, ...bandNames, ...levelNames, ...skillsText, ...goalsText, ...licencesText, ...packsText, ...chooseText }), ...Object.values(sheets), ...Object.values(needs), ...Object.values(syncText).flat(), ...states, ...Object.values(syncDetails), ...Object.values(programNames), ...Object.values(unitNames)];
 
   it('carry no owner mark; `apcy guard` refuses the spelled-out ones', () => {
     expect(words.filter(value => /\b(?:AP|SAT|PSAT)\b/.test(value))).toEqual([]);
@@ -27,6 +28,13 @@ describe('the Trainer words (#531)', () => {
 
   it('give no score, percentage, prediction or streak', () => {
     expect(words.filter(value => /%|\b(?:score|percent|predict|streak|grade|rank)/i.test(value))).toEqual([]);
+  });
+
+  it('name the numbered units as the study plan does, and no other', () => {
+    const plan = readFileSync(new URL('../../../study-bc/plan.md', import.meta.url), 'utf8');
+    expect(Object.entries(unitNames)).toEqual([...plan.matchAll(/^(\d+)\. \[(.+?)\]\(guides/gm)].map(([, n, name]) => [`bc-u${n}`, name]));
+    const { skills } = JSON.parse(readFileSync(new URL('../../../trainer/skills.json', import.meta.url), 'utf8')) as { skills: { group: string; group_title: string }[] };
+    expect([...new Set(skills.filter(({ group_title: title }) => /^Unit \d+$/.test(title)).map(({ group }) => group))]).toEqual(Object.keys(unitNames));
   });
 
   it('fill their places, and show a place that has no value', () => {

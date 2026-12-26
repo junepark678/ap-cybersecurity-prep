@@ -8,7 +8,7 @@ import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import './support/trainer-skills-boundary.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
-import { chooseText } from '../src/text/trainer-choose.ts';
+import { chooseText, unitNames } from '../src/text/trainer-choose.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { startText } from '../src/text/trainer-start.ts';
 import { skillsText } from '../src/text/trainer-skills.ts';
@@ -52,17 +52,19 @@ const button = (page: Page, name: string) => page.getByRole('button', { name, ex
 const tile = (page: Page, title: string) => page.getByRole('checkbox', { name: new RegExp(`^${title.replace(/[()]/g, '\\$&')}, (?:Shaky|Building|Solid|New)(?:, Due)?$`) });
 const whole = (page: Page, name: string) => page.getByRole('checkbox', { name: fill(chooseText.allOf, { name }), exact: true });
 const practise = (page: Page, count: number) => button(page, count === 1 ? chooseText.goOne : fill(chooseText.go, { count }));
+const search = (page: Page) => page.getByRole('searchbox', { name: chooseText.search });
+const SIX = `Unit 6: ${unitNames['bc-u6']}`;
 const starts = (page: Page) => page.evaluate(() => window.progress!.log.lines().filter(({ type }) => type === 'set_start').map(({ raw }) => JSON.parse(raw)));
 const ticked = (page: Page) => page.locator('.SkillTile:has(:checked) .SkillTile__title').allTextContents();
 
-/** Nothing leaves the window sideways, no name is cut off or covered, and every control is at least 44 px. */
+/** Nothing leaves the window sideways (the number of a program sits on the corner of its button), no name is cut off or covered, and every control is at least 44 px. */
 async function expectFits(page: Page) {
   await expectNoHorizontalOverflow(page);
   expect(await page.evaluate(() => {
     const out = (selector: string, bad: (box: DOMRect, element: Element) => boolean) =>
       [...document.querySelectorAll(selector)].filter(element => element.checkVisibility() && bad(element.getBoundingClientRect(), element)).map(element => element.textContent);
     return {
-      wide: out('.Trainer *:not(.ChoosePage__said, legend)', (box, element) => box.right > innerWidth + 0.5 || element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0),
+      wide: out('.Trainer *:not(.ChoosePage__said, legend)', (box, element) => box.right > innerWidth + 0.5 || element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && !element.querySelector(':scope > .ProgramFilter__count')),
       small: out('.Trainer button, .Trainer label:has(input)', box => box.width < 44 || box.height < 44),
       covered: out('.SkillTile__title', (box, element) => {
         const { bottom } = box, tile = element.parentElement!;
@@ -99,10 +101,19 @@ for (const [width, height] of [[412, 915], [360, 640], [320, 640], [1440, 900], 
     await keep('all');
     await page.getByRole('radio', { name: programNames.bc }).check();
     await expect(page.locator('.SkillTile')).toHaveCount(74);
-    await expect(page.locator('.ChoosePage h3')).toHaveText(Array.from({ length: 10 }, (_, k) => `Unit ${k + 1}`));
-    await page.getByRole('heading', { name: 'Unit 6' }).evaluate(element => element.scrollIntoView({ block: 'center' }));
-    await whole(page, 'Unit 6').check();
+    await expect(page.locator('.ChoosePage h3')).toHaveText(Object.values(unitNames).map((name, k) => `Unit ${k + 1}: ${name}`));
+    await page.getByRole('heading', { name: SIX }).evaluate(element => element.scrollIntoView({ block: 'center' }));
+    await whole(page, SIX).check();
     await keep('calculus');
+    // The number of a program stands on its button, and the search is over them all.
+    await page.evaluate(() => { document.querySelector('.TrainerPage')!.scrollTo(0, 0); scrollTo(0, 0); });
+    await keep('counts');
+    await search(page).fill('series');
+    await expect(page.locator('.SkillTile').first()).toBeVisible();
+    await keep('search');
+    await search(page).fill('quadrangle');
+    await expect(page.getByText(fill(chooseText.noMatch, { query: 'quadrangle' }))).toBeVisible();
+    await keep('search-nothing');
     await go(page, 'skills');
     await enlarge();
     await expect(button(page, chooseText.title)).toBeVisible();
@@ -225,6 +236,16 @@ test('the tiles are check boxes with name, strength and unit, and the keyboard i
   const group = page.getByRole('group', { name: 'Craft and Structure', exact: true });
   await expect(group.getByRole('checkbox')).toHaveCount(4);
   await expect(group.getByRole('checkbox').nth(1)).toHaveAccessibleName(/^Words in Context, (?:Shaky|Building|Solid|New)/);
+  // Read once: what is seen on a tile is in the name of its box already.
+  await expect(group).toMatchAriaSnapshot(`
+    - group "Craft and Structure":
+      - /children: equal
+      - heading "Craft and Structure"
+      - checkbox /All of/
+      - checkbox /Words in Context/
+      - checkbox /Text Structure/
+      - checkbox /Cross-Text/
+  `);
   // The word of the strength is on the tile, too, beside a shape of its own.
   for (const words of await page.locator('.SkillTile__state > span').allTextContents()) expect(words).toMatch(/^(?:Shaky|Building|Solid|New)$/);
   await expect(page.locator('.SkillTile .BandMark')).toHaveCount(10);
@@ -292,4 +313,71 @@ test('a set that cannot be saved says so and can be tried again, and with no pro
   await expect(page.getByText(startText.noProgram)).toBeVisible();
   await button(page, startText.openSettings).click();
   await expect(heading(page, trainerText.settings)).toBeFocused();
+});
+
+test('the filter says how many are chosen in each program, and moves nothing when it does', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await open(page, appUrl);
+  const option = (program: keyof typeof programNames, count: number) => page.getByRole('radio', { name: fill(chooseText.chosenIn, { program: programNames[program], count }), exact: true });
+  await page.getByRole('radio', { name: programNames['sat-rw'] }).check();
+  const place = () => tile(page, 'Boundaries').evaluate(element => element.getBoundingClientRect().top + document.querySelector('.TrainerPage')!.scrollTop + scrollY);
+  const before = await place();
+  await tile(page, 'Boundaries').check();
+  await expect(option('sat-rw', 1)).toBeChecked();
+  expect(await place()).toBe(before);
+  await page.getByRole('radio', { name: programNames.bc }).check();
+  await expect(practise(page, 1)).toBeVisible();
+  await tile(page, 'Chain rule').check();
+  await tile(page, 'Substitution').check();
+  await expect(option('bc', 2)).toBeChecked();
+  await expect(page.locator('.ProgramFilter__count')).toHaveText(['2', '1']);
+  await option('sat-rw', 1).check();
+  await expect(tile(page, 'Boundaries')).toBeChecked();
+  await button(page, chooseText.all).click();
+  await expect(page.locator('.ProgramFilter__count')).toHaveCount(0);
+});
+
+test('a skill is found by its name or its unit, in every program, and the choice stays meanwhile', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await open(page, appUrl);
+  await page.getByRole('radio', { name: programNames['sat-rw'] }).check();
+  await tile(page, 'Boundaries').check();
+  await search(page).fill('chain');
+  await expect(page.locator('.SkillTile__title')).toHaveText(['Chain rule']);
+  await expect(page.getByText(fill(chooseText.found, { count: 1 }), { exact: true })).toBeVisible();
+  // Only a part of the unit is in view, so there is no box for all of it.
+  await expect(page.getByRole('checkbox')).toHaveCount(1);
+  await tile(page, 'Chain rule').check();
+  await expect(practise(page, 2)).toBeVisible();
+  // Enter in the search ends typing and begins nothing.
+  await search(page).press('Enter');
+  await expect(heading(page)).toBeVisible();
+
+  await search(page).fill('integration accumulation');
+  await expect(whole(page, SIX)).toBeVisible();
+  await expect(page.locator('.SkillTile')).toHaveCount(10);
+  await search(page).fill('quadrangle');
+  await expect(page.getByText(fill(chooseText.noMatch, { query: 'quadrangle' }))).toBeVisible();
+  await expect(page.locator('.SkillTile')).toHaveCount(0);
+  await expect(practise(page, 2)).toBeVisible();
+  await search(page).press('Escape');
+  await expect(search(page)).toHaveValue('');
+  expect(await ticked(page)).toEqual(['Boundaries']);
+  expect(await starts(page)).toEqual([]);
+  await practise(page, 2).click();
+  await expect.poll(() => starts(page)).toEqual([expect.objectContaining({ mode: 'quick', skills: ['bc-u3-chain', 'sat-rw-s-01'] })]);
+});
+
+test('Enter on a tile begins, and on the filter it does not', async ({ page, appUrl }) => {
+  await open(page, appUrl);
+  await page.getByRole('radio', { name: programNames.bc }).focus();
+  await page.keyboard.press('Space');
+  await page.keyboard.press('Enter');
+  await expect(heading(page)).toBeVisible();
+  await tile(page, 'Chain rule').focus();
+  await page.keyboard.press('Space');
+  await expect(tile(page, 'Chain rule')).toBeChecked();
+  await page.keyboard.press('Enter');
+  await expect(heading(page, fill(setText.question, { n: 1 }))).toBeVisible();
+  expect(await starts(page)).toEqual([expect.objectContaining({ mode: 'quick', skills: ['bc-u3-chain'] })]);
 });

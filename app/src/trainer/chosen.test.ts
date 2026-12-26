@@ -97,6 +97,21 @@ describe('one question of several chosen skills', () => {
     expect(first({ ...known, [C]: {} }, 1)).toMatchObject({ skill: C, why: 'chosen' });
   });
 
+  it('goes by the shares of the programs when all the skills of two programs are chosen', () => {
+    const of = (program: Program) => full.skills.filter(skill => skill.program === program).map(({ id }) => id);
+    const ask = (skills: string[], slot: number) => {
+      const state = fakeLearner(full);
+      state.recent = Array<Program>(50).fill('bc');
+      return nextPick(state, full, { set: setAt(slot), mode: 'quick', minutes: 5, program: null, skills }, [], NOW)!;
+    };
+    // Calculus BC gave all of the last 50 answers, so Reading and Writing is far below its share.
+    for (let slot = 0; slot < 10; slot++) expect(ask([...of('sat-rw'), ...of('bc')], slot).skill, `slot ${slot}`).toMatch(/^sat-rw/);
+    expect(ask([...of('sat-rw'), ...of('bc')], 0).why).not.toBe('chosen');
+    // One skill fewer is a list again: one pool, in which the 73 of Calculus BC come as often as their number says.
+    const list = [...of('sat-rw'), ...of('bc').slice(1)];
+    expect(Array.from({ length: 10 }, (_, slot) => ask(list, slot)).every(pick => pick.why === 'chosen')).toBe(true);
+  });
+
   it('is not of the two that were asked last, by the log, whatever their strength or their program’s share', () => {
     const known = { [A]: weak(0.1), [B]: weak(0.2), [C]: solid(3), [D]: solid(4) };
     for (let slot = 0; slot < 10; slot++) expect([C, D], `slot ${slot}`).toContain(first(known, slot)!.skill);

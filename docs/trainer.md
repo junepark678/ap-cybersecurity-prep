@@ -93,8 +93,11 @@ practise only some of them:
 1. Open **Skills** and press **Choose skills**. Every skill is a tile with its
    strength: **Shaky**, **Building**, **Solid** or **New**.
 2. Tap the tiles you want. **All** beside a unit or a program takes all of it.
-   The row at the top shows one program at a time and leaves your choice as it is.
-3. Press **Practise 3 skills**. The number is that of your choice.
+   **Find a skill** searches the names of skills and units. The buttons below it
+   show one program at a time, and a number on one says how many of its skills
+   you have chosen. Neither changes your choice.
+3. Press **Practise 3 skills**, or Enter on a tile if you use a keyboard. The
+   number is that of your choice.
 
 With several skills, the questions change between them and leave none out. The
 same skill comes three times in a row only when the others have no question left.
