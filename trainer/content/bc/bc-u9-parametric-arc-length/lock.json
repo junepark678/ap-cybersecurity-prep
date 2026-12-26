@@ -19,6 +19,46 @@
   "bc-u9-parametric-arc-length-s05": {
    "hash": "f3090efbcac7871434ea28d0706b84414ffb79d3cfece2f87bd6d91d42c276e0",
    "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s06": {
+   "hash": "d7bc5968ac955df7ae1d1a54e480c57cb54f919241abdf909f9302441c2131a1",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s07": {
+   "hash": "54a38ddb5d6515c3d66d792bd7a425c8fcaba76e77ddd0206b0fcce667f18240",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s08": {
+   "hash": "0b2dfb55f80413995d11d8abac68f42dfd1ee218016e236cfe3365738527de6f",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s09": {
+   "hash": "623c573cef494f51d668cdc56f9bc2778488b65c666dbafb70c79b27a17ff826",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s10": {
+   "hash": "8ef150a701754734d30b571ea1c69ad5aff5d80e14609ea58effc02a2ae13cce",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s11": {
+   "hash": "44bec9d8c05dbda43adf85dcfa6bb738589c749055ec58f10beff02dfe3072ee",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s12": {
+   "hash": "cf14287e0a74deceb6d1406bf2ca7c292c12df2182e331c97b28061d935e98a3",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s13": {
+   "hash": "ec8d0a2ae767820bcd96ad26339bba4e4981289727ad895fbd32715ab7257ecd",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s14": {
+   "hash": "d57165250e7865030c2f0fd5ec96f1662272849fe42f130be82d14d2d7e13996",
+   "rev": 1
+  },
+  "bc-u9-parametric-arc-length-s15": {
+   "hash": "214d5aab0e3d36e8967f1bf4c9a97954694e19d91c2c0ecea0f2d9eed4623bb0",
+   "rev": 1
   }
  },
  "schema_version": 1,

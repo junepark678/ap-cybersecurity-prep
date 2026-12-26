@@ -27,6 +27,38 @@
   "bc-u10-series-operations-s07": {
    "hash": "ef77356706bf706687a0e689ae1c63adacddad254183013725732017479f6ca9",
    "rev": 1
+  },
+  "bc-u10-series-operations-s08": {
+   "hash": "824584463de34598a95d50945bf73ff7cd40a7eb31914a1b7a34f49275235293",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s09": {
+   "hash": "93615ef5bbb981f9f8e548cd07fb73eae6e4da7a0583c995a96d6b23e13813d1",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s10": {
+   "hash": "ac51ba8c7f4f111c60621d25c9d11862c3317ca5b930c76f1ac12af5c4075ba7",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s11": {
+   "hash": "b8e7b2f1f5da28af38657cc7ec7b2f1b8b2b707fb5539a31de25bc06b599d720",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s12": {
+   "hash": "6b72b43497a5c3c51800328c6a3284119f2a7f1f463b47af06c4d70f4d6e18a1",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s13": {
+   "hash": "d6c95000bf2ce3d091ba0d453dbe9469bb8cac8e99dccc8e46d8eb7c5b4d227a",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s14": {
+   "hash": "d2cdc9a5a1468cd84749067d79c57cc097d6617ad8370dc4c68f16a6c1c76f45",
+   "rev": 1
+  },
+  "bc-u10-series-operations-s15": {
+   "hash": "b0466d490c04fb3f191ce4e557b9b48bc426a6741235a344bcea41d5c989dc8e",
+   "rev": 1
   }
  },
  "schema_version": 1,

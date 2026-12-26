@@ -19,6 +19,46 @@
   "bc-u9-polar-area-between-s05": {
    "hash": "b0bd80ca37ff20340c80e37372e94e5599b8d1a076d0526b1c2f18b6fb97d431",
    "rev": 1
+  },
+  "bc-u9-polar-area-between-s06": {
+   "hash": "c8da33503a7b43d75245899ea8332e324f6662a80da3f4eb7007e7e4f59e1099",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s07": {
+   "hash": "db146d34c0ba87dbd9591ad236b837c811438f9ad1c3013ada6b3607d6a62011",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s08": {
+   "hash": "f58c37410ad18b1a268c4334dc84cc02c1c716813957f86c0055431869a0d856",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s09": {
+   "hash": "7590eb8e7db8c1d21336952791f772f2e11060bd5049aff5f601831422d5fde1",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s10": {
+   "hash": "374b290ca463f153a97e0ecc0d4fe1ef16b284acb19e1fe1eec16a6616b942b1",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s11": {
+   "hash": "da5c41076cfb5ce06d4a2ed799d6174c18c3b610b012f43a245620ec46840dd5",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s12": {
+   "hash": "a6b687d21bfa3730a1f084228296ff4834b8d1b646c320533b4caa62990a16a7",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s13": {
+   "hash": "c88aed7db13044efaba980f17cdd1fc06ccb94c275bf666ff7c20701953ac706",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s14": {
+   "hash": "ebc7c7ee26d5111f94c57930f207e64458a42768d351e0e9529d9abf3365c607",
+   "rev": 1
+  },
+  "bc-u9-polar-area-between-s15": {
+   "hash": "033266cdca1f57291d53e90ac23a5379a76f9f5d2ad4e98b3a5d6719aa038f9f",
+   "rev": 1
   }
  },
  "schema_version": 1,
