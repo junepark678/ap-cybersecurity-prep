@@ -211,7 +211,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The figure shows partial sums of a series \(\sum a_{n}\).'
+      'text': 'The figure shows partial sums of a series \(\sum a_{n}\), and the plot goes on in the same way.'
     - 'type': 'figure'
       'src': 'figures/partial-sums-level.svg'
       'sha256': '2472799fdc72985a6ace59bb948a1dc1b38457d46597994f23ff0faaaae187c8'

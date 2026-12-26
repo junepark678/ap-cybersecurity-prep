@@ -9,7 +9,7 @@ from apcy.trainer.templates.bc._deep625 import asked, option
 CHECKS = {
     "s06": asked(
         [
-            "The figure shows partial sums of a series \\\\\\(\\\\sum a_\\{n\\}\\\\\\)\\.",
+            "The figure shows partial sums of a series \\\\\\(\\\\sum a_\\{n\\}\\\\\\), and the plot goes on in the same way\\.",
             "Partial sums S_n plotted for n = 1 to 10\\. They rise, fall and rise by smaller and smaller amounts, closing in on the height 3, marked by a dashed line\\. The plot goes on in the same way\\. Plot of the partial sums of a series for n from 1 to 10, leveling off near 3\\.",
             "What is \\\\\\(\\\\lim_\\{n \\\\to \\\\infty\\} a_\\{n\\}\\\\\\)\\?",
         ],

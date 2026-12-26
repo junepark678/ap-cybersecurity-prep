@@ -457,7 +457,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The figure shows partial sums of a series with \(a_{n} \le 0\) for every \(n\), and they approach \(-3\).'
+      'text': 'The figure shows partial sums of a series with \(a_{n} \le 0\) for every \(n\). The plot goes on in the same way, toward the dashed line.'
     - 'type': 'figure'
       'src': 'figures/negative-terms.svg'
       'sha256': 'a933e0aa9d10fcd05666b74d355822c840bbd1231bb01cecaefdf1e2cf167022'
@@ -564,7 +564,7 @@ items:
     - 'type': 'paragraph'
       'text': 'Let \(p \ge 0\).'
     - 'type': 'paragraph'
-      'text': 'For which \(p\) does \(\sum_{n=2}^{\infty} \dfrac{(-1)^{n}}{n (\ln n)^{p}}\) converge conditionally?'
+      'text': 'Which describes all \(p\) for which \(\sum_{n=2}^{\infty} \dfrac{(-1)^{n}}{n (\ln n)^{p}}\) converges conditionally?'
     'answer':
       'kind': 'choice'
       'order': 'shuffle'
@@ -583,7 +583,6 @@ items:
         'feedback': 'At p = 1 the sizes are 1/(n ln n), whose sum diverges.'
       - 'id': 'c'
         'correct': false
-        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'math-inline'
           'tex': 'p > 1'

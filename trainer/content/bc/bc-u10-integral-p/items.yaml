@@ -219,8 +219,8 @@ items:
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': '\int_{0}^{1} \dfrac{3}{(2x+1)^{2}} \, dx'
-        'feedback': 'The test needs the whole tail, out to infinity.'
+          'tex': '\int_{0}^{\infty} \dfrac{3}{(2x)^{2}+1} \, dx'
+        'feedback': 'The series starts at n = 1, so the integral starts at 1. And the whole of 2x + 1 is squared.'
       - 'id': 'd'
         'correct': false
         'content':
@@ -245,7 +245,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The function \(f\) is positive, continuous and decreasing.'
+      'text': 'The function \(f\) is positive, continuous and decreasing. The figure shows areas under its graph, and the pattern goes on: over each following interval, twice as long as the one before, the area is 1 again.'
     - 'type': 'figure'
       'src': 'figures/equal-areas.svg'
       'sha256': '472cef1b6f58395fe3f94e7a779ef11fa783dda4fc9022ad02c4494a9875c5bb'
@@ -314,14 +314,12 @@ items:
         'feedback': 'All the conditions and the divergent integral.'
       - 'id': 'b'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'paragraph'
           'text': 'The terms \(\dfrac{1}{2n+1}\) approach 0 and are positive.'
         'feedback': 'True, but that does not decide divergence.'
       - 'id': 'c'
         'correct': false
-        'trap': 'conditions'
         'content':
         - 'type': 'paragraph'
           'text': 'The function \(\dfrac{1}{2x+1}\) is decreasing and its limit at infinity is 0.'
@@ -439,8 +437,8 @@ items:
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': 'f(1) + f(2) + f(3) + f(4) > \int_{1}^{\infty} f(x) \, dx'
-        'feedback': 'The rectangles stop at x = 5.'
+          'tex': 'f(2) + f(3) + f(4) + f(5) > \int_{1}^{\infty} f(x) \, dx'
+        'feedback': 'The heights are taken at the left ends, and the rectangles stop at x = 5.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'Each rectangle has height \(f(k)\) and lies over the curve on \([k, k+1]\).'
@@ -459,7 +457,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The graph shows \(y = g(p)\).'
+      'text': 'The graph shows the parabola \(y = g(p)\).'
     - 'type': 'figure'
       'src': 'figures/exponent-graph.svg'
       'sha256': 'abe70eedaf77d6183212a4e56b2f17f864f91315fb69c54e032391116b57c21e'
@@ -554,8 +552,8 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u10-integral-p-s13'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -580,7 +578,7 @@ items:
         'trap': 'p-boundary'
         'feedback': 'Both end values, where an exponent is exactly 1, are counted.'
       - 'value': '13'
-        'feedback': 'This counts the k that satisfy only the second condition.'
+        'feedback': 'This is the greatest such k. The question asks how many there are: k runs from 5 to 13.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'The first needs \(k > 4\), the second \(\dfrac{k}{7} - 3 < -1\), that is \(k < 14\). So \(k = 5, \dots, 13\).'
@@ -641,8 +639,8 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u10-integral-p-s15'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null

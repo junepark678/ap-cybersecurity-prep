@@ -273,7 +273,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The terms \(a_{n}\) are positive. The figure shows \(n \cdot a_{n}\), and every value, also past \(n = 10\), is greater than 2.'
+      'text': 'The terms \(a_{n}\) are positive. The figure shows \(n \cdot a_{n}\), and every later value also lies above the dashed line.'
     - 'type': 'figure'
       'src': 'figures/n-times-a.svg'
       'sha256': 'c87bd7fbd2b9a7487317ad2ec96e220a85f9cb9729e6bca53e9c10e173545c71'
@@ -301,8 +301,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'Nothing, since \(n \cdot a_{n}\) has no limit, and a comparison needs a limit.'
-        'feedback': 'Direct comparison needs an inequality, not a limit.'
+          'text': 'Nothing, since \(n \cdot a_{n}\) has no limit, so the limit comparison test cannot be used.'
+        'feedback': 'That test cannot be used, but direct comparison can: it needs an inequality, not a limit.'
       - 'id': 'd'
         'correct': false
         'trap': 'wrong-direction'
@@ -390,7 +390,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The terms \(a_{n}\) and \(b_{n}\) are positive, and \(\sum b_{n}\) converges. The figure shows \(\dfrac{a_{n}}{b_{n}}\).'
+      'text': 'The terms \(a_{n}\) and \(b_{n}\) are positive, and \(\sum b_{n}\) converges. The figure shows \(\dfrac{a_{n}}{b_{n}}\), and the plot goes on in the same way.'
     - 'type': 'figure'
       'src': 'figures/ratio-to-zero.svg'
       'sha256': 'bb112d5b38bfbf9521f6fa968e9d5a69893a871ec595ea4db9d8431b3df6ca10'
@@ -444,7 +444,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The figure shows that \(\ln x < \sqrt{x}\), and this holds for all \(x \ge 1\).'
+      'text': 'The figure shows \(y = \ln x\) and \(y = \sqrt{x}\), and the curves keep this order for all \(x \ge 1\).'
     - 'type': 'figure'
       'src': 'figures/ln-and-root.svg'
       'sha256': '4cbaa4047a332dbe0e2da51115d40fd43b2cef99090d191a9ff95d889a7b4d9a'

@@ -32,7 +32,7 @@ CHECKS = {
     ),
     "s10": asked(
         [
-            "The figure shows squares, each joining the midpoints of the sides of the one before\\.",
+            "The figure shows the first squares of a pattern that goes on without end\\. Each square joins the midpoints of the sides of the one before\\.",
             "A square with side (-?\\d+(?:\\.\\d+)?)\\. Inside it a second square joins the midpoints of its sides, a third joins the midpoints of the second, and so on without end\\. Squares nested inside one another, each joining the midpoints of the sides of the one before\\.",
             "What is the sum of the areas of all the squares\\?",
         ],
@@ -65,8 +65,8 @@ CHECKS = {
     ),
     "s15": asked(
         [
-            "The figure shows rectangles under the curve \\\\\\(y = 2\\^\\{\\-x\\}\\\\\\)\\.",
-            "The curve y = 2 to the power −x, with rectangles of width (-?\\d+(?:\\.\\d+)?) side by side from x = 0 on, continuing without end\\. Each rectangle has the height of the curve at its left edge\\. Rectangles of width 2 under a falling curve y = 2\\^\\(\\-x\\)\\.",
+            "The figure shows the curve \\\\\\(y = 2\\^\\{\\-x\\}\\\\\\) and the first rectangles of a row that goes on in the same way without end\\.",
+            "The curve y = 2 to the power −x, with rectangles of width (-?\\d+(?:\\.\\d+)?) side by side from x = 0 on, continuing without end\\. Each rectangle has the height of the curve at its left edge\\. Rectangles of width 2 along a falling curve y = 2\\^\\(\\-x\\), each as high as the curve at its left edge\\.",
             "What is the total area of all the rectangles\\?",
             "Give a fraction or a decimal to three places\\.",
         ],

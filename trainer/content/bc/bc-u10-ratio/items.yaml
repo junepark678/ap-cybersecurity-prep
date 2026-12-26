@@ -275,7 +275,7 @@ items:
         'content':
         - 'type': 'math-inline'
           'tex': 'L^{3}'
-        'feedback': '3b is not the term three places on.'
+        'feedback': 'This would fit b_n = a_(3n). Here 3 is a factor, and it cancels.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\dfrac{3a_{n+1}}{3a_{n}} = \dfrac{a_{n+1}}{a_{n}}\).'
@@ -434,7 +434,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The figure shows \(\dfrac{a_{n+1}}{a_{n}}\) for a series with positive terms. The ratios stay above 1 and approach 1.'
+      'text': 'The figure shows \(\dfrac{a_{n+1}}{a_{n}}\) for a series with positive terms. The plot goes on in the same way: the ratios keep falling toward the dashed line and stay above it.'
     - 'type': 'figure'
       'src': 'figures/ratios-above-one.svg'
       'sha256': '68b2fcb4743721031802a2d47d63380d7d38ab5dd2fa30154d02e56790652f78'
@@ -552,7 +552,7 @@ items:
     - 'type': 'paragraph'
       'text': 'It is known that \(\left(1 + \dfrac{1}{n}\right)^{n} \to e\). For \(c > 0\), let \(a_{n} = \dfrac{c^{n}n!}{n^{n}}\).'
     - 'type': 'paragraph'
-      'text': 'For which \(c\) does the ratio test show that \(\sum a_{n}\) converges?'
+      'text': 'Which describes all \(c\) for which the ratio test shows that \(\sum a_{n}\) converges?'
     'answer':
       'kind': 'choice'
       'order': 'shuffle'
@@ -572,7 +572,6 @@ items:
         'feedback': 'This takes (n/(n+1))^n to go to 1. It goes to 1/e.'
       - 'id': 'c'
         'correct': false
-        'trap': 'upside-down'
         'content':
         - 'type': 'math-inline'
           'tex': '0 < c < \dfrac{1}{e}'

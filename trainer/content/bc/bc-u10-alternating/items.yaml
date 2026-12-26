@@ -283,7 +283,7 @@ items:
         'content':
         - 'type': 'paragraph'
           'text': 'B only'
-        'feedback': 'In B the jumps shrink, but they stay at least 2 long.'
+        'feedback': 'In B the jumps shrink, but not toward 0: the upper dots stay well above the lower ones.'
       - 'id': 'c'
         'correct': false
         'trap': 'condition-missed'
@@ -318,7 +318,7 @@ items:
     - 'type': 'paragraph'
       'text': 'Consider the two series below.'
     - 'type': 'math-display'
-      'tex': 'P = \sum_{n=1}^{\infty} \frac{(-1)^{n}}{\ln(n+1)}, \qquad Q = \sum_{n=1}^{\infty} \frac{(-1)^{n} \, n}{2n+1}'
+      'tex': 'P = \sum_{n=1}^{\infty} \frac{(-1)^{n}}{\ln(n+1)}, \qquad Q = \sum_{n=1}^{\infty} \frac{(-1)^{n} (n+3)}{4n}'
     - 'type': 'paragraph'
       'text': 'Which statement, with its reason, is right?'
     'answer':
@@ -329,21 +329,20 @@ items:
         'correct': true
         'content':
         - 'type': 'paragraph'
-          'text': '\(P\) converges and \(Q\) diverges, since \(\dfrac{1}{\ln(n+1)}\) decreases to 0 and \(\dfrac{n}{2n+1}\) does not approach 0.'
+          'text': '\(P\) converges and \(Q\) diverges, since \(\dfrac{1}{\ln(n+1)}\) decreases to 0 and \(\dfrac{n+3}{4n}\) does not approach 0.'
         'feedback': 'Each series is decided by its own sizes.'
       - 'id': 'b'
         'correct': false
         'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
-          'text': 'Both converge, since both have alternating signs and sizes that change steadily.'
-        'feedback': 'The sizes of Q approach 1/2, so its terms do not go to 0.'
+          'text': 'Both converge, since both have alternating signs and sizes that decrease.'
+        'feedback': 'Both sizes do decrease, but the sizes of Q approach 1/4, so its terms do not go to 0.'
       - 'id': 'c'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
-          'text': '\(Q\) converges and \(P\) diverges, since \(\dfrac{n}{2n+1}\) is bounded and \(\ln(n+1)\) grows too slowly.'
+          'text': '\(Q\) converges and \(P\) diverges, since \(\dfrac{n+3}{4n}\) is bounded and \(\ln(n+1)\) grows too slowly.'
         'feedback': 'Slow is enough: 1/ln(n+1) still decreases to 0.'
       - 'id': 'd'
         'correct': false
@@ -401,7 +400,6 @@ items:
         'feedback': 'The terms that follow decide, and the table gives none of them.'
       - 'id': 'b'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
           'text': 'It converges by the alternating series test, since the sizes shown decrease.'
@@ -414,7 +412,6 @@ items:
         'feedback': 'Terms of a convergent series only approach 0.'
       - 'id': 'd'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
           'text': 'It converges, since its partial sums after six terms are still between 0 and 1.'
@@ -529,7 +526,6 @@ items:
         'feedback': 'A decreasing function is one way to show the sizes fall, not a condition of the test.'
       - 'id': 'd'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
           'text': 'Yes: \(f\) approaches 0, and that alone is enough.'
@@ -569,7 +565,6 @@ items:
         'feedback': 'The test is about terms of alternating sign.'
       - 'id': 'b'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
           'text': 'It applies, since \(\dfrac{1}{n}\) decreases to 0 and the signs change again and again.'
@@ -583,7 +578,6 @@ items:
         'feedback': 'The test proves convergence only. This series converges.'
       - 'id': 'd'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
           'text': 'It applies, since the terms \(a_{n}\) approach 0.'
@@ -598,8 +592,8 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u10-alternating-s14'
     'rev': 1
-    'difficulty': 'hard'
-    'est_seconds': 130
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -621,7 +615,6 @@ items:
         'feedback': 'The squares are positive and also decrease to 0.'
       - 'id': 'b'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum b_{n}^{2}\)'
@@ -635,7 +628,6 @@ items:
         'feedback': 'Its sizes approach 1.'
       - 'id': 'd'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
           'text': '\(\sum b_{n}\)'
@@ -673,7 +665,6 @@ items:
         'feedback': 'The first thousand terms do not affect convergence.'
       - 'id': 'b'
         'correct': false
-        'trap': 'condition-missed'
         'content':
         - 'type': 'paragraph'
           'text': '\(b_{n+1} < b_{n}\) for every \(n \le 1000\).'
