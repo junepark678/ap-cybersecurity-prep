@@ -19,7 +19,7 @@ const PERIOD = 60_000;
 /** The first wait after a failed pass. It doubles with each further one, up to the longest. */
 const RETRY = 5_000;
 const LONGEST_RETRY = 5 * 60_000;
-/** How far the report may fall behind while the app is in use. Leaving the app writes it at once. */
+/** How far the report may fall behind while the app is in use. Leaving the app writes it at once, and so does a start. */
 const REPORT_EVERY = 10 * 60_000;
 
 export interface Sync {
@@ -30,7 +30,7 @@ export interface Sync {
   run(): Promise<void>;
   /**
    * The app was started or came to the foreground (true), or left it (false). On leaving with an answer that no
-   * successful pass has taken up, or after a failed pass, one runs at once.
+   * successful pass has taken up, with a report that is behind, or after a failed pass, one runs at once.
    */
   visible(on: boolean): void;
   /** A question was answered. */
@@ -112,8 +112,8 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     if (all) readAll = now;
     await mirror(pass);
     await missingLines(pass, press);
-    // Step 7: after the import, so that it also covers what has just arrived. Not after each answer: it is for the
-    // desktop tool that writes new questions, and each version of it is a file for the synchroniser to send.
+    // Step 7: after the import, so that it also covers what has just arrived. Not after each answer [C44]: its reader
+    // is outside the app and makes packs from it, and each version of it is a file for the synchroniser to send.
     // A pass that reads everything writes it too: the first one after a start, and that of "Write everything I have".
     if (!report || !(all || leaving || now < reported || now - reported >= REPORT_EVERY)) return;
     const lines = log.lines();
