@@ -54,9 +54,11 @@ def _s08(q) -> str:
 
 
 def _s09(q) -> str:
-    a, b = page(
+    a,b,g = page(
         q,
-        r"A\ searchlight\ (.+?)\ km\ from\ a\ straight\ shore\ turns\ at\ (.+?)\ radians\ per\ minute\.\ How\ fast,\ in\ km\ per\ minute,\ does\ the\ lit\ spot\ move\ along\ the\ shore\ when\ the\ beam\ makes\ an\ angle\ of\ \\\(\\frac\{\\pi\}\{4\}\\\)\ with\ the\ line\ from\ the\ light\ to\ the\ nearest\ point\ of\ the\ shore\?",
+        r"A\ searchlight\ at\ \\\(L\\\)\ is\ \\\((.+?)\\\)\ km\ from\ the\ point\ \\\(N\\\)\ of\ a\ straight\ shore\ nearest\ to\ it,\ and\ it\ turns\ at\ \\\((.+?)\\\)\ radians\ per\ minute\.",
+        r"FIGURE (.*)",
+        r"How\ fast,\ in\ km\ per\ minute,\ does\ the\ lit\ spot\ \\\(S\\\)\ move\ along\ the\ shore\ when\ \\\(\\theta\ =\ \\frac\{\\pi\}\{4\}\\\)\?",
     )
     return answer(q, frac(d(lambda t: int(a) * mpmath.tan(mpmath.pi / 4 + int(b) * t), 0)))
 
@@ -82,9 +84,11 @@ def _s12(q) -> str:
 
 
 def _s13(q) -> str:
-    h, m, s = page(
+    h,m,s,g = page(
         q,
-        r"A\ ball\ drops\ from\ (.+?)\ feet,\ with\ height\ \\\(64\ \-\ 16t\^\{2\}\\\)\.\ A\ lamp\ (.+?)\ feet\ high\ stands\ (.+?)\ feet\ from\ the\ path\ of\ the\ ball,\ level\ with\ its\ start\.\ At\ what\ speed,\ in\ feet\ per\ second,\ does\ the\ ball's\ shadow\ move\ on\ the\ ground\ at\ \\\(t\ =\ 1\\\)\?",
+        r"A\ ball\ drops\ from\ \\\((.+?)\\\)\ feet,\ with\ height\ \\\(64\ \-\ 16t\^\{2\}\\\)\.\ A\ lamp\ \\\((.+?)\\\)\ feet\ high\ stands\ \\\((.+?)\\\)\ feet\ from\ the\ path\ of\ the\ ball,\ level\ with\ its\ start\.",
+        r"FIGURE (.*)",
+        r"At\ what\ speed,\ in\ feet\ per\ second,\ does\ the\ ball's\ shadow\ move\ on\ the\ ground\ at\ \\\(t\ =\ 1\\\)\?",
     )
     return answer(q, frac(abs(d(lambda t: int(s) * int(m) / (16 * t**2), 1))) if h == m else "no")
 
@@ -122,14 +126,4 @@ def _s15(q) -> str:
     )
 
 
-CHECKS = {
-    "s06": _s06,
-    "s07": _s07,
-    "s08": _s08,
-    "s09": _s09,
-    "s11": _s11,
-    "s12": _s12,
-    "s13": _s13,
-    "s14": _s14,
-    "s15": _s15,
-}
+CHECKS = {"s06": _s06, "s07": _s07, "s08": _s08, "s09": _s09, "s11": _s11, "s12": _s12, "s13": _s13, "s14": _s14, "s15": _s15}

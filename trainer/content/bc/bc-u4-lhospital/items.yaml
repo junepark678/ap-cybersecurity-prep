@@ -418,7 +418,6 @@ items:
       feedback: Differentiating \(\frac{1}{x}\) gives \(-\frac{1}{x^{2}}\).
     - id: c
       correct: false
-      trap: steps-miscounted
       content:
       - type: paragraph
         text: \(1\)
@@ -529,21 +528,43 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: What is \(\lim_{x \to \infty} \frac{\ln(x^{2} + e^{x})}{x}\)?
+    text: \(f\) and \(g\) are differentiable with continuous derivatives. The table gives some of their values.
+  - type: table
+    columns:
+    - \(x\)
+    - '1'
+    - '2'
+    rows:
+    - - \(f(x)\)
+      - '3'
+      - '0'
+    - - \(g(x)\)
+      - '4'
+      - '0'
+    - - \(f'(x)\)
+      - '5'
+      - '7'
+    - - \(g'(x)\)
+      - '8'
+      - '2'
+  - type: paragraph
+    text: What is \(\lim_{x \to 1} \frac{f(x)}{g(x)} + \lim_{x \to 2} \frac{f(x)}{g(x)}\)?
   answer:
     kind: numeric
     accept:
-    - '1'
+    - 17/4
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '0'
-      feedback: The \(e^{x}\) inside the logarithm grows faster than \(x^{2}\).
+    - value: 33/8
+      feedback: The rule is used at \(x = 1\) too, where the form is not \(\frac{0}{0}\). There the limit is \(\frac{3}{4}\).
       trap: form-not-checked
+    - value: 7/2
+      feedback: This is the limit at 2 alone. The limit at 1 counts too.
   explanation:
   - type: paragraph
-    text: The rule gives \(\frac{2x + e^{x}}{x^{2} + e^{x}}\), which tends to 1.
+    text: At 1 the quotient goes to \(\frac{3}{4}\). At 2 the form is \(\frac{0}{0}\), so the limit is \(\frac{7}{2}\). The sum is \(\frac{17}{4}\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -594,24 +615,40 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: \(f\) is differentiable, \(f'\) is continuous, \(f(2) = 5\) and \(f'(2) = 7\). What is \(\lim_{x \to 2} \frac{x f(2) - 2 f(x)}{x - 2}\)?
+    text: A student uses L'Hospital's rule on \(\lim_{x \to \infty} \frac{x}{\sqrt{16x^{2} + 9}}\) and after two uses has the first quotient again. Which is true of the limit?
   answer:
-    kind: numeric
-    accept:
-    - '-9'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '-7'
-      feedback: This is \(-f'(2)\) alone. The top has derivative \(f(2) - 2 f'(x)\).
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: It does not exist, because the rule never ends.
+      feedback: That the rule goes round says nothing about the limit. It only means another method is needed.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: It is \(\frac{1}{4}\).
+      feedback: Divide top and bottom by \(x\).
+    - id: c
+      correct: false
       trap: not-top-and-bottom
-    - value: '5'
-      feedback: This drops the term \(2 f'(x)\).
-      trap: inner-derivative
+      content:
+      - type: paragraph
+        text: It is \(4\).
+      feedback: This is the quotient turned over.
+    - id: d
+      correct: false
+      trap: form-not-checked
+      content:
+      - type: paragraph
+        text: It is \(0\).
+      feedback: Top and bottom grow at the same rate, so the quotient does not go to 0.
   explanation:
   - type: paragraph
-    text: 'The form is \(\frac{0}{0}\): the limit is \(f(2) - 2 f''(2) = -9\).'
+    text: For \(x > 0\), \(\frac{x}{\sqrt{16x^{2} + 9}} = \frac{1}{\sqrt{16 + \frac{9}{x^{2}}}} \to \frac{1}{4}\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -631,7 +668,7 @@ items:
     text: The graphs of \(f\) and \(g\) are shown. The graph of \(g\) touches the \(x\)-axis at \(x = 2\).
   - type: figure
     src: figures/touch.svg
-    sha256: 3d0fa11c44528982de6e3ffaea8e03b84722a7fcae0ab3686916510631440502
+    sha256: 5e3b81103b5a609f765cc77fc1d71c9101d2e24293d801b68681d8d7335d2a2a
     alt: A falling line and a parabola meeting at (2, 0).
     long_description: The graph of f is a line falling through (2, 0). The graph of g is a parabola with lowest point (2, 0).
     caption: The graphs of f (solid) and g (dashed).
@@ -643,7 +680,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: not-top-and-bottom
       content:
       - type: paragraph
         text: \(\infty\)

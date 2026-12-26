@@ -35,96 +35,112 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: What is \(\lim_{x \to 0} \frac{e^{2x} - 1}{x}\)?
+    text: What is \(\lim_{x \to \infty} \frac{x^{3}}{\ln x}\)?
   - type: paragraph
-    text: 1. 1
+    text: 1. \(0\)
   - type: paragraph
-    text: 2. 0
+    text: 2. \(3\)
   - type: paragraph
-    text: 3. 2
+    text: 3. \(\infty\)
   - type: paragraph
-    text: 4. \(\infty\)
+    text: 4. It does not exist, and it is not \(\infty\).
   steps:
   - do:
     - type: paragraph
-      text: The form is \(\frac{0}{0}\).
-    why: Check it first.
+      text: 'Both grow without bound, so the rule applies: \(\frac{3x^{2}}{1/x} = 3x^{3}\).'
+    why: Differentiate top and bottom, then simplify.
   - do:
     - type: paragraph
-      text: \(\frac{2 e^{2x}}{1} \to 2\). So the third choice.
-    why: Differentiate top and bottom.
+      text: \(3x^{3}\) grows without bound, so the limit is \(\infty\), the third choice.
+    why: A power outgrows a logarithm.
+  - do:
+    - type: paragraph
+      text: \(0\) has the logarithm winning, \(3\) keeps the constant and drops \(x^{3}\), and the values do have a direction, so the last choice is wrong too.
+    why: Read what the new quotient does.
   answer:
   - type: paragraph
     text: The third choice.
 - level: medium
   prompt:
   - type: paragraph
-    text: What is \(\lim_{x \to 0} \frac{\arctan x}{\sin 2x}\)?
+    text: What is \(\lim_{x \to 0^{+}} \frac{\ln x}{x}\)?
   - type: paragraph
-    text: 1. 2
+    text: 1. \(\infty\)
   - type: paragraph
-    text: 2. 1
+    text: 2. \(0\)
   - type: paragraph
-    text: 3. 0
+    text: 3. \(1\)
   - type: paragraph
-    text: 4. \(\frac{1}{2}\)
+    text: 4. \(-\infty\)
   steps:
   - do:
     - type: paragraph
-      text: The form is \(\frac{0}{0}\).
-    why: Check it first.
+      text: The top goes to \(-\infty\) and the bottom to \(0\) from above. This is not \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\).
+    why: Check the form before the rule.
   - do:
     - type: paragraph
-      text: \(\frac{1}{1} \div 2 = \frac{1}{2}\) at 0. So the fourth choice.
-    why: Each derivative on its own.
+      text: 'A large negative number over a small positive one is a large negative number: \(-\infty\), the fourth choice.'
+    why: No rule is needed.
+  - do:
+    - type: paragraph
+      text: Using the rule anyway gives \(\frac{1/x}{1} \to \infty\), the wrong sign. \(0\) and \(1\) read the form as if it could be anything.
+    why: The rule is only for the two forms.
   answer:
   - type: paragraph
     text: The fourth choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: What is \(\lim_{x \to \infty} \frac{x^{2}}{e^{2x}}\)?
+    text: What is \(\lim_{x \to \infty} x \left(\frac{\pi}{2} - \arctan x\right)\)?
   - type: paragraph
-    text: 1. 0
+    text: 1. \(1\)
   - type: paragraph
-    text: 2. \(\frac{1}{2}\)
+    text: 2. \(0\)
   - type: paragraph
     text: 3. \(\infty\)
   - type: paragraph
-    text: 4. 1
+    text: 4. \(\frac{\pi}{2}\)
   steps:
   - do:
     - type: paragraph
-      text: 'One use: \(\frac{2x}{2 e^{2x}}\), still \(\frac{\infty}{\infty}\).'
-    why: Check the form again.
+      text: Write it as \(\frac{\frac{\pi}{2} - \arctan x}{1/x}\), which is \(\frac{0}{0}\).
+    why: A product needs rewriting as a quotient.
   - do:
     - type: paragraph
-      text: 'Two uses: \(\frac{1}{2 e^{2x}} \to 0\). So the first choice.'
-    why: Now the top is constant.
+      text: The rule gives \(\frac{-1/(1 + x^{2})}{-1/x^{2}} = \frac{x^{2}}{1 + x^{2}} \to 1\), the first choice.
+    why: Then simplify.
+  - do:
+    - type: paragraph
+      text: \(0\) looks at the bracket alone, \(\infty\) looks at \(x\) alone, and \(\frac{\pi}{2}\) forgets to subtract the arctangent.
+    why: Neither factor decides alone.
   answer:
   - type: paragraph
     text: The first choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: \(f(1) = 0\) and \(f'(1) = 6\), and \(f'\) is continuous. What is \(\lim_{x \to 1} \frac{f(x)}{x^{3} - 1}\)?
+    text: For which \(k\) is \(\lim_{x \to 1} \frac{x^{k} - 1}{x^{2} - 1} = 3\)?
   - type: paragraph
-    text: 1. 6
+    text: 1. \(k = 3\)
   - type: paragraph
-    text: 2. 2
+    text: 2. \(k = 6\)
   - type: paragraph
-    text: 3. \(\frac{1}{2}\)
+    text: 3. \(k = 2\)
   - type: paragraph
-    text: 4. 0
+    text: 4. \(k = 5\)
   steps:
   - do:
     - type: paragraph
-      text: The form is \(\frac{0}{0}\).
-    why: Both vanish at 1.
+      text: The form is \(\frac{0}{0}\) for every \(k > 0\), so the rule gives \(\frac{k x^{k - 1}}{2x}\).
+    why: Differentiate top and bottom.
   - do:
     - type: paragraph
-      text: \(\frac{f'(1)}{3} = 2\). So the second choice.
-    why: Divide the slopes.
+      text: At \(x = 1\) this is \(\frac{k}{2}\), and \(\frac{k}{2} = 3\) gives \(k = 6\), the second choice.
+    why: Put 1 in, then solve.
+  - do:
+    - type: paragraph
+      text: \(k = 3\) forgets the derivative of the bottom, \(k = 2\) gives the limit 1, and \(k = 5\) gives \(\frac{5}{2}\).
+    why: The bottom's derivative is 2 at 1.
   answer:
   - type: paragraph
     text: The second choice.

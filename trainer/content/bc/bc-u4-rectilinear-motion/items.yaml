@@ -590,8 +590,8 @@ items:
     hook: bc.u4_rectilinear_motion:s12
 - id: bc-u4-rectilinear-motion-s13
   rev: 1
-  difficulty: hard
-  est_seconds: 90
+  difficulty: medium
+  est_seconds: 75
   tags:
     lo: []
     code: null

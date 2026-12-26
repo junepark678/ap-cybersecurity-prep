@@ -612,6 +612,10 @@ items:
     - value: 5/2
       feedback: The distance to cover is \(2 - (-1) = 3\), not 1.
       trap: wrong-step
+    - value: '5'
+      feedback: This takes the slope of the drawn graph, 1, for the slope of the tangent. The drawn graph is \(f'\), so the slope of \(f\) at 2 is its height there, 2.
+    - value: '2'
+      feedback: This reads the height of the drawn graph as \(f(2)\). The graph shows \(f'\), and \(f(2) = -1\).
   explanation:
   - type: paragraph
     text: \(f'(2) = 2\), so \(-1 + 2(x - 2) = 2\).

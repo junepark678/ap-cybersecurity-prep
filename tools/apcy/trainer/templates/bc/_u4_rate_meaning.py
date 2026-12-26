@@ -259,8 +259,8 @@ def _s29(q) -> str:
 def _s30(q) -> str:
     said, at = page(
         q,
-        r"The graph shows \\\(R\(t\)\\\), the rate at which cars enter a parking garage, in cars "
-        r"per minute\. No car leaves\.",
+        r"The graph shows \\\(R\(t\)\\\), the rate at which skiers arrive at the top of a slope, in "
+        r"skiers per minute\. No skier leaves\.",
         FIG,
         r"Which is correct about \\\(t = (\d+)\\\)\?",
     )
@@ -270,27 +270,28 @@ def _s30(q) -> str:
         raise ValueError("not a weakening entry")
     return option(
         q,
-        rf"Cars are entering, and the entry rate falls by {-slope} cars per minute each minute\.",
+        rf"Skiers are arriving, and the arrival rate falls by {-slope} skiers per minute each "
+        r"minute\.",
     )
 
 
 def _s33(q) -> str:
     at, total, again, marginal = page(
         q,
-        r"A truck uses \\\(C\(x\)\\\) milliliters of fuel to drive \\\(x\\\) kilometers, "
+        r"A 3D printer uses \\\(C\(x\)\\\) grams of filament to print \\\(x\\\) identical parts, "
         r"with \\\(C\((\d+)\) = (\d+)\\\) and \\\(C'\((\d+)\) = (\d+)\\\)\.",
-        r"What happens to the average fuel per kilometer, \\\(\\frac\{C\(x\)\}\{x\}\\\), as "
+        r"What happens to the average filament per part, \\\(\\frac\{C\(x\)\}\{x\}\\\), as "
         r"\\\(x\\\) increases past \d+\?",
     )
     if at != again or f"increases past {at}?" not in plain_text([q.stem[-1]]):
-        raise ValueError("another distance")
+        raise ValueError("another count")
     step = Fraction(1, 1000)
     before = Fraction(int(total), int(at))
     after = (int(total) + int(marginal) * step) / (int(at) + step)
     if not after < before:
         raise ValueError("the average does not fall")
     return option(
-        q, r"It falls, because one more kilometer takes less fuel than the average so far\."
+        q, r"It falls, because one more part takes less filament than the average so far\."
     )
 
 

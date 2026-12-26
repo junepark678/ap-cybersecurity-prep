@@ -63,11 +63,11 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: What is \(\lim_{x \to \pi} \frac{\sin x}{x - \pi}\)?
+    text: What is \(\lim_{x \to 2} \frac{\sin(x - 2)}{x^{2} - 4}\)?
   - type: paragraph
     text: 1. \(1\)
   - type: paragraph
-    text: 2. \(-1\)
+    text: 2. \(\frac{1}{4}\)
   - type: paragraph
     text: 3. \(0\)
   - type: paragraph
@@ -75,16 +75,16 @@ more:
   steps:
   - do:
     - type: paragraph
-      text: Put \(u = x - \pi\). Then \(\sin x = \sin(u + \pi) = -\sin u\).
-    why: Make the argument go to 0.
+      text: 'Factor: \(\frac{\sin(x - 2)}{x - 2} \cdot \frac{1}{x + 2}\).'
+    why: Make the angle and the factor below it match.
   - do:
     - type: paragraph
-      text: 'The quotient is \(-\frac{\sin u}{u}\), which goes to \(-1\): the second choice.'
-    why: The standard limit needs its argument going to 0.
+      text: 'The first factor goes to \(1\) and the second to \(\frac{1}{4}\): the second choice.'
+    why: Each factor has its own limit.
   - do:
     - type: paragraph
-      text: \(1\) reads it as the standard limit at once, \(0\) takes \(\sin \pi = 0\) over a number that is not 0, and the form \(\frac{0}{0}\) does not mean that the limit is missing.
-    why: The bottom goes to 0 as well.
+      text: \(1\) forgets the factor \(\frac{1}{x + 2}\), \(0\) takes \(\sin 0 = 0\) over a number that is not 0, and the form \(\frac{0}{0}\) does not mean the limit is missing.
+    why: The bottom goes to 0 too.
   answer:
   - type: paragraph
     text: The second choice.

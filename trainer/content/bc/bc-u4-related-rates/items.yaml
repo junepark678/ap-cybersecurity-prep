@@ -163,8 +163,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Because the given rates are constant and the measured values are not.
-        feedback: The rates need not be constant. What counts is that the measured quantity itself changes.
+          text: Because the given rates hold only at that moment, while the measured values hold all the time.
+        feedback: The values belong to that moment too. What changes has to stay a letter until the relation is differentiated.
       - id: d
         correct: false
         content:
@@ -321,7 +321,15 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A searchlight 5 km from a straight shore turns at 3 radians per minute. How fast, in km per minute, does the lit spot move along the shore when the beam makes an angle of \(\frac{\pi}{4}\) with the line from the light to the nearest point of the shore?
+      text: A searchlight at \(L\) is \(5\) km from the point \(N\) of a straight shore nearest to it, and it turns at \(3\) radians per minute.
+    - type: figure
+      src: figures/searchlight.svg
+      sha256: 53e917ef029c645e50e6ebea394c3caa79a3c9a0df4d82879b17acb880691ebc
+      alt: Triangle with the light L above the point N of the shore and the spot S along it.
+      long_description: A solid segment runs down from L to N, labeled 5 km. A solid segment runs right from N to S, labeled shore. A solid segment runs down and right from L to S, labeled θ.
+      caption: Not to scale. θ is the angle at L.
+    - type: paragraph
+      text: How fast, in km per minute, does the lit spot \(S\) move along the shore when \(\theta = \frac{\pi}{4}\)?
     answer:
       kind: numeric
       accept:
@@ -338,7 +346,7 @@ items:
         trap: rate-factor-missing
     explanation:
     - type: paragraph
-      text: \(x = 5 \tan\theta\), so \(\frac{dx}{dt} = 5 \sec^{2}\theta \cdot 3 = 30\).
+      text: With \(x = NS = 5 \tan\theta\), \(\frac{dx}{dt} = 5 \sec^{2}\theta \cdot 3 = 30\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -480,7 +488,15 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A ball drops from 64 feet, with height \(64 - 16t^{2}\). A lamp 64 feet high stands 20 feet from the path of the ball, level with its start. At what speed, in feet per second, does the ball's shadow move on the ground at \(t = 1\)?
+      text: A ball drops from \(64\) feet, with height \(64 - 16t^{2}\). A lamp \(64\) feet high stands \(20\) feet from the path of the ball, level with its start.
+    - type: figure
+      src: figures/lamp-and-ball.svg
+      sha256: a5ed74726221cfdb6fb919d807ce9a45adcbd5e03988b5aed90bf172b1963c7f
+      alt: The lamp L at the top of a post, the path of the ball from A down to the ground, the ball B and its shadow S.
+      long_description: A solid segment runs up from O to L, labeled 64 ft. A dashed segment runs right from L to A, labeled 20 ft. A dashed segment runs down from B to P, labeled path. A solid segment runs down and right from L to B. A solid segment runs down and right from B to S, labeled light. A solid segment runs right from O to S.
+      caption: Not to scale. A is where the ball starts, B the ball and S its shadow.
+    - type: paragraph
+      text: At what speed, in feet per second, does the ball's shadow move on the ground at \(t = 1\)?
     answer:
       kind: numeric
       accept:
@@ -497,7 +513,7 @@ items:
         trap: rate-factor-missing
     explanation:
     - type: paragraph
-      text: The shadow is \(x = \frac{20 \cdot 64}{16 t^{2}} = \frac{80}{t^{2}}\), so \(\lvert x' \rvert = \frac{160}{t^{3}}\).
+      text: The shadow is \(x = \frac{20 \cdot 64}{16 t^{2}} = \frac{80}{t^{2}}\) feet from the lamp post, so \(\lvert x' \rvert = \frac{160}{t^{3}}\).
     origin:
       kind: authored
       author: sonnet-5.6

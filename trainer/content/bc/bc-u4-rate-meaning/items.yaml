@@ -1448,13 +1448,13 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The graph shows \(R(t)\), the rate at which cars enter a parking garage, in cars per minute. No car leaves.
+    text: The graph shows \(R(t)\), the rate at which skiers arrive at the top of a slope, in skiers per minute. No skier leaves.
   - type: figure
     src: figures/inflow.svg
     sha256: 240fc639d68eedc403bab0b2f1b1572303112c2badec68d934c5f9ca481e6c5c
     alt: 'Graph of the rate R against time t: level, then falling, then level.'
     long_description: 'The graph of R is made of straight segments: from (0, 8) to (2, 8), closed at its left end; from (2, 8) to (4, 2); from (4, 2) to (6, 2), closed at its right end.'
-    caption: Entry rate R, in cars per minute.
+    caption: Arrival rate R, in skiers per minute.
   - type: paragraph
     text: Which is correct about \(t = 3\)?
   answer:
@@ -1465,31 +1465,31 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Cars are entering, and the entry rate falls by 3 cars per minute each minute.
+        text: Skiers are arriving, and the arrival rate falls by 3 skiers per minute each minute.
       feedback: \(R(3) = 5\) is positive and the slope of \(R\) is \(-3\).
     - id: b
       correct: false
       trap: wrong-direction
       content:
       - type: paragraph
-        text: Cars are leaving the garage, at a rate of 3 cars per minute at that very moment.
-      feedback: A falling \(R\) is a slower entry. \(R(3)\) is still positive.
+        text: Skiers are leaving the top, at a rate of 3 skiers per minute at that very moment.
+      feedback: A falling \(R\) is a slower arrival. \(R(3)\) is still positive.
     - id: c
       correct: false
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: The number of cars inside is falling by 3 each minute.
+        text: The number of skiers at the top is falling by 3 each minute.
       feedback: The slope of \(R\) is about the rate, not the amount.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Cars are entering at 3 cars per minute, and the entry rate is rising.
+        text: Skiers are arriving at 3 skiers per minute, and the arrival rate is rising.
       feedback: \(R(3) = 5\), and the graph falls there.
   explanation:
   - type: paragraph
-    text: \(R\) is the rate of change of the amount. \(R(3) = 5 > 0\), so the amount rises, while the slope \(-3\) says the entry weakens.
+    text: \(R\) is the rate of change of the number of skiers. \(R(3) = 5 > 0\), so the number rises, while the slope \(-3\) says that they arrive more slowly.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1609,9 +1609,9 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A truck uses \(C(x)\) milliliters of fuel to drive \(x\) kilometers, with \(C(100) = 8000\) and \(C'(100) = 50\).
+    text: A 3D printer uses \(C(x)\) grams of filament to print \(x\) identical parts, with \(C(100) = 8000\) and \(C'(100) = 50\).
   - type: paragraph
-    text: What happens to the average fuel per kilometer, \(\frac{C(x)}{x}\), as \(x\) increases past 100?
+    text: What happens to the average filament per part, \(\frac{C(x)}{x}\), as \(x\) increases past 100?
   answer:
     kind: choice
     order: shuffle
@@ -1627,25 +1627,25 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: It falls, because one more kilometer takes less fuel than the average so far.
+        text: It falls, because one more part takes less filament than the average so far.
       feedback: \(C'(100) = 50\) is below the average of 80.
     - id: c
       correct: false
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: It rises, because each extra kilometer adds to the total fuel, and so to the fuel for every kilometer.
-      feedback: The average rises only if the added fuel is above the average.
+        text: It rises, because each extra part adds to the total filament, and so to the filament for every part.
+      feedback: The average rises only if the added filament is above the average.
     - id: d
       correct: false
       trap: wrong-unit
       content:
       - type: paragraph
         text: It falls, because \(C'(100)\) is less than \(C(100)\).
-      feedback: A fuel per kilometer is compared with the average, 80, not with the total.
+      feedback: A filament per part is compared with the average, 80, not with the total.
   explanation:
   - type: paragraph
-    text: The average is \(\frac{8000}{100} = 80\) milliliters per kilometer. The next kilometer takes about 50, which is below it, so the average falls.
+    text: The average is \(\frac{8000}{100} = 80\) grams per part. The next part takes about 50 grams, which is below it, so the average falls.
   origin:
     kind: authored
     author: sonnet-5.6
