@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { fill, trainerText } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
+import { nextText } from '../../../text/trainer-next';
 import { syncText } from '../../../text/trainer-sync';
 import { hasPrefs, prefsChange, type NewPrefs } from '../../../trainer/prefs';
 import type { LearnerState, Line, Prefs, Program, TrainerIndex } from '../../../trainer/types';
@@ -49,6 +50,8 @@ export interface WelcomeProps {
   /** How many finished mock exams are not used yet. */
   mocks: number;
   notice?: ComponentChildren;
+  /** Next up is on: the first button leads to the first question, and no set is spoken of. */
+  nextUp?: boolean;
   /** Saves a change of the goals. Rejects when it could not be. */
   onSave(change: NewPrefs): Promise<unknown>;
   /** `save` runs first and may reject. Then a set starts. */
@@ -62,7 +65,7 @@ export interface WelcomeProps {
  * Start for a learner who has not begun. It is one page and asks for nothing: either button leads to a question. What is
  * chosen here is written only as the learner goes on, so that nothing competes with the goals of another device.
  */
-export function Welcome({ state, index, lines, now, programs, asked, sync, mocks, notice, onSave, onStart, onPlacement, onOpen }: WelcomeProps) {
+export function Welcome({ state, index, lines, now, programs, asked, sync, mocks, notice, nextUp, onSave, onStart, onPlacement, onOpen }: WelcomeProps) {
   const view = useSync(sync);
   const inUse = !!view && !view.review && !!view.pass && view.pass.folder !== 'off';
   // The first look at the folder takes a moment, and may bring the goals along.
@@ -109,10 +112,10 @@ export function Welcome({ state, index, lines, now, programs, asked, sync, mocks
     : fill(goalsText.placementHoldsAny, { count: Math.max(0, ...on.map(program => placementLength(index, program))) });
 
   return <Page title={trainerText.area} class="TrainerStart Welcome" notice={notice} action={words ? <>
-    <div class="SetBlock SetBlock--main"><SetButton words={words} onClick={() => onStart(save)} /></div>
+    <div class="SetBlock SetBlock--main"><SetButton words={nextUp ? { action: nextText.start, holds: nextText.startHolds, name: `${nextText.start} ${nextText.startHolds}` } : words} onClick={() => onStart(save)} /></div>
     <div class="SetBlock"><SetButton words={{ action: goalsText.placement, holds, name: `${goalsText.placement}: ${holds}` }} onClick={() => onPlacement(one, save)} /></div>
   </> : <p>{goalsText.noneOn}</p>}>
-    <p>{goalsText.lead}</p>
+    <p>{nextUp ? nextText.lead : goalsText.lead}</p>
     {empty ? <section aria-labelledby="welcome-waiting" class="Welcome__waiting">
       <h2 id="welcome-waiting">{goalsText.waitingTitle}</h2>
       <p>{goalsText.waiting}</p>

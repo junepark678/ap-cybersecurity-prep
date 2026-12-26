@@ -3,6 +3,7 @@ import { fill, programNames, trainerText } from './trainer';
 import { chooseText } from './trainer-choose';
 import { goalsText } from './trainer-goals';
 import { licencesText } from './trainer-licences';
+import { comingText, nextText } from './trainer-next';
 import { packsText } from './trainer-packs';
 import { reasonText, setText } from './trainer-set';
 import { sheetText } from './trainer-sheets';
@@ -14,7 +15,8 @@ describe('the Trainer words (#531)', () => {
   const states = Object.values(syncStates).flatMap(state => Object.values<string>(state));
   const { flagReasons, ...set } = setText;
   const { needs, ...sheets } = sheetText;
-  const words: string[] = [...Object.values({ ...trainerText, ...startText, ...set, ...flagReasons, ...reasonText, ...bandNames, ...levelNames, ...skillsText, ...goalsText, ...licencesText, ...packsText, ...chooseText }), ...Object.values(sheets), ...Object.values(needs), ...Object.values(syncText).flat(), ...states, ...Object.values(syncDetails), ...Object.values(programNames)];
+  const { other, ...next } = nextText;
+  const words: string[] = [...Object.values({ ...trainerText, ...startText, ...set, ...flagReasons, ...reasonText, ...bandNames, ...levelNames, ...skillsText, ...goalsText, ...licencesText, ...packsText, ...chooseText, ...next, ...other, ...comingText }), ...Object.values(sheets), ...Object.values(needs), ...Object.values(syncText).flat(), ...states, ...Object.values(syncDetails), ...Object.values(programNames)];
 
   it('carry no owner mark; `apcy guard` refuses the spelled-out ones', () => {
     expect(words.filter(value => /\b(?:AP|SAT|PSAT)\b/.test(value))).toEqual([]);

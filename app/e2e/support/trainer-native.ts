@@ -21,6 +21,10 @@ declare global {
 const KEPT = 'e2e:native';
 const kept = JSON.parse(sessionStorage.getItem(KEPT) ?? 'null') as { files: [string, string][]; shared: [string, string][]; state: FolderState } | null;
 
+// The phone app has Next up on (#674). The specs of Start and of timed sets are about the other way, as if the learner
+// had switched it off. `next=default` in the address leaves the switch as the app finds it.
+if (!/[?&]next=default/.test(location.search) && localStorage.getItem('apcy:next-up') === null) localStorage.setItem('apcy:next-up', 'off');
+
 const store = fakePrivateStore(Date.now);
 for (const [path, text] of kept?.files ?? []) store.files.set(path, text);
 const shared = new Map(kept?.shared);

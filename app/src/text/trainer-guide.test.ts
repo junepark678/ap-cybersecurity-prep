@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { trainerText } from './trainer';
 import { goalsText } from './trainer-goals';
 import { licencesText } from './trainer-licences';
+import { nextText } from './trainer-next';
 import { packsText, refusalText } from './trainer-packs';
 import { setText } from './trainer-set';
 import { sheetText } from './trainer-sheets';
@@ -26,7 +27,8 @@ const EXPLAINS: [text: object, keys: string][] = [
     + 'resetMocks resetNone resetWill resetWillSkill resetDone resetDoneOne'],
   [skillsText, 'allNew noAnswers fewAnswers basis basisGroup dueMissed dueBreak dueClock nextToday nextTomorrow nextDays noQuestions '
     + 'opening gone voided changed optionGone typed noneAnswered stillNew activityEmpty exportAbout exportSent'],
-  [startText, 'resuming firstSet nothingDue nothingDueOrWeak nextLater nextTomorrow nextDays'],
+  [startText, 'resuming firstSet nothingDue nothingDueOrWeak firstSetIn firstSetChosen nothingDueIn nothingDueOrWeakIn nextLater nextTomorrow nextDays'],
+  [nextText, 'about news lead'],
   [licencesText, 'lead appImage opening openingText'],
 ];
 const sentences = EXPLAINS.flatMap(([text, keys]) => {

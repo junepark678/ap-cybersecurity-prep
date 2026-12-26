@@ -1,0 +1,350 @@
+// Next up over the in-memory log and store, and the controller of `set.ts` as it is (#674). A kill is a new one over the same.
+import { describe, expect, it } from 'vitest';
+import { validateTrainerEventShape } from '../content/generated/validators';
+import { fakeEventLog, fakePrivateStore } from './fakes';
+import { foldLearner } from './model';
+import { createNextUp, type NextUp, type SetChoice } from './next-up';
+import { createSetController, type SetController, type SetView } from './set';
+import { syntheticIndex } from './simulate/content';
+import type { TrainerEvent } from './types';
+
+const HOUR = 3_600_000, MINUTE = 60_000;
+const right = { kind: 'choice', given: 'a', ok: true } as const, wrong = { kind: 'choice', given: 'b', ok: false } as const;
+const all: SetChoice = { mode: 'quick', minutes: 5, program: null, skills: [] };
+const reading: SetChoice = { ...all, program: 'sat-rw' };
+
+function device(index = syntheticIndex()) {
+  let now = Date.UTC(2027, 1, 1), ids = 0, note: string | null = null;
+  const clock = () => now, log = fakeEventLog(clock), store = fakePrivateStore(clock);
+  const deps = { log, store, index, fold: foldLearner, clock, random: (bytes: number) => ((++ids * 0x9e3779b1) >>> 0).toString(16).padStart(bytes * 2, '0') };
+  const start = () => createNextUp(deps, { read: () => note, write: text => { note = text; } });
+  const records = () => log.lines().map(line => JSON.parse(line.raw) as TrainerEvent);
+  const of = <T extends TrainerEvent['type']>(type: T) => records().filter((r): r is Extract<TrainerEvent, { type: T }> => r.type === type);
+  const open = async (choice = all) => { const made = start(); await made.nextUp.open(choice); await made.nextUp.sets.setHidden(false); return made; };
+  return { log, store, index, deps, start, open, records, of, wait: (ms: number) => { now += ms; }, note: () => note };
+}
+function at<P extends SetView['phase']>(sets: SetController, phase: P): Extract<SetView, { phase: P }> {
+  expect(sets.view()).toMatchObject({ phase });
+  return sets.view() as Extract<SetView, { phase: P }>;
+}
+/** Answers what is on screen, and goes on. Returns the question that was announced for the next one. */
+async function go({ sets, coming }: NextUp, what: typeof right | typeof wrong = right) {
+  await sets.check(what);
+  expect(at(sets, 'checked').saved).toBe('saved');
+  const next = coming();
+  await sets.next();
+  return next;
+}
+
+describe('opening', () => {
+  it('has a question on screen, and writes nothing however often the app is opened and closed', async () => {
+    const { open, records, note } = device();
+    const { pick, plan } = at((await open()).nextUp.sets, 'question');
+    for (let k = 0; k < 10; k++) {
+      const { nextUp: { sets } } = await open();
+      expect(at(sets, 'question')).toMatchObject({ pick, plan });
+      await sets.setHidden(true);
+    }
+    expect(records().filter(({ type }) => type !== 'device')).toEqual([]);
+    expect(note()).not.toBeNull();
+  });
+
+  it('begins the set with the first thing that is done, and counts the time from when the question was there', async () => {
+    const { open, of, wait, records, note } = device();
+    const { nextUp: { sets } } = await open();
+    const { pick, plan } = at(sets, 'question');
+    wait(40_000);
+    await sets.type('b');
+    expect(at(sets, 'question')).toMatchObject({ text: 'b', plan });
+    expect(sets.view()).toMatchObject({ pick });
+    expect(of('set_start')).toMatchObject([plan]);
+    expect(note()).toBeNull();
+    wait(5_000);
+    await sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ set: plan.set, n: 1, ...pick, ms: 45_000 }]);
+    for (const record of records()) expect(validateTrainerEventShape(record), record.type).toBe(true);
+  });
+
+  it('counts no time while the app is away', async () => {
+    const { open, of, wait } = device();
+    const { nextUp: { sets } } = await open();
+    wait(10_000);
+    await sets.setHidden(true);
+    wait(3 * HOUR);
+    await sets.setHidden(false);
+    wait(2_000);
+    await sets.dontKnow('choice');
+    expect(of('answer')).toMatchObject([{ ms: 12_000, given: null }]);
+  });
+
+  it('keeps the question while records of another device arrive', async () => {
+    const { open, log, wait } = device(), other = device();
+    const { nextUp } = await open(), before = nextUp.sets.view();
+    const there = await other.open();
+    for (let n = 0; n < 6; n++) await go(there.nextUp, wrong);
+    await log.importLines(other.log.stored().map(line => ({ ...line, dev: '00000000000000e2', raw: line.raw.split('00000000000000d1').join('00000000000000e2') })));
+    wait(HOUR);
+    expect(nextUp.sets.view()).toEqual(before);
+    await nextUp.open(all);
+    expect(nextUp.sets.view()).toEqual(before);
+    await nextUp.sets.check(right);
+    expect(at(nextUp.sets, 'checked').pick).toEqual(at({ view: () => before } as SetController, 'question').pick);
+  });
+});
+
+describe('going on', () => {
+  it('brings what was announced, twenty times over, through ordinary sets that end by their time', async () => {
+    const { open, of, wait, records, deps, index } = device();
+    const { nextUp } = await open();
+    for (let n = 0; n < 20; n++) {
+      wait(40_000);
+      const announced = await go(nextUp, n % 3 ? right : wrong);
+      expect(at(nextUp.sets, 'question').pick).toEqual(announced);
+    }
+    const starts = of('set_start'), ends = of('set_end');
+    expect(starts.length).toBeGreaterThan(1);
+    expect(ends).toHaveLength(starts.length - (at(nextUp.sets, 'question').n > 1 ? 1 : 0));
+    expect(new Set(ends.map(({ reason }) => reason))).toEqual(new Set(['time']));
+    expect(of('answer')).toHaveLength(20);
+    for (const { ms } of ends) expect(ms).toBeGreaterThanOrEqual(5 * MINUTE);
+    for (const record of records()) expect(validateTrainerEventShape(record), record.type).toBe(true);
+    // To the controller by itself it is one open set, or none, like any other.
+    const plain = createSetController(deps);
+    if (await plain.resume()) expect(at(plain, 'question').plan.set).toBe(starts[starts.length - 1].set);
+    expect(foldLearner(deps.log.lines(), index).recent).toHaveLength(20);
+  });
+
+  it('writes no set for a question that nobody answers', async () => {
+    const { open, of, wait } = device();
+    const { nextUp } = await open();
+    wait(4 * MINUTE);
+    await go(nextUp);
+    wait(4 * MINUTE);
+    await go(nextUp);
+    expect(at(nextUp.sets, 'question').n).toBe(1);
+    expect(of('set_start')).toHaveLength(1);
+    expect(of('set_end')).toMatchObject([{ reason: 'time' }]);
+  });
+
+  it('does not begin a set with the skill that the last one ended on', async () => {
+    const { open, wait } = device();
+    const { nextUp } = await open(reading);
+    let skill = '';
+    for (let n = 0; n < 30; n++) {
+      const { pick } = at(nextUp.sets, 'question');
+      expect(pick.skill).not.toBe(skill);
+      ({ skill } = pick);
+      wait(80_000);
+      await go(nextUp, n % 2 ? right : wrong);
+    }
+  });
+
+  it('changes nothing on a second press', async () => {
+    const { open, of } = device();
+    const { nextUp: { sets } } = await open();
+    await Promise.all([sets.check(right), sets.check(right)]);
+    await Promise.all([sets.next(), sets.next()]);
+    expect(at(sets, 'question').n).toBe(2);
+    expect(of('answer')).toHaveLength(1);
+  });
+
+  it('has nothing on screen when nothing is left to ask', async () => {
+    const { open } = device(syntheticIndex(() => null));
+    const { nextUp } = await open();
+    expect(nextUp.sets.view().phase).toBe('idle');
+  });
+});
+
+describe('an interruption', () => {
+  it('comes back to what was typed', async () => {
+    const { open, wait, of } = device();
+    const first = (await open()).nextUp.sets;
+    await first.type('c');
+    const { pick, plan } = at(first, 'question');
+    wait(HOUR);
+    const { nextUp } = await open();
+    expect(at(nextUp.sets, 'question')).toMatchObject({ pick, plan, text: 'c' });
+    await go(nextUp);
+    expect(of('set_start')).toHaveLength(1);
+  });
+
+  it('comes back to the feedback, and goes on from there as it would have', async () => {
+    const { open, of } = device();
+    const { nextUp } = await open();
+    await go(nextUp);
+    await nextUp.sets.check(wrong);
+    const seen = at(nextUp.sets, 'checked');
+    for (let k = 0; k < 2; k++) {
+      const again = (await open()).nextUp;
+      expect(at(again.sets, 'checked')).toMatchObject({ plan: seen.plan, pick: seen.pick, n: 2, given: 'b', ok: false, saved: 'saved' });
+      expect(again.coming()).toEqual(nextUp.coming());
+    }
+    const last = (await open()).nextUp, next = last.coming();
+    await last.sets.next();
+    expect(at(last.sets, 'question')).toMatchObject({ pick: next, n: 3 });
+    expect(of('answer')).toHaveLength(2);
+    expect(of('set_start')).toHaveLength(1);
+  });
+
+  it('goes on in a new set from the feedback that the time ran out on', async () => {
+    const { open, of, wait } = device();
+    const { nextUp } = await open();
+    wait(4 * MINUTE);
+    await go(nextUp);
+    wait(4 * MINUTE);
+    await nextUp.sets.check(right);
+    const again = (await open()).nextUp, next = again.coming()!;
+    await again.sets.next();
+    expect(at(again.sets, 'question')).toMatchObject({ n: 1, pick: { item: next.item } });
+    expect(of('set_end')).toMatchObject([{ reason: 'time' }]);
+  });
+
+  it('keeps the question and the entry overnight, though its set is over', async () => {
+    const { open, wait, of } = device();
+    const { nextUp: { sets } } = await open();
+    await sets.type('c');
+    const { pick: { item }, plan } = at(sets, 'question');
+    wait(13 * HOUR);
+    const cold = (await open()).nextUp.sets;
+    expect(at(cold, 'question')).toMatchObject({ text: 'c', pick: { item } });
+    expect(at(cold, 'question').plan.set).not.toBe(plan.set);
+    expect(of('set_end')).toMatchObject([{ set: plan.set, reason: 'left' }]);
+    await cold.check(right);
+    expect(of('answer')).toMatchObject([{ item, n: 1 }]);
+  });
+
+  it('keeps them too in an app that stayed open', async () => {
+    const { open, wait } = device();
+    const { nextUp: { sets } } = await open();
+    await sets.type('c');
+    const { pick: { item } } = at(sets, 'question');
+    await sets.setHidden(true);
+    wait(13 * HOUR);
+    const phases: string[] = [];
+    sets.subscribe(() => phases.push(sets.view().phase));
+    await sets.setHidden(false);
+    expect(at(sets, 'question')).toMatchObject({ text: 'c', pick: { item } });
+    expect(phases).not.toContain('ended');
+  });
+
+  it('holds an answer that cannot be saved until a retry does', async () => {
+    const { open, log, of } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    log.fail('no-space');
+    await sets.type('a');
+    expect(at(sets, 'question').text).toBe('a');
+    await sets.check(right);
+    expect(at(sets, 'checked')).toMatchObject({ saved: 'failed', given: 'a' });
+    expect(nextUp.coming()).toBeNull();
+    await sets.next();
+    await sets.retry();
+    expect(at(sets, 'checked').saved).toBe('failed');
+    expect(await nextUp.close()).toBe('failed');
+    log.fail(null);
+    await sets.retry();
+    expect(at(sets, 'checked')).toMatchObject({ saved: 'saved', given: 'a' });
+    expect(of('answer')).toHaveLength(1);
+    expect(nextUp.coming()).not.toBeNull();
+  });
+});
+
+describe('the choice', () => {
+  it('asks twenty questions of the chosen program alone', async () => {
+    const { open, wait, of } = device();
+    const { nextUp } = await open(reading);
+    for (let n = 0; n < 20; n++) { wait(30_000); await go(nextUp, n % 2 ? right : wrong); }
+    expect(of('answer').every(({ skill }) => skill.startsWith('sat-rw-'))).toBe(true);
+    expect(of('set_start').every(({ program }) => program === 'sat-rw')).toBe(true);
+  });
+
+  it('changes an untouched question at once, and brings it back', async () => {
+    const { open, of } = device();
+    const { nextUp } = await open();
+    await go(nextUp);
+    const was = at(nextUp.sets, 'question');
+    await nextUp.open(reading);
+    expect(at(nextUp.sets, 'question').pick.skill).toMatch(/^sat-rw-/);
+    await nextUp.open(all);
+    expect(at(nextUp.sets, 'question')).toMatchObject({ plan: was.plan, pick: was.pick, n: 2 });
+    await nextUp.open(reading);
+    await nextUp.sets.check(right);
+    expect(of('set_end')).toMatchObject([{ set: was.plan.set, reason: 'left' }]);
+    expect(of('set_start')).toHaveLength(2);
+  });
+
+  it('leaves a question that something was entered for, and holds from the next one', async () => {
+    const { open } = device();
+    const { nextUp } = await open({ ...all, program: 'cy' });
+    await nextUp.sets.type('a');
+    const { pick } = at(nextUp.sets, 'question');
+    await nextUp.open(reading);
+    expect(at(nextUp.sets, 'question')).toMatchObject({ pick, text: 'a' });
+    const next = await go(nextUp);
+    expect(next!.skill).toMatch(/^sat-rw-/);
+    expect(at(nextUp.sets, 'question').pick).toEqual(next);
+  });
+
+  it('may be a few skills', async () => {
+    const { open, of } = device(), skills = ['sat-rw-c-01', 'sat-rw-c-02'];
+    const { nextUp } = await open({ ...all, skills });
+    for (let n = 0; n < 8; n++) await go(nextUp);
+    expect(new Set(of('answer').map(({ skill }) => skill))).toEqual(new Set(skills));
+    await nextUp.sets.type('a');
+    const { pick } = at(nextUp.sets, 'question');
+    const cold = (await open(all)).nextUp;
+    expect(at(cold.sets, 'question')).toMatchObject({ pick, text: 'a' });
+    expect((await go(cold))!.skill).toBeDefined();
+    expect(at(cold.sets, 'question').plan.skills).toEqual([]);
+  });
+});
+
+describe('a set that was chosen elsewhere', () => {
+  const chosen: SetChoice = { mode: 'skill', minutes: 5, program: null, skills: ['bc-u3-chain'] };
+  it('is named and stays open until the first answer', async () => {
+    const { open, of } = device();
+    const { engine, nextUp } = await open();
+    await engine.start(chosen);
+    await engine.check(right);
+    await nextUp.open(all);
+    expect(nextUp.other()).toMatchObject({ plan: chosen, done: [{}] });
+    expect(at(nextUp.sets, 'question').plan.mode).toBe('quick');
+    expect(of('set_end')).toEqual([]);
+    const cold = await open();
+    expect(cold.nextUp.other()).toMatchObject({ plan: chosen });
+    await cold.nextUp.sets.check(right);
+    expect(cold.nextUp.other()).toBeNull();
+    expect(of('set_end')).toMatchObject([{ reason: 'left' }]);
+  });
+});
+
+describe('the switch', () => {
+  it('leaves an open question in its set, with what was entered', async () => {
+    const { open, of } = device();
+    const { engine, nextUp } = await open();
+    await nextUp.sets.type('a');
+    const { plan, pick } = at(nextUp.sets, 'question');
+    expect(await nextUp.close()).toBe('set');
+    expect(at(engine, 'question')).toMatchObject({ plan, pick, text: 'a' });
+    await engine.check(right);
+    expect(await nextUp.close()).toBe('set');
+    await nextUp.open(all);
+    expect(at(nextUp.sets, 'checked')).toMatchObject({ plan, given: 'a' });
+    expect(of('set_start')).toHaveLength(1);
+  });
+  it('leaves nothing behind of a question that was only looked at', async () => {
+    const { open, records, note } = device();
+    const { engine, nextUp } = await open();
+    expect(await nextUp.close()).toBe('start');
+    expect(engine.view().phase).toBe('idle');
+    expect(note()).toBeNull();
+    expect(records().filter(({ type }) => type !== 'device')).toEqual([]);
+  });
+  it('goes on from feedback that was on screen after a restart', async () => {
+    const { open } = device();
+    await (await open()).nextUp.sets.check(right);
+    const { engine, nextUp } = await open();
+    at(nextUp.sets, 'checked');
+    expect(await nextUp.close()).toBe('set');
+    expect(at(engine, 'question').n).toBe(2);
+  });
+});

@@ -2,9 +2,10 @@ import { placementLength } from '../welcome/placement';
 import type { LearnerState, Line, OpenSet, PoolEntry, Program, Skill, SkillState, TrainerIndex } from '../../../trainer/types';
 import { programsWithQuestions } from '../../../trainer/picker';
 import { namesProgram } from '../../../trainer/prefs';
-import { fill } from '../../../text/trainer';
+import { fill, programNames } from '../../../text/trainer';
 import { goalsText } from '../../../text/trainer-goals';
 import { startText } from '../../../text/trainer-start';
+import { EVERYTHING, type Choice } from './choice';
 
 /*
  * `overdue` and `outlook` repeat how the picker groups the skills. The picker (#530) owns that rule: once it exports the
@@ -40,7 +41,8 @@ function overdue({ dueAt, step }: SkillState, now: number): number | null {
   return dueAt <= now ? (now - dueAt) / Math.max(interval, DAY) : null;
 }
 
-export function outlook(state: LearnerState, index: TrainerIndex, now: number): Outlook {
+/** `choice` leaves out every other skill, as a set of it does. */
+export function outlook(state: LearnerState, index: TrainerIndex, now: number, choice: Choice = EVERYTHING): Outlook {
   const voided = new Map(index.voids.map(({ id, revs }) => [id, revs]));
   const usable = (id: string, rev: number) => {
     const revs = voided.get(id);
@@ -54,6 +56,7 @@ export function outlook(state: LearnerState, index: TrainerIndex, now: number): 
   let nextDue: number | null = null;
   for (const skill of index.skills) {
     const known = state.skills.get(skill.id);
+    if (choice.skills.length ? !choice.skills.includes(skill.id) : choice.program && skill.program !== choice.program) continue;
     if (!known || !state.prefs.programs[skill.program as Program].on || !(index.pools[skill.id] ?? []).some(pickable)) continue;
     if (known.n) untouched = false;
     const late = overdue(known, now);
@@ -108,11 +111,15 @@ export const addedUnasked = ({ seen }: LearnerState, index: TrainerIndex, lines:
 export const emptyWords = ({ prefs }: LearnerState, index: TrainerIndex): string =>
   programsWithQuestions(index).some(id => prefs.programs[id].on) ? startText.nothingToAsk : startText.noProgram;
 
-/** What is said when nothing is due, or nothing has been answered. Null when skills are due: the list says it. */
-export function leadWords({ due, weak, untouched, nextDue }: Outlook, now: number): string | null {
+/**
+ * What is said when nothing is due, or nothing has been answered. Null when skills are due: the list says it. With the
+ * `choice` that `outlook` was asked for it says of what, since other skills may be due.
+ */
+export function leadWords({ due, weak, untouched, nextDue }: Outlook, now: number, { program, skills }: Choice = EVERYTHING): string | null {
   if (due.length) return null;
-  if (untouched) return startText.firstSet;
-  const opening = weak.length ? startText.nothingDue : startText.nothingDueOrWeak;
+  if (untouched) return program ? fill(startText.firstSetIn, { program: programNames[program] }) : skills.length ? startText.firstSetChosen : startText.firstSet;
+  const of = program ? programNames[program] : skills.length ? startText.chosenSkills : null;
+  const opening = of ? fill(weak.length ? startText.nothingDueIn : startText.nothingDueOrWeakIn, { of }) : weak.length ? startText.nothingDue : startText.nothingDueOrWeak;
   return nextDue === null ? opening : `${opening} ${nextReview(nextDue, now)}`;
 }
 

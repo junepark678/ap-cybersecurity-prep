@@ -1,0 +1,55 @@
+@layer screens {
+  /* Next up (#674). The switch keeps its place at the end of the first row, on Start and over a question. */
+  .NextSwitch { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: var(--trainer-touch); cursor: pointer; font-weight: var(--weight-medium); }
+  .TrainerStart__about { flex: 1 0 100%; text-align: right; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
+
+  .TrainerPage__bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding-top: 16px; }
+  .TrainerPage__bar .NextSwitch { margin-left: auto; }
+  .TrainerPage__bar > .TrainerCorner:first-child { margin: 0 -8px 0 -12px; }
+  .TrainerPage__bar > .TrainerCorner:last-child { margin-right: -8px; }
+
+  .ChoiceButton { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 6px; min-width: 0; min-height: var(--trainer-touch); padding: 4px 0; border-radius: var(--focus-radius);
+    font-size: var(--trainer-small); font-weight: var(--weight-medium); line-height: var(--trainer-small-line); text-align: left; }
+  .ChoiceButton span { min-width: 0; overflow-wrap: anywhere; }
+  .ChoiceButton .Icon { flex: none; width: 18px; height: 18px; color: var(--trainer-ink-quiet); }
+
+  /* On Start it stands on the button that will ask it, as wide as that. */
+  .SetBlock > .ChoiceButton { justify-content: space-between; width: 100%; min-height: 52px; padding: 10px 16px 10px 20px; border-radius: 15px 15px 0 0; font-size: inherit; line-height: inherit; }
+  .SetBlock > .ChoiceButton + .SetButton { border-radius: 0; }
+  .SetBlock > .ChoiceButton:focus-visible { z-index: 1; position: relative; outline-offset: 2px; }
+
+  /* The skill is a line over its question. */
+  .TrainerSet--next .TrainerPage__header.TrainerPage__header { position: static; padding-top: 0; }
+  .Trainer .TrainerSet--next .TrainerPage__title { flex: 1 1 0; font-size: var(--trainer-body); line-height: var(--trainer-body-line); }
+  .TrainerSet--next .TrainerPage__body { padding-top: 6px; }
+  .TrainerSet--next .TrainerPage__notice:not(:empty) { margin-top: 4px; }
+
+  .Coming { display: grid; justify-items: center; gap: 0 8px; min-width: 0; overflow-wrap: anywhere; line-height: 1.375rem; text-align: center; }
+  .Coming__why { font-size: var(--trainer-small); font-weight: var(--weight-medium); line-height: var(--trainer-small-line); }
+
+  /* The keyboard takes half of the window, and the entry needs the rest. */
+  @media (max-width: 479px) and (max-height: 480px) {
+    .Trainer:has(.TrainerSet--next input:focus) .TrainerNav { display: none; }
+  }
+  /* Beside the other sections it starts where their pages do, and the switch is where Start has it. */
+  @media (min-width: 720px), (min-width: 480px) and (max-height: 480px) {
+    .TrainerPage__bar { max-width: var(--trainer-measure); }
+    .TrainerSet--next { --nav: max(96px, 4.25rem); }
+    .Trainer .TrainerSet.TrainerSet--next.TrainerPage { padding-left: var(--edge);
+      padding-right: calc(max(var(--edge), 100% - var(--nav) - var(--edge) - var(--column)) + var(--trainer-inset-right)); }
+  }
+  @media (min-width: 800px) {
+    .TrainerSet--next.TrainerSet--split { grid-template-rows: auto auto auto 1fr auto; }
+    .TrainerSet--next.TrainerSet--split .TrainerPage__bar { grid-column: 1 / -1; }
+    .TrainerSet--next.TrainerSet--split .TrainerPassage { grid-area: 4 / 1 / 6 / 2; }
+    .TrainerSet--next.TrainerSet--split .TrainerQuestion { grid-area: 4 / 2; }
+    .TrainerSet--next.TrainerSet--split .TrainerPage__action { grid-area: 5 / 2; }
+  }
+  @media (min-width: 960px) and (min-height: 481px) {
+    .TrainerSet--next { --nav: 224px; }
+    .TrainerPage__bar { padding-top: 28px; }
+  }
+  @media (hover: hover) {
+    .ChoiceButton:hover { background: var(--trainer-quiet); }
+  }
+}
