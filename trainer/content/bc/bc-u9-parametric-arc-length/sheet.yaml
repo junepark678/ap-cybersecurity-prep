@@ -54,3 +54,100 @@ traps:
     right: 'Use the absolute value and split the interval at the sign changes.'
 checks: [bc-u9-parametric-arc-length-s03, bc-u9-parametric-arc-length-s05]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is the length of \(x = 5t\), \(y = 2 - 12t\) for \(1 \le t \le 3\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(13\)'
+  - 'type': 'paragraph'
+    'text': '2. \(34\)'
+  - 'type': 'paragraph'
+    'text': '3. \(26\)'
+  - 'type': 'paragraph'
+    'text': '4. \(14\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(x'' = 5\), \(y'' = -12\).'
+    'why': 'Differentiate both.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The speed is 13 for 2 units of time: 26, choice 3.'
+    'why': 'Choice 1 forgets the time, choice 2 adds the sizes, and choice 4 is the change in x + y with signs.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which integral is the length of \(x = e^{2t}\), \(y = \sin 3t\) for \(0 \le t \le 1\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\int_{0}^{1} \sqrt{4e^{4t} + 9\cos^{2} 3t} \, dt\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\int_{0}^{1} \sqrt{e^{4t} + \cos^{2} 3t} \, dt\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\int_{0}^{1} \sqrt{2e^{2t} + 3\cos 3t} \, dt\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\int_{0}^{1} \sqrt{e^{4t} + \sin^{2} 3t} \, dt\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(x'' = 2e^{2t}\), \(y'' = 3\cos 3t\).'
+    'why': 'The inner functions give factors.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Square each and add: choice 1.'
+    'why': 'Choice 2 loses the factors, choice 3 does not square, and choice 4 uses the coordinates.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A curve has \(x = t\), \(y = \ln(\cos t)\) for \(0 \le t \le \dfrac{\pi}{3}\). Which is its length?'
+  - 'type': 'paragraph'
+    'text': '1. \(\sqrt{3}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\ln(2 + \sqrt{3})\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\ln 2\)'
+  - 'type': 'paragraph'
+    'text': '4. \(2\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(y'' = -\tan t\), so the integrand is \(\sqrt{1 + \tan^{2} t} = \sec t\).'
+    'why': 'cos t is positive here, so the root is sec t.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\int_{0}^{\pi/3} \sec t \, dt = \ln|\sec t + \tan t|\) from 0 to \(\pi/3\), which is \(\ln(2 + \sqrt{3})\): choice 2.'
+    'why': 'Choice 1 integrates tan squared away, choice 3 is the drop in y, and choice 4 is sec at the end.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A curve has \(x = \sin t\), \(y = \sin t\) for \(0 \le t \le 2\pi\). Which is its length?'
+  - 'type': 'paragraph'
+    'text': '1. \(0\)'
+  - 'type': 'paragraph'
+    'text': '2. \(2\sqrt{2}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sqrt{2}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(4\sqrt{2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The point stays on \(y = x\), between \((-1, -1)\) and \((1, 1)\).'
+    'why': 'See what the point does before integrating.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'It goes from the middle to one end, across to the other, and back: four half-segments of length \(\sqrt{2}\), \(4\sqrt{2}\): choice 4.'
+    'why': 'Choice 1 lets the directions cancel, choice 2 is one pass, and choice 3 is half of one.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'

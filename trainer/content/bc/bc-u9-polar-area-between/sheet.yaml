@@ -54,3 +54,100 @@ traps:
     right: 'Sketch both curves: a negative \(r\) and the pole can give more meetings.'
 checks: [bc-u9-polar-area-between-s03, bc-u9-polar-area-between-s05]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is the area between the circles \(r = 3\) and \(r = 5\) for \(0 \le \theta \le \dfrac{\pi}{2}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\pi\)'
+  - 'type': 'paragraph'
+    'text': '2. \(8\pi\)'
+  - 'type': 'paragraph'
+    'text': '3. \(2\pi\)'
+  - 'type': 'paragraph'
+    'text': '4. \(4\pi\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1}{2}(25 - 9) = 8\) for each radian.'
+    'why': 'Subtract squares.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Times \(\dfrac{\pi}{2}\) is \(4\pi\): choice 4.'
+    'why': 'Choice 1 squares 5 − 3 and halves, choice 2 drops the half, and choice 3 squares the difference without halving.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which gives the area inside \(r = 2 + \sin\theta\) and outside \(r = 1\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{1}{2}\int_{0}^{2\pi} \left((2 + \sin\theta)^{2} - 1\right) d\theta\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{1}{2}\int_{0}^{\pi} \left((2 + \sin\theta)^{2} - 1\right) d\theta\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{1}{2}\int_{0}^{2\pi} (1 + \sin\theta)^{2} \, d\theta\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{1}{2}\int_{0}^{2\pi} (2 + \sin\theta)^{2} \, d\theta - \pi^{2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(2 + \sin\theta \ge 1\) for every \(\theta\), so the curves never cross.'
+    'why': 'Check whether there are intersections before setting limits.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The region runs all the way round: choice 1.'
+    'why': 'Choice 2 stops half way, choice 3 squares the difference, and choice 4 takes away the wrong disk area.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'What is the area inside \(r = \sqrt{6\sin\theta}\) and outside \(r = \sqrt{3}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\pi\)'
+  - 'type': 'paragraph'
+    'text': '2. \(3\sqrt{3} - \pi\)'
+  - 'type': 'paragraph'
+    'text': '3. \(2\pi\)'
+  - 'type': 'paragraph'
+    'text': '4. \(6 - \pi\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'They meet where \(6\sin\theta = 3\): \(\theta = \dfrac{\pi}{6}\) and \(\dfrac{5\pi}{6}\).'
+    'why': 'Set the squares equal.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1}{2}\int_{\pi/6}^{5\pi/6} (6\sin\theta - 3) \, d\theta = 3\sqrt{3} - \pi\): choice 2.'
+    'why': 'Choice 1 subtracts over 0 to π, choice 3 adds the sector, and choice 4 integrates over 0 to π for one part only.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'The ray \(\theta = a\) splits the region swept by the spiral \(r = \theta\), \(0 \le \theta \le 2\pi\), into two parts of equal area. What is \(a\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\pi\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\pi\sqrt{2}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(2^{2/3}\pi\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{4\pi}{3}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The area for \(0 \le \theta \le a\) is \(\dfrac{a^{3}}{6}\).'
+    'why': 'The area grows as the cube of the angle.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Half of \(\dfrac{(2\pi)^{3}}{6}\) gives \(a^{3} = 4\pi^{3}\), so \(a = 2^{2/3}\pi\): choice 3.'
+    'why': 'Choice 1 halves the angle, choice 2 treats the area as a square, and choice 4 takes two thirds.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'

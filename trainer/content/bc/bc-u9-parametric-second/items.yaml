@@ -160,3 +160,490 @@ items:
         tex: '\frac{d^{2}y}{dx^{2}} = e^{2t} > 0'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_parametric_second:s05'}
+  - 'id': 'bc-u9-parametric-second-s06'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A student finds \(\dfrac{d^{2}y}{dx^{2}}\) for \(x = t^{2}\), \(y = t^{4}\) with \(t > 0\), and writes \(\dfrac{dy}{dx} = 2t^{2}\), then \(\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right) = 4t\), and stops.'
+    - 'type': 'paragraph'
+      'text': 'What should come next?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Divide \(4t\) by \(\dfrac{dx}{dt}\).'
+        'feedback': 'The second derivative is taken with respect to x.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'second-ratio'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Divide \(4t\) by \(\dfrac{d^{2}x}{dt^{2}}\).'
+        'feedback': 'The divisor is dx/dt, not the second derivative of x.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Differentiate \(4t\) with respect to \(t\) once more.'
+        'feedback': 'That would give a third derivative.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'not-divided'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Nothing, since \(4t\) is already \(\dfrac{d^{2}y}{dx^{2}}\).'
+        'feedback': '4t is the rate of change of the slope with respect to t, not x.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{d^{2}y}{dx^{2}} = \dfrac{4t}{2t} = 2\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-second-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A curve is shown. The arrows give the direction in which the point moves as \(t\) increases.'
+    - 'type': 'figure'
+      'src': 'figures/curve-left.svg'
+      'sha256': '7f645a9a28844a12f8e9c373660484d4d5c859e9f92d18720cfb793ca37ef54f'
+      'alt': 'A curve that bends upward, with arrows pointing from right to left.'
+      'long_description': 'A curve in the xy-plane is shaped like a cup, concave up everywhere shown. Arrows on it show that the point moves from right to left as t increases.'
+    - 'type': 'paragraph'
+      'text': 'Which is true of \(\dfrac{d^{2}y}{dx^{2}}\) on this curve?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is positive, since the curve is concave up, whichever way the point moves.'
+        'feedback': 'Concavity belongs to the curve and x, not to t.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'sign-of-dx'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is negative, since \(x\) decreases as \(t\) increases.'
+        'feedback': 'The direction changes the sign of dx/dt and of d/dt(dy/dx) together.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is positive on the right and negative on the left, since \(y\) falls, then rises, along the motion.'
+        'feedback': 'Rising and falling belong to the first derivative.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It cannot be told without \(x(t)\) and \(y(t)\).'
+        'feedback': 'The shape of the curve already gives the sign.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'A curve that is concave up has \(\dfrac{d^{2}y}{dx^{2}} > 0\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-second-s08'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For a curve given by \(x(t)\) and \(y(t)\), the table gives signs on three intervals.'
+    - 'type': 'table'
+      'columns':
+      - '\(t\)'
+      - '\((0, 1)\)'
+      - '\((1, 2)\)'
+      - '\((2, 3)\)'
+      'rows':
+      - - '\(\dfrac{dx}{dt}\)'
+        - 'positive'
+        - 'negative'
+        - 'negative'
+      - - '\(\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right)\)'
+        - 'positive'
+        - 'positive'
+        - 'negative'
+    - 'type': 'paragraph'
+      'text': 'On which intervals is the curve concave up?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\((0, 1)\) and \((2, 3)\)'
+        'feedback': 'The two signs agree there, so their quotient is positive.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'sign-of-dx'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\((0, 1)\) and \((1, 2)\)'
+        'feedback': 'This reads the second row alone.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\((0, 1)\) alone'
+        'feedback': 'This asks for both signs to be positive. Two negative signs give a positive quotient too.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\((1, 2)\) alone'
+        'feedback': 'There the signs differ, so the curve is concave down.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{d^{2}y}{dx^{2}}\) is the second row divided by the first. It is positive where the signs agree.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-second-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graph shows \(\dfrac{dy}{dx}\) as a function of \(t\) for a curve with \(\dfrac{dx}{dt} > 0\).'
+    - 'type': 'figure'
+      'src': 'figures/slope-graph.svg'
+      'sha256': '7c12946ad48b224a5a51b4b19efa5f278a414e46635ef67e57e5bb481c564c60'
+      'alt': 'Graph of dy/dx against t: a curve that falls, then rises, then falls.'
+      'long_description': 'A graph of dy/dx against t for 0 ≤ t ≤ 6. It falls from t = 0 to a low point at t = 2, rises to a high point at t = 5, and falls after that. It is below the axis near t = 2 and above the axis near t = 5.'
+    - 'type': 'paragraph'
+      'text': 'For which values of \(t\) is the curve concave up?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(2 < t < 5\)'
+        'feedback': 'With dx/dt positive, the curve is concave up where its slope increases.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'sign-of-dx'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(t < 2\) and \(t > 5\)'
+        'feedback': 'There the slope decreases, so the curve is concave down.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Where the graph is above the axis'
+        'feedback': 'That says where the slope is positive, which is where y increases.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Where the graph itself bends upward'
+        'feedback': 'The bend of this graph is a third derivative of the curve.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{d^{2}y}{dx^{2}} = \dfrac{d}{dt}\left(\dfrac{dy}{dx}\right) \div \dfrac{dx}{dt}\), so it is positive where the graph rises.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-second-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A curve is given by \(x = t^{2}\) and \(y = t^{3} + kt\) with \(t > 0\), where \(k\) is a constant. At \(t = 1\), \(\dfrac{d^{2}y}{dx^{2}} = 0\).'
+    - 'type': 'paragraph'
+      'text': 'What is k?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '3'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '-3'
+        'feedback': 'The derivative of k/(2t) is negative, so the equation is 3/2 − k/2 = 0.'
+      - 'value': '-6'
+        'trap': 'second-ratio'
+        'feedback': 'This sets d²y/dt² equal to 0.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{dy}{dx} = \dfrac{3t}{2} + \dfrac{k}{2t}\). Its derivative \(\dfrac{3}{2} - \dfrac{k}{2t^{2}}\) is 0 at \(t = 1\) when \(k = 3\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ps:s10'
+  - 'id': 'bc-u9-parametric-second-s11'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A curve is given by \(x = t^{2}\) and \(y = t^{5}\).'
+    - 'type': 'paragraph'
+      'text': 'For which \(t > 0\) is \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{15}{2}\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '2'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '1'
+        'trap': 'not-divided'
+        'feedback': 'This sets the derivative of dy/dx with respect to t equal to 15/2. Divide it by dx/dt first.'
+      - 'value': '3/4'
+        'trap': 'second-ratio'
+        'feedback': 'This divides y″(t) by x″(t) instead.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{dy}{dx} = \dfrac{5t^{3}}{2}\), so \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{15t^{2}/2}{2t} = \dfrac{15t}{4}\), which is \(\dfrac{15}{2}\) at \(t = 2\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ps:s11'
+  - 'id': 'bc-u9-parametric-second-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table gives values for a curve whose coordinates are twice differentiable functions of \(t\).'
+    - 'type': 'table'
+      'columns':
+      - '\(t\)'
+      - '\(x\)'
+      - '\(\dfrac{dy}{dx}\)'
+      'rows':
+      - - '1.9'
+        - '4.8'
+        - '1.10'
+      - - '2.0'
+        - '5.0'
+        - '1.40'
+      - - '2.1'
+        - '5.2'
+        - '1.72'
+    - 'type': 'paragraph'
+      'text': 'What is the best estimate of \(\dfrac{d^{2}y}{dx^{2}}\) at \(t = 2\) from the times 1.9 and 2.1?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '1.55'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '3.1'
+        'trap': 'not-divided'
+        'feedback': 'This divides the change in slope by the change in t. The change in x is what belongs below.'
+      - 'value': '0.62'
+        'trap': 'not-divided'
+        'feedback': 'This is the change in the slope alone.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1.72 - 1.10}{5.2 - 4.8} = 1.55\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ps:s12'
+  - 'id': 'bc-u9-parametric-second-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For a curve, \(\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right) = (t - 2)^{2}\) and \(\dfrac{dx}{dt} = t^{2} + 1\).'
+    - 'type': 'paragraph'
+      'text': 'Does the curve have a point of inflection at \(t = 2\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: \(\dfrac{d^{2}y}{dx^{2}}\) is 0 there but positive on both sides.'
+        'feedback': 'An inflection point needs a change of concavity.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: \(\dfrac{d^{2}y}{dx^{2}} = 0\) there.'
+        'feedback': 'A zero without a change of sign is not an inflection point.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'sign-of-dx'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: \(\dfrac{dx}{dt}\) is never 0, so the curve has no points of inflection anywhere.'
+        'feedback': 'Where dx/dt stays positive, a sign change of the other factor still gives an inflection.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: the slope \(\dfrac{dy}{dx}\) stops increasing there for an instant.'
+        'feedback': 'The slope increases on both sides, so the concavity does not change.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{d^{2}y}{dx^{2}} = \dfrac{(t - 2)^{2}}{t^{2} + 1} \ge 0\), with no change of sign.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-second-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'At \(t = 1\) a curve has \(\dfrac{dx}{dt} = 2\), \(\dfrac{d^{2}x}{dt^{2}} = 1\), \(\dfrac{dy}{dt} = 4\) and \(\dfrac{d^{2}y}{dx^{2}} = 3\).'
+    - 'type': 'paragraph'
+      'text': 'What is \(\dfrac{d^{2}y}{dt^{2}}\) at \(t = 1\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '14'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '3'
+        'trap': 'not-divided'
+        'feedback': 'This takes d²y/dt² to be d²y/dx².'
+      - 'value': '12'
+        'trap': 'second-ratio'
+        'feedback': 'This takes d²y/dx² times (dx/dt)² and leaves out the term with d²x/dt².'
+      - 'value': '26'
+        'feedback': 'The term with d²x/dt² is subtracted in the formula, so add 4, not 24 and 2.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{d^{2}y}{dx^{2}} = \dfrac{y'''' x'' - y'' x''''}{(x'')^{3}}\), so \(3 = \dfrac{2y'''' - 4}{8}\) and \(y'''' = 14\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_ps:s14'
+  - 'id': 'bc-u9-parametric-second-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The functions \(x(t)\) and \(y(t)\) have \(x''''(t) > 0\) and \(y''''(t) > 0\) for every \(t\).'
+    - 'type': 'paragraph'
+      'text': 'Must the curve be concave up?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: for \(x = e^{2t}\), \(y = e^{t}\) both second derivatives are positive, but \(y = \sqrt{x}\) is concave down.'
+        'feedback': 'Concavity depends on y″x′ − y′x″ and on x′, not on the two second derivatives alone.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'second-ratio'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{y''''(t)}{x''''(t)}\), and a quotient of positive numbers is positive.'
+        'feedback': 'That quotient is not the second derivative.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: both coordinates speed up, so the slope of the curve increases.'
+        'feedback': 'The slope is y′/x′, and it falls when x′ grows faster than y′ in proportion.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'sign-of-dx'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: the concavity depends only on the sign of \(\dfrac{dx}{dt}\), which is not given.'
+        'feedback': 'It depends on the numerator of the formula as well.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(x = e^{2t}\), \(y = e^{t}\) gives \(y = \sqrt{x}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'

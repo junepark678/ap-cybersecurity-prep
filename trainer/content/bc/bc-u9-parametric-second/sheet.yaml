@@ -54,3 +54,104 @@ traps:
     right: 'Find \(t\) from the point, then use that \(t\).'
 checks: [bc-u9-parametric-second-s03, bc-u9-parametric-second-s05]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For \(x = 4t\) and \(y = t^{3}\), which is \(\dfrac{d^{2}y}{dx^{2}}\) at \(t = 2\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{3}{4}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(3\)'
+  - 'type': 'paragraph'
+    'text': '3. \(12\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{3}{16}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{dy}{dx} = \dfrac{3t^{2}}{4}\).'
+    'why': 'First the slope.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Differentiate in t, \(\dfrac{3t}{2}\), and divide by 4: \(\dfrac{3t}{8} = \dfrac{3}{4}\): choice 1.'
+    'why': 'Choice 2 forgets to divide, choice 3 is y″(t), and choice 4 divides by 16.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A curve has \(\dfrac{dy}{dx} = \ln t\) and \(x = 1 - t^{3}\) for \(t > 0\). Which describes its concavity?'
+  - 'type': 'paragraph'
+    'text': '1. Concave up for every \(t > 0\).'
+  - 'type': 'paragraph'
+    'text': '2. Concave down for every \(t > 0\).'
+  - 'type': 'paragraph'
+    'text': '3. Concave up for \(t > 1\) only.'
+  - 'type': 'paragraph'
+    'text': '4. Concave down for \(t > 1\) only.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{d}{dt}(\ln t) = \dfrac{1}{t} > 0\) and \(\dfrac{dx}{dt} = -3t^{2} < 0\).'
+    'why': 'Find both signs.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The quotient is negative for every t: choice 2.'
+    'why': 'Choices 1, 3 and 4 use the sign of the slope or of the top alone.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For \(x = t + e^{t}\) and \(y = e^{-t}\), which is \(\dfrac{d^{2}y}{dx^{2}}\) at \(t = 0\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(1\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{1}{2}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{3}{8}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{3}{4}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{dy}{dx} = \dfrac{-e^{-t}}{1 + e^{t}}\).'
+    'why': 'The slope is a quotient, so its derivative needs the quotient rule.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'At 0 the derivative in t is \(\dfrac{(1)(2) - (-1)(1)}{4} = \dfrac{3}{4}\).'
+    'why': 'Top: derivative of −e^(-t) is 1 at 0.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Divide by \(\dfrac{dx}{dt} = 2\): \(\dfrac{3}{8}\), choice 3.'
+    'why': 'Choice 4 stops before dividing, and choice 1 divides the two second derivatives.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A curve is given by \(x = t^{2}\) and \(y = t^{4} - 4t^{3}\) for \(t > 0\). At which time does its concavity change?'
+  - 'type': 'paragraph'
+    'text': '1. \(t = 3\)'
+  - 'type': 'paragraph'
+    'text': '2. \(t = 2\)'
+  - 'type': 'paragraph'
+    'text': '3. \(t = 4\)'
+  - 'type': 'paragraph'
+    'text': '4. \(t = \dfrac{3}{2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{dy}{dx} = \dfrac{4t^{3} - 12t^{2}}{2t} = 2t^{2} - 6t\).'
+    'why': 'Simplify before differentiating again.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{d^{2}y}{dx^{2}} = \dfrac{4t - 6}{2t}\), which changes sign at \(t = \dfrac{3}{2}\): choice 4.'
+    'why': 'Choice 1 is where the slope is 0, choice 2 where y″(t) is 0, and choice 3 where y is 0.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'

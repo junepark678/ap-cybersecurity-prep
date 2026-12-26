@@ -174,3 +174,499 @@ items:
         tex: '\int_{0}^{2\pi} 2\sin\frac{t}{2}\,dt = 8'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_parametric_arc_length:s05'}
+  - 'id': 'bc-u9-parametric-arc-length-s06'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The length of a curve for \(0 \le t \le 1\) is given by the integral below.'
+    - 'type': 'math-display'
+      'tex': '\int_{0}^{1} \sqrt{4t^{2} + 9} \, dt'
+    - 'type': 'paragraph'
+      'text': 'Which curve can it be?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(x = t^{2}\), \(y = 3t\)'
+        'feedback': 'The derivatives are 2t and 3, whose squares are 4t² and 9.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'no-derivative'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(x = 4t^{2}\), \(y = 9t\)'
+        'feedback': 'The integrand holds the squares of the derivatives, not the coordinates'' coefficients.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'no-derivative'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(x = 2t\), \(y = 3\)'
+        'feedback': 'These are the derivatives of the right curve taken as coordinates.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(x = t^{4}\), \(y = 9t\)'
+        'feedback': 'Here the derivatives are 4t³ and 9.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\((x'')^{2} + (y'')^{2} = 4t^{2} + 9\) for \(x'' = 2t\), \(y'' = 3\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-arc-length-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows a curve with its two end points.'
+    - 'type': 'figure'
+      'src': 'figures/two-ends.svg'
+      'sha256': '92788955232e849c8cb6830720c630f0fe5c908017db5f8f622aa26929003e8e'
+      'alt': 'A curve from the point (1, 2) to the point (7, 10).'
+      'long_description': 'A smooth curve starts at the point (1, 2) and ends at the point (7, 10), wandering above and below the straight line between them.'
+    - 'type': 'paragraph'
+      'text': 'What can the length of the curve not be smaller than?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '10'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '14'
+        'trap': 'sum-not-root'
+        'feedback': 'This adds the horizontal and vertical changes. The shortest way is the straight segment.'
+      - 'value': '100'
+        'trap': 'sum-not-root'
+        'feedback': 'Take the square root of 6² + 8².'
+      - 'value': '8'
+        'trap': 'lost-size'
+        'feedback': 'This is the change in y alone.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'No curve between two points is shorter than the segment: \(\sqrt{6^{2} + 8^{2}} = 10\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_arc:s07'
+  - 'id': 'bc-u9-parametric-arc-length-s08'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The curve \(x = f(t)\), \(y = g(t)\), \(a \le t \le b\), has length \(L\).'
+    - 'type': 'paragraph'
+      'text': 'What is the length of \(x = 3f(t)\), \(y = 3g(t)\) for \(a \le t \le b\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '3L'
+        'feedback': 'Both derivatives are tripled, so the integrand is tripled.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'sum-not-root'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '9L'
+        'feedback': 'The factor 9 comes out of the square root as 3.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'chain-factor'
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'L + 3'
+        'feedback': 'A constant added to the coordinates would leave L; a factor multiplies it.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'chain-factor'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '6L'
+        'feedback': 'Two tripled coordinates triple the length once.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\sqrt{(3f'')^{2} + (3g'')^{2}} = 3\sqrt{(f'')^{2} + (g'')^{2}}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-arc-length-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graphs show the derivatives of the coordinates of a curve.'
+    - 'type': 'figure'
+      'src': 'figures/constant-parts.svg'
+      'sha256': '67f2abcd9fa31c634b04a8e96e834232d356f96695224c133a386ec72e0e45a9'
+      'alt': 'Graphs of x′(t) and y′(t), each constant on two intervals.'
+      'long_description': 'Graphs against t. x′(t), solid, is 3 for 0 ≤ t < 2 and 5 for 2 < t ≤ 3. y′(t), dashed, is 4 for 0 ≤ t < 2 and -12 for 2 < t ≤ 3.'
+    - 'type': 'paragraph'
+      'text': 'What is the length of the curve for \(0 \le t \le 3\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '23'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '11.705'
+        'trap': 'lost-size'
+        'feedback': 'This is the straight distance between the ends. Add the length of each piece.'
+      - 'value': '18'
+        'trap': 'chain-factor'
+        'feedback': 'This adds the two speeds 5 and 13 without the times.'
+      - 'value': '7'
+        'trap': 'sum-not-root'
+        'feedback': 'This adds the changes in x and in y, signs and all.'
+      - 'value': '31'
+        'trap': 'sum-not-root'
+        'feedback': 'This adds the sizes of the two derivatives instead of taking the root.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The speeds are 5 for 2 units of time and 13 for 1: \(10 + 13 = 23\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_arc:s09'
+  - 'id': 'bc-u9-parametric-arc-length-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graphs show the derivatives of the coordinates of a curve for \(0 \le t \le 2\).'
+    - 'type': 'figure'
+      'src': 'figures/bounded-derivatives.svg'
+      'sha256': '0c232dd49a657b815e0c56e04816f848db6f9b760e1d69a89909de37ef2c2a91'
+      'alt': 'Graphs of x′(t) and y′(t) for 0 ≤ t ≤ 2, wavy curves.'
+      'long_description': 'Graphs against t for 0 ≤ t ≤ 2. x′(t), solid, moves up and down between −3 and 3, reaching both. y′(t), dashed, moves up and down between −4 and 4, reaching both.'
+    - 'type': 'paragraph'
+      'text': 'Which statement about the length of the curve is right, with its reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is at most 10, since \(\sqrt{x''(t)^{2} + y''(t)^{2}} \le 5\) at every time and the interval has length 2.'
+        'feedback': 'The integrand is bounded by 5.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is exactly 10, since the greatest sizes 3 and 4 give a speed of 5 for 2 units of time.'
+        'feedback': 'The two greatest sizes need not occur at the same time, and each only for an instant.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'sum-not-root'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is at most 14, since \(|x''| \le 3\) and \(|y''| \le 4\), so the speed is at most \(3 + 4\).'
+        'feedback': '14 is a bound, but the speed is at most 5, which gives a smaller one. The root is taken of the squares.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'lost-size'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is 0, since each derivative is positive as often as it is negative.'
+        'feedback': 'Length counts motion in both directions.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\int_{0}^{2} \sqrt{(x'')^{2} + (y'')^{2}} \, dt \le \int_{0}^{2} 5 \, dt = 10\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-arc-length-s11'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(C\) be the curve \(x = t\), \(y = t^{2}\), \(0 \le t \le 2\).'
+    - 'type': 'paragraph'
+      'text': 'Which curve is certain to have the same length as \(C\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(x = 2u\), \(y = 4u^{2}\), \(0 \le u \le 1\)'
+        'feedback': 'With t = 2u these are the same points, each passed once.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'chain-factor'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(x = 2u\), \(y = 4u^{2}\), \(0 \le u \le 2\)'
+        'feedback': 'Now t = 2u runs to 4, so the curve goes farther.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'lost-size'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(x = t^{2}\), \(y = t^{4}\), \(0 \le t \le 2\)'
+        'feedback': 'Here x runs to 4, not 2.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'no-derivative'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(x = t\), \(y = 2t^{2}\), \(0 \le t \le 1\)'
+        'feedback': 'This is another curve: y is twice x².'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Putting \(t = 2u\) changes only how fast the points are passed.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-arc-length-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A curve is given by \(x = t^{2}\), \(y = t^{3}\) for \(-1 \le t \le 1\).'
+    - 'type': 'paragraph'
+      'text': 'What is its length?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\frac{26\sqrt{13} - 16}{27}'
+        'feedback': 'The curve has two equal halves, each the integral from 0 to 1.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'lost-size'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0'
+        'feedback': 'This takes √(t²) as t, so the two halves cancel. It is |t|.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'lost-size'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\frac{13\sqrt{13} - 8}{27}'
+        'feedback': 'This is one half of the curve.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\frac{26\sqrt{13}}{27}'
+        'feedback': 'The lower limit gives 8, which is not 0.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\int_{-1}^{1} |t|\sqrt{4 + 9t^{2}} \, dt = 2 \cdot \dfrac{13^{3/2} - 8}{27}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_arc:s12'
+  - 'id': 'bc-u9-parametric-arc-length-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A curve is given by \(x = \cos^{2} t\), \(y = \sin^{2} t\) for \(0 \le t \le \pi\).'
+    - 'type': 'paragraph'
+      'text': 'Which statement about its length is right, with its reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is \(2\sqrt{2}\): the point runs along the segment from \((1, 0)\) to \((0, 1)\) and back, and the integral counts both passes.'
+        'feedback': 'x + y = 1 throughout, and x goes from 1 to 0 and back to 1.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'lost-size'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is \(\sqrt{2}\), since every point lies on the segment \(x + y = 1\), whose ends are \((1, 0)\) and \((0, 1)\).'
+        'feedback': 'The set of points has length √2, but the curve covers it twice.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'lost-size'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is 0, since the point ends where it starts, at \((1, 0)\).'
+        'feedback': 'Returning to the start does not undo the distance.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'sum-not-root'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It is 4, since \(x\) changes by 2 and \(y\) changes by 2 in all.'
+        'feedback': 'The changes are added under a square root, not side by side.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The speed is \(\sqrt{2}\,|\sin 2t|\), whose integral from 0 to \(\pi\) is \(2\sqrt{2}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-parametric-arc-length-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A curve is given by \(x = \dfrac{t^{3}}{3} - t\), \(y = t^{2}\). Its length for \(0 \le t \le T\) is 12.'
+    - 'type': 'paragraph'
+      'text': 'What is \(T\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '3'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '3.464'
+        'trap': 'no-derivative'
+        'feedback': 'This solves T² = 12, the change in y alone.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\((x'')^{2} + (y'')^{2} = (t^{2} - 1)^{2} + 4t^{2} = (t^{2} + 1)^{2}\). So \(\dfrac{T^{3}}{3} + T = 12\), and \(T = 3\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_arc:s14'
+  - 'id': 'bc-u9-parametric-arc-length-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The curve \(x = t^{2}\), \(y = t^{3} - 3t\) is shown.'
+    - 'type': 'figure'
+      'src': 'figures/loop.svg'
+      'sha256': '3f55b83b3132678dabb7c892153fb994249c86ef31bf67e428bc124ace48dd96'
+      'alt': 'A curve that crosses itself and makes one loop.'
+      'long_description': 'The curve x = t², y = t³ − 3t. It comes from the lower right, reaches the origin, goes around one loop and crosses itself at the point (3, 0) on the x-axis.'
+    - 'type': 'paragraph'
+      'text': 'Which integral is the length of the loop alone?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\int_{-\sqrt{3}}^{\sqrt{3}} \sqrt{4t^{2} + \left(3t^{2} - 3\right)^{2}} \, dt'
+        'feedback': 'The loop starts and ends where the curve crosses itself, at t = ±√3.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'lost-size'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\int_{0}^{\sqrt{3}} \sqrt{4t^{2} + \left(3t^{2} - 3\right)^{2}} \, dt'
+        'feedback': 'This is the lower half of the loop or the upper half, not both.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\int_{-1}^{1} \sqrt{4t^{2} + \left(3t^{2} - 3\right)^{2}} \, dt'
+        'feedback': 'At t = ±1 the curve turns, but the loop goes on to the crossing point.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\int_{0}^{3} \sqrt{4t^{2} + \left(3t^{2} - 3\right)^{2}} \, dt'
+        'feedback': '3 is the x-coordinate of the crossing point, not its time.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The crossing point \((3, 0)\) is reached when \(t^{2} = 3\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
