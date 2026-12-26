@@ -354,3 +354,1316 @@ items:
         text: 'Since \(f\) is twice differentiable, \(f''\) is differentiable and therefore continuous on \([1, 4]\). The value 0 lies between \(f''(1) = -2\) and \(f''(4) = 5\), so the Intermediate Value Theorem gives a \(c\) in \((1, 4)\) with \(f''(c) = 0\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: bc-u1-ivt-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown.
+    - type: figure
+      src: figures/leap.svg
+      sha256: 551b1c1dc38a0dcc7acd8bdeb8a05fed15abb816e5950fac52ef425c5dd2cd5a
+      alt: Graph of f on 1 to 5 with a jump at x = 3.
+      long_description: 'The graph of f is made of straight segments: from (1, 1) to (3, 2), closed at its left end and open at its right end; from (3, 4) to (5, 5), closed at its left end and closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: Here \(f(1) = 1\) and \(f(5) = 5\). Which equation has no solution in \((1, 5)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(x) = 1.5\)
+        feedback: The left piece passes this height.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(x) = 3\)
+        feedback: The graph jumps from 2 to 4.
+      - id: c
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(x) = 4.5\)
+        feedback: The right piece passes this height.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f(x) = 4\)
+        feedback: The filled point gives \(f(3) = 4\).
+    explanation:
+    - type: paragraph
+      text: A function that jumps can miss values between its end values.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s15
+  - id: bc-u1-ivt-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is continuous on \([1, 4]\), with \(f(1) = 1\) and \(f(4) = 4\). Which statement could also be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(x) = 10\) for some \(x\) in \((1, 4)\).
+        feedback: The theorem says nothing against values outside the end values.
+      - id: b
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(x) = 2\) for no \(x\) in \((1, 4)\).
+        feedback: 2 lies between the end values, so it must be taken.
+      - id: c
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(x) = 3\) for no \(x\) in \((1, 4)\).
+        feedback: 3 lies between the end values, so it must be taken.
+      - id: d
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(x) = 2.5\) for no \(x\) in \((1, 4)\).
+        feedback: 2.5 lies between the end values.
+    explanation:
+    - type: paragraph
+      text: The theorem promises the values in between. It does not forbid others.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s17
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which argument shows that \(x^{5} - x - 1 = 0\) has a solution in \((1, 2)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: \(p(x) = x^{5} - x - 1\) is continuous on \([1, 2]\), being a polynomial.
+        feedback: Continuity alone does not give a zero.
+      - id: b
+        correct: false
+        trap: skipped-continuity
+        content:
+        - type: paragraph
+          text: \(p(1) < 0 < p(2)\), so the signs at the ends differ.
+        feedback: Without continuity a sign change need not give a zero.
+      - id: c
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: \(p'(x) = 5x^{4} - 1\) is positive on \([1, 2]\).
+        feedback: A rising function need not reach 0.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(p(x) = x^{5} - x - 1\) is continuous, with \(p(1) < 0 < p(2)\).
+        feedback: Continuity and opposite signs are both needed.
+    explanation:
+    - type: paragraph
+      text: \(p(1) = -1\) and \(p(2) = 29\), and a polynomial is continuous.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is continuous on \([0, 3]\) and \(f(0) = -1\). Which value of \(f(3)\) guarantees that \(f(x) = 2\) for some \(x\) in \((0, 3)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(3) = 1\)
+        feedback: 2 does not lie between \(-1\) and 1.
+      - id: b
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(3) = -4\)
+        feedback: Both ends are below 2.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(3) = 5\)
+        feedback: 2 lies between \(-1\) and 5.
+      - id: d
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(3) = 0\)
+        feedback: A sign change gives a zero, not the value 2.
+    explanation:
+    - type: paragraph
+      text: The wanted value has to lie between the two end values.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s18
+  - id: bc-u1-ivt-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is continuous on \([0, 7]\). The part of its graph between \(x = 2\) and \(x = 5\) is hidden.
+    - type: figure
+      src: figures/hidden.svg
+      sha256: 8618e502d6cc21e797fdc682c0f6e104a31182a6a79f13eec35723d0c421c315
+      alt: Graph of f shown only for x up to 2 and from 5 on.
+      long_description: 'The graph of f is made of straight segments: from (0, 1) to (2, 2), closed at its left end and closed at its right end; from (5, 6) to (7, 5), closed at its left end and closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: Which value does \(f\) certainly take at some \(x\) in \((2, 5)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: '1'
+        feedback: 1 is taken at 0, but nothing forces it between 2 and 5.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: '4'
+        feedback: It lies between \(f(2) = 2\) and \(f(5) = 6\).
+      - id: c
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: '7'
+        feedback: 7 is above both ends of the hidden part.
+      - id: d
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: '0'
+        feedback: 0 is below both ends.
+    explanation:
+    - type: paragraph
+      text: The hidden graph runs without a break from height 2 to height 6.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s19
+  - id: bc-u1-ivt-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous for all \(x\), \(\lim_{x \to -\infty} f(x) = -\infty\) and \(\lim_{x \to \infty} f(x) = \infty\). What must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(x) = 0\) for some \(x\).
+        feedback: Far left \(f\) is negative and far right positive.
+      - id: b
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: \(f\) is increasing.
+        feedback: It may go up and down on the way.
+      - id: c
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: \(f(x) = 0\) for exactly one \(x\).
+        feedback: It may cross several times.
+      - id: d
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: \(f(0) = 0\).
+        feedback: The theorem does not say where.
+    explanation:
+    - type: paragraph
+      text: Pick a point with a negative value and one with a positive value, and use the theorem between them.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([a, b]\) and \(f(a) < N < f(b)\). Which is the conclusion of the Intermediate Value Theorem?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: There is a \(c\) in \((a, b)\) with \(f'(c) = N\).
+        feedback: That concerns slopes, and needs a derivative.
+      - id: b
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: There is a \(c\) in \((a, b)\) where \(f\) is greatest.
+        feedback: That is about extreme values.
+      - id: c
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: There is exactly one \(c\) in \((a, b)\) with \(f(c) = N\).
+        feedback: There may be several.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: There is a \(c\) in \((a, b)\) with \(f(c) = N\).
+        feedback: A point where the function equals the value.
+    explanation:
+    - type: paragraph
+      text: The theorem gives at least one point with the value.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) and \(g\) are continuous. The table gives some values.
+    - type: table
+      columns:
+      - \(x\)
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      rows:
+      - - \(g(x)\)
+        - '2'
+        - '3'
+        - '1'
+        - '4'
+      - - \(f(x)\)
+        - '7'
+        - '3'
+        - '9'
+        - '5'
+    - type: paragraph
+      text: On which interval must \(f(g(x)) = 8\) have a solution?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: \((2, 3)\)
+        feedback: \(f(g(x))\) runs from 9 to \(f(1) = 7\), which does not surround 8.
+      - id: b
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: \((3, 4)\)
+        feedback: \(f(g(x))\) runs from 7 to 5.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \((1, 2)\)
+        feedback: \(f(g(1)) = f(2) = 3\) and \(f(g(2)) = f(3) = 9\).
+      - id: d
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: On none of these
+        feedback: On \((1, 2)\) the composite runs from 3 to 9.
+    explanation:
+    - type: paragraph
+      text: 'Follow the composite: inside first, then the outer function.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s22
+  - id: bc-u1-ivt-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([0, 6]\). The table gives some values. Let \(h(x) = (x - 3) f(x)\).
+    - type: table
+      columns:
+      - \(x\)
+      - '0'
+      - '2'
+      - '4'
+      - '6'
+      rows:
+      - - \(f(x)\)
+        - '5'
+        - '-1'
+        - '-2'
+        - '4'
+    - type: paragraph
+      text: What is the least number of zeros that \(h\) can have on \([0, 6]\)?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '2'
+        feedback: These are the zeros of \(f\). The factor \(x - 3\) adds one.
+        trap: wrong-level
+      - value: '1'
+        feedback: \(f\) changes sign twice, between 0 and 2 and between 4 and 6.
+    explanation:
+    - type: paragraph
+      text: \(f\) has a zero in \((0, 2)\) and in \((4, 6)\), and \(h(3) = 0\) besides.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s23
+  - id: bc-u1-ivt-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Two swimmers start a race together. \(p(t)\) and \(q(t)\) are their distances, continuous in \(t\). At \(t = 1\) swimmer P leads, and at \(t = 2\) swimmer Q leads. Which argument shows that they were level at some time in between?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(p - q\) is continuous, positive at 1 and negative at 2, so it is 0 in between.
+        feedback: The theorem is used on the difference.
+      - id: b
+        correct: false
+        trap: skipped-continuity
+        content:
+        - type: paragraph
+          text: \(p\) and \(q\) are continuous and increasing, so their graphs must cross.
+        feedback: Two increasing graphs need not cross; the change of leader is what counts.
+      - id: c
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: \(p(1) > q(1)\) and \(p(2) < q(2)\), so they are equal at \(t = 1.5\).
+        feedback: The theorem does not say at which time.
+      - id: d
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: \(p'\) and \(q'\) differ somewhere, so the swimmers were level.
+        feedback: Different speeds give no equal positions.
+    explanation:
+    - type: paragraph
+      text: A sign change of a continuous difference gives a zero.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([0, 9]\), takes only integer values, and \(f(0) = 2\). What must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: skipped-continuity
+        content:
+        - type: paragraph
+          text: \(f\) can take 3 somewhere, after a short rise.
+        feedback: A rise from 2 to 3 passes 2.5, which is not an integer.
+      - id: b
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: \(f(9) = 9\)
+        feedback: Nothing lets \(f\) move at all.
+      - id: c
+        correct: false
+        trap: skipped-continuity
+        content:
+        - type: paragraph
+          text: \(f(9)\) can be any integer.
+        feedback: A change would need values in between.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(9) = 2\)
+        feedback: To reach another integer it would have to pass the values between.
+    explanation:
+    - type: paragraph
+      text: Between two integers lie numbers that are not integers, and the theorem would force them.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous, \(f(1) < 0 < f(2)\), \(f(1.5) < 0\) and \(f(1.75) > 0\). The shortest interval between these points that must hold a zero has which left end?
+    answer:
+      kind: numeric
+      accept:
+      - '1.5'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        feedback: \(f(1.5)\) is still negative, so the sign changes later.
+        trap: wrong-level
+      - value: '1.75'
+        feedback: 'There \(f\) is already positive: that is the right end.'
+      - value: '1.25'
+        feedback: Only the listed points are known.
+        trap: more-than-promised
+    explanation:
+    - type: paragraph
+      text: The sign changes between 1.5 and 1.75.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([0, 4]\), with the values in the table.
+    - type: table
+      columns:
+      - \(x\)
+      - '0'
+      - '2'
+      - '4'
+      rows:
+      - - \(f(x)\)
+        - '1'
+        - '8'
+        - '3'
+    - type: paragraph
+      text: For how many integers \(k\) does the theorem guarantee at least two solutions of \(f(x) = k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '6'
+        feedback: These are the integers between \(f(0)\) and \(f(2)\). The value must also be passed on the way down.
+        trap: outside-range
+      - value: '2'
+        feedback: 'The overlap runs from 3 to 8: count 4, 5, 6, 7.'
+    explanation:
+    - type: paragraph
+      text: '\(k\) must lie strictly between 1 and 8 and between 3 and 8: \(k = 4, 5, 6, 7\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s27
+  - id: bc-u1-ivt-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \((0, 1)\), is close to \(-5\) near 0 and close to 5 near 1, but nothing is said about \(f(0)\) and \(f(1)\). Why can the theorem not be used on \([0, 1]\) as it stands?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: It needs continuity on the closed interval, ends included.
+        feedback: Nothing is known at the ends themselves.
+      - id: b
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: It needs a derivative, which is not given.
+        feedback: No derivative is needed.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: It needs \(f(0) = -f(1)\).
+        feedback: Any two end values will do.
+      - id: d
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: It needs \(f\) to be increasing.
+        feedback: It need not be.
+    explanation:
+    - type: paragraph
+      text: A closed inner interval near the ends would still do, but not \([0, 1]\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown.
+    - type: figure
+      src: figures/still.svg
+      sha256: e79cb9704362e19fc51e85fe4cc37a99bcf3f8208d57f4dc9cce16f1a4738275
+      alt: Graph of f with a jump at x = 2.
+      long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 3), closed at its left end and open at its right end; from (2, 1) to (4, 4), closed at its left end and closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: \(f\) is not continuous on \([0, 4]\), yet \(f(x) = 2\) has a solution there. Why is this no contradiction with the theorem?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: The theorem forbids solutions for functions with a jump.
+        feedback: It forbids nothing.
+      - id: b
+        correct: false
+        trap: skipped-continuity
+        content:
+        - type: paragraph
+          text: The function is continuous where the solution lies, so the theorem was used on all of \([0, 4]\).
+        feedback: The theorem on all of \([0, 4]\) needs continuity on all of it.
+      - id: c
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: The value 2 is not between \(f(0)\) and \(f(4)\).
+        feedback: 'It is: \(f(0) = 0\) and \(f(4) = 4\).'
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: The theorem says nothing about a function that is not continuous.
+        feedback: Without its condition it neither promises nor forbids.
+    explanation:
+    - type: paragraph
+      text: A theorem with a condition is silent when the condition fails.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([0, 4]\), \(f(0) = f(4) = 0\) and \(f(2) = 5\). Which statement must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: \(f(c) = f(c + 3)\) for some \(c\) in \((0, 1)\).
+        feedback: \(f(x + 3) - f(x)\) need not change sign, since \(f(1)\) and \(f(3)\) are free.
+      - id: b
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(f(c) = 6\) for some \(c\) in \((0, 4)\).
+        feedback: Nothing forces a value above 5.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(c) = f(c + 2)\) for some \(c\) in \((0, 2)\).
+        feedback: \(f(x + 2) - f(x)\) is 5 at 0 and \(-5\) at 2.
+      - id: d
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: \(f(c) = 0\) for some \(c\) in \((0, 4)\).
+        feedback: The zeros at the ends may be the only ones.
+    explanation:
+    - type: paragraph
+      text: Let \(h(x) = f(x + 2) - f(x)\) on \([0, 2]\). \(h(0) = 5\) and \(h(2) = -5\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([0, 8]\). The table gives some values.
+    - type: table
+      columns:
+      - \(x\)
+      - '0'
+      - '2'
+      - '4'
+      - '6'
+      - '8'
+      rows:
+      - - \(f(x)\)
+        - '3'
+        - '-3'
+        - '1'
+        - '4'
+        - '-4'
+    - type: paragraph
+      text: At the least, at how many values of \(x\) is \(f(x)\) equal to \(2\) or to the opposite of \(2\)?
+    answer:
+      kind: numeric
+      accept:
+      - '6'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '3'
+        feedback: These are the solutions of \(f(x) = 2\) alone. \(f(x) = -2\) counts too.
+        trap: wrong-level
+      - value: '4'
+        feedback: Follow both levels through every gap of the table.
+    explanation:
+    - type: paragraph
+      text: \(f = 2\) is crossed in \((0,2)\), \((4,6)\), \((6,8)\), and \(f = -2\) in \((0,2)\), \((2,4)\), \((6,8)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s31
+  - id: bc-u1-ivt-s32
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous and its only zeros are at \(x = -2\), 1 and 4. Also \(f(0) = -3\), \(f(2) = 5\) and \(f(5) = 1\). How many of \(f(-1)\), \(f(3)\) and \(f(4.5)\) are positive?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        feedback: The sign need not alternate. It is fixed between two zeros next to each other.
+        trap: more-than-promised
+      - value: '3'
+        feedback: \(f(-1)\) has the sign of \(f(0)\), which is negative.
+    explanation:
+    - type: paragraph
+      text: 'Between zeros the sign cannot change: \(f(-1) < 0\), \(f(3) > 0\) and \(f(4.5) > 0\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s32
+  - id: bc-u1-ivt-s33
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous, \(f(1) = 2\) and \(f(4) = 36\). For how many integers \(k\) does the theorem guarantee a solution of \(f(x) = kx\) in \((1, 4)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '6'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '33'
+        feedback: These are the integers between \(f(1)\) and \(f(4)\). The right side \(kx\) changes with \(x\).
+        trap: wrong-level
+      - value: '7'
+        feedback: At \(k = 2\) and \(k = 9\) the solution is at an end, not inside.
+        trap: outside-range
+    explanation:
+    - type: paragraph
+      text: '\(f(x) - kx\) is \(2 - k\) at 1 and \(36 - 4k\) at 4: opposite signs for \(2 < k < 9\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s33
+  - id: bc-u1-ivt-s34
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([0, \infty)\), \(f(0) = 10\) and \(\lim_{x \to \infty} f(x) = 2\). For how many integers \(k\) is a solution of \(f(x) = k\) with \(x \ge 0\) guaranteed?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '7'
+        feedback: 10 itself is taken, at \(x = 0\).
+        trap: outside-range
+      - value: '9'
+        feedback: 2 is only approached and may never be taken.
+        trap: more-than-promised
+    explanation:
+    - type: paragraph
+      text: \(f\) takes 10 and comes as close to 2 as wanted, so it takes \(3, \ldots, 10\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s34
+  - id: bc-u1-ivt-s35
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([0, 6]\), with \(f(0) = 0\), \(f(3) = 2\) and \(f(6) = 0\). Which further pair of values guarantees at least three solutions of \(f(x) = 1\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: \(f(2) = 3\) and \(f(4) = 3\)
+        feedback: The values go up past 1 once and down past 1 once.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(2) = 0\) and \(f(4) = 3\)
+        feedback: The values pass 1 four times.
+      - id: c
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: \(f(1) = 0\) and \(f(5) = 0\)
+        feedback: Still only one rise and one fall past 1.
+      - id: d
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: \(f(1) = 1.5\) and \(f(5) = 3\)
+        feedback: Again one rise and one fall past 1.
+    explanation:
+    - type: paragraph
+      text: With \(f(2) = 0\) the list 0, 0, 2, 3, 0 crosses 1 between 0 and 3 several times.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-ivt-s36
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) and \(g\) are continuous. Let \(h(x) = f(g(x)) - 6\).
+    - type: table
+      columns:
+      - \(x\)
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      rows:
+      - - \(g(x)\)
+        - '3'
+        - '4'
+        - '1'
+        - '2'
+      - - \(f(x)\)
+        - '10'
+        - '4'
+        - '8'
+        - '-2'
+    - type: paragraph
+      text: Must \(h\) take the value \(-5\) at some \(x\) in \((1, 3)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Yes, because \(h(1) = 2\) and \(h(2) = -8\).
+        feedback: \(h(1) = f(3) - 6\) and \(h(2) = f(4) - 6\).
+      - id: b
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: No, because \(h(1) = 2\) and \(h(3) = 4\).
+        feedback: The ends of a smaller interval inside \((1, 3)\) can be used.
+      - id: c
+        correct: false
+        trap: wrong-level
+        content:
+        - type: paragraph
+          text: Yes, because \(f(1) = 10\) and \(f(3) = 8\).
+        feedback: These are values of \(f\), and \(h\) uses \(f(g(x))\).
+      - id: d
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: No, because no value of \(f(x) - 6\) in the table is \(-5\).
+        feedback: The theorem gives values between table entries.
+    explanation:
+    - type: paragraph
+      text: \(h(1) = 2\) and \(h(2) = -8\), and \(-5\) lies between them. \(h\) is continuous.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s36
+  - id: bc-u1-ivt-s37
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A tank is filled and drained. The amount of water \(W(t)\) is continuous. The table gives some readings.
+    - type: table
+      columns:
+      - \(t\) (minutes)
+      - '0'
+      - '4'
+      - '9'
+      - '15'
+      rows:
+      - - \(W(t)\) (liters)
+        - '20'
+        - '65'
+        - '38'
+        - '44'
+    - type: paragraph
+      text: Must there be a time when the tank held 50 liters?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: No, since no reading is 50 liters.
+        feedback: The theorem gives times between readings.
+      - id: b
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: No, since 50 is not between \(W(0) = 20\) and \(W(15) = 44\).
+        feedback: Any two readings can serve as ends.
+      - id: c
+        correct: false
+        trap: more-than-promised
+        content:
+        - type: paragraph
+          text: Yes, and it happened at exactly one time.
+        feedback: There are at least two such times here, and the theorem never says exactly one.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: Yes, since \(W\) is continuous and 50 lies between two of the readings.
+        feedback: \(W(0) = 20 < 50 < 65 = W(4)\).
+    explanation:
+    - type: paragraph
+      text: Use the theorem on \([0, 4]\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s37
+  - id: bc-u1-ivt-s38
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The velocity \(v(t)\), in meters per second, of a cart is continuous. The table gives some values.
+    - type: table
+      columns:
+      - \(t\)
+      - '0'
+      - '3'
+      - '5'
+      - '8'
+      rows:
+      - - \(v(t)\)
+        - '4'
+        - '-9'
+        - '-2'
+        - '6'
+    - type: paragraph
+      text: What is the least number of times at which the speed of the cart must equal 5 meters per second?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        feedback: 'Speed is the size of the velocity: \(-5\) counts as well as 5.'
+        trap: wrong-level
+      - value: '2'
+        feedback: Check \(v = 5\) and \(v = -5\) in every gap of the table.
+    explanation:
+    - type: paragraph
+      text: \(v = -5\) is passed in \((0, 3)\) and \((3, 5)\), and \(v = 5\) in \((5, 8)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s38
+  - id: bc-u1-ivt-s39
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous. The table gives some values.
+    - type: table
+      columns:
+      - \(x\)
+      - '1'
+      - '4'
+      - '5'
+      - '9'
+      - '12'
+      - '20'
+      rows:
+      - - \(f(x)\)
+        - '-7'
+        - '-3'
+        - '-1'
+        - '6'
+        - '2'
+        - '-8'
+    - type: paragraph
+      text: What is the length of the shortest interval between table points on which a solution of \(f(x) = 0\) is guaranteed?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '8'
+        feedback: This is \((12, 20)\). There is a shorter gap with a change of sign.
+      - value: '1'
+        feedback: Between 4 and 5 both values are negative.
+        trap: outside-range
+    explanation:
+    - type: paragraph
+      text: The sign changes on \((5, 9)\), length 4, and on \((12, 20)\), length 8.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u1_ivt:s39
+  - id: bc-u1-ivt-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is continuous on \([1, 3]\) with \(f(1) = -3\) and \(f(3) = 2\), and \(g(x) = f(x)^{2}\). Which is guaranteed for some \(x\) in \((1, 3)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(g(x) = 1\)
+        feedback: \(f\) takes \(-1\), since \(-3 < -1 < 2\).
+      - id: b
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(g(x) = 10\)
+        feedback: \(f\) need not leave \([-3, 2]\).
+      - id: c
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(g(x) = -1\)
+        feedback: A square is never negative.
+      - id: d
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: \(g(x) = 16\)
+        feedback: That needs \(f = \pm 4\).
+    explanation:
+    - type: paragraph
+      text: \(g(1) = 9\) and \(g(3) = 4\), but \(f\) passes every value from \(-3\) to 2, so \(g\) passes every value from 0 to 9.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
