@@ -562,7 +562,7 @@ items:
     long_description: The graph of f is level at height 1 from x = 0 to a hollow point at (2, 1), then level at height 4 from a filled point at (2, 4) to (4, 4).
     caption: The graph of f.
   - type: paragraph
-    text: The graph of \(f\) is shown for \(0 \le x \le 4\). The average value of \(f\) on \([0, 4]\) is \(\frac{5}{2}\), yet \(f(x)\) is never \(\frac{5}{2}\). Which explains why this can happen?
+    text: The graph of \(f\) is shown for \(0 \le x \le 4\). The average value of \(f\) on \([0, 4]\) is \(\frac{5}{2}\), yet \(f(x)\) is never \(\frac{5}{2}\). What lets \(f\) miss its average value?
   answer:
     kind: choice
     order: shuffle
