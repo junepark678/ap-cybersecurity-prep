@@ -5,6 +5,8 @@
 
 from __future__ import annotations
 
+import re
+
 from apcy.trainer.templates.bc._q622 import Fraction, answer, bisect, d, frac, graph_value, graphs, mpmath, need, options_where, page, points, row, slope_at
 
 
@@ -64,30 +66,29 @@ def _s08(q) -> str:
 
 
 def _s09(q) -> str:
-    c, a, r = page(
+    g, = page(
         q,
-        r"Let\ \\\(f\(x\)\ =\ x\^\{2\}\ \-\ (.+?)x\\\)\.\ For\ which\ \\\(b\ >\ (.+?)\\\)\ is\ the\ average\ rate\ of\ change\ of\ \\\(f\\\)\ on\ \\\(\[1,\ b\]\\\)\ equal\ to\ (.+?)\?",
+        r"The\ graph\ of\ \\\(f\\\)\ and\ a\ secant\ line,\ dashed,\ are\ shown\.",
+        r"FIGURE (.*)",
+        r"At\ which\ marked\ point,\ judging\ by\ the\ graph,\ is\ the\ tangent\ line\ parallel\ to\ the\ secant\ line\?",
     )
-    return answer(
-        q,
-        frac(
-            bisect(
-                lambda b: (
-                    (b * b - int(c) * b) - (int(a) ** 2 - int(c) * int(a)) - int(r) * (b - int(a))
-                ),
-                int(c),
-                3 * int(c),
-            )
-        ),
-    )
+    marks = {n: float(x) for n, x in re.findall(r"([A-D])\((\d(?:\.\d+)?), ", g)}
+    need(len(marks) == 4)
+    best = min(marks, key=lambda n: abs(marks[n] ** 2 / 12 - 1))
+    need(abs(marks[best] ** 2 / 12 - 1) < 0.01)
+    
+    def good(name: str) -> bool:
+        return name == best
+    
+    return answer(q, options_where(q, good))
 
 
 def _s11(q) -> str:
-    v, m, r, e = page(
+    a,b,c = page(
         q,
-        r"A\ parabola\ is\ the\ graph\ of\ \\\(f\\\)\.\ At\ \\\(x\ =\ 1\\\)\ its\ height\ is\ (.+?),\ and\ at\ \\\(x\ =\ (.+?)\\\)\ its\ slope\ is\ (.+?)\.\ What\ is\ \\\(f\((.+?)\)\\\)\?",
+        r"A\ parabola\ is\ the\ graph\ of\ \\\(f\\\),\ with\ \\\(f\(1\)\ =\ (.+?)\\\),\ \\\(f\(7\)\ =\ (.+?)\\\)\ and\ \\\(f'\(1\)\ =\ (.+?)\\\)\.\ What\ is\ \\\(f'\(7\)\\\)\?",
     )
-    return answer(q, str(int(v) + int(r) * (int(e) - 1)) if 2 * int(m) == int(e) + 1 else "no")
+    return answer(q, str(Fraction(2 * (int(b) - int(a)), 6) - int(c)))
 
 
 def _s12(q) -> str:
@@ -135,14 +136,4 @@ def _s15(q) -> str:
     return answer(q, frac(d(lambda t: t * (int(a) * t + int(b)), int(c))))
 
 
-CHECKS = {
-    "s05": _s05,
-    "s07": _s07,
-    "s08": _s08,
-    "s09": _s09,
-    "s11": _s11,
-    "s12": _s12,
-    "s13": _s13,
-    "s14": _s14,
-    "s15": _s15,
-}
+CHECKS = {"s05": _s05, "s07": _s07, "s08": _s08, "s09": _s09, "s11": _s11, "s12": _s12, "s13": _s13, "s14": _s14, "s15": _s15}

@@ -53,6 +53,10 @@ more:
     - type: paragraph
       text: \(f(1 + h) = 5(1 + h)^{2}\) and \(f(1) = 5\). So the third choice.
     why: The square stays on the whole input.
+  - do:
+    - type: paragraph
+      text: The first choice leaves \(f(1) = 5\) out of the top, the second squares \(h\) alone and subtracts 5 for the wrong value, and the fourth drops the square.
+    why: The quotient needs both values of the right function.
   answer:
   - type: paragraph
     text: The third choice.
@@ -77,54 +81,66 @@ more:
     - type: paragraph
       text: That derivative is \(\frac{1}{x}\). So the fourth choice.
     why: Evaluate it at \(e\).
+  - do:
+    - type: paragraph
+      text: \(1\) is the value \(\ln e\), \(0\) takes the top for 0 without the bottom, and \(e\) takes the slope of \(e^{x}\).
+    why: Differentiate \(\ln x\), then put in \(e\).
   answer:
   - type: paragraph
     text: The fourth choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: \(f(4) = 1\) and \(f'(4) = 6\). What is \(\lim_{x \to 4} \frac{f(x)^{3} - 1}{x - 4}\)?
+    text: \(f\) is continuous at \(0\), and nothing is said about its derivative. \(g(x) = x f(x)\). What is \(g'(0)\)?
   - type: paragraph
-    text: 1. 18
+    text: 1. \(f(0)\)
   - type: paragraph
-    text: 2. 6
+    text: 2. \(f'(0)\)
   - type: paragraph
-    text: 3. 3
+    text: 3. \(0\)
   - type: paragraph
-    text: 4. 216
+    text: 4. It need not exist.
   steps:
   - do:
     - type: paragraph
-      text: This is the derivative of \(f(x)^{3}\) at 4, since \(f(4)^{3} = 1\).
-    why: Recognize the function.
+      text: By the definition, \(g'(0) = \lim_{h \to 0} \frac{h f(h) - 0}{h}\).
+    why: The product rule needs \(f'\), which is not given.
   - do:
     - type: paragraph
-      text: It is \(3 f(4)^{2} f'(4) = 18\). So the first choice.
-    why: The outer power and the inner derivative.
+      text: This is \(\lim_{h \to 0} f(h) = f(0)\), the first choice.
+    why: Continuity is all that is needed.
+  - do:
+    - type: paragraph
+      text: \(f'(0)\) applies a rule that is not allowed here, \(0\) reads \(x f(x)\) at 0 as the slope, and the last choice expects that without \(f'(0)\) nothing can be said.
+    why: The definition still works.
   answer:
   - type: paragraph
     text: The first choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: What is \(\lim_{h \to 0} \frac{\sin\left(\frac{\pi}{3} + 2h\right) - \sin\left(\frac{\pi}{3}\right)}{h}\)?
+    text: For one constant \(c\), \(\lim_{h \to 0} \frac{(2 + h)^{3} - c}{h}\) is a finite number. Which gives \(c\) and that limit?
   - type: paragraph
-    text: 1. \(\frac{1}{2}\)
+    text: 1. \(c = 8\), and the limit is \(0\).
   - type: paragraph
-    text: 2. 1
+    text: 2. \(c = 8\), and the limit is \(12\).
   - type: paragraph
-    text: 3. \(\sqrt{3}\)
+    text: 3. \(c = 2\), and the limit is \(12\).
   - type: paragraph
-    text: 4. 0
+    text: 4. \(c = 0\), and the limit is \(12\).
   steps:
   - do:
     - type: paragraph
-      text: With \(k = 2h\), this is twice the quotient for \(\sin\) at \(\frac{\pi}{3}\).
-    why: Match the step to the bottom.
+      text: 'The bottom goes to \(0\), so the top must go to \(0\) too: \(c = 2^{3} = 8\).'
+    why: Otherwise the quotient would grow without bound.
   - do:
     - type: paragraph
-      text: \(2 \cos \frac{\pi}{3} = 1\). So the second choice.
-    why: Do not drop the factor 2.
+      text: Then the limit is the derivative of \(x^{3}\) at \(2\), \(3 \cdot 2^{2} = 12\), the second choice.
+    why: The quotient is now a difference quotient.
+  - do:
+    - type: paragraph
+      text: A limit of \(0\) takes the form \(\frac{0}{0}\) for 0, \(c = 2\) takes the input for the value, and with \(c = 0\) the top goes to 8.
+    why: Subtract the value of the function at 2.
   answer:
   - type: paragraph
     text: The second choice.

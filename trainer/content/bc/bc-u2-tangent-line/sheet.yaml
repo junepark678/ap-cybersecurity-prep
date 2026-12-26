@@ -53,78 +53,94 @@ more:
     - type: paragraph
       text: Put them into the point-slope form. So the second choice.
     why: Each number has its place.
+  - do:
+    - type: paragraph
+      text: The first choice swaps the two coordinates of the point, the third loses \(x - 5\), and the fourth swaps value and slope.
+    why: Each number has one place in the form.
   answer:
   - type: paragraph
     text: The second choice.
 - level: medium
   prompt:
   - type: paragraph
-    text: Which line is perpendicular to \(y = \ln x\) at \(x = 1\)?
+    text: At which points of \(y = x^{3}\) is the tangent line parallel to \(y = 3x + 1\)?
   - type: paragraph
-    text: 1. \(y = x - 1\)
+    text: 1. \((1, 1)\) only
   - type: paragraph
-    text: 2. \(y = -x\)
+    text: 2. \((1, 4)\)
   - type: paragraph
-    text: 3. \(y = -x + 1\)
+    text: 3. \((1, 1)\) and \((-1, -1)\)
   - type: paragraph
-    text: 4. \(y = x + 1\)
+    text: 4. \((\sqrt{3}, 3\sqrt{3})\)
   steps:
   - do:
     - type: paragraph
-      text: The slope of the curve at 1 is 1, so the normal has slope \(-1\).
-    why: Take the negative reciprocal.
+      text: The slope is \(3x^{2}\), and parallel lines have slope \(3\).
+    why: Set the derivative equal to the slope.
   - do:
     - type: paragraph
-      text: It passes through \((1, 0)\). So the third choice.
-    why: Use the point on the curve.
+      text: \(x^{2} = 1\) gives \(x = \pm 1\), so the points are \((1, 1)\) and \((-1, -1)\), the third choice.
+    why: A square has two roots.
+  - do:
+    - type: paragraph
+      text: \((1, 1)\) only drops the negative root, \((1, 4)\) is the point of the given line, not of the curve, and \((\sqrt{3}, 3\sqrt{3})\) takes the slope \(x^{2}\).
+    why: The point must lie on the curve.
   answer:
   - type: paragraph
     text: The third choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: For which \(c\) is \(y = 4x + c\) tangent to \(y = x^{2} + 6\)?
+    text: The line perpendicular to \(y = x^{2}\) at which point passes through \((3, 0)\)?
   - type: paragraph
-    text: 1. 6
+    text: 1. \((6, 36)\)
   - type: paragraph
-    text: 2. \(-2\)
+    text: 2. \(\left(\frac{3}{2}, \frac{9}{4}\right)\)
   - type: paragraph
-    text: 3. 10
+    text: 3. \((0, 0)\)
   - type: paragraph
-    text: 4. 2
+    text: 4. \((1, 1)\)
   steps:
   - do:
     - type: paragraph
-      text: The slope \(2x = 4\) gives \(x = 2\).
-    why: Find where the slopes agree.
+      text: At \((a, a^{2})\) the perpendicular has slope \(-\frac{1}{2a}\).
+    why: Take the negative reciprocal of \(2a\).
   - do:
     - type: paragraph
-      text: There \(y = 10\), so \(c = 10 - 8 = 2\). So the fourth choice.
-    why: The point is on both.
+      text: 'Through \((3, 0)\): \(-a^{2} = -\frac{3 - a}{2a}\), so \(2a^{3} + a - 3 = 0\) and \(a = 1\), the fourth choice.'
+    why: Only one real root.
+  - do:
+    - type: paragraph
+      text: \((6, 36)\) uses the tangent slope \(2a\), \((\frac{3}{2}, \frac{9}{4})\) halves the 3, and at \((0, 0)\) the perpendicular is the \(y\)-axis, which misses \((3, 0)\).
+    why: Use the slope of the perpendicular, not of the tangent.
   answer:
   - type: paragraph
     text: The fourth choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: The tangent line to \(f\) at 3 passes through \((5, 9)\), and \(f(3) = 1\). What is \(f'(3)\)?
+    text: For which number \(m\) is the line \(y = mx\) tangent to \(y = e^{x}\)?
   - type: paragraph
-    text: 1. 4
+    text: 1. \(m = e\)
   - type: paragraph
-    text: 2. \(\frac{9}{5}\)
+    text: 2. \(m = 1\)
   - type: paragraph
-    text: 3. 8
+    text: 3. \(m = \frac{1}{e}\)
   - type: paragraph
-    text: 4. 2
+    text: 4. \(m = e^{2}\)
   steps:
   - do:
     - type: paragraph
-      text: The line passes through \((3, 1)\) and \((5, 9)\).
-    why: The point of tangency is on the line.
+      text: 'At \(x = a\) the line must have slope \(e^{a} = m\) and pass through \((a, e^{a})\): \(e^{a} = m a\).'
+    why: Two facts about one point.
   - do:
     - type: paragraph
-      text: Its slope is \(\frac{8}{2} = 4\). So the first choice.
-    why: Rise over run.
+      text: So \(e^{a} = e^{a} a\), giving \(a = 1\) and \(m = e\), the first choice.
+    why: The point of contact is not at 0.
+  - do:
+    - type: paragraph
+      text: \(m = 1\) is the slope at \(x = 0\), where the line \(y = x\) does not touch the curve, and \(\frac{1}{e}\) and \(e^{2}\) give slopes whose points do not lie on the line.
+    why: A slope alone does not make a tangent.
   answer:
   - type: paragraph
     text: The first choice.

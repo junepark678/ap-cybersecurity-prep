@@ -539,9 +539,23 @@ def _s33(q) -> str:
     f, g = function_of_x(one), function_of_x(two)
     count = 0
     with mpmath.workdps(60):
-        for k in range(-200, 201):
-            left, right = _slopes(lambda x: max(f(x), g(x)), mpmath.mpf(k) / 10)
-            count += abs(left - right) > CLOSE
+        last = None  # the latest point where the two differ, and which is larger there
+        for k in range(-2001, 2002):
+            x = mpmath.mpf(k) / 100
+            sign = mpmath.sign(f(x) - g(x))
+            if sign == 0:
+                continue
+            if last and sign != last[1]:
+                low, high = last[0], x
+                for _ in range(200):
+                    middle = (low + high) / 2
+                    if mpmath.sign(f(middle) - g(middle)) == last[1]:
+                        low = middle
+                    else:
+                        high = middle
+                left, right = _slopes(lambda t: max(f(t), g(t)), (low + high) / 2)
+                count += abs(left - right) > CLOSE
+            last = (x, sign)
     return str(count)
 
 

@@ -554,8 +554,8 @@ items:
       hook: bc._q622_u2_basic_rules:s14
   - id: bc-u2-basic-rules-s15
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null

@@ -571,8 +571,8 @@ items:
     hook: bc._q622_u2_tangent_line:s12
 - id: bc-u2-tangent-line-s13
   rev: 1
-  difficulty: hard
-  est_seconds: 100
+  difficulty: medium
+  est_seconds: 75
   tags:
     lo: []
     code: null
@@ -645,23 +645,49 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: \(P\) is the point \((2, -5)\), below the parabola \(y = x^{2}\). What is the sum of the slopes of the two tangent lines through \(P\)?
+    text: The graph of \(f\) is a parabola.
+  - type: figure
+    src: figures/two-tangents.svg
+    sha256: 4ffa5ddd04d1b197e45203937140b47a87239ab6316d6f7ce93d2c458b1b3d02
+    alt: Graph of f, a parabola, and four marked points.
+    long_description: 'The graph of f is a parabola with lowest point (2, −1) that passes through (0, 3) and (4, 3). Four points are marked: P(2, 1), Q(4, 3), R(5, 4) and S(1, 2).'
+    caption: The graph of f.
+  - type: paragraph
+    text: Through which marked point do exactly two tangent lines of the graph pass?
   answer:
-    kind: numeric
-    accept:
-    - '8'
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '4'
-      feedback: This is the sum of the points of tangency, \(-1\) and \(5\), not of the slopes.
-      trap: wrong-slope
-    - value: '-20'
-      feedback: This is the product of the two slopes.
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-point
+      content:
+      - type: paragraph
+        text: \(P\)
+      feedback: \(P\) is inside the bowl. Every tangent line stays below the curve there, so none reaches \(P\).
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(R\)
+      feedback: \(R\) is outside the bowl, so two tangent lines reach it, one touching each side.
+    - id: c
+      correct: false
+      trap: wrong-point
+      content:
+      - type: paragraph
+        text: \(Q\)
+      feedback: \(Q\) lies on the curve. Only the tangent at \(Q\) itself passes through it.
+    - id: d
+      correct: false
+      trap: wrong-point
+      content:
+      - type: paragraph
+        text: \(S\)
+      feedback: \(S\) is inside the bowl too, above the curve, so no tangent line reaches it.
   explanation:
   - type: paragraph
-    text: The tangent at \(a\) passes through \((2, -5)\) when \(a^{2} - 4a - 5 = 0\), so \(a = -1\) or \(5\). The slopes \(-2\) and \(10\) add to 8.
+    text: A tangent line of this parabola stays on or below the curve. So a point above the curve, inside the bowl, lies on none, a point on the curve on one, and a point outside the bowl on two. Only \(R\) is outside.
   origin:
     kind: authored
     author: sonnet-5.6

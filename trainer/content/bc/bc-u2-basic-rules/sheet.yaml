@@ -37,24 +37,28 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: What is \(f'(x)\) for \(f(x) = \frac{6}{x^{3}}\)?
+    text: What is \(f'(x)\) for \(f(x) = \frac{x^{3} + 2}{x}\)?
   - type: paragraph
-    text: 1. \(-\frac{18}{x^{4}}\)
+    text: 1. \(2x - \frac{2}{x^{2}}\)
   - type: paragraph
-    text: 2. \(\frac{6}{3x^{2}}\)
+    text: 2. \(3x^{2}\)
   - type: paragraph
-    text: 3. \(-\frac{18}{x^{2}}\)
+    text: 3. \(2x + \frac{2}{x^{2}}\)
   - type: paragraph
-    text: 4. \(\frac{18}{x^{4}}\)
+    text: 4. \(x^{2} + \frac{2}{x}\)
   steps:
   - do:
     - type: paragraph
-      text: Write \(f(x) = 6x^{-3}\).
-    why: Make the power visible.
+      text: 'Divide first: \(f(x) = x^{2} + 2x^{-1}\).'
+    why: A quotient by one power of \(x\) splits into terms.
   - do:
     - type: paragraph
-      text: Then \(f' = -18x^{-4}\). So the first choice.
-    why: The exponent goes down by 1.
+      text: Then \(f'(x) = 2x - 2x^{-2}\), the first choice.
+    why: Differentiate term by term.
+  - do:
+    - type: paragraph
+      text: \(3x^{2}\) differentiates top and bottom apart, the sign \(+\) loses the minus from the power \(-1\), and \(x^{2} + \frac{2}{x}\) is \(f\) itself.
+    why: Rewrite, then differentiate.
   answer:
   - type: paragraph
     text: The first choice.
@@ -79,30 +83,38 @@ more:
     - type: paragraph
       text: The derivative is \(\frac{\sqrt{5}}{2 \sqrt{x}}\). So the second choice.
     why: The constant stays.
+  - do:
+    - type: paragraph
+      text: \(\frac{5}{2\sqrt{x}}\) keeps 5 outside the root, \(\frac{1}{2\sqrt{5x}}\) forgets the coefficient of \(x\), and \(\sqrt{5}\) drops the root.
+    why: The constant \(\sqrt{5}\) stays with the derivative of \(\sqrt{x}\).
   answer:
   - type: paragraph
     text: The second choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: \(f(x) = a \ln x + b x^{2}\) with \(f'(1) = 8\) and \(f'(2) = 10\). What is \(a\)?
+    text: At which \(x\) in \((0, 2\pi)\) does \(\sin x + \cos x\) have derivative \(0\)?
   - type: paragraph
-    text: 1. 2
+    text: 1. \(x = \frac{3\pi}{4}\) and \(\frac{7\pi}{4}\)
   - type: paragraph
-    text: 2. 6
+    text: 2. \(x = \frac{\pi}{4}\) only
   - type: paragraph
-    text: 3. 4
+    text: 3. \(x = \frac{\pi}{4}\) and \(\frac{5\pi}{4}\)
   - type: paragraph
-    text: 4. 8
+    text: 4. \(x = \frac{\pi}{2}\) and \(\frac{3\pi}{2}\)
   steps:
   - do:
     - type: paragraph
-      text: \(f'(x) = \frac{a}{x} + 2bx\), so \(a + 2b = 8\) and \(\frac{a}{2} + 4b = 10\).
-    why: Each fact is an equation.
+      text: The derivative is \(\cos x - \sin x\).
+    why: The derivative of \(\cos x\) is \(-\sin x\).
   - do:
     - type: paragraph
-      text: Twice the first minus the second gives \(\frac{3}{2} a = 6\). So the third choice.
-    why: Solve the pair.
+      text: It is \(0\) where \(\sin x = \cos x\), at \(\frac{\pi}{4}\) and \(\frac{5\pi}{4}\), the third choice.
+    why: Sine and cosine agree in two quadrants.
+  - do:
+    - type: paragraph
+      text: \(\frac{3\pi}{4}\) and \(\frac{7\pi}{4}\) solve \(\sin x = -\cos x\), which is where the function itself is 0, \(\frac{\pi}{4}\) only misses the third quadrant, and \(\frac{\pi}{2}\), \(\frac{3\pi}{2}\) are the zeros of \(\cos x\) alone.
+    why: Set the derivative to 0, not the function.
   answer:
   - type: paragraph
     text: The third choice.

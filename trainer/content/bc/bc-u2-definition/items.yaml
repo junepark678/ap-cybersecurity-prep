@@ -173,8 +173,8 @@ items:
       kind: blind
   - id: bc-u2-definition-s06
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
@@ -229,39 +229,38 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In \(\lim_{h \to 0} \frac{f(a + h) - f(a)}{h}\), why can \(h = 0\) not be put in at once?
+      text: In finding \(\lim_{h \to 0} \frac{(3 + h)^{2} - 9}{h}\), a student writes \(\frac{6h + h^{2}}{h} = 6 + h\). Why is this allowed, although the quotient has no value at \(h = 0\)?
     answer:
       kind: choice
       order: shuffle
       options:
       - id: a
         correct: false
-        trap: value-for-derivative
         content:
         - type: paragraph
-          text: The top becomes \(f(a)\), and \(\frac{f(a)}{0}\) does not exist.
-        feedback: The top is \(f(a) - f(a) = 0\).
+          text: At \(h = 0\) the quotient reads \(\frac{0}{0}\), which has no value.
+        feedback: True, and it is why the cancelling is needed, not why it is allowed.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: The limit of a quotient never allows substitution, whatever the values of its parts.
-        feedback: It does when the bottom is not 0.
+          text: The expression \(6 + h\) is continuous at \(h = 0\), so its limit can be found by putting in \(h = 0\).
+        feedback: True, and it is about the step after the cancelling, not about the cancelling.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: \(f(a)\) may not be defined.
-        feedback: It is, since it stands in the quotient.
+          text: The two expressions are equal for every \(h\), and \(0\) is just one more value.
+        feedback: At \(h = 0\) the quotient has no value, so they are not equal there.
       - id: d
         correct: true
         content:
         - type: paragraph
-          text: It gives \(\frac{0}{0}\), so the quotient has to be simplified first.
-        feedback: Both the top and the bottom vanish.
+          text: A limit as \(h \to 0\) uses only \(h \ne 0\), and for those the two expressions are equal.
+        feedback: The limit never looks at \(h = 0\) itself.
     explanation:
     - type: paragraph
-      text: A difference quotient always has this form.
+      text: For every \(h \ne 0\) the two expressions are equal, and a limit as \(h \to 0\) depends only on those values.
     origin:
       kind: authored
       author: sonnet-5.6
