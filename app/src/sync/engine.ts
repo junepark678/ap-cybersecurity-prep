@@ -52,7 +52,7 @@ export interface SyncOptions {
 }
 
 export function createSync({ log, store, folder, clock, packs, report }: SyncOptions): Sync {
-  let state: SyncState = { folder: 'off', label: null, error: null, passedAt: null, unsynced: false, devices: [], newer: 0 };
+  let state: SyncState = { folder: 'off', label: null, error: null, passedAt: null, unsynced: false, devices: [], newer: 0, lacking: [] };
   const listeners = new Set<() => void>();
   let known = new Map<string, FolderFile>();
   let missing: Map<string, number> | null = null;
@@ -69,7 +69,8 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
   let summarised: readonly Line[] | null = null;
   let presence: { stored: readonly Line[]; files: FolderFile[]; dev: string; absent: Set<string> } | null = null;
 
-  async function missingLines(pass: Pass, press: number): Promise<void> {
+  /** Returns the devices whose lines the folder still lacks when this is done. */
+  async function missingLines(pass: Pass, press: number): Promise<string[]> {
     const stored = log.stored();
     const files = [...pass.files.values()];
     if (!presence || presence.stored !== stored || presence.dev !== log.dev
@@ -85,10 +86,12 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     }
     if (unsaved) await writeMissing(store, missing).then(() => { unsaved = false; }, pass.fail);
     const due = [...presence.absent].filter(dev => now - missing!.get(dev)! >= WAIT);
-    await carry(pass, stored, due.sort(), missing);
+    const written = await carry(pass, stored, due.sort(), missing);
+    return [...presence.absent].filter(dev => !written.includes(dev)).sort();
   }
 
-  async function sync(pass: Pass, press: number, leaving: boolean): Promise<void> {
+  /** Returns what `missingLines` does. */
+  async function sync(pass: Pass, press: number, leaving: boolean): Promise<string[]> {
     const now = clock();
     if (now < readAll || now - readAll >= WAIT) known = new Map();
     const all = !known.size;
@@ -111,17 +114,18 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     pass.known = known = remember(pass.files);
     if (all) readAll = now;
     await mirror(pass);
-    await missingLines(pass, press);
+    const lacking = await missingLines(pass, press);
     // Step 7: after the import, so that it also covers what has just arrived. Not after each answer [C44]: its reader
     // is outside the app and makes packs from it, and each version of it is a file for the synchroniser to send.
     // A pass that reads everything writes it too: the first one after a start, and that of "Write everything I have".
-    if (!report || !(all || leaving || now < reported || now - reported >= REPORT_EVERY)) return;
+    if (!report || !(all || leaving || now < reported || now - reported >= REPORT_EVERY)) return lacking;
     const lines = log.lines();
     await report.write(folder, scanned.entries, all).then(() => { reported = now; told = lines; }, (error: unknown) => {
       // The next pass tries again: it would otherwise say that all is well with the report still behind.
       reported = -Infinity;
       pass.fail(error);
     });
+    return lacking;
   }
 
   async function runPass(): Promise<void> {
@@ -137,16 +141,19 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     reread = false;
     let { folder: found, label } = state;
     let unsynced = false;
+    // A pass that does not get as far as looking says nothing new of it, and a folder that is not there lacks nothing.
+    let { lacking } = state;
     try {
       const status = await folder.status();
       ({ state: found, label } = status);
       if (found === 'ready') {
         const fail = (error: unknown): void => { failures.push(error); };
         const pass: Pass = { log, store, folder, files: new Map(), known, fail, behind: () => { behind = true; }, forced, mismatched };
-        await sync(pass, press, leaving);
+        lacking = await sync(pass, press, leaving);
         unsynced = status.marker === false && [...pass.files.keys()].every(path => path.startsWith(`v1/${log.dev}/`));
       } else {
         known = new Map();
+        lacking = [];
         // With no folder chosen there are no packs. One that cannot be reached for a while keeps those it gave.
         if (found === 'off') packs?.clear();
       }
@@ -161,7 +168,7 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     summarised = stored;
     const done = found === 'ready' && !error && !behind;
     if (done) sent = answers;
-    state = { ...state, ...summary, folder: found, label, error, unsynced, passedAt: done ? clock() : state.passedAt };
+    state = { ...state, ...summary, folder: found, label, error, unsynced, lacking, passedAt: done ? clock() : state.passedAt };
     plan();
     // The file is read again and written at once. A second mismatch is an error, which starts nothing.
     if (behind && !error) void run();
