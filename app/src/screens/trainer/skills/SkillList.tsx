@@ -15,7 +15,7 @@ import { inView } from './view';
 const BANDS: readonly Band[] = ['shaky', 'building', 'solid', 'new'];
 const FILTER_GROUP = 'trainer-skill-program';
 
-/** How the list was last left: by which row, or null for Activity, and scrolled how far. */
+/** How the list was last left: by which row, and scrolled how far. */
 export interface ListLeft { skill: string | null; scroll: number }
 export interface SkillListProps {
   state: LearnerState;
@@ -25,8 +25,8 @@ export interface SkillListProps {
   program: Program | null;
   left: ListLeft;
   onProgram(program: Program | null): void;
-  /** Opens a skill, or Activity for null. */
-  onLeave(skill: string | null, scroll: number): void;
+  /** Opens a skill. */
+  onLeave(skill: string, scroll: number): void;
   onSettings(): void;
 }
 
@@ -44,7 +44,7 @@ export function SkillList({ state, index, now, program, left, onProgram, onLeave
     const row = list.current?.querySelector('[data-arrive]');
     if (row && !inView(page()!, row)) row.scrollIntoView({ block: 'center' });
   }, []);
-  const leave = (skill: string | null) => onLeave(skill, page()?.scrollTop ?? 0);
+  const leave = (skill: string) => onLeave(skill, page()?.scrollTop ?? 0);
 
   const on = programsWithQuestions(index).filter(id => state.prefs.programs[id].on);
   const chosen = program && on.includes(program) && on.length > 1 ? program : null;
@@ -65,9 +65,8 @@ export function SkillList({ state, index, now, program, left, onProgram, onLeave
     </button></li>;
   };
 
-  if (!on.length) return <Page title={trainerText.skills} trailing={<Button onClick={() => leave(null)}>{skillsText.activity}</Button>}
-    action={<Button variant="primary" onClick={onSettings}>{startText.openSettings}</Button>}><p>{startText.noProgram}</p></Page>;
-  return <Page title={trainerText.skills} class="SkillsPage" trailing={<Button onClick={() => leave(null)}>{skillsText.activity}</Button>}>
+  if (!on.length) return <Page title={trainerText.skills} action={<Button variant="primary" onClick={onSettings}>{startText.openSettings}</Button>}><p>{startText.noProgram}</p></Page>;
+  return <Page title={trainerText.skills} class="SkillsPage">
     <div class="SkillsPage__about">
       {on.length > 1 ? <ProgramFilter name={FILTER_GROUP} programs={on} chosen={chosen} onChoose={onProgram} /> : null}
       {practised ? <ul class="BandCounts" aria-label={skillsText.overview}>

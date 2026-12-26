@@ -16,6 +16,7 @@ import './trainer-skills-boundary';
 
 // The real host over the real log and learner model, with a made-up learner named in the address:
 //   answers, days   the size of the log; none is a new learner
+//   drift           how much likelier a right answer gets each week
 //   programs        the programs that are on, by comma
 //   web             keeps the log in this page's storage, as the browser build does
 //   home            the exam app surrounds the Trainer
@@ -33,7 +34,7 @@ async function start() {
   const append = store.append.bind(store);
   store.append = async (...given) => { if (window.progress?.failWrites) throw nativeFailure('no-space'); return append(...given); };
   const log = await openEventLog(store, clock, random, async () => ({ name: 'Test device', platform: 'web', app: '0.1.0', tz: 'UTC' }));
-  if (answers) await log.importLines(syntheticLog(index, { answers, days: Number(params.get('days') ?? 365), items: packs.flatMap(pack => pack.items) }));
+  if (answers) await log.importLines(syntheticLog(index, { answers, days: Number(params.get('days') ?? 365), drift: Number(params.get('drift') ?? 0), items: packs.flatMap(pack => pack.items) }));
   const programs = params.get('programs');
   if (programs !== null) {
     const on = (id: Program) => ({ on: programs.split(',').includes(id) });

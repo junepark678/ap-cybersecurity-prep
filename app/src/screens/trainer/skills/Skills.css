@@ -111,14 +111,14 @@
     .SkillsPage section { max-width: none; }
     .SkillsPage section:first-child { padding-top: 0; }
 
-    .SkillPage { display: grid; grid-template: auto auto auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; align-items: start; }
+    .SkillPage { display: grid; grid-template: auto auto auto auto 1fr / minmax(0, 27rem) minmax(0, 27rem); column-gap: 64px; align-items: start; }
     .SkillPage :is(.TrainerPage__header, .TrainerPage__notice) { grid-column: 1 / -1; }
     /* The star belongs to the name, not to the answers it would stand over. */
     .SkillPage .TrainerPage__header { flex-wrap: nowrap; }
     .Trainer .SkillPage .TrainerPage__title { flex: 0 1 auto; }
     .SkillPage .TrainerPage__trailing { margin-left: 0; }
-    .SkillPage__state, .SkillPage .TrainerPage__action { grid-column: 1; }
-    .SkillPage__answers { grid-area: 3 / 2 / 5 / 3; padding-top: var(--trainer-space-2); }
+    .SkillPage__state, .SkillPage .TrainerPage__action, .SkillPage__numbers { grid-column: 1; }
+    .SkillPage__answers { grid-area: 3 / 2 / 6 / 3; padding-top: var(--trainer-space-2); }
   }
 
   @media (forced-colors: active) {

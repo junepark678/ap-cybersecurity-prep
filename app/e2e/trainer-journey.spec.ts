@@ -252,9 +252,8 @@ for (const [host, width, height] of [['browser', 412, 915], ['browser', 1440, 90
     expect(stored > 0, 'the app never writes progress to the storage of the browser').toBe(!native);
 
     // The file of answers is marked for the desktop shell, which names it. The phone app has no such button.
-    await way(page, trainerText.skills).click();
-    await button(page, skillsText.activity).click();
-    await expect(heading(page, skillsText.activity)).toBeVisible();
+    await way(page, trainerText.progress).click();
+    await expect(heading(page, trainerText.progress)).toBeVisible();
     if (host === 'android') await expect(button(page, skillsText.exportAction)).toHaveCount(0);
     else {
       const [download] = await Promise.all([page.waitForEvent('download'), button(page, skillsText.exportAction).click()]);

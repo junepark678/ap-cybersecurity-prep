@@ -3,7 +3,7 @@ import type { Destination, GoalsPlace, ProgressPlace, SheetPlace } from '../scre
 /** Where the Trainer is: one of its destinations, a page opened from one, the Sync page, the dropped packs, the
  * licences or the running set. `join` is the Sync page as a new learner meets it, which leads back to Start once a folder is in use. */
 export type Place = Destination | ProgressPlace | GoalsPlace | SheetPlace | 'sync' | 'packs' | 'licences' | 'join' | 'set';
-const DESTINATIONS: readonly Place[] = ['start', 'skills', 'sheets', 'settings'];
+const DESTINATIONS: readonly Place[] = ['start', 'skills', 'sheets', 'progress', 'settings'];
 export const isDestination = (place: Place): boolean => DESTINATIONS.includes(place);
 /**
  * A set and its end are one stop: Back never leads into a set that is over, nor to the end of an earlier one. The page
