@@ -37,6 +37,18 @@ pub fn refuse_blob_documents(window: &WebviewWindow) {
     });
 }
 
+/// The page draws with 2D canvas and SVG only. A WebGL context needs a graphics
+/// driver, and WebKit ends the web process when it cannot start one, so there is
+/// none to ask for.
+pub fn turn_off_webgl(window: &WebviewWindow) {
+    use webkit2gtk::{SettingsExt, WebViewExt};
+    let _ = window.with_webview(|webview| {
+        if let Some(settings) = WebViewExt::settings(&webview.inner()) {
+            settings.set_enable_webgl(false);
+        }
+    });
+}
+
 /// "Print summary" calls `window.print()`, and WebKitGTK then runs GTK's print
 /// dialog. Left alone, its Print to File writes `output.pdf` into whatever
 /// directory the app was started from. Preselect Print to File, as a PDF in a

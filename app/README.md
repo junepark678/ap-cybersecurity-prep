@@ -312,6 +312,6 @@ development executable using the host's Rust and WebKitGTK development tools.
 `pnpm test:desktop` covers config, release content, no-Python guards,
 the [Rust notice gate](scripts/native-inventory.md) and the WebDriver harness.
 
-AppRun defaults to CPU painting and disables WebKit compositing and DMA-BUF.
-`PRACTICE_EXAM_RENDERER=gl` enables compositing using bundled Mesa. See the
+AppRun paints on the CPU: it disables WebKit compositing and DMA-BUF, and the
+AppImage carries no Mesa driver. See the
 [native verification record](../docs/app/native-verification.md) for release trials.
