@@ -687,7 +687,6 @@ def _border(rng: Random) -> Draft:
             2 * x,
             "This adds the width once to each side. The border lies at both ends of a side, so "
             "each side grows by twice its width.",
-            "step",
         ),
         (wide, "This is a side of the whole rectangle, border and all.", "asked"),
         (

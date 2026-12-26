@@ -715,14 +715,14 @@ def _toward_room(rng: Random) -> Draft:
         raise Reject("whole temperatures")
     middle = int(room + way * gap * ratio)
     key = int(room + way * gap * ratio**n)
-    period = rng.choice((4, 5, 6, 8, 10))
+    period = rng.choice((20, 30, 40))
     printed = (room, start, middle, period, n * period)
     # One sum or difference of two printed numbers must not give the key.
     plain = {a + sign * b for a in printed for b in printed for sign in (1, -1)}
     if key in plain or key in printed:
         raise Reject("a temperature that can be told")
-    drop = abs(middle - room)
-    lost = Fraction(gap - drop, gap)
+    rest = abs(middle - room)  # the difference after one period
+    lost = Fraction(gap - rest, gap)
     slips = [
         (
             Fraction(middle**n, start ** (n - 1)),
@@ -738,7 +738,7 @@ def _toward_room(rng: Random) -> Draft:
         (
             room + way * gap * lost**n,
             "This takes the part of the difference that is lost as the factor. The factor is the "
-            f"part that is left, {drop}/{gap}.",
+            f"part that is left, {rest}/{gap}.",
             "model",
         ),
         (

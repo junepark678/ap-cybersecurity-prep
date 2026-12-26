@@ -768,7 +768,6 @@ def _shared_case(sign: int, rng: Random) -> Draft:
             Fraction(t - q, p - r),
             "This sets the two right sides equal. The second left side is a multiple of the first, "
             "so the second right side has to be the same multiple of the first.",
-            "lost-sign",
         ),
     ]
     if r != s * p:
@@ -785,7 +784,8 @@ def _shared_case(sign: int, rng: Random) -> Draft:
             (
                 (s * t - q) / (p - s * r),
                 "The multiple is on the wrong side: the second left side is "
-                rf"\({mathwrite.number(s)}\) times the first, so the second right side is too.",
+                rf"\({mathwrite.number(s)}\) times the first, so the second right side must be "
+                "that many times the first right side.",
             )
         )
     values = {Fraction(value) for value, *_ in slips} - {key}
@@ -878,7 +878,7 @@ def _values_case(asked: str, same: bool, rng: Random) -> Draft:
         "only": rf"Only \(k = {special}\)",
         "never": r"No value of \(k\)",
     }
-    there = "one line" if same else "parallel lines"
+    there = "describe one line" if same else "describe parallel lines"
     count = "infinitely many solutions" if same else "no solution"
     wanted = STATUSES[asked]
 
@@ -892,14 +892,14 @@ def _values_case(asked: str, same: bool, rng: Random) -> Draft:
     def feedback(name: str) -> str:
         if name == verdict:
             return (
-                f"At k = {special} the equations are {there}, and for every other k the lines "
+                f"At k = {special} the equations {there}, and for every other k the lines "
                 "cross once."
             )
         (at, others), (true_at, true_others) = counted(name), counted(verdict)
         notes = []
         if at != true_at:
             notes.append(
-                f"At k = {special} the equations are {there}, with {count}, so this value "
+                f"At k = {special} the equations {there}, with {count}, so this value "
                 f"{'belongs' if true_at else 'does not belong'} in the answer."
             )
         if others != true_others:
@@ -932,12 +932,12 @@ def _values_case(asked: str, same: bool, rng: Random) -> Draft:
         ),
         explanation=[
             paragraph(
-                rf"The x and y coefficients are in one ratio only for \(k = {special}\). There the "
-                rf"second left side is \({factor}\) times the first. For the right side:"
+                rf"Only for \(k = {special}\) is the second left side \({factor}\) times the "
+                "first. Take the same multiple of the first right side:"
             ),
             math(rf"{factor} \cdot {common.paren(one * c)} {check}", display=True),
             paragraph(
-                f"So at k = {special} the equations are {there}, with {count}. For every other k "
+                f"So at k = {special} the equations {there}, with {count}. For every other k "
                 "there is exactly one solution."
             ),
         ],
