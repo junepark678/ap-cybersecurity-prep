@@ -1596,7 +1596,7 @@ items:
       feedback: The two graphs meet at only two values of \(x\).
   explanation:
   - type: paragraph
-    text: \(x^{3} - 3x + 2 = (x - 1)^{2}(x + 2)\). At \(x = -2\) the larger function changes, with slopes 3 and 12. At \(x = 1\) the line only touches the cubic, so \(m\) stays smooth.
+    text: \(x^{3} - 12x + 16 = (x - 2)^{2}(x + 4)\). At \(x = -4\) the larger function changes, with slopes 12 and 48. At \(x = 2\) the line only touches the cubic, so \(m\) stays smooth.
   origin:
     kind: authored
     author: sonnet-5.6

@@ -10,7 +10,6 @@ from apcy.trainer.templates.bc._q622 import (
     answer,
     bisect,
     frac,
-    lies,
     need,
     options_where,
     page,
@@ -20,14 +19,20 @@ from apcy.trainer.templates.bc._q622 import (
 
 
 def _s07(q) -> str:
-    a, g = page(
+    a, g, asked = page(
         q,
         r"The\ graph\ of\ \\\(f\\\)\ and\ its\ tangent\ line\ at\ \\\(x\ =\ (.+?)\\\),\ dashed,\ are\ shown\.",
         r"FIGURE (.*)",
-        r"What\ is\ \\\(f'\(2\)\\\)\?",
+        r"What\ is\ \\\(f'\((.+?)\)\\\)\?",
     )
-    need(lies(points(g)[:3], lambda x: x * x / 4 + 1))
-    return answer(q, "1" if "(0, 0), (2, 2) and (4, 4)" in g and a == "2" else "no")
+    curve, line = g.split(" The tangent line, drawn dashed, passes through ")
+    on = [(Fraction(str(x)), Fraction(str(y))) for x, y in points(line)]
+    (x0, y0), (x1, y1) = on[0], on[-1]
+    slope = (y1 - y0) / (x1 - x0)
+    # The named points lie on one line, and it meets the curve at the point asked about.
+    need(a == asked and len(on) >= 2 and all(y == y0 + slope * (x - x0) for x, y in on))
+    need(any(x == int(a) and (float(x), float(y)) in points(curve) for x, y in on))
+    return answer(q, frac(slope))
 
 
 def _s09(q) -> str:

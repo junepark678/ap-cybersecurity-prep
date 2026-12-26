@@ -290,15 +290,15 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The graph of \(f\) and its tangent line at \(x = 2\), dashed, are shown.
+    text: The graph of \(f\) and its tangent line at \(x = 3\), dashed, are shown.
   - type: figure
-    src: figures/tangent-at-two.svg
-    sha256: 676ca909f49124997dc06e6948f5584c6027795af6f5dbebd4c784ba447e29f7
-    alt: Curve with its tangent line at x = 2.
-    long_description: The graph of f is a rising curve through (0, 1), (2, 2) and (4, 5). The tangent line, drawn dashed, passes through (0, 0), (2, 2) and (4, 4).
+    src: figures/tangent-at-three.svg
+    sha256: 59402fa3f78159b3609b69e2fc7c51cd7fc6d196340679239ffb1283bfbd92ff
+    alt: Curve with its tangent line at x = 3.
+    long_description: The graph of f is a curve that rises ever more steeply from (0, 3.5) through (3, 5). The tangent line, drawn dashed, passes through (0, 2), (3, 5) and (4, 6).
     caption: The graphs of f (solid) and t (dashed).
   - type: paragraph
-    text: What is \(f'(2)\)?
+    text: What is \(f'(3)\)?
   answer:
     kind: numeric
     accept:
@@ -307,15 +307,18 @@ items:
     entry: plain
     unit: null
     near:
-    - value: '2'
-      feedback: This is \(f(2)\), the height of the point.
+    - value: '5'
+      feedback: This is \(f(3)\), the height of the point.
       trap: value-or-intercept
-    - value: '0'
+    - value: '2'
       feedback: This is the intercept of the line.
+      trap: value-or-intercept
+    - value: 5/3
+      feedback: 'This is \(\frac{f(3)}{3}\), the slope of the line from the origin to the point. The tangent line does not pass through the origin.'
       trap: value-or-intercept
   explanation:
   - type: paragraph
-    text: The slope of the tangent line from (0, 0) to (4, 4) is 1.
+    text: The tangent line rises from (0, 2) to (4, 6), so its slope is \(\frac{4}{4} = 1\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -353,14 +356,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The curve crosses it only because the slope is 0.
-      feedback: A line with slope 0 need not cross.
+        text: The curve is below the line on one side of 0 and above it on the other.
+      feedback: 'True: that is the crossing itself. What makes the line tangent is the shared point and the shared slope.'
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: It is not a tangent line, since a tangent cannot cross.
-      feedback: A tangent is defined by the point and the slope.
+        text: The slope of \(y = x^{3}\) is positive on both sides of 0.
+      feedback: True, and it does not make a tangent. At 0 itself the slope is 0, the slope of the line, at a point they share.
   explanation:
   - type: paragraph
     text: 'Tangency is local: same point, same slope.'
@@ -460,7 +463,6 @@ items:
       feedback: 'This leaves out the term \(x\): the slopes are \(2a + 1\).'
     - value: '2'
       feedback: That is the \(x\)-coordinate.
-      trap: value-or-intercept
   explanation:
   - type: paragraph
     text: The lines are \(y = -3x - 4\) and \(y = 13x - 36\), which meet at \((2, -10)\).
@@ -489,8 +491,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A tangent line must meet the curve twice.
-      feedback: No such rule.
+        text: A tangent line may meet the curve at other points too.
+      feedback: True of many curves, and it does not test this line. The test is the slope at the point.
     - id: b
       correct: true
       content:
@@ -501,14 +503,14 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: A tangent line must pass through the origin, which this line does not do at all.
-      feedback: Tangent lines need not.
+        text: A tangent line must pass through \((3, 9)\).
+      feedback: True, and the line \(x = 3\) does pass through it. What it lacks is the slope 6.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: A tangent line must lie above the curve.
-      feedback: Tangents of \(x^{2}\) lie below it.
+        text: A tangent line must meet the curve twice.
+      feedback: No such rule. Point and slope decide.
   explanation:
   - type: paragraph
     text: Point and slope, not the number of meetings, make a tangent.
@@ -621,7 +623,6 @@ items:
     near:
     - value: '10'
       feedback: This is the sum of the slopes 4 and 6.
-      trap: wrong-slope
     - value: '6'
       feedback: This multiplies the points of tangency, 2 and 3, not the slopes.
       trap: wrong-point

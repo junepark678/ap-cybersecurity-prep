@@ -47,11 +47,11 @@ def _s05(q) -> str:
 
 
 def _s08(q) -> str:
-    a, v, b, w = page(
+    a, v, b, w, at = page(
         q,
-        r"\\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\((.+?)\)\ =\ (.+?)\\\)\.\ What\ is\ the\ derivative\ of\ \\\(f\(x\)\ \\cdot\ f\(x\)\\\)\ at\ \\\(x\ =\ 2\\\)\?",
+        r"\\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\((.+?)\)\ =\ (.+?)\\\)\.\ What\ is\ the\ derivative\ of\ \\\(f\(x\)\ \\cdot\ f\(x\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
     )
-    need(int(a) == int(b) == 2)
+    need(a == b == at)
     return answer(q, str(2 * int(v) * int(w)))
 
 
@@ -86,11 +86,11 @@ def _s12(q) -> str:
 
 
 def _s13(q) -> str:
-    a, b, c, e = page(
+    a, b, over, c, e = page(
         q,
-        r"Let\ \\\(h\ =\ \\frac\{f\}\{g\}\\\)\.\ It\ is\ known\ that\ \\\(h\(1\)\ =\ (.+?)\\\),\ \\\(h'\(1\)\ =\ (.+?)\\\),\ \\\(f'\(1\)\ =\ (.+?)\\\)\ and\ \\\(g'\(1\)\ =\ (.+?)\\\)\.\ What\ is\ \\\(g\(1\)\\\)\?",
+        r"Let\ \\\(h\ =\ \\frac\{f\}\{g\}\\\)\.\ It\ is\ known\ that\ \\\(h\(1\)\ =\ (.+?)\\\),\ \\\(h'\(1\)\ =\ \\frac\{(.+?)\}\{(.+?)\}\\\),\ \\\(f'\(1\)\ =\ (.+?)\\\)\ and\ \\\(g'\(1\)\ =\ (.+?)\\\)\.\ What\ is\ \\\(g\(1\)\\\)\?",
     )
-    return answer(q, frac((Fraction(c) - Fraction(a) * Fraction(e)) / Fraction(b)))
+    return answer(q, frac((Fraction(c) - Fraction(a) * Fraction(e)) / Fraction(int(b), int(over))))
 
 
 def _s14(q) -> str:

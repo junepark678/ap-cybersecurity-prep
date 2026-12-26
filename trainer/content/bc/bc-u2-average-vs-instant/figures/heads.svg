@@ -41,8 +41,8 @@
 <text x="38" y="98" text-anchor="end">4</text>
 <text x="38" y="66" text-anchor="end">5</text>
 <text x="38" y="34" text-anchor="end">6</text>
-<text x="142" y="287" font-style="italic">x</text>
-<text x="12" y="142" font-style="italic">y</text>
+<text x="142" y="287" font-style="italic">t</text>
+<text x="12" y="142">cm</text>
 </g>
 <g clip-path="url(#plot)">
 <polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="78,222 142,190"/>

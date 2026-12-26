@@ -14,6 +14,7 @@ from apcy.trainer.templates.bc._q622 import (
     lim,
     need,
     page,
+    points,
     row,
     slope_at,
 )
@@ -60,10 +61,11 @@ def _s13(q) -> str:
         r"FIGURE (.*)",
         r"What\ is\ \\\(\\lim_\{x\ \\to\ 3\}\ \\frac\{x\ f\(3\)\ \-\ (.+?)\ f\(x\)\}\{x\ \-\ 3\}\\\)\?",
     )
-    need(int(a) == 3)
-    return answer(
-        q, frac(Fraction(2) - int(b) * Fraction(5)) if "through (3, 2) and (3.4, 4)" in g else "no"
-    )
+    (x1, y1), (x2, y2) = (
+        (Fraction(str(x)), Fraction(str(y))) for x, y in points(g)
+    )  # two points of the tangent line
+    need(int(a) == 3 == int(b) and x1 == 3 and x2 != 3)
+    return answer(q, frac(y1 - int(b) * (y2 - y1) / (x2 - x1)))
 
 
 def _s14(q) -> str:

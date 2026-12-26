@@ -159,7 +159,6 @@ items:
         feedback: That ends at 2.
       - id: d
         correct: false
-        trap: value-for-derivative
         content:
         - type: paragraph
           text: The tangent line at \(B\)
@@ -343,6 +342,8 @@ items:
       - value: '0'
         feedback: This is the limit of the difference, not of the quotient.
         trap: value-for-derivative
+      - value: 4/3
+        feedback: The first term \(h\) also gives 1 when it is divided by \(h\).
     explanation:
     - type: paragraph
       text: \(\frac{f(2 + h) - f(2)}{h} = 1 + \frac{4 + h}{3 + h} \to \frac{7}{3}\).
@@ -378,14 +379,14 @@ items:
         trap: value-for-derivative
         content:
         - type: paragraph
-          text: Because \(h^{2}\) goes to 0, the top is 0 near \(a\).
-        feedback: The top goes to 0 but is not 0.
+          text: The top goes to 0, because \(f\) is continuous at \(a\).
+        feedback: True, and the bottom goes to 0 as well, so this alone decides nothing.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Because \(f'(a)\) is automatically 0 whenever the step \(h\) is squared in the quotient.
-        feedback: The derivative of \(f\) does not depend on the limit used.
+          text: The step \(h^{2}\) is never negative, so the quotient uses \(f\) only to the right of \(a\).
+        feedback: True, and a slope from one side need not be 0. The limit is 0 because of the spare factor \(h\).
       - id: d
         correct: false
         trap: wrong-point
@@ -484,7 +485,7 @@ items:
         trap: lost-factor
       - value: 18/5
         feedback: Both functions are at 1, not at 2.
-        trap: value-for-derivative
+        trap: wrong-point
     explanation:
     - type: paragraph
       text: 'Divide top and bottom by \(h\): \(\frac{2 f''(1)}{g''(1)} = \frac{14}{3}\).'
@@ -507,10 +508,10 @@ items:
       text: The line tangent to the graph of \(f\) at \(x = 3\) is shown.
     - type: figure
       src: figures/touch.svg
-      sha256: 9cefb047b65788b6adc4881c23de6a2ba0553567c14c48d3e1dc9fca79754d5e
+      sha256: 92150996c0e3990f6b28a098204dd5153dae76d92165281870e06660c44a8414
       alt: A straight line through (3, 2) with slope 5.
-      long_description: The line passes through (3, 2) and (3.4, 4).
-      caption: The graph of t.
+      long_description: The line passes through the marked points (3, 2) and (4, 7).
+      caption: The tangent line at x = 3.
     - type: paragraph
       text: What is \(\lim_{x \to 3} \frac{x f(3) - 3 f(x)}{x - 3}\)?
     answer:

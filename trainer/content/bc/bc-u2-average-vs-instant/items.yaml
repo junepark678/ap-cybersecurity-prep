@@ -188,18 +188,16 @@ items:
         feedback: A rate at one instant is a limit.
       - id: b
         correct: false
-        trap: average-for-instant
         content:
         - type: paragraph
           text: The quotient is then 0, and a rate of 0 would mean that \(f\) is constant.
         feedback: \(\frac{0}{0}\) is not 0.
       - id: c
         correct: false
-        trap: wrong-interval
         content:
         - type: paragraph
-          text: The quotient then gives the average from 0 to \(a\) in place of the rate at \(a\).
-        feedback: Both ends of the interval are then at \(a\).
+          text: The rate at \(a\) can differ from every average rate on an interval that starts at \(a\).
+        feedback: 'True of many functions, and it does not say what goes wrong with \(b = a\): the quotient then reads \(\frac{0}{0}\).'
       - id: d
         correct: false
         content:
@@ -248,6 +246,9 @@ items:
       entry: plain
       unit: null
       near:
+      - value: '6.015'
+        feedback: 'This is the rate for \(h = 0.01\) alone. From the other side it is 5.985, and the two close in on 6.'
+        trap: wrong-interval
       - value: '7.5'
         feedback: That is the rate for the widest interval.
         trap: wrong-interval
@@ -272,10 +273,10 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The graphs show the distances of two printers' heads from their starts, \(p(t)\) and \(q(t)\), in centimeters.
+      text: The graphs show the distances of two printers' heads from their starts, \(p(t)\) and \(q(t)\), in centimeters, \(t\) seconds after they start.
     - type: figure
       src: figures/heads.svg
-      sha256: 32a421fdaf23a45b82ffc2125af81e1e42de6b82a16ea78df74fb72b538d9eba
+      sha256: 8a1a321be9a9c7c9600a00dddc82b4830b05715ff1785dfee7f6c6591b307b73
       alt: Two distance graphs with the same start and end.
       long_description: 'The graph of p is made of straight segments: from (0, 0) to (2, 1), closed at its left end; from (2, 1) to (4, 5), closed at its right end. The graph of q is made of straight segments: from (0, 0) to (2, 3), closed at its left end; from (2, 3) to (4, 5), closed at its right end.'
       caption: The graphs of p (solid) and q (dashed).
@@ -382,7 +383,6 @@ items:
         feedback: That needs continuity and a derivative.
       - id: c
         correct: false
-        trap: wrong-interval
         content:
         - type: paragraph
           text: \(f\) is constant on \([1, 5]\).
@@ -489,6 +489,9 @@ items:
         feedback: This is the average rate. Multiply by the length 2.
       - value: '5'
         feedback: This is the rate at the instant 2.
+        trap: average-for-instant
+      - value: '10'
+        feedback: This multiplies the rate at the instant 2, which is 5, by the length 2. The average rate on the interval is 15.
         trap: average-for-instant
     explanation:
     - type: paragraph

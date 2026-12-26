@@ -63,7 +63,7 @@ def _s07(q) -> str:
 def _s08(q) -> str:
     (g,) = page(
         q,
-        r"The\ graphs\ show\ the\ distances\ of\ two\ printers'\ heads\ from\ their\ starts,\ \\\(p\(t\)\\\)\ and\ \\\(q\(t\)\\\),\ in\ centimeters\.",
+        r"The\ graphs\ show\ the\ distances\ of\ two\ printers'\ heads\ from\ their\ starts,\ \\\(p\(t\)\\\)\ and\ \\\(q\(t\)\\\),\ in\ centimeters,\ \\\(t\\\)\ seconds\ after\ they\ start\.",
         r"FIGURE (.*)",
         r"Both\ have\ the\ same\ average\ rate\ on\ \\\(0\ \\le\ t\ \\le\ 4\\\)\.\ Which\ head\ is\ moving\ faster\ at\ \\\(t\ =\ 3\\\)\?",
     )

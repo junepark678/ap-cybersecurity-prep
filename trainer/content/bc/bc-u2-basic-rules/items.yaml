@@ -156,11 +156,10 @@ items:
       options:
       - id: a
         correct: false
-        trap: wrong-rule-for-base
         content:
         - type: paragraph
-          text: The derivative of \(e^{x}\) is \(e^{x}\), and \(e^{2 - 2} = 0\).
-        feedback: No such rule lowers the exponent.
+          text: The derivative of \(e^{x}\) is \(e^{x}\), so at \(x = 2\) its slope is \(e^{2}\).
+        feedback: True of the function \(e^{x}\) at the point 2. The question is about the number \(e^{2}\), whose graph is a level line.
       - id: b
         correct: true
         content:
@@ -169,11 +168,10 @@ items:
         feedback: No variable stands in it.
       - id: c
         correct: false
-        trap: constant-rule
         content:
         - type: paragraph
-          text: The power rule gives \(2e\), which is 0.
-        feedback: \(2e\) is not 0, and the power rule does not apply.
+          text: The power rule needs the variable in the base, and here the base is \(e\).
+        feedback: True, and it only rules out one rule. The derivative is 0 because nothing in \(e^{2}\) varies.
       - id: d
         correct: false
         trap: wrong-rule-for-base
@@ -277,7 +275,6 @@ items:
         feedback: The factor \(e^{2}\) stays.
       - id: c
         correct: false
-        trap: exponent-slip
         content:
         - type: paragraph
           text: \(2 e^{x + 2}\)
@@ -322,7 +319,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: constant-rule
         content:
         - type: paragraph
           text: \(2 < x < 4\)
@@ -474,10 +470,8 @@ items:
       near:
       - value: '0'
         feedback: There the values are equal, but the slopes are \(\ln 2\) and \(\ln 4\).
-        trap: wrong-rule-for-base
       - value: '1'
         feedback: The equation gives a power of 2 equal to one half.
-        trap: exponent-slip
     explanation:
     - type: paragraph
       text: \(2^{x} \ln 2 = 4^{x} \ln 4 = 2 \cdot 4^{x} \ln 2\) gives \(2^{x} = \frac{1}{2}\).
@@ -584,7 +578,6 @@ items:
         feedback: This is \(p(1)\).
       - value: '45'
         feedback: The last term gives 10.
-        trap: exponent-slip
     explanation:
     - type: paragraph
       text: \(p'(1) = 1 + 2 + \cdots + 10 = 55\).
