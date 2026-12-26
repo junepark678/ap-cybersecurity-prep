@@ -172,7 +172,8 @@ appimage-runtime/       components, notices and source links for the outer runti
 Source for a package: https://gitlab.alpinelinux.org/alpine/aports at the listed
 commit holds its build recipe, which names and checksums the upstream source.
 The libraries are used unmodified and loaded dynamically from usr/lib, so any
-of them can be replaced by a compatible build.
+of them can be replaced by a compatible build. libgallium and libflite* are not
+Mesa's and Flite's: they are empty libraries of this program with those names.
 EOF
 echo "packages: $(($(wc -l < "$R/alpine-packages.tsv") - 1)), identifiers: $(wc -l < "$R/licence-ids.txt"), not on the SPDX list: $(wc -l < "$R/licence-unknown.txt")"
 echo "package licence folders: $(ls "$DOC/licenses" | wc -l), SPDX texts: $(ls "$DOC/spdx" | wc -l)"

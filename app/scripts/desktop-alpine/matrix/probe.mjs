@@ -327,7 +327,7 @@ async function catalogueSession(client) {
     }
   } else {
     const { pass, cards } = await checkFixtureCards(client);
-    check('page: both fixture exams are listed', pass, cards);
+    check('page: the fixture exams are listed', pass, cards);
   }
 }
 

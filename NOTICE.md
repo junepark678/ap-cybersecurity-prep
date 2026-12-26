@@ -72,7 +72,9 @@ contains the package versions, source recipe commits and licence declarations in
 and package-supplied notices alongside it. The web and locked Rust crate notices
 are in `THIRD-PARTY-LICENSES.txt`. The program also links the Rust standard
 library 1.100.1 (MIT OR Apache-2.0, The Rust Project contributors), whose texts
-are in the same file. The native review and release checks are recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
+are in the same file. The files `libgallium-*.so` and `libflite*.so.1` in
+`usr/lib` hold no code of Mesa or Flite: they are empty libraries of this program
+with the names that other libraries link. The native review and release checks are recorded in [ADR 0002](docs/decisions/0002-tauri-desktop-shell.md).
 
 ## AppImage runtime
 

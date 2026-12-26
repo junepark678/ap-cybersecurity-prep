@@ -74,6 +74,7 @@ root() { ship "$1" "$2"; closure "$1"; }
 # It is put in place first, so closure() does not follow what LIB itself needs.
 stand_in() {
   lib=$1; name=${lib##*/}; shift
+  [ -f "$lib" ] || { echo "stand-in: there is no $lib" >&2; exit 1; }
   readelf -W --dyn-syms "$lib" | awk '$7 != "UND" && ($5 == "GLOBAL" || $5 == "WEAK") {
     split($8, v, "@")
     if (v[1] == "_init" || v[1] == "_fini") next   # the compiler adds its own
@@ -81,6 +82,7 @@ stand_in() {
     else if ($4 == "TLS") print "__thread char " v[1] "[" $3 "];"
     else if ($4 == "OBJECT" && $7 != "ABS") print "char " v[1] "[" $3 "];"
   }' > "$WORK/stand-in.c"
+  [ -s "$WORK/stand-in.c" ] || { echo "stand-in: no symbols in $lib" >&2; exit 1; }
   gcc -Os -shared -fPIC -fno-builtin -Wl,-soname,"$name" "$@" -o "$A/usr/lib/$name" "$WORK/stand-in.c"
   strip "$A/usr/lib/$name"
   printf 'usr/lib/%s\tbuilt\n' "$name" >> "$R/files.tsv"
@@ -102,10 +104,13 @@ printf 'AppRun\tbuilt\nusr/lib/libapcy-relocate.so\tbuilt\netc/ld-musl-x86_64.pa
 say "stand-ins"
 # libgstgl makes WebKit link libEGL and libGL, and Alpine's link Mesa's driver,
 # which links LLVM: 236 MB that a page painted on the CPU never runs.
-stand_in /usr/lib/libgallium-*.so -Wl,--default-symver
+set -- /usr/lib/libgallium-*.so
+[ $# = 1 ] || { echo "stand-in: more than one Mesa driver: $*" >&2; exit 1; }
+stand_in "$1" -Wl,--default-symver
 # Flite, WebKit's speech synthesis: 12 MB of voices, and 5 MB of memory in every
 # run for an API the app does not call. Calling it ends the web process.
-for f in /usr/lib/libflite*.so.1; do stand_in "$f"; done
+flite=$(scanelf -qF '%n#F' /usr/lib/libwebkit2gtk-4.1.so.0 | tr ',' '\n' | grep '^libflite')
+for n in $flite; do stand_in "/usr/lib/$n"; done
 
 say "program, WebKit helpers and modules"
 root "$BIN" usr/bin/$PROGRAM

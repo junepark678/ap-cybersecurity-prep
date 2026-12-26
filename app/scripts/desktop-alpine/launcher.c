@@ -104,7 +104,12 @@ int main(int argc, char **argv) {
   setenv("GST_REGISTRY_FORK", "no", 1);
   setenv("GST_REGISTRY_UPDATE", "no", 1);
   /* Painting is on the CPU: no compositing and no GL context. The AppDir holds
-   * no Mesa driver (build.sh), so there is nothing else to choose. */
+   * no Mesa driver (build.sh), so there is nothing else to choose. GTK and
+   * WebKit still ask GLX and EGL for a display at every start. Software only
+   * makes them fail at once, without a try at the host's GPUs, and the folder
+   * that does not exist keeps Mesa from reading the host's driver options. */
+  setenv("LIBGL_ALWAYS_SOFTWARE", "1", 1);
+  own("DRIRC_CONFIGDIR", "/usr/share/drirc.d");
   setenv("WEBKIT_DISABLE_COMPOSITING_MODE", "1", 1);
   setenv("WEBKIT_DISABLE_DMABUF_RENDERER", "1", 1);
 
