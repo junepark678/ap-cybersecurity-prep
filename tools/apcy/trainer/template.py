@@ -84,6 +84,7 @@ Comparisons: integers, fractions and strings are exact. An ``mpf`` matches withi
 from __future__ import annotations
 
 import ast
+import fcntl
 import hashlib
 import json
 import os
@@ -91,8 +92,9 @@ import platform
 import re
 import sys
 import tempfile
-from collections.abc import Callable, Collection, Sequence
+from collections.abc import Callable, Collection, Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass, field
 from fractions import Fraction
 from functools import lru_cache, partial
@@ -417,12 +419,24 @@ def _file_digest(stamp: tuple) -> str:
     return hashlib.sha256(stamp[0].read_bytes()).hexdigest()
 
 
-def _cache_key(path: Path, key: str) -> str:
-    """A name for one template's output: every source that could change it."""
+def _drawings_digest(program: str) -> str:
+    """One name for the drawings and drawing specs of a program's content, which its templates read
+    back to prove their keys."""
+    folder = ROOT / "trainer/content" / program.replace("_", "-")
+    rows = [
+        f"{path.relative_to(folder).as_posix()} {_file_digest(_stamp(path))}"
+        for path in sorted(folder.glob("*/figures/*"))
+    ]
+    return hashlib.sha256("\n".join(rows).encode()).hexdigest()
+
+
+def _cache_key(path: Path, key: str, drawings: str) -> str:
+    """A name for one template's output: every source and drawing that could change it."""
     sources = source_closure(path, Path(__file__))
     schemas = sorted(schema_dir().glob("*.schema.json"))
     parts = [key, str(COUNT), str(ATTEMPTS), platform.python_version(), mpmath.__version__]
     parts.append(f"{path.parent.name}/{path.name}")
+    parts.append(drawings)
     parts.extend(_file_digest(_stamp(file)) for file in (*sources, *schemas))
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()
 
@@ -971,13 +985,8 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
     return items, failures
 
 
-def _stored(path: Path, key: str, cache: Path | None) -> Path | None:
-    return None if cache is None else Path(cache) / f"{_cache_key(path, key)}.json"
-
-
 def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
-    path, skill, key, cache = args
-    stored = _stored(path, key, cache)
+    path, skill, key, stored = args
     if stored is not None and stored.is_file():
         return json.loads(stored.read_bytes()), []
     try:
@@ -993,6 +1002,25 @@ def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
 
 
 # -- the whole build -----------------------------------------------------------
+
+
+def _missing(unit: tuple) -> bool:
+    stored = unit[3]
+    return stored is None or not stored.is_file()
+
+
+@contextmanager
+def _filling(cache: Path | None) -> Iterator[None]:
+    """One process at a time fills a cache. Those that wait then read what it made: several gates
+    load the bank at once."""
+    if cache is None:
+        yield
+        return
+    cache = Path(cache)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    with cache.with_name(cache.name + ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
 
 
 def _skill_named(path: Path) -> str | None:
@@ -1017,6 +1045,7 @@ def build(
     wanted = {skill} if isinstance(skill, str) else skill
     units = []
     keys: set[tuple[str, str]] = set()
+    drawings = {} if cache is None else {name: _drawings_digest(name) for name in PREFIXES}
     for path in discover(root):
         try:
             owner, templates = _declared(path, root)
@@ -1033,19 +1062,20 @@ def build(
             keys.add((owner, template.key))
             result.authors.setdefault(owner, {})[template.key] = template.author
             if wanted is None or owner in wanted:
-                units.append((path, owner, template.key, cache))
-    # Only what has to be generated is worth a process: reading a proved template is not.
-    fresh = [
-        unit
-        for unit in units
-        if (stored := _stored(unit[0], unit[2], cache)) is None or not stored.is_file()
-    ]
-    workers = min(processes or min(8, os.cpu_count() or 1), len(fresh))
-    made = {}
-    if workers > 1:
-        with ProcessPoolExecutor(workers) as pool:
-            made = dict(zip(fresh, pool.map(_unit, fresh)))
-    outputs = [made.get(unit) or _unit(unit) for unit in units]
+                stored = None
+                if cache is not None:
+                    name = _cache_key(path, template.key, drawings[path.parent.name])
+                    stored = Path(cache) / f"{name}.json"
+                units.append((path, owner, template.key, stored))
+    with _filling(cache) if any(_missing(unit) for unit in units) else nullcontext():
+        # Only what has to be generated is worth a process: reading a proved template is not.
+        fresh = [unit for unit in units if _missing(unit)]
+        workers = min(processes or min(8, os.cpu_count() or 1), len(fresh))
+        made = {}
+        if workers > 1:
+            with ProcessPoolExecutor(workers) as pool:
+                made = dict(zip(fresh, pool.map(_unit, fresh)))
+        outputs = [made.get(unit) or _unit(unit) for unit in units]
     asked: dict[tuple[str, str], str] = {}
     for (path, owner, key, _), (items, failures) in zip(units, outputs):
         result.variants.setdefault(owner, []).extend(items)

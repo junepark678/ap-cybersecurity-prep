@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import textwrap
+import threading
 import time
 from pathlib import Path
 from random import Random
@@ -610,6 +611,32 @@ def test_the_cache_returns_the_same_items(tmp_path):
     first = variants("cy-5-4", cache=cache)
     assert list(cache.iterdir())
     assert canonical_json(variants("cy-5-4", cache=cache)) == canonical_json(first)
+
+
+def test_a_build_waits_for_one_that_is_filling_the_same_cache(tmp_path):
+    root, cache, done = module(tmp_path), tmp_path / "cache", []
+    second = threading.Thread(
+        target=lambda: done.append(engine.build(root=root, cache=cache, processes=1))
+    )
+    with engine._filling(cache):
+        second.start()
+        second.join(1)
+        assert not done
+    second.join(60)
+    assert done[0].failures == []
+
+
+def test_a_changed_drawing_is_not_answered_from_the_cache(tmp_path, monkeypatch):
+    root, cache = module(tmp_path), tmp_path / "cache"
+    monkeypatch.setattr(engine, "ROOT", tmp_path)
+    figures = tmp_path / "trainer/content/bc/bc-u2-basic-rules/figures"
+    figures.mkdir(parents=True)
+    names = []
+    for drawing in ("<svg/>", "<svg></svg>"):
+        (figures / "curve.svg").write_text(drawing)
+        variants("bc-u2-basic-rules", root=root, cache=cache, processes=1)
+        names.append({path.name for path in cache.iterdir()})
+    assert names[0] < names[1]
 
 
 BYTES = """
