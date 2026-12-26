@@ -57,21 +57,23 @@ const SIX = `Unit 6: ${unitNames['bc-u6']}`;
 const starts = (page: Page) => page.evaluate(() => window.progress!.log.lines().filter(({ type }) => type === 'set_start').map(({ raw }) => JSON.parse(raw)));
 const ticked = (page: Page) => page.locator('.SkillTile:has(:checked) .SkillTile__title').allTextContents();
 
-/** Nothing leaves the window sideways (the number of a program sits on the corner of its button), no name is cut off or covered, and every control is at least 44 px. */
+/** Nothing leaves the window sideways, no name is cut off or covered, and every control is at least 44 px. */
 async function expectFits(page: Page) {
   await expectNoHorizontalOverflow(page);
   expect(await page.evaluate(() => {
     const out = (selector: string, bad: (box: DOMRect, element: Element) => boolean) =>
       [...document.querySelectorAll(selector)].filter(element => element.checkVisibility() && bad(element.getBoundingClientRect(), element)).map(element => element.textContent);
     return {
-      wide: out('.Trainer *:not(.ChoosePage__said, legend)', (box, element) => box.right > innerWidth + 0.5 || element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0 && !element.querySelector(':scope > .ProgramFilter__count')),
+      wide: out('.Trainer *:not(.ChoosePage__said, legend)', (box, element) => box.right > innerWidth + 0.5 || element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0),
       small: out('.Trainer button, .Trainer label:has(input)', box => box.width < 44 || box.height < 44),
+      // The number on a program's corner stays above the letters of its name, which fill the middle half of the line.
+      numbered: out('.ProgramFilter__count', (box, element) => { const name = element.previousElementSibling!.getBoundingClientRect(); return box.bottom > name.top + name.height / 4 + 0.5; }),
       covered: out('.SkillTile__title', (box, element) => {
         const { bottom } = box, tile = element.parentElement!;
         return bottom > tile.querySelector('.ChooseBox')!.getBoundingClientRect().top + 0.5 || bottom > tile.querySelector('.SkillTile__state')!.getBoundingClientRect().top + 0.5;
       }),
     };
-  })).toEqual({ wide: [], small: [], covered: [] });
+  })).toEqual({ wide: [], small: [], numbered: [], covered: [] });
 }
 
 for (const [width, height] of [[412, 915], [360, 640], [320, 640], [1440, 900], [800, 412]] as const) for (const text of [100, 200])
