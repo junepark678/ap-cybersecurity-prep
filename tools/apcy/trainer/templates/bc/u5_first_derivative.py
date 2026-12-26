@@ -46,6 +46,7 @@ from apcy.trainer.templates.bc._shared import (
     work,
 )
 from apcy.trainer.templates.bc._u5_u8 import asked, crossings, drawn_curve, when_asked
+from apcy.trainer.templates.bc._u5_u8_read import function, settled, sign_changes
 
 SKILL = "bc-u5-first-derivative"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -1473,6 +1474,54 @@ def _s12(q, found) -> str:
     return only
 
 
+def _s13(q, found) -> Fraction:
+    f = function(found[1])
+    slope = lambda x: mpmath.diff(f, x)  # noqa: E731
+    xs = [mpmath.mpf(i) / 7 - 20 for i in range(281)]
+    lows = [x for x, step in sign_changes(slope, xs) if step > 0]
+    (low,) = lows
+    return settled(f(low))
+
+
+def _drawn_slope(q, names: tuple, x):
+    for name in names:
+        points = drawn_curve(SKILL, q, name)
+        for (x0, y0), (x1, y1) in zip(points, points[1:]):
+            if x0 - 1e-9 <= x <= x1 + 1e-9:
+                return y0 + (x - x0) * (y1 - y0) / (x1 - x0)
+    raise ValueError(f"no graph at {x}")
+
+
+def _s15(q, found) -> str:
+    a, b = int(found[3]), int(found[4])
+    xs = [a + 0.005 + 0.01 * i for i in range((b - a) * 100)]
+    signs = [(x, _drawn_slope(q, ("p", "q", "r"), x) > 0) for x in xs]
+    turns = [round((x0 + x1) / 2, 1) for (x0, s0), (x1, s1) in zip(signs, signs[1:]) if s0 != s1]
+    right = [
+        identifier
+        for identifier, content in q.options.items()
+        if [int(n) for n in re.findall(r"-?\d+", plain_text(content))] == turns
+    ]
+    (identifier,) = right
+    return identifier
+
+
+def _s17(q, found) -> str:
+    power, a, b = int(found[3]), int(found[4]), int(found[5])
+    probes = [a + 0.013 + 0.025 * i for i in range((b - a) * 40)]
+    rises = [power * x ** (power - 1) * _drawn_slope(q, ("f",), x**power) > 0 for x in probes]
+    right = []
+    for identifier, content in q.options.items():
+        ends = [
+            (int(low), int(high))
+            for low, high in re.findall(r"\((-?\d+), (-?\d+)\)", plain_text(content))
+        ]
+        if [any(low < x < high for low, high in ends) for x in probes] == rises:
+            right.append(identifier)
+    (identifier,) = right
+    return identifier
+
+
 CHECKS = {
     "s01": when_asked(
         (
@@ -1546,5 +1595,19 @@ CHECKS = {
         r"The function \(f\) is defined by \(f(x) = §\) for \(0 \le x \le 2\pi\).",
         r"At what value of \(x\) does \(f\) have a relative minimum?",
         check=_s12,
+    ),
+    "s13": asked(
+        r"Let \(f(x) = §\). What is the relative minimum value of \(f\)?",
+        check=_s13,
+    ),
+    "s15": asked(
+        r"The function \(f\) is continuous on \([§, §]\), and the graph of \(f'\) is shown. "
+        r"At which values of \(x\) in \((§, §)\) does \(f\) have a relative extremum?",
+        check=_s15,
+    ),
+    "s17": asked(
+        r"The graph of \(f'\) is shown for \(§ \le x \le §\). Let \(g(x) = f(x^{§})\) for \(§ "
+        r"\le x \le §\). Which gives all the intervals on which \(g\) is increasing?",
+        check=_s17,
     ),
 }

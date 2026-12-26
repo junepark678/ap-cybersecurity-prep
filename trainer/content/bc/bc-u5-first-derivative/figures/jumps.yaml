@@ -1,0 +1,54 @@
+schema_version: 1
+id: jumps
+kind: function-graph
+title: The graph of a derivative with jumps
+window:
+  x:
+  - -4
+  - 6
+  y:
+  - -3
+  - 4
+grid:
+  step: 1
+scale: 36
+curves:
+- id: p
+  data:
+  - - -3
+    - -1
+  - - 0
+    - 2
+  label:
+    text: y = f′(x)
+    x: '-2.6'
+    y: '1.6'
+- id: q
+  data:
+  - - 0
+    - -2
+  - - 3
+    - 1
+- id: r
+  data:
+  - - 3
+    - 3
+  - - 5
+    - 1
+points:
+- curve: p
+  x: 0
+  y: 2
+  mark: hollow
+- curve: q
+  x: 0
+  y: -2
+  mark: hollow
+- curve: q
+  x: 3
+  y: 1
+  mark: hollow
+- curve: r
+  x: 3
+  y: 3
+  mark: hollow

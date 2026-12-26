@@ -505,3 +505,279 @@ items:
     check:
       kind: machine
       hook: bc.u5_first_derivative:s12
+  - id: bc-u5-first-derivative-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(f(x) = \frac{x}{x^{2} + 4}\). What is the relative minimum value of \(f\)?
+    answer:
+      kind: numeric
+      accept:
+      - -1/4
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '-2'
+        feedback: This is where the relative minimum occurs. The question asks for the value there.
+      - value: 1/4
+        trap: wrong-side
+        feedback: |-
+          This is the relative maximum value, at \(x = 2\), where \(f'\) changes from positive to negative.
+    explanation:
+    - type: paragraph
+      text: |-
+        \(f'(x) = \frac{4 - x^{2}}{(x^{2} + 4)^{2}}\) changes from negative to positive at \(x = -2\). The value there is \(f(-2) = -\frac{1}{4}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u5_first_derivative:s13
+  - id: bc-u5-first-derivative-s14
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which of these shows that \(f(x) = x^{3} + 2x + \sin x\) is increasing on \((-\infty, \infty)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f(-1) < f(0) < f(1)\), so the values of \(f\) go up as \(x\) goes up.
+        feedback: Three values say nothing about what happens between or beyond them.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: |-
+            \(f'(x) = 3x^{2} + 2 + \cos x \ge 1\) for every \(x\).
+        feedback: A positive derivative at every point shows that \(f\) increases.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: |-
+            \(f'(0) = 3\) is positive and \(f'\) is continuous, so \(f\) is increasing for every \(x\).
+        feedback: This gives a positive derivative near 0 only.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f\) is the sum of \(x^{3}\), \(2x\) and \(\sin x\), and each of these is increasing for every \(x\).
+        feedback: \(\sin x\) does not increase everywhere.
+    explanation:
+    - type: paragraph
+      text: |-
+        \(3x^{2} + 2 \ge 2\) and \(\cos x \ge -1\), so \(f'(x) \ge 1 > 0\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-first-derivative-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/jumps.svg
+      sha256: f07a106c628bd5d5f50abec4080afcab905d6728b8e4436de66aba2b0a5186ee
+      alt: The graph of a derivative in three straight pieces, with jumps at 0 and at 3.
+      long_description: 'The graph of f′ has three straight pieces: from (-3, -1) to a hollow point at (0, 2), from a hollow point at (0, -2) to a hollow point at (3, 1), and from a hollow point at (3, 3) to (5, 1).'
+      caption: The graph of f′.
+    - type: paragraph
+      text: |-
+        The function \(f\) is continuous on \([-3, 5]\), and the graph of \(f'\) is shown. At which values of \(x\) in \((-3, 5)\) does \(f\) have a relative extremum?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: zero-not-change
+        content:
+        - type: paragraph
+          text: At \(x = -2\) and 2
+        feedback: At \(x = 0\) the derivative jumps from positive to negative. A corner of \(f\) can be an extremum.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: At \(x = -2\), 0, 2 and 3
+        feedback: At \(x = 3\) the derivative jumps but stays positive, so \(f\) keeps rising.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: At \(x = -2\), 0 and 2
+        feedback: |-
+          These are the places where \(f'\) changes sign.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: At \(x = 0\) and 3
+        feedback: |-
+          At \(x = -2\) and \(x = 2\) the graph of \(f'\) crosses the axis, and \(f\) turns.
+    explanation:
+    - type: paragraph
+      text: |-
+        \(f'\) changes from negative to positive at \(-2\) and at 2, and from positive to negative at 0. At 3 it is positive on both sides.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u5_first_derivative:s15
+  - id: bc-u5-first-derivative-s16
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - |-
+        \(f'(x)\)
+      rows:
+      - - '1'
+        - '4'
+      - - '3'
+        - '1'
+      - - '5'
+        - '-2'
+      - - '7'
+        - '-1'
+      - - '9'
+        - '3'
+    - type: paragraph
+      text: |-
+        The derivative \(f'\) is continuous on \([1, 9]\). The table gives some of its values. Which must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: \(f\) has a relative minimum between \(x = 5\) and \(x = 7\).
+        feedback: |-
+          \(f'\) rises from \(-2\) to \(-1\) there, and both are negative. A rise of \(f'\) below 0 does not turn \(f\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f\) has exactly two relative extrema between \(x = 1\) and \(x = 9\).
+        feedback: |-
+          There are at least two. \(f'\) can change sign more often between the values shown.
+      - id: c
+        correct: false
+        trap: zero-not-change
+        content:
+        - type: paragraph
+          text: \(f\) is increasing on the whole interval from \(x = 1\) to \(x = 3\).
+        feedback: |-
+          \(f'(1)\) and \(f'(3)\) are positive, but \(f'\) may dip below 0 between them.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f\) has a relative maximum at some \(x\) with \(3 < x < 5\).
+        feedback: \(f(3)\) is exceeded just to the right of 3, and \(f(5)\) just to the left of 5, so the greatest value on \([3, 5]\) is inside.
+    explanation:
+    - type: paragraph
+      text: |-
+        \(f'(3) > 0\) and \(f'(5) < 0\). The greatest value of \(f\) on \([3, 5]\) is therefore at a point inside, which is a relative maximum of \(f\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-first-derivative-s17
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/trough.svg
+      sha256: 14124499372099fde1ff67158b6b5ae52f7da4b2d8f26feebf1873b44028bf8c
+      alt: The graph of a derivative that dips below the axis and returns.
+      long_description: The graph of f′ is drawn through the points (0, 2), (2, -2), (3, -2), (5, 2) and (9, 2), with straight segments.
+      caption: The graph of f′.
+    - type: paragraph
+      text: |-
+        The graph of \(f'\) is shown for \(0 \le x \le 9\). Let \(g(x) = f(x^{2})\) for \(-3 \le x \le 3\). Which gives all the intervals on which \(g\) is increasing?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: factor-sign
+        content:
+        - type: paragraph
+          text: \((-3, -2)\), \((-1, 1)\) and \((2, 3)\)
+        feedback: |-
+          These are where \(f'(x^{2}) > 0\). The factor \(2x\) in \(g'\) turns the sign over for \(x < 0\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \((-3, -2)\), \((-1, 0)\) and \((1, 2)\)
+        feedback: |-
+          These are where \(g'(x) < 0\), so \(g\) is decreasing there.
+      - id: c
+        correct: false
+        trap: other-graph
+        content:
+        - type: paragraph
+          text: \((0, 1)\) only
+        feedback: |-
+          This takes the sign of \(f'(x)\) from the graph. \(g'\) needs \(f'(x^{2})\).
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \((-2, -1)\), \((0, 1)\) and \((2, 3)\)
+        feedback: |-
+          \(g'(x) = 2x f'(x^{2})\) is positive where \(x\) and \(f'(x^{2})\) have the same sign.
+    explanation:
+    - type: paragraph
+      text: |-
+        \(f'(u) < 0\) for \(1 < u < 4\) and \(f'(u) > 0\) for \(u < 1\) and \(u > 4\). With \(g'(x) = 2x f'(x^{2})\), \(g\) increases on \((-2, -1)\), \((0, 1)\) and \((2, 3)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u5_first_derivative:s17
