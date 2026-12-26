@@ -31,7 +31,7 @@ describe('the Trainer words (#531)', () => {
   });
 
   it('give no score, prediction or streak, and a percentage only of right answers', () => {
-    expect(words.filter(value => /%/.test(value))).toEqual([numbersText.shareCount, numbersText.like, numbersText.likeSkill]);
+    expect(words.filter(value => /%/.test(value))).toEqual([numbersText.shareCount, numbersText.like]);
     expect(words.filter(value => /\b(?:score|percent|predict|streak|grade|rank)/i.test(value))).toEqual([]);
   });
 

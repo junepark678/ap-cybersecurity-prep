@@ -4,7 +4,7 @@ import { button, expectFits, go, heading, openHarness } from './support/trainer-
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { numbersText } from '../src/text/trainer-progress.ts';
 import { setText } from '../src/text/trainer-set.ts';
-import { levelNames, skillsText } from '../src/text/trainer-skills.ts';
+import { bandNames, levelNames, skillsText } from '../src/text/trainer-skills.ts';
 import { startText } from '../src/text/trainer-start.ts';
 
 /** Progress (#677): the learner's numbers. That each number is right is in `screens/trainer/activity/numbers.test.ts`. */
@@ -12,6 +12,7 @@ test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 
 const STATES = { empty: '', week: 'answers=110&days=7', year: 'answers=5000&days=365' };
 const SIZES = [[412, 915], [360, 640], [1440, 900]] as const;
+const STRENGTHS: string[] = [bandNames.shaky, bandNames.building, bandNames.solid, bandNames.new];
 const VERDICTS = [numbersText.more, numbersText.same, numbersText.fewer, numbersText.few];
 const DAY = 86_400_000;
 
@@ -52,7 +53,8 @@ for (const [width, height] of SIZES) for (const text of ['100%', '200%']) {
     // The page of a skill has its numbers too.
     await go(page, 'skill/cy-1-1');
     await expect(page.locator('.SkillPage__numbers .Level__words')).toContainText(fill(numbersText.shareCount, { share: 67, right: 4, total: 6 }));
-    await expect(page.locator('.SkillPage__numbers')).toContainText(numbersText.few);
+    // One skill gets too few new questions to say that it went better or worse.
+    for (const verdict of VERDICTS) await expect(page.locator('.SkillPage__numbers')).not.toContainText(verdict);
     await keep('skill');
   });
 }
@@ -98,12 +100,12 @@ test('every drawing is also there in words, and tells now from before without co
   const drawings = page.locator('.Level__line, .Time__line, .Level__key');
   expect(await drawings.evaluateAll(all => all.every(element => element.getAttribute('aria-hidden') === 'true'))).toBe(true);
   for (const [k, name] of Object.values(levelNames).entries()) await expect(page.getByRole('listitem').filter({ hasText: new RegExp(`^${name}.*Now \\d+%, \\d+ of \\d+.*Before \\d+%, \\d+ of \\d+`) }), `row ${k}`).toHaveCount(1);
-  await expect(page.locator('.Numbers__time')).toContainText(/\d+ seconds\s*The test gives about \d+\./);
+  await expect(page.locator('.Numbers__time')).toContainText(/\d+ seconds\s*The test gives about \d+ seconds\./);
   // A full dot and a ring.
   const isFull = (selector: string) => page.locator(selector).first().evaluate(element => { const { backgroundColor, borderColor } = getComputedStyle(element); return backgroundColor === borderColor; });
   expect([await isFull('.Level__mark:not(.Level__mark--before)'), await isFull('.Level__mark--before')]).toEqual([true, false]);
   // The table is one for a screen reader at every width. On a phone each number has the name of its column before it.
-  for (const [width, rows] of [[360, 10], [1440, 11]] as const) {
+  for (const [width, rows] of [[360, 5], [1440, 11]] as const) {
     await page.setViewportSize({ width, height: 900 });
     await expect(page.getByRole('region', { name: numbersText.skills }).getByRole('table')).toHaveCount(1);
     await expect(page.getByRole('region', { name: numbersText.skills }).getByRole('row')).toHaveCount(rows);
@@ -148,7 +150,17 @@ test('the table is sorted by its columns, and the program is the one chosen on S
   await expect(page.getByRole('radio', { name: programNames.bc })).toBeChecked();
   const table = page.getByRole('region', { name: numbersText.skills }), head = (name: string) => table.getByRole('columnheader', { name });
   const column = async (k: number) => (await table.locator('tbody tr').evaluateAll((rows, at) => rows.map(row => row.children[at].textContent!), k)).map(value => /^\d/.test(value) ? parseInt(value, 10) : null);
-  await expect(head(numbersText.columns.share)).toHaveAttribute('aria-sort', 'ascending');
+  // The weakest is on top, and each strength has its name and its mark.
+  await expect(head(numbersText.columns.strength)).toHaveAttribute('aria-sort', 'ascending');
+  const bands = await table.locator('tbody tr').evaluateAll(rows => rows.map(row => row.children[2].textContent!));
+  expect(new Set(bands).size).toBeGreaterThan(0);
+  expect(bands).toEqual([...bands].sort((a, b) => STRENGTHS.indexOf(a) - STRENGTHS.indexOf(b)));
+  await expect(table.locator('tbody tr').first().locator('.BandMark')).toHaveCount(1);
+  expect(await table.locator('.BandMark').first().evaluate(mark => {
+    const name = document.createRange(), { top, bottom } = mark.getBoundingClientRect();
+    name.selectNodeContents(mark.nextSibling!);
+    return name.getBoundingClientRect().top < bottom && name.getBoundingClientRect().bottom > top;
+  }), 'the mark stands beside the name').toBe(true);
   await head(numbersText.columns.answers).getByRole('button').click();
   await expect(head(numbersText.columns.answers)).toHaveAttribute('aria-sort', 'descending');
   const most = await column(3);
@@ -169,6 +181,31 @@ test('the table is sorted by its columns, and the program is the one chosen on S
   await page.getByLabel(numbersText.sortBy).selectOption({ label: numbersText.columns.share });
   const shares = (await column(1)).filter((value): value is number => value !== null);
   expect(shares.length).toBeGreaterThan(0);
+});
+
+test('does not ask for new questions where most that come were seen before', async ({ page, appUrl }) => {
+  await openHarness(page, appUrl);
+  await go(page, 'progress');
+  const item = (k: number) => `cy-1-1-s0${k + 1}`;
+  await receive(page, answers(NOW, 'cy-1-1', item, ['a', 'a', 'b', 'a', 'a', 'b'], 1));
+  await receive(page, answers(NOW, 'cy-1-1', k => `cy-1-2-s0${k + 1}`, ['a', 'b', 'a', 'a', 'a']));
+  const better = page.locator('.Numbers__better');
+  await expect(better).toContainText(`${fill(numbersText.answered, { now: 5, before: 6 })} ${numbersText.fewHelp}`);
+  // On the second day the periods are one day each.
+  await expect(better).toContainText('Now is today. Before is yesterday.');
+  await receive(page, answers(NOW + 1000, 'cy-1-1', item, ['a', 'a', 'b', 'a', 'a', 'b']).map((event, k) => ({ ...event, set: `ff${String(k).padStart(30, '0')}` })));
+  await expect(better).toContainText(`${fill(numbersText.answered, { now: 5, before: 6 })} ${numbersText.fewNew}`);
+});
+
+test('the bars of time have one scale, each with the time of its own test', async ({ page, appUrl }) => {
+  await openHarness(page, appUrl, STATES.year);
+  await go(page, 'progress');
+  const bars = await page.locator('.Numbers__time .Time').evaluateAll(all => all.map(bar => {
+    const style = (bar.querySelector('.Time__line') as HTMLElement).style, [took, gives] = bar.textContent!.match(/\d+(?= seconds)/g)!.map(Number);
+    return [took / Number(style.getPropertyValue('--part')), gives / Number(style.getPropertyValue('--test'))];
+  }));
+  expect(bars.length).toBe(4);
+  for (const [part, test] of bars) for (const scale of [part, test]) expect(scale).toBeCloseTo(bars[0][0], 6);
 });
 
 test('says so when there is nothing to count, or no program', async ({ page, appUrl }) => {

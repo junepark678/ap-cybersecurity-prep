@@ -74,6 +74,16 @@ it('gives a page about one skill, one set or one answer the same as the whole lo
     expect({ ...readHistory(all, index, setOf(all, entry.id)).answers.find(({ id }) => id === entry.id), first: entry.first }).toEqual(entry);
 });
 
+it('says which skills were asked before the day it is read from, and when those asked since were', () => {
+  const write = lineWriter(), at = (days: number, given: Given[]) => answered(write, given, { set: String(days).padStart(32, '0'), at: NOW - days * DAY });
+  // The latest answer to cy-1-2 is withdrawn, so the one before it stands.
+  const bank = { ...index, voids: [{ id: 'cy-1-2-s02', revs: 'all' as const, reason: '' }] };
+  const lines = [...at(90, [['cy-1-1-s01', 'cy-1-1', true], ['cy-1-2-s01', 'cy-1-2', true]]), ...at(80, [['cy-3-4-s01', 'cy-3-4', true]]), ...at(70, [['cy-1-2-s02', 'cy-1-2', true]]), ...at(5, [['cy-1-2-s03', 'cy-1-2', true], ['x-fxtrainer-020', 'bc-u3-chain', true]])];
+  const { before, older } = readHistory(lines, bank, '', NOW - 56 * DAY);
+  expect([...before]).toEqual([['cy-1-2', NOW - 90 * DAY + 60_000]]);
+  expect([...older].sort()).toEqual(['cy-1-1', 'cy-1-2', 'cy-3-4']);
+});
+
 it('takes a question as withdrawn when any of its rows says so', () => {
   const bank = { ...index, voids: [{ id: 'x', revs: [1], reason: '' }, { id: 'x', revs: [3], reason: '' }] };
   expect([1, 2, 3].map(rev => isVoid(bank, 'x', rev))).toEqual([true, false, true]);

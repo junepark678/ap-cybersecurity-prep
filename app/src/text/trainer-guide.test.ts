@@ -28,7 +28,7 @@ const EXPLAINS: [text: object, keys: string][] = [
     + 'resetMocks resetNone resetWill resetWillSkill resetDone resetDoneOne'],
   [skillsText, 'allNew noAnswers fewAnswers basis basisGroup dueMissed dueBreak dueClock nextToday nextTomorrow nextDays noQuestions '
     + 'opening gone stillCounts voided changed optionGone typed noneAnswered stillNew activityEmpty exportAbout exportSent'],
-  [numbersText, 'empty noneRecent like likeSkill fewHelp firstDay periods periodsOneDay period weakNone weakUnknown gives timeBefore timeFew timeAbout '
+  [numbersText, 'empty noneRecent like answered fewHelp fewNew firstDay periods period weakNone weakUnknown gives timeBefore timeFew timeAbout '
     + 'mistakesLooking mistakesNone fell fellRecent keptAbout keptNone skillsAbout'],
   [startText, 'resuming firstSet nothingDue nothingDueOrWeak firstSetIn firstSetChosen nothingDueIn nothingDueOrWeakIn nextLater nextTomorrow nextDays'],
   [nextText, 'about news lead'],

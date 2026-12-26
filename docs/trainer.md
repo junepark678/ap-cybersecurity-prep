@@ -102,7 +102,7 @@ The other pages:
   hold more: open **More worked examples** below the quick checks. A focus
   session reads a sheet and then asks questions, for 15 to 45 minutes.
 - **Progress**: whether you get better, what is still weak, how long a question
-  takes and which mistakes come back. See
+  takes and which mistakes you made more than once. See
   [What the numbers mean](#what-the-numbers-mean).
 - **Settings** (the gear on the phone): programs and exam dates, placement,
   sync, question packs, the licences of what the app contains, and its version.
@@ -312,26 +312,35 @@ questions or what you have reset.
   page therefore sets like against like: easy questions against easy ones, and a
   skill against itself where it has five answers in both periods. Only
   questions that were new to you count. It says that you get more or fewer right
-  only when chance alone would seldom give such a difference.
+  only when chance alone would seldom give such a difference. **No clear change
+  from before** can still hide a small one.
 - **Too few answers to tell yet** is the usual answer in the first weeks. At 5
   minutes a day it can take 8 weeks before even a clear change shows. At 20
-  minutes a day it takes about 4 to 8 weeks.
+  minutes a day it takes about 4 to 8 weeks. After some months with one program,
+  most questions at your level are ones you have seen before. The page then says
+  that there is little new to compare.
 - **Still weak**: up to four **Shaky** or **Building** skills, the weakest
   first. **Practise these** starts a set on them.
 - **Time for a question**: half of your answers were faster and half slower.
   **I don’t know** and questions left open for 5 minutes or more do not count.
-  The black line is the time the test gives: the length of a part of the test,
-  divided by its questions. For Calculus it is the part without a calculator.
-- **Mistakes that come back**: a mistake is listed when you made it at least
-  twice, and more often than the wrong options of those questions would lead you
-  to. For Cybersecurity only one wrong option in five names its mistake, so few
-  show there. **Read the sheet** shows how to avoid it.
+  The black line on a bar is the time that test gives: the length of a part of
+  the test, divided by its questions. For Calculus it is the part without a
+  calculator.
+- **Mistakes you made more than once**: up to three, those you made most often
+  first. This is a count and does not show a habit: with a few wrong answers in
+  a skill, nearly everyone makes one of its mistakes twice. For Cybersecurity
+  only one wrong option in five names its mistake, so few show there. **Read the
+  sheet** shows how to avoid it.
 - **After a break of a week**: how often you were right when a skill came back
   after 7 days or more.
-- **Every skill**: the same numbers for each skill. **Right**, **Change** and
+- **Every skill**: the weakest is on top, by its **Strength**. **Right** and
   **Time** are from questions that were new to you in the last 8 weeks, and
-  **Level** is the one asked most. **Answers** are all that ever counted, and
-  mock exams are among them.
+  **Level** is the one asked most. **All answers** counts every answer, old ones
+  too, and those of mock exams.
+
+The page of a skill has these numbers for the skill alone. It does not say
+whether you got better at it: one skill gets only a few new questions in 4
+weeks.
 
 Under five answers, the page gives a count and no percentage.
 

@@ -7,7 +7,7 @@ import { bandNames, levelNames, skillsText } from '../../../text/trainer-skills'
 import { explain } from '../../../trainer/explain';
 import type { FoldedState } from '../../../trainer/model';
 import type { TrainerIndex, TrainerPack } from '../../../trainer/types';
-import { changeWords, Levels, Mistakes, periodWords, Time, useTraps } from '../activity/Parts';
+import { Levels, Mistakes, periodWords, Times, useTraps } from '../activity/Parts';
 import { numbersOf, windowStart } from '../activity/numbers';
 import { Button } from '../layout';
 import { BandMark } from './BandMark';
@@ -67,11 +67,10 @@ export function SkillPage({ skill, state, index, history, now, notice, pack, onB
     {numbers ? <section class="SkillPage__numbers" aria-labelledby="skill-numbers">
       <h2 id="skill-numbers">{numbersText.title}</h2>
       <Levels levels={numbers.levels} compared={numbers.periods.before !== null} />
-      <p><b>{numbersText[numbers.change.verdict]}</b>{'. '}{changeWords(numbers, numbersText.likeSkill)}</p>
       <p class="Quiet">{periodWords(numbers.periods, now)}</p>
-      {numbers.times.map(time => <Time key={time.program} {...time} name={numbersText.time} />)}
-      <h3>{numbersText.mistake}</h3>
-      <Mistakes result={traps} most={1} index={index} now={now} />
+      <Times times={numbers.times} name={() => numbersText.time} />
+      <h3>{numbersText.mistakes}</h3>
+      <Mistakes result={traps} index={index} now={now} />
     </section> : null}
     {listed.length ? <section class="SkillPage__answers" aria-labelledby="skill-answers">
       <h2 id="skill-answers">{skillsText.lastAnswers}</h2>

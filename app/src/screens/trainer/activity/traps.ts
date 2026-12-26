@@ -1,4 +1,4 @@
-// The mistakes that come back. A wrong option may name its trap, one of the two to four on the focus sheet of its skill.
+// The mistakes made more than once. A wrong option may name its trap, one of the two to four on the focus sheet of its skill.
 import { gradeAnswer } from '../../../trainer/grade';
 import type { AnswerEvent, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import type { Answered } from '../skills/history';
@@ -16,14 +16,13 @@ export interface TrapCount {
   last: number;
 }
 
-/** The skills with the most wrong answers that the page looks into. Each needs one more pack, which holds the questions of a skill. */
-const LOOKED_AT = 8;
 const OFTEN = 2;
+/** How many are listed. */
+const MOST = 3;
 
-/** The trap of each wrong way to answer, null for a way without one. A typed answer can always be wrong in a way of its own. */
-const wrongWays = ({ answer }: TrainerItem): (string | null)[] => answer.kind === 'choice'
-  ? answer.options.filter(({ correct }) => !correct).map(({ trap }) => trap ?? null)
-  : [...answer.near.map(({ trap }) => trap ?? null), null];
+/** The traps a question holds: those of its wrong options, or of the wrong numbers it knows. */
+const trapsIn = ({ answer }: TrainerItem): Set<string> =>
+  new Set((answer.kind === 'choice' ? answer.options.filter(({ correct }) => !correct) : answer.near).flatMap(({ trap }) => trap ?? []));
 
 function trapOf(item: TrainerItem, given: string): string | null {
   try {
@@ -35,38 +34,34 @@ function trapOf(item: TrainerItem, given: string): string | null {
   }
 }
 
+/** Those made most often first, then the latest. */
+const byFalls = (a: TrapCount, b: TrapCount) => b.fell - a.fell || b.last - a.last;
+
 /**
- * The traps of one skill that the learner falls for more often than the questions themselves explain. Nearly every
- * wrong option has a trap and a skill has few, so any learner meets each of them again and again. What counts is how
- * far a trap is above its part of the wrong options of the questions that were missed.
+ * The traps of one skill that the learner fell for twice or more. That is a count and no finding: nearly every wrong
+ * option has a trap and a skill has two to four, so most learners with a few wrong answers have one (C48).
  */
-export function trapsOf(answers: readonly Answered[], { items, sheets }: Pick<TrainerPack, 'items' | 'sheets'>, skill: string): (TrapCount & { above: number })[] {
+export function trapsOf(answers: readonly Answered[], { items, sheets }: Pick<TrainerPack, 'items' | 'sheets'>, skill: string): TrapCount[] {
   const questions = new Map(items.map(item => [`${item.id} ${item.rev}`, item]));
-  const counts = new Map<string, { fell: number; chances: number; last: number; expected: number; spread: number }>();
+  const words = new Map(sheets.find(sheet => sheet.skill === skill)?.traps.map(({ id, wrong }) => [id, wrong]));
+  const counts = new Map<string, TrapCount>();
   for (const { t, ok, answer } of answers) {
     const given = (answer as AnswerEvent).given, item = questions.get(`${answer!.item} ${answer!.rev}`);
     if (!item || given === null) continue;
-    const ways = wrongWays(item), trap = ok ? null : trapOf(item, given);
-    for (const id of new Set(ways)) {
-      if (id === null) continue;
-      const count = counts.get(id) ?? { fell: 0, chances: 0, last: 0, expected: 0, spread: 0 };
-      counts.set(id, count);
+    const made = ok ? null : trapOf(item, given);
+    for (const trap of trapsIn(item)) {
+      const wrong = words.get(trap);
+      if (wrong === undefined) continue;
+      const count = counts.get(trap) ?? { skill, trap, words: wrong, fell: 0, chances: 0, last: 0 };
+      counts.set(trap, count);
       count.chances += 1;
-      if (ok) continue;
-      const part = ways.filter(way => way === id).length / ways.length;
-      count.expected += part;
-      count.spread += part * (1 - part);
-      if (trap === id) { count.fell += 1; count.last = t; }
+      if (trap === made) { count.fell += 1; count.last = t; }
     }
   }
-  const words = new Map(sheets.find(sheet => sheet.skill === skill)?.traps.map(({ id, wrong }) => [id, wrong]));
-  return [...counts].flatMap(([trap, { fell, chances, last, expected, spread }]) => {
-    const above = fell - expected, wrong = words.get(trap);
-    return wrong !== undefined && fell >= OFTEN && above > Math.sqrt(spread) ? [{ skill, trap, words: wrong, fell, chances, last, above }] : [];
-  }).sort((a, b) => b.above - a.above);
+  return [...counts.values()].filter(({ fell }) => fell >= OFTEN).sort(byFalls);
 }
 
-/** The traps over the skills that were missed most, the one furthest above its part first. Loads one pack after the other. */
+/** The traps made most often over all skills. Loads one pack after the other, and only those that could still change the list. */
 export async function findTraps(
   answers: readonly Answered[], index: TrainerIndex, pack: (skill: string) => Promise<TrainerPack>, going: () => boolean = () => true
 ): Promise<{ traps: TrapCount[]; failed: boolean }> {
@@ -77,17 +72,19 @@ export async function findTraps(
     if (given) given.push(answer); else bySkill.set(answer.skill, [answer]);
   }
   const missed = [...bySkill].map(([skill, given]) => ({ skill, given, wrong: given.filter(({ ok, answer }) => !ok && answer!.given !== null).length }))
-    .filter(({ wrong }) => wrong >= OFTEN).sort((a, b) => b.wrong - a.wrong).slice(0, LOOKED_AT);
-  const found: ReturnType<typeof trapsOf> = [];
+    .filter(({ wrong }) => wrong >= OFTEN).sort((a, b) => b.wrong - a.wrong);
+  let found: TrapCount[] = [];
   let failed = false;
-  for (const { skill, given } of missed) {
+  for (const { skill, given, wrong } of missed) {
+    // No trap of this skill or of a later one was fallen for more often than the last one listed.
+    if (found.length === MOST && found[MOST - 1].fell > wrong) break;
     const held = index.packs.find(({ skills }) => skills.includes(skill))?.id;
     if (held === undefined || !going()) continue;
     try {
-      found.push(...trapsOf(given, await pack(held), skill));
+      found = [...found, ...trapsOf(given, await pack(held), skill)].sort(byFalls).slice(0, MOST);
     } catch {
       failed = true;
     }
   }
-  return { failed, traps: found.sort((a, b) => b.above - a.above).map(({ skill, trap, words, fell, chances, last }) => ({ skill, trap, words, fell, chances, last })) };
+  return { failed, traps: found };
 }

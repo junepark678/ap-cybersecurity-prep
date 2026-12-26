@@ -7,7 +7,7 @@ import { lineWriter } from '../../../testing/trainer-log';
 import { foldLearner } from '../../../trainer/model';
 import { between, practise, prng, START } from '../../../trainer/simulate/learner';
 import { FULL, syntheticIndex } from '../../../trainer/simulate/content';
-import type { AnswerEvent, Difficulty, Line, TrainerEvent, TrainerIndex } from '../../../trainer/types';
+import type { AnswerEvent, Band, Difficulty, Line, TrainerEvent, TrainerIndex } from '../../../trainer/types';
 import { readHistory, type Answered } from '../skills/history';
 import { changeOf, middleOf, numbersOf, periodsOf, shareOf, sortRows, TEST_SECONDS, windowStart, type Count, type Numbers, type Row } from './numbers';
 
@@ -105,7 +105,7 @@ function secondWay(lines: Line[], skills: string[]): Numbers | null {
   const table = index.skills.filter(({ id }) => counted.some(record => inside(record) && record.answer.skill === id)).map(({ id: skill }) => {
     const part = fresh.filter(({ answer }) => answer.skill === skill), at = (d: Difficulty) => part.filter(({ answer }) => answer.d === d).length;
     const most = Math.max(at('e'), at('m'), at('h'));
-    return { skill, count: count(part), change: change(part), time: middle(part), level: most ? (['h', 'm', 'e'] as const).find(d => at(d) === most)! : null };
+    return { skill, count: count(part), time: middle(part), level: most ? (['h', 'm', 'e'] as const).find(d => at(d) === most)! : null };
   });
   const kept = counted.filter(record => {
     const times = records.filter(other => order.get(other)! < order.get(record)! && other.answer.skill === record.answer.skill && stands(other)).map(({ line }) => line.t);
@@ -114,10 +114,10 @@ function secondWay(lines: Line[], skills: string[]): Numbers | null {
   return {
     periods: { now: (TODAY - half + 1) * DAY, before: span === 1 ? null : (TODAY - span + 1) * DAY, days: half },
     levels: (['e', 'm', 'h'] as const).map(d => ({ d, ...pair(fresh.filter(({ answer }) => answer.d === d), count) })),
-    total: pair(fresh, count), change: change(fresh), kept: pair(kept, count), skills: table,
+    total: pair(fresh, count), change: change(fresh), again: counted.filter(inNow).length - fresh.filter(inNow).length, kept: pair(kept, count), skills: table,
     times: (['cy', 'bc', 'sat-rw', 'sat-math'] as const).filter(id => fresh.some(({ answer }) => program(answer.skill) === id))
       .map(id => ({ program: id, ...pair(fresh.filter(({ answer }) => program(answer.skill) === id), middle) })),
-    slow: table.filter(({ skill, time }) => time.ms !== null && time.ms / 1000 > TEST_SECONDS[program(skill)])
+    slow: table.filter(({ skill, time }) => time.ms !== null && Math.round(time.ms / 1000) > TEST_SECONDS[program(skill)])
       .map(({ skill, time: { ms, total } }) => ({ skill, ms: ms!, total, seconds: TEST_SECONDS[program(skill)] })).sort((a, b) => b.ms / b.seconds - a.ms / a.seconds),
   } as Numbers;
 }
@@ -141,7 +141,7 @@ describe('every number of Progress', () => {
       seen.kept += whole.kept.now.total + whole.kept.before.total;
       seen.slow += whole.slow.length;
     }
-    // The logs do reach what is tested. They are too short for "about as many", which has a test of its own.
+    // The logs do reach what is tested. They are too short for "no clear change", which has a test of its own.
     expect([...seen.verdicts].sort()).toEqual(['few', 'fewer', 'more']);
     expect(Math.min(seen.kept, seen.none, seen.slow)).toBeGreaterThan(10);
   }, 120_000);
@@ -163,7 +163,7 @@ const given = (daysAgo: number, ok: boolean, more: { skill?: string; d?: Difficu
     answer: { type: 'answer', item, rev: 1, skill, d, ok, ms, given: more.given === undefined ? 'a' : more.given } as AnswerEvent };
 };
 const many = (count: number, right: number, daysAgo: number, more = {}) => Array.from({ length: count }, (_, k) => given(daysAgo, k < right, more));
-const numbers = (answers: Answered[]) => numbersOf({ answers: [...answers].sort((a, b) => a.t - b.t), sheets: [], sets: new Map(), before: new Map() }, bank, () => true, NOW)!;
+const numbers = (answers: Answered[]) => numbersOf({ answers: [...answers].sort((a, b) => a.t - b.t), sheets: [], sets: new Map(), before: new Map(), older: new Set() }, bank, () => true, NOW)!;
 const programs = new Map(bank.skills.map(({ id, program }) => [id, program]));
 
 describe('small numbers', () => {
@@ -181,7 +181,7 @@ describe('small numbers', () => {
     expect(changeOf({ before: many(40, 30, 40), now: many(40, 16, 1) }, programs).verdict).toBe('fewer');
   });
 
-  it('are "about as many" only when there are enough of them', () => {
+  it('are no clear change only when there are enough of them', () => {
     expect(changeOf({ before: many(60, 40, 40), now: many(60, 41, 1) }, programs).verdict).toBe('few');
     expect(changeOf({ before: many(200, 134, 40), now: many(200, 137, 1) }, programs).verdict).toBe('same');
     // All right both times: nothing varies.
@@ -222,6 +222,8 @@ describe('the time for a question', () => {
   it('names a skill as slow only over the time of its own test', () => {
     const slow = (skill: string, ms: number) => numbers(many(5, 5, 1, { skill, ms })).slow.map(row => row.skill);
     expect([slow('sat-rw-c-01', 72_000), slow('sat-rw-c-01', 71_000), slow('sat-m-a-01', 72_000), slow('bc-u3-chain', 130_000)]).toEqual([['sat-rw-c-01'], [], [], ['bc-u3-chain']]);
+    // What is shown as the same number of seconds is not slower.
+    expect([slow('sat-rw-c-01', 71_400), slow('sat-rw-c-01', 71_500)]).toEqual([[], ['sat-rw-c-01']]);
   });
 });
 
@@ -249,10 +251,10 @@ describe('after a break', () => {
 });
 
 it('sorts the table by any number, with skills that have none last either way', () => {
-  const row = (skill: string, right: number, total: number, answers: number): Row => ({ skill, answers, count: { right, total }, change: { verdict: 'few', now: 0, before: 0 }, time: { ms: null, total: 0 }, level: null });
-  const rows = [row('a', 4, 5, 9), row('b', 1, 1, 30), row('c', 1, 5, 7)];
+  const row = (skill: string, right: number, total: number, answers: number, strength: number, band: Band = 'shaky'): Row => ({ skill, answers, band, strength, count: { right, total }, time: { ms: null, total: 0 }, level: null });
+  const rows = [row('a', 4, 5, 9, 0.6), row('b', 1, 1, 30, 0.1, 'new'), row('c', 1, 5, 7, 0.4)];
   const order = (...by: [Parameters<typeof sortRows>[1], boolean]) => sortRows(rows, ...by).map(({ skill }) => skill).join('');
-  expect([order('share', true), order('share', false), order('answers', false), order('time', true)]).toEqual(['cab', 'acb', 'bac', 'abc']);
+  expect([order('share', true), order('share', false), order('strength', true), order('answers', false), order('time', true)]).toEqual(['cab', 'acb', 'cab', 'bac', 'abc']);
 });
 
 // ---- Learners who practise through the real picker -----------------------------------------------------------------
@@ -272,7 +274,7 @@ describe('better or not, for simulated learners', () => {
       seen.add(item);
       return { id: String(k), t, skill, d, ok, first, voided: false, repeated: false, reset: false, counts: true, answer: { given: 'a', ms: 60_000 } as AnswerEvent };
     });
-    return numbersOf({ answers, sheets: [], sets: new Map(), before: new Map() }, content, () => true, START + (days - 1) * DAY + 3_600_000)!.change.verdict;
+    return numbersOf({ answers, sheets: [], sets: new Map(), before: new Map(), older: new Set() }, content, () => true, START + (days - 1) * DAY + 3_600_000)!.change.verdict;
   }
   const verdicts = async (drift: number) => {
     const all = await Promise.all(Array.from({ length: 8 }, (_, seed) => told(seed, drift)));

@@ -28,7 +28,7 @@ const question = (id: string, ...traps: (string | undefined)[]) => ({
 const sheet = { skill: 's', traps: ['x', 'y'].map(id => ({ id, wrong: `Do ${id}.`, right: '' })) } as unknown as TrainerPack['sheets'][number];
 const traps = (questions: TrainerItem[], given: (string | null)[]) => trapsOf(given.map((option, k) => answer(questions[k % questions.length], option, option === 'a', k)), { items: questions as TrainerPack['items'], sheets: [sheet] }, 's');
 
-describe('the mistakes that come back', () => {
+describe('the mistakes made more than once', () => {
   it('are counted as a second count finds them, over 1,000 random learners', async () => {
     let shown = 0;
     for (let seed = 1; seed <= 1000; seed += 1) {
@@ -38,6 +38,9 @@ describe('the mistakes that come back', () => {
         return { ...answer(random() < 0.05 ? { ...item, rev: item.rev + 1 } : item, givenFor(item, ok, random()), ok, k), counts };
       });
       const { traps: found } = await findTraps(answers, index, load);
+      // The three made most often, of all the skills: looked for in every pack.
+      const every = [...new Set(answers.map(({ skill }) => skill))].flatMap(skill => trapsOf(answers.filter(entry => entry.skill === skill && entry.counts), registry[`trainer/pack/${skill}`] as TrainerPack, skill));
+      expect(found.map(({ fell, last }) => [fell, last]), `seed ${seed}`).toEqual(every.map(({ fell, last }) => [fell, last]).sort((a, b) => b[0] - a[0] || b[1] - a[1]).slice(0, 3));
       for (const { skill, trap, words, fell, chances, last } of found) {
         shown += 1;
         // Every answer that could have been this mistake, asked of the question's own text.
@@ -57,14 +60,14 @@ describe('the mistakes that come back', () => {
     expect(shown).toBeGreaterThan(100);
   }, 60_000);
 
-  it('are shown only where a trap takes more than its part of the wrong options', () => {
-    const plain = [question('1', 'x', 'y', undefined)];
-    // Six wrong answers spread over three options say nothing; six on one of them do.
-    expect(traps(plain, ['b', 'c', 'd', 'b', 'c', 'd'])).toEqual([]);
-    expect(traps(plain, ['b', 'b', 'b', 'a', 'b', 'b', 'b'])).toEqual([expect.objectContaining({ trap: 'x', words: 'Do x.', fell: 6, chances: 7 })]);
-    // Where every wrong option is the same trap, any mistake is that trap.
-    expect(traps([question('1', 'x', 'x', 'x')], ['b', 'c', 'd', 'b', 'b', 'b'])).toEqual([]);
-    expect(traps(plain, ['b', 'a', 'a'])).toEqual([]);
+  it('are listed from two on, those made most often first and then the latest', () => {
+    const plain = [question('1', 'x', 'y', undefined)], names = (given: string[]) => traps(plain, given).map(({ trap, fell, chances }) => `${trap} ${fell} of ${chances}`);
+    expect(names(['b', 'c', 'd', 'a'])).toEqual([]);
+    expect(names(['b', 'c', 'c', 'a', 'c', 'b'])).toEqual(['y 3 of 6', 'x 2 of 6']);
+    expect(names(['b', 'c', 'c', 'b'])).toEqual(['x 2 of 4', 'y 2 of 4']);
+    expect(names(['c', 'b', 'b', 'c'])).toEqual(['y 2 of 4', 'x 2 of 4']);
+    // Two wrong options with one trap are one mistake.
+    expect(traps([question('1', 'x', 'x', undefined)], ['b', 'c', 'd'])).toEqual([expect.objectContaining({ trap: 'x', words: 'Do x.', fell: 2, chances: 3 })]);
   });
 
   it('do not count "I don’t know", an option that is gone, or a question that has changed', () => {
@@ -85,6 +88,17 @@ describe('the mistakes that come back', () => {
     asked.length = 0;
     await findTraps(answers, index, slow, () => asked.length === 0);
     expect(asked).toEqual(['cy-3-4']);
+  });
+
+  it('leave the pack of a skill alone that could not change the list any more', async () => {
+    const skills = ['p', 'q', 'r', 's'], asked: string[] = [];
+    const content = { ...index, packs: skills.map(id => ({ id, skills: [id] })) } as unknown as TrainerIndex;
+    const wrong = (skill: string, given: string) => [...given].map((option, k) => ({ ...answer(question('1', 'x', 'y', undefined), option, false, k), skill }));
+    const held = async (skill: string) => { asked.push(skill); return { items: [question('1', 'x', 'y', undefined)], sheets: [{ ...sheet, skill }] } as unknown as TrainerPack; };
+    // Two mistakes made three times in p and one in q. With three wrong answers r may still have a later one; with two, s has none to add.
+    const { traps: found } = await findTraps([...wrong('p', 'bbbccc'), ...wrong('q', 'bbbd'), ...wrong('r', 'bcd'), ...wrong('s', 'bb')], content, held);
+    expect(found.map(({ skill, trap, fell }) => `${skill} ${trap} ${fell}`)).toEqual(['p y 3', 'p x 3', 'q x 3']);
+    expect(asked).toEqual(['p', 'q', 'r']);
   });
 
   it('say so when a pack cannot be opened, and still give the rest', async () => {
