@@ -359,6 +359,51 @@ describe('repairing the folder', () => {
     for (const id of all) expect(ids(fresh).has(id)).toBe(true);
   });
 
+  it('names the devices whose records the folder lacks, until they are there again (#687)', async () => {
+    const [a, b] = await pair();
+    // The ordinary day: every device's file is in the folder, also when the synchroniser puts a longer one in its place.
+    expect([a.sync.state.lacking, b.sync.state.lacking]).toEqual([[], []]);
+    await b.answer();
+    await b.sync.run();
+    deliver(b, a);
+    await a.sync.run();
+    await a.answer();
+    await a.sync.run();
+    expect(a.sync.state.lacking).toEqual([]);
+
+    const theirs = a.replica.get(month(b))!;
+    a.replica.delete(month(b));
+    await a.sync.run();
+    expect(a.sync.state).toMatchObject({ lacking: [b.log.dev], error: null, passedAt: now });
+    // Fewer than are held here is not all of them.
+    a.replica.set(month(b), { ...theirs, text: theirs.text.slice(0, theirs.text.indexOf('\n') + 1) });
+    await a.sync.run();
+    expect(a.sync.state.lacking).toEqual([b.log.dev]);
+    // The device writes its own part again.
+    a.replica.set(month(b), theirs);
+    await a.sync.run();
+    expect(a.sync.state.lacking).toEqual([]);
+
+    // Or this device does, after a day.
+    a.replica.delete(month(b));
+    await a.sync.run();
+    now += DAY - 1;
+    await a.sync.run();
+    expect(a.sync.state.lacking).toEqual([b.log.dev]);
+    now += 1;
+    await a.sync.run();
+    expect(a.sync.state.lacking).toEqual([]);
+    await a.sync.run();
+    expect(a.sync.state.lacking).toEqual([]);
+    // A folder that is not there lacks nothing: what is wrong with it is said instead.
+    a.replica.delete(carryOf(a, b.log.dev));
+    await a.sync.run();
+    expect(a.sync.state.lacking).toEqual([b.log.dev]);
+    a.folder.state = 'missing';
+    await a.sync.run();
+    expect(a.sync.state).toMatchObject({ folder: 'missing', lacking: [] });
+  });
+
   it.each(['its directory', 'one file'])('writes what a device that no longer exists had when %s is deleted', async what => {
     const [a, b] = await pair();
     const gone = b.log.dev;
@@ -481,6 +526,22 @@ describe('"Write everything I have"', () => {
     expect(a.sync.state).toMatchObject({ error: null, passedAt: now });
     await a.sync.run();
     expect(missingIn(a)).toEqual({});
+  });
+
+  it('ends at once what the folder lacks, and not when the write did not go through (#687)', async () => {
+    let broken = true;
+    const [a, b] = await lost({
+      gate: (op, effect, tear) => broken && op.call === 'replace' && op.path.includes('/carry-')
+        ? Promise.reject(failure('io')) : direct(op, effect, tear)
+    });
+    await a.sync.run();
+    expect(a.sync.state).toMatchObject({ lacking: [b.log.dev], error: null });
+    await a.sync.writeEverything();
+    expect(a.sync.state).toMatchObject({ lacking: [b.log.dev], error: 'io' });
+    broken = false;
+    await a.sync.writeEverything();
+    expect(a.sync.state).toMatchObject({ lacking: [], error: null });
+    expect(carried(a, b.log.dev)).toBe(true);
   });
 
   it.each(['io', 'size-mismatch'] as const)('is still owed after a write refused with %s, also across a restart', async code => {

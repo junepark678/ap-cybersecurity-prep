@@ -1,4 +1,4 @@
-import { mergeLines, parseSegment } from '../../../trainer/log';
+import { asciiJson, mergeLines, parseSegment, readPrivate } from '../../../trainer/log';
 import type { DeviceDescription, DeviceLog, EventLog, Line, NewEvent, OpenEventLog } from '../../../trainer/types';
 
 /*
@@ -17,7 +17,7 @@ export interface Folder extends PrivateStore {
 /** `SyncState` of `sync/state.ts`. */
 export interface PassState {
   folder: FolderState; label: string | null; error: string | null; passedAt: number | null; unsynced: boolean;
-  devices: { dev: string; name: string | null; lastAnswer: number | null; gap: number }[]; newer: number;
+  devices: { dev: string; name: string | null; lastAnswer: number | null; gap: number }[]; newer: number; lacking: string[];
 }
 /** `Sync` of `sync/engine.ts`. */
 export interface Engine {
@@ -118,6 +118,50 @@ export function listed<D extends { dev: string; name: string | null; lastAnswer:
   return devices.filter(({ dev, name, lastAnswer }) => dev === own || lastAnswer !== null || name === null || !answered.has(name));
 }
 
+/*
+ * The note that a folder is being chosen: `"choosing": true` in `trainer/sync.json`, beside what the pass keeps there
+ * (`sync/state.ts`). The native side remembers a folder from the moment it is picked, so without the note a start could
+ * not tell a folder that was agreed to from one whose question was still on the screen when the app was closed.
+ */
+const KEPT = 'trainer/sync.json';
+const withNote = (text: string): string => `${asciiJson({ ...JSON.parse(text) as object, choosing: true })}\n`;
+const noted = async (store: PrivateStore): Promise<boolean> =>
+  (JSON.parse(await readPrivate(store, KEPT)) as { choosing?: unknown } | null)?.choosing === true;
+/** Fails when the file cannot be read or written: then nothing is known to have changed. */
+async function note(store: PrivateStore, choosing: boolean): Promise<void> {
+  const text = await readPrivate(store, KEPT);
+  let kept: Record<string, unknown> = {};
+  try {
+    const saved = JSON.parse(text) as Record<string, unknown> | null;
+    if (saved?.v === 1) kept = saved;
+  } catch {
+    // A file that says nothing starts anew, as for the pass.
+  }
+  // A key with no value is left out.
+  await store.replace(KEPT, `${asciiJson({ v: 1, missing: {}, ...kept, choosing: choosing || undefined })}\n`);
+}
+
+/**
+ * The store as the pass gets it. The pass writes the same file and knows nothing of the note, so `noted` says whether
+ * its text gets one. `kept` runs one write of the file after the other, the pass's and those of `note`.
+ */
+function keepingNote(store: PrivateStore, noted: () => boolean): { store: PrivateStore; kept: <T>(job: () => Promise<T>) => Promise<T> } {
+  let tail: Promise<unknown> = Promise.resolve();
+  const kept = <T>(job: () => Promise<T>): Promise<T> => {
+    const run = tail.then(job);
+    tail = run.catch(() => {});
+    return run;
+  };
+  return {
+    kept,
+    store: {
+      read: (path, offset, max) => store.read(path, offset, max), append: (path, text, size) => store.append(path, text, size),
+      list: () => store.list(),
+      replace: (path, text, size) => path === KEPT ? kept(() => store.replace(path, noted() ? withNote(text) : text, size)) : store.replace(path, text, size)
+    }
+  };
+}
+
 export function openSyncSetup<F extends Folder>({ log, store, folder, platform, clock, createSync }: SyncSetupOptions<F>): SyncSetup {
   const listeners = new Set<() => void>();
   let view: SyncView = {
@@ -208,14 +252,31 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
       throw error;
     }
   };
+  /** The note is on this device: a folder is being chosen, and nobody has said yes to it. Then the gate is closed. */
+  let pending = false;
+  /** With the note there, the folder could not be looked at. Every pass, which the gate turns away, has it looked at again. */
+  let away = false;
+  /** Counts what is done about the folder, so that a slow look does not answer for one that was changed meanwhile. */
+  let looks = 0;
+
+  const passes = keepingNote(store, () => pending);
+  /** Writes the note or takes it away. `pending` changes with the file, between two writes of it. */
+  const setNote = (on: boolean): Promise<void> => passes.kept(async () => {
+    if (!on) pending = false;
+    await note(store, on);
+    pending = on;
+  });
+
   const status = through(() => folder.status());
   const engine = createSync({
-    log: watched, store, clock,
+    log: watched, store: passes.store, clock,
     folder: {
       status() {
         // Every pass begins here.
         refused = ownFailed = skipped = false;
         atStart = written;
+        // This pass is turned away all the same: the next one is let in if the look finds nothing to ask.
+        if (away && !view.busy) void inspect();
         return status();
       },
       pick: () => folder.pick(), forget: () => folder.forget(),
@@ -238,29 +299,53 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     await engine.folderChanged();
   }
 
-  /** Looks into the folder that was just chosen. One with nothing new to this device is used; anything else is shown first. */
+  /** The learner said yes, or there is nothing in the folder to ask about, or none is chosen: the note goes. */
+  async function take(): Promise<void> {
+    looks++;
+    away = false;
+    // If it cannot be taken away, the yes stands for now, and the next start asks once more.
+    if (pending) await setNote(false).catch(() => {});
+    await use();
+  }
+
+  /**
+   * Looks into the folder that was chosen. One with nothing new to this device is used; anything else is shown first.
+   * One that cannot be looked at stays closed while the note is there: what is wrong is said as a pass would say it,
+   * and nothing of the folder is read into the log or written to it until it is back and has been looked at.
+   */
   async function inspect(): Promise<void> {
+    const look = ++looks;
+    const ask = (review: Review): void => {
+      if (look !== looks) return;
+      away = false;
+      show({ review });
+    };
     let label: string | null = null;
     try {
       const found = await folder.status();
       label = found.label;
       const own = OWN.exec(label ?? '');
       // With no path before it there is only the name that the steps give the shared folder.
-      if (own) return show({ review: { kind: 'own', label: own.input, shared: own[1]?.split('/').pop() || 'apcy-sync' } });
-      if (found.state !== 'ready') return await use();
+      if (own) return ask({ kind: 'own', label: own.input, shared: own[1]?.split('/').pop() || 'apcy-sync' });
+      if (found.state !== 'ready') {
+        if (look !== looks) return;
+        if (found.state === 'off' || !pending) return await take();
+        away = true;
+        return show({ review: null, pass: { ...engine.state, folder: found.state, label, error: null, unsynced: false, lacking: [] } });
+      }
       const files = (await folder.list()).filter(({ path }) => path.startsWith('v1/'));
       if (!files.length) {
-        if (label && INSIDE.test(label)) return show({ review: { kind: 'inside', label } });
-        if (found.nested) return show({ review: { kind: 'above', label, nested: found.nested } });
-        return await use();
+        if (label && INSIDE.test(label)) return ask({ kind: 'inside', label });
+        if (found.nested) return ask({ kind: 'above', label, nested: found.nested });
+        return look === looks ? await take() : undefined;
       }
       const lines: Line[] = [];
       for (const { path, size } of files) lines.push(...parseSegment((await folder.read(path, 0, size + GROWTH)).text).lines);
       const held = new Set(log.stored().map(({ raw }) => raw));
-      if (lines.length && lines.every(({ raw }) => held.has(raw))) return await use();
-      show({ review: { kind: 'holds', label, devices: holdings(lines) } });
+      if (lines.length && lines.every(({ raw }) => held.has(raw))) return look === looks ? await take() : undefined;
+      ask({ kind: 'holds', label, devices: holdings(lines) });
     } catch {
-      show({ review: { kind: 'unreadable', label } });
+      ask({ kind: 'unreadable', label });
     }
   }
 
@@ -284,8 +369,11 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
   }
 
   void busy('opening', async () => {
-    // If this fails, the first pass meets the same failure and reports it.
-    if (await neverAgreed().catch(() => false)) await inspect();
+    // A file that cannot be read holds no note, as for the pass.
+    pending = await noted(store).catch(() => false);
+    // With the note the question is asked whatever the folder holds. An app that was updated wrote none: then the
+    // folder's devices decide, and if that look fails, the first pass meets the same failure and reports it.
+    if (pending || await neverAgreed().catch(() => false)) await inspect();
     else closed = false;
     const seen = (): void => engine.visible(document.visibilityState === 'visible');
     document.addEventListener('visibilitychange', seen);
@@ -297,15 +385,24 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
     view: () => view,
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
     choose: () => busy('choosing', async () => {
-      const before = closed;
+      const before = closed, asked = pending;
       closed = true;
+      looks++;
       let chosen = false;
-      try { chosen = await folder.pick() === 'picked'; } catch { show({ failed: 'choose' }); }
+      try {
+        // The native side remembers a folder as soon as it is picked. Without the note there is no choosing.
+        await setNote(true);
+        chosen = await folder.pick() === 'picked';
+      } catch {
+        show({ failed: 'choose' });
+      }
       if (chosen) return inspect();
+      // The folder is the one it was. Its own question may still be open, and then so is the note.
+      if (!asked && pending) await setNote(false).catch(() => {});
       closed = before;
       if (!closed) void engine.run();
     }),
-    accept: () => use(),
+    accept: () => take(),
     stop: () => busy('stopping', async () => {
       const before = closed;
       closed = true;
@@ -315,7 +412,7 @@ export function openSyncSetup<F extends Folder>({ log, store, folder, platform, 
         closed = before;
         return show({ failed: 'stop' });
       }
-      await use();
+      await take();
     }),
     async writeEverything() {
       await busy('writing', () => engine.writeEverything());
