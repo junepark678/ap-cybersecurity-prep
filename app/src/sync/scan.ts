@@ -29,7 +29,9 @@ export const codeOf = (error: unknown): unknown => (error as { code?: unknown })
  * Every log file in the folder: from `known` where it has not changed, otherwise read and also in `fresh`. A file that
  * cannot be read is reported to `fail` and keeps the others from nothing.
  */
-export async function scan(folder: SyncFolder, known: ReadonlyMap<string, FolderFile>, fail: (error: unknown) => void) {
+export async function scan(
+  folder: SyncFolder, known: ReadonlyMap<string, FolderFile>, fail: (error: unknown) => void, held?: ReadonlyMap<string, Line>
+) {
   const files = new Map<string, FolderFile>();
   const fresh: [string, FolderFile][] = [];
   const entries = await folder.list();
@@ -44,7 +46,7 @@ export async function scan(folder: SyncFolder, known: ReadonlyMap<string, Folder
       const { text, eof } = await folder.read(path, 0, size + GROWTH);
       // The same text again, as after this device's own write: its lines are known, and so is what it mirrors.
       const again = old?.text === text ? old : undefined;
-      const file: FolderFile = { size, mtime, text: again?.text ?? text, lines: again?.lines ?? parseSegment(text).lines, whole: eof };
+      const file: FolderFile = { size, mtime, text: again?.text ?? text, lines: again?.lines ?? parseSegment(text, held).lines, whole: eof };
       if (again?.mirrors !== undefined) file.mirrors = again.mirrors;
       files.set(path, file);
       fresh.push([path, file]);

@@ -53,13 +53,14 @@ function readLine(raw: string): Line | null {
   return { id, dev, seq, t, type, v, raw } as Line;
 }
 
-export function parseSegment(text: string): Segment {
+/** `held` are lines that have been read before, by their bytes: such a line is not read again. */
+export function parseSegment(text: string, held?: ReadonlyMap<string, Line>): Segment {
   const parts = text.split('\n');
   const torn = parts.pop() !== '';
   const lines: Line[] = [];
   let bad = 0, newer = 0;
   for (const raw of parts) {
-    const line = readLine(raw);
+    const line = held?.get(raw) ?? readLine(raw);
     if (!line) bad++;
     else {
       lines.push(line);

@@ -92,7 +92,8 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     const now = clock();
     if (now < readAll || now - readAll >= WAIT) known = new Map();
     const all = !known.size;
-    const scanned = await scan(folder, known, pass.fail);
+    // A pass that reads everything meets mostly lines that are held already.
+    const scanned = await scan(folder, known, pass.fail, all ? new Map(log.stored().map(line => [line.raw, line])) : undefined);
     pass.files = scanned.files;
     // Before the mirroring, so that new questions arrive also where the folder cannot be written.
     await packs?.update(folder, scanned.entries, all);
