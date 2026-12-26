@@ -1,4 +1,4 @@
-import { t } from '../text/catalogue';
+import { blockLine } from '../text/blocks';
 import { BREAK_ATTRIBUTE, OFFSET_ATTRIBUTE, START_ATTRIBUTE, passageText, validTextRange, type AnnotationLayer, type Highlight, type OffsetRange } from './dom-contract';
 import { visitRuns, type HighlightStop, type PlannedBlock, type Run } from './plan';
 
@@ -47,7 +47,7 @@ export function paintRuns(entries: readonly (readonly [Run, string])[], layer: A
       // One stop per record, including identical ranges. The open draft has no action to take.
       const stops = layer.reopen === false ? [] : highlights
         .filter(item => item.anchor.start === start && item.order !== layer.editing)
-        .map(({ order, anchor }) => ({ order, label: t('editHighlight', { order, quote: passageText(runs, anchor) }) }));
+        .map(({ order, anchor }) => ({ order, label: blockLine('editHighlight', { order, quote: passageText(runs, anchor) }) }));
       separate?.push(...stops);
       return {
         start, text: run.text.slice(start - run.start, edges[i + 1] - run.start), highlights,

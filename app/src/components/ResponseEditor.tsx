@@ -43,11 +43,12 @@ export type Platform = 'mac' | 'other';
 export const detectPlatform = (): Platform =>
   typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent) ? 'mac' : 'other';
 
-const NAMES: Record<EditorFunction, string> = {
+// Built by a call marked pure, so that a bundle without the editor drops it, and the catalogue with it.
+const NAMES: Record<EditorFunction, string> = /* @__PURE__ */ (() => ({
   bold: text.toolBold, italic: text.toolItalic, underline: text.toolUnderline, symbols: text.toolSymbols, cut: text.toolCut,
   copy: text.toolCopy, paste: text.toolPaste, undo: text.toolUndo, redo: text.toolRedo, superscript: text.toolSuperscript,
   subscript: text.toolSubscript, indent: text.toolIndent
-};
+}))();
 
 /** Chords of the spec table (UI-KEY-14 to UI-KEY-18) and DEC-63, as shown and as aria-keyshortcuts values. */
 function chords(platform: Platform) {
