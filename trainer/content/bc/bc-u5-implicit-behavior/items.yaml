@@ -463,7 +463,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The curve \(x^{2} + xy + y^{2} = 7\) crosses the \(x\)-axis at two points. What is true of the tangent lines there?
+    text: The curve \(x^{2} + 3xy + 4y^{2} = 8\) crosses the \(x\)-axis at two points. What is true of the tangent lines there?
   answer:
     kind: choice
     order: shuffle
@@ -472,32 +472,32 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: Both have slope \(-2\).
-      feedback: At \(y = 0\), \(\frac{dy}{dx} = -\frac{2x}{x} = -2\).
+        text: Both have slope \(-\frac{2}{3}\).
+      feedback: At \(y = 0\), \(\frac{dy}{dx} = -\frac{2x}{3x} = -\frac{2}{3}\).
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: Both have slope \(-\frac{1}{2}\).
-      feedback: 'This turns the fraction over: \(\frac{dy}{dx} = -\frac{2x + y}{x + 2y}\).'
+        text: Both have slope \(-\frac{3}{2}\).
+      feedback: 'This turns the fraction over: \(\frac{dy}{dx} = -\frac{2x + 3y}{3x + 8y}\).'
     - id: c
       correct: false
       trap: slope-sign
       content:
       - type: paragraph
-        text: Both have slope 2.
+        text: Both have slope \(\frac{2}{3}\).
       feedback: |-
         Moving the terms without \(y'\) across the equals sign changes their sign.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: One has slope 2 and the other \(-2\).
+        text: One has slope \(\frac{2}{3}\) and the other \(-\frac{2}{3}\).
       feedback: Both the top and the bottom change sign with \(x\), so the quotient stays the same.
   explanation:
   - type: paragraph
     text: |-
-      Differentiating gives \(2x + y + x y' + 2y y' = 0\), so \(y' = -\frac{2x + y}{x + 2y}\). At \((\pm\sqrt{7}, 0)\) this is \(-2\).
+      Differentiating gives \(2x + 3y + 3x y' + 8y y' = 0\), so \(y' = -\frac{2x + 3y}{3x + 8y}\). At \((\pm 2\sqrt{2}, 0)\) this is \(-\frac{2}{3}\).
   origin:
     kind: authored
     author: sonnet-5.6

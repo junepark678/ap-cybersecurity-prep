@@ -475,47 +475,46 @@ items:
   passage: null
   stem:
   - type: figure
-    src: figures/horn.svg
-    sha256: a91bc48855cfcb48cdbf4d4f23d63c16939645e0af59dfc35a13fd456856d4a8
-    alt: A shaded region under a rising curve, closed on the right by a vertical line.
-    long_description: The curve y = x times the square root of x rises from (0, 0) to (4, 8). The region between it, the x-axis and the dashed line x = 4 is shaded.
-    caption: The shaded region, bounded by the curve, the x-axis and the line x = 4.
+    src: figures/cut-bowl.svg
+    sha256: cfa0b30473df6e3749a4000a1b9493b53ad0f542d00ba4b373006fc2cab48745
+    alt: A shaded region between a curve that opens upward and a slanted line segment.
+    long_description: The curve y = x²/2 runs from (−2, 2) down to (0, 0) and up to (4, 8). A straight segment joins (−2, 2) to (4, 8), and the region between them is shaded.
+    caption: The shaded region, between the curve and the segment.
   - type: paragraph
-    text: The shaded region is bounded by the curve shown, the \(x\)-axis and the line \(x = 4\). Which expression gives its perimeter?
+    text: The shaded region is bounded by the curve shown and the line segment from \((-2, 2)\) to \((4, 8)\). Which expression gives its perimeter?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
+      correct: true
       content:
       - type: paragraph
-        text: \(4 + \int_{0}^{4} \sqrt{1 + \frac{9}{4}x}\,dx\)
-      feedback: 'One straight side is missing: the side along \(x = 4\) has length 8.'
+        text: \(6\sqrt{2} + \int_{-2}^{4} \sqrt{1 + x^{2}}\,dx\)
+      feedback: |-
+        The segment has length \(\sqrt{6^{2} + 6^{2}} = 6\sqrt{2}\), and \(y' = x\) on the curve.
     - id: b
       correct: false
-      trap: function-for-derivative
       content:
       - type: paragraph
-        text: \(12 + \int_{0}^{4} \sqrt{1 + x^{3}}\,dx\)
-      feedback: Here \(x^{3}\) is the square of the function. The length integral squares the derivative.
+        text: \(12 + \int_{-2}^{4} \sqrt{1 + x^{2}}\,dx\)
+      feedback: 12 is the run of 6 plus the rise of 6. The segment is slanted, and its length is \(6\sqrt{2}\).
     - id: c
       correct: false
       trap: function-for-derivative
       content:
       - type: paragraph
-        text: \(4 + \int_{0}^{4} \sqrt{1 + x^{3}}\,dx\)
-      feedback: Two things go wrong. The side along \(x = 4\), of length 8, is missing, and \(x^{3}\) is the square of the function, where the square of the derivative belongs.
+        text: \(12 + \int_{-2}^{4} \sqrt{1 + \frac{x^{4}}{4}}\,dx\)
+      feedback: 'Two things go wrong: the segment has length \(6\sqrt{2}\), and \(\frac{x^{4}}{4}\) is the square of the function, where the square of the derivative belongs.'
     - id: d
-      correct: true
+      correct: false
       content:
       - type: paragraph
-        text: \(12 + \int_{0}^{4} \sqrt{1 + \frac{9}{4}x}\,dx\)
-      feedback: |-
-        The straight sides have lengths 4 and 8, and \(y' = \frac{3}{2}\sqrt{x}\).
+        text: \(\int_{-2}^{4} \sqrt{1 + (1 - x)^{2}}\,dx\)
+      feedback: This takes the slope of the curve from the slope of the segment, as an area takes bottom from top. A perimeter adds the lengths of the two sides.
   explanation:
   - type: paragraph
-    text: The perimeter is the side along the axis, 4, the side along \(x = 4\), which is \(4\sqrt{4} = 8\), and the length of the curve.
+    text: The perimeter is the length of the curve, \(\int_{-2}^{4} \sqrt{1 + x^{2}}\,dx\), and the length of the segment, \(6\sqrt{2}\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -569,44 +568,58 @@ items:
   - type: table
     columns:
     - \(x\)
-    - |-
-      \(f'(x)\)
+    - \(f(x)\)
     rows:
     - - '0'
-      - '0'
+      - '-1'
     - - '1'
-      - '1.2'
-    - - '2'
-      - '0.5'
+      - '2'
     - - '3'
-      - '-2.4'
-    - - '4'
-      - '1'
+      - '7'
+    - - '6'
+      - '2'
+    - - '8'
+      - '-4'
   - type: paragraph
-    text: |-
-      The derivative of \(f\) is continuous, and the table gives some of its values. For \(x \ge 0\), \(s(x)\) is the length of the graph of \(f\) from 0 to \(x\). What is \(s'(3)\)?
+    text: The function \(f\) has a continuous derivative, is increasing for \(x \le 3\) and is decreasing for \(x \ge 3\). The table gives some of its values. Which integral gives the length of the part of the graph of \(f\) that lies on or above the line \(y = 2\)?
   answer:
-    kind: numeric
-    accept:
-    - 13/5
-    tolerance: null
-    entry: plain
-    unit: null
-    near:
-    - value: '-2.4'
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: |-
+          \(\int_{1}^{6} \sqrt{1 + \left(f'(x)\right)^{2}}\,dx\)
+      feedback: The graph is at height 2 at \(x = 1\) and at \(x = 6\), and above that height in between.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(\int_{2}^{7} \sqrt{1 + \left(f'(x)\right)^{2}}\,dx\)
+      feedback: 2 and 7 are heights. The limits of an integral in \(x\) are values of \(x\).
+    - id: c
+      correct: false
+      trap: function-for-derivative
+      content:
+      - type: paragraph
+        text: \(\int_{1}^{6} \sqrt{1 + \left(f(x)\right)^{2}}\,dx\)
       feedback: |-
-        This is \(f'(3)\). Length grows at \(\sqrt{1 + f'(x)^{2}}\), which is positive.
-    - value: '6.76'
-      trap: derivative-not-squared
+        The length integral squares the derivative \(f'(x)\), not the function.
+    - id: d
+      correct: false
+      trap: function-for-derivative
+      content:
+      - type: paragraph
+        text: \(\int_{2}^{7} \sqrt{1 + \left(f(x)\right)^{2}}\,dx\)
       feedback: |-
-        This is \(1 + f'(3)^{2}\). Take its square root.
-    - value: '3.4'
-      trap: derivative-not-squared
-      feedback: This adds 1 and 2.4. Square, add, and then take the root.
+        Two things go wrong: 2 and 7 are heights, not values of \(x\), and the integral needs \(f'\), not \(f\).
   explanation:
   - type: paragraph
     text: |-
-      \(s(x) = \int_{0}^{x} \sqrt{1 + f'(t)^{2}}\,dt\), so \(s'(3) = \sqrt{1 + (-2.4)^{2}} = 2.6\).
+      \(f(1) = f(6) = 2\). Since \(f\) rises up to 3 and falls after it, \(f(x) \ge 2\) exactly for \(1 \le x \le 6\), and the length is \(\int_{1}^{6} \sqrt{1 + f'(x)^{2}}\,dx\).
   origin:
     kind: authored
     author: sonnet-5.6

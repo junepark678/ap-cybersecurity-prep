@@ -1,0 +1,49 @@
+schema_version: 1
+id: cut-bowl
+kind: region
+title: A region between a curve and a segment
+window:
+  x:
+  - -3
+  - 5
+  y:
+  - 0
+  - 9
+grid:
+  step: 1
+scale: 44
+curves:
+- id: f
+  expr: x+4
+  domain:
+  - -2
+  - 4
+- id: g
+  expr: x^2/2
+  domain:
+  - -2
+  - 4
+  label:
+    text: y = x²/2
+    x: '3'
+    y: '2.6'
+points:
+- curve: f
+  x: -2
+  y: 2
+  label:
+    text: (−2, 2)
+    dx: -40
+    dy: -6
+- curve: f
+  x: 4
+  y: 8
+  label:
+    text: (4, 8)
+    dx: -46
+    dy: -6
+region:
+  upper: f
+  lower: g
+  from: -2
+  to: 4
