@@ -881,8 +881,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(p - q\) is positive at 1 and negative at 2, so it is 0 in between.
-        feedback: A change of sign is not enough by itself. The argument has to say that \(p - q\) is continuous.
+          text: \(p - q\) changes sign from 1 to 2, and every function that changes sign is 0 in between.
+        feedback: A function that jumps can change sign and never be 0. The argument has to use that \(p - q\) is continuous.
     explanation:
     - type: paragraph
       text: A sign change of a continuous difference gives a zero.
