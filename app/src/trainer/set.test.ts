@@ -240,16 +240,17 @@ describe('what comes next, said ahead', () => {
     expect(await walk(false)).toEqual(asked);
   });
 
-  it('names the skill of the question to be put back, and of the next one once that is answered', async () => {
+  it('names the question to be put back, and of the next one once that is answered', async () => {
     const { open } = device();
     const set = open();
     await set.start(quick);
-    const { skill } = at(set, 'question').pick;
-    expect(await open().resumable()).toMatchObject({ skill });
+    const { pick } = at(set, 'question');
+    expect((await set.resumable())!.coming, 'on screen').toMatchObject({ pick });
+    expect((await open().resumable())!.coming, 'after a kill').toMatchObject({ pick });
     await set.check(answer);
     const again = open(), found = await again.resumable();
     await again.resume();
-    expect(found!.skill).toBe(at(again, 'question').pick.skill);
+    expect(found!.coming!.pick).toEqual(at(again, 'question').pick);
   });
 
   it('holds across the end of the set before it', async () => {

@@ -14,7 +14,7 @@ import { Choices, Entry, Verdict, verdictWord } from './Answer';
 import { Content } from './Content';
 import { Flag, type FlagRecord } from './Flag';
 import { useEarly, reveal, revealEntry, useKeyboardRoom, useLate, useLeaveGuard, useScrollStop, useSetClock, useSetView } from './hooks';
-import { createItems, loadAhead, numberProblem, optionOrder, shortcut, type Items } from './question';
+import { createItems, numberProblem, optionOrder, shortcut, type Items } from './question';
 import './Set.css';
 
 export interface SetScreenProps {
@@ -54,7 +54,7 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   useSetClock(sets, corner === undefined ? true : null);
   const guard = useLeaveGuard(view.phase === 'checked' ? view.saved : 'saved', intercept, onLeave);
   // While the learner reads the feedback.
-  useEffect(() => loadAhead(index, pack, sets.ahead()?.skill), [view, index]);
+  useEffect(() => items.ahead(sets.ahead()), [view, items]);
   const ended = view.phase === 'ended' ? view.plan.set : null;
   // Before the next paint, so that no empty page shows between the last question and the end.
   useLayoutEffect(() => { if (ended) onEnd(ended); }, [ended]);

@@ -3,6 +3,7 @@ import { fill } from '../../../text/trainer';
 import { setText } from '../../../text/trainer-set';
 import { PLAIN_LIMIT } from '../../../trainer/grade';
 import { fnv1a } from '../../../trainer/hash';
+import type { Coming } from '../../../trainer/set';
 import type { Pick, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 
 export type Choice = Extract<TrainerItem['answer'], { kind: 'choice' }>['options'][number];
@@ -20,12 +21,6 @@ export function optionOrder(set: string, item: TrainerItem): Choice[] {
 }
 
 const packOf = (index: TrainerIndex, skill: string) => index.packs.find(({ skills }) => skills.includes(skill))?.id;
-
-/** Loads the pack of the skill that comes next. One that does not load is asked for again when it is needed. */
-export function loadAhead(index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>, skill: string | undefined): void {
-  const group = skill && packOf(index, skill);
-  if (group) pack(group).catch(() => {});
-}
 
 /** Finds a question that was asked before, as it is now. Null when this copy of the app does not hold it. */
 export const itemFinder = (index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>) => async (skill: string, item: string): Promise<TrainerItem | null> => {
@@ -48,6 +43,8 @@ export interface Items {
   ready(pick: Pick): TrainerItem | null | undefined;
   /** Loads the question's pack and its drawings. Rejects when that fails, and asking again tries again. */
   load(pick: Pick): Promise<void>;
+  /** Loads what comes next, a question or the pack of a sheet. What does not load is asked for again when it is needed. */
+  ahead(coming: Coming | null): void;
 }
 
 /** Keeps the loaded packs at hand, so that the next question of a loaded pack is there at once. Make a new one for a new index. */
@@ -59,16 +56,21 @@ export function createItems(index: TrainerIndex, pack: (group: string) => Promis
     const found = loaded.get(packOf(index, pick.skill) ?? '');
     return found && (found.items.find(({ id, rev }) => id === pick.item && rev === pick.rev) ?? null);
   };
+  async function load(pick: Pick): Promise<void> {
+    const id = packOf(index, pick.skill) ?? '';
+    loaded.set(id, await pack(id));
+    const item = find(pick);
+    if (item) drawn.set(item, await Promise.all(drawings(item)));
+  }
+  const ready = (pick: Pick) => {
+    const item = find(pick);
+    return item?.stem.some(({ type }) => type === 'figure') && !drawn.has(item) ? undefined : item;
+  };
   return {
-    ready: pick => {
-      const item = find(pick);
-      return item?.stem.some(({ type }) => type === 'figure') && !drawn.has(item) ? undefined : item;
-    },
-    async load(pick) {
-      const id = packOf(index, pick.skill) ?? '';
-      loaded.set(id, await pack(id));
-      const item = find(pick);
-      if (item) drawn.set(item, await Promise.all(drawings(item)));
+    load, ready,
+    ahead(coming) {
+      if (!coming || (coming.pick && ready(coming.pick) !== undefined)) return;
+      (coming.pick ? load(coming.pick) : pack(packOf(index, coming.skill) ?? '')).catch(() => {});
     },
   };
 }

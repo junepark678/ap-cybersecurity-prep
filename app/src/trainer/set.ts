@@ -61,13 +61,15 @@ export type SetView =
   | { phase: 'ended'; plan: SetPlan; reason: EndReason; answers: readonly DoneAnswer[]; ms: number; saved: Saved };
 
 /**
- * `own`: it asks only the questions it was begun with, as the quick checks of a sheet do. `skill`: that of the question
- * or the sheet that `resume` will show, as far as it can be told ahead.
+ * What comes in the set of `plan`. `pick` is the question. It is null when the sheet of `skill` is read first.
  */
-export type Resumable = OpenSet & { own: boolean; skill?: string };
-
-/** `pick` is the question. It is null when the sheet of `skill` is read first. */
 export interface Coming { plan: SetPlan; skill: string; pick: Pick | null }
+
+/**
+ * `own`: it asks only the questions it was begun with, as the quick checks of a sheet do. `coming`: what `resume` will
+ * show, null when that is no question and no sheet.
+ */
+export type Resumable = OpenSet & { own: boolean; coming: Coming | null };
 
 export interface SetController {
   view(): SetView;
@@ -214,10 +216,15 @@ export function createSetController(deps: SetDeps): SetController {
   async function leave(set: string, ms: number): Promise<void> {
     await log.append({ type: 'set_end', set, reason: 'left', ms });
   }
-  /** The question that was on screen. A draft whose question already has an answer is dropped (section 3.6); only its time counts. */
-  const unanswered = (found: { open: OpenSet; draft: SetDraft | null } | null): SetDraft & Pick | null => {
-    const draft = found?.draft;
-    return draft && draft.item !== null && !found.open.done.some(answer => answer.item === draft.item) ? draft : null;
+  /**
+   * The question that was on screen, to be put back. Null when it is flagged or gone from the bank, and when it already has
+   * an answer: such a draft is dropped (section 3.6) and only its time counts.
+   */
+  const leftOpen = (draft: SetDraft | null, answered: readonly DoneAnswer[]): Pick | null => {
+    if (!draft || draft.item === null || answered.some(answer => answer.item === draft.item)) return null;
+    const { item: id, skill, why } = draft;
+    const item = fold(log.lines(), deps.index).flagged.has(id) ? undefined : findItem(deps.index, skill, id);
+    return item ? { item: item.item, rev: item.rev, skill, why } : null;
   };
   async function openSet(): Promise<{ open: OpenSet; draft: SetDraft | null } | null> {
     const open = ownOpen();
@@ -367,11 +374,16 @@ export function createSetController(deps: SetDeps): SetController {
       const seen = running();
       if (seen && hidden && clock() - hiddenAt > RESUME_MS && !unsaved()) await finish(seen.plan, 'left');
       const now = running();
-      const found = now ? { open: ownOpen(), left: steps, skill: now.phase === 'question' ? now.pick.skill : now.phase === 'reading' ? now.skill : undefined }
-        : await openSet().then(kept => ({ open: kept?.open, left: kept?.draft?.steps ?? null, skill: kept?.draft?.reading ?? unanswered(kept)?.skill }));
-      if (!found.open) return null;
-      const { open, left } = found;
-      return { ...open, own: stepsOnly(open.plan, left), skill: found.skill ?? coming(open.plan, open.done, left)?.skill };
+      const kept = now ? null : await openSet();
+      const open = now ? ownOpen() : kept?.open;
+      if (!open) return null;
+      const { plan, done: answered } = open, left = now ? steps : kept?.draft?.steps ?? null;
+      const pick = !now ? leftOpen(kept?.draft ?? null, answered) : now.phase === 'question' ? now.pick : null;
+      const sheet = !now ? kept?.draft?.reading : now.phase === 'reading' ? now.skill : null;
+      return {
+        ...open, own: stepsOnly(plan, left),
+        coming: pick ? { plan, skill: pick.skill, pick } : sheet ? { plan, skill: sheet, pick: null } : coming(plan, answered, left)
+      };
     }),
 
     start: (choice, own) => queued(async () => {
@@ -432,14 +444,10 @@ export function createSetController(deps: SetDeps): SetController {
         await read(plan, draft.reading);
         return true;
       }
-      const left = unanswered(found);
-      if (left) {
-        const item = known.flagged.has(left.item) ? undefined : findItem(deps.index, left.skill, left.item);
-        if (item) {
-          const pick = { item: item.item, rev: item.rev, skill: left.skill, why: left.why };
-          await ask(plan, pick, left.given ?? '', left.spent);
-          return true;
-        }
+      const left = leftOpen(draft, done);
+      if (draft && left) {
+        await ask(plan, left, draft.given ?? '', draft.spent);
+        return true;
       }
       if (timeUp(plan, done.length)) await halt(plan);
       else await advance(plan);

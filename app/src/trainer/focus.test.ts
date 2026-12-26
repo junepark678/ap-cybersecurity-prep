@@ -62,7 +62,7 @@ describe('a focus session', () => {
   it('says ahead what comes: the sheet with no question, a check, and nothing once the time is up', async () => {
     const { open, wait } = device(), set = open();
     await start(set);
-    expect(await open().resumable(), 'the sheet that is open').toMatchObject({ skill: ONE.id });
+    expect((await open().resumable())!.coming, 'the sheet that is open').toMatchObject({ skill: ONE.id, pick: null });
     await set.next();
     await answerThrough(set, 1);
     await set.check(answer);

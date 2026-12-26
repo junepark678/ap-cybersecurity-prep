@@ -5,7 +5,7 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, loadAhead, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, createItems, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
@@ -350,7 +350,8 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
 
   // The questions behind the button, while the learner looks at the page. Decided anew with each tick, so that it does not
   // stay with what was due yesterday.
-  useEffect(() => { if (open !== undefined) loadAhead(index, backend.pack, open ? open.skill : sets.ahead(quick)?.skill); }, [index, open, minutes, state, now]);
+  const items = useMemo(() => createItems(index, backend.pack), [index]);
+  useEffect(() => { if (open !== undefined) items.ahead(open ? open.coming : sets.ahead(quick)); }, [items, open, minutes, state, now]);
 
   const fresh = isNew(log.lines(), state) && startWords(outlook(state, index, now), minutes) !== null;
   const programs = programsWithQuestions(index);
