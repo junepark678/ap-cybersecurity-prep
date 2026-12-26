@@ -126,6 +126,40 @@ describe('mirroring and importing', () => {
     expect(read).toBe(grown.length);
   });
 
+  it('reads the whole month when something else has changed it, at once where the folder\'s part no longer ends a line', async () => {
+    const a = await device();
+    for (let n = 0; n < 4; n++) await a.answer();
+    await a.sync.run();
+    await a.sync.run();
+    const path = [...a.disk.keys()].find(name => name.startsWith('trainer/own/'))!;
+    const held = a.replica.get(month(a))!.text;
+    const folder = (): string => a.replica.get(month(a))!.text;
+    const dev = a.log.dev;
+
+    // The first record is gone from the private file and two have come: longer, and no line ends where the folder's part did.
+    await a.answer();
+    await a.answer();
+    const rest = a.disk.get(path)!.text;
+    const cut = rest.slice(rest.indexOf('\n') + 1);
+    expect(cut.length).toBeGreaterThan(held.length);
+    expect(cut[held.length - 1]).not.toBe('\n');
+    a.disk.set(path, { text: cut, mtime: tick() });
+    await a.sync.run();
+    expect(folder()).toBe(cut);
+
+    // Two lines change places: the same size, and a line ends where it did. The pass that reads everything finds it.
+    await a.sync.run();
+    const [one, two, ...others] = cut.split('\n');
+    const turned = [two, one, ...others].join('\n');
+    a.disk.set(path, { text: turned, mtime: tick() });
+    await a.sync.run();
+    expect(folder()).toBe(cut);
+    now += DAY;
+    await a.sync.run();
+    expect(folder()).toBe(turned);
+    expect([a.sync.state.error, a.log.dev]).toEqual([null, dev]);
+  });
+
   it('reads the lines of a file anew when it comes back with the same size and another text', async () => {
     const [a, b] = await pair();
     const path = month(b), was = a.replica.get(path)!.text;

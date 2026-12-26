@@ -2,7 +2,7 @@
 // set controller and the report, over a folder and a private store in memory.
 import Ajv2020 from 'ajv/dist/2020.js';
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readDroppedPack } from '../content/dropped-pack';
 import type { TrainerIndex, TrainerItem, TrainerPack } from '../content/generated/trainer';
 import { createSync } from '../sync/engine';
@@ -457,6 +457,35 @@ describe('the report', () => {
     await on.log.append({ type: 'prefs', minutes: 15 });
     expect(await written(on.pass)).toBe(false);
     expect(await written(() => on.sync.writeEverything())).toBe(true);
+
+    // The app ends with the report behind, without being left: the next start writes it.
+    await on.log.append({ type: 'prefs', minutes: 20 });
+    expect(await written(on.pass)).toBe(false);
+    const next = await on.restart();
+    await next.pass();
+    expect(next.report().goals.minutes).toBe(20);
+  });
+
+  it('takes the learner a screen has folded, and does not read the log from its beginning for it', async () => {
+    const first = await app();
+    first.drop('mine', PACK);
+    await first.pass();
+    await answerWrong(first);
+    // After a start the whole log is folded once. From there on a fold reads only what has come since.
+    const on = await first.restart();
+    await on.pass();
+    const old = on.log.lines().filter(({ type }) => type === 'set_start' || type === 'answer').map(({ raw }) => raw);
+    expect(old).toHaveLength(3);
+    await on.log.append({ type: 'prefs', minutes: 10 });
+    // As Start does when the log changes.
+    foldLearner(on.log.lines(), on.bank.index());
+    const parse = vi.spyOn(JSON, 'parse');
+    await on.told();
+    const read = parse.mock.calls.map(([text]) => text);
+    parse.mockRestore();
+    expect(on.report().goals.minutes).toBe(10);
+    // The two answers are read for the list of the missed ones, the start of the set for nothing.
+    expect(read.filter(text => old.includes(text))).toEqual(old.filter(text => text.includes('"answer"')).reverse());
   });
 
   it('that cannot be written is an error of the pass, which the next one makes good', async () => {
