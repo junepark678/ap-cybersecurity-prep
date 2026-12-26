@@ -194,7 +194,6 @@ items:
         'trap': 'wrong-limits'
         'feedback': 'Each area carries a factor of one half.'
       - 'value': '13'
-        'trap': 'wrong-region'
         'feedback': 'The inner area is taken away, not added.'
     'explanation':
     - 'type': 'paragraph'
@@ -308,7 +307,6 @@ items:
         'feedback': 'This leaves out the factor one half.'
       - 'id': 'd'
         'correct': false
-        'trap': 'wrong-region'
         'content':
         - 'type': 'math-inline'
           'tex': '\frac{91\pi}{6}'
@@ -612,7 +610,7 @@ items:
         'trap': 'wrong-region'
         'feedback': 'Which curve is outer changes at π/2. One integral lets parts of the two regions cancel.'
       - 'value': '7.571'
-        'trap': 'missed-points'
+        'trap': 'wrong-region'
         'feedback': 'This is one of the two regions.'
       - 'value': '24'
         'trap': 'wrong-limits'

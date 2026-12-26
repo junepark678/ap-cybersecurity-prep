@@ -229,7 +229,6 @@ items:
         'feedback': 'This takes dr/dθ for dy/dθ.'
       - 'id': 'c'
         'correct': false
-        'trap': 'r-not-y'
         'content':
         - 'type': 'math-inline'
           'tex': '-f''(\pi)'

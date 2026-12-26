@@ -112,7 +112,7 @@ see_also: []
   - 'type': 'paragraph'
     'text': '2. \(3\sqrt{3} - \pi\)'
   - 'type': 'paragraph'
-    'text': '3. \(2\pi\)'
+    'text': '3. \(6 - \dfrac{3\pi}{2}\)'
   - 'type': 'paragraph'
     'text': '4. \(6 - \pi\)'
   'steps':
@@ -123,7 +123,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(\dfrac{1}{2}\int_{\pi/6}^{5\pi/6} (6\sin\theta - 3) \, d\theta = 3\sqrt{3} - \pi\): choice 2.'
-    'why': 'Choice 1 subtracts over 0 to π, choice 3 adds the sector, and choice 4 integrates over 0 to π for one part only.'
+    'why': 'Choice 1 is only the sector of the circle that is taken away. Choice 3 integrates the difference from 0 to π, and choice 4 takes the outer curve from 0 to π but the circle between the meeting angles.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 2.'

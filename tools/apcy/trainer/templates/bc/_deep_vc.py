@@ -23,7 +23,7 @@ CHECKS = {
     ),
     "s09": asked(
         [
-            "The graphs show the two components of \\\\\\(r'\\(t\\)\\\\\\), and \\\\\\(r\\(0\\) = \\\\left\\\\langle (3), (-?\\d+(?:\\.\\d+)?) \\\\right\\\\rangle\\\\\\)\\.",
+            "The graphs show the two components of \\\\\\(r'\\(t\\)\\\\\\), and \\\\\\(r\\(0\\) = \\\\left\\\\langle (4), (-?\\d+(?:\\.\\d+)?) \\\\right\\\\rangle\\\\\\)\\.",
             "Axes with t across\\. The first component of r′\\(t\\), solid, is the straight line from \\(0, (1)\\) to \\(4, (1)\\)\\. The second component, dashed, is the straight segment from \\(0, (-?\\d+(?:\\.\\d+)?)\\) to \\(2, (-?\\d+(?:\\.\\d+)?)\\) followed by the straight segment from \\(2, 2\\) to \\(4, (-?\\d+(?:\\.\\d+)?)\\)\\. Graphs of the components x′\\(t\\) and y′\\(t\\) of r′\\(t\\) from t = 0 to t = 4\\.",
             "What is the second component of \\\\\\(r\\(4\\)\\\\\\)\\?",
         ],

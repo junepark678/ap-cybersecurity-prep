@@ -123,7 +123,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(\int_{0}^{4} (t - k) \, dt = 8 - 4k = 0\), so \(k = 2\): choice 3.'
-    'why': 'Choice 2 makes the integrand 0 at the end only, and choice 4 forgets that k is integrated too.'
+    'why': 'Choice 1 leaves the first component at 8, choice 2 makes the integrand 0 at the end only, and choice 4 forgets that k is integrated too.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 3.'

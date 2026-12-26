@@ -68,10 +68,10 @@ CHECKS = {
     ),
     "s14": asked(
         [
-            "A curve is given by \\\\\\(x = t\\^\\{2\\}\\\\\\) and \\\\\\(y = t\\^\\{3\\}\\\\\\)\\.",
+            "A curve is given by \\\\\\(x = t\\^\\{3\\}\\\\\\) and \\\\\\(y = t\\^\\{2\\}\\\\\\)\\.",
             "At which time \\\\\\(t \\\\neq 0\\\\\\) is the tangent line perpendicular to the tangent line at \\\\\\(t = (-?\\d+(?:\\.\\d+)?)\\\\\\)\\?",
             "Give a fraction or a decimal to three places\\.",
         ],
-        lambda n, q: root(lambda t: (3 * t / 2) * (3 * float(n[0]) / 2) + 1, -1, -0.01),
+        lambda n, q: root(lambda t: (2 / (3 * t)) * (2 / (3 * float(n[0]))) + 1, -1, -0.01),
     ),
 }

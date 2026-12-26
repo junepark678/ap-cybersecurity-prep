@@ -14,13 +14,13 @@ CHECKS = {
     ),
     "s11": asked(
         [
-            "A curve is given by \\\\\\(x = t\\^\\{2\\}\\\\\\) and \\\\\\(y = t\\^\\{5\\}\\\\\\)\\.",
+            "A curve is given by \\\\\\(x = t\\^\\{3\\}\\\\\\) and \\\\\\(y = t\\^\\{5\\}\\\\\\)\\.",
             "For which \\\\\\(t > 0\\\\\\) is \\\\\\(\\\\dfrac\\{d\\^\\{2\\}y\\}\\{dx\\^\\{2\\}\\} = \\\\dfrac\\{(-?\\d+(?:\\.\\d+)?)\\}\\{(-?\\d+(?:\\.\\d+)?)\\}\\\\\\)\\?",
         ],
         lambda n, q: root(
             lambda t: (
-                diff(lambda s: diff(lambda u: u**5, s) / diff(lambda u: u**2, s), t)
-                / diff(lambda u: u**2, t)
+                diff(lambda s: diff(lambda u: u**5, s) / diff(lambda u: u**3, s), t)
+                / diff(lambda u: u**3, t)
                 - n[0] / n[1]
             ),
             0.5,

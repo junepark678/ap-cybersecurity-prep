@@ -308,7 +308,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The graphs show the two components of \(r''(t)\), and \(r(0) = \left\langle 3, 5 \right\rangle\).'
+      'text': 'The graphs show the two components of \(r''(t)\), and \(r(0) = \left\langle 4, 5 \right\rangle\).'
     - 'type': 'figure'
       'src': 'figures/derivative-components.svg'
       'sha256': '2461c8cf2d05eddcea86f1aedf6e7f70cac5692edbaf9bdad98788cc25511918'
@@ -329,7 +329,7 @@ items:
         'feedback': 'This is the signed area alone. Add the starting value 5.'
       - 'value': '9'
         'feedback': 'This adds the value of the second component of r′ at t = 4 to the start. Use the area.'
-      - 'value': '7'
+      - 'value': '8'
         'trap': 'mixed-components'
         'feedback': 'This is the first component of r(4).'
       - 'value': '13'
@@ -370,8 +370,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': '\(r\) is differentiable there, since its second component has a derivative and its first is continuous.'
-        'feedback': 'Continuity of the first component is not enough.'
+          'text': '\(r\) is not differentiable there, since its first component is not continuous at 2.'
+        'feedback': 'The verdict holds, but \(|t - 2|\) is continuous at 2: its graph has a corner, not a break. What fails is the derivative of that component.'
       - 'id': 'c'
         'correct': false
         'content':
@@ -418,8 +418,8 @@ items:
       - 'value': '4'
         'feedback': 'This is k. Put it into the first component.'
       - 'value': '64/3'
-        'trap': 'mixed-components'
-        'feedback': 'This uses the second component without integrating the first.'
+        'trap': 'wrong-order'
+        'feedback': 'This sets \(3k^{2} = 64\), the second component before it is integrated, and then takes \(m = k^{2}\).'
       - 'value': '8'
         'trap': 'wrong-order'
         'feedback': 'This is the derivative value 2k. Integrate 2t.'

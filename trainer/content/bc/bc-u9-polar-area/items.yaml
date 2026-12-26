@@ -453,18 +453,16 @@ items:
         'feedback': 'The symmetry is true, but the angles from 0 to \(\pi\) trace the whole circle, both sides of the y-axis.'
       - 'id': 'c'
         'correct': false
-        'trap': 'loop-mix'
         'content':
         - 'type': 'paragraph'
           'text': '\(r = 0\) at \(\theta = 0\) and at \(\theta = \pi\), and a curve that leaves the pole and returns to it is complete.'
         'feedback': 'Returning to the pole can close just one loop of a curve that has more. For \(r = \sin 2\theta\) the next angles draw new petals.'
       - 'id': 'd'
         'correct': false
-        'trap': 'r-not-squared'
         'content':
         - 'type': 'paragraph'
-          'text': '\(r^{2}\) repeats after \(\pi\), so the angles from \(\pi\) to \(2\pi\) give the same area a second time.'
-        'feedback': '\(r^{2}\) repeating gives equal areas, not the same region. For \(r = 4\cos 2\theta\) the second half draws other petals, which count.'
+          'text': '\(r^{2}\) repeats after \(\pi\), so the integral from \(\pi\) to \(2\pi\) has the same value as the one from 0 to \(\pi\).'
+        'feedback': 'True, and it is why the total doubles, but equal values are no reason to stop: they can belong to different regions. For \(r = 4\cos 2\theta\) the second half draws other petals, which count.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'For \(\theta\) between \(\pi\) and \(2\pi\), \(\sin\theta < 0\), so each point lies on the opposite side of the pole from the direction \(\theta\). Those are the points drawn for \(\theta - \pi\).'

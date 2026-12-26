@@ -130,7 +130,7 @@ see_also: []
 - 'level': 'hard'
   'prompt':
   - 'type': 'paragraph'
-    'text': 'A curve has \(x = \sin t\), \(y = \sin t\) for \(0 \le t \le 2\pi\). Which is its length?'
+    'text': 'A point has \(x = \sin t\) and \(y = \sin t\) at time \(t\), for \(0 \le t \le 2\pi\). Which is \(\int_{0}^{2\pi} \sqrt{x''(t)^{2} + y''(t)^{2}} \, dt\)?'
   - 'type': 'paragraph'
     'text': '1. \(0\)'
   - 'type': 'paragraph'
@@ -147,7 +147,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'It goes from the middle to one end, across to the other, and back: four half-segments of length \(\sqrt{2}\), \(4\sqrt{2}\): choice 4.'
-    'why': 'Choice 1 lets the directions cancel, choice 2 is one pass, and choice 3 is half of one.'
+    'why': 'The integral counts every pass. Choice 1 lets the directions cancel, choice 2 is the length of the segment, which the point covers twice, and choice 3 is half of that.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'

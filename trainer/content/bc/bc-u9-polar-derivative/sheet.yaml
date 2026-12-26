@@ -125,7 +125,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': '\(\dfrac{dx}{dt} = -8\sin\theta < 0\) and \(\dfrac{dy}{dt} = 8\cos\theta > 0\): choice 2.'
-    'why': 'The signs at this angle decide, and choice 3 confuses r with the point.'
+    'why': 'The signs at this angle decide. Choice 1 loses the minus sign in the derivative of the cosine, choice 4 goes round the circle the other way, and choice 3 confuses r with the point.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 2.'
@@ -153,7 +153,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'So \(\cos^{2}\theta = \dfrac{2}{3}\): choice 4.'
-    'why': 'Choice 1 is where r is greatest, where the tangent is not vertical.'
+    'why': 'Choice 1 is where r is greatest, where the tangent is not vertical. Choice 2 forgets the factor 2 from the inside of sin 2θ, and choice 3 is where dy/dθ = 0, a horizontal tangent.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 4.'

@@ -127,7 +127,7 @@ see_also: []
   - 'do':
     - 'type': 'paragraph'
       'text': 'Divide by \(\dfrac{dx}{dt} = 2\): \(\dfrac{3}{8}\), choice 3.'
-    'why': 'Choice 4 stops before dividing, and choice 1 divides the two second derivatives.'
+    'why': 'Choice 4 stops before dividing, choice 1 divides the two second derivatives, and choice 2 divides y″ = 1 by dx/dt = 2.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 3.'

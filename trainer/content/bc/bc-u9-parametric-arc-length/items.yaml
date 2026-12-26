@@ -405,8 +405,8 @@ items:
         'trap': 'sum-not-root'
         'content':
         - 'type': 'paragraph'
-          'text': 'It is at most 14, since \(|x''| \le 3\) and \(|y''| \le 4\), so the speed is at most \(3 + 4\) and the integral over 2 units of time is at most 14.'
-        'feedback': '14 is a bound, but the speed is at most 5, which gives a smaller one. The root is taken of the squares.'
+          'text': 'It is at most 14, and no smaller bound is certain, since \(|x''| \le 3\) and \(|y''| \le 4\) allow a speed of \(3 + 4\).'
+        'feedback': '14 is a bound, but not the smallest that is certain. The speed is the root of the sum of the squares, at most 5 and never \(3 + 4\).'
       - 'id': 'd'
         'correct': false
         'trap': 'lost-size'
@@ -532,9 +532,9 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'A curve is given by \(x = \cos^{2} t\), \(y = \sin^{2} t\) for \(0 \le t \le \pi\).'
+      'text': 'A point has \(x = \cos^{2} t\) and \(y = \sin^{2} t\) at time \(t\), for \(0 \le t \le \pi\).'
     - 'type': 'paragraph'
-      'text': 'Which statement about its length is right, with its reason?'
+      'text': 'Which statement about \(\int_{0}^{\pi} \sqrt{x''(t)^{2} + y''(t)^{2}} \, dt\) is right, with its reason?'
     'answer':
       'kind': 'choice'
       'order': 'shuffle'
@@ -549,8 +549,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'It is \(\sqrt{2}\), since every point lies on the segment \(x + y = 1\), from \((1, 0)\) to \((0, 1)\), and the length of a curve is the length of the points it covers.'
-        'feedback': 'The set of points has length √2, but the curve covers it twice.'
+          'text': 'It is \(\sqrt{2}\), since every point lies on the segment \(x + y = 1\), from \((1, 0)\) to \((0, 1)\), and the integral gives the length of the set of points covered.'
+        'feedback': 'The set of points has length √2, but the point passes over it twice, and the integral counts every pass.'
       - 'id': 'c'
         'correct': false
         'content':
@@ -635,7 +635,6 @@ items:
         'feedback': 'The loop starts and ends where the curve crosses itself, at t = ±√3.'
       - 'id': 'b'
         'correct': false
-        'trap': 'lost-size'
         'content':
         - 'type': 'math-inline'
           'tex': '\int_{0}^{\sqrt{3}} \sqrt{4t^{2} + \left(3t^{2} - 3\right)^{2}} \, dt'

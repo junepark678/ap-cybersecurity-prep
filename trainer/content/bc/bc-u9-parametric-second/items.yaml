@@ -241,7 +241,6 @@ items:
         'feedback': 'Concavity belongs to the curve and x, not to t.'
       - 'id': 'b'
         'correct': false
-        'trap': 'sign-of-dx'
         'content':
         - 'type': 'paragraph'
           'text': 'It is negative, since \(x\) decreases as \(t\) increases.'
@@ -408,9 +407,9 @@ items:
       'near':
       - 'value': '-12'
         'feedback': 'The derivative of k/(2t) is −k/(2t²), so the equation is 3/2 − k/8 = 0.'
-      - 'value': '3'
+      - 'value': '48'
         'trap': 'wrong-point'
-        'feedback': 'This puts t = 1 into the derivative. The question is about t = 2.'
+        'feedback': 'This puts x = 4, the coordinate, where the time belongs. The time is t = 2.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\dfrac{dy}{dx} = \dfrac{3t}{2} + \dfrac{k}{2t}\). Its derivative \(\dfrac{3}{2} - \dfrac{k}{2t^{2}}\) is 0 at \(t = 2\) when \(k = 12\).'
@@ -430,26 +429,28 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'A curve is given by \(x = t^{2}\) and \(y = t^{5}\).'
+      'text': 'A curve is given by \(x = t^{3}\) and \(y = t^{5}\).'
     - 'type': 'paragraph'
-      'text': 'For which \(t > 0\) is \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{45}{2}\)?'
+      'text': 'For which \(t > 0\) is \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{5}{18}\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '6'
+      - '4'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '1.732'
+      - 'value': '1/12'
         'trap': 'not-divided'
-        'feedback': 'This sets the derivative of dy/dx with respect to t equal to 45/2. Divide it by dx/dt first.'
-      - 'value': '1.31'
+        'feedback': 'This sets the derivative of dy/dx with respect to t, 10t/3, equal to 5/18. Divide it by dx/dt first.'
+      - 'value': '0.289'
         'trap': 'second-ratio'
         'feedback': 'This divides y″(t) by x″(t) instead.'
+      - 'value': '1/4'
+        'feedback': 'This solves 9t/10 = 5/18. The second derivative is 10/(9t), with t below.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\dfrac{dy}{dx} = \dfrac{5t^{3}}{2}\), so \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{15t^{2}/2}{2t} = \dfrac{15t}{4}\), which is \(\dfrac{45}{2}\) at \(t = 6\).'
+      'text': '\(\dfrac{dy}{dx} = \dfrac{5t^{2}}{3}\), so \(\dfrac{d^{2}y}{dx^{2}} = \dfrac{10t/3}{3t^{2}} = \dfrac{10}{9t}\), which is \(\dfrac{5}{18}\) at \(t = 4\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
