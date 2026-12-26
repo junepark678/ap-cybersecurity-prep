@@ -475,13 +475,13 @@ items:
   passage: null
   stem:
   - type: figure
-    src: figures/cut-bowl.svg
-    sha256: cfa0b30473df6e3749a4000a1b9493b53ad0f542d00ba4b373006fc2cab48745
-    alt: A shaded region between a curve that opens upward and a slanted line segment.
-    long_description: The curve y = x²/2 runs from (−2, 2) down to (0, 0) and up to (4, 8). A straight segment joins (−2, 2) to (4, 8), and the region between them is shaded.
+    src: figures/cubic-chord.svg
+    sha256: 51ffc76419ce36bc104caadfec2b99d08173d6ca5c2a17d27275b57f4245b306
+    alt: A shaded region between a rising curve and a slanted line segment.
+    long_description: The curve y = x³/3 rises from (0, 0) to (3, 9), bending upward. A straight segment joins these two points, and the region between the curve and the segment is shaded.
     caption: The shaded region, between the curve and the segment.
   - type: paragraph
-    text: The shaded region is bounded by the curve shown and the line segment from \((-2, 2)\) to \((4, 8)\). Which expression gives its perimeter?
+    text: The shaded region is bounded by the curve shown and the line segment from \((0, 0)\) to \((3, 9)\). Which expression gives its perimeter?
   answer:
     kind: choice
     order: shuffle
@@ -490,31 +490,31 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: \(6\sqrt{2} + \int_{-2}^{4} \sqrt{1 + x^{2}}\,dx\)
+        text: \(3\sqrt{10} + \int_{0}^{3} \sqrt{1 + x^{4}}\,dx\)
       feedback: |-
-        The segment has length \(\sqrt{6^{2} + 6^{2}} = 6\sqrt{2}\), and \(y' = x\) on the curve.
+        The segment has length \(\sqrt{3^{2} + 9^{2}} = 3\sqrt{10}\), and \(y' = x^{2}\) on the curve.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: \(12 + \int_{-2}^{4} \sqrt{1 + x^{2}}\,dx\)
-      feedback: 12 is the run of 6 plus the rise of 6. The segment is slanted, and its length is \(6\sqrt{2}\).
+        text: \(12 + \int_{0}^{3} \sqrt{1 + x^{4}}\,dx\)
+      feedback: 12 is the run of 3 plus the rise of 9. The segment is slanted, and its length is \(3\sqrt{10}\).
     - id: c
       correct: false
       trap: function-for-derivative
       content:
       - type: paragraph
-        text: \(12 + \int_{-2}^{4} \sqrt{1 + \frac{x^{4}}{4}}\,dx\)
-      feedback: 'Two things go wrong: the segment has length \(6\sqrt{2}\), and \(\frac{x^{4}}{4}\) is the square of the function, where the square of the derivative belongs.'
+        text: \(12 + \int_{0}^{3} \sqrt{1 + \frac{x^{6}}{9}}\,dx\)
+      feedback: 'Two things go wrong: the segment has length \(3\sqrt{10}\), and \(\frac{x^{6}}{9}\) is the square of the function, where the square of the derivative belongs.'
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: \(\int_{-2}^{4} \sqrt{1 + (1 - x)^{2}}\,dx\)
+        text: \(\int_{0}^{3} \sqrt{1 + (3 - x^{2})^{2}}\,dx\)
       feedback: This takes the slope of the curve from the slope of the segment, as an area takes bottom from top. A perimeter adds the lengths of the two sides.
   explanation:
   - type: paragraph
-    text: The perimeter is the length of the curve, \(\int_{-2}^{4} \sqrt{1 + x^{2}}\,dx\), and the length of the segment, \(6\sqrt{2}\).
+    text: The perimeter is the length of the curve, \(\int_{0}^{3} \sqrt{1 + x^{4}}\,dx\), and the length of the segment, \(3\sqrt{10}\).
   origin:
     kind: authored
     author: sonnet-5.6
