@@ -39,7 +39,7 @@ def _s07(q) -> str:
         q,
         r"Water\ runs\ into\ a\ basin\ at\ \\\((.+?)\\\)\ cubic\ meters\ per\ minute\ and\ leaks\ out\ at\ \\\((.+?)\\\)\ cubic\ meter\ per\ minute\.\ The\ table\ gives\ the\ area\ \\\(A\(h\)\\\)\ of\ the\ water\ surface,\ in\ square\ meters,\ at\ depth\ \\\(h\\\)\ meters\.",
         r"(TABLE .*)",
-        r"How\ fast\ is\ the\ depth\ rising\ when\ \\\(h\ =\ 2\\\)\?",
+        r"How\ fast,\ in\ meters\ per\ minute,\ is\ the\ depth\ rising\ when\ \\\(h\ =\ 2\\\)\?",
     )
     return answer(q, frac(Fraction(int(a) - int(b), int(row(t, "A(h)")[2]))))
 
@@ -111,7 +111,7 @@ def _s14(q) -> str:
 def _s15(q) -> str:
     w, v, g, h = page(
         q,
-        r"The\ side\ view\ of\ a\ pool\ shows\ its\ depth\.\ The\ pool\ is\ (.+?)\ meters\ wide,\ and\ water\ is\ pumped\ in\ at\ (.+?)\ cubic\ meters\ per\ minute\.",
+        r"The\ graph\ shows\ the\ floor\ of\ a\ pool\ from\ the\ side,\ with\ \\\(x\\\)\ and\ the\ height\ \\\(h\\\)\ in\ meters\.\ The\ pool\ is\ (.+?)\ meters\ wide,\ measured\ at\ right\ angles\ to\ this\ view,\ and\ water\ is\ pumped\ in\ at\ (.+?)\ cubic\ meters\ per\ minute\.",
         r"FIGURE (.*)",
         r"The\ bottom\ at\ \\\(x\ =\ 0\\\)\ is\ the\ lowest\ point,\ and\ the\ floor\ rises\ to\ the\ flat\ shelf\ at\ height\ 3\ for\ \\\(x\ \\ge\ 6\\\)\.\ How\ fast,\ in\ meters\ per\ minute,\ does\ the\ depth\ above\ the\ lowest\ point\ rise\ when\ it\ is\ (.+?)\ meters\?",
     )
@@ -124,7 +124,7 @@ def _s15(q) -> str:
                 * (
                     next(
                         (x2 - x1) * int(h) / (y2 - y1)
-                        for x1, y1, x2, y2, *_ in graphs(g)["d"]
+                        for x1, y1, x2, y2, *_ in graphs(g)["h"]
                         if y2 != y1
                     )
                 )

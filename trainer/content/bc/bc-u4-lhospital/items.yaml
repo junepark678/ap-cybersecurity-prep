@@ -440,8 +440,8 @@ items:
     hook: bc._q622_u4_lhospital:s09
 - id: bc-u4-lhospital-s10
   rev: 1
-  difficulty: easy
-  est_seconds: 45
+  difficulty: medium
+  est_seconds: 75
   tags:
     lo: []
     code: null
@@ -491,27 +491,26 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Because the top swings up and down forever, so it has no derivative at all that the rule could use there.
-      feedback: \(\cos x\) is differentiable.
+        text: Because \(\frac{\cos x}{x}\) swings up and down forever and so has no limit as \(x \to \infty\).
+      feedback: 'The quotient does have a limit: it lies between \(-\frac{1}{x}\) and \(\frac{1}{x}\), so it goes to 0.'
     - id: b
       correct: true
       content:
       - type: paragraph
-        text: The form is not \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\), since the top does not grow.
-      feedback: The top stays between \(-1\) and 1.
+        text: Because the top stays between \(-1\) and 1, so the form is neither \(\frac{0}{0}\) nor \(\frac{\infty}{\infty}\).
+      feedback: Only the bottom grows without bound.
     - id: c
       correct: false
-      trap: form-not-checked
       content:
       - type: paragraph
-        text: Because the limit at infinity is not allowed.
+        text: Because the rule holds only as \(x\) approaches a number, not as \(x \to \infty\).
       feedback: The rule covers limits at infinity.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: Because the bottom has derivative 1.
-      feedback: A constant derivative is fine.
+        text: Because the bottom grows without bound instead of going to 0.
+      feedback: A bottom that grows without bound is fine for the rule, if the top grows without bound too.
   explanation:
   - type: paragraph
     text: Check the form before using the rule.
@@ -542,9 +541,6 @@ items:
     - value: '0'
       feedback: The \(e^{x}\) inside the logarithm grows faster than \(x^{2}\).
       trap: form-not-checked
-    - value: '2'
-      feedback: This keeps only \(x^{2}\).
-      trap: steps-miscounted
   explanation:
   - type: paragraph
     text: The rule gives \(\frac{2x + e^{x}}{x^{2} + e^{x}}\), which tends to 1.
@@ -598,7 +594,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: \(f\) is differentiable with \(f(2) = 5\) and \(f'(2) = 7\). What is \(\lim_{x \to 2} \frac{x f(2) - 2 f(x)}{x - 2}\)?
+    text: \(f\) is differentiable, \(f'\) is continuous, \(f(2) = 5\) and \(f'(2) = 7\). What is \(\lim_{x \to 2} \frac{x f(2) - 2 f(x)}{x - 2}\)?
   answer:
     kind: numeric
     accept:

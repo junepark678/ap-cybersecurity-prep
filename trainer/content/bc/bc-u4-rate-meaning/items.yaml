@@ -1112,9 +1112,9 @@ items:
     - '3'
     rows:
     - - \(M(t)\)
-      - '31'
-      - '47'
-      - '70'
+      - '27'
+      - '46'
+      - '60'
     - - \(M'(t)\)
       - '23'
       - '16'
@@ -1367,6 +1367,9 @@ items:
     - value: '-57'
       feedback: Compare the sizes of the two rates, 45 and 12, not the signed values.
       trap: wrong-direction
+    - value: '57'
+      feedback: This is the gap between the signed rates, \(-45\) and 12. Compare their sizes, 45 and 12.
+      trap: wrong-direction
     - value: '45'
       feedback: This is the size of the fastest rate. Compare it with the rate at 5.
   explanation:
@@ -1396,7 +1399,7 @@ items:
     long_description: The graph of C passes through (0, 1), (2, 2), (4, 5), (6, 10) and (8, 17), and rises ever more steeply.
     caption: The energy C used for q million requests.
   - type: paragraph
-    text: Which is true about \(C'(2)\) and \(C'(6)\)?
+    text: Which compares \(C'(2)\) and \(C'(6)\) correctly and says what the comparison means?
   answer:
     kind: choice
     order: shuffle
@@ -1590,7 +1593,7 @@ items:
       feedback: This is a total change, not a rate.
   explanation:
   - type: paragraph
-    text: '\(\frac{P''(6)}{P(6)}\) is the rate of growth per person already there: 0.03 per week, or 3 percent per week.'
+    text: '\(\frac{P''(6)}{P(6)}\) is the rate of growth per bee already there: 0.03 per week, or 3 percent per week.'
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1642,7 +1645,7 @@ items:
       feedback: A fuel per kilometer is compared with the average, 80, not with the total.
   explanation:
   - type: paragraph
-    text: The average is \(\frac{8000}{100} = 80\) dollars. The next kilometer fuels about 50, which is below it, so the average falls.
+    text: The average is \(\frac{8000}{100} = 80\) milliliters per kilometer. The next kilometer takes about 50, which is below it, so the average falls.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1685,7 +1688,7 @@ items:
       content:
       - type: paragraph
         text: It is rising, and rising faster.
-      feedback: '\(R\) is positive and rising, but the drain takes more: \(R - S = -8\).'
+      feedback: '\(R\) is positive and rising, but more people leave than enter: \(R - S = -8\).'
     - id: d
       correct: false
       trap: amount-for-rate
@@ -1967,7 +1970,7 @@ items:
       feedback: 200 against 80 subscribers, but 4 percent against 2 percent.
   explanation:
   - type: paragraph
-    text: 'People per month is \(P''\): A adds 200, B adds 80. Percent per month is \(\frac{P''}{P}\): 0.02 for A and 0.04 for B.'
+    text: 'Subscribers per month is \(P''\): A adds 200, B adds 80. Percent per month is \(\frac{P''}{P}\): 0.02 for A and 0.04 for B.'
   origin:
     kind: authored
     author: sonnet-5.6

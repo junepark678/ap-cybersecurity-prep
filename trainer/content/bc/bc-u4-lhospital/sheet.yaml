@@ -107,7 +107,7 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: \(f(1) = 0\) and \(f'(1) = 6\), \(f\) differentiable. What is \(\lim_{x \to 1} \frac{f(x)}{x^{3} - 1}\)?
+    text: \(f(1) = 0\) and \(f'(1) = 6\), and \(f'\) is continuous. What is \(\lim_{x \to 1} \frac{f(x)}{x^{3} - 1}\)?
   - type: paragraph
     text: 1. 6
   - type: paragraph

@@ -104,7 +104,7 @@ def _s13(q) -> str:
 def _s14(q) -> str:
     a, b = page(
         q,
-        r"\\\(f\\\)\ is\ differentiable\ with\ \\\(f\(2\)\ =\ (.+?)\\\)\ and\ \\\(f'\(2\)\ =\ (.+?)\\\)\.\ What\ is\ \\\(\\lim_\{x\ \\to\ 2\}\ \\frac\{x\ f\(2\)\ \-\ 2\ f\(x\)\}\{x\ \-\ 2\}\\\)\?",
+        r"\\\(f\\\)\ is\ differentiable,\ \\\(f'\\\)\ is\ continuous,\ \\\(f\(2\)\ =\ (.+?)\\\)\ and\ \\\(f'\(2\)\ =\ (.+?)\\\)\.\ What\ is\ \\\(\\lim_\{x\ \\to\ 2\}\ \\frac\{x\ f\(2\)\ \-\ 2\ f\(x\)\}\{x\ \-\ 2\}\\\)\?",
     )
     return answer(q, frac(int(a) - 2 * int(b)))
 

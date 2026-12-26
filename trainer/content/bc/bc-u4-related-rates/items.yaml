@@ -150,7 +150,7 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: A quantity that changes is not a constant, and putting in its value first freezes it.
+          text: Because a quantity that changes is not a constant, and putting in its value first would freeze it.
         feedback: Its rate would be lost.
       - id: b
         correct: false
@@ -163,14 +163,14 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Because the values are not known.
-        feedback: They are known at that moment.
+          text: Because the given rates are constant and the measured values are not.
+        feedback: The rates need not be constant. What counts is that the measured quantity itself changes.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Because the rates would be zero.
-        feedback: Rates stay whatever the values are.
+          text: Because no number may be put in before differentiating, not even a fixed length.
+        feedback: A fixed length is a constant and may go in at once. Only what changes has to stay a letter.
     explanation:
     - type: paragraph
       text: Differentiate the relation for every time, then use the moment.
@@ -199,8 +199,8 @@ items:
         trap: rate-sign
         content:
         - type: paragraph
-          text: It is rising by 70 dollars per week each week.
-        feedback: The sales term is the larger and negative.
+          text: It is rising by 570 dollars per week each week.
+        feedback: Sales fall, so their term is \(8 \cdot (-40) = -320\), not \(+320\).
       - id: b
         correct: false
         trap: wrong-relation
@@ -253,7 +253,7 @@ items:
         - '8'
         - '12'
     - type: paragraph
-      text: How fast is the depth rising when \(h = 2\)?
+      text: How fast, in meters per minute, is the depth rising when \(h = 2\)?
     answer:
       kind: numeric
       accept:
@@ -407,29 +407,29 @@ items:
       text: The graph shows the radius \(r\), in centimeters, of a circle over time \(t\), in seconds.
     - type: figure
       src: figures/radius.svg
-      sha256: 41444d53999dac23186e743d9ebdb4016ec71a1bb9354b96110ca21db9f597e2
+      sha256: 6b3107f5c2607e1a7ff2c4b57815ae0a0da754cceee452339da1d448a1836b12
       alt: Graph of the radius against time.
-      long_description: 'The graph of r is made of straight segments: from (0, 1) to (4, 5), closed at its left end; from (4, 5) to (6, 5), closed at its right end.'
-      caption: The graph of r.
+      long_description: 'The graph of r is made of straight segments: from (0, 1) to (2, 5), closed at its left end; from (2, 5) to (6, 5), closed at its right end.'
+      caption: The radius r against the time t.
     - type: paragraph
-      text: At \(t = 2\) the area grows at \(k \pi\) square centimeters per second. What is \(k\)?
+      text: At \(t = 1\) the area grows at \(k \pi\) square centimeters per second. What is \(k\)?
     answer:
       kind: numeric
       accept:
-      - '6'
+      - '12'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '3'
-        feedback: \(\frac{dA}{dt} = 2\pi r \frac{dr}{dt}\) has a factor 2.
+      - value: '6'
+        feedback: 'One factor is missing: \(\frac{dA}{dt} = 2\pi r \frac{dr}{dt}\), with \(r = 3\) and \(\frac{dr}{dt} = 2\).'
         trap: rate-factor-missing
       - value: '9'
         feedback: This is \(r^{2}\).
         trap: wrong-relation
     explanation:
     - type: paragraph
-      text: \(r = 3\) and \(r' = 1\), so \(k = 2 \cdot 3 \cdot 1\).
+      text: \(r = 3\) and \(r' = 2\), so \(k = 2 \cdot 3 \cdot 2\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -548,13 +548,13 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The side view of a pool shows its depth. The pool is 10 meters wide, and water is pumped in at 30 cubic meters per minute.
+      text: The graph shows the floor of a pool from the side, with \(x\) and the height \(h\) in meters. The pool is 8 meters wide, measured at right angles to this view, and water is pumped in at 24 cubic meters per minute.
     - type: figure
       src: figures/pool.svg
       sha256: 0eb6b035301d358adaac07d54bb5607e9c724aaee18df93bbfc709a4ba8f0aed
       alt: Pool floor rising from the deep end.
-      long_description: 'The graph of d is made of straight segments: from (0, 0) to (6, 3), closed at its left end; from (6, 3) to (10, 3), closed at its right end.'
-      caption: The graph of d.
+      long_description: 'The graph of h is made of straight segments: from (0, 0) to (6, 3), closed at its left end; from (6, 3) to (10, 3), closed at its right end.'
+      caption: The floor of the pool, seen from the side.
     - type: paragraph
       text: The bottom at \(x = 0\) is the lowest point, and the floor rises to the flat shelf at height 3 for \(x \ge 6\). How fast, in meters per minute, does the depth above the lowest point rise when it is 2 meters?
     answer:
@@ -569,11 +569,11 @@ items:
         feedback: The water surface at this depth is 4 meters long, not 10.
         trap: wrong-relation
       - value: 3/2
-        feedback: 'The cross-section of the water is a triangle: \(V = 10 h^{2}\).'
+        feedback: 'The cross-section of the water is a triangle: \(V = 8 h^{2}\).'
         trap: rate-factor-missing
     explanation:
     - type: paragraph
-      text: The surface has length \(2h\), so \(V = 10 h^{2}\) and \(V' = 20 h h' = 30\).
+      text: At depth \(h\) the surface is \(2h\) long, so \(V = 8 h^{2}\) and \(V' = 16 h h' = 24\).
     origin:
       kind: authored
       author: sonnet-5.6

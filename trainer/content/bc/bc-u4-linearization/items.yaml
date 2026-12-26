@@ -355,23 +355,22 @@ items:
     options:
     - id: a
       correct: false
-      trap: wrong-line
       content:
       - type: paragraph
-        text: Because the line leaves the graph at \(a\).
-      feedback: The line touches the graph at \(a\).
+        text: Because the tangent line lies below the graph wherever the graph is concave up.
+      feedback: That says on which side the line lies, not why the gap grows with the distance from \(a\).
     - id: b
       correct: true
       content:
       - type: paragraph
-        text: Its error comes from the slope of \(f\) changing, and that change adds up with the distance.
-      feedback: The line keeps one slope.
+        text: Because the slope of \(f\) changes as \(x\) moves away from \(a\), and the line keeps the slope \(f'(a)\).
+      feedback: The line keeps one slope, so the gap grows as the slope of \(f\) moves away from it.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Because \(f(a)\) is only approximate.
-      feedback: \(f(a)\) is exact.
+        text: Because a tangent line meets the graph at one point only.
+      feedback: A tangent line can meet the graph again. What counts is how fast the slope of \(f\) changes.
     - id: d
       correct: false
       trap: wrong-slope
@@ -540,7 +539,7 @@ items:
     long_description: Both curves pass through (0, 0) with slope 1. The graph of g, dashed, bends away from the common tangent line much faster than the graph of f.
     caption: The graphs of f (solid) and g (dashed).
   - type: paragraph
-    text: Whose value at \(x = 0.5\) is closer to the tangent estimate?
+    text: Whose value at \(x = 1\) is closer to the tangent estimate?
   answer:
     kind: choice
     order: shuffle
@@ -595,8 +594,8 @@ items:
     src: figures/zero.svg
     sha256: 3ef2e804e19bdc01a727260d6227926c39076ba08970adaec8594184f093b022
     alt: Graph of the derivative of f, made of straight segments.
-    long_description: 'The graph of d is made of straight segments: from (0, 1) to (2, 2), closed at its left end; from (2, 2) to (5, 5), closed at its right end.'
-    caption: The graph of d.
+    long_description: 'The graph of f'' is made of straight segments: from (0, 1) to (2, 2), closed at its left end; from (2, 2) to (5, 5), closed at its right end.'
+    caption: Graph of f', the derivative of f.
   - type: paragraph
     text: Using the tangent line to the graph of \(f\) at 2, at which \(x\) does the estimate of \(f\) equal 2?
   answer:

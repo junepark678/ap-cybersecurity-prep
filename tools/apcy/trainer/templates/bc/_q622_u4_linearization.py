@@ -36,7 +36,7 @@ def _s13(q) -> str:
         r"FIGURE (.*)",
         r"Using\ the\ tangent\ line\ to\ the\ graph\ of\ \\\(f\\\)\ at\ 2,\ at\ which\ \\\(x\\\)\ does\ the\ estimate\ of\ \\\(f\\\)\ equal\ (.+?)\?",
     )
-    return answer(q, frac(2 + Fraction(int(v) - int(c)) / graph_value(graphs(g)["d"], 2)))
+    return answer(q, frac(2 + Fraction(int(v) - int(c)) / graph_value(graphs(g)["f'"], 2)))
 
 
 def _s14(q) -> str:

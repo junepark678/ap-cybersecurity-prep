@@ -242,7 +242,8 @@ def _s29(q) -> str:
         r"The graph shows the energy \\\(C\(q\)\\\), in megawatt-hours, that a data center uses "
         r"to handle \\\(q\\\) million requests\.",
         FIG,
-        r"Which is true about \\\(C'\((\d+)\)\\\) and \\\(C'\((\d+)\)\\\)\?",
+        r"Which compares \\\(C'\((\d+)\)\\\) and \\\(C'\((\d+)\)\\\) correctly and says what the "
+        r"comparison means\?",
     )
     points = sorted((int(x), int(y)) for x, y in re.findall(r"\((\d+), (\d+)\)", said))
     steps = [

@@ -47,12 +47,12 @@
 <text x="38" y="98" text-anchor="end">5</text>
 <text x="38" y="66" text-anchor="end">6</text>
 <text x="38" y="34" text-anchor="end">7</text>
-<text x="174" y="319" font-style="italic">x</text>
+<text x="174" y="319" font-style="italic">t</text>
 <text x="12" y="158" font-style="italic">r</text>
 </g>
 <g clip-path="url(#plot)">
-<polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="78,222 206,94"/>
-<polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="206,94 270,94"/>
+<polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="78,222 142,94"/>
+<polyline class="curve" fill="none" stroke="#111111" stroke-width="2.2" points="142,94 270,94"/>
 </g>
 <circle class="mark" cx="78" cy="222" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle class="mark" cx="270" cy="94" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
