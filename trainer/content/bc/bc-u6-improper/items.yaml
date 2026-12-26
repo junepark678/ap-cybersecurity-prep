@@ -497,7 +497,7 @@ items:
     hook: bc.u6_improper:s14
 - id: bc-u6-improper-s16
   rev: 1
-  difficulty: medium
+  difficulty: hard
   est_seconds: 100
   tags:
     lo: []

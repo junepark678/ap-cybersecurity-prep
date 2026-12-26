@@ -639,7 +639,7 @@ items:
   check: {kind: blind}
 - id: cy-2-2-s16
   rev: 2
-  difficulty: medium
+  difficulty: hard
   est_seconds: 90
   tags:
     lo: [2.2.A]
