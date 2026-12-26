@@ -16,6 +16,8 @@ import './trainer-boundary';
 const hex = (bytes: number) => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 
 const set = { failure: null as NativeError | null, delay: 0, appends: 0, packDelay: 0, packFails: false, packLacks: null as string | null };
+// `set=` in the address holds from the start: Start loads the first question ahead.
+Object.assign(set, JSON.parse(new URLSearchParams(location.search).get('set') ?? '{}'));
 window.trainerSet = set;
 const wait = (ms: number) => ms ? new Promise(done => { setTimeout(done, ms); }) : Promise.resolve();
 

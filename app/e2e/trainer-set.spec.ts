@@ -43,6 +43,9 @@ const check = (page: Page) => button(page, setText.check);
 const next = (page: Page) => page.locator('.TrainerButton--primary');
 const settle = (page: Page) => page.waitForTimeout(SETTLED);
 
+/** The address of the harness with questions that do not load, or not yet, from the start. */
+const held = (appUrl: string, set: { packDelay?: number; packFails?: boolean; packLacks?: string }) => `${appUrl}?ask=${CHOICE}&set=${encodeURIComponent(JSON.stringify(set))}`;
+
 async function open(page: Page, appUrl: string, ask: string[], why = 'weak') {
   await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: harness }));
   await page.goto(`${appUrl}?ask=${ask}&why=${why}`);
@@ -176,13 +179,11 @@ for (const [width, height] of SIZES) {
     await expect(page.getByRole('heading', { name: fill(skillsText.result, { right: 1, count: 2 }) })).toBeFocused();
     await picture('23-finished');
 
-    await page.goto(`${appUrl}?ask=${[CHOICE]}`);
-    await page.evaluate(() => { window.trainerSet!.packDelay = 60_000; });
+    await page.goto(held(appUrl, { packDelay: 60_000 }));
     await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
     await expect(page.locator('.TrainerQuestion > p[aria-hidden]')).toHaveText(setText.loading);
     await picture('24-loading');
-    await page.reload();
-    await page.evaluate(() => { window.trainerSet!.packFails = true; });
+    await page.goto(held(appUrl, { packFails: true }));
     await resume(page);
     await expect(page.getByText(setText.loadFailed)).toBeVisible();
     await picture('25-not-loaded');
@@ -680,8 +681,7 @@ test('the last question stays until the end of the set is written, so that the p
 
 test('a pack that does not load is explained and can be tried again', async ({ page, appUrl }) => {
   await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: harness }));
-  await page.goto(`${appUrl}?ask=${CHOICE}`);
-  await page.evaluate(() => { window.trainerSet!.packFails = true; });
+  await page.goto(held(appUrl, { packFails: true }));
   await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
   await expect(page.getByText(setText.loadFailed)).toBeVisible();
   await page.evaluate(() => { window.trainerSet!.packFails = false; });
@@ -693,8 +693,7 @@ test('a pack that does not load is explained and can be tried again', async ({ p
 test('a question that its pack does not hold is named as missing, and the way out is there', async ({ page, appUrl, shot }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: harness }));
-  await page.goto(`${appUrl}?ask=${CHOICE}`);
-  await page.evaluate(item => { window.trainerSet!.packLacks = item; }, CHOICE);
+  await page.goto(held(appUrl, { packLacks: CHOICE }));
   await page.getByRole('button', { name: /^Start 5 minutes/ }).click();
   await expect(page.getByText(setText.missing)).toBeVisible();
   await expect(button(page, trainerText.tryAgain)).toHaveCount(0);
