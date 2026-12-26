@@ -1,0 +1,18 @@
+schema_version: 1
+id: run
+kind: geometry
+title: A dog run beside a house
+scale: 30
+to_scale: false
+points:
+  - {id: A, x: 0, y: 4}
+  - {id: B, x: 8, y: 4}
+  - {id: C, x: 8, y: 1}
+  - {id: D, x: 0, y: 1}
+  - {id: L, x: -1, y: 4}
+  - {id: R, x: 9, y: 4}
+segments:
+  - {from: L, to: R, label: House wall}
+  - {from: B, to: C, label: x}
+  - {from: C, to: D}
+  - {from: D, to: A, label: x}

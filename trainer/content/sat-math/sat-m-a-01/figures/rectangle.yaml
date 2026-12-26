@@ -1,0 +1,21 @@
+schema_version: 1
+id: rectangle
+kind: geometry
+title: Rectangle ABCD
+scale: 30
+to_scale: false
+points:
+  - {id: A, x: 0, y: 0, label: A}
+  - {id: B, x: 8, y: 0, label: B}
+  - {id: C, x: 8, y: 4, label: C}
+  - {id: D, x: 0, y: 4, label: D}
+segments:
+  - {from: A, to: B, label: "3x − 4"}
+  - {from: B, to: C}
+  - {from: C, to: D, label: "x + 10"}
+  - {from: D, to: A}
+angles:
+  - {at: A, from: B, to: D, right: true}
+  - {at: B, from: C, to: A, right: true}
+  - {at: C, from: D, to: B, right: true}
+  - {at: D, from: A, to: C, right: true}

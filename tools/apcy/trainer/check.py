@@ -113,11 +113,15 @@ ALL_OR_NONE = re.compile(
     re.IGNORECASE,
 )
 KEY_IDEA_WORDS = 120
+EXAMPLES = ("worked", "more")  # the lists of worked examples on a sheet
 PLAIN_LENGTH = 16
+PLACES = Fraction(1, 1000)  # how near three decimal places come
 FLOAT_SLACK = Fraction(1, 10**9)  # relative rounding error allowed to a machine check
 # Per-skill limits on hand-written choice questions, read once a skill has enough of them.
 STATS_MINIMUM = 20
-RW_TARGET = 60  # hand-written questions for each Reading and Writing skill (ADR 0010 section 2.8)
+# Hand-written questions for a Reading and Writing skill, and for Words in Context (ADR 0010, C37)
+RW_TARGET = 120
+RW_TARGETS = {"sat-rw-c-01": 150}
 LEVEL_SHARE_PERCENT = 25  # of the target, for each level of a skill that has reached it
 LONGEST_KEY_PERCENT = 35
 # A " / " that is not between two digits.
@@ -187,12 +191,13 @@ def item_segments(data: dict[str, Any]) -> list[Segment]:
 def _sheet_parts(sheet: dict[str, Any]) -> tuple[list[tuple[str, Any]], list[tuple[str, str]]]:
     lists = [("key_idea", sheet.get("key_idea"))]
     strings = [("title", str(sheet.get("title", "")))]
-    for index, worked in enumerate(_rows(sheet.get("worked"))):
-        here = f"worked[{index}]"
-        lists += [(f"{here}.{name}", worked.get(name)) for name in ("prompt", "answer")]
-        for number, step in enumerate(_rows(worked.get("steps"))):
-            lists.append((f"{here}.steps[{number}].do", step.get("do")))
-            strings.append((f"{here}.steps[{number}].why", str(step.get("why", ""))))
+    for part in EXAMPLES:
+        for index, example in enumerate(_rows(sheet.get(part))):
+            here = f"{part}[{index}]"
+            lists += [(f"{here}.{name}", example.get(name)) for name in ("prompt", "answer")]
+            for number, step in enumerate(_rows(example.get("steps"))):
+                lists.append((f"{here}.steps[{number}].do", step.get("do")))
+                strings.append((f"{here}.steps[{number}].why", str(step.get("why", ""))))
     for index, trap in enumerate(_rows(sheet.get("traps"))):
         strings += [(f"traps[{index}].{k}", str(trap.get(k, ""))) for k in ("wrong", "right")]
     return [(field, value) for field, value in lists if value is not None], strings
@@ -481,12 +486,13 @@ def _answer_rules(data: dict[str, Any]) -> Iterator[tuple[str, str]]:
         tolerance = answer.get("tolerance")
         if answer.get("entry") == "sat" and tolerance is not None:
             yield "answer.tolerance", "the SAT entry rules ignore a tolerance; use null"
-        if answer.get("entry") == "plain" and not review.number(tolerance or "0"):
+        # The answer box asks for three places where the tolerance allows them.
+        if answer.get("entry") == "plain" and (review.number(tolerance or "0") or 0) < PLACES:
             for value in accept:
                 if (key := review.number(value)) is not None and not _terminates(key):
                     yield (
                         "answer.tolerance",
-                        f"{value} has no exact decimal form; give a tolerance such as 0.001",
+                        f"{value} has no exact decimal form; give a tolerance of at least 0.001",
                     )
                     break
         for value in accept:
@@ -666,17 +672,22 @@ def option_stats(items: list[Item]) -> dict[str, Any]:
     }
 
 
+def rw_target(skill: Skill) -> int:
+    return RW_TARGETS.get(skill.id, RW_TARGET)
+
+
 def _level_shares(skill: Skill, stats: dict[str, Any], report: Report) -> None:
     """A skill at its target holds a quarter of the target at each level; what it has beyond that
     is free. Short of the target, a lopsided start is only noted."""
     total, levels = stats["total"], stats["levels"]
-    need = -(-RW_TARGET * LEVEL_SHARE_PERCENT // 100)
-    if total >= RW_TARGET:
+    target = rw_target(skill)
+    need = -(-target * LEVEL_SHARE_PERCENT // 100)
+    if total >= target:
         for level in ("easy", "medium", "hard"):
             if levels[level] < need:
                 report.add(
                     f"{skill.path}/items.yaml",
-                    f"only {levels[level]} items are {level}; a skill with {RW_TARGET} or more "
+                    f"only {levels[level]} items are {level}; a skill with {target} or more "
                     f"needs at least {need} of each level",
                 )
     elif total >= STATS_MINIMUM and any(
@@ -684,7 +695,7 @@ def _level_shares(skill: Skill, stats: dict[str, Any], report: Report) -> None:
     ):
         report.warnings.append(
             f"{skill.id}: easy {levels['easy']}, medium {levels['medium']}, hard {levels['hard']} "
-            f"so far; each level needs {need} once the skill has {RW_TARGET}"
+            f"so far; each level needs {need} once the skill has {target}"
         )
 
 
@@ -722,7 +733,7 @@ def _balance(bank: Bank, skill: Skill, report: Report) -> None:
 def _run_in_choices(lists: Iterator[tuple[str, Any]]) -> Iterator[str]:
     """The paragraphs of a worked example that hold choices run together with " / "."""
     for field, value in lists:
-        if field.startswith("worked["):
+        if field.startswith(tuple(f"{part}[" for part in EXAMPLES)):
             for here, block in blocks.iter_blocks(value, field):
                 text = str(block.get("text", ""))
                 if block.get("type") == "paragraph" and len(RUN_IN.findall(text)) > 1:

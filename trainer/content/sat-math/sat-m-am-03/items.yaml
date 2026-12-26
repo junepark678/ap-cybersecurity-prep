@@ -1,0 +1,1554 @@
+schema_version: 1
+skill: sat-m-am-03
+items:
+- id: sat-m-am-03-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/meet.svg
+    sha256: 23f8778bc4e8545bdfc35b2d7ee71a09c31dbb1e824270cd8df83c7f535f69f4
+    alt: A parabola and a straight line in the xy-plane that meet at two points.
+    long_description: The horizontal axis runs from −2 to 7 and the vertical axis from −3 to 9. A parabola opens upward through (0, 3), (1, 0), (2, −1), (3, 0) and (4, 3). A straight line rises through (0, −1), (1, 0), (2, 1), (3, 2) and (4, 3).
+    caption: The graphs of the two equations of a system.
+  - type: paragraph
+    text: Which ordered pair \((x, y)\) is a solution to the system?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: (4, 3)
+      feedback: The two graphs meet at this point.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: (3, 4)
+      trap: step
+      feedback: 'The coordinates are exchanged: read across first, then up.'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: (0, 3)
+      trap: check
+      feedback: Only the parabola passes through this point.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: (3, 0)
+      trap: check
+      feedback: Only the parabola passes through this point; the line is higher there.
+  explanation:
+  - type: paragraph
+    text: A solution lies on both graphs. They meet at (1, 0) and at (4, 3).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s01
+- id: sat-m-am-03-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = x^{2}
+  - type: math-display
+    tex: y = 2x + 3
+  - type: paragraph
+    text: The system has a solution \((x, y)\) with \(x < 0\). What is the value of \(x\) in that solution?
+  answer:
+    kind: numeric
+    accept:
+    - '-1'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: asked
+      feedback: This is x in the other solution.
+    - value: '1'
+      trap: sign
+      feedback: 1 is y there. The question asks for x, which is negative.
+    - value: '-3'
+      trap: sign
+      feedback: The factors are x − 3 and x + 1.
+  explanation:
+  - type: paragraph
+    text: 'Set the two equal:'
+  - type: math-display
+    tex: x^{2} - 2x - 3 = 0
+  - type: paragraph
+    text: The roots are 3 and −1; the negative one is −1.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s02
+- id: sat-m-am-03-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 55
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cross.svg
+    sha256: 217db95df92e5eeeb07b91bef4a5b0d4b016edd4ea6804b8cbf472dff9e93e2a
+    alt: A parabola that opens downward and a straight line in the xy-plane that meet at two points.
+    long_description: The horizontal axis runs from −4 to 5 and the vertical axis from −7 to 6. A parabola opens downward through (−2, −5), (−1, 0), (0, 3), (1, 4), (2, 3) and (3, 0). A straight line rises through (−2, −5), (−1, −3), (0, −1), (1, 1) and (2, 3).
+    caption: The graphs of the two equations of a system.
+  - type: paragraph
+    text: What is the sum of the y-coordinates of the solutions to the system?
+  answer:
+    kind: numeric
+    accept:
+    - '-2'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '0'
+      trap: asked
+      feedback: This is the sum of the x-coordinates.
+    - value: '3'
+      trap: asked
+      feedback: This is the y-coordinate of one point only.
+    - value: '8'
+      trap: sign
+      feedback: One y-coordinate is below the x-axis, so it is negative.
+  explanation:
+  - type: paragraph
+    text: The graphs meet at (−2, −5) and (2, 3). The y-coordinates add to −2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s03
+- id: sat-m-am-03-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Each choice gives a second equation for a system with \(y = x^{2}\). Which system has exactly one solution?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: y = 0
+      feedback: The line passes through the vertex and meets the parabola there only.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: y = -1
+      trap: check
+      feedback: The parabola has no point below y = 0, so there is no solution.
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: y = 4
+      trap: check
+      feedback: 'x = 2 and x = −2 both work: two solutions.'
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: y = x
+      trap: check
+      feedback: 'x = 0 and x = 1 both work: two solutions.'
+  explanation:
+  - type: paragraph
+    text: A level line meets a parabola once only at its vertex, which is (0, 0).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s04
+- id: sat-m-am-03-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = 3x
+  - type: math-display
+    tex: y = x^{2} - 10
+  - type: paragraph
+    text: The point \((a, b)\) is a solution to the system, and \(a > 0\). What is the value of \(a + b\)?
+  answer:
+    kind: numeric
+    accept:
+    - '20'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '5'
+      trap: asked
+      feedback: This is a alone.
+    - value: '15'
+      trap: asked
+      feedback: This is b alone.
+    - value: '-8'
+      trap: sign
+      feedback: This uses the solution in which a is negative.
+  explanation:
+  - type: paragraph
+    text: 'Set the two equal:'
+  - type: math-display
+    tex: x^{2} - 3x - 10 = 0
+  - type: paragraph
+    text: The positive root is 5, so a = 5 and b = 15.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s05
+- id: sat-m-am-03-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: x^{2} + y^{2} = 25
+  - type: math-display
+    tex: y = x + 1
+  - type: paragraph
+    text: The system has a solution \((x, y)\) with \(x > 0\). What is the value of \(xy\) in that solution?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '7'
+      trap: asked
+      feedback: This is x + y. The question asks for the product.
+    - value: '20'
+      trap: step
+      feedback: 'The equation in x is 2x² + 2x − 24 = 0: divide by 2 before factoring. Without that the roots come out as 4 and −6.'
+    - value: '3'
+      trap: asked
+      feedback: This is x alone.
+  explanation:
+  - type: paragraph
+    text: 'Put x + 1 in place of y:'
+  - type: math-display
+    tex: x^{2} + (x + 1)^{2} = 25
+  - type: math-display
+    tex: x^{2} + x - 12 = 0
+  - type: paragraph
+    text: The positive root is x = 3, so y = 4 and xy = 12.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s06
+- id: sat-m-am-03-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = x^{2} - 2x - 6
+  - type: math-display
+    tex: y = kx + 4
+  - type: paragraph
+    text: In this system, \(k\) is a constant, and the x-coordinates of the two solutions add to 7.
+  - type: paragraph
+    text: What is the value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '7'
+      trap: step
+      feedback: 'The −2x moves over too: the sum of the roots is k + 2.'
+    - value: '9'
+      trap: sign
+      feedback: The sum of the roots is k + 2, not k − 2.
+  explanation:
+  - type: paragraph
+    text: 'Set the two equal:'
+  - type: math-display
+    tex: x^{2} - (k + 2)x - 10 = 0
+  - type: paragraph
+    text: The roots add to k + 2 = 7, so k = 5.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s07
+- id: sat-m-am-03-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = 4 - x^{2}
+  - type: math-display
+    tex: y = 2x + c
+  - type: paragraph
+    text: In this system, \(c\) is a constant. Which of these describes all values of \(c\) for which the system has no real solution?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: c > 5
+      feedback: Then the line passes above the highest point it could touch.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: c < 5
+      trap: sign
+      feedback: 'Test a very small c: the line then cuts the parabola twice.'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: c > 3
+      trap: sign
+      feedback: At c = 4 the line meets the parabola at (0, 4).
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: c < 3
+      trap: sign
+      feedback: For small c there are two solutions.
+  explanation:
+  - type: paragraph
+    text: 'Set the two equal:'
+  - type: math-display
+    tex: x^{2} + 2x + c - 4 = 0
+  - type: paragraph
+    text: 'No real solution means b² − 4ac is negative: 4 − 4(c − 4) < 0, so c > 5.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s08
+- id: sat-m-am-03-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: x^{2} + y = 10
+  - type: math-display
+    tex: y = 6
+  - type: paragraph
+    text: Which ordered pair \((x, y)\) satisfies both equations?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: (2, 6)
+      feedback: 4 + 6 = 10 and y is 6.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: (6, 2)
+      trap: step
+      feedback: 'The coordinates are exchanged: y is the second number.'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: (4, 6)
+      trap: step
+      feedback: 4 is x² here, not x.
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: (6, 4)
+      trap: step
+      feedback: The coordinates are exchanged and 4 is x².
+  explanation:
+  - type: paragraph
+    text: With y = 6 the first equation gives x² = 4, so x is 2 or −2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s09
+- id: sat-m-am-03-s10
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = x^{2} - 6
+  - type: math-display
+    tex: y = x
+  - type: paragraph
+    text: What is the product of the x-coordinates of the solutions to the system?
+  answer:
+    kind: numeric
+    accept:
+    - '-6'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '1'
+      trap: asked
+      feedback: This is the sum of the x-coordinates.
+    - value: '6'
+      trap: sign
+      feedback: One x-coordinate is negative, so the product is.
+  explanation:
+  - type: paragraph
+    text: 'Set the two equal:'
+  - type: math-display
+    tex: x^{2} - x - 6 = 0
+  - type: paragraph
+    text: The roots are 3 and −2, with product −6.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s10
+- id: sat-m-am-03-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/twice.svg
+    sha256: 4146761c45d064bfd95028ad9aee601377c172869240009c0c3dded0b691478b
+    alt: A parabola and a straight line in the xy-plane that cross twice.
+    long_description: The horizontal axis runs from −4 to 6 and the vertical axis from −4 to 8. A parabola opens upward through (0, −1), (1, −2) and (3, 2). A straight line falls through (0, 1) and (3, −2). The two graphs cross twice.
+    caption: The graphs of the two equations of a system.
+  - type: paragraph
+    text: The system has a solution \((x, y)\) with \(x < 0\). What is the value of \(y\) in that solution?
+  answer:
+    kind: numeric
+    accept:
+    - '2'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '-1'
+      trap: asked
+      feedback: This is x, or the y of the other crossing. Read the height of the crossing to the left of the y-axis.
+    - value: '1'
+      trap: asked
+      feedback: This is the height where the line meets the y-axis, not a crossing.
+  explanation:
+  - type: paragraph
+    text: The graphs cross at (-1, 2) and at (2, -1). The crossing with a negative x has y = 2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s11
+- id: sat-m-am-03-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/peak.svg
+    sha256: c6171942243b7a9e3627dfeb595f1849d0f357d4a7bbab047db8e9ec8e71ee12
+    alt: A parabola in the xy-plane that opens downward.
+    long_description: The horizontal axis runs from −2 to 6 and the vertical axis from −3 to 7. A parabola opens downward through (0, 1), (1, 4), (3, 4) and (4, 1).
+    caption: The graph of y = f(x), where f is a quadratic function.
+  - type: paragraph
+    text: In the system \(y = f(x)\) and \(y = k\), \(k\) is a constant.
+  - type: paragraph
+    text: For what value of \(k\) does the system have exactly one solution?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '2'
+      trap: asked
+      feedback: This is the x of the highest point. k is a height.
+    - value: '4'
+      trap: check
+      feedback: The line y = 4 crosses the parabola twice.
+    - value: '1'
+      trap: check
+      feedback: The line y = 1 crosses the parabola twice.
+  explanation:
+  - type: paragraph
+    text: A level line meets a parabola once only at its highest or lowest point. The highest point is (2, 5).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s12
+- id: sat-m-am-03-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 55
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/graphed.svg
+    sha256: fad28a2a1bf44546070be409b4a6ebb49d550ec1996f1dcfa8038d356198556c
+    alt: A parabola and a straight line in the xy-plane.
+    long_description: The horizontal x-axis runs from −4 to 5 and the vertical y-axis from −5 to 7. A parabola opens upward through (−2, 0), (−1, −3), (0, −4), (1, −3), (2, 0) and (3, 5). A straight line rises through (−2, 0), (0, 2), (1, 3) and (3, 5).
+    caption: The graphs of the two equations of a system.
+  - type: paragraph
+    text: Which system of equations is graphed?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(y = x^{2} - 4\) and \(y = x + 2\)
+      feedback: The parabola opens upward from (0, −4), and the line rises through (0, 2).
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y = x^{2} - 4\) and \(y = -x + 2\)
+      feedback: The line rises from left to right, so its x term is added.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y = 4 - x^{2}\) and \(y = x + 2\)
+      feedback: The parabola opens upward with its lowest point at (0, −4), so x² is added and 4 is taken away.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y = 4 - x^{2}\) and \(y = -x + 2\)
+      feedback: 'Both graphs run the other way: the parabola opens upward and the line rises.'
+  explanation:
+  - type: paragraph
+    text: At x = 0 the parabola is at −4 and the line at 2, and both graphs climb to the right of the y-axis.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s13
+- id: sat-m-am-03-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = x^{2} - 9
+  - type: math-display
+    tex: y = mx + 19
+  - type: paragraph
+    text: In this system, \(m\) is a constant, and one solution \((x, y)\) has \(x = 4\).
+  - type: paragraph
+    text: What is the value of \(m\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-3'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '7'
+      feedback: This is y at x = 4, not the slope of the line.
+    - value: '6.5'
+      trap: sign
+      feedback: The line is mx + 19, so take 19 from 7 before dividing by 4.
+    - value: '-0.75'
+      trap: step
+      feedback: The parabola's value at 4 is 16 − 9, not 16.
+  explanation:
+  - type: paragraph
+    text: At x = 4 the parabola gives 7, and the line must give the same.
+  - type: math-display
+    tex: 4m + 19 = 7, \quad m = -3
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s14
+- id: sat-m-am-03-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 55
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives values of a quadratic function \(f\) and a linear function \(g\) at six values of \(x\).
+  - type: table
+    columns:
+    - \(x\)
+    - \(f(x)\)
+    - \(g(x)\)
+    rows:
+    - - \(-2\)
+      - \(3\)
+      - \(-1\)
+    - - \(-1\)
+      - \(0\)
+      - \(0\)
+    - - \(0\)
+      - \(-1\)
+      - \(1\)
+    - - \(1\)
+      - \(0\)
+      - \(2\)
+    - - \(2\)
+      - \(3\)
+      - \(3\)
+    - - \(3\)
+      - \(8\)
+      - \(4\)
+  - type: paragraph
+    text: The system \(y = f(x)\) and \(y = g(x)\) has a solution \((x, y)\) with \(x > 0\). What is the value of \(x + y\) in that solution?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: asked
+      feedback: This is y alone. The question asks for x + y.
+    - value: '2'
+      trap: asked
+      feedback: This is x alone.
+    - value: '-1'
+      trap: sign
+      feedback: This uses the other solution, where x is negative.
+  explanation:
+  - type: paragraph
+    text: A solution is a row where f and g agree. With x positive that is x = 2, where both are 3, so x + y = 5.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s15
+- id: sat-m-am-03-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which equation, together with \(y = x^{2}\), forms a system whose solutions are \((-2, 4)\) and \((3, 9)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: y = x + 6
+      feedback: At x = −2 this line gives 4, and at x = 3 it gives 9.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: y = x - 6
+      feedback: At x = 3 this gives −3, but the point has y = 9.
+      trap: sign
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: y = -x + 6
+      feedback: At x = −2 this gives 8, but the point has y = 4.
+      trap: sign
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: y = -x - 6
+      feedback: At x = 3 this gives −9. Both signs are turned.
+      trap: sign
+  explanation:
+  - type: paragraph
+    text: 'The line must pass through both points: the slope is 5 over 5, and going 2 right from x = −2 reaches 6 at x = 0.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s16
+- id: sat-m-am-03-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The product of two positive numbers is 84, and one of them is 5 more than the other.
+  - type: paragraph
+    text: What is the greater of the two numbers?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '7'
+      feedback: This is the smaller number.
+    - value: '19'
+      feedback: This is the sum of the two numbers.
+    - value: '-7'
+      trap: sign
+      feedback: This is the other root of the equation, but both numbers are positive.
+  explanation:
+  - type: paragraph
+    text: Let the smaller number be \(n\).
+  - type: math-display
+    tex: n(n + 5) = 84, \quad (n - 7)(n + 12) = 0
+  - type: paragraph
+    text: So n = 7, and the greater number is 12.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s17
+- id: sat-m-am-03-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = 2x^{2} - 3x - 6
+  - type: math-display
+    tex: 2x - y = 3
+  - type: paragraph
+    text: In this system, one solution \((x, y)\) has a negative value of \(x\). What is that value of \(x\)?
+  answer:
+    kind: numeric
+    accept:
+    - -1/2
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '3'
+      trap: sign
+      feedback: This is x in the other solution, where x is positive.
+    - value: 1/2
+      trap: sign
+      feedback: The factors are (2x + 1)(x − 3). Multiply them out to check the signs.
+    - value: '-4'
+      trap: asked
+      feedback: This is y in that solution. The question asks for x.
+  explanation:
+  - type: paragraph
+    text: The second equation says \(y = 2x - 3\). Set the two expressions for \(y\) equal.
+  - type: math-display
+    tex: 2x^{2} - 5x - 3 = 0
+  - type: math-display
+    tex: (2x + 1)(x - 3) = 0
+  - type: paragraph
+    text: The negative root is \(x = -\frac{1}{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s18
+- id: sat-m-am-03-s19
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cap.svg
+    sha256: 8c59d94d20b953587799b21a54a7b1cacf6ce64c53df8840276280260d97c5c6
+    alt: A parabola in the xy-plane that opens downward.
+    long_description: The horizontal x-axis runs from −3 to 3 and the vertical y-axis from −5 to 5. A parabola opens downward through (−3, −5), (−2, 0), (−1, 3), (0, 4), (1, 3), (2, 0) and (3, −5).
+    caption: The graph of y = f(x), where f is a quadratic function.
+  - type: table
+    columns:
+    - \(x\)
+    - \(g(x)\)
+    rows:
+    - - \(4\)
+      - \(-2\)
+    - - \(6\)
+      - \(-4\)
+  - type: paragraph
+    text: The table gives two values of the linear function \(g\). What is the y-coordinate of the solution to the system \(y = f(x)\) and \(y = g(x)\) that has a negative x-coordinate?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '-1'
+      trap: asked
+      feedback: This is x. The question asks for y.
+    - value: '0'
+      trap: sign
+      feedback: This is y in the solution with a positive x.
+    - value: '2'
+      trap: asked
+      feedback: This is x in the solution with a positive x.
+  explanation:
+  - type: paragraph
+    text: The table gives g(x) = 2 − x. That line meets the drawn parabola at (−1, 3) and (2, 0).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s19
+- id: sat-m-am-03-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A rectangular tablecloth has length \(l\) feet and width \(w\) feet. Its length is 4 feet more than twice its width, and its area is 96 square feet.
+  - type: paragraph
+    text: Which system of equations models this situation?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(l = 2w + 4\) and \(lw = 96\)
+      feedback: The length is built from the width, and length times width is the area.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(w = 2l + 4\) and \(lw = 96\)
+      feedback: This makes the width the longer side. The length is 4 more than twice the width.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(l = 2w + 4\) and \(2l + 2w = 96\)
+      feedback: 2l + 2w is the distance around the edge; 96 square feet is an area.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(w = 2l + 4\) and \(2l + 2w = 96\)
+      feedback: The sides are exchanged, and 2l + 2w is a perimeter, not an area.
+  explanation:
+  - type: paragraph
+    text: Twice the width plus 4 is the length. Square feet measure what the cloth covers, which is length times width.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s20
+- id: sat-m-am-03-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A gymnast leaves a trampoline, and a camera on a pole beside it starts to rise at the same moment. After \(t\) seconds the gymnast is \(-5t^{2} + 9t + 1\) meters above the floor. The camera starts 3.5 meters above the floor and rises 1.5 meters each second.
+  - type: paragraph
+    text: How high above the floor, in meters, is the gymnast the first time the gymnast and the camera are level?
+  answer:
+    kind: numeric
+    accept:
+    - '4.25'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '0.5'
+      trap: asked
+      feedback: This is the time in seconds. The question asks for a height.
+    - value: '5'
+      trap: sign
+      feedback: This is the height the second time they are level.
+    - value: '3.5'
+      feedback: This is where the camera was at the start.
+  explanation:
+  - type: paragraph
+    text: 'The camera is at 1.5t + 3.5 meters. Set the two heights equal:'
+  - type: math-display
+    tex: -5t^{2} + 9t + 1 = 1.5t + 3.5
+  - type: math-display
+    tex: 2t^{2} - 3t + 1 = 0
+  - type: paragraph
+    text: The first root is t = 0.5, and then both are 4.25 meters up.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s21
+- id: sat-m-am-03-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student solves the system \(x^{2} + y^{2} = 40\) and \(y = x + 4\) and writes these steps.
+  - type: paragraph
+    text: 'Step 1: \(x^{2} + (x + 4)^{2} = 40\)'
+  - type: paragraph
+    text: 'Step 2: \(2x^{2} + 16 = 40\)'
+  - type: paragraph
+    text: 'Step 3: \(x^{2} = 12\)'
+  - type: paragraph
+    text: 'Step 4: \(x = \sqrt{12}\) or \(x = -\sqrt{12}\)'
+  - type: paragraph
+    text: In which step does the first mistake appear?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 1
+      feedback: Putting x + 4 in place of y is right.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Step 2
+      feedback: '\((x + 4)^{2}\) is \(x^{2} + 8x + 16\): the 8x was left out.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 3
+      feedback: Step 3 follows correctly from Step 2.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Step 4
+      feedback: Step 4 takes both roots correctly, but the equation it solves is already wrong.
+  explanation:
+  - type: paragraph
+    text: Expanded, the first step is \(2x^{2} + 8x - 24 = 0\), so \(x = 2\) or \(x = -6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s22
+- id: sat-m-am-03-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A system is made of \(y = x^{2}\) and \(y = 6x - 5\). The second equation is then changed to \(y = 6x + 27\).
+  - type: paragraph
+    text: By how much does the distance between the x-coordinates of the two solutions grow?
+  answer:
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '12'
+      trap: step
+      feedback: This is the new distance. Take away the old distance to find the growth.
+    - value: '4'
+      trap: step
+      feedback: This is the distance before the change. The question asks how much it grows.
+    - value: '32'
+      feedback: This is the change in the constant term, not in the distance between the solutions.
+    - value: '0'
+      feedback: The sum of the two x-coordinates stays 6, but the distance between them changes.
+  explanation:
+  - type: paragraph
+    text: Before the change the x-coordinates are 1 and 5, so they are 4 apart. After it they are −3 and 9, so 12 apart.
+  - type: math-display
+    tex: 12 - 4 = 8
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s23
+- id: sat-m-am-03-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = x^{2} + kx - 8
+  - type: math-display
+    tex: y = 2x + 4
+  - type: paragraph
+    text: In this system, \(k\) is a constant, and \((-3, -2)\) is one solution.
+  - type: paragraph
+    text: What is the y-coordinate of the other solution?
+  answer:
+    kind: numeric
+    accept:
+    - '12'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '4'
+      trap: asked
+      feedback: This is the x-coordinate of the other solution.
+    - value: '1'
+      trap: step
+      feedback: This is k. Use it to find the other solution and then its y.
+    - value: '8'
+      trap: sign
+      feedback: The two x-coordinates add to 2 − k, so their sum is 1, not −1.
+  explanation:
+  - type: paragraph
+    text: The given point fits the parabola only if
+  - type: math-display
+    tex: 9 - 3k - 8 = -2, \quad k = 1
+  - type: paragraph
+    text: Then the system gives
+  - type: math-display
+    tex: x^{2} - x - 12 = 0
+  - type: paragraph
+    text: so the other x is 4 and y = 2(4) + 4 = 12.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s24
+- id: sat-m-am-03-s25
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = 4x^{2} + 11
+  - type: math-display
+    tex: y = kx + 2
+  - type: paragraph
+    text: In this system, \(k\) is a positive constant, and the system has exactly one solution \((x, y)\). What is the value of \(y\)?
+  answer:
+    kind: numeric
+    accept:
+    - '20'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: 3/2
+      trap: asked
+      feedback: This is x. The question asks for y.
+    - value: '12'
+      trap: step
+      feedback: This is k. Put it back to find x, and then y.
+    - value: '38'
+      feedback: A single root is at x = k divided by twice 4, not at k divided by 4.
+  explanation:
+  - type: paragraph
+    text: 'The equation in \(x\) is \(4x^{2} - kx + 9 = 0\). It has one root when:'
+  - type: math-display
+    tex: k^{2} - 4 \cdot 4 \cdot 9 = 0, \quad k = 12
+  - type: paragraph
+    text: 'The root is \(x = \frac{12}{8} = \frac{3}{2}\), and then:'
+  - type: math-display
+    tex: y = 12 \cdot \frac{3}{2} + 2 = 20
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s25
+- id: sat-m-am-03-s26
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/touch.svg
+    sha256: c7ed81bc3c29dffc3324c09d1c931df4147636682a16aa3b4110a9be42e74cb2
+    alt: A parabola in the xy-plane that opens upward.
+    long_description: The horizontal x-axis runs from −2 to 4 and the vertical y-axis from −3 to 7. A parabola opens upward through (−2, 7), (−1, 2), (0, −1), (1, −2), (2, −1), (3, 2) and (4, 7). Its lowest point is (1, −2).
+    caption: The graph of y = f(x), where f is a quadratic function.
+  - type: paragraph
+    text: In the system \(y = f(x)\) and \(y = 2x + k\), \(k\) is a constant, and the system has exactly one solution.
+  - type: paragraph
+    text: What is the value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-5'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '-2'
+      feedback: This is the height of the lowest point. Only a level line touches the parabola there.
+    - value: '3'
+      trap: sign
+      feedback: The equation is x² − 4x − 1 − k = 0, and b² − 4ac must be 16 + 4(1 + k).
+    - value: '-1'
+      feedback: The line with this k passes through (0, −1), where it crosses the parabola twice.
+  explanation:
+  - type: paragraph
+    text: 'From the graph, f(x) = (x − 1)² − 2. Set it equal to the line:'
+  - type: math-display
+    tex: x^{2} - 4x - 1 - k = 0
+  - type: math-display
+    tex: 16 + 4(1 + k) = 0, \quad k = -5
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s26
+- id: sat-m-am-03-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: In the system \(y = x^{2} + c\) and \(y = mx\), \(c\) and \(m\) are constants with \(m \ne 0\). The system has exactly one solution \((x, y)\).
+  - type: paragraph
+    text: Which of these must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: c > 0
+      feedback: One solution needs \(c = \frac{m^{2}}{4}\), a positive number whatever the sign of m.
+    - id: b
+      correct: false
+      content:
+      - type: math-inline
+        tex: m > 0
+      feedback: 'm may be negative: the line with slope −2 touches y = x² + 1 too.'
+    - id: c
+      correct: false
+      content:
+      - type: math-inline
+        tex: m^{2} = c
+      feedback: The 4 is missing. Exactly one solution needs m² = 4c.
+      trap: step
+    - id: d
+      correct: false
+      content:
+      - type: math-inline
+        tex: m^{2} > 4c
+      feedback: That is the condition for two solutions. Exactly one solution needs m² = 4c.
+  explanation:
+  - type: paragraph
+    text: The equation in x is x² − mx + c = 0. It has one root when m² = 4c, so c = m²/4, and m ≠ 0 makes that positive.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s27
+- id: sat-m-am-03-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: x^{2} + y^{2} = 25
+  - type: math-display
+    tex: y = x^{2} - 5
+  - type: paragraph
+    text: How many solutions does this system have?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: One
+      feedback: Only (0, −5) is easy to see; two more points have y = 4.
+      trap: check
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Two
+      feedback: One value of y gives two points, but y = −5 gives a third.
+      trap: check
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Three
+      feedback: y = 4 gives x = 3 and x = −3, and y = −5 gives x = 0.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Four
+      feedback: y = −5 gives x² = 0, only one x, so there are not two pairs.
+      trap: check
+  explanation:
+  - type: paragraph
+    text: 'From the second equation \(x^{2} = y + 5\). Then:'
+  - type: math-display
+    tex: y + 5 + y^{2} = 25, \quad (y - 4)(y + 5) = 0
+  - type: paragraph
+    text: y = 4 gives two points and y = −5 gives one.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s28
+- id: sat-m-am-03-s29
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/bowl.svg
+    sha256: 3c47b3fa503a9a32fc37db5ff3a75b70a24c4c314af4a7e82feac398c8979bb0
+    alt: A parabola in the xy-plane that opens upward.
+    long_description: The horizontal x-axis runs from −1 to 5 and the vertical y-axis from −5 to 6. A parabola opens upward through (−1, 5), (0, 0), (1, −3), (2, −4), (3, −3), (4, 0) and (5, 5). Its lowest point is (2, −4).
+    caption: The graph of y = f(x), where f is a quadratic function.
+  - type: paragraph
+    text: The line \(y = k\) meets the graph of \(y = f(x)\) at two points whose x-coordinates differ by 10.
+  - type: paragraph
+    text: What is the value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '21'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '96'
+      feedback: The 10 is the distance between the two points, so each is 5 from the axis x = 2.
+    - value: '60'
+      feedback: This is f(10). The 10 is a distance between points, not an x-coordinate.
+    - value: '25'
+      trap: step
+      feedback: This is 5 squared. The lowest point is at height −4, so 4 is taken away.
+  explanation:
+  - type: paragraph
+    text: The two points are 5 on each side of the axis x = 2, at x = −3 and x = 7. From the graph f(x) = (x − 2)² − 4.
+  - type: math-display
+    tex: k = 5^{2} - 4 = 21
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s29
+- id: sat-m-am-03-s30
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: math-display
+    tex: y = x^{2} - 6x + 11
+  - type: math-display
+    tex: y = a
+  - type: paragraph
+    text: In this system, \(a\) is a constant, and the system has exactly one solution. The graph of \(y = mx\) passes through the point that is that solution.
+  - type: paragraph
+    text: What is the value of \(m\)?
+  answer:
+    kind: numeric
+    accept:
+    - 2/3
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '1.5'
+      feedback: The slope of a line through the origin is y divided by x, not x divided by y.
+    - value: '2'
+      feedback: This is a, the height of the point, not the slope of the line to it.
+    - value: '3'
+      feedback: This is the x-coordinate of the point.
+  explanation:
+  - type: paragraph
+    text: A level line touches the parabola once only at its vertex, (3, 2). Then 2 = 3m.
+  - type: math-display
+    tex: m = \frac{2}{3}
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s30
+- id: sat-m-am-03-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/rising.svg
+    sha256: 6e19a46559d4541df2b8c9cf32eced6885907304b9f7e30ca2be7ea0559454f2
+    alt: A straight line in the xy-plane that rises from left to right.
+    long_description: The horizontal x-axis runs from −4 to 4 and the vertical y-axis from −12 to 4. A straight line labeled y = g(x) rises through (−4, −12), (−2, −8), (0, −4), (2, 0) and (4, 4).
+    caption: The graph of y = g(x), where g is a linear function.
+  - type: paragraph
+    text: The graph of the linear function \(g\) is shown. A system is made of \(y = g(x)\) and \(y = 2(x - 2)(x + 4)\).
+  - type: paragraph
+    text: What is the value of \(y\) in the solution that has a negative value of \(x\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-10'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '-3'
+      trap: asked
+      feedback: This is x in that solution. The question asks for y.
+    - value: '0'
+      trap: sign
+      feedback: This is y in the other solution, where x is 2.
+    - value: '-16'
+      feedback: This is where the parabola crosses the y-axis. A solution lies on both graphs.
+  explanation:
+  - type: paragraph
+    text: The line is \(g(x) = 2x - 4 = 2(x - 2)\), so it shares a factor with the parabola.
+  - type: math-display
+    tex: 2(x - 2)(x + 4) - 2(x - 2) = 2(x - 2)(x + 3) = 0
+  - type: paragraph
+    text: The negative root is \(x = -3\), and \(g(-3) = -10\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s31
+- id: sat-m-am-03-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/valley.svg
+    sha256: 113eacf232ee72b85940f3dafa02ebcb9e335a8ef59bc5af976ae7d71fbc2359
+    alt: A parabola in the xy-plane that opens upward.
+    long_description: The horizontal x-axis runs from −2 to 8 and the vertical y-axis from −6 to 8. A parabola opens upward through (0, 5), (1, 0), (2, −3), (3, −4), (4, −3), (5, 0) and (6, 5). Its lowest point is (3, −4).
+    caption: The graph of y = f(x), where f is a quadratic function.
+  - type: paragraph
+    text: In the equation \(f(x) = k\), \(k\) is an integer constant, and the equation has one positive solution and one negative solution.
+  - type: paragraph
+    text: What is the least possible value of \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: sat
+    unit: null
+    near:
+    - value: '5'
+      feedback: At \(k = 5\) the solutions are 0 and 6, and 0 is not negative.
+    - value: '-3'
+      feedback: At \(k = -3\) both solutions are positive. One has to lie to the left of the y-axis.
+    - value: '-4'
+      trap: check
+      feedback: At this height the level line touches the lowest point, so there is only one solution.
+  explanation:
+  - type: paragraph
+    text: The solutions are the x-coordinates of the points where the level line \(y = k\) meets the graph. At height 5 the line passes through \((0, 5)\), so one solution is 0. Higher than that, the left point is left of the y-axis and the right point stays right of it. The least integer above 5 is 6.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: sat_math.m_am_03:s32

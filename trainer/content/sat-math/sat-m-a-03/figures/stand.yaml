@@ -1,0 +1,10 @@
+schema_version: 1
+id: stand
+kind: function-graph
+title: Bowls and drinks
+window: {x: [-4, 14], y: [-4, 28]}
+grid: {step: 1}
+label_every: 4
+scale: 16
+curves:
+  - {id: line, expr: '24-2*x', domain: [0, 12]}

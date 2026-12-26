@@ -65,6 +65,9 @@ What must hold:
   `numeric`: `{"kind": "numeric", "accept": ["3/2"], "tolerance": null, "entry": "plain", "unit": null,
   "near": []}`. `short`: `{"kind": "short", "accept": ["firewall"], "normalize": "case", "format": "One
   word", "keyboard": "text", "near": []}`.
+- **A decimal that does not end**, such as `2/3`: set `"tolerance": "0.001"`. The app then takes three
+  places as well as the fraction. With `null` only the fraction is right. `"entry": "sat"` has rules of
+  its own for this and always takes `null`.
 - **Feedback** never names an option by its letter or place: the order changes.
 - `difficulty` is `easy`, `medium` or `hard`; `est_seconds` is 10 to 300. Raise `rev` when you change
   a question that was already there.
@@ -175,7 +178,7 @@ A pack is taken whole or not at all.
 | a table row, line numbers or a diagram step | rows as wide as the columns, numbers rising, edges between nodes that exist |
 | a formula the app cannot draw | only the [supported TeX](decisions/0005-offline-math-notation.md) |
 
-A file that does not parse is not listed for the first ten minutes, since it may still be arriving.
+A file that does not parse is listed under **Still arriving** for the first ten minutes, unless an earlier version of it is loaded.
 If your pack does not show up at all, check that it parses (`python3 -m json.tool tonight.json`)
 and that its name is one the app reads. It is loaded as soon as it is whole.
 

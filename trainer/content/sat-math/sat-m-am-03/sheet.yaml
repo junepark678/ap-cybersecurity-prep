@@ -1,0 +1,103 @@
+schema_version: 1
+skill: sat-m-am-03
+rev: 1
+title: Systems of equations in two variables
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'A solution is a point on both graphs. Put one equation into the other, bring everything to one side, and solve. Then go back for the other coordinate if it is asked.'
+  - type: paragraph
+    text: 'To count solutions, do not solve: take b² − 4ac of that equation. Positive means two points, zero means one, negative means none. A level line meets a parabola once only at the vertex.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For which \(k\) does the system \(y = x^{2} + 1\), \(y = 4x + k\) have exactly one solution?'
+    steps:
+      - do: [{type: paragraph, text: 'Set equal: \(x^{2} - 4x + 1 - k = 0\).'}]
+        why: 'A solution of the system is a root of this equation.'
+      - do: [{type: paragraph, text: 'Set \(b^{2} - 4ac\) to zero: \(16 - 4(1 - k) = 0\), so \(k = -3\).'}]
+        why: 'One solution means the line only touches the parabola.'
+    answer: [{type: paragraph, text: '\(k = -3\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'Solve \(y = x + 2\), \(y = x^{2}\) and give \(y\) for the solution with \(x > 0\).'
+    steps:
+      - do: [{type: paragraph, text: 'Set equal: \(x^{2} - x - 2 = 0\), so \(x = 2\) or \(x = -1\).'}]
+        why: 'Both points are on both graphs.'
+      - do: [{type: paragraph, text: 'Take \(x = 2\): \(y = 4\).'}]
+        why: 'The question asks for y, not x.'
+    answer: [{type: paragraph, text: '4'}]
+traps:
+  - id: sign
+    wrong: 'Lose a sign when terms move to one side, or take the other solution.'
+    right: 'Move every term with its sign and check which solution is asked for.'
+  - id: step
+    wrong: 'Stop before the last step, or leave out a term.'
+    right: 'Write the full equation in x, then finish what is asked.'
+  - id: asked
+    wrong: 'Give x where y, a sum or a product is asked.'
+    right: 'Reread the last line of the question.'
+  - id: check
+    wrong: 'Take a point on one graph only, or miscount the points.'
+    right: 'A solution satisfies both equations.'
+checks: [sat-m-am-03-s07, sat-m-am-03-s08]
+see_also: []
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: 'In the system \(x^{2} + y^{2} = 10\) and \(x = 1\), which values can \(y\) have?'}
+      - {type: paragraph, text: '1. 3 only'}
+      - {type: paragraph, text: '2. 9 only'}
+      - {type: paragraph, text: '3. 3 and \(-3\)'}
+      - {type: paragraph, text: '4. 9 and \(-9\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Put 1 in place of x: \(1 + y^{2} = 10\), so \(y^{2} = 9\).'}]
+        why: 'The second equation gives x, so only y is left.'
+      - do: [{type: paragraph, text: 'Both \(y = 3\) and \(y = -3\) square to 9. Choice 1 drops one of them, and 2 and 4 stop at \(y^{2}\).'}]
+        why: 'The upright line cuts the circle above and below the x-axis.'
+    answer: [{type: paragraph, text: '3 and \(-3\)'}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: 'What are all the solutions to the system \(y = x^{2} + 2\) and \(y = 10 - x^{2}\)?'}
+      - {type: paragraph, text: '1. \((-2, 6)\) and \((2, 6)\)'}
+      - {type: paragraph, text: '2. \((2, 6)\) only'}
+      - {type: paragraph, text: '3. \((0, 2)\) and \((0, 10)\)'}
+      - {type: paragraph, text: '4. \((-4, 18)\) and \((4, 18)\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Set the right sides equal: \(x^{2} + 2 = 10 - x^{2}\), so \(2x^{2} = 8\) and \(x^{2} = 4\).'}]
+        why: 'Two parabolas meet where their heights agree.'
+      - do: [{type: paragraph, text: 'Both \(x = 2\) and \(x = -2\) work, and each gives \(y = 6\).'}]
+        why: 'A square has two roots.'
+      - do: [{type: paragraph, text: 'Choice 2 drops the negative root. The points in choice 3 are the two vertices, which are not shared. In choice 4, \(x = 4\) gives 18 in the first equation and \(-6\) in the second.'}]
+        why: 'Check a doubtful point in both equations.'
+    answer: [{type: paragraph, text: '\((-2, 6)\) and \((2, 6)\)'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The graphs of \(y = x^{2} + px + q\) and \(y = x + 1\) meet where \(x = 2\) and where \(x = 5\). The numbers \(p\) and \(q\) are constants. What is \(p + q\)?'}
+      - {type: paragraph, text: '1. 3'}
+      - {type: paragraph, text: '2. \(-6\)'}
+      - {type: paragraph, text: '3. 17'}
+      - {type: paragraph, text: '4. 5'}
+    steps:
+      - do: [{type: paragraph, text: 'Subtract the line: \(x^{2} + (p - 1)x + (q - 1) = 0\) has the roots 2 and 5.'}]
+        why: 'The x of each meeting point is a root of the difference, not of the parabola.'
+      - do: [{type: paragraph, text: 'With those roots it is \((x - 2)(x - 5) = x^{2} - 7x + 10\). So \(p - 1 = -7\) and \(q - 1 = 10\).'}]
+        why: 'Match the two forms term by term.'
+      - do: [{type: paragraph, text: 'Then \(p = -6\), \(q = 11\) and \(p + q = 5\). 3 forgets the line, \(-6\) is \(p\) alone and 17 takes \(p\) as 6.'}]
+        why: 'Finish with what is asked.'
+    answer: [{type: paragraph, text: '5'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'In the system \(y = x^{2}\) and \(y = 2x + c\), \(c\) is a constant, and the system has two solutions. Which must be true?'}
+      - {type: paragraph, text: '1. \(c > 0\)'}
+      - {type: paragraph, text: '2. The two x-coordinates add to 2.'}
+      - {type: paragraph, text: '3. One x-coordinate is negative and the other is positive.'}
+      - {type: paragraph, text: '4. \(c = -1\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Set equal: \(x^{2} - 2x - c = 0\). The two roots add to 2, whatever \(c\) is.'}]
+        why: 'The sum of the roots comes from the x term, and c is not in it.'
+      - do: [{type: paragraph, text: 'Try \(c = -\frac{3}{4}\): the roots are \(\frac{1}{2}\) and \(\frac{3}{2}\). So \(c\) can be negative, and both x-coordinates can be positive. Choices 1 and 3 need not hold.'}]
+        why: 'One case that breaks a statement shows that it is not forced.'
+      - do: [{type: paragraph, text: 'At \(c = -1\) the equation is \((x - 1)^{2} = 0\), which has one solution, so choice 4 is never true here.'}]
+        why: 'Two solutions were given.'
+    answer: [{type: paragraph, text: 'The two x-coordinates add to 2.'}]

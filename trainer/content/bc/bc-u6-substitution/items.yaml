@@ -1,0 +1,167 @@
+schema_version: 1
+skill: bc-u6-substitution
+items:
+  - id: bc-u6-substitution-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(u = x^{2} + 1\).'
+      - type: paragraph
+        text: 'For which integral does this leave only a constant times \(\int u^{5}\,du\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '\int x\left(x^{2} + 1\right)^{5}\,dx'}], feedback: 'Since \(du = 2x\,dx\), \(x\,dx\) is half of \(du\), and nothing else is left.'}
+        - {id: b, correct: false, trap: leftover-x, content: [{type: math-inline, tex: '\int x^{2}\left(x^{2} + 1\right)^{5}\,dx'}], feedback: '\(du = 2x\,dx\) takes only one \(x\). The other one stays, and it is not a constant.'}
+        - {id: c, correct: false, trap: du-factor, content: [{type: math-inline, tex: '\int \left(x^{2} + 1\right)^{5}\,dx'}], feedback: 'There is no \(x\) to go with \(dx\) in \(du = 2x\,dx\), and only a constant may be brought in.'}
+        - {id: d, correct: false, trap: leftover-x, content: [{type: math-inline, tex: '\int x^{3}\left(x^{2} + 1\right)^{5}\,dx'}], feedback: 'One \(x\) goes into \(du\), but \(x^{2} = u - 1\) remains, so there is an extra factor \(u - 1\).'}
+    explanation:
+      - type: paragraph
+        text: 'Only \(x\left(x^{2} + 1\right)^{5}\) has the derivative of \(u\), up to a constant, and nothing more beside the power.'
+      - type: math-display
+        tex: '\int x\left(x^{2} + 1\right)^{5}\,dx = \frac{1}{2}\int u^{5}\,du'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_substitution:s01'}
+  - id: bc-u6-substitution-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Two students find \(\int 2x\left(x^{2} + 1\right)\,dx\). Ana uses \(u = x^{2} + 1\) and gets \(\frac{\left(x^{2} + 1\right)^{2}}{2} + C\). Ben multiplies out first and gets \(\frac{x^{4}}{2} + x^{2} + C\).'
+      - type: paragraph
+        text: 'Which statement is true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Both are right, as the two differ by a constant.'}], feedback: 'Ana''s answer is \(\frac{x^{4}}{2} + x^{2} + \frac{1}{2} + C\), and \(+ C\) takes in the \(\frac{1}{2}\).'}
+        - {id: b, correct: false, trap: wrong-rule, content: [{type: paragraph, text: 'Only Ana is right, as Ben skipped the substitution.'}], feedback: 'Multiplying out is as good a method. The derivative of Ben''s answer is \(2x^{3} + 2x\), the integrand.'}
+        - {id: c, correct: false, trap: du-factor, content: [{type: paragraph, text: 'Only Ben is right, as Ana has an extra factor of one half.'}], feedback: 'The half belongs: the integral is \(\int u\,du = \frac{u^{2}}{2} + C\), since \(du = 2x\,dx\).'}
+        - {id: d, correct: false, trap: wrong-rule, content: [{type: paragraph, text: 'One is wrong, as an integral has only one answer.'}], feedback: 'Antiderivatives of one function differ by constants, so right answers can look different.'}
+    explanation:
+      - type: paragraph
+        text: 'Differentiate each: both give \(2x\left(x^{2} + 1\right)\). Multiplying out Ana''s answer shows that the two differ by \(\frac{1}{2}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_substitution:s02'}
+  - id: bc-u6-substitution-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The number \(k\) is positive, and this is true.'
+      - type: math-display
+        tex: '\int_{0}^{k} \sqrt{2x + 1}\,dx = \frac{26}{3}'
+      - type: paragraph
+        text: 'What is \(k\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '9', trap: x-limits, feedback: '9 is the value of \(u = 2x + 1\) at the upper limit. The question asks for \(k\).'}
+        - {value: '13', trap: wrong-rule, feedback: '27 is \(\left(2k + 1\right)^{\frac{3}{2}}\), not \(2k + 1\). Take the two-thirds power first.'}
+    explanation:
+      - type: paragraph
+        text: 'With \(u = 2x + 1\), \(dx = \frac{du}{2}\), and \(u\) runs from 1 to \(2k + 1\).'
+      - type: math-display
+        tex: '\frac{1}{2}\int_{1}^{2k + 1} \sqrt{u}\,du = \frac{\left(2k + 1\right)^{\frac{3}{2}} - 1}{3} = \frac{26}{3}'
+      - type: paragraph
+        text: 'So \(\left(2k + 1\right)^{\frac{3}{2}} = 27\), which gives \(2k + 1 = 9\) and \(k = 4\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_substitution:s03'}
+  - id: bc-u6-substitution-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'With \(u = x^{2} + 1\), a student writes this.'
+      - type: math-display
+        tex: '\int_{0}^{2} x\left(x^{2} + 1\right)^{3}\,dx = \frac{1}{2}\int_{0}^{2} u^{3}\,du'
+      - type: paragraph
+        text: 'What should be changed on the right side?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The limits should be 1 and 5.'}], feedback: '\(u = x^{2} + 1\) is 1 at \(x = 0\) and 5 at \(x = 2\).'}
+        - {id: b, correct: false, trap: du-factor, content: [{type: paragraph, text: 'The factor should be 2.'}], feedback: '\(du = 2x\,dx\), so \(x\,dx\) is one half of \(du\).'}
+        - {id: c, correct: false, trap: wrong-rule, content: [{type: paragraph, text: 'The power should be \(u^{4}\).'}], feedback: 'This line only rewrites the integrand in \(u\). The power goes up when you integrate.'}
+        - {id: d, correct: false, trap: x-limits, content: [{type: paragraph, text: 'Nothing has to be changed.'}], feedback: 'The left side is 78 and the right side is 2: the limits 0 and 2 are values of \(x\).'}
+    explanation:
+      - type: paragraph
+        text: 'An integral in \(u\) needs limits in \(u\).'
+      - type: math-display
+        tex: '\int_{0}^{2} x\left(x^{2} + 1\right)^{3}\,dx = \frac{1}{2}\int_{1}^{5} u^{3}\,du = 78'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_substitution:s04'}
+  - id: bc-u6-substitution-s05
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is continuous, and \(\int_{1}^{3} f(x)\,dx = 5\).'
+      - type: math-display
+        tex: '\int_{1}^{9} \frac{f\left(\sqrt{x}\right)}{\sqrt{x}}\,dx'
+      - type: paragraph
+        text: 'What is the value of this integral?'
+    answer:
+      kind: numeric
+      accept: ['10']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '5', trap: du-factor, feedback: 'The limits change to 1 and 3, but \(du = \frac{dx}{2\sqrt{x}}\), so a factor is needed.'}
+        - {value: '5/2', trap: du-factor, feedback: '\(\frac{dx}{\sqrt{x}}\) equals \(2\,du\): multiply by 2 instead of dividing.'}
+    explanation:
+      - type: paragraph
+        text: 'Let \(u = \sqrt{x}\). Then \(du = \frac{dx}{2\sqrt{x}}\), and \(u\) runs from 1 to 3.'
+      - type: math-display
+        tex: '\int_{1}^{9} \frac{f\left(\sqrt{x}\right)}{\sqrt{x}}\,dx = 2\int_{1}^{3} f(u)\,du = 10'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_substitution:s05'}
+  - id: bc-u6-substitution-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: math-display
+        tex: '\int \frac{1}{x \ln x}\,dx'
+      - type: paragraph
+        text: 'Which of these is this integral, for \(x > 1\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '\ln\left(\ln x\right) + C'}], feedback: 'With \(u = \ln x\), \(du = \frac{dx}{x}\), and the integral is \(\int \frac{du}{u}\).'}
+        - {id: b, correct: false, trap: wrong-rule, content: [{type: math-inline, tex: '\frac{\left(\ln x\right)^{2}}{2} + C'}], feedback: 'That is the integral of \(\frac{\ln x}{x}\). Here the logarithm is in the bottom.'}
+        - {id: c, correct: false, trap: du-factor, content: [{type: math-inline, tex: '\ln\left(x \ln x\right) + C'}], feedback: 'This takes the whole bottom as \(u\), but its derivative is \(\ln x + 1\), and that is not on top.'}
+        - {id: d, correct: false, trap: wrong-rule, content: [{type: math-inline, tex: '-\frac{1}{\left(\ln x\right)^{2}} + C'}], feedback: 'This differentiates \(\frac{1}{u}\), with \(u = \ln x\). The integral of \(\frac{1}{u}\) is a logarithm.'}
+    explanation:
+      - type: paragraph
+        text: 'The factor \(\frac{1}{x}\) is the derivative of \(\ln x\).'
+      - type: math-display
+        tex: '\int \frac{1}{x \ln x}\,dx = \int \frac{du}{u} = \ln\left(\ln x\right) + C'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u6_substitution:s06'}

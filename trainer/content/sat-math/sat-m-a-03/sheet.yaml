@@ -1,0 +1,105 @@
+schema_version: 1
+skill: sat-m-a-03
+rev: 1
+title: Linear equations in two variables
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First look at what is asked. For an intercept, set the other variable to 0. For a point, put both numbers in. For a slope, solve for y: the number beside x is the slope. In ax + by = c that is -a/b.'
+  - type: paragraph
+    text: 'Parallel lines share a slope. Perpendicular slopes are negative reciprocals. In a story, each term is a rate times an amount, so keep every term in one unit.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Find the line through \((6, 1)\) that is perpendicular to \(2x - 5y = 10\).'
+    steps:
+      - do: [{type: paragraph, text: 'Solve for y: \(y = \frac{2}{5}x - 2\), so the given slope is \(\frac{2}{5}\).'}]
+        why: 'The slope shows only when y stands alone.'
+      - do: [{type: paragraph, text: 'Turn it upside down and change the sign: \(-\frac{5}{2}\).'}]
+        why: 'Perpendicular slopes multiply to -1.'
+      - do: [{type: paragraph, text: 'Use the point: \(1 = -\frac{5}{2} \cdot 6 + b\), so \(b = 16\).'}]
+        why: 'The point must make the new equation true.'
+    answer: [{type: paragraph, text: '\(y = -\frac{5}{2}x + 16\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'A runner covers 6 meters each second and a walker 2 meters each second. A relay of \(x\) seconds of running and then \(y\) seconds of walking covers 3 kilometers. Write the equation.'
+    steps:
+      - do: [{type: paragraph, text: 'Change the total to meters: 3 kilometers is 3000 meters.'}]
+        why: 'The rates are in meters, so the total has to be too.'
+      - do: [{type: paragraph, text: 'Add rate times time for each: \(6x\) and \(2y\).'}]
+        why: 'Each term is a distance.'
+    answer: [{type: paragraph, text: '\(6x + 2y = 3000\)'}]
+traps:
+  - id: wrong-variable
+    wrong: 'Exchange x with y, a price with the other price, or one intercept with the other.'
+    right: 'Say what each letter counts. A point is (x, y) in that order.'
+  - id: lost-sign
+    wrong: 'Move a term or read a slope and lose the minus sign.'
+    right: 'Check against the graph: does the line rise or fall?'
+  - id: upside-down
+    wrong: 'Divide change in x by change in y, or forget to turn a perpendicular slope.'
+    right: 'Slope is change in y over change in x.'
+  - id: partial-step
+    wrong: 'Stop before dividing, leave out a fixed part or keep two different units.'
+    right: 'Finish the solving, and check units and every number in the story.'
+checks: [sat-m-a-03-s03, sat-m-a-03-s04]
+see_also: []
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: 'A line in the xy-plane has slope \(-3\) and passes through \((0, 5)\). Which equation has this line as its graph?'}
+      - {type: paragraph, text: '1. \(3x + y = 5\)'}
+      - {type: paragraph, text: '2. \(-3x + y = 5\)'}
+      - {type: paragraph, text: '3. \(x + 3y = 15\)'}
+      - {type: paragraph, text: '4. \(3x + y = -5\)'}
+    steps:
+      - do: [{type: paragraph, text: 'With the slope and the value at 0, write \(y = -3x + 5\).'}]
+        why: 'Both numbers are given.'
+      - do: [{type: paragraph, text: 'Add \(3x\) to both sides: \(3x + y = 5\).'}]
+        why: 'The x term changes its sign when it crosses.'
+      - do: [{type: paragraph, text: 'Choice 2 has slope 3, choice 3 has slope \(-\frac{1}{3}\), and choice 4 passes through \((0, -5)\).'}]
+        why: 'Test a choice with x = 0 and by solving it for y.'
+    answer: [{type: paragraph, text: '\(3x + y = 5\)'}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: 'The point \((k, 2k)\), where \(k\) is a constant, lies on the graph of \(5x - y = 12\). What is \(k\)?'}
+      - {type: paragraph, text: '1. \(\frac{12}{7}\)'}
+      - {type: paragraph, text: '2. \(\frac{12}{5}\)'}
+      - {type: paragraph, text: '3. \(-4\)'}
+      - {type: paragraph, text: '4. 4'}
+    steps:
+      - do: [{type: paragraph, text: 'Put k in place of x and 2k in place of y: \(5k - 2k = 12\).'}]
+        why: 'A point on the graph makes the equation true.'
+      - do: [{type: paragraph, text: 'Then \(3k = 12\), so \(k = 4\).'}]
+        why: 'Both terms hold the same letter, so they combine.'
+      - do: [{type: paragraph, text: 'Choice 1 adds 2k, choice 2 leaves y out, and choice 3 turns a sign around.'}]
+        why: 'Check: 5 times 4, less 8, is 12.'
+    answer: [{type: paragraph, text: '4'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'Line \(r\) is the graph of \(2x + 5y = 20\), and line \(s\) is the graph of \(ax + 5y = 20\), where \(a\) is a constant other than 2. Which must be true?'}
+      - {type: paragraph, text: '1. The lines cross at \((10, 0)\).'}
+      - {type: paragraph, text: '2. The lines cross at \((0, 4)\).'}
+      - {type: paragraph, text: '3. The lines have the same slope.'}
+      - {type: paragraph, text: '4. The lines do not cross.'}
+    steps:
+      - do: [{type: paragraph, text: 'Put \(x = 0\) in both: each says \(5y = 20\), so both pass through \((0, 4)\).'}]
+        why: 'The number a disappears when x is 0.'
+      - do: [{type: paragraph, text: 'Choice 1 needs \(10a = 20\), so \(a = 2\), which is ruled out. Choice 3 needs \(a = 2\) as well, and choice 4 is false because \((0, 4)\) is shared.'}]
+        why: 'Different slopes and one shared point: the lines cross there and nowhere else.'
+    answer: [{type: paragraph, text: 'The lines cross at \((0, 4)\).'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The graph of \(4x + 6y = 12\) is moved 3 units to the right. Which equation has the new line as its graph?'}
+      - {type: paragraph, text: '1. \(4x + 6y = 0\)'}
+      - {type: paragraph, text: '2. \(4x + 6y = 15\)'}
+      - {type: paragraph, text: '3. \(4x + 6y = 24\)'}
+      - {type: paragraph, text: '4. \(4x + 6y = 30\)'}
+    steps:
+      - do: [{type: paragraph, text: 'A point of the new line came from 3 units to the left of it, so put \(x - 3\) in place of x: \(4(x - 3) + 6y = 12\).'}]
+        why: 'The old equation is true at the old point.'
+      - do: [{type: paragraph, text: 'Then \(4x + 6y = 24\). Check: \((3, 0)\) moved 3 right is \((6, 0)\), and \(4(6) = 24\).'}]
+        why: 'One moved point tests the answer.'
+      - do: [{type: paragraph, text: 'Choice 1 moves the line left, choice 2 adds the 3 to the total, and choice 4 moves the line up by 3.'}]
+        why: 'The 3 reaches the total only after it is multiplied by the number beside x.'
+    answer: [{type: paragraph, text: '\(4x + 6y = 24\)'}]

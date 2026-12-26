@@ -1,0 +1,142 @@
+{
+ "items": {
+  "sat-m-a-03-s01": {
+   "hash": "dd7cca5d3afd1626df6dc9e69c1c37fdfa8e49874762ec8e656b218c786360ec",
+   "rev": 1
+  },
+  "sat-m-a-03-s02": {
+   "hash": "e0891d4f85d57003dde9a2eaba77394fa341f6fcf78721012a0f973841baf692",
+   "rev": 1
+  },
+  "sat-m-a-03-s03": {
+   "hash": "ebc5c54ecdcb5aea94c16a96841bfe52e6c296a8a30f280191bb58b11cf7cac7",
+   "rev": 1
+  },
+  "sat-m-a-03-s04": {
+   "hash": "3637841c12432282899fc3365f2dd8b07a0dd9e1a1f3407d9c0ed77d7ac8271e",
+   "rev": 1
+  },
+  "sat-m-a-03-s05": {
+   "hash": "0e78324f31bd3950b5fd3974d7ad6b7d9d39acb065e4c48a707e73f22966ff3a",
+   "rev": 1
+  },
+  "sat-m-a-03-s06": {
+   "hash": "e0f979ee327b68c0f1bf518b9e196e05c46e963ca702689b57ff8ad6623d53ac",
+   "rev": 1
+  },
+  "sat-m-a-03-s07": {
+   "hash": "df1f2d6715211be174938fec76353dbc7b6c8a84fe26e1afea0ef032a9dda78d",
+   "rev": 1
+  },
+  "sat-m-a-03-s08": {
+   "hash": "a0804eb1c501ebbfd993aa0e5286808ec1ed288084067e416a2e6c0df0a40c8c",
+   "rev": 1
+  },
+  "sat-m-a-03-s09": {
+   "hash": "c0031adf6694995674ae6ccc351b550cf28494b9c3a75f9534deb343a3728628",
+   "rev": 1
+  },
+  "sat-m-a-03-s10": {
+   "hash": "e596efe5ef45c7d327d11872ba816f2d85ec53b5659866cdb4da89e9c82353c6",
+   "rev": 1
+  },
+  "sat-m-a-03-s11": {
+   "hash": "0ffe04df71fd2ba6ebd00f8b9255d86a472e32511a1010c2c3942d6dceeb9141",
+   "rev": 1
+  },
+  "sat-m-a-03-s12": {
+   "hash": "f759094e603542df1f7a137fff31be3b27bafe1ba9d49bed5c8a733d7d7d3a0f",
+   "rev": 1
+  },
+  "sat-m-a-03-s13": {
+   "hash": "d86dafd2a65d1a316170e7a03a5327986405540334edfe9ce4ce0ceab33b88cc",
+   "rev": 1
+  },
+  "sat-m-a-03-s14": {
+   "hash": "23035816e18ee242805145e77fc980f26be1c8c36dc561daa5ba13e7d0039ffb",
+   "rev": 1
+  },
+  "sat-m-a-03-s15": {
+   "hash": "4676a41c5d8e5b09ae46686bc186008216ad133f291cc0197ed39c581b4e76f5",
+   "rev": 1
+  },
+  "sat-m-a-03-s16": {
+   "hash": "b84971b0b1041c7f92f03c3ccc134179d20f5c29c5a5d879c3ce6e5feefa3b99",
+   "rev": 1
+  },
+  "sat-m-a-03-s17": {
+   "hash": "d1eb99224fb5701f0bc190df6d50abf18b585dae4e070de7042f125515143f6b",
+   "rev": 1
+  },
+  "sat-m-a-03-s18": {
+   "hash": "32fb17683f151907feb3a96c2f7b6418e586d5d44c793a6a480f33d6960b7c31",
+   "rev": 1
+  },
+  "sat-m-a-03-s19": {
+   "hash": "b2589e743cf41eb195a5e5967b2bff8d48b3f50cbbec6e0f1a3b58e676074afa",
+   "rev": 1
+  },
+  "sat-m-a-03-s20": {
+   "hash": "f6026cd16fea9262d185128b54a550ed25b7faa2df0cb379369c4298604637f4",
+   "rev": 1
+  },
+  "sat-m-a-03-s21": {
+   "hash": "e6945710c453f3aa6a936e1cf8948b9f2d3e2d0dfd8b679d6c6b1347ae712d25",
+   "rev": 1
+  },
+  "sat-m-a-03-s22": {
+   "hash": "6bff95eec2ea52001d957d7407f33a5488873677e0054800d3b3194f384bbffc",
+   "rev": 1
+  },
+  "sat-m-a-03-s23": {
+   "hash": "7ca24ba1551010f649feb50e5c1eaaf9b8ac14a6a21e587ac885c19df6c84e21",
+   "rev": 1
+  },
+  "sat-m-a-03-s24": {
+   "hash": "6170063a3eb754b32dc2d08f1c1cc609d91254ca2808ea90f3de211b55f356c4",
+   "rev": 1
+  },
+  "sat-m-a-03-s25": {
+   "hash": "33361dd30b04c7900b4417da1b442a33d9880ea0f6b8e582f543a9cc20116a99",
+   "rev": 1
+  },
+  "sat-m-a-03-s26": {
+   "hash": "a56e83dee63b9ecf3e8723d4530cdb29ae514f9477997c71a2bb579548ab156f",
+   "rev": 1
+  },
+  "sat-m-a-03-s27": {
+   "hash": "4577dc9c1618d35b426df0d56fed458f36889ff62762a79ab53949126eaaf08e",
+   "rev": 1
+  },
+  "sat-m-a-03-s28": {
+   "hash": "4b50d0076fe3392619f7e8f757a62209245c74e8f564cf4c451bcdb4ad143bde",
+   "rev": 1
+  },
+  "sat-m-a-03-s29": {
+   "hash": "b2626a36fb04a8d1a4b881b56b2545ad8d10ebef31fc09f65e0088bf52308c8d",
+   "rev": 1
+  },
+  "sat-m-a-03-s30": {
+   "hash": "5410d36793f661d1fe786d3430e95721f5edb3ec2ccff0adcbaf0f96704a81da",
+   "rev": 1
+  },
+  "sat-m-a-03-s31": {
+   "hash": "c2546d8b3313014e52e459b0d9a7b6d913992a6f51c37c5f479ec199b2dba58b",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "sat-m-a-03",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "e54654abc8b54eb317a2aa86d6f5559580836f17b88f19b4d1fb323841d9d63b",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "f5efa0f861535d5c551b5750c981db1d1052f3bbc0639eb45982fde041b02b8c",
+   "version": 1
+  }
+ }
+}

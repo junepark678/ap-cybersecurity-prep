@@ -29,10 +29,12 @@
 # The release build's version code is the time of the checkout's commit in
 # minutes, so that each release is above the last. APCY_VERSION_CODE overrides
 # it, for `dev` too, whose APK otherwise has Tauri's own.
-# After changing a Gradle dependency, refresh the committed checksums with these
-# two commands, run from the repository root (test dependencies are included):
+# After changing a Gradle dependency, refresh the committed checksums and the
+# lists of what ships with these commands, run from the repository root (test
+# dependencies are included). The build stops at lists older than the checksums:
 #   APCY_GRADLE_FLAGS='--write-verification-metadata sha256' tools/android.sh fetch
 #   cp "${APCY_ANDROID_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/apcy-android}/src/app/src-tauri/gen/android/gradle/verification-metadata.xml" app/src-tauri/gen/android/gradle/
+#   node app/scripts/android/apk-dependencies.mjs
 set -euo pipefail
 
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
@@ -58,9 +60,19 @@ step_image() {
   podman image exists "$TAG" || podman build -v "$CACHE/downloads:/dl:ro" -t "$TAG" -f "$HERE/Containerfile" "$HERE"
 }
 
-# build_page FOLDER [--release]
+# build_page FOLDER LICENCES [--release]
 build_page() {
-  (cd "$ROOT/app" && APCY_BUILD_OUT=$1 node scripts/build.mjs --trainer-only "${@:2}")
+  (cd "$ROOT/app" && APCY_BUILD_OUT=$1 APCY_APK_LICENCES=$2 node scripts/build.mjs --trainer-only "${@:3}")
+}
+
+# write_licences SOURCE OFFLINE(0|1)
+# The licences of the crates and libraries, for the page: SOURCE/licences.json.
+# The image does it, which has Cargo and the sources that it fetched.
+write_licences() {
+  local network=()
+  [ "$2" = 0 ] || network=(--network=none -e CARGO_NET_OFFLINE=true)
+  podman run --rm --pull=never "${network[@]}" -v "$1:/work" -v "$CACHE/deps:/cache" -e CARGO_HOME=/cache/cargo "$TAG" \
+    node /work/app/scripts/android/apk-licences.mjs /work/licences.json
 }
 
 # run_build OFFLINE(0|1) PODMAN_ARGS...
@@ -80,7 +92,8 @@ run_build() {
   local head changed
   head=$(git -C "$ROOT" rev-parse HEAD)
   changed=$(git -C "$ROOT" status --porcelain -uno -- . ':!app/src-tauri/android-signing.json')
-  build_page "$CACHE/src/app/dist-trainer" --release
+  write_licences "$CACHE/src" "$offline"
+  build_page "$CACHE/src/app/dist-trainer" "$CACHE/src/licences.json" --release
   podman run --rm --pull=never "$@" -v "$CACHE/src:/work" -v "$CACHE/deps:/cache" -v "$CACHE/out:/out" \
     -e OFFLINE="$offline" -e APCY_VERSION_CODE -e APCY_GRADLE_FLAGS="${APCY_GRADLE_FLAGS:-}" "$TAG" sh /work/app/scripts/android/build.sh
   echo "$head ${changed:+uncommitted}" > "$CACHE/out/built-from"
@@ -125,7 +138,8 @@ step_dev() {
   mv "$dev/files.new" "$dev/files"
   tar -C "$ROOT" --null -T "$dev/files" -cf - | tar -C "$dev/src" --overwrite -xf -
   # The page is part of the Rust library: files that did not change keep their times.
-  build_page "$dev/page"
+  write_licences "$dev/src" 1
+  build_page "$dev/page" "$dev/src/licences.json"
   rsync -rc --delete "$dev/page/" "$dev/src/app/dist-trainer/"
   rm -f "$dev/out"/*.apk
   podman run --rm --pull=never --network=none -v "$dev/src:/work" -v "$CACHE/deps:/cache" -v "$dev/out:/out" \

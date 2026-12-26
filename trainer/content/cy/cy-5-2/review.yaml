@@ -302,3 +302,264 @@ reviews:
   note: 'level: medium; dkeane belongs to audit, which grants Payroll edit; no unclear wording or missing
     fact.'
   ruling: null
+- item: cy-5-2-s13
+  rev: 1
+  hash: 7c963810f6196cad5dbde7f89603ffa84816cfa86e69397838e4725d3ccedda7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; only the office drive is unencrypted; no issue.'
+  ruling: null
+- item: cy-5-2-s15
+  rev: 1
+  hash: 3c8685a23a923ddb8c2a55c49804ae6b3c18e6d854205a3a338cac5c12f47c65
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the tapes are the only copy newer than Drive 2 from 2023; no issue.'
+  ruling: null
+- item: cy-5-2-s16
+  rev: 1
+  hash: 963bbdd15ef214fff3f8b865a83342feafae8704504342cb54ed807d3b0c0b8e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Internal printing is explicitly not allowed; no issue.'
+  ruling: null
+- item: cy-5-2-s17
+  rev: 1
+  hash: 3baa32f4c9dcf86fc42037b2c344a697bc3902d5c9269ca418dff1682ef90d32
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; reception alone besides HR can edit salaries, so that entry must be removed; no
+    issue.'
+  ruling: null
+- item: cy-5-2-s18
+  rev: 1
+  hash: 0b39438c43e95020f3656fdd082b52c9490c5203a47175f29010c6bdb02ff3a3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the file is encrypted and the pass is held by Eastside, not the mistaken recipient
+    or a link listener; no issue.'
+  ruling: null
+- item: cy-5-2-s19
+  rev: 1
+  hash: 9ca26c33c9a4d34b7be82136fac85ef130571f77787065714657d36847ebe430
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; link 3 is encrypted against reading and its bare cable can be cut; no issue.'
+  ruling: null
+- item: cy-5-2-s20
+  rev: 1
+  hash: 749a2e419579af48a887433120ee3c208fa4838dc4a345c43bd8f685055a4c9a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the visitor photographs a record while it is open and in use; no issue.'
+  ruling: null
+- item: cy-5-2-s21
+  rev: 1
+  hash: 38ab007f2a6971d3c8335fa5253572f1faaceef53ecdae3218a10cdeff650c13
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; PCI DSS governs payment card numbers; no issue.'
+  ruling: null
+- item: cy-5-2-s25
+  rev: 1
+  hash: 1135a746dab693e84e435f733b2d1913ae5b5c95c75029a411fb17d2fd758ef4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; key 4 has an extra copy on a laptop, outside the permitted vault and safe; no issue.'
+  ruling: null
+- item: cy-5-2-s27
+  rev: 1
+  hash: 32d409689222ee98d80f3a51a39a9229dd80fd0a60bb730168ca47e8a3fa4636
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the policy specifies scanner and checklist but says nothing about who runs it;
+    no issue.'
+  ruling: null
+- item: cy-5-2-s29
+  rev: 1
+  hash: 736d447574362827abcf8ea2663da54c740c4d7ad4d9818eb50ffeb6b9cdcff4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; it sets a minimum key size but approves every algorithm indiscriminately; no issue.'
+  ruling: null
+- item: cy-5-2-s35
+  rev: 1
+  hash: 6255a70d84a4680759701179b036325fc32ab7c9fe26c643ac164d6d989e3832
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; adding invoices is the needed task and Role B grants only that; no issue.'
+  ruling: null
+- item: cy-5-2-s37
+  rev: 1
+  hash: f75d205f27eb5f2c98d8b7308f32f1f0ee905c15ede07d573a4851f6062c815a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; access is granted only by role and lpark has none; no issue.'
+  ruling: null
+- item: cy-5-2-s39
+  rev: 1
+  hash: 6f38f7f8e8657a8c6e32ae570f8d851a405e9f22bb7b6a595381877a7c60a800
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; 754 maps to rwx for owner, r-x for group, and r-- for others; no issue.'
+  ruling: null
+- item: cy-5-2-s40
+  rev: 1
+  hash: e2f427c6b05adbe6db29a63a40d3a3ab49e5c9a73ec15ffe4a801c3b1253e920
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; mode 604 gives read to owner and others, but none to the group; no issue.'
+  ruling: null
+- item: cy-5-2-s41
+  rev: 1
+  hash: 937f8653381ea89cd0fe521f5afde6f0612eb9cbffc48a93d188d7753bb9c33e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; mode 600 removes the editors group read permission; no issue.'
+  ruling: null
+- item: cy-5-2-s42
+  rev: 1
+  hash: 4a2847ce65fe9dc011e3afac1838207a782315d6f693cfb4078d46251bba06e7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; rtanabe is not in the file’s shop group, so other-read is the narrowest listed grant
+    that works; it grants the same read access to all others.'
+  ruling: null
+- item: cy-5-2-s43
+  rev: 1
+  hash: 5e739841a914a8700d7785f19ff2f83a153b684ba98899dede946c72ae7630e7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; a+x adds execute permission to owner, group, and others; no issue.'
+  ruling: null
+- item: cy-5-2-s44
+  rev: 1
+  hash: 903aca2d79939c2555852d6f406a17ddd0acf881ae4f97ae8a612e06cf1c0508
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: medium; a named ACL entry can grant srao access despite the basic mode bits; no issue.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver explained the read with an access control list entry. A listing marks such entries
+      with a plus after the mode, as the sheet teaches, and this one ends without it on a day when it
+      was the same. Only an account that the settings do not bind is left.
+- item: cy-5-2-s14
+  rev: 1
+  hash: c8fcbd304a3b7cbd98435ddf9fb826e6a04403f761389dd3e324782bce5bea5b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; turning the screen blocks the waiting line''s view.'
+  ruling: null
+- item: cy-5-2-s22
+  rev: 1
+  hash: 857c65a46b0e6dc472b07c9991bbf8a459457f8e5032b93f0b4e762f7c0e131f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; web assessment frequency belongs in the web application security policy.'
+  ruling: null
+- item: cy-5-2-s23
+  rev: 1
+  hash: 7456ada19fe69f04add28a632ccee4dcf3f12deb240336bebca7e40494e1f8cf
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; a typed dog name does not follow the required random generator method.'
+  ruling: null
+- item: cy-5-2-s30
+  rev: 1
+  hash: 8f256900a1851bad3e8377ab692352f2233cf2cce3ce6da2b4395cd39864a9a7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the simple security property forbids reading at a higher classification.'
+  ruling: null
+- item: cy-5-2-s31
+  rev: 1
+  hash: 546436631ae13684c37b8e1cdb3f47e04935b93256695acf9c991d6ee4e0aa57
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; in discretionary access control the copy''s owner decides its access.'
+  ruling: null
+- item: cy-5-2-s32
+  rev: 1
+  hash: eff3109991471a11e6abc7f97e3bb798fbeeefb3bb8e01f8971cda25e9c97f8c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the curator has change permission and the request comes from inside.'
+  ruling: null
+- item: cy-5-2-s33
+  rev: 1
+  hash: 7b3ef2c25342ea6ef6efef6d8a40af501f1fb88a728fc2a21fff07ac5b04a963
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the helper role has read access only, so Rui cannot change a due date.'
+  ruling: null
+- item: cy-5-2-s36
+  rev: 1
+  hash: e3f6f66997f45ef979549a9fcb2bddcab0e72cbcc868558a1a0dbcb467782993
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; RBAC specifies the actions the usher role may take on each object.'
+  ruling: null
+- item: cy-5-2-s38
+  rev: 1
+  hash: 45bdf49b9d64d6c1c6b2a07174725c483cc0e12a60813a91103040768be3a677
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; under mandatory access control an editor cannot grant access by personal choice.'
+  ruling: null

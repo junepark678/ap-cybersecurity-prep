@@ -586,3 +586,579 @@ reviews:
   agrees: true
   note: 'level: medium'
   ruling: null
+- item: sat-rw-s-01-s61
+  rev: 1
+  hash: a855a8ebd94df046bca9b7a2729bd31675bac12aab7a6786ed71adb3f30b41b9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “Small enough to live in the film of water” opens after a comma, so it needs its closing comma
+      once the parenthesis has closed; without it the subject never reaches “can.”
+- item: sat-rw-s-01-s63
+  rev: 1
+  hash: 3439df271ea73aad9d916cfaeb6a0c1db91f2d836ab1dde2c8502abb68081002
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s65
+  rev: 1
+  hash: 28648d1e806013baceac068a0dd895bc77b719fa4fd0b443902ea31bb4b2a01d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s67
+  rev: 1
+  hash: 18749e7a50601d8d41217505fb143c7ba5a34492a63f2d1e07adf5bd406159aa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s69
+  rev: 1
+  hash: 7afd7bf037b5e2cfc836ccddcf3324fa56282f281b3fa524407f42b73c3314a1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s71
+  rev: 1
+  hash: 254c5ca709baf1c9971aadc2dea5588491c1ab98392dc37d53add015dffd1468
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s73
+  rev: 1
+  hash: ead545b161b8cd905b8b8e3dbf9221246956992ca99971bdcc8e5b774673764d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s75
+  rev: 1
+  hash: 0781e1b23eb1c2c0d99830e04f543e8e7cb792fb4ac0722b65b2312224384453
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s77
+  rev: 1
+  hash: d9701bd973bc5dcf083632e3d7fc2493eed79c684c25a3faf25a3fffd0c42b15
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s79
+  rev: 1
+  hash: 44715834d3a7723e11c4244cbe50145f471e2f07c70599b9e540c93091b90a15
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s81
+  rev: 1
+  hash: d0276e84beee75a490e60bebdc284c67118eef229ac21057906bca6e14e58bb4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s83
+  rev: 1
+  hash: dc6ecae2fe73465a21960c03bfa631364d5769ae1fb5fd47ab5f6145eb383940
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “Built around a lens” leaves the sentence without the thing the camera manages without; the words
+      before the mark are complete and the colon names the part.
+- item: sat-rw-s-01-s85
+  rev: 1
+  hash: efca25b44e4045cc5b2b389d97245c1eff6a6b7b9b21e79f3b5293b42cf10349
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: hard'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: What stands against the plain rectangle is the ragged outline; that a driver can pick the name
+      out is a result of the outline and no contrast with it.
+- item: sat-rw-s-01-s87
+  rev: 1
+  hash: 346be767d6f3eba7187575f4e4a39831eda5d706edc9fbbd955e41e868e932a8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s89
+  rev: 1
+  hash: ebadb71012a9eaffa68bb976c302404cc928605c2769bebe1da332e427148d9e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s91
+  rev: 1
+  hash: 1c5201aa5151063da85d23df3b6da2d303b47643823a9fa086eaa520d612b533
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s93
+  rev: 1
+  hash: dc80532a2563bbb421dca3ac86c20035544639a40f1f6e4b135f30f4bb272bcc
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s95
+  rev: 1
+  hash: 16ff1a0c8c488b0cfa976a57224e779e3513deacffe61f7379556abc0875ac4c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s97
+  rev: 1
+  hash: 421d38cbacd982435d354f7cf99ae986fe7a7936fb18a3e39d4863c2caa7ba7d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s99
+  rev: 1
+  hash: f652ae103aac4f178e60d26064d7630962d3fc021be986f2848a1dff295c4eff
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s101
+  rev: 1
+  hash: df81c4ca36ca8a22cb7bad601d2025598858d36fd846f7c7d74fb5df098808d8
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the main clause has the compound predicate ''soak up ... and give ...'', followed
+    by ''hold.'''
+  ruling: null
+- item: sat-rw-s-01-s103
+  rev: 1
+  hash: 98329859ecb5dd0c616356643b6d72535b187a8932faaa62703f5cb59add948c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s105
+  rev: 1
+  hash: a7f6466fa3064a1dc49f069921916609562f9e30316fd1eca635140cf9986e69
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s107
+  rev: 1
+  hash: 83fa14bc191ea985735084a7067ef8e80f8ac91211b6eff79fe315df5b302d37
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s109
+  rev: 1
+  hash: 48adff50207a916671ea9750578ce707cd06b66d8d7e35df2d0f99b5002bb635
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard'
+  ruling: null
+- item: sat-rw-s-01-s111
+  rev: 1
+  hash: 3376c6ea4bcac76b4eba558e7c01affccc2928540efd439483e80bccb25d9db0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s113
+  rev: 1
+  hash: 66301d11184023b18045e997c4444bf6dea3c501a68a327059093a4d3e807e6b
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s115
+  rev: 1
+  hash: 4559e1db40397fa0cb1229b0d106ec3b8da12d92f20d1976cb212dd6c14d3cdb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s117
+  rev: 1
+  hash: 8fb044dff9161dd8cad7f545cde06394492f4751a84e700a3a1508ebff7678cd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s119
+  rev: 1
+  hash: 15bd7f05b12cd67be839bafdc1a7cafe3a976a85eec5ea42de9e3d042ad44670
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s62
+  rev: 1
+  hash: f060fc8d1ea38e72d6654fe0df69ba9b4e3c5e12b2e8997f610075c8c257fb3d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s64
+  rev: 1
+  hash: bd89ee16cd742eec5e4c9791cf527a4fb98709e39ccdfd2ad8c42bc6c996338d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: a. level: medium; A''s dash before ''and only then'' is a possible emphatic
+    break, though the comma is the conventional choice.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The aside from “from the thin edges” to “liquid” opens with a dash, and the sentence goes on
+      after it to its second verb, “decides,” so a dash must close it. A comma leaves the aside open.
+- item: sat-rw-s-01-s66
+  rev: 1
+  hash: 711c75d81529c5909dd8462254f1aaa8c1d8c98628d5f3c8e1d48fc85fe6ca03
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s68
+  rev: 1
+  hash: fc40666cd712c3d0c2a38f703c9a6fd0c7f9c4bc377fc231385391f2d93357f4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s70
+  rev: 1
+  hash: f3e789a7d3df7f30d4cbcbe85a06aabb83b2292de4ce88cb61dca341881318c3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s72
+  rev: 1
+  hash: 255878e32ad6f272a7df183a92267a2f682f1621b5b0f12717acf6c6c6628d39
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s74
+  rev: 1
+  hash: 6d0c91a5973bb37becea8790eaf6c63b6041f6a116e11786e672a2982b140daf
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s76
+  rev: 1
+  hash: a371e4e35d2ef23d639c0ca07ac6d8b496a70cd13eaad30940b5d407c86677ba
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s78
+  rev: 1
+  hash: 54d24f3a88f4af62100e0329aa3fab9bbe1da4513db09b307031212d4b0d37c7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s80
+  rev: 1
+  hash: 115b435ca4772ea524697456e89eaaee8f6937bc45ca871ff33b6ba9b6212b23
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s82
+  rev: 1
+  hash: 074e749b5c96d8fe15ee10ef55664deeed5624ffb0462f195e204ce8e3c3a92b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s84
+  rev: 1
+  hash: ab0f9fe4f1f832665838f8274d8b315b7ecbb1b3ffa05df0b687b464a93582fd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: hard; the final participial phrase can initially seem to attach to the wrong noun, but
+    ''sitting inside a hollow'' describes the husk.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The aside about the muscles and organs opens with a dash, so a comma cannot close it, and “sitting”
+      belongs to the husk.
+- item: sat-rw-s-01-s86
+  rev: 1
+  hash: 84762c6e0758e6a10fafa5b3bc9f838dc4249072e04d9b757ce24960983a8470
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the comma splice is easiest to spot by reading the full sentence.'
+  ruling: null
+- item: sat-rw-s-01-s88
+  rev: 1
+  hash: 27247d0255db78b036579480e7d8673fcd1a8d3728a6120efe9b6bd8ad65465f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s90
+  rev: 1
+  hash: 44c705af18784702873ae61ad6a42e4ac86375f9c9ae48304f28b84e0427fd26
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s92
+  rev: 1
+  hash: 555817b9bfd0b623d4f0c3b51e1587658551f548e7d8d72ce34a3ce1f40e5175
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s94
+  rev: 1
+  hash: c1bc5a95b30267f424ceb157c08b9bde1ec38fb30502133d7998c511c649074e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s96
+  rev: 1
+  hash: acb664e7599c033d895a0ce0e50426924ce5341941bbd48ec5a5815b08c2ad2a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s98
+  rev: 1
+  hash: d9b7b87fa0aea756ff123ddea607c64a3cb141d26e782bcd8857f14aa066a659
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s100
+  rev: 1
+  hash: 9fb3e3149de48353c0a7c755316d1d127f0d922a73a032a0d839f6fd51fa2305
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s102
+  rev: 1
+  hash: e0876a4f2a283ec0d991061b4b214adefdf9c59d57a795e372302d5decfb42b7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s104
+  rev: 1
+  hash: 08fd54ca840f28f808184176ad18f633be85e94ce61094661057ecd42ece18f3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the gerund ''Lying ...'' is the subject of ''has left''; the long phrase makes the
+    sentence easy to misparse.'
+  ruling: null
+- item: sat-rw-s-01-s106
+  rev: 1
+  hash: ebc0606cf50dba717fa908b285764c655b45954bf3783b56ca372cf80ffeefd0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: “And” would have to join a main clause to another one, and the words before it are only the “Once”
+      clause.
+- item: sat-rw-s-01-s108
+  rev: 1
+  hash: b12966b181e74e2fa9f9744eafa90dc32941d3ff5ca9ce5351289fbddd583add
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the dash closes the inserted list, and ''it'' resumes the main clause''s subject.'
+  ruling: null
+- item: sat-rw-s-01-s110
+  rev: 1
+  hash: c309ffdabf401be1242d746ad3a8b10f87143760f3051a8aa53b0bb996a7683c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The two lone letters are the instances; “for instance” cannot belong to the general statement
+      that most books do not spell out every word.
+- item: sat-rw-s-01-s112
+  rev: 1
+  hash: b8ad0f73d2d3e95150465d6b425492cd62235ff23e53055bd302696bcacfc1ff
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the phrase after the comma is an absolute construction, not a new independent clause.'
+  ruling: null
+- item: sat-rw-s-01-s114
+  rev: 1
+  hash: e409e8d23b7cca4df3bdae4a5933ac332933aba450d0982a89055b377e0fb647
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: easy'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: A comma closes the description, so a comma must open it; a dash and a comma are not a pair.
+- item: sat-rw-s-01-s116
+  rev: 1
+  hash: 00f79a6dadce39a93b42964c72152f5a6cde3b2ae361a5bb34fa0152acba169b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy'
+  ruling: null
+- item: sat-rw-s-01-s118
+  rev: 1
+  hash: c6fe364144be579e153cbe69ff4c143e0ea4b998dd3e75a1a7b046579535b673
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium'
+  ruling: null
+- item: sat-rw-s-01-s120
+  rev: 1
+  hash: 5d134fa31099f75c7448f572e00daee54d38b31d8930f1d7511c3e28ca19785f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; ''and may still be unwilling'' coordinates with ''will find'' and takes ''a doubter''
+    as its subject, though the placement permits a brief misreading.'
+  ruling: null

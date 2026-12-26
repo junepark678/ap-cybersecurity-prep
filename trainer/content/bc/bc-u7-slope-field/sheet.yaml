@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u7-slope-field
+rev: 1
+title: Slope fields
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'A differential equation gives a slope at each point, and a slope field draws it there as a short segment. A solution follows the segments.'
+  - type: paragraph
+    text: 'To match a field: one slope down each column means the right side uses only \(x\); along each row, only \(y\). Then find where the slope is 0, and its sign in each region.'
+  - type: paragraph
+    text: 'A constant solution is a row of flat segments. For bending, differentiate the equation.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Where are the segments of \(\frac{dy}{dx} = y^{2} - 1\) flat, and where do they rise?'
+    steps:
+      - do: [{type: paragraph, text: '\(y^{2} - 1 = 0\) gives \(y = 1\) and \(y = -1\).'}]
+        why: 'Flat segments are where the right side is 0, and here that is two whole rows.'
+      - do: [{type: paragraph, text: 'At \(y = 0\) the slope is \(-1\), and at \(y = 2\) it is 3.'}]
+        why: 'One point in each region gives its sign.'
+      - do: [{type: paragraph, text: 'By symmetry it is positive below \(y = -1\) as well.'}]
+        why: 'The right side depends on y squared.'
+    answer: [{type: paragraph, text: 'Flat on \(y = \pm 1\), rising outside them and falling between them.'}]
+  - prompt:
+      - type: paragraph
+        text: 'A solution of \(\frac{dy}{dx} = x + 2y\) passes through \((0, 1)\). Is it concave up or down there?'
+    steps:
+      - do: [{type: paragraph, text: 'Differentiate: \(\frac{d^{2}y}{dx^{2}} = 1 + 2\frac{dy}{dx}\).'}]
+        why: 'y is a function of x, so its term brings dy/dx.'
+      - do: [{type: paragraph, text: 'At \((0, 1)\), \(\frac{dy}{dx} = 2\), so \(\frac{d^{2}y}{dx^{2}} = 5\).'}]
+        why: 'The first derivative comes from the equation itself.'
+    answer: [{type: paragraph, text: 'It is concave up there.'}]
+traps:
+  - id: xy-swap
+    wrong: 'Use \(x\) where the equation has \(y\), or read columns as rows.'
+    right: 'Check one point with different \(x\) and \(y\).'
+  - id: sign-region
+    wrong: 'Match the flat segments and ignore whether the others rise or fall.'
+    right: 'Test a point in each region and compare the sign.'
+  - id: one-feature
+    wrong: 'Decide from one row, line or point that several equations share.'
+    right: 'Find every place the slope is 0, then check a second kind of point.'
+  - id: follow-point
+    wrong: 'Stop at the starting value, or draw a curve that cuts across the segments.'
+    right: 'Start at the given point and move as each segment points.'
+checks: [bc-u7-slope-field-s09, bc-u7-slope-field-s11]
+see_also: []

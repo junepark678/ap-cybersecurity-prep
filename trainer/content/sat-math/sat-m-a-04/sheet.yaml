@@ -1,0 +1,109 @@
+schema_version: 1
+skill: sat-m-a-04
+rev: 1
+title: Systems of two linear equations
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First look at what is asked. For x + y or x - y, try adding or subtracting the equations as they stand. For one variable, substitute if the other is already alone. Otherwise multiply one equation so that the other variable has the same coefficient in both, up to sign, and add or subtract.'
+  - type: paragraph
+    text: 'For the number of solutions, collect terms and compare x with x, y with y, right side with right side. Different multiples for x and y: one solution. The same for x and y but not the right side: none. The same for all three: infinitely many. A constant k takes the value that makes this happen.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'Solve for \(y\): \(5x + 2y = 16\) and \(3x + 4y = 18\).'
+    steps:
+      - do: [{type: paragraph, text: 'Multiply the first equation by 2: \(10x + 4y = 32\).'}]
+        why: 'Now both equations have 4y, so one subtraction removes it.'
+      - do: [{type: paragraph, text: 'Subtract the second equation: \(7x = 14\), so \(x = 2\).'}]
+        why: 'Take away every term, the number on the right as well.'
+      - do: [{type: paragraph, text: 'Put \(x = 2\) into \(3x + 4y = 18\): \(4y = 12\).'}]
+        why: 'The question asks for y, and 2 is only x.'
+    answer: [{type: paragraph, text: '\(y = 3\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'How many solutions does the system \(4x - 6y = 10\) and \(6x - 9y = 12\) have?'
+    steps:
+      - do: [{type: paragraph, text: 'Find the multiple from the x terms: \(6 \div 4 = 1.5\).'}]
+        why: 'It shows what the second equation would have to be if it were the same line.'
+      - do: [{type: paragraph, text: 'Check y: \(1.5 \cdot (-6) = -9\), which matches.'}]
+        why: 'The two lines have the same slope, so they are parallel or one line.'
+      - do: [{type: paragraph, text: 'Check the right side: \(1.5 \cdot 10 = 15\), but it is 12.'}]
+        why: 'The lines are parallel, not one line.'
+    answer: [{type: paragraph, text: 'None.'}]
+traps:
+  - id: other-quantity
+    wrong: 'Give a value that is not the one asked for.'
+    right: 'Reread the question: it may ask for the other variable, a sum or a constant.'
+  - id: lost-sign
+    wrong: 'Add where you should subtract, drop a sign, or multiply only one side.'
+    right: 'Multiply every term, then subtract or add term by term with brackets.'
+  - id: slope-only
+    wrong: 'Match the x and y terms and pay no attention to the right side.'
+    right: 'Check the right side too. Same multiple: one line. Otherwise no solution.'
+  - id: crossed-numbers
+    wrong: 'Attach a count, price or total to the wrong variable or equation.'
+    right: 'Say what each equation adds up, and check that every term is that thing.'
+checks: [sat-m-a-04-s02, sat-m-a-04-s06]
+see_also: []
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: 'At which point \((x, y)\) do the graphs of \(y = 4x - 3\) and \(y = x + 6\) cross?'}
+      - {type: paragraph, text: '1. \((1, 7)\)'}
+      - {type: paragraph, text: '2. \((3, 9)\)'}
+      - {type: paragraph, text: '3. \((9, 3)\)'}
+      - {type: paragraph, text: '4. \((2, 5)\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Both equations give y, so set the two right sides equal: \(4x - 3 = x + 6\).'}]
+        why: 'At the crossing the two lines have the same height.'
+      - do: [{type: paragraph, text: 'Then \(3x = 9\), so \(x = 3\), and \(y = 3 + 6 = 9\).'}]
+        why: 'Either equation gives y once x is known.'
+      - do: [{type: paragraph, text: 'Choice 1 fails the first equation, since \(4 \cdot 1 - 3\) is 1. Choice 3 has the two numbers exchanged, and choice 4 fails the second, since \(2 + 6\) is 8.'}]
+        why: 'A crossing point has to make both equations true, not one.'
+    answer: [{type: paragraph, text: '\((3, 9)\)'}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: 'The mean of two numbers is 20, and one of them is 3 times the other. What is the greater number?'}
+      - {type: paragraph, text: '1. 10'}
+      - {type: paragraph, text: '2. 15'}
+      - {type: paragraph, text: '3. 30'}
+      - {type: paragraph, text: '4. 60'}
+    steps:
+      - do: [{type: paragraph, text: 'The mean of two numbers is half their sum, so \(a + b = 40\).'}]
+        why: 'The equation needs the sum, and the question gives the mean.'
+      - do: [{type: paragraph, text: 'With \(b = 3a\): \(a + 3a = 40\), so \(a = 10\) and \(b = 30\).'}]
+        why: 'The second sentence puts one letter in terms of the other.'
+      - do: [{type: paragraph, text: 'Choice 1 is the smaller number. Choice 2 takes 20 for the sum. Choice 4 is 3 times the mean.'}]
+        why: 'Check: 10 and 30 have the mean 20.'
+    answer: [{type: paragraph, text: '30'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The two digits of a two-digit number add to 11. Exchanging the digits gives a number that is 27 greater. What is the original number?'}
+      - {type: paragraph, text: '1. 74'}
+      - {type: paragraph, text: '2. 38'}
+      - {type: paragraph, text: '3. 56'}
+      - {type: paragraph, text: '4. 47'}
+    steps:
+      - do: [{type: paragraph, text: 'With t for the tens digit and u for the other, the number is \(10t + u\) and the exchanged number is \(10u + t\).'}]
+        why: 'A digit in the tens place counts ten times, so the number is not t + u.'
+      - do: [{type: paragraph, text: 'The difference is \(9u - 9t = 27\), so \(u - t = 3\). With \(t + u = 11\) this gives \(u = 7\) and \(t = 4\).'}]
+        why: 'Now there are two equations in the two digits.'
+      - do: [{type: paragraph, text: 'Choice 1 gets smaller when exchanged. Choice 2 grows by \(83 - 38 = 45\), and choice 3 by \(65 - 56 = 9\).'}]
+        why: 'All four have digits that add to 11, so only the second fact can separate them.'
+    answer: [{type: paragraph, text: '47'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'If Rosa gives Tom $5, the two have the same amount of money. If Tom gives Rosa $5 instead, Rosa has 3 times as much as Tom. How much money does Rosa have now?'}
+      - {type: paragraph, text: '1. $25'}
+      - {type: paragraph, text: '2. $15'}
+      - {type: paragraph, text: '3. $20'}
+      - {type: paragraph, text: '4. $30'}
+    steps:
+      - do: [{type: paragraph, text: 'The first sentence says \(R - 5 = T + 5\), so \(R = T + 10\).'}]
+        why: 'A gift of 5 dollars changes both amounts, one down and one up.'
+      - do: [{type: paragraph, text: 'The second says \(R + 5 = 3(T - 5)\). Then \(T + 15 = 3T - 15\), so \(T = 15\) and \(R = 25\).'}]
+        why: 'The 3 multiplies all of what Tom has left.'
+      - do: [{type: paragraph, text: 'Choice 2 is what Tom has, choice 3 is what each has after the first gift, and choice 4 is what Rosa has after the second.'}]
+        why: 'All three are numbers found on the way, and the question asks what Rosa has now.'
+    answer: [{type: paragraph, text: '$25'}]

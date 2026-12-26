@@ -1,0 +1,139 @@
+schema_version: 1
+skill: bc-u10-series-basics
+items:
+  - id: bc-u10-series-basics-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A student says: "If the terms of a series go to 0, the series converges." Which of these series shows that the student is wrong?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \dfrac{1}{n}\)'}]
+          feedback: 'This is the harmonic series. Its terms go to 0 and its partial sums grow without bound.'
+        - id: b
+          correct: false
+          trap: terms-zero
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \dfrac{1}{n^{2}}\)'}]
+          feedback: 'Its terms go to 0 and it does converge, so it does not contradict the student.'
+        - id: c
+          correct: false
+          trap: terms-zero
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \dfrac{1}{2^{n}}\)'}]
+          feedback: 'This geometric series converges to 1.'
+        - id: d
+          correct: false
+          trap: partial-as-term
+          content: [{type: paragraph, text: 'The series \(\sum_{n=1}^{\infty} \dfrac{n}{n+1}\)'}]
+          feedback: 'It does diverge, but its terms go to 1. It says nothing about terms that go to 0.'
+    explanation:
+      - type: paragraph
+        text: 'A counterexample needs terms that go to 0 and a series that diverges. The harmonic series has both: each block of terms from \(\dfrac{1}{2^{k}+1}\) to \(\dfrac{1}{2^{k+1}}\) adds more than \(\dfrac{1}{2}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_basics:s01'}
+  - id: bc-u10-series-basics-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The sum of the first \(n\) terms of \(\sum_{n=1}^{\infty} a_{n}\) is \(S_{n} = \dfrac{5n}{n+1}\). Which statement is true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The series converges, and its sum is 5.'}]
+          feedback: 'The sum of a series is the limit of its partial sums.'
+        - id: b
+          correct: false
+          trap: partial-as-term
+          content: [{type: paragraph, text: 'The series diverges, since its terms go to 5.'}]
+          feedback: '5 is the limit of the partial sums, not of the terms. The terms go to 0.'
+        - id: c
+          correct: false
+          trap: terms-zero
+          content: [{type: paragraph, text: 'The series converges, and its sum is 0.'}]
+          feedback: 'The terms go to 0. Their sum is the limit of \(S_{n}\), which is 5.'
+        - id: d
+          correct: false
+          trap: index
+          content: [{type: paragraph, text: 'The series converges, and its sum is \(\dfrac{5}{2}\).'}]
+          feedback: 'That is \(S_{1}\), the first term. The sum takes every term.'
+    explanation:
+      - type: math-display
+        tex: '\lim_{n \to \infty} \frac{5n}{n+1} = 5'
+      - type: paragraph
+        text: 'So the partial sums approach 5, which is the sum. Each term \(a_{n} = S_{n} - S_{n-1}\) then goes to 0, as the terms of a convergent series must.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_basics:s02'}
+  - id: bc-u10-series-basics-s03
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The sum of the first \(n\) terms of \(\sum_{n=1}^{\infty} a_{n}\) is \(S_{n} = \dfrac{n}{n+2}\). What is the sum of the series below?'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \left(a_{n} - a_{n+1}\right)'
+    answer:
+      kind: numeric
+      accept: ['1/3']
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+        - value: '1'
+          trap: partial-as-term
+          feedback: 'That is the sum of the terms \(a_{n}\). Here each term is a difference of two of them.'
+        - value: '0'
+          trap: terms-zero
+          feedback: 'The differences go to 0, but their sum does not have to.'
+    explanation:
+      - type: paragraph
+        text: 'The first \(N\) differences add up to \(a_{1} - a_{N+1}\). The series \(\sum a_{n}\) converges, so \(a_{N+1} \to 0\) and the sum is \(a_{1}\):'
+      - type: math-display
+        tex: 'a_{1} = S_{1} = \frac{1}{3}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_basics:s03'}
+  - id: bc-u10-series-basics-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The series \(\sum_{n=1}^{\infty} a_{n}\) converges. What is the limit of \(\dfrac{a_{n}+3}{a_{n}+2}\) as \(n\) grows without bound?'
+    answer:
+      kind: numeric
+      accept: ['1.5']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - value: '1'
+          trap: terms-zero
+          feedback: 'The terms \(a_{n}\) go to 0, not to a large number: put 0 in for them.'
+        - value: '0'
+          trap: terms-zero
+          feedback: 'It is \(a_{n}\) that goes to 0. The fraction has 3 above and 2 below.'
+    explanation:
+      - type: paragraph
+        text: 'The terms of a convergent series go to 0. So the fraction goes to'
+      - type: math-display
+        tex: '\frac{0+3}{0+2} = \frac{3}{2}'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc.u10_series_basics:s04'}

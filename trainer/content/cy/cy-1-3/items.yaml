@@ -458,3 +458,1494 @@ items:
   - {type: paragraph, text: A VPN hides traffic from the local network and shows it to whoever runs the VPN. Choose by who may see each task.}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
+- id: cy-1-3-s12
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'Four notes have been left on a paper mill’s defaced web page this year:'}
+  - type: list
+    style: ordered
+    items: [“Your mill turned me away at the gate. Now your river page is mine.”, '“Pay $500 by Friday,
+        or the river page stays like this.”', “The river runs brown each spring. We will be back until
+        the fish are.”, “Tell your friends that Nightcopper did this. The river page was easy.”]
+  stem:
+  - {type: paragraph, text: 'Which note shows dedication to a cause?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Note 1}
+      feedback: It repays something done to the writer, which is revenge.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Note 2}
+      feedback: It asks for money. The river is just the name of the page.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Note 3}
+      feedback: The writers want the river restored and say they will keep on until it is.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Note 4}
+      feedback: It asks to be talked about, which is a wish for recognition.
+  explanation:
+  - {type: paragraph, text: 'Motive is what the adversary wants to bring about. A wish to protect something
+      beyond themselves, and to keep at it until it is safe, is dedication to a cause.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: A dance studio’s booking software has these four weaknesses.}
+  - type: list
+    style: ordered
+    items: ['A flaw the maker announced last week, with a fix that the studio has not installed.', A flaw
+        fixed two years ago on machines that have the update., A front desk password that is the studio’s
+        own name., A flaw that neither the maker nor anyone else has yet recorded.]
+  stem:
+  - {type: paragraph, text: 'Which one would be a zero day if an intruder found it?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Weakness 1}
+      feedback: The maker has announced it, so it is known. It is only unpatched here.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Weakness 2}
+      feedback: It is recorded and fixed.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Weakness 3}
+      feedback: A weak password is a poor habit, not an unrecorded flaw in software.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Weakness 4}
+      feedback: No record of it exists, which is what the term means.
+  explanation:
+  - {type: paragraph, text: 'A zero day is a flaw that has not been documented. Once a flaw is announced
+      it is known, whether or not a particular office has installed the fix.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Investigators describe four people behind intrusions at car washes.}
+  - type: table
+    columns: [Intruder, What the record shows]
+    rows:
+    - [K, a bought kit; bookings down 3 days]
+    - [L, edited a free tool to slip past a block]
+    - [M, paid a seller to build a tool to order]
+    - [N, 'a free tool, unchanged, on 40 websites']
+  stem:
+  - {type: paragraph, text: 'Which intruder has shown the highest skill?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: K}
+      feedback: A bought kit can do great harm in unskilled hands.
+      trap: one-clue
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: L}
+      feedback: Changing a tool to get past a defense is L’s own work.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: M}
+      feedback: The tool is new, but the seller made it. M only paid.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: N}
+      feedback: Reaching many sites with an unchanged tool shows effort, not skill.
+  explanation:
+  - {type: paragraph, text: 'Skill is judged by what an adversary can do with tools, above all whether
+      they make or change them. Great damage, a tool made to order and a wide spread of targets can all
+      come without it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'After a break-in at a dental office, investigators find these on the intruder’s
+      laptop.'}
+  - type: list
+    style: ordered
+    items: ['A note: “Stopped working after their update. Waiting for the seller to fix it.”', A receipt
+        for a ready-made attack tool., 'A list of the office’s staff, copied from its website.', A diary
+        of the hours when the office is closed.]
+  stem:
+  - {type: paragraph, text: 'Which item is the strongest evidence that the intruder is in the low-skilled
+      group?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Item 1}
+      feedback: The tool failed and the intruder could only wait for its maker.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Item 2}
+      feedback: A skilled person may also buy a tool. One purchase shows little.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Item 3}
+      feedback: Gathering names says nothing about making or changing tools.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Item 4}
+      feedback: Watching the hours is planning, which people of either group do.
+  explanation:
+  - {type: paragraph, text: 'One purchase says little, since skilled people buy tools too. Being stuck
+      until a seller changes the tool shows that the intruder depends on others to make and adapt it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A report says an intruder began with a free scanning tool that many beginners
+      use. A colleague reads that line and says “Low-skilled, then.” The report goes on: when the tool
+      found nothing, the intruder wrote a program for a flaw no one had recorded.'}
+  stem:
+  - {type: paragraph, text: 'What has the colleague got wrong?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The label, since the intruder went on to write a program for an unrecorded
+          flaw'}
+      feedback: Finding an unrecorded flaw and writing for it is what a high-skilled adversary does.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Nothing: the intrusion began with a tool that anyone can download'}
+      feedback: The first tool found nothing. The intrusion rests on the program.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The label, since a free tool costs nothing and low skill means buying'}
+      feedback: Price is not the test. What counts is whether the person can make or change tools.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The timing, since skill cannot be judged until the motive is known'}
+      feedback: Skill and motive are judged separately, each from its own evidence.
+  explanation:
+  - {type: paragraph, text: A skilled adversary may use a common tool too. Read to the end of the evidence
+      and judge by the most that the person has shown they can do.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A group posts: “Stop testing on animals, or we publish your files.” Police
+      later find this message from the writer to a friend: “Say it is for the animals, it plays better.
+      Just make sure the money reaches my account. I don’t care what they do in that lab.”'}
+  stem:
+  - {type: paragraph, text: 'What is the writer’s motive?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Greed}
+      feedback: 'The private message says what is wanted: money in the writer’s account.'
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Dedication to a cause}
+      feedback: The public post claims one, and the writer says it is for show.
+      trap: one-clue
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Beliefs}
+      feedback: The writer says they do not care what the lab does.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Recognition}
+      feedback: The writer seeks money and no credit.
+  explanation:
+  - {type: paragraph, text: Weigh what an adversary says in private above what they announce. The outcome
+      they want for themselves is the motive.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s18
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'An analyst counts an intruder as high-skilled if they wrote a tool, changed
+      one to get round a defense, or found a flaw nobody had recorded. Five intruders this year:'}
+  - type: list
+    style: ordered
+    items: [Ran a bought kit unchanged against a large bank., 'Paid for a tool, then altered it when a
+        filter began stopping it.', Found a flaw nobody had recorded in a ticket machine., Downloaded
+        a free tool and spent a week learning its settings., Wrote their own program to use a flaw published
+        years ago.]
+  stem:
+  - {type: paragraph, text: 'How many of the five does the analyst count as high-skilled?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '2', feedback: 'Writing a tool counts even when the flaw is old, so the fifth intruder is
+        one.'}
+    - {value: '4', feedback: 'Learning a tool’s settings, or aiming at a bank, meets none of the three
+        tests.'}
+    - {value: '1', feedback: 'Changing a tool and writing one count, as well as finding a flaw.'}
+    - {value: '5', feedback: The first and fourth only ran tools that others had made.}
+  explanation:
+  - {type: paragraph, text: 'Each intruder is judged on the three tests. The fame of the target, the time
+      spent and the age of the flaw do not decide it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s18'}
+- id: cy-1-3-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A clinic has just installed every published fix for its booking system, including
+      one published last month, and will keep doing so as fixes appear.'}
+  stem:
+  - {type: paragraph, text: 'Which adversary can still be expected to find a way into it through a flaw?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: One who searches the system for flaws nobody has recorded}
+      feedback: No fix exists for a flaw that nobody knows of.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: A former worker with a grudge and a kit bought this week}
+      feedback: A grudge adds effort, not skill, and the kit aims at recorded flaws.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: A thief after money who runs the newest kit on sale}
+      feedback: A new kit still targets recorded flaws, which the clinic has fixed.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: A skilled writer of tools who aims at a flaw published last month}
+      feedback: Writing a tool takes skill, but that flaw has a published fix, and the clinic has installed
+        it.
+  explanation:
+  - {type: paragraph, text: 'Installing fixes closes what is known. A high-skilled adversary can find
+      a flaw that has no fix yet, while bought tools work on flaws that are already recorded.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s20
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A bakery’s office tablet sends supplier orders to an old site over http,
+      across the bakery’s own Wi-Fi. The Wi-Fi is encrypted, but its password is printed on each sales
+      receipt, and the signal reaches the apartments next door. On this network, whoever has the password can
+      read what others send.'}
+  stem:
+  - {type: paragraph, text: 'Which change does most to stop a neighbor reading the orders over the air?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Change the password and stop printing it}
+      feedback: Neighbors who hold the old password lose their way in.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Switch on encryption for the Wi-Fi}
+      feedback: It is on already. The fault is who has the password.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Rename the network and keep the password}
+      feedback: A neighbor who holds the password can join under the new name.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Move the access point away from the shared wall}
+      feedback: The signal may still reach next door, where the password is known.
+  explanation:
+  - {type: paragraph, text: 'Encryption keeps out people who lack the password. Once the password is handed
+      to each customer, it keeps out nobody who kept a receipt.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s21
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.A]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: 'A library’s response rules are read from the top, and the first that fits
+      is followed:'}
+  - type: list
+    style: ordered
+    items: ['A program written for an unrecorded flaw: call in a specialist.', 'A tool the intruder altered
+        to get round a block: cut the system off.', 'A bought tool used on a recorded flaw: install the
+        fix.', 'Anything else: write a note for the director.']
+  - {type: paragraph, text: 'An intruder bought a kit. When the library’s filter stopped it, they bought
+      the seller’s newer kit, which got through by a flaw published in spring.'}
+  stem:
+  - {type: paragraph, text: 'Which rule is followed?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 1}
+      feedback: The flaw was published in spring, and the intruder wrote nothing.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 2}
+      feedback: The kit was replaced by buying another. The intruder altered nothing.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Rule 3}
+      feedback: A bought kit against a published flaw.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Rule 4}
+      feedback: Rule 3 fits before this is reached.
+  explanation:
+  - {type: paragraph, text: Buying a newer tool is not the same as changing one. The intruder still depends
+      on what is for sale and on flaws that are already recorded.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s21'}
+- id: cy-1-3-s22
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.A]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: 'A florist’s website is defaced through a flaw that was published two years
+      ago, with a fix the florist never installed. The tool is one sold online. A nephew says “A zero
+      day! This must be a top-level attacker.”'}
+  stem:
+  - {type: paragraph, text: 'Does this show a zero day or a top-level attacker?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Neither is shown: the flaw was long recorded and the tool is on sale'}
+      feedback: A published flaw and a tool from a shop are what a low-skilled adversary uses.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Both are shown: the florist had a zero day, and using one takes skill'}
+      feedback: The flaw has been published, so it is not a zero day.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'A zero day is shown, since the florist had not fixed the flaw, but not
+          high skill'}
+      feedback: The term turns on whether the flaw is recorded, not on one owner’s updates.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'High skill is shown, since the flaw is old and hard to use, but not a
+          zero day'}
+      feedback: Nothing says that it is hard to use, and the intruder used a tool sold ready-made.
+  explanation:
+  - {type: paragraph, text: 'A zero day is a flaw nobody has recorded. A flaw with a published fix is
+      known, however new it may seem to the person it hurts.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.A]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A week after a restaurant banned a customer for shouting at the staff, someone
+      wiped the booking list through a login left open on the host’s tablet. Investigators recover four
+      messages that the customer sent.'}
+  stem:
+  - {type: paragraph, text: 'Which message best shows that the motive was revenge?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'To the manager, on the night of the ban: “You will be sorry you threw
+          me out like that.”'}
+      feedback: It ties the harm to a wrong that the customer feels was done to them.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'To a friend, that Friday: “Eighty tables booked there tonight. Watch
+          what happens.”'}
+      feedback: It shows that the customer meant harm and picked the night. It gives no reason.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'To a rival, before the wipe: “I can get you their booking list for 200.”'}
+      feedback: That would point to money as the motive.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'To a friend, afterwards: “Everyone in town is talking about it, and about
+          me.”'}
+      feedback: That points to a wish to be noticed.
+  explanation:
+  - {type: paragraph, text: 'Revenge aims to repay a wrong. Evidence for it ties the act to a grievance,
+      not merely to a chance to do harm or to a gain.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'An intruder’s notebook records where a clinic’s beacons could be heard. The
+      reading is signal strength, and a number closer to zero is stronger.'}
+  - type: table
+    columns: [Spot, Distance, Reading]
+    rows:
+    - [parking lot bench, 10 m, '-71']
+    - [back alley, 15 m, '-48']
+    - [bus stop, 30 m, '-63']
+    - [café across the street, 40 m, '-55']
+  stem:
+  - {type: paragraph, text: 'In which order do the spots rank, from strongest signal to weakest?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Alley, café, bus stop, bench'}
+      feedback: -48, then -55, -63 and -71.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Bench, alley, bus stop, café'}
+      feedback: That is the order of distance. The bench is nearest but its signal is the weakest.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Bench, bus stop, café, alley'}
+      feedback: That runs from the weakest reading to the strongest as if -71 were best.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Alley, bus stop, café, bench'}
+      feedback: The café’s -55 is closer to zero than the bus stop’s -63.
+  explanation:
+  - {type: paragraph, text: 'War driving shows where a network can be picked up from outside. Walls and
+      windows matter, so the nearest spot need not be the best one.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s24'}
+- id: cy-1-3-s25
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'On Tuesday a café’s installer added a second access point, hardware number
+      72, in the back room. It uses the café’s network name. The first one is number 71. On Wednesday
+      a barista sees both and says “Two with our name. That is an evil twin!”'}
+  stem:
+  - {type: paragraph, text: 'What should the owner do?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Leave both running, since the installer added number 72'}
+      feedback: Both numbers are accounted for.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Switch off number 72, since two access points share a name'}
+      feedback: Sharing a name is how one network covers two rooms.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Give number 72 a new name so customers can tell the two apart}
+      feedback: One name on both lets devices move between the rooms. Nothing needs telling apart.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Report number 71, which was in place before the change'}
+      feedback: Number 71 is the café’s own first access point.
+  explanation:
+  - {type: paragraph, text: A repeated name is normal where a place has several access points of its own.
+      The mark of an evil twin is a copy that the owner did not install.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A shop’s only access point is number 31. At 14:00 strong radio noise swamped
+      its channel and every phone and tablet lost the shop’s network, while the cabled register stayed
+      online. A few seconds later the phones joined a network with the shop’s name, sent on another channel
+      by number 88 from a van outside.'}
+  stem:
+  - {type: paragraph, text: 'Which attacks do these facts show?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Jamming alone}
+      feedback: It explains the loss at 14:00, not the new network from number 88.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: An evil twin alone}
+      feedback: A copy network does not by itself make every device drop the real one.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: 'Jamming, then an evil twin'}
+      feedback: Wireless devices failed together, and then a copy the shop did not install took them in.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'War driving, then jamming'}
+      feedback: War driving listens and records. It does not offer a network to join.
+  explanation:
+  - {type: paragraph, text: 'Attacks can be used together. Jamming knocks devices off the real network,
+      and an evil twin then offers them a copy to join.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A café’s own access point is hardware number 71, named Mossgate-Cafe. The
+      operator of an evil twin can read what passes through it unencrypted. Sites marked http are unencrypted.
+      A customer’s phone keeps this record:'}
+  - type: log
+    rows:
+    - {n: 1, text: '09:20 joined Mossgate-Cafe 71'}
+    - {n: 2, text: '09:24 http://pellwick.test form'}
+    - {n: 3, text: '09:31 joined Mossgate-Cafe 93'}
+    - {n: 4, text: '09:33 https://mossgate.test sign-in'}
+    - {n: 5, text: '09:36 http://quillferry.test form'}
+    - {n: 6, text: '09:55 joined Mossgate-Cafe 71'}
+    - {n: 7, text: '09:57 http://pellwick.test form'}
+  stem:
+  - {type: paragraph, text: 'At which row number did the phone send something that the likely evil twin’s
+      operator could read?'}
+  answer:
+    kind: numeric
+    accept: ['5']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '4', feedback: 'The phone was on the twin, but https encrypts what is sent.'}
+    - {value: '2', feedback: That form went through the café’s own access point.}
+    - {value: '7', feedback: The phone was back on number 71 by then.}
+    - {value: '3', feedback: Joining the network sends nothing typed.}
+  explanation:
+  - {type: paragraph, text: 'Two things have to be true of a row: the phone was on hardware the café does
+      not own, and what it sent was not encrypted.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s27'}
+- id: cy-1-3-s28
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.B]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A stall market takes card payments on tablets over its own Wi-Fi. This afternoon
+      the tablets keep losing the network and cannot take payments. A copy of the market’s network, seen
+      this morning, has not shown in a scan since. Someone across the road is listing networks. The manager
+      deals first with whatever is doing harm now.'}
+  stem:
+  - {type: paragraph, text: 'Which should the manager deal with first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The lost Wi-Fi: it is stopping the tablets from taking payments'}
+      feedback: It is under way and it halts the market’s sales.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The copy network: it collects passwords, which is lasting harm'}
+      feedback: That would come first if it were running. It has not been seen since the morning.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The person across the road: listing networks comes before any attack'}
+      feedback: Listing takes nothing by itself, while payments are failing now.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The copy network: it is still collecting the tablets’ card numbers'}
+      feedback: It has not shown in a scan since the morning.
+  explanation:
+  - {type: paragraph, text: 'Put first what is doing harm now. A copy network matters and belongs in the
+      report, but one that has gone collects nothing this afternoon, while the loss of Wi-Fi is stopping
+      sales.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 2.D
+  passage:
+  - {type: paragraph, text: 'A gym’s wireless card is read from the top, and the first line that fits
+      is followed:'}
+  - type: list
+    style: ordered
+    items: ['A network with our name that we did not install: warn members at the door.', 'Wireless devices
+        failing together while cabled ones work: look for a source of noise.', 'Someone outside recording
+        our signal: note the time and place.', 'Anything else: log an equipment fault.']
+  - {type: paragraph, text: 'One tablet, knocked off a bench last week, keeps losing Wi-Fi in each room.
+      Other devices stay connected beside it, and the usual two networks show in the scan.'}
+  stem:
+  - {type: paragraph, text: 'Which line is followed?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Line 1}
+      feedback: No network has been added to the usual two.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Line 2}
+      feedback: Only one device drops, and the others stay on.
+      trap: one-sign
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Line 3}
+      feedback: Nobody is reported outside.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Line 4}
+      feedback: None of the three signs is present.
+  explanation:
+  - {type: paragraph, text: 'One device with a weak link in one spot is an ordinary fault. The wireless
+      attacks show as a copy, a group failure or a survey.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s29'}
+- id: cy-1-3-s30
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'After a bout of jamming, a diner moves its card register to a cable. Servers
+      still take orders on tablets over Wi-Fi, which send them to the kitchen screen.'}
+  stem:
+  - {type: paragraph, text: 'What could a jammer outside still do to the diner?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Stop the servers’ orders from reaching the kitchen}
+      feedback: The tablets still use Wi-Fi.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Stop the card register from taking payments}
+      feedback: The register is on a cable, which radio noise does not block.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Read the card numbers that the register sends}
+      feedback: Jamming blocks signals. It does not read them.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Send the tablets’ orders to a kitchen of its own}
+      feedback: That would need a copy network. Jamming floods the radio and carries nothing.
+  explanation:
+  - {type: paragraph, text: A cable takes one device out of reach of radio noise. Whatever still depends
+      on the radio can still be blocked.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 3.B
+  passage:
+  - {type: paragraph, text: 'A museum writes a plan for finding evil twins:'}
+  - type: list
+    style: ordered
+    items: [Write down the hardware number of each access point it installs., Scan each morning for networks
+        bearing the museum’s name or one like it., Accept a network as the museum’s if its name matches
+        exactly., Tell the manager about hardware numbers that are not on the list.]
+  stem:
+  - {type: paragraph, text: 'Which step would let an evil twin pass?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Step 1}
+      feedback: The list is what the later check compares against.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: Looking for near copies as well as exact ones is sensible.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Step 3}
+      feedback: An evil twin can use the museum’s name letter for letter.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Step 4}
+      feedback: This catches copies, whatever name they use.
+  explanation:
+  - {type: paragraph, text: 'A name costs nothing to copy exactly. A check has to rest on something the
+      copy does not share, such as which equipment is sending it.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s32
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.B]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A library installed access points numbered 11, 12 and 13, all named Saltmarrow-Library.
+      It treats as a likely evil twin any network from other hardware whose name is the library’s or a
+      close copy. A scan shows:'}
+  - type: table
+    columns: [Name, Number]
+    rows:
+    - [Saltmarrow-Library, '11']
+    - [Saltmarrow-Library, '40']
+    - [Saltmarrow_Library, '41']
+    - [Pellwick-Cafe, '55']
+    - [Saltmarrow-Library, '12']
+    - [Saltmarrow-Libary, '42']
+    - [Saltmarrow-Library, '43']
+  stem:
+  - {type: paragraph, text: 'How many likely evil twins does the scan show?'}
+  answer:
+    kind: numeric
+    accept: ['4']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '2', feedback: The names with an underscore and a missing letter are close copies too.}
+    - {value: '6', feedback: Numbers 11 and 12 are the library’s own equipment.}
+    - {value: '5', feedback: 'Pellwick-Cafe is a different name, not a copy.'}
+    - {value: '3', feedback: 'Numbers 40, 41, 42 and 43 each fit.'}
+  explanation:
+  - {type: paragraph, text: Check the hardware first and then the name. Copies may be exact or differ
+      by a mark or a letter.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s32'}
+- id: cy-1-3-s33
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.B]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: Someone walked through and around a clinic and made these notes. The clinic
+      deals first with whatever a passer-by could use today.}
+  - type: table
+    columns: [Network, Password asked, Heard from]
+    rows:
+    - [Records, 'yes', the waiting room]
+    - [Guest, 'no', the waiting room]
+    - [Scanner, 'no', the street]
+    - [Cameras, 'yes', the street]
+  stem:
+  - {type: paragraph, text: 'Which network should the clinic deal with first, and why?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'Scanner: a stranger can join it without coming indoors'}
+      feedback: It asks for no password and reaches people who never enter.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Records: what it carries is likely to be the most private'}
+      feedback: It may be, but it asks for a password and was not heard outside.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Guest: it asks for no password, so a visitor can join it'}
+      feedback: A person has to be in the waiting room to reach it.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Cameras: the walker could pick it up from out in the street'}
+      feedback: It reaches the street, but a password is still asked.
+  explanation:
+  - {type: paragraph, text: War driving shows where each network can be heard and whether it asks for
+      a password. An open network that reaches the street can be joined by someone who never comes in.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s34
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.B]
+    code: 1.A
+  passage:
+  - {type: paragraph, text: Four things happen at a movie theater one week.}
+  - type: list
+    style: ordered
+    items: [Strong radio noise stops staff scanners from checking tickets., A copy of the guest network
+        collects email passwords., A walker notes where the office network can be heard., A sticker on
+        the door sends people to a copied ticket page.]
+  stem:
+  - {type: paragraph, text: 'Which one is a denial of service?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Event 1}
+      feedback: The scanners cannot be used while the noise lasts.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Event 2}
+      feedback: This takes passwords. The network goes on working.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Event 3}
+      feedback: This only listens.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Event 4}
+      feedback: This misleads people. It stops no service.
+  explanation:
+  - {type: paragraph, text: Denial of service keeps authorized users from using something. Jamming is
+      that kind of attack on a wireless network.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s35
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'A sign at an aquarium says the guest network is Aquarium-Guest. Standing
+      by the ticket desk, a visitor opens the phone’s Wi-Fi list and finds two networks with that name,
+      exactly alike.'}
+  stem:
+  - {type: paragraph, text: 'What should the visitor do before joining either one?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Ask the staff whether the aquarium runs more than one with that name}
+      feedback: They can say whether a second one is expected.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'Start a VPN as soon as either one is joined, and then use it freely'}
+      feedback: A VPN helps, but it starts after joining and does not show whose network this is.
+      trap: hides-everything
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'Compare both names with the sign again, one character at a time'}
+      feedback: They are exactly alike, so a second comparison cannot tell them apart.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'Join either one, since each matches the sign character for character'}
+      feedback: A matching name does not show who runs the network.
+  explanation:
+  - {type: paragraph, text: 'Matching the name is a first check. A copy can bear the same name, so when
+      the name shows twice, ask someone who knows what the place runs.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: A traveler’s card rates a visit on open Wi-Fi with no VPN. The first line
+      that fits applies. Lookups travel unencrypted.}
+  - type: list
+    style: unordered
+    items: ['Stop: the network’s name differs from the sign.', 'High: what is read or typed would travel
+        unencrypted.', 'Medium: the site’s name alone would tell something private.', 'Low: none of the
+        above.']
+  - {type: paragraph, text: 'The sign and the network both read PellwickHall. The traveler will read posts
+      about their own illness on thistledown.test, a forum for any subject, which uses HTTPS.'}
+  stem:
+  - {type: paragraph, text: 'How does the card rate this visit?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Stop}
+      feedback: The name matches the sign.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: High}
+      feedback: HTTPS encrypts the posts, although they are about something private.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Medium}
+      feedback: The name of a forum for any subject says nothing about illness.
+    - id: d
+      correct: true
+      content:
+      - {type: paragraph, text: Low}
+      feedback: No earlier line fits.
+  explanation:
+  - {type: paragraph, text: 'On open Wi-Fi with HTTPS, a listener gets the site’s name from the lookup
+      and not the page. Ask what that name by itself gives away.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s36'}
+- id: cy-1-3-s37
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A laptop on open Wi-Fi keeps this record. While the VPN is on, it carries
+      all of the laptop’s traffic, lookups included. Lookups are otherwise unencrypted.'}
+  - type: log
+    rows:
+    - {n: 1, text: '10:01 joined network'}
+    - {n: 2, text: '10:02 lookup quillferry.test'}
+    - {n: 3, text: '10:03 VPN on'}
+    - {n: 4, text: '10:05 lookup mossgate.test'}
+    - {n: 5, text: '10:09 lookup pellwick.test'}
+    - {n: 6, text: '10:20 VPN off'}
+    - {n: 7, text: '10:21 lookup thistledown.test'}
+    - {n: 8, text: '10:25 lookup saltmarrow.test'}
+  stem:
+  - {type: paragraph, text: 'How many of these lookups could someone capturing the Wi-Fi read?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '5', feedback: The two lookups made while the VPN was on went inside it.}
+    - {value: '2', feedback: Count the lookup made before the VPN was switched on as well as those after.}
+    - {value: '0', feedback: 'The VPN was on for part of the record, not the whole of it.'}
+  explanation:
+  - {type: paragraph, text: A VPN protects what goes through it while it is on. Traffic sent before it
+      starts or after it stops travels as it did without one.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s37'}
+- id: cy-1-3-s38
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.C]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'To hide lookups from a library’s Wi-Fi, a visitor sends all traffic through
+      a free VPN run by a company they know nothing about. The sites that the visitor opens use HTTPS.
+      A friend guesses at who can see what:'}
+  - type: table
+    columns: [Row, Who, What they see]
+    rows:
+    - ['1', VPN company, sites looked up]
+    - ['2', library staff, sites looked up]
+    - ['3', VPN company, text of pages]
+    - ['4', library staff, text of pages]
+  stem:
+  - {type: paragraph, text: 'With the VPN on, which row is right?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: Row 1}
+      feedback: The lookups come out of the VPN at the company, so its operator sits where they can be
+        seen.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Row 2}
+      feedback: The lookups travel inside the VPN, out of the library’s view.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Row 3}
+      feedback: HTTPS keeps the text of a page from whoever carries it, the company included.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Row 4}
+      feedback: The library sees encrypted traffic to the VPN company and no page text.
+  explanation:
+  - {type: paragraph, text: A VPN moves the view of your traffic from the local network to the VPN operator.
+      Using one means trusting that operator.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: A worker on open Wi-Fi with no VPN uses four things. A listener records each
+      of them. Sites marked https are encrypted and sites marked http are not.}
+  - type: log
+    rows:
+    - {n: 1, text: '09:00 https://mossgate.test sign-in'}
+    - {n: 2, text: '09:04 https://copperlark.test sign-in'}
+    - {n: 3, text: '09:07 http://pellwick.test sign-in'}
+    - {n: 4, text: '09:12 https://saltmarrow.test payment'}
+  stem:
+  - {type: paragraph, text: 'At which row number could the listener read the password that was typed?'}
+  answer:
+    kind: numeric
+    accept: ['3']
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '1', feedback: 'The mossgate.test page uses https, so the listener sees scrambled data.'}
+    - {value: '2', feedback: The copperlark.test page uses https.}
+    - {value: '4', feedback: The saltmarrow.test page uses https.}
+  explanation:
+  - {type: paragraph, text: 'Most sites encrypt what is sent to them, and an open network adds no protection
+      of its own. A site without encryption sends what you type as it is.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'cy._topic_1_3:s39'}
+- id: cy-1-3-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: [1.3.C]
+    code: 1.B
+  passage:
+  - {type: paragraph, text: 'At a gym, a member turns on a VPN that they trust. It carries all of the
+      phone’s traffic, lookups included. The member then scans a code on a poster. It opens mossgate.test,
+      which is the gym’s true sign-in address and uses HTTPS, and the member types their password.'}
+  stem:
+  - {type: paragraph, text: 'What can whoever runs the gym’s Wi-Fi learn from this?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'That the member’s phone is using a VPN, and not the password'}
+      feedback: The password and the lookups are inside the VPN.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The password, since the page was reached by scanning a poster'}
+      feedback: The code led to the gym’s true address. Scanning it did not expose what was typed.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The password, since the gym’s own Wi-Fi carried it to the site'}
+      feedback: The Wi-Fi carried it encrypted by the VPN.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The name mossgate.test, from the lookup that the phone sent'}
+      feedback: The lookup travelled inside the VPN.
+  explanation:
+  - {type: paragraph, text: 'A poster code is worth checking because it can lead anywhere. Once it has
+      led to the true address, the VPN and HTTPS together leave the local network very little to see.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s41
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.C]
+    code: 1.C
+  passage:
+  - {type: paragraph, text: 'A traveler wants to check a platform number on the rail company’s public
+      HTTPS site, over a station’s open Wi-Fi. A friend says “Open Wi-Fi is not safe for anything at all.”'}
+  stem:
+  - {type: paragraph, text: 'Which answer to the friend is sound?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'The friend is wrong, since this visit would give away little'}
+      feedback: The page is encrypted and the site’s name tells nothing private.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend is right, since others on the network can read HTTPS pages'}
+      feedback: HTTPS keeps the page from others on the network.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend is wrong, since HTTPS hides which company was looked up too'}
+      feedback: The lookup can still show the site’s name. That is little, but it is not hidden.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: 'The friend is wrong, since one device cannot be picked out in a busy
+          station'}
+      feedback: A crowd does not stop a listener from sorting traffic by device.
+  explanation:
+  - {type: paragraph, text: Whether to use open Wi-Fi depends on what could be exposed. Here a listener
+      would learn that someone in a station looked up a rail company.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s42
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 2.C
+  passage:
+  - {type: paragraph, text: 'A guest says “I have a VPN, so I need not check which network I join.” The
+      VPN starts after the phone has joined, and a network’s sign-in page has to be filled in before the
+      VPN can connect. At a hotel:'}
+  - type: list
+    style: ordered
+    items: [The phone joins a copy of the hotel’s network., 'A page asks for a surname and a card number,
+        which the guest types.', The VPN connects., The guest types an email password into the mail app.]
+  stem:
+  - {type: paragraph, text: 'At which step can the copy’s owner read what the guest types?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Step 1}
+      feedback: Joining sends nothing that the guest has typed.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: The page belongs to the network and is filled in before the VPN can protect anything.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Step 3}
+      feedback: Connecting the VPN hands over nothing that the guest typed.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Step 4}
+      feedback: The VPN is connected, so the password travels inside it.
+  explanation:
+  - {type: paragraph, text: A VPN protects traffic once it is running. What is typed into a network’s
+      own page before that goes to whoever set up the network.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s43
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 3.D
+  passage:
+  - {type: paragraph, text: 'A listener on an open network records one thing from a phone: at 20:14 it
+      sent an unencrypted lookup for brackenshore.test, a debt advice service that uses HTTPS. The listener
+      then writes this report:'}
+  - type: list
+    style: ordered
+    items: ['At 20:14 the phone asked for the address of brackenshore.test.', That name belongs to a debt
+        advice service., The phone’s owner was looking for help with a debt., The record does not show
+        which pages were read.]
+  stem:
+  - {type: paragraph, text: 'Which line of the report goes beyond the record?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Line 1}
+      feedback: That is what the lookup itself records.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: Line 2}
+      feedback: This is a public fact about the name that was looked up.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Line 3}
+      feedback: A lookup does not say why. The owner may be helping a friend or writing an article.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Line 4}
+      feedback: HTTPS hides the pages, so the line is right.
+  explanation:
+  - {type: paragraph, text: 'A lookup shows which site a device asked for. It does not show who held the
+      device, why they asked, or what they did there.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s44
+  rev: 1
+  difficulty: medium
+  est_seconds: 65
+  tags:
+    lo: [1.3.C]
+    code: 2.A
+  passage:
+  - {type: paragraph, text: 'On a hotel’s open Wi-Fi, a guest turns on a VPN they trust and follows a
+      link in a message to a booking page. The page uses HTTPS, but its address is a look-alike that a
+      stranger set up. The guest types a card number into it.'}
+  stem:
+  - {type: paragraph, text: 'Why did the VPN not protect the card number?'}
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - {type: paragraph, text: 'It guards the route, and the stranger is at the far end of it'}
+      feedback: The number went safely along the route, to the wrong place.
+    - id: b
+      correct: false
+      content:
+      - {type: paragraph, text: It was turned on after the guest had already joined the Wi-Fi}
+      feedback: Turned on before the page was opened, it covered the trip.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: It stops encrypting once a page brings HTTPS of its own}
+      feedback: The two work together. Neither one switches the other off.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: It lets the hotel read what is typed into a copied page}
+      feedback: The hotel sees encrypted traffic, whatever page is at the far end.
+  explanation:
+  - {type: paragraph, text: 'A VPN and HTTPS protect information on its way. They do not show that the
+      site at the other end is the one you meant, so check the address before typing.'}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: cy-1-3-s45
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: [1.3.C]
+    code: 2.B
+  passage:
+  - {type: paragraph, text: 'A nurse writes down a routine for joining Wi-Fi at a conference:'}
+  - type: list
+    style: ordered
+    items: [Get the exact network name from the registration desk., Join the strongest network whose name
+        begins the same way., Start a trusted VPN before opening anything else., Forget the network on
+        leaving.]
+  stem:
+  - {type: paragraph, text: 'Which step throws away the protection of the step before it?'}
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - {type: paragraph, text: Step 1}
+      feedback: This gets the name from someone who knows it.
+    - id: b
+      correct: true
+      content:
+      - {type: paragraph, text: Step 2}
+      feedback: It accepts a near match, after the exact name had been obtained.
+    - id: c
+      correct: false
+      content:
+      - {type: paragraph, text: Step 3}
+      feedback: A VPN adds protection once the right network is joined.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Step 4}
+      feedback: Forgetting a network does no harm to the earlier steps.
+  explanation:
+  - {type: paragraph, text: A name has to match in full. A network that starts the same way and has a
+      strong signal is what an evil twin can offer.}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}

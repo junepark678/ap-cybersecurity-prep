@@ -1,0 +1,67 @@
+schema_version: 1
+skill: bc-u6-improper
+rev: 1
+title: Improper integrals
+minutes: 5
+key_idea:
+- type: paragraph
+  text: 'First find every place where the integral is improper: an infinite limit, or a point where the integrand has no bound, at an end or inside.'
+- type: paragraph
+  text: Split there, so that each piece has one bad end, and replace that end by a letter.
+- type: paragraph
+  text: Integrate, then take the limit. The integral converges only if every piece has a finite limit.
+- type: paragraph
+  text: 'For powers: \(\int_{1}^{\infty} x^{-p}\,dx\) converges when \(p > 1\), and \(\int_{0}^{1} x^{-p}\,dx\) when \(p < 1\).'
+worked:
+- prompt:
+  - type: paragraph
+    text: Find \(\int_{2}^{\infty} \frac{1}{(x - 1)^{2}}\,dx\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Write it as \(\lim_{b \to \infty} \int_{2}^{b} (x - 1)^{-2}\,dx\).
+    why: The upper end is the only bad one.
+  - do:
+    - type: paragraph
+      text: The antiderivative is \(-\frac{1}{x - 1}\).
+    why: Integrate with an ordinary letter at the end.
+  - do:
+    - type: paragraph
+      text: \(\lim_{b \to \infty} \left(1 - \frac{1}{b - 1}\right) = 1\)
+    why: The limit is finite, so the integral converges.
+  answer:
+  - type: paragraph
+    text: The integral is 1.
+- prompt:
+  - type: paragraph
+    text: Does \(\int_{0}^{3} \frac{1}{(x - 1)^{2}}\,dx\) converge?
+  steps:
+  - do:
+    - type: paragraph
+      text: The integrand has no bound at \(x = 1\), inside the interval.
+    why: Check inside, not only at the ends.
+  - do:
+    - type: paragraph
+      text: \(\lim_{t \to 1^{-}} \int_{0}^{t} (x - 1)^{-2}\,dx = \lim_{t \to 1^{-}} \left(\frac{-1}{t - 1} - 1\right)\)
+    why: Split there and take the left piece.
+  - do:
+    - type: paragraph
+      text: This grows without bound.
+    why: One piece without a finite limit settles it.
+  answer:
+  - type: paragraph
+    text: It diverges.
+traps:
+- id: no-limit
+  wrong: Put infinity in as if it were a number, or stop before the limit.
+  right: Use a letter for the bad end, integrate, then let it move.
+- id: ignored-point
+  wrong: Apply the Fundamental Theorem across a point where the integrand has no bound.
+  right: Set every denominator to zero before you integrate.
+- id: p-rule
+  wrong: Use the rule for the tail at an endpoint, or the other way round, or read the wrong power.
+  right: Far out the power must beat 1; near a bad point it must stay under 1.
+checks:
+- bc-u6-improper-s03
+- bc-u6-improper-s04
+see_also: []

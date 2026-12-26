@@ -1,0 +1,105 @@
+schema_version: 1
+skill: sat-m-am-01
+rev: 1
+title: Nonlinear functions
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'Read the form first. a(x − h)² + k shows the vertex (h, k); (x − p)(x − q) shows the zeros, and the vertex lies halfway between them; ax² + bx + c shows the value at 0, with the axis at x = −b/(2a).'
+  - type: paragraph
+    text: 'In a times b to the power t, a is the start and b is what one step multiplies by: 1 plus or minus the rate. The exponent counts steps, so divide the time by the length of one step, in the same unit.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'A culture of 80 cells triples every 4 hours. How many cells are there after 12 hours?'
+    steps:
+      - do: [{type: paragraph, text: 'Count the periods: \(12 \div 4 = 3\).'}]
+        why: 'The factor 3 applies once each 4 hours, not once each hour.'
+      - do: [{type: paragraph, text: 'Multiply three times: \(80 \cdot 3^{3} = 2160\).'}]
+        why: 'Only the factor is raised to the power.'
+    answer: [{type: paragraph, text: '2,160 cells'}]
+  - prompt:
+      - type: paragraph
+        text: 'What is the least value of \(f(x) = (x - 1)(x - 7)\)?'
+    steps:
+      - do: [{type: paragraph, text: 'The zeros are 1 and 7, so the axis is \(x = 4\).'}]
+        why: 'A parabola is the same on both sides of its axis.'
+      - do: [{type: paragraph, text: 'Put in 4: \(f(4) = 3 \cdot (-3) = -9\).'}]
+        why: 'The question asks for the value, not for the place.'
+    answer: [{type: paragraph, text: '−9'}]
+traps:
+  - id: sign
+    wrong: 'Read x − h as a vertex at −h, or drop the sign of a negative input.'
+    right: 'Ask which x makes the bracket zero, and put negative numbers in brackets.'
+  - id: asked
+    wrong: 'Give the place of the vertex for its value, or a constant for the value asked.'
+    right: 'Reread the last line of the question before answering.'
+  - id: model
+    wrong: 'Add where the model multiplies, take the rate for the factor, or multiply before raising to the power.'
+    right: 'Each step multiplies by 1 plus or minus the rate. Power first, then the number in front.'
+  - id: period
+    wrong: 'Put the time straight into the exponent when a period is longer or in another unit.'
+    right: 'Exponent = time divided by one period, both in the same unit.'
+checks: [sat-m-am-01-s07, sat-m-am-01-s08]
+see_also: []
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: 'The function \(f\) is defined by \(f(x) = \sqrt{x + 9}\). What is \(f(16)\)?'}
+      - {type: paragraph, text: '1. 13'}
+      - {type: paragraph, text: '2. 5'}
+      - {type: paragraph, text: '3. 25'}
+      - {type: paragraph, text: '4. 7'}
+    steps:
+      - do: [{type: paragraph, text: 'Put 16 under the root: \(\sqrt{16 + 9} = \sqrt{25}\).'}]
+        why: 'The root covers the whole sum, so add first.'
+      - do: [{type: paragraph, text: 'The square root of 25 is 5.'}]
+        why: 'The root sign asks for the number that is 0 or more.'
+      - do: [{type: paragraph, text: 'Choice 1 takes the root of 16 alone and then adds 9, choice 3 stops before the root, and choice 4 adds the roots 4 and 3.'}]
+        why: 'The root of a sum is not the sum of the roots.'
+    answer: [{type: paragraph, text: '5'}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: 'At what value of \(x\) does the graph of \(y = 2^{x} - 8\) cross the x-axis?'}
+      - {type: paragraph, text: '1. 8'}
+      - {type: paragraph, text: '2. \(-7\)'}
+      - {type: paragraph, text: '3. \(-8\)'}
+      - {type: paragraph, text: '4. 3'}
+    steps:
+      - do: [{type: paragraph, text: 'On the x-axis y is 0, so \(2^{x} = 8\).'}]
+        why: 'The 8 moves the whole curve down, and the crossing is where the power makes up for it.'
+      - do: [{type: paragraph, text: 'Since \(2 \cdot 2 \cdot 2 = 8\), \(x = 3\).'}]
+        why: 'The exponent counts the factors of 2.'
+      - do: [{type: paragraph, text: 'Choice 1 is the value the power must reach, choice 2 is where the graph meets the y-axis, and choice 3 is the level the curve comes down toward.'}]
+        why: 'Those three are features of the graph, but not the crossing of the x-axis.'
+    answer: [{type: paragraph, text: '3'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The value of a machine falls by 10% each year. By what percent has its value fallen after 3 years?'}
+      - {type: paragraph, text: '1. 30%'}
+      - {type: paragraph, text: '2. 72.9%'}
+      - {type: paragraph, text: '3. 27.1%'}
+      - {type: paragraph, text: '4. 33.1%'}
+    steps:
+      - do: [{type: paragraph, text: 'Each year leaves 90% of the year before, so after 3 years \(0.9^{3} = 0.729\) is left.'}]
+        why: 'The 10% is taken from a smaller value each time.'
+      - do: [{type: paragraph, text: 'The fall is \(1 - 0.729 = 0.271\), or 27.1%.'}]
+        why: 'The question asks what was lost, not what is left.'
+      - do: [{type: paragraph, text: 'Choice 1 adds three falls of 10%, choice 2 is the part left, and choice 4 is the gain from three rises of 10%.'}]
+        why: 'Multiplying factors and adding percents give different numbers.'
+    answer: [{type: paragraph, text: '27.1%'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'The function \(f\) is defined by \(f(x) = x^{2} - 8x\), and \(g(x) = f(2x)\). What is the x-coordinate of the vertex of the graph of \(y = g(x)\)?'}
+      - {type: paragraph, text: '1. 2'}
+      - {type: paragraph, text: '2. 4'}
+      - {type: paragraph, text: '3. 8'}
+      - {type: paragraph, text: '4. 16'}
+    steps:
+      - do: [{type: paragraph, text: 'The graph of \(f\) has its vertex at \(x = 4\), halfway between its zeros 0 and 8.'}]
+        why: 'First find where the old function turns.'
+      - do: [{type: paragraph, text: '\(g\) turns when its input to \(f\) is 4: \(2x = 4\), so \(x = 2\).'}]
+        why: 'The new function reaches each input twice as early.'
+      - do: [{type: paragraph, text: 'Choice 2 is the vertex of \(f\), choice 3 doubles it instead of halving, and choice 4 doubles the zero 8.'}]
+        why: 'Check: the zeros of g are 0 and 4, and 2 lies halfway between them.'
+    answer: [{type: paragraph, text: '2'}]

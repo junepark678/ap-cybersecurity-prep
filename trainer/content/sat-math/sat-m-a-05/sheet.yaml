@@ -1,0 +1,109 @@
+schema_version: 1
+skill: sat-m-a-05
+rev: 1
+title: Linear inequalities
+minutes: 4
+key_idea:
+  - type: paragraph
+    text: 'First look at what is asked: a solution set, a number or a model. Solve as you would an equation, but turn the sign when you multiply or divide by a negative number.'
+  - type: paragraph
+    text: 'For a number, find the edge, then ask whether it counts and which way to round. In words, at most means less than or equal, at least means greater than or equal. A point solves a system only if every inequality is true.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'What is the greatest integer \(x\) with \(7 - 3x > -8\)?'
+    steps:
+      - do: [{type: paragraph, text: 'Take 7 from both sides: \(-3x > -15\).'}]
+        why: 'Adding or subtracting never turns the sign.'
+      - do: [{type: paragraph, text: 'Divide by -3: \(x < 5\).'}]
+        why: 'Dividing by a negative number turns it.'
+      - do: [{type: paragraph, text: 'Choose the integer: 4.'}]
+        why: 'The sign is strict, so 5 itself does not count.'
+    answer: [{type: paragraph, text: '4'}]
+  - prompt:
+      - type: paragraph
+        text: 'A hall seats at most 200. There are 35 chairs out, and rows of 12 can be added. How many rows fit?'
+    steps:
+      - do: [{type: paragraph, text: 'Write \(35 + 12r \le 200\).'}]
+        why: 'At most means the total may equal 200 but not pass it.'
+      - do: [{type: paragraph, text: 'Solve: \(r \le 13.75\).'}]
+        why: 'This is the edge, not yet a number of rows.'
+      - do: [{type: paragraph, text: 'Round down to 13.'}]
+        why: '14 rows would seat 203.'
+    answer: [{type: paragraph, text: '13 rows'}]
+traps:
+  - id: no-flip
+    wrong: 'Divide by a negative number and keep the direction of the sign.'
+    right: 'Turn the sign, then test one value in the original.'
+  - id: boundary
+    wrong: 'Count an edge the sign leaves out, drop one it allows, or round the wrong way.'
+    right: 'Put the edge itself into the inequality and see.'
+  - id: direction
+    wrong: 'Read at most as at least, or shade the wrong side of a line.'
+    right: 'Test one easy point or number against the story or the graph.'
+  - id: partial-step
+    wrong: 'Leave out a fixed amount, use one condition of two or exchange two rates.'
+    right: 'Check every number and every condition in the story.'
+checks: [sat-m-a-05-s02, sat-m-a-05-s04]
+see_also: []
+more:
+  - level: easy
+    prompt:
+      - {type: paragraph, text: 'A number \(n\) is at least 3 more than twice a number \(m\). Which inequality says this?'}
+      - {type: paragraph, text: '1. \(n \le 2m + 3\)'}
+      - {type: paragraph, text: '2. \(n > 2m + 3\)'}
+      - {type: paragraph, text: '3. \(2n \ge m + 3\)'}
+      - {type: paragraph, text: '4. \(n \ge 2m + 3\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Write "3 more than twice m" first: \(2m + 3\).'}]
+        why: 'Twice belongs to m, and 3 is added after that.'
+      - do: [{type: paragraph, text: 'At least means this much or more: \(n \ge 2m + 3\).'}]
+        why: 'Equality is allowed.'
+      - do: [{type: paragraph, text: 'Choice 1 turns at least into at most, choice 2 leaves out equality, and choice 3 doubles the wrong number.'}]
+        why: 'Test m = 1 and n = 5: it is exactly 3 more than twice 1, so it must count.'
+    answer: [{type: paragraph, text: '\(n \ge 2m + 3\)'}]
+  - level: medium
+    prompt:
+      - {type: paragraph, text: 'A tank holds \(40 + 6t\) liters after \(t\) minutes of filling. For which times does it hold at least 100 liters but less than 160 liters?'}
+      - {type: paragraph, text: '1. \(10 \le t < 20\)'}
+      - {type: paragraph, text: '2. \(10 < t \le 20\)'}
+      - {type: paragraph, text: '3. \(100 \le t < 160\)'}
+      - {type: paragraph, text: '4. \(\frac{50}{3} \le t < \frac{80}{3}\)'}
+    steps:
+      - do: [{type: paragraph, text: 'Write one chain: \(100 \le 40 + 6t < 160\).'}]
+        why: 'The same amount is bounded from both sides.'
+      - do: [{type: paragraph, text: 'Take 40 from all three parts, then divide by 6: \(10 \le t < 20\).'}]
+        why: 'Whatever is done to one part is done to all of them.'
+      - do: [{type: paragraph, text: 'Choice 2 moves the equality to the wrong end, choice 3 bounds t instead of the liters, and choice 4 leaves the 40 in the tank out.'}]
+        why: 'At t = 10 the tank holds exactly 100 liters, which counts.'
+    answer: [{type: paragraph, text: '\(10 \le t < 20\)'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'A point \((x, y)\) satisfies both \(y \le 2x + 1\) and \(y \le 7 - x\). What is the greatest possible value of \(y\)?'}
+      - {type: paragraph, text: '1. 1'}
+      - {type: paragraph, text: '2. 2'}
+      - {type: paragraph, text: '3. 5'}
+      - {type: paragraph, text: '4. 7'}
+    steps:
+      - do: [{type: paragraph, text: 'For each x, y can be at most the smaller of \(2x + 1\) and \(7 - x\).'}]
+        why: 'Both inequalities have to hold at once.'
+      - do: [{type: paragraph, text: 'The first bound rises and the second falls, so the smaller one is greatest where they are equal: \(2x + 1 = 7 - x\), \(x = 2\), \(y = 5\).'}]
+        why: 'To either side of that x, one of the two bounds is lower than 5.'
+      - do: [{type: paragraph, text: 'Choice 1 takes x = 0, choice 2 is the x of the crossing, and choice 4 obeys only the second inequality at x = 0.'}]
+        why: 'A height of 7 would need x at least 3 and at most 0.'
+    answer: [{type: paragraph, text: '5'}]
+  - level: hard
+    prompt:
+      - {type: paragraph, text: 'A point \((x, y)\) satisfies both \(y > x\) and \(y < 10 - x\). Which must be true?'}
+      - {type: paragraph, text: '1. \(x > 0\)'}
+      - {type: paragraph, text: '2. \(x < 5\)'}
+      - {type: paragraph, text: '3. \(y > 5\)'}
+      - {type: paragraph, text: '4. \(y < 5\)'}
+    steps:
+      - do: [{type: paragraph, text: 'The two say \(x < y < 10 - x\), so \(x < 10 - x\).'}]
+        why: 'A number y fits between two bounds only when the lower one is smaller.'
+      - do: [{type: paragraph, text: 'Then \(2x < 10\), so \(x < 5\).'}]
+        why: 'This holds for every point, whatever its y is.'
+      - do: [{type: paragraph, text: 'The point \((-1, 0)\) breaks choice 1, \((0, 1)\) breaks choice 3, and \((0, 8)\) breaks choice 4.'}]
+        why: 'All three points satisfy both inequalities.'
+    answer: [{type: paragraph, text: '\(x < 5\)'}]

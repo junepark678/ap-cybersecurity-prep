@@ -1,0 +1,8 @@
+schema_version: 1
+id: dip
+kind: function-graph
+title: Graph of a function
+window: {x: [-3, 5], y: [-6, 6]}
+grid: {step: 1}
+curves:
+  - {id: f, expr: '(x-1)^2-4', domain: [-2.162, 4.162]}

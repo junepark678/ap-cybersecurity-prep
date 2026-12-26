@@ -1,0 +1,12 @@
+schema_version: 1
+id: fare
+kind: line-graph
+title: Cost of a taxi ride
+x_label: Distance (miles)
+y_label: Fare (dollars)
+y: {min: 0, max: 20, step: 1}
+scale: 16
+label_every: 2
+categories: [0, 1, 2, 3, 4, 5]
+series:
+  - {id: fare, label: Fare, values: [4, 7, 10, 13, 16, 19]}

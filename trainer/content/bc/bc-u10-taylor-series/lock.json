@@ -1,0 +1,42 @@
+{
+ "items": {
+  "bc-u10-taylor-series-s01": {
+   "hash": "c3715c0019cb7138075a7afd296eaa6c0be34af390df48fffd3a0c966015d7ff",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s02": {
+   "hash": "bd746308bca98e835f9969be4e1493f40ae7347320741202ff548ad5a2e31491",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s03": {
+   "hash": "dea45fbab816386cf1b032f6721ff22e77d0e658fb81fad22eb9041d31923d69",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s04": {
+   "hash": "3d5810d3dbeaa750ae724e0c9a42381fd9ab25782c41d5875c363e5f539f2d4d",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s05": {
+   "hash": "cb93ea78198a73a22baa9aad457e8963718e4a52dcc3d094a29982d6d284f1d9",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s06": {
+   "hash": "dbc8ec93d284988b0b1cbb6c217fdb22e53b67ddbc38494b38587e74880e3f0c",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u10-taylor-series",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "5216ebdf4943cddca338909b2df5795439eb4b4a78b9c76e8a4d9479fe1c15d6",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "f5ae8d74a08a2b7777c38551a7e6eabc5278edea84b5f90a7c2dfb86624935d1",
+   "version": 1
+  }
+ }
+}

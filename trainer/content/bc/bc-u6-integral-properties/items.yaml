@@ -1,0 +1,140 @@
+schema_version: 1
+skill: bc-u6-integral-properties
+items:
+- id: bc-u6-integral-properties-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Think of \(\int_{-3}^{3} \sqrt{9 - x^{2}}\,dx\) as an area.
+  - type: paragraph
+    text: What is its value?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{9\pi}{2}'}], feedback: The graph is the upper half of a circle of radius 3.}
+    - {id: b, correct: false, trap: area-sign, content: [{type: math-inline, tex: 9\pi}], feedback: 'This is the whole circle. \(y = \sqrt{9 - x^{2}}\) is only its upper half.'}
+    - {id: c, correct: false, content: [{type: math-inline, tex: 3\pi}], feedback: This is half the circumference. The integral is an area.}
+    - {id: d, correct: false, content: [{type: math-inline, tex: 6\pi}], feedback: 'This is the whole circumference, \(2\pi r\). The integral is the area of the upper half.'}
+  explanation:
+  - type: paragraph
+    text: A half disc of radius 3.
+  - type: math-display
+    tex: \frac{1}{2}\pi \cdot 3^{2} = \frac{9\pi}{2}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_integral_properties:s01'}
+- id: bc-u6-integral-properties-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Use areas to find this integral.
+  - type: math-display
+    tex: \int_{-2}^{4} \left(3 - \left|x\right|\right)\,dx
+  - type: paragraph
+    text: What is its value?
+  answer:
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '9', trap: area-sign, feedback: 'The part below the axis, from 3 to 4, takes away.'}
+    - {value: 17/2, trap: interval-order, feedback: This stops at 3. The interval goes on to 4.}
+    - {value: '28', feedback: This adds \(\int \left|x\right|\) to \(\int 3\). It is subtracted.}
+  explanation:
+  - type: paragraph
+    text: Add the areas above the axis and subtract the area below.
+  - type: math-display
+    tex: 4 + \frac{9}{2} - \frac{1}{2} = 8
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_integral_properties:s02'}
+- id: bc-u6-integral-properties-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = \frac{x^{2} - 4}{x - 2}\) for \(x \ne 2\), and \(f(2) = 10\).
+  - type: paragraph
+    text: Which statement about \(\int_{0}^{3} f(x)\,dx\) is true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'It equals \(\frac{21}{2}\).'}], feedback: 'Away from 2 the function is \(x + 2\), and one point adds no area.'}
+    - {id: b, correct: false, content: [{type: paragraph, text: 'It does not exist, because \(f\) is not continuous at 2.'}], feedback: A single removed or moved point does not stop the integral from existing.}
+    - {id: c, correct: false, trap: constant-term, content: [{type: paragraph, text: 'It equals \(\frac{41}{2}\).'}], feedback: This adds \(f(2) = 10\) to the area. A point has no width.}
+    - {id: d, correct: false, trap: constant-term, content: [{type: paragraph, text: 'It equals \(\frac{9}{2}\).'}], feedback: This integrates \(x\) alone. The quotient is \(x + 2\).}
+  explanation:
+  - type: paragraph
+    text: For \(x \ne 2\), \(f(x) = x + 2\). The value at the single point 2 does not change the integral.
+  - type: math-display
+    tex: \int_{0}^{3} \left(x + 2\right)dx = \frac{21}{2}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_integral_properties:s03'}
+- id: bc-u6-integral-properties-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous and \(\int_{0}^{6} f(x)\,dx = 10\).
+  - type: paragraph
+    text: Which of these cannot be found from this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\int_{0}^{6} f\left(x + 1\right)\,dx'}], feedback: 'This takes \(f\) from 1 to 7, and nothing is known past 6.'}
+    - {id: b, correct: false, trap: interval-order, content: [{type: math-inline, tex: '\int_{1}^{7} f\left(x - 1\right)\,dx'}], feedback: 'Graph and interval move together, so this is 10.'}
+    - {id: c, correct: false, trap: interval-order, content: [{type: math-inline, tex: '\int_{6}^{0} 3 f(x)\,dx'}], feedback: Swapped limits and a constant factor give \(-30\).}
+    - {id: d, correct: false, trap: constant-term, content: [{type: math-inline, tex: '\int_{0}^{6} \left(f(x) + 1\right)\,dx'}], feedback: 'The constant is integrated on its own, giving 16.'}
+  explanation:
+  - type: paragraph
+    text: A shift inside changes which values of \(f\) are used unless the limits move to match.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u6-integral-properties-s05
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous, \(\int_{0}^{3} f(x)\,dx = 5\), and \(f(x + 3) = f(x) + 2\) for every \(x\).
+  - type: paragraph
+    text: What is \(\int_{0}^{6} f(x)\,dx\)?
+  answer:
+    kind: numeric
+    accept:
+    - '16'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '10', feedback: This treats \(f\) as repeating. From 3 to 6 every value is 2 higher.}
+    - {value: '12', trap: constant-term, feedback: The added 2 is integrated over a width of 3.}
+    - {value: '7', trap: constant-term, feedback: This adds only 2 to the first piece. The second piece is \(5 + 6\).}
+    - {value: '11', trap: interval-order, feedback: This is the piece from 3 to 6 alone.}
+  explanation:
+  - type: paragraph
+    text: Over 3 to 6 the function takes the values it took over 0 to 3, each raised by 2.
+  - type: math-display
+    tex: \int_{0}^{6} f(x)\,dx = 5 + \left(5 + 2 \cdot 3\right) = 16
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_integral_properties:s05'}

@@ -1,0 +1,1424 @@
+schema_version: 1
+skill: sat-m-a-03
+items:
+  - id: sat-m-a-03-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A baker has 200 ounces of dough. Each large loaf takes 16 ounces and each small loaf takes 8 ounces. The equation below describes using all of the dough for \(x\) large loaves and \(y\) small loaves.'
+      - {type: math-display, tex: '16x + 8y = 200'}
+      - type: paragraph
+        text: 'What does it mean that the point \((9, 7)\) lies on the graph of this equation?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: '9 large loaves and 7 small loaves use all of the dough.'}], feedback: 'The first number is x, the large loaves, and the second is y, the small loaves.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: '7 large loaves and 9 small loaves use all of the dough.'}], trap: wrong-variable, feedback: 'x counts large loaves and is the first number of the point.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'A large loaf takes 9 ounces and a small loaf takes 7 ounces.'}], trap: wrong-variable, feedback: 'The sizes are 16 and 8, printed in the equation. The point gives numbers of loaves.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: '9 ounces go into large loaves and 7 ounces into small loaves.'}], trap: partial-step, feedback: 'The ounces used are 16 times 9 and 8 times 7. The point itself counts loaves.'}
+    explanation:
+      - type: paragraph
+        text: 'A point on the graph is a pair that makes the equation true: \(16 \cdot 9 + 8 \cdot 7 = 200\). So it is a number of each kind of loaf that uses all the dough.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-03-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/line.svg
+        sha256: e7852917fd7f2c67a7656c7ba51f642c677bbde7299689774fdda9ec63c79bc5
+        alt: 'A straight line in the xy-plane that falls from left to right.'
+        long_description: 'The horizontal axis runs from −2 to 7 and the vertical axis from −2 to 6. A straight line falls from upper left to lower right. It crosses the y-axis at (0, 3) and the x-axis at (4, 0).'
+        caption: 'The graph of a linear equation.'
+      - type: paragraph
+        text: 'Which equation has this graph?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '3x + 4y = 12'}], feedback: 'At x = 0 this gives y = 3, and at y = 0 it gives x = 4, as in the graph.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '4x + 3y = 12'}], trap: wrong-variable, feedback: 'This line crosses the x-axis at 3 and the y-axis at 4, the other way round.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '3x - 4y = 12'}], trap: lost-sign, feedback: 'This line rises from left to right and crosses the y-axis below zero.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '4x + 3y = 9'}], trap: upside-down, feedback: 'This line crosses the y-axis at 3 but has a slope of -4/3, steeper than the graph.'}
+    explanation:
+      - type: paragraph
+        text: 'Test the two crossings. Only \(3x + 4y = 12\) is true at both \((0, 3)\) and \((4, 0)\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s02'}
+  - id: sat-m-a-03-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'In the xy-plane, a line passes through the points \((2, 5)\) and \((6, -3)\).'
+      - type: paragraph
+        text: 'What is the x-coordinate of the point where the line crosses the x-axis?'
+    answer:
+      kind: numeric
+      accept: ['9/2', '4.5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '9', trap: wrong-variable, feedback: 'This is where the line crosses the y-axis. The x-axis is where y is 0.'}
+        - {value: '12', trap: upside-down, feedback: 'The slope is the change in y over the change in x, which is -2, not -1/2.'}
+        - {value: '-9/2', trap: lost-sign, feedback: 'The line falls, and it is still above the x-axis at x = 2, so it crosses to the right of 2.'}
+    explanation:
+      - type: paragraph
+        text: 'The slope is \(-2\): y drops 8 while x gains 4. From \((2, 5)\), y reaches 0 after x gains \(\frac{5}{2}\).'
+      - {type: math-display, tex: 'x = 2 + \frac{5}{2} = \frac{9}{2}'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s03'}
+  - id: sat-m-a-03-s04
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The point \((r, s)\) lies on the graph of \(3x + 2y = 12\) in the xy-plane.'
+      - type: paragraph
+        text: 'Which point must also lie on this graph?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '(r + 2, s - 3)'}], feedback: 'The two changes add 6 to 3x and take 6 from 2y, so the total stays 12.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '(r + 3, s - 2)'}], trap: upside-down, feedback: 'This adds 9 and takes away 4, so the left side becomes 17.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '(r + 2, s + 3)'}], trap: lost-sign, feedback: 'Both changes raise the left side, to 24. On a falling line y drops when x rises.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '(r + 3, s + 2)'}], trap: upside-down, feedback: 'This adds 9 and 4, so the left side becomes 25. The steps are the wrong way round, and y has to drop.'}
+    explanation:
+      - type: paragraph
+        text: 'The slope of the line is \(-\frac{3}{2}\). So every step of 2 to the right goes with a step of 3 down, from any point on it.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s04'}
+  - id: sat-m-a-03-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Lena has only nickels and dimes, worth 230 cents in all. Exactly 14 of the coins are dimes.'
+      - type: paragraph
+        text: 'How many nickels does Lena have?'
+    answer:
+      kind: numeric
+      accept: ['18']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '90', trap: partial-step, feedback: 'This is the number of cents in the nickels. Each nickel is 5 cents, so divide by 5.'}
+        - {value: '16', trap: wrong-variable, feedback: 'This takes the 14 coins to be nickels. They are the dimes, worth 10 cents each.'}
+        - {value: '74', trap: lost-sign, feedback: 'The value of the dimes is part of the 230 cents, so it is subtracted.'}
+    explanation:
+      - type: paragraph
+        text: 'With \(n\) nickels and \(d\) dimes, \(5n + 10d = 230\). Put in \(d = 14\).'
+      - {type: math-display, tex: '5n + 140 = 230'}
+      - {type: math-display, tex: 'n = 18'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s05'}
+  - id: sat-m-a-03-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/turned-line.svg
+        sha256: 7341345bfa97f333e869d8e3072c1c25cc4828ebe0cb603b8388fcee7f626d1e
+        alt: 'A straight line in the xy-plane that rises from left to right.'
+        long_description: 'The horizontal axis runs from −4 to 8 and the vertical axis from −6 to 8. A straight line rises from lower left to upper right through (0, −3) and (4, 3).'
+        caption: 'A line in the xy-plane.'
+      - type: paragraph
+        text: 'The graph of \(4x + ky = 7\), where \(k\) is a constant, is perpendicular to the line shown. What is the value of \(k\)?'
+    answer:
+      kind: numeric
+      accept: ['6']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '-8/3', trap: upside-down, feedback: 'This makes the two lines parallel. A perpendicular line has the slope turned over, with the other sign.'}
+        - {value: '-6', trap: lost-sign, feedback: 'The slope of the graph is -4/k, and it has to be negative here, so k is positive.'}
+        - {value: '3/2', trap: partial-step, feedback: 'This is the slope of the line shown. k belongs to the equation of the other line.'}
+    explanation:
+      - type: paragraph
+        text: 'The line shown rises 6 for 4 across, a slope of \(\frac{3}{2}\). A line perpendicular to it has slope \(-\frac{2}{3}\). The graph of \(4x + ky = 7\) has slope \(-\frac{4}{k}\), so \(\frac{4}{k} = \frac{2}{3}\) and \(k = 6\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_03:s06'}
+  - id: sat-m-a-03-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives three solutions of a linear equation.
+    - type: table
+      columns:
+      - \(x\)
+      - \(y\)
+      rows:
+      - - \(3\)
+        - \(6\)
+      - - \(6\)
+        - \(4\)
+      - - \(9\)
+        - \(2\)
+    - type: paragraph
+      text: Which equation is it?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 2x + 3y = 24
+        feedback: All three rows make it true.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 2x - 3y = 12
+        feedback: Only the row with x = 9 makes this true.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x + 2y = 21
+        feedback: Only the row with x = 3 makes this true.
+        trap: wrong-variable
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x - 2y = 10
+        feedback: Only the row with x = 6 makes this true.
+        trap: wrong-variable
+    explanation:
+    - type: paragraph
+      text: y falls by 2 when x rises by 3, so the slope is -2/3 and 2x + 3y stays the same.
+    - type: math-display
+      tex: 2(3) + 3(6) = 24
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s07
+  - id: sat-m-a-03-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/tickets.svg
+      sha256: f2a193d006b791bf1d60c07dc1b0ffa71ff1622e55657a276b881444e19b445b
+      alt: A straight line segment that falls from the vertical axis to the horizontal axis.
+      long_description: The horizontal axis runs from −1 to 10 and the vertical axis from −1 to 8. A straight line segment starts on the vertical axis, falls through (3, 4) and (6, 2), and ends on the horizontal axis.
+      caption: All pairs of child tickets x and adult tickets y that bring in one fixed amount.
+    - type: paragraph
+      text: A theater sells child tickets and adult tickets. The graph shows the numbers of each that together bring in the same total. An adult ticket costs $12.
+    - type: paragraph
+      text: What is the price, in dollars, of a child ticket?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '18'
+        trap: upside-down
+        feedback: 'The prices are the wrong way round: more child tickets than adult tickets make the total, so a child ticket is cheaper.'
+      - value: '72'
+        trap: partial-step
+        feedback: This is the total in dollars. Divide it by the number of child tickets.
+      - value: '9'
+        trap: wrong-variable
+        feedback: This is the number of child tickets when no adult ticket is sold, not a price.
+    explanation:
+    - type: paragraph
+      text: The line meets the axes at 9 child tickets and at 6 adult tickets, and both bring in the same total.
+    - type: math-display
+      tex: 12 \cdot 6 = 72, \quad \frac{72}{9} = 8
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s08
+  - id: sat-m-a-03-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/two-jobs.svg
+      sha256: a30c1ba8d3dc79b048d5a04434146ec7e9d4125005caea5c59226b73f95e2e8b
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis runs from −2 to 10 and the vertical y-axis from −2 to 14. A straight line falls from upper left to lower right through (0, 12), (4, 6) and (8, 0).
+      caption: All pairs of x hours of tutoring and y hours of lifeguarding that earn one total.
+    - type: paragraph
+      text: Rosa earns $30 for each hour of tutoring and $20 for each hour of lifeguarding.
+    - type: paragraph
+      text: Which statement is shown by the point where the graph meets the x-axis?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Tutoring for 8 hours and not lifeguarding earns that total.
+        feedback: On the x-axis y is 0, so there is no lifeguarding, and x = 8.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Lifeguarding for 8 hours and not tutoring earns that total.
+        feedback: x counts the hours of tutoring. Lifeguarding alone takes the point on the y-axis.
+        trap: wrong-variable
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Each hour of tutoring brings Rosa 8 dollars.
+        feedback: The 8 is a number of hours. The pay for each hour is $30.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Rosa has to work 8 hours in all, however she splits them between the two jobs.
+        feedback: 'The hours of the two jobs do not add to 8: at (4, 6) they add to 10.'
+    explanation:
+    - type: paragraph
+      text: At \((8, 0)\) she tutors 8 hours and lifeguards none, for a total of $240.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s09
+  - id: sat-m-a-03-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/steep.svg
+      sha256: fd179866d3aa1140b17f967c07f302485bdd40cc9899cab4ee6004fb82048555
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis runs from −2 to 6 and the vertical y-axis from −5 to 9. A straight line falls from upper left to lower right through (−2, 8), (0, 5), (2, 2), (4, −1) and (6, −4).
+      caption: A line in the xy-plane.
+    - type: paragraph
+      text: What is the slope of the line shown?
+    answer:
+      kind: numeric
+      accept:
+      - -3/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: -2/3
+        trap: upside-down
+        feedback: This is the change in x over the change in y. Slope is the other way up.
+      - value: 3/2
+        trap: lost-sign
+        feedback: The line falls from left to right, so its slope is negative.
+      - value: '5'
+        feedback: This is where the line crosses the y-axis, not how steep it is.
+    explanation:
+    - type: paragraph
+      text: From \((0, 5)\) to \((2, 2)\), y drops 3 while x gains 2.
+    - type: math-display
+      tex: \frac{-3}{2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s10
+  - id: sat-m-a-03-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, which equation has a graph parallel to the graph of \(y = 4x - 1\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 8x - 2y = 5
+        feedback: Solved for y this is y = 4x - 5/2, with the same slope, 4.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 8x + 2y = 5
+        feedback: Solved for y this is y = -4x + 5/2, with slope -4.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: x - 4y = 8
+        feedback: This line has slope 1/4, the given slope turned over.
+        trap: upside-down
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: x + 4y = 8
+        feedback: This line has slope -1/4, which makes it perpendicular.
+    explanation:
+    - type: paragraph
+      text: 'Parallel lines have equal slopes. From \(8x - 2y = 5\):'
+    - type: math-display
+      tex: y = 4x - \frac{5}{2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s11
+  - id: sat-m-a-03-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which table gives three solutions of \(2x + y = 9\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: table
+          columns:
+          - \(x\)
+          - \(y\)
+          rows:
+          - - \(1\)
+            - \(7\)
+          - - \(3\)
+            - \(3\)
+          - - \(5\)
+            - \(-1\)
+        feedback: Each pair makes 2x + y equal to 9.
+      - id: b
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(x\)
+          - \(y\)
+          rows:
+          - - \(1\)
+            - \(11\)
+          - - \(3\)
+            - \(15\)
+          - - \(5\)
+            - \(19\)
+        feedback: These come from y = 9 + 2x. The 2x is subtracted.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(x\)
+          - \(y\)
+          rows:
+          - - \(1\)
+            - \(4\)
+          - - \(3\)
+            - \(3\)
+          - - \(5\)
+            - \(2\)
+        feedback: 'These solve x + 2y = 9: the 2 belongs to x.'
+        trap: wrong-variable
+      - id: d
+        correct: false
+        content:
+        - type: table
+          columns:
+          - \(x\)
+          - \(y\)
+          rows:
+          - - \(1\)
+            - \(8\)
+          - - \(3\)
+            - \(6\)
+          - - \(5\)
+            - \(4\)
+        feedback: 'These solve x + y = 9: the 2 was left out.'
+        trap: partial-step
+    explanation:
+    - type: math-display
+      tex: y = 9 - 2x
+    - type: paragraph
+      text: So \(x = 1, 3, 5\) give \(y = 7, 3, -1\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s12
+  - id: sat-m-a-03-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/gentle.svg
+      sha256: 2456b040d5f57a3849a47e622f66d6479513f37bcdb9ac7185065af23ba9a916
+      alt: A straight line in the xy-plane that rises.
+      long_description: The horizontal x-axis runs from −2 to 7 and the vertical y-axis from −4 to 4. A straight line rises from lower left to upper right through (0, −2), (3, 0) and (6, 2).
+      caption: A line in the xy-plane.
+    - type: paragraph
+      text: The line shown goes on without end. What is the y-coordinate of the point on it with \(x = 15\)?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '12'
+        trap: lost-sign
+        feedback: The line crosses the y-axis below zero, at -2.
+      - value: '10'
+        trap: partial-step
+        feedback: This leaves out the value at x = 0.
+      - value: 41/2
+        trap: upside-down
+        feedback: 'The slope is 2 over 3: y gains 2 while x gains 3.'
+    explanation:
+    - type: paragraph
+      text: The line has slope \(\frac{2}{3}\) and crosses the y-axis at \(-2\).
+    - type: math-display
+      tex: y = \frac{2}{3}(15) - 2 = 8
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s13
+  - id: sat-m-a-03-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, which equation has a horizontal line through \((4, -7)\) as its graph?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = -7
+        feedback: Every point of a horizontal line has the same y, here -7.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: x = 4
+        feedback: This is the vertical line through the point.
+        trap: wrong-variable
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 4
+        feedback: The y-coordinate of the point is -7. The 4 is its x-coordinate.
+        trap: wrong-variable
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: x = -7
+        feedback: This is a vertical line, and it does not pass through the point.
+        trap: wrong-variable
+    explanation:
+    - type: paragraph
+      text: A horizontal line keeps y fixed.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s14
+  - id: sat-m-a-03-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which equation is equivalent to \(4x - 6y = 18\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = \frac{2}{3}x - 3
+        feedback: Subtract 4x and divide every term by -6.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = \frac{2}{3}x + 3
+        feedback: 18 divided by -6 is -3.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = \frac{3}{2}x - 3
+        feedback: The number beside x is 4 over 6, not 6 over 4.
+        trap: upside-down
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = -\frac{2}{3}x + 3
+        feedback: Dividing by 6 leaves -y on the left. Divide every term by -6, and both signs turn.
+        trap: lost-sign
+    explanation:
+    - type: math-display
+      tex: -6y = -4x + 18
+    - type: math-display
+      tex: y = \frac{2}{3}x - 3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s15
+  - id: sat-m-a-03-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, the graph of \(5x + ky = 30\), where \(k\) is a constant, is parallel to the graph of \(y = \frac{5}{3}x + 1\).
+    - type: paragraph
+      text: What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-3'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        trap: lost-sign
+        feedback: The slope of 5x + ky = 30 is -5/k, with a minus sign.
+      - value: 25/3
+        feedback: This makes the lines perpendicular. Parallel lines have the same slope.
+      - value: 3/5
+        trap: upside-down
+        feedback: This is 1 over the slope given. Set -5/k equal to 5/3.
+    explanation:
+    - type: math-display
+      tex: -\frac{5}{k} = \frac{5}{3}
+    - type: math-display
+      tex: k = -3
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s16
+  - id: sat-m-a-03-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, which of these equations has a graph with no point in the third quadrant, where x and y are both negative?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = -2x + 5
+        feedback: Where x is negative, y is greater than 5, so the two are never negative together.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 3x + 1
+        feedback: 'At x = -1, y is -2: both are negative.'
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = -x - 4
+        feedback: At x = -1, y is -3. A falling line can still pass below the origin.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = 4x - 11
+        feedback: At x = -1, y is -15.
+    explanation:
+    - type: paragraph
+      text: A line stays out of the third quadrant only if y is not negative wherever x is negative. That needs a line that does not rise and that is not below zero at x = 0.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s17
+  - id: sat-m-a-03-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, the graph of \(3x + 4y = 36\) makes a right triangle with the x-axis and the y-axis.
+    - type: paragraph
+      text: The area of a right triangle is half the product of its two shorter sides. What is the area of this triangle?
+    answer:
+      kind: numeric
+      accept:
+      - '54'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '108'
+        trap: partial-step
+        feedback: This is the product of the two sides. The triangle is half of that rectangle.
+      - value: '21'
+        feedback: This adds the two sides. An area multiplies them.
+    explanation:
+    - type: paragraph
+      text: The line meets the axes at \((12, 0)\) and \((0, 9)\).
+    - type: math-display
+      tex: \frac{1}{2}(12)(9) = 54
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s18
+  - id: sat-m-a-03-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The first table gives three points of line \(j\) in the xy-plane, and the second gives three points of line \(k\).
+    - type: table
+      columns:
+      - \(x\)
+      - \(y\) on line \(j\)
+      rows:
+      - - \(0\)
+        - \(5\)
+      - - \(4\)
+        - \(11\)
+      - - \(10\)
+        - \(20\)
+    - type: table
+      columns:
+      - \(x\)
+      - \(y\) on line \(k\)
+      rows:
+      - - \(2\)
+        - \(5\)
+      - - \(6\)
+        - \(11\)
+      - - \(8\)
+        - \(14\)
+    - type: paragraph
+      text: Which statement is true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Lines \(j\) and \(k\) are parallel and do not meet.
+        feedback: Both rise 3 for every 2 to the right, and at x = 2 line j is at 8 while line k is at 5.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Lines \(j\) and \(k\) are the same line.
+        feedback: The slopes agree, but at x = 2 line j is at 8, not 5. Compare a point as well.
+        trap: partial-step
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Lines \(j\) and \(k\) are perpendicular.
+        feedback: Perpendicular slopes have opposite signs, and both of these lines rise.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Lines \(j\) and \(k\) cross at one point but are not perpendicular.
+        feedback: Both tables hold y = 5 and y = 11, but at different values of x, so these are not shared points.
+    explanation:
+    - type: paragraph
+      text: 'Line \(j\) rises 6 for 4 steps and so does line \(k\): both have slope \(\frac{3}{2}\). At \(x = 2\) line \(j\) is at \(5 + 3 = 8\), but line \(k\) is at 5, so the two are parallel.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s19
+  - id: sat-m-a-03-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/cloth.svg
+      sha256: b28e7b739199cd7dcbceea5ab44382021e4e6d6418ede5bff4e77303176530fe
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis, meters of silk, runs from −1 to 8 and the vertical y-axis, meters of cotton, from −2 to 17. A straight line falls through (0, 15), (2, 10), (4, 5) and (6, 0).
+      caption: All pairs of x meters of silk and y meters of cotton that together cost one total.
+    - type: paragraph
+      text: For each additional meter of silk that is bought for the same total, how many fewer meters of cotton can be bought?
+    answer:
+      kind: numeric
+      accept:
+      - 5/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 2/5
+        trap: upside-down
+        feedback: This is how many meters of silk are given up for one more meter of cotton. The change in y goes on top.
+      - value: '5'
+        trap: partial-step
+        feedback: This is the loss for 2 more meters of silk, from (0, 15) to (2, 10). Divide by 2.
+      - value: '15'
+        feedback: This is how many meters of cotton are bought when no silk is.
+    explanation:
+    - type: paragraph
+      text: The line falls 15 while \(x\) grows by 6.
+    - type: math-display
+      tex: \frac{15}{6} = \frac{5}{2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s20
+  - id: sat-m-a-03-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which statement about the graph of \(4x - 5y = 20\) in the xy-plane is true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: It crosses the y-axis at (0, -4).
+        feedback: At x = 0 the equation says -5y = 20.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: It crosses the x-axis at (4, 0).
+        feedback: At y = 0 the equation says 4x = 20, so x = 5.
+        trap: wrong-variable
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: It falls from left to right.
+        feedback: Its slope is 4/5, a positive number, so it rises.
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Its slope is 5/4.
+        feedback: Solved for y the equation has 4/5 beside x.
+        trap: upside-down
+    explanation:
+    - type: math-display
+      tex: y = \frac{4}{5}x - 4
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s21
+  - id: sat-m-a-03-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/crossing.svg
+      sha256: 7f0ed5dff1736dd3b2b16e0258064d3694faf0e9fbf0dadb88154ea3e41eab8d
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis runs from −1 to 7 and the vertical y-axis from −1 to 8. A straight line falls from upper left to lower right through (0, 6), (2, 3) and (4, 0).
+      caption: The graph of ax + by = 12.
+    - type: paragraph
+      text: The graph of \(ax + by = 12\), where \(a\) and \(b\) are constants, is shown. What is the value of \(a + b\)?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '10'
+        trap: wrong-variable
+        feedback: These are the two crossings added. a and b are the numbers beside x and y.
+      - value: 5/12
+        trap: partial-step
+        feedback: This makes the right side 1. It is 12 in this equation.
+    explanation:
+    - type: paragraph
+      text: At \((4, 0)\), \(4a = 12\). At \((0, 6)\), \(6b = 12\).
+    - type: math-display
+      tex: a + b = 3 + 2 = 5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s22
+  - id: sat-m-a-03-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, a line crosses the x-axis at \((p, 0)\) and the y-axis at \((0, q)\), where \(p\) and \(q\) are positive constants.
+    - type: paragraph
+      text: Which equation has this line as its graph?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: qx + py = pq
+        feedback: At y = 0 this gives x = p, and at x = 0 it gives y = q.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: px + qy = pq
+        feedback: At y = 0 this gives x = q, so the crossings are exchanged.
+        trap: wrong-variable
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: px + qy = 1
+        feedback: At y = 0 this gives x = 1/p, not p.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: qx + py = 1
+        feedback: At y = 0 this gives x = 1/q, not p.
+        trap: partial-step
+    explanation:
+    - type: paragraph
+      text: Test both points.
+    - type: math-display
+      tex: q(p) + p(0) = pq, \quad q(0) + p(q) = pq
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s23
+  - id: sat-m-a-03-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/partner.svg
+      sha256: 8542733b74d8280e2bded33f8aad5bd4250d32a0af4caa83e1465a246f08eee0
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis runs from −1 to 7 and the vertical y-axis from −4 to 6. A straight line falls from upper left to lower right through (0, 4), (2, 2), (4, 0) and (6, −2).
+      caption: A line in the xy-plane.
+    - type: paragraph
+      text: A second line passes through \((2, -3)\) and crosses the x-axis at the same point as the line shown.
+    - type: paragraph
+      text: What is the y-coordinate of the point where the second line crosses the y-axis?
+    answer:
+      kind: numeric
+      accept:
+      - '-6'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        trap: lost-sign
+        feedback: The second line rises to the right, so it is below zero at x = 0.
+      - value: '4'
+        trap: wrong-variable
+        feedback: This is where the line shown meets both axes. The second line shares only the x-axis point.
+    explanation:
+    - type: paragraph
+      text: The shared point is \((4, 0)\). The slope from \((2, -3)\) is \(\frac{3}{2}\).
+    - type: math-display
+      tex: y = 0 - \frac{3}{2}(4) = -6
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s24
+  - id: sat-m-a-03-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, the graph of \(kx + (k + 5)y = 4\), where \(k\) is a constant, has slope \(\frac{1}{2}\).
+    - type: paragraph
+      text: What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - -5/3
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '5'
+        trap: lost-sign
+        feedback: The slope is -k over (k + 5), with a minus sign.
+      - value: -10/3
+        trap: upside-down
+        feedback: 'The number beside x goes on top: the slope is -k over (k + 5).'
+      - value: '-1'
+        feedback: This matches the top of the fraction alone, but then k + 5 is 4, not 2. Multiply across instead.
+    explanation:
+    - type: math-display
+      tex: -\frac{k}{k + 5} = \frac{1}{2}
+    - type: math-display
+      tex: -2k = k + 5, \quad k = -\frac{5}{3}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s25
+  - id: sat-m-a-03-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A museum shop sells magnets for $4 each and posters for $7 each. Tess spent exactly $100 and bought at least one of each.
+    - type: paragraph
+      text: How many different pairs of a number of magnets and a number of posters are possible?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4'
+        trap: partial-step
+        feedback: This counts 25 magnets with no poster, but Tess bought at least one of each.
+      - value: '14'
+        feedback: This is the most posters that $100 could buy. The rest has to divide by 4.
+    explanation:
+    - type: paragraph
+      text: The pairs satisfy \(4m + 7p = 100\), so \(100 - 7p\) must be a multiple of 4.
+    - type: paragraph
+      text: 'That happens for \(p = 4, 8, 12\): three pairs.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s26
+  - id: sat-m-a-03-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, a line passes through \((a, b)\), \((a + 6, b - 4)\) and \((0, 5)\), where \(a\) and \(b\) are constants.
+    - type: paragraph
+      text: What is the x-coordinate of the point where the line crosses the x-axis?
+    answer:
+      kind: numeric
+      accept:
+      - 15/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 10/3
+        trap: upside-down
+        feedback: 'The slope is -4 over 6: the change in y goes on top.'
+      - value: -15/2
+        trap: lost-sign
+        feedback: y drops as x grows, so from (0, 5) the line reaches 0 to the right.
+      - value: '5'
+        trap: wrong-variable
+        feedback: This is where the line crosses the y-axis.
+    explanation:
+    - type: paragraph
+      text: The first two points give the slope \(-\frac{4}{6} = -\frac{2}{3}\).
+    - type: math-display
+      tex: 0 = -\frac{2}{3}x + 5, \quad x = \frac{15}{2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s27
+  - id: sat-m-a-03-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/stand.svg
+      sha256: 1fdc3cbbab486769dfea346f9e02821a2b65ff2f434e57d364b704ceb73f5fa9
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis runs from −4 to 14 and the vertical y-axis from −4 to 28. A straight line falls from upper left to lower right through (0, 24), (6, 12) and (12, 0).
+      caption: All pairs of x bowls of noodles and y drinks that bring a stall one total.
+    - type: paragraph
+      text: A drink costs $4 at this stall. Then the price of a bowl goes up by $2, and the total stays the same.
+    - type: paragraph
+      text: At what value of \(x\) does the graph for the new prices meet the x-axis?
+    answer:
+      kind: numeric
+      accept:
+      - '9.6'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '12'
+        trap: partial-step
+        feedback: This is for the old price. A dearer bowl means fewer bowls for the same total.
+      - value: '10'
+        trap: partial-step
+        feedback: This is the new price of a bowl. Divide the total by it.
+      - value: '16'
+        trap: wrong-variable
+        feedback: The $2 is added to the bowl, not to the drink.
+    explanation:
+    - type: paragraph
+      text: 'With no bowls, 24 drinks make the total: \(24 \cdot 4 = 96\). So a bowl cost \(\frac{96}{12} = 8\) dollars.'
+    - type: math-display
+      tex: \frac{96}{8 + 2} = 9.6
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s28
+  - id: sat-m-a-03-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In the xy-plane, line \(p\) is the graph of \(4x + 3y = 12\). Line \(q\) is perpendicular to line \(p\), and the two lines cross on the y-axis.
+    - type: paragraph
+      text: What is the x-coordinate of the point where line \(q\) crosses the x-axis?
+    answer:
+      kind: numeric
+      accept:
+      - -16/3
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 16/3
+        trap: lost-sign
+        feedback: Line q rises from (0, 4), so it was at 0 to the left of the y-axis.
+      - value: '-3'
+        trap: upside-down
+        feedback: 'A perpendicular slope is turned over as well: 3/4, not 4/3.'
+      - value: '3'
+        feedback: This is where line p crosses the x-axis.
+    explanation:
+    - type: paragraph
+      text: 'Line \(p\) has slope \(-\frac{4}{3}\) and crosses the y-axis at 4. So line \(q\) is:'
+    - type: math-display
+      tex: y = \frac{3}{4}x + 4
+    - type: paragraph
+      text: It meets the x-axis at \(x = -\frac{16}{3}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s29
+  - id: sat-m-a-03-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/low.svg
+      sha256: 8f9f2a0d8d768677d9ef75b644471bd30c483555671b364e4be47da51ac67076
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis runs from −8 to 4 and the vertical y-axis from −6 to 3. A straight line falls from upper left to lower right through (−6, 0), (−4, −1), (0, −3) and (4, −5).
+      caption: The graph of ax + by = c.
+    - type: paragraph
+      text: The graph of \(ax + by = c\), where \(a\), \(b\) and \(c\) are nonzero constants, is shown. Which statement must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: ac < 0
+        feedback: The line meets the x-axis at c over a, which is left of zero.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: ab < 0
+        feedback: The line falls, so -a/b is negative and ab is positive.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: bc > 0
+        feedback: The line meets the y-axis at c over b, which is below zero.
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: a = 2b
+        feedback: The slope -a/b is -1/2, so b is twice a.
+        trap: upside-down
+    explanation:
+    - type: paragraph
+      text: The x-intercept is \(\frac{c}{a} = -6\), so \(a\) and \(c\) have opposite signs.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s30
+  - id: sat-m-a-03-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/mirror.svg
+      sha256: ee37e76a5291ca4b6798880778963df0c5fcce1cf29bfc4bbed1d287d47af3e8
+      alt: A straight line in the xy-plane that falls.
+      long_description: The horizontal x-axis runs from −2 to 8 and the vertical y-axis from −2 to 6. A straight line falls from upper left to lower right through (0, 4), (3, 2) and (6, 0).
+      caption: Line m in the xy-plane.
+    - type: paragraph
+      text: Line \(n\) is the mirror image of line \(m\), shown, across the y-axis. Which equation has line \(n\) as its graph?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: -2x + 3y = 12
+        feedback: Across the y-axis, (6, 0) goes to (-6, 0) and (0, 4) stays.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 2x - 3y = 12
+        feedback: This is the mirror image across the x-axis, through (0, -4).
+        trap: wrong-variable
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 2x + 3y = -12
+        feedback: This passes through (0, -4). A mirror across the y-axis leaves (0, 4) where it is.
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 2x + 3y = 12
+        feedback: This is line m itself. Its mirror image rises from left to right.
+    explanation:
+    - type: paragraph
+      text: Line \(n\) passes through \((0, 4)\) and \((-6, 0)\).
+    - type: math-display
+      tex: -2(-6) + 3(0) = 12, \quad -2(0) + 3(4) = 12
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_03:s31

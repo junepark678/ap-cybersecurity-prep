@@ -81,6 +81,8 @@ export_source() {
   git -C "$ROOT" ls-files -z -- app schemas profiles blueprints/calculus-bc/strands.yaml trainer/skills.json NOTICE.md exams/released.yaml exams/fixtures \
     | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
   git -C "$ROOT" rev-parse HEAD > "$CACHE/src/REVISION"
+  # For the version the app shows (app/scripts/app-version.mjs).
+  git -C "$ROOT" log -1 --format='%ct %H' > "$CACHE/src/COMMIT"
   git -C "$ROOT" status --porcelain=v1 --untracked-files=all > "$CACHE/src/CHANGED"
 }
 
@@ -115,7 +117,7 @@ step_web() {
       content+=("trainer/content/$program")
     done
     (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline apcy trainer compile "${only[@]}" -o "$COMPILED_RELEASE/trainer" &&
-      "${UV_BIN:-uv}" run --locked --offline apcy trainer coverage --require-full "${content[@]}") ||
+      "${UV_BIN:-uv}" run --locked --offline apcy trainer coverage --require-release "${content[@]}") ||
       { echo "the desktop release carries the Trainer and needs a complete question bank" >&2; exit 1; }
   fi
   run --network=none "${mounts[@]}" -v "$COMPILED_RELEASE:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh

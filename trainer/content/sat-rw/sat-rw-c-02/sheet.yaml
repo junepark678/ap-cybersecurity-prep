@@ -57,6 +57,99 @@ worked:
       - do: [{type: paragraph, text: "Drop “a claim, an objection”: the text opens with a difficulty, not an opinion."}]
         why: "The wrong kind of opening rules out everything after it."
     answer: [{type: paragraph, text: "A problem, a remedy with a cost, and another remedy where that cost is too high"}]
+more:
+  - level: easy
+    prompt:
+      - type: paragraph
+        text: "To tell whether a melon is ripe, turn it over. The patch where it rested on the ground starts out pale or white. As the fruit ripens, that patch deepens to a creamy yellow."
+      - type: paragraph
+        text: "Which choice best states the main purpose of the text?"
+      - type: paragraph
+        text: "1. To explain why one side of a melon is paler than the rest of it"
+      - type: paragraph
+        text: "2. To give a way of judging from the outside whether a melon is ripe"
+      - type: paragraph
+        text: "3. To argue that shoppers pay too little attention to how melons look"
+      - type: paragraph
+        text: "4. To describe how a melon grows from a flower into a ripe fruit"
+    steps:
+      - do: [{type: paragraph, text: "Read the first sentence: it says what the text is for."}]
+        why: "“To tell whether” announces a method."
+      - do: [{type: paragraph, text: "Name the job in your own words: it shows how to check ripeness."}]
+        why: "Your own verb is the thing to look for in the choices."
+      - do: [{type: paragraph, text: "Test each choice. The pale patch is used as a sign, and its cause is not the subject. No shopper is blamed. Nothing is said about flowers or growth."}]
+        why: "Each wrong choice is about melons, and none is what these sentences do."
+    answer: [{type: paragraph, text: "To give a way of judging from the outside whether a melon is ripe"}]
+  - level: medium
+    prompt:
+      - type: paragraph
+        text: "Visitors often complain that the drawing room of our local museum is too dim. The lamps are kept low on purpose. The colors in its old wallpaper fade a little with every hour of strong light, and none of that fading can ever be undone."
+      - type: paragraph
+        text: "Which choice best describes the function of the sentence beginning “The lamps are kept” in the text as a whole?"
+      - type: paragraph
+        text: "1. It repeats the visitors’ complaint in the museum’s own words."
+      - type: paragraph
+        text: "2. It explains how strong light does damage to old wallpaper."
+      - type: paragraph
+        text: "3. It tells the reader that the dimness is a choice, ahead of the reason for it."
+      - type: paragraph
+        text: "4. It admits that the museum has given its visitors good cause to complain."
+    steps:
+      - do: [{type: paragraph, text: "Read the sentence before: a complaint that the room is dim."}]
+        why: "A sentence usually answers what stands just before it."
+      - do: [{type: paragraph, text: "Read the sentence after: the reason, which is fading."}]
+        why: "Knowing where the explanation is stops you from giving its job to the sentence asked about."
+      - do: [{type: paragraph, text: "Say the job: it answers the complaint by saying the low light is meant."}]
+        why: "The sentence says that the dimness is deliberate and not yet why."
+      - do: [{type: paragraph, text: "Test each choice. The sentence does not repeat the complaint but answers it. The damage is explained one sentence later. Nothing is admitted as a fault."}]
+        why: "The nearest wrong choice describes the neighboring sentence."
+    answer: [{type: paragraph, text: "It tells the reader that the dimness is a choice, ahead of the reason for it."}]
+  - level: hard
+    prompt:
+      - type: paragraph
+        text: "When our town square got bins with heavy lids, the litter that crows used to drag across the paving almost vanished. Some of the crows moved on to the outdoor tables, where they now snatch crusts from plates. The square is still far cleaner than it was. It is not, the café owners would add, any more peaceful."
+      - type: paragraph
+        text: "Which choice best describes the overall structure of the text?"
+      - type: paragraph
+        text: "1. A change and its success are reported, and a side effect then cancels the success."
+      - type: paragraph
+        text: "2. A change is reported, its failure is explained, and a second change is proposed."
+      - type: paragraph
+        text: "3. A change and its success are reported, and two groups then dispute that success."
+      - type: paragraph
+        text: "4. A change and its success are reported, and the success is kept but shown to have a cost."
+    steps:
+      - do: [{type: paragraph, text: "List the moves: new lids, less litter, crows at the tables, still cleaner, not calmer."}]
+        why: "A list of your own lets you test a choice one move at a time."
+      - do: [{type: paragraph, text: "Ask whether the success survives. “Still far cleaner” says that it does."}]
+        why: "This separates a cost from a failure, which is where the closest choices differ."
+      - do: [{type: paragraph, text: "Rule out what never happens. No second change is proposed. The café owners add a complaint and do not dispute that the square is clean."}]
+        why: "A step the text never takes sinks a choice."
+      - do: [{type: paragraph, text: "Keep the choice that holds both the gain and the price."}]
+        why: "“Cancels” goes further than the text does."
+    answer: [{type: paragraph, text: "A change and its success are reported, and the success is kept but shown to have a cost."}]
+  - level: hard
+    prompt:
+      - type: paragraph
+        text: "My sister remembers every birthday in the family and sends each card in good time. I used to call it a gift, something she was born with and I was not. Then I saw the back of her kitchen door, where a calendar hangs, gray with pencil. I am not sure that this leaves me any better excuse than before."
+      - type: paragraph
+        text: "Which choice best states the main purpose of the text?"
+      - type: paragraph
+        text: "1. To praise a sister for a natural gift that the narrator does not share"
+      - type: paragraph
+        text: "2. To admit that what the narrator took for talent is effort that the narrator could also make"
+      - type: paragraph
+        text: "3. To reveal that a sister’s good memory is less impressive than it had seemed"
+      - type: paragraph
+        text: "4. To describe the system by which one family keeps track of its birthdays"
+    steps:
+      - do: [{type: paragraph, text: "Find the turn: “Then I saw.”"}]
+        why: "What comes after a discovery usually changes what came before it."
+      - do: [{type: paragraph, text: "Read the last sentence as closely as the discovery: the narrator has lost an excuse."}]
+        why: "The point of a short personal text often sits in how the writer takes the news."
+      - do: [{type: paragraph, text: "Test each choice. The idea of a gift is the view given up. Nothing runs the sister down: a calendar gray with pencil shows work. One calendar is not the subject."}]
+        why: "The choice has to reach the last sentence, where the narrator turns to their own case."
+    answer: [{type: paragraph, text: "To admit that what the narrator took for talent is effort that the narrator could also make"}]
 traps:
   - id: topic-echo
     wrong: "Picking a choice because it is about the right things, though the text does not do with them what the choice says."

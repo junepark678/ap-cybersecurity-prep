@@ -1,0 +1,9 @@
+schema_version: 1
+id: between
+kind: function-graph
+title: Graphs of two equations
+window: {x: [-2, 7], y: [-2, 7]}
+grid: {step: 1}
+curves:
+  - {id: one, expr: 'x/2+1', domain: [-2, 7]}
+  - {id: two, expr: '5-x', domain: [-2, 7]}

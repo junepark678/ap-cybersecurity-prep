@@ -1,0 +1,107 @@
+schema_version: 1
+skill: bc-u6-improper
+items:
+- id: bc-u6-improper-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student writes \(\int_{-1}^{1} \frac{1}{x^{2}}\,dx = \left[-\frac{1}{x}\right]_{-1}^{1} = -2\).
+  - type: paragraph
+    text: What is wrong?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'The integrand has no value at 0 and grows without bound there, so the integral has to be split at 0.'}], feedback: 'Each piece then needs a limit, and neither limit is finite.'}
+    - {id: b, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'The antiderivative should be \(\frac{1}{x}\), so the value is 2.'}], feedback: '\(-\frac{1}{x}\) is right: its derivative is \(\frac{1}{x^{2}}\). The fault is at \(x = 0\).'}
+    - {id: c, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'The integrand has no value at 0, but a single point does not change an integral, so only the sign is wrong.'}], feedback: 'A single point does no harm when the integrand stays bounded. Here it grows without bound at 0, and neither piece has a finite limit.'}
+    - {id: d, correct: false, trap: ignored-point, content: [{type: paragraph, text: 'Nothing is wrong: the value is negative because the graph is to the left of 0 on part of the interval.'}], feedback: 'A positive integrand cannot give a negative integral. The rule used needs a continuous integrand on \([-1, 1]\).'}
+  explanation:
+  - type: paragraph
+    text: The Fundamental Theorem needs the integrand to be continuous on the whole interval. Here it is not bounded at 0, and \(\int_{0}^{1} \frac{1}{x^{2}}\,dx\) diverges.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u6-improper-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Oil leaks from a tank at \(r(t) = 40e^{-t/5}\) liters per hour, where \(t\) is the time in hours since the leak began.
+  - type: paragraph
+    text: How many liters leak out if the leak goes on at this rate for all later time?
+  answer:
+    kind: numeric
+    accept:
+    - '200'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '8', trap: no-limit, feedback: 'This divides 40 by 5. The antiderivative of \(e^{-t/5}\) multiplies by 5.'}
+    - {value: '40', trap: no-limit, feedback: This is the rate at \(t = 0\). The amount is the integral of the rate.}
+    - {value: '-200', trap: ignored-point, feedback: 'Subtract in the right order: the value at the upper end is the limit 0, and \(-200\) is subtracted from it.'}
+  explanation:
+  - type: math-display
+    tex: \int_{0}^{\infty} 40e^{-t/5}\,dt = \lim_{b \to \infty} 200\left(1 - e^{-b/5}\right) = 200
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_improper:s02'}
+- id: bc-u6-improper-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: For a constant \(p\), \(\int_{1}^{\infty} \frac{1}{x^{p}}\,dx = 4\).
+  - type: paragraph
+    text: What is \(p\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1.25'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '0.75', trap: p-rule, feedback: 'This solves \(\frac{1}{1 - p} = 4\), which belongs to the interval from 0 to 1.'}
+    - {value: '0.25', trap: p-rule, feedback: This is \(p - 1\). Add the 1 back.}
+    - {value: '-3', trap: no-limit, feedback: This takes the value to be \(1 - p\). The antiderivative divides by \(1 - p\).}
+  explanation:
+  - type: paragraph
+    text: The integral is finite only when \(p > 1\), and then
+  - type: math-display
+    tex: \int_{1}^{\infty} x^{-p}\,dx = \frac{1}{p - 1}
+  - type: paragraph
+    text: \(\frac{1}{p - 1} = 4\) gives \(p = 1.25\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_improper:s03'}
+- id: bc-u6-improper-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which describes all values of \(p\) for which both \(\int_{0}^{1} x^{-p}\,dx\) and \(\int_{1}^{\infty} x^{-2p}\,dx\) converge?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{1}{2} < p < 1'}], feedback: The first needs \(p < 1\) and the second needs \(2p > 1\).}
+    - {id: b, correct: false, trap: p-rule, content: [{type: math-inline, tex: 'p > 1'}], feedback: 'This uses the rule for the tail on both. Near 0 the power must stay under 1, so the first needs \(p < 1\).'}
+    - {id: c, correct: false, trap: p-rule, content: [{type: math-inline, tex: 'p < \frac{1}{2}'}], feedback: 'This uses the rule for the point 0 on both. Far out the power must beat 1, so the second needs \(2p > 1\).'}
+    - {id: d, correct: false, trap: p-rule, content: [{type: paragraph, text: There is no such value of \(p\).}], feedback: 'That is so when both integrands are \(x^{-p}\). Here the second has \(x^{-2p}\).'}
+  explanation:
+  - type: paragraph
+    text: Near 0 the power \(x^{-p}\) is integrable when \(p < 1\). Far out, \(x^{-q}\) is integrable when \(q > 1\), and here \(q = 2p\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_improper:s04'}

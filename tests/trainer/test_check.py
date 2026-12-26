@@ -203,6 +203,7 @@ def numeric(accept: str, **changes: Any) -> dict[str, Any]:
         (numeric("3", entry="sat", tolerance="0.001"), "SAT entry rules ignore a tolerance"),
         (numeric("1/3"), "1/3 has no exact decimal form"),
         (numeric("8/3", tolerance="0"), "8/3 has no exact decimal form"),
+        (numeric("2/3", tolerance="0.0001"), "give a tolerance of at least 0.001"),
         (numeric("1/3", tolerance="0.001"), None),
         (numeric("3/8"), None),
         (numeric("1/3", entry="sat"), None),
@@ -513,6 +514,27 @@ def test_a_worked_example_gives_each_choice_its_own_paragraph(tree: Tree) -> Non
     assert "worked[0].prompt[1]: give each choice its own paragraph" in problem
 
 
+def test_more_worked_examples_are_held_to_the_rules_for_the_first_ones(tree: Tree) -> None:
+    tree.items(SAT, [make_item(SAT), make_item(SAT, 2)])
+    value = sheet()
+    example = {"level": "hard", **copy.deepcopy(value["worked"][0])}
+    value["more"] = [example]
+    tree.write(SAT, "sheet.yaml", value)
+    tree.finish(SAT)
+    assert tree.problems(SAT) == []
+    figure = {"type": "figure", "src": "figures/none.svg", "alt": "A line.", "sha256": "0" * 64}
+    for part, block, message in (
+        ("prompt", paragraph("Which word fits? calm / quiet / still"), "its own paragraph"),
+        ("answer", [{**figure, "long_description": "A line rises."}], "none.svg does not exist"),
+        ("answer", [{"type": "math-display", "tex": "\\foo"}], "TeX outside the subset"),
+        ("answer", paragraph("College Board"), "prohibited app mark"),
+        ("level", "harder", "is not one of"),
+    ):
+        tree.write(SAT, "sheet.yaml", {**value, "more": [{**example, part: block}]})
+        problems = tree.problems(SAT)
+        assert any(message in line and "more" in line for line in problems), problems
+
+
 def test_reading_and_writing_balance_and_repeats(tree: Tree) -> None:
     skill = "sat-rw-i-01"
     items = []
@@ -534,7 +556,12 @@ def test_reading_and_writing_balance_and_repeats(tree: Tree) -> None:
 
 @pytest.mark.parametrize(
     ("easy", "medium", "hard", "short"),
-    [(15, 15, 30, None), (15, 15, 45, None), (14, 16, 30, "only 14 items are easy")],
+    [
+        (30, 30, 60, None),
+        (30, 30, 75, None),
+        (29, 31, 60, "only 29 items are easy"),
+        (15, 15, 60, None),  # on its way from the earlier target of 60
+    ],
 )
 def test_a_skill_at_its_target_holds_a_quarter_of_it_at_each_level(
     tree: Tree, easy: int, medium: int, hard: int, short: str | None
@@ -544,6 +571,17 @@ def test_a_skill_at_its_target_holds_a_quarter_of_it_at_each_level(
     tree.items(skill, [make_item(skill, n, difficulty=d) for n, d in enumerate(levels, 1)])
     found = [line for line in check(tree.root, [skill])[1].problems if "items are" in line]
     assert [short in line for line in found] == [True] if short else found == []
+
+
+def test_words_in_context_has_a_target_of_its_own(tree: Tree) -> None:
+    skill = "sat-rw-c-01"
+    levels = ["easy"] * 37 + ["medium"] * 38 + ["hard"] * 75
+    items = [make_item(skill, n, difficulty=d) for n, d in enumerate(levels, 1)]
+    for count, found in ((149, False), (150, True)):
+        tree.items(skill, items[:count])
+        problems = "\n".join(check(tree.root, [skill])[1].problems)
+        message = "only 37 items are easy; a skill with 150 or more needs at least 38 of each"
+        assert (message in problems) is found
 
 
 # -- the near-duplicate rule, against the real mock sources --------------------------------------

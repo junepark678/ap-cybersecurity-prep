@@ -1,0 +1,38 @@
+schema_version: 1
+id: sheet
+kind: geometry
+title: A sheet of cardboard
+scale: 26
+to_scale: false
+points:
+  - {id: A, x: 2, y: 0}
+  - {id: B, x: 10, y: 0}
+  - {id: C, x: 10, y: 2}
+  - {id: D, x: 12, y: 2}
+  - {id: E, x: 12, y: 6}
+  - {id: F, x: 10, y: 6}
+  - {id: G, x: 10, y: 8}
+  - {id: H, x: 2, y: 8}
+  - {id: I, x: 2, y: 6}
+  - {id: J, x: 0, y: 6}
+  - {id: K, x: 0, y: 2}
+  - {id: L, x: 2, y: 2}
+  - {id: P, x: 0, y: 0}
+  - {id: Q, x: 12, y: 0}
+  - {id: R, x: 12, y: 8}
+  - {id: S, x: 0, y: 8}
+segments:
+  - {from: P, to: A, label: "x"}
+  - {from: A, to: B}
+  - {from: B, to: Q, label: "x"}
+  - {from: Q, to: R, label: "14"}
+  - {from: R, to: S, label: "20"}
+  - {from: S, to: P}
+  - {from: A, to: L, style: dashed}
+  - {from: L, to: K, style: dashed}
+  - {from: B, to: C, style: dashed}
+  - {from: C, to: D, style: dashed}
+  - {from: E, to: F, style: dashed}
+  - {from: F, to: G, style: dashed}
+  - {from: H, to: I, style: dashed}
+  - {from: I, to: J, style: dashed}

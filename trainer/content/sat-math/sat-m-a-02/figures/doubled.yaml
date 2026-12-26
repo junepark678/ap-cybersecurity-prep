@@ -1,0 +1,8 @@
+schema_version: 1
+id: doubled
+kind: function-graph
+title: Graph of a line
+window: {x: [-1, 8], y: [-1, 8]}
+grid: {step: 1}
+curves:
+  - {id: line, expr: '(-2/3)*x+6', domain: [-1, 8], label: {text: 'y = f(x)', x: 6, y: 4}}

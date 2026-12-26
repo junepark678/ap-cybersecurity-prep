@@ -90,7 +90,8 @@ const PLAIN_FIELD = { autoComplete: 'off', autoCapitalize: 'off', autoCorrect: '
 /** A number or a few words, typed. The log takes up to 64 characters. */
 export function Entry({ item, answer, value, locked, problem, fieldRef, onType, onEnter }: EntryProps) {
   const id = `${item.id}-answer`;
-  const help = answer.kind === 'short' ? answer.format : answer.entry === 'sat' ? setText.formatSat : setText.formatPlain;
+  const help = answer.kind === 'short' ? answer.format : answer.entry === 'sat' ? setText.formatSat
+    : Number(answer.tolerance) >= 0.001 ? setText.formatPlaces : setText.formatPlain;
   return <form class="TrainerEntry" noValidate onSubmit={event => { event.preventDefault(); onEnter(); }}>
     <label class="TrainerEntry__label" for={id}>{setText.answer}</label>
     <div class="TrainerEntry__line">

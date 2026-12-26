@@ -133,6 +133,11 @@ for (const [width, height] of SIZES) {
     await check(page).click();
     await expect(page.getByText(setText.chooseFirst)).toBeVisible();
     await picture('10-nothing-chosen');
+    await button(page, setText.dontKnow).click();
+    await expect(page.locator('.TrainerVerdict')).toContainText(setText.notKnown);
+    await expect(page.getByText(setText.chooseFirst)).toHaveCount(0);
+    await picture('10-then-not-known');
+    await open(page, appUrl, [CHOICE]);
     await option(page, 'c').click();
     await breakStore(page, 'no-space');
     await check(page).click();
@@ -770,6 +775,21 @@ test('text at twice its size, as a phone’s settings can make it, fits both way
     const ends = await page.evaluate(() => ['.TrainerSet__buttons .TrainerButton--primary', '.TrainerPage__header'].map(at => document.querySelector(at)!.getBoundingClientRect().right));
     expect(ends[0]).toBeLessThanOrEqual(ends[1] + 0.5);
     await shot(`text-200-choice-${width}x${height}`, 'viewport');
+  }
+});
+
+test('the number box says what to give for a decimal that does not end, as its key takes it', async ({ page, appUrl, shot }) => {
+  for (const [name, item, words] of [['plain', NUMERIC, setText.formatPlain], ['places', 'x-fxtrainer-021', setText.formatPlaces], ['sat', SAT, setText.formatSat]] as const) {
+    await page.setViewportSize({ width: 412, height: 915 });
+    await open(page, appUrl, [item]);
+    await expect(field(page)).toHaveAccessibleDescription(words);
+    for (const [width, height, large] of [[360, 800, false], [360, 800, true], [412, 915, false], [412, 915, true], [1440, 900, false]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(on => { document.documentElement.style.fontSize = on ? '200%' : ''; }, large);
+      await page.getByText(words).evaluate(element => element.scrollIntoView({ block: 'center' }));
+      await expectFits(page);
+      await shot(`number-${name}-${width}x${height}${large ? '-large' : ''}`, 'viewport');
+    }
   }
 });
 

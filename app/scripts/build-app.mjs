@@ -1,10 +1,12 @@
 import { shellHtml } from './shell-html.ts';
+import { appVersion } from './app-version.mjs';
 import { checkFonts, readManifest } from './fonts.mjs';
 import { execFileSync } from 'node:child_process';
 import { copyFile, cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import { basename, dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
+import { rustStd, writeLicences } from './licences.mjs';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
 import { bankSizes, FIXTURE_BANK, readBank, RELEASE_PROGRAMS, writeBank } from './trainer-packs.mjs';
 
@@ -33,6 +35,8 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     const sizes = bankSizes(bank);
     console.log(`build: Trainer bank ${sizes.packs} packs, ${sizes.raw} bytes, largest pack ${sizes.pack}, index ${sizes.index}, ${sizes.embedded} compressed`);
   }
+  // The licences of what an APK holds beside this page, from scripts/android/apk-licences.mjs.
+  if (release && trainerOnly && !process.env.APCY_APK_LICENCES) throw new Error('a Trainer-only release goes into an APK and needs the licences of its other parts: APCY_APK_LICENCES');
   if (trainerOnly) return buildTrainer({ release, releasePrograms, bank, fonts, dist });
   if (release) execFileSync(process.execPath, [resolve(import.meta.dirname, 'calculator-qualification-budget.mjs')], {
     cwd: resolve(import.meta.dirname, '..'), stdio: 'inherit',
@@ -60,6 +64,7 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
   await writeFile(htmlPath, indexHtml);
 
   define.__APCY_RELEASE__ = JSON.stringify(release);
+  define.__APCY_VERSION__ = JSON.stringify(appVersion(release));
   const bundle = bundler(dist, define, release);
   await copyFonts(fonts, dist);
   if (bank) await writeBank(bank, resolve(dist, 'trainer'));
@@ -199,6 +204,7 @@ async function writeNotices(dist, release) {
   const { existsSync, realpathSync } = await import('node:fs');
   const visited = new Set();
   const notices = [];
+  const web = [], fonts = [];
   // Found by directory rather than by `require.resolve('<name>/package.json')`: packages with an `exports` map that
   // leaves out ./package.json (the ProseMirror packages) refuse that subpath.
   function packageJsonOf(packageName, from) {
@@ -221,22 +227,34 @@ async function writeNotices(dist, release) {
     if (!allowedLicences.has(license)) throw new Error(`Unapproved runtime licence for ${metadata.name}: ${license || 'missing'}`);
     const licenseFile = (await readdir(packageDir)).find((name) => (elected ? name === 'LICENSE-MIT' : /^(licen[cs]e|copying)(\.|$)/i.test(name)));
     if (!licenseFile) throw new Error(`Missing licence text for ${metadata.name}`);
-    notices.push(`\n${metadata.name} ${metadata.version} (${license})\n${'='.repeat(metadata.name.length + String(metadata.version).length + license.length + 5)}\n${await readFile(resolve(packageDir, licenseFile), 'utf8')}`);
+    const text = await readFile(resolve(packageDir, licenseFile), 'utf8');
+    notices.push(`\n${metadata.name} ${metadata.version} (${license})\n${'='.repeat(metadata.name.length + String(metadata.version).length + license.length + 5)}\n${text}`);
+    web.push({ name: metadata.name, version: metadata.version, licence: license, texts: [text] });
     for (const dependency of Object.keys(metadata.dependencies ?? {}).sort()) await collectNotice(dependency, packageFile);
   }
   for (const dependency of Object.keys(JSON.parse(await readFile('package.json', 'utf8')).dependencies).sort()) await collectNotice(dependency);
   // The vendored fonts travel as dist/fonts/<family>/ with their licence file; their notices are repeated here.
   for (const family of Object.values(readManifest().manifest.roles)) {
     const heading = `${family.family}, from ${family.source.package} ${family.source.version} (${family.licence}), fonts/${family.directory}/`;
-    notices.push(`\n${heading}\n${'='.repeat(heading.length)}\n${await readFile(resolve('src/assets/fonts', family.directory, family.licenceFile), 'utf8')}`);
+    const text = await readFile(resolve('src/assets/fonts', family.directory, family.licenceFile), 'utf8');
+    notices.push(`\n${heading}\n${'='.repeat(heading.length)}\n${text}`);
+    fonts.push({ name: family.family, version: family.source.version, licence: family.licence, texts: [text] });
   }
+  // Both programs link the Rust standard library, which the lists of crates leave out.
+  const std = await rustStd();
+  const stdHeading = `${std.name} ${std.version} (${std.licence})`;
+  notices.push(`\n${stdHeading}\n${'='.repeat(stdHeading.length)}\n${std.texts.join('\n')}`);
   if (release && process.env.APCY_RUST_NOTICES) {
     const rust = await readFile(process.env.APCY_RUST_NOTICES, 'utf8');
     if (!rust.trim()) throw new Error('Empty Rust notices');
     notices.push(rust);
   }
-  const noticeText = `Third-party software included in app.js.\n${notices.join('\n')}`;
+  const noticeText = `Third-party software in this program.\n${notices.join('\n')}`;
   await writeFile(resolve(dist, 'THIRD-PARTY-LICENSES.txt'), noticeText);
+  // The same for the Trainer's Licences page, package by package, with what an APK holds besides.
+  const shell = process.env.APCY_APK_LICENCES ? JSON.parse(await readFile(process.env.APCY_APK_LICENCES, 'utf8')) : [];
+  const crates = shell.find(({ id }) => id === 'rust')?.packages ?? [];
+  await writeLicences(dist, [{ id: 'web', packages: web }, { id: 'fonts', packages: fonts }, { id: 'rust', packages: [std, ...crates] }, ...shell.filter(({ id }) => id !== 'rust')]);
   return noticeText;
 }
 
@@ -276,7 +294,7 @@ async function buildTrainer({ release, releasePrograms, bank, fonts, dist }) {
     onLoad({ filter: /[\\/]content[\\/]generated[\\/]validators\.js$/ },
       async () => ({ contents: await generateValidators(name => name.startsWith('validateTrainer')), loader: 'js' }));
   } };
-  const main = await bundler(dist, { __APCY_RELEASE__: JSON.stringify(release) }, true, [trainerValidators])('src/main-trainer.tsx', 'app.js');
+  const main = await bundler(dist, { __APCY_RELEASE__: JSON.stringify(release), __APCY_VERSION__: JSON.stringify(appVersion(release)) }, true, [trainerValidators])('src/main-trainer.tsx', 'app.js');
   // What is left in the bundle after tree shaking: nothing of the exam engine, its storage or its screens.
   for (const output of Object.values(main.metafile.outputs)) {
     for (const [name, { bytesInOutput }] of Object.entries(output.inputs)) {

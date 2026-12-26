@@ -8,6 +8,8 @@ export interface SyncControl {
   /** What the system calls the folder that is or will be chosen, and what lies one level down in it. */
   label: string;
   nested: string | null;
+  /** Whether the folder holds Syncthing's marker. */
+  marker: boolean;
   /** What the folder chooser gives. With `wait` it stays open until `settle` is called. */
   chooser: 'picked' | 'cancelled' | 'refuse' | 'wait';
   chooserOpen: number;

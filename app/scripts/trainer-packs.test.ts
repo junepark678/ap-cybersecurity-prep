@@ -66,13 +66,16 @@ const environment = (more: Record<string, string> = {}) => ({ ...process.env, AP
 function node(code: string, more?: Record<string, string>) {
   return spawnSync(process.execPath, ['--input-type=module', '-e', code], { cwd: app, encoding: 'utf8', env: environment(more) });
 }
+/** What scripts/android/apk-licences.mjs writes, made up. */
+const APK_LICENCES = join(temporary, 'apk-licences.json');
+put(APK_LICENCES, JSON.stringify([{ id: 'rust', packages: [{ name: 'a-crate', version: '1.0.0', licence: 'MIT', texts: ['A text.'] }] }]));
 /** The real builder. No exam is loaded for the Trainer alone, and a refusal comes before any is. */
 function release(root: string | undefined, output: string,
   { of = programs, trainerOnly = true, env }: { of?: string[]; trainerOnly?: boolean; env?: Record<string, string> } = {}) {
   return node(`import { buildApp } from './scripts/build-app.mjs';
     await buildApp({ release: true, trainerOnly: ${trainerOnly}, releasePrograms: ${JSON.stringify(of)},
       releaseTrainerRoot: ${JSON.stringify(root)}, output: ${JSON.stringify(output)},
-      loadExams: () => { throw new Error('exams were loaded'); } });`, env);
+      loadExams: () => { throw new Error('exams were loaded'); } });`, { APCY_APK_LICENCES: APK_LICENCES, ...env });
 }
 const check = (...args: string[]) =>
   spawnSync(process.execPath, [join(app, 'scripts/check-release-content.mjs'), ...args], { encoding: 'utf8' });
@@ -96,7 +99,7 @@ const development = (dist: string, more: Record<string, string> = {}) => spawnSy
 function expectNoMockContent(dist: string) {
   const names = list(dist);
   expect(names.filter(name => !name.startsWith('fonts/') && !name.startsWith('trainer/')))
-    .toEqual(['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'index.html']);
+    .toEqual(['THIRD-PARTY-LICENSES.txt', 'app.css', 'app.js', 'index.html', 'licences/index.js', 'licences/texts.js']);
   const ids = mockIds();
   for (const prefix of ['exam-1-q', 'bc-1-mcq-a-q', 'sat-1-m1-q']) expect([...ids].some(id => id.startsWith(prefix))).toBe(true);
   expect(ids.size).toBeGreaterThan(1000);
@@ -138,7 +141,7 @@ it('gives APCY_TRAINER_BANK no say in a release', () => {
 
 it('names the finished programs to the AppImage pipeline, each with content for all of its skills', () => {
   const run = spawnSync(process.execPath, ['scripts/trainer-packs.mjs', '--release-programs'], { cwd: app, encoding: 'utf8' });
-  expect(run.stdout).toBe('cy sat-rw\n');
+  expect(run.stdout).toBe('cy sat-rw sat-math\n');
   const lacking = skills.filter(({ id, program }) => RELEASE_PROGRAMS.includes(program) && !existsSync(join(repo, 'trainer/content', program, id)));
   expect(lacking).toEqual([]);
 });
@@ -158,6 +161,9 @@ it('releases the Trainer alone only with all the group packs, and checks the fin
   const run = release(bank('complete'), dist);
   expect(run.status, run.stderr).toBe(0);
   expect(run.stdout).toContain('Trainer bank 23 packs');
+  expect(readFileSync(join(dist, 'licences/index.js'), 'utf8')).toContain('{"name":"a-crate","version":"1.0.0","licence":"MIT","texts":');
+  // The version in the page names the commit.
+  expect(readFileSync(join(dist, 'app.js'), 'utf8')).toMatch(/0\.1\.0-\d+ \([0-9a-f]{7}\)/);
   expect(list(join(dist, 'trainer/packs'))).toHaveLength(23);
   expectNoMockContent(dist);
 

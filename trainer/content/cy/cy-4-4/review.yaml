@@ -128,3 +128,260 @@ reviews:
   agrees: true
   note: 'level: medium'
   ruling: null
+- item: cy-4-4-s13
+  rev: 1
+  hash: dd519f6c37f4e90e1095f98bf50e218a2db6d894efc1b4912d18d1d5c55dc67a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; reduced battery life leaves the laptops dead before the 5 p.m. rounds finish, costing
+    working time.'
+  ruling: null
+- item: cy-4-4-s15
+  rev: 1
+  hash: 37ea9e6987790f6ccd92194f760f66812a5e46524bf6f8dcf50abb952decf3ed
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; the sign-in task ran at 10:12:11 and quarantine happened later, so investigate changes
+    made before it was stopped.'
+  ruling: null
+- item: cy-4-4-s32
+  rev: 1
+  hash: a37470d13ea141290b3bf80b774d08a230609ef73864f0d48fce2a7b98c2c1b2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the known trojan was quarantined as saved before anyone opened it, so it did not
+    run; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s37
+  rev: 1
+  hash: ec6a5a36ee7f4d8d94015436dd4000434268c1a81d40938d553a0d829f0bab37
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; report 2 has an open session now, matching the rule''s priority; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s39
+  rev: 1
+  hash: 83b38753a06ae1b22d7dc11c271bc445a99000cb45bee3829948c8ae2bb17638
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; changing mferrer''s password does not remove the separate admin desk2 account the
+    intruder added, and remote sign-in remains open.'
+  ruling: null
+- item: cy-4-4-s41
+  rev: 1
+  hash: be33e6ac5ab39e226c38b70c0fef28b54ba9fdf6eb3fa119dd03adfc44809b7b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; the unfamiliar address had a successful sign-in and password change before mzhang''s
+    office sign-in failures and lockout.'
+  ruling: null
+- item: cy-4-4-s42
+  rev: 1
+  hash: 136a9777ded886cb708337be3e7fb1948c6ade8e504f7fa2f4e654063b1eb575
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; marking the known backup job as expected stops the repeated false alert while retaining
+    anomaly detection for other activity.'
+  ruling: null
+- item: cy-4-4-s14
+  rev: 1
+  hash: 6adeec5c8e77b6ca004bf7bfc378626abda574e5d79a6b92c19dbb59aca45e1a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; a seven-day log cannot retain an entry from around the 3rd by the 15th; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-4-s16
+  rev: 1
+  hash: b56ff1b4e4c041d18e823a48a33f998c2679b86550d60ff378c134ae19a80587
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the successful sign-in followed one failure at the user’s usual desk and time;
+    no unclear wording.'
+  ruling: null
+- item: cy-4-4-s19
+  rev: 1
+  hash: 5fd1df7c6fdd8bfa7488ed7685aa393184c4c754563da46ed5452239a796bb9e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; successful sign-ins are omitted, so one successful guess could explain the silence;
+    no unclear wording.'
+  ruling: null
+- item: cy-4-4-s22
+  rev: 1
+  hash: 47aae7a848e5d6557f20ba6d447da1a3cc550596ff9f489fc087bdf28418f551
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; repeated failures come from the user’s known phone, which still may hold yesterday’s
+    password; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s23
+  rev: 1
+  hash: fe95c672c0343a873a0eebb09b1c8bf6bd5a4919730b0bcb03ce663b474bdfbe
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the job’s stated reads, disk copy and help-desk report do not explain sending
+    to .73; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s27
+  rev: 1
+  hash: f89fdee6b1ddec2a9be006529fdb9c9642b76772e9ea6d563988f8e48d0972b4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; a shared time source keeps all three computers synchronized as clocks drift; no
+    unclear wording.'
+  ruling: null
+- item: cy-4-4-s30
+  rev: 1
+  hash: 106e0e8f2d905eb3fe26f72c0aa73f3ac97f430cb3d751345feb0e9362f4ac16
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the 02:00 connection matches the configured hourly run and named server; no unclear
+    wording.'
+  ruling: null
+- item: cy-4-4-s33
+  rev: 1
+  hash: 09d6fab4e10499f6f301fabc731c08d557a3251fa75afdbb68c65ff6c5b89e33
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; check accepted sign-ins on the 30 targeted accounts across all sources because the
+    sender changed address; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s34
+  rev: 1
+  hash: ff116c2af9e476cac69bf714291803addf861b5c39d8aa29d403f4f525f81927
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; changing bytes can defeat a content-pattern match; no unclear wording.'
+  ruling: null
+- item: cy-4-4-s36
+  rev: 1
+  hash: d789bfea60ea9117334b8ead3ce518ea9a67b6df17bd669c6f71e3710b4da88a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the file server access log records requests and whether they were allowed; no
+    unclear wording.'
+  ruling: null
+- item: cy-4-4-s11
+  rev: 1
+  hash: c87b13bc1c6035287777274c05aa4b7ae8e0e6372e6d6d7478ab95799ddeb598
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; the remote desktop enablement was not covered by the ticket or update; wording is
+    clear.'
+  ruling: null
+- item: cy-4-4-s12
+  rev: 1
+  hash: 595c64814836d4fc947ed94ff98f9b250accb149b1ebce178665170546e14572
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; an unconfigured nightly database copy to a shared folder is unexplained activity
+    suggesting access; wording is clear.'
+  ruling: null
+- item: cy-4-4-s18
+  rev: 1
+  hash: 9ad9b1f0362c1caf48510b153bf988389a6ae53c30934e8a2e73b441867f37f6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the installed updates that night can establish whether an update coincided with
+    the stop; wording is clear.'
+  ruling: null
+- item: cy-4-4-s20
+  rev: 1
+  hash: 89a4d649a1b0634e6a541c819f648c80ff34c52b71fce67d5ba878b09c6d9e0f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; behavior departing from a learned baseline is anomaly-based detection; wording is
+    clear.'
+  ruling: null
+- item: cy-4-4-s21
+  rev: 1
+  hash: e7f49d275d31d7401162a80c2da0fa93eebd50b7121e67ea8b8a86aa73104ed6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the strain appeared after the month''s signature refresh and can evade the stale
+    list; wording is clear.'
+  ruling: null
+- item: cy-4-4-s24
+  rev: 1
+  hash: 71d78dd6b0e7cc2dc8afead8984b247116de5512505ed6638d18f2696da6e260
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the scan finishes five hours before sales and no other overnight job competes for
+    resources; wording is clear.'
+  ruling: null
+- item: cy-4-4-s28
+  rev: 1
+  hash: 757bd3588397663adabfd397f82657f5810605ff6f13745191ae7fc74e500912
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the legitimate shop script was incorrectly quarantined as malware; wording is clear.'
+  ruling: null
+- item: cy-4-4-s31
+  rev: 1
+  hash: 87c82a28a796aa81f22f30f712818afc4af1af4e843f98354e2d9f449480cf7b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; learning only while the shop is shut gives the detector an unrepresentative baseline;
+    wording is clear.'
+  ruling: null
+- item: cy-4-4-s40
+  rev: 1
+  hash: 95614a2de2be2391ed1257c3c5e612789512ce269463c5719b00419d1bb3417f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; copy the logs before wiping, then isolate the computer before cleanup and restore;
+    wording is clear.'
+  ruling: null

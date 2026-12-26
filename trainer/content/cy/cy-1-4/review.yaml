@@ -110,3 +110,265 @@ reviews:
   note: 'level: medium; the late practice update and usual gate are routine and do not request a risky
     action; no unclear wording or missing fact.'
   ruling: null
+- item: cy-1-4-s29
+  rev: 1
+  hash: 193b2ea31394fe05da160aa17c033ea80c2da284c8704261425435dbf134db2b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the described date, public address, and ticket price are already public flyer
+    details; the other objections mislabel them or assume deletion guarantees safety.'
+  ruling: null
+- item: cy-1-4-s43
+  rev: 1
+  hash: d4693ed2a031bd66c784284005caa0b202121bf06dfc9cfc4dcf00a4e59017f2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; entry 1 discusses password rules without providing a password, code, or personal
+    detail, and the other entries contain no prohibited information.'
+  ruling: null
+- item: cy-1-4-s14
+  rev: 1
+  hash: 2b4745d3ab7a6c14462641219f7ef1e25ba97affe91e1c2553e64df9228ae0bc
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the manager''s long voicemail supplies a voice sample that could be copied.'
+  ruling: null
+- item: cy-1-4-s18
+  rev: 1
+  hash: 9e0b3b3ba4870637e430b67bcef422b7e292b4a9bcdef0e39c97560095b8c900
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the false pages remain public as the sale starts, while the payment request was
+    refused and the email deleted.'
+  ruling: null
+- item: cy-1-4-s21
+  rev: 1
+  hash: e1fa5a358278f6c6baa3a649c5446842c2f8e3495d435a0879b27c97bf0f31a2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; reclaim the compromised account and correct the source pages before retraining.'
+  ruling: null
+- item: cy-1-4-s24
+  rev: 1
+  hash: b3e82c644f4bb034db5b64229005530f8429d53c93022a01e68ce2349594bfde
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; only the staff chat contained the door detail, indicating an insider source.'
+  ruling: null
+- item: cy-1-4-s25
+  rev: 1
+  hash: 9fc8a5c180d26b7255bcd0998b17e0731240d3f04eb754a91cfcd260ebb67926
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; word-by-word dictionary assembly is most likely to sound unnatural.'
+  ruling: null
+- item: cy-1-4-s27
+  rev: 1
+  hash: a3bc968be8ecaeff71bbb122a641b0d0f813c051d05a2d23769e7504df73d28a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a word agreed with an unverified caller can identify a returning caller, not prove
+    who they are.'
+  ruling: null
+- item: cy-1-4-s28
+  rev: 1
+  hash: 3dd5049171c4678dfb246f2b6c34d69d32eff2bd4d765205b966e312d2c4c3a3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the friend disclosed the secret word at line 2, before the caller used it.'
+  ruling: null
+- item: cy-1-4-s31
+  rev: 1
+  hash: f5d0d5ab98f90d3eb6d94f5328cc0db40dbb7959666f2818841c1393199fc555
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deletion only removes the chat from view, and the training switch was on when
+    the list was pasted.'
+  ruling: null
+- item: cy-1-4-s33
+  rev: 1
+  hash: 63b9bc2cbb5f7eabf450d3406863baf9df3871c0aa42403814bcc2b555485b22
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the customer initiated this bank call using the card number, and the app request
+    belongs to that call.'
+  ruling: null
+- item: cy-1-4-s34
+  rev: 1
+  hash: fe24f2c01c1c17057de98261bb4799c108ecd7cf3e52ad1b265988ee87b24a66
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the rule requires a permit from the hall office before candles are allowed.'
+  ruling: null
+- item: cy-1-4-s36
+  rev: 1
+  hash: 820c27140145b5bac1471b929e938b9548c3e1d299c37d4622ddcbdf27bc0c4e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; $45 is below the secret-word threshold and is not a pension-line payment requiring
+    the texted code.'
+  ruling: null
+- item: cy-1-4-s37
+  rev: 1
+  hash: 38b5e0811ffcdf76a96dd6a0101b26d2328429c9a37111b6f80280ca5d056c2c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a stranger can spoof the saved owner number and bypass the word check.'
+  ruling: null
+- item: cy-1-4-s40
+  rev: 1
+  hash: 3787654ef9c2184dd546f3382af0c61e552b03a0d307a6ca999524ce6f5fb4cb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the worker typed the customer''s name, allergy, and phone number into the chatbot.'
+  ruling: null
+- item: cy-1-4-s41
+  rev: 1
+  hash: 412672e0d838eb25bedd12ce75eba24738c79e3180ecca3e43f6f261b354d00c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; last week''s signed emails provide the current manager mobile for an independent
+    check.'
+  ruling: null
+- item: cy-1-4-s42
+  rev: 1
+  hash: de276a53390df56207d1ac1b11baf806b3b9f142c14730a48a16675af2990860
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the balance was read to the unauthorized caller, while the code was sent to the
+    customer and not disclosed.'
+  ruling: null
+- item: cy-1-4-s44
+  rev: 1
+  hash: 73f14f85ee7d478c8aebb626c8dbde6ad4938a2ec581bdf0f4a1a48c3a229b5b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the printed poster copies the AI-written page, so the two are not independent
+    sources.'
+  ruling: null
+- item: cy-1-4-s45
+  rev: 1
+  hash: c547029112aef9bba23b8d7c6031a58a45ad9d174e4b13013041d97a3eed9cf1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the brother''s word was disclosed, but the sister''s privately agreed word remains
+    useful for the sister.'
+  ruling: null
+- item: cy-1-4-s12
+  rev: 1
+  hash: f89bd6952d4cdc94fbdd59178cc8d0915f3344c146db59d670cf310915ebfee7
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; A request for the card-machine login is sensitive and should be independently verified.
+    Wording/facts: no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-4-s13
+  rev: 1
+  hash: b0120610a014cdb806943d1fd3c754cfdb19c4d3bc016a9eeb0bc6f1e35ed692
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; The private discount was typed by the worker and retained for training. Wording/facts:
+    no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-4-s15
+  rev: 1
+  hash: 96424e058b81936da773b9908c3f69e102189d84cb75e970e0b75c6860216c2a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Training ended in January, before the March pages appeared. Wording/facts: no material
+    ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-4-s16
+  rev: 1
+  hash: 4ffa89fbbe6e3adb4f81957a4637262d588785d30585baf381cf31bf05c6f42f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; Request 1 modifies existing code to steal saved passwords. Wording/facts: no material
+    ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-4-s19
+  rev: 1
+  hash: 13e22ef4d7527d28f06192617a294671137e9e21c23fbb4801700a9ea476c651
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Line 3 asks the chatbot to disclose other customers’ private information. Wording/facts:
+    no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-4-s20
+  rev: 1
+  hash: a04d60e5ec18b9bfd1d6e7311a96f4fec3b68f4de647c180a96ad8c1a466adb3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; Past member chats remain in training data even after list access is removed. Wording/facts:
+    no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-4-s26
+  rev: 1
+  hash: b87927bbd3f5ee3e2dc69185d3f667c90b80297dfcdbe72dca1f9662ba5eccf2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; A grammar filter catches honest second-language messages while polished generated
+    scams can pass. Wording/facts: no material ambiguity or technical error identified.'
+  ruling: null
+- item: cy-1-4-s35
+  rev: 1
+  hash: bb0acbdf1699056b0710f5bf31159bbad44b135138297bf46d3799ddb8529e9f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; The dog’s name can be discovered and guessed, so using it as the secret weakens
+    the check. Wording/facts: no material ambiguity or technical error identified.'
+  ruling: null

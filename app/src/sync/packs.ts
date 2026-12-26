@@ -8,16 +8,20 @@ import { codeOf } from './scan';
 
 export const PACK_BYTES = 1_000_000;
 export const MOST_PACKS = 20;
-/** How old a file that does not parse must be to be listed. A younger one is taken to be still arriving. */
+/** How old a file that does not parse must be to be refused. A younger one is taken to be still arriving. */
 export const UNFINISHED = 10 * 60_000;
 
 export type PackReading = { pack: TrainerPack } | { refused: string } | 'unfinished';
 /** `size`: over 1 MB. `count`: 20 others come before it. `unfinished`: cut short. `unreadable`: the folder gave no text. */
 export type WhyNot = 'size' | 'count' | 'unfinished' | 'unreadable' | { reason: string };
-export type ShelfPack = { name: string; pack: TrainerPack; refused?: undefined } | { name: string; pack?: undefined; refused: WhyNot };
+export type ShelfPack = { name: string } & (
+  | { pack: TrainerPack; refused?: undefined; arriving?: undefined }
+  | { pack?: undefined; refused: WhyNot; arriving?: undefined }
+  /** Cut short, and young enough that the rest may be on its way. */
+  | { pack?: undefined; refused?: undefined; arriving: true });
 
 export interface Shelf {
-  /** By name. A file that is still arriving is not here, unless an earlier version of it is. */
+  /** By name. While a new version of a file is still arriving, the earlier one stands here. */
   readonly list: readonly ShelfPack[];
   /** Resolves, to true, once the folder's packs have been taken up, or there is known to be no folder. */
   readonly looked: Promise<true>;
@@ -50,7 +54,7 @@ export function createShelf({ check, clock }: { check: (name: string, text: stri
   const looked = new Promise<true>(resolve => { done = () => resolve(true); });
 
   const same = (a: ShelfPack, b: ShelfPack): boolean =>
-    a.name === b.name && a.pack === b.pack && JSON.stringify(a.refused) === JSON.stringify(b.refused);
+    a.name === b.name && a.pack === b.pack && a.arriving === b.arriving && JSON.stringify(a.refused) === JSON.stringify(b.refused);
   function show(next: readonly ShelfPack[]): void {
     if (next.length === list.length && next.every((pack, i) => same(pack, list[i]))) return;
     list = next;
@@ -101,7 +105,8 @@ export function createShelf({ check, clock }: { check: (name: string, text: stri
         if (reading === 'unreadable') found.push({ name, refused: 'unreadable' });
         else if (reading === 'unfinished') {
           if (clock() - entry.mtime >= UNFINISHED) found.push({ name, refused: 'unfinished' });
-          else pack = now.last;
+          else if (now.last) pack = now.last;
+          else found.push({ name, arriving: true });
         } else if ('refused' in reading) found.push({ name, refused: { reason: reading.refused } });
         else pack = reading.pack;
         if (pack) {

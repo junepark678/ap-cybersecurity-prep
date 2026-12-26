@@ -1,0 +1,8 @@
+schema_version: 1
+id: parabola
+kind: function-graph
+title: Graph of a parabola
+window: {x: [-2, 8], y: [-4, 8]}
+grid: {step: 1}
+curves:
+  - {id: curve, expr: 'x^2-6*x+7', domain: [0, 6]}

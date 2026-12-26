@@ -21,10 +21,10 @@ try {
   } : undefined;
   const releaseTrainerRoot = release ? () => {
     const destination = join(temporary, 'trainer');
-    // Only the finished programs are compiled, and each must meet its content targets.
+    // Only the finished programs are compiled, and each skill must hold what a release needs.
     for (const args of [
       ['compile', ...RELEASE_PROGRAMS.flatMap(program => ['--program', program]), '-o', destination],
-      ['coverage', '--require-full', ...RELEASE_PROGRAMS.map(program => `trainer/content/${program}`)],
+      ['coverage', '--require-release', ...RELEASE_PROGRAMS.map(program => `trainer/content/${program}`)],
     ]) {
       try {
         execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', '--offline', 'apcy', 'trainer', ...args], {

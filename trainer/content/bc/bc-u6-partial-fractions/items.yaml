@@ -1,0 +1,117 @@
+schema_version: 1
+skill: bc-u6-partial-fractions
+items:
+- id: bc-u6-partial-fractions-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student writes \(\int \frac{1}{x^{2} - 4}\,dx = \ln\left|x^{2} - 4\right| + C\).
+  - type: paragraph
+    text: Which statement shows the error?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: 'The derivative of \(\ln\left|x^{2} - 4\right|\) is \(\frac{2x}{x^{2} - 4}\), not \(\frac{1}{x^{2} - 4}\).'}], feedback: 'The chain rule puts the derivative of the bottom on top, and the integrand does not have it.'}
+    - {id: b, correct: false, trap: log-rule, content: [{type: paragraph, text: The answer should be \(\ln\left|x - 2\right| + \ln\left|x + 2\right| + C\).}], feedback: 'That is the same function as the student''s. The two factors need the constants \(\frac{1}{4}\) and \(-\frac{1}{4}\).'}
+    - {id: c, correct: false, trap: log-rule, content: [{type: paragraph, text: 'The derivative of \(\ln\left|x^{2} - 4\right|\) is \(\frac{1}{\left|x^{2} - 4\right|}\), so the two sides agree only where \(x^{2} > 4\).'}], feedback: 'The chain rule puts \(2x\) on top, so the derivative is not \(\frac{1}{x^{2} - 4}\) on either side.'}
+    - {id: d, correct: false, trap: log-rule, content: [{type: paragraph, text: 'A logarithm can come only from a linear bottom, so this integral has no logarithm in it.'}], feedback: 'It does. Split the fraction over \(x - 2\) and \(x + 2\), and each part gives a logarithm.'}
+  explanation:
+  - type: paragraph
+    text: Differentiate the result. A logarithm of the whole bottom is right only when the top is the derivative of the bottom.
+  - type: math-display
+    tex: \int \frac{1}{x^{2} - 4}\,dx = \frac{1}{4}\ln\left|\frac{x - 2}{x + 2}\right| + C
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u6-partial-fractions-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: It is true that \(\frac{2x^{2} + 1}{x^{2} - 1} = c + \frac{A}{x - 1} + \frac{B}{x + 1}\) for constants \(c\), \(A\) and \(B\).
+  - type: paragraph
+    text: What is \(A\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3', trap: wrong-constant, feedback: 'This is the value of \(2x^{2} + 1\) at 1. The other factor, \(x + 1 = 2\), still divides it.'}
+    - {value: '-1.5', trap: wrong-root, feedback: 'This is \(B\), found at \(x = -1\).'}
+    - {value: '2', trap: wrong-constant, feedback: 'This is \(c\), the quotient from the division.'}
+  explanation:
+  - type: paragraph
+    text: 'The degrees are equal, so divide first: \(c = 2\) and the remainder is 3.'
+  - type: math-display
+    tex: 3 = A(x + 1) + B(x - 1)
+  - type: paragraph
+    text: At \(x = 1\) this gives \(A = \frac{3}{2}\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_partial_fractions:s02'}
+- id: bc-u6-partial-fractions-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: math-display
+    tex: \int \frac{1}{x(4 - x)}\,dx
+  - type: paragraph
+    text: Which of these is this integral?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{1}{4}\ln\left|\frac{x}{4 - x}\right| + C'}], feedback: 'Both constants are \(\frac{1}{4}\), and \(\int \frac{1}{4 - x}\,dx\) carries a minus.'}
+    - {id: b, correct: false, trap: wrong-root, content: [{type: math-inline, tex: '\frac{1}{4}\ln\left|x(4 - x)\right| + C'}], feedback: 'The factor \(4 - x\) has derivative \(-1\), so its logarithm is subtracted.'}
+    - {id: c, correct: false, trap: wrong-constant, content: [{type: math-inline, tex: '\ln\left|\frac{x}{4 - x}\right| + C'}], feedback: 'Each constant is \(\frac{1}{4}\): put \(x = 0\) and \(x = 4\) into the other factor.'}
+    - {id: d, correct: false, trap: wrong-constant, content: [{type: math-inline, tex: '\ln\left|x(4 - x)\right| + C'}], feedback: 'Each constant is \(\frac{1}{4}\), and the factor \(4 - x\) has derivative \(-1\), so its logarithm is subtracted.'}
+  explanation:
+  - type: math-display
+    tex: \frac{1}{x(4 - x)} = \frac{1/4}{x} + \frac{1/4}{4 - x}
+  - type: paragraph
+    text: Integrating the second term gives \(-\frac{1}{4}\ln\left|4 - x\right|\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_partial_fractions:s03'}
+- id: bc-u6-partial-fractions-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 180
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: It is true that \(\int_{2}^{5} \frac{2}{x^{3} - x}\,dx = \ln k\).
+  - type: paragraph
+    text: What is \(k\)?
+  answer:
+    kind: numeric
+    accept:
+    - '1.28'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3.2', trap: wrong-constant, feedback: 'This takes the constant over \(x\) to be \(-1\). At \(x = 0\) the other factors give \((-1)(1)\), so it is \(-2\).'}
+    - {value: '50', trap: wrong-root, feedback: 'This takes the constant over \(x\) to be \(+2\). At \(x = 0\) the other factors are \((-1)(1)\), which is negative.'}
+    - {value: '0.78125', trap: log-rule, feedback: This divides the value at 2 by the value at 5. The lower limit is subtracted.}
+  explanation:
+  - type: paragraph
+    text: The bottom is \(x(x - 1)(x + 1)\).
+  - type: math-display
+    tex: \frac{2}{x^{3} - x} = -\frac{2}{x} + \frac{1}{x - 1} + \frac{1}{x + 1}
+  - type: math-display
+    tex: \left[\ln \frac{x^{2} - 1}{x^{2}}\right]_{2}^{5} = \ln \frac{24}{25} - \ln \frac{3}{4} = \ln 1.28
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u6_partial_fractions:s04'}

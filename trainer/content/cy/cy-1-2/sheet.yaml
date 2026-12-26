@@ -30,6 +30,98 @@ worked:
     why: 'They form a well-known saying, so the whole line can stand in a list of guesses.'
   answer:
   - {type: paragraph, text: 'No. It is long but not random; unrelated words would be better'}
+more:
+- level: easy
+  prompt:
+  - {type: paragraph, text: A café’s register password is the café’s name followed by the year it opened.
+      Both are painted on the front window.}
+  - {type: paragraph, text: 'What is the main weakness?'}
+  - {type: paragraph, text: 1. It can be built from what anyone passing can read}
+  - {type: paragraph, text: 2. It holds a number as well as letters}
+  - {type: paragraph, text: 3. It is typed on a register and not on a phone}
+  - {type: paragraph, text: 4. It belongs to a business and not a person}
+  steps:
+  - do:
+    - {type: paragraph, text: 'List the pieces of the password: a name and a year.'}
+    why: Each piece has to be judged by who can learn it.
+  - do:
+    - {type: paragraph, text: 'Ask where a stranger could find each piece: on the window.'}
+    why: A guesser needs no research beyond walking past, so choice 1 fits.
+  - do:
+    - {type: paragraph, text: Test the other choices.}
+    why: A number, a register and a business owner do not make a password easier to guess, which rules out
+      2, 3 and 4.
+  answer:
+  - {type: paragraph, text: 1. It can be built from what anyone passing can read. Use random words or
+      a generated password instead.}
+- level: medium
+  prompt:
+  - {type: paragraph, text: 'A cyclist’s passwords for two sites, Harbor-mail! and Harbor-bank!, are both
+      on a leaked list.'}
+  - {type: paragraph, text: 'Which new password for a shop site breaks the habit?'}
+  - {type: paragraph, text: 1. Harbor-shop!}
+  - {type: paragraph, text: 2. Harbor-shop!!}
+  - {type: paragraph, text: 3. shop-Harbor!}
+  - {type: paragraph, text: 4. walnut-orbit-kettle-fern}
+  steps:
+  - do:
+    - {type: paragraph, text: Write down what stays and what moves in the old pair.}
+    why: The word and the mark stay. The site’s own name is slotted in.
+  - do:
+    - {type: paragraph, text: Ask what a guesser who has both would try on the shop site.}
+    why: Choice 1 follows the habit exactly, and an added mark or a swapped order is a small change to
+      it. That rules out 1, 2 and 3.
+  - do:
+    - {type: paragraph, text: Check the last choice against the old ones.}
+    why: Nothing in it follows from them, and it does not name the site.
+  answer:
+  - {type: paragraph, text: 4. walnut-orbit-kettle-fern. A new password should not follow from the old
+      ones.}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A potter sold an old laptop in May. In June the potter’s shop account shows
+      a sign-in at 03:10 from “potter-laptop”, the name that laptop has always had. It saved the password.'}
+  - {type: paragraph, text: 'How should the potter treat this entry?'}
+  - {type: paragraph, text: '1. As their own, since the device name is one they know'}
+  - {type: paragraph, text: '2. As an unknown user, since the laptop is no longer theirs'}
+  - {type: paragraph, text: '3. As a guessing attack, since it happened in the night'}
+  - {type: paragraph, text: '4. As a typing slip, since there were no failures'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Ask what the device name shows: which machine, not who held it.'}
+    why: A familiar name is reassuring only while the machine is still in your hands, so choice 1 fails.
+  - do:
+    - {type: paragraph, text: 'Count the guesses: none. The laptop had the password saved.'}
+    why: A night hour alone does not show guessing, which rules out 3.
+  - do:
+    - {type: paragraph, text: Ask who could have been at the keyboard after May.}
+    why: Somebody other than the potter. No failures were needed, so 4 is wrong too.
+  answer:
+  - {type: paragraph, text: 2. As an unknown user. Change the password and sign the old laptop out of
+      the account.}
+- level: hard
+  prompt:
+  - {type: paragraph, text: 'A ticket site locks out any one source after five wrong passwords. Overnight,
+      one account gets 300 wrong passwords from 100 sources, three from each.'}
+  - {type: paragraph, text: 'What does this show about the rule?'}
+  - {type: paragraph, text: '1. It worked, since no source got beyond five tries'}
+  - {type: paragraph, text: '2. It missed the attack, since five tries is too generous a limit'}
+  - {type: paragraph, text: '3. It missed the attack, since it counts by source and not by account'}
+  - {type: paragraph, text: '4. It was not tested, since three tries are ordinary typing slips'}
+  steps:
+  - do:
+    - {type: paragraph, text: 'Count by source: three each.'}
+    why: No source reaches the limit, so the rule stays quiet.
+  - do:
+    - {type: paragraph, text: 'Count by account: 300 wrong passwords in one night.'}
+    why: That is guessing at this account, spread over many sources. Choices 1 and 4 fail.
+  - do:
+    - {type: paragraph, text: Ask whether a lower limit would cure it.}
+    why: A guesser with more sources could try once or twice from each, so the limit is not the fault.
+      Choice 3 fits.
+  answer:
+  - {type: paragraph, text: '3. It missed the attack, since it counts by source and not by account. Count
+      the failures against each account as well.'}
 traps:
 - {id: count-alone, wrong: Judging a log by the number of failures alone., right: 'Look at how fast they came, the hour, the device, what was tried and what happened next.'}
 - {id: surface-match, wrong: 'Judging a guess or a password by its look: any name, any next date.', right: Ask what matters to this owner and what pattern they follow.}

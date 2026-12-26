@@ -117,3 +117,263 @@ reviews:
   note: 'level: medium; high needs easy exploitation and serious harm, while the boat shed is hard to
     exploit; wording is clear.'
   ruling: null
+- item: cy-3-1-s13
+  rev: 1
+  hash: 6fb477c909e20ea5d624181a8dcca041e208e42f193855f273a23b357541a040
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the laptop keeps the jobs and passes none on; no wording issue.'
+  ruling: null
+- item: cy-3-1-s15
+  rev: 1
+  hash: b9a7b40c0a00ec05a3aeb439a82644cb9cd69b656be313996333969c47bb2e86
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; changing the payroll password does not change the reused email password; no wording
+    issue.'
+  ruling: null
+- item: cy-3-1-s16
+  rev: 1
+  hash: b93747b3ec4aa837c1ff56ae48e1dfcb6925048fcc8604f96e7cb057eea408a2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; dropping directed broadcasts at the gateway stops broadcast echo requests reaching
+    the visitor devices; no wording issue.'
+  ruling: null
+- item: cy-3-1-s17
+  rev: 1
+  hash: 4a3ab35f2dd4ad035de1b502b80ae64e8395a9ff7df627a41a3eee684cdb21fa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; only the roster crossed during the stated table overflow; no wording issue.'
+  ruling: null
+- item: cy-3-1-s18
+  rev: 1
+  hash: a668faf4c7ddb262b991938f499ef29c906234fd6b7db859aeb474cc93afdb30
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; ticket sales are plain text through the flooded first switch; no wording issue.'
+  ruling: null
+- item: cy-3-1-s20
+  rev: 1
+  hash: db96b9e40a3321beba565a2e4236da6f00795e3f753aaccaee8bb5f396932623
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; only tvarga and cbrodie sent a form; no wording issue.'
+  ruling: null
+- item: cy-3-1-s21
+  rev: 1
+  hash: ebedda7572fb955e4177d90d53e512c0ef3fdf86f9ab0ba18367780fc6e37772
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; port address limiting does not prevent the laptop from sending a false IP-to-hardware-address
+    claim to the gateway; no wording issue.'
+  ruling: null
+- item: cy-3-1-s23
+  rev: 1
+  hash: f413c2cd37acecdad4937e9a5e922499675e928d8b21daadafb48555858135af
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; replacing the printer lets the port learn the laptop as its one allowed address;
+    no wording issue.'
+  ruling: null
+- item: cy-3-1-s24
+  rev: 1
+  hash: 8673f89c71ca0b0a6f9638cbdb111e055d3e1628b139cd503ff48daf3faed7b3
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the equipment list identifies this guest wireless box on port 14; no wording issue.'
+  ruling: null
+- item: cy-3-1-s27
+  rev: 1
+  hash: 05188a8590dbe3845ff5aaf7f68faa2c1c2bd656d0af07bf0b8f7e4b7df3eed4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; an internet packet claiming the office file server address as its source is spoofed;
+    no wording issue.'
+  ruling: null
+- item: cy-3-1-s28
+  rev: 1
+  hash: e5196ceebc04e85ccf1e0558a68256fa296b36c9a567b854cc56359ec795eb54
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; defeating Wi-Fi encryption exposes the tablets’ unprotected order traffic to reading
+    and alteration; no wording issue.'
+  ruling: null
+- item: cy-3-1-s30
+  rev: 1
+  hash: 1374b032b09222b455c6eaa442dd513cfa3c69eb2a93e5202fd586cd946da201
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the camera recorder is on the same network as the infected staff desk; no wording
+    issue.'
+  ruling: null
+- item: cy-3-1-s31
+  rev: 1
+  hash: 40c64c7bca4b5bac1b989395aa269b396bee2e426ce9411e8bceb9233c318fb2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the open jack grants a visitor network access without a device check; no wording
+    issue.'
+  ruling: null
+- item: cy-3-1-s34
+  rev: 1
+  hash: 7d578f9e7dc619a76e6ac5bd265860bb6fc000fdf72097e29efdaefb6925c964
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a publicly known password and guest-network reach make exploitation easy, and
+    bedroom access is serious harm; no wording issue.'
+  ruling: null
+- item: cy-3-1-s35
+  rev: 1
+  hash: 8a1745db913a292981194a26862e1420bb43ff9fac32fc91370715e8ec2f70bb
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; flaw L needs one free-app tap from the cafe next door; no wording issue.'
+  ruling: null
+- item: cy-3-1-s37
+  rev: 1
+  hash: 5e8a7b6af04accb8d4d7558d530f22342dc1dae1e01925e93ed97c98f158732a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; discarded invoices reduce availability and garbled invoices harm integrity; encryption
+    preserves confidentiality; no wording issue.'
+  ruling: null
+- item: cy-3-1-s38
+  rev: 1
+  hash: 0a62f49412fd908d5d0c387cfcfa339e67949fd4dc6bdff97c0425ddab2ac583
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; K is easy and serious (high), J is hard but serious (moderate), and L is hard with
+    slight harm (low); no wording issue.'
+  ruling: null
+- item: cy-3-1-s40
+  rev: 1
+  hash: a3fd754fc707cd66c836e2da02802a7549405a1850f601675b2c2ab46ea3f50d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the tablet was away during the scan; no wording issue.'
+  ruling: null
+- item: cy-3-1-s41
+  rev: 1
+  hash: 60a4d82ade247ff2c1305e22b6636f1fc227b46c08b4b7d2e41e1133ba119149
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; access requires several prerequisites and only briefly changes one screen, so
+    exploitation is hard and harm slight; no wording issue.'
+  ruling: null
+- item: cy-3-1-s43
+  rev: 1
+  hash: da427adc5e69f987c527b118ce508ca9362b88ddf08426035ddfffa98791c07d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; restarting the ticket server during showings interrupts ticket checks at the doors;
+    no wording issue.'
+  ruling: null
+- item: cy-3-1-s44
+  rev: 1
+  hash: 309816e666ee4218062db6dddbe3facdd381077806d43beba3048052ba1cee5f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the counter camera has not been tested and remains in use, leaving the password
+    question open; no wording issue.'
+  ruling: null
+- item: cy-3-1-s19
+  rev: 1
+  hash: 48ebcc565ded9aa5c38e9d739ddac7d66892c9a8b3d1d5bacd4a29291aaf0794
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the PC uses its own table to send through the gateway, and the altered gateway entry
+    only redirects traffic addressed to the PC.'
+  ruling: null
+- item: cy-3-1-s32
+  rev: 1
+  hash: da729858a4d79a0572b47b0b6323d0805dfbe01db3ce17160aa168157b9fbe4a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a desk moved to a disabled jack needs that jack enabled first.'
+  ruling: null
+- item: cy-3-1-s33
+  rev: 1
+  hash: a654d834c7e56a277fda9560273fa0668525bbc956ca91e6b6e9164a787eed00
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; printing the passphrase outside gives it to strangers in the street.'
+  ruling: null
+- item: cy-3-1-s36
+  rev: 1
+  hash: 3b8de7d4da8221f66e5710d3c11680081ce0dee58f703df9fcd5a80384bd282d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; guests can still learn the board’s model and software version, which the rule
+    rates moderate.'
+  ruling: null
+- item: cy-3-1-s42
+  rev: 1
+  hash: c761a68ca9d24ea16511a456c442e6cb61a0aec4a54e9f916ba363af8ae38543
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the locked room and weeks of expert work make use unlikely, while exposure of
+    all files is severe.'
+  ruling: null
+- item: cy-3-1-s45
+  rev: 1
+  hash: a81f49a0f4e08d74d7500d90399f5c96e46e4d49567b10bf552cee66fc633251
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the change record and current closed-port test confirm the reported issue is fixed.'
+  ruling: null

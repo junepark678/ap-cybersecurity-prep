@@ -99,7 +99,8 @@ Two devices holding the same records and app version show the same strengths and
 - Interrupted sets offer "Continue, 4 done" for 12 hours. Everything answered was saved when Check was pressed. The open question returns with what was typed.
 - **Focus sheets**: key idea, worked example, traps, quick checks. **Focus session**: 15, 25 or 45 minutes on one or two skills, with sheet, worked example, checks,
   then a set. No navigation, a small clock that can be hidden, no streaks, no sounds.
-  A session is one set in the log, from the first sheet to the last question. Its `ms` is all active time, reading included. When the time is up the learner stops or adds 5 minutes; `minutes` in `set_start` stays what was chosen. A quick check answered within the last hour is not asked again when a sheet's checks or a session begin, so an answer just read does not count twice.
+  A session is one set in the log, from the first sheet until the learner finishes. Its `ms` is all active time, reading included. When the time is up the learner stops or adds 5 minutes; `minutes` in `set_start` stays what was chosen. A quick check answered within the last hour is not asked again when a sheet's checks or a session begin, so an answer just read does not count twice.
+  **More worked examples** [C37] stand on a sheet below its quick checks, closed, from easy to hard. Each opens on its own, is tried before its steps show, and can hide them again. A sheet counts as read without them, and they write nothing to the log. A session does not show them on its sheets. When it has no question left and its time is not up, it offers those of its sheets on a page of their own, on its clock, until the learner finishes; the set then ends as `done`.
 - **Skills**: weakest first, each with a word (New, Shaky, Building, Solid), the next due date, and why.
 - Phone: three tabs (Start, Skills, Sheets) and a gear. Desktop: the same three as a side column. Floor 320 CSS px.
 
@@ -131,15 +132,18 @@ a script refuses to sign with any other key. The app is left out of cloud backup
 
 ### 2.8 Q7: volume
 
-Targets per skill (issues #545 to #556 and #561 to #563 are the batches):
+Targets per skill [C37] (issues #545 to #556 and #561 to #563 are the batches to the first targets, #612 to #625 those to the raised ones):
 
-| Program | Skills | Hand-written per skill | Templates per skill | Sheets |
-|---|---:|---:|---:|---:|
-| Cybersecurity | 24 topics | 14, of which 3-4 are the existing drills | where procedural: 10 ported plus 5 new in total | 24 |
-| Calculus BC | 74 strands | 3 conceptual or graph questions | 1 with at least 2 levels (or 8 more hand-written where a template is unnatural) | 74 |
-| SAT Math | 20 skills | 5 | 2 (two skills take 10 hand-written instead) | 20 |
-| SAT Reading and Writing | 10 skills | 60 | none | 10 |
-| **Total** | **128** | **about 1,300** (85 existing, about 1,215 new) | **about 120**, giving about 11,000 variants | **128** |
+| Program | Skills | Hand-written per skill | Before a release holds the program | Templates per skill | Sheets |
+|---|---:|---:|---:|---:|---:|
+| Cybersecurity | 24 topics | 48, of which 3-4 are the existing drills | 14 | where procedural: 10 ported plus 5 new in total | 24 |
+| Calculus BC | 74 strands | 15 conceptual or graph questions | 3, or 11 without a template | 1 with at least 2 levels (or 40 hand-written in all where a template is unnatural) | 74 |
+| SAT Math | 20 skills | 30 | 5, or 10 without the templates | 2 (two skills take 60 hand-written instead) | 20 |
+| SAT Reading and Writing | 10 skills | 120, and 150 in Words in Context | 60 | none | 10 |
+| **Total** | **128** | **4,150 or more** (85 of them drills) | | **about 120**, giving about 11,000 variants | **128** |
+
+Every sheet holds six worked examples or more: one or two in `worked`, and in `more` at least one easy, one medium and two hard ones.
+`coverage` counts all of this, and `--require-full` fails while a skill is short. `check` does not, so batches can land one after another. Release builds run `coverage --require-release`, which fails while a skill of the released programs holds less than the fourth column says, or no sheet. That is the target as it was before C37, so a half-written program stays out and a release does not wait for the deeper pool.
 
 SAT Reading and Writing is the learner's first priority (user, 2026-12-25). Its questions cannot come from templates, so it gets the largest hand-written share and its batches run first.
 
@@ -304,8 +308,8 @@ Rulings from the #523 review (2026-12-25):
 - **Pack item ids** keep the pattern `x-[a-z0-9]{1,24}-\d{3}`, so the id of a dropped pack has no hyphen. A compiled group pack has the id of its group, such as `sat-rw-i`, and keeps its hyphens.
 - **Order** runs across the whole program for all four programs (Cybersecurity 1 to 24).
 
-Sheet: `{schema_version, skill, rev, title, minutes, key_idea: blocks, worked: [{prompt: blocks, steps: [{do: blocks, why: text}], answer: blocks}], traps: [{id, wrong: text, right: text}], checks: [item id x 2-3], see_also: [skill]}`.
-Limits: key idea at most 120 words, 1-2 worked examples, 2-4 traps, checks from this skill's hand-written items.
+Sheet: `{schema_version, skill, rev, title, minutes, key_idea: blocks, worked: [{prompt: blocks, steps: [{do: blocks, why: text}], answer: blocks}], more?: [{level: easy|medium|hard, prompt, steps, answer as in worked}], traps: [{id, wrong: text, right: text}], checks: [item id x 2-3], see_also: [skill]}`.
+Limits: key idea at most 120 words, 1-2 worked examples, 2-4 traps, checks from this skill's hand-written items. `more` is optional, `minutes` leaves it out, and adding to it needs no higher `rev` [C37].
 
 ### 3.6 Event log
 
@@ -391,7 +395,7 @@ export interface PrivateStore {
   replace(path: string, text: string, expectedSize?: number): Promise<void>;   // temp, fsync, rename
 }
 export interface SyncFolder extends PrivateStore {
-  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null; nested?: string | null }>;
+  status(): Promise<{ state: 'off' | 'ready' | 'missing' | 'no-permission' | 'read-only'; label: string | null; nested?: string | null; marker?: boolean }>;
   pick(): Promise<'picked' | 'cancelled'>;
   forget(): Promise<void>;
 }
@@ -402,7 +406,7 @@ export interface DeviceHost { info(): Promise<DeviceInfo>; keepAwake(on: boolean
 Commands: `trainer_private_{list,read,append,replace}`, `trainer_folder_{status,pick,forget,list,read,append,replace}`, `trainer_device_info`, `trainer_keep_awake(on)`.
 
 - **Paths.** The native side checks every path against the patterns in `native/types.ts`, before touching the disk. It lists and reads only `v1/`, `packs/` and `reports/`, and writes only `v1/<own device>/` and `reports/<own device>.json`, taking the own id from `trainer/device.json` at each write. `list` leaves out every other name, so dot-names, `~syncthing~` and `.tmp` files never reach the app. Conflict copies of log files are listed; those of packs and reports are not.
-- **`status`.** `label` ends in the folder's own name. A label that ends in `v1`, or in a device id, with no log file listed, means the learner chose a folder inside the right one. `nested` is the name of a folder directly inside the chosen one that holds `v1/`, when the chosen one does not: the choice is one level too high. Either is explained, and nothing is written there [C30].
+- **`status`.** `label` ends in the folder's own name. A label that ends in `v1`, or in a device id, with no log file listed, means the learner chose a folder inside the right one. `nested` is the name of a folder directly inside the chosen one that holds `v1/`, when the chosen one does not: the choice is one level too high. Before any progress is there, it is a folder that holds Syncthing's `.stfolder`, when the chosen one holds neither and that folder is `apcy-sync` or the only such one [C39]. A label with `.stfolder` or `.stversions` in its path is a folder that Syncthing keeps for itself. Each is explained, and nothing is written there [C30]. `marker` is whether the chosen folder holds a `.stfolder` or, on Linux, lies inside one that does; Android shows nothing above the chosen folder. A folder without one and without a file of another device is in use, but nothing seems to copy it, and the page says that instead of "Up to date" [C39]. On Android a grant that is gone is `missing` when the folder can be seen to be gone as well: the system's files app takes the grant back when it deletes a folder [C39].
 - **Bytes.** Every file we write is ASCII, so offsets, sizes and string lengths agree. `read` returns U+FFFD for each other byte, which makes that line a bad one and moves nothing [C5].
 - **`append`** creates the file and its directories when `expectedSize` is 0 and there is none. With another size it writes nothing and fails with `size-mismatch`. After any other failure the file may end in part of the text. When fsync fails, `append` truncates the file back to its old size before it returns the error, so a retry writes fresh bytes.
 - **`replace`** on Linux goes through a temporary name starting `.syncthing.` in the folder, which Syncthing never sends. Android truncates and rewrites, which is safe because the private log is the truth. With `expectedSize`, where 0 also stands for no file, another size means `size-mismatch` and nothing is written [C12].
@@ -442,12 +446,14 @@ What the learner sees (one line on Start when attention is needed, all of it und
 | `off` | Progress stays on this device. | Choose folder |
 | `ready` | Up to date. Last answers from Pixel: today, 10:14. | none |
 | gap in `seq` | Some progress from Pixel has not arrived (3 records). Syncthing may still be copying. | none |
+| `ready`, no marker and no file of another device | Syncthing does not seem to sync this folder yet. | none |
 | `missing` | The sync folder is not there. Your progress is safe on this device. | Choose folder |
-| `no-permission` | Android withdrew access to the folder. Your progress is safe. | Allow again |
+| `no-permission` on Android | Android withdrew access to the folder, or the folder was deleted. Your progress is safe on this device. | Allow again |
+| `no-permission` on the desktop | This app may not open the sync folder. Your progress is safe on this device. | Choose folder |
 | `read-only`, `no-space`, `io` | Could not write to the folder. Will try again. | Details |
 | newer version | Another device uses a newer Trainer. Its new records are kept but not counted here. | none |
-| clock: now is more than 5 minutes before the last record made on this device, or before the app's build date | This device's clock looks wrong. Review dates may be off. | none |
-| private write failed | This answer is not saved yet. Do not close the app. | Try again |
+| clock: now is more than 5 minutes before the last record made on this device, or before the app's build date | This device's clock looks wrong. Review dates may be off. | on Start: Look at it |
+| private write failed | In a set: This answer is not saved yet. Do not close the app. Elsewhere: Your last answer or change is not saved yet. Do not close the app. | Try again |
 
 "Up to date" only ever means the folder. The app cannot see whether Syncthing itself is running, and says so on the setup page.
 
@@ -506,7 +512,7 @@ A skill is a candidate only if it has a pickable item (rule 6).
    Weak: `n` of 3 or more and not solid. Rank by `max(0, q - 1)`, where `q` is how often the set has asked the skill, then by lowest strength: two questions on a skill cost it nothing, from the third on the others come first, and when all have had two it goes on evenly [C22]. Due: `dueAt <= asOf`, most overdue relative to its interval first, taking step 0 as one day. New: `n` under 3 and not due, starred first, then lowest `n`, then curriculum order [C18]. A skill once answered comes back through the due slot anyway, at once after a miss and after a day when right, so its three answers still come soon. Stretch: solid and not due, least recent `lastT` first [C20].
 4. **Interleave.** Not the skill of either of the last two questions, unless the set was started for chosen skills. If that leaves nothing in any slot, allow the older of the two, then both, then take the next program by the ranking of rule 2. The result is null only when no allowed program has a pickable item [C14].
 5. **Difficulty.** Strength under 0.5 easy, under 0.75 medium, otherwise hard. Two misses on the skill in this set lower it one level. An item is fresh if it was never seen, was last seen at least 30 days ago, or was missed at least 3 days ago. A level with no fresh item counts as empty: take the nearest lower level with one, then the higher ones [C17]. When no level of the skill has a fresh item, take the level wanted, or if it has no pickable item the nearest lower, then higher.
-6. **Item.** Within that level, never-seen items first, those of a dropped pack before the built-in ones [C36], then the least recently seen fresh one. Where nothing is fresh, the least recently seen of all. An item is pickable if it is neither flagged nor voided and not yet in `done`.
+6. **Item.** Within that level, never-seen items first, those of a dropped pack before the built-in ones [C36]. The built-in ones go by their source, which is the template `t<k>` or, for all `s` and `d` ids together, the written ones: not the template of the skill's latest question (by `t`, not more than 5 minutes after `asOf`, as far ahead as the log of this device stamps) while another source has a never-seen item there, then the source with the fewest items of the skill seen, at any level, the written ones on a tie [C38]. A pack's id names no source, so its items count for none. Then the least recently seen fresh one. Where nothing is fresh, the least recently seen of all. An item is pickable if it is neither flagged nor voided and not yet in `done`.
 7. **Ties** break by FNV-1a (32-bit, `Math.imul`) of `set + candidate id`, where the candidate id is that of the program, skill or item. The lowest hash wins.
 
 `why` names the slot that chose the skill. In a set that names skills it is `chosen` for every question but a retry, whose `why` is `retry` as in any set. In placement it is `placement`.
@@ -566,7 +572,7 @@ Round 2, 2026-12-25, on `745b90ad4`. **Claude Fable 5.2** approved it and found 
 
 ## 6. Corrections to the approved plan
 
-Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. The template pilots added C33, and the goals and mock exams (TU0.4) C34 and C35, and the dropped packs (TS0.3) C36. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
+Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote C3, C6 and C7 and added C10 to C16. Building and simulating the picker (TE1.3) added C17 to C22, building the sync pass added C24 to C29, and the Sync page added C30 and C31. The template pilots added C33, and the goals and mock exams (TU0.4) C34 and C35, the dropped packs (TS0.3) C36, the deeper pool of material (TD0.1) C37, the mix of written and template questions (TD0.2) C38, and the folder states on a real phone (TS0.5) C39. There is no C23. Everything else in section 3 stands as approved. In the rows C17 to C20 and C22, "before" and the numbers come from synthetic learners.
 
 | | Approved | Now | Why |
 |---|---|---|---|
@@ -586,12 +592,12 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C14 | No rule when the program or the skills are used up; New not defined by `n` | The order in 3.9, rules 3 and 4 | With content for one program only, the learner would have been offered nothing. Picker and Start button must count "new" alike |
 | C15 | Placement "10 to 12 questions", a second one in "ambiguous" groups | At most 12 a program and 3 a group, chosen by `P` | "Ambiguous" was not defined, and programs have different numbers of groups |
 | C16 | "3 answers from Pixel have not arrived" | "Some progress from Pixel has not arrived (3 records)" | `seq` counts every type of record, so the number of answers is not known |
-| C17 | A level is empty only when it has no pickable item | A level with no fresh item counts as empty | An SAT Reading and Writing skill has about 20 items a level. Over 200 days a learner of that program alone repeated 421 items within 30 days, 315 of them while another level of the skill had unseen ones. With the rules as they now stand it is 177: 158 missed items back after 3 days or more, 19 with unseen items only in another skill, and none answered right while its skill had an unseen one |
+| C17 | A level is empty only when it has no pickable item | A level with no fresh item counts as empty | An SAT Reading and Writing skill has about 20 items a level. Over 200 days a learner of that program alone repeated 421 items within 30 days, 315 of them while another level of the skill had unseen ones. With the rules as they now stand it is 177: 158 missed items back after 3 days or more, 19 with unseen items only in another skill, and none answered right while its skill had an unseen one. On the supply of C37, with 120 written questions a skill, that learner repeats none, by the supply alone |
 | C18 | New: starred first, then curriculum order | Starred first, then lowest `n`, then curriculum order | Three answers to one skill before the next is met is slow. With the rules as they now stand, of 50 learners with 30 skills starting from an empty log, those left with a skill unmet after six weeks went from 21 to none at 10 minutes a day, and from 50 to 10 at 5 minutes |
 | C19 | The rhythm by position in the set | It starts at FNV-1a of the set id modulo 10 | A 5-minute set holds about five questions, so it seldom reached the later slots, among them the only stretch slot |
 | C20 | Stretch skills in the order of their hash | Least recent `lastT` first | The hash order stays the same through a set, so a learner with every skill solid was given three skills in turn |
 | C21 | `LearnerState` without the group rates | It holds `groupRate` | Placement compares `P` by group, which cannot be recovered from the strengths once every skill of a group has records |
-| C22 | Weak skills by lowest strength alone | By `max(0, q - 1)` first, `q` being the questions the set has asked on the skill, then by strength | A set went round the same three weakest skills. With SAT Reading and Writing only, a struggling learner met one skill three times or more in 89% of ten-minute sets, and three skills made up 80% or more of 47% of them; with C22, 37% and 7%. The first week's share on the weak skills of learners weak in 4 of 30, at 10 minutes a day, goes from 38.8% to 37.7% after placement and from 54.4% to 51.5% after three earlier answers a skill |
+| C22 | Weak skills by lowest strength alone | By `max(0, q - 1)` first, `q` being the questions the set has asked on the skill, then by strength | A set went round the same three weakest skills. With SAT Reading and Writing only, a struggling learner met one skill three times or more in 89% of ten-minute sets, and three skills made up 80% or more of 47% of them; with C22, 37% and 7%. The first week's share on the weak skills of learners weak in 4 of 30, at 10 minutes a day, goes from 38.8% to 37.7% after placement and from 54.4% to 51.5% after three earlier answers a skill. On the supply of C37 the 7% is 8%, by the supply alone |
 | C24 | "Any other failure ends the pass" | A folder file that fails is left out, and the pass goes on | One file that always failed to read would have kept this device's answers out of the folder for good |
 | C25 | `importLines([])`, then compare | The private month is also read a second time before it is written to the folder | A line read before its fsync failed and was taken back would have gone out, and the device would later have taken it for another's |
 | C26 | "Write everything I have" skips the wait in one pass | It notes the absent devices as due until their lines are seen, and a write that does not go through is a failure | A refused write would have shown as success and then waited 24 hours, while the learner reinstalled the other device |
@@ -605,6 +611,9 @@ Writing the failure cases and the types showed C1 to C9. Review round 1 rewrote 
 | C34 | A `prefs` record holds all the goals, and the latest one wins | It holds what changed, and the goals are all of them applied field by field | Of two devices that changed different goals before they met, one lost its change without a word: a date set on the phone undid the program switched off on the desktop. `v` stays 1: the app on `main` could write the old shape, but no released app did |
 | C35 | `evidence` holds `attempt, question, skill, d, ok`, and `d` is a level. Only a change to the fields raises `v` | It also holds `form` and `taken`, and `d` may be null. A new value in a closed list raises `v` as well | The `id` is made from attempt and question, so an evidence record can never be written again with more in it. Attempts do not sync, so `q07` of an attempt out of reach did not say which question it was, and a level that nobody knew stood as medium. `v` stays 1: the app on `main` could write the old shape, but no released app did |
 | C36 | Never-seen items of a level in the order of their hash | Those of a dropped pack before the built-in ones | A pack is written for a weak skill, so its questions should be met soon, and among the 40 variants of a template they could wait for weeks. Levels, spacing and no repeats stand |
+| C37 | 14 hand-written questions for each skill in Cybersecurity, 60 in SAT Reading and Writing, 5 in SAT Math (10 without templates) and 3 in Calculus BC (11). A sheet holds one or two worked examples | 48; 120, and 150 in Words in Context; 30 (60); and 15 (40). A sheet may also hold `more`, a list of worked examples with a level each, and six in all is the target. A Reading and Writing skill holds a quarter of its target at each level once it has reached it. A release needs what the targets were before (`--require-release`) | The learner asked for a lot of material on every skill. A sheet stays a five-minute read, and whoever wants more finds it below, or at the end of a focus session that has time left. A pack without `more` stays valid. The log is unchanged |
+| C38 | The other never-seen items of a level in the order of their hash | Not the template of the skill's latest question, then the source with the fewest items of the skill seen, the written ones on a tie; the written questions are one source | A mathematics skill has about 8 written questions and 240 from templates, so the written ones seldom came, and one template came over and over. Synthetic learners with one program for 200 days, on the supply of C37, with two templates a skill at three levels: written questions among the first 30 on a skill went from 26% to 33% in SAT Math and from 17% to 34% in Calculus BC, and one template came twice in a row with another source unseen 1,947 and 1,996 times before and never now. The weak and due shares did not move. Items seen are counted over the skill and not the skill and level, which gives the third asked for: counted by level, every change of level begins with written ones again, and both programs give them 37% |
+| C39 | A folder deleted in Android's files app was `no-permission`, and any folder that could be written was "Up to date" | It is `missing` where that can be seen, and `marker` tells whether Syncthing keeps the folder, or on Linux one above it. Before any progress is there, `nested` goes by the same marker, for `apcy-sync` or the only folder that has one | A learner deleted the folder on the phone, was told that access had been withdrawn, chose a new one, and read "Up to date" while Syncthing had stopped on its missing marker and copied nothing |
 
 **Known limits**
 

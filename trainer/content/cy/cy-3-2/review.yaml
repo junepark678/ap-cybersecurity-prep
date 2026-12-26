@@ -111,3 +111,220 @@ reviews:
   note: 'level: medium; a guest phone reached the staff register, crossing the required separation; the
     evidence is clear.'
   ruling: null
+- item: cy-3-2-s28
+  rev: 1
+  hash: be965fee0ddc645a181bc53cf23dec7aa3178c678eede6ba0365ede14e23fd36
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the listed address is admitted until removed; no unclear wording or missing fact.'
+  ruling: null
+- item: cy-3-2-s17
+  rev: 1
+  hash: c304934371b4547838549a9f5449f54af4e24559bcf090418ca3b65faf8dfb3e
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; a USB key is possession and a memorized PIN is knowledge; no wording issue.'
+  ruling: null
+- item: cy-3-2-s19
+  rev: 1
+  hash: d6b3d1eb628eacc8fb51cb23db783c7666d3729d72b8b901d65bc88cb8558bfa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; turning off Telnet removes the only active management path before SSH is enabled;
+    no wording issue.'
+  ruling: null
+- item: cy-3-2-s25
+  rev: 1
+  hash: 04bed49f725d90fd3c28d96c43b5809d7a78aae0b2eb702a4648e1fc45e6f29e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; moving the same-power access point toward the back desk favors the back and leaves
+    the bus stop farther away; no wording issue.'
+  ruling: null
+- item: cy-3-2-s30
+  rev: 1
+  hash: 1b16258bd08c502fb49b4f79f3da2543c13b88f693ef030587f44432161bf3e5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the parking lot still has a usable signal; no wording issue.'
+  ruling: null
+- item: cy-3-2-s32
+  rev: 1
+  hash: 2ec48ab1225aa88e948ea5a56138cfff39d0cf12d40f4949be0a53a9c97a106a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; with central sign-in unavailable and no local accounts, administrators cannot authenticate
+    to the switches; no wording issue.'
+  ruling: null
+- item: cy-3-2-s37
+  rev: 1
+  hash: c4455f0b98547ae4ce48f4bc7446a5ca8f24dc7dc2a7b77b21c3cd2319cdc3e3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; finding 4 exposes Telnet with the maker password to the street and can permit
+    router changes; no wording issue.'
+  ruling: null
+- item: cy-3-2-s42
+  rev: 1
+  hash: 56ef7082c500421cfedecb3fd9d73aa724e8f94b36747e908bacc3e6ab00fa1b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a 10-minute idle limit is stricter than the 15-minute maximum and the worker leaves
+    Friday; no wording issue.'
+  ruling: null
+- item: cy-3-2-s44
+  rev: 1
+  hash: 2efeba83dc4e7ee7cbe6c788edf8af49ea132565a51afb1f140c582442dff0e9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the address list controls admission and WPA3 encrypts traffic; no wording issue.'
+  ruling: null
+- item: cy-3-2-s45
+  rev: 1
+  hash: 7ce890a541ea96b46dc6c97cd46b037b05c38763442cdbfa365c40d941abc76e
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; reducing and directing signal coverage away from the street addresses the observed
+    usable street signal; no wording issue.'
+  ruling: null
+- item: cy-3-2-s12
+  rev: 1
+  hash: 1ecff80b9ec253bf3bc9c00cc7cbc8eb6b866c123ed3adcdea47ba7c6e29282d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the instruction to shut down unused ports is a managerial policy control.'
+  ruling: null
+- item: cy-3-2-s13
+  rev: 1
+  hash: 51da7228622e484a94b2ff30be7cae9a51a781d2a6b3e7010d265b92a44e7938
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the VPN policy governs remote connections into the office.'
+  ruling: null
+- item: cy-3-2-s18
+  rev: 1
+  hash: 13eb4616e4c6f100901403e851dda9a25685205624665f7b188908df27dd5f92
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; reading the switch’s port states tests whether the shutdown rule is followed.'
+  ruling: null
+- item: cy-3-2-s20
+  rev: 1
+  hash: 8edc7609edf13ad86c9a08f498cbc46824b781ebbade7aa5cd57a7e484d53bee
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the former worker’s VPN access should have ended on their last working day.'
+  ruling: null
+- item: cy-3-2-s21
+  rev: 1
+  hash: 5b6f286872bc702f7b2bdcd39173283ba4d9c8ba090178ca0fcb73769a631361
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; enable the network first, have phones join while beacons are available, then hide
+    beacons and retire the old network.'
+  ruling: null
+- item: cy-3-2-s24
+  rev: 1
+  hash: 141b3bef5da9174373822721642f4d5bd42167cc0e087a29ad7071289c27425b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a receiver in range can read traffic sent without encryption; beacons and address
+    lists do not encrypt it.'
+  ruling: null
+- item: cy-3-2-s31
+  rev: 1
+  hash: cb6701191734e2f42be2d1586cdf1030159832dd5b52c0e6892789b5f4f322ca
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a more capable outside antenna may receive frames despite the phone’s failed scan.'
+  ruling: null
+- item: cy-3-2-s35
+  rev: 1
+  hash: ecb4b2eb59db8d74ce263ebb23493a5cdab34c91a18ded615a37215f69621daa
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; a central log preserves a record even if the router’s own log is cleared.'
+  ruling: null
+- item: cy-3-2-s36
+  rev: 1
+  hash: 8d937849325d9757c00c647d0358c0da905f0f88200199a337728a10f142c3b7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; unlimited hardware addresses on the desk port still permit MAC flooding.'
+  ruling: null
+- item: cy-3-2-s39
+  rev: 1
+  hash: 6394594ab43ef1f74b4fcc4ddcd6356f584694307b7278a666a5656a64a23535
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; an address allowlist admits the two tablets while rejecting customer devices even
+    with the shared passphrase.'
+  ruling: null
+- item: cy-3-2-s40
+  rev: 1
+  hash: da8142f7cb9f0c830fc5cfc8cf907b01d10ff32243da5628ec65a8358a01f82c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; individual student sign-ins identify who is online when devices are shared.'
+  ruling: null
+- item: cy-3-2-s41
+  rev: 1
+  hash: ef6ff2ad9e1320b91e61fce0bb99f594a2fc109ad4d58a68d67c8dbcdd54db32
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; changing security now cannot alter the previously saved WEP-protected traffic.'
+  ruling: null
+- item: cy-3-2-s43
+  rev: 1
+  hash: 1466db0b758567fd609e12042a68064e37ad7c0112bc9cc41d277a276b230daf
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; beacons are not prohibited by the stated policy, so document that no policy change
+    is required.'
+  ruling: null

@@ -1,0 +1,114 @@
+schema_version: 1
+skill: bc-u10-alt-error
+reviews:
+- item: bc-u10-alt-error-t2e-039
+  rev: 1
+  hash: db5a04766813a754a7cf3292186a88df4934d0722084cbfd4fed6644e5b28eaf
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the 19-term sum is below S because the next term is positive, and its error is
+    at most the next magnitude 4/(20^2+29) = 4/429; option D states both facts.'
+  ruling: null
+- item: bc-u10-alt-error-t2h-012
+  rev: 1
+  hash: b4b216b5f4948e491ddc5ead581ee89e3b93df7ff8a7a3073d44d5d8636a0c35
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; ln(1+x)''s next term after degree 4 at positive x is +x^5/5, so P is below f(0.3)
+    by at most (0.3)^5/5; option D states both facts.'
+  ruling: null
+- item: bc-u10-alt-error-t2m-033
+  rev: 1
+  hash: 61de1f181d51a5cfd8cf44933e8b1b0f4a4b3d88aa7f132dee60b5f7aa8d47aa
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the alternating-series error bound applies to every partial sum for A because 3/(n+8)
+    is positive, decreases from the first term, and tends to zero; B and C have no alternating signs,
+    and D''s alternating magnitudes increase from n=1 to n=2.'
+  ruling: null
+- item: bc-u10-alt-error-t1e-031
+  rev: 1
+  hash: 08b65836104158064caf1b612398e479d71fa0a3c5d35c425cb8bf1f20003e75
+  author: sonnet-5.6
+  solver: luna
+  given: '0.002'
+  agrees: true
+  note: 'level: easy; after 9 terms the next alternating term has size 2/10^3=0.002; the alternating bound
+    is the next term.'
+  ruling: null
+- item: bc-u10-alt-error-t1h-003
+  rev: 1
+  hash: fab1ad7ac0517aec925cb27c32ca41c8e708bb302e77225945417d4069f3f783
+  author: sonnet-5.6
+  solver: luna
+  given: '0.08'
+  agrees: true
+  note: 'level: medium; after the degree-1 term of ln(1+x), the next term at x=0.4 has size (0.4)^2/2=0.08;
+    the alternating bound is that term.'
+  ruling: null
+- item: bc-u10-alt-error-t1h-021
+  rev: 1
+  hash: 2c2c23f74637f0eee421fd3af5a29b9b2a000694c645f067879d340c1d274b2f
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; the first omitted ln(1+x) term is (0.5)^(n+1)/(n+1), with n=4 giving 0.00625 and
+    n=5 below 0.005.'
+  ruling: null
+- item: bc-u10-alt-error-t1h-030
+  rev: 1
+  hash: 4ffb845eaa46802d68eea769d79688b774d52ec1fff2c32b94da5a466a952da8
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: hard; sin''s first omitted nonzero term after degree 5 is (0.9)^7/7! about 0.0000945,
+    while after degree 7 it is (0.9)^9/9! about 0.00000107; n=7 is least.'
+  ruling: null
+- item: bc-u10-alt-error-t1m-015
+  rev: 1
+  hash: a898e4bf43c7fbe634de948003ba2d29c2a2e3376f2e1a528baa525f18925105
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: medium; after N terms of 2/n!, the bound is 2/(N+1)!; 6 terms give 2/7! above 0.0001 and
+    7 terms give 2/8! below.'
+  ruling: null
+- item: bc-u10-alt-error-t1m-027
+  rev: 1
+  hash: 343879dd2162e971a879a640426dfea94acf07475bc449638cfaf7a4f8216a77
+  author: sonnet-5.6
+  solver: luna
+  given: '10'
+  agrees: true
+  note: 'level: medium; after N terms of 10/n!, the bound is 10/(N+1)!; 9 terms give 10/10! above 10^-6
+    and 10 terms give 10/11! below.'
+  ruling: null
+- item: bc-u10-alt-error-t2h-026
+  rev: 1
+  hash: 8a732a63568ccf83042644508cb9f5390f18a8968b5f4df901b3fea09422e1ea
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; after cos''s degree-6 polynomial the first omitted nonzero term has size (0.7)^8/8!,
+    the alternating error bound.'
+  ruling: null
+- item: bc-u10-alt-error-t2m-034
+  rev: 1
+  hash: 975277cf2824affa7d31d3078dd2b0f08114ed92a5a3d00a1fd657329d8bc468
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the next term after N terms is 8/((N+1)^2+10); N=126 is just above 1/2021, while
+    N=127 is below.'
+  ruling: null

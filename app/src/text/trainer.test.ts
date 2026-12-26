@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { fill, programNames, trainerText } from './trainer';
 import { goalsText } from './trainer-goals';
+import { licencesText } from './trainer-licences';
+import { packsText } from './trainer-packs';
 import { reasonText, setText } from './trainer-set';
 import { sheetText } from './trainer-sheets';
 import { bandNames, levelNames, skillsText } from './trainer-skills';
@@ -11,7 +13,7 @@ describe('the Trainer words (#531)', () => {
   const states = Object.values(syncStates).flatMap(state => Object.values<string>(state));
   const { flagReasons, ...set } = setText;
   const { needs, ...sheets } = sheetText;
-  const words: string[] = [...Object.values({ ...trainerText, ...startText, ...set, ...flagReasons, ...reasonText, ...bandNames, ...levelNames, ...skillsText, ...goalsText }), ...Object.values(sheets), ...Object.values(needs), ...Object.values(syncText).flat(), ...states, ...Object.values(syncDetails), ...Object.values(programNames)];
+  const words: string[] = [...Object.values({ ...trainerText, ...startText, ...set, ...flagReasons, ...reasonText, ...bandNames, ...levelNames, ...skillsText, ...goalsText, ...licencesText, ...packsText }), ...Object.values(sheets), ...Object.values(needs), ...Object.values(syncText).flat(), ...states, ...Object.values(syncDetails), ...Object.values(programNames)];
 
   it('carry no owner mark; `apcy guard` refuses the spelled-out ones', () => {
     expect(words.filter(value => /\b(?:AP|SAT|PSAT)\b/.test(value))).toEqual([]);

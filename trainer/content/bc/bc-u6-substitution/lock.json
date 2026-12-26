@@ -1,0 +1,42 @@
+{
+ "items": {
+  "bc-u6-substitution-s01": {
+   "hash": "3534c8abfdf3b917d68465068bcf81993cb0f0254d0c3faff165ecc1bc817e28",
+   "rev": 1
+  },
+  "bc-u6-substitution-s02": {
+   "hash": "b2f6216fb5db75e9ae8ca5fc9b84effd595d35a5f4d629d8f2fb9c19329f16ed",
+   "rev": 1
+  },
+  "bc-u6-substitution-s03": {
+   "hash": "5b7c808f44fcd090e156ca1c48514f438cbfd273ae2b40c22b8dbf97ac788b65",
+   "rev": 1
+  },
+  "bc-u6-substitution-s04": {
+   "hash": "5982421eb3aef539ae6ec7c47d5a867204333f44f06fb85212f8ceb7426bccbf",
+   "rev": 1
+  },
+  "bc-u6-substitution-s05": {
+   "hash": "8c171f1dcf2f5ae2d9258dd5ed7a90ea6639d7f613677e6733dbaad3de77c8b9",
+   "rev": 1
+  },
+  "bc-u6-substitution-s06": {
+   "hash": "9a76a6cd48723d513c33dad613d31a6587c345c8a9ffc5804bc1158580b6a281",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u6-substitution",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "60cbd7679a1996942de39029bbb1e54ba3f4acceb0f76cb088feaf19c87e97b7",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "96c3123aeafb303b23ce1986a67a2b3b20d7e1ca057b9a57ece6bb42076e9af0",
+   "version": 1
+  }
+ }
+}

@@ -1,0 +1,61 @@
+schema_version: 1
+skill: bc-u7-euler
+rev: 1
+title: Euler's method
+minutes: 4
+key_idea:
+- type: paragraph
+  text: First note where you start and how long each step is; the step is negative when x goes down.
+- type: paragraph
+  text: 'Then repeat: new y = old y + step times the slope at the old point. Both the new x and the new y go into the next slope.'
+- type: paragraph
+  text: 'To tell whether the values are too large or too small, look at the second derivative. Concave up: the values lie below the solution. Concave down: above.'
+worked:
+- prompt:
+  - type: paragraph
+    text: Let \(\frac{dy}{dx} = x + 2y\) and \(y(0) = 1\). Approximate \(y(1)\) with 2 steps.
+  steps:
+  - do:
+    - type: paragraph
+      text: The step is \(0.5\). The first slope is \(0 + 2 = 2\), so \(y_1 = 2\).
+    why: Slope at the start, times the step.
+  - do:
+    - type: paragraph
+      text: The second slope is \(0.5 + 4 = 4.5\).
+    why: Both the new x and the new y.
+  - do:
+    - type: paragraph
+      text: \(y_2 = 2 + 0.5 \cdot 4.5 = 4.25\)
+    why: Add the step times the slope.
+  answer:
+  - type: paragraph
+    text: \(y(1) \approx 4.25\)
+- prompt:
+  - type: paragraph
+    text: Is that approximation too large or too small?
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{d^{2}y}{dx^{2}} = 1 + 2\frac{dy}{dx} = 1 + 2x + 4y\)
+    why: Differentiate again, with the chain rule for y.
+  - do:
+    - type: paragraph
+      text: It is positive for \(x \ge 0\) and \(y \ge 1\).
+    why: The solution rises from 1, so this holds on the whole interval.
+  answer:
+  - type: paragraph
+    text: The solution is concave up, so 4.25 is too small.
+traps:
+- id: old-slope
+  wrong: Keep the first slope for every step, or take the slope at the end of a step.
+  right: Each step takes the slope at the point where it begins.
+- id: step-size
+  wrong: Leave out the step size, take the wrong one, or lose its sign going left.
+  right: 'Write the step first: end minus start, over the number of steps.'
+- id: concave-side
+  wrong: Decide too large or too small from whether y rises, or differentiate without the chain rule.
+  right: The second derivative decides, and y terms carry dy/dx.
+checks:
+- bc-u7-euler-s01
+- bc-u7-euler-s04
+see_also: []

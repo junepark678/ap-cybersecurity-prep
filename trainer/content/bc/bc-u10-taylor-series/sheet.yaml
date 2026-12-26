@@ -1,0 +1,48 @@
+schema_version: 1
+skill: bc-u10-taylor-series
+rev: 1
+title: Taylor and Maclaurin series
+minutes: 6
+key_idea:
+  - type: paragraph
+    text: 'The Taylor series about \(x = a\) has the coefficient \(\frac{f^{(n)}(a)}{n!}\) on \((x-a)^{n}\). Read it either way: divide a derivative by \(n!\) to get a coefficient, or multiply a coefficient by \(n!\) to get a derivative. Know the series for \(e^{x}\), \(\sin x\), \(\cos x\) and \(\frac{1}{1-x}\), and check where each sum starts.'
+  - type: math-display
+    tex: 'f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!} (x-a)^{n}'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'For this series, find \(f^{(6)}(1)\).'
+      - type: math-display
+        tex: 'f(x) = \sum_{n=0}^{\infty} \frac{(x-1)^{2n}}{n!}'
+    steps:
+      - do: [{type: paragraph, text: 'The power \((x-1)^{6}\) comes from \(n = 3\), so its coefficient is \(\frac{1}{3!}\).'}]
+        why: 'Match the power first, then read the coefficient.'
+      - do: [{type: paragraph, text: 'Multiply the coefficient by \(6!\).'}]
+        why: 'The coefficient is the derivative divided by the factorial of its order.'
+    answer: [{type: math-display, tex: 'f^{(6)}(1) = \frac{6!}{3!} = 120'}]
+  - prompt:
+      - type: paragraph
+        text: 'Find the value of this series.'
+      - type: math-display
+        tex: '\sum_{n=1}^{\infty} \frac{3^{n}}{n!}'
+    steps:
+      - do: [{type: paragraph, text: 'This is the series for \(e^{x}\) at \(x = 3\).'}]
+        why: 'Powers over \(n!\) with no change of sign.'
+      - do: [{type: paragraph, text: 'It starts at \(n = 1\), so take away the term 1.'}]
+        why: 'The known series starts at \(n = 0\).'
+    answer: [{type: math-display, tex: 'e^{3} - 1'}]
+traps:
+  - id: factorial
+    wrong: 'Give the coefficient as the derivative, or divide by the wrong factorial.'
+    right: 'The coefficient of \((x-a)^{n}\) is \(\frac{f^{(n)}(a)}{n!}\).'
+  - id: first-index
+    wrong: 'Start a known series one term early or late.'
+    right: 'Write out the first term for the printed first value of \(n\).'
+  - id: power
+    wrong: 'Take the power of the term to be \(n\) when it is \(2n\) or \(2n+1\).'
+    right: 'Set the printed exponent equal to the power wanted and solve for \(n\).'
+  - id: center
+    wrong: 'Use \(x\) or \(x+a\) in a series about \(x = a\).'
+    right: 'The powers are of \(x - a\), and the values are taken at \(a\).'
+checks: [bc-u10-taylor-series-s02, bc-u10-taylor-series-s05]
+see_also: []

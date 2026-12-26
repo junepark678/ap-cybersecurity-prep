@@ -1,5 +1,6 @@
 """Fast checks for the front page. The full command runs live under tools/."""
 
+import json
 import re
 import shutil
 import subprocess
@@ -11,7 +12,7 @@ from apcy.release import FORMS
 from apcy.release_final import _notices
 from apcy.study import _link_errors, parse_guide
 from apcy.yamlio import load_yaml
-from readme_counts import END, START, refresh
+from readme_counts import END, RELEASE, START, TRAINER_END, TRAINER_START, refresh
 from verify_readme_commands import COMMANDS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +94,61 @@ def test_generate_and_reject_stale_counts(tmp_path):
     assert run() == 0
     assert "| Multiple-choice exam items | 3 |" in readme.read_text(encoding="utf-8")
     assert run("--check") == 0
+
+
+def test_trainer_counts_hold_released_programs_only(tmp_path):
+    # Without this file the tool leaves the Trainer table alone.
+    assert (ROOT / RELEASE).is_file()
+    script = tmp_path / "tools/readme_counts.py"
+    script.parent.mkdir()
+    shutil.copyfile(SCRIPT, script)
+    lock = {
+        "items": {"cy-1-1-d01": {"rev": 1}, "cy-1-1-s01": {"rev": 2}, "cy-1-1-s02": {"rev": 1}},
+        "templates": {"ports": {"count": 4, "version": 2}},
+    }
+    skills = [
+        {"id": "cy-1-1", "program": "cy"},
+        {"id": "cy-5-6", "program": "cy"},
+        {"id": "bc-u1-ivt", "program": "bc"},
+        {"id": "bc-u10-lagrange", "program": "bc"},
+    ]
+    withdrawn = """withdrawn:
+- {id: cy-1-1-s01, revs: [2]}
+- {id: cy-1-1-s02, revs: [2]}
+- {id: cy-1-1-ports-003, revs: all}
+"""
+    for name, content in (
+        (RELEASE, "export const RELEASE_PROGRAMS = ['cy'];\n"),
+        ("trainer/withdrawn.yaml", withdrawn),
+        ("trainer/skills.json", json.dumps({"skills": skills})),
+        ("docs/trainer.md", "Ids. <!-- trainer-prefixes:start --><!-- trainer-prefixes:end -->\n"),
+        ("trainer/content/cy/cy-1-1/lock.json", json.dumps(lock)),
+        ("trainer/content/cy/cy-1-1/sheet.yaml", ""),
+        ("trainer/content/bc/bc-1-1/sheet.yaml", ""),  # not released, so not counted
+        ("README.md", f"{START}\n{END}\n{TRAINER_START}\n{TRAINER_END}\n"),
+        ("exams/released.yaml", "exams: []\n"),
+    ):
+        path = tmp_path / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        path.write_text(content, encoding="utf-8")
+
+    def run(*args):
+        return subprocess.run([sys.executable, script, *args], cwd=tmp_path).returncode
+
+    assert run() == 0
+    table = (tmp_path / "README.md").read_text(encoding="utf-8").split(TRAINER_START)[1]
+    assert "| Cybersecurity | 2 | 3 | 1 |" in table
+    assert "Calculus" not in table
+    guide = tmp_path / "docs/trainer.md"
+    assert "In this release they start with `cy-`." in guide.read_text(encoding="utf-8")
+    assert run("--check") == 0
+    (tmp_path / RELEASE).write_text(
+        "export const RELEASE_PROGRAMS = ['cy', 'bc'];\n", encoding="utf-8"
+    )
+    assert run("--check") == 1
+    assert run() == 0
+    assert "| Calculus BC | 0 | 0 | 1 |" in (tmp_path / "README.md").read_text(encoding="utf-8")
+    assert "start with `cy-` or `bc-`." in guide.read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("markers", ["", END + START, START + END + END, START + START + END])

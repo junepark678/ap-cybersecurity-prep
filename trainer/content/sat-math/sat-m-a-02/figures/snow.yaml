@@ -1,0 +1,13 @@
+schema_version: 1
+id: snow
+kind: line-graph
+title: Snow depth at two weather stations
+x_label: Time (days)
+y_label: Snow depth (centimeters)
+y: {min: 0, max: 48, step: 2}
+scale: 8
+label_every: 2
+categories: [0, 2, 4, 6, 8]
+series:
+  - {id: ridge, label: Ridge station, values: [44, 36, 28, 20, 12]}
+  - {id: valley, label: Valley station, values: [30, 28, 26, 24, 22]}

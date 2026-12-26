@@ -1,0 +1,12 @@
+schema_version: 1
+id: loads
+kind: bar-graph
+scale: 9
+title: Weights of two loads
+x_label: Load
+y_label: Weight (pounds)
+y: {min: 0, max: 36, step: 2}
+label_every: 2
+categories: [A, B]
+series:
+  - {id: weight, label: Weight, values: [34, 20]}

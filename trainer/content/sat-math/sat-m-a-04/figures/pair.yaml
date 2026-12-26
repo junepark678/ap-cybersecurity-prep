@@ -1,0 +1,10 @@
+schema_version: 1
+id: pair
+kind: function-graph
+title: The two lines of a system
+window: {x: [-2, 7], y: [-2, 8]}
+grid: {step: 1}
+scale: 34
+curves:
+  - {id: p, expr: '(1/2)*x+2', domain: [-2, 7]}
+  - {id: q, expr: '7-2*x', domain: [-0.5, 4.5]}

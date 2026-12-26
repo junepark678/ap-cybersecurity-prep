@@ -147,3 +147,170 @@ reviews:
   note: 'level: hard; the allow must follow the infected host deny and precede the catch-all deny; no
     unclear wording or missing fact.'
   ruling: null
+- item: cy-3-4-s11
+  rev: 1
+  hash: d3fb7e4fed29e10b622b1d740cf031f08742529addb1bd54abc6f231f0edc41e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; deep packet inspection examines packet contents beyond basic headers; no material
+    ambiguity.'
+  ruling: null
+- item: cy-3-4-s12
+  rev: 1
+  hash: 03a7d56c034f1ac6b7bd1bbfc14fd8dfed7d2420755ff28eabb3ba38a2513f62
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; stateful filtering tracks connections and is also called dynamic packet filtering;
+    terminology can vary slightly by vendor.'
+  ruling: null
+- item: cy-3-4-s14
+  rev: 1
+  hash: 4c7b81899b01f716f3605100fb3d4164ba32d0c97c31fe80c53cf49361d5c81c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; each PC’s rule-based software performs the filtering; no material ambiguity.'
+  ruling: null
+- item: cy-3-4-s15
+  rev: 1
+  hash: b2064f53b8aec9a005117945365260372ed41f85b679dbf7e8705c5881041013
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the person responsible for the office network can change its firewall list; no material
+    ambiguity.'
+  ruling: null
+- item: cy-3-4-s16
+  rev: 1
+  hash: a43a9b010180db34a4c0b65b2bb60f53ac2f681ba0f8adbe6c84d7fd40dea7a6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the destination service changes from TCP 22 to TCP 443; no material ambiguity.'
+  ruling: null
+- item: cy-3-4-s18
+  rev: 1
+  hash: 87013bdafb138993cb1d407e661d6d61733b861ab90fbab39ed215c64106c8ed
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the cellular modem provides a separate path around the router-provider link firewall;
+    no material ambiguity.'
+  ruling: null
+- item: cy-3-4-s22
+  rev: 1
+  hash: a123f0e96fe897faa1cfa392b776ad81d7bda3d9d9e79a70f86520ceb840dee7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; destination addresses distinguish servers that share TCP port 443; no material
+    ambiguity.'
+  ruling: null
+- item: cy-3-4-s26
+  rev: 1
+  hash: 999800075030fb7b5ae00e74f7c01714dc506b05c0d5d187b402e3f12a57fbdb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; identical device and data needs support copying the same firewall rules; no material
+    ambiguity.'
+  ruling: null
+- item: cy-3-4-s33
+  rev: 1
+  hash: 1d0331c9c160f8497ef3a0c932c5648506c9018c29d1b8edff80b36d091bb1cb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the request enters the DMZ through its firewall, from the stated staff subnet;
+    this assumes inbound is defined relative to the DMZ.'
+  ruling: null
+- item: cy-3-4-s35
+  rev: 1
+  hash: 7c3d60ab414b3c2bd6dc0bff6a7b4f547cbc534658da28aec709906a6c4db82d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; connection tracking is needed to admit replies only for open connections; no material
+    ambiguity.'
+  ruling: null
+- item: cy-3-4-s38
+  rev: 1
+  hash: cecf841565ca9849b8085fe416fba34b619f3712c27b83186e14e5c71455d346
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; placing the deny rule outbound on the guest firewall blocks only guest traffic headed
+    to payroll; no material ambiguity.'
+  ruling: null
+- item: cy-3-4-s40
+  rev: 1
+  hash: d0c2034140a42c3abe78b818c1021c551f0928e52152aa0af4b1b29e8786bb4d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; deny outbound internet connections at the records segment boundary; other segments
+    retain their own paths; no material ambiguity.'
+  ruling: null
+- item: cy-3-4-s13
+  rev: 1
+  hash: 75f51d081da93f2183c55ec20f48a70aea58339f26fde851a77b6154f467858c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; next-generation firewalls combine connection tracking with attack detection and
+    prevention; wording is clear.'
+  ruling: null
+- item: cy-3-4-s17
+  rev: 1
+  hash: 7ced459f1eff6d8eeecd41f5e12f00552c6d764b547e56e166312ce96b90ee76
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the camera segment needs its own firewall rules; wording is clear.'
+  ruling: null
+- item: cy-3-4-s20
+  rev: 1
+  hash: 54d0fe1898907964b15a85a3e61fb398d68182b924bfe48ff75320d1cdf06abe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; inspection that detects the attack in ordinary allowed HTTPS requests is needed;
+    wording is clear.'
+  ruling: null
+- item: cy-3-4-s21
+  rev: 1
+  hash: 548bf4af203174cd557d8614e1b355cae2ebe65d0e71922cf31fe4f6e77ca12b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; stateless inbound deny blocks the web reply after outbound request is allowed;
+    wording is clear.'
+  ruling: null
+- item: cy-3-4-s28
+  rev: 1
+  hash: afda2e04733df0222118ed07ab759849ba1abaabde6d5dcbfc8b06d749c0d0cc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; default deny blocks the office-to-camera viewing path without an allow rule; wording
+    is clear.'
+  ruling: null

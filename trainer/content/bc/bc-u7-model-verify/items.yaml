@@ -1,0 +1,157 @@
+schema_version: 1
+skill: bc-u7-model-verify
+items:
+- id: bc-u7-model-verify-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A cup of coffee stands in a room at 20 degrees. Its temperature \(T\), in degrees, stays above 20 and falls at a rate proportional to the difference between \(T\) and the temperature of the room.
+  - type: paragraph
+    text: With \(k > 0\) and \(t\) in minutes, which equation says this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dT}{dt} = -k\left(T - 20\right)'}], feedback: 'The difference is T minus 20, and the minus sign makes the temperature fall.'}
+    - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dT}{dt} = k\left(T - 20\right)'}], feedback: 'T is above 20, so this is positive and the coffee would warm up.'}
+    - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dT}{dt} = \frac{k}{T - 20}'}], feedback: 'This is inversely proportional to the difference, and it is positive, so the coffee would warm up.'}
+    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dT}{dt} = -\frac{k}{T - 20}'}], feedback: This is inversely proportional to the difference.}
+  explanation:
+  - type: paragraph
+    text: \"Proportional to the difference\" gives \(k(T - 20)\), and \"falls\" gives the minus sign, since the difference is positive.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u7-model-verify-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A ball of ice melts. Its radius \(r\) decreases at a rate inversely proportional to the square of the radius.
+  - type: paragraph
+    text: With \(k > 0\), which equation says this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dr}{dt} = -\frac{k}{r^{2}}'}], feedback: 'Inversely proportional to the square of r, and decreasing.'}
+    - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dr}{dt} = -kr^{2}'}], feedback: This is directly proportional to the square.}
+    - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dr}{dt} = \frac{k}{r^{2}}'}], feedback: This makes the radius grow.}
+    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dr}{dt} = kr^{2}'}], feedback: 'This is directly proportional to the square, and it makes the radius grow.'}
+  explanation:
+  - type: paragraph
+    text: Inversely proportional to \(r^{2}\) means a constant divided by \(r^{2}\), with a minus sign for a decrease.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u7-model-verify-s03
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: In a town of 900 people, \(N\) have heard a piece of news. The number grows at a rate proportional to the product of the number who have heard it and the number who have not.
+  - type: paragraph
+    text: With \(k > 0\), which equation says this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dN}{dt} = kN\left(900 - N\right)'}], feedback: 'Those who have heard are N, those who have not are 900 minus N.'}
+    - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dN}{dt} = kN\left(N - 900\right)'}], feedback: 'This is negative while some have not heard, so N would fall.'}
+    - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dN}{dt} = k\left(900 - N\right)'}], feedback: 'This leaves out those who have heard, one of the two factors.'}
+    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dN}{dt} = k\left(N - 900\right)'}], feedback: 'This leaves out those who have heard, and it is negative while some have not heard.'}
+  explanation:
+  - type: paragraph
+    text: The product of the two groups is \(N(900 - N)\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u7-model-verify-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 70
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A lake holds \(F\) fish. Births and natural deaths together add fish at a rate proportional to \(F\), and people take 200 fish from the lake each year. When the lake holds 5000 fish, their number is neither rising nor falling.
+  - type: paragraph
+    text: With \(t\) in years, which equation describes \(F\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dF}{dt} = 0.04F - 200'}], feedback: 'At 5000 the rate is 0, so the births less deaths are 200 a year there: 0.04 of F.'}
+    - {id: b, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = 0.04\left(F - 200\right)'}], feedback: 'This takes 8 fish a year, not 200, and F still rises at 5000.'}
+    - {id: c, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = 25F - 200'}], feedback: 'The constant is 200 over 5000, not 5000 over 200.'}
+    - {id: d, correct: false, trap: rate-words, content: [{type: math-inline, tex: '\frac{dF}{dt} = 0.04F - 200t'}], feedback: \(200t\) is the number caught so far. A rate equation needs the catch per year.}
+  explanation:
+  - type: paragraph
+    text: A rate in proportion to \(F\), less the catch, is \(kF - 200\). It is 0 at 5000, which gives \(k\).
+  - type: math-display
+    tex: 5000k - 200 = 0 \Rightarrow k = 0.04
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u7-model-verify-s05
+  rev: 1
+  difficulty: easy
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: For every constant \(c\), the function \(y = x + \frac{c}{x}\) satisfies \(x\frac{dy}{dx} + y = 2x\).
+  - type: paragraph
+    text: For which value of \(c\) is \(y(2) = 5\)?
+  answer:
+    kind: numeric
+    accept:
+    - '6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '3', trap: constant-role, feedback: 'This is \(\frac{c}{x}\) at \(x = 2\). Multiply by 2.'}
+    - {value: '10', trap: constant-role, feedback: This is \(2 \cdot 5\). Take the term \(x\) off first.}
+    - {value: '5', trap: constant-role, feedback: This takes c to be the value of y.}
+  explanation:
+  - type: math-display
+    tex: 5 = 2 + \frac{c}{2} \Rightarrow c = 6
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_model_verify:s05'}
+- id: bc-u7-model-verify-s06
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: For all constants \(A\) and \(B\), \(y = A\cos 2x + B\sin 2x\) satisfies \(y'' + 4y = 0\). One solution has \(y(0) = 3\) and \(y'(0) = 10\).
+  - type: paragraph
+    text: What is \(B\) for that solution?
+  answer:
+    kind: numeric
+    accept:
+    - '5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - {value: '10', trap: lost-factor, feedback: 'The derivative of \(\sin 2x\) is \(2\cos 2x\), so \(y''(0) = 2B\).'}
+    - {value: '20', trap: lost-factor, feedback: This multiplies by 2 where it should divide.}
+    - {value: '3', trap: constant-role, feedback: 'This is \(A\), from \(y(0)\).'}
+  explanation:
+  - type: math-display
+    tex: y'(x) = -2A\sin 2x + 2B\cos 2x
+  - type: paragraph
+    text: At 0 this is \(2B = 10\), so \(B = 5\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_model_verify:s06'}

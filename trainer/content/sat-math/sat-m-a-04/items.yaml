@@ -1,0 +1,1280 @@
+schema_version: 1
+skill: sat-m-a-04
+items:
+  - id: sat-m-a-04-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A stall sold small cups of soup for $3 each and large cups for $5 each. In the system below, \(s\) is the number of small cups sold and \(g\) is the number of large cups sold.'
+      - {type: math-display, tex: 's + g = 50'}
+      - {type: math-display, tex: '3s + 5g = 190'}
+      - type: paragraph
+        text: 'The solution to the system is \((s, g) = (30, 20)\). What does the 20 mean?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'The stall sold 20 large cups.'}], feedback: 'The second number of the pair belongs to g, which counts large cups.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'The stall sold 20 small cups.'}], trap: other-quantity, feedback: 'This is the meaning of the first number of the pair. Small cups are counted by s.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'The stall took $20 for large cups.'}], trap: crossed-numbers, feedback: 'g counts cups, not dollars. The money from large cups is 5 times g.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'The stall took $20 for small cups.'}], trap: crossed-numbers, feedback: 'Neither part fits: the second number is g, which counts large cups and not dollars.'}
+    explanation:
+      - type: paragraph
+        text: 'The pair is written as (s, g), so 20 is the value of g, the number of large cups sold.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: sat-m-a-04-s02
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: math-display, tex: '3x + 2y = 8'}
+      - type: paragraph
+        text: 'Which equation, together with the one above, makes a system with infinitely many solutions?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '6y = 24 - 9x'}], feedback: 'Moved to one side this is three times the given equation, the number 8 included.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '6y = 8 - 9x'}], trap: slope-only, feedback: 'The x and y terms are three times the given ones but 8 was not multiplied, so the lines are parallel.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '6y = 24 + 9x'}], trap: lost-sign, feedback: 'Moving 9x to the left side makes it negative, so the two lines cross once.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '6y = 8 + 9x'}], trap: lost-sign, feedback: 'The sign of the x term is reversed and 8 was not multiplied. These lines cross once.'}
+    explanation:
+      - type: paragraph
+        text: 'Infinitely many solutions means both equations describe one line. Multiply every term of the given equation by 3 and then move the x term.'
+      - {type: math-display, tex: '9x + 6y = 24'}
+      - {type: math-display, tex: '6y = 24 - 9x'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s02'}
+  - id: sat-m-a-04-s03
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A shop rents a canoe for a fixed fee plus the same charge for each hour. A rental of 2 hours costs $19 and a rental of 5 hours costs $34.'
+      - type: paragraph
+        text: 'What is the fixed fee, in dollars?'
+    answer:
+      kind: numeric
+      accept: ['9']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '5', trap: other-quantity, feedback: 'This is the charge for one hour. The question asks for the fee paid before any hours.'}
+        - {value: '29', trap: lost-sign, feedback: 'The charge for 2 hours was added to the $19. It is part of the $19, so subtract it.'}
+        - {value: '15', feedback: 'This is what the 3 extra hours cost. Divide by 3 for one hour, then go back to a rental.'}
+    explanation:
+      - type: paragraph
+        text: 'With fee f and hourly charge h, the two rentals give two equations. Subtracting them removes f.'
+      - {type: math-display, tex: 'f + 2h = 19'}
+      - {type: math-display, tex: 'f + 5h = 34'}
+      - type: paragraph
+        text: 'So \(3h = 15\), \(h = 5\), and \(f = 19 - 2 \cdot 5 = 9\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s03'}
+  - id: sat-m-a-04-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'At a climbing gym, Pass A costs $18 plus $4 for each visit, and Pass B costs $30 plus $2 for each visit.'
+      - type: paragraph
+        text: 'Which statement is true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: paragraph, text: 'Pass A costs less than Pass B for fewer than 6 visits.'}], feedback: 'The totals are equal at 6 visits, and below that the smaller starting cost of Pass A decides.'}
+        - {id: b, correct: false, content: [{type: paragraph, text: 'Pass B costs less than Pass A for fewer than 6 visits.'}], trap: crossed-numbers, feedback: 'With no visits Pass B already costs $30 against $18, so it starts out dearer.'}
+        - {id: c, correct: false, content: [{type: paragraph, text: 'Pass A costs less than Pass B for fewer than 8 visits.'}], trap: lost-sign, feedback: '8 comes from adding the fees and the rates. To find where the totals are equal, subtract.'}
+        - {id: d, correct: false, content: [{type: paragraph, text: 'Pass B costs less than Pass A for fewer than 8 visits.'}], trap: lost-sign, feedback: '8 comes from adding the fees and the rates, and Pass B also starts out dearer.'}
+    explanation:
+      - type: paragraph
+        text: 'The totals are equal where the two expressions agree.'
+      - {type: math-display, tex: '18 + 4v = 30 + 2v'}
+      - type: paragraph
+        text: 'This gives \(v = 6\). Pass A starts $12 lower and costs $2 more for each visit, so it has caught up with Pass B after 6 visits. Before that it is cheaper.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s04'}
+  - id: sat-m-a-04-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: math-display, tex: 'ax + 8y = 20'}
+      - {type: math-display, tex: '3x + 2y = b'}
+      - type: paragraph
+        text: 'In this system, \(a\) and \(b\) are constants. If the system has infinitely many solutions, what is the value of \(a + b\)?'
+    answer:
+      kind: numeric
+      accept: ['17']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '92', feedback: 'b was multiplied by 4. The first equation is 4 times the second, so b is 20 divided by 4.'}
+        - {value: '32', trap: slope-only, feedback: 'This takes b to be 20. Matching the y term to the x term is not enough: the numbers on the right follow the same multiple.'}
+        - {value: '12', trap: other-quantity, feedback: 'This is a. The question asks for a plus b.'}
+    explanation:
+      - type: paragraph
+        text: 'The two equations must be one line, so every number of the first is the same multiple of the second. The y terms give the multiple, \(8 \div 2 = 4\).'
+      - {type: math-display, tex: 'a = 4 \cdot 3 = 12'}
+      - {type: math-display, tex: '20 = 4b'}
+      - type: paragraph
+        text: 'So \(b = 5\) and \(a + b = 17\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s05'}
+  - id: sat-m-a-04-s06
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The table gives three points of a line in the xy-plane.'
+      - type: table
+        columns: ['\(x\)', '\(y\)']
+        rows:
+          - ['\(-2\)', '\(7\)']
+          - ['\(1\)', '\(5\)']
+          - ['\(4\)', '\(3\)']
+      - {type: math-display, tex: '4x + by = c'}
+      - type: paragraph
+        text: 'In this equation, \(b\) and \(c\) are constants. The equation of the line in the table and this equation form a system with infinitely many solutions. What is the value of \(c\)?'
+    answer:
+      kind: numeric
+      accept: ['34']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '17', trap: slope-only, feedback: 'The line is \(2x + 3y = 17\). In the given equation the x term is twice as large, so the right side has to be doubled too.'}
+        - {value: '6', trap: other-quantity, feedback: 'This is b. The question asks for c, the number on the right.'}
+        - {value: '17/3', feedback: 'This is where the line meets the y-axis. c is what 4x + by comes to at every point of the line.'}
+    explanation:
+      - type: paragraph
+        text: 'Infinitely many solutions means one line, so every point of the table fits the equation. Two points are enough:'
+      - {type: math-display, tex: '4(1) + 5b = c'}
+      - {type: math-display, tex: '4(4) + 3b = c'}
+      - type: paragraph
+        text: 'Both are equal to c, so \(4 + 5b = 16 + 3b\). That gives \(b = 6\) and \(c = 4 + 30 = 34\). The third point agrees: \(-8 + 42 = 34\).'
+    origin: {kind: authored, author: opus-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s06'}
+  - id: sat-m-a-04-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/two-lines.svg
+        sha256: cb6ad07c7f7873e0270e215ea3213821d708ca2b7babfc73861b36c9dff2c72b
+        alt: 'Two straight lines in the xy-plane that cross once.'
+        long_description: 'The horizontal axis runs from 0 to 7 and the vertical axis from −1 to 6. One line rises through (1, 0), (2, 2), (3, 4) and (4, 6). The other falls through (0, 5), (3, 4) and (6, 3).'
+        caption: 'The graph of a system of two linear equations.'
+      - type: paragraph
+        text: 'What is the solution \((x, y)\) to the system?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - {id: a, correct: true, content: [{type: math-inline, tex: '(3, 4)'}], feedback: 'Only this point lies on both lines, so only this pair makes both equations true.'}
+        - {id: b, correct: false, content: [{type: math-inline, tex: '(4, 3)'}], trap: crossed-numbers, feedback: 'The two coordinates are exchanged. Read across for x first, then up for y.'}
+        - {id: c, correct: false, content: [{type: math-inline, tex: '(0, 5)'}], feedback: 'This is where one line meets the y-axis. The other line does not pass through it.'}
+        - {id: d, correct: false, content: [{type: math-inline, tex: '(1, 0)'}], feedback: 'This is where one line meets the x-axis. The other line does not pass through it.'}
+    explanation:
+      - type: paragraph
+        text: 'A solution makes both equations true, so its point lies on both lines. The lines cross 3 to the right and 4 up.'
+    origin: {kind: authored, author: opus-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s07'}
+  - id: sat-m-a-04-s08
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - {type: math-display, tex: 'ax + by = 11'}
+      - {type: math-display, tex: 'bx - ay = 16'}
+      - type: paragraph
+        text: 'In this system, \(a\) and \(b\) are constants, and the solution \((x, y)\) is \((3, -2)\).'
+      - type: paragraph
+        text: 'What is the value of \(a\)?'
+    answer:
+      kind: numeric
+      accept: ['5']
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+        - {value: '2', trap: other-quantity, feedback: 'This is b. The question asks for a.'}
+        - {value: '3', trap: other-quantity, feedback: 'This is x in the solution. The question asks for the constant a.'}
+        - {value: '13', trap: lost-sign, feedback: 'In the second equation, a times -2 is taken away, which gives plus 2a.'}
+        - {value: '1/5', trap: lost-sign, feedback: 'In the first equation, b times -2 is -2b.'}
+    explanation:
+      - type: paragraph
+        text: 'The solution makes both equations true. Put in 3 for \(x\) and -2 for \(y\), which leaves a system in \(a\) and \(b\).'
+      - {type: math-display, tex: '3a - 2b = 11'}
+      - {type: math-display, tex: '2a + 3b = 16'}
+      - type: paragraph
+        text: 'Three times the first plus twice the second removes \(b\).'
+      - {type: math-display, tex: '13a = 65'}
+      - {type: math-display, tex: 'a = 5'}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'sat_math.m_a_04:s08'}
+  - id: sat-m-a-04-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/side-by-side.svg
+      sha256: 47c349ad837689b3b7f935d059f4ffbbea2968399d62b7dcc3722a1987bc913d
+      alt: Two rising straight lines that do not meet.
+      long_description: The horizontal x-axis runs from −3 to 4 and the vertical y-axis from −5 to 6. One straight line passes through (−2, −3), (0, 1) and (2, 5). A second passes through (0, −3), (2, 1) and (4, 5). Both rise from left to right.
+      caption: The graphs of the two equations of a system.
+    - type: paragraph
+      text: The two lines go on without end in the same directions. How many solutions does the system have?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Zero
+        feedback: Both lines rise 2 for each step of 1 and start at different heights, so they never meet.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Exactly one
+        feedback: One solution is a point where the lines cross. These stay the same distance apart.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Exactly two
+        feedback: Two straight lines cannot cross twice.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Infinitely many
+        feedback: That takes one line drawn twice. Here there are two different lines.
+        trap: slope-only
+    explanation:
+    - type: paragraph
+      text: The lines are parallel, so no point is on both.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s09
+  - id: sat-m-a-04-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - \(y\) on the first line
+      - \(y\) on the second line
+      rows:
+      - - \(1\)
+        - \(4\)
+        - \(12\)
+      - - \(2\)
+        - \(7\)
+        - \(11\)
+      - - \(3\)
+        - \(10\)
+        - \(10\)
+      - - \(4\)
+        - \(13\)
+        - \(9\)
+    - type: paragraph
+      text: The table gives points on the two lines of a system of linear equations.
+    - type: paragraph
+      text: What is the value of \(y\) in the solution to the system?
+    answer:
+      kind: numeric
+      accept:
+      - '10'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        trap: other-quantity
+        feedback: This is x. The question asks for y.
+    explanation:
+    - type: paragraph
+      text: At \(x = 3\) both lines have \(y = 10\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s10
+  - id: sat-m-a-04-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which system of equations has \((x, y) = (2, -1)\) as its solution?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(2x + 3y = 1\) and \(2x - y = 5\)
+        feedback: 'Both are true: 4 - 3 = 1 and 4 + 1 = 5.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x - y = 3\) and \(3x + y = 7\)
+        feedback: 'The second is false: 3(2) + (-1) is 5.'
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x - y = 1\) and \(2x + y = 3\)
+        feedback: 'The first is false: 2 - (-1) is 3.'
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x + y = 1\) and \(y - x = 3\)
+        feedback: 'The second is false: -1 - 2 is -3.'
+        trap: lost-sign
+    explanation:
+    - type: paragraph
+      text: A solution has to make both equations true.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s11
+  - id: sat-m-a-04-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Lena has 12 more songs on a playlist than Marco has on his, and the two playlists have 50 songs in all.
+    - type: paragraph
+      text: Which system gives Lena's number of songs, \(L\), and Marco's, \(M\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(L = M + 12\) and \(L + M = 50\)
+        feedback: Lena has the 12 extra, and the two counts add to 50.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(M = L + 12\) and \(L + M = 50\)
+        feedback: This gives the 12 extra songs to Marco.
+        trap: crossed-numbers
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(L = M + 12\) and \(L - M = 50\)
+        feedback: In all means that the counts are added.
+        trap: lost-sign
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(M = L + 12\) and \(L - M = 50\)
+        feedback: This gives the 12 extra songs to Marco, and in all means that the counts are added.
+        trap: crossed-numbers
+    explanation:
+    - type: paragraph
+      text: One equation compares the two counts, and the other adds them.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s12
+  - id: sat-m-a-04-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The sum of two numbers is 40, and their difference is 8. What is the greater number?
+    answer:
+      kind: numeric
+      accept:
+      - '24'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '16'
+        trap: other-quantity
+        feedback: This is the smaller number.
+      - value: '48'
+        feedback: Adding the two equations gives twice the greater number.
+      - value: '32'
+        feedback: Taking 8 from 40 leaves twice the smaller number.
+    explanation:
+    - type: math-display
+      tex: a + b = 40, \quad a - b = 8
+    - type: math-display
+      tex: 2a = 48, \quad a = 24
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s13
+  - id: sat-m-a-04-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/loads.svg
+      sha256: f7cde9d87bcc28ec944c1f51a14e80184f00634d898ba9d296982a945a677a63
+      alt: A bar graph of the weights of two loads.
+      long_description: 'The horizontal axis shows the load and the vertical axis weight in pounds, from 0 to 36. Weight by load: A: 34; B: 20.'
+      caption: The weights of load A and load B.
+    - type: paragraph
+      text: Load A is 3 small boxes and 1 large box. Load B is 1 small box and 1 large box. Every small box weighs the same, and so does every large box.
+    - type: paragraph
+      text: How many pounds does a small box weigh?
+    answer:
+      kind: numeric
+      accept:
+      - '7'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '14'
+        feedback: The loads differ by 2 small boxes, so halve the difference.
+      - value: '13'
+        trap: other-quantity
+        feedback: This is the weight of a large box.
+    explanation:
+    - type: math-display
+      tex: (3s + g) - (s + g) = 34 - 20
+    - type: math-display
+      tex: 2s = 14, \quad s = 7
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s14
+  - id: sat-m-a-04-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: y = 2x - 5
+    - type: math-display
+      tex: 3x + 4y = 13
+    - type: paragraph
+      text: Which equation results from putting the first equation into the second?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 3x + 4(2x - 5) = 13
+        feedback: The whole of 2x - 5 takes the place of y.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3x + 4(2x) - 5 = 13
+        feedback: The 4 multiplies the -5 as well, so it goes inside the brackets.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3(2x - 5) + 4y = 13
+        feedback: 2x - 5 is equal to y, so it takes the place of y, not of x.
+        trap: crossed-numbers
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 3(2x) - 5 + 4y = 13
+        feedback: It is y that equals 2x - 5, so x is not replaced, and a 3 in front would multiply all of 2x - 5.
+        trap: crossed-numbers
+    explanation:
+    - type: paragraph
+      text: Put \((2x - 5)\) where \(y\) stands.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s15
+  - id: sat-m-a-04-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: 5x + 2y = 24
+    - type: math-display
+      tex: x + 2y = 12
+    - type: paragraph
+      text: In this system, the number 24 is changed to 34, and nothing else is changed. By how much does the value of \(y\) in the solution decrease?
+    answer:
+      kind: numeric
+      accept:
+      - 5/4
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 5/2
+        trap: other-quantity
+        feedback: This is how much x rises. Since x + 2y stays 12, y falls by half as much.
+      - value: '5'
+        feedback: This is 10 divided by 2, as if x stayed the same. Then x + 2y would no longer be 12.
+      - value: 13/4
+        trap: other-quantity
+        feedback: This is the new value of y. The question asks how far it falls.
+    explanation:
+    - type: paragraph
+      text: Subtracting the second equation from the first removes y.
+    - type: math-display
+      tex: 4x = 12 \quad \text{before}, \quad 4x = 22 \quad \text{after}
+    - type: paragraph
+      text: So \(x\) rises by \(\frac{5}{2}\). Since \(x + 2y\) stays 12, \(y\) falls by half of that, \(\frac{5}{4}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s16
+  - id: sat-m-a-04-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/one-line.svg
+      sha256: fab1d7f41329988d1e6a8003c6ded47eae3720bef154c86926f5af37a8482188
+      alt: A rising straight line.
+      long_description: The horizontal x-axis runs from −3 to 6 and the vertical y-axis from −2 to 7. A straight line rises from lower left to upper right through (−3, −2), (0, 1), (3, 4) and (6, 7).
+      caption: The graph of the first equation of a system.
+    - type: paragraph
+      text: The graph shows one equation of a system. The other equation is \(3x + y = 17\). What is the value of \(y\) in the solution?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '4'
+        trap: other-quantity
+        feedback: This is x. The question asks for y.
+      - value: 7/2
+        trap: lost-sign
+        feedback: The line meets the y-axis above zero, so it is y = x + 1.
+      - value: '17'
+        feedback: This takes x to be 0. Use the equation of the line that is drawn.
+    explanation:
+    - type: paragraph
+      text: The line drawn is \(y = x + 1\).
+    - type: math-display
+      tex: 3x + (x + 1) = 17, \quad x = 4
+    - type: paragraph
+      text: Then \(y = 4 + 1 = 5\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s17
+  - id: sat-m-a-04-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A student solves the system \(2x + 3y = 12\) and \(4x - y = 10\) and writes these steps.
+    - type: paragraph
+      text: 'Step 1: \(4x + 6y = 24\)'
+    - type: paragraph
+      text: 'Step 2: \(7y = 14\)'
+    - type: paragraph
+      text: 'Step 3: \(y = 2\)'
+    - type: paragraph
+      text: 'Step 4: \(4x = 8\), so \(x = 2\)'
+    - type: paragraph
+      text: In which step does the first mistake appear?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 1
+        feedback: Every term of the first equation is doubled, so this step is right.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 2
+        feedback: Taking 4x - y = 10 from 4x + 6y = 24 gives 7y = 14.
+        trap: lost-sign
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Step 3
+        feedback: 14 divided by 7 is 2, so this step is right.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: Step 4
+        feedback: With y = 2 the second equation says 4x - 2 = 10, so 4x = 12.
+    explanation:
+    - type: paragraph
+      text: From \(4x - 2 = 10\), \(4x = 12\) and \(x = 3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s18
+  - id: sat-m-a-04-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/pair.svg
+      sha256: c4ed49db062339ce03d8fcf6e6912755675ebcb91fcdd9c3d22724d5642672d2
+      alt: A rising line and a falling line that cross.
+      long_description: The horizontal x-axis runs from −2 to 7 and the vertical y-axis from −2 to 8. A rising straight line passes through (−2, 1), (0, 2), (2, 3), (4, 4) and (6, 5). A falling straight line passes through (0, 7), (1, 5), (2, 3), (3, 1) and (4, −1).
+      caption: The graphs of the two equations of a system.
+    - type: paragraph
+      text: Which system of equations is graphed?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(y = \frac{1}{2}x + 2\) and \(y = -2x + 7\)
+        feedback: The rising line starts at 2 and climbs 1 for every 2. The falling line starts at 7 and drops 2 for every 1.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y = 2x + 2\) and \(y = -2x + 7\)
+        feedback: The rising line climbs 1 for every 2 steps to the right, so its slope is 1/2, not 2.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y = \frac{1}{2}x + 2\) and \(y = -\frac{1}{2}x + 7\)
+        feedback: The falling line drops 2 for every 1 step, so its slope is −2.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y = 2x + 2\) and \(y = -\frac{1}{2}x + 7\)
+        feedback: 'Both slopes are upside down: the change in y goes on top.'
+    explanation:
+    - type: paragraph
+      text: Read where each line meets the y-axis, then how far it rises or falls for one step to the right.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s19
+  - id: sat-m-a-04-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/rows.svg
+      sha256: b6949148f7302b9f192a877c7a360fa1b76e75bd44711086311c52d2f78b88bf
+      alt: Two rows of rods laid end to end.
+      long_description: Row AB is made of a rod of length a, another rod of length a and a rod of length b. Row CD is made of a rod of length a, a rod of length b and another rod of length b. The figure is not drawn to scale.
+      caption: Two rows of rods.
+    - type: paragraph
+      text: Row AB is 29 centimeters long and row CD is 25 centimeters long. What is the value of \(a\)?
+    answer:
+      kind: numeric
+      accept:
+      - '11'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '7'
+        trap: other-quantity
+        feedback: This is b. The question asks for a.
+      - value: '18'
+        trap: other-quantity
+        feedback: This is a + b.
+      - value: '4'
+        trap: other-quantity
+        feedback: This is a - b, the difference between the two rows.
+    explanation:
+    - type: math-display
+      tex: 2a + b = 29, \quad a + 2b = 25
+    - type: math-display
+      tex: 2(29 - 2a) + a = 25, \quad a = 11
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s20
+  - id: sat-m-a-04-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: \frac{x}{2} + \frac{y}{3} = 9
+    - type: math-display
+      tex: \frac{x}{4} - \frac{y}{3} = -3
+    - type: paragraph
+      text: What is the value of \(y\) in the solution to this system?
+    answer:
+      kind: numeric
+      accept:
+      - '15'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '8'
+        trap: other-quantity
+        feedback: This is x. Put it back to find y.
+      - value: '3'
+        trap: lost-sign
+        feedback: The right side of the second equation is -3, so the sum of the right sides is 6, not 12.
+    explanation:
+    - type: paragraph
+      text: Adding the two equations removes y.
+    - type: math-display
+      tex: \frac{3x}{4} = 6, \quad x = 8
+    - type: math-display
+      tex: \frac{y}{3} = 9 - 4, \quad y = 15
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s21
+  - id: sat-m-a-04-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A notebook costs $3 more than a pen. Ivan paid $48 for 5 pens and 2 notebooks.
+    - type: paragraph
+      text: What is the price, in dollars, of a notebook?
+    answer:
+      kind: numeric
+      accept:
+      - '9'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        trap: other-quantity
+        feedback: This is the price of a pen. A notebook costs $3 more.
+      - value: 66/7
+        feedback: Both notebooks cost $3 more than a pen, so the 3 is doubled.
+    explanation:
+    - type: math-display
+      tex: 5p + 2(p + 3) = 48
+    - type: math-display
+      tex: 7p = 42, \quad p = 6
+    - type: paragraph
+      text: A notebook is $3 more than that, $9.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s22
+  - id: sat-m-a-04-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/between.svg
+      sha256: cc67eeaca8fa64ccf896566e49555502ce3f869782ef0f7be434ab20b9d38870
+      alt: A rising line and a falling line that cross.
+      long_description: The horizontal x-axis runs from −2 to 7 and the vertical y-axis from −2 to 7. A rising straight line passes through (−2, 0), (0, 1), (2, 2), (4, 3) and (6, 4). A falling straight line passes through (−2, 7), (0, 5), (2, 3), (5, 0) and (7, −2).
+      caption: The graphs of the two equations of a system.
+    - type: paragraph
+      text: What is the value of \(x\) in the solution to the system? Give it exactly.
+    answer:
+      kind: numeric
+      accept:
+      - 8/3
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '3'
+        feedback: The lines cross a little to the left of 3. Find their equations and solve.
+      - value: 5/2
+        feedback: The crossing is not halfway between 2 and 3. Find the two equations and solve.
+      - value: 7/3
+        trap: other-quantity
+        feedback: This is y at the crossing. The question asks for x.
+    explanation:
+    - type: paragraph
+      text: The lines are \(y = \frac{1}{2}x + 1\) and \(y = 5 - x\).
+    - type: math-display
+      tex: \frac{1}{2}x + 1 = 5 - x
+    - type: math-display
+      tex: \frac{3}{2}x = 4, \quad x = \frac{8}{3}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s23
+  - id: sat-m-a-04-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: x + y = 6
+    - type: math-display
+      tex: x - y = k
+    - type: paragraph
+      text: In this system, \(k\) is a constant. In its solution both \(x\) and \(y\) are positive. Which describes all possible values of \(k\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: -6 < k < 6
+        feedback: x = (6 + k)/2 and y = (6 - k)/2, and both are positive here.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 0 < k < 6
+        feedback: This takes x to be the larger one. With k below 0, y is larger and both can be positive.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: k < 6
+        feedback: This keeps y positive only. For k = -8, x is negative.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: -6 \le k \le 6
+        feedback: At k = 6 the value of y is 0, which is not positive.
+    explanation:
+    - type: paragraph
+      text: Add and subtract the equations.
+    - type: math-display
+      tex: x = \frac{6 + k}{2}, \quad y = \frac{6 - k}{2}
+    - type: paragraph
+      text: Both are positive when \(-6 < k < 6\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s24
+  - id: sat-m-a-04-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: An airplane flies 1200 miles with the wind behind it in 3 hours. It flies the same 1200 miles back against the wind in 4 hours.
+    - type: paragraph
+      text: The wind adds its speed to the airplane's own speed on the way there and takes it away on the way back. Both speeds are constant. What is the speed of the wind, in miles per hour?
+    answer:
+      kind: numeric
+      accept:
+      - '50'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '350'
+        trap: other-quantity
+        feedback: This is the airplane's own speed. The question asks for the wind.
+      - value: '100'
+        feedback: The two speeds, 400 and 300, differ by twice the speed of the wind.
+    explanation:
+    - type: math-display
+      tex: p + w = 400, \quad p - w = 300
+    - type: math-display
+      tex: 2w = 100, \quad w = 50
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s25
+  - id: sat-m-a-04-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A contest has 30 questions. A right answer earns 4 points, a wrong answer loses 1 point and a blank earns nothing.
+    - type: paragraph
+      text: Jo left 4 questions blank and scored 69 points. How many questions did Jo answer right?
+    answer:
+      kind: numeric
+      accept:
+      - '19'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 99/5
+        feedback: The 4 blank questions are neither right nor wrong, so only 26 were answered.
+      - value: 43/3
+        trap: lost-sign
+        feedback: A wrong answer takes a point away, so the score is 4r - w.
+      - value: '7'
+        trap: other-quantity
+        feedback: This is the number of wrong answers.
+    explanation:
+    - type: math-display
+      tex: r + w = 26, \quad 4r - w = 69
+    - type: math-display
+      tex: 5r = 95, \quad r = 19
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s26
+  - id: sat-m-a-04-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: x + 2y = k + 4
+    - type: math-display
+      tex: 3x - 2y = 3k - 4
+    - type: paragraph
+      text: In this system, \(k\) is a constant. Which statement about the solution \((x, y)\) is true for every value of \(k\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: y = 2
+        feedback: Adding gives x = k, and then the first equation gives y = 2.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: x = 4k
+        feedback: Adding the equations gives 4x = 4k, so x is k, not 4k.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: y = k
+        feedback: Adding the equations gives x = k, not y = k.
+        trap: other-quantity
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: x + y = k + 4
+        feedback: The first equation gives x + 2y = k + 4, with two copies of y.
+    explanation:
+    - type: paragraph
+      text: Add the equations.
+    - type: math-display
+      tex: 4x = 4k, \quad x = k
+    - type: math-display
+      tex: k + 2y = k + 4, \quad y = 2
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s27
+  - id: sat-m-a-04-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/roof.svg
+      sha256: c82c10f1ff21e8ceecae061f2c22cda066a28c3a0baefc07ce0d2902609b4524
+      alt: Two straight lines that cross above the x-axis.
+      long_description: The horizontal x-axis runs from −3 to 9 and the vertical y-axis from −2 to 9. A rising straight line passes through (−2, −2), (−1, 0), (0, 2) and (2, 6). A falling straight line passes through (−1, 9), (0, 8), (2, 6), (8, 0) and (9, −1).
+      caption: The graphs of the two equations of a system.
+    - type: paragraph
+      text: The two lines and the x-axis make a triangle. The area of a triangle is half its base times its height. What is the area of this triangle?
+    answer:
+      kind: numeric
+      accept:
+      - '27'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '54'
+        feedback: This is base times height. The triangle is half of that.
+      - value: '9'
+        trap: other-quantity
+        feedback: This is the length of the base along the x-axis.
+    explanation:
+    - type: paragraph
+      text: The lines meet the x-axis at \(-1\) and at 8, so the base is 9.
+    - type: paragraph
+      text: They cross at (2, 6), so the height is 6.
+    - type: math-display
+      tex: \frac{1}{2}(9)(6) = 27
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s28
+  - id: sat-m-a-04-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Kind
+      - Price for each pound
+      rows:
+      - - Cashews
+        - $9
+      - - Raisins
+        - $4
+    - type: paragraph
+      text: A shop mixes cashews and raisins at these prices to make 20 pounds of a mix. The whole mix is worth as much as the cashews and raisins in it, and that comes to $6 for each pound of mix.
+    - type: paragraph
+      text: How many pounds of cashews are in the mix?
+    answer:
+      kind: numeric
+      accept:
+      - '8'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '12'
+        trap: other-quantity
+        feedback: This is the weight of the raisins.
+      - value: '10'
+        feedback: Half of each kind would be worth $6.50 a pound, not $6.
+      - value: 40/3
+        feedback: The $120 is shared by both kinds, not spent on cashews alone.
+    explanation:
+    - type: math-display
+      tex: c + r = 20, \quad 9c + 4r = 120
+    - type: math-display
+      tex: 9c + 4(20 - c) = 120, \quad c = 8
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s29
+  - id: sat-m-a-04-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/drop.svg
+      sha256: 37431b078cae970f7c82490ec34f9731a8907dcb9d4b3e2ad182ebac4d39d791
+      alt: A rising line m and a falling line n that cross.
+      long_description: The horizontal x-axis runs from −5 to 6 and the vertical y-axis from −2 to 8. A rising straight line m passes through (−4, 0), (−2, 1), (0, 2), (2, 3) and (4, 4). A falling straight line n passes through (−1, 8), (0, 6), (1, 4), (2, 2), (3, 0) and (4, −2).
+      caption: Lines m and n in the xy-plane.
+    - type: paragraph
+      text: Line \(m\) is moved straight down until it crosses line \(n\) on the x-axis. How many units down is it moved?
+    answer:
+      kind: numeric
+      accept:
+      - 7/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '7'
+        feedback: This is how far to the right line m would move. It moves down.
+      - value: '4'
+        feedback: This is how far up line m moves to cross line n on the y-axis.
+    explanation:
+    - type: paragraph
+      text: 'Line \(n\) meets the x-axis at 3. Line \(m\) is \(y = \frac{1}{2}x + 2\), so at \(x = 3\) its height is:'
+    - type: math-display
+      tex: \frac{1}{2}(3) + 2 = \frac{7}{2}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math.m_a_04:s30

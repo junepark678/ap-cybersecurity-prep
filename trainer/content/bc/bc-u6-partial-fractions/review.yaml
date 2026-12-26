@@ -1,0 +1,75 @@
+schema_version: 1
+skill: bc-u6-partial-fractions
+reviews:
+- item: bc-u6-partial-fractions-s01
+  rev: 1
+  hash: 7f9079c1d869ca88cf082a497824b3175dfeeaf0398a57a568ef8b3bcd1f4240
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; differentiating ln|x^2-4| gives 2x/(x^2-4), as stated in A, not the integrand.'
+  ruling: null
+- item: bc-u6-partial-fractions-t2m-022
+  rev: 1
+  hash: 6e64c60bc1498cff126b0c5bb2632191139e27b3c21848ab53a10644f806a51e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; decompose into 6/(x-4)-6/(x-2) and evaluate the logarithmic endpoint difference.'
+  ruling: null
+- item: bc-u6-partial-fractions-t1e-033
+  rev: 1
+  hash: a790f64b1ee23c5ea1199e30a78bfc8b0001c04a230b48a5dc51880ef302b160
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; match coefficients to get -5/(x+2)-3/(x-4).'
+  ruling: null
+- item: bc-u6-partial-fractions-t2e-022
+  rev: 1
+  hash: f096e0d0aa80d11eb88332372588d2787a54a4e86d4033c771698b3dca5de497
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; cancel x-3 and identify the remaining coefficient of 1/(x+6).'
+  ruling: null
+- item: bc-u6-partial-fractions-t2h-025
+  rev: 1
+  hash: 65f42c2174ee18c68cb64338048184a62b1618ea348544a1371aab4eb5318150
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; split into -1/(x-3)+1/(x+3), then evaluate the logarithmic tail.'
+  ruling: null
+- item: bc-u6-partial-fractions-t1m-001
+  rev: 1
+  hash: 7a1d114c972fbb50ce4f206c31a2ffc535cbc4b68b1ca35812d2d79968ba8169
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; decompose into -3/(x-1)+3/(x+3) and integrate each logarithm.'
+  ruling: null
+- item: bc-u6-partial-fractions-t2e-003
+  rev: 1
+  hash: a189d416d62a4e658f452c2b030d920409d80dc153761aa6dcc0d2ee2af4ba78
+  author: sonnet-5.6
+  solver: luna
+  given: -9/5
+  agrees: true
+  note: 'level: medium; equate coefficients in A(x+2)+B(2x-1) to find B.'
+  ruling: null
+- item: bc-u6-partial-fractions-t1h-030
+  rev: 1
+  hash: 22cb9873f9f90ba000b08c5ae3a81afd5851af9e174ec9700d48081033b45c22
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; account for the chain factor 4 when integrating the 1/(4x-1) term after decomposition.'
+  ruling: null

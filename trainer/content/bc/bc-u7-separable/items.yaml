@@ -1,0 +1,117 @@
+schema_version: 1
+skill: bc-u7-separable
+items:
+- id: bc-u7-separable-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 50
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these differential equations is separable?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: '\frac{dy}{dx} = xy + 3x'}], feedback: 'It factors as \(x(y + 3)\), a function of x times a function of y.'}
+    - {id: b, correct: false, trap: bad-separation, content: [{type: math-inline, tex: '\frac{dy}{dx} = x + 3y'}], feedback: A sum of an x term and a y term does not factor into an x part times a y part.}
+    - {id: c, correct: false, trap: bad-separation, content: [{type: math-inline, tex: '\frac{dy}{dx} = x^{2} + y^{2}'}], feedback: No factoring turns this sum of squares into a product.}
+    - {id: d, correct: false, trap: bad-separation, content: [{type: math-inline, tex: '\frac{dy}{dx} = xy + 3'}], feedback: 'The 3 carries neither factor, so nothing factors out of both terms.'}
+  explanation:
+  - type: paragraph
+    text: Separable means the right side is \(g(x) \cdot h(y)\). Only \(xy + 3x = x(y + 3)\) is.
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_separable:s01'}
+- id: bc-u7-separable-s02
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: A student solves \(\frac{dy}{dx} = 2xy\) with \(y(0) = 3\) in the four steps below.
+  - type: table
+    columns:
+    - Step
+    - The student writes
+    rows:
+    - - '1'
+      - \(\frac{1}{y}\,dy = 2x\,dx\)
+    - - '2'
+      - \(\ln\left|y\right| = x^{2} + C\)
+    - - '3'
+      - \(y = e^{x^{2}} + C\)
+    - - '4'
+      - \(C = 2\), so \(y = e^{x^{2}} + 2\)
+  - type: paragraph
+    text: Which is the first wrong step?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: paragraph, text: Step 3}], feedback: 'Exponentiating gives \(\left|y\right| = e^{x^{2} + C} = e^{C}e^{x^{2}}\). The constant multiplies.'}
+    - {id: b, correct: false, trap: bad-separation, content: [{type: paragraph, text: Step 1}], feedback: 'Step 1 is right: every y is on the left with \(dy\), every x on the right.'}
+    - {id: c, correct: false, trap: constant-place, content: [{type: paragraph, text: Step 2}], feedback: 'Step 2 is right. One constant, added when the integrals are taken, is enough.'}
+    - {id: d, correct: false, trap: constant-place, content: [{type: paragraph, text: Step 4}], feedback: Step 4 follows correctly from step 3. The fault is earlier.}
+  explanation:
+  - type: math-display
+    tex: \ln\left|y\right| = x^{2} + C \Rightarrow y = Ae^{x^{2}}
+  - type: paragraph
+    text: \(y(0) = 3\) gives \(y = 3e^{x^{2}}\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: blind}
+- id: bc-u7-separable-s03
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(y\) solves \(\frac{dy}{dx} = y^{2}\) with \(y(1) = 1\).
+  - type: paragraph
+    text: What is the largest interval, containing 1, on which this solution is defined?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - {id: a, correct: true, content: [{type: math-inline, tex: x < 2}], feedback: 'The solution is \(y = \frac{1}{2 - x}\). Its branch through \(x = 1\) stops at 2.'}
+    - {id: b, correct: false, trap: branch-sign, content: [{type: math-inline, tex: x \ne 2}], feedback: The formula has two branches. A solution of a differential equation lives on one interval.}
+    - {id: c, correct: false, trap: branch-sign, content: [{type: math-inline, tex: x > 2}], feedback: This branch does not contain \(x = 1\).}
+    - {id: d, correct: false, trap: constant-place, content: [{type: math-inline, tex: -\infty < x < \infty}], feedback: \(y\) grows without bound as \(x\) comes up to 2.}
+  explanation:
+  - type: math-display
+    tex: -\frac{1}{y} = x - 2 \Rightarrow y = \frac{1}{2 - x}
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_separable:s03'}
+- id: bc-u7-separable-s04
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags: {lo: [], code: null}
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(y\) solves \(\frac{dy}{dx} = 2xe^{-y}\) with \(y(2) = 0\).
+  - type: paragraph
+    text: The largest interval, containing 2, on which the solution is defined is \(x > k\). What is \(k\)? Give a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - '1.732'
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - {value: '-1.732', trap: branch-sign, feedback: '\(x^{2} > 3\) has two pieces. The interval must contain 2.'}
+    - {value: '0', trap: constant-place, feedback: 'This puts the constant outside the logarithm, \(y = \ln x^{2} + C\). It stands inside: \(e^{y} = x^{2} - 3\).'}
+    - {value: '3', feedback: 'This is \(k^{2}\).'}
+  explanation:
+  - type: math-display
+    tex: e^{y}\,dy = 2x\,dx \Rightarrow e^{y} = x^{2} - 3
+  - type: paragraph
+    text: \(y = \ln\left(x^{2} - 3\right)\) needs \(x^{2} > 3\). The piece containing 2 is \(x > \sqrt{3} \approx 1.732\).
+  origin: {kind: authored, author: sonnet-5.6}
+  check: {kind: machine, hook: 'bc.u7_separable:s04'}

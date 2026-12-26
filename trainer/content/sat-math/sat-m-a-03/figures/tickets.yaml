@@ -1,0 +1,19 @@
+schema_version: 1
+id: tickets
+kind: function-graph
+title: Tickets sold
+window:
+  x:
+  - -1
+  - 10
+  y:
+  - -1
+  - 8
+grid:
+  step: 1
+curves:
+- id: line
+  expr: (-2/3)*x+6
+  domain:
+  - 0
+  - 9
