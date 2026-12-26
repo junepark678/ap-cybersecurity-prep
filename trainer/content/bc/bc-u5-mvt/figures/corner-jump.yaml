@@ -1,0 +1,41 @@
+schema_version: 1
+id: corner-jump
+kind: function-graph
+title: A graph with a corner and a jump
+window:
+  x:
+  - 0
+  - 9
+  y:
+  - 0
+  - 5
+grid:
+  step: 1
+curves:
+- id: p
+  data:
+  - - 0
+    - 1
+  - - 2
+    - 4
+  - - 5
+    - 1
+  label:
+    text: y = f(x)
+    x: '2.4'
+    y: '4.3'
+- id: q
+  data:
+  - - 5
+    - 3
+  - - 8
+    - 4
+points:
+- curve: p
+  x: 5
+  y: 1
+  mark: filled
+- curve: q
+  x: 5
+  y: 3
+  mark: hollow

@@ -635,3 +635,1151 @@ items:
     check:
       kind: machine
       hook: bc._u5_mvt:s18
+  - id: bc-u5-mvt-s19
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: |-
+        Rolle's theorem is to be used for \(f(x) = x^{3} - kx\) on \([1, 4]\). What must the constant \(k\) be?
+    answer:
+      kind: numeric
+      accept:
+      - '21'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '16'
+        trap: wrong-theorem
+        feedback: |-
+          This makes \(f(4) = 0\). Rolle's theorem needs \(f(4) = f(1)\), not 0.
+      - value: '-21'
+        feedback: 'Check the sign: \(1 - k = 64 - 4k\).'
+    explanation:
+    - type: paragraph
+      text: 'Rolle needs \(f(1) = f(4)\): \(1 - k = 64 - 4k\), so \(3k = 63\) and \(k = 21\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s19
+  - id: bc-u5-mvt-s20
+    rev: 1
+    difficulty: easy
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/corner-jump.svg
+      sha256: 1235135d2945420fc386e4c11b56116ebacff827791b6efe632693b566cae6ed
+      alt: A graph with a corner at x = 2 and a jump at x = 5.
+      long_description: The graph rises in a straight line from (0, 1) to (2, 4), falls in a straight line to a filled point at (5, 1), and starts again at a hollow point at (5, 3), rising to (8, 4).
+      caption: The graph of f.
+    - type: paragraph
+      text: The graph of \(f\) is shown. On which of these intervals does \(f\) satisfy both hypotheses of the Mean Value Theorem?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \([0, 3]\)
+        feedback: The corner at \(x = 2\) lies inside, so \(f\) is not differentiable there.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \([2, 5]\)
+        feedback: \(f\) is continuous on \([2, 5]\) and straight inside it. A corner at an end does no harm.
+      - id: c
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \([4, 6]\)
+        feedback: The jump at \(x = 5\) lies inside.
+      - id: d
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: \([5, 8]\)
+        feedback: \(f(5) = 1\), but \(f\) approaches 3 from the right, so \(f\) is not continuous at the left end.
+    explanation:
+    - type: paragraph
+      text: The hypotheses are continuity on the closed interval and differentiability inside it. Only \([2, 5]\) meets both.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s21
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A function \(f\) is differentiable on \((0, 5)\). What else must be known before the Mean Value Theorem applies to \(f\) on \([0, 5]\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: That \(f(0) = f(5)\), with the two ends at the same height.
+        feedback: |-
+          Equal ends are needed for Rolle's theorem only.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: That \(f\) is continuous at \(x = 0\) and at \(x = 5\).
+        feedback: Differentiability inside gives continuity inside. Only the ends remain.
+      - id: c
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: |-
+            That \(f'\) is continuous at every point of \((0, 5)\).
+        feedback: |-
+          The theorem asks nothing of \(f'\) beyond its existence.
+      - id: d
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: |-
+            That \(f'\) has a limit at \(x = 0\) and at \(x = 5\).
+        feedback: \(f\) could still jump at an end.
+    explanation:
+    - type: paragraph
+      text: The theorem needs continuity on \([0, 5]\) and differentiability on \((0, 5)\). The second gives all the first except at the two ends.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s22
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A function \(f\) satisfies the hypotheses of the Mean Value Theorem on \([2, 6]\). Which sentence is the conclusion of the theorem?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: |-
+            For some \(c\) in \((2, 6)\), \(f'(c) = \frac{f'(6) + f'(2)}{2}\).
+        feedback: |-
+          The theorem compares one derivative with the values of \(f\), not of \(f'\).
+      - id: b
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: For some \(c\) in \((2, 6)\), \(f(c) = \frac{f(6) + f(2)}{2}\).
+        feedback: This is what the Intermediate Value Theorem can give. It is about values of \(f\).
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: |-
+            For some \(c\) in \((2, 6)\), \(f'(c) = \frac{f(6) - f(2)}{4}\).
+        feedback: A derivative equals the average rate of change.
+      - id: d
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: |-
+            For every \(c\) in \((2, 6)\), \(f'(c) = \frac{f(6) - f(2)}{4}\).
+        feedback: Only some point is promised. This would make \(f\) a line.
+    explanation:
+    - type: paragraph
+      text: The conclusion is that at some point inside, the slope of the tangent equals the slope of the secant.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s23
+    rev: 1
+    difficulty: easy
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: |-
+        A function \(f\) is differentiable for all \(x\) and \(f'(x)\) is never 0. Also \(f(1) = 8\) and \(f(4) = 3\). Which could be the value of \(f(2)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: '1'
+        feedback: |-
+          Then \(f\) would fall below 3 and have to rise again to \(f(4) = 3\), so some \(f'(c) = 0\).
+      - id: b
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: '3'
+        feedback: |-
+          Then \(f(2) = f(4)\), and Rolle's theorem would give \(f'(c) = 0\).
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: '5'
+        feedback: \(f\) can fall steadily from 8 through 5 to 3.
+      - id: d
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: '8'
+        feedback: |-
+          Then \(f(2) = f(1)\), and Rolle's theorem would give \(f'(c) = 0\).
+    explanation:
+    - type: paragraph
+      text: |-
+        If \(f\) took any value twice, Rolle's theorem would give a zero of \(f'\). So \(f\) is decreasing and \(3 < f(2) < 8\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s24
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which of these is not a hypothesis of the Mean Value Theorem for \(f\) on \([a, b]\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \(f\) is continuous at every point inside \([a, b]\).
+        feedback: This is part of continuity on \([a, b]\).
+      - id: b
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \(f\) has a derivative at every point of \((a, b)\).
+        feedback: This is the second hypothesis.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f\) takes the same value at \(a\) as it does at \(b\).
+        feedback: |-
+          Equal end values belong to Rolle's theorem, a special case.
+      - id: d
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: \(f\) is continuous at each end of \([a, b]\), from inside.
+        feedback: This is part of continuity on \([a, b]\).
+    explanation:
+    - type: paragraph
+      text: The Mean Value Theorem asks for continuity on \([a, b]\) and differentiability on \((a, b)\). It does not ask for equal end values.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s25
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: |-
+        For \(f(x) = x^{2}\) on \([1, b]\), where \(b > 1\), the Mean Value Theorem's number is \(c = 4\). What is \(b\)?
+    answer:
+      kind: numeric
+      accept:
+      - '7'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '8'
+        trap: interval-ends
+        feedback: |-
+          This sets \(f'(4) = b\). The secant from 1 to \(b\) has slope \(b + 1\).
+    explanation:
+    - type: paragraph
+      text: |-
+        The secant slope is \(\frac{b^{2} - 1}{b - 1} = b + 1\), and \(f'(4) = 8\). So \(b = 7\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s25
+  - id: bc-u5-mvt-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: |-
+        A function \(f\) is differentiable for all \(x\), \(f(1) = 4\), and \(-2 \le f'(x) \le 3\). Which gives all the values that \(f(5)\) can have?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \([2, 7]\)
+        feedback: This adds the slopes to \(f(1)\) without the length 4.
+      - id: b
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \([4, 16]\)
+        feedback: A negative slope lets \(f(5)\) be less than \(f(1)\).
+      - id: c
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: \([-6, 19]\)
+        feedback: This multiplies by 5. The length from 1 to 5 is 4.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \([-4, 16]\)
+        feedback: |-
+          \(f(5) - f(1) = 4f'(c)\) lies between \(-8\) and 12.
+    explanation:
+    - type: paragraph
+      text: |-
+        By the Mean Value Theorem, \(f(5) = 4 + 4f'(c)\) with \(-2 \le f'(c) \le 3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s26
+  - id: bc-u5-mvt-s27
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      rows:
+      - - '2'
+        - '1'
+      - - '6'
+        - '13'
+    - type: paragraph
+      text: The function \(f\) is differentiable, and the table gives two of its values. Which of these cannot be true on the whole interval \((2, 6)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: |-
+            \(f'(x) \le 3\)
+        feedback: |-
+          The line through the two points has \(f'(x) = 3\) everywhere.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: |-
+            \(f'(x) < 3\)
+        feedback: |-
+          Some \(f'(c)\) equals the average rate, 3.
+      - id: c
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: |-
+            \(f'(x) > 1\)
+        feedback: The line through the two points meets this.
+      - id: d
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: |-
+            \(f'(x) < 4\)
+        feedback: The line through the two points meets this.
+    explanation:
+    - type: paragraph
+      text: |-
+        The average rate is \(\frac{13 - 1}{4} = 3\), and \(f'(c) = 3\) for some \(c\). So \(f'\) cannot stay below 3.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s28
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: |-
+        A function \(f\) is defined on \([0, 4]\), and no \(c\) in \((0, 4)\) has \(f'(c) = \frac{f(4) - f(0)}{4}\). What must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \(f\) is not continuous at some point of \([0, 4]\).
+        feedback: A corner inside can also stop the conclusion, with \(f\) continuous.
+      - id: b
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: \(f\) is not differentiable at some point of \((0, 4)\).
+        feedback: A jump at an end can also stop the conclusion, with \(f\) differentiable inside.
+      - id: c
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: \(f(0)\) and \(f(4)\) are not equal to one another.
+        feedback: Nothing forces this. A function with equal ends and a corner can have no point with slope 0.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: 'A hypothesis of the theorem fails: continuity or differentiability.'
+        feedback: Had both held, such a \(c\) would exist.
+    explanation:
+    - type: paragraph
+      text: 'The theorem says: continuity on \([0, 4]\) and differentiability on \((0, 4)\) give such a \(c\). No \(c\) means that at least one of the two fails.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s29
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For which of these functions is \(c = \frac{a + b}{2}\) a number given by the Mean Value Theorem on every interval \([a, b]\) with \(0 < a < b\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f(x) = x^{3}\)
+        feedback: |-
+          On \([1, 3]\) the secant slope is 13 and \(f'(2) = 12\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f(x) = \sqrt{x}\)
+        feedback: On \([1, 9]\) the secant slope is \(\frac{1}{4}\) and \(c = 4\), not 5.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(x) = x^{2} - 5x\)
+        feedback: |-
+          The secant slope is \(a + b - 5 = f'\left(\frac{a + b}{2}\right)\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f(x) = e^{x}\)
+        feedback: On \([0.1, 2.1]\) the number \(c\) lies to the right of the midpoint 1.1.
+    explanation:
+    - type: paragraph
+      text: For a quadratic the derivative is linear, so its value at the midpoint is the average rate.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s30
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      - \(g(x)\)
+      rows:
+      - - '2'
+        - '14'
+        - '3'
+      - - '8'
+        - '4'
+        - '?'
+    - type: paragraph
+      text: |-
+        The functions \(f\) and \(g\) are differentiable, and \(f'(x) = g'(x)\) for all \(x\). What is \(g(8)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-7'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '15'
+        trap: wrong-theorem
+        feedback: \(f - g\) is constant, so \(g\) changes by as much as \(f\) does, downward here.
+    explanation:
+    - type: paragraph
+      text: |-
+        \((f - g)' = 0\), so by the Mean Value Theorem \(f - g\) is constant. It is \(14 - 3 = 11\), so \(g(8) = 4 - 11 = -7\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s30
+  - id: bc-u5-mvt-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: |-
+        Rolle's theorem applies to a function \(f\) on \([0, 4]\). To which of these must it also apply on \([0, 4]\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: \(g(x) = f(x) + x\)
+        feedback: \(g(4) - g(0) = 4\), so the ends are not equal.
+      - id: b
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \(g(x) = \left|f(x)\right|\)
+        feedback: \(g\) can have a corner where \(f\) crosses 0.
+      - id: c
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \(g(x) = \frac{1}{f(x)}\)
+        feedback: \(g\) is not defined where \(f\) is 0.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(g(x) = \left(f(x)\right)^{2}\)
+        feedback: It is continuous, differentiable and has equal ends.
+    explanation:
+    - type: paragraph
+      text: A square keeps continuity, differentiability and equal end values.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s32
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: |-
+        A function \(f\) is differentiable for all \(x\), \(f(5) = 19\), and \(f'(x) \le 3\). What is the least possible value of \(f(1)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '7'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '31'
+        trap: interval-ends
+        feedback: 'This adds \(3 \cdot 4\) to \(f(5)\). Going back from 5 to 1, the bound works the other way: \(f(5) - f(1) \le 12\).'
+      - value: '16'
+        trap: conditions-not-checked
+        feedback: This leaves out the length 4.
+    explanation:
+    - type: paragraph
+      text: |-
+        \(19 - f(1) = 4f'(c) \le 12\), so \(f(1) \ge 7\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s32
+  - id: bc-u5-mvt-s33
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For the function \(f(x) = x^{3} + kx^{2}\) on \([0, 3]\), \(c = 1\) is a number given by the Mean Value Theorem. What is \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-6'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: -3/2
+        trap: wrong-theorem
+        feedback: |-
+          This solves \(f'(1) = 0\). The slope at 1 must equal the secant slope \(9 + 3k\).
+    explanation:
+    - type: paragraph
+      text: |-
+        The secant slope is \(\frac{27 + 9k}{3} = 9 + 3k\) and \(f'(1) = 3 + 2k\). So \(3 + 2k = 9 + 3k\), and \(k = -6\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s33
+  - id: bc-u5-mvt-s34
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/runners.svg
+      sha256: e50e773bc9c2f292eefa9ce40d12b37fb0a94f9b115efe74c12febfc9e6c2d5f
+      alt: Two position graphs, P solid and Q dashed, that start together and end together.
+      long_description: Both graphs run from (0, 0) to (10, 10). The graph of P lies above the graph of Q between the ends. P bends downward and Q bends upward.
+      caption: Position (vertical) against time for runners P (solid) and Q (dashed).
+    - type: paragraph
+      text: The graph shows the positions of two runners on a straight track, who start together at time 0 and finish together at time 10. Which must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: At some moment between 0 and 10, the two velocities are equal.
+        feedback: The difference of the positions is 0 at both ends, so its derivative is 0 somewhere inside.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: At some moment between 0 and 10, one runner passes the other.
+        feedback: The graph of P stays above the graph of Q between the ends.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: P runs faster than Q at every moment of the race.
+        feedback: Near the finish the graph of Q is steeper than the graph of P.
+      - id: d
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: At time 10 the two runners have the same velocity.
+        feedback: The graphs meet at 10 with different slopes.
+    explanation:
+    - type: paragraph
+      text: |-
+        Let \(d\) be the difference of the positions. \(d(0) = d(10) = 0\), so by Rolle's theorem \(d'(c) = 0\) for some \(c\) in \((0, 10)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s35
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      rows:
+      - - '1'
+        - '3'
+      - - '4'
+        - '18'
+    - type: paragraph
+      text: |-
+        The function \(f\) is differentiable. To which function should Rolle's theorem be applied to show that \(f'(c) = 2c\) for some \(c\) in \((1, 4)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(g(x) = f(x) - x^{2}\)
+        feedback: |-
+          \(g(1) = g(4) = 2\), and \(g'(c) = 0\) says \(f'(c) = 2c\).
+      - id: b
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: \(g(x) = f(x) - 5x\)
+        feedback: |-
+          Its ends are equal too, but it shows \(f'(c) = 5\).
+      - id: c
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: \(g(x) = f(x) - 2x\)
+        feedback: \(g(1) = 1\) and \(g(4) = 10\), so Rolle does not apply.
+      - id: d
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: |-
+            \(g(x) = f'(x) - 2x\)
+        feedback: |-
+          Nothing is known about the values of \(f'\) at the ends.
+    explanation:
+    - type: paragraph
+      text: |-
+        \(g(x) = f(x) - x^{2}\) has \(g(1) = 2 = g(4)\). So \(g'(c) = f'(c) - 2c = 0\) for some \(c\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s36
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      - \(g(x)\)
+      rows:
+      - - '1'
+        - '7'
+        - '2'
+      - - '2'
+        - '4'
+        - '8'
+      - - '3'
+        - '1'
+        - '5'
+      - - '5'
+        - '10'
+        - '6'
+    - type: paragraph
+      text: The functions \(f\) and \(g\) are differentiable for all \(x\), and \(h(x) = f(g(x))\). Which must be true for some \(c\) in \((1, 3)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: |-
+            \(h'(c) = 2\)
+        feedback: This is the average rate of \(f\) from 2 to 5. \(h\) is taken over \([1, 3]\).
+      - id: b
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: |-
+            \(h'(c) = \frac{3}{2}\)
+        feedback: This is the average rate of \(g\) alone.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: |-
+            \(h'(c) = 3\)
+        feedback: \(h(1) = f(2) = 4\) and \(h(3) = f(5) = 10\).
+      - id: d
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: |-
+            \(h'(c) = -3\)
+        feedback: This is the average rate of \(f\) from 1 to 3.
+    explanation:
+    - type: paragraph
+      text: \(h(1) = 4\) and \(h(3) = 10\), so the average rate of \(h\) on \([1, 3]\) is 3.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s36
+  - id: bc-u5-mvt-s37
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      rows:
+      - - '0'
+        - '1'
+      - - '2'
+        - '9'
+      - - '5'
+        - '3'
+    - type: paragraph
+      text: |-
+        The function \(f\) is differentiable and \(f'\) is continuous. Which value must \(f'(x)\) take for some \(x\) in \((0, 5)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(-3\)
+        feedback: The slopes promised are \(4\), \(-2\) and \(\frac{2}{5}\). Nothing forces a value below \(-2\).
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(-1\)
+        feedback: |-
+          \(f'\) takes the values 4 and \(-2\), and so every value between.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(5\)
+        feedback: Nothing forces a value above 4.
+      - id: d
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: \(8\)
+        feedback: This is the change of \(f\) from 0 to 2, not a slope.
+    explanation:
+    - type: paragraph
+      text: |-
+        The Mean Value Theorem gives \(f' = 4\) somewhere in \((0, 2)\) and \(f' = -2\) somewhere in \((2, 5)\). The continuous \(f'\) takes \(-1\) between them.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s38
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      rows:
+      - - '0'
+        - '0'
+      - - '2'
+        - '6'
+      - - '4'
+        - '8'
+    - type: paragraph
+      text: The function \(f\) is twice differentiable. Which must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: |-
+            \(f''(x) < 0\) for every \(x\) in \((0, 4)\).
+        feedback: The slopes must fall from 3 to 1 overall, not at every point.
+      - id: b
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: |-
+            \(f'(x) > 0\) for every \(x\) in \((0, 4)\).
+        feedback: \(f\) may dip between the values shown.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: |-
+            \(f''(x) < 0\) for some \(x\) in \((0, 4)\).
+        feedback: |-
+          \(f'\) takes the value 3 and, later, the value 1.
+      - id: d
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: |-
+            \(f''(x) = 0\) for some \(x\) in \((0, 4)\).
+        feedback: |-
+          \(f(x) = 4x - \frac{x^{2}}{2}\) has these values and \(f'' = -1\) throughout.
+    explanation:
+    - type: paragraph
+      text: |-
+        The Mean Value Theorem gives \(c_{1} < 2 < c_{2}\) with \(f'(c_{1}) = 3\) and \(f'(c_{2}) = 1\). Applied to \(f'\), it gives a negative \(f''\) between.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s39
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: |-
+        A function \(f\) has \(f''(x) > 0\) for every \(x\). What is the greatest number of points that a straight line can share with the graph of \(f\)?
+    answer:
+      kind: choice
+      order: fixed
+      options:
+      - id: a
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: '1'
+        feedback: A secant of a parabola meets it twice.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: '2'
+        feedback: |-
+          Three common points would give two equal slopes, which a rising \(f'\) forbids.
+      - id: c
+        correct: false
+        trap: wrong-theorem
+        content:
+        - type: paragraph
+          text: '3'
+        feedback: |-
+          Three would need \(f'\) to take the line's slope twice.
+      - id: d
+        correct: false
+        trap: conditions-not-checked
+        content:
+        - type: paragraph
+          text: There is no greatest number.
+        feedback: The rising slope of the graph limits it.
+    explanation:
+    - type: paragraph
+      text: |-
+        With three common points, Rolle's theorem would give two places where \(f'\) equals the line's slope. But \(f'\) increases.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u5-mvt-s40
+    rev: 1
+    difficulty: hard
+    est_seconds: 140
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The Mean Value Theorem for \(\sqrt{x}\) on \([9, 10]\) gives \(\sqrt{10} - 3 = \frac{1}{2\sqrt{c}}\) with \(9 < c < 10\). Which bounds follow, using only that \(c\) lies between 9 and 16?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(3 + \frac{1}{20} < \sqrt{10} < 3 + \frac{1}{18}\)
+        feedback: 'This drops the square root: \(\frac{1}{2\sqrt{c}}\), not \(\frac{1}{2c}\).'
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(3 + \frac{1}{8} < \sqrt{10} < 3 + \frac{1}{6}\)
+        feedback: \(\sqrt{c}\) lies between 3 and 4.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(3 + \frac{1}{4} < \sqrt{10} < 3 + \frac{1}{3}\)
+        feedback: This leaves out the 2 in the denominator.
+      - id: d
+        correct: false
+        trap: interval-ends
+        content:
+        - type: paragraph
+          text: \(3 + \frac{1}{6} < \sqrt{10} < 3 + \frac{1}{4}\)
+        feedback: A larger \(c\) makes \(\frac{1}{2\sqrt{c}}\) smaller, so \(\frac{1}{6}\) is the upper bound.
+    explanation:
+    - type: paragraph
+      text: \(3 < \sqrt{c} < 4\), so \(\frac{1}{8} < \frac{1}{2\sqrt{c}} < \frac{1}{6}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind

@@ -1,0 +1,34 @@
+schema_version: 1
+id: runners
+kind: function-graph
+title: Two position graphs
+window:
+  x:
+  - 0
+  - 11
+  y:
+  - 0
+  - 11
+grid:
+  step: 1
+scale: 30
+curves:
+- id: p
+  expr: x+x*(10-x)/10
+  domain:
+  - 0
+  - 10
+  label:
+    text: P
+    x: '3.6'
+    y: '6.6'
+- id: q
+  expr: x-x*(10-x)/20
+  domain:
+  - 0
+  - 10
+  style: dashed
+  label:
+    text: Q
+    x: '6'
+    y: '4'
