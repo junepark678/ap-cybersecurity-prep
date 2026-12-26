@@ -655,7 +655,9 @@ def _s24(q, found) -> str:
     step = 1e-4
     down, up, touch = (float(found[i]) for i in (1, 2, 3))
     for zero, before in ((down, 1), (up, -1)):
-        if not (abs(drawn(zero)) < 1e-9 and drawn(zero - 0.1) * before > 0 > drawn(zero + 0.1) * before):
+        if not (
+            abs(drawn(zero)) < 1e-9 and drawn(zero - 0.1) * before > 0 > drawn(zero + 0.1) * before
+        ):
             raise ValueError("the graph does not cross the axis that way there")
     if not (abs(drawn(touch)) < 1e-9 and drawn(touch - 0.1) > 0 and drawn(touch + 0.1) > 0):
         raise ValueError("the graph does not touch the axis there")
