@@ -161,7 +161,7 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
     const at = nav.place();
     // The lists of skills and of sheets are as they were left for whoever comes back to them, also after a set. Another destination ends that.
     if (isDestination(at) && at !== 'skills') list.current.left = wholeList().left;
-    if (isDestination(at) && at !== 'progress') list.current.table = wholeList().table;
+    if (isDestination(at) && at !== 'progress') list.current.numbers = wholeList().numbers;
     if (isDestination(at) && at !== 'sheets') leaveSheets(memory);
     setPlace(at);
   }), [nav]);

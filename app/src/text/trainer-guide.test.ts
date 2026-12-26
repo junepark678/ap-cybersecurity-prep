@@ -5,6 +5,7 @@ import { trainerText } from './trainer';
 import { goalsText } from './trainer-goals';
 import { licencesText } from './trainer-licences';
 import { packsText, refusalText } from './trainer-packs';
+import { numbersText } from './trainer-progress';
 import { setText } from './trainer-set';
 import { sheetText } from './trainer-sheets';
 import { skillsText } from './trainer-skills';
@@ -26,6 +27,8 @@ const EXPLAINS: [text: object, keys: string][] = [
     + 'resetMocks resetNone resetWill resetWillSkill resetDone resetDoneOne'],
   [skillsText, 'allNew noAnswers fewAnswers basis basisGroup dueMissed dueBreak dueClock nextToday nextTomorrow nextDays noQuestions '
     + 'opening gone voided changed optionGone typed noneAnswered stillNew activityEmpty exportAbout exportSent'],
+  [numbersText, 'empty noneRecent like likeSkill fewHelp firstDay periods periodsOneDay period weakNone weakUnknown gives timeBefore timeFew timeAbout '
+    + 'mistakesLooking mistakesNone fell fellRecent keptAbout keptNone skillsAbout'],
   [startText, 'resuming firstSet nothingDue nothingDueOrWeak nextLater nextTomorrow nextDays'],
   [licencesText, 'lead appImage opening openingText'],
 ];

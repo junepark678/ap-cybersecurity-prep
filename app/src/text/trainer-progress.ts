@@ -6,7 +6,6 @@ export const numbersText = {
   toStart: 'Go to Start',
 
   // One count or share. A share is never shown without its count.
-  share: '{share}%',
   count: '{right} of {total}',
   shareCount: '{share}%, {right} of {total}',
   noAnswers: 'no answers',
@@ -61,7 +60,7 @@ export const numbersText = {
 
   // Every skill.
   skills: 'Every skill',
-  skillsAbout: 'Your answers of the last 8 weeks. “Answers” are all you have ever given.',
+  skillsAbout: 'From questions that were new to you in the last 8 weeks. “Answers” are all that ever counted.',
   sortBy: 'Sort by',
   skill: 'Skill',
   columns: { share: 'Right', change: 'Change', answers: 'Answers', time: 'Time', level: 'Level' },

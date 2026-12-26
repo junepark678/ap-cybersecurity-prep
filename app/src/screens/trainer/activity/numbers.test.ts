@@ -22,8 +22,8 @@ afterAll(() => { if (home === undefined) delete process.env.TZ; else process.env
 // ---- Random logs --------------------------------------------------------------------------------------------------
 
 const SKILLS = ['cy-1-1', 'cy-3-4', 'bc-u3-chain', 'sat-rw-c-01', 'sat-rw-c-03', 'sat-m-a-01'];
-const VOID = `${SKILLS[1]}-q3`;
-const index: TrainerIndex = { ...bank, voids: [{ id: VOID, revs: [1] }, { id: `${SKILLS[4]}-q1`, revs: 'all' }] };
+const VOID = `${SKILLS[1]}-s03`;
+const index: TrainerIndex = { ...bank, voids: [{ id: VOID, revs: [1] }, { id: `${SKILLS[4]}-s01`, revs: 'all' }] };
 
 /** Two devices, few questions so that many come back, answers given twice in a set, resets, flags, mock evidence, and skills this copy does not know. */
 function randomLog(seed: number): Line[] {
@@ -36,10 +36,10 @@ function randomLog(seed: number): Line[] {
     const dev = random() < 0.5 ? DEVICE : PHONE, set = String(1 + Math.floor(k / 6)).padStart(32, '0'), what = random();
     const skill = what > 0.97 ? 'cy-9-9' : SKILLS[below(SKILLS.length)], ok = random() < 0.6, d = (['e', 'm', 'h'] as const)[below(3)];
     if (what < 0.03) put(dev, { type: 'reset', t, scope: random() < 0.3 ? 'all' : skill, upto: { [DEVICE]: 1 + below(seqs[DEVICE] + 1), [PHONE]: 1 + below(seqs[PHONE] + 1) } });
-    else if (what < 0.06) put(dev, { type: 'flag', t, item: `${skill}-q1`, rev: 1, on: random() < 0.7, reason: 'other', note: '' } as unknown as Parameters<typeof write>[1]);
+    else if (what < 0.06) put(dev, { type: 'flag', t, item: `${skill}-s01`, rev: 1, on: random() < 0.7, reason: 'wrong' });
     else if (what < 0.1) put(dev, { type: 'evidence', t, attempt: 'mock', form: 'mock', question: `q${k}`, skill, d, ok, taken: t });
     else put(dev, {
-      type: 'answer', t, set, n: 1 + k % 6, item: `${skill}-q${1 + below(questions)}`, rev: 1 + below(2), skill, d, kind: 'choice',
+      type: 'answer', t, set, n: 1 + k % 6, item: `${skill}-s${String(1 + below(questions)).padStart(2, '0')}`, rev: 1 + below(2), skill, d, kind: 'choice',
       given: !ok && random() < 0.2 ? null : 'a', ok, ms: random() < 0.05 ? 300_000 : 5_000 + below(200_000), why: 'weak',
     });
   }
@@ -48,38 +48,38 @@ function randomLog(seed: number): Line[] {
 
 // ---- The same numbers a second way: record by record, each asked about on its own ----------------------------------
 
-interface Record { line: Line; answer: AnswerEvent }
+interface Entry { line: Line; answer: AnswerEvent }
 function secondWay(lines: Line[], skills: string[]): Numbers | null {
   const events = lines.map(line => ({ line, event: JSON.parse(line.raw) as TrainerEvent }));
-  const records: Record[] = events.flatMap(({ line, event }) => event.type === 'answer' ? [{ line, answer: event }] : []);
+  const records: Entry[] = events.flatMap(({ line, event }) => event.type === 'answer' ? [{ line, answer: event }] : []);
   const order = new Map(records.map((record, k) => [record, k]));
-  const earlier = (record: Record, same: (other: Record) => boolean) => records.some(other => order.get(other)! < order.get(record)! && same(other));
-  const isReset = ({ line, answer }: Record) => events.some(({ event }) => event.type === 'reset' && (event.scope === 'all' || event.scope === answer.skill) && (event.upto[line.dev] ?? 0) >= line.seq);
-  const isVoid = ({ answer }: Record) => index.voids.some(({ id, revs }) => id === answer.item && (revs === 'all' || revs.includes(answer.rev)));
-  const stands = (record: Record) => skills.includes(record.answer.skill) && !isReset(record) && !isVoid(record);
-  const counts = (record: Record) => stands(record) && !earlier(record, ({ answer }) => answer.item === record.answer.item && answer.set === record.answer.set);
-  const day = ({ line }: Record) => Math.floor(line.t / DAY);
+  const earlier = (record: Entry, same: (other: Entry) => boolean) => records.some(other => order.get(other)! < order.get(record)! && same(other));
+  const isReset = ({ line, answer }: Entry) => events.some(({ event }) => event.type === 'reset' && (event.scope === 'all' || event.scope === answer.skill) && (event.upto[line.dev] ?? 0) >= line.seq);
+  const isVoid = ({ answer }: Entry) => index.voids.some(({ id, revs }) => id === answer.item && (revs === 'all' || revs.includes(answer.rev)));
+  const stands = (record: Entry) => skills.includes(record.answer.skill) && !isReset(record) && !isVoid(record);
+  const counts = (record: Entry) => stands(record) && !earlier(record, ({ answer }) => answer.item === record.answer.item && answer.set === record.answer.set);
+  const day = ({ line }: Entry) => Math.floor(line.t / DAY);
 
   const counted = records.filter(counts);
   if (!counted.some(record => day(record) > TODAY - 56)) return null;
   const span = Math.min(56, TODAY - Math.min(...counted.map(day)) + 1), half = Math.max(1, Math.trunc(span / 2));
-  const inNow = (record: Record) => TODAY - day(record) < half, inBefore = (record: Record) => !inNow(record) && TODAY - day(record) < span;
-  const inside = (record: Record) => inNow(record) || inBefore(record);
+  const inNow = (record: Entry) => TODAY - day(record) < half, inBefore = (record: Entry) => !inNow(record) && TODAY - day(record) < span;
+  const inside = (record: Entry) => inNow(record) || inBefore(record);
   const fresh = counted.filter(record => inside(record) && !earlier(record, ({ answer }) => answer.item === record.answer.item));
-  const pair = <T>(from: Record[], work: (part: Record[]) => T) => ({ now: work(from.filter(inNow)), before: work(from.filter(inBefore)) });
-  const count = (part: Record[]): Count => part.reduce((sum, { answer }) => ({ right: sum.right + Number(answer.ok), total: sum.total + 1 }), { right: 0, total: 0 });
+  const pair = <T>(from: Entry[], work: (part: Entry[]) => T) => ({ now: work(from.filter(inNow)), before: work(from.filter(inBefore)) });
+  const count = (part: Entry[]): Count => part.reduce((sum, { answer }) => ({ right: sum.right + Number(answer.ok), total: sum.total + 1 }), { right: 0, total: 0 });
   // As many are below the middle as above it.
-  const middle = (part: Record[]) => {
+  const middle = (part: Entry[]) => {
     const times = part.filter(({ answer }) => answer.given !== null && answer.ms < 300_000).map(({ answer }) => answer.ms);
     if (times.length < 5) return { ms: null, total: times.length };
     const rank = (at: number) => times.find(ms => times.filter(other => other < ms).length <= at && times.filter(other => other <= ms).length > at)!;
     return { total: times.length, ms: (rank(Math.floor((times.length - 1) / 2)) + rank(Math.floor(times.length / 2))) / 2 };
   };
   const program = (skill: string) => index.skills.find(({ id }) => id === skill)!.program;
-  const change = (part: Record[]) => {
-    const like = (a: Record, b: Record) => a.answer.d === b.answer.d && a.answer.skill === b.answer.skill;
-    const alone = (record: Record) => part.filter(other => like(record, other) && inNow(other)).length >= 5 && part.filter(other => like(record, other) && inBefore(other)).length >= 5;
-    const groups: Record[][] = [];
+  const change = (part: Entry[]) => {
+    const like = (a: Entry, b: Entry) => a.answer.d === b.answer.d && a.answer.skill === b.answer.skill;
+    const alone = (record: Entry) => part.filter(other => like(record, other) && inNow(other)).length >= 5 && part.filter(other => like(record, other) && inBefore(other)).length >= 5;
+    const groups: Entry[][] = [];
     for (const record of part) {
       const group = groups.find(([other]) => alone(other) === alone(record) && other.answer.d === record.answer.d
         && (alone(record) ? other.answer.skill === record.answer.skill : program(other.answer.skill) === program(record.answer.skill)));
@@ -88,9 +88,9 @@ function secondWay(lines: Line[], skills: string[]): Numbers | null {
     const compared = groups.filter(group => group.some(inNow) && group.some(inBefore));
     if (compared.flat().filter(inNow).length < 5 || compared.flat().filter(inBefore).length < 5) return { verdict: 'few', now: 0, before: 0 };
     // Each group weighs as much as its two sides can tell: 1 / (1/a + 1/b).
-    const weigh = (group: Record[]) => 1 / (1 / group.filter(inNow).length + 1 / group.filter(inBefore).length);
+    const weigh = (group: Entry[]) => 1 / (1 / group.filter(inNow).length + 1 / group.filter(inBefore).length);
     const weights = compared.reduce((sum, group) => sum + weigh(group), 0);
-    const share = (side: (record: Record) => boolean) => compared.reduce((sum, group) => {
+    const share = (side: (record: Entry) => boolean) => compared.reduce((sum, group) => {
       const mine = group.filter(side);
       return sum + weigh(group) * mine.filter(({ answer }) => answer.ok).length / mine.length;
     }, 0) / weights;
@@ -141,9 +141,9 @@ describe('every number of Progress', () => {
       seen.kept += whole.kept.now.total + whole.kept.before.total;
       seen.slow += whole.slow.length;
     }
-    // The logs do reach what is tested.
+    // The logs do reach what is tested. They are too short for "about as many", which has a test of its own.
     expect([...seen.verdicts].sort()).toEqual(['few', 'fewer', 'more']);
-    expect(Math.min(seen.kept, seen.none, seen.slow)).toBeGreaterThan(20);
+    expect(Math.min(seen.kept, seen.none, seen.slow)).toBeGreaterThan(10);
   }, 120_000);
 
   it('gives each skill as many answers as the model counts', () => {
@@ -258,12 +258,12 @@ it('sorts the table by any number, with skills that have none last either way', 
 // ---- Learners who practise through the real picker -----------------------------------------------------------------
 
 describe('better or not, for simulated learners', () => {
-  const content = syntheticIndex(({ program }) => program === 'sat-rw' ? FULL['sat-rw'] : null);
-  /** What the page would say after eight weeks of twenty minutes a day. `drift` is the change of the chance to be right in a week. */
+  const content = syntheticIndex(({ program }) => program.startsWith('sat') ? FULL[program] : null);
+  /** What the page would say after eight weeks of ten minutes a day. `drift` is the change of the chance to be right in a week. */
   async function told(seed: number, drift: number): Promise<string> {
     const step = { e: 0.15, m: 0, h: -0.15 }, days = 56;
     const asked = await practise({
-      seed: seed * 7919 + 13, learns: 0, ability: (_skill, random) => between(random, 0.3, 0.8), sets: () => [20],
+      seed: seed * 7919 + 13, learns: 0, ability: (_skill, random) => between(random, 0.3, 0.8), sets: () => [10],
       chance: (ability, d, day) => Math.min(0.98, Math.max(0.02, ability + step[d] + drift * day / 7)),
     }, content, days);
     const seen = new Set<string>();

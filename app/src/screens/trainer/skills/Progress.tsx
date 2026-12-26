@@ -5,7 +5,7 @@ import { skillsText } from '../../../text/trainer-skills';
 import { foldLearner } from '../../../trainer/model';
 import type { SetController } from '../../../trainer/set';
 import type { EventLog, Program, SetPlan, TrainerIndex, TrainerPack } from '../../../trainer/types';
-import { ProgressPage, type TableLeft } from '../activity/ProgressPage';
+import { ProgressPage, type PageLeft } from '../activity/ProgressPage';
 import { windowStart } from '../activity/numbers';
 import { FIRST_VIEW } from '../activity/SkillTable';
 import { Notice } from '../layout';
@@ -23,8 +23,8 @@ import { inView } from './view';
 import './Skills.css';
 
 /** How the list of skills and Progress were left. The host holds it, so that it also outlasts a set. */
-export interface ListView { program: Program | null; left: ListLeft; table: TableLeft }
-export const wholeList = (): ListView => ({ program: null, left: { skill: null, scroll: 0 }, table: { skill: null, scroll: 0, view: FIRST_VIEW } });
+export interface ListView { program: Program | null; left: ListLeft; numbers: PageLeft }
+export const wholeList = (): ListView => ({ program: null, left: { skill: null, scroll: 0 }, numbers: { skill: null, scroll: 0, view: FIRST_VIEW } });
 
 export interface ProgressProps {
   place: ProgressPlace;
@@ -106,8 +106,8 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
 
   function screen() {
     const choose = (chosen: Program | null) => { list.program = chosen; setProgram(chosen); };
-    if (place === 'progress') return <ProgressPage state={state} index={index} history={recent()} now={now} program={program} left={list.table} notice={notice} pack={pack}
-      onProgram={choose} onLeave={(skill, left) => { list.table = left; go(`skill/${skill}`); }} onSheet={openSheet} onStart={() => go('start')} onSettings={() => go('settings')}
+    if (place === 'progress') return <ProgressPage state={state} index={index} history={recent()} now={now} program={program} left={list.numbers} notice={notice} pack={pack}
+      onProgram={choose} onLeave={left => { list.numbers = left; }} onSkill={skill => go(`skill/${skill}`)} onSheet={openSheet} onStart={() => go('start')} onSettings={() => go('settings')}
       onPractise={skills => start({ mode: 'skill', minutes: state.prefs.minutes, program: null, skills })}
       onExport={saveFile && (() => {
         // Every line held, also those that lost a merge: whoever imports the file merges them alike.

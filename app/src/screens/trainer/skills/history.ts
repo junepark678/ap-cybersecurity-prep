@@ -28,7 +28,7 @@ export interface History {
   answers: Answered[];
   sheets: { t: number; ms: number }[];
   sets: Map<string, SetPlan>;
-  /** Of a history read from a day on: when each skill was last asked before that day, resets and withdrawn questions apart. */
+  /** Of a history read from a day on: when the skills asked since were last asked before it, resets and withdrawn questions apart. */
   before: Map<string, number>;
 }
 
@@ -37,10 +37,11 @@ export function isVoid({ voids }: TrainerIndex, item: string, rev: number): bool
 }
 
 const READ = new Set(['answer', 'evidence', 'reset', 'set_start', 'sheet']);
+const MARKS = { item: '"item":"', skill: '"skill":"', set: '"set":"' } as const;
 /** A field of a line of an answer, without reading the rest of it: a long log has very many. No text can hold the mark, since its quotes are escaped. */
-function field(raw: string, name: 'item' | 'skill' | 'set'): string {
-  const mark = `"${name}":"`, from = raw.indexOf(mark) + mark.length;
-  return from < mark.length ? (JSON.parse(raw) as AnswerEvent)[name] : raw.slice(from, raw.indexOf('"', from));
+function field(raw: string, name: keyof typeof MARKS): string {
+  const mark = MARKS[name], at = raw.indexOf(mark), from = at + mark.length;
+  return at < 0 ? (JSON.parse(raw) as AnswerEvent)[name] : raw.slice(from, raw.indexOf('"', from));
 }
 
 /**
@@ -66,18 +67,36 @@ export function readHistory(lines: readonly Line[], index: TrainerIndex, since =
       resets.set(bound, Math.max(seq, resets.get(bound) ?? 0));
     }
   }
-  const covers = (scope: string, { dev, seq }: Line) => seq <= (resets.get(`${scope} ${dev}`) ?? 0);
+  const covers = (scope: string, { dev, seq }: Line) => resets.size > 0 && seq <= (resets.get(`${scope} ${dev}`) ?? 0);
 
-  /** The sets in which each question was answered. */
+  /** The sets in which each question was answered. Of the days before `since`, only those that go on after it. */
   const shown = new Map<string, string>();
   if (old.length) {
-    const wanted = new Set(records.map(([, record]) => record.type === 'answer' ? record.item : ''));
-    const withdrawn = new Set(index.voids.map(({ id }) => id));
+    const wanted = new Set<string>(), going = new Set<string>(), skills = new Set<string>(), withdrawn = new Set(index.voids.map(({ id }) => id));
+    const begun = new Set<string>();
+    for (const [, record] of records) {
+      if (record.type !== 'answer') continue;
+      wanted.add(record.item);
+      if (known.has(record.skill)) skills.add(record.skill);
+      // A set whose first answer since is its first of all has none before.
+      if (!begun.has(record.set) && record.n > 1) going.add(record.set);
+      begun.add(record.set);
+    }
     for (let k = old.length - 1; k >= 0; k -= 1) {
-      const line = old[k], item = field(line.raw, 'item'), skill = field(line.raw, 'skill');
-      if (wanted.has(item)) shown.set(item, `${shown.get(item) ?? ''} ${field(line.raw, 'set')}`);
-      if (known.has(skill) && !history.before.has(skill) && !covers('all', line) && !covers(skill, line)
-        && !(withdrawn.has(item) && isVoid(index, item, (JSON.parse(line.raw) as AnswerEvent).rev))) history.before.set(skill, line.t);
+      const line = old[k], { raw } = line, item = field(raw, 'item');
+      if (wanted.has(item)) {
+        const set = going.size ? field(raw, 'set') : '';
+        if (going.has(set)) shown.set(item, `${shown.get(item) ?? ''} ${set}`);
+        else if (!shown.has(item)) shown.set(item, '');
+      }
+      // Once each skill asked since has its earlier day, no other one matters.
+      if (!skills.size) continue;
+      const skill = field(raw, 'skill');
+      if (!history.before.has(skill) && known.has(skill) && !covers('all', line) && !covers(skill, line)
+        && !(withdrawn.has(item) && isVoid(index, item, (JSON.parse(raw) as AnswerEvent).rev))) {
+        history.before.set(skill, line.t);
+        skills.delete(skill);
+      }
     }
   }
 

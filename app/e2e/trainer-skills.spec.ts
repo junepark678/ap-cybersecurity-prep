@@ -1,11 +1,7 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { build } from 'esbuild';
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.ts';
-import { expectNoHorizontalOverflow } from './harness.ts';
-import { appRoot } from './support/paths.ts';
-import './support/trainer-skills-boundary.ts';
+import { button, expectFits, go, heading, openHarness } from './support/trainer-skills-page.ts';
 import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { startText } from '../src/text/trainer-start.ts';
@@ -18,34 +14,12 @@ import { numbersText } from '../src/text/trainer-progress.ts';
  */
 test.use({ deviceScaleFactor: 1, timezoneId: 'UTC', locale: 'en-US' });
 
-const compiled = join(appRoot, 'e2e/fixtures/trainer/compiled');
-const INDEX = readFileSync(join(compiled, 'index.js'), 'utf8');
-const PACKS = readdirSync(join(compiled, 'packs')).map(name => readFileSync(join(compiled, 'packs', name), 'utf8')).join('\n');
 const SIZES = [[320, 640], [360, 800], [412, 915], [960, 540], [1440, 900]] as const;
 const NOW = Date.UTC(2026, 11, 25, 9), HOUR = 3_600_000, DAY = 24 * HOUR;
 const YEAR = 'answers=5000&days=365';
 
-const heading = (page: Page, name: string) => page.getByRole('heading', { level: 1, name, exact: true });
-const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const row = (page: Page, title: string) => page.locator('.SkillRow', { has: page.getByText(title, { exact: true }) });
-const go = (page: Page, place: Parameters<NonNullable<Window['progress']>['nav']['go']>[0]) => page.evaluate(to => window.progress!.nav.go(to), place);
 const records = (page: Page, type: string) => page.evaluate(wanted => window.progress!.log.lines().filter(line => line.type === wanted).map(line => JSON.parse(line.raw)), type);
-
-let harness: string;
-test.beforeAll(async () => {
-  const { outputFiles: [script] } = await build({
-    entryPoints: [join(appRoot, 'e2e/support/trainer-skills-harness.tsx')], bundle: true, write: false, jsx: 'automatic', jsxImportSource: 'preact', loader: { '.css': 'empty' },
-  });
-  harness = script.text;
-});
-
-async function openHarness(page: Page, appUrl: string, options = '') {
-  await page.addInitScript(`${INDEX}\n${PACKS}`);
-  await page.route('**/app.js', route => route.fulfill({ contentType: 'application/javascript', body: harness }));
-  await page.goto(`${appUrl}?${options}`);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.evaluate(() => document.fonts.ready);
-}
 
 const SET = 'ab'.repeat(16);
 type Given = [item: string, skill: string, kind: 'choice' | 'numeric' | 'short', given: string | null, ok: boolean, rev?: number];
@@ -63,26 +37,6 @@ const MIXED: Given[] = [
   ['x-fxtrainer-014', 'cy-3-4', 'choice', 'b', true], ['x-fxtrainer-013', 'cy-3-4', 'short', null, false],
   ['x-fxtrainer-046', 'sat-m-a-01', 'numeric', '7', true], ['x-fxtrainer-017', 'cy-3-4', 'choice', 'd', false],
 ];
-
-/** Nothing leaves the window sideways, on the page or inside its scrolling part, and every control is at least 44 px. */
-async function expectFits(page: Page) {
-  await expectNoHorizontalOverflow(page);
-  expect(await page.evaluate(() => {
-    const wide = [...document.querySelectorAll('.Trainer, .Trainer *')].filter(element => {
-      const box = element.getBoundingClientRect(), style = getComputedStyle(element);
-      if (style.clipPath !== 'none' || box.width === 0 || element.closest('.Blocks__scroll, .Math__scroll, .Math__inline, .PlanFigure__scroll, math')) return false;
-      return box.left < -0.5 || box.right > innerWidth + 0.5 || (style.overflowX !== 'visible' && element.scrollWidth > element.clientWidth + 1);
-    });
-    const small = [...document.querySelectorAll('.Trainer button, .Trainer label:has(input)')].filter(element => {
-      const box = element.getBoundingClientRect();
-      return element.checkVisibility() && (box.width < 44 || box.height < 44);
-    });
-    return { wide: wide.map(element => element.className || element.tagName), small: small.map(element => element.className) };
-  })).toEqual({ wide: [], small: [] });
-  // Progress and the numbers of a skill give shares of right answers, each with its count (#677).
-  expect(await page.evaluate(() => [...document.querySelectorAll('.Trainer :not(style)')].flatMap(element => element.closest('.Numbers, .SkillPage__numbers') ? [] : [...element.childNodes].filter(({ nodeType }) => nodeType === 3).map(node => node.nodeValue)).join(' ')), 'no share').not.toMatch(/%/);
-  expect(await page.evaluate(() => document.querySelector('.Trainer')!.textContent), 'no score or comparison').not.toMatch(/\bpercentile|\bpredict|\bscore|\bstreak/i);
-}
 
 for (const [width, height] of SIZES) {
   test(`every state fits ${width}x${height}`, async ({ page, appUrl, shot }) => {

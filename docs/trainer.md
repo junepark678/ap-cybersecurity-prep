@@ -78,6 +78,9 @@ The other pages:
 - **Sheets**: the key idea, a worked example and common traps of a skill. Some
   hold more: open **More worked examples** below the quick checks. A focus
   session reads a sheet and then asks questions, for 15 to 45 minutes.
+- **Progress**: whether you get better, what is still weak, how long a question
+  takes and which mistakes come back. See
+  [What the numbers mean](#what-the-numbers-mean).
 - **Settings** (the gear on the phone): programs and exam dates, placement,
   sync, question packs, the licences of what the app contains, and its version.
 
@@ -249,6 +252,47 @@ Reviews follow a ladder of waits: 0, 1, 3, 7, 14, 30 and 60 days.
 
 Answers you bring in from a mock exam count half.
 
+## What the numbers mean
+
+**Progress** looks at the last 8 weeks. **Now** is the last 4 weeks and
+**Before** is the 4 weeks before them. If you started later, each is half of
+the time so far. The buttons at the top choose one program or all. It counts the
+answers of all your devices, but not answers from a mock exam, withdrawn
+questions or what you have reset.
+
+- **Better or not.** The Trainer asks harder questions as you get better and
+  brings back what you missed, so your share of right answers hardly moves. The
+  page therefore sets like against like: easy questions against easy ones, and a
+  skill against itself where it has five answers in both periods. Only
+  questions that were new to you count. It says that you get more or fewer right
+  only when chance alone would seldom give such a difference.
+- **Too few answers to tell yet** is the usual answer in the first weeks. At 5
+  minutes a day it can take 8 weeks before even a clear change shows. At 20
+  minutes a day it takes about 4 to 8 weeks.
+- **Still weak**: up to four **Shaky** or **Building** skills, the weakest
+  first. **Practise these** starts a set on them.
+- **Time for a question**: half of your answers were faster and half slower.
+  **I don’t know** and questions left open for 5 minutes or more do not count.
+  The black line is the time the test gives: the length of a part of the test,
+  divided by its questions. For Calculus it is the part without a calculator.
+- **Mistakes that come back**: a mistake is listed when you made it at least
+  twice, and more often than the wrong options of those questions would lead you
+  to. For Cybersecurity only one wrong option in five names its mistake, so few
+  show there. **Read the sheet** shows how to avoid it.
+- **After a break of a week**: how often you were right when a skill came back
+  after 7 days or more.
+- **Every skill**: the same numbers for each skill. **Right**, **Change** and
+  **Time** are from questions that were new to you in the last 8 weeks, and
+  **Level** is the one asked most. **Answers** are all that ever counted, and
+  mock exams are among them.
+
+Under five answers, the page gives a count and no percentage.
+
+The numbers cannot tell what result you will have in the exam. The questions are
+not those of the exam, and you answer them without its pressure. They also
+cannot tell why something changed: a new unit or tired evenings look the same as
+forgetting.
+
 ## When something looks wrong
 
 While you use the Trainer, on any of its pages. The rows about losing an answer
@@ -272,6 +316,7 @@ come first.
 | This copy of the app has no Trainer questions. | Ask the person who gave you the file for another one. |
 | The star could not be saved.<br>The flag could not be saved.<br>The reset could not be saved. Everything still counts.<br>Not every question could be saved. | Free some space, then press **Try again**. The last one is about mock exam results. |
 | This sheet could not be loaded.<br>The question could not be opened.<br>The mock exams could not be read. Nothing was changed. | Press **Try again**. If it stays, restart the app. |
+| Some questions could not be opened, so a mistake may be missing here. | The other numbers are right. Open **Progress** again later. If it stays, restart the app. |
 | This sheet is not in this version of the app. | Choose another under **Sheets**. If your other device has it, [update](#update) this one. |
 | Not listed: … that this copy of the app cannot read. | [Update](#update) the app. Those mock exams stay as they are. |
 
@@ -384,8 +429,8 @@ flags, and each device's name. It sends none of it anywhere.
 every device you sync with. They stay in the files, but you cannot make them
 count again.
 
-To keep a copy of your Trainer record to read, on the computer open **Skills**,
-**Activity** and press **Save to Downloads**. The app cannot load this file
+To keep a copy of your Trainer record to read, on the computer open
+**Progress** and press **Save to Downloads** at its end. The app cannot load this file
 again, so it is not a backup. To move to a new device, share progress with it
 first.
 

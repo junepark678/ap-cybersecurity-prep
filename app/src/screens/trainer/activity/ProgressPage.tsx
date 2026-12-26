@@ -24,8 +24,8 @@ const WEAK = 4;
 const SLOW = 3;
 const MISTAKES = 3;
 
-/** How the page was left: from which skill's row, scrolled how far, and how the table stood. */
-export interface TableLeft { skill: string | null; scroll: number; view: TableView }
+/** How the page was left: from which skill's row, if any, scrolled how far, and how the table stood. */
+export interface PageLeft { skill: string | null; scroll: number; view: TableView }
 export interface ProgressPageProps {
   state: LearnerState;
   index: TrainerIndex;
@@ -33,11 +33,13 @@ export interface ProgressPageProps {
   history: History;
   now: number;
   program: Program | null;
-  left: TableLeft;
+  left: PageLeft;
   notice?: ComponentChildren;
   pack: (group: string) => Promise<TrainerPack>;
   onProgram(program: Program | null): void;
-  onLeave(skill: string, left: TableLeft): void;
+  /** Comes before each of the ways to another page. */
+  onLeave(left: PageLeft): void;
+  onSkill(skill: string): void;
   onPractise(skills: string[]): void;
   onSheet?: (skill: string) => void;
   onStart(): void;
@@ -47,7 +49,7 @@ export interface ProgressPageProps {
 }
 
 /** The learner's numbers: better or not, what is weak, how long a question takes, which mistakes come back; then every skill and the days. */
-export function ProgressPage({ state, index, history, now, program, left, notice, pack, onProgram, onLeave, onPractise, onSheet, onStart, onSettings, onExport }: ProgressPageProps) {
+export function ProgressPage({ state, index, history, now, program, left, notice, pack, onProgram, onLeave, onSkill, onPractise, onSheet, onStart, onSettings, onExport }: ProgressPageProps) {
   const body = useRef<HTMLDivElement>(null), view = useRef(left.view);
   const page = () => body.current?.closest('.TrainerPage');
   useLayoutEffect(() => {
@@ -55,7 +57,8 @@ export function ProgressPage({ state, index, history, now, program, left, notice
     const row = body.current?.querySelector('[data-arrive]');
     if (row && !inView(page()!, row)) row.scrollIntoView({ block: 'center' });
   }, []);
-  const open = (skill: string) => onLeave(skill, { skill, scroll: page()?.scrollTop ?? 0, view: view.current });
+  const leave = (skill: string | null) => onLeave({ skill, scroll: page()?.scrollTop ?? 0, view: view.current });
+  const open = (skill: string) => { leave(skill); onSkill(skill); };
 
   const on = programsWithQuestions(index).filter(id => state.prefs.programs[id].on);
   const chosen = program && on.includes(program) && on.length > 1 ? program : null;
@@ -91,7 +94,7 @@ export function ProgressPage({ state, index, history, now, program, left, notice
           <span class="NumberRow__title">{title}</span>
           <span class="NumberRow__words"><b>{bandNames[band]}</b><span>{fill(numbersText.weakCount, { right: n - misses, total: n })}</span></span>
         </button></li>)}</ul> : <p>{mine.some(({ band }) => band !== 'new') ? numbersText.weakNone : numbersText.weakUnknown}</p>}
-        {ready.length ? <Button onClick={() => onPractise(ready)}>{ready.length === 1 ? numbersText.practiseOne : fill(numbersText.practise, { count: ready.length })}</Button> : null}
+        {ready.length ? <Button onClick={() => { leave(null); onPractise(ready); }}>{ready.length === 1 ? numbersText.practiseOne : fill(numbersText.practise, { count: ready.length })}</Button> : null}
       </section> : null}
       {numbers ? <>
         <section class="Numbers__time" aria-labelledby="numbers-time">
@@ -108,7 +111,7 @@ export function ProgressPage({ state, index, history, now, program, left, notice
         </section>
         <section class="Numbers__mistakes" aria-labelledby="numbers-mistakes">
           <h2 id="numbers-mistakes">{numbersText.mistakes}</h2>
-          <Mistakes result={traps} most={MISTAKES} index={index} now={now} onSheet={onSheet} />
+          <Mistakes result={traps} most={MISTAKES} index={index} now={now} onSheet={onSheet && (skill => { leave(null); onSheet(skill); })} />
         </section>
         <section class="Numbers__kept" aria-labelledby="numbers-kept">
           <h2 id="numbers-kept">{numbersText.kept}</h2>
