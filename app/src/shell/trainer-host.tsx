@@ -502,6 +502,9 @@ export function mountTrainer(element: HTMLElement): void {
     return backend;
   }
   render(<TrainerHost nav={nav} open={open} />, element);
-  // The fonts of the questions, before one is opened. Fetched with a question, they come a moment after it and move it.
-  for (const family of ['Noto Serif', 'Noto Sans Math', 'Roboto Mono']) document.fonts.load(`16px "${family}"`).catch(() => {});
+  // The fonts of the questions, once the first page is drawn, which they would hold up, and before a question is opened.
+  // Fetched with a question, they come a moment after it and move it.
+  requestAnimationFrame(() => setTimeout(() => {
+    for (const family of ['Noto Serif', 'Noto Sans Math', 'Roboto Mono']) document.fonts.load(`16px "${family}"`).catch(() => {});
+  }));
 }
