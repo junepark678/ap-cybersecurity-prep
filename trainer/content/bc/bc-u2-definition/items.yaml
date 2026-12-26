@@ -114,3 +114,502 @@ items:
         tex: '\frac{f(x) - f(3)}{x - 3} \cdot \frac{1}{x + 3} \to 5 \cdot \frac{1}{6} = \frac{5}{6}'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u2_definition:s04'}
+  - id: bc-u2-definition-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown with three marked points \(A\) at \(x = 1\), \(B\) at \(x = 2\) and \(C\) at \(x = 4\).
+    - type: figure
+      src: figures/secant.svg
+      sha256: 9be37729c3104cabc4f54b154ddcf103ac6b773bd899dd458119f3c9799ba1ec
+      alt: Rising curve with three marked points.
+      long_description: The graph of f is a rising curve through (0, 0), A(1, 0.3), B(2, 1.2) and C(4, 4.8).
+      caption: The graph of f.
+    - type: paragraph
+      text: Which line has the slope \(\frac{f(2 + 2) - f(2)}{2}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: The line through \(A\) and \(C\)
+        feedback: That starts at 1, and its run is 3.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: The line through \(B\) and \(C\)
+        feedback: The quotient uses \(x = 2\) and \(x = 4\).
+      - id: c
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: The line through \(A\) and \(B\)
+        feedback: That ends at 2.
+      - id: d
+        correct: false
+        trap: value-for-derivative
+        content:
+        - type: paragraph
+          text: The tangent line at \(B\)
+        feedback: A tangent comes only in the limit.
+    explanation:
+    - type: paragraph
+      text: The top is the rise between \(x = 2\) and \(x = 4\), the bottom the run.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-definition-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is differentiable at 3. Which of these limits need not be \(f'(3)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\lim_{h \to 0} \frac{f(3 + h) - f(3 - h)}{h}\)
+        feedback: 'It is \(2 f''(3)\): the two points are \(2h\) apart.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\lim_{h \to 0} \frac{f(3 + h) - f(3)}{h}\)
+        feedback: This is the definition.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\lim_{x \to 3} \frac{f(x) - f(3)}{x - 3}\)
+        feedback: This is the definition in \(x\).
+      - id: d
+        correct: false
+        trap: lost-sign
+        content:
+        - type: paragraph
+          text: \(\lim_{h \to 0} \frac{f(3 - h) - f(3)}{-h}\)
+        feedback: With \(k = -h\) this is the definition.
+    explanation:
+    - type: paragraph
+      text: The bottom has to be the distance between the two inputs, in the same order.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-definition-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In \(\lim_{h \to 0} \frac{f(a + h) - f(a)}{h}\), why can \(h = 0\) not be put in at once?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: value-for-derivative
+        content:
+        - type: paragraph
+          text: The top becomes \(f(a)\), and \(\frac{f(a)}{0}\) does not exist.
+        feedback: The top is \(f(a) - f(a) = 0\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The limit of a quotient never allows substitution.
+        feedback: It does when the bottom is not 0.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f(a)\) may not be defined.
+        feedback: It is, since it stands in the quotient.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: It gives \(\frac{0}{0}\), so the quotient has to be simplified first.
+        feedback: Both the top and the bottom vanish.
+    explanation:
+    - type: paragraph
+      text: A difference quotient always has this form.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-definition-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which substitution turns \(\lim_{h \to 0} \frac{f(4 + h) - f(4)}{h}\) into \(\lim_{x \to 4} \frac{f(x) - f(4)}{x - 4}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: \(x = h\)
+        feedback: Then the point would be 0.
+      - id: b
+        correct: false
+        trap: lost-sign
+        content:
+        - type: paragraph
+          text: \(x = 4 - h\)
+        feedback: Then \(x - 4 = -h\).
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x = 4 + h\)
+        feedback: Then \(h = x - 4\).
+      - id: d
+        correct: false
+        trap: lost-factor
+        content:
+        - type: paragraph
+          text: \(x = 4h\)
+        feedback: Then \(x - 4\) is not \(h\).
+    explanation:
+    - type: paragraph
+      text: The input of the first is \(x\), and its distance from 4 is \(h\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-definition-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For small \(h \neq 0\), \(f(2 + h) - f(2) = \frac{4h + h^{2}}{3 + h}\). What is \(f'(2)\)?
+    answer:
+      kind: numeric
+      accept:
+      - 4/3
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+      - value: '4'
+        feedback: Divide by \(h\) first, and then keep the bottom \(3 + h\).
+        trap: lost-factor
+      - value: '0'
+        feedback: This is the limit of the difference, not of the quotient.
+        trap: value-for-derivative
+    explanation:
+    - type: paragraph
+      text: \(\frac{f(2 + h) - f(2)}{h} = \frac{4 + h}{3 + h} \to \frac{4}{3}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_definition:s09
+  - id: bc-u2-definition-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is differentiable at \(a\). Why is \(\lim_{h \to 0} \frac{f(a + h^{2}) - f(a)}{h} = 0\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: It is \(\frac{f(a + h^{2}) - f(a)}{h^{2}} \cdot h\), whose limit is \(f'(a) \cdot 0\).
+        feedback: The first factor is a difference quotient in \(h^{2}\).
+      - id: b
+        correct: false
+        trap: value-for-derivative
+        content:
+        - type: paragraph
+          text: Because \(h^{2}\) goes to 0, the top is 0 near \(a\).
+        feedback: The top goes to 0 but is not 0.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Because \(f'(a)\) is 0 whenever \(h\) is squared.
+        feedback: The derivative of \(f\) does not depend on the limit used.
+      - id: d
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: Because the quotient equals \(f'(a^{2})\).
+        feedback: The point stays \(a\).
+    explanation:
+    - type: paragraph
+      text: Make the bottom match the step in the top.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-definition-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown.
+    - type: figure
+      src: figures/level-slopes.svg
+      sha256: 83efff92898f226aaf8622fdfbd0bd735a22bb0d6b3c7dfd10d7e9d56c808e5f
+      alt: Graph of f made of a rising and a falling segment.
+      long_description: 'The graph of f is made of straight segments: from (0, 1) to (2, 5), closed at its left end; from (2, 5) to (4, 1), closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: What is \(\lim_{h \to 0} \frac{f(3 + h) - f(1 + h)}{h}\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '-2'
+        feedback: This is \(f'(3)\) alone. The other term gives \(-f'(1)\).
+        trap: lost-factor
+      - value: '0'
+        feedback: \(f(3) = f(1)\), but the slopes differ.
+        trap: value-for-derivative
+      - value: '4'
+        feedback: The order is \(f'(3) - f'(1)\).
+        trap: lost-sign
+    explanation:
+    - type: paragraph
+      text: Since \(f(3) = f(1)\), the limit is \(f'(3) - f'(1) = -2 - 2 = -4\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_definition:s11
+  - id: bc-u2-definition-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: \lim_{h \to 0} \frac{(2 + 3h)^{3} - (2 - h)^{3}}{h}
+    - type: paragraph
+      text: What is this limit?
+    answer:
+      kind: numeric
+      accept:
+      - '48'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '24'
+        feedback: 'The two parts move in opposite directions: \(3 f''(2) + f''(2)\).'
+        trap: lost-sign
+      - value: '12'
+        feedback: This is \(f'(2)\). The inputs are \(4h\) apart.
+        trap: lost-factor
+    explanation:
+    - type: paragraph
+      text: With \(f(x) = x^{3}\), the limit is \(4 f'(2) = 48\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_definition:s12
+  - id: bc-u2-definition-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The line tangent to the graph of \(f\) at \(x = 3\) is shown.
+    - type: figure
+      src: figures/touch.svg
+      sha256: 2c771fcc16b920077ed2a7eefc86b14067e898f044227b472d61e624a7ddfb74
+      alt: A straight line through (3, 2) with slope 5.
+      long_description: The line passes through (3, 2) and (3.4, 4).
+      caption: The graph of t.
+    - type: paragraph
+      text: What is \(\lim_{x \to 3} \frac{x f(3) - 3 f(x)}{x - 3}\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-13'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '13'
+        feedback: The order of the two terms gives the sign.
+        trap: lost-sign
+      - value: '-15'
+        feedback: This misses the term \(x f(3)\), whose slope is \(f(3) = 2\).
+        trap: lost-factor
+    explanation:
+    - type: paragraph
+      text: '\(f(3) = 2\) and \(f''(3) = 5\). The limit is the derivative of \(x f(3) - 3 f(x)\): \(2 - 15 = -13\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_definition:s13
+  - id: bc-u2-definition-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: math-display
+      tex: \lim_{n \to \infty} \frac{\left(2 + \frac{1}{n}\right)^{5} - 32}{\frac{1}{n}}
+    - type: paragraph
+      text: What is this limit?
+    answer:
+      kind: numeric
+      accept:
+      - '80'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '32'
+        feedback: This is the value at 2. The limit is the slope there.
+        trap: value-for-derivative
+      - value: '0'
+        feedback: Both the top and the bottom go to 0.
+        trap: value-for-derivative
+      - value: '16'
+        feedback: This is \(2^{4}\). The power rule also brings down 5.
+        trap: lost-factor
+    explanation:
+    - type: paragraph
+      text: 'With \(h = \frac{1}{n}\) this is \(f''(2)\) for \(f(x) = x^{5}\): \(5 \cdot 16 = 80\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_definition:s14
+  - id: bc-u2-definition-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is differentiable at \(a > 0\). What is \(\lim_{x \to a} \frac{f(x) - f(a)}{\sqrt{x} - \sqrt{a}}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: lost-factor
+        content:
+        - type: paragraph
+          text: \(\frac{f'(a)}{2 \sqrt{a}}\)
+        feedback: 'The bottom''s derivative divides: the factor goes up.'
+      - id: b
+        correct: false
+        trap: lost-factor
+        content:
+        - type: paragraph
+          text: \(f'(a)\)
+        feedback: The bottom is not \(x - a\).
+      - id: c
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: \(f'(\sqrt{a})\)
+        feedback: The point is still \(a\).
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(2 \sqrt{a} f'(a)\)
+        feedback: Multiply top and bottom by \(\sqrt{x} + \sqrt{a}\).
+    explanation:
+    - type: paragraph
+      text: \(\frac{f(x) - f(a)}{x - a} \cdot (\sqrt{x} + \sqrt{a}) \to f'(a) \cdot 2\sqrt{a}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind

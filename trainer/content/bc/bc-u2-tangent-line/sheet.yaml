@@ -31,6 +31,103 @@ worked:
       - do: [{type: paragraph, text: 'Both match, so it is tangent. The perpendicular line there is \(y - 1 = -6(x - 9)\).'}]
         why: 'A perpendicular slope is the negative reciprocal.'
     answer: [{type: paragraph, text: 'Yes, it is the tangent line.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(f(5) = 2\) and \(f'(5) = -3\). Which is the tangent line at 5?
+  - type: paragraph
+    text: 1. \(y - 5 = -3(x - 2)\)
+  - type: paragraph
+    text: 2. \(y - 2 = -3(x - 5)\)
+  - type: paragraph
+    text: 3. \(y - 2 = -3x\)
+  - type: paragraph
+    text: 4. \(y + 3 = 2(x - 5)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The point is (5, 2) and the slope is \(-3\).
+    why: Gather point and slope.
+  - do:
+    - type: paragraph
+      text: Put them into the point-slope form. So the second choice.
+    why: Each number has its place.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Which line is perpendicular to \(y = \ln x\) at \(x = 1\)?
+  - type: paragraph
+    text: 1. \(y = x - 1\)
+  - type: paragraph
+    text: 2. \(y = -x\)
+  - type: paragraph
+    text: 3. \(y = -x + 1\)
+  - type: paragraph
+    text: 4. \(y = x + 1\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The slope of the curve at 1 is 1, so the normal has slope \(-1\).
+    why: Take the negative reciprocal.
+  - do:
+    - type: paragraph
+      text: It passes through \((1, 0)\). So the third choice.
+    why: Use the point on the curve.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: For which \(c\) is \(y = 4x + c\) tangent to \(y = x^{2} + 6\)?
+  - type: paragraph
+    text: 1. 6
+  - type: paragraph
+    text: 2. \(-2\)
+  - type: paragraph
+    text: 3. 10
+  - type: paragraph
+    text: 4. 2
+  steps:
+  - do:
+    - type: paragraph
+      text: The slope \(2x = 4\) gives \(x = 2\).
+    why: Find where the slopes agree.
+  - do:
+    - type: paragraph
+      text: There \(y = 10\), so \(c = 10 - 8 = 2\). So the fourth choice.
+    why: The point is on both.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The tangent line to \(f\) at 3 passes through \((5, 9)\), and \(f(3) = 1\). What is \(f'(3)\)?
+  - type: paragraph
+    text: 1. 4
+  - type: paragraph
+    text: 2. \(\frac{9}{5}\)
+  - type: paragraph
+    text: 3. 8
+  - type: paragraph
+    text: 4. 2
+  steps:
+  - do:
+    - type: paragraph
+      text: The line passes through \((3, 1)\) and \((5, 9)\).
+    why: The point of tangency is on the line.
+  - do:
+    - type: paragraph
+      text: Its slope is \(\frac{8}{2} = 4\). So the first choice.
+    why: Rise over run.
+  answer:
+  - type: paragraph
+    text: The first choice.
 traps:
   - id: wrong-slope
     wrong: 'Use \(f(a)\) as the slope, or slip while differentiating.'

@@ -1,0 +1,68 @@
+"""Machine checks of the written questions of bc-u2-tangent-line (#622), each reading the whole page."""
+
+from __future__ import annotations
+
+from apcy.trainer.templates.bc._q622 import Fraction, answer, bisect, frac, page, row
+
+
+def _s07(q) -> str:
+    a,g = page(
+        q,
+        r"The\ graph\ of\ \\\(f\\\)\ and\ its\ tangent\ line\ at\ \\\(x\ =\ (.+?)\\\),\ dashed,\ are\ shown\.",
+        r"FIGURE (.*)",
+        r"What\ is\ \\\(f'\(2\)\\\)\?",
+    )
+    return answer(q, '1' if '(0, 0), (2, 2) and (4, 4)' in g and a == '2' else 'no')
+
+
+def _s09(q) -> str:
+    t, = page(
+        q,
+        r"The\ table\ gives\ values\ of\ a\ differentiable\ function\ \\\(f\\\)\.",
+        r"(TABLE .*)",
+        r"At\ which\ \\\(a\\\)\ does\ the\ tangent\ line\ to\ the\ graph\ of\ \\\(f\\\)\ pass\ through\ the\ origin\?",
+    )
+    return answer(q, str(next(a for a in row(t, 'f(a)') if row(t, 'f(a)')[a] == a * row(t, "f'(a)")[a])))
+
+
+def _s10(q) -> str:
+    a,b = page(
+        q,
+        r"The\ tangent\ lines\ to\ \\\(y\ =\ x\^\{2\}\\\)\ at\ \\\(x\ =\ (.+?)\\\)\ and\ at\ \\\(x\ =\ (.+?)\\\)\ meet\ at\ one\ point\.\ What\ is\ its\ \\\(x\\\)\-coordinate\?",
+    )
+    return answer(q, frac(bisect(lambda x: (2*int(a)*x - int(a)**2) - (2*int(b)*x - int(b)**2), int(a), int(b))))
+
+
+def _s12(q) -> str:
+    a,b = page(
+        q,
+        r"The\ tangent\ line\ to\ the\ graph\ of\ \\\(f\\\)\ at\ \\\(x\ =\ 1\\\)\ is\ \\\(y\ =\ (.+?)x\ \+\ (.+?)\\\)\.\ Which\ is\ the\ tangent\ line\ to\ \\\(g\(x\)\ =\ f\(x\)\ \+\ x\^\{2\}\\\)\ at\ \\\(x\ =\ 1\\\)\?",
+    )
+    return answer(q, (lambda v, s: rf'\(y = {s}x\)' if v == s else 'no')(int(a) + int(b) + 1, int(a) + 2))
+
+
+def _s13(q) -> str:
+    a, = page(
+        q,
+        r"The\ tangent\ line\ to\ \\\(y\ =\ \\frac\{1\}\{x\^\{2\}\}\\\)\ at\ \\\(x\ =\ (.+?)\\\)\ forms\ a\ triangle\ with\ the\ two\ axes\.\ What\ is\ its\ area\?",
+    )
+    return answer(q, (lambda v, s: frac((int(a) - v / s) * (v - s * int(a)) / 2))(1 / Fraction(int(a))**2, Fraction(-2, int(a)**3)))
+
+
+def _s14(q) -> str:
+    b,c = page(
+        q,
+        r"Two\ lines\ are\ tangent\ to\ both\ \\\(y\ =\ x\^\{2\}\\\)\ and\ \\\(y\ =\ \-x\^\{2\}\ \+\ (.+?)x\ \-\ (.+?)\\\)\.\ What\ is\ the\ sum\ of\ their\ slopes\?",
+    )
+    return answer(q, frac(sum(2*a for a in range(-20, 21) if (2*a - int(b))**2 - 4*(int(c) - a*a) == 0)))
+
+
+def _s15(q) -> str:
+    p,v = page(
+        q,
+        r"\\\(P\\\)\ is\ the\ point\ \\\(\((.+?),\ (.+?)\)\\\),\ below\ the\ parabola\ \\\(y\ =\ x\^\{2\}\\\)\.\ What\ is\ the\ sum\ of\ the\ slopes\ of\ the\ two\ tangent\ lines\ through\ \\\(P\\\)\?",
+    )
+    return answer(q, frac(sum(2 * bisect(lambda a: a*a - 2*a*int(p) + int(v), lo, hi) for lo, hi in ((-9, int(p)), (int(p), 11)))))
+
+
+CHECKS = {"s07": _s07, "s09": _s09, "s10": _s10, "s12": _s12, "s13": _s13, "s14": _s14, "s15": _s15}

@@ -31,6 +31,103 @@ worked:
       - do: [{type: paragraph, text: 'At 1: \(\frac{4 - 4}{16} = 0\).'}]
         why: 'Put the number in after differentiating.'
     answer: [{type: paragraph, text: '0'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(f(x) = x^{2} e^{x}\). Which is \(f'(x)\)?
+  - type: paragraph
+    text: 1. \(2x e^{x}\)
+  - type: paragraph
+    text: 2. \(x e^{x} (x + 2)\)
+  - type: paragraph
+    text: 3. \(x^{2} e^{x} - 2x e^{x}\)
+  - type: paragraph
+    text: 4. \(2x + e^{x}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(f' = 2x e^{x} + x^{2} e^{x}\).
+    why: Each factor gets its turn.
+  - do:
+    - type: paragraph
+      text: Taking out \(x e^{x}\) gives the form. So the second choice.
+    why: Both terms share it.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(g(x) = \frac{\sin x}{x}\). What is \(g'(\pi)\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{\pi}\)
+  - type: paragraph
+    text: 2. \(-1\)
+  - type: paragraph
+    text: 3. \(-\frac{1}{\pi}\)
+  - type: paragraph
+    text: 4. \(-\frac{1}{\pi^{2}}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g'(x) = \frac{x \cos x - \sin x}{x^{2}}\).
+    why: Bottom times derivative of top first.
+  - do:
+    - type: paragraph
+      text: At \(\pi\) this is \(\frac{-\pi}{\pi^{2}}\). So the third choice.
+    why: \(\sin \pi = 0\) and \(\cos \pi = -1\).
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(h(x) = x^{2} f(x)\), \(h(2) = 12\) and \(h'(2) = 4\). What is \(f'(2)\)?
+  - type: paragraph
+    text: 1. 1
+  - type: paragraph
+    text: 2. 4
+  - type: paragraph
+    text: 3. 0
+  - type: paragraph
+    text: 4. \(-2\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(f(2) = \frac{12}{4} = 3\).
+    why: Find the value first.
+  - do:
+    - type: paragraph
+      text: \(4 = 4 \cdot 3 + 4 f'(2)\), so \(f'(2) = -2\). So the fourth choice.
+    why: Put both into the product rule.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(f > 0\) and \(f' < 0\). Which is certain about \(k(x) = \frac{x}{f(x)}\) for \(x > 0\)?
+  - type: paragraph
+    text: 1. It increases.
+  - type: paragraph
+    text: 2. It decreases.
+  - type: paragraph
+    text: 3. It has a greatest value.
+  - type: paragraph
+    text: 4. It does not change.
+  steps:
+  - do:
+    - type: paragraph
+      text: \(k' = \frac{f - x f'}{f^{2}}\).
+    why: Write the derivative.
+  - do:
+    - type: paragraph
+      text: \(f > 0\) and \(-x f' > 0\), so \(k' > 0\). So the first choice.
+    why: Both parts push the same way.
+  answer:
+  - type: paragraph
+    text: The first choice.
 traps:
   - id: derivative-of-each
     wrong: 'Differentiate the factors or the top and bottom separately and combine those.'

@@ -139,3 +139,463 @@ items:
         tex: '4x^{3} - 28x + 24 = 4(x - 1)(x - 2)(x + 3)'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u2_basic_rules:s05'}
+  - id: bc-u2-basic-rules-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Why is the derivative of \(e^{2}\) equal to 0?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-rule-for-base
+        content:
+        - type: paragraph
+          text: The derivative of \(e^{x}\) is \(e^{x}\), and \(e^{2 - 2} = 0\).
+        feedback: No such rule lowers the exponent.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(e^{2}\) is a fixed number, and a number does not change.
+        feedback: No variable stands in it.
+      - id: c
+        correct: false
+        trap: constant-rule
+        content:
+        - type: paragraph
+          text: The power rule gives \(2e\), which is 0.
+        feedback: \(2e\) is not 0, and the power rule does not apply.
+      - id: d
+        correct: false
+        trap: wrong-rule-for-base
+        content:
+        - type: paragraph
+          text: A power of \(e\) always has derivative 0.
+        feedback: \(e^{x}\) does not.
+    explanation:
+    - type: paragraph
+      text: Look for the variable first.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-basic-rules-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graphs of \(f\) and \(g\) are shown. They are a fixed distance apart.
+    - type: figure
+      src: figures/apart.svg
+      sha256: db65b32b03d8c2776c7e0c3b1417d92148e19d8b49242938fc8509e54b844b6f
+      alt: Two parabolas, one 2 units above the other.
+      long_description: The graph of f is a parabola through (0, 3.2), (2, 2) and (4, 3.2). The graph of g, drawn dashed, is the same parabola 2 units lower, through (0, 1.2), (2, 0) and (4, 1.2).
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: What is \(f'(x) - g'(x)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 0 at every \(x\)
+        feedback: \(f - g = 2\) is constant.
+      - id: b
+        correct: false
+        trap: constant-rule
+        content:
+        - type: paragraph
+          text: 2 at every \(x\)
+        feedback: 2 is the gap, not a difference of slopes.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 0 at \(x = 2\) only
+        feedback: The slopes agree everywhere.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: It depends on \(x\).
+        feedback: Parallel curves have equal slopes at each x.
+    explanation:
+    - type: paragraph
+      text: A constant difference has derivative 0.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_basic_rules:s07
+  - id: bc-u2-basic-rules-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which is the derivative of \(e^{x + 2}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-rule-for-base
+        content:
+        - type: paragraph
+          text: \((x + 2) e^{x + 1}\)
+        feedback: The power rule is for a variable in the base.
+      - id: b
+        correct: false
+        trap: constant-rule
+        content:
+        - type: paragraph
+          text: \(e^{x}\)
+        feedback: The factor \(e^{2}\) stays.
+      - id: c
+        correct: false
+        trap: exponent-slip
+        content:
+        - type: paragraph
+          text: \(2 e^{x + 2}\)
+        feedback: The exponent's slope is 1.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(e^{x + 2}\)
+        feedback: It is \(e^{2} \cdot e^{x}\), a constant times \(e^{x}\).
+    explanation:
+    - type: paragraph
+      text: \(e^{x + 2} = e^{2} e^{x}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_basic_rules:s08
+  - id: bc-u2-basic-rules-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown, and \(h(x) = 5 - f(x)\).
+    - type: figure
+      src: figures/steps-h.svg
+      sha256: 1469a3053609137f5b0b838a76f8a38fe067dd094cb963c6db1b9e67f9c6149e
+      alt: Graph of f in three segments.
+      long_description: 'The graph of f is made of straight segments: from (0, 4) to (2, 0), closed at its left end; from (2, 0) to (4, 4); from (4, 4) to (6, 5), closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: On which interval is \(h'(x) = 2\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: constant-rule
+        content:
+        - type: paragraph
+          text: \(2 < x < 4\)
+        feedback: There \(f' = 2\), so \(h' = -2\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(4 < x < 6\)
+        feedback: There \(h' = -\frac{1}{2}\).
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(0 < x < 2\)
+        feedback: There \(f' = -2\), so \(h' = 2\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: On none
+        feedback: On \(0 < x < 2\) the slope of \(f\) is \(-2\).
+    explanation:
+    - type: paragraph
+      text: \(h' = -f'\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_basic_rules:s09
+  - id: bc-u2-basic-rules-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Why can the power rule not be used on \(2^{x}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-rule-for-base
+        content:
+        - type: paragraph
+          text: The base 2 is not \(e\).
+        feedback: The power rule does not ask for \(e\) anywhere.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: The variable is in the exponent, and the power rule is for a variable in the base.
+        feedback: The derivative of \(2^{x}\) is \(2^{x} \ln 2\).
+      - id: c
+        correct: false
+        trap: exponent-slip
+        content:
+        - type: paragraph
+          text: The exponent is not a whole number.
+        feedback: The power rule allows any constant exponent.
+      - id: d
+        correct: false
+        trap: constant-rule
+        content:
+        - type: paragraph
+          text: A constant has derivative 0.
+        feedback: \(2^{x}\) is not constant.
+    explanation:
+    - type: paragraph
+      text: Where the variable is decides the rule.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-basic-rules-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: At which \(x\) is the slope of \(y = e^{x}\) equal to 5?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x = \ln 5\)
+        feedback: \(e^{x} = 5\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 5\)
+        feedback: There the slope is \(e^{5}\).
+      - id: c
+        correct: false
+        trap: wrong-rule-for-base
+        content:
+        - type: paragraph
+          text: \(x = e^{5}\)
+        feedback: The logarithm undoes the exponential.
+      - id: d
+        correct: false
+        trap: wrong-rule-for-base
+        content:
+        - type: paragraph
+          text: \(x = \frac{5}{e}\)
+        feedback: The derivative of \(e^{x}\) is \(e^{x}\), not \(ex\).
+    explanation:
+    - type: paragraph
+      text: The derivative is \(e^{x}\), so solve \(e^{x} = 5\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_basic_rules:s11
+  - id: bc-u2-basic-rules-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: At which \(x\) do \(y = 2^{x}\) and \(y = 4^{x}\) have the same slope?
+    answer:
+      kind: numeric
+      accept:
+      - '-1'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '0'
+        feedback: There the values are equal, but the slopes are \(\ln 2\) and \(\ln 4\).
+        trap: wrong-rule-for-base
+      - value: '1'
+        feedback: The equation gives a power of 2 equal to one half.
+        trap: exponent-slip
+    explanation:
+    - type: paragraph
+      text: \(2^{x} \ln 2 = 4^{x} \ln 4 = 2 \cdot 4^{x} \ln 2\) gives \(2^{x} = \frac{1}{2}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_basic_rules:s12
+  - id: bc-u2-basic-rules-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f(x) = x^{k}\) with a constant \(k > 1\), and \(f'(2) = 80\). What is \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '40'
+        feedback: This treats the derivative as \(k \cdot x\).
+        trap: exponent-slip
+      - value: '6'
+        feedback: The derivative is \(k x^{k - 1}\).
+        trap: exponent-slip
+    explanation:
+    - type: paragraph
+      text: \(k \cdot 2^{k - 1} = 80\), and \(5 \cdot 16 = 80\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_basic_rules:s13
+  - id: bc-u2-basic-rules-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f'\) is shown.
+    - type: figure
+      src: figures/slope-line.svg
+      sha256: 32d00f5d1dfdaf11c945e8e3ae9cd14915210cea524a115222f059f9593e5009
+      alt: Graph of f prime in three segments.
+      long_description: 'The graph of f'' is made of straight segments: from (0, 2) to (2, 1), closed at its left end; from (2, 1) to (4, 5); from (4, 5) to (6, 4), closed at its right end.'
+      caption: The graph of f'.
+    - type: paragraph
+      text: At how many points of \(0 < x < 6\) does \(f(x) - \frac{x^{2}}{2}\) have a horizontal tangent?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '0'
+        feedback: The derivative of \(f - \frac{x^{2}}{2}\) is \(f' - x\), not \(f'\).
+        trap: rewrite-first
+      - value: '1'
+        feedback: Follow the line \(y = x\) across all three segments.
+    explanation:
+    - type: paragraph
+      text: The tangent is horizontal where \(f'(x) = x\). The line \(y = x\) meets the graph of \(f'\) three times.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_basic_rules:s14
+  - id: bc-u2-basic-rules-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(p(x) = 1 + x + x^{2} + \cdots + x^{10}\). What is \(p'(1)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '55'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '10'
+        feedback: 'Every term has a slope: add \(1 + 2 + \cdots + 10\).'
+        trap: exponent-slip
+      - value: '11'
+        feedback: This is \(p(1)\).
+      - value: '45'
+        feedback: The last term gives 10.
+        trap: exponent-slip
+    explanation:
+    - type: paragraph
+      text: \(p'(1) = 1 + 2 + \cdots + 10 = 55\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_basic_rules:s15

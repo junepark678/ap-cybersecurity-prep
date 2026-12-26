@@ -31,6 +31,103 @@ worked:
       - do: [{type: paragraph, text: 'The rate at 3 is larger than the average.'}]
         why: 'The graph gets steeper toward the right end.'
     answer: [{type: paragraph, text: 'Average 13, instantaneous 27'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(V(2) = 10\) and \(V(5) = 31\). What is the average rate of change of \(V\) on \([2, 5]\)?
+  - type: paragraph
+    text: 1. 21
+  - type: paragraph
+    text: 2. \(\frac{41}{2}\)
+  - type: paragraph
+    text: 3. \(\frac{31}{5}\)
+  - type: paragraph
+    text: 4. 7
+  steps:
+  - do:
+    - type: paragraph
+      text: The change is \(31 - 10 = 21\).
+    why: Subtract the values.
+  - do:
+    - type: paragraph
+      text: Over 3 units this is 7. So the fourth choice.
+    why: Divide by the length.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: 'For \(f(x) = x^{2}\), which is larger: the average rate on \([1, 3]\) or the rate at \(x = 2\)?'
+  - type: paragraph
+    text: 1. They are equal.
+  - type: paragraph
+    text: 2. The average rate is larger.
+  - type: paragraph
+    text: 3. The rate at 2 is larger.
+  - type: paragraph
+    text: 4. It cannot be told.
+  steps:
+  - do:
+    - type: paragraph
+      text: The average is \(\frac{9 - 1}{2} = 4\).
+    why: Compute both.
+  - do:
+    - type: paragraph
+      text: \(f'(2) = 4\). So the first choice.
+    why: For a quadratic the midpoint rate equals the average.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(f(0) = 2\), the average rate on \([0, 3]\) is 4 and on \([3, 5]\) is \(-1\). What is \(f(5)\)?
+  - type: paragraph
+    text: 1. 17
+  - type: paragraph
+    text: 2. 12
+  - type: paragraph
+    text: 3. 5
+  - type: paragraph
+    text: 4. 8
+  steps:
+  - do:
+    - type: paragraph
+      text: \(f(3) = 2 + 3 \cdot 4 = 14\).
+    why: Each average gives a change.
+  - do:
+    - type: paragraph
+      text: \(f(5) = 14 + 2 \cdot (-1) = 12\). So the second choice.
+    why: Use each length.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A lift rises 30 meters in 10 seconds. Which must be true if its height is differentiable?
+  - type: paragraph
+    text: 1. It always rose at 3 meters per second.
+  - type: paragraph
+    text: 2. It started at 3 meters per second.
+  - type: paragraph
+    text: 3. At some time it rose at 3 meters per second.
+  - type: paragraph
+    text: 4. It never rose faster than 3 meters per second.
+  steps:
+  - do:
+    - type: paragraph
+      text: The average rate is 3 meters per second.
+    why: Divide the change by the time.
+  - do:
+    - type: paragraph
+      text: A differentiable height has that rate at some time. So the third choice.
+    why: It may be faster and slower elsewhere.
+  answer:
+  - type: paragraph
+    text: The third choice.
 traps:
   - id: change-not-divided
     wrong: 'Give the change itself as the rate, or a value of the function as the change.'

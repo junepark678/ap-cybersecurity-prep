@@ -33,6 +33,103 @@ worked:
       - do: [{type: paragraph, text: '\(\log_{4} x\) gives \(\frac{1}{x \ln 4}\).'}]
         why: 'The base of the logarithm stays in the answer.'
     answer: [{type: paragraph, text: '\(g''(x) = 4x^{3} + 4^{x} \ln 4 + \frac{1}{x \ln 4}\)'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: What is \(f'(x)\) for \(f(x) = \frac{6}{x^{3}}\)?
+  - type: paragraph
+    text: 1. \(-\frac{18}{x^{4}}\)
+  - type: paragraph
+    text: 2. \(\frac{6}{3x^{2}}\)
+  - type: paragraph
+    text: 3. \(-\frac{18}{x^{2}}\)
+  - type: paragraph
+    text: 4. \(\frac{18}{x^{4}}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Write \(f(x) = 6x^{-3}\).
+    why: Make the power visible.
+  - do:
+    - type: paragraph
+      text: Then \(f' = -18x^{-4}\). So the first choice.
+    why: The exponent goes down by 1.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Which is \(g'(x)\) for \(g(x) = \sqrt{5x}\)?
+  - type: paragraph
+    text: 1. \(\frac{5}{2 \sqrt{x}}\)
+  - type: paragraph
+    text: 2. \(\frac{\sqrt{5}}{2 \sqrt{x}}\)
+  - type: paragraph
+    text: 3. \(\frac{1}{2 \sqrt{5x}}\)
+  - type: paragraph
+    text: 4. \(\sqrt{5}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\sqrt{5x} = \sqrt{5} \sqrt{x}\).
+    why: Split off the constant factor.
+  - do:
+    - type: paragraph
+      text: The derivative is \(\frac{\sqrt{5}}{2 \sqrt{x}}\). So the second choice.
+    why: The constant stays.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(f(x) = a \ln x + b x^{2}\) with \(f'(1) = 8\) and \(f'(2) = 10\). What is \(a\)?
+  - type: paragraph
+    text: 1. 2
+  - type: paragraph
+    text: 2. 6
+  - type: paragraph
+    text: 3. 4
+  - type: paragraph
+    text: 4. 8
+  steps:
+  - do:
+    - type: paragraph
+      text: \(f'(x) = \frac{a}{x} + 2bx\), so \(a + 2b = 8\) and \(\frac{a}{2} + 4b = 10\).
+    why: Each fact is an equation.
+  - do:
+    - type: paragraph
+      text: Twice the first minus the second gives \(\frac{3}{2} a = 6\). So the third choice.
+    why: Solve the pair.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which function has \(f'(0) = 0\)?
+  - type: paragraph
+    text: 1. \(e^{x} + x\)
+  - type: paragraph
+    text: 2. \(2^{x} - x\)
+  - type: paragraph
+    text: 3. \(x + \cos x\)
+  - type: paragraph
+    text: 4. \(e^{x} - x\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \((e^{x} - x)' = e^{x} - 1\), which is 0 at 0.
+    why: Differentiate and test.
+  - do:
+    - type: paragraph
+      text: The others give 2, \(\ln 2 - 1\) and 1. So the fourth choice.
+    why: A base other than \(e\) keeps its logarithm.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
 traps:
   - id: exponent-slip
     wrong: 'Keep the exponent, forget to bring it down, or move a negative exponent toward 0.'
