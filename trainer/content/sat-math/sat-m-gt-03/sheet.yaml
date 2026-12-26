@@ -163,6 +163,42 @@ more:
   answer:
   - type: paragraph
     text: 8 root 3, choice 4.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: An isosceles right triangle has an area of 18 square centimeters. What is the length, in centimeters, of its hypotenuse?
+  - type: paragraph
+    text: 1. \(6\)
+  - type: paragraph
+    text: 2. \(6\sqrt{3}\)
+  - type: paragraph
+    text: 3. \(6\sqrt{2}\)
+  - type: paragraph
+    text: 4. \(36\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The two legs are equal and serve as base and height, so half of a squared is 18.
+    why: Name a leg a.
+  - do:
+    - type: paragraph
+      text: Then a squared is 36 and a is 6.
+    why: Double the area before taking the root.
+  - do:
+    - type: paragraph
+      text: The hypotenuse is a leg times root 2, so 6 root 2, choice 3.
+    why: This is the 45-45-90 pattern.
+  - do:
+    - type: paragraph
+      text: Rule out 6. It is a leg.
+    why: The question asks for the longest side.
+  - do:
+    - type: paragraph
+      text: Rule out 6 root 3 and 36. Root 3 belongs to 30-60-90, and 36 is a leg squared.
+    why: Match the pattern to the angles.
+  answer:
+  - type: paragraph
+    text: 6 root 2, choice 3.
 traps:
   - id: pythagoras-slip
     wrong: 'Add or subtract the sides themselves, add where you should subtract, or leave the answer squared.'

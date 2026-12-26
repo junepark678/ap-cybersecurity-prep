@@ -171,6 +171,42 @@ more:
   answer:
   - type: paragraph
     text: 60, choice 3.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: The total surface area of a cube is 150 square inches. What is the volume of the cube, in cubic inches?
+  - type: paragraph
+    text: 1. 5
+  - type: paragraph
+    text: 2. 125
+  - type: paragraph
+    text: 3. 25
+  - type: paragraph
+    text: 4. 15,625
+  steps:
+  - do:
+    - type: paragraph
+      text: A cube has six equal square faces, so one face has area 150 ÷ 6 = 25.
+    why: Share the surface among the faces.
+  - do:
+    - type: paragraph
+      text: The edge is the square root of 25, which is 5.
+    why: A face is a square.
+  - do:
+    - type: paragraph
+      text: The volume is 5 · 5 · 5 = 125, choice 2.
+    why: Volume uses three edges.
+  - do:
+    - type: paragraph
+      text: Rule out 5 and 25. One is the edge and the other the area of a face.
+    why: Both are found on the way.
+  - do:
+    - type: paragraph
+      text: Rule out 15,625. It cubes the area of a face.
+    why: Cube the edge, not the area.
+  answer:
+  - type: paragraph
+    text: 125, choice 2.
 traps:
   - id: wrong-measure
     wrong: 'Give an area for a distance around, a volume for a surface, or the length found on the way.'
