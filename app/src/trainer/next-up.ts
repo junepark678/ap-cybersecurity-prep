@@ -57,7 +57,7 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
   /** While set, the controller finds these alone in the bank. The second is the one just answered, so it picks the first. */
   let only: readonly [Pick, Pick?] | null = null;
   /** The id that the next set gets, and how long its first question has been looked at. */
-  let reserved: string | null = null, behind = 0;
+  let reserved: string | null = null, own = '', behind = 0;
   const bankOf = (...picks: readonly (Pick | undefined)[]): TrainerIndex => {
     const pools: TrainerIndex['pools'] = {};
     for (const pick of picks) {
@@ -80,11 +80,19 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
     fold: () => only ? asking(learner(), only[0]) : learner(),
     clock: () => clock() - behind,
     random: bytes => {
-      const id = reserved ?? random(bytes);
+      own = reserved ?? random(bytes);
       reserved = null;
-      return id;
+      return own;
     },
   });
+  /** The id that the controller will give the next set. It is `wanted` unless the controller has settled on one already. */
+  function nextId(wanted: string | null = null): string {
+    reserved = wanted;
+    // Asked for what comes, it settles on the id.
+    engine.ahead(choice);
+    reserved = null;
+    return own;
+  }
   async function asks<T>(pick: Pick, work: () => Promise<T>, answered?: Pick): Promise<T> {
     only = [pick, answered];
     try { return await work(); } finally { only = null; }
@@ -150,7 +158,7 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
   }
   /** The question that a set of `choice` would begin with. `before`: the last answers, whose skills it leaves for a while. */
   function begins(before: readonly DoneAnswer[], wanted?: Pick): { plan: SetPlan; pick: Pick } | null {
-    const plan: SetPlan = { set: random(16), ...choice }, now = clock();
+    const plan: SetPlan = { set: nextId(), ...choice }, now = clock();
     const pick = wanted ?? nextPick(learner(), deps.index, plan, before.slice(-2), now);
     // As the controller will choose it, with the reason that it will write.
     return pick && { plan, pick: nextPick(asking(learner(), pick), bankOf(pick), plan, [], now) ?? pick };
@@ -259,7 +267,7 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
       if (askable({ item, rev, skill, why })) return propose(begins([], { item, rev, skill, why }), given ?? '', spent);
     }
     if (note && (note.text || same(note.plan, choice)) && askable(note.pick) && !((learner().seen.get(note.pick.item)?.t ?? 0) > note.at)
-      && !log.lines().some(({ type, raw }) => type === 'set_start' && raw.includes(note.plan.set))) return propose(note, note.text, note.seen);
+      && !log.lines().some(({ type, raw }) => type === 'set_start' && raw.includes(note.plan.set))) return propose({ ...note, plan: { ...note.plan, set: nextId(note.plan.set) } }, note.text, note.seen);
     propose(begins([]));
   }
   /** The choice may have changed since the running set began. A question that nothing was entered for gives way at once. */
@@ -327,6 +335,11 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
         // It was away for so long that its set is over. The question it left stays.
         if (now && !running()) propose(now.phase === 'question' && askable(now.pick) ? begins([], now.pick) : begins([]), now.phase === 'question' ? now.text : '');
       }));
+    },
+    ahead(wanted) {
+      if (wanted) return engine.ahead(wanted);
+      const next = upcoming(), now = shown();
+      return next?.pick && now.phase === 'checked' ? { plan: next.plan ?? now.plan, skill: next.pick.skill, pick: next.pick } : null;
     },
     time: () => cover ? { ms: 0, limit: choice.minutes * 60_000 } : engine.time(),
   };

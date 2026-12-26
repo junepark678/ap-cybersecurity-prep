@@ -5,7 +5,7 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, choiceNote, choiceWords, createSheetMemory, currentChoice, emptyWords, FocusScreen, Goals, hasProgress, isEverything, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, nextSet, nextSwitch, NextUpPage, Notice, outlook, PacksScreen, Page, Progress, questionNote, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, choiceNote, choiceWords, createItems, createSheetMemory, currentChoice, emptyWords, FocusScreen, Goals, hasProgress, isEverything, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, nextSet, nextSwitch, NextUpPage, Notice, outlook, PacksScreen, Page, Progress, questionNote, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type NextSwitch, type Note, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
@@ -20,9 +20,9 @@ import { createBank, type Bank } from '../trainer/packs';
 import { programsWithQuestions } from '../trainer/picker';
 import { hasPrefs, latestPrefs, type NewPrefs } from '../trainer/prefs';
 import { createNextUp, type NextUp } from '../trainer/next-up';
-import type { SetController, Step } from '../trainer/set';
+import type { Resumable, SetController, Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, Program, SetPlan, TrainerIndex } from '../trainer/types';
 import { appVersion } from './version';
 import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
@@ -57,22 +57,28 @@ const randomHex = (bytes: number): string => [...crypto.getRandomValues(new Uint
 
 const timeZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+/** The questions of this build, or null where it has none: `missing` in a browser, and `broken` in the desktop host, which answers with a page. */
+async function readIndex(loader: TrainerPackLoader): Promise<TrainerIndex | null> {
+  try {
+    const read = await loader.index();
+    return read.packs.length ? read : null;
+  } catch (error) {
+    if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
+    return null;
+  }
+}
+
 /**
  * Opens the bank, the log and the set over them. Inside the app the log is in the app's own files and sync runs over
  * it; a browser keeps the log in its storage and has no sync folder. The app never falls back to the browser's storage:
  * a store that does not open rejects, as does a fault in the index other than there being none.
  */
 export async function openBackend(loader: TrainerPackLoader, native: NativeBridge | null, storage: Storage): Promise<TrainerBackend> {
-  let index: TrainerIndex | null = null;
-  try {
-    const read = await loader.index();
-    if (read.packs.length) index = read;
-  } catch (error) {
-    // A build without a bank: `missing` in a browser, and `broken` in the desktop host, which answers with a page.
-    if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
-  }
+  // Read while the log is: neither needs the other to begin.
+  const reading = readIndex(loader);
+  reading.catch(() => {});
   const clock = Date.now;
-  const over = (store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>, phone = false): TrainerBackend => {
+  const over = (index: TrainerIndex | null, store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>, phone = false): TrainerBackend => {
     const made = index && createNextUp({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }, questionNote(storage));
     const backend: TrainerBackend = {
       index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock, arrivalSeen: hasProgress(log.lines()),
@@ -84,11 +90,13 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   };
   if (!native) {
     const store = webPrivateStore(storage);
-    return over(store, await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: appVersion, tz: timeZone() })));
+    const log = await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: appVersion, tz: timeZone() }));
+    return over(await reading, store, log);
   }
   const { store, folder, device } = native;
   const { name, platform } = await device.info();
   const log = await openEventLog(store, clock, randomHex, async () => ({ name, platform, app: appVersion, tz: timeZone() }));
+  const index = await reading;
   // Without questions of its own the app takes no packs: there is no skill they could belong to.
   const bank = index ? createBank(index, loader.pack) : undefined;
   const skills = new Set(index?.skills.map(skill => skill.id));
@@ -98,7 +106,7 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   const sync = openSyncSetup({ log, store, folder, platform, clock, createSync: options => createSync({ ...options, packs, report }) });
   const packsArrive = packs && (() => packsArrival(packs.looked, sync));
   // No copy: `over` goes on writing to the object it made.
-  return Object.assign(over(store, sync.log, bank, packsArrive, platform === 'android'), { packs, sync, device });
+  return Object.assign(over(index, store, sync.log, bank, packsArrive, platform === 'android'), { packs, sync, device });
 }
 
 /** The longest that Continue waits for the pack of the question it is to put back. */
@@ -321,7 +329,7 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
   useEffect(() => { switched.current = false; });
 
   // The controller also counts the draft's time, which the log does not hold.
-  const [open, setOpen] = useState<OpenSet | null | undefined>(undefined);
+  const [open, setOpen] = useState<Resumable | null | undefined>(undefined);
   useLayoutEffect(() => {
     // Next up looks for it itself.
     if (on) return undefined;
@@ -366,7 +374,8 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
     }, () => setFailed('changeFailed'));
   }
   // An answer that could not be saved is tried once more first: no set starts over it.
-  const start = () => begin(async () => { await sets.retry(); return sets.start(nextSet(state, index, log.lines(), choices, { minutes })); });
+  const quick = nextSet(state, index, log.lines(), choices, { minutes });
+  const start = () => begin(async () => { await sets.retry(); return sets.start(quick); });
   // A set with nothing left to ask ends as it is continued, and the set screen leads to its end.
   const [resuming, setResuming] = useState(false);
   const resume = () => begin(async () => {
@@ -389,6 +398,11 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
   }
 
   const fresh = isNew(log.lines(), state) && !(on && next!.up.waiting()) && startWords(outlook(state, index, now), minutes) !== null;
+  // The questions behind the button, while the learner looks at the page. Decided anew with each tick, so that it does not
+  // stay with what was due yesterday. Next up loads its own.
+  const items = useMemo(() => createItems(index, backend.pack), [index]);
+  const ahead = JSON.stringify(quick);
+  useEffect(() => { if (on ? fresh : open !== undefined) items.ahead(open ? open.coming : sets.ahead(quick)); }, [items, open, on, fresh, ahead, state, now]);
   const programs = programsWithQuestions(index);
   const finished = useMemo(() => fresh && mocks ? mocks.finished(programs) : [], [fresh, mocks]);
   /** What the notice tries again: the way that was last taken. */
@@ -424,7 +438,7 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
           await next!.up.open(nextSet(fold(log.lines(), index), index, log.lines(), choices));
           setVersion(value => value + 1);
         } catch { setFailed('changeFailed'); }
-      } : () => begin(async () => { await save(); await sets.retry(); return sets.start(nextSet(state, index, log.lines(), choices, { minutes })); }))}
+      } : () => begin(async () => { await save(); await sets.retry(); return sets.start(quick); }))}
       onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
       onOpen={place => place === 'join' ? join() : nav.go(place)} />;
   }
@@ -439,6 +453,8 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
 
 /** Draws the Trainer alone, as the phone app does (#543). */
 export function mountTrainer(element: HTMLElement): void {
+  // Before anything is drawn: the effect that asks for it runs only after the first paint.
+  void openForWindow();
   const nav = createTrainerNav();
   const phone = bindPhone(nav);
   let again = !!phone?.inSet();
@@ -463,4 +479,6 @@ export function mountTrainer(element: HTMLElement): void {
     return backend;
   }
   render(<TrainerHost nav={nav} open={open} />, element);
+  // The fonts of the questions, before one is opened. Fetched with a question, they come a moment after it and move it.
+  for (const family of ['Noto Serif', 'Noto Sans Math', 'Roboto Mono']) document.fonts.load(`16px "${family}"`).catch(() => {});
 }

@@ -6,7 +6,7 @@
 // fetch anything. Runs carry their scope offsets (plan.ts, dom-contract.ts).
 import type { CSSProperties, JSX } from 'preact';
 import type { BlockKind, ContentBlock } from '../content/types';
-import { t, text } from '../text/catalogue';
+import { blockLine, blockText } from '../text/blocks';
 import { ANNOTATIONS_ATTRIBUTE, BLOCK_ATTRIBUTE, SCOPE_ATTRIBUTE, type AnnotationLayer } from './dom-contract';
 import { paintHighlights, runProps } from './highlights';
 import { figureUrl, planBlocks, type HighlightStop, type PlannedBlock, type PlannedByKind, type PlannedFlow, type Run } from './plan';
@@ -55,7 +55,7 @@ function ListBlock({ block }: RendererProps<'list'>) {
 /** Code and terminal output keep their line breaks and scroll inside the pane (DEC-06, DEC-41). */
 function CodeBlock({ block }: RendererProps<'code'>) {
   return <pre class={`Code Code--${block.variant} Blocks__scroll`} data-lang={block.lang} {...blockAttributes(block)}
-    role="region" tabIndex={0} aria-label={text.blockCode}>
+    role="region" tabIndex={0} aria-label={blockText.blockCode}>
     <code class="Code__text" {...runProps(block.text)} />
   </pre>;
 }
@@ -69,7 +69,7 @@ function LogBlock({ block, context }: RendererProps<'log'>) {
   const gutter = { '--blocks-digits': String(block.digits) } satisfies CSSProperties;
   return <figure class="Log" {...blockAttributes(block)}>
     <Caption runs={block.caption} id={captionId} />
-    <div class="Log__rows Blocks__scroll" role="list" tabIndex={0} style={gutter} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockLog}>
+    <div class="Log__rows Blocks__scroll" role="list" tabIndex={0} style={gutter} aria-labelledby={captionId} aria-label={captionId ? undefined : blockText.blockLog}>
       {block.rows.map((row) => <div class="Log__row" role="listitem" key={row.text.start}>
         <span class="Log__n" data-n={row.n} />
         <code class="Log__text" {...runProps(row.text)} />
@@ -88,10 +88,10 @@ function TableBlock({ block, context }: RendererProps<'table'>) {
   return <figure class="Table" {...blockAttributes(block)}>
     <Caption runs={block.caption} id={captionId} />
     <div class={`Table__scroll Blocks__scroll${block.numbered ? ' Table__scroll--numbered' : ''}`} style={gutter}
-      role="region" tabIndex={0} aria-labelledby={captionId} aria-label={captionId ? undefined : text.blockTable}>
+      role="region" tabIndex={0} aria-labelledby={captionId} aria-label={captionId ? undefined : blockText.blockTable}>
       <table class="Table__table" aria-labelledby={captionId}>
         <thead><tr>
-          {block.numbered ? <th class="Table__n" scope={COLUMN_HEADER} aria-label={text.blockRowNumber} /> : null}
+          {block.numbered ? <th class="Table__n" scope={COLUMN_HEADER} aria-label={blockText.blockRowNumber} /> : null}
           {block.columns.map((runs) => <th class="Table__head" scope={COLUMN_HEADER} key={runs[0].start}><Runs runs={runs} /></th>)}
         </tr></thead>
         <tbody>{block.rows.map((row) => <tr key={row.cells[0][0].start}>
@@ -109,7 +109,7 @@ function FigureBlock({ block, context }: RendererProps<'figure'>) {
   return <figure class="Figure" {...blockAttributes(block)}>
     {url
       ? <img class="Figure__image" src={url} alt={block.alt} draggable={false} />
-      : <p class="Figure__missing" role="img" aria-label={block.alt}>{t('blockFigureUnavailable', { alt: block.alt })}</p>}
+      : <p class="Figure__missing" role="img" aria-label={block.alt}>{blockLine('blockFigureUnavailable', { alt: block.alt })}</p>}
     <Caption runs={block.caption} />
   </figure>;
 }

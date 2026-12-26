@@ -10,6 +10,7 @@ import { NoSheet, SheetBody } from './SheetBody';
 import type { OpenSheet } from './memory';
 import { MoreExamples } from './MoreExamples';
 import { SubPage } from '../skills/SubPage';
+import { timeOnly } from '../sync/messages';
 import { useSheet, type ReadPack } from './view';
 
 export interface SheetPageProps {
@@ -44,7 +45,6 @@ export function SheetPage({ skill, trap, index, pack, kept, clock, notice, onBac
   </SubPage>;
 }
 
-const timeOnly = new Intl.DateTimeFormat(undefined, { timeStyle: 'short' });
 const MINUTE = 60_000;
 
 /** The quick checks that can be asked now. Once all are answered it says when they are back, and there they are. */
@@ -62,6 +62,6 @@ function Checks({ now, clock, onChecks }: { now: (asOf: number) => ChecksNow; cl
     {count ? <>
       <p>{sheetText.checksAbout}</p>
       <Button onClick={onChecks}>{count > 1 ? fill(sheetText.answerChecks, { count }) : sheetText.answerCheck}</Button>
-    </> : <p>{fill(sheetText.checksDone, { time: timeOnly.format(Math.ceil(backAt! / MINUTE) * MINUTE) })}</p>}
+    </> : <p>{fill(sheetText.checksDone, { time: timeOnly(Math.ceil(backAt! / MINUTE) * MINUTE) })}</p>}
   </section>;
 }

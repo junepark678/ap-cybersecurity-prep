@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { describe, expect, it } from 'vitest';
-import type { TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
+import { describe, expect, it, vi } from 'vitest';
+import type { SetPlan, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import { setText } from '../../../text/trainer-set';
 import { createItems, numberProblem, optionOrder, shortcut } from './question';
 
@@ -53,6 +53,44 @@ describe('the questions at hand', () => {
     fail = false;
     await items.load(pick);
     expect(items.ready({ ...pick, rev: 9 })).toBeNull();
+  });
+
+  it('are fetched ahead, with the pack of a sheet too, and a failure is left for the time they are needed', async () => {
+    const asked: string[] = [];
+    let fail = false;
+    const items = createItems(index, async group => { asked.push(group); if (fail) throw new Error('missing'); return packOf(group); });
+    const plan: SetPlan = { set: 'a', mode: 'quick', minutes: 5, program: null, skills: [] };
+    items.ahead(null);
+    expect(asked).toEqual([]);
+    items.ahead({ plan, skill: pick.skill, pick });
+    await new Promise(done => { setTimeout(done); });
+    expect(items.ready(pick)?.id).toBe(pick.item);
+    items.ahead({ plan, skill: pick.skill, pick });
+    expect(asked, 'once').toEqual(['cy-u1']);
+    fail = true;
+    items.ahead({ plan, skill: 'cy-3-4', pick: null });
+    await new Promise(done => { setTimeout(done); });
+    expect(asked).toEqual(['cy-u1', 'cy-u3']);
+  });
+
+  it('are not there before their drawing is, and are there without one that does not load', async () => {
+    const images: { src: string; onload(): void; onerror(): void }[] = [];
+    vi.stubGlobal('Image', class { constructor() { images.push(this as never); } });
+    try {
+      const stem = [{ type: 'figure', src: 'figures/cy-1-1/a.svg' }];
+      const drawn = { ...packOf('cy-u1'), items: packOf('cy-u1').items.map(found => ({ ...found, stem })) } as unknown as TrainerPack;
+      for (const end of ['onload', 'onerror'] as const) {
+        const items = createItems(index, async () => drawn), loaded = items.load(pick);
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(items.ready(pick)).toBeUndefined();
+        const image = images.pop()!;
+        expect(image.src).toBe('trainer/figures/cy-1-1/a.svg');
+        image[end]();
+        await loaded;
+        expect(items.ready(pick)?.id).toBe(pick.item);
+      }
+    } finally { vi.unstubAllGlobals(); }
   });
 });
 

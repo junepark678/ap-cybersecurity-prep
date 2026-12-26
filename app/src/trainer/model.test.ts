@@ -1,7 +1,7 @@
 // The learner model (ADR 0010 sections 3.6, 3.8 and 4). The learners here are made up, and every expected number in the
 // worked examples is the ADR's own, rounded to six places as it prints them.
 import { ESLint } from 'eslint';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { validateTrainerEventShape } from '../content/generated/validators';
 import { explain } from './explain';
 import { fakeEventLog, fakeLearner } from './fakes';
@@ -160,6 +160,95 @@ describe('arrival order', () => {
     await b.importLines(a.stored());
     expect(text(fold(a.lines()))).toBe(text(fold(b.lines())));
     expect(fold(a.lines()).skills.get(S)!.n).toBe(12);
+  });
+
+  it('gives the same state when it goes on from the fold of an earlier log', () => {
+    const start = (set: string, at: number, dev = PC) => line({ type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] }, at, dev);
+    const end = (set: string, at: number, dev = PC) => line({ type: 'set_end', set, reason: 'done', ms: 1 }, at, dev);
+    const late = 400 * DAY, item = `${S}-s77`, [one, two, three] = [hex(9001), hex(9002), hex(9003)];
+    const twice = answer(late + 33, false);
+    const lines = [
+      ...history(),
+      // A set left open under a later one comes back when that one ends.
+      start(one, late), answer(late + 1, true, 'm', { set: one, item }), start(two, late + 2), answer(late + 3, true, 'm', { set: two, item }),
+      end(two, late + 4), answer(late + 5, false, 'm', { set: one, item }), end(one, late + 6),
+      // An answer to a set that has ended, a start after its answers, and one set started twice and by two devices.
+      answer(late + 7, false, 'm', { set: one, item }), answer(late + 8, true, 'm', { set: three }), start(three, late + 9),
+      start(three, late + 10, PHONE), answer(late + 11, true, 'h', { set: three, dev: PHONE }), start(three, late + 12), end(three, late + 13, PHONE), start(three, late + 14),
+      // A reset reaches back, and to what comes later under a lower `seq`.
+      reset(S, { [PC]: made - 3 }, late + 20), answer(late + 21, false, 'm', { seq: 5 }), answer(late + 22, true),
+      line({ type: 'prefs', minutes: 10, stars: { [S]: true } }, late + 30), evidence(late + 31, false, 'e'), twice, { ...answer(late + 34, false), id: twice.id }
+    ].sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+    const parse = vi.spyOn(JSON, 'parse');
+    let folds = 0, short = 0;
+    for (let cut = 0; cut <= lines.length; cut += cut < 300 ? 9 : 1) {
+      for (const upto of [cut + 1, cut + 7, lines.length]) {
+        // Another index object makes it read the whole log.
+        const whole = text(fold(lines.slice(0, upto), { ...index }));
+        fold(lines.slice(0, cut));
+        parse.mockClear();
+        expect(text(fold(lines.slice(0, upto))), `${cut} to ${upto}`).toBe(whole);
+        folds += 1;
+        if (parse.mock.calls.length <= 7) short += 1;
+      }
+    }
+    parse.mockRestore();
+    // One that arrives after those that come later.
+    for (const last of lines.filter(({ type }) => type === 'evidence' || type === 'flag')) {
+      const others = lines.filter(other => other !== last);
+      fold(others);
+      expect(text(fold([...others, last]))).toBe(text(fold(lines, { ...index })));
+    }
+    // The reset, and what is odd above, have some of them read it all.
+    expect(short).toBeGreaterThan(folds / 3);
+  });
+
+  it('leaves the fold it goes on from as it was, for the next log that goes on from it', () => {
+    const start = (set: string, at: number) => line({ type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] }, at);
+    const late = 400 * DAY, item = `${S}-s88`, [one, two] = [hex(9101), hex(9102)];
+    const lines = [...history(), start(one, late), answer(late + 1, true, 'm', { set: one, item })].sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+    // Two ways the same log may grow: answers to its open set, a flag, a new set and goals, or one answer.
+    const first = [
+      answer(late + 10, false, 'm', { set: one }), line({ type: 'flag', item, rev: 1, reason: 'wrong', on: true }, late + 11), start(two, late + 12),
+      answer(late + 13, true, 'h', { set: two, skill: FAR }), line({ type: 'prefs', minutes: 9 }, late + 14)
+    ];
+    const second = [answer(late + 20, true, 'e', { set: one, skill: NEAR })];
+    for (const [a, b] of [[first, second], [second, first]]) {
+      const whole = text(fold([...lines, ...b], { ...index }));
+      fold(lines);
+      fold([...lines, ...a]);
+      expect(text(fold([...lines, ...b]))).toBe(whole);
+    }
+  });
+
+  it('takes nothing from one log to the next after an empty one', () => {
+    const counted = answer(10, true), wipe = reset('all', { [PC]: counted.seq }, 20);
+    fold([], { ...index });
+    fold([]);
+    expect(fold([counted, wipe]).skills.get(S)!.n).toBe(0);
+    expect(fold([counted]).skills.get(S)!.n).toBe(1);
+  });
+
+  it('reads the whole log when a set is started whose end it has', () => {
+    const set = hex(9201);
+    const ended = [answer(1, true), line({ type: 'set_end', set, reason: 'left', ms: 1 }, 2)];
+    fold(ended, { ...index });
+    fold(ended);
+    expect(fold([...ended, line({ type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] }, 3)]).openSets.size).toBe(0);
+  });
+
+  it('keeps nothing that the holder of a state can write to', () => {
+    const set = hex(9301), late = 400 * DAY;
+    const lines = [...history(), line({ type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] }, late), answer(late + 1, true, 'm', { set })]
+      .sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : 1));
+    const more = [...lines, answer(late + 2, false, 'h', { set })];
+    const whole = text(fold(more, { ...index }));
+    const state = fold(lines);
+    state.seen.set(`${S}-s99`, { t: 1, ok: false });
+    state.flagged.add(`${S}-s99`);
+    state.recent.push('bc');
+    state.openSets.get(PC)!.done.push({ item: `${S}-s99`, skill: S, d: 'm', ok: false, why: 'due' });
+    expect(text(fold(more))).toBe(whole);
   });
 });
 
@@ -353,7 +442,8 @@ it('folds 100,000 answers without slowing down quadratically', () => {
   // The best of five: the machine may be busy with other work, which only ever adds time.
   const times = Array.from({ length: 5 }, () => {
     const started = performance.now();
-    foldLearner(lines, many);
+    // Another object each time, so that none goes on from the one before.
+    foldLearner(lines, { ...many });
     return performance.now() - started;
   });
   console.log(`fold of 100,000 answers, ms: ${times.map(Math.round).join(', ')}`);

@@ -1,7 +1,9 @@
+import { figureUrl, TRAINER_FIGURES } from '../../../render';
 import { fill } from '../../../text/trainer';
 import { setText } from '../../../text/trainer-set';
 import { PLAIN_LIMIT } from '../../../trainer/grade';
 import { fnv1a } from '../../../trainer/hash';
+import type { Coming } from '../../../trainer/set';
 import type { Pick, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 
 export type Choice = Extract<TrainerItem['answer'], { kind: 'choice' }>['options'][number];
@@ -26,24 +28,49 @@ export const itemFinder = (index: TrainerIndex, pack: (group: string) => Promise
   return group === undefined ? null : (await pack(group)).items.find(({ id }) => id === item) ?? null;
 };
 
+/** The drawings of a question, loaded. One that is not there resolves too: the page then shows its words. */
+const drawings = (item: TrainerItem): Promise<HTMLImageElement>[] => item.stem.flatMap(block => {
+  const url = block.type === 'figure' && figureUrl(TRAINER_FIGURES, block.src);
+  return url ? [new Promise<HTMLImageElement>(done => {
+    const image = new Image();
+    image.onload = image.onerror = () => done(image);
+    image.src = url;
+  })] : [];
+});
+
 export interface Items {
-  /** The question, when its pack is loaded already. Null when the pack does not hold it. */
+  /** The question, when its pack and its drawings are loaded already. Null when the pack does not hold it. */
   ready(pick: Pick): TrainerItem | null | undefined;
-  /** Loads the question's pack. Rejects when that fails, and asking again tries again. */
+  /** Loads the question's pack and its drawings. Rejects when that fails, and asking again tries again. */
   load(pick: Pick): Promise<void>;
+  /** Loads what comes next, a question or the pack of a sheet. What does not load is asked for again when it is needed. */
+  ahead(coming: Coming | null): void;
 }
 
 /** Keeps the loaded packs at hand, so that the next question of a loaded pack is there at once. Make a new one for a new index. */
 export function createItems(index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>): Items {
   const loaded = new Map<string, TrainerPack>();
+  /** Held, so that the page has their size at once: with none, the choices would jump down when a drawing comes. */
+  const drawn = new Map<TrainerItem, HTMLImageElement[]>();
+  const find = (pick: Pick) => {
+    const found = loaded.get(packOf(index, pick.skill) ?? '');
+    return found && (found.items.find(({ id, rev }) => id === pick.item && rev === pick.rev) ?? null);
+  };
+  async function load(pick: Pick): Promise<void> {
+    const id = packOf(index, pick.skill) ?? '';
+    loaded.set(id, await pack(id));
+    const item = find(pick);
+    if (item) drawn.set(item, await Promise.all(drawings(item)));
+  }
+  const ready = (pick: Pick) => {
+    const item = find(pick);
+    return item?.stem.some(({ type }) => type === 'figure') && !drawn.has(item) ? undefined : item;
+  };
   return {
-    ready: pick => {
-      const found = loaded.get(packOf(index, pick.skill) ?? '');
-      return found && (found.items.find(({ id, rev }) => id === pick.item && rev === pick.rev) ?? null);
-    },
-    async load(pick) {
-      const id = packOf(index, pick.skill) ?? '';
-      loaded.set(id, await pack(id));
+    load, ready,
+    ahead(coming) {
+      if (!coming || (coming.pick && ready(coming.pick) !== undefined)) return;
+      (coming.pick ? load(coming.pick) : pack(packOf(index, coming.skill) ?? '')).catch(() => {});
     },
   };
 }

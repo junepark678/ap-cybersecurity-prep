@@ -77,8 +77,8 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
   const state = useMemo(() => foldLearner(lines, index), [lines, index]);
   const openItem = useMemo(() => itemFinder(index, pack), [index, pack]);
   const [, id = ''] = place.split('/');
-  // The list alone needs no single answers, and it is what has to open fast.
-  const history = useMemo(() => place === 'skills' ? null : readHistory(lines, index), [lines, index, place === 'skills']);
+  // The list alone needs no single answers, and it is what has to open fast. Activity, which has no id, needs them all.
+  const history = useMemo(() => place === 'skills' ? null : readHistory(lines, index, id), [lines, index, place]);
 
   const [program, setProgram] = useState(list.program);
   const [failed, setFailed] = useState<{ words: string; retry: () => void } | null>(null);
