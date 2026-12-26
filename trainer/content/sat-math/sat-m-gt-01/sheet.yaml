@@ -174,7 +174,7 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: A choir platform has two levels. The lower one is a box 6 feet long, 4 feet wide and 1 foot high. The upper one is a box 6 feet long, 2 feet wide and 1 foot high, set on the lower one so that their long back sides make one flat wall. Every surface that can be seen will be carpeted, but not the bottom. How many square feet of carpet are needed?
+    text: A puppet show platform has two levels. The lower one is a box 6 feet long, 4 feet wide and 1 foot high. The upper one is a box 6 feet long, 2 feet wide and 1 foot high, set on the lower one so that their long back sides make one flat wall. Every surface that can be seen will be carpeted, but not the bottom. How many square feet of carpet are needed?
   - type: paragraph
     text: 1. 72
   - type: paragraph
