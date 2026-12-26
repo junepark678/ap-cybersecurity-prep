@@ -53,7 +53,7 @@ export function NextUpPage({ nextUp, index, pack, choice: given, words: name, no
   const view = useSetView(nextUp.sets);
   const asks = view.phase === 'question' || view.phase === 'checked';
   const loading = useLate(!ready && !asks);
-  const question = asks ? `${view.plan.set} ${view.n}` : null, opened = useRef<string | null>(null);
+  const question = asks ? `${view.plan.set} ${view.n} ${view.pick.item}` : null, opened = useRef<string | null>(null);
   opened.current ??= question;
   const other = ready ? nextUp.other() : null;
 

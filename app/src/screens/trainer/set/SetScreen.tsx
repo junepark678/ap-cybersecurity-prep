@@ -79,7 +79,7 @@ export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept
   const skill = nameOf(view.pick);
   const next = view.phase === 'checked' && view.saved === 'saved' && flow?.coming() || null;
   return <>
-    <Question key={`${view.plan.set} ${view.n}`} view={view} title={flow ? skill : titleOf(index, view)} sets={sets} items={items} skill={skill} keys={!guard.asking}
+    <Question key={`${view.plan.set} ${view.n} ${view.pick.item}`} view={view} title={flow ? skill : titleOf(index, view)} sets={sets} items={items} skill={skill} keys={!guard.asking}
       // A dropped question may name a trap for a skill that has no sheet to show it on.
       onFlag={onFlag} onLeave={onLeave} onTrap={index.sheets.some(sheet => sheet.skill === view.pick.skill) ? onTrap : undefined} corner={corner}
       flow={flow} next={next && { pick: next, skill: nameOf(next) }} />
