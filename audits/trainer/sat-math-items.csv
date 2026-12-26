@@ -1,0 +1,1534 @@
+id,kind,nearest_reference,reference_run,reference_cosine,nearest_mock,mock_run,mock_cosine,read,class
+sat-m-a-01#key-1,sheet-text,PT9-M1-Q5,3,0.101,sat-3-m2-upper-q13,3,0.108,no,none
+sat-m-a-01#key-2,sheet-text,PT7-M1-Q12,2,0.110,sat-1-m2-lower-q17,2,0.159,no,none
+sat-m-a-01#more-1,worked-example,PT5-M1-Q11,3,0.026,sat-4-m2-upper-q08,4,0.271,yes,theme only
+sat-m-a-01#more-2,worked-example,PT9-M1-Q1,3,0.414,sat-1-m1-q01,2,0.079,no,none
+sat-m-a-01#more-3,worked-example,PT11-M2-Q20,3,0.458,sat-2-m1-q02,3,0.510,yes,none
+sat-m-a-01#more-4,worked-example,PT9-M2-Q4,2,0.153,sat-2-m1-q05,2,0.111,no,none
+sat-m-a-01#trap-early-match,sheet-text,PT10-M2-Q5,1,0.255,sat-4-m2-upper-q01,2,0.000,no,none
+sat-m-a-01#trap-lost-sign,sheet-text,PT11-M1-Q2,2,0.220,sat-2-m2-lower-q16,1,0.000,no,none
+sat-m-a-01#trap-other-quantity,sheet-text,PT9-M1-Q16,3,0.097,sat-4-m2-lower-q07,1,0.127,no,none
+sat-m-a-01#trap-partial-step,sheet-text,PT7-M1-Q5,2,0.092,sat-2-m2-lower-q16,1,0.000,no,none
+sat-m-a-01#worked-1,worked-example,PT5-M2-Q17,2,0.085,sat-4-m2-lower-q21,5,0.898,yes,theme only
+sat-m-a-01#worked-2,worked-example,PT7-M2-Q20,4,0.551,sat-4-m2-upper-q02,2,0.491,yes,none
+sat-m-a-01-s01,authored,PT9-M2-Q10,2,0.155,sat-3-m2-upper-q12,3,0.273,yes,theme only
+sat-m-a-01-s02,authored,PT5-M1-Q21,3,0.036,sat-4-m1-q07,4,0.186,no,none
+sat-m-a-01-s03,authored,PT6-M1-Q1,2,0.397,sat-1-m2-lower-q16,3,0.585,yes,theme only
+sat-m-a-01-s04,authored,PT10-M2-Q24,3,0.301,sat-2-m2-lower-q07,4,0.526,yes,none
+sat-m-a-01-s05,authored,PT11-M1-Q23,3,0.139,sat-2-m2-upper-q14,2,0.031,no,none
+sat-m-a-01-s06,authored,PT11-M1-Q1,3,0.012,sat-2-m2-lower-q06,1,0.035,no,none
+sat-m-a-01-s07,authored,PT6-M1-Q1,2,0.383,sat-1-m2-lower-q16,3,0.690,yes,theme only
+sat-m-a-01-s08,authored,PT10-M2-Q4,3,0.161,sat-2-m2-upper-q14,7,0.202,no,none
+sat-m-a-01-s09,authored,PT6-M2-Q10,7,0.196,sat-1-m2-lower-q16,3,0.280,yes,theme only
+sat-m-a-01-s10,authored,AF-S10,2,0.273,sat-5-m1-q18,2,0.138,yes,none
+sat-m-a-01-s11,authored,PT11-M2-Q18,2,0.080,sat-5-m2-upper-q03,7,0.336,no,none
+sat-m-a-01-s12,authored,PT9-M2-Q6,6,0.150,sat-1-m1-q12,4,0.207,no,none
+sat-m-a-01-s13,authored,PT10-M1-Q10,5,0.122,sat-1-m2-upper-q02,5,0.195,yes,theme only
+sat-m-a-01-s14,authored,PT8-M2-Q6,1,0.123,sat-5-m1-q05,3,0.183,no,none
+sat-m-a-01-s15,authored,PT9-M1-Q1,4,0.374,sat-2-m2-upper-q03,8,0.204,no,none
+sat-m-a-01-s16,authored,PT5-M1-Q2,2,0.135,sat-1-m1-q10,2,0.291,no,none
+sat-m-a-01-s17,authored,PT11-M2-Q20,3,0.508,sat-1-m2-lower-q17,5,0.408,yes,theme only
+sat-m-a-01-s18,authored,PT6-M2-Q12,4,0.154,sat-3-m2-lower-q02,4,0.193,no,none
+sat-m-a-01-s19,authored,PT9-M2-Q4,2,0.073,sat-1-m1-q18,2,0.032,yes,none
+sat-m-a-01-s20,authored,PT6-M2-Q8,2,0.055,sat-3-m2-upper-q06,4,0.199,no,none
+sat-m-a-01-s21,authored,PT7-M2-Q22,3,0.361,sat-1-m1-q11,3,0.477,no,none
+sat-m-a-01-s22,authored,PT5-M1-Q11,3,0.135,sat-4-m2-upper-q08,5,0.816,yes,theme only
+sat-m-a-01-s23,authored,PT9-M2-Q8,2,0.073,sat-3-m2-lower-q15,2,0.033,yes,none
+sat-m-a-01-s24,authored,PT10-M1-Q15,4,0.291,sat-5-m1-q19,8,0.072,no,none
+sat-m-a-01-s25,authored,PT6-M2-Q12,2,0.387,sat-5-m2-lower-q18,5,0.190,yes,none
+sat-m-a-01-s26,authored,PT9-M1-Q8,4,0.286,sat-2-m2-lower-q06,3,0.088,no,none
+sat-m-a-01-s27,authored,PT5-M1-Q2,3,0.230,sat-1-m2-lower-q04,4,0.109,no,none
+sat-m-a-01-s28,authored,PT5-M1-Q2,5,0.059,sat-3-m2-upper-q11,2,0.089,yes,none
+sat-m-a-01-s29,authored,PT11-M2-Q20,5,0.538,sat-1-m2-lower-q17,6,0.422,yes,theme only
+sat-m-a-01-s30,authored,PT6-M2-Q8,2,0.369,sat-5-m2-upper-q21,3,0.437,no,none
+sat-m-a-01-s31,authored,PT9-M1-Q8,3,0.296,sat-2-m1-q06,5,0.003,no,none
+sat-m-a-01-t1e-003,variant,PT6-M1-Q18,2,0.309,sat-3-m2-upper-q02,2,0.247,no,none
+sat-m-a-01-t1e-009,variant,PT4-M1-Q7,4,0.154,sat-2-m2-lower-q17,2,0.224,no,none
+sat-m-a-01-t1e-030,variant,PT10-M1-Q10,5,0.031,sat-4-m2-lower-q01,3,0.633,yes,theme only
+sat-m-a-01-t1e-035,variant,PT4-M1-Q4,5,0.128,sat-5-m2-upper-q13,2,0.407,no,none
+sat-m-a-01-t1e-038,variant,PT5-M1-Q11,3,0.024,sat-4-m2-upper-q08,5,0.501,yes,theme only
+sat-m-a-01-t1h-016,variant,PT4-M2-Q21,4,0.589,sat-3-m2-lower-q18,3,0.466,yes,none
+sat-m-a-01-t1h-019,variant,PT7-M1-Q3,2,0.359,sat-3-m2-lower-q18,3,0.388,yes,theme only
+sat-m-a-01-t1h-027,variant,PT8-M2-Q23,2,0.113,sat-3-m2-upper-q12,3,0.068,yes,none
+sat-m-a-01-t1h-031,variant,PT9-M1-Q3,3,0.111,sat-3-m2-upper-q12,3,0.079,no,none
+sat-m-a-01-t1h-039,variant,PT9-M1-Q3,2,0.038,sat-3-m1-q20,2,0.017,no,none
+sat-m-a-01-t1m-007,variant,PT5-M1-Q11,3,0.096,sat-4-m2-upper-q08,5,0.664,yes,theme only
+sat-m-a-01-t1m-016,variant,PT10-M2-Q26,4,0.173,sat-5-m2-lower-q17,1,0.206,no,none
+sat-m-a-01-t1m-024,variant,PT7-M1-Q23,5,0.398,sat-2-m2-upper-q21,2,0.232,no,none
+sat-m-a-01-t1m-038,variant,PT7-M1-Q16,3,0.415,sat-4-m2-upper-q08,5,0.619,yes,theme only
+sat-m-a-01-t1m-040,variant,PT7-M1-Q16,3,0.485,sat-4-m2-upper-q08,5,0.678,yes,theme only
+sat-m-a-01-t2e-008,variant,AF-S09,3,0.759,sat-1-m2-lower-q17,3,0.448,yes,theme only
+sat-m-a-01-t2e-023,variant,AF-S09,3,0.727,sat-1-m2-lower-q17,3,0.416,yes,theme only
+sat-m-a-01-t2e-026,variant,AF-S09,3,0.783,sat-3-m2-upper-q17,3,0.459,yes,theme only
+sat-m-a-01-t2e-029,variant,AF-S09,3,0.698,sat-1-m2-upper-q17,2,0.492,yes,theme only
+sat-m-a-01-t2e-040,variant,AF-S09,3,0.683,sat-1-m2-lower-q17,3,0.475,yes,theme only
+sat-m-a-01-t2h-001,variant,PT4-M1-Q21,4,0.363,sat-1-m2-upper-q17,5,0.495,no,none
+sat-m-a-01-t2h-006,variant,PT5-M1-Q26,2,0.221,sat-1-m2-upper-q17,5,0.510,yes,theme only
+sat-m-a-01-t2h-017,variant,PT10-M2-Q24,6,0.375,sat-5-m2-upper-q21,4,0.487,yes,theme only
+sat-m-a-01-t2h-023,variant,PT9-M2-Q13,5,0.511,sat-5-m2-upper-q21,4,0.519,yes,theme only
+sat-m-a-01-t2h-026,variant,AF-S10,2,0.244,sat-1-m2-lower-q17,3,0.563,yes,theme only
+sat-m-a-01-t2m-007,variant,AF-S09,3,0.756,sat-1-m2-lower-q17,4,0.510,yes,theme only
+sat-m-a-01-t2m-012,variant,AF-S09,3,0.784,sat-1-m2-lower-q17,3,0.515,yes,theme only
+sat-m-a-01-t2m-025,variant,AF-S09,3,0.748,sat-1-m2-lower-q17,3,0.533,yes,theme only
+sat-m-a-01-t2m-038,variant,AF-S09,3,0.762,sat-1-m2-lower-q17,3,0.443,yes,theme only
+sat-m-a-01-t2m-039,variant,AF-S09,3,0.705,sat-1-m2-lower-q17,3,0.478,yes,theme only
+sat-m-a-02#key-1,sheet-text,PT4-M2-Q8,2,0.144,sat-5-m1-q16,2,0.334,no,none
+sat-m-a-02#key-2,sheet-text,PT4-M2-Q17,2,0.037,sat-5-m1-q16,2,0.146,no,none
+sat-m-a-02#more-1,worked-example,PT4-M2-Q9,8,0.244,sat-2-m2-upper-q18,3,0.577,yes,theme only
+sat-m-a-02#more-2,worked-example,PT4-M2-Q8,3,0.134,sat-1-m1-q02,3,0.109,yes,none
+sat-m-a-02#more-3,worked-example,PT5-M2-Q3,7,0.278,sat-2-m2-upper-q17,6,0.175,yes,theme only
+sat-m-a-02#more-4,worked-example,PT4-M2-Q8,3,0.246,sat-1-m1-q02,4,0.201,yes,none
+sat-m-a-02#trap-input-output,sheet-text,PT6-M1-Q16,4,0.000,sat-5-m1-q06,1,0.504,yes,theme only
+sat-m-a-02#trap-lost-sign,sheet-text,PT11-M1-Q2,1,0.199,sat-3-m2-lower-q12,1,0.108,no,none
+sat-m-a-02#trap-partial-step,sheet-text,PT9-M2-Q13,1,0.061,sat-1-m2-lower-q02,1,0.000,no,none
+sat-m-a-02#trap-rate-start,sheet-text,PT7-M1-Q20,2,0.123,sat-2-m2-lower-q02,3,0.134,no,none
+sat-m-a-02#worked-1,worked-example,PT9-M2-Q7,3,0.350,sat-4-m1-q16,3,0.291,yes,none
+sat-m-a-02#worked-2,worked-example,PT7-M1-Q16,2,0.409,sat-4-m1-q22,2,0.321,no,none
+sat-m-a-02-s01,authored,PT10-M1-Q16,6,0.164,sat-5-m2-lower-q05,5,0.054,yes,none
+sat-m-a-02-s02,authored,PT5-M2-Q8,5,0.409,sat-4-m2-upper-q08,2,0.203,yes,none
+sat-m-a-02-s03,authored,PT7-M1-Q24,3,0.045,sat-2-m2-upper-q16,2,0.075,yes,none
+sat-m-a-02-s04,authored,PT9-M2-Q13,5,0.368,sat-5-m1-q06,2,0.098,no,none
+sat-m-a-02-s05,authored,PT8-M2-Q7,8,0.879,sat-4-m2-lower-q16,7,0.470,yes,theme only
+sat-m-a-02-s06,authored,PT8-M1-Q10,5,0.293,sat-5-m1-q07,5,0.273,yes,none
+sat-m-a-02-s07,authored,PT7-M2-Q20,2,0.061,sat-3-m2-upper-q12,2,0.275,yes,none
+sat-m-a-02-s08,authored,PT4-M1-Q8,4,0.322,sat-2-m2-lower-q17,4,0.451,yes,theme only
+sat-m-a-02-s09,authored,PT7-M2-Q22,2,0.107,sat-2-m2-upper-q04,5,0.051,no,none
+sat-m-a-02-s10,authored,PT8-M2-Q9,2,0.140,sat-2-m1-q06,5,0.023,no,none
+sat-m-a-02-s11,authored,PT5-M1-Q19,3,0.118,sat-4-m1-q14,2,0.167,no,none
+sat-m-a-02-s12,authored,PT10-M1-Q5,3,0.066,sat-4-m1-q06,3,0.135,no,none
+sat-m-a-02-s13,authored,PT10-M2-Q9,5,0.192,sat-1-m1-q20,2,0.261,yes,none
+sat-m-a-02-s14,authored,PT5-M1-Q26,6,0.155,sat-2-m1-q01,5,0.329,yes,none
+sat-m-a-02-s15,authored,PT10-M1-Q26,4,0.175,sat-5-m1-q17,3,0.202,no,none
+sat-m-a-02-s16,authored,PT9-M1-Q25,6,0.105,sat-1-m1-q22,1,0.154,no,none
+sat-m-a-02-s17,authored,PT4-M2-Q18,4,0.213,sat-3-m2-upper-q08,2,0.137,no,none
+sat-m-a-02-s18,authored,PT7-M1-Q20,3,0.113,sat-3-m2-lower-q20,2,0.059,no,none
+sat-m-a-02-s19,authored,PT6-M1-Q26,6,0.434,sat-2-m1-q01,5,0.338,yes,none
+sat-m-a-02-s20,authored,PT4-M1-Q24,4,0.114,sat-4-m2-upper-q08,4,0.142,yes,none
+sat-m-a-02-s21,authored,PT6-M2-Q27,2,0.056,sat-1-m1-q03,3,0.254,yes,none
+sat-m-a-02-s22,authored,PT7-M2-Q3,3,0.200,sat-1-m1-q07,3,0.175,no,none
+sat-m-a-02-s23,authored,PT9-M1-Q6,6,0.183,sat-1-m1-q20,5,0.210,no,none
+sat-m-a-02-s24,authored,PT6-M2-Q8,2,0.404,sat-4-m2-upper-q08,2,0.306,yes,none
+sat-m-a-02-s25,authored,PT8-M1-Q10,4,0.518,sat-1-m2-lower-q08,7,0.247,yes,theme only
+sat-m-a-02-s26,authored,PT11-M1-Q4,3,0.191,sat-1-m2-upper-q15,2,0.028,no,none
+sat-m-a-02-s27,authored,PT8-M1-Q8,6,0.595,sat-2-m2-upper-q17,6,0.362,yes,theme only
+sat-m-a-02-s28,authored,PT11-M2-Q10,2,0.156,sat-1-m1-q20,5,0.143,no,none
+sat-m-a-02-s29,authored,PT8-M1-Q8,5,0.256,sat-1-m2-lower-q08,7,0.439,no,none
+sat-m-a-02-s30,authored,PT6-M1-Q26,3,0.397,sat-4-m1-q22,6,0.141,no,none
+sat-m-a-02-s31,authored,PT8-M1-Q8,5,0.368,sat-1-m2-upper-q17,5,0.291,no,none
+sat-m-a-02-s32,authored,PT4-M2-Q11,2,0.175,sat-3-m1-q14,6,0.113,no,none
+sat-m-a-02-t1e-003,variant,PT9-M2-Q7,2,0.357,sat-2-m1-q03,4,0.372,no,none
+sat-m-a-02-t1e-006,variant,PT11-M1-Q23,3,0.222,sat-3-m2-upper-q12,2,0.059,no,none
+sat-m-a-02-t1e-030,variant,PT10-M2-Q7,10,0.582,sat-3-m2-lower-q16,5,0.307,yes,theme only
+sat-m-a-02-t1e-031,variant,PT11-M2-Q5,8,0.564,sat-2-m2-upper-q18,3,0.648,yes,theme only
+sat-m-a-02-t1e-035,variant,PT8-M2-Q7,8,0.765,sat-1-m1-q15,8,0.532,yes,theme only
+sat-m-a-02-t1h-011,variant,PT4-M2-Q9,7,0.059,sat-1-m1-q16,10,0.319,yes,theme only
+sat-m-a-02-t1h-012,variant,PT5-M2-Q3,6,0.127,sat-1-m1-q16,10,0.340,yes,theme only
+sat-m-a-02-t1h-019,variant,PT7-M2-Q7,6,0.369,sat-1-m1-q16,10,0.302,yes,theme only
+sat-m-a-02-t1h-020,variant,PT4-M2-Q9,7,0.060,sat-1-m1-q16,10,0.362,yes,theme only
+sat-m-a-02-t1h-033,variant,PT4-M2-Q9,7,0.058,sat-1-m1-q16,10,0.326,yes,theme only
+sat-m-a-02-t1m-007,variant,PT4-M1-Q8,4,0.395,sat-2-m2-lower-q17,3,0.314,yes,theme only
+sat-m-a-02-t1m-013,variant,PT4-M1-Q8,4,0.178,sat-2-m2-lower-q17,3,0.171,yes,theme only
+sat-m-a-02-t1m-017,variant,PT10-M2-Q7,10,0.381,sat-4-m1-q17,8,0.220,yes,theme only
+sat-m-a-02-t1m-030,variant,PT8-M2-Q7,10,0.429,sat-4-m1-q17,8,0.258,yes,theme only
+sat-m-a-02-t1m-037,variant,PT8-M2-Q7,8,0.393,sat-4-m1-q17,8,0.237,yes,theme only
+sat-m-a-02-t2e-006,variant,PT9-M2-Q10,12,0.796,sat-1-m1-q15,10,0.305,yes,theme only
+sat-m-a-02-t2e-007,variant,PT5-M2-Q6,6,0.000,sat-5-m2-lower-q18,6,0.000,no,none
+sat-m-a-02-t2e-009,variant,PT7-M1-Q8,7,0.079,sat-1-m2-lower-q08,3,0.158,no,none
+sat-m-a-02-t2e-016,variant,PT7-M1-Q26,2,0.079,sat-5-m2-lower-q21,3,0.102,no,none
+sat-m-a-02-t2e-023,variant,PT9-M2-Q10,12,0.790,sat-1-m2-lower-q08,4,0.373,yes,theme only
+sat-m-a-02-t2h-003,variant,PT10-M2-Q7,8,0.663,sat-3-m1-q17,3,0.573,yes,theme only
+sat-m-a-02-t2h-007,variant,PT10-M2-Q18,8,0.398,sat-2-m2-lower-q18,4,0.450,yes,theme only
+sat-m-a-02-t2h-016,variant,PT7-M2-Q22,4,0.583,sat-2-m2-lower-q17,3,0.324,yes,theme only
+sat-m-a-02-t2h-020,variant,PT11-M1-Q3,4,0.348,sat-2-m2-lower-q17,3,0.298,no,none
+sat-m-a-02-t2h-028,variant,PT9-M2-Q10,10,0.421,sat-2-m2-lower-q18,4,0.459,yes,theme only
+sat-m-a-02-t2m-007,variant,PT9-M1-Q2,1,0.191,sat-2-m1-q05,5,0.039,no,none
+sat-m-a-02-t2m-011,variant,PT11-M2-Q21,5,0.150,sat-4-m2-lower-q02,5,0.022,no,none
+sat-m-a-02-t2m-025,variant,PT10-M1-Q14,8,0.401,sat-1-m2-lower-q08,7,0.565,yes,theme only
+sat-m-a-02-t2m-030,variant,PT10-M2-Q23,3,0.090,sat-2-m1-q05,5,0.077,no,none
+sat-m-a-02-t2m-034,variant,PT11-M2-Q4,5,0.118,sat-5-m2-lower-q08,5,0.052,no,none
+sat-m-a-03#key-1,sheet-text,PT9-M2-Q5,2,0.159,sat-1-m1-q07,1,0.195,no,none
+sat-m-a-03#key-2,sheet-text,PT4-M2-Q14,2,0.187,sat-1-m1-q18,1,0.079,no,none
+sat-m-a-03#more-1,worked-example,PT8-M1-Q10,6,0.630,sat-1-m1-q07,4,0.821,yes,theme only
+sat-m-a-03#more-2,worked-example,PT5-M2-Q6,3,0.495,sat-4-m1-q02,3,0.534,yes,none
+sat-m-a-03#more-3,worked-example,PT7-M1-Q10,2,0.195,sat-1-m1-q08,2,0.174,no,none
+sat-m-a-03#more-4,worked-example,PT5-M2-Q6,2,0.396,sat-1-m2-lower-q16,3,0.333,no,none
+sat-m-a-03#trap-lost-sign,sheet-text,PT4-M2-Q14,2,0.223,sat-1-m1-q07,2,0.160,no,none
+sat-m-a-03#trap-partial-step,sheet-text,PT4-M2-Q25,2,0.123,sat-3-m2-lower-q19,1,0.124,no,none
+sat-m-a-03#trap-upside-down,sheet-text,PT6-M2-Q18,1,0.272,sat-3-m1-q13,2,0.101,no,none
+sat-m-a-03#trap-wrong-variable,sheet-text,PT6-M2-Q5,1,0.124,sat-2-m1-q18,1,0.188,no,none
+sat-m-a-03#worked-1,worked-example,PT10-M2-Q21,3,0.462,sat-1-m1-q18,3,0.479,yes,theme only
+sat-m-a-03#worked-2,worked-example,PT5-M2-Q9,2,0.140,sat-1-m2-lower-q05,2,0.165,no,none
+sat-m-a-03-s01,authored,PT10-M1-Q23,3,0.111,sat-4-m2-lower-q22,2,0.098,no,none
+sat-m-a-03-s02,authored,PT5-M1-Q6,4,0.177,sat-1-m2-lower-q08,5,0.385,yes,theme only
+sat-m-a-03-s03,authored,PT11-M2-Q12,4,0.579,sat-1-m1-q18,9,0.833,yes,theme only
+sat-m-a-03-s04,authored,PT8-M2-Q25,5,0.322,sat-1-m2-lower-q08,4,0.325,no,none
+sat-m-a-03-s05,authored,PT7-M2-Q11,5,0.082,sat-4-m2-lower-q07,1,0.038,no,none
+sat-m-a-03-s06,authored,PT6-M2-Q18,5,0.425,sat-1-m1-q18,7,0.400,yes,theme only
+sat-m-a-03-s07,authored,PT9-M2-Q14,2,0.511,sat-1-m2-lower-q17,2,0.482,yes,none
+sat-m-a-03-s08,authored,PT5-M1-Q16,3,0.108,sat-1-m1-q10,4,0.285,yes,none
+sat-m-a-03-s09,authored,PT6-M1-Q21,4,0.078,sat-1-m2-lower-q04,2,0.045,no,none
+sat-m-a-03-s10,authored,PT10-M2-Q21,10,0.428,sat-1-m1-q07,4,0.474,yes,none
+sat-m-a-03-s11,authored,PT4-M2-Q14,4,0.494,sat-3-m2-upper-q19,2,0.112,yes,theme only
+sat-m-a-03-s12,authored,PT4-M2-Q8,4,0.552,sat-1-m1-q01,2,0.527,yes,none
+sat-m-a-03-s13,authored,PT5-M2-Q8,6,0.360,sat-1-m1-q18,4,0.417,yes,none
+sat-m-a-03-s14,authored,PT8-M1-Q10,4,0.675,sat-1-m1-q07,6,0.433,yes,theme only
+sat-m-a-03-s15,authored,PT6-M2-Q8,3,0.502,sat-4-m2-lower-q13,3,0.584,yes,none
+sat-m-a-03-s16,authored,PT4-M2-Q14,4,0.448,sat-1-m1-q18,4,0.203,yes,theme only
+sat-m-a-03-s17,authored,PT7-M2-Q7,2,0.245,sat-1-m1-q07,4,0.299,yes,none
+sat-m-a-03-s18,authored,PT4-M1-Q22,5,0.289,sat-1-m2-lower-q08,7,0.209,no,none
+sat-m-a-03-s19,authored,PT11-M2-Q12,5,0.331,sat-1-m1-q18,4,0.351,yes,none
+sat-m-a-03-s20,authored,PT8-M2-Q1,2,0.136,sat-4-m1-q06,3,0.158,no,none
+sat-m-a-03-s21,authored,PT8-M1-Q10,4,0.234,sat-1-m2-lower-q08,7,0.514,yes,theme only
+sat-m-a-03-s22,authored,PT5-M1-Q26,6,0.286,sat-4-m1-q02,3,0.163,no,none
+sat-m-a-03-s23,authored,PT7-M1-Q6,4,0.328,sat-1-m2-upper-q08,11,0.209,yes,none
+sat-m-a-03-s24,authored,PT5-M2-Q8,6,0.450,sat-1-m1-q18,5,0.606,yes,theme only
+sat-m-a-03-s25,authored,PT5-M2-Q13,4,0.629,sat-1-m2-lower-q08,7,0.281,yes,theme only
+sat-m-a-03-s26,authored,PT5-M1-Q26,5,0.010,sat-5-m2-upper-q11,2,0.177,yes,none
+sat-m-a-03-s27,authored,PT11-M2-Q12,4,0.587,sat-1-m1-q18,9,0.788,yes,theme only
+sat-m-a-03-s28,authored,PT5-M1-Q11,3,0.140,sat-1-m2-lower-q16,3,0.100,no,none
+sat-m-a-03-s29,authored,PT10-M2-Q21,4,0.540,sat-1-m1-q18,15,0.709,yes,theme only
+sat-m-a-03-s30,authored,PT6-M2-Q8,2,0.179,sat-4-m2-upper-q08,1,0.132,yes,none
+sat-m-a-03-s31,authored,PT5-M1-Q16,3,0.248,sat-1-m2-lower-q01,4,0.243,no,none
+sat-m-a-03-t1e-015,variant,PT4-M1-Q13,6,0.332,sat-1-m2-upper-q02,6,0.090,yes,theme only
+sat-m-a-03-t1e-020,variant,PT11-M2-Q5,4,0.652,sat-5-m2-lower-q15,6,0.000,yes,theme only
+sat-m-a-03-t1e-025,variant,PT5-M2-Q17,3,0.454,sat-4-m1-q05,1,0.186,yes,none
+sat-m-a-03-t1e-034,variant,PT8-M2-Q25,8,0.468,sat-5-m1-q22,2,0.236,no,none
+sat-m-a-03-t1e-039,variant,PT4-M1-Q12,3,0.575,sat-3-m2-lower-q02,3,0.054,yes,theme only
+sat-m-a-03-t1h-005,variant,PT6-M1-Q16,9,0.000,sat-1-m2-upper-q17,5,0.242,yes,none
+sat-m-a-03-t1h-011,variant,PT7-M1-Q7,4,0.570,sat-3-m2-upper-q19,3,0.121,yes,theme only
+sat-m-a-03-t1h-029,variant,PT6-M1-Q20,4,0.659,sat-4-m2-lower-q01,2,0.264,yes,theme only
+sat-m-a-03-t1h-030,variant,PT4-M2-Q8,3,0.409,sat-3-m2-upper-q19,3,0.036,yes,none
+sat-m-a-03-t1h-031,variant,PT6-M2-Q18,4,0.608,sat-1-m1-q07,4,0.660,yes,theme only
+sat-m-a-03-t1m-001,variant,PT11-M2-Q12,4,0.684,sat-1-m1-q07,6,0.736,yes,mock spoiler
+sat-m-a-03-t1m-006,variant,PT11-M1-Q20,11,0.207,sat-1-m2-lower-q08,5,0.295,yes,none
+sat-m-a-03-t1m-011,variant,PT5-M2-Q13,8,0.735,sat-1-m1-q07,4,0.556,yes,theme only
+sat-m-a-03-t1m-013,variant,PT11-M2-Q12,4,0.714,sat-1-m1-q07,6,0.595,yes,theme only
+sat-m-a-03-t1m-019,variant,PT11-M1-Q3,4,0.598,sat-1-m1-q07,6,0.433,yes,theme only
+sat-m-a-03-t1m-027,variant,PT5-M2-Q13,8,0.921,sat-4-m2-lower-q08,2,0.382,yes,theme only
+sat-m-a-03-t2e-019,variant,PT6-M1-Q20,3,0.661,sat-3-m2-lower-q17,7,0.346,yes,theme only
+sat-m-a-03-t2e-021,variant,PT6-M1-Q20,11,0.632,sat-4-m2-lower-q15,6,0.439,yes,theme only
+sat-m-a-03-t2e-024,variant,PT8-M1-Q21,5,0.334,sat-1-m2-lower-q11,6,0.056,yes,none
+sat-m-a-03-t2e-037,variant,PT5-M1-Q14,5,0.125,sat-1-m2-lower-q11,6,0.061,no,none
+sat-m-a-03-t2e-038,variant,PT6-M1-Q20,3,0.825,sat-3-m2-lower-q17,7,0.336,yes,theme only
+sat-m-a-03-t2h-004,variant,PT7-M1-Q7,4,0.700,sat-2-m1-q18,3,0.297,yes,theme only
+sat-m-a-03-t2h-014,variant,PT7-M1-Q7,4,0.684,sat-2-m1-q18,3,0.313,yes,theme only
+sat-m-a-03-t2h-017,variant,PT7-M1-Q7,4,0.684,sat-2-m1-q18,3,0.299,yes,theme only
+sat-m-a-03-t2h-024,variant,PT4-M1-Q1,2,0.056,sat-3-m1-q14,3,0.427,no,none
+sat-m-a-03-t2h-038,variant,PT7-M1-Q7,4,0.670,sat-2-m1-q18,3,0.300,yes,theme only
+sat-m-a-03-t2m-001,variant,PT7-M2-Q6,2,0.195,sat-4-m2-upper-q06,3,0.151,yes,none
+sat-m-a-03-t2m-004,variant,PT10-M1-Q20,2,0.066,sat-4-m2-upper-q01,2,0.057,no,none
+sat-m-a-03-t2m-012,variant,PT7-M1-Q5,2,0.032,sat-2-m2-lower-q21,1,0.069,no,none
+sat-m-a-03-t2m-014,variant,AF-S01,2,0.044,sat-3-m2-upper-q05,2,0.024,no,none
+sat-m-a-03-t2m-022,variant,PT7-M2-Q6,2,0.174,sat-4-m2-upper-q06,3,0.154,no,none
+sat-m-a-04#key-1,sheet-text,PT10-M1-Q13,2,0.077,sat-2-m1-q08,1,0.000,yes,none
+sat-m-a-04#key-2,sheet-text,PT7-M1-Q12,2,0.100,sat-1-m2-lower-q17,2,0.179,no,none
+sat-m-a-04#more-1,worked-example,PT11-M1-Q12,7,0.295,sat-2-m2-upper-q08,5,0.262,yes,none
+sat-m-a-04#more-2,worked-example,PT10-M2-Q26,3,0.256,sat-1-m2-lower-q08,3,0.239,no,none
+sat-m-a-04#more-3,worked-example,PT6-M2-Q20,3,0.186,sat-4-m1-q15,2,0.070,no,none
+sat-m-a-04#more-4,worked-example,PT7-M1-Q16,2,0.093,sat-5-m2-upper-q03,2,0.042,no,none
+sat-m-a-04#trap-crossed-numbers,sheet-text,PT4-M2-Q17,1,0.052,sat-2-m1-q08,1,0.000,no,none
+sat-m-a-04#trap-lost-sign,sheet-text,PT9-M2-Q14,1,0.000,sat-4-m1-q16,1,0.000,no,none
+sat-m-a-04#trap-other-quantity,sheet-text,PT10-M2-Q22,2,0.101,sat-5-m2-lower-q16,1,0.196,no,none
+sat-m-a-04#trap-slope-only,sheet-text,PT6-M1-Q27,2,0.170,sat-2-m2-upper-q07,3,0.000,no,none
+sat-m-a-04#worked-1,worked-example,PT8-M2-Q16,2,0.586,sat-2-m2-lower-q15,2,0.744,yes,theme only
+sat-m-a-04#worked-2,worked-example,PT5-M2-Q6,1,0.544,sat-3-m1-q18,3,0.347,yes,theme only
+sat-m-a-04-s01,authored,PT10-M2-Q19,4,0.261,sat-3-m1-q05,2,0.233,no,none
+sat-m-a-04-s02,authored,PT7-M1-Q12,5,0.391,sat-1-m2-lower-q17,3,0.481,no,none
+sat-m-a-04-s03,authored,PT10-M1-Q3,3,0.298,sat-1-m2-upper-q06,3,0.418,yes,none
+sat-m-a-04-s04,authored,PT9-M2-Q4,2,0.082,sat-4-m2-upper-q08,1,0.059,no,none
+sat-m-a-04-s05,authored,PT7-M1-Q12,6,0.437,sat-1-m1-q22,14,0.469,yes,theme only
+sat-m-a-04-s06,authored,PT8-M1-Q10,7,0.334,sat-1-m2-upper-q17,8,0.461,yes,none
+sat-m-a-04-s07,authored,PT10-M1-Q2,9,0.512,sat-2-m1-q08,2,0.236,yes,theme only
+sat-m-a-04-s08,authored,PT4-M2-Q4,6,0.229,sat-5-m2-upper-q15,5,0.552,yes,theme only
+sat-m-a-04-s09,authored,PT11-M2-Q12,2,0.232,sat-3-m2-lower-q08,2,0.145,yes,none
+sat-m-a-04-s10,authored,PT10-M1-Q2,6,0.435,sat-2-m2-lower-q08,5,0.440,yes,theme only
+sat-m-a-04-s11,authored,PT10-M1-Q13,3,0.730,sat-4-m2-upper-q02,3,0.779,yes,theme only
+sat-m-a-04-s12,authored,PT5-M2-Q6,1,0.164,sat-4-m2-upper-q22,2,0.158,no,none
+sat-m-a-04-s13,authored,PT11-M1-Q4,3,0.142,sat-4-m1-q17,3,0.269,no,none
+sat-m-a-04-s14,authored,PT4-M2-Q11,2,0.281,sat-5-m2-upper-q10,2,0.089,no,none
+sat-m-a-04-s15,authored,PT10-M1-Q2,2,0.314,sat-3-m1-q01,2,0.462,no,none
+sat-m-a-04-s16,authored,PT10-M1-Q13,7,0.135,sat-5-m2-upper-q10,3,0.187,no,none
+sat-m-a-04-s17,authored,PT4-M2-Q3,2,0.253,sat-4-m1-q12,3,0.094,yes,theme only
+sat-m-a-04-s18,authored,PT7-M2-Q12,2,0.136,sat-1-m2-lower-q10,3,0.184,no,none
+sat-m-a-04-s19,authored,PT7-M1-Q11,4,0.277,sat-3-m1-q07,2,0.113,yes,none
+sat-m-a-04-s20,authored,PT9-M2-Q21,6,0.024,sat-5-m2-upper-q03,7,0.100,no,none
+sat-m-a-04-s21,authored,PT10-M1-Q13,6,0.677,sat-2-m2-lower-q08,5,0.806,yes,theme only
+sat-m-a-04-s22,authored,PT5-M1-Q14,7,0.046,sat-1-m2-lower-q11,7,0.107,no,none
+sat-m-a-04-s23,authored,PT5-M1-Q26,4,0.163,sat-4-m2-lower-q02,12,0.100,yes,none
+sat-m-a-04-s24,authored,PT4-M2-Q6,1,0.396,sat-1-m2-lower-q21,4,0.477,no,none
+sat-m-a-04-s25,authored,PT9-M1-Q8,3,0.274,sat-2-m1-q06,5,0.002,no,none
+sat-m-a-04-s26,authored,PT5-M2-Q11,5,0.032,sat-3-m2-upper-q06,3,0.142,no,none
+sat-m-a-04-s27,authored,PT10-M1-Q13,3,0.399,sat-3-m1-q18,4,0.410,yes,theme only
+sat-m-a-04-s28,authored,PT4-M1-Q24,4,0.217,sat-4-m2-upper-q08,2,0.131,no,none
+sat-m-a-04-s29,authored,PT6-M1-Q23,2,0.032,sat-5-m2-upper-q14,2,0.010,yes,none
+sat-m-a-04-s30,authored,PT6-M2-Q8,2,0.190,sat-4-m2-upper-q08,2,0.149,yes,none
+sat-m-a-04-t1e-005,variant,PT4-M1-Q7,2,0.094,sat-4-m1-q05,2,0.165,no,none
+sat-m-a-04-t1e-014,variant,PT11-M2-Q4,3,0.335,sat-5-m2-upper-q13,2,0.297,no,none
+sat-m-a-04-t1e-024,variant,PT6-M2-Q20,6,0.632,sat-4-m2-lower-q02,10,0.109,yes,theme only
+sat-m-a-04-t1e-034,variant,PT6-M2-Q6,5,0.304,sat-4-m2-lower-q02,10,0.127,yes,theme only
+sat-m-a-04-t1e-035,variant,PT8-M1-Q22,2,0.596,sat-4-m2-lower-q02,10,0.168,yes,theme only
+sat-m-a-04-t1h-008,variant,PT10-M1-Q20,3,0.507,sat-3-m1-q18,3,0.390,yes,none
+sat-m-a-04-t1h-012,variant,PT10-M2-Q23,2,0.065,sat-5-m1-q19,5,0.007,no,none
+sat-m-a-04-t1h-013,variant,PT8-M2-Q25,4,0.355,sat-4-m2-upper-q02,4,0.357,no,none
+sat-m-a-04-t1h-017,variant,PT8-M1-Q8,2,0.487,sat-5-m2-upper-q21,3,0.392,no,none
+sat-m-a-04-t1h-036,variant,PT9-M1-Q20,1,0.388,sat-1-m2-upper-q16,2,0.475,no,none
+sat-m-a-04-t1m-010,variant,PT5-M1-Q14,3,0.123,sat-1-m1-q10,4,0.408,no,none
+sat-m-a-04-t1m-021,variant,PT8-M1-Q10,3,0.191,sat-3-m2-upper-q17,6,0.467,no,none
+sat-m-a-04-t1m-022,variant,PT5-M2-Q18,5,0.416,sat-4-m2-upper-q08,2,0.342,no,none
+sat-m-a-04-t1m-034,variant,PT6-M2-Q6,5,0.537,sat-4-m2-upper-q02,7,0.321,yes,theme only
+sat-m-a-04-t1m-035,variant,PT10-M1-Q20,7,0.334,sat-4-m2-upper-q02,7,0.438,yes,theme only
+sat-m-a-04-t2e-009,variant,AF-S09,2,0.697,sat-3-m2-upper-q17,4,0.492,yes,theme only
+sat-m-a-04-t2e-015,variant,AF-S09,2,0.670,sat-1-m2-lower-q17,2,0.506,yes,none
+sat-m-a-04-t2e-018,variant,AF-S09,2,0.691,sat-3-m2-upper-q17,2,0.431,yes,theme only
+sat-m-a-04-t2e-036,variant,AF-S09,2,0.719,sat-3-m2-upper-q17,2,0.397,yes,theme only
+sat-m-a-04-t2e-039,variant,AF-S09,2,0.740,sat-3-m2-upper-q17,3,0.428,yes,theme only
+sat-m-a-04-t2h-001,variant,PT7-M1-Q12,6,0.577,sat-1-m1-q22,13,0.536,yes,pattern
+sat-m-a-04-t2h-004,variant,PT9-M1-Q19,14,0.463,sat-2-m2-lower-q08,5,0.498,yes,pattern
+sat-m-a-04-t2h-005,variant,PT7-M1-Q12,6,0.399,sat-1-m1-q22,13,0.473,yes,pattern
+sat-m-a-04-t2h-006,variant,PT9-M1-Q19,7,0.267,sat-1-m1-q22,13,0.501,yes,pattern
+sat-m-a-04-t2h-007,variant,PT9-M1-Q19,14,0.358,sat-1-m1-q22,6,0.383,yes,pattern
+sat-m-a-04-t2h-008,variant,PT9-M1-Q19,14,0.368,sat-4-m2-upper-q02,5,0.554,yes,pattern
+sat-m-a-04-t2h-009,variant,PT7-M1-Q12,6,0.510,sat-1-m1-q22,13,0.566,yes,pattern
+sat-m-a-04-t2h-010,variant,PT9-M1-Q19,14,0.326,sat-3-m1-q18,4,0.467,yes,pattern
+sat-m-a-04-t2h-011,variant,PT9-M1-Q19,14,0.380,sat-3-m2-lower-q17,3,0.470,yes,pattern
+sat-m-a-04-t2h-012,variant,PT9-M1-Q19,14,0.371,sat-5-m2-upper-q18,5,0.193,yes,pattern
+sat-m-a-04-t2h-013,variant,PT9-M2-Q9,2,0.368,sat-1-m1-q22,3,0.273,no,none
+sat-m-a-04-t2h-014,variant,PT9-M1-Q19,14,0.401,sat-2-m2-lower-q08,5,0.499,yes,pattern
+sat-m-a-04-t2h-015,variant,PT9-M1-Q19,14,0.298,sat-3-m1-q18,2,0.454,yes,pattern
+sat-m-a-04-t2h-018,variant,PT7-M1-Q12,6,0.461,sat-1-m1-q22,13,0.590,yes,pattern
+sat-m-a-04-t2h-023,variant,PT9-M1-Q19,7,0.341,sat-1-m1-q22,13,0.528,yes,pattern
+sat-m-a-04-t2h-024,variant,PT7-M1-Q12,6,0.463,sat-1-m1-q22,13,0.519,yes,pattern
+sat-m-a-04-t2h-025,variant,PT9-M1-Q19,14,0.400,sat-1-m1-q22,6,0.497,yes,pattern
+sat-m-a-04-t2h-026,variant,PT7-M1-Q12,6,0.445,sat-1-m1-q22,13,0.527,yes,pattern
+sat-m-a-04-t2h-027,variant,PT9-M1-Q19,14,0.329,sat-3-m1-q18,2,0.489,yes,pattern
+sat-m-a-04-t2h-029,variant,PT7-M1-Q14,2,0.476,sat-2-m2-lower-q08,2,0.467,no,none
+sat-m-a-04-t2h-030,variant,PT5-M1-Q4,3,0.456,sat-1-m1-q22,13,0.500,yes,pattern
+sat-m-a-04-t2h-031,variant,PT8-M2-Q25,3,0.462,sat-1-m1-q22,13,0.491,yes,pattern
+sat-m-a-04-t2h-032,variant,PT9-M1-Q19,14,0.349,sat-3-m1-q18,3,0.499,yes,pattern
+sat-m-a-04-t2h-036,variant,PT9-M1-Q19,7,0.363,sat-1-m1-q22,13,0.515,yes,pattern
+sat-m-a-04-t2h-037,variant,PT9-M1-Q19,14,0.338,sat-3-m2-lower-q17,4,0.530,yes,pattern
+sat-m-a-04-t2h-038,variant,PT9-M1-Q19,14,0.310,sat-3-m1-q18,3,0.606,yes,pattern
+sat-m-a-04-t2h-039,variant,PT7-M1-Q12,6,0.488,sat-1-m1-q22,13,0.550,yes,pattern
+sat-m-a-04-t2m-006,variant,PT8-M2-Q23,3,0.437,sat-2-m1-q07,3,0.220,no,none
+sat-m-a-04-t2m-013,variant,PT7-M1-Q12,6,0.500,sat-1-m1-q22,13,0.418,yes,theme only
+sat-m-a-04-t2m-015,variant,PT4-M1-Q21,6,0.389,sat-2-m2-lower-q08,5,0.343,no,none
+sat-m-a-04-t2m-016,variant,PT7-M1-Q12,6,0.512,sat-1-m1-q22,13,0.462,yes,theme only
+sat-m-a-04-t2m-024,variant,PT10-M1-Q20,5,0.388,sat-1-m2-upper-q17,5,0.325,no,none
+sat-m-a-05#key-1,sheet-text,PT7-M2-Q5,3,0.162,sat-2-m2-lower-q15,2,0.249,no,none
+sat-m-a-05#key-2,sheet-text,PT8-M1-Q22,2,0.052,sat-1-m2-lower-q21,2,0.098,no,none
+sat-m-a-05#more-1,worked-example,AF-S04,1,0.273,sat-5-m1-q01,2,0.350,no,none
+sat-m-a-05#more-2,worked-example,PT10-M2-Q16,2,0.145,sat-3-m2-upper-q12,2,0.306,no,none
+sat-m-a-05#more-3,worked-example,PT8-M1-Q10,3,0.275,sat-3-m2-lower-q08,3,0.591,yes,theme only
+sat-m-a-05#more-4,worked-example,PT11-M1-Q23,2,0.262,sat-3-m2-lower-q08,2,0.495,yes,none
+sat-m-a-05#trap-boundary,sheet-text,PT5-M2-Q14,2,0.098,sat-5-m2-lower-q05,2,0.135,no,none
+sat-m-a-05#trap-direction,sheet-text,PT8-M1-Q10,3,0.106,sat-2-m1-q03,1,0.176,no,none
+sat-m-a-05#trap-no-flip,sheet-text,PT11-M1-Q2,2,0.256,sat-1-m2-lower-q10,2,0.000,no,none
+sat-m-a-05#trap-partial-step,sheet-text,PT4-M1-Q5,3,0.084,sat-4-m1-q17,1,0.029,yes,none
+sat-m-a-05#worked-1,worked-example,PT4-M2-Q21,4,0.512,sat-4-m2-lower-q17,5,0.676,yes,theme only
+sat-m-a-05#worked-2,worked-example,PT7-M2-Q12,1,0.118,sat-5-m2-lower-q06,3,0.219,no,none
+sat-m-a-05-s01,authored,PT4-M2-Q13,3,0.038,sat-2-m2-upper-q12,3,0.056,no,none
+sat-m-a-05-s02,authored,PT11-M2-Q10,5,0.333,sat-1-m1-q13,4,0.076,yes,theme only
+sat-m-a-05-s03,authored,PT9-M1-Q17,3,0.459,sat-4-m2-lower-q21,2,0.375,yes,none
+sat-m-a-05-s04,authored,PT11-M2-Q12,2,0.120,sat-5-m2-lower-q16,2,0.149,yes,none
+sat-m-a-05-s05,authored,PT7-M2-Q27,4,0.000,sat-2-m2-upper-q21,2,0.215,no,none
+sat-m-a-05-s06,authored,PT11-M2-Q10,5,0.347,sat-2-m1-q08,1,0.124,yes,theme only
+sat-m-a-05-s07,authored,PT11-M2-Q10,3,0.265,sat-4-m1-q02,2,0.116,yes,none
+sat-m-a-05-s08,authored,PT10-M2-Q3,5,0.514,sat-1-m2-upper-q15,3,0.233,yes,none
+sat-m-a-05-s09,authored,AF-S04,3,0.410,sat-1-m2-lower-q15,2,0.394,no,none
+sat-m-a-05-s10,authored,PT5-M2-Q6,2,0.140,sat-1-m2-lower-q16,2,0.107,no,none
+sat-m-a-05-s11,authored,PT10-M1-Q20,2,0.154,sat-5-m2-lower-q10,2,0.183,no,none
+sat-m-a-05-s12,authored,PT4-M2-Q21,4,0.497,sat-4-m2-lower-q17,7,0.491,yes,theme only
+sat-m-a-05-s13,authored,PT11-M2-Q10,3,0.331,sat-3-m2-lower-q08,3,0.102,yes,theme only
+sat-m-a-05-s14,authored,PT10-M2-Q4,3,0.226,sat-5-m2-upper-q03,8,0.132,no,none
+sat-m-a-05-s15,authored,PT4-M2-Q8,2,0.105,sat-3-m2-lower-q08,2,0.082,yes,none
+sat-m-a-05-s16,authored,PT5-M2-Q20,3,0.472,sat-1-m2-upper-q15,5,0.410,no,none
+sat-m-a-05-s17,authored,PT9-M2-Q22,2,0.120,sat-5-m2-upper-q17,4,0.036,no,none
+sat-m-a-05-s18,authored,PT10-M1-Q3,2,0.110,sat-5-m2-lower-q18,3,0.000,no,none
+sat-m-a-05-s19,authored,PT7-M2-Q2,3,0.325,sat-1-m2-lower-q21,3,0.243,no,none
+sat-m-a-05-s20,authored,PT4-M1-Q1,2,0.089,sat-5-m1-q14,3,0.034,no,none
+sat-m-a-05-s21,authored,PT7-M1-Q20,3,0.175,sat-2-m2-lower-q05,3,0.028,no,none
+sat-m-a-05-s22,authored,AF-S04,2,0.369,sat-1-m2-upper-q15,4,0.550,yes,theme only
+sat-m-a-05-s23,authored,AF-S04,2,0.472,sat-1-m2-upper-q15,4,0.720,yes,theme only
+sat-m-a-05-s24,authored,PT11-M2-Q10,3,0.160,sat-3-m2-lower-q20,2,0.061,no,none
+sat-m-a-05-s25,authored,PT6-M2-Q6,5,0.534,sat-5-m2-lower-q17,2,0.154,yes,none
+sat-m-a-05-s26,authored,PT10-M1-Q1,2,0.130,sat-2-m2-upper-q21,5,0.033,no,none
+sat-m-a-05-s27,authored,PT4-M2-Q21,7,0.141,sat-2-m2-lower-q12,6,0.392,no,none
+sat-m-a-05-s28,authored,PT4-M2-Q8,2,0.364,sat-1-m2-lower-q21,4,0.451,no,none
+sat-m-a-05-s29,authored,PT4-M2-Q3,2,0.359,sat-4-m2-lower-q17,8,0.430,yes,theme only
+sat-m-a-05-s30,authored,PT4-M2-Q21,7,0.334,sat-1-m2-upper-q21,8,0.345,yes,theme only
+sat-m-a-05-t1e-022,variant,AF-S04,4,0.443,sat-1-m2-upper-q15,4,0.529,yes,theme only
+sat-m-a-05-t1e-025,variant,PT9-M1-Q17,2,0.507,sat-1-m2-upper-q15,4,0.603,yes,theme only
+sat-m-a-05-t1e-028,variant,PT7-M2-Q7,2,0.337,sat-1-m1-q01,2,0.491,no,none
+sat-m-a-05-t1e-036,variant,PT8-M1-Q22,2,0.483,sat-1-m2-upper-q15,2,0.349,yes,none
+sat-m-a-05-t1e-037,variant,PT10-M1-Q6,2,0.397,sat-1-m2-lower-q15,2,0.356,yes,theme only
+sat-m-a-05-t1h-003,variant,PT10-M1-Q10,3,0.015,sat-5-m2-lower-q02,3,0.640,yes,theme only
+sat-m-a-05-t1h-017,variant,PT10-M1-Q10,3,0.101,sat-5-m2-lower-q02,5,0.847,yes,theme only
+sat-m-a-05-t1h-018,variant,PT5-M2-Q18,4,0.158,sat-5-m2-lower-q02,3,0.626,yes,theme only
+sat-m-a-05-t1h-027,variant,PT10-M1-Q10,3,0.014,sat-5-m2-lower-q02,3,0.594,yes,theme only
+sat-m-a-05-t1h-029,variant,PT5-M2-Q18,3,0.033,sat-5-m2-lower-q02,5,0.756,yes,theme only
+sat-m-a-05-t1m-003,variant,PT8-M2-Q7,5,0.148,sat-4-m2-upper-q08,2,0.149,yes,none
+sat-m-a-05-t1m-017,variant,PT8-M2-Q16,5,0.042,sat-1-m1-q01,5,0.300,no,none
+sat-m-a-05-t1m-024,variant,PT10-M2-Q20,1,0.172,sat-1-m2-upper-q15,2,0.448,yes,none
+sat-m-a-05-t1m-029,variant,PT6-M1-Q11,2,0.379,sat-1-m2-lower-q10,2,0.445,no,none
+sat-m-a-05-t1m-037,variant,PT5-M1-Q11,3,0.000,sat-4-m2-lower-q17,10,0.558,yes,theme only
+sat-m-a-05-t2e-003,variant,PT11-M1-Q18,3,0.242,sat-3-m1-q10,6,0.000,no,none
+sat-m-a-05-t2e-023,variant,PT8-M1-Q22,8,0.615,sat-1-m1-q13,6,0.618,yes,theme only
+sat-m-a-05-t2e-026,variant,PT7-M1-Q23,5,0.213,sat-2-m1-q10,4,0.105,no,none
+sat-m-a-05-t2e-028,variant,PT10-M1-Q3,5,0.270,sat-2-m1-q10,3,0.079,no,none
+sat-m-a-05-t2e-035,variant,PT8-M1-Q22,8,0.553,sat-1-m1-q13,6,0.573,yes,theme only
+sat-m-a-05-t2h-006,variant,PT4-M2-Q21,7,0.122,sat-1-m2-upper-q21,7,0.118,no,none
+sat-m-a-05-t2h-007,variant,PT4-M2-Q21,2,0.458,sat-4-m2-lower-q17,2,0.438,no,none
+sat-m-a-05-t2h-010,variant,PT4-M2-Q21,7,0.118,sat-1-m2-upper-q21,7,0.114,yes,theme only
+sat-m-a-05-t2h-031,variant,PT4-M2-Q21,2,0.497,sat-3-m1-q18,3,0.429,no,none
+sat-m-a-05-t2h-039,variant,PT4-M2-Q21,2,0.486,sat-5-m2-upper-q17,3,0.378,yes,none
+sat-m-a-05-t2m-008,variant,PT5-M1-Q4,2,0.358,sat-1-m2-lower-q02,1,0.309,no,none
+sat-m-a-05-t2m-019,variant,PT7-M2-Q22,2,0.095,sat-2-m1-q01,2,0.110,no,none
+sat-m-a-05-t2m-027,variant,PT8-M1-Q22,3,0.264,sat-5-m1-q13,2,0.171,no,none
+sat-m-a-05-t2m-039,variant,PT5-M1-Q4,2,0.346,sat-1-m2-upper-q10,3,0.265,no,none
+sat-m-a-05-t2m-040,variant,PT7-M2-Q16,3,0.149,sat-3-m1-q18,2,0.040,no,none
+sat-m-am-01#key-1,sheet-text,PT4-M1-Q26,4,0.338,sat-1-m2-lower-q22,2,0.020,no,none
+sat-m-am-01#key-2,sheet-text,PT7-M1-Q20,2,0.111,sat-4-m1-q08,2,0.173,no,none
+sat-m-am-01#more-1,worked-example,PT9-M1-Q4,4,0.656,sat-3-m2-lower-q16,5,0.611,yes,theme only
+sat-m-am-01#more-2,worked-example,PT7-M2-Q20,3,0.308,sat-4-m1-q17,3,0.224,yes,none
+sat-m-am-01#more-3,worked-example,PT7-M2-Q15,3,0.097,sat-2-m2-upper-q22,2,0.116,no,none
+sat-m-am-01#more-4,worked-example,PT8-M2-Q7,8,0.596,sat-4-m1-q17,12,0.360,yes,theme only
+sat-m-am-01#trap-asked,sheet-text,PT7-M2-Q3,2,0.122,sat-4-m2-lower-q07,2,0.140,no,none
+sat-m-am-01#trap-model,sheet-text,PT11-M1-Q27,1,0.094,sat-1-m2-upper-q18,2,0.000,no,none
+sat-m-am-01#trap-period,sheet-text,PT8-M2-Q15,2,0.000,sat-1-m2-lower-q13,1,0.164,no,none
+sat-m-am-01#trap-sign,sheet-text,PT4-M1-Q26,3,0.060,sat-5-m1-q06,1,0.167,no,none
+sat-m-am-01#worked-1,worked-example,PT10-M1-Q26,2,0.123,sat-3-m2-upper-q19,1,0.099,no,none
+sat-m-am-01#worked-2,worked-example,PT10-M1-Q6,3,0.000,sat-4-m1-q17,6,0.108,yes,theme only
+sat-m-am-01-s01,authored,PT6-M2-Q8,2,0.220,sat-1-m1-q02,4,0.205,yes,theme only
+sat-m-am-01-s02,authored,PT4-M2-Q23,7,0.197,sat-1-m2-lower-q13,4,0.266,no,none
+sat-m-am-01-s03,authored,PT11-M1-Q23,4,0.345,sat-1-m1-q02,4,0.472,no,none
+sat-m-am-01-s04,authored,PT4-M2-Q8,2,0.156,sat-1-m1-q02,11,0.239,yes,theme only
+sat-m-am-01-s05,authored,PT6-M2-Q4,2,0.021,sat-3-m2-upper-q07,2,0.151,no,none
+sat-m-am-01-s06,authored,PT4-M2-Q19,7,0.173,sat-1-m1-q02,3,0.097,no,none
+sat-m-am-01-s07,authored,PT6-M1-Q21,6,0.518,sat-5-m2-upper-q13,9,0.145,yes,theme only
+sat-m-am-01-s08,authored,PT10-M2-Q20,9,0.113,sat-1-m2-upper-q18,6,0.065,yes,none
+sat-m-am-01-s09,authored,PT11-M1-Q23,9,0.199,sat-1-m2-lower-q08,5,0.530,yes,none
+sat-m-am-01-s10,authored,PT4-M2-Q8,2,0.193,sat-1-m2-upper-q18,3,0.092,yes,theme only
+sat-m-am-01-s11,authored,PT10-M2-Q3,2,0.095,sat-3-m1-q07,3,0.067,yes,none
+sat-m-am-01-s12,authored,PT5-M1-Q16,7,0.296,sat-1-m1-q02,4,0.194,yes,theme only
+sat-m-am-01-s13,authored,PT11-M1-Q23,6,0.215,sat-4-m1-q06,5,0.355,yes,theme only
+sat-m-am-01-s14,authored,PT10-M1-Q6,10,0.378,sat-4-m1-q17,10,0.346,yes,theme only
+sat-m-am-01-s15,authored,PT9-M2-Q1,1,0.154,sat-4-m2-lower-q04,1,0.102,no,none
+sat-m-am-01-s16,authored,PT5-M1-Q26,6,0.099,sat-1-m1-q02,4,0.300,yes,theme only
+sat-m-am-01-s17,authored,PT4-M2-Q8,2,0.629,sat-4-m2-lower-q21,5,0.306,yes,theme only
+sat-m-am-01-s18,authored,PT6-M2-Q5,4,0.506,sat-1-m2-lower-q08,5,0.549,yes,theme only
+sat-m-am-01-s19,authored,PT6-M1-Q5,5,0.282,sat-1-m2-upper-q05,5,0.174,yes,none
+sat-m-am-01-s20,authored,PT5-M2-Q26,2,0.104,sat-1-m2-lower-q01,3,0.312,no,none
+sat-m-am-01-s21,authored,PT4-M2-Q8,2,0.404,sat-3-m2-lower-q19,3,0.177,no,none
+sat-m-am-01-s22,authored,PT4-M1-Q16,7,0.101,sat-3-m2-upper-q13,1,0.188,no,none
+sat-m-am-01-s23,authored,PT5-M1-Q26,6,0.228,sat-1-m1-q02,5,0.254,yes,theme only
+sat-m-am-01-s24,authored,PT8-M2-Q7,8,0.399,sat-4-m1-q17,9,0.246,yes,none
+sat-m-am-01-s25,authored,PT5-M1-Q21,5,0.588,sat-1-m2-lower-q22,5,0.396,yes,none
+sat-m-am-01-s26,authored,PT8-M2-Q7,8,0.613,sat-2-m2-upper-q18,5,0.620,yes,theme only
+sat-m-am-01-s27,authored,PT6-M2-Q1,3,0.065,sat-3-m2-upper-q11,3,0.201,no,none
+sat-m-am-01-s28,authored,PT5-M2-Q21,5,0.170,sat-5-m1-q19,11,0.069,yes,none
+sat-m-am-01-s29,authored,PT4-M2-Q8,5,0.616,sat-1-m1-q21,3,0.205,yes,theme only
+sat-m-am-01-s30,authored,PT7-M2-Q15,3,0.203,sat-2-m2-lower-q07,2,0.186,no,none
+sat-m-am-01-t1e-016,variant,PT4-M2-Q19,13,0.179,sat-1-m2-lower-q08,4,0.253,yes,none
+sat-m-am-01-t1e-022,variant,PT11-M1-Q9,6,0.175,sat-5-m1-q15,6,0.322,yes,theme only
+sat-m-am-01-t1e-023,variant,PT7-M2-Q7,6,0.704,sat-1-m1-q15,6,0.440,yes,theme only
+sat-m-am-01-t1e-036,variant,PT4-M2-Q19,13,0.147,sat-1-m2-upper-q15,2,0.171,yes,none
+sat-m-am-01-t1e-040,variant,PT4-M2-Q19,13,0.156,sat-1-m1-q07,4,0.351,yes,none
+sat-m-am-01-t1h-002,variant,PT6-M1-Q21,5,0.582,sat-5-m2-upper-q18,5,0.456,yes,theme only
+sat-m-am-01-t1h-008,variant,PT6-M1-Q21,5,0.600,sat-5-m2-upper-q18,5,0.469,yes,theme only
+sat-m-am-01-t1h-010,variant,PT7-M2-Q3,6,0.436,sat-1-m2-lower-q22,9,0.474,yes,mock spoiler
+sat-m-am-01-t1h-013,variant,PT6-M1-Q21,5,0.515,sat-5-m2-upper-q18,5,0.463,yes,theme only
+sat-m-am-01-t1h-023,variant,PT6-M1-Q21,5,0.650,sat-5-m2-upper-q18,5,0.541,yes,theme only
+sat-m-am-01-t1h-029,variant,PT6-M1-Q21,5,0.470,sat-5-m2-upper-q18,5,0.481,no,none
+sat-m-am-01-t1h-038,variant,PT11-M2-Q22,4,0.178,sat-1-m2-lower-q22,5,0.333,yes,mock spoiler
+sat-m-am-01-t1h-040,variant,PT7-M2-Q3,6,0.436,sat-1-m2-lower-q22,9,0.474,yes,mock spoiler
+sat-m-am-01-t1m-008,variant,PT8-M1-Q8,5,0.334,sat-2-m1-q17,6,0.471,no,none
+sat-m-am-01-t1m-011,variant,PT11-M2-Q22,4,0.274,sat-3-m2-lower-q16,4,0.190,yes,theme only
+sat-m-am-01-t1m-027,variant,PT4-M2-Q19,11,0.110,sat-3-m1-q18,2,0.327,yes,none
+sat-m-am-01-t1m-030,variant,AF-S07,6,0.306,sat-1-m1-q15,7,0.470,yes,theme only
+sat-m-am-01-t1m-033,variant,PT7-M2-Q3,6,0.452,sat-1-m1-q02,3,0.101,yes,none
+sat-m-am-01-t2e-028,variant,PT10-M1-Q26,3,0.115,sat-3-m2-upper-q19,2,0.096,no,none
+sat-m-am-01-t2e-029,variant,PT10-M2-Q16,5,0.260,sat-4-m1-q17,1,0.044,no,none
+sat-m-am-01-t2e-031,variant,PT5-M1-Q2,4,0.291,sat-4-m1-q17,1,0.057,no,none
+sat-m-am-01-t2e-034,variant,PT5-M1-Q2,2,0.122,sat-3-m2-lower-q18,1,0.000,no,none
+sat-m-am-01-t2e-038,variant,PT4-M1-Q18,5,0.046,sat-2-m2-lower-q17,3,0.083,no,none
+sat-m-am-01-t2h-002,variant,PT5-M2-Q25,6,0.122,sat-5-m2-lower-q18,6,0.022,yes,pattern
+sat-m-am-01-t2h-004,variant,PT5-M2-Q25,6,0.128,sat-5-m2-lower-q18,6,0.016,yes,pattern
+sat-m-am-01-t2h-007,variant,PT5-M2-Q25,9,0.215,sat-5-m2-lower-q18,6,0.022,yes,pattern
+sat-m-am-01-t2h-009,variant,PT4-M2-Q23,9,0.150,sat-5-m2-lower-q18,6,0.019,yes,pattern
+sat-m-am-01-t2h-012,variant,PT5-M2-Q25,6,0.140,sat-5-m2-lower-q18,6,0.017,yes,pattern
+sat-m-am-01-t2h-013,variant,PT4-M2-Q23,9,0.151,sat-5-m2-lower-q18,6,0.020,yes,pattern
+sat-m-am-01-t2h-014,variant,PT4-M2-Q23,9,0.152,sat-5-m2-lower-q18,6,0.020,yes,pattern
+sat-m-am-01-t2h-015,variant,PT4-M2-Q23,9,0.148,sat-5-m2-lower-q18,6,0.019,yes,pattern
+sat-m-am-01-t2h-016,variant,PT4-M2-Q23,9,0.141,sat-5-m2-lower-q18,6,0.018,yes,pattern
+sat-m-am-01-t2h-018,variant,PT5-M2-Q25,9,0.216,sat-5-m2-lower-q18,6,0.022,yes,pattern
+sat-m-am-01-t2h-021,variant,PT9-M2-Q20,5,0.365,sat-5-m2-lower-q18,6,0.023,yes,pattern
+sat-m-am-01-t2h-023,variant,PT5-M2-Q25,6,0.145,sat-5-m2-lower-q18,6,0.029,yes,pattern
+sat-m-am-01-t2h-025,variant,PT9-M2-Q20,5,0.346,sat-5-m2-lower-q18,6,0.027,yes,pattern
+sat-m-am-01-t2h-027,variant,PT5-M2-Q25,9,0.223,sat-5-m2-lower-q18,6,0.027,yes,pattern
+sat-m-am-01-t2h-029,variant,PT5-M2-Q25,9,0.219,sat-5-m2-lower-q18,6,0.016,yes,pattern
+sat-m-am-01-t2h-033,variant,PT8-M2-Q7,6,0.421,sat-1-m2-upper-q22,6,0.386,yes,theme only
+sat-m-am-01-t2h-034,variant,PT4-M2-Q23,9,0.145,sat-5-m2-lower-q18,6,0.019,yes,pattern
+sat-m-am-01-t2h-035,variant,PT4-M2-Q23,9,0.148,sat-5-m2-lower-q18,6,0.019,yes,pattern
+sat-m-am-01-t2h-040,variant,PT5-M2-Q25,6,0.143,sat-5-m2-lower-q18,6,0.024,yes,pattern
+sat-m-am-01-t2m-003,variant,PT11-M2-Q18,3,0.388,sat-3-m1-q17,2,0.388,no,none
+sat-m-am-01-t2m-014,variant,PT9-M2-Q13,2,0.356,sat-2-m2-lower-q17,2,0.090,yes,none
+sat-m-am-01-t2m-016,variant,PT6-M1-Q5,4,0.317,sat-1-m2-upper-q05,5,0.169,yes,none
+sat-m-am-01-t2m-031,variant,PT6-M1-Q5,4,0.373,sat-1-m2-lower-q05,7,0.446,yes,none
+sat-m-am-01-t2m-039,variant,PT7-M1-Q10,3,0.112,sat-1-m2-upper-q05,5,0.165,yes,none
+sat-m-am-02#key-1,sheet-text,PT5-M2-Q24,4,0.140,sat-2-m1-q02,3,0.000,no,none
+sat-m-am-02#key-2,sheet-text,PT6-M2-Q17,3,0.062,sat-1-m2-lower-q05,2,0.020,no,none
+sat-m-am-02#more-1,worked-example,PT5-M1-Q4,3,0.464,sat-1-m2-lower-q02,3,0.346,no,none
+sat-m-am-02#more-2,worked-example,PT6-M1-Q1,2,0.647,sat-3-m2-lower-q18,6,0.477,yes,theme only
+sat-m-am-02#more-3,worked-example,PT4-M1-Q13,3,0.062,sat-1-m2-upper-q18,3,0.635,yes,theme only
+sat-m-am-02#more-4,worked-example,PT5-M2-Q6,2,0.320,sat-1-m2-lower-q01,2,0.155,yes,none
+sat-m-am-02#trap-asked,sheet-text,PT11-M1-Q4,2,0.117,sat-4-m2-lower-q07,2,0.245,no,none
+sat-m-am-02#trap-check,sheet-text,PT7-M1-Q11,3,0.124,sat-3-m2-upper-q07,2,0.142,no,none
+sat-m-am-02#trap-sign,sheet-text,PT5-M2-Q7,3,0.048,sat-2-m1-q02,2,0.036,no,none
+sat-m-am-02#trap-step,sheet-text,PT6-M2-Q22,2,0.037,sat-1-m2-lower-q02,3,0.008,no,none
+sat-m-am-02#worked-1,worked-example,PT5-M2-Q18,2,0.041,sat-2-m2-lower-q15,2,0.642,yes,none
+sat-m-am-02#worked-2,worked-example,PT10-M2-Q24,4,0.489,sat-3-m2-lower-q18,2,0.411,no,none
+sat-m-am-02-s01,authored,PT9-M2-Q14,2,0.395,sat-2-m1-q02,5,0.399,yes,theme only
+sat-m-am-02-s02,authored,PT5-M1-Q13,3,0.641,sat-2-m2-upper-q01,2,0.346,yes,theme only
+sat-m-am-02-s03,authored,AF-S09,3,0.561,sat-4-m2-lower-q13,5,0.125,yes,theme only
+sat-m-am-02-s04,authored,PT11-M1-Q21,5,0.389,sat-1-m2-lower-q10,2,0.212,yes,none
+sat-m-am-02-s05,authored,PT8-M2-Q16,3,0.163,sat-4-m2-upper-q08,5,0.810,yes,none
+sat-m-am-02-s06,authored,PT8-M1-Q10,4,0.346,sat-1-m1-q02,4,0.211,yes,none
+sat-m-am-02-s07,authored,PT10-M2-Q24,6,0.373,sat-3-m2-lower-q18,3,0.722,yes,theme only
+sat-m-am-02-s08,authored,PT9-M2-Q14,2,0.269,sat-1-m1-q17,5,0.550,yes,theme only
+sat-m-am-02-s09,authored,PT11-M1-Q4,6,0.409,sat-2-m1-q02,6,0.385,yes,theme only
+sat-m-am-02-s10,authored,PT4-M2-Q12,6,0.606,sat-2-m1-q02,6,0.453,yes,theme only
+sat-m-am-02-s11,authored,PT10-M2-Q5,3,0.461,sat-1-m2-upper-q18,2,0.558,yes,theme only
+sat-m-am-02-s12,authored,PT4-M2-Q12,7,0.591,sat-2-m1-q02,8,0.519,yes,theme only
+sat-m-am-02-s13,authored,PT10-M2-Q5,3,0.400,sat-1-m1-q17,3,0.446,no,none
+sat-m-am-02-s14,authored,PT9-M1-Q1,4,0.348,sat-5-m2-upper-q03,8,0.168,no,none
+sat-m-am-02-s15,authored,PT4-M2-Q8,2,0.203,sat-1-m1-q02,14,0.179,yes,none
+sat-m-am-02-s16,authored,PT9-M1-Q17,3,0.578,sat-4-m2-upper-q08,2,0.272,yes,none
+sat-m-am-02-s17,authored,PT4-M2-Q8,4,0.514,sat-4-m2-upper-q08,4,0.265,yes,none
+sat-m-am-02-s18,authored,PT11-M1-Q23,6,0.316,sat-1-m2-lower-q18,17,0.106,yes,none
+sat-m-am-02-s19,authored,PT10-M1-Q11,2,0.253,sat-1-m2-upper-q18,2,0.710,yes,theme only
+sat-m-am-02-s20,authored,PT9-M2-Q14,5,0.427,sat-3-m2-lower-q18,6,0.245,yes,theme only
+sat-m-am-02-s21,authored,PT8-M2-Q26,5,0.096,sat-1-m2-upper-q18,2,0.209,yes,none
+sat-m-am-02-s22,authored,PT7-M1-Q16,3,0.271,sat-1-m2-lower-q02,7,0.311,yes,theme only
+sat-m-am-02-s23,authored,PT6-M1-Q24,4,0.170,sat-5-m2-upper-q03,9,0.162,yes,none
+sat-m-am-02-s24,authored,PT10-M2-Q22,6,0.418,sat-5-m2-lower-q16,6,0.543,yes,theme only
+sat-m-am-02-s25,authored,PT6-M2-Q12,3,0.373,sat-1-m2-upper-q16,6,0.445,no,none
+sat-m-am-02-s26,authored,PT9-M2-Q14,4,0.665,sat-1-m2-upper-q16,6,0.316,yes,theme only
+sat-m-am-02-s27,authored,PT10-M2-Q22,5,0.374,sat-5-m2-lower-q16,5,0.703,yes,theme only
+sat-m-am-02-s28,authored,PT4-M1-Q13,6,0.024,sat-4-m2-upper-q02,6,0.025,no,none
+sat-m-am-02-s29,authored,PT11-M2-Q24,5,0.146,sat-1-m2-upper-q16,6,0.164,no,none
+sat-m-am-02-s30,authored,PT10-M2-Q22,6,0.144,sat-3-m2-lower-q18,6,0.160,yes,theme only
+sat-m-am-02-t1e-008,variant,PT10-M2-Q22,8,0.452,sat-5-m2-lower-q16,7,0.754,yes,theme only
+sat-m-am-02-t1e-015,variant,PT11-M1-Q4,6,0.431,sat-2-m1-q02,6,0.406,yes,theme only
+sat-m-am-02-t1e-016,variant,PT10-M2-Q22,8,0.446,sat-5-m2-lower-q16,7,0.791,yes,theme only
+sat-m-am-02-t1e-017,variant,PT11-M1-Q4,6,0.377,sat-2-m1-q02,6,0.364,yes,mock spoiler
+sat-m-am-02-t1e-030,variant,PT11-M1-Q4,6,0.433,sat-2-m1-q02,6,0.405,yes,theme only
+sat-m-am-02-t1e-040,variant,PT11-M1-Q4,6,0.441,sat-2-m1-q02,6,0.434,yes,theme only
+sat-m-am-02-t1h-005,variant,PT10-M2-Q22,5,0.292,sat-5-m2-lower-q16,5,0.511,yes,theme only
+sat-m-am-02-t1h-009,variant,PT10-M2-Q22,5,0.330,sat-5-m2-lower-q16,5,0.604,yes,theme only
+sat-m-am-02-t1h-012,variant,PT10-M2-Q22,5,0.281,sat-5-m2-lower-q16,5,0.514,yes,theme only
+sat-m-am-02-t1h-019,variant,PT10-M2-Q22,5,0.405,sat-5-m2-lower-q16,5,0.603,yes,mock spoiler
+sat-m-am-02-t1h-020,variant,PT10-M2-Q22,5,0.388,sat-5-m2-lower-q16,5,0.670,yes,mock spoiler
+sat-m-am-02-t1h-024,variant,PT10-M2-Q22,5,0.261,sat-5-m2-lower-q16,5,0.480,no,none
+sat-m-am-02-t1h-028,variant,PT10-M2-Q22,5,0.327,sat-5-m2-lower-q16,5,0.625,yes,mock spoiler
+sat-m-am-02-t1h-030,variant,PT10-M2-Q22,5,0.345,sat-5-m2-lower-q16,5,0.582,yes,mock spoiler
+sat-m-am-02-t1h-032,variant,PT9-M2-Q14,3,0.586,sat-5-m2-lower-q16,5,0.510,yes,theme only
+sat-m-am-02-t1h-037,variant,PT10-M2-Q22,5,0.317,sat-5-m2-lower-q16,5,0.623,yes,mock spoiler
+sat-m-am-02-t1h-040,variant,PT5-M1-Q4,4,0.435,sat-5-m2-lower-q16,5,0.487,yes,mock spoiler
+sat-m-am-02-t1m-004,variant,PT9-M2-Q14,2,0.489,sat-3-m2-lower-q18,4,0.468,no,none
+sat-m-am-02-t1m-009,variant,PT9-M2-Q14,2,0.382,sat-3-m2-lower-q18,4,0.495,no,none
+sat-m-am-02-t1m-012,variant,PT10-M2-Q22,5,0.371,sat-5-m2-lower-q16,5,0.562,yes,theme only
+sat-m-am-02-t1m-017,variant,PT9-M2-Q14,2,0.358,sat-3-m2-lower-q18,4,0.479,yes,none
+sat-m-am-02-t1m-025,variant,PT9-M2-Q14,3,0.384,sat-4-m2-lower-q07,2,0.136,yes,mock spoiler
+sat-m-am-02-t1m-029,variant,PT10-M2-Q22,8,0.374,sat-5-m2-lower-q16,7,0.638,yes,theme only
+sat-m-am-02-t2e-005,variant,PT11-M1-Q4,2,0.451,sat-4-m2-upper-q08,5,0.535,yes,none
+sat-m-am-02-t2e-008,variant,PT5-M1-Q11,3,0.403,sat-4-m2-upper-q08,5,0.585,yes,none
+sat-m-am-02-t2e-028,variant,PT7-M1-Q16,3,0.541,sat-4-m2-upper-q08,5,0.450,yes,none
+sat-m-am-02-t2e-031,variant,PT6-M2-Q14,4,0.324,sat-1-m1-q06,3,0.239,no,none
+sat-m-am-02-t2e-033,variant,PT6-M2-Q14,4,0.255,sat-4-m2-lower-q09,3,0.236,no,none
+sat-m-am-02-t2h-013,variant,PT10-M2-Q24,6,0.439,sat-2-m1-q02,4,0.335,no,none
+sat-m-am-02-t2h-019,variant,PT10-M2-Q24,4,0.404,sat-2-m1-q17,3,0.373,no,none
+sat-m-am-02-t2h-024,variant,PT9-M2-Q14,2,0.486,sat-1-m2-lower-q21,8,0.331,no,none
+sat-m-am-02-t2h-027,variant,PT10-M2-Q24,4,0.412,sat-1-m2-lower-q16,2,0.334,no,none
+sat-m-am-02-t2h-040,variant,PT6-M1-Q18,2,0.674,sat-1-m2-lower-q21,8,0.339,yes,none
+sat-m-am-02-t2m-001,variant,PT9-M2-Q7,5,0.504,sat-4-m1-q21,3,0.042,yes,pattern
+sat-m-am-02-t2m-003,variant,PT6-M1-Q5,3,0.210,sat-1-m2-upper-q05,7,0.226,yes,mock spoiler
+sat-m-am-02-t2m-004,variant,PT9-M2-Q14,3,0.611,sat-4-m1-q21,3,0.051,yes,pattern
+sat-m-am-02-t2m-007,variant,PT10-M2-Q27,11,0.059,sat-1-m2-upper-q18,6,0.565,yes,pattern
+sat-m-am-02-t2m-008,variant,PT11-M1-Q20,11,0.194,sat-1-m1-q17,3,0.575,yes,pattern
+sat-m-am-02-t2m-009,variant,PT11-M1-Q20,11,0.186,sat-1-m1-q17,3,0.551,yes,pattern
+sat-m-am-02-t2m-013,variant,PT9-M2-Q14,3,0.548,sat-1-m1-q17,3,0.577,yes,pattern
+sat-m-am-02-t2m-014,variant,PT11-M1-Q21,8,0.330,sat-1-m1-q17,3,0.535,yes,pattern
+sat-m-am-02-t2m-015,variant,PT6-M1-Q5,3,0.331,sat-1-m2-lower-q05,4,0.391,yes,mock spoiler
+sat-m-am-02-t2m-020,variant,PT6-M2-Q14,4,0.281,sat-1-m1-q06,4,0.272,no,none
+sat-m-am-02-t2m-021,variant,PT6-M2-Q14,4,0.281,sat-1-m1-q06,5,0.272,yes,theme only
+sat-m-am-02-t2m-024,variant,PT7-M2-Q20,9,0.305,sat-1-m1-q17,3,0.496,yes,pattern
+sat-m-am-02-t2m-025,variant,PT6-M1-Q1,1,0.107,sat-1-m2-upper-q05,3,0.219,yes,theme only
+sat-m-am-02-t2m-026,variant,PT7-M2-Q20,9,0.320,sat-1-m2-upper-q18,6,0.557,yes,pattern
+sat-m-am-02-t2m-027,variant,PT6-M1-Q5,3,0.229,sat-1-m2-upper-q05,7,0.658,yes,mock spoiler
+sat-m-am-02-t2m-030,variant,PT7-M2-Q20,9,0.407,sat-1-m1-q17,3,0.603,yes,pattern
+sat-m-am-02-t2m-031,variant,PT11-M1-Q21,8,0.379,sat-1-m1-q17,3,0.605,yes,pattern
+sat-m-am-02-t2m-032,variant,PT11-M1-Q21,8,0.468,sat-1-m1-q17,3,0.618,yes,pattern
+sat-m-am-02-t2m-033,variant,PT9-M2-Q14,3,0.592,sat-1-m1-q17,3,0.467,yes,pattern
+sat-m-am-02-t2m-034,variant,PT7-M2-Q20,9,0.516,sat-1-m1-q17,3,0.567,yes,pattern
+sat-m-am-02-t2m-035,variant,PT11-M1-Q21,8,0.324,sat-4-m2-lower-q07,2,0.108,yes,pattern
+sat-m-am-02-t2m-036,variant,PT6-M1-Q5,3,0.335,sat-1-m2-lower-q05,4,0.397,no,none
+sat-m-am-02-t2m-037,variant,PT10-M2-Q27,11,0.059,sat-1-m2-upper-q18,6,0.565,yes,pattern
+sat-m-am-02-t2m-040,variant,PT6-M1-Q5,3,0.299,sat-1-m2-upper-q05,7,0.228,yes,mock spoiler
+sat-m-am-03#key-1,sheet-text,PT10-M2-Q10,2,0.095,sat-3-m2-lower-q01,2,0.232,no,none
+sat-m-am-03#key-2,sheet-text,PT4-M1-Q26,2,0.180,sat-1-m1-q02,2,0.039,no,none
+sat-m-am-03#more-1,worked-example,PT11-M1-Q23,2,0.373,sat-2-m2-lower-q08,2,0.640,yes,none
+sat-m-am-03#more-2,worked-example,PT5-M1-Q16,3,0.453,sat-5-m2-upper-q08,2,0.184,yes,none
+sat-m-am-03#more-3,worked-example,PT4-M2-Q3,2,0.297,sat-3-m2-lower-q02,2,0.225,yes,none
+sat-m-am-03#more-4,worked-example,PT7-M1-Q12,3,0.250,sat-1-m1-q08,3,0.360,no,none
+sat-m-am-03#trap-asked,sheet-text,PT10-M2-Q22,2,0.111,sat-4-m2-lower-q07,1,0.174,no,none
+sat-m-am-03#trap-check,sheet-text,PT5-M1-Q6,2,0.163,sat-2-m1-q07,3,0.339,no,none
+sat-m-am-03#trap-sign,sheet-text,PT11-M1-Q2,1,0.225,sat-4-m2-upper-q07,3,0.000,no,none
+sat-m-am-03#trap-step,sheet-text,PT8-M2-Q26,1,0.122,sat-5-m1-q04,2,0.068,no,none
+sat-m-am-03#worked-1,worked-example,PT10-M1-Q13,3,0.501,sat-4-m2-upper-q02,2,0.601,yes,none
+sat-m-am-03#worked-2,worked-example,PT5-M1-Q1,2,0.152,sat-4-m2-lower-q07,3,0.838,yes,none
+sat-m-am-03-s01,authored,PT9-M2-Q9,10,0.377,sat-3-m2-lower-q02,9,0.367,yes,none
+sat-m-am-03-s02,authored,PT5-M1-Q13,8,0.663,sat-3-m1-q18,4,0.680,yes,mock spoiler
+sat-m-am-03-s03,authored,PT5-M1-Q26,4,0.157,sat-1-m1-q02,11,0.218,yes,theme only
+sat-m-am-03-s04,authored,PT5-M1-Q13,3,0.464,sat-4-m2-upper-q02,3,0.474,no,none
+sat-m-am-03-s05,authored,PT5-M1-Q13,6,0.532,sat-2-m2-lower-q08,5,0.586,yes,theme only
+sat-m-am-03-s06,authored,PT5-M1-Q13,7,0.525,sat-4-m2-upper-q02,5,0.574,yes,theme only
+sat-m-am-03-s07,authored,PT5-M1-Q26,4,0.044,sat-1-m2-lower-q07,4,0.323,no,none
+sat-m-am-03-s08,authored,PT4-M2-Q8,2,0.257,sat-1-m2-lower-q21,5,0.664,yes,none
+sat-m-am-03-s09,authored,PT9-M2-Q9,5,0.575,sat-4-m1-q01,4,0.672,yes,theme only
+sat-m-am-03-s10,authored,PT10-M2-Q22,5,0.087,sat-5-m2-upper-q07,7,0.319,yes,theme only
+sat-m-am-03-s11,authored,PT4-M1-Q24,5,0.336,sat-4-m2-upper-q08,2,0.132,yes,none
+sat-m-am-03-s12,authored,PT5-M1-Q26,6,0.146,sat-1-m1-q02,4,0.184,yes,none
+sat-m-am-03-s13,authored,PT8-M1-Q10,5,0.322,sat-1-m1-q02,6,0.236,yes,none
+sat-m-am-03-s14,authored,PT9-M2-Q5,5,0.084,sat-3-m2-lower-q17,3,0.465,yes,none
+sat-m-am-03-s15,authored,PT4-M2-Q8,3,0.508,sat-4-m2-upper-q08,3,0.209,yes,none
+sat-m-am-03-s16,authored,PT6-M1-Q23,2,0.198,sat-1-m1-q13,3,0.195,yes,none
+sat-m-am-03-s17,authored,PT9-M2-Q10,3,0.157,sat-4-m2-lower-q07,2,0.124,no,none
+sat-m-am-03-s18,authored,PT10-M1-Q13,3,0.499,sat-3-m1-q18,3,0.562,yes,none
+sat-m-am-03-s19,authored,PT4-M2-Q8,3,0.296,sat-1-m1-q02,4,0.208,yes,none
+sat-m-am-03-s20,authored,PT5-M2-Q18,2,0.320,sat-1-m1-q06,3,0.171,no,none
+sat-m-am-03-s21,authored,PT10-M1-Q22,2,0.172,sat-1-m2-lower-q05,3,0.151,no,none
+sat-m-am-03-s22,authored,PT10-M1-Q10,3,0.188,sat-4-m2-upper-q13,4,0.145,no,none
+sat-m-am-03-s23,authored,PT5-M1-Q4,3,0.289,sat-1-m2-upper-q10,2,0.222,no,none
+sat-m-am-03-s24,authored,PT8-M2-Q7,3,0.159,sat-3-m2-lower-q17,6,0.582,yes,none
+sat-m-am-03-s25,authored,PT10-M1-Q13,8,0.378,sat-2-m2-lower-q08,8,0.325,no,none
+sat-m-am-03-s26,authored,PT8-M1-Q10,4,0.270,sat-1-m1-q02,5,0.201,yes,none
+sat-m-am-03-s27,authored,PT5-M1-Q13,3,0.398,sat-3-m1-q18,3,0.325,no,none
+sat-m-am-03-s28,authored,PT4-M2-Q22,3,0.343,sat-1-m1-q08,4,0.430,yes,none
+sat-m-am-03-s29,authored,PT11-M1-Q23,8,0.247,sat-1-m1-q02,4,0.241,yes,none
+sat-m-am-03-s30,authored,PT5-M2-Q8,4,0.261,sat-1-m1-q07,6,0.322,yes,none
+sat-m-am-03-s31,authored,PT5-M1-Q16,4,0.295,sat-1-m2-lower-q08,5,0.272,no,none
+sat-m-am-03-s32,authored,PT6-M2-Q8,2,0.243,sat-1-m1-q02,4,0.211,yes,none
+sat-m-am-03-t1e-008,variant,PT5-M1-Q4,3,0.738,sat-2-m2-lower-q08,5,0.468,yes,theme only
+sat-m-am-03-t1e-010,variant,PT7-M1-Q14,5,0.589,sat-2-m2-lower-q08,6,0.485,yes,theme only
+sat-m-am-03-t1e-011,variant,PT9-M2-Q9,10,0.613,sat-4-m1-q01,5,0.757,yes,theme only
+sat-m-am-03-t1e-016,variant,PT5-M1-Q13,8,0.648,sat-3-m1-q18,3,0.688,yes,theme only
+sat-m-am-03-t1e-038,variant,PT9-M2-Q4,6,0.594,sat-2-m2-lower-q08,5,0.507,yes,theme only
+sat-m-am-03-t1h-001,variant,PT10-M1-Q13,7,0.451,sat-2-m2-lower-q08,8,0.531,yes,none
+sat-m-am-03-t1h-008,variant,PT7-M1-Q14,7,0.409,sat-2-m2-lower-q08,8,0.339,no,none
+sat-m-am-03-t1h-023,variant,PT10-M2-Q24,5,0.342,sat-4-m2-upper-q02,7,0.511,yes,none
+sat-m-am-03-t1h-027,variant,PT11-M1-Q21,4,0.425,sat-4-m2-upper-q02,7,0.648,yes,none
+sat-m-am-03-t1h-036,variant,PT5-M1-Q13,5,0.534,sat-4-m2-upper-q02,7,0.534,yes,theme only
+sat-m-am-03-t1m-001,variant,PT6-M2-Q22,3,0.342,sat-1-m1-q01,4,0.292,yes,none
+sat-m-am-03-t1m-002,variant,PT8-M2-Q16,3,0.080,sat-1-m1-q01,5,0.212,no,none
+sat-m-am-03-t1m-005,variant,PT10-M2-Q22,6,0.377,sat-5-m2-upper-q07,10,0.454,yes,theme only
+sat-m-am-03-t1m-012,variant,PT5-M2-Q13,3,0.120,sat-1-m1-q08,6,0.379,no,none
+sat-m-am-03-t1m-020,variant,AF-S09,2,0.698,sat-1-m1-q01,2,0.340,yes,none
+sat-m-am-03-t2e-008,variant,AF-S09,2,0.739,sat-1-m1-q02,2,0.025,yes,none
+sat-m-am-03-t2e-015,variant,AF-S09,2,0.722,sat-1-m2-lower-q17,2,0.427,yes,none
+sat-m-am-03-t2e-024,variant,PT4-M1-Q14,6,0.456,sat-4-m2-upper-q02,5,0.664,yes,theme only
+sat-m-am-03-t2e-026,variant,AF-S09,2,0.712,sat-3-m2-upper-q17,3,0.514,yes,none
+sat-m-am-03-t2e-028,variant,AF-S09,2,0.716,sat-1-m2-lower-q17,2,0.447,yes,none
+sat-m-am-03-t2h-005,variant,PT7-M1-Q12,3,0.396,sat-1-m2-lower-q21,10,0.519,yes,none
+sat-m-am-03-t2h-006,variant,PT9-M1-Q19,3,0.401,sat-2-m2-lower-q08,3,0.427,no,none
+sat-m-am-03-t2h-010,variant,PT10-M2-Q24,4,0.342,sat-2-m2-lower-q08,3,0.516,yes,none
+sat-m-am-03-t2h-026,variant,PT7-M2-Q18,2,0.346,sat-1-m2-lower-q21,10,0.614,yes,none
+sat-m-am-03-t2h-038,variant,PT8-M1-Q22,2,0.427,sat-1-m2-lower-q21,10,0.437,yes,none
+sat-m-am-03-t2m-010,variant,PT10-M1-Q13,6,0.588,sat-3-m1-q18,3,0.630,yes,theme only
+sat-m-am-03-t2m-014,variant,PT5-M2-Q20,5,0.476,sat-4-m2-upper-q02,7,0.382,yes,none
+sat-m-am-03-t2m-018,variant,PT4-M1-Q24,3,0.329,sat-4-m2-upper-q10,3,0.437,no,none
+sat-m-am-03-t2m-019,variant,PT10-M1-Q13,6,0.499,sat-3-m1-q18,4,0.527,yes,theme only
+sat-m-am-03-t2m-026,variant,PT5-M1-Q13,8,0.534,sat-4-m2-upper-q02,7,0.628,yes,theme only
+sat-m-am-04#key-1,sheet-text,PT10-M2-Q25,2,0.184,sat-1-m1-q21,2,0.246,no,none
+sat-m-am-04#key-2,sheet-text,PT10-M2-Q5,1,0.132,sat-5-m1-q11,10,0.023,yes,none
+sat-m-am-04#more-1,worked-example,PT7-M2-Q10,5,0.519,sat-2-m1-q08,5,0.505,yes,theme only
+sat-m-am-04#more-2,worked-example,AF-S10,5,0.652,sat-5-m2-lower-q18,3,0.711,yes,theme only
+sat-m-am-04#more-3,worked-example,AF-S10,5,0.657,sat-4-m2-lower-q22,6,0.627,yes,theme only
+sat-m-am-04#more-4,worked-example,AF-S10,5,0.636,sat-4-m2-lower-q13,5,0.682,yes,theme only
+sat-m-am-04#trap-asked,sheet-text,PT5-M1-Q25,1,0.158,sat-4-m2-lower-q07,1,0.166,no,none
+sat-m-am-04#trap-distribute,sheet-text,PT10-M2-Q25,2,0.100,sat-2-m1-q08,1,0.000,no,none
+sat-m-am-04#trap-power,sheet-text,PT11-M1-Q27,2,0.100,sat-1-m2-upper-q18,2,0.000,yes,none
+sat-m-am-04#trap-sign,sheet-text,PT11-M1-Q2,1,0.190,sat-4-m2-lower-q13,2,0.000,yes,none
+sat-m-am-04#worked-1,worked-example,PT6-M1-Q21,4,0.578,sat-5-m2-upper-q18,3,0.415,yes,none
+sat-m-am-04#worked-2,worked-example,PT9-M2-Q25,2,0.031,sat-1-m1-q21,5,0.144,yes,theme only
+sat-m-am-04-s01,authored,PT9-M2-Q7,2,0.304,sat-1-m2-lower-q10,7,0.239,no,none
+sat-m-am-04-s02,authored,PT7-M2-Q13,11,0.050,sat-3-m2-lower-q10,3,0.292,yes,theme only
+sat-m-am-04-s03,authored,PT6-M2-Q8,3,0.554,sat-3-m1-q15,3,0.764,yes,theme only
+sat-m-am-04-s04,authored,PT6-M1-Q21,7,0.480,sat-1-m2-lower-q18,9,0.189,yes,none
+sat-m-am-04-s05,authored,PT10-M2-Q5,4,0.376,sat-2-m2-upper-q05,2,0.087,no,none
+sat-m-am-04-s06,authored,AF-S10,4,0.532,sat-5-m2-lower-q18,5,0.686,yes,theme only
+sat-m-am-04-s07,authored,AF-S10,5,0.745,sat-4-m2-lower-q13,5,0.740,yes,theme only
+sat-m-am-04-s08,authored,PT9-M2-Q21,10,0.202,sat-5-m2-lower-q18,5,0.521,yes,theme only
+sat-m-am-04-s09,authored,PT11-M2-Q24,5,0.007,sat-1-m1-q21,3,0.066,no,none
+sat-m-am-04-s10,authored,PT7-M2-Q20,10,0.616,sat-1-m2-lower-q18,5,0.518,yes,theme only
+sat-m-am-04-s11,authored,AF-S10,5,0.387,sat-1-m2-upper-q18,3,0.779,yes,theme only
+sat-m-am-04-s12,authored,PT10-M2-Q17,5,0.284,sat-4-m2-lower-q01,5,0.705,yes,theme only
+sat-m-am-04-s13,authored,PT6-M1-Q14,4,0.221,sat-5-m2-upper-q03,8,0.172,no,none
+sat-m-am-04-s14,authored,PT4-M2-Q3,5,0.338,sat-2-m1-q08,5,0.402,yes,theme only
+sat-m-am-04-s15,authored,PT6-M2-Q8,5,0.468,sat-5-m2-upper-q10,7,0.701,yes,theme only
+sat-m-am-04-s16,authored,PT4-M2-Q3,5,0.643,sat-4-m1-q02,5,0.848,yes,theme only
+sat-m-am-04-s17,authored,PT4-M2-Q8,4,0.494,sat-2-m1-q08,3,0.592,yes,theme only
+sat-m-am-04-s18,authored,PT7-M2-Q10,5,0.484,sat-4-m1-q02,7,0.489,yes,theme only
+sat-m-am-04-s19,authored,PT11-M2-Q16,4,0.452,sat-5-m2-lower-q18,4,0.240,yes,theme only
+sat-m-am-04-s20,authored,PT7-M2-Q20,10,0.327,sat-1-m1-q01,5,0.430,yes,theme only
+sat-m-am-04-s21,authored,PT8-M2-Q1,3,0.101,sat-2-m2-upper-q21,3,0.052,no,none
+sat-m-am-04-s22,authored,PT9-M1-Q5,5,0.747,sat-4-m2-lower-q13,6,0.781,yes,theme only
+sat-m-am-04-s23,authored,PT5-M2-Q4,5,0.628,sat-3-m2-upper-q13,5,0.538,yes,theme only
+sat-m-am-04-s24,authored,PT4-M2-Q3,5,0.408,sat-4-m2-lower-q22,6,0.540,yes,theme only
+sat-m-am-04-s25,authored,PT6-M2-Q14,3,0.401,sat-5-m2-upper-q03,8,0.082,no,none
+sat-m-am-04-s26,authored,PT5-M2-Q6,6,0.175,sat-1-m1-q01,7,0.128,yes,none
+sat-m-am-04-s27,authored,PT5-M1-Q11,7,0.281,sat-5-m2-lower-q15,6,0.024,yes,none
+sat-m-am-04-s28,authored,PT7-M1-Q2,3,0.257,sat-2-m2-upper-q03,8,0.135,no,none
+sat-m-am-04-s29,authored,PT9-M2-Q21,10,0.222,sat-1-m2-upper-q22,5,0.346,yes,theme only
+sat-m-am-04-s30,authored,PT11-M1-Q21,9,0.650,sat-1-m2-lower-q18,5,0.556,yes,theme only
+sat-m-am-04-t1e-012,variant,AF-S10,5,0.502,sat-4-m2-lower-q13,5,0.522,yes,theme only
+sat-m-am-04-t1e-014,variant,PT10-M2-Q17,5,0.613,sat-4-m2-lower-q13,5,0.565,yes,theme only
+sat-m-am-04-t1e-030,variant,PT8-M1-Q4,5,0.476,sat-4-m2-lower-q13,7,0.514,yes,theme only
+sat-m-am-04-t1e-034,variant,PT8-M1-Q4,5,0.676,sat-4-m2-lower-q01,5,0.812,yes,theme only
+sat-m-am-04-t1e-036,variant,PT6-M2-Q8,5,0.692,sat-4-m2-lower-q13,5,0.671,yes,theme only
+sat-m-am-04-t1h-001,variant,PT9-M2-Q13,2,0.192,sat-2-m1-q17,3,0.430,no,none
+sat-m-am-04-t1h-005,variant,PT9-M2-Q27,8,0.284,sat-2-m1-q17,3,0.333,no,none
+sat-m-am-04-t1h-007,variant,PT9-M2-Q27,8,0.285,sat-2-m1-q17,3,0.334,no,none
+sat-m-am-04-t1h-010,variant,PT10-M2-Q12,5,0.087,sat-2-m1-q17,3,0.446,no,none
+sat-m-am-04-t1h-028,variant,PT9-M2-Q27,8,0.283,sat-2-m1-q17,3,0.331,no,none
+sat-m-am-04-t1m-021,variant,PT9-M1-Q5,4,0.354,sat-4-m2-lower-q13,2,0.446,no,none
+sat-m-am-04-t1m-028,variant,PT8-M1-Q8,5,0.403,sat-2-m2-upper-q07,6,0.570,yes,theme only
+sat-m-am-04-t1m-036,variant,PT11-M1-Q20,11,0.081,sat-2-m1-q17,6,0.525,yes,theme only
+sat-m-am-04-t1m-037,variant,PT8-M1-Q10,3,0.178,sat-1-m2-upper-q18,6,0.746,yes,theme only
+sat-m-am-04-t1m-039,variant,PT8-M1-Q4,5,0.419,sat-2-m1-q08,3,0.405,no,none
+sat-m-am-04-t2e-006,variant,PT6-M2-Q8,5,0.603,sat-4-m1-q02,5,0.703,yes,theme only
+sat-m-am-04-t2e-007,variant,PT10-M2-Q17,7,0.571,sat-4-m2-lower-q13,5,0.383,yes,theme only
+sat-m-am-04-t2e-012,variant,PT6-M2-Q8,5,0.731,sat-3-m1-q15,5,0.715,yes,theme only
+sat-m-am-04-t2e-022,variant,PT6-M2-Q8,5,0.630,sat-4-m2-lower-q13,7,0.682,yes,mock spoiler
+sat-m-am-04-t2e-025,variant,PT8-M1-Q4,5,0.586,sat-4-m2-lower-q13,5,0.437,yes,theme only
+sat-m-am-04-t2e-040,variant,PT6-M2-Q8,5,0.743,sat-4-m1-q02,5,0.709,yes,theme only
+sat-m-am-04-t2h-002,variant,PT8-M1-Q15,11,0.095,sat-4-m2-lower-q13,4,0.175,yes,theme only
+sat-m-am-04-t2h-010,variant,PT8-M1-Q15,11,0.130,sat-4-m2-lower-q13,3,0.195,yes,theme only
+sat-m-am-04-t2h-021,variant,PT8-M1-Q15,11,0.092,sat-4-m2-lower-q13,3,0.216,yes,theme only
+sat-m-am-04-t2h-022,variant,PT10-M1-Q18,12,0.183,sat-5-m2-upper-q18,11,0.193,yes,theme only
+sat-m-am-04-t2h-025,variant,PT8-M1-Q15,11,0.172,sat-4-m2-lower-q13,3,0.259,yes,theme only
+sat-m-am-04-t2m-001,variant,PT10-M2-Q17,5,0.378,sat-4-m2-lower-q13,5,0.416,yes,theme only
+sat-m-am-04-t2m-005,variant,AF-S10,6,0.746,sat-4-m2-lower-q13,5,0.612,yes,theme only
+sat-m-am-04-t2m-015,variant,PT10-M2-Q5,4,0.469,sat-2-m1-q08,2,0.199,no,none
+sat-m-am-04-t2m-021,variant,AF-S10,5,0.534,sat-4-m2-lower-q13,7,0.528,yes,theme only
+sat-m-am-04-t2m-030,variant,PT6-M2-Q8,5,0.556,sat-4-m2-lower-q13,5,0.590,yes,theme only
+sat-m-gt-01#key-1,sheet-text,PT4-M1-Q22,3,0.178,sat-4-m1-q04,2,0.123,no,none
+sat-m-gt-01#key-2,sheet-text,PT5-M2-Q14,1,0.065,sat-2-m2-lower-q20,2,0.068,no,none
+sat-m-gt-01#more-1,worked-example,PT10-M2-Q25,2,0.195,sat-3-m1-q04,3,0.009,no,none
+sat-m-gt-01#more-2,worked-example,PT11-M1-Q23,2,0.112,sat-2-m2-lower-q08,2,0.125,no,none
+sat-m-gt-01#more-3,worked-example,PT8-M2-Q22,5,0.271,sat-5-m2-lower-q05,2,0.218,no,none
+sat-m-gt-01#more-4,worked-example,PT5-M2-Q14,3,0.202,sat-2-m2-lower-q20,4,0.282,no,none
+sat-m-gt-01#more-5,worked-example,PT5-M2-Q18,2,0.134,sat-5-m2-lower-q03,2,0.043,no,none
+sat-m-gt-01#trap-missing-part,sheet-text,PT5-M1-Q27,2,0.054,sat-3-m2-lower-q18,1,0.000,no,none
+sat-m-gt-01#trap-radius-diameter,sheet-text,PT10-M2-Q20,2,0.172,sat-3-m2-upper-q09,2,0.154,no,none
+sat-m-gt-01#trap-wrong-measure,sheet-text,PT4-M1-Q22,2,0.155,sat-3-m2-upper-q14,1,0.117,no,none
+sat-m-gt-01#trap-wrong-scaling,sheet-text,PT10-M2-Q11,1,0.137,sat-2-m2-upper-q09,2,0.000,yes,none
+sat-m-gt-01#worked-1,worked-example,PT6-M2-Q6,3,0.155,sat-3-m2-lower-q14,6,0.073,no,none
+sat-m-gt-01-s01,authored,PT7-M1-Q10,3,0.062,sat-2-m2-upper-q14,4,0.061,yes,theme only
+sat-m-gt-01-s02,authored,PT10-M1-Q22,7,0.172,sat-1-m2-lower-q03,3,0.109,no,none
+sat-m-gt-01-s03,authored,PT9-M1-Q25,2,0.321,sat-1-m2-lower-q03,3,0.068,no,none
+sat-m-gt-01-s04,authored,PT5-M1-Q15,3,0.186,sat-1-m2-lower-q03,2,0.091,no,none
+sat-m-gt-01-s05,authored,PT8-M2-Q7,3,0.041,sat-3-m2-upper-q13,2,0.038,no,none
+sat-m-gt-01-s06,authored,PT8-M2-Q22,5,0.153,sat-1-m1-q21,2,0.007,yes,theme only
+sat-m-gt-01-s07,authored,PT8-M2-Q9,2,0.253,sat-1-m1-q06,5,0.216,no,none
+sat-m-gt-01-s08,authored,PT6-M2-Q14,3,0.439,sat-1-m1-q06,4,0.216,no,none
+sat-m-gt-01-s09,authored,PT9-M1-Q1,5,0.267,sat-1-m2-lower-q14,9,0.602,yes,theme only
+sat-m-gt-01-s10,authored,PT11-M2-Q12,2,0.097,sat-4-m1-q04,10,0.408,yes,theme only
+sat-m-gt-01-s11,authored,PT5-M1-Q23,4,0.172,sat-3-m2-upper-q14,3,0.162,yes,theme only
+sat-m-gt-01-s12,authored,PT10-M2-Q1,2,0.247,sat-2-m2-lower-q19,2,0.024,yes,none
+sat-m-gt-01-s13,authored,PT10-M2-Q26,2,0.112,sat-4-m2-lower-q09,2,0.289,no,none
+sat-m-gt-01-s14,authored,PT6-M2-Q16,3,0.258,sat-2-m2-lower-q20,2,0.122,no,none
+sat-m-gt-01-s15,authored,PT11-M1-Q20,3,0.195,sat-5-m2-lower-q03,9,0.201,yes,none
+sat-m-gt-01-s16,authored,PT7-M1-Q23,2,0.110,sat-1-m2-upper-q20,4,0.228,no,none
+sat-m-gt-01-s17,authored,PT4-M1-Q22,10,0.295,sat-5-m2-upper-q07,3,0.104,yes,none
+sat-m-gt-01-s18,authored,PT5-M1-Q16,3,0.078,sat-2-m1-q09,3,0.032,no,none
+sat-m-gt-01-s19,authored,PT5-M1-Q23,4,0.371,sat-3-m2-upper-q14,7,0.277,yes,theme only
+sat-m-gt-01-s20,authored,PT11-M1-Q20,6,0.091,sat-2-m2-upper-q07,6,0.020,no,none
+sat-m-gt-01-s21,authored,PT5-M1-Q15,4,0.172,sat-1-m2-lower-q15,2,0.198,no,none
+sat-m-gt-01-s22,authored,PT8-M2-Q22,5,0.152,sat-4-m2-lower-q09,2,0.053,no,none
+sat-m-gt-01-s23,authored,PT6-M2-Q16,10,0.170,sat-4-m2-lower-q09,3,0.288,yes,none
+sat-m-gt-01-s24,authored,PT10-M2-Q4,3,0.602,sat-1-m2-upper-q03,6,0.171,yes,theme only
+sat-m-gt-01-s25,authored,PT9-M2-Q25,2,0.197,sat-2-m2-lower-q14,7,0.337,yes,none
+sat-m-gt-01-s26,authored,PT7-M1-Q10,2,0.084,sat-1-m2-lower-q04,2,0.016,no,none
+sat-m-gt-01-s27,authored,PT5-M1-Q23,5,0.220,sat-2-m2-upper-q20,3,0.198,no,none
+sat-m-gt-01-s28,authored,PT9-M2-Q12,2,0.181,sat-1-m2-lower-q12,5,0.003,no,none
+sat-m-gt-01-s29,authored,PT6-M1-Q14,5,0.123,sat-4-m2-lower-q14,9,0.293,yes,none
+sat-m-gt-01-s30,authored,PT6-M2-Q14,4,0.329,sat-4-m2-lower-q09,3,0.188,no,none
+sat-m-gt-01-s31,authored,PT6-M2-Q16,6,0.163,sat-3-m1-q11,3,0.169,no,none
+sat-m-gt-01-t1e-001,variant,PT8-M2-Q18,1,0.082,sat-4-m2-lower-q09,6,0.334,no,none
+sat-m-gt-01-t1e-016,variant,PT6-M1-Q14,5,0.167,sat-5-m2-upper-q03,3,0.170,no,none
+sat-m-gt-01-t1e-026,variant,PT7-M2-Q9,1,0.251,sat-3-m2-lower-q12,2,0.313,no,none
+sat-m-gt-01-t1e-031,variant,PT10-M1-Q22,4,0.181,sat-4-m2-upper-q09,6,0.121,no,none
+sat-m-gt-01-t1e-037,variant,PT5-M1-Q21,2,0.118,sat-4-m2-upper-q09,6,0.121,no,none
+sat-m-gt-01-t1h-004,variant,PT6-M2-Q16,6,0.185,sat-4-m1-q04,6,0.088,no,none
+sat-m-gt-01-t1h-015,variant,PT5-M1-Q15,5,0.242,sat-2-m2-lower-q20,5,0.208,no,none
+sat-m-gt-01-t1h-016,variant,PT6-M1-Q14,6,0.049,sat-4-m1-q04,6,0.071,no,none
+sat-m-gt-01-t1h-021,variant,PT6-M1-Q14,6,0.049,sat-3-m2-upper-q09,6,0.063,no,none
+sat-m-gt-01-t1h-038,variant,PT6-M2-Q16,4,0.277,sat-2-m2-lower-q20,5,0.224,no,none
+sat-m-gt-01-t1m-005,variant,PT4-M1-Q18,2,0.180,sat-4-m2-lower-q04,2,0.215,no,none
+sat-m-gt-01-t1m-009,variant,PT9-M2-Q7,2,0.136,sat-4-m2-lower-q09,3,0.300,no,none
+sat-m-gt-01-t1m-015,variant,PT5-M2-Q1,2,0.147,sat-1-m2-lower-q09,2,0.095,no,none
+sat-m-gt-01-t1m-017,variant,PT5-M2-Q18,3,0.132,sat-4-m2-lower-q09,3,0.213,no,none
+sat-m-gt-01-t1m-034,variant,PT5-M1-Q25,2,0.198,sat-4-m2-lower-q03,2,0.250,no,none
+sat-m-gt-01-t2e-006,variant,PT9-M1-Q1,3,0.254,sat-2-m2-lower-q20,2,0.256,no,none
+sat-m-gt-01-t2e-012,variant,PT5-M1-Q23,4,0.285,sat-3-m2-upper-q14,6,0.063,no,none
+sat-m-gt-01-t2e-023,variant,PT5-M1-Q15,4,0.260,sat-2-m1-q17,6,0.000,yes,theme only
+sat-m-gt-01-t2e-027,variant,PT10-M2-Q4,3,0.371,sat-3-m2-upper-q14,6,0.054,no,none
+sat-m-gt-01-t2e-029,variant,PT5-M1-Q23,4,0.272,sat-3-m2-upper-q14,6,0.055,no,none
+sat-m-gt-01-t2h-002,variant,PT6-M2-Q16,5,0.123,sat-4-m1-q06,2,0.145,no,none
+sat-m-gt-01-t2h-015,variant,PT8-M2-Q22,5,0.185,sat-5-m2-lower-q05,3,0.043,no,none
+sat-m-gt-01-t2h-020,variant,PT6-M2-Q16,5,0.121,sat-3-m2-lower-q02,2,0.074,yes,none
+sat-m-gt-01-t2h-033,variant,PT7-M1-Q7,2,0.059,sat-5-m2-lower-q19,2,0.020,yes,none
+sat-m-gt-01-t2h-037,variant,PT8-M2-Q22,5,0.188,sat-5-m2-lower-q05,3,0.044,no,none
+sat-m-gt-01-t2m-011,variant,PT6-M1-Q18,3,0.413,sat-4-m2-upper-q01,2,0.407,no,none
+sat-m-gt-01-t2m-023,variant,PT5-M1-Q15,4,0.146,sat-5-m2-lower-q10,2,0.285,no,none
+sat-m-gt-01-t2m-026,variant,PT5-M1-Q15,4,0.225,sat-4-m2-lower-q03,2,0.118,no,none
+sat-m-gt-01-t2m-037,variant,PT5-M2-Q14,3,0.466,sat-1-m1-q06,5,0.243,no,none
+sat-m-gt-01-t2m-038,variant,PT5-M1-Q15,5,0.352,sat-5-m2-upper-q10,2,0.314,yes,theme only
+sat-m-gt-02#key-1,sheet-text,PT7-M2-Q21,2,0.424,sat-4-m1-q11,3,0.298,yes,theme only
+sat-m-gt-02#key-2,sheet-text,PT4-M1-Q9,2,0.139,sat-4-m1-q11,2,0.217,no,none
+sat-m-gt-02#more-1,worked-example,PT9-M2-Q6,3,0.027,sat-1-m2-lower-q09,9,0.187,yes,none
+sat-m-gt-02#more-2,worked-example,PT7-M2-Q14,8,0.313,sat-1-m1-q12,9,0.615,yes,theme only
+sat-m-gt-02#more-3,worked-example,PT9-M1-Q1,3,0.403,sat-3-m1-q18,2,0.192,no,none
+sat-m-gt-02#more-4,worked-example,PT10-M1-Q9,4,0.129,sat-3-m2-lower-q20,9,0.376,yes,theme only
+sat-m-gt-02#trap-equal-or-supplementary,sheet-text,PT11-M1-Q24,2,0.207,sat-1-m1-q12,4,0.089,no,none
+sat-m-gt-02#trap-scale-misused,sheet-text,PT10-M2-Q11,2,0.190,sat-2-m2-upper-q09,1,0.021,no,none
+sat-m-gt-02#trap-stops-early,sheet-text,PT7-M1-Q9,1,0.071,sat-4-m1-q11,2,0.046,no,none
+sat-m-gt-02#trap-wrong-pair,sheet-text,PT8-M1-Q9,1,0.096,sat-2-m2-upper-q07,1,0.000,no,none
+sat-m-gt-02#worked-1,worked-example,PT7-M2-Q14,4,0.436,sat-3-m2-lower-q20,4,0.468,no,none
+sat-m-gt-02#worked-2,worked-example,PT9-M2-Q4,3,0.168,sat-4-m1-q04,6,0.075,no,none
+sat-m-gt-02-s01,authored,PT4-M2-Q16,9,0.193,sat-2-m1-q19,3,0.123,yes,none
+sat-m-gt-02-s02,authored,PT6-M1-Q27,7,0.466,sat-1-m2-upper-q14,5,0.392,yes,theme only
+sat-m-gt-02-s03,authored,PT10-M1-Q24,5,0.428,sat-1-m1-q12,2,0.278,no,none
+sat-m-gt-02-s04,authored,PT7-M2-Q14,8,0.204,sat-1-m2-upper-q14,3,0.424,yes,theme only
+sat-m-gt-02-s05,authored,PT6-M1-Q27,5,0.209,sat-1-m1-q19,3,0.263,no,none
+sat-m-gt-02-s06,authored,PT10-M1-Q24,6,0.203,sat-3-m1-q12,2,0.121,no,none
+sat-m-gt-02-s07,authored,PT9-M1-Q1,6,0.543,sat-4-m2-lower-q17,4,0.121,yes,none
+sat-m-gt-02-s08,authored,PT6-M1-Q27,4,0.303,sat-5-m2-upper-q14,7,0.263,yes,theme only
+sat-m-gt-02-s09,authored,PT11-M1-Q24,6,0.124,sat-3-m2-lower-q20,6,0.072,no,none
+sat-m-gt-02-s10,authored,PT6-M2-Q2,4,0.233,sat-1-m1-q12,7,0.253,no,none
+sat-m-gt-02-s11,authored,PT5-M2-Q6,2,0.421,sat-3-m2-upper-q08,2,0.407,no,none
+sat-m-gt-02-s12,authored,PT11-M2-Q13,2,0.480,sat-1-m1-q12,2,0.206,no,none
+sat-m-gt-02-s13,authored,PT6-M1-Q27,3,0.239,sat-5-m2-upper-q14,9,0.453,yes,none
+sat-m-gt-02-s14,authored,AF-S17,4,0.502,sat-3-m1-q15,2,0.111,yes,theme only
+sat-m-gt-02-s15,authored,PT4-M1-Q20,8,0.293,sat-1-m2-lower-q09,7,0.332,no,none
+sat-m-gt-02-s16,authored,PT9-M2-Q6,6,0.199,sat-5-m2-upper-q03,7,0.172,no,none
+sat-m-gt-02-s17,authored,PT11-M2-Q12,3,0.331,sat-4-m2-lower-q14,6,0.278,yes,theme only
+sat-m-gt-02-s18,authored,PT11-M2-Q13,6,0.000,sat-2-m2-lower-q15,6,0.000,yes,none
+sat-m-gt-02-s19,authored,PT6-M1-Q27,5,0.395,sat-2-m1-q19,15,0.532,yes,theme only
+sat-m-gt-02-s20,authored,PT11-M1-Q18,2,0.322,sat-1-m2-lower-q09,2,0.123,no,none
+sat-m-gt-02-s21,authored,PT6-M1-Q27,3,0.197,sat-1-m1-q19,5,0.482,yes,none
+sat-m-gt-02-s22,authored,PT7-M2-Q14,8,0.248,sat-1-m1-q12,8,0.477,yes,theme only
+sat-m-gt-02-s23,authored,PT10-M1-Q9,5,0.094,sat-3-m2-lower-q20,3,0.210,yes,theme only
+sat-m-gt-02-s24,authored,PT9-M2-Q6,3,0.287,sat-5-m1-q07,2,0.339,yes,theme only
+sat-m-gt-02-s25,authored,PT9-M1-Q13,6,0.042,sat-2-m2-upper-q03,9,0.429,yes,none
+sat-m-gt-02-s26,authored,AF-S17,3,0.197,sat-1-m2-lower-q10,2,0.047,no,none
+sat-m-gt-02-s27,authored,PT6-M1-Q27,3,0.233,sat-5-m2-lower-q03,10,0.342,yes,none
+sat-m-gt-02-s28,authored,PT7-M2-Q14,8,0.227,sat-1-m1-q12,8,0.373,no,none
+sat-m-gt-02-s29,authored,PT5-M2-Q16,6,0.113,sat-4-m2-upper-q14,4,0.224,yes,theme only
+sat-m-gt-02-s30,authored,PT6-M1-Q27,5,0.387,sat-1-m2-upper-q09,5,0.319,no,none
+sat-m-gt-02-s31,authored,PT10-M1-Q24,5,0.424,sat-1-m1-q12,3,0.197,no,none
+sat-m-gt-02-t1e-001,variant,PT9-M2-Q6,6,0.132,sat-1-m1-q12,4,0.118,yes,theme only
+sat-m-gt-02-t1e-008,variant,PT8-M1-Q19,5,0.192,sat-1-m1-q12,4,0.120,yes,theme only
+sat-m-gt-02-t1e-016,variant,PT4-M1-Q9,6,0.273,sat-1-m1-q12,8,0.489,yes,theme only
+sat-m-gt-02-t1e-021,variant,PT11-M1-Q24,4,0.276,sat-1-m1-q12,4,0.128,no,none
+sat-m-gt-02-t1e-038,variant,PT5-M2-Q16,6,0.252,sat-1-m1-q12,8,0.462,yes,theme only
+sat-m-gt-02-t1h-003,variant,PT7-M2-Q14,8,0.301,sat-1-m2-upper-q14,6,0.427,no,none
+sat-m-gt-02-t1h-004,variant,PT7-M2-Q14,8,0.299,sat-1-m2-upper-q14,6,0.425,no,none
+sat-m-gt-02-t1h-009,variant,PT7-M2-Q14,8,0.294,sat-1-m2-upper-q14,6,0.417,no,none
+sat-m-gt-02-t1h-024,variant,PT7-M2-Q14,8,0.299,sat-1-m2-upper-q14,6,0.449,yes,none
+sat-m-gt-02-t1h-038,variant,PT7-M2-Q14,8,0.306,sat-1-m2-upper-q14,6,0.458,yes,none
+sat-m-gt-02-t1m-002,variant,PT7-M2-Q21,5,0.474,sat-1-m2-lower-q09,5,0.355,yes,theme only
+sat-m-gt-02-t1m-003,variant,PT6-M2-Q2,5,0.124,sat-3-m2-lower-q20,12,0.557,yes,theme only
+sat-m-gt-02-t1m-008,variant,PT8-M1-Q19,4,0.422,sat-1-m1-q12,7,0.666,yes,theme only
+sat-m-gt-02-t1m-020,variant,PT8-M1-Q19,4,0.404,sat-1-m1-q12,7,0.618,yes,theme only
+sat-m-gt-02-t1m-033,variant,PT7-M2-Q21,5,0.593,sat-1-m2-lower-q09,5,0.379,yes,theme only
+sat-m-gt-02-t2e-016,variant,PT10-M1-Q24,3,0.361,sat-1-m2-upper-q09,18,0.621,yes,theme only
+sat-m-gt-02-t2e-022,variant,PT10-M1-Q24,3,0.351,sat-1-m2-upper-q09,18,0.604,yes,theme only
+sat-m-gt-02-t2e-028,variant,PT10-M1-Q24,3,0.362,sat-1-m2-upper-q09,18,0.623,yes,theme only
+sat-m-gt-02-t2e-033,variant,PT10-M1-Q9,5,0.319,sat-1-m2-upper-q09,18,0.494,yes,theme only
+sat-m-gt-02-t2e-040,variant,PT10-M1-Q9,5,0.265,sat-1-m2-upper-q09,18,0.471,yes,theme only
+sat-m-gt-02-t2h-009,variant,PT10-M1-Q24,3,0.355,sat-1-m2-upper-q09,18,0.775,yes,theme only
+sat-m-gt-02-t2h-016,variant,PT6-M1-Q27,7,0.448,sat-1-m2-upper-q14,5,0.359,yes,none
+sat-m-gt-02-t2h-020,variant,PT11-M2-Q13,3,0.368,sat-1-m2-upper-q09,18,0.684,yes,theme only
+sat-m-gt-02-t2h-024,variant,PT11-M2-Q13,3,0.386,sat-1-m2-upper-q09,18,0.717,yes,theme only
+sat-m-gt-02-t2h-034,variant,PT11-M2-Q13,3,0.398,sat-1-m2-upper-q09,18,0.739,yes,theme only
+sat-m-gt-02-t2m-003,variant,PT6-M1-Q27,7,0.328,sat-5-m2-upper-q14,2,0.212,no,none
+sat-m-gt-02-t2m-009,variant,PT6-M1-Q27,7,0.284,sat-1-m2-upper-q09,4,0.234,no,none
+sat-m-gt-02-t2m-017,variant,PT6-M1-Q27,7,0.332,sat-1-m2-upper-q14,5,0.274,no,none
+sat-m-gt-02-t2m-022,variant,PT9-M1-Q1,4,0.332,sat-1-m2-upper-q09,5,0.382,no,none
+sat-m-gt-02-t2m-028,variant,PT6-M1-Q27,7,0.444,sat-5-m2-upper-q14,3,0.204,no,none
+sat-m-gt-03#key-1,sheet-text,PT6-M1-Q24,3,0.014,sat-5-m1-q12,3,0.218,yes,theme only
+sat-m-gt-03#key-2,sheet-text,PT10-M2-Q15,5,0.183,sat-2-m1-q04,7,0.145,no,none
+sat-m-gt-03#more-1,worked-example,PT9-M2-Q24,4,0.266,sat-1-m2-upper-q18,3,0.433,yes,none
+sat-m-gt-03#more-2,worked-example,PT9-M1-Q15,8,0.246,sat-2-m2-upper-q09,4,0.280,no,none
+sat-m-gt-03#more-3,worked-example,PT10-M1-Q4,3,0.051,sat-4-m2-lower-q20,3,0.460,no,none
+sat-m-gt-03#more-4,worked-example,PT11-M2-Q18,2,0.283,sat-1-m2-upper-q18,3,0.408,no,none
+sat-m-gt-03#more-5,worked-example,PT9-M1-Q1,8,0.411,sat-1-m2-upper-q18,3,0.447,yes,none
+sat-m-gt-03#trap-pythagoras-slip,sheet-text,PT10-M1-Q21,2,0.053,sat-2-m2-lower-q09,2,0.049,no,none
+sat-m-gt-03#trap-ratio-mixed,sheet-text,PT6-M1-Q24,2,0.075,sat-2-m2-upper-q09,2,0.190,no,none
+sat-m-gt-03#trap-special-mixed,sheet-text,PT11-M2-Q13,2,0.162,sat-2-m2-upper-q01,2,0.133,no,none
+sat-m-gt-03#trap-wrong-quantity,sheet-text,PT5-M2-Q22,2,0.114,sat-5-m2-upper-q03,2,0.058,no,none
+sat-m-gt-03#worked-1,worked-example,PT6-M1-Q24,3,0.074,sat-5-m1-q12,6,0.241,yes,theme only
+sat-m-gt-03-s01,authored,PT7-M1-Q22,4,0.257,sat-2-m1-q04,6,0.351,yes,theme only
+sat-m-gt-03-s02,authored,PT6-M2-Q22,5,0.324,sat-5-m2-upper-q14,3,0.473,yes,theme only
+sat-m-gt-03-s03,authored,PT6-M2-Q22,5,0.378,sat-3-m2-upper-q03,3,0.353,yes,theme only
+sat-m-gt-03-s04,authored,PT9-M1-Q16,2,0.167,sat-4-m2-lower-q04,5,0.395,no,none
+sat-m-gt-03-s05,authored,PT7-M1-Q22,7,0.215,sat-1-m2-lower-q21,2,0.039,no,none
+sat-m-gt-03-s06,authored,PT9-M1-Q1,3,0.521,sat-5-m2-upper-q03,5,0.093,yes,theme only
+sat-m-gt-03-s07,authored,PT7-M1-Q10,3,0.093,sat-3-m2-upper-q01,3,0.054,no,none
+sat-m-gt-03-s08,authored,PT9-M1-Q1,5,0.419,sat-2-m2-lower-q09,3,0.351,yes,theme only
+sat-m-gt-03-s09,authored,PT8-M2-Q12,4,0.073,sat-5-m1-q12,5,0.283,yes,none
+sat-m-gt-03-s10,authored,PT4-M1-Q12,2,0.431,sat-2-m2-upper-q16,2,0.218,no,none
+sat-m-gt-03-s11,authored,PT10-M2-Q20,3,0.083,sat-1-m2-upper-q01,3,0.286,no,none
+sat-m-gt-03-s12,authored,PT9-M1-Q17,2,0.104,sat-4-m1-q02,1,0.116,yes,none
+sat-m-gt-03-s13,authored,PT9-M1-Q1,7,0.259,sat-4-m1-q11,4,0.238,no,none
+sat-m-gt-03-s14,authored,PT11-M2-Q13,3,0.345,sat-5-m1-q12,6,0.378,no,none
+sat-m-gt-03-s15,authored,PT9-M2-Q24,4,0.211,sat-2-m2-lower-q09,4,0.263,no,none
+sat-m-gt-03-s16,authored,PT10-M2-Q15,3,0.341,sat-1-m1-q12,9,0.542,yes,none
+sat-m-gt-03-s17,authored,PT7-M1-Q14,3,0.087,sat-1-m1-q19,10,0.568,yes,theme only
+sat-m-gt-03-s18,authored,PT9-M1-Q14,2,0.037,sat-2-m1-q03,2,0.030,no,none
+sat-m-gt-03-s19,authored,PT11-M2-Q22,2,0.019,sat-1-m2-lower-q10,2,0.060,no,none
+sat-m-gt-03-s20,authored,PT7-M1-Q13,3,0.230,sat-3-m1-q04,2,0.038,yes,none
+sat-m-gt-03-s21,authored,PT6-M1-Q24,6,0.000,sat-2-m1-q12,2,0.204,no,none
+sat-m-gt-03-s22,authored,PT6-M1-Q24,6,0.296,sat-5-m1-q12,7,0.515,yes,theme only
+sat-m-gt-03-s23,authored,PT6-M1-Q27,5,0.429,sat-1-m1-q19,9,0.628,yes,theme only
+sat-m-gt-03-s24,authored,PT9-M2-Q4,3,0.098,sat-1-m2-lower-q14,6,0.328,no,none
+sat-m-gt-03-s25,authored,PT6-M2-Q16,4,0.293,sat-2-m2-lower-q20,3,0.216,no,none
+sat-m-gt-03-s26,authored,PT4-M1-Q22,7,0.304,sat-3-m2-lower-q14,7,0.243,yes,theme only
+sat-m-gt-03-s27,authored,PT6-M1-Q14,6,0.397,sat-5-m2-lower-q03,6,0.104,no,none
+sat-m-gt-03-s28,authored,PT8-M1-Q16,3,0.191,sat-5-m2-upper-q16,2,0.049,no,none
+sat-m-gt-03-s29,authored,PT7-M1-Q22,7,0.177,sat-1-m2-lower-q16,2,0.072,yes,none
+sat-m-gt-03-s30,authored,PT9-M2-Q4,3,0.117,sat-5-m2-upper-q14,9,0.545,yes,theme only
+sat-m-gt-03-s31,authored,PT6-M2-Q22,5,0.216,sat-5-m2-upper-q14,6,0.615,yes,theme only
+sat-m-gt-03-t1e-005,variant,AF-S18,7,0.014,sat-1-m2-lower-q06,3,0.270,no,none
+sat-m-gt-03-t1e-006,variant,PT9-M1-Q15,8,0.484,sat-2-m2-lower-q09,5,0.205,yes,theme only
+sat-m-gt-03-t1e-026,variant,PT8-M2-Q5,4,0.113,sat-2-m2-lower-q09,7,0.440,yes,theme only
+sat-m-gt-03-t1e-028,variant,PT8-M2-Q5,4,0.100,sat-2-m2-lower-q09,7,0.390,yes,mock spoiler
+sat-m-gt-03-t1e-029,variant,PT9-M1-Q15,8,0.451,sat-2-m2-upper-q09,3,0.353,yes,mock spoiler
+sat-m-gt-03-t1e-034,variant,PT8-M2-Q5,4,0.107,sat-2-m2-lower-q09,7,0.414,yes,theme only
+sat-m-gt-03-t1h-014,variant,PT10-M2-Q27,6,0.285,sat-1-m2-upper-q18,6,0.520,yes,none
+sat-m-gt-03-t1h-020,variant,PT4-M1-Q22,7,0.394,sat-3-m1-q19,2,0.233,no,none
+sat-m-gt-03-t1h-024,variant,PT5-M1-Q19,6,0.034,sat-1-m2-upper-q18,6,0.330,yes,none
+sat-m-gt-03-t1h-035,variant,PT10-M2-Q27,6,0.355,sat-1-m2-upper-q18,6,0.349,yes,none
+sat-m-gt-03-t1h-039,variant,PT4-M1-Q22,7,0.301,sat-2-m2-lower-q09,3,0.260,no,none
+sat-m-gt-03-t1m-006,variant,PT11-M2-Q13,5,0.170,sat-1-m2-upper-q18,3,0.435,yes,none
+sat-m-gt-03-t1m-013,variant,PT4-M1-Q22,5,0.194,sat-2-m2-lower-q09,6,0.183,no,none
+sat-m-gt-03-t1m-021,variant,PT6-M1-Q24,4,0.070,sat-2-m2-lower-q09,7,0.151,no,none
+sat-m-gt-03-t1m-031,variant,PT6-M1-Q24,4,0.062,sat-2-m2-lower-q09,6,0.152,no,none
+sat-m-gt-03-t1m-040,variant,PT10-M2-Q27,5,0.199,sat-1-m2-upper-q18,3,0.363,yes,theme only
+sat-m-gt-03-t2e-011,variant,PT6-M2-Q22,4,0.512,sat-1-m2-lower-q14,6,0.413,yes,theme only
+sat-m-gt-03-t2e-023,variant,PT6-M2-Q22,4,0.405,sat-1-m2-lower-q14,5,0.565,yes,theme only
+sat-m-gt-03-t2e-024,variant,PT6-M2-Q22,4,0.514,sat-1-m2-lower-q14,6,0.404,yes,theme only
+sat-m-gt-03-t2e-030,variant,PT6-M2-Q22,5,0.419,sat-3-m1-q19,3,0.452,yes,theme only
+sat-m-gt-03-t2e-039,variant,PT6-M2-Q22,5,0.363,sat-1-m1-q12,3,0.418,no,none
+sat-m-gt-03-t2h-004,variant,PT10-M1-Q24,3,0.322,sat-1-m2-upper-q09,12,0.459,yes,none
+sat-m-gt-03-t2h-017,variant,PT10-M2-Q15,5,0.365,sat-1-m1-q12,4,0.334,yes,none
+sat-m-gt-03-t2h-032,variant,PT6-M1-Q24,6,0.130,sat-1-m2-upper-q09,12,0.429,yes,none
+sat-m-gt-03-t2h-033,variant,PT6-M1-Q24,6,0.127,sat-1-m2-upper-q09,12,0.474,yes,none
+sat-m-gt-03-t2h-040,variant,PT10-M1-Q24,3,0.295,sat-1-m2-upper-q09,12,0.510,yes,none
+sat-m-gt-03-t2m-013,variant,PT9-M1-Q20,6,0.281,sat-3-m1-q19,3,0.542,yes,theme only
+sat-m-gt-03-t2m-023,variant,PT10-M1-Q9,3,0.316,sat-1-m2-upper-q09,12,0.404,yes,none
+sat-m-gt-03-t2m-024,variant,PT11-M2-Q13,6,0.000,sat-2-m2-lower-q15,6,0.000,yes,theme only
+sat-m-gt-03-t2m-025,variant,PT8-M2-Q12,5,0.084,sat-1-m2-lower-q14,6,0.508,yes,mock spoiler
+sat-m-gt-03-t2m-030,variant,PT11-M2-Q13,6,0.000,sat-2-m2-lower-q15,6,0.000,yes,theme only
+sat-m-gt-03-t2m-035,variant,PT4-M2-Q20,5,0.296,sat-1-m2-lower-q14,6,0.375,yes,theme only
+sat-m-gt-04#key-1,sheet-text,PT7-M1-Q15,8,0.191,sat-3-m1-q04,2,0.143,yes,theme only
+sat-m-gt-04#key-2,sheet-text,PT4-M1-Q20,3,0.212,sat-4-m2-upper-q03,2,0.136,no,none
+sat-m-gt-04#more-1,worked-example,PT6-M2-Q12,2,0.170,sat-3-m1-q04,2,0.229,yes,none
+sat-m-gt-04#more-2,worked-example,PT7-M1-Q15,2,0.311,sat-3-m2-upper-q09,6,0.082,no,none
+sat-m-gt-04#more-3,worked-example,PT5-M2-Q6,3,0.242,sat-1-m2-lower-q01,2,0.080,no,none
+sat-m-gt-04#more-4,worked-example,PT4-M1-Q20,3,0.309,sat-1-m2-lower-q20,3,0.227,no,none
+sat-m-gt-04#more-5,worked-example,PT11-M2-Q14,7,0.216,sat-5-m2-lower-q20,3,0.381,yes,theme only
+sat-m-gt-04#trap-angle-rule,sheet-text,PT8-M1-Q19,1,0.196,sat-4-m1-q11,2,0.251,no,none
+sat-m-gt-04#trap-circle-measure-mixed,sheet-text,AF-S19,2,0.374,sat-4-m2-upper-q03,2,0.073,yes,theme only
+sat-m-gt-04#trap-radius-mixed,sheet-text,PT10-M2-Q20,2,0.115,sat-3-m2-upper-q09,2,0.097,no,none
+sat-m-gt-04#trap-sign-flipped,sheet-text,PT6-M1-Q23,1,0.000,sat-1-m2-lower-q20,1,0.078,no,none
+sat-m-gt-04#worked-1,worked-example,PT7-M1-Q15,3,0.640,sat-1-m2-lower-q20,5,0.568,yes,theme only
+sat-m-gt-04-s01,authored,AF-S19,8,0.229,sat-4-m1-q19,10,0.263,yes,none
+sat-m-gt-04-s02,authored,PT9-M2-Q6,7,0.112,sat-5-m2-lower-q20,6,0.416,no,none
+sat-m-gt-04-s03,authored,PT5-M2-Q26,5,0.520,sat-1-m1-q07,5,0.507,yes,theme only
+sat-m-gt-04-s04,authored,PT5-M1-Q19,5,0.065,sat-1-m2-upper-q18,5,0.508,yes,none
+sat-m-gt-04-s05,authored,PT10-M2-Q20,7,0.648,sat-3-m2-upper-q09,3,0.532,yes,theme only
+sat-m-gt-04-s06,authored,PT11-M1-Q20,4,0.519,sat-1-m2-lower-q20,5,0.395,yes,theme only
+sat-m-gt-04-s07,authored,PT10-M1-Q23,4,0.459,sat-4-m2-lower-q22,3,0.412,no,none
+sat-m-gt-04-s08,authored,PT7-M2-Q13,6,0.182,sat-4-m2-upper-q03,4,0.160,no,none
+sat-m-gt-04-s09,authored,PT7-M2-Q13,6,0.290,sat-3-m1-q04,3,0.438,yes,theme only
+sat-m-gt-04-s10,authored,PT11-M2-Q14,7,0.137,sat-2-m2-lower-q14,7,0.443,yes,mock spoiler
+sat-m-gt-04-s11,authored,PT4-M1-Q20,5,0.378,sat-1-m1-q12,5,0.205,yes,theme only
+sat-m-gt-04-s12,authored,PT11-M1-Q20,4,0.456,sat-1-m2-lower-q20,5,0.300,yes,theme only
+sat-m-gt-04-s13,authored,AF-S19,12,0.311,sat-4-m1-q19,10,0.420,yes,none
+sat-m-gt-04-s14,authored,PT10-M2-Q27,6,0.092,sat-3-m1-q04,2,0.005,no,none
+sat-m-gt-04-s15,authored,PT10-M2-Q20,6,0.435,sat-1-m2-upper-q20,7,0.196,no,none
+sat-m-gt-04-s16,authored,PT10-M2-Q20,5,0.261,sat-2-m2-upper-q14,3,0.408,no,none
+sat-m-gt-04-s17,authored,PT9-M2-Q6,6,0.072,sat-4-m2-upper-q03,3,0.212,no,none
+sat-m-gt-04-s18,authored,PT9-M2-Q6,7,0.050,sat-5-m2-lower-q20,6,0.444,yes,theme only
+sat-m-gt-04-s19,authored,AF-S19,8,0.474,sat-4-m1-q19,10,0.355,yes,theme only
+sat-m-gt-04-s20,authored,PT10-M1-Q23,6,0.340,sat-1-m2-lower-q20,4,0.392,yes,theme only
+sat-m-gt-04-s21,authored,PT9-M2-Q24,7,0.234,sat-3-m1-q04,3,0.158,no,none
+sat-m-gt-04-s22,authored,PT4-M1-Q20,3,0.128,sat-4-m2-upper-q03,3,0.070,no,none
+sat-m-gt-04-s23,authored,PT9-M1-Q1,3,0.157,sat-5-m2-upper-q14,3,0.182,no,none
+sat-m-gt-04-s24,authored,PT7-M1-Q15,3,0.257,sat-2-m2-upper-q14,3,0.287,yes,mock spoiler
+sat-m-gt-04-s25,authored,PT4-M1-Q20,5,0.364,sat-4-m1-q19,10,0.280,yes,none
+sat-m-gt-04-s26,authored,PT5-M1-Q26,4,0.014,sat-2-m2-lower-q14,7,0.416,yes,theme only
+sat-m-gt-04-s27,authored,PT11-M1-Q20,4,0.175,sat-2-m2-lower-q14,6,0.229,no,none
+sat-m-gt-04-s28,authored,PT10-M1-Q23,4,0.482,sat-2-m2-lower-q14,5,0.190,yes,theme only
+sat-m-gt-04-s29,authored,AF-S19,12,0.356,sat-2-m2-upper-q14,6,0.490,yes,theme only
+sat-m-gt-04-s30,authored,PT11-M1-Q20,5,0.686,sat-1-m2-lower-q20,12,0.570,yes,theme only
+sat-m-gt-04-s31,authored,PT11-M2-Q14,4,0.298,sat-1-m2-lower-q20,4,0.407,no,none
+sat-m-gt-04-s32,authored,PT8-M1-Q19,2,0.192,sat-1-m2-upper-q18,2,0.450,no,none
+sat-m-gt-04-s33,authored,PT11-M2-Q14,4,0.683,sat-1-m2-lower-q20,5,0.363,yes,theme only
+sat-m-gt-04-s34,authored,PT8-M1-Q19,3,0.621,sat-2-m2-lower-q15,5,0.000,yes,theme only
+sat-m-gt-04-s35,authored,PT5-M1-Q26,4,0.119,sat-5-m2-upper-q07,2,0.164,no,none
+sat-m-gt-04-s36,authored,AF-S19,12,0.283,sat-2-m2-upper-q14,5,0.470,yes,theme only
+sat-m-gt-04-t1e-004,variant,PT11-M1-Q20,5,0.429,sat-5-m2-upper-q20,5,0.436,no,none
+sat-m-gt-04-t1e-014,variant,PT11-M2-Q14,7,0.501,sat-1-m2-lower-q20,4,0.509,yes,theme only
+sat-m-gt-04-t1e-017,variant,PT10-M2-Q20,4,0.638,sat-3-m2-upper-q09,3,0.450,yes,theme only
+sat-m-gt-04-t1e-019,variant,PT10-M2-Q20,4,0.569,sat-4-m2-lower-q03,4,0.305,yes,theme only
+sat-m-gt-04-t1e-027,variant,PT11-M1-Q20,5,0.501,sat-1-m2-lower-q20,4,0.459,yes,theme only
+sat-m-gt-04-t1h-005,variant,PT11-M2-Q14,7,0.420,sat-1-m2-lower-q20,4,0.445,yes,theme only
+sat-m-gt-04-t1h-017,variant,PT11-M2-Q14,7,0.488,sat-1-m2-lower-q20,4,0.495,yes,theme only
+sat-m-gt-04-t1h-019,variant,PT10-M2-Q20,4,0.606,sat-1-m2-upper-q20,7,0.332,yes,theme only
+sat-m-gt-04-t1h-022,variant,PT11-M2-Q14,7,0.562,sat-1-m2-lower-q20,10,0.722,yes,mock spoiler
+sat-m-gt-04-t1h-025,variant,PT11-M2-Q14,7,0.491,sat-1-m2-lower-q20,5,0.501,yes,theme only
+sat-m-gt-04-t1m-013,variant,PT11-M1-Q20,4,0.532,sat-1-m2-lower-q20,4,0.433,yes,theme only
+sat-m-gt-04-t1m-021,variant,PT11-M1-Q20,4,0.621,sat-1-m2-lower-q20,4,0.624,yes,theme only
+sat-m-gt-04-t1m-026,variant,PT11-M1-Q20,4,0.516,sat-1-m2-lower-q20,4,0.403,yes,theme only
+sat-m-gt-04-t1m-031,variant,PT11-M1-Q20,4,0.619,sat-1-m2-lower-q20,4,0.608,yes,theme only
+sat-m-gt-04-t1m-037,variant,PT11-M1-Q20,4,0.540,sat-1-m2-lower-q20,4,0.403,yes,theme only
+sat-m-gt-04-t2e-012,variant,PT8-M1-Q19,3,0.417,sat-5-m2-lower-q09,2,0.308,yes,theme only
+sat-m-gt-04-t2e-018,variant,PT8-M1-Q19,3,0.323,sat-5-m2-lower-q09,2,0.166,yes,none
+sat-m-gt-04-t2e-030,variant,PT8-M1-Q19,4,0.632,sat-1-m1-q12,3,0.557,yes,theme only
+sat-m-gt-04-t2e-036,variant,PT8-M1-Q19,3,0.345,sat-5-m2-lower-q09,2,0.177,yes,none
+sat-m-gt-04-t2e-037,variant,PT8-M1-Q19,4,0.629,sat-1-m1-q12,3,0.556,yes,theme only
+sat-m-gt-04-t2h-012,variant,AF-S19,3,0.398,sat-3-m1-q04,3,0.251,no,none
+sat-m-gt-04-t2h-016,variant,PT4-M1-Q20,7,0.287,sat-4-m2-upper-q03,3,0.221,no,none
+sat-m-gt-04-t2h-017,variant,PT4-M1-Q20,7,0.290,sat-4-m2-upper-q03,3,0.204,no,none
+sat-m-gt-04-t2h-019,variant,PT11-M2-Q14,7,0.264,sat-4-m2-upper-q03,4,0.220,no,none
+sat-m-gt-04-t2h-035,variant,PT4-M1-Q20,7,0.308,sat-4-m2-upper-q03,3,0.217,yes,theme only
+sat-m-gt-04-t2m-001,variant,PT7-M2-Q13,5,0.183,sat-4-m2-upper-q03,4,0.160,yes,theme only
+sat-m-gt-04-t2m-009,variant,PT7-M2-Q13,5,0.256,sat-4-m2-upper-q03,4,0.243,yes,theme only
+sat-m-gt-04-t2m-011,variant,AF-S19,4,0.504,sat-3-m1-q04,3,0.154,yes,theme only
+sat-m-gt-04-t2m-035,variant,AF-S19,4,0.463,sat-3-m1-q04,3,0.150,no,none
+sat-m-gt-04-t2m-038,variant,AF-S19,4,0.432,sat-4-m2-lower-q03,3,0.237,no,none
+sat-m-pda-01#key-1,sheet-text,PT9-M1-Q16,2,0.167,sat-2-m2-lower-q02,2,0.105,no,none
+sat-m-pda-01#key-2,sheet-text,PT9-M1-Q3,3,0.073,sat-1-m2-lower-q13,2,0.130,no,none
+sat-m-pda-01#more-1,worked-example,PT9-M1-Q1,2,0.086,sat-3-m1-q14,7,0.223,no,none
+sat-m-pda-01#more-2,worked-example,PT10-M1-Q5,2,0.236,sat-4-m2-lower-q04,1,0.109,no,none
+sat-m-pda-01#more-3,worked-example,PT9-M2-Q2,2,0.154,sat-3-m2-upper-q03,2,0.036,no,none
+sat-m-pda-01#more-4,worked-example,PT7-M2-Q5,2,0.065,sat-5-m1-q11,1,0.135,no,none
+sat-m-pda-01#trap-added-difference,sheet-text,PT5-M1-Q25,1,0.133,sat-2-m2-upper-q09,1,0.000,no,none
+sat-m-pda-01#trap-one-unit,sheet-text,PT5-M1-Q23,1,0.077,sat-1-m2-lower-q13,1,0.192,no,none
+sat-m-pda-01#trap-part-not-whole,sheet-text,PT9-M1-Q16,2,0.102,sat-5-m1-q17,1,0.137,no,none
+sat-m-pda-01#trap-wrong-way,sheet-text,PT8-M2-Q10,1,0.133,sat-5-m1-q16,2,0.088,no,none
+sat-m-pda-01#worked-1,worked-example,PT8-M2-Q7,2,0.072,sat-1-m2-lower-q08,2,0.131,no,none
+sat-m-pda-01#worked-2,worked-example,PT10-M2-Q1,4,0.240,sat-4-m2-lower-q09,6,0.139,no,none
+sat-m-pda-01-s01,authored,PT11-M1-Q3,2,0.086,sat-5-m2-upper-q03,2,0.033,no,none
+sat-m-pda-01-s02,authored,PT7-M1-Q20,4,0.113,sat-1-m1-q03,4,0.407,yes,theme only
+sat-m-pda-01-s03,authored,PT6-M2-Q12,2,0.122,sat-5-m2-upper-q08,2,0.074,no,none
+sat-m-pda-01-s04,authored,PT6-M1-Q14,6,0.171,sat-1-m2-lower-q03,4,0.318,no,none
+sat-m-pda-01-s05,authored,PT7-M2-Q4,3,0.125,sat-1-m2-upper-q19,2,0.130,no,none
+sat-m-pda-01-s06,authored,PT10-M2-Q1,4,0.156,sat-3-m2-upper-q05,2,0.155,no,none
+sat-m-pda-01-s07,authored,PT4-M1-Q17,3,0.106,sat-2-m1-q16,1,0.039,no,none
+sat-m-pda-01-s08,authored,PT10-M1-Q26,2,0.132,sat-3-m1-q14,6,0.213,no,none
+sat-m-pda-01-s09,authored,PT9-M2-Q10,2,0.028,sat-2-m2-lower-q19,2,0.075,no,none
+sat-m-pda-01-s10,authored,PT8-M2-Q22,6,0.068,sat-2-m2-lower-q20,3,0.114,no,none
+sat-m-pda-01-s11,authored,PT11-M2-Q11,6,0.016,sat-3-m2-upper-q12,2,0.174,no,none
+sat-m-pda-01-s12,authored,PT6-M2-Q16,6,0.042,sat-4-m1-q04,20,0.451,yes,none
+sat-m-pda-01-s13,authored,PT7-M2-Q26,3,0.151,sat-3-m2-lower-q12,2,0.160,no,none
+sat-m-pda-01-s14,authored,PT10-M1-Q3,4,0.109,sat-1-m2-upper-q06,3,0.159,yes,none
+sat-m-pda-01-s15,authored,PT8-M1-Q1,1,0.046,sat-1-m2-upper-q11,2,0.120,no,none
+sat-m-pda-01-s16,authored,AF-S06,5,0.020,sat-2-m2-lower-q02,2,0.046,yes,none
+sat-m-pda-01-s17,authored,PT9-M2-Q26,2,0.121,sat-1-m2-upper-q11,2,0.044,yes,none
+sat-m-pda-01-s18,authored,PT6-M2-Q24,2,0.102,sat-5-m1-q04,2,0.089,no,none
+sat-m-pda-01-s19,authored,PT11-M2-Q11,3,0.127,sat-4-m2-lower-q13,2,0.051,no,none
+sat-m-pda-01-s20,authored,PT10-M2-Q26,3,0.083,sat-1-m1-q16,2,0.068,no,none
+sat-m-pda-01-s21,authored,PT5-M2-Q18,2,0.303,sat-1-m2-lower-q06,4,0.113,yes,none
+sat-m-pda-01-s22,authored,PT7-M2-Q11,3,0.105,sat-2-m2-lower-q19,2,0.024,no,none
+sat-m-pda-01-s23,authored,PT8-M1-Q18,5,0.035,sat-2-m2-lower-q08,2,0.172,yes,none
+sat-m-pda-01-s24,authored,PT9-M2-Q23,3,0.370,sat-2-m2-lower-q06,1,0.203,yes,none
+sat-m-pda-01-s25,authored,AF-S16,5,0.160,sat-1-m2-upper-q11,5,0.106,no,none
+sat-m-pda-01-s26,authored,PT9-M2-Q19,1,0.052,sat-1-m2-lower-q19,1,0.021,no,none
+sat-m-pda-01-s27,authored,PT9-M1-Q18,3,0.234,sat-3-m2-upper-q12,3,0.205,no,none
+sat-m-pda-01-s28,authored,PT8-M2-Q1,2,0.049,sat-2-m2-upper-q22,2,0.093,no,none
+sat-m-pda-01-s29,authored,PT4-M1-Q2,2,0.074,sat-4-m1-q15,2,0.061,no,none
+sat-m-pda-01-s30,authored,PT10-M1-Q7,6,0.015,sat-4-m1-q13,2,0.069,no,none
+sat-m-pda-01-s31,authored,PT7-M1-Q5,5,0.118,sat-3-m2-upper-q12,3,0.109,no,none
+sat-m-pda-01-t1e-009,variant,PT11-M2-Q5,2,0.153,sat-5-m1-q12,2,0.075,yes,none
+sat-m-pda-01-t1e-016,variant,PT6-M1-Q12,2,0.102,sat-5-m2-lower-q20,2,0.106,no,none
+sat-m-pda-01-t1e-026,variant,PT10-M2-Q25,3,0.067,sat-1-m2-upper-q21,2,0.115,no,none
+sat-m-pda-01-t1e-032,variant,PT5-M1-Q9,5,0.072,sat-1-m1-q03,10,0.124,yes,none
+sat-m-pda-01-t1e-033,variant,PT11-M2-Q5,2,0.159,sat-5-m1-q12,2,0.091,no,none
+sat-m-pda-01-t1h-004,variant,PT9-M1-Q8,4,0.394,sat-2-m2-lower-q06,3,0.205,yes,none
+sat-m-pda-01-t1h-007,variant,PT9-M1-Q17,2,0.070,sat-2-m2-lower-q15,3,0.052,yes,none
+sat-m-pda-01-t1h-008,variant,PT6-M1-Q26,2,0.054,sat-1-m2-upper-q10,2,0.112,yes,none
+sat-m-pda-01-t1h-018,variant,PT9-M1-Q3,4,0.275,sat-1-m2-lower-q06,3,0.105,no,none
+sat-m-pda-01-t1h-033,variant,PT10-M2-Q17,2,0.105,sat-5-m2-lower-q19,3,0.021,no,none
+sat-m-pda-01-t1m-007,variant,PT6-M1-Q15,3,0.084,sat-3-m1-q14,4,0.528,yes,theme only
+sat-m-pda-01-t1m-019,variant,PT6-M1-Q15,3,0.090,sat-3-m1-q14,4,0.543,yes,theme only
+sat-m-pda-01-t1m-020,variant,PT8-M1-Q7,2,0.175,sat-1-m2-upper-q11,5,0.069,no,none
+sat-m-pda-01-t1m-029,variant,PT9-M1-Q21,2,0.143,sat-1-m2-upper-q05,2,0.039,no,none
+sat-m-pda-01-t1m-040,variant,PT9-M2-Q2,1,0.099,sat-4-m2-lower-q11,2,0.070,no,none
+sat-m-pda-01-t2e-007,variant,PT10-M2-Q1,4,0.285,sat-3-m1-q01,2,0.210,yes,none
+sat-m-pda-01-t2e-016,variant,PT10-M2-Q1,4,0.215,sat-5-m1-q17,2,0.200,no,none
+sat-m-pda-01-t2e-027,variant,PT10-M2-Q4,2,0.253,sat-5-m2-upper-q19,2,0.187,no,none
+sat-m-pda-01-t2e-036,variant,PT10-M2-Q1,4,0.207,sat-1-m2-upper-q10,2,0.174,no,none
+sat-m-pda-01-t2e-037,variant,PT10-M2-Q1,4,0.295,sat-5-m2-upper-q19,2,0.185,yes,theme only
+sat-m-pda-01-t2h-007,variant,PT10-M2-Q1,4,0.198,sat-5-m2-lower-q08,3,0.064,no,none
+sat-m-pda-01-t2h-024,variant,AF-S16,4,0.259,sat-1-m2-upper-q11,5,0.083,no,none
+sat-m-pda-01-t2h-029,variant,AF-S16,4,0.257,sat-1-m2-upper-q11,5,0.083,no,none
+sat-m-pda-01-t2h-036,variant,PT10-M2-Q1,4,0.198,sat-5-m2-upper-q08,2,0.032,no,none
+sat-m-pda-01-t2h-039,variant,PT10-M2-Q1,4,0.200,sat-1-m2-upper-q06,3,0.114,no,none
+sat-m-pda-01-t2m-001,variant,PT6-M1-Q10,2,0.196,sat-1-m1-q03,2,0.109,no,none
+sat-m-pda-01-t2m-007,variant,PT9-M2-Q2,2,0.113,sat-1-m1-q05,3,0.172,no,none
+sat-m-pda-01-t2m-019,variant,PT9-M2-Q2,1,0.156,sat-1-m1-q05,3,0.161,no,none
+sat-m-pda-01-t2m-031,variant,PT6-M1-Q10,2,0.192,sat-1-m1-q03,3,0.314,no,none
+sat-m-pda-01-t2m-036,variant,PT6-M1-Q10,2,0.197,sat-4-m2-upper-q13,1,0.195,no,none
+sat-m-pda-02#key-1,sheet-text,PT4-M2-Q27,3,0.040,sat-3-m2-upper-q11,2,0.169,no,none
+sat-m-pda-02#key-2,sheet-text,PT6-M2-Q7,2,0.124,sat-1-m2-lower-q13,2,0.000,no,none
+sat-m-pda-02#more-1,worked-example,PT9-M1-Q4,1,0.125,sat-2-m2-lower-q19,2,0.041,no,none
+sat-m-pda-02#more-2,worked-example,PT8-M1-Q12,3,0.043,sat-4-m2-upper-q12,4,0.176,no,none
+sat-m-pda-02#more-3,worked-example,PT8-M2-Q24,2,0.071,sat-3-m2-upper-q11,2,0.143,no,none
+sat-m-pda-02#more-4,worked-example,PT7-M2-Q11,2,0.151,sat-2-m2-upper-q14,2,0.022,no,none
+sat-m-pda-02#trap-added-percents,sheet-text,AF-S10,1,0.000,sat-4-m1-q16,1,0.000,no,none
+sat-m-pda-02#trap-percent-as-number,sheet-text,PT5-M1-Q23,2,0.108,sat-3-m2-upper-q11,1,0.161,no,none
+sat-m-pda-02#trap-wrong-base,sheet-text,PT4-M1-Q5,2,0.130,sat-3-m2-upper-q11,2,0.163,no,none
+sat-m-pda-02#trap-wrong-factor,sheet-text,PT8-M1-Q25,2,0.161,sat-1-m2-lower-q01,2,0.009,yes,none
+sat-m-pda-02#worked-1,worked-example,PT10-M2-Q26,2,0.102,sat-4-m2-upper-q15,2,0.047,no,none
+sat-m-pda-02#worked-2,worked-example,PT9-M2-Q4,2,0.098,sat-3-m2-upper-q06,2,0.026,no,none
+sat-m-pda-02-s01,authored,PT8-M1-Q1,3,0.125,sat-1-m2-upper-q04,2,0.232,no,none
+sat-m-pda-02-s02,authored,PT10-M1-Q1,2,0.125,sat-4-m2-upper-q12,3,0.216,no,none
+sat-m-pda-02-s03,authored,PT8-M2-Q2,2,0.252,sat-2-m1-q05,2,0.029,no,none
+sat-m-pda-02-s04,authored,PT9-M2-Q16,3,0.139,sat-1-m2-lower-q12,2,0.049,no,none
+sat-m-pda-02-s05,authored,PT8-M1-Q19,3,0.049,sat-1-m1-q14,4,0.211,no,none
+sat-m-pda-02-s06,authored,PT8-M2-Q21,3,0.533,sat-1-m1-q09,3,0.221,yes,theme only
+sat-m-pda-02-s07,authored,PT8-M2-Q21,3,0.118,sat-3-m2-upper-q11,2,0.166,yes,theme only
+sat-m-pda-02-s08,authored,PT6-M1-Q26,2,0.080,sat-4-m1-q15,2,0.070,no,none
+sat-m-pda-02-s09,authored,PT8-M1-Q19,5,0.000,sat-2-m2-lower-q12,2,0.081,no,none
+sat-m-pda-02-s10,authored,PT5-M2-Q1,2,0.000,sat-1-m1-q01,2,0.000,yes,theme only
+sat-m-pda-02-s11,authored,PT7-M2-Q2,2,0.164,sat-2-m2-lower-q01,2,0.330,no,none
+sat-m-pda-02-s12,authored,PT8-M2-Q21,3,0.227,sat-1-m1-q09,6,0.352,yes,theme only
+sat-m-pda-02-s13,authored,PT6-M2-Q7,3,0.361,sat-3-m2-upper-q11,2,0.093,no,none
+sat-m-pda-02-s14,authored,PT9-M1-Q20,2,0.360,sat-2-m2-lower-q16,1,0.349,no,none
+sat-m-pda-02-s15,authored,PT4-M2-Q13,2,0.067,sat-1-m1-q10,2,0.085,no,none
+sat-m-pda-02-s16,authored,PT9-M1-Q16,3,0.108,sat-5-m1-q09,3,0.200,no,none
+sat-m-pda-02-s17,authored,PT6-M1-Q2,2,0.090,sat-5-m1-q09,2,0.149,no,none
+sat-m-pda-02-s18,authored,PT4-M1-Q7,2,0.181,sat-5-m1-q09,3,0.345,yes,theme only
+sat-m-pda-02-s19,authored,PT9-M1-Q20,2,0.185,sat-3-m2-upper-q11,3,0.221,no,none
+sat-m-pda-02-s20,authored,PT5-M2-Q6,3,0.131,sat-1-m2-lower-q04,2,0.085,no,none
+sat-m-pda-02-s21,authored,PT5-M2-Q22,5,0.181,sat-5-m1-q19,13,0.249,yes,none
+sat-m-pda-02-s22,authored,PT8-M2-Q21,5,0.075,sat-1-m1-q09,5,0.245,no,none
+sat-m-pda-02-s23,authored,PT4-M2-Q13,2,0.047,sat-3-m2-upper-q12,2,0.168,no,none
+sat-m-pda-02-s24,authored,PT11-M2-Q16,2,0.000,sat-3-m1-q03,2,0.212,no,none
+sat-m-pda-02-s25,authored,PT11-M2-Q14,2,0.272,sat-3-m2-lower-q04,2,0.201,no,none
+sat-m-pda-02-s26,authored,PT8-M2-Q2,2,0.181,sat-2-m2-lower-q19,3,0.274,yes,none
+sat-m-pda-02-s27,authored,PT5-M1-Q14,3,0.118,sat-1-m1-q10,3,0.294,yes,none
+sat-m-pda-02-s28,authored,PT5-M1-Q14,5,0.129,sat-4-m2-upper-q12,3,0.143,no,none
+sat-m-pda-02-s29,authored,PT8-M1-Q13,3,0.125,sat-1-m2-upper-q11,5,0.135,no,none
+sat-m-pda-02-s30,authored,PT11-M2-Q21,4,0.333,sat-3-m1-q12,2,0.114,yes,theme only
+sat-m-pda-02-s31,authored,PT6-M1-Q19,3,0.263,sat-5-m1-q20,2,0.044,no,none
+sat-m-pda-02-t1e-001,variant,PT9-M1-Q6,4,0.305,sat-4-m2-lower-q15,2,0.097,no,none
+sat-m-pda-02-t1e-003,variant,PT11-M1-Q7,2,0.162,sat-4-m2-lower-q14,2,0.074,no,none
+sat-m-pda-02-t1e-004,variant,PT10-M2-Q16,3,0.118,sat-5-m1-q19,5,0.000,no,none
+sat-m-pda-02-t1e-007,variant,PT9-M1-Q6,3,0.297,sat-5-m1-q12,2,0.110,no,none
+sat-m-pda-02-t1e-029,variant,PT9-M1-Q6,4,0.307,sat-2-m2-upper-q06,2,0.063,no,none
+sat-m-pda-02-t1h-010,variant,PT11-M1-Q7,2,0.147,sat-4-m2-lower-q14,2,0.067,no,none
+sat-m-pda-02-t1h-014,variant,PT10-M2-Q5,3,0.135,sat-3-m2-lower-q13,2,0.137,no,none
+sat-m-pda-02-t1h-023,variant,PT10-M2-Q5,3,0.127,sat-3-m2-lower-q13,2,0.130,no,none
+sat-m-pda-02-t1h-024,variant,PT11-M2-Q21,3,0.175,sat-4-m2-upper-q12,2,0.213,no,none
+sat-m-pda-02-t1h-040,variant,PT11-M2-Q4,2,0.134,sat-4-m2-upper-q12,2,0.206,no,none
+sat-m-pda-02-t1m-002,variant,PT5-M1-Q2,4,0.146,sat-4-m2-upper-q12,3,0.168,yes,none
+sat-m-pda-02-t1m-007,variant,PT7-M1-Q7,2,0.066,sat-1-m2-lower-q11,2,0.311,no,none
+sat-m-pda-02-t1m-027,variant,PT11-M1-Q7,2,0.151,sat-4-m2-lower-q14,2,0.069,no,none
+sat-m-pda-02-t1m-030,variant,PT10-M1-Q1,2,0.211,sat-2-m2-upper-q07,2,0.058,no,none
+sat-m-pda-02-t1m-039,variant,PT11-M2-Q21,2,0.262,sat-3-m2-lower-q06,2,0.164,no,none
+sat-m-pda-02-t2e-013,variant,PT9-M2-Q3,3,0.116,sat-1-m1-q09,4,0.218,yes,none
+sat-m-pda-02-t2e-015,variant,PT7-M2-Q2,3,0.363,sat-1-m1-q10,2,0.036,no,none
+sat-m-pda-02-t2e-021,variant,PT9-M2-Q3,3,0.116,sat-1-m1-q09,4,0.218,no,none
+sat-m-pda-02-t2e-023,variant,PT7-M2-Q2,3,0.358,sat-1-m1-q10,2,0.036,no,none
+sat-m-pda-02-t2e-036,variant,PT5-M1-Q2,2,0.212,sat-5-m2-upper-q02,2,0.023,no,none
+sat-m-pda-02-t2h-002,variant,PT4-M1-Q7,3,0.169,sat-3-m2-upper-q11,4,0.329,yes,theme only
+sat-m-pda-02-t2h-003,variant,PT8-M1-Q23,3,0.155,sat-1-m1-q09,4,0.187,no,none
+sat-m-pda-02-t2h-010,variant,PT4-M1-Q7,3,0.162,sat-3-m2-upper-q11,4,0.299,yes,theme only
+sat-m-pda-02-t2h-011,variant,PT9-M1-Q13,2,0.071,sat-3-m2-upper-q11,3,0.304,no,none
+sat-m-pda-02-t2h-020,variant,PT8-M2-Q21,3,0.144,sat-3-m2-upper-q11,3,0.297,no,none
+sat-m-pda-02-t2m-007,variant,PT4-M1-Q7,2,0.074,sat-5-m1-q09,2,0.507,yes,theme only
+sat-m-pda-02-t2m-030,variant,PT4-M1-Q7,2,0.151,sat-2-m2-lower-q19,2,0.314,no,none
+sat-m-pda-02-t2m-031,variant,PT4-M1-Q7,2,0.074,sat-5-m1-q09,2,0.597,yes,theme only
+sat-m-pda-02-t2m-039,variant,PT4-M1-Q7,2,0.149,sat-2-m2-lower-q19,2,0.311,no,none
+sat-m-pda-02-t2m-040,variant,PT4-M1-Q7,2,0.071,sat-5-m1-q09,2,0.488,yes,none
+sat-m-pda-03#key-1,sheet-text,PT6-M2-Q15,3,0.146,sat-2-m1-q03,4,0.041,no,none
+sat-m-pda-03#key-2,sheet-text,PT8-M2-Q19,3,0.175,sat-1-m2-lower-q20,3,0.108,no,none
+sat-m-pda-03#more-1,worked-example,PT10-M1-Q2,2,0.158,sat-5-m2-upper-q18,2,0.121,no,none
+sat-m-pda-03#more-2,worked-example,AF-S15,2,0.091,sat-2-m2-upper-q05,4,0.118,no,none
+sat-m-pda-03#more-3,worked-example,PT10-M2-Q2,2,0.161,sat-2-m2-upper-q04,2,0.108,no,none
+sat-m-pda-03#more-4,worked-example,PT8-M2-Q19,4,0.377,sat-1-m2-lower-q12,2,0.041,no,none
+sat-m-pda-03#trap-center-mixed,sheet-text,PT10-M2-Q6,2,0.052,sat-2-m1-q03,2,0.166,no,none
+sat-m-pda-03#trap-count-or-value,sheet-text,PT9-M1-Q14,2,0.167,sat-1-m1-q14,3,0.216,no,none
+sat-m-pda-03#trap-not-sorted,sheet-text,PT6-M2-Q15,2,0.000,sat-3-m1-q10,1,0.251,no,none
+sat-m-pda-03#trap-wrong-count,sheet-text,PT4-M2-Q8,2,0.120,sat-2-m1-q17,1,0.161,no,none
+sat-m-pda-03#worked-1,worked-example,PT9-M2-Q10,3,0.154,sat-4-m2-upper-q13,2,0.144,no,none
+sat-m-pda-03#worked-2,worked-example,PT6-M2-Q15,2,0.169,sat-1-m2-lower-q21,2,0.051,no,none
+sat-m-pda-03-s01,authored,PT11-M1-Q23,2,0.134,sat-1-m1-q14,4,0.305,no,none
+sat-m-pda-03-s02,authored,PT6-M2-Q4,2,0.057,sat-3-m1-q07,2,0.098,yes,theme only
+sat-m-pda-03-s03,authored,PT5-M1-Q7,2,0.152,sat-2-m2-upper-q05,2,0.066,yes,theme only
+sat-m-pda-03-s04,authored,PT11-M1-Q23,2,0.187,sat-3-m2-upper-q13,2,0.107,no,none
+sat-m-pda-03-s05,authored,PT8-M1-Q23,4,0.136,sat-1-m1-q14,4,0.064,no,none
+sat-m-pda-03-s06,authored,PT9-M2-Q3,5,0.146,sat-1-m2-upper-q21,5,0.157,no,none
+sat-m-pda-03-s07,authored,PT11-M2-Q10,2,0.151,sat-5-m1-q20,2,0.075,no,none
+sat-m-pda-03-s08,authored,PT11-M1-Q23,3,0.147,sat-3-m2-upper-q19,2,0.096,yes,none
+sat-m-pda-03-s09,authored,PT9-M2-Q17,3,0.196,sat-1-m2-upper-q21,2,0.370,no,none
+sat-m-pda-03-s10,authored,PT6-M2-Q3,4,0.148,sat-3-m2-lower-q19,3,0.042,no,none
+sat-m-pda-03-s11,authored,PT11-M2-Q10,2,0.111,sat-5-m2-upper-q03,3,0.035,no,none
+sat-m-pda-03-s12,authored,PT8-M2-Q19,4,0.269,sat-4-m1-q18,4,0.252,no,none
+sat-m-pda-03-s13,authored,PT9-M2-Q10,1,0.000,sat-2-m1-q06,1,0.196,no,none
+sat-m-pda-03-s14,authored,PT9-M2-Q2,1,0.078,sat-3-m1-q01,2,0.152,no,none
+sat-m-pda-03-s15,authored,PT5-M1-Q6,2,0.147,sat-2-m2-upper-q21,2,0.143,yes,none
+sat-m-pda-03-s16,authored,PT8-M2-Q19,4,0.373,sat-1-m1-q08,3,0.066,yes,none
+sat-m-pda-03-s17,authored,PT6-M1-Q19,3,0.188,sat-5-m2-lower-q10,1,0.307,no,none
+sat-m-pda-03-s18,authored,PT10-M2-Q26,4,0.157,sat-2-m2-upper-q22,3,0.115,no,none
+sat-m-pda-03-s19,authored,PT5-M2-Q4,1,0.189,sat-2-m1-q17,3,0.166,no,none
+sat-m-pda-03-s20,authored,PT8-M2-Q19,3,0.104,sat-4-m1-q18,2,0.100,no,none
+sat-m-pda-03-s21,authored,PT10-M2-Q16,2,0.088,sat-1-m1-q10,2,0.035,no,none
+sat-m-pda-03-s22,authored,PT8-M1-Q8,3,0.197,sat-5-m2-lower-q02,3,0.131,no,none
+sat-m-pda-03-s23,authored,PT7-M1-Q23,3,0.355,sat-5-m2-lower-q17,2,0.304,no,none
+sat-m-pda-03-s24,authored,PT11-M2-Q25,3,0.203,sat-3-m2-upper-q06,2,0.055,yes,none
+sat-m-pda-03-s25,authored,PT8-M1-Q18,6,0.040,sat-1-m2-lower-q09,2,0.086,no,none
+sat-m-pda-03-s26,authored,PT6-M1-Q8,6,0.108,sat-3-m2-upper-q19,3,0.049,no,none
+sat-m-pda-03-s27,authored,PT8-M2-Q19,4,0.463,sat-1-m1-q14,5,0.085,yes,none
+sat-m-pda-03-s28,authored,PT9-M1-Q17,2,0.167,sat-3-m2-upper-q19,5,0.198,yes,none
+sat-m-pda-03-s29,authored,PT5-M1-Q7,6,0.192,sat-2-m2-upper-q05,4,0.144,no,none
+sat-m-pda-03-s30,authored,PT6-M2-Q15,4,0.452,sat-2-m1-q09,2,0.065,yes,none
+sat-m-pda-03-s31,authored,PT4-M2-Q13,2,0.063,sat-1-m2-upper-q02,2,0.112,no,none
+sat-m-pda-03-t1e-011,variant,PT6-M1-Q26,3,0.172,sat-5-m2-upper-q05,2,0.035,no,none
+sat-m-pda-03-t1e-014,variant,PT5-M1-Q7,3,0.219,sat-3-m2-upper-q21,3,0.228,no,none
+sat-m-pda-03-t1e-024,variant,PT6-M2-Q15,5,0.115,sat-2-m1-q03,5,0.043,yes,none
+sat-m-pda-03-t1e-031,variant,PT6-M2-Q15,5,0.087,sat-3-m2-lower-q16,3,0.231,no,none
+sat-m-pda-03-t1e-039,variant,PT9-M1-Q6,4,0.265,sat-2-m1-q22,3,0.144,no,none
+sat-m-pda-03-t1h-007,variant,PT4-M2-Q21,7,0.251,sat-1-m2-upper-q21,7,0.173,no,none
+sat-m-pda-03-t1h-013,variant,PT9-M2-Q18,5,0.102,sat-4-m2-lower-q11,2,0.146,no,none
+sat-m-pda-03-t1h-015,variant,PT4-M2-Q21,7,0.241,sat-1-m2-upper-q21,7,0.166,no,none
+sat-m-pda-03-t1h-019,variant,PT9-M2-Q18,5,0.102,sat-3-m1-q20,4,0.019,no,none
+sat-m-pda-03-t1h-023,variant,PT9-M2-Q18,5,0.100,sat-4-m2-lower-q11,2,0.145,no,none
+sat-m-pda-03-t1m-009,variant,PT9-M2-Q17,2,0.151,sat-2-m2-upper-q05,4,0.122,no,none
+sat-m-pda-03-t1m-023,variant,PT9-M2-Q17,2,0.163,sat-2-m2-upper-q05,4,0.127,no,none
+sat-m-pda-03-t1m-027,variant,PT8-M2-Q7,3,0.031,sat-2-m2-upper-q05,4,0.125,no,none
+sat-m-pda-03-t1m-028,variant,PT4-M1-Q4,2,0.279,sat-2-m2-upper-q05,5,0.129,no,none
+sat-m-pda-03-t1m-038,variant,PT10-M2-Q6,3,0.303,sat-2-m2-upper-q05,5,0.115,no,none
+sat-m-pda-03-t2e-002,variant,PT9-M1-Q17,2,0.261,sat-1-m2-upper-q01,3,0.083,yes,none
+sat-m-pda-03-t2e-017,variant,PT5-M1-Q6,1,0.111,sat-4-m1-q17,1,0.098,yes,none
+sat-m-pda-03-t2e-022,variant,PT6-M2-Q8,2,0.209,sat-2-m1-q03,3,0.456,yes,none
+sat-m-pda-03-t2e-029,variant,PT6-M2-Q8,1,0.156,sat-3-m2-upper-q19,4,0.088,yes,none
+sat-m-pda-03-t2e-032,variant,PT5-M1-Q6,1,0.108,sat-2-m2-upper-q21,1,0.093,yes,none
+sat-m-pda-03-t2h-007,variant,PT6-M2-Q8,2,0.160,sat-3-m2-lower-q08,3,0.154,yes,none
+sat-m-pda-03-t2h-015,variant,PT10-M2-Q23,4,0.242,sat-2-m1-q17,6,0.050,no,none
+sat-m-pda-03-t2h-026,variant,AF-S10,2,0.166,sat-1-m2-upper-q15,4,0.088,yes,none
+sat-m-pda-03-t2h-034,variant,PT5-M1-Q26,3,0.051,sat-4-m2-lower-q21,4,0.132,no,none
+sat-m-pda-03-t2h-038,variant,PT5-M1-Q26,3,0.048,sat-4-m2-lower-q21,4,0.123,no,none
+sat-m-pda-03-t2m-010,variant,PT5-M1-Q26,3,0.060,sat-5-m2-upper-q07,3,0.045,no,none
+sat-m-pda-03-t2m-016,variant,PT8-M2-Q19,5,0.187,sat-1-m1-q20,2,0.062,no,none
+sat-m-pda-03-t2m-020,variant,PT10-M2-Q4,4,0.101,sat-1-m2-lower-q12,3,0.166,no,none
+sat-m-pda-03-t2m-022,variant,PT11-M2-Q22,2,0.105,sat-4-m2-upper-q04,2,0.145,no,none
+sat-m-pda-03-t2m-039,variant,PT6-M2-Q8,2,0.186,sat-3-m2-upper-q19,4,0.115,yes,none
+sat-m-pda-04#key-1,sheet-text,PT5-M2-Q11,5,0.258,sat-3-m2-upper-q12,2,0.097,no,none
+sat-m-pda-04#key-2,sheet-text,PT9-M2-Q5,2,0.090,sat-2-m1-q01,2,0.081,no,none
+sat-m-pda-04#more-1,worked-example,PT11-M1-Q4,2,0.103,sat-1-m1-q20,2,0.030,no,none
+sat-m-pda-04#more-2,worked-example,PT11-M1-Q15,6,0.123,sat-1-m1-q20,3,0.149,no,none
+sat-m-pda-04#more-3,worked-example,PT7-M2-Q12,7,0.225,sat-4-m2-lower-q11,2,0.179,no,none
+sat-m-pda-04#more-4,worked-example,PT7-M2-Q15,3,0.103,sat-2-m2-upper-q03,2,0.085,no,none
+sat-m-pda-04#trap-direction,sheet-text,PT11-M2-Q7,2,0.125,sat-2-m1-q21,2,0.167,no,none
+sat-m-pda-04#trap-kind-mixed,sheet-text,PT5-M1-Q5,1,0.154,sat-5-m2-upper-q22,2,0.000,no,none
+sat-m-pda-04#trap-per-step,sheet-text,PT5-M1-Q25,1,0.105,sat-4-m1-q10,2,0.000,no,none
+sat-m-pda-04#trap-start-and-rate,sheet-text,PT5-M1-Q19,1,0.000,sat-1-m2-lower-q01,5,0.021,no,none
+sat-m-pda-04#worked-1,worked-example,PT7-M2-Q15,3,0.092,sat-4-m2-upper-q15,1,0.033,no,none
+sat-m-pda-04#worked-2,worked-example,PT7-M1-Q1,6,0.130,sat-2-m2-lower-q19,2,0.209,no,none
+sat-m-pda-04-s01,authored,PT5-M2-Q11,5,0.345,sat-3-m1-q10,1,0.069,yes,none
+sat-m-pda-04-s02,authored,PT6-M2-Q26,6,0.114,sat-4-m2-upper-q22,2,0.066,no,none
+sat-m-pda-04-s03,authored,PT7-M2-Q12,5,0.452,sat-1-m1-q20,7,0.298,yes,none
+sat-m-pda-04-s04,authored,PT7-M2-Q12,5,0.484,sat-3-m1-q07,2,0.128,yes,theme only
+sat-m-pda-04-s05,authored,PT5-M2-Q11,5,0.364,sat-3-m2-upper-q19,5,0.089,yes,theme only
+sat-m-pda-04-s06,authored,PT11-M2-Q18,2,0.378,sat-1-m1-q20,6,0.258,no,none
+sat-m-pda-04-s07,authored,PT5-M2-Q11,5,0.489,sat-2-m1-q18,3,0.358,yes,theme only
+sat-m-pda-04-s08,authored,PT7-M2-Q12,5,0.191,sat-5-m1-q09,2,0.176,no,none
+sat-m-pda-04-s09,authored,PT10-M2-Q2,2,0.130,sat-2-m1-q09,2,0.054,no,none
+sat-m-pda-04-s10,authored,PT7-M1-Q20,4,0.324,sat-1-m1-q01,2,0.243,no,none
+sat-m-pda-04-s11,authored,PT10-M2-Q16,2,0.130,sat-1-m2-lower-q04,2,0.091,no,none
+sat-m-pda-04-s12,authored,PT11-M2-Q15,2,0.171,sat-1-m1-q20,6,0.098,no,none
+sat-m-pda-04-s13,authored,PT10-M1-Q9,2,0.084,sat-1-m2-upper-q22,1,0.125,no,none
+sat-m-pda-04-s14,authored,PT11-M2-Q10,3,0.195,sat-1-m1-q20,4,0.373,yes,none
+sat-m-pda-04-s15,authored,PT5-M2-Q11,5,0.290,sat-1-m1-q20,4,0.210,yes,theme only
+sat-m-pda-04-s16,authored,PT5-M2-Q1,2,0.110,sat-3-m2-upper-q12,5,0.082,no,none
+sat-m-pda-04-s17,authored,PT10-M2-Q16,2,0.128,sat-1-m2-lower-q04,2,0.052,no,none
+sat-m-pda-04-s18,authored,PT7-M2-Q12,5,0.341,sat-2-m2-lower-q04,3,0.339,no,none
+sat-m-pda-04-s19,authored,PT7-M2-Q12,5,0.320,sat-1-m2-upper-q05,3,0.148,no,none
+sat-m-pda-04-s20,authored,PT5-M2-Q18,3,0.218,sat-1-m1-q10,4,0.244,no,none
+sat-m-pda-04-s21,authored,PT8-M2-Q13,3,0.228,sat-4-m2-lower-q09,2,0.173,no,none
+sat-m-pda-04-s22,authored,PT7-M2-Q12,6,0.309,sat-1-m1-q20,4,0.162,no,none
+sat-m-pda-04-s23,authored,PT10-M2-Q16,2,0.132,sat-1-m2-upper-q05,4,0.052,no,none
+sat-m-pda-04-s24,authored,PT7-M1-Q20,3,0.181,sat-4-m2-upper-q11,2,0.131,no,none
+sat-m-pda-04-s25,authored,PT4-M2-Q9,2,0.004,sat-2-m2-upper-q04,3,0.115,no,none
+sat-m-pda-04-s26,authored,PT7-M2-Q12,5,0.495,sat-2-m1-q18,6,0.362,yes,none
+sat-m-pda-04-s27,authored,PT8-M2-Q1,3,0.128,sat-3-m2-upper-q13,2,0.061,yes,none
+sat-m-pda-04-s28,authored,PT7-M2-Q10,1,0.160,sat-1-m1-q18,2,0.181,no,none
+sat-m-pda-04-s29,authored,PT11-M1-Q8,3,0.194,sat-1-m1-q20,2,0.126,no,none
+sat-m-pda-04-s30,authored,PT7-M2-Q12,2,0.197,sat-2-m2-upper-q04,3,0.087,yes,none
+sat-m-pda-04-s31,authored,PT11-M2-Q10,3,0.150,sat-5-m2-upper-q03,2,0.063,no,none
+sat-m-pda-04-s32,authored,PT7-M1-Q10,2,0.220,sat-3-m1-q20,3,0.174,yes,none
+sat-m-pda-04-s33,authored,PT5-M2-Q11,7,0.155,sat-1-m2-upper-q12,3,0.139,no,none
+sat-m-pda-04-t1e-007,variant,PT11-M2-Q9,2,0.661,sat-3-m1-q22,4,0.304,yes,theme only
+sat-m-pda-04-t1e-008,variant,PT11-M2-Q9,2,0.664,sat-3-m1-q22,4,0.303,yes,theme only
+sat-m-pda-04-t1e-012,variant,PT11-M2-Q9,2,0.662,sat-3-m1-q22,4,0.299,yes,theme only
+sat-m-pda-04-t1e-014,variant,PT11-M2-Q9,2,0.657,sat-3-m1-q22,4,0.297,yes,theme only
+sat-m-pda-04-t1e-039,variant,PT11-M2-Q9,2,0.647,sat-3-m1-q22,4,0.293,yes,theme only
+sat-m-pda-04-t1h-002,variant,PT7-M2-Q27,2,0.060,sat-1-m2-upper-q05,6,0.107,no,none
+sat-m-pda-04-t1h-009,variant,PT7-M2-Q15,3,0.180,sat-2-m2-upper-q15,2,0.157,no,none
+sat-m-pda-04-t1h-014,variant,PT5-M2-Q25,4,0.169,sat-1-m2-upper-q05,6,0.060,no,none
+sat-m-pda-04-t1h-019,variant,PT5-M1-Q2,1,0.106,sat-3-m1-q13,1,0.120,no,none
+sat-m-pda-04-t1h-034,variant,PT5-M2-Q25,4,0.090,sat-1-m2-upper-q05,6,0.106,no,none
+sat-m-pda-04-t1m-005,variant,PT11-M2-Q9,2,0.604,sat-3-m1-q22,4,0.290,yes,theme only
+sat-m-pda-04-t1m-006,variant,PT11-M2-Q9,2,0.631,sat-3-m1-q22,4,0.303,yes,theme only
+sat-m-pda-04-t1m-028,variant,PT11-M2-Q9,2,0.612,sat-3-m1-q22,4,0.294,yes,theme only
+sat-m-pda-04-t1m-037,variant,PT11-M2-Q17,8,0.128,sat-1-m2-upper-q10,6,0.053,no,none
+sat-m-pda-04-t1m-038,variant,PT11-M2-Q9,3,0.609,sat-3-m1-q22,4,0.293,yes,theme only
+sat-m-pda-04-t2e-014,variant,PT11-M2-Q26,1,0.035,sat-4-m2-lower-q11,3,0.226,no,none
+sat-m-pda-04-t2e-020,variant,PT5-M2-Q13,2,0.127,sat-4-m2-lower-q08,1,0.154,no,none
+sat-m-pda-04-t2e-032,variant,PT9-M2-Q13,4,0.123,sat-4-m2-lower-q11,2,0.225,no,none
+sat-m-pda-04-t2e-034,variant,PT9-M1-Q6,5,0.405,sat-1-m1-q20,3,0.220,no,none
+sat-m-pda-04-t2e-035,variant,PT5-M2-Q25,2,0.091,sat-4-m2-lower-q11,3,0.218,no,none
+sat-m-pda-04-t2h-004,variant,PT5-M2-Q25,4,0.203,sat-2-m1-q15,5,0.000,no,none
+sat-m-pda-04-t2h-023,variant,PT5-M2-Q25,4,0.271,sat-2-m1-q15,5,0.004,no,none
+sat-m-pda-04-t2h-027,variant,PT5-M1-Q25,3,0.227,sat-2-m2-lower-q01,5,0.021,no,none
+sat-m-pda-04-t2h-033,variant,PT5-M1-Q25,3,0.218,sat-2-m2-lower-q01,5,0.021,no,none
+sat-m-pda-04-t2h-034,variant,PT5-M2-Q25,4,0.256,sat-2-m1-q15,5,0.004,no,none
+sat-m-pda-04-t2m-001,variant,PT7-M2-Q2,3,0.207,sat-1-m2-lower-q13,3,0.014,no,none
+sat-m-pda-04-t2m-004,variant,PT9-M1-Q11,3,0.229,sat-1-m1-q11,2,0.000,no,none
+sat-m-pda-04-t2m-007,variant,PT9-M1-Q11,2,0.407,sat-4-m2-upper-q12,1,0.065,no,none
+sat-m-pda-04-t2m-010,variant,PT4-M2-Q23,5,0.108,sat-4-m2-upper-q12,1,0.077,no,none
+sat-m-pda-04-t2m-019,variant,PT10-M2-Q9,2,0.082,sat-1-m1-q11,2,0.000,no,none
+sat-m-pda-05#key-1,sheet-text,AF-S15,2,0.110,sat-2-m1-q09,2,0.092,no,none
+sat-m-pda-05#key-2,sheet-text,PT9-M1-Q17,1,0.041,sat-2-m2-upper-q12,2,0.164,no,none
+sat-m-pda-05#more-1,worked-example,PT4-M2-Q8,2,0.170,sat-1-m1-q18,3,0.116,yes,none
+sat-m-pda-05#more-2,worked-example,PT8-M1-Q16,2,0.301,sat-1-m2-lower-q04,7,0.019,no,none
+sat-m-pda-05#more-3,worked-example,PT4-M1-Q27,3,0.239,sat-1-m2-lower-q04,9,0.085,yes,none
+sat-m-pda-05#more-4,worked-example,PT9-M1-Q4,2,0.107,sat-2-m2-lower-q19,3,0.034,no,none
+sat-m-pda-05#more-5,worked-example,PT9-M2-Q3,6,0.054,sat-2-m1-q09,4,0.130,no,none
+sat-m-pda-05#trap-reversed,sheet-text,PT10-M2-Q18,2,0.000,sat-2-m1-q09,2,0.074,no,none
+sat-m-pda-05#trap-wrong-base,sheet-text,PT5-M1-Q18,1,0.066,sat-2-m1-q09,1,0.034,no,none
+sat-m-pda-05#trap-wrong-part,sheet-text,PT7-M2-Q1,1,0.109,sat-2-m2-upper-q21,1,0.063,no,none
+sat-m-pda-05#worked-1,worked-example,PT11-M1-Q5,6,0.172,sat-1-m2-lower-q04,10,0.056,yes,none
+sat-m-pda-05-s01,authored,PT4-M1-Q12,2,0.156,sat-1-m2-lower-q04,10,0.099,yes,none
+sat-m-pda-05-s02,authored,PT7-M2-Q5,6,0.144,sat-1-m2-lower-q04,9,0.101,yes,none
+sat-m-pda-05-s03,authored,AF-S15,2,0.131,sat-3-m1-q03,5,0.253,no,none
+sat-m-pda-05-s04,authored,PT9-M2-Q3,8,0.047,sat-1-m2-lower-q04,10,0.090,yes,none
+sat-m-pda-05-s05,authored,PT8-M1-Q1,3,0.184,sat-1-m2-upper-q04,2,0.121,no,none
+sat-m-pda-05-s06,authored,PT9-M2-Q3,7,0.024,sat-1-m2-lower-q04,9,0.047,yes,none
+sat-m-pda-05-s07,authored,PT10-M2-Q19,4,0.063,sat-3-m2-lower-q19,2,0.056,no,none
+sat-m-pda-05-s08,authored,PT10-M2-Q4,3,0.123,sat-5-m2-lower-q03,3,0.199,yes,none
+sat-m-pda-05-s09,authored,PT6-M2-Q8,2,0.077,sat-4-m2-upper-q08,1,0.064,yes,none
+sat-m-pda-05-s10,authored,PT7-M2-Q5,5,0.059,sat-5-m2-lower-q21,2,0.048,no,none
+sat-m-pda-05-s11,authored,PT9-M2-Q3,8,0.029,sat-1-m2-lower-q04,10,0.071,yes,none
+sat-m-pda-05-s12,authored,PT9-M2-Q3,8,0.047,sat-1-m2-lower-q04,9,0.055,yes,none
+sat-m-pda-05-s13,authored,PT6-M2-Q3,3,0.135,sat-3-m2-upper-q06,2,0.114,no,none
+sat-m-pda-05-s14,authored,PT4-M2-Q8,2,0.110,sat-1-m2-upper-q18,3,0.058,yes,none
+sat-m-pda-05-s15,authored,PT4-M2-Q13,6,0.442,sat-1-m2-lower-q04,9,0.093,yes,theme only
+sat-m-pda-05-s16,authored,PT9-M2-Q3,8,0.048,sat-1-m2-lower-q04,10,0.048,yes,none
+sat-m-pda-05-s17,authored,PT6-M1-Q23,3,0.260,sat-4-m2-upper-q08,1,0.085,yes,none
+sat-m-pda-05-s18,authored,PT9-M2-Q3,5,0.030,sat-1-m2-lower-q04,5,0.082,no,none
+sat-m-pda-05-s19,authored,PT9-M2-Q3,8,0.024,sat-1-m2-lower-q04,10,0.054,yes,none
+sat-m-pda-05-s20,authored,PT4-M2-Q13,4,0.180,sat-3-m2-upper-q06,3,0.226,no,none
+sat-m-pda-05-s21,authored,PT9-M2-Q3,5,0.014,sat-3-m2-upper-q06,3,0.226,no,none
+sat-m-pda-05-s22,authored,PT9-M2-Q3,8,0.029,sat-1-m2-lower-q04,10,0.038,yes,none
+sat-m-pda-05-s23,authored,PT11-M1-Q23,2,0.072,sat-2-m2-upper-q14,2,0.017,no,none
+sat-m-pda-05-s24,authored,PT4-M1-Q13,6,0.094,sat-2-m2-lower-q15,6,0.015,no,none
+sat-m-pda-05-s25,authored,PT7-M1-Q5,5,0.030,sat-5-m2-lower-q10,1,0.069,yes,none
+sat-m-pda-05-s26,authored,PT5-M1-Q16,3,0.078,sat-1-m1-q05,2,0.015,no,none
+sat-m-pda-05-s27,authored,PT5-M1-Q25,6,0.000,sat-2-m2-lower-q15,6,0.000,no,none
+sat-m-pda-05-s28,authored,PT9-M2-Q3,8,0.163,sat-1-m2-lower-q04,10,0.077,yes,none
+sat-m-pda-05-s29,authored,PT7-M1-Q14,5,0.095,sat-2-m1-q09,5,0.211,yes,none
+sat-m-pda-05-s30,authored,PT7-M1-Q20,2,0.031,sat-1-m2-lower-q10,2,0.070,no,none
+sat-m-pda-05-s31,authored,PT7-M2-Q5,5,0.075,sat-5-m1-q14,6,0.026,no,none
+sat-m-pda-05-t1e-001,variant,PT9-M2-Q3,8,0.133,sat-1-m2-lower-q04,11,0.176,yes,none
+sat-m-pda-05-t1e-005,variant,PT9-M2-Q3,8,0.145,sat-1-m2-lower-q04,11,0.160,yes,none
+sat-m-pda-05-t1e-021,variant,PT9-M2-Q3,8,0.138,sat-1-m2-lower-q04,11,0.175,yes,none
+sat-m-pda-05-t1e-031,variant,PT9-M2-Q3,8,0.053,sat-1-m2-lower-q04,10,0.050,yes,none
+sat-m-pda-05-t1e-036,variant,PT9-M2-Q3,8,0.140,sat-1-m2-lower-q04,11,0.165,yes,none
+sat-m-pda-05-t1h-007,variant,PT9-M2-Q3,7,0.128,sat-1-m2-lower-q04,9,0.159,yes,none
+sat-m-pda-05-t1h-010,variant,PT10-M1-Q8,6,0.170,sat-1-m2-lower-q04,9,0.046,yes,none
+sat-m-pda-05-t1h-024,variant,PT5-M1-Q11,2,0.185,sat-2-m1-q09,3,0.331,no,none
+sat-m-pda-05-t1h-029,variant,PT11-M1-Q5,4,0.193,sat-2-m1-q09,3,0.323,no,none
+sat-m-pda-05-t1h-035,variant,PT9-M2-Q3,7,0.115,sat-1-m2-lower-q04,9,0.173,yes,none
+sat-m-pda-05-t1m-004,variant,PT10-M1-Q8,6,0.179,sat-1-m2-lower-q04,9,0.059,yes,none
+sat-m-pda-05-t1m-014,variant,PT9-M2-Q3,7,0.104,sat-1-m2-lower-q04,9,0.141,yes,none
+sat-m-pda-05-t1m-018,variant,PT9-M2-Q3,8,0.158,sat-1-m2-lower-q04,11,0.175,yes,none
+sat-m-pda-05-t1m-023,variant,PT9-M2-Q3,7,0.077,sat-1-m2-lower-q04,9,0.054,yes,none
+sat-m-pda-05-t1m-028,variant,PT10-M1-Q8,6,0.186,sat-1-m2-lower-q04,9,0.055,yes,none
+sat-m-pda-05-t2e-003,variant,PT5-M1-Q3,3,0.098,sat-1-m2-lower-q04,9,0.051,yes,none
+sat-m-pda-05-t2e-008,variant,PT7-M2-Q22,1,0.088,sat-1-m2-lower-q04,9,0.051,yes,none
+sat-m-pda-05-t2e-014,variant,PT8-M1-Q7,3,0.045,sat-3-m2-upper-q11,2,0.059,no,none
+sat-m-pda-05-t2e-016,variant,PT9-M2-Q3,7,0.023,sat-1-m2-lower-q04,9,0.051,yes,none
+sat-m-pda-05-t2e-034,variant,PT7-M2-Q5,6,0.132,sat-1-m2-lower-q04,9,0.058,yes,none
+sat-m-pda-05-t2h-004,variant,PT5-M2-Q12,5,0.036,sat-2-m2-lower-q01,2,0.117,no,none
+sat-m-pda-05-t2h-007,variant,PT6-M1-Q10,2,0.044,sat-1-m1-q10,2,0.182,no,none
+sat-m-pda-05-t2h-015,variant,PT4-M1-Q1,5,0.028,sat-2-m2-upper-q02,2,0.066,no,none
+sat-m-pda-05-t2h-025,variant,PT6-M1-Q10,2,0.041,sat-1-m1-q10,2,0.149,no,none
+sat-m-pda-05-t2h-038,variant,PT5-M2-Q12,5,0.037,sat-3-m2-lower-q02,2,0.061,yes,none
+sat-m-pda-05-t2m-004,variant,PT9-M2-Q3,6,0.024,sat-1-m2-lower-q04,6,0.054,no,none
+sat-m-pda-05-t2m-018,variant,PT9-M2-Q3,6,0.024,sat-1-m2-lower-q04,6,0.063,no,none
+sat-m-pda-05-t2m-019,variant,PT9-M2-Q3,6,0.041,sat-2-m1-q09,6,0.095,no,none
+sat-m-pda-05-t2m-022,variant,PT9-M2-Q3,7,0.019,sat-1-m2-lower-q04,9,0.045,yes,none
+sat-m-pda-05-t2m-040,variant,PT9-M2-Q3,7,0.020,sat-1-m2-lower-q04,9,0.044,yes,none
+sat-m-pda-06#key-1,sheet-text,PT4-M2-Q10,2,0.197,sat-5-m2-upper-q12,2,0.260,no,none
+sat-m-pda-06#key-2,sheet-text,AF-S14,2,0.111,sat-3-m2-upper-q04,2,0.142,no,none
+sat-m-pda-06#more-1,worked-example,PT7-M2-Q8,3,0.251,sat-2-m1-q14,4,0.256,no,none
+sat-m-pda-06#more-2,worked-example,PT4-M2-Q10,5,0.103,sat-3-m2-upper-q04,6,0.113,yes,none
+sat-m-pda-06#more-3,worked-example,PT4-M1-Q1,3,0.165,sat-1-m1-q08,2,0.051,no,none
+sat-m-pda-06#more-4,worked-example,PT8-M2-Q11,1,0.103,sat-2-m1-q14,10,0.160,yes,none
+sat-m-pda-06#more-5,worked-example,PT4-M2-Q10,3,0.142,sat-5-m2-upper-q12,6,0.178,no,none
+sat-m-pda-06#trap-exact-value,sheet-text,PT4-M2-Q10,2,0.158,sat-3-m2-lower-q04,2,0.105,no,none
+sat-m-pda-06#trap-ignore-overlap,sheet-text,AF-S14,2,0.128,sat-3-m2-upper-q04,2,0.212,yes,none
+sat-m-pda-06#trap-margin-misused,sheet-text,PT4-M2-Q10,2,0.106,sat-2-m1-q14,2,0.200,no,none
+sat-m-pda-06#trap-wrong-subject,sheet-text,PT5-M1-Q7,2,0.159,sat-2-m2-upper-q04,2,0.120,no,none
+sat-m-pda-06#worked-1,worked-example,PT8-M2-Q11,2,0.068,sat-4-m1-q20,8,0.076,no,none
+sat-m-pda-06-s01,authored,PT4-M2-Q10,4,0.128,sat-2-m1-q14,4,0.210,no,none
+sat-m-pda-06-s02,authored,PT5-M1-Q10,8,0.154,sat-1-m2-upper-q12,5,0.063,yes,none
+sat-m-pda-06-s03,authored,PT4-M1-Q18,2,0.223,sat-1-m2-lower-q12,7,0.128,no,none
+sat-m-pda-06-s04,authored,PT4-M2-Q10,4,0.117,sat-1-m2-lower-q12,5,0.093,no,none
+sat-m-pda-06-s05,authored,PT4-M2-Q10,4,0.099,sat-2-m1-q14,9,0.235,yes,none
+sat-m-pda-06-s06,authored,PT6-M2-Q14,5,0.000,sat-1-m2-lower-q12,4,0.289,no,none
+sat-m-pda-06-s07,authored,PT4-M2-Q10,3,0.087,sat-3-m2-lower-q04,3,0.120,no,none
+sat-m-pda-06-s08,authored,PT11-M1-Q10,4,0.183,sat-1-m2-lower-q12,5,0.063,no,none
+sat-m-pda-06-s09,authored,PT10-M1-Q10,2,0.109,sat-1-m2-lower-q12,5,0.159,no,none
+sat-m-pda-06-s10,authored,PT10-M1-Q10,3,0.059,sat-5-m2-upper-q12,4,0.115,no,none
+sat-m-pda-06-s11,authored,PT4-M2-Q10,4,0.142,sat-5-m2-upper-q12,4,0.281,no,none
+sat-m-pda-06-s12,authored,PT6-M1-Q2,2,0.132,sat-5-m1-q10,2,0.367,no,none
+sat-m-pda-06-s13,authored,PT4-M1-Q16,2,0.167,sat-2-m1-q14,5,0.078,no,none
+sat-m-pda-06-s14,authored,PT4-M1-Q1,5,0.042,sat-5-m2-lower-q12,5,0.054,no,none
+sat-m-pda-06-s15,authored,PT11-M1-Q10,7,0.048,sat-4-m2-lower-q11,2,0.119,yes,none
+sat-m-pda-06-s16,authored,PT4-M2-Q10,4,0.127,sat-1-m2-lower-q12,7,0.184,no,none
+sat-m-pda-06-s17,authored,PT4-M2-Q10,5,0.071,sat-5-m2-lower-q12,6,0.076,no,none
+sat-m-pda-06-s18,authored,PT10-M1-Q8,2,0.068,sat-3-m2-lower-q04,3,0.224,no,none
+sat-m-pda-06-s19,authored,PT7-M1-Q3,2,0.143,sat-4-m1-q20,8,0.085,no,none
+sat-m-pda-06-s20,authored,PT5-M1-Q2,3,0.209,sat-4-m1-q20,4,0.171,no,none
+sat-m-pda-06-s21,authored,PT4-M1-Q25,6,0.146,sat-2-m1-q14,4,0.223,yes,none
+sat-m-pda-06-s22,authored,PT6-M1-Q9,2,0.132,sat-1-m1-q14,4,0.451,yes,none
+sat-m-pda-06-s23,authored,PT4-M2-Q10,5,0.091,sat-5-m2-lower-q12,5,0.201,no,none
+sat-m-pda-06-s24,authored,PT6-M1-Q26,2,0.092,sat-1-m1-q14,3,0.230,no,none
+sat-m-pda-06-s25,authored,PT5-M1-Q10,2,0.093,sat-2-m1-q14,10,0.070,yes,none
+sat-m-pda-06-s26,authored,PT11-M1-Q23,2,0.123,sat-3-m2-upper-q19,3,0.114,yes,none
+sat-m-pda-06-s27,authored,PT10-M1-Q8,4,0.261,sat-1-m1-q01,2,0.182,no,none
+sat-m-pda-06-s28,authored,PT7-M2-Q16,2,0.237,sat-5-m2-upper-q12,4,0.092,yes,none
+sat-m-pda-06-s29,authored,PT4-M2-Q10,4,0.078,sat-5-m2-lower-q12,6,0.065,no,none
+sat-m-pda-06-s30,authored,PT11-M2-Q10,2,0.107,sat-2-m1-q14,4,0.227,no,none
+sat-m-pda-06-s31,authored,PT11-M2-Q10,2,0.104,sat-5-m2-lower-q12,5,0.128,no,none
+sat-m-pda-06-s32,authored,PT4-M2-Q10,4,0.078,sat-1-m2-lower-q12,4,0.192,no,none
+sat-m-pda-06-s33,authored,PT5-M2-Q3,2,0.024,sat-2-m1-q14,6,0.170,no,none
+sat-m-pda-06-s34,authored,PT5-M1-Q10,8,0.069,sat-5-m1-q14,3,0.035,yes,none
+sat-m-pda-06-s35,authored,PT9-M2-Q2,1,0.151,sat-1-m1-q05,3,0.331,no,none
+sat-m-pda-06-s36,authored,PT4-M2-Q10,5,0.144,sat-2-m1-q14,10,0.104,yes,none
+sat-m-pda-06-s37,authored,PT4-M2-Q10,4,0.134,sat-5-m2-lower-q12,6,0.080,no,none
+sat-m-pda-06-s38,authored,PT4-M2-Q10,4,0.137,sat-5-m2-upper-q12,4,0.141,yes,none
+sat-m-pda-06-s39,authored,PT8-M2-Q19,3,0.154,sat-1-m2-lower-q12,4,0.150,no,none
+sat-m-pda-06-s40,authored,PT4-M2-Q10,4,0.167,sat-5-m2-upper-q12,4,0.227,no,none
+sat-m-pda-06-s41,authored,PT10-M1-Q10,2,0.125,sat-4-m2-lower-q22,2,0.150,no,none
+sat-m-pda-06-s42,authored,PT4-M2-Q10,4,0.093,sat-4-m1-q20,8,0.097,no,none
+sat-m-pda-06-s43,authored,PT6-M1-Q10,2,0.170,sat-1-m2-upper-q12,5,0.052,no,none
+sat-m-pda-06-s44,authored,PT4-M2-Q10,4,0.133,sat-5-m2-lower-q12,9,0.191,yes,none
+sat-m-pda-06-s45,authored,PT4-M2-Q10,4,0.132,sat-2-m1-q14,6,0.184,no,none
+sat-m-pda-06-s46,authored,PT4-M2-Q13,5,0.052,sat-3-m2-upper-q04,3,0.279,no,none
+sat-m-pda-06-s47,authored,PT6-M1-Q3,3,0.082,sat-2-m1-q14,4,0.132,no,none
+sat-m-pda-06-s48,authored,PT7-M2-Q2,3,0.228,sat-1-m2-upper-q12,4,0.165,no,none
+sat-m-pda-06-s49,authored,PT5-M1-Q10,5,0.101,sat-4-m2-lower-q15,2,0.070,no,none
+sat-m-pda-06-s50,authored,PT4-M2-Q10,4,0.202,sat-2-m1-q14,6,0.264,yes,none
+sat-m-pda-06-s51,authored,PT6-M1-Q2,2,0.147,sat-2-m1-q14,10,0.132,yes,none
+sat-m-pda-06-s52,authored,PT7-M2-Q8,3,0.130,sat-2-m1-q14,3,0.181,no,none
+sat-m-pda-06-s53,authored,PT4-M1-Q1,5,0.018,sat-1-m2-upper-q08,2,0.081,no,none
+sat-m-pda-06-s54,authored,PT5-M1-Q2,2,0.119,sat-5-m2-lower-q12,5,0.089,no,none
+sat-m-pda-06-s55,authored,PT11-M1-Q10,4,0.083,sat-1-m2-upper-q12,5,0.035,no,none
+sat-m-pda-06-s56,authored,PT4-M2-Q10,4,0.134,sat-2-m1-q14,9,0.225,yes,none
+sat-m-pda-06-s57,authored,PT5-M1-Q25,2,0.124,sat-5-m2-upper-q12,3,0.132,no,none
+sat-m-pda-06-s58,authored,PT9-M2-Q17,2,0.175,sat-1-m1-q14,2,0.159,no,none
+sat-m-pda-06-s59,authored,PT4-M1-Q1,3,0.196,sat-4-m1-q20,8,0.134,no,none
+sat-m-pda-06-s60,authored,PT11-M2-Q23,3,0.083,sat-3-m2-upper-q04,6,0.092,no,none
+sat-m-pda-06-s61,authored,PT9-M2-Q7,2,0.065,sat-3-m2-lower-q15,2,0.064,yes,none
+sat-m-pda-07#key-1,sheet-text,PT11-M1-Q5,1,0.084,sat-1-m2-upper-q19,2,0.116,no,none
+sat-m-pda-07#key-2,sheet-text,PT4-M2-Q7,2,0.058,sat-5-m1-q20,2,0.122,yes,none
+sat-m-pda-07#more-1,worked-example,PT11-M1-Q4,3,0.049,sat-1-m1-q20,2,0.014,yes,none
+sat-m-pda-07#more-2,worked-example,PT6-M2-Q3,2,0.084,sat-1-m1-q14,2,0.125,yes,none
+sat-m-pda-07#more-3,worked-example,PT7-M1-Q1,2,0.092,sat-3-m2-upper-q06,2,0.021,yes,none
+sat-m-pda-07#more-4,worked-example,PT11-M1-Q4,2,0.030,sat-2-m2-upper-q11,5,0.039,yes,none
+sat-m-pda-07#trap-cause-claimed,sheet-text,PT11-M1-Q5,1,0.078,sat-3-m2-upper-q21,1,0.117,no,none
+sat-m-pda-07#trap-overgeneralized,sheet-text,PT5-M1-Q10,2,0.063,sat-4-m2-upper-q17,1,0.153,no,none
+sat-m-pda-07#trap-randomness-mixed,sheet-text,PT10-M1-Q24,2,0.028,sat-1-m2-lower-q19,2,0.050,no,none
+sat-m-pda-07#trap-size-fixes,sheet-text,PT10-M1-Q26,1,0.150,sat-1-m2-lower-q19,2,0.115,no,none
+sat-m-pda-07#worked-1,worked-example,PT11-M1-Q5,2,0.040,sat-1-m1-q16,2,0.075,yes,none
+sat-m-pda-07#worked-2,worked-example,PT4-M2-Q15,2,0.087,sat-5-m1-q01,2,0.020,no,none
+sat-m-pda-07-s01,authored,PT5-M1-Q25,3,0.091,sat-2-m2-upper-q11,2,0.123,no,none
+sat-m-pda-07-s02,authored,PT4-M2-Q7,2,0.081,sat-2-m2-upper-q11,5,0.037,no,none
+sat-m-pda-07-s03,authored,PT11-M1-Q9,3,0.083,sat-1-m2-upper-q19,3,0.052,no,none
+sat-m-pda-07-s04,authored,PT4-M1-Q1,2,0.024,sat-2-m2-upper-q11,5,0.088,no,none
+sat-m-pda-07-s05,authored,PT4-M1-Q3,2,0.096,sat-2-m2-upper-q11,5,0.148,no,none
+sat-m-pda-07-s06,authored,PT5-M1-Q2,2,0.182,sat-2-m2-upper-q11,5,0.078,yes,none
+sat-m-pda-07-s07,authored,PT8-M2-Q19,2,0.066,sat-1-m2-upper-q11,2,0.229,yes,theme only
+sat-m-pda-07-s08,authored,PT7-M2-Q2,2,0.134,sat-1-m2-upper-q04,3,0.069,no,none
+sat-m-pda-07-s09,authored,PT5-M1-Q2,2,0.067,sat-1-m2-upper-q19,5,0.118,no,none
+sat-m-pda-07-s10,authored,PT9-M1-Q26,2,0.088,sat-5-m1-q20,2,0.085,no,none
+sat-m-pda-07-s11,authored,PT4-M1-Q11,2,0.057,sat-2-m2-upper-q11,5,0.045,no,none
+sat-m-pda-07-s12,authored,PT5-M1-Q7,2,0.096,sat-3-m1-q09,2,0.201,yes,none
+sat-m-pda-07-s13,authored,PT8-M1-Q16,2,0.087,sat-5-m1-q20,3,0.045,no,none
+sat-m-pda-07-s14,authored,PT7-M2-Q2,3,0.080,sat-2-m2-lower-q05,1,0.113,no,none
+sat-m-pda-07-s15,authored,PT11-M1-Q18,2,0.050,sat-2-m1-q09,2,0.058,yes,none
+sat-m-pda-07-s16,authored,PT5-M1-Q2,2,0.159,sat-2-m1-q09,2,0.104,no,none
+sat-m-pda-07-s17,authored,PT9-M1-Q26,7,0.042,sat-3-m1-q03,3,0.239,yes,none
+sat-m-pda-07-s18,authored,PT9-M1-Q7,2,0.073,sat-1-m2-upper-q19,3,0.135,no,none
+sat-m-pda-07-s19,authored,PT11-M1-Q10,3,0.069,sat-2-m2-upper-q11,2,0.242,yes,theme only
+sat-m-pda-07-s20,authored,PT9-M2-Q17,2,0.062,sat-1-m2-upper-q19,3,0.074,no,none
+sat-m-pda-07-s21,authored,PT5-M1-Q25,1,0.061,sat-3-m1-q09,2,0.103,no,none
+sat-m-pda-07-s22,authored,PT7-M2-Q1,3,0.051,sat-3-m2-upper-q11,3,0.132,no,none
+sat-m-pda-07-s23,authored,PT5-M2-Q11,5,0.016,sat-1-m2-lower-q19,3,0.136,no,none
+sat-m-pda-07-s24,authored,PT4-M2-Q15,2,0.081,sat-4-m1-q03,2,0.178,yes,none
+sat-m-pda-07-s25,authored,PT7-M1-Q20,2,0.111,sat-2-m2-upper-q11,2,0.137,yes,none
+sat-m-pda-07-s26,authored,PT5-M1-Q10,3,0.173,sat-1-m2-lower-q19,6,0.037,yes,none
+sat-m-pda-07-s27,authored,PT9-M1-Q3,2,0.060,sat-3-m2-lower-q19,2,0.105,no,none
+sat-m-pda-07-s28,authored,PT4-M2-Q3,2,0.000,sat-1-m2-lower-q19,3,0.066,no,none
+sat-m-pda-07-s29,authored,PT11-M1-Q10,2,0.219,sat-5-m1-q17,2,0.155,yes,none
+sat-m-pda-07-s30,authored,PT6-M2-Q7,3,0.062,sat-2-m1-q03,3,0.081,no,none
+sat-m-pda-07-s31,authored,PT9-M2-Q23,3,0.066,sat-5-m1-q20,3,0.118,no,none
+sat-m-pda-07-s32,authored,PT6-M1-Q8,2,0.110,sat-3-m1-q09,3,0.344,yes,theme only
+sat-m-pda-07-s33,authored,PT9-M2-Q17,1,0.082,sat-1-m1-q14,2,0.098,yes,none
+sat-m-pda-07-s34,authored,PT8-M2-Q2,3,0.063,sat-5-m1-q09,3,0.095,no,none
+sat-m-pda-07-s35,authored,PT6-M1-Q3,2,0.088,sat-5-m1-q17,2,0.118,no,none
+sat-m-pda-07-s36,authored,PT9-M1-Q16,1,0.131,sat-2-m2-upper-q09,1,0.062,no,none
+sat-m-pda-07-s37,authored,PT4-M1-Q1,3,0.078,sat-4-m1-q03,2,0.063,yes,none
+sat-m-pda-07-s38,authored,PT11-M2-Q18,2,0.126,sat-4-m1-q03,2,0.040,no,none
+sat-m-pda-07-s39,authored,PT10-M1-Q8,1,0.124,sat-1-m1-q20,2,0.047,yes,none
+sat-m-pda-07-s40,authored,PT7-M1-Q15,1,0.084,sat-4-m1-q03,2,0.148,no,none
+sat-m-pda-07-s41,authored,PT6-M1-Q10,2,0.078,sat-4-m1-q03,2,0.092,no,none
+sat-m-pda-07-s42,authored,AF-S10,1,0.071,sat-5-m1-q20,2,0.076,no,none
+sat-m-pda-07-s43,authored,PT9-M1-Q6,3,0.165,sat-5-m1-q20,2,0.082,yes,none
+sat-m-pda-07-s44,authored,PT7-M2-Q1,1,0.083,sat-1-m2-upper-q19,5,0.103,no,none
+sat-m-pda-07-s45,authored,PT9-M1-Q26,2,0.061,sat-1-m2-upper-q04,2,0.063,no,none
+sat-m-pda-07-s46,authored,PT11-M1-Q10,3,0.090,sat-5-m1-q20,2,0.063,no,none
+sat-m-pda-07-s47,authored,PT5-M1-Q7,2,0.063,sat-3-m1-q09,2,0.084,yes,none
+sat-m-pda-07-s48,authored,PT9-M2-Q3,2,0.061,sat-5-m1-q09,2,0.028,no,none
+sat-m-pda-07-s49,authored,PT9-M2-Q7,3,0.059,sat-4-m1-q14,3,0.124,no,none
+sat-m-pda-07-s50,authored,PT8-M2-Q11,2,0.000,sat-3-m1-q09,3,0.186,no,none
+sat-m-pda-07-s51,authored,AF-S03,2,0.083,sat-1-m2-upper-q19,3,0.059,no,none
+sat-m-pda-07-s52,authored,PT11-M1-Q5,2,0.104,sat-1-m2-upper-q19,4,0.208,yes,none
+sat-m-pda-07-s53,authored,PT11-M2-Q16,2,0.040,sat-4-m1-q03,2,0.103,no,none
+sat-m-pda-07-s54,authored,PT10-M2-Q26,6,0.016,sat-1-m2-upper-q11,6,0.026,yes,none
+sat-m-pda-07-s55,authored,PT7-M2-Q1,3,0.156,sat-1-m2-lower-q19,3,0.137,no,none
+sat-m-pda-07-s56,authored,PT9-M1-Q13,2,0.113,sat-5-m1-q04,2,0.101,yes,none
+sat-m-pda-07-s57,authored,PT4-M1-Q1,2,0.108,sat-3-m1-q09,3,0.155,no,none
+sat-m-pda-07-s58,authored,PT11-M1-Q5,1,0.053,sat-4-m1-q03,2,0.117,no,none
+sat-m-pda-07-s59,authored,PT4-M2-Q7,2,0.088,sat-1-m2-lower-q19,4,0.102,no,none
+sat-m-pda-07-s60,authored,PT7-M2-Q1,2,0.041,sat-1-m2-lower-q19,3,0.023,no,none
+sat-m-pda-07-s61,authored,AF-S15,2,0.069,sat-1-m2-lower-q19,3,0.073,no,none
