@@ -1308,7 +1308,7 @@ items:
     caption: The graph of f′.
   - type: paragraph
     text: |-
-      The graph of \(f'\), the derivative of \(f\), is shown for \(0 \le x \le 7\). It stays above the \(x\)-axis, with a high point at \(x = 2\) and a low point at \(x = 5\).
+      The graph of \(f'\), the derivative of \(f\), is shown for \(0 \le x \le 7\).
   - type: figure
     src: figures/bend-choices.svg
     sha256: 0928ab7dee37fc77241c328a0a3b9b9defd54ab42034e5faf90e0efe41afe647

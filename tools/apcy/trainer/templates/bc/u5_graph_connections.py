@@ -652,7 +652,7 @@ def _s22(q, found) -> str:
 def _s24(q, found) -> str:
     spec = yaml.safe_load((CONTENT / SKILL / "figures" / "positive-slope.yaml").read_text())
     drawn = expr.compile_expr(spec["curves"][0]["expr"], ("x",))
-    low, high, top, bottom = (float(found[i]) for i in (1, 2, 3, 4))
+    low, high = float(found[1]), float(found[2])
     xs = [low + 0.01 * i for i in range(int(round((high - low) * 100)) + 1)]
     heights = [drawn(x) for x in xs]
     if min(heights) <= 0:
@@ -662,7 +662,7 @@ def _s24(q, found) -> str:
         for x, before, now, after in zip(xs[1:], heights, heights[1:], heights[2:])
         if (now - before) * (after - now) <= 0 and now != before
     ]
-    if turns != [(top, True), (bottom, False)]:
+    if turns != [(2.0, True), (5.0, False)]:  # the places that the feedback names
         raise ValueError(f"other high and low points: {turns}")
     step = 1e-4
     off = {}
@@ -707,8 +707,7 @@ CHECKS = {
         check=_s22,
     ),
     "s24": asked(
-        r"The graph of \(f'\), the derivative of \(f\), is shown for \(§ \le x \le §\). It stays "
-        r"above the \(x\)-axis, with a high point at \(x = §\) and a low point at \(x = §\).",
+        r"The graph of \(f'\), the derivative of \(f\), is shown for \(§ \le x \le §\).",
         r"Which graph could be the graph of \(f\)?",
         check=_s24,
     ),
