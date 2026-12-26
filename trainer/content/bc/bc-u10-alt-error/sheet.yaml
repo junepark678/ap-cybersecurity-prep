@@ -51,3 +51,116 @@ traps:
     right: 'The error has the sign of the first term left out.'
 checks: [bc-u10-alt-error-s02, bc-u10-alt-error-s05]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': '\(\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{3^{n}} = \dfrac{1}{4}\) and \(S_{2} = \dfrac{2}{9}\). Which statement is right?'
+  - 'type': 'paragraph'
+    'text': '1. The error is \(\dfrac{1}{36}\), within the bound \(\dfrac{1}{27}\).'
+  - 'type': 'paragraph'
+    'text': '2. The error is \(\dfrac{1}{27}\), the first term left out.'
+  - 'type': 'paragraph'
+    'text': '3. The error is \(\dfrac{1}{9}\), the last term used.'
+  - 'type': 'paragraph'
+    'text': '4. The error is \(\dfrac{1}{36}\), so no bound of \(\dfrac{1}{27}\) holds.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The error itself is \(\dfrac{1}{4} - \dfrac{2}{9} = \dfrac{1}{36}\).'
+    'why': 'The sum is known here, so the error can be computed.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The bound is the next term, \(\dfrac{1}{27}\), and \(\dfrac{1}{36}\) is within it: choice 1.'
+    'why': 'A bound is at least the error. It need not equal it.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 2 takes the bound for the error, choice 3 uses the wrong term, and choice 4 misreads an upper bound.'
+    'why': 'An error smaller than the bound is the normal case.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Each series below is used for its sum through 3 terms. For which does the alternating series error bound give the smallest number?'
+  - 'type': 'paragraph'
+    'text': '1. \(\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{n!}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{3^{n}}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{n^{3}}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{10n}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'In all four the sizes decrease to 0, and the bound for \(S_{3}\) is the fourth size.'
+    'why': 'Compare one term of each, not the series as a whole.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The fourth sizes are \(\dfrac{1}{24}\), \(\dfrac{1}{81}\), \(\dfrac{1}{64}\) and \(\dfrac{1}{40}\).'
+    'why': 'Put 4 into each general term.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The smallest is \(\dfrac{1}{81}\): choice 2. Factorials win for large \(n\), but not yet at \(n = 4\).'
+    'why': 'Choice 1, choice 3 and choice 4 have the fourth sizes 1/24, 1/64 and 1/40, each larger than 1/81. A term that falls fast in the long run need not be smallest early.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For \(\sum_{n=1}^{\infty} \dfrac{\sin\left(\frac{n\pi}{2}\right)}{n^{2}}\), what bound does the alternating series error bound give for the sum of the first 4 terms?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{1}{16}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{1}{36}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{1}{25}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{1}{9}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The terms are \(1, 0, -\dfrac{1}{9}, 0, \dfrac{1}{25}, \dots\): every second one is 0.'
+    'why': 'Write out the terms before applying a test.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The terms that are not 0 alternate and decrease to 0. The first of them after the fourth term is \(\dfrac{1}{25}\): choice 3.'
+    'why': 'Zero terms change no partial sum.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 1 reads the fourth term as if it were not 0, choice 2 skips a term, and choice 4 is the last term used that is not 0.'
+    'why': 'The bound is the next term that moves the sum.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': '\(f(x) = \sum_{n=0}^{\infty} \dfrac{(-1)^{n} (x-1)^{n}}{(n+1)^{2}}\) near 1. Which bound holds for the error when the terms up to degree 2 are used at \(x = 1.2\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(0.008\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{0.04}{9}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{1.728}{16}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(0.0005\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'At \(x = 1.2\) the powers are of \(x - 1 = 0.2\), so the sizes are \(\dfrac{(0.2)^{n}}{(n+1)^{2}}\), which decrease to 0.'
+    'why': 'The series is in powers of \(x - 1\), not of \(x\).'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The first term left out is \(n = 3\): \(\dfrac{0.008}{16} = 0.0005\), choice 4.'
+    'why': 'Keep the denominator of the same term.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 1 drops the denominator, choice 2 is the last term used, and choice 3 uses 1.2 where 0.2 belongs.'
+    'why': 'Each mixes up one part of the term.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'

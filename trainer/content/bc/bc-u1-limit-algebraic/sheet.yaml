@@ -37,6 +37,119 @@ worked:
       - do: [{type: math-display, tex: '\frac{1}{x\left(\sqrt{x + 5} + 2\right)} \to \frac{1}{(-1)(4)}'}]
         why: 'Every factor that is left stays in the bottom, the conjugate too.'
     answer: [{type: math-display, tex: '-\frac{1}{4}'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(\lim_{x \to 1} f(x) = 3\) and \(\lim_{x \to 1} g(x) = -4\). What is \(\lim_{x \to 1} \frac{2f(x) - g(x)}{g(x) + 6}\)?
+  - type: paragraph
+    text: 1. \(5\)
+  - type: paragraph
+    text: 2. \(1\)
+  - type: paragraph
+    text: 3. \(-5\)
+  - type: paragraph
+    text: 4. It cannot be found.
+  steps:
+  - do:
+    - type: paragraph
+      text: The top goes to \(2 \cdot 3 - (-4) = 10\) and the bottom to \(-4 + 6 = 2\).
+    why: Put each limit in its place.
+  - do:
+    - type: paragraph
+      text: The bottom's limit is not 0, so the quotient law gives \(5\), the first choice.
+    why: The laws apply when every limit exists and the bottom does not go to 0.
+  - do:
+    - type: paragraph
+      text: \(1\) drops the minus sign before \(g\), \(-5\) takes \(g - 2f\) on top, and nothing more about \(f\) and \(g\) is needed, so the value can be found.
+    why: Each wrong choice slips at one of these places.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is \(\lim_{x \to 0} \left(\frac{1}{x} - \frac{1}{x^{2} + x}\right)\)?
+  - type: paragraph
+    text: 1. \(0\)
+  - type: paragraph
+    text: 2. \(1\)
+  - type: paragraph
+    text: 3. It does not exist.
+  - type: paragraph
+    text: 4. \(-1\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Each term grows without bound, so join them first: \(\frac{x + 1 - 1}{x(x + 1)} = \frac{1}{x + 1}\).'
+    why: A difference of two unbounded terms has no value until they are joined.
+  - do:
+    - type: paragraph
+      text: The limit is \(1\), the second choice.
+    why: After joining, put in 0.
+  - do:
+    - type: paragraph
+      text: \(0\) reads the difference of two unbounded terms as 0, "does not exist" stops at the single terms, and \(-1\) subtracts the fractions in the wrong order.
+    why: The single terms tell nothing about the difference.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(\lim_{x \to 2} \frac{f(x) - 5}{x - 2} = 3\). What is \(\lim_{x \to 2} \frac{f(x)^{2} - 25}{x - 2}\)?
+  - type: paragraph
+    text: 1. \(9\)
+  - type: paragraph
+    text: 2. \(3\)
+  - type: paragraph
+    text: 3. \(30\)
+  - type: paragraph
+    text: 4. It cannot be found.
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Factor: \(\frac{f(x)^{2} - 25}{x - 2} = \frac{f(x) - 5}{x - 2} \cdot (f(x) + 5)\).'
+    why: The known quotient hides inside.
+  - do:
+    - type: paragraph
+      text: The first limit forces \(f(x) \to 5\), so \(f(x) + 5 \to 10\) and the product goes to \(3 \cdot 10 = 30\), the third choice.
+    why: A quotient with a finite limit and a bottom going to 0 has a top going to 0.
+  - do:
+    - type: paragraph
+      text: \(9\) squares the known limit, \(3\) keeps it unchanged, and \(f\) is not needed beyond this limit, so it can be found.
+    why: Squaring a quotient is not the quotient of the squares.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: For which number \(k\) does \(\lim_{x \to 2} \frac{x^{2} - 4 + k|x - 2|}{x - 2}\) exist?
+  - type: paragraph
+    text: 1. \(k = 4\)
+  - type: paragraph
+    text: 2. \(k = -4\)
+  - type: paragraph
+    text: 3. Every number \(k\)
+  - type: paragraph
+    text: 4. \(k = 0\)
+  steps:
+  - do:
+    - type: paragraph
+      text: For \(x > 2\) the quotient is \(x + 2 + k\), and for \(x < 2\) it is \(x + 2 - k\).
+    why: Write the absolute value on each side.
+  - do:
+    - type: paragraph
+      text: The sides give \(4 + k\) and \(4 - k\), equal only when \(k = 0\), the fourth choice.
+    why: A limit needs the two sides to agree.
+  - do:
+    - type: paragraph
+      text: \(k = -4\) makes the right side 0 but the left side 8, \(k = 4\) does the reverse, and for every other \(k\) the sides differ by \(2k\).
+    why: Making one side nice is not enough.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
 traps:
   - id: zero-over-zero
     wrong: 'Read \(\frac{0}{0}\) as 0, as 1 or as no limit.'

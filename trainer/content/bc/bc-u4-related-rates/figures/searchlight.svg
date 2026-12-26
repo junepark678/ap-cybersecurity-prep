@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="386" height="310" viewBox="0 0 386 310" role="img" font-family="sans-serif" font-size="12">
+<title>A searchlight and a straight shore</title>
+<desc>A solid segment runs down from L to N, labeled 5 km. A solid segment runs right from N to S, labeled shore. A solid segment runs down and right from L to S, labeled θ.</desc>
+<rect width="386" height="310" fill="#ffffff"/>
+<line id="segment-a" x1="106" y1="70" x2="106" y2="230" stroke="#111111" stroke-width="2.2"/>
+<line id="segment-b" x1="106" y1="230" x2="306" y2="230" stroke="#111111" stroke-width="2.2"/>
+<line id="segment-c" x1="106" y1="70" x2="306" y2="230" stroke="#111111" stroke-width="2.2"/>
+<circle id="vertex-L" cx="106" cy="70" r="3" fill="#111111"/>
+<text x="106" y="61" text-anchor="middle">L</text>
+<circle id="vertex-N" cx="106" cy="230" r="3" fill="#111111"/>
+<text x="106" y="247" text-anchor="middle">N</text>
+<circle id="vertex-S" cx="306" cy="230" r="3" fill="#111111"/>
+<text x="306" y="247" text-anchor="middle">S</text>
+<text id="label-a" x="74" y="154" text-anchor="middle">5 km</text>
+<text id="label-b" x="206" y="254" text-anchor="middle">shore</text>
+<text id="label-c" x="122" y="114" text-anchor="middle">θ</text>
+</svg>

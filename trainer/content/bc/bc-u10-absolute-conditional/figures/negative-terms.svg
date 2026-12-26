@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="348" viewBox="0 0 396 348" role="img" font-family="sans-serif" font-size="14">
+<title>Plot of the partial sums of a series with no positive terms, falling toward −3</title>
+<rect width="396" height="348" fill="#ffffff"/>
+<line x1="50" y1="300" x2="50" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="79.09" y1="300" x2="79.09" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="108.18" y1="300" x2="108.18" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="137.27" y1="300" x2="137.27" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="166.36" y1="300" x2="166.36" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="195.45" y1="300" x2="195.45" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="224.55" y1="300" x2="224.55" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="253.64" y1="300" x2="253.64" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="282.73" y1="300" x2="282.73" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="311.82" y1="300" x2="311.82" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="340.91" y1="300" x2="340.91" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="370" y1="300" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="300" x2="370" y2="300" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="240" x2="370" y2="240" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="180" x2="370" y2="180" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="120" x2="370" y2="120" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="60" x2="370" y2="60" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="60" x2="370" y2="60" stroke="#111111" stroke-width="1.4"/>
+<line x1="50" y1="300" x2="50" y2="30" stroke="#111111" stroke-width="1.4"/>
+<text x="50" y="318" text-anchor="middle" fill="#111111">0</text>
+<text x="108.18" y="318" text-anchor="middle" fill="#111111">2</text>
+<text x="166.36" y="318" text-anchor="middle" fill="#111111">4</text>
+<text x="224.55" y="318" text-anchor="middle" fill="#111111">6</text>
+<text x="282.73" y="318" text-anchor="middle" fill="#111111">8</text>
+<text x="340.91" y="318" text-anchor="middle" fill="#111111">10</text>
+<text x="42" y="305" text-anchor="end" fill="#111111">−4</text>
+<text x="42" y="245" text-anchor="end" fill="#111111">−3</text>
+<text x="42" y="185" text-anchor="end" fill="#111111">−2</text>
+<text x="42" y="125" text-anchor="end" fill="#111111">−1</text>
+<text x="42" y="65" text-anchor="end" fill="#111111">0</text>
+<text x="210" y="338" text-anchor="middle" fill="#111111" font-style="italic">n</text>
+<text x="20" y="18" text-anchor="start" fill="#111111" font-style="italic">partial sum</text>
+<line x1="50" y1="240" x2="370" y2="240" stroke="#111111" stroke-width="1.6" stroke-dasharray="8 4"/>
+<circle cx="79.09" cy="108" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="108.18" cy="152.88" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="137.27" cy="182.5" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="166.36" cy="202.05" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="195.45" cy="214.95" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="224.55" cy="223.47" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="253.64" cy="229.09" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="282.73" cy="232.8" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="311.82" cy="235.25" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="340.91" cy="236.86" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+</svg>

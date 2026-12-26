@@ -31,6 +31,34 @@
   "bc-u10-taylor-polynomial-s08": {
    "hash": "11953b6b048858debc84321cc2e3d035a36bf49a4b91a43a04c270d8f495d630",
    "rev": 1
+  },
+  "bc-u10-taylor-polynomial-s09": {
+   "hash": "27a1a3f981994f762ab21e58dd0c3dde114053687823c8420f2228fe331b2c9f",
+   "rev": 1
+  },
+  "bc-u10-taylor-polynomial-s10": {
+   "hash": "2b7c8191a619fe69c4ec013355a6bea17a9141b35f2c5f70b081fb488e345995",
+   "rev": 1
+  },
+  "bc-u10-taylor-polynomial-s11": {
+   "hash": "e4f5353bd034fb326e4e73f59c478a299044c096e62bd1f0f3990384262f69f7",
+   "rev": 1
+  },
+  "bc-u10-taylor-polynomial-s12": {
+   "hash": "3767c6c9e552434017ac17ff97bd34c58f8e1239c94906a8174761906f47d5e5",
+   "rev": 1
+  },
+  "bc-u10-taylor-polynomial-s13": {
+   "hash": "ac4008d1b068a7f9bf3be8e7995abc2d984e73b2b9089f9853e847a3d8de43fd",
+   "rev": 1
+  },
+  "bc-u10-taylor-polynomial-s14": {
+   "hash": "67d31e2b77db4cbad4d8043a3fffb7dd0e28a5e64483c98e17e02811ddb8f58b",
+   "rev": 1
+  },
+  "bc-u10-taylor-polynomial-s15": {
+   "hash": "24b1ca7324872f8e84b1039b01d95911e3ca79ce07097293ec63a8cef971059b",
+   "rev": 1
   }
  },
  "schema_version": 1,

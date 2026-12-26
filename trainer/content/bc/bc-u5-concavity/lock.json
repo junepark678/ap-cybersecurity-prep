@@ -1,0 +1,69 @@
+{
+ "items": {
+  "bc-u5-concavity-s01": {
+   "hash": "3eeda6e83c85e3169362a552e62be814c9f374c9d1ad9f2c03ef73e2df32075d",
+   "rev": 1
+  },
+  "bc-u5-concavity-s02": {
+   "hash": "3fe0e83f290fd066cb7b106f8fac26090ac7d66463837444daf41b41d943ac27",
+   "rev": 1
+  },
+  "bc-u5-concavity-s03": {
+   "hash": "a52c1c731638c22645a4ed1aebab146496ac75880b2714e321db2f0b2ed52ef2",
+   "rev": 1
+  },
+  "bc-u5-concavity-s04": {
+   "hash": "ff31631bf0b4dddcf8284cf85c9a1d0dae8fc0ebf6e6e6752da9a67eed0bd7d3",
+   "rev": 1
+  },
+  "bc-u5-concavity-s05": {
+   "hash": "20149eaab9e9fe06145547042f3722ba09dda7096e723b15617c5baca788dace",
+   "rev": 1
+  },
+  "bc-u5-concavity-s06": {
+   "hash": "9675deec67215a9f840632362ae29109dc7c5a2d187b321bb51d8c6a75e0505e",
+   "rev": 1
+  },
+  "bc-u5-concavity-s07": {
+   "hash": "69fe84a24c0e5903808eb62ce1b9fcc84bf8e678354b8935adaa053cd41d892e",
+   "rev": 1
+  },
+  "bc-u5-concavity-s08": {
+   "hash": "f99345a39d49a4753a6a189dd4195433e6144307716d4baea267075989f00575",
+   "rev": 1
+  },
+  "bc-u5-concavity-s09": {
+   "hash": "8742e63fff7d945f642a4199137f97da4bc8a83e096cd91d4c096168e8b14873",
+   "rev": 1
+  },
+  "bc-u5-concavity-s10": {
+   "hash": "c6759f362754967f2115bf1680702b41e32e4af22354f2d3fded38926cc7cec7",
+   "rev": 1
+  },
+  "bc-u5-concavity-s11": {
+   "hash": "b182fa7b49d4831a1879ff5b18cdfb7d5ffaba82d1e1a16dd459e6427b75fb47",
+   "rev": 1
+  },
+  "bc-u5-concavity-s12": {
+   "hash": "1c73fd122cf4c85a594dea9989f3bfc1b78b0ebbf7198e6bedde47f354ce32e7",
+   "rev": 1
+  },
+  "bc-u5-concavity-s13": {
+   "hash": "5f96657139d311a11ff5dba878994cef2b9f8a2ed2f340a7ce4c3138d59f93d1",
+   "rev": 1
+  },
+  "bc-u5-concavity-s14": {
+   "hash": "d3028d3996d04b9ab32e8af6e0403b97c979c027460e8463b03ced74650660c2",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u5-concavity",
+ "templates": {
+  "t1": {
+   "count": 32,
+   "digest": "2521b42454bfbe09ed3ab86e3b9d1002868323a2cd7f1d593d3cbc396e986ac6",
+   "version": 1
+  }
+ }
+}

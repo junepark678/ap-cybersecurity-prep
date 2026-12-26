@@ -27,6 +27,38 @@
   "bc-u10-alternating-s07": {
    "hash": "43f52bb6e4a8e191115517e6c3e7cd76ec4ada3714249d033f1244a4229e0d5c",
    "rev": 1
+  },
+  "bc-u10-alternating-s08": {
+   "hash": "abebb6c87c278317001ee93c775d7dd66005b079ec7c09a5c3917e054778c8b6",
+   "rev": 1
+  },
+  "bc-u10-alternating-s09": {
+   "hash": "d03587554c79f5418b588623a22c0fb4785cc0fae29abd067ff66444d8505bfa",
+   "rev": 1
+  },
+  "bc-u10-alternating-s10": {
+   "hash": "e98971382b2d8e73b8aef4c75f86b3fd225e8f513afc629712cd6163f632881c",
+   "rev": 1
+  },
+  "bc-u10-alternating-s11": {
+   "hash": "ab412d73ebcf5cb6a91832beb76e089cee51dcc45cbbbf5c4107204e9142a2b0",
+   "rev": 1
+  },
+  "bc-u10-alternating-s12": {
+   "hash": "5e0581b76b4de92ff6233cd1051a9648225b14ad254c6f5a28c5d131d6397b39",
+   "rev": 1
+  },
+  "bc-u10-alternating-s13": {
+   "hash": "bdd338a21e559434da2f837c9a74e0f95e4fcca62fdd7573a6390719608e5581",
+   "rev": 1
+  },
+  "bc-u10-alternating-s14": {
+   "hash": "f180149b13141ec32818e735fdb39f6de3fe808689e5107056c626787c7b85b8",
+   "rev": 1
+  },
+  "bc-u10-alternating-s15": {
+   "hash": "a153409ee26b258b85db728d9ee7c5d889e105a99db94de8bd720c51b897ae91",
+   "rev": 1
   }
  },
  "schema_version": 1,

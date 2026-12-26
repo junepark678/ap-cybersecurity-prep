@@ -11,6 +11,54 @@
   "bc-u4-related-rates-s03": {
    "hash": "2359e1b8b8ccbe9ad669ac3d09f71e0b4afcb219d4578ff6133d6e943dee1d35",
    "rev": 1
+  },
+  "bc-u4-related-rates-s04": {
+   "hash": "9db85ea97dccb2be350dfc5615979c9dbe827fe08a88d140a16fd0b4b95b613f",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s05": {
+   "hash": "ea864f38a7694a8296acd904d2eb3d3173a95b945271e12d778184b770662dda",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s06": {
+   "hash": "edf1712b39bcd0bc4762acc452f9fa4d63d83dd410b1c4e1f39279a3adb5810a",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s07": {
+   "hash": "ba2625d7645b599ec0123a2a1260d2a4ce04bea9388f0e22f1db9d41bede904d",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s08": {
+   "hash": "d74563bfdfb5bce418cb4d82a780ede450b49e4fb7ee14033ec7bd9dd0892194",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s09": {
+   "hash": "c314601f43525c532e78cd601f6a9dfbc6f5244c47f50c28502ed73c0fa5f1ed",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s10": {
+   "hash": "409adf5e83164886ebf836f0324d442783f3af3a74eaf0105b89817805894553",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s11": {
+   "hash": "66fa0a2002a52efe4a11ee6bda0aa4cf1782239674b2765d0d8cc92abaea93d5",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s12": {
+   "hash": "4c19f11ec9c0f635d8fc8b0f0146088c74eb8d03391a77ae268a17fc3ff6e977",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s13": {
+   "hash": "db3e2cfbd89af86221c75724ae482449cb52f79eb312cb30cda70bd1ed17bed6",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s14": {
+   "hash": "47491ef617d12b6ef7942f8e7b2f08349038f564a9ed2745058ac1a81669c607",
+   "rev": 1
+  },
+  "bc-u4-related-rates-s15": {
+   "hash": "6fa132e090049eeceb58213d6013d4903890422c35fa677d7c4932695704dbc7",
+   "rev": 1
   }
  },
  "schema_version": 1,

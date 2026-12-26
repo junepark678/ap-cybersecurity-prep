@@ -79,3 +79,115 @@ reviews:
   note: 'level: easy; V is in liters and P in kilopascals, so the derivative units are liters per kilopascal
     (D).'
   ruling: null
+- item: bc-u4-rate-meaning-s16
+  rev: 1
+  hash: 181b8c1504336bfac886aa5cba3be8c9fe200deeb858eb8f7c343bc77ea7188a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; differentiating liters/minute once more gives liters per minute per minute.'
+  ruling: null
+- item: bc-u4-rate-meaning-s17
+  rev: 1
+  hash: 6143d84d7f33562470a7471491600e6f782c4b04f6c6ebfc84a328bd40d02e6d
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; positive N''(2) directly means the number is increasing at that instant.'
+  ruling: null
+- item: bc-u4-rate-meaning-s18
+  rev: 1
+  hash: 8e70fd68cd393e72ba9ddd5ca42b0c12c2f5c1c12b744e173ed5796a1dd18999
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; T''(2)=-4 C/m means temperature decreases locally by about 4 C per extra meter.'
+  ruling: null
+- item: bc-u4-rate-meaning-s19
+  rev: 1
+  hash: e4a3d1efc14d274f5a130f1e70f4395056f34bb668bbca0157c1c7a21ebd4cfd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; MVT on [3,5] applies by continuity there and differentiability inside, giving
+    f(5)<f(3).'
+  ruling: null
+- item: bc-u4-rate-meaning-s22
+  rev: 1
+  hash: 959567e7b76aed148cf3d577c367addc9c04d738169437d0a8e88c82fd5f7ed6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; Q'' is the output rate and Q''''=-3 means that rate falls by 3 barrels/day per day.'
+  ruling: null
+- item: bc-u4-rate-meaning-s24
+  rev: 1
+  hash: f78503bc87865e3f7f056846fb9c69f01b943e04e0e266be06c4d283f4157ba7
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the amount is 500 kg and losing 8 kg/min means V(c)=500 and V''(c)=-8.'
+  ruling: null
+- item: bc-u4-rate-meaning-s26
+  rev: 1
+  hash: 3bd9c0fa37e9b1e0c92c2c1906e782997b34983870cca718e18e9de2001bdc69
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; f''(10) is an instantaneous slope and can change before 11, so the increment need
+    not equal 2.'
+  ruling: null
+- item: bc-u4-rate-meaning-s31
+  rev: 1
+  hash: f6342855907ca2069f3a0fa2f9c47544db00e3fec48e716f37ccd45b580b4ea0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; p has dollars and f'' has tickets/dollar, so p f''/f is dimensionless.'
+  ruling: null
+- item: bc-u4-rate-meaning-s32
+  rev: 1
+  hash: 16bf0dceb67430b321ab78f3bb516de6bdb8029dbe68ce59991025577deacb99
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; P''/P=0.03 per week is a relative growth rate of 3 percent of current size per week.'
+  ruling: null
+- item: bc-u4-rate-meaning-s35
+  rev: 1
+  hash: 2e17a596652daface120eba70c6565a096d6ee40c4e65590f9b6f5e6847972df
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; cooling means H''<0, and cooling more slowly means the later derivative is less
+    negative.'
+  ruling: null
+- item: bc-u4-rate-meaning-s37
+  rev: 1
+  hash: c1904f48b778361d0b7670877c3e730e38bfb92708901b8d15ba9b3c51ea844f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; t'' is hours per meter, so a larger positive time per height means the climber
+    is slower at 3000 m.'
+  ruling: null
+- item: bc-u4-rate-meaning-s40
+  rev: 1
+  hash: e5a52b5b3bce22ec1773de3ed230f461553731c05f6a42f9fc4bef00dbd5d5ca
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; h''=0 throughout (3,5) makes h constant there by MVT and continuity at the endpoints.'
+  ruling: null

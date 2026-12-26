@@ -1,0 +1,47 @@
+"""Machine checks of the deeper hand-written questions of bc-u10-series-operations."""
+
+# ruff: noqa: E501
+
+import mpmath as mp
+
+from apcy.trainer.templates.bc._deep625 import asked, diff, option
+
+CHECKS = {
+    "s10": asked(
+        [
+            "The functions \\\\\\(f\\\\\\) and \\\\\\(g\\\\\\) have Maclaurin series with the coefficients below\\.",
+            "\\\\\\(n\\\\\\) \\| 0 \\| 1 \\| 2 \\| 3 \\| coefficient of \\\\\\(x\\^\\{n\\}\\\\\\) in \\\\\\(f\\\\\\) \\| (0) \\| (0) \\| (-?\\d+(?:\\.\\d+)?) \\| (4) \\| coefficient of \\\\\\(x\\^\\{n\\}\\\\\\) in \\\\\\(g\\\\\\) \\| (0) \\| (0) \\| (-?\\d+(?:\\.\\d+)?) \\| (\\-7)",
+            "What is \\\\\\(\\\\lim_\\{x \\\\to 0\\} \\\\dfrac\\{f\\(x\\)\\}\\{g\\(x\\)\\}\\\\\\)\\?",
+        ],
+        lambda n, q: (n[2] + n[3] * mp.mpf("1e-30")) / (n[6] + n[7] * mp.mpf("1e-30")),
+    ),
+    "s11": asked(
+        [
+            "For \\\\\\(\\|x\\| < 1\\\\\\), \\\\\\(\\\\sum_\\{n=0\\}\\^\\{\\\\infty\\} x\\^\\{n\\} = \\\\dfrac\\{1\\}\\{1 \\- x\\}\\\\\\)\\.",
+            "What is \\\\\\(\\\\sum_\\{n=1\\}\\^\\{\\\\infty\\} n \\\\left\\(\\\\dfrac\\{1\\}\\{(-?\\d+(?:\\.\\d+)?)\\}\\\\right\\)\\^\\{n\\-1\\}\\\\\\)\\?",
+        ],
+        lambda n, q: mp.nsum(lambda k: k / n[0] ** (k - 1), [1, mp.inf]),
+    ),
+    "s12": asked(
+        [
+            "What is the sum of the series below\\?",
+            "\\\\sum_\\{n=1\\}\\^\\{\\\\infty\\} \\\\frac\\{1\\}\\{n \\\\cdot 2\\^\\{n\\}\\}",
+        ],
+        lambda n, q: option(q, mp.nsum(lambda k: 1 / (k * mp.mpf(2) ** k), [1, mp.inf])),
+    ),
+    "s13": asked(
+        [
+            "Let \\\\\\(g\\(x\\) = \\\\dfrac\\{f\\(x\\)\\}\\{1 \\- x\\}\\\\\\), where \\\\\\(f\\(x\\) = \\\\sum_\\{n=0\\}\\^\\{\\\\infty\\} a_\\{n\\}x\\^\\{n\\}\\\\\\)\\.",
+            "\\\\\\(n\\\\\\) \\| 0 \\| 1 \\| 2 \\| 3 \\| 4 \\| \\\\\\(a_\\{n\\}\\\\\\) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?) \\| (-?\\d+(?:\\.\\d+)?)",
+            "What is the coefficient of \\\\\\(x\\^\\{3\\}\\\\\\) in the Maclaurin series for \\\\\\(g\\\\\\)\\?",
+        ],
+        lambda n, q: diff(lambda x: sum(a * x**k for k, a in enumerate(n)) / (1 - x), 0, 3) / 6,
+    ),
+    "s15": asked(
+        [
+            "The Maclaurin series of \\\\\\(\\\\ln\\(1 \\+ x\\)\\\\\\) is \\\\\\(x \\- \\\\dfrac\\{x\\^\\{2\\}\\}\\{2\\} \\+ \\\\dfrac\\{x\\^\\{3\\}\\}\\{3\\} \\- \\\\cdots\\\\\\)\\.",
+            "What is the coefficient of \\\\\\(x\\^\\{5\\}\\\\\\) in the Maclaurin series for \\\\\\(\\\\ln\\\\left\\(\\\\dfrac\\{1 \\+ x\\}\\{1 \\- x\\}\\\\right\\)\\\\\\)\\?",
+        ],
+        lambda n, q: diff(lambda x: mp.log((1 + x) / (1 - x)), 0, 5) / 120,
+    ),
+}

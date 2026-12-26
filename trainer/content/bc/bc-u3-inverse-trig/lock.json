@@ -19,6 +19,46 @@
   "bc-u3-inverse-trig-s05": {
    "hash": "636d189dec18b5c75538349a27c4f583820bae6ab5bb45aeb336e40095066a4c",
    "rev": 1
+  },
+  "bc-u3-inverse-trig-s06": {
+   "hash": "aee526779a095e9fef4d27eabce89a545000127340100f58ebb0ee8b25a187a5",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s07": {
+   "hash": "7c258a1344476060b7f350d028d6aae3965ab4f42fcbc518f34560962d8baa30",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s08": {
+   "hash": "8940cc2aaca17236adb2cc2d3db2e518f685843ee34db9c042b1eadb8053ac99",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s09": {
+   "hash": "65e30549c5c1555dbd1abb2b0e7d933be83bc075e1c84efe26e50cf2c17c4492",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s10": {
+   "hash": "c94087b149660da12060dc43443f5f0167837c2d262d46acc805e062657fe6f4",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s11": {
+   "hash": "a73856eb0d20ecddf66e6030e4c33ad80a3cfd0c14abbaf4852589b340c0f714",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s12": {
+   "hash": "21446aeb8650208d3887c2c67d04eb530186d94ff53e60f63c86d289a33e07c1",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s13": {
+   "hash": "f0d4533db4e498fea87d0397c4bad5926ebe6c88bee0429c87e9243ef8d6add3",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s14": {
+   "hash": "d3038431be4a178bd90bea109845c6fae15a9f093dd7c16609e2b40ae6a5dffc",
+   "rev": 1
+  },
+  "bc-u3-inverse-trig-s15": {
+   "hash": "8fb47e80ac15de6036511c0fb89bad0321e0691fb94fec52bfe13256e75462fe",
+   "rev": 1
   }
  },
  "schema_version": 1,

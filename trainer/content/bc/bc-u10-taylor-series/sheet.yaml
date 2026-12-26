@@ -46,3 +46,100 @@ traps:
     right: 'The powers are of \(x - a\), and the values are taken at \(a\).'
 checks: [bc-u10-taylor-series-s02, bc-u10-taylor-series-s05]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': '\(f(x) = \sum_{n=0}^{\infty} \dfrac{(x - 3)^{n}}{n + 1}\). What is \(f(3)\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(0\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{1}{2}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(1\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\sum \dfrac{3^{n}}{n + 1}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'At \(x = 3\) every term with a power of \(x - 3\) is 0.'
+    'why': '3 is the center.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Only the term for \(n = 0\) is left, and it is 1: choice 3.'
+    'why': 'Choice 1 drops that term too, choice 2 is the coefficient of x − 3, which is f′(3), and choice 4 puts 3 in place of x − 3.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is the Taylor series of \(e^{x}\) about \(x = 2\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\sum \dfrac{(x-2)^{n}}{n!}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\sum \dfrac{e^{2}(x-2)^{n}}{n!}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sum \dfrac{e^{2}x^{n}}{n!}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\sum \dfrac{2^{n}(x-2)^{n}}{n!}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Every derivative of \(e^{x}\) at 2 is \(e^{2}\).'
+    'why': 'Evaluate the derivatives at the center.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'So the coefficient is \(\dfrac{e^{2}}{n!}\) with powers of \(x - 2\): choice 2.'
+    'why': 'Choice 1 keeps the values at 0, and choice 3 keeps the powers of x. Choice 4 is the series of \(e^{2(x-2)}\), whose derivatives at 2 are \(2^{n}\).'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For \(x \ge 0\), which function is \(\sum_{n=0}^{\infty} \dfrac{(-1)^{n} x^{n}}{(2n)!}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\cos\sqrt{x}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\cos x\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\cos(x^{2})\)'
+  - 'type': 'paragraph'
+    'text': '4. \(e^{-x/2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The series of \(\cos u\) is \(\sum \dfrac{(-1)^{n} u^{2n}}{(2n)!}\).'
+    'why': 'Match the factorial first, then the power.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(u^{2} = x\), so \(u = \sqrt{x}\): choice 1.'
+    'why': 'Choice 2 has the powers x²ⁿ and choice 3 the powers x⁴ⁿ. Choice 4 agrees in the first two terms, but its third is x²/8 and not x²/24.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A function has \(f(0) = 0\) and \(f^{(n)}(0) = (n-1)!\) for \(n \ge 1\). Where the series equals \(f\), which is \(f(x)\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{1}{1 - x}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(e^{x} - 1\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\ln(1 + x)\)'
+  - 'type': 'paragraph'
+    'text': '4. \(-\ln(1 - x)\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The coefficient of \(x^{n}\) is \(\dfrac{(n-1)!}{n!} = \dfrac{1}{n}\).'
+    'why': 'Divide by n! before recognizing the series.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\sum \dfrac{x^{n}}{n} = -\ln(1 - x)\): choice 4.'
+    'why': 'Choice 3 has alternating signs. Choice 1 has the coefficient 1 on every power, which needs \(f^{(n)}(0) = n!\), and choice 2 has \(\dfrac{1}{n!}\), which needs every derivative to be 1.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'

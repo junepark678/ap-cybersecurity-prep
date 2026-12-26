@@ -27,6 +27,38 @@
   "bc-u10-comparison-s07": {
    "hash": "917ace334c9bae4aad66df4b14712f60169feff48479a76d534d16a0a042d574",
    "rev": 1
+  },
+  "bc-u10-comparison-s08": {
+   "hash": "d782f14c5b1ca330cfa827c9fdb70b51c8dd4f6b89dadfed0d79f6e2cdcebde0",
+   "rev": 1
+  },
+  "bc-u10-comparison-s09": {
+   "hash": "26fb632f69550462a7659ba0dd919f9edaf1118cc5ff0f486d73534a42bc137c",
+   "rev": 1
+  },
+  "bc-u10-comparison-s10": {
+   "hash": "435568d48efc5ef6f8c05c6154ae48c06f9e1ce512b9d2ec124550f230dfcfc7",
+   "rev": 1
+  },
+  "bc-u10-comparison-s11": {
+   "hash": "561755caadf05747a6f2ec39b5e1d972c7cf479bfa84b3d9f00eb6c3ef01fe80",
+   "rev": 1
+  },
+  "bc-u10-comparison-s12": {
+   "hash": "4589573b533d4e9836dcb262ee71c92b37d5a4ae4180f5b4c170d50aa05a4df7",
+   "rev": 1
+  },
+  "bc-u10-comparison-s13": {
+   "hash": "69200c175a9fdf06ad9c76c81dfb48b92d20590d5a320b28b27b6443c818c622",
+   "rev": 1
+  },
+  "bc-u10-comparison-s14": {
+   "hash": "65a9ba375c4b55765cfc50734d9f100d4ed782122c84527cad7f5e8b399338c6",
+   "rev": 1
+  },
+  "bc-u10-comparison-s15": {
+   "hash": "8a4b0dfc4f105e863fb5586fd35c26abf6127f9da3494605bc6cc8818291af51",
+   "rev": 1
   }
  },
  "schema_version": 1,

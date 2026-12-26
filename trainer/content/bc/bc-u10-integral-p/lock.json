@@ -19,6 +19,46 @@
   "bc-u10-integral-p-s05": {
    "hash": "cfb4d71dfd2667d835825039830bd1bd6cef636d9befff1d9a8f6e3f55c79628",
    "rev": 1
+  },
+  "bc-u10-integral-p-s06": {
+   "hash": "e72468da81b710c564fb6bb87c47958310d2ad6512d494624d72649fffaa736a",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s07": {
+   "hash": "7632529322292d7a6efe7befd6fe068cfd55f7ecfbfb76e63b22b6be0e82dbcb",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s08": {
+   "hash": "4ba5ea601a0986ccc61b6cde91d833ea368d440b307484af8c421bc24831aa4f",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s09": {
+   "hash": "83572997fc3ed5537ada06c54807d0a45e2c4ea5b9624045e7d7ed092ee0e5b5",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s10": {
+   "hash": "98ac8d305bf68eb896684c79c1d62743e4e9acc8562e7883e1264c894c24b2a7",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s11": {
+   "hash": "5e891971dcfca6590d082774cea12c14e2476235b06b1a94443d16dd5954b5b7",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s12": {
+   "hash": "0a060a54bcf87d063531f9ecd75655d0596ee2509f67d42002feb503cf5b204a",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s13": {
+   "hash": "9141ad7bd2b79fa316852737a68509581c95cdbd1077cf35f2041a86b72d6c60",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s14": {
+   "hash": "b3faa44a7add5c2c3088dceea7659c6e18388a4611a6d3d83680f73778fd89bf",
+   "rev": 1
+  },
+  "bc-u10-integral-p-s15": {
+   "hash": "30903707847bb758ef95a96a2930d8aaeff8176e499ad55453d8327782c0370f",
+   "rev": 1
   }
  },
  "schema_version": 1,

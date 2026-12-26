@@ -176,3 +176,62 @@ reviews:
   agrees: true
   note: 'level: medium; option B''s terms approach 7/5, a nonzero finite number.'
   ruling: null
+- item: bc-u10-series-basics-s05
+  rev: 1
+  hash: 37b113d0392efbd32fd906953ec75ab00866941bc3be253854812bafadc87682
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; add terms cumulatively from the first index: 3, 3-1=2, 2+2=4, and 4-4=0.'
+  ruling: null
+- item: bc-u10-series-basics-s07
+  rev: 1
+  hash: caf719d3d0c062e8fdec0032d3e7df3bc9bd3373e29bd80279684d11589b4ef5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; (n+1)/n→1 as a sequence, but series terms must tend to 0 to converge, so the series
+    diverges.'
+  ruling: null
+- item: bc-u10-series-basics-s09
+  rev: 1
+  hash: 76647651d861c00f23a336b1cf91c5ca99c6a2efa88d9870f2bee7a9422c0b7f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; if sum(a_n+b_n) converged, subtracting the convergent sum a_n would make sum b_n
+    converge, contradicting the premise.'
+  ruling: null
+- item: bc-u10-series-basics-s12
+  rev: 1
+  hash: f3127053b8c00ace5de3aa66fc2f8e7134dbb4ea8bc8310f8bb7398b7163e283
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; bounded partial sums need not converge: for the series starting at n=1, sum (-1)^n
+    has partial sums -1,0,-1,0,... .'
+  ruling: null
+- item: bc-u10-series-basics-s14
+  rev: 1
+  hash: 4317089e4e32ba8b2858a8f22855329f2ea2d970b1295953b63cc485a6848c38
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; convergence of sum a_n forces a_n→0, and since no a_n is zero, |1/a_n|→infinity,
+    so reciprocal terms fail the nth-term test.'
+  ruling: null
+- item: bc-u10-series-basics-s15
+  rev: 1
+  hash: f9f775cd65ee0b1712606a622b64340d7acbb367c11a9309a72f5ef57b0d99fd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the odd partial sums S_(2n+1)=S_(2n)+a_(2n+1) also tend to 4 because a_n→0, so
+    the full partial-sum sequence converges to 4.'
+  ruling: null

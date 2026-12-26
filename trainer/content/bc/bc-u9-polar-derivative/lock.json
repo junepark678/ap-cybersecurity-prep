@@ -23,6 +23,42 @@
   "bc-u9-polar-derivative-s06": {
    "hash": "54435a50934ec512cc06248d07ced46ade8ad2b8482e9947654ae68265f9e4f1",
    "rev": 1
+  },
+  "bc-u9-polar-derivative-s07": {
+   "hash": "641ecc65413f87f93e9329ae24a0a873c68d36d5556ee551d58ba2676ce0b1fc",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s08": {
+   "hash": "7eba307b0a12358618b68405ad6f1bf48bb8e677ab08513dca085d32a947713b",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s09": {
+   "hash": "18134b52b801c2e2ed80692c83c774120c72ca60559853dbc7f6d0bdf54f8f17",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s10": {
+   "hash": "85bd9214279d5897c525be1af240085a02034103d47cafbe06a7490bb9bdb4d8",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s11": {
+   "hash": "febc7b3871f6b36919d5ab79b104f5efa13437b5aca99eefedd54876959f33f1",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s12": {
+   "hash": "d1707d3bafd3650bcfbaeef9a101467193c6c0d6d912577f1802cdb1404864b4",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s13": {
+   "hash": "513c1a61772105f2de45dbe7c060c8d8be80be64f35f86bf915329a579b600c9",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s14": {
+   "hash": "cf4a4b74f441b6702ba072a750ca72ce0c67bc52a4a4db6e128c28346f95ceee",
+   "rev": 1
+  },
+  "bc-u9-polar-derivative-s15": {
+   "hash": "8a1573101c4a7518297531263d62df645f12d78bf94c86cbccaa88c0b6d71867",
+   "rev": 1
   }
  },
  "schema_version": 1,

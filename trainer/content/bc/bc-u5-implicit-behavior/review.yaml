@@ -1,0 +1,194 @@
+schema_version: 1
+skill: bc-u5-implicit-behavior
+reviews:
+- item: bc-u5-implicit-behavior-t1e-010
+  rev: 1
+  hash: 4b0176396f34af39d4190523aa7ade2ca8eb80aad985e8ac20688107a55c3d49
+  author: sonnet-5.6
+  solver: luna
+  given: '-5'
+  agrees: true
+  note: 'level: medium; horizontal means x=−2y; the fourth-quadrant solution of 5y²=125 is y=−5.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1e-006
+  rev: 1
+  hash: 66cbf722e3bd8bc9cda9ce7a86d1229d01ddaa74e653fd1acc5e89a5761df6b3
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; horizontal means x=−2y; the second-quadrant solution of 2y²=50 is y=5.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1e-008
+  rev: 1
+  hash: 0bc9b18a4c486c69509481f7068d4462ca59956d6b6fbd5fde78b5d4be561aa8
+  author: sonnet-5.6
+  solver: luna
+  given: '-2'
+  agrees: true
+  note: 'level: medium; horizontal means x=3y; the third-quadrant solution of y²=4 is y=−2.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1h-011
+  rev: 1
+  hash: f5aa3e84eb83cf06d01fb0cf8271e1348ab861d0ad01845711bd147c90298621
+  author: sonnet-5.6
+  solver: luna
+  given: 11*sqrt(7/335)
+  agrees: false
+  note: 'level: hard; setting −(2x−4y)/(4x−18y)=4/3 gives y=11x/42, and the curve gives y²=847/335; first
+    quadrant takes the positive root.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The solver has the sign of the slope wrong. 2x - 4y - 4xy' + 18yy' = 0 gives y' = (x - 2y)/(2x
+      - 9y). At (6, 1) that is 4/3, and 36 - 24 + 9 = 21.
+- item: bc-u5-implicit-behavior-t1h-009
+  rev: 1
+  hash: 0d7c46017a174939b359397e2a0744726b5ee0bcc17ddac7715abc113c6bc172
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: hard; slope 1/4 gives x=−6y/5, and substitution gives y²=25; second quadrant selects 5.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1h-012
+  rev: 1
+  hash: a5db4854825bec1deabf20a20e9106416f2fead958cb3b5903672e2b08613c26
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: hard; slope 2 implies x=3y, and 5y²=5; third quadrant selects y=−1.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1h-016
+  rev: 1
+  hash: 7a86a7e3ab5320e2717786f42eeb039fa79df85a0da31bf7f64b40022599b2fd
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: hard; slope 1/5 implies y=2x/3; substitution gives x=−6 and y=−4 in quadrant III.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1h-002
+  rev: 1
+  hash: baa30a7b331fde51f14001988a6b7c741312ce3ce12bb2f9e321d6b130c5a1b4
+  author: sonnet-5.6
+  solver: luna
+  given: 1/16
+  agrees: true
+  note: 'level: hard; at (4,−2), y′=0 and y″=−2/(4x+24y)=1/16.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1h-005
+  rev: 1
+  hash: b3258a567c47bce6b6f0a8699e3d68804ee6d080af1206b9e2f9c551a6275b72
+  author: sonnet-5.6
+  solver: luna
+  given: -1/16
+  agrees: true
+  note: 'level: hard; at (−1,1), y′=0 and y″=−2/(2x+34y)=−1/16.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1h-014
+  rev: 1
+  hash: 878af6901989c81244f69c23b49eec8ebaadde492cd1c6bef6757f8390b9a5e0
+  author: sonnet-5.6
+  solver: luna
+  given: 1/8
+  agrees: true
+  note: 'level: hard; at (−2,−2), y′=0 and y″=−2/(−2x+10y)=1/8.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1m-012
+  rev: 1
+  hash: cda82a42608371965359bf0766f135f7d7cafcf6bdb0d975bed388a98baee18e
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; vertical tangents require y=0 at roots of x³−27x+28; the cubic has three real
+    roots and none is ±3.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1m-005
+  rev: 1
+  hash: 172fa5192e2a3ce5f1cba91f155f49bc31311003d20c5a33de65f938b53a5b1c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; horizontal means x=−2y, giving (−6,3) and (6,−3), option C.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1e-015
+  rev: 1
+  hash: e07db6d3394a38ca0b5524df8a05b746b7097ab80b0923d398370bac9facaede
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; on the radius-8 circle, (6,1) is the top point, where the tangent is horizontal.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1e-016
+  rev: 1
+  hash: 3915f40373fa09db412857dce665e548255ed7f2a9efad47dac8c02519f63fa8
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the radius-8 circle has vertical tangents at x=3±8, with y=−5; (−5,−5) is on it.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1m-007
+  rev: 1
+  hash: 3a2a89348cb6997d236ab7bc40cdbca343047759d62b20a115ec93e5739ba977
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: medium; horizontal requires 3x²−27=0, so x=±3; each gives two nonzero y-values, for four
+    points total.'
+  ruling: null
+- item: bc-u5-implicit-behavior-t1m-002
+  rev: 1
+  hash: 54b6b22fc376b0ba3b3ebc27f6d7a991f9676199c6f255715476d9135500fafa
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; 2x+18y=0 gives x=−9y, and the curve gives y=±2; both points have nonzero numerator,
+    matching option B.'
+  ruling: null
+- item: bc-u5-implicit-behavior-s01
+  rev: 1
+  hash: 8e2b17c2b1df5b928d490c1a9ca51cf62c852b158e0d2a778e4bdbd2c1c696e7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; at (3, 4), slope is -3/4 and second derivative is -25/64, so it falls and is concave
+    down.'
+  ruling: null
+- item: bc-u5-implicit-behavior-s02
+  rev: 1
+  hash: 7e75b36b5732bb09c3b2790744dfc1d8f0a3d09f75be8c62cdfdf19858be3103
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; differentiating gives y\u2032 = -x/(3y) = -2/3 at (2, 1), so y decreases.'
+  ruling: null
+- item: bc-u5-implicit-behavior-s04
+  rev: 1
+  hash: d528261e35bd989d45e30d9c3993bbd654ad50c185e8a631105cdcc22c7c5650
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; the point satisfies the curve, y\u2032 = 0 and y\u2032\u2032 = -1/3, giving a relative
+    maximum.'
+  ruling: null
+- item: bc-u5-implicit-behavior-s09
+  rev: 1
+  hash: c87795c6bc3f8fbe5cf8e5e4241ce0815a32abc2b9f9c3a978b21876f8e5b451
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; dx/dy = 3y\u00b2+1 > 0 and y\u2032\u2032 = -6y/(3y\u00b2+1)\u00b3, so it rises
+    and is concave up for x < 0.'
+  ruling: null

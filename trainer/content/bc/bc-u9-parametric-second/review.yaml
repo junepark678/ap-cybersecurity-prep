@@ -83,3 +83,62 @@ reviews:
   agrees: true
   note: 'level: medium; apply the parametric second derivative formula at t = -1.'
   ruling: null
+- item: bc-u9-parametric-second-s06
+  rev: 1
+  hash: b5b5b56a894112ec2485d25fd8d724127c90274bd87fdfa1c8acc1388f550022
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the next step is to divide d/dt(dy/dx) = 4t by dx/dt; no unit or domain issue.'
+  ruling: null
+- item: bc-u9-parametric-second-s07
+  rev: 1
+  hash: 3331de0a9b93e793a44cf2805da7ffc835d6b9fb5cf25c1aa632878e462ab292
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a cup-shaped curve is concave up as a graph of y versus x regardless of traversal
+    direction; no second option fits.'
+  ruling: null
+- item: bc-u9-parametric-second-s08
+  rev: 1
+  hash: f6f86413c487dd1b8b65177b0ba03f6b9961ceb604b6f9cb21c47aea52075e34
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; divide the slope derivative signs by the dx/dt signs, yielding positive concavity
+    on (0, 1) and (2, 3); no second option fits.'
+  ruling: null
+- item: bc-u9-parametric-second-s09
+  rev: 1
+  hash: 1ffe617d7f9da43e166739d4a707ff1c255c0e951273700fe0002d4742cd8cb9
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; with dx/dt positive, concavity is positive exactly where the dy/dx graph rises,
+    2 < t < 5; no second option fits.'
+  ruling: null
+- item: bc-u9-parametric-second-s13
+  rev: 1
+  hash: 95aa5ce7aa7f5d3f67dc9ca9416536832cbe3324c44ed35d5d600454b82e22a2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; d²y/dx² = (t − 2)²/(t² + 1), zero at 2 but positive on both sides, so concavity
+    does not change; no second option fits.'
+  ruling: null
+- item: bc-u9-parametric-second-s15
+  rev: 1
+  hash: ab8ec5f3cb8fed4208243aeca33eb3cc58ccd6a8d802b0923613255956522981
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; x″ and y″ alone do not determine concavity, and the stated exponential example gives
+    y = sqrt(x), concave down; no second option fits.'
+  ruling: null

@@ -130,3 +130,23 @@ reviews:
   note: 'level: medium; Average slope is (77-20)/3=19 and f''(7)=25; reread D. Question values: f=2x^2-3x,
     [4,7].'
   ruling: null
+- item: bc-u2-average-vs-instant-s06
+  rev: 1
+  hash: 38b559abb0cb3990ea6c818000034302f55b84e09d986b5491877bb1711bc195
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; substituting b=a gives 0/0, so the instantaneous rate is obtained from the limiting
+    difference quotient.'
+  ruling: null
+- item: bc-u2-average-vs-instant-s10
+  rev: 1
+  hash: 362c4f73945bd9071a793c1739538b29c8d47890e493ceb26a58cf8181909c1f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; zero average slope means equal endpoint values; no differentiability is stated for
+    the Mean Value Theorem.'
+  ruling: null

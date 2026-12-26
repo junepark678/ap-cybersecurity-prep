@@ -21,11 +21,43 @@
    "rev": 1
   },
   "bc-u4-linearization-s06": {
-   "hash": "d80e0b03d30fdf6f93c93f4c608820fc5b19e96342584792e474576c95168061",
-   "rev": 1
+   "hash": "af17f7c3cffd9071d3b0c9109a2d28b4fd3120028e5b5156aea355787d9016c4",
+   "rev": 2
   },
   "bc-u4-linearization-s07": {
    "hash": "aec94182fb76e492683412b227a57a0e35aba6a23ec2ecf43160678ca451f0cc",
+   "rev": 1
+  },
+  "bc-u4-linearization-s08": {
+   "hash": "1610d9e73d8c7a74a217a33c01231d31b175d9ba87c431b52a75ea2204871e34",
+   "rev": 1
+  },
+  "bc-u4-linearization-s09": {
+   "hash": "602565d3f2ea79ec9c75d40f8a17a00e550ba9299e5225d53443d44c889aea0d",
+   "rev": 1
+  },
+  "bc-u4-linearization-s10": {
+   "hash": "be3ef68fd02c6a695d4e4b7b9cc6b1e64b4fd0d460afb71190af5cf9aafabba1",
+   "rev": 1
+  },
+  "bc-u4-linearization-s11": {
+   "hash": "4cee1e0a0cd0681b43b897eec5dbf6ce087c9c0a1d28a77c43f9193f001d2a1e",
+   "rev": 1
+  },
+  "bc-u4-linearization-s12": {
+   "hash": "ca4ed30637ec43c2ac78e03e705d230609e6e825ac232d154db2b28e4e9c66f1",
+   "rev": 1
+  },
+  "bc-u4-linearization-s13": {
+   "hash": "a53950588013d2beecfddeb3b09372aefd53e88690301c22dccae48b7d4939da",
+   "rev": 1
+  },
+  "bc-u4-linearization-s14": {
+   "hash": "b026655efa4d9cd5912768384b8937f925a4d340f146b28186bd7d7bb7583b59",
+   "rev": 1
+  },
+  "bc-u4-linearization-s15": {
+   "hash": "d1d8c369c36d7770693964e4e6d65cd68b4f59f4e4d0e2e6d6dda65b4d623c6a",
    "rev": 1
   }
  },

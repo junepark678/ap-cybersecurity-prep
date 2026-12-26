@@ -256,3 +256,33 @@ reviews:
   note: 'level: hard; divergence at distance 10 bounds the radius above by 10, so x=-13 at distance 11
     must diverge; wording is clear.'
   ruling: null
+- item: bc-u10-interval-s10
+  rev: 1
+  hash: 90dcc09a195954a7e3c395f550ed575514c1c4184d9a2621245ef72cbb8f9d2e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; convergence at distance 3 guarantees absolute convergence at the smaller distance
+    2; option D assumes convergence at the opposite endpoint, which is not guaranteed.'
+  ruling: null
+- item: bc-u10-interval-s11
+  rev: 1
+  hash: a2a9613bd7003e7d6451a4c6c26de465126d29fe91a44b1058031e4c44b10bb1
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; substituting x=-1 makes each term ((-3)^2/9)^n/n=1/n, so it is the divergent harmonic
+    series.'
+  ruling: null
+- item: bc-u10-interval-s15
+  rev: 1
+  hash: 0d72e07bfa4a45d94f86c26525294000b13b5c6be282382b0d73e1b3b5e4caee
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at x=3 and x=-3 the absolute term series has identical magnitudes, so absolute
+    convergence at only x=3 is impossible.'
+  ruling: null

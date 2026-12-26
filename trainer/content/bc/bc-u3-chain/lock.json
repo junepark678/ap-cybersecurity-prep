@@ -11,6 +11,54 @@
   "bc-u3-chain-s03": {
    "hash": "198ce29a0a0499ca9ed8768e7a6434f27bec03069794832c1d9c3c3a78443b18",
    "rev": 1
+  },
+  "bc-u3-chain-s04": {
+   "hash": "9357596c31ce4babfd4d577d1f713f2233a37bb44a99fd5ae9ef8bce9607a62a",
+   "rev": 1
+  },
+  "bc-u3-chain-s05": {
+   "hash": "2b4535f66f117c18c1958efb023e15396cbf69643a5de9e865792289fa5e6be4",
+   "rev": 1
+  },
+  "bc-u3-chain-s06": {
+   "hash": "ea15d82c6dbf3feeac1cea8bde21c789c44c1a1c736bc78a0d8e8cb2febb0473",
+   "rev": 1
+  },
+  "bc-u3-chain-s07": {
+   "hash": "4120ac29a6c5e4d236a5846ef7bdce6248abc68b8aacb8c6bc589193d1c8ba3b",
+   "rev": 1
+  },
+  "bc-u3-chain-s08": {
+   "hash": "92b30a0ba8e8bf86330b119226c548b6b4286b7fa69284f762ac2704a257ead6",
+   "rev": 1
+  },
+  "bc-u3-chain-s09": {
+   "hash": "c0da820420379d829bf856cc07c1351e55916d5ef3c3c0dc6ecaa7683f3a5823",
+   "rev": 1
+  },
+  "bc-u3-chain-s10": {
+   "hash": "12a5d170044ceb930c182fcbc3af0e4a3a6ff6b065f8a7f8fd44bc3034993123",
+   "rev": 1
+  },
+  "bc-u3-chain-s11": {
+   "hash": "3a6c8b2c359fc3534822329ab5b575f60ffd6990274dc40965c2413d6ea8d6a1",
+   "rev": 1
+  },
+  "bc-u3-chain-s12": {
+   "hash": "538bc75411cf47f52d392c9619aaaa4f1b5b2dd7e78130e9e33571e84133db8a",
+   "rev": 1
+  },
+  "bc-u3-chain-s13": {
+   "hash": "d1b76895e3293f7e81ab3568b94dd07adb78ae1e77480d96299c16b13549ce6d",
+   "rev": 1
+  },
+  "bc-u3-chain-s14": {
+   "hash": "e975cda743e416d8b85d3f3b23de679f5d38ec4ba0f56aa781a5525f435160c3",
+   "rev": 1
+  },
+  "bc-u3-chain-s15": {
+   "hash": "8381e24720139c8a29969b05e52f1e66fec12ebb2eeadf92220a5288a4c64bc4",
+   "rev": 1
   }
  },
  "schema_version": 1,

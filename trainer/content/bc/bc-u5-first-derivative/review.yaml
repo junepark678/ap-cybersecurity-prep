@@ -1,0 +1,171 @@
+schema_version: 1
+skill: bc-u5-first-derivative
+reviews:
+- item: bc-u5-first-derivative-t1m-009
+  rev: 1
+  hash: 9ceabadcffdba0f0d8abdd8fee047e8ace71e569331d6e274bd0d8117a1ef81d
+  author: sonnet-5.6
+  solver: luna
+  given: '-2'
+  agrees: true
+  note: 'level: easy; f′ changes from positive to negative at x=−2.'
+  ruling: null
+- item: bc-u5-first-derivative-t1m-020
+  rev: 1
+  hash: 6bc36e0ecc627ec000cc79e97845437d46afa3c1a0f2aa86f7105aa1fbb5d568
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: false
+  note: 'level: easy; f′=(x−2)(x−6) changes from negative to positive at x=2.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: f' = (x - 2)(x - 6) is positive before 2 and negative after it, so x = 2 is a relative maximum.
+      The sign turns from negative to positive at 6.
+- item: bc-u5-first-derivative-t1m-015
+  rev: 1
+  hash: 49c1d144dd7bd40e2506c5021a0a00c630185054065e49779178bcad5cc4c7d4
+  author: sonnet-5.6
+  solver: luna
+  given: '7.5'
+  agrees: true
+  note: 'level: medium; on the final falling segment f′ crosses from positive to negative halfway between
+    6 and 8.'
+  ruling: null
+- item: bc-u5-first-derivative-t1m-011
+  rev: 1
+  hash: 640c288a1aab57c15d87acd99cdb01f4803b87fa2a7ef03978387951a47ad894
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: medium; f′ changes from negative to positive halfway between x=4 and x=6.'
+  ruling: null
+- item: bc-u5-first-derivative-t1m-017
+  rev: 1
+  hash: 85b9ddf45a5bd74982d7425cd4f64a489305817f394bedd4a5fc848c732369e0
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: medium; only x=6 changes f′ from positive to negative; the zero at x=2 does not change
+    sign.'
+  ruling: null
+- item: bc-u5-first-derivative-t1m-012
+  rev: 1
+  hash: 167b5361e56c0bebb223332d6efefc1a405c08b4a0515112759ec85fed134201
+  author: sonnet-5.6
+  solver: luna
+  given: '3'
+  agrees: true
+  note: 'level: medium; sign changes at the odd-multiplicity roots −3, −2, and 3, but not at 1.'
+  ruling: null
+- item: bc-u5-first-derivative-t1m-006
+  rev: 1
+  hash: 2973d31e93647f761733b939a48aa16ce107cbe5e236891532d6f5f4019550e3
+  author: sonnet-5.6
+  solver: luna
+  given: null
+  agrees: false
+  note: 'level: hard; f′ changes + to − at x=−1 and x=3, yielding two relative maximum values, −4 and
+    60; the singular wording asks for one.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: f' = -6(x + 1)(x - 3) is negative before -1 and positive after it, so x = -1 is a relative minimum.
+      The only relative maximum is f(3) = 60.
+- item: bc-u5-first-derivative-t1m-018
+  rev: 1
+  hash: 5002f532441dd8064ab0b02230100dc63fd5745f81663557e60d5417f4f89c5e
+  author: sonnet-5.6
+  solver: luna
+  given: '-7'
+  agrees: true
+  note: 'level: easy; f′ changes from negative to positive at x=2, where f(2)=−7.'
+  ruling: null
+- item: bc-u5-first-derivative-t2m-018
+  rev: 1
+  hash: 705f2b3f6ebe41cb638844e668d7d29973714997e5261aacb496e8a420653f49
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; f′ has sign x²(12−x), so f decreases on (12,∞), matching option A.'
+  ruling: null
+- item: bc-u5-first-derivative-t2m-012
+  rev: 1
+  hash: d7e0de82a09ed31f20e7ae650750f76590af483fa987d25f7fce2e4a7cb5ceca
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; 2 sin x−√2 is positive on (π/4,3π/4), matching option C.'
+  ruling: null
+- item: bc-u5-first-derivative-t1h-005
+  rev: 1
+  hash: 79dc0e67a6bb69d16bcf14dbe5b3fc28e8cba2006946bfde3573cbdb974e320b
+  author: sonnet-5.6
+  solver: luna
+  given: '-4'
+  agrees: true
+  note: 'level: hard; f-prime(-1)=0 gives k=15, then its roots -4 and -1 identify the other turning point
+    as a maximum.'
+  ruling: null
+- item: bc-u5-first-derivative-t1h-012
+  rev: 1
+  hash: dd2ca6143bf8e8643cf17390af67902b2856eb599aa917b1ed85b8d55400fd86
+  author: sonnet-5.6
+  solver: luna
+  given: '5'
+  agrees: true
+  note: 'level: hard; factor 2x-14+20/x on x>0; sign changes from negative to positive at x=5.'
+  ruling: null
+- item: bc-u5-first-derivative-t1h-009
+  rev: 1
+  hash: 4bca31da19985aa68bbe3b1e702432c310831f36d26c8758f3102058b7d9aafc
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: hard; add 5 to f-prime, factor as (x+1)(x-3), and use the negative-to-positive crossing.'
+  ruling: null
+- item: bc-u5-first-derivative-t1h-001
+  rev: 1
+  hash: 4cc76fa678f2e7233c1fddefd36567923b7059f412e043d6bbed19a4029acfe4
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; subtract 12 from f-prime to get x squared minus 16, whose positive root is a minimum.'
+  ruling: null
+- item: bc-u5-first-derivative-t2h-003
+  rev: 1
+  hash: aeb039df3420bdc591cc40735d289f420f96d998c00f4f9bf086c85a8a9ba6f3
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the squared factor keeps its sign and f-prime is negative only to the right of
+    2; paired sign-interval task with t2e-008.'
+  ruling: null
+- item: bc-u5-first-derivative-t2h-007
+  rev: 1
+  hash: fb85d604e47899e38d55cfc6996102071ca7345fcada87fd383707f636c772a1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the square is nonnegative and x+6 determines the sign, with monotonic increase
+    across the isolated zero x=4.'
+  ruling: null
+- item: bc-u5-first-derivative-s03
+  rev: 1
+  hash: c95022b805eacc90b17e62852ad10eff86d96b6491a8b0c1445e31e37f091409
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a positive-to-negative sign change of continuous f'' at 4 proves f increases then
+    decreases, hence a relative maximum.'
+  ruling: null

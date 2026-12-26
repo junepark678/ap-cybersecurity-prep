@@ -952,7 +952,7 @@ items:
     long_description: The graph of f′ is drawn through the points (−3, −2), (−1, 2), (1, −2), (3, 2) and (6, −1), with a straight segment between neighboring points.
     caption: The graph of f′, the derivative of f, on [−3, 6].
   - type: paragraph
-    text: The broken line drawn is \(y = f'(x)\).
+    text: The graph drawn is \(y = f'(x)\).
   - type: paragraph
     text: Where is the tangent line to \(y = f(x)\) level?
   answer:

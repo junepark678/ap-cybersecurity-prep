@@ -19,6 +19,46 @@
   "bc-u1-asymptotes-s05": {
    "hash": "6d0a5fbbdd7653bb093d37267ef5805bfc9909611f1d199ac4c0a84f7695c94d",
    "rev": 1
+  },
+  "bc-u1-asymptotes-s06": {
+   "hash": "ffc57ea8d857637dadfa27be22db18080202c33499de4805578b43e2bf1401f2",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s07": {
+   "hash": "a622af6e270a365ff096441ffaba699d068c2d313c8851e9c2955add10819936",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s08": {
+   "hash": "687bf734116d12c2a96f78eabd879d27d3c551ddce5b524b2a773c31f211c9df",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s09": {
+   "hash": "1802b0b84e59dc765325edbd8ec55d0ba65e5d048296137538e3bc0a0f236870",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s10": {
+   "hash": "b065758d402e6cfed911e88b95b8f6f0cc9e2153bc662be6d65f28fdea116882",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s11": {
+   "hash": "8552d12d57377519143326caf0d28162a6e2b8aee7675a64c03f38dc4fc5f53e",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s12": {
+   "hash": "59ebbd1858fe4ce8f8e8d90975df53894d26757d381593eb7ff6ec39e7817bb2",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s13": {
+   "hash": "ed0cb6198f9e6e408eae0e0cd39d4c79239a964f1294da521ea747869f28c339",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s14": {
+   "hash": "f67c82638b20ec7fd7494af9d9cd4545760152ef47359f49d9ed9c0e7509881d",
+   "rev": 1
+  },
+  "bc-u1-asymptotes-s15": {
+   "hash": "567fbb99d1a7d7485ed763c29cb1bba8ac9747afe1849f389e012c14c94ec50f",
+   "rev": 1
   }
  },
  "schema_version": 1,

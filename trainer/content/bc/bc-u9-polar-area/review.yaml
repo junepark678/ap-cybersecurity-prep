@@ -242,3 +242,24 @@ reviews:
   note: 'level: hard; the outer-loop interval is 5pi/6 to 13pi/6; integrating (6-12sin(theta))^2 and halving
     gives 72pi+54sqrt(3).'
   ruling: null
+- item: bc-u9-polar-area-s12
+  rev: 1
+  hash: b5c99d9a8f621ab7019c5a97ca8f95fae94092a9bca43eefc50a56044c58fb69
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible from the exact wording. For π < θ < 2π, r < 0 and the plotted
+    point equals the point with positive radius at angle θ−π, already traced on [0,π]. Option D gives
+    an integral equality but does not explain the geometric double tracing.
+  ruling: null
+- item: bc-u9-polar-area-s15
+  rev: 1
+  hash: 5dec34ab5a1debe12c9550269375a0170f4880612729bcdd9ae2499b3e0cc9c7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; f(π−θ)=f(θ) gives y-axis symmetry, so the given angular interval traces one side
+    and its r² integral equals the full area.'
+  ruling: null

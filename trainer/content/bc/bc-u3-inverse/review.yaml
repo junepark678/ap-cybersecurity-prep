@@ -85,3 +85,43 @@ reviews:
   agrees: true
   note: 'level: medium; f(-2)=-10 and f''(-2)=17, so g''(-10)=1/17; no unclear wording.'
   ruling: null
+- item: bc-u3-inverse-s07
+  rev: 1
+  hash: 65198748878e8a935d24db9bfd13c41ea6b253d830ace404273a55745cf02ba7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; reflection across y=x exchanges rise and run, so a nonvertical tangent slope becomes
+    its reciprocal.'
+  ruling: null
+- item: bc-u3-inverse-s09
+  rev: 1
+  hash: 1baffcec6ec3d152a3472b9cfae78ca7005768fdaf4f192705dfa01f8392249a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; f is steeper at B, so its inverse has the smaller reciprocal slope there; the
+    larger inverse slope is at mirror A.'
+  ruling: null
+- item: bc-u3-inverse-s10
+  rev: 1
+  hash: c8b26937b22742a6af5ea35dd81aebfe48b7bdfa93cb28a53693c97e68215449
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; inverse differentiation gives g′(y)=1/f′(g(y)), whose denominator is negative
+    wherever it is defined.'
+  ruling: null
+- item: bc-u3-inverse-s11
+  rev: 1
+  hash: 7ed9cddbbc258fcf583c57947781acf64fbb98aaf9f3c7bcb61680e8a575a609
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; line 3 is the first error because inverse second derivative is −f″(g(y))/(f′(g(y)))³;
+    also f″(5)=30, so line 4’s 1/77 does not follow.'
+  ruling: null

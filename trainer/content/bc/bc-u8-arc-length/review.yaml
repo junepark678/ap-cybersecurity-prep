@@ -1,0 +1,279 @@
+schema_version: 1
+skill: bc-u8-arc-length
+reviews:
+- item: bc-u8-arc-length-t1e-006
+  rev: 1
+  hash: be1d7aa11ccd5510937ef10af1b0db499173a0d57436af537eb64c4d685a1dfe
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; use sqrt(1+(f'')^2) with f''=5x^4.'
+  ruling: null
+- item: bc-u8-arc-length-t1e-009
+  rev: 1
+  hash: 8ab2f34688e50dfbf08596f57807400feb608bee4f015f2678beef0d408a57ac
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the given square of the derivative is the term under the radical.'
+  ruling: null
+- item: bc-u8-arc-length-t1h-008
+  rev: 1
+  hash: 0087773e5735a2d306962e3260042187f4d3a0851ee732a79a75a90fe0f3e6fe
+  author: sonnet-5.6
+  solver: luna
+  given: 33/16
+  agrees: true
+  note: 'level: hard; the radical simplifies to (x^3+x^-3)/2, then evaluate the antiderivative at 1 and
+    2.'
+  ruling: null
+- item: bc-u8-arc-length-t1h-005
+  rev: 1
+  hash: cda8d4d1676ac9208d043c410b6f643abc9a99effd9408bc9535c694dece1d99
+  author: sonnet-5.6
+  solver: luna
+  given: 1175/144
+  agrees: true
+  note: 'level: hard; same simplification (x^3+x^-3)/2, evaluated from 2 to 3.'
+  ruling: null
+- item: bc-u8-arc-length-t1h-014
+  rev: 1
+  hash: 8845621980632bbda8cdba1f9cc23059340e669a3904c36746a5a237a36238f1
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; use y limits 1 to 16 and dx/dy=1/(2sqrt(y)).'
+  ruling: null
+- item: bc-u8-arc-length-t1h-024
+  rev: 1
+  hash: c2b44992870f976409105fc852eba9f29d33780d83ad77ebd82a92108cbb2dfb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; use y limits 1 to 4 and dx/dy=y^2.'
+  ruling: null
+- item: bc-u8-arc-length-t1h-040
+  rev: 1
+  hash: f5630b24b8ec68fc639233c68297dbd8fbfc2759f654c3f8f3df54614edcddf6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; use y limits 1 to 3 and dx/dy=3y^2.'
+  ruling: null
+- item: bc-u8-arc-length-t1h-028
+  rev: 1
+  hash: 5f907f468ad8f5413ec1230f0f6f76338c219a19e74dfad05dabd608fb738ad6
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; convert endpoint x values to y limits 8 and 64, then use dx/dy.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-030
+  rev: 1
+  hash: 0ad29467f6f2bf4470a014f660fab9eeac2c166dee93f263ec8d4b33cebb9378
+  author: sonnet-5.6
+  solver: luna
+  given: '66'
+  agrees: true
+  note: 'level: hard; y''=x sqrt(x^2+2), so the radical simplifies to x^2+1.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-002
+  rev: 1
+  hash: b28da404835bf50fa7cca2f73f296c7a25b43d6bf67fb2d5e061d02a0836ce56
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; f''=4e^(4x), then use the arc-length formula.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-037
+  rev: 1
+  hash: 49d692995e082e2c682c68ac89a96cee7e8cf603424723ffe4136620f40c6e98
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; f''=5cos(5x), then square it in the formula.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-010
+  rev: 1
+  hash: fd9208d9985726ba0c582b63064cc25659f8896cc26706eb04c1d35334c8dd5b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; f''=-5sin(5x), then square it in the formula.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-004
+  rev: 1
+  hash: 5e0ab4e65faf4be73ce19a7117886ef879006af67b8f4a86d40bc7e6366a81da
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; substitute the given (g'')^2=e^(2x) directly.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-025
+  rev: 1
+  hash: c4044965941ba5c49ea3a015124fe5ce7b815b907177736f621f366404811fcd
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; substitute the given (g'')^2=sin(4x) directly.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-031
+  rev: 1
+  hash: a5ec7311cd765ab1bdee2ec178d327651841dc45330f0b3855f7e97c6c668bf6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; substitute the given (g'')^2=cos(2x) directly.'
+  ruling: null
+- item: bc-u8-arc-length-t1e-003
+  rev: 1
+  hash: 9dc06a83117412098ae5d6ca78b4cc8cc6ee4964592def3e0413b47b9722082a
+  author: sonnet-5.6
+  solver: luna
+  given: '51'
+  agrees: true
+  note: 'level: easy; line slope -8/15 gives constant speed 17/15 over 45; same straight-line arc-length
+    task as t1e-004 with other numbers.'
+  ruling: null
+- item: bc-u8-arc-length-t1e-004
+  rev: 1
+  hash: e3683d776bd22af5a3f36cb6c5295e0fd12b6c4406ab90dc2c3e78e86b6dda33
+  author: sonnet-5.6
+  solver: luna
+  given: '75'
+  agrees: true
+  note: 'level: easy; slope -7/24 gives speed 25/24 over 72; same straight-line length task as t1e-003
+    with other numbers.'
+  ruling: null
+- item: bc-u8-arc-length-t1e-010
+  rev: 1
+  hash: 90227f99f1e645846b8e1ad5a578503bf24b2f29a7ce591d61f7ebd0c74751e9
+  author: sonnet-5.6
+  solver: luna
+  given: '15'
+  agrees: true
+  note: 'level: easy; constant slope 4/3 gives speed 5/3 across 9 horizontal units; same line-length method
+    as t1e-008 with other numbers.'
+  ruling: null
+- item: bc-u8-arc-length-t1e-008
+  rev: 1
+  hash: b7c151f2a015ee4396eab8c181a4fdb21e078ba038bfd472957dfacedff53c4d
+  author: sonnet-5.6
+  solver: luna
+  given: '51'
+  agrees: true
+  note: 'level: easy; slope 15/8 gives speed 17/8 over width 24; same straight-line length method as t1e-010
+    with other numbers.'
+  ruling: null
+- item: bc-u8-arc-length-t1h-025
+  rev: 1
+  hash: e9a154862061868581d8809aaad6e8ed30b7dbd6bf4d2a5cf391618fc57f52e8
+  author: sonnet-5.6
+  solver: luna
+  given: 339/16
+  agrees: true
+  note: 'level: hard; dx/dy=y^2-1/(4y^2) makes the radical y^2+1/(4y^2); the antiderivative difference
+    from 1 to 4 is 339/16 (21.188).'
+  ruling: null
+- item: bc-u8-arc-length-t1h-032
+  rev: 1
+  hash: 309767df8906f78b4f639f15c6e161077bec691f59a8ef39c4f99f0dd23803ba
+  author: sonnet-5.6
+  solver: luna
+  given: 209/6
+  agrees: true
+  note: 'level: hard; dx/dy=y^2/2-1/(2y^2) gives radical y^2/2+1/(2y^2); its antiderivative y^3/6-1/(2y)
+    from 2 to 6 is 209/6 (34.833).'
+  ruling: null
+- item: bc-u8-arc-length-t1h-010
+  rev: 1
+  hash: 076fd61959ab9065d9f1df01d02e68b970c6f95fd14e42d4aa7832d968768272
+  author: sonnet-5.6
+  solver: luna
+  given: 51/8
+  agrees: true
+  note: 'level: hard; y-prime=x^2-1/(4x^2) yields radical x^2+1/(4x^2); the antiderivative x^3/3-1/(4x)
+    from 2 to 3 is 51/8 (6.375).'
+  ruling: null
+- item: bc-u8-arc-length-t1h-017
+  rev: 1
+  hash: 7cd7f743dc131737b6436b843e65523071795a47950633a1219a907fd91e4a64
+  author: sonnet-5.6
+  solver: luna
+  given: 316/15
+  agrees: true
+  note: 'level: hard; y-prime=x^2/2-1/(2x^2) turns the radical into x^2/2+1/(2x^2); bounds 1 and 5 give
+    316/15 (21.067).'
+  ruling: null
+- item: bc-u8-arc-length-t1m-013
+  rev: 1
+  hash: 8d87ee149f0d9358b5b2d23f458da76d7fd00d14eb563f8ff4aedec5c11f8279
+  author: sonnet-5.6
+  solver: luna
+  given: '78'
+  agrees: true
+  note: 'level: medium; derivative is sqrt(x-1), making the arc integrand sqrt(x); its integral 2x^(3/2)/3
+    between 4 and 25 is 78; same curve and method as t1m-021 with other bounds.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-021
+  rev: 1
+  hash: 4822927c61efde39377de4860bf2e2b78a115943603a53f15df2f9c6a2b29fec
+  author: sonnet-5.6
+  solver: luna
+  given: 182/3
+  agrees: true
+  note: 'level: medium; derivative sqrt(x-1) makes arc speed sqrt(x); evaluating 2x^(3/2)/3 from 25 to
+    36 gives 182/3; same curve task as t1m-013 with other bounds.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-003
+  rev: 1
+  hash: 21e6a70878e61d50f861bd91b1f316960c48c895f8486181078c79ac18c70ca5
+  author: sonnet-5.6
+  solver: luna
+  given: 4/3
+  agrees: true
+  note: 'level: medium; derivative x*sqrt(x^2+2) simplifies the speed to x^2+1 on this nonnegative interval;
+    integrate from 0 to 1 for 4/3.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-016
+  rev: 1
+  hash: ace788cff8b14442db9602f4f50b88054fb168628fbc47535972f7a0563f40db
+  author: sonnet-5.6
+  solver: luna
+  given: '42'
+  agrees: true
+  note: 'level: hard; derivative sqrt(x) leaves speed sqrt(1+x), whose antiderivative gives 42 from 0
+    to 15; same curve and integration task as t1m-020 with other bounds.'
+  ruling: null
+- item: bc-u8-arc-length-t1m-020
+  rev: 1
+  hash: b0224610468a5c636be315e7321f737d91e30473e9de110c2c90fef50d0d425b
+  author: sonnet-5.6
+  solver: luna
+  given: 430/3
+  agrees: true
+  note: 'level: hard; derivative sqrt(x) makes speed sqrt(1+x); evaluating 2(1+x)^(3/2)/3 between 0 and
+    35 gives 430/3; same curve task as t1m-016 with other bounds.'
+  ruling: null
+- item: bc-u8-arc-length-s05
+  rev: 1
+  hash: 8ddfe156551a53c2e830da643288f5984d6e2a8bf1a181b13886b6b1f23a3f5a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; curve length is at least the horizontal displacement 3; equality can occur for a
+    horizontal graph.'
+  ruling: null

@@ -202,3 +202,425 @@ items:
         tex: 'g''(4) = \frac{1}{f''(1)} = \frac{1}{3}'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u3_inverse:s06'}
+  - id: bc-u3-inverse-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graphs of \(f\) and its inverse \(g\) are mirror images in the line \(y = x\). Why are the slopes of their tangent lines at mirrored points reciprocals?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: The reflection turns the sign of every slope, and then the size is turned over.
+        feedback: That is a reflection in an axis.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: The reflection swaps the rise and the run of a line.
+        feedback: A slope \(\frac{a}{b}\) becomes \(\frac{b}{a}\).
+      - id: c
+        correct: false
+        trap: no-reciprocal
+        content:
+        - type: paragraph
+          text: The two tangent lines are perpendicular.
+        feedback: Perpendicular slopes are negative reciprocals.
+      - id: d
+        correct: false
+        trap: no-reciprocal
+        content:
+        - type: paragraph
+          text: The reflection keeps every slope.
+        feedback: It exchanges horizontal and vertical.
+    explanation:
+    - type: paragraph
+      text: Swapping \(x\) and \(y\) turns rise over run upside down.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is differentiable and one-to-one, with inverse \(g\). Which fact guarantees that \(g'(7)\) exists?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(f(3) = 7\) and \(f'(3) \neq 0\).
+        feedback: Then \(g'(7) = \frac{1}{f'(3)}\).
+      - id: b
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: \(f(7) = 3\) and \(f'(7) \neq 0\).
+        feedback: That is about \(g\) at 3.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f(7) = 3\) and \(f'(7) = 0\).
+        feedback: This is about \(g\) at 3, and a flat tangent reflects to a vertical one.
+      - id: d
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: \(f'(7) \neq 0\).
+        feedback: Nothing says where \(f\) takes 7.
+    explanation:
+    - type: paragraph
+      text: Find the point where \(f\) has the value 7.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse:s08
+  - id: bc-u3-inverse-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of the increasing function \(f\) is shown with points \(A\) and \(B\). \(g\) is the inverse of \(f\).
+    - type: figure
+      src: figures/two-steeps.svg
+      sha256: 20aba7f4b12c4499fc2ca686642f4c5a8306451760a31fd21cc4c96bc8033128
+      alt: Rising curve with points A and B.
+      long_description: The graph of f rises ever more steeply from (0, 0) through A(1, 0.75) and B(3, 3.75) to (4, 6).
+      caption: The graph of f.
+    - type: paragraph
+      text: At which of the mirrored points is the slope of \(g\) larger?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: no-reciprocal
+        content:
+        - type: paragraph
+          text: At the mirror image of \(B\)
+        feedback: \(f\) is steeper at \(B\), so \(g\) is flatter there.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The two slopes are equal
+        feedback: The slopes of \(f\) differ, so do their reciprocals.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Neither slope exists
+        feedback: Both slopes of \(f\) are positive.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: At the mirror image of \(A\)
+        feedback: \(f\) is flatter at \(A\), so \(g\) is steeper.
+    explanation:
+    - type: paragraph
+      text: Slopes of an inverse are reciprocals.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is differentiable and \(f' < 0\), with inverse \(g\). Why is \(g' < 0\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(g(y) = \frac{1}{f(y)}\), and the reciprocal of a decreasing function decreases.
+        feedback: The inverse is not the reciprocal.
+      - id: b
+        correct: false
+        trap: no-reciprocal
+        content:
+        - type: paragraph
+          text: \(g'(y) = -f'(y)\).
+        feedback: No such rule.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(g'(y) = \frac{1}{f'(g(y))}\), the reciprocal of a negative number.
+        feedback: A reciprocal keeps the sign.
+      - id: d
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: \(g'(y) = \frac{1}{f'(y)}\).
+        feedback: \(f'\) is taken at \(g(y)\).
+    explanation:
+    - type: paragraph
+      text: Use the rule for the derivative of an inverse.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: 'To find \(g''(5)\) for the inverse \(g\) of \(f(x) = x^{3} + 2x + 2\), a student writes: Line 1: \(f(1) = 5\). Line 2: \(g(5) = 1\). Line 3: \(g''(5) = \frac{1}{f''(5)}\). Line 4: \(g''(5) = \frac{1}{77}\). Which line is the first wrong one?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: Line 1
+        feedback: \(1 + 2 + 2 = 5\) is right.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: Line 3
+        feedback: The slope of \(f\) is needed at \(g(5) = 1\).
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Line 2
+        feedback: \(f(1) = 5\) does give \(g(5) = 1\).
+      - id: d
+        correct: false
+        trap: wrong-point
+        content:
+        - type: paragraph
+          text: Line 4
+        feedback: \(f'(5) = 77\), so the arithmetic follows line 3.
+    explanation:
+    - type: paragraph
+      text: \(g'(5) = \frac{1}{f'(g(5))} = \frac{1}{5}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(g\) is the inverse of \(f(x) = x^{3} + x\). What is \(g''(2)\)?
+    answer:
+      kind: numeric
+      accept:
+      - -3/32
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: -3/8
+        feedback: The chain rule on \(\frac{1}{f'(g(x))}\) brings one more factor \(g'(x) = \frac{1}{4}\).
+        trap: missing-rule
+      - value: 1/6
+        feedback: \(g''\) is not \(\frac{1}{f''}\).
+      - value: -3/2
+        feedback: Two more factors \(\frac{1}{f'}\) are needed.
+    explanation:
+    - type: paragraph
+      text: \(g'' = -\frac{f''(g)}{f'(g)^{3}} = -\frac{6}{64}\). So the answer is \(-\frac{3}{32}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse:s12
+  - id: bc-u3-inverse-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) is increasing, \(f(6) = 7\) and \(f'(6) = 4\). Let \(h(x) = f(3x)\) and let \(k\) be the inverse of \(h\). What is \(k'(7)\)?
+    answer:
+      kind: numeric
+      accept:
+      - 1/12
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+      - value: 3/4
+        feedback: The inner factor 3 belongs in the slope of \(h\), which is then turned over.
+      - value: 1/4
+        feedback: The slope of \(h\) is \(3 f'\).
+        trap: missing-rule
+    explanation:
+    - type: paragraph
+      text: \(h(2) = 7\) and \(h'(2) = 3 \cdot 4 = 12\). So the answer is \(\frac{1}{12}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse:s13
+  - id: bc-u3-inverse-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of the decreasing function \(f\) and its tangent line at \((2, 3)\), dashed, are shown.
+    - type: figure
+      src: figures/falling.svg
+      sha256: 8db610f64e281bbb31305ba362df561f0c63fd60bdec87454e7594714ba46c73
+      alt: Falling curve with its tangent line at (2, 3).
+      long_description: The graph of f is a falling curve through (1, 5.3), (2, 3) and (4, 0.2). The tangent line, drawn dashed, passes through (1, 5), (2, 3) and (3, 1).
+      caption: The graph of f (solid) and its tangent line at (2, 3) (dashed).
+    - type: paragraph
+      text: \(g\) is the inverse of \(f\). What is the derivative of \(x^{2} g(x)\) at \(x = 3\)?
+    answer:
+      kind: numeric
+      accept:
+      - 15/2
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '12'
+        feedback: This is \(2x g(x)\) alone. The term \(x^{2} g'(x)\) is missing.
+        trap: missing-rule
+      - value: -9/2
+        feedback: This is \(x^{2} g'(x)\) alone. The term \(2x g(x)\) is missing.
+        trap: missing-rule
+      - value: '-6'
+        feedback: \(g'(3)\) is the reciprocal of the slope \(-2\), so the second term is \(9 \cdot \left(-\frac{1}{2}\right)\).
+        trap: no-reciprocal
+    explanation:
+    - type: paragraph
+      text: \(g(3) = 2\) and \(g'(3) = -\frac{1}{2}\), so \(2 \cdot 3 \cdot g(3) + 9 g'(3) = 12 - \frac{9}{2}\). So the answer is \(\frac{15}{2}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse:s14
+  - id: bc-u3-inverse-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is increasing and differentiable, and \(g\) is its inverse. The table gives values of \(f\) and \(f'\).
+    - type: table
+      columns:
+      - \(x\)
+      - '1'
+      - '3'
+      - '7'
+      rows:
+      - - \(f(x)\)
+        - '3'
+        - '7'
+        - '15'
+      - - \(f'(x)\)
+        - '2'
+        - '5'
+        - '4'
+    - type: paragraph
+      text: What is the derivative of \(g(g(x))\) at \(x = 7\)?
+    answer:
+      kind: numeric
+      accept:
+      - 1/10
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 1/5
+        feedback: This is \(g'(7)\) alone. The outer \(g\) adds a factor \(g'(g(7))\).
+        trap: missing-rule
+      - value: 1/25
+        feedback: This takes the factor \(g'(7)\) twice. The outer derivative belongs at \(g(7) = 3\).
+        trap: wrong-point
+      - value: 1/20
+        feedback: This reads \(f'\) at 3 and at 7. The derivative \(g'(y)\) is \(\frac{1}{f'(g(y))}\), with \(f'\) at the input of \(f\).
+        trap: wrong-point
+      - value: '10'
+        feedback: This is the product of the two slopes of \(f\). The slopes of the inverse are their reciprocals.
+        trap: no-reciprocal
+    explanation:
+    - type: paragraph
+      text: \(g(7) = 3\) and \(g(3) = 1\). By the chain rule the derivative is \(g'(g(7)) g'(7) = g'(3) g'(7) = \frac{1}{f'(1)} \cdot \frac{1}{f'(3)} = \frac{1}{2} \cdot \frac{1}{5} = \frac{1}{10}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse:s15

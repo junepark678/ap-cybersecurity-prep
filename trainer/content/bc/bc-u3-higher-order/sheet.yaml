@@ -41,6 +41,119 @@ worked:
       - do: [{type: paragraph, text: 'Choice 4 adds the two terms of the quotient rule.'}]
         why: 'The quotient rule subtracts.'
     answer: [{type: paragraph, text: 'Choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(P(t)\) is a number of people, and \(t\) is in years. Which is the unit of \(P''(t)\)?
+  - type: paragraph
+    text: 1. People per year
+  - type: paragraph
+    text: 2. People
+  - type: paragraph
+    text: 3. People squared per year squared
+  - type: paragraph
+    text: 4. People per year per year
+  steps:
+  - do:
+    - type: paragraph
+      text: \(P'(t)\) is a rate, in people per year.
+    why: A derivative divides by the unit of \(t\).
+  - do:
+    - type: paragraph
+      text: \(P''(t)\) is the rate of that rate, in people per year per year, the fourth choice.
+    why: Divide by years once more.
+  - do:
+    - type: paragraph
+      text: People per year is the unit of \(P'\), people is the unit of \(P\), and squaring the people would need a product of two values.
+    why: A second derivative is not a square.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(f'(2) = 3.0\) and \(f'(2.1) = 3.5\). Which is the best estimate of \(f''(2)\)?
+  - type: paragraph
+    text: 1. \(5\)
+  - type: paragraph
+    text: 2. \(0.5\)
+  - type: paragraph
+    text: 3. \(35\)
+  - type: paragraph
+    text: 4. \(3\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(f''(2)\) is the rate of change of \(f'\) at 2.
+    why: Work with \(f'\), not with \(f\).
+  - do:
+    - type: paragraph
+      text: \(\frac{3.5 - 3.0}{0.1} = 5\), the first choice.
+    why: A difference quotient of \(f'\).
+  - do:
+    - type: paragraph
+      text: \(0.5\) leaves out the division by \(0.1\), \(35\) divides \(3.5\) by \(0.1\) without subtracting, and \(3\) is \(f'(2)\) itself.
+    why: A change over a length.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: For which constants \(k\) does \(y = e^{kx}\) satisfy \(y'' - 5y' + 6y = 0\) for every \(x\)?
+  - type: paragraph
+    text: 1. \(k = -2\) or \(k = -3\)
+  - type: paragraph
+    text: 2. \(k = 2\) or \(k = 3\)
+  - type: paragraph
+    text: 3. \(k = 5\) only
+  - type: paragraph
+    text: 4. \(k = 6\) only
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y' = k e^{kx}\) and \(y'' = k^{2} e^{kx}\).
+    why: Each derivative brings down \(k\).
+  - do:
+    - type: paragraph
+      text: Then \((k^{2} - 5k + 6) e^{kx} = 0\). Since \(e^{kx} > 0\), \(k = 2\) or \(k = 3\), the second choice.
+    why: The exponential is never 0.
+  - do:
+    - type: paragraph
+      text: \(-2\) and \(-3\) have the signs turned, and \(5\) or \(6\) alone read one coefficient as the root.
+    why: Solve the quadratic.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Let \(g(x) = x|x|\). What is \(g''(0)\)?
+  - type: paragraph
+    text: 1. \(0\)
+  - type: paragraph
+    text: 2. \(2\)
+  - type: paragraph
+    text: 3. It does not exist.
+  - type: paragraph
+    text: 4. \(-2\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g(x) = x^{2}\) for \(x \ge 0\) and \(-x^{2}\) for \(x < 0\), so \(g'(x) = 2|x|\).
+    why: Differentiate each side.
+  - do:
+    - type: paragraph
+      text: '\(2|x|\) has a corner at 0, so \(g''''(0)\) does not exist: the third choice.'
+    why: The slopes of \(g'\) are 2 and \(-2\).
+  - do:
+    - type: paragraph
+      text: \(0\) takes \(g'(0) = 0\) as if it were the second derivative, \(2\) uses the right side alone and \(-2\) the left side alone.
+    why: A derivative needs both sides.
+  answer:
+  - type: paragraph
+    text: The third choice.
 traps:
   - id: too-few
     wrong: 'Stop one derivative early.'

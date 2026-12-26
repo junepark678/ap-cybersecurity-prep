@@ -161,3 +161,421 @@ items:
         tex: 'f^{(5)}(0) = 5 \cdot 2^{4} = 80'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u3_higher_order:s05'}
+  - id: bc-u3-higher-order-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph shows \(f'\), the derivative of \(f\).
+    - type: figure
+      src: figures/slopes.svg
+      sha256: f38e601262fc76ee7092c8243d83cf242c23fb91fa43797efa39683be1d2ba0a
+      alt: Graph of the derivative of f, made of two straight segments.
+      long_description: 'The graph of f'' is made of straight segments: from (0, 1) to (2, 5), closed at its left end; from (2, 5) to (6, 1), closed at its right end.'
+      caption: The graph of f', the derivative of f.
+    - type: paragraph
+      text: What is \(f''(4)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-1'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        feedback: The segment there falls.
+      - value: '3'
+        feedback: That is \(f'(4)\), the height.
+        trap: too-few
+    explanation:
+    - type: paragraph
+      text: \(f''\) is the slope of the graph of \(f'\). So the answer is \(-1\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_higher_order:s06
+  - id: bc-u3-higher-order-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Two functions have the same second derivative everywhere. Why need they not be equal?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Their difference can be any function \(mx + b\), whose second derivative is 0.
+        feedback: Two antidifferentiation constants stay free.
+      - id: b
+        correct: false
+        trap: too-few
+        content:
+        - type: paragraph
+          text: Their difference can only be a constant, the one thing with derivative 0.
+        feedback: A term \(mx\) also vanishes after two derivatives.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Their difference can be any function \(ax^{2}\), which the second derivative removes.
+        feedback: \((ax^{2})'' = 2a\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: They must be equal, since each derivative can be undone.
+        feedback: Undoing a derivative leaves a constant free.
+    explanation:
+    - type: paragraph
+      text: \((f - g)'' = 0\) means \(f - g\) is linear.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-higher-order-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: What is the least \(n\) for which the \(n\)th derivative of \(x^{5} - x^{2}\) is zero for every \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '6'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '5'
+        feedback: The fifth derivative is the constant 120.
+        trap: too-few
+      - value: '3'
+        feedback: This removes only \(x^{2}\).
+    explanation:
+    - type: paragraph
+      text: One more than the degree. So the answer is \(6\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_higher_order:s08
+  - id: bc-u3-higher-order-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which function equals its second derivative but not its first?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(e^{x}\)
+        feedback: It equals the first derivative too.
+      - id: b
+        correct: false
+        trap: wrong-cycle
+        content:
+        - type: paragraph
+          text: \(\sin x\)
+        feedback: \(f'' = -\sin x\).
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(e^{-x}\)
+        feedback: \(f' = -e^{-x}\) and \(f'' = e^{-x}\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(e^{2x}\)
+        feedback: \(f'' = 4e^{2x}\).
+    explanation:
+    - type: paragraph
+      text: Each derivative of \(e^{-x}\) turns the sign.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-higher-order-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: What is the 50th derivative of \(\cos x\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-cycle
+        content:
+        - type: paragraph
+          text: \(\cos x\)
+        feedback: That is every fourth derivative.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(-\cos x\)
+        feedback: 50 leaves 2 after division by 4.
+      - id: c
+        correct: false
+        trap: wrong-cycle
+        content:
+        - type: paragraph
+          text: \(\sin x\)
+        feedback: That is the third place in the cycle.
+      - id: d
+        correct: false
+        trap: wrong-cycle
+        content:
+        - type: paragraph
+          text: \(-\sin x\)
+        feedback: That is the first place.
+    explanation:
+    - type: paragraph
+      text: The derivatives repeat every four steps.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_higher_order:s10
+  - id: bc-u3-higher-order-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A student writes \((f^{2})'' = 2f f''\). What is missing?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The term \(2 (f')^{2}\), from the product rule on \(2f f'\).
+        feedback: \(2f f'\) is a product of two functions.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: A factor \(f'\), from the chain rule on \(f''\) in \(2 f f''\).
+        feedback: The chain rule was used once, for the first derivative.
+      - id: c
+        correct: false
+        trap: rule-twice
+        content:
+        - type: paragraph
+          text: 'Nothing is missing: the formula holds for every \(f\) that can be differentiated twice.'
+        feedback: 'Try \(f(x) = x\): \((x^{2})'''' = 2\).'
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: A factor \(f'\), from the chain rule on \(f^{2}\) once more.
+        feedback: That factor is already in \(2 f f'\).
+    explanation:
+    - type: paragraph
+      text: \((f^{2})' = 2 f f'\), and then \(2 (f')^{2} + 2 f f''\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-higher-order-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(f(x) = \frac{1}{1 - x}\). What is the fourth derivative of \(f\) at \(0\)?
+    answer:
+      kind: numeric
+      accept:
+      - '24'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '-24'
+        feedback: The inner derivative \(-1\) turns the sign each time, so the signs cancel.
+      - value: '1'
+        feedback: 'Each step also brings down a factor: \(4!\).'
+    explanation:
+    - type: paragraph
+      text: The \(n\)th derivative is \(n! (1 - x)^{-n - 1}\). So the answer is \(24\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_higher_order:s12
+  - id: bc-u3-higher-order-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph shows \(f'\), the derivative of \(f\).
+    - type: figure
+      src: figures/product.svg
+      sha256: 38148dced3fb4cf5d399a1b5f51d040b5295fc3c3dd7279216907d8a5136be24
+      alt: Height 4 up to x = 2, then a falling segment.
+      long_description: 'The graph of f'' is made of straight segments: from (0, 4) to (2, 4), closed at its left end; from (2, 4) to (5, −2), closed at its right end.'
+      caption: The graph of f', the derivative of f.
+    - type: paragraph
+      text: Let \(h(x) = x f'(x)\). Find \(h'(3)\).
+    answer:
+      kind: numeric
+      accept:
+      - '-4'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '-6'
+        feedback: This is \(3 f''(3)\) alone.
+        trap: rule-twice
+      - value: '2'
+        feedback: This is \(f'(3)\) alone.
+        trap: rule-twice
+    explanation:
+    - type: paragraph
+      text: \((x f')' = f' + x f''\), which is \(2 + 3 \cdot (-2)\). So the answer is \(-4\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_higher_order:s13
+  - id: bc-u3-higher-order-s14
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph shows \(f(x) = a \sin(bx)\) with \(b > 0\).
+    - type: figure
+      src: figures/sine.svg
+      sha256: a638b7f13b7f0204bd232d51ede63dfa1a91f09b3f082754f632d6a17c20df5e
+      alt: One period of a sine curve with height 3.
+      long_description: The graph is a sine curve that rises from (0, 0) to a maximum of 3 at x = π/4, returns to 0 at π/2, falls to −3 at 3π/4 and returns to 0 at π. The maximum is marked (π/4, 3).
+      caption: The graph of f.
+    - type: paragraph
+      text: What is the fifth derivative of \(f\) at \(x = 0\)?
+    answer:
+      kind: numeric
+      accept:
+      - '96'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '3'
+        feedback: Each derivative brings out a factor \(b = 2\).
+      - value: '48'
+        feedback: That is four factors of 2, not five.
+        trap: too-few
+    explanation:
+    - type: paragraph
+      text: \(a = 3\), \(b = 2\), and the fifth derivative is \(a b^{5} \cos(bx)\). So the answer is \(96\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_higher_order:s14
+  - id: bc-u3-higher-order-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f(x) = x^{2} g(x)\), where \(g\) has derivatives of all orders and \(g'(0) = 5\). What is \(f'''(0)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '30'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '10'
+        feedback: There are three ways to pick which factor takes one derivative.
+        trap: rule-twice
+      - value: '15'
+        feedback: The factor \(x^{2}\) gives 2 when differentiated twice.
+        trap: rule-twice
+    explanation:
+    - type: paragraph
+      text: 'Only the term with \(x^{2}\) differentiated twice survives: \(3 \cdot 2 \cdot g''(0)\). So the answer is \(30\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_higher_order:s15

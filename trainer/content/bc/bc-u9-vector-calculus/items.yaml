@@ -155,3 +155,440 @@ items:
         tex: '3t^{2} + 2, \quad \text{which is } 5 \text{ at } t = 1'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u9_vector_calculus:s05'}
+  - 'id': 'bc-u9-vector-calculus-s06'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(r(t) = \left\langle f(t), g(t) \right\rangle\). The graph of \(f\) is solid and the graph of \(g\) is dashed.'
+    - 'type': 'figure'
+      'src': 'figures/components.svg'
+      'sha256': 'fbba726e2f7a748f9bacdec2f092637a073bb0f2ede41b821a1e5073b0f8dae9'
+      'alt': 'Graphs of the two components f and g of a vector function, two straight lines.'
+      'long_description': 'Two straight lines on axes with t across. f(t), solid, goes through (0, 5) and (4, 1). g(t), dashed, goes through (0, -2) and (4, 4).'
+    - 'type': 'paragraph'
+      'text': 'What is the second component of \(r''(2)\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '3/2'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '-1'
+        'trap': 'mixed-components'
+        'feedback': 'This is the first component, the slope of f.'
+      - 'value': '1'
+        'trap': 'wrong-order'
+        'feedback': 'This is the height of the graph of g at t = 2. The derivative is its slope.'
+      - 'value': '6'
+        'feedback': 'This is the rise of g over the whole graph. Divide by the run.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The second component of \(r''\) is \(g''\), the slope of the dashed line: \(\dfrac{4 - (-2)}{4} = \dfrac{3}{2}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_vc:s06'
+  - 'id': 'bc-u9-vector-calculus-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The derivative of \(r\) is continuous. The table gives \(r(t)\) at two times.'
+    - 'type': 'table'
+      'columns':
+      - '\(t\)'
+      - 'first component of r'
+      - 'second component of r'
+      'rows':
+      - - '1'
+        - '4'
+        - '9'
+      - - '3'
+        - '10'
+        - '5'
+    - 'type': 'paragraph'
+      'text': 'Which of these is \(\int_{1}^{3} r''(t) \, dt\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\left\langle 6, -4 \right\rangle'
+        'feedback': 'Each component is its change from t = 1 to t = 3.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\left\langle -3, 2 \right\rangle'
+        'feedback': 'This divides the change by 2 and subtracts in the wrong order.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\left\langle -6, 4 \right\rangle'
+        'feedback': 'This subtracts the value at t = 3 from the value at t = 1.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\left\langle 3, -2 \right\rangle'
+        'feedback': 'This is the average rate of change, the change divided by 2.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'By the Fundamental Theorem, the integral is \(r(3) - r(1) = \left\langle 6, -4 \right\rangle\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-vector-calculus-s08'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A vector function is defined in two pieces and is differentiable at \(t = 1\).'
+    - 'type': 'math-display'
+      'tex': 'r(t) = \left\langle t^{2}, 3t^{2} \right\rangle \text{ for } t < 1, \quad r(t) = \left\langle at + b, ct + d \right\rangle \text{ for } t \ge 1'
+    - 'type': 'paragraph'
+      'text': 'What is \(b + d\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '-4'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '4'
+        'trap': 'wrong-constant'
+        'feedback': 'This is 1 + 3: it takes b and d to be the values of the first piece at t = 1. Match the slopes first.'
+      - 'value': '-1'
+        'feedback': 'This is b alone.'
+      - 'value': '8'
+        'feedback': 'This is a + c, the slopes.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Slopes: \(a = 2\) and \(c = 6\). Values at 1: \(a + b = 1\) and \(c + d = 3\). So \(b = -1\), \(d = -3\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_vc:s08'
+  - 'id': 'bc-u9-vector-calculus-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graphs show the two components of \(r''(t)\), and \(r(0) = \left\langle 4, 5 \right\rangle\).'
+    - 'type': 'figure'
+      'src': 'figures/derivative-components.svg'
+      'sha256': '2461c8cf2d05eddcea86f1aedf6e7f70cac5692edbaf9bdad98788cc25511918'
+      'alt': 'Graphs of the components x′(t) and y′(t) of r′(t) from t = 0 to t = 4.'
+      'long_description': 'Axes with t across. The first component of r′(t), solid, is the straight line from (0, 1) to (4, 1). The second component, dashed, is the straight segment from (0, -2) to (2, 2) followed by the straight segment from (2, 2) to (4, 4).'
+    - 'type': 'paragraph'
+      'text': 'What is the second component of \(r(4)\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '11'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '6'
+        'trap': 'wrong-constant'
+        'feedback': 'This is the signed area alone. Add the starting value 5.'
+      - 'value': '9'
+        'feedback': 'This adds the value of the second component of r′ at t = 4 to the start. Use the area.'
+      - 'value': '8'
+        'trap': 'mixed-components'
+        'feedback': 'This is the first component of r(4).'
+      - 'value': '13'
+        'feedback': 'The part below the axis counts as negative.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The area under the dashed graph is \(0 + 6 = 6\) after the part below the axis cancels the part above on \([0, 2]\). So the component is \(5 + 6 = 11\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_vc:s09'
+  - 'id': 'bc-u9-vector-calculus-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(r(t) = \left\langle |t - 2|, t^{2} \right\rangle\).'
+    - 'type': 'paragraph'
+      'text': 'Which statement about \(r\) at \(t = 2\) comes with a correct reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(r\) is not differentiable there, since its first component has no derivative at 2.'
+        'feedback': 'A vector function has a derivative only when each component has one.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(r\) is not differentiable there, since its first component is not continuous at 2.'
+        'feedback': 'The verdict holds, but \(|t - 2|\) is continuous at 2: its graph has a corner, not a break. What fails is the derivative of that component.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(r\) is differentiable there, since both components have one-sided derivatives at 2.'
+        'feedback': 'They do, but the two sides of the first component do not agree.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(r\) is differentiable there, since both components are continuous at 2.'
+        'feedback': 'Continuity does not give a derivative: |t − 2| has a corner.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The slopes of \(|t - 2|\) from the two sides are \(-1\) and \(1\), so the first component, and with it \(r\), has no derivative at 2.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-vector-calculus-s11'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For a positive constant \(k\),'
+    - 'type': 'math-display'
+      'tex': '\int_{0}^{k} \left\langle 2t, 3t^{2} \right\rangle \, dt = \left\langle m, 64 \right\rangle'
+    - 'type': 'paragraph'
+      'text': 'What is m?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '16'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '4'
+        'feedback': 'This is k. Put it into the first component.'
+      - 'value': '64/3'
+        'trap': 'wrong-order'
+        'feedback': 'This sets \(3k^{2} = 64\), the second component before it is integrated, and then takes \(m = k^{2}\).'
+      - 'value': '8'
+        'trap': 'wrong-order'
+        'feedback': 'This is the derivative value 2k. Integrate 2t.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The second component is \(k^{3} = 64\), so \(k = 4\) and \(m = k^{2} = 16\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_vc:s11'
+  - 'id': 'bc-u9-vector-calculus-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The vector function \(r\) is differentiable and \(r(0) = r(2)\).'
+    - 'type': 'paragraph'
+      'text': 'Must there be a \(c\) between 0 and 2 with \(r''(c) = \left\langle 0, 0 \right\rangle\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: each component has a point where its derivative is 0, but the two points need not be the same, as for \(\left\langle \cos \pi t, \sin \pi t \right\rangle\).'
+        'feedback': 'Rolle''s theorem holds for one function at a time.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: each component takes the same value at 0 and at 2, so by Rolle''s theorem \(r''\) is the zero vector at some point.'
+        'feedback': 'Rolle gives one point for each component, not one point for both.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: Rolle''s theorem needs \(r\) to be continuous on the closed interval, and that is not given.'
+        'feedback': 'A differentiable function is continuous.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: \(r(2) - r(0)\) is the zero vector, so the average rate of change is zero, and the derivative takes its average value somewhere.'
+        'feedback': 'The mean value theorem holds for each component separately, not for a vector.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'On the circle \(\left\langle \cos \pi t, \sin \pi t \right\rangle\) the derivative is never the zero vector, although \(r(0) = r(2)\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u9-vector-calculus-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A vector function has \(r''(t) = \left\langle kt, 6t^{2} \right\rangle\) and \(r(0) = \left\langle 0, 1 \right\rangle\), where \(k\) is a constant. The point \(r(2)\) lies on the line \(y = 4x - 5\).'
+    - 'type': 'paragraph'
+      'text': 'What is k?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '11/4'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '29/8'
+        'feedback': 'This puts r′(2) on the line. The point is r(2).'
+      - 'value': '17/8'
+        'feedback': 'This leaves the −5 out of the line.'
+      - 'value': '21/8'
+        'trap': 'wrong-constant'
+        'feedback': 'This starts the second component at 0 instead of 1.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(r(2) = \left\langle 2k, 17 \right\rangle\), so \(17 = 4 \cdot 2k - 5\) and \(k = \dfrac{11}{4}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_vc:s13'
+  - 'id': 'bc-u9-vector-calculus-s14'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graph shows the first component of \(r(t)\).'
+    - 'type': 'figure'
+      'src': 'figures/first-component.svg'
+      'sha256': '4abc3e466800b0e99cfd5c9998dc70ac508f9d75c2af9c2ef172819fe5fdc4b7'
+      'alt': 'Graph of the first component of r(t) from t = 0 to t = 5, shaped like a V.'
+      'long_description': 'The first component of r(t) is graphed against t. It is the straight segment from (0, 4) to (2, 0) followed by the straight segment from (2, 0) to (5, 6).'
+    - 'type': 'paragraph'
+      'text': 'What is the first component of \(\int_{0}^{5} r(t) \, dt\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '13'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '5'
+        'feedback': 'This counts the part before t = 2 as negative. The graph is above the axis there.'
+      - 'value': '2'
+        'trap': 'wrong-order'
+        'feedback': 'This is the change of the component, the integral of its derivative.'
+      - 'value': '15'
+        'feedback': 'This takes one triangle from (0, 4) to (5, 6). The graph has a corner at t = 2.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The two triangles under the graph have areas \(4\) and \(9\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_vc:s14'
+  - 'id': 'bc-u9-vector-calculus-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(r(t) = \left\langle t + 2, t^{2} + 21 \right\rangle\).'
+    - 'type': 'paragraph'
+      'text': 'At what \(t > 0\) is \(r''(t)\) parallel to \(r(t)\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '3'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '-7'
+        'feedback': 'This is the other solution of the equation. The question asks for a positive t.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Parallel vectors have proportional components: \(1 \cdot (t^{2} + 21) = 2t(t + 2)\), so \(t^{2} + 4t - 21 = 0\) and \(t = 3\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_vc:s15'

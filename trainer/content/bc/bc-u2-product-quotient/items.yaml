@@ -115,3 +115,510 @@ items:
         text: 'At \(x = 3\) the second term is 0, whatever \(g''(3)\) is, so \(f''(3) = 2 g(3) = 16\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u2_product_quotient:s04'}
+  - id: bc-u2-product-quotient-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graphs of \(f\) and \(g\) are shown.
+    - type: figure
+      src: figures/pair.svg
+      sha256: f5008130f13241f86a8c9550d4f6b5b71e773fcdbdb78e817e98795b40644620
+      alt: Graphs of f and g made of straight segments.
+      long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 2), closed at its left end; from (2, 2) to (4, 2); from (4, 2) to (6, 4), closed at its right end. The graph of g is made of straight segments: from (0, 4) to (2, 5), closed at its left end; from (2, 5) to (4, 0); from (4, 0) to (6, 0), closed at its right end.'
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: At which of these values of \(x\) is it certain that the derivative of \(f(x) g(x)\) is 0?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: derivative-of-each
+        content:
+        - type: paragraph
+          text: \(x = 3\)
+        feedback: There \(f' = 0\), but \(f g'\) is not 0.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x = 5\)
+        feedback: There \(g = 0\) and \(g' = 0\), so both terms vanish.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 1\)
+        feedback: Neither a value nor a slope is 0 there for both terms.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 0.5\)
+        feedback: Both terms are nonzero there.
+    explanation:
+    - type: paragraph
+      text: '\((fg)'' = f'' g + f g''\): at 5, \(g(5) = 0\) and \(g''(5) = 0\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_product_quotient:s05
+  - id: bc-u2-product-quotient-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: When both \(f\) and \(g\) change by a small amount, why is the change of \(f g\) not just the product of the two changes?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Each change also multiplies the other function's value, giving \(f' g\) and \(f g'\).
+        feedback: These two terms are the large ones.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The product of the two changes is the whole change, but only for linear functions.
+        feedback: Even for \(f = g = x\) the change of \(x^{2}\) is \(2x\,\Delta x + (\Delta x)^{2}\).
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The change of \(f g\) is small when both changes are small.
+        feedback: True, and so is the product of the two changes. The change of \(fg\) is made of the two terms in which one change meets the value of the other function.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The change of a sum is the sum of the two changes.
+        feedback: True for sums. In a product each change is also multiplied by the value of the other function.
+    explanation:
+    - type: paragraph
+      text: \(\Delta(fg) = g\,\Delta f + f\,\Delta g + \Delta f\,\Delta g\), and the last term is small.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-product-quotient-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which function has the derivative \(\frac{x f'(x) - f(x)}{x^{2}}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: quotient-order
+        content:
+        - type: paragraph
+          text: \(\frac{x}{f(x)}\)
+        feedback: Its bottom would be \(f(x)^{2}\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x f(x)\)
+        feedback: A product has a sum and no bottom.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\frac{f(x)}{x^{2}}\)
+        feedback: Its derivative has \(x^{4}\) below.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\frac{f(x)}{x}\)
+        feedback: The bottom is \(x\), squared below, and its derivative 1 multiplies \(f\).
+    explanation:
+    - type: paragraph
+      text: Read the quotient rule backwards.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-product-quotient-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f(5) = 3\) and \(f'(5) = 4\). What is the derivative of \(f(x) \cdot f(x)\) at \(x = 5\)?
+    answer:
+      kind: numeric
+      accept:
+      - '24'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '16'
+        feedback: This is \(f'(5)^{2}\). The product rule gives \(2 f f'\).
+        trap: derivative-of-each
+      - value: '12'
+        feedback: 'The two terms of the product rule are equal: add them.'
+        trap: factor-derivative
+    explanation:
+    - type: paragraph
+      text: \(f' f + f f' = 2 \cdot 3 \cdot 4 = 24\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_product_quotient:s08
+  - id: bc-u2-product-quotient-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(p(x) = (x - 1)(x - 2)(x - 3)(x - 4)\). What is \(p'(1)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-6'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '6'
+        feedback: The three factors left are all negative at 1.
+        trap: factor-derivative
+      - value: '0'
+        feedback: One term of the derivative has no factor \(x - 1\).
+      - value: '1'
+        feedback: That is the product of the derivatives.
+        trap: derivative-of-each
+    explanation:
+    - type: paragraph
+      text: Every term but one keeps the factor \(x - 1\), so \(p'(1) = (1 - 2)(1 - 3)(1 - 4) = -6\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_product_quotient:s09
+  - id: bc-u2-product-quotient-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) and \(g\) are positive, \(f' > 0\) and \(g' < 0\). Which shows that \(\frac{f}{g}\) is increasing?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: In \(f' g - f g'\) both terms give a positive amount, and \(g^{2} > 0\).
+        feedback: \(f' g > 0\) and \(-f g' > 0\).
+      - id: b
+        correct: false
+        trap: derivative-of-each
+        content:
+        - type: paragraph
+          text: \(\frac{f'}{g'}\) is negative, so the quotient changes.
+        feedback: The derivative of a quotient is not the quotient of derivatives.
+      - id: c
+        correct: false
+        trap: quotient-order
+        content:
+        - type: paragraph
+          text: \(f\) increases and \(g\) decreases, so the top \(f g' - f' g\) of the rule is positive here.
+        feedback: The order in the numerator is \(f' g - f g'\), and this one is negative.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(g^{2} > 0\), so the quotient rises.
+        feedback: The bottom alone decides no sign.
+    explanation:
+    - type: paragraph
+      text: Sign each term of the numerator.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-product-quotient-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) and \(g\) are not 0 at \(a\), and the derivative of \(\frac{f}{g}\) is 0 at \(a\). What must hold?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f'(a) = g'(a)\)
+        feedback: That would need \(f(a) = g(a)\).
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\frac{f'(a)}{g'(a)} = \frac{g(a)}{f(a)}\)
+        feedback: 'The cross-multiplying went wrong: \(f'' g = f g''\) puts \(f\) under \(f''\).'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(f'(a) g'(a) = f(a) g(a)\)
+        feedback: The terms are \(f' g\) and \(f g'\).
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\frac{f'(a)}{f(a)} = \frac{g'(a)}{g(a)}\)
+        feedback: From \(f' g = f g'\).
+    explanation:
+    - type: paragraph
+      text: The numerator \(f'(a) g(a) - f(a) g'(a)\) is 0.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u2-product-quotient-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) and \(g\) are linear, and their graphs are shown.
+    - type: figure
+      src: figures/lines-fg.svg
+      sha256: 36cb7d6bccea526971fdfeb69a10056827cee94c79cff2493266e899d37f3fef
+      alt: Graphs of two straight lines, one rising and one falling.
+      long_description: 'The graph of f is made of straight segments: from (0, −1) to (6, 5), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (0, 3) to (6, 0), closed at its left end and closed at its right end.'
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: At which \(x\) is the derivative of \(f(x) g(x)\) equal to 0?
+    answer:
+      kind: numeric
+      accept:
+      - 7/2
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        feedback: There \(f\) is 0, but the derivative of the product is not.
+      - value: '6'
+        feedback: There \(g\) is 0, but the derivative of the product is not.
+      - value: 8/3
+        feedback: 'There the graphs cross, so \(f = g\). The derivative of the product is \(f'' g + f g''\), which is \(\frac{5}{6}\) there.'
+    explanation:
+    - type: paragraph
+      text: \(f = x - 1\) and \(g = 3 - \frac{x}{2}\), so \((fg)' = \left(3 - \frac{x}{2}\right) - \frac{1}{2}(x - 1) = \frac{7}{2} - x\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_product_quotient:s12
+  - id: bc-u2-product-quotient-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(h = \frac{f}{g}\). It is known that \(h(1) = 3\), \(h'(1) = \frac{1}{4}\), \(f'(1) = 11\) and \(g'(1) = 2\). What is \(g(1)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '44'
+        feedback: 'This leaves out the term \(h g''\): \(f'' = h'' g + h g''\).'
+        trap: factor-derivative
+      - value: '68'
+        feedback: \(f = h g\) is a product, so the two terms of \(f'\) are added.
+        trap: quotient-order
+    explanation:
+    - type: paragraph
+      text: \(f = h g\), so \(11 = \frac{1}{4} g + 3 \cdot 2\) and \(g(1) = 20\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_product_quotient:s13
+  - id: bc-u2-product-quotient-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown with four marked points.
+    - type: figure
+      src: figures/rise.svg
+      sha256: dd88a9a2e4d0186b95a0044a550fae7a75f3de3b5f0217b2fb52567bac71eeb4
+      alt: Upward parabola with four marked points.
+      long_description: The graph of f is an upward parabola with lowest point (2, 2). It passes through (0, 3), (1, 2.25), (3, 2.25), (4, 3) and (5, 4.25).
+      caption: The graph of f.
+    - type: paragraph
+      text: At which marked point is the derivative of \(\frac{f(x)}{x}\) positive?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \((5, 4.25)\)
+        feedback: There the slope 1.5 is steeper than the line from the origin, with slope 0.85.
+      - id: b
+        correct: false
+        trap: derivative-of-each
+        content:
+        - type: paragraph
+          text: \((3, 2.25)\)
+        feedback: \(f\) rises there, but its slope 0.5 is less than \(\frac{f(x)}{x} = 0.75\).
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \((2, 2)\)
+        feedback: There \(f' = 0\), so \(\frac{f}{x}\) falls.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \((1, 2.25)\)
+        feedback: \(f\) falls there and \(x\) grows.
+    explanation:
+    - type: paragraph
+      text: '\(\left(\frac{f}{x}\right)'' = \frac{x f''(x) - f(x)}{x^{2}}\): positive where \(f''(x) > \frac{f(x)}{x}\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_product_quotient:s14
+  - id: bc-u2-product-quotient-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown.
+    - type: figure
+      src: figures/dip.svg
+      sha256: c3445e20e09f7e3576f4edc4a3dbd42b11f8ba098450a569f850cafddd15d1f3
+      alt: Parabola with its lowest point at x = 3.
+      long_description: The graph of f is a parabola that falls from (0, 1.5) through (1, −1) to its lowest point (3, −3) and rises through (5, −1) to (6, 1.5). It crosses the x-axis between x = 0 and 1 and between x = 5 and 6.
+      caption: The graph of f.
+    - type: paragraph
+      text: On which of these intervals is \(\frac{1}{f(x)}\) increasing throughout?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(4 < x < 5\)
+        feedback: There \(f\) increases, so \(\frac{1}{f}\) decreases.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(3 < x < 4\)
+        feedback: There \(f\) increases.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(0 < x < 1\)
+        feedback: \(f\) crosses 0 inside, where \(\frac{1}{f}\) breaks.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(1 < x < 2\)
+        feedback: There \(f\) decreases and is not 0, so \(\frac{1}{f}\) increases.
+    explanation:
+    - type: paragraph
+      text: \(\left(\frac{1}{f}\right)' = -\frac{f'}{f^{2}}\) is positive where \(f' < 0\), whatever the sign of \(f\), with \(f \neq 0\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u2_product_quotient:s15

@@ -54,3 +54,100 @@ traps:
     right: 'Sketch both curves: a negative \(r\) and the pole can give more meetings.'
 checks: [bc-u9-polar-area-between-s03, bc-u9-polar-area-between-s05]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'What is the area of the region inside both \(r = 2\) and \(r = 5\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(21\pi\)'
+  - 'type': 'paragraph'
+    'text': '2. \(25\pi\)'
+  - 'type': 'paragraph'
+    'text': '3. \(29\pi\)'
+  - 'type': 'paragraph'
+    'text': '4. \(4\pi\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The disk of radius 2 lies inside the disk of radius 5.'
+    'why': 'Picture the two curves first.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'What is in both is the smaller disk, of area \(4\pi\): choice 4.'
+    'why': 'Choice 1 is the ring between the circles, choice 2 is what is inside at least one, and choice 3 adds the two disks.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which gives the area inside \(r = 2 + \sin\theta\) and outside \(r = 1\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{1}{2}\int_{0}^{2\pi} \left((2 + \sin\theta)^{2} - 1\right) d\theta\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{1}{2}\int_{0}^{\pi} \left((2 + \sin\theta)^{2} - 1\right) d\theta\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{1}{2}\int_{0}^{2\pi} (1 + \sin\theta)^{2} \, d\theta\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{1}{2}\int_{0}^{2\pi} (2 + \sin\theta)^{2} \, d\theta - \pi^{2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(2 + \sin\theta \ge 1\) for every \(\theta\), so the curves never cross.'
+    'why': 'Check whether there are intersections before setting limits.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The region runs all the way round: choice 1.'
+    'why': 'Choice 2 stops half way, choice 3 squares the difference, and choice 4 takes away the wrong disk area.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'What is the area inside \(r = \sqrt{6\sin\theta}\) and outside \(r = \sqrt{3}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\pi\)'
+  - 'type': 'paragraph'
+    'text': '2. \(3\sqrt{3} - \pi\)'
+  - 'type': 'paragraph'
+    'text': '3. \(6 - \dfrac{3\pi}{2}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(6 - \pi\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'They meet where \(6\sin\theta = 3\): \(\theta = \dfrac{\pi}{6}\) and \(\dfrac{5\pi}{6}\).'
+    'why': 'Set the squares equal.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1}{2}\int_{\pi/6}^{5\pi/6} (6\sin\theta - 3) \, d\theta = 3\sqrt{3} - \pi\): choice 2.'
+    'why': 'Choice 1 is only the sector of the circle that is taken away. Choice 3 integrates the difference from 0 to π, and choice 4 takes the outer curve from 0 to π but the circle between the meeting angles.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Here \(0 < g(\theta) < f(\theta)\) for \(0 \le \theta \le \pi\), and the area between the two polar curves is 5. What is true of the area between \(r = f(\theta) + 1\) and \(r = g(\theta) + 1\)?'
+  - 'type': 'paragraph'
+    'text': '1. It is 5, since the gap is the same.'
+  - 'type': 'paragraph'
+    'text': '2. It is \(5 + \pi\), for every such \(f\) and \(g\).'
+  - 'type': 'paragraph'
+    'text': '3. It is more than 5, by \(\int_{0}^{\pi} (f - g) \, d\theta\).'
+  - 'type': 'paragraph'
+    'text': '4. It is less than 5 for some such \(f\) and \(g\).'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1}{2}\int ((f+1)^{2} - (g+1)^{2}) \, d\theta = \dfrac{1}{2}\int (f^{2} - g^{2}) \, d\theta + \int (f - g) \, d\theta\).'
+    'why': 'Square each radius before taking the difference.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The added integral is positive: choice 3.'
+    'why': 'Choice 1 looks only at the difference of the radii, but a sector farther out is larger. Choice 2 adds the same amount whatever the gap is, and choice 4 would need the added integral to be negative.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'

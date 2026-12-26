@@ -185,3 +185,33 @@ reviews:
   note: 'level: medium; integrate each component and use r(0)=<-1,4> to set the constants, giving option
     D.'
   ruling: null
+- item: bc-u9-vector-calculus-s10
+  rev: 1
+  hash: 08426849ffa9f7697bce58379630f5a3ceb51a52765b868be3ffad047d77fbe2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; no second option is defensible from the exact wording. The first component |t−2| is continuous
+    but has no derivative at 2, so the vector function is not differentiable there.
+  ruling: null
+- item: bc-u9-vector-calculus-s07
+  rev: 1
+  hash: 6a57db20267a3cdbf5c90772facd0edd23f7ba558da85393143a8f10c264f0d5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; by the vector fundamental theorem, the integral is r(3) − r(1) = <6, −4>; no second
+    option fits.'
+  ruling: null
+- item: bc-u9-vector-calculus-s12
+  rev: 1
+  hash: c583b39d50ffc874de6db3e63bf273e026e0fb7f27475a33b52c2f42023eee8b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; equal endpoint vectors do not force a shared zero of both derivatives; <cos(πt),
+    sin(πt)> is a counterexample with nonzero derivative everywhere.'
+  ruling: null

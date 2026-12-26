@@ -35,6 +35,107 @@ worked:
       - do: [{type: paragraph, text: 'Take the right-hand limit of \(h\) at 4.'}]
         why: 'Neither \(h(4)\) nor the left side is used.'
     answer: [{type: paragraph, text: '8'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: As \(x\) gets close to 7 from the left, \(g(x)\) gets close to \(-2\). From the right, it gets close to 3. Which statement says this?
+  - type: paragraph
+    text: 1. \(\lim_{x \to 7^{-}} g(x) = -2\) and \(\lim_{x \to 7^{+}} g(x) = 3\)
+  - type: paragraph
+    text: 2. \(\lim_{x \to 7^{+}} g(x) = -2\) and \(\lim_{x \to 7^{-}} g(x) = 3\)
+  - type: paragraph
+    text: 3. \(\lim_{x \to -2} g(x) = 7\) and \(\lim_{x \to 3} g(x) = 7\)
+  - type: paragraph
+    text: 4. \(\lim_{x \to 7} g(x) = -2\)
+  steps:
+  - do:
+    - type: paragraph
+      text: A raised minus means from below 7, which is the left. The first choice puts \(-2\) with the minus and 3 with the plus.
+    why: The mark names the side, not the sign of the answer.
+  - do:
+    - type: paragraph
+      text: The second choice swaps the sides. The third swaps input and height. The fourth drops the right side.
+    why: Each misses one part of the sentence.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A parking fee \(P(t)\), in dollars, for \(t\) hours is 4 for \(0 < t \le 2\), then 7 for \(2 < t \le 5\). Which limit exists?
+  - type: paragraph
+    text: 1. \(\lim_{t \to 2} P(t)\)
+  - type: paragraph
+    text: 2. \(\lim_{t \to 3} P(t)\)
+  - type: paragraph
+    text: 3. Both \(\lim_{t \to 2} P(t)\) and \(\lim_{t \to 3} P(t)\)
+  - type: paragraph
+    text: 4. Neither \(\lim_{t \to 2} P(t)\) nor \(\lim_{t \to 3} P(t)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: At \(t = 3\) the fee is 7 on both sides, so the limit there is 7. The second choice is right.
+    why: A step function is constant away from its jumps.
+  - do:
+    - type: paragraph
+      text: At \(t = 2\) the sides are 4 and 7, so the first fails, and the third fails with it. The fourth forgets \(t = 3\).
+    why: Check the sides at each point on its own.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Let \(q(x) = \frac{1}{x} \sin\left(\frac{1}{x}\right)\). A table lists \(q\) at the points \(x = \frac{2}{(4n + 1)\pi}\) and shows the values 1.6, 14.1, 139.8, growing as \(x\) approaches 0. What is true of \(\lim_{x \to 0^{+}} q(x)\)?
+  - type: paragraph
+    text: 1. It is \(\infty\), because the table grows without bound.
+  - type: paragraph
+    text: 2. It is 0, because \(\sin\) is between \(-1\) and 1.
+  - type: paragraph
+    text: 3. It is not \(\infty\), because \(q\) is also 0 at points as close to 0 as we like.
+  - type: paragraph
+    text: 4. It is \(-\infty\), because \(q\) also takes large negative values.
+  steps:
+  - do:
+    - type: paragraph
+      text: The listed points are where the sine is 1. At \(x = \frac{1}{n\pi}\) the sine is 0, so \(q = 0\).
+    why: Look for points the table left out.
+  - do:
+    - type: paragraph
+      text: A limit of \(\infty\) needs every value near 0 to be large. The third choice is right. The first trusts chosen points, and the second forgets the factor \(\frac{1}{x}\).
+    why: Unbounded values are not the same as a limit of infinity.
+  - do:
+    - type: paragraph
+      text: 'The fourth fails for the same reason: the values are not all large and negative.'
+    why: Both infinite limits need one sign and size everywhere near.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: 'The table shows two functions near \(x = 1\): at \(x = 0.99\), \(u(x) = -0.0297\) and \(w(x) = -0.0099\). At \(x = 1.01\), \(u(x) = 0.0303\) and \(w(x) = 0.0101\). Both approach 0 at 1. What is the best estimate of \(\lim_{x \to 1} \frac{u(x)}{w(x)}\)?'
+  - type: paragraph
+    text: 1. 0, because both approach 0.
+  - type: paragraph
+    text: 2. It does not exist, because the denominator approaches 0.
+  - type: paragraph
+    text: 3. 1, because the two approach the same number.
+  - type: paragraph
+    text: 4. 3, because the quotient is near 3 at each listed point.
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The limit laws need a denominator that does not go to 0, so work out the quotient at each listed point: \(\frac{-0.0297}{-0.0099} = 3\) and \(\frac{0.0303}{0.0101} = 3\).'
+    why: A form 0 over 0 can have any limit, so compare sizes.
+  - do:
+    - type: paragraph
+      text: The fourth choice is right. The first and third treat 0 over 0 as if it were settled, and the second stops too early.
+    why: The ratio shows how fast each goes to 0.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
 traps:
   - id: value-not-limit
     wrong: 'Give the value at the point as the limit, or ask for a value before there can be a limit.'

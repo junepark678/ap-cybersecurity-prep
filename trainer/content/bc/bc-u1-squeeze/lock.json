@@ -19,6 +19,46 @@
   "bc-u1-squeeze-s05": {
    "hash": "68b7dcd35e103cbe3d9fe48d7fc3224785a76d449ea2d295c52d6f9dbe271fd0",
    "rev": 1
+  },
+  "bc-u1-squeeze-s06": {
+   "hash": "a68fffba32bb544c06ec3f517938bc8c208f7350c170904dee94e0718407e254",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s07": {
+   "hash": "052b991140a7e02e69f60466115bf7d0a5bad2a96b226a92aced88b5f2749a37",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s08": {
+   "hash": "0d8beb11697d8dfddd8b549ff4962efb1acbf9894664cb0351c86a1902c98a5e",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s09": {
+   "hash": "870ee184a134f1bcb03ca9382300b9f8c88ab6c37dac8e3dfcd4e64ca8791fde",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s10": {
+   "hash": "eb40d49ecf6d438e55ae1a4f61db86c5cdca5d538eb59f1cf42aabf48ef8c245",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s11": {
+   "hash": "83bcfe728e3bba71f2272a34f7c837551b53f160d7a1137e3a5d12f7dffbd98b",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s12": {
+   "hash": "f3a12f5d0d008dae9d8b1f20e1467c2495a0aee4ca5d3b974dacb0f96c53c2da",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s13": {
+   "hash": "a623c13b07246d7c5e32d9b3b485cf047b211cf796ea527c38ec33cfc0000ebb",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s14": {
+   "hash": "94f584a283a279e65b0f3fd155f8f57dd78e015c7db4d75c94db465d91d98c92",
+   "rev": 1
+  },
+  "bc-u1-squeeze-s15": {
+   "hash": "eab0d38bba4d8d21ce20d86a87c011697f1badadf097ac7815270d008fccab8f",
+   "rev": 1
   }
  },
  "schema_version": 1,

@@ -19,6 +19,46 @@
   "bc-u10-interval-s05": {
    "hash": "8bde137d630efafdf9d671ef8d3b0ec19ae51d91182948d1317e81fa1f6d3df3",
    "rev": 1
+  },
+  "bc-u10-interval-s06": {
+   "hash": "b592ac7b26d6b9ea1ba33ff2cbd7aba4962cc98fbf02bb592f33e463df1e1614",
+   "rev": 1
+  },
+  "bc-u10-interval-s07": {
+   "hash": "326bdc2f8b569d6040fc88e25d43928de2f8a5ef9ff68f420cd91daea5b3a067",
+   "rev": 1
+  },
+  "bc-u10-interval-s08": {
+   "hash": "19080b360d5ce3f34963986c6ce463076923da77ee90f7f84d9c9f8774c4ee72",
+   "rev": 1
+  },
+  "bc-u10-interval-s09": {
+   "hash": "590312617327c8d412bea4365489b2196caffd844ab93d8acf667b1e7d9d795e",
+   "rev": 1
+  },
+  "bc-u10-interval-s10": {
+   "hash": "be9f776ae24e6a95627ffc8e5099827dacb67bb93172792aa231485cf783d0ce",
+   "rev": 1
+  },
+  "bc-u10-interval-s11": {
+   "hash": "c42c2fc8d04de122295ddbe56c2e452dfed82b0b2b58b9a77c62c80858b8a2e0",
+   "rev": 1
+  },
+  "bc-u10-interval-s12": {
+   "hash": "1732d533bc83656f2de45e5c331b71ba180be27acc949594d7db1a3e47da34ed",
+   "rev": 1
+  },
+  "bc-u10-interval-s13": {
+   "hash": "989abd1c58f04b0990763e45b51d926a5d02504d709346e0d9d539026039cc3c",
+   "rev": 1
+  },
+  "bc-u10-interval-s14": {
+   "hash": "b4f939f08a1a3346b304dec5df23b7ce492d13d36e089b77e329ce572f9ed97e",
+   "rev": 1
+  },
+  "bc-u10-interval-s15": {
+   "hash": "2dd54c9c8c3d8da5f15f03028456e842830f8720fc0d1bea6d51fa1cc91b6bf9",
+   "rev": 1
   }
  },
  "schema_version": 1,

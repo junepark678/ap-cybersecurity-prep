@@ -1,0 +1,79 @@
+{
+ "items": {
+  "bc-u5-mvt-s01": {
+   "hash": "eb72b2865ba870415bbf6fdad01c7fa900afd63995c1888e46d1e9604183c1a0",
+   "rev": 1
+  },
+  "bc-u5-mvt-s02": {
+   "hash": "ca4417dfc4e50d8bc8fa279136815162347c5d49629a2c937f2af6ff6ab12e6b",
+   "rev": 1
+  },
+  "bc-u5-mvt-s03": {
+   "hash": "f43144df5b801511c36f0bca94fd10487b22035bd694d15302f8773f8e0b52d9",
+   "rev": 1
+  },
+  "bc-u5-mvt-s04": {
+   "hash": "cb9e3f799ed86321cab0c9104481664d5c5771f622b51ee484183580bcf2cd69",
+   "rev": 1
+  },
+  "bc-u5-mvt-s05": {
+   "hash": "33c5c8d341b51d45a416794c6b91642b5ba295f829d49655024994e5d4c85b21",
+   "rev": 1
+  },
+  "bc-u5-mvt-s06": {
+   "hash": "40bc0704463f729ffd21f786d4005d2af82e560b2f8b16cdfb395c3fbb1b0736",
+   "rev": 1
+  },
+  "bc-u5-mvt-s07": {
+   "hash": "17030348b93dbfbd957017beed27ddefe2298bd1342143411ba0f31f3745e625",
+   "rev": 1
+  },
+  "bc-u5-mvt-s08": {
+   "hash": "dc5127e0f16451b2c14a088b826b74cb39b500b86802da7176fb8ca31047a9d8",
+   "rev": 1
+  },
+  "bc-u5-mvt-s09": {
+   "hash": "52f79e89dbe62c28b6eb6e8f9735bf623b2afd4c07dda229d435f4addcd57c32",
+   "rev": 1
+  },
+  "bc-u5-mvt-s10": {
+   "hash": "716bc4aff2d40e9f0b03416f64dccebcfb652ac4b89f04cde661d418f887c0ad",
+   "rev": 1
+  },
+  "bc-u5-mvt-s11": {
+   "hash": "e9018e20f1bd81d4be62ac47310c737bbdf6be679c34d5be51a830ac3f9fe7d9",
+   "rev": 1
+  },
+  "bc-u5-mvt-s12": {
+   "hash": "ec6009258ce18c5da13cd91ce142da2c84dfcfb4615d3fec84d6da310d6e1fae",
+   "rev": 1
+  },
+  "bc-u5-mvt-s13": {
+   "hash": "5b99a027951501c600fc33de4acc77115a3c4b245daf03f0abcbde30f816194a",
+   "rev": 1
+  },
+  "bc-u5-mvt-s14": {
+   "hash": "45268c14855d9faf60e28d09435b8d7a3464d18452783375909750b4c810c424",
+   "rev": 1
+  },
+  "bc-u5-mvt-s15": {
+   "hash": "8499c6bbe2cd2a4f77485e57fc00113dab12c6d034e461d98a5b3c9c0c0d7b21",
+   "rev": 1
+  },
+  "bc-u5-mvt-s16": {
+   "hash": "05fb198dd3a462edf7888143d29da91bf17fc0b46ca996ba4be8ff0361e75c45",
+   "rev": 1
+  },
+  "bc-u5-mvt-s17": {
+   "hash": "c82d43ae0b7bbd4d1085819a93a3115800527504b91d34957f073886f6d9e4ba",
+   "rev": 1
+  },
+  "bc-u5-mvt-s18": {
+   "hash": "96b4c4fdf27d9066a73e68fd7bc246acdb56c8afa1b7dc67386affd98756cef0",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u5-mvt",
+ "templates": {}
+}

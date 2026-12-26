@@ -23,6 +23,42 @@
   "bc-u4-lhospital-s06": {
    "hash": "c3e9d69e51defc447f3bd5bff71209532383b37ca4a48868d032432274c2e684",
    "rev": 1
+  },
+  "bc-u4-lhospital-s07": {
+   "hash": "d167bf78130bebe00a456d6790b8292be0255ea0403290196aa85e305bdc8a37",
+   "rev": 1
+  },
+  "bc-u4-lhospital-s08": {
+   "hash": "0107acb6ab70e9366438aa0b729e35510cb003572312647e21258404c12d26d5",
+   "rev": 1
+  },
+  "bc-u4-lhospital-s09": {
+   "hash": "25941f50b680fbbd1ec21a34de09d28fe10d227226669fe0681e5a96b016d6e3",
+   "rev": 1
+  },
+  "bc-u4-lhospital-s10": {
+   "hash": "3f2ffe3b797156cee7b8087b9bb3fdeac410281763face8b3e956c6c7db47e55",
+   "rev": 1
+  },
+  "bc-u4-lhospital-s11": {
+   "hash": "d42b67ab3537745e2a4b01dcf8fc4bbd4cc819c1e6049eb3193285579a2fcdbf",
+   "rev": 1
+  },
+  "bc-u4-lhospital-s12": {
+   "hash": "d565a5e984c2236bd80df9fc188bea056f38f09af1ddc535303823ebc5e37fcb",
+   "rev": 1
+  },
+  "bc-u4-lhospital-s13": {
+   "hash": "637ff71242aced820776dc2a103c7f92a03e78c723fbd6ecab7349935528c13e",
+   "rev": 1
+  },
+  "bc-u4-lhospital-s14": {
+   "hash": "68627e7107a0870c5e8c96be6a4fc3b62ed5df061778bb89c81790c4a307c7d7",
+   "rev": 1
+  },
+  "bc-u4-lhospital-s15": {
+   "hash": "72acb049559e1a74aebe412a6fb91f2dd95bae1f939ab81a48d1dcc98d87a69b",
+   "rev": 1
   }
  },
  "schema_version": 1,

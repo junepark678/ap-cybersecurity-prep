@@ -79,3 +79,43 @@ reviews:
   note: 'level: easy; The sign quotient approaches -1 from left and 1 from right; reread B. Question values:
     x=-6.'
   ruling: null
+- item: bc-u1-limit-algebraic-s09
+  rev: 1
+  hash: c090b0e44f03dbeaceac3ed5c81a066b60fbe5b2db7b7a09f26966915cb4e985
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the product law cannot be used because 1/x has no two-sided limit at zero, while
+    x(1/x)=1 for x ne 0; no ambiguity.'
+  ruling: null
+- item: bc-u1-limit-algebraic-s05
+  rev: 1
+  hash: be9de055e32fe5769bee809b9f566be7e8cec9e2f4bb930262b40bb4c69fa879
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; factoring shows equality for every x≠3 near 3, which suffices for equal limits;
+    option A says this.'
+  ruling: null
+- item: bc-u1-limit-algebraic-s08
+  rev: 1
+  hash: f56fb292102334ff8a4ee2345a3427de5bad23c3f893acfbc3933c2d9d45e550
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the quotient f/g has 0/0 limit data, while the other listed operations have determinate
+    limits from the table.'
+  ruling: null
+- item: bc-u1-limit-algebraic-s15
+  rev: 1
+  hash: ff0a65a01dbef29568c8a9f91eae2ff95f2637abe0709c34311460ef1a473fdd
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; p has a double zero and q a simple zero at 3, so p/q^2 has a finite nonzero limit;
+    option D is that quotient.'
+  ruling: null

@@ -567,3 +567,1464 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: bc-u4-rate-meaning-s13
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows the mass \(W(t)\) of wheat in a grain store, in tonnes, after \(t\) days.
+  - type: figure
+    src: figures/tank.svg
+    sha256: 131da107447e147186fc68b5e2232d54d58c0c4fddc25375a216ddbff127b6d8
+    alt: 'Graph of the mass of wheat W against time t: falling slowly, falling steeply, falling slowly, then rising.'
+    long_description: 'The graph of W is made of straight segments: from (0, 8) to (2, 7), closed at its left end; from (2, 7) to (3, 3); from (3, 3) to (6, 2); from (6, 2) to (8, 6), closed at its right end.'
+    caption: Wheat in a grain store, in tonnes.
+  - type: paragraph
+    text: At which time is wheat leaving the store fastest?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(t = 1\)
+      feedback: Wheat leaves slowly there, half a tonne per day.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(t = 2.5\)
+      feedback: The graph falls most steeply there, 4 tonnes per day.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(t = 5\)
+      feedback: The store is nearly at its lowest, but it drains slowly there.
+    - id: d
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(t = 7\)
+      feedback: The amount is rising there, so wheat is coming in.
+  explanation:
+  - type: paragraph
+    text: The rate is the slope of \(W\). The steepest fall is from \(t = 2\) to 3.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s13
+- id: bc-u4-rate-meaning-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graphs show the depth, in meters, of two ponds, \(A\) and \(B\), after \(t\) days.
+  - type: figure
+    src: figures/two-ponds.svg
+    sha256: 40d5896ae1345e5ad0101d29c21be13ed398ab96996f380e570cb2c7b6753c80
+    alt: Graphs of two amounts A and B against time t. A is higher and rises gently; B is lower and rises more steeply.
+    long_description: 'The graphs of A, drawn solid, and B, drawn dashed. The graph of A is made of straight segments: from (0, 6) to (6, 9), closed at its left end and closed at its right end. The graph of B is made of straight segments: from (0, 1) to (6, 7), closed at its left end and closed at its right end.'
+    caption: Depth, in meters.
+  - type: paragraph
+    text: At \(t = 3\), how many meters per day faster is the depth of \(B\) rising than the depth of \(A\)?
+  answer:
+    kind: numeric
+    accept:
+    - 1/2
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: -1/2
+      feedback: '\(B\) rises faster: its slope is 1 and that of \(A\) is \(\frac{1}{2}\).'
+      trap: wrong-direction
+    - value: 7/2
+      feedback: This is how much deeper \(A\) is at \(t = 3\). The question compares rates.
+      trap: amount-for-rate
+    - value: '1'
+      feedback: This is the rate of \(B\) alone.
+      trap: amount-for-rate
+  explanation:
+  - type: paragraph
+    text: The slopes are \(\frac{9 - 6}{6} = \frac{1}{2}\) for \(A\) and \(\frac{7 - 1}{6} = 1\) for \(B\). The difference is \(\frac{1}{2}\) meter per day.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s14
+- id: bc-u4-rate-meaning-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows the temperature \(T(t)\) of a cellar, in degrees Celsius, after \(t\) hours.
+  - type: figure
+    src: figures/cellar.svg
+    sha256: 071d29756ea8c73d0efa0b1100082f364322cc2d93f9a47b3115938828e0a329
+    alt: 'Graph of the temperature T against time t: falling, then rising, and crossing zero.'
+    long_description: 'The graph of T is made of straight segments: from (0, −2) to (3, −5), closed at its left end; from (3, −5) to (7, 3), closed at its right end.'
+    caption: Temperature T of a cellar.
+  - type: paragraph
+    text: Which describes \(t = 5\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(T(5) < 0\) and \(T'(5) < 0\)
+      feedback: The graph rises at 5, so the rate is positive.
+    - id: b
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(T(5) > 0\) and \(T'(5) > 0\)
+      feedback: The graph is below the axis at 5.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(T(5) > 0\) and \(T'(5) < 0\)
+      feedback: This swaps what the height and the slope say.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(T(5) < 0\) and \(T'(5) > 0\)
+      feedback: The temperature is below zero and rising.
+  explanation:
+  - type: paragraph
+    text: The height of the graph is the temperature, \(-1\) at \(t = 5\), and the slope is its rate of change, which is positive.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s15
+- id: bc-u4-rate-meaning-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The volume of a balloon is \(V(t)\) liters after \(t\) minutes.
+  - type: paragraph
+    text: What are the units of \(V''(t)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Liters per minute
+      feedback: This is the unit of \(V'(t)\).
+    - id: b
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Minutes per liter per minute
+      feedback: The output, liters, goes on top.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Liters per minute per minute
+      feedback: A second derivative divides the unit of the rate by minutes once more.
+    - id: d
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: Liters
+      feedback: This is the unit of \(V(t)\) itself.
+  explanation:
+  - type: paragraph
+    text: \(V'\) is in liters per minute, and \(V''\) is the change of \(V'\) per minute.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The number of cars parked in a lot is \(N(t)\), \(t\) hours after 8 a.m.
+  - type: paragraph
+    text: Which one of these is enough to show that the number is increasing at \(t = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(N(2) > 0\)
+      feedback: A count can be positive while it falls.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(N'(2) > 0\)
+      feedback: A positive rate means a rising quantity.
+    - id: c
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(N''(2) > 0\)
+      feedback: This says the rate is rising. It can still be negative.
+    - id: d
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: \(N(2) > N(0)\)
+      feedback: The count can be higher than at 0 and falling at 2.
+  explanation:
+  - type: paragraph
+    text: The sign of \(N'\) at a time says whether \(N\) is rising at that time.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 40
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The temperature \(x\) meters from a heater is \(T(x)\) degrees Celsius, and \(T'(2) = -4\).
+  - type: paragraph
+    text: Which is the best reading of this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: 2 meters from the heater, the temperature drops about 4 degrees for each extra meter away.
+      feedback: The input is distance, so the rate is per meter.
+    - id: b
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: 2 minutes after the heater starts, the temperature drops about 4 degrees per minute.
+      feedback: The input \(x\) is a distance, not a time.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: 2 meters from the heater, the temperature is about 4 degrees lower than right at the heater itself.
+      feedback: \(T'(2)\) is a rate, not a temperature.
+    - id: d
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: Each meter from the heater, the temperature drops exactly 4 degrees.
+      feedback: The rate is stated at \(x = 2\) only.
+  explanation:
+  - type: paragraph
+    text: \(T'(2)\) is in degrees per meter, at a distance of 2 meters, and its sign says the temperature falls as the distance grows.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s19
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A function \(f\) gives the number of liters of fuel left after \(t\) hours. For all \(t\) with \(0 < t < 8\), \(f'(t) < 0\), and \(f\) is continuous.
+  - type: paragraph
+    text: Which must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(f(5) < 0\)
+      feedback: The rate is negative, not the amount.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f'(5) < f'(3)\)
+      feedback: Nothing says how the rate itself changes.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(f(3) < 0\)
+      feedback: The rate says nothing about the sign of the amount.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f(5) < f(3)\)
+      feedback: A quantity whose rate is negative keeps falling.
+  explanation:
+  - type: paragraph
+    text: '\(f'' < 0\) on the interval, so \(f\) decreases: a later time has less fuel.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s20
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows \(V'(t)\), the rate of change of the number of visitors \(V(t)\) in a museum, in hundreds per hour.
+  - type: figure
+    src: figures/visitor-rate.svg
+    sha256: 083f61565bc49dd3d287ad7c86191739cb692b56c062815d3313199654f6d465
+    alt: 'Graph of the rate V prime against time t: positive and falling, then negative.'
+    long_description: 'The graph of V'' is made of straight segments: from (0, 3) to (2, 1), closed at its left end; from (2, 1) to (3, −2); from (3, −2) to (5, −1); from (5, −1) to (6, 0), closed at its right end.'
+    caption: Graph of V'.
+  - type: paragraph
+    text: At what rate, in visitors per minute, is the number of visitors changing at \(t = 4\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-2.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '-1.5'
+      feedback: This is the reading of the graph, in hundreds per hour.
+      trap: wrong-unit
+    - value: '-150'
+      feedback: This is the change in visitors per hour. Divide by 60.
+      trap: wrong-unit
+    - value: '2.5'
+      feedback: The graph is below the axis at 4, so the number is falling.
+      trap: wrong-direction
+  explanation:
+  - type: paragraph
+    text: At \(t = 4\) the graph reads \(-1.5\) hundred, which is \(-150\) visitors per hour, or \(-2.5\) per minute.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s20
+- id: bc-u4-rate-meaning-s21
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows \(S'(t)\), the rate of change of the amount \(S(t)\) of compost in a heap, in kilograms per week.
+  - type: figure
+    src: figures/compost-rate.svg
+    sha256: 4700d03bcb4b2d56cd0ed95803739b09906d87a15606e6eb3c39c60c530cb566
+    alt: 'Graph of the rate S prime against time t: positive and falling, negative and falling, negative and rising, positive and rising.'
+    long_description: 'The graph of S'' is made of straight segments: from (0, 4) to (2, 0), closed at its left end; from (2, 0) to (4, −3); from (4, −3) to (6, 0); from (6, 0) to (8, 3), closed at its right end.'
+    caption: Graph of S'.
+  - type: paragraph
+    text: On which interval is the amount of compost decreasing faster and faster?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(0 < t < 2\)
+      feedback: '\(S''\) is falling, but positive: the amount still rises.'
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(2 < t < 4\)
+      feedback: \(S'\) is negative and falling, so the loss grows.
+    - id: c
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(4 < t < 6\)
+      feedback: '\(S''\) is negative and rising: the loss slows down.'
+    - id: d
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(6 < t < 8\)
+      feedback: \(S'\) is positive, so the amount rises.
+  explanation:
+  - type: paragraph
+    text: Decreasing means \(S' < 0\). Faster and faster means \(S'\) moves further below zero. Both hold on \(2 < t < 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s21
+- id: bc-u4-rate-meaning-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: An oil well has given \(Q(t)\) barrels of oil \(t\) days after it opened, and \(Q''(40) = -3\).
+  - type: paragraph
+    text: Which sentence says this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: On day 40, the total amount of oil that the well has given is falling by 3 barrels each day.
+      feedback: This reads \(Q''\) as \(Q'\). A total of oil given cannot fall.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: On day 40, the rate at which oil comes out is falling by 3 barrels per day each day.
+      feedback: \(Q''\) is the rate of change of the rate \(Q'\).
+    - id: c
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: On day 40, the well gives 3 barrels per day less than it gave on its first day.
+      feedback: A second derivative is about one time, not a comparison with the start.
+    - id: d
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: On day 40, the well gives 3 barrels per day, and that rate is falling.
+      feedback: The number 3 belongs to the change of the rate, not to the rate \(Q'(40)\).
+  explanation:
+  - type: paragraph
+    text: \(Q'\) is in barrels per day. Its own rate, \(Q''\), is in barrels per day each day, and the minus sign says that \(Q'\) is falling.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s23
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives the mass \(M(t)\), in grams, of a culture after \(t\) days, and its rate \(M'(t)\), in grams per day.
+  - type: table
+    columns:
+    - \(t\)
+    - '1'
+    - '2'
+    - '3'
+    rows:
+    - - \(M(t)\)
+      - '27'
+      - '46'
+      - '60'
+    - - \(M'(t)\)
+      - '23'
+      - '16'
+      - '13'
+  - type: paragraph
+    text: At the rate it has at \(t = 2\), how many hours does the culture take to gain 34 grams?
+  answer:
+    kind: numeric
+    accept:
+    - '51'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '17/8'
+      feedback: 'This is the time in days. Multiply by 24.'
+      trap: wrong-unit
+    - value: '816'
+      feedback: 'This takes 1 day for each gram: \(34 \cdot 24\). The rate is 16 grams per day.'
+  explanation:
+  - type: paragraph
+    text: At \(t = 2\) the rate is 16 grams per day. Gaining 34 grams takes \(\frac{34}{16}\) of a day, which is 51 hours.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s23
+- id: bc-u4-rate-meaning-s24
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A hopper holds \(V(t)\) kilograms of gravel at time \(t\) minutes. At the moment \(c\) when it holds 500 kilograms, it is losing 8 kilograms per minute.
+  - type: paragraph
+    text: Which says this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: \(V'(500) = -8\)
+      feedback: 500 is a mass in kilograms, not a time.
+    - id: b
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(V(c) = -8\) and \(V'(c) = 500\)
+      feedback: This exchanges the amount and the rate.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(V(c) = 500\) and \(V'(c) = -8\)
+      feedback: The amount is 500 and its rate is negative.
+    - id: d
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(V(c) = 500\) and \(V'(c) = 8\)
+      feedback: Losing means the amount falls.
+  explanation:
+  - type: paragraph
+    text: The amount is \(V(c) = 500\). Losing 8 kilograms per minute means \(V'(c) = -8\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s25
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Water flows into a tank at \(R(t) = 20 + 3t\) liters per minute and leaves at a steady 35 liters per minute.
+  - type: paragraph
+    text: At what rate, in liters per minute, is the amount of water changing at \(t = 2\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-9'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      feedback: This differentiates \(R\). \(R(t)\) is already a rate of water, so only subtract the outflow.
+      trap: amount-for-rate
+    - value: '9'
+      feedback: More flows out than in, so the amount falls.
+      trap: wrong-direction
+    - value: '26'
+      feedback: This is the inflow alone. Take away the 35 that leaves.
+      trap: amount-for-rate
+  explanation:
+  - type: paragraph
+    text: '\(R(t)\) is already a rate: \(R(2) = 26\) liters per minute come in and 35 go out, a change of \(26 - 35 = -9\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s25
+- id: bc-u4-rate-meaning-s26
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A function \(f\) is differentiable and \(f'(10) = 2\). A student says that \(f(11)\) is therefore exactly \(f(10) + 2\).
+  - type: paragraph
+    text: Which reply is right?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Not necessarily, because \(f'\) may change between 10 and 11.
+      feedback: The derivative is the rate at one input only.
+    - id: b
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: Yes, because a derivative is the change in \(f\) for each unit of input.
+      feedback: That holds only if the rate stays the same over the whole unit.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: No, because \(f(11)\) is 2.
+      feedback: 2 is a rate at 10, not a value of \(f\).
+    - id: d
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: Yes, because \(f\) is differentiable.
+      feedback: Differentiability does not make the graph a line.
+  explanation:
+  - type: paragraph
+    text: \(f'(10) = 2\) describes the rate at 10. Over a whole unit the rate can change, so \(f(11) - f(10)\) need not be 2.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s27
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A workshop's revenue is \(R(n)\) dollars after it has made \(n\) lamps, and \(n(t)\) lamps have been made by hour \(t\). It also spends 25 dollars every hour. It is known that \(n(5) = 40\), \(n'(5) = 6\), \(R'(5) = 20\) and \(R'(40) = 12\).
+  - type: paragraph
+    text: At what rate, in dollars per hour, is its profit rising at \(t = 5\)?
+  answer:
+    kind: numeric
+    accept:
+    - '47'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '95'
+      feedback: This is \(R'(5) \cdot n'(5) - 25\). The input of \(R\) is a number of lamps, and at hour 5 that number is 40.
+      trap: wrong-unit
+    - value: '72'
+      feedback: This is how fast the revenue rises. Take away the 25 dollars spent each hour.
+    - value: '-13'
+      feedback: \(R'(40)\) is in dollars per lamp. Multiply by the lamps per hour before taking away 25.
+      trap: wrong-unit
+    - value: '455'
+      feedback: This is \(R'(40) \cdot n(5) - 25\), with the number of lamps for their rate.
+      trap: amount-for-rate
+  explanation:
+  - type: paragraph
+    text: 'Dollars per lamp times lamps per hour gives dollars per hour: \(R''(40) \cdot n''(5) = 12 \cdot 6 = 72\). Taking away the 25 dollars spent each hour leaves a profit that rises by \(72 - 25 = 47\) dollars per hour.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s27
+- id: bc-u4-rate-meaning-s28
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives \(n'(t)\), the rate of change of the number of herons in a marsh, in birds per week, at four times.
+  - type: table
+    columns:
+    - \(t\)
+    - '2'
+    - '5'
+    - '8'
+    - '11'
+    rows:
+    - - \(n'(t)\)
+      - '30'
+      - '12'
+      - '-45'
+      - '-10'
+  - type: paragraph
+    text: At the listed time when the number of herons is changing fastest, how many more birds per week is it changing by than at \(t = 5\)?
+  answer:
+    kind: numeric
+    accept:
+    - '33'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '18'
+      feedback: This takes 30 as the fastest change. A rate of -45 is faster, though it is a fall.
+      trap: wrong-direction
+    - value: '-57'
+      feedback: Compare the sizes of the two rates, 45 and 12, not the signed values.
+      trap: wrong-direction
+    - value: '57'
+      feedback: This is the gap between the signed rates, \(-45\) and 12. Compare their sizes, 45 and 12.
+      trap: wrong-direction
+    - value: '45'
+      feedback: This is the size of the fastest rate. Compare it with the rate at 5.
+  explanation:
+  - type: paragraph
+    text: How fast a quantity changes is the size of its rate. The largest size is 45, at \(t = 8\), where \(n'(8) = -45\). At \(t = 5\) the size is 12, so the difference is 33.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s28
+- id: bc-u4-rate-meaning-s29
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows the energy \(C(q)\), in megawatt-hours, that a data center uses to handle \(q\) million requests.
+  - type: figure
+    src: figures/cost.svg
+    sha256: f6306b7431cfc82a330300e184902573666c58d291b5a27ba6e148ac17c86737
+    alt: 'Graph of energy C against quantity q: rising, and ever more steeply.'
+    long_description: The graph of C passes through (0, 1), (2, 2), (4, 5), (6, 10) and (8, 17), and rises ever more steeply.
+    caption: The energy C used for q million requests.
+  - type: paragraph
+    text: Which compares \(C'(2)\) and \(C'(6)\) correctly and says what the comparison means?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: '\(C''(6) > C''(2)\): handling 6 million requests takes more energy in all than handling 2 million.'
+      feedback: That compares total amounts of energy, not the rates.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: '\(C''(6) > C''(2)\): near 6 million requests, each further million takes more energy than near 2 million.'
+      feedback: The graph is steeper at 6, and the slope is the energy per million requests.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: '\(C''(2) > C''(6)\): the first requests take the most energy each.'
+      feedback: The graph is flatter at 2.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: '\(C''(6) = C''(2)\): the energy rises in both places.'
+      feedback: Both slopes are positive, but their sizes differ.
+  explanation:
+  - type: paragraph
+    text: \(C'\) is the slope, the extra energy for each extra million requests near that output. The graph is steeper at \(q = 6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s29
+- id: bc-u4-rate-meaning-s30
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graph shows \(R(t)\), the rate at which skiers arrive at the top of a slope, in skiers per minute. No skier leaves.
+  - type: figure
+    src: figures/inflow.svg
+    sha256: 240fc639d68eedc403bab0b2f1b1572303112c2badec68d934c5f9ca481e6c5c
+    alt: 'Graph of the rate R against time t: level, then falling, then level.'
+    long_description: 'The graph of R is made of straight segments: from (0, 8) to (2, 8), closed at its left end; from (2, 8) to (4, 2); from (4, 2) to (6, 2), closed at its right end.'
+    caption: Arrival rate R, in skiers per minute.
+  - type: paragraph
+    text: Which is correct about \(t = 3\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: Skiers are arriving, and the arrival rate falls by 3 skiers per minute each minute.
+      feedback: \(R(3) = 5\) is positive and the slope of \(R\) is \(-3\).
+    - id: b
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: Skiers are leaving the top, at a rate of 3 skiers per minute at that very moment.
+      feedback: A falling \(R\) is a slower arrival. \(R(3)\) is still positive.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: The number of skiers at the top is falling by 3 each minute.
+      feedback: The slope of \(R\) is about the rate, not the amount.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Skiers are arriving at 3 skiers per minute, and the arrival rate is rising.
+      feedback: \(R(3) = 5\), and the graph falls there.
+  explanation:
+  - type: paragraph
+    text: \(R\) is the rate of change of the number of skiers. \(R(3) = 5 > 0\), so the number rises, while the slope \(-3\) says that they arrive more slowly.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s30
+- id: bc-u4-rate-meaning-s31
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A theater sells \(f(p)\) tickets when the price is \(p\) dollars each, and \(f\) is differentiable.
+  - type: paragraph
+    text: What are the units of \(\frac{p f'(p)}{f(p)}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Tickets per dollar
+      feedback: That is the unit of \(f'(p)\) alone.
+    - id: b
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: Dollars per ticket
+      feedback: This turns the unit of \(f'(p)\) upside down.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Tickets
+      feedback: The tickets of \(f(p)\) cancel those of \(f'(p)\).
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: It has no units.
+      feedback: Dollars times tickets per dollar, divided by tickets.
+  explanation:
+  - type: paragraph
+    text: \(f'(p)\) is in tickets per dollar. Times \(p\) in dollars it gives tickets, and dividing by \(f(p)\) in tickets leaves a pure number.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s32
+  rev: 1
+  difficulty: medium
+  est_seconds: 85
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A colony of bees numbers \(P(t)\) after \(t\) weeks, and at \(t = 6\) the value of \(\frac{P'(t)}{P(t)}\) is 0.03.
+  - type: paragraph
+    text: Which is the best reading of this?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: At week 6 the colony is growing at 0.03 bees per week.
+      feedback: The rate was divided by the number of bees, so it is a share, not a count.
+    - id: b
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: At week 7 the colony will be exactly 3 percent larger than it was at week 6, no more and no less.
+      feedback: The value holds at one instant. The rate can change over the week.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: At week 6 the colony is growing at a rate of 3 percent of its current size per week.
+      feedback: Dividing the rate by the size gives a share of the size per week.
+    - id: d
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: At week 6 the colony has grown by 3 percent since week 0.
+      feedback: This is a total change, not a rate.
+  explanation:
+  - type: paragraph
+    text: '\(\frac{P''(6)}{P(6)}\) is the rate of growth per bee already there: 0.03 per week, or 3 percent per week.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s33
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A 3D printer uses \(C(x)\) grams of filament to print \(x\) identical parts, with \(C(100) = 8000\) and \(C'(100) = 50\).
+  - type: paragraph
+    text: What happens to the average filament per part, \(\frac{C(x)}{x}\), as \(x\) increases past 100?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: It rises, because \(C'(100)\) is positive.
+      feedback: A positive rate makes the total rise, not the average.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: It falls, because one more part takes less filament than the average so far.
+      feedback: \(C'(100) = 50\) is below the average of 80.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: It rises, because each extra part adds to the total filament, and so to the filament for every part.
+      feedback: The average rises only if the added filament is above the average.
+    - id: d
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: It falls, because \(C'(100)\) is less than \(C(100)\).
+      feedback: A filament per part is compared with the average, 80, not with the total.
+  explanation:
+  - type: paragraph
+    text: The average is \(\frac{8000}{100} = 80\) grams per part. The next part takes about 50 grams, which is below it, so the average falls.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s33
+- id: bc-u4-rate-meaning-s34
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: People enter a stadium at \(R(t) = t^{2} + 4t\) people per minute and leave at \(S(t) = 10t\) people per minute.
+  - type: paragraph
+    text: Which describes the number of people inside at \(t = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: It is falling, and falling faster.
+      feedback: \(R - S = -8\), and the rate \(R - S\) is decreasing.
+    - id: b
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: It is falling, but more slowly.
+      feedback: The rate \(R - S\) has slope \(2t - 6 = -2\), so the loss grows.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: It is rising, and rising faster.
+      feedback: '\(R\) is positive and rising, but more people leave than enter: \(R - S = -8\).'
+    - id: d
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: It is rising, but more slowly.
+      feedback: The amount changes at \(R(2) - S(2) = -8\), so it falls.
+  explanation:
+  - type: paragraph
+    text: The amount changes at \(R(t) - S(t) = t^{2} - 6t\), which is \(-8\) at 2. Its slope \(2t - 6 = -2\) makes it more negative.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s34
+- id: bc-u4-rate-meaning-s35
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A bowl of soup has temperature \(H(t)\) degrees Celsius after \(t\) minutes.
+  - type: paragraph
+    text: Which shows that it is cooling more slowly at minute 10 than at minute 5?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-direction
+      content:
+      - type: paragraph
+        text: \(H'(10) < H'(5) < 0\)
+      feedback: The later rate is further from 0, so it cools faster.
+    - id: b
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: \(H''(10) > 0\)
+      feedback: This says the cooling is easing at minute 10, but compares nothing with minute 5.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: \(H(10) < H(5)\)
+      feedback: The temperatures say the soup cooled between, not how fast at each time.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(H'(5) < H'(10) < 0\)
+      feedback: Both rates are negative and the later one is closer to 0.
+  explanation:
+  - type: paragraph
+    text: 'Cooling more slowly means a rate of loss that is smaller in size: \(|H''(10)| < |H''(5)|\), with both rates negative.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s36
+  rev: 1
+  difficulty: hard
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A cooperative has 5000 members and gains 100 members per year. It has 20 branches and opens 1 branch per year.
+  - type: paragraph
+    text: At what rate, in members per branch per year, is the number of members per branch changing now?
+  answer:
+    kind: numeric
+    accept:
+    - '-7.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '100'
+      feedback: This is the yearly gain in members, not the change per branch.
+    - value: '7.5'
+      feedback: 'The sign matters: the average is falling.'
+      trap: wrong-direction
+    - value: '5'
+      feedback: This is \(\frac{100}{20}\). The number of branches is changing too.
+  explanation:
+  - type: paragraph
+    text: The number per branch is \(\frac{M}{B}\), with rate \(\frac{M' B - M B'}{B^{2}} = \frac{100 \cdot 20 - 5000 \cdot 1}{400} = -7.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s36
+- id: bc-u4-rate-meaning-s37
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A climber takes \(t(h)\) hours to reach a height of \(h\) meters, and \(t'(3000) > t'(1000) > 0\).
+  - type: paragraph
+    text: What does the comparison \(t'(3000) > t'(1000)\) say?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: The climber is faster at 3000 meters than at 1000 meters.
+      feedback: \(t'\) is hours per meter, so a larger value means slower.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The climber is slower at 3000 meters than at 1000 meters.
+      feedback: More hours for each meter means a slower climb.
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: The climber takes longer to reach 3000 meters than to reach 1000.
+      feedback: That is true of \(t\) itself. The statement compares \(t'\).
+    - id: d
+      correct: false
+      trap: wrong-unit
+      content:
+      - type: paragraph
+        text: The climber climbs higher per hour at 3000 meters.
+      feedback: The rate is hours per meter, the reverse of meters per hour.
+  explanation:
+  - type: paragraph
+    text: \(t'(h)\) is in hours per meter. A larger value means each meter takes longer.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u4-rate-meaning-s38
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A conveyor has moved \(A(t)\) kilograms of ore \(t\) minutes after it started.
+  - type: table
+    columns:
+    - \(t\)
+    - '0'
+    - '8'
+    - '11'
+    - '13'
+    - '20'
+    rows:
+    - - \(A(t)\)
+      - '0'
+      - '150'
+      - '240'
+      - '300'
+      - '520'
+  - type: paragraph
+    text: Which is the best estimate, from the table, of what is happening at minute 12?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: The conveyor is moving ore at about 23 kilograms per minute.
+      feedback: This is the average since the start, near \(\frac{300}{13}\). Use the two entries around 12.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The conveyor is moving ore at about 30 kilograms per minute.
+      feedback: The nearest entries give \(\frac{300 - 240}{13 - 11} = 30\).
+    - id: c
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: About 30 kilograms of ore have been moved since the start.
+      feedback: 30 is a rate. The amount by then is near 270 kilograms.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The rate of moving ore is rising by about 30 kilograms per minute each minute.
+      feedback: This reads \(A'\) as \(A''\).
+  explanation:
+  - type: paragraph
+    text: Around 12 the table gives 240 at 11 and 300 at 13, so \(A'(12) \approx \frac{60}{2} = 30\) kilograms per minute.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s38
+- id: bc-u4-rate-meaning-s39
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The table gives, for two video channels, the number of subscribers \(P\) and its rate of change \(P'\), in subscribers per month.
+  - type: table
+    columns:
+    - channel
+    - \(P\)
+    - \(P'\)
+    rows:
+    - - A
+      - '10000'
+      - '200'
+    - - B
+      - '2000'
+      - '80'
+  - type: paragraph
+    text: Which comparison is right?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: Channel A adds more subscribers each month, and grows by a larger percent.
+      feedback: 'Percent growth is \(\frac{P''}{P}\): 2 percent for A, 4 percent for B.'
+    - id: b
+      correct: false
+      trap: amount-for-rate
+      content:
+      - type: paragraph
+        text: Channel B adds more subscribers each month, and grows by a larger percent.
+      feedback: The rates \(P'\) are 200 for A and 80 for B.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Channel B adds more subscribers each month, and channel A grows by a larger percent.
+      feedback: This has both comparisons the wrong way round.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: Channel A adds more subscribers each month, and channel B grows by a larger percent.
+      feedback: 200 against 80 subscribers, but 4 percent against 2 percent.
+  explanation:
+  - type: paragraph
+    text: 'Subscribers per month is \(P''\): A adds 200, B adds 80. Percent per month is \(\frac{P''}{P}\): 0.02 for A and 0.04 for B.'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc._u4_rate_meaning:s39
+- id: bc-u4-rate-meaning-s40
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A greenhouse's temperature is \(h(t)\) degrees Celsius after \(t\) hours, and \(h\) is differentiable.
+  - type: paragraph
+    text: Which justifies that the temperature stayed the same at every moment from \(t = 3\) to \(t = 5\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: \(h(3) = h(5)\).
+      feedback: The temperature can rise and fall in between.
+    - id: b
+      correct: false
+      trap: instant-not-span
+      content:
+      - type: paragraph
+        text: \(h'(3) = 0\) and \(h'(5) = 0\).
+      feedback: A zero rate at two instants says nothing about the times between.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(h'(t) = 0\) for all \(t\) with \(3 < t < 5\).
+      feedback: A zero rate on the whole interval keeps the temperature the same.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(h''(t) = 0\) for all \(t\) with \(3 < t < 5\).
+      feedback: This makes the rate constant, but it need not be 0.
+  explanation:
+  - type: paragraph
+    text: A function with derivative 0 throughout an interval is constant there. Equal ends or zeros at two points are not enough.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

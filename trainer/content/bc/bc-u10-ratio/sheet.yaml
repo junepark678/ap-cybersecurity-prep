@@ -50,3 +50,100 @@ traps:
     right: 'The test is silent there. Use another test.'
 checks: [bc-u10-ratio-s02, bc-u10-ratio-s03]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'The terms \(a_{n}\) are positive and \(\lim \dfrac{a_{n+1}}{a_{n}} = \dfrac{1}{2}\). What is \(\lim a_{n}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(0\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{1}{2}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(1\)'
+  - 'type': 'paragraph'
+    'text': '4. It cannot be told.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'A limit below 1 means that \(\sum a_{n}\) converges.'
+    'why': 'This is what the ratio test gives.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The terms of a convergent series approach 0: choice 1.'
+    'why': 'Choice 2 is the limit of the ratio, not of the term. Choice 3 is the value the ratio is compared with, and choice 4 misses that convergence settles the limit.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'The terms \(a_{n}\) are positive and \(\lim \dfrac{a_{n+1}}{a_{n}} = 4\). What does \(\sum \dfrac{1}{a_{n}}\) do?'
+  - 'type': 'paragraph'
+    'text': '1. It diverges, since \(4 > 1\).'
+  - 'type': 'paragraph'
+    'text': '2. It converges, since its ratios approach \(\dfrac{1}{4}\).'
+  - 'type': 'paragraph'
+    'text': '3. The ratio test gives no answer for it.'
+  - 'type': 'paragraph'
+    'text': '4. It converges, and its sum is \(\dfrac{1}{4}\).'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The ratio for \(b_{n} = \dfrac{1}{a_{n}}\) is \(\dfrac{a_{n}}{a_{n+1}}\).'
+    'why': 'Write the ratio of the new terms.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'It approaches \(\dfrac{1}{4} < 1\): choice 2.'
+    'why': 'Choice 1 uses the ratio of the old series, choice 3 would need a limit of 1, and choice 4 takes the limit of the ratio for a sum.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For \(a_{n} = \dfrac{2^{n^{2}}}{n!}\), what does \(\sum a_{n}\) do?'
+  - 'type': 'paragraph'
+    'text': '1. It converges, since a factorial outgrows a power.'
+  - 'type': 'paragraph'
+    'text': '2. It converges, since the ratio approaches 0.'
+  - 'type': 'paragraph'
+    'text': '3. It diverges, since the ratio grows without bound.'
+  - 'type': 'paragraph'
+    'text': '4. The ratio test gives no answer.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{a_{n+1}}{a_{n}} = \dfrac{2^{2n+1}}{n+1}\).'
+    'why': 'The exponent is n², so (n+1)² − n² = 2n + 1 is left.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The quotient grows without bound: choice 3.'
+    'why': 'Choice 1 holds for a power with exponent n, not n². Choice 2 has the quotient upside down, and choice 4 would need a limit of 1.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A series has positive terms, and \(\dfrac{a_{n+1}}{a_{n}} < 1\) for every \(n\). What follows?'
+  - 'type': 'paragraph'
+    'text': '1. It converges, since every ratio is below 1.'
+  - 'type': 'paragraph'
+    'text': '2. It converges, since its terms approach 0.'
+  - 'type': 'paragraph'
+    'text': '3. It diverges, since the limit of the ratio must be 1.'
+  - 'type': 'paragraph'
+    'text': '4. It may converge or diverge.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'For \(\dfrac{1}{n}\) and \(\dfrac{1}{n^{2}}\) every ratio is below 1.'
+    'why': 'Test the claim on series you know.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The first diverges and the second converges: choice 4.'
+    'why': 'Choice 1 needs a limit below 1, not ratios below 1. Choice 2 assumes terms that approach 0, and even that would not be enough. Choice 3 is false for a geometric series with ratio 1/2.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
