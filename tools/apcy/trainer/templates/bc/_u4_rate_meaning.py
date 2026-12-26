@@ -259,8 +259,8 @@ def _s29(q) -> str:
 def _s30(q) -> str:
     said, at = page(
         q,
-        r"The graph shows \\\(R\(t\)\\\), the rate at which skiers arrive at the top of a slope, in "
-        r"skiers per minute\. No skier leaves\.",
+        r"The graph shows \\\(R\(t\)\\\), the rate at which skiers arrive at the top of a "
+        r"slope, in skiers per minute\. No skier leaves\.",
         FIG,
         r"Which is correct about \\\(t = (\d+)\\\)\?",
     )

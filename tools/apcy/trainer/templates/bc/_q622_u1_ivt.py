@@ -5,7 +5,16 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, graph_value, graphs, need, options_where, page, row
+from apcy.trainer.templates.bc._q622 import (
+    Fraction,
+    answer,
+    graph_value,
+    graphs,
+    need,
+    options_where,
+    page,
+    row,
+)
 
 
 def _s15(q) -> str:
@@ -219,7 +228,7 @@ def _s36(q) -> str:
 
 
 def _s37(q) -> str:
-    t,k = page(
+    t, k = page(
         q,
         r"A\ submarine\ dives\ and\ rises\.\ Its\ depth\ \\\(D\(t\)\\\),\ in\ meters,\ is\ continuous\.\ The\ table\ gives\ some\ readings\.",
         r"(TABLE .*)",
@@ -275,7 +284,7 @@ def _s39(q) -> str:
 
 
 def _s21(q) -> str:
-    g,v = page(
+    g, v = page(
         q,
         r"The\ graph\ of\ \\\(f\\\)\ is\ shown\.",
         r"FIGURE (.*)",
@@ -283,17 +292,17 @@ def _s21(q) -> str:
     )
     pieces = graphs(g, True)["f"]
     jumps = [p[2] for p, r in zip(pieces, pieces[1:]) if p[3] != r[1]]
-    
+
     def good(t: str) -> bool:
         a, b = (int(end) for end in t.strip("[]").split(","))
         low, high = sorted((graph_value(pieces, a), graph_value(pieces, b)))
         return not any(a <= jump < b for jump in jumps) and low < int(v) < high
-    
+
     return answer(q, options_where(q, good))
 
 
 def _s28(q) -> str:
-    t, = page(
+    (t,) = page(
         q,
         r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ 4\]\\\)\.\ The\ table\ gives\ some\ values\.",
         r"(TABLE .*)",
@@ -305,4 +314,22 @@ def _s28(q) -> str:
     return answer(q, r"Yes, since the mean lies between two of the values and \(f\) is continuous.")
 
 
-CHECKS = {"s15": _s15, "s18": _s18, "s19": _s19, "s21": _s21, "s22": _s22, "s23": _s23, "s27": _s27, "s28": _s28, "s31": _s31, "s32": _s32, "s33": _s33, "s34": _s34, "s35": _s35, "s36": _s36, "s37": _s37, "s38": _s38, "s39": _s39}
+CHECKS = {
+    "s15": _s15,
+    "s18": _s18,
+    "s19": _s19,
+    "s21": _s21,
+    "s22": _s22,
+    "s23": _s23,
+    "s27": _s27,
+    "s28": _s28,
+    "s31": _s31,
+    "s32": _s32,
+    "s33": _s33,
+    "s34": _s34,
+    "s35": _s35,
+    "s36": _s36,
+    "s37": _s37,
+    "s38": _s38,
+    "s39": _s39,
+}

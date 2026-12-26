@@ -5,7 +5,18 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, d, frac, graph_value, graphs, mpmath, page, row, slope_at
+from apcy.trainer.templates.bc._q622 import (
+    Fraction,
+    answer,
+    d,
+    frac,
+    graph_value,
+    graphs,
+    mpmath,
+    page,
+    row,
+    slope_at,
+)
 
 
 def _s06(q) -> str:
@@ -54,7 +65,7 @@ def _s08(q) -> str:
 
 
 def _s09(q) -> str:
-    a,b,g = page(
+    a, b, g = page(
         q,
         r"A\ searchlight\ at\ \\\(L\\\)\ is\ \\\((.+?)\\\)\ km\ from\ the\ point\ \\\(N\\\)\ of\ a\ straight\ shore\ nearest\ to\ it,\ and\ it\ turns\ at\ \\\((.+?)\\\)\ radians\ per\ minute\.",
         r"FIGURE (.*)",
@@ -84,7 +95,7 @@ def _s12(q) -> str:
 
 
 def _s13(q) -> str:
-    h,m,s,g = page(
+    h, m, s, g = page(
         q,
         r"A\ ball\ drops\ from\ \\\((.+?)\\\)\ feet,\ with\ height\ \\\(64\ \-\ 16t\^\{2\}\\\)\.\ A\ lamp\ \\\((.+?)\\\)\ feet\ high\ stands\ \\\((.+?)\\\)\ feet\ from\ the\ path\ of\ the\ ball,\ level\ with\ its\ start\.",
         r"FIGURE (.*)",
@@ -126,4 +137,14 @@ def _s15(q) -> str:
     )
 
 
-CHECKS = {"s06": _s06, "s07": _s07, "s08": _s08, "s09": _s09, "s11": _s11, "s12": _s12, "s13": _s13, "s14": _s14, "s15": _s15}
+CHECKS = {
+    "s06": _s06,
+    "s07": _s07,
+    "s08": _s08,
+    "s09": _s09,
+    "s11": _s11,
+    "s12": _s12,
+    "s13": _s13,
+    "s14": _s14,
+    "s15": _s15,
+}

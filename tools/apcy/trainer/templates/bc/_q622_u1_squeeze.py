@@ -5,7 +5,17 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import answer, frac, graph_value, graphs, lim, mpmath, page, row, tables
+from apcy.trainer.templates.bc._q622 import (
+    answer,
+    frac,
+    graph_value,
+    graphs,
+    lim,
+    mpmath,
+    page,
+    row,
+    tables,
+)
 
 
 def _s06(q) -> str:
@@ -69,7 +79,15 @@ def _s14(q) -> str:
         q,
         r"Let\ \\\(f\(x\)\ =\ x\ \\arctan\\left\(\\frac\{1\}\{x\}\\right\)\\\)\ for\ \\\(x\ \\neq\ 0\\\)\.\ Which\ describes\ \\\(\\lim_\{x\ \\to\ 0\}\ f\(x\)\\\)\?",
     )
-    return answer(q, "It is 0." if max(abs(float(x * mpmath.atan(1 / x))) for x in (mpmath.mpf("1e-12"), mpmath.mpf("-1e-12"))) < 1e-9 else "unknown")
+    return answer(
+        q,
+        "It is 0."
+        if max(
+            abs(float(x * mpmath.atan(1 / x))) for x in (mpmath.mpf("1e-12"), mpmath.mpf("-1e-12"))
+        )
+        < 1e-9
+        else "unknown",
+    )
 
 
 def _s15(q) -> str:

@@ -5,7 +5,20 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, d, fn, frac, graph_value, graphs, mpmath, options_where, page, row, slope_at
+from apcy.trainer.templates.bc._q622 import (
+    Fraction,
+    answer,
+    d,
+    fn,
+    frac,
+    graph_value,
+    graphs,
+    mpmath,
+    options_where,
+    page,
+    row,
+    slope_at,
+)
 
 
 def _s06(q) -> str:

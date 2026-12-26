@@ -5,8 +5,6 @@
 
 from __future__ import annotations
 
-import re
-
 from apcy.trainer.templates.bc._q622 import Fraction, answer, frac, need, page, points, row
 
 
@@ -63,7 +61,7 @@ def _s14(q) -> str:
 
 
 def _s15(q) -> str:
-    t,a = page(
+    t, a = page(
         q,
         r"The\ function\ \\\(f\\\)\ is\ increasing\ and\ differentiable,\ and\ \\\(g\\\)\ is\ its\ inverse\.\ The\ table\ gives\ values\ of\ \\\(f\\\)\ and\ \\\(f'\\\)\.",
         r"(TABLE .*)",

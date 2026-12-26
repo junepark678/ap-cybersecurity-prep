@@ -7,7 +7,22 @@ from __future__ import annotations
 
 import re
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, bisect, d, frac, graph_value, graphs, mpmath, need, options_where, page, points, row, slope_at
+from apcy.trainer.templates.bc._q622 import (
+    Fraction,
+    answer,
+    bisect,
+    d,
+    frac,
+    graph_value,
+    graphs,
+    mpmath,
+    need,
+    options_where,
+    page,
+    points,
+    row,
+    slope_at,
+)
 
 
 def _s05(q) -> str:
@@ -66,7 +81,7 @@ def _s08(q) -> str:
 
 
 def _s09(q) -> str:
-    g, = page(
+    (g,) = page(
         q,
         r"The\ graph\ of\ \\\(f\\\)\ and\ a\ secant\ line,\ dashed,\ are\ shown\.",
         r"FIGURE (.*)",
@@ -76,15 +91,15 @@ def _s09(q) -> str:
     need(len(marks) == 4)
     best = min(marks, key=lambda n: abs(marks[n] ** 2 / 12 - 1))
     need(abs(marks[best] ** 2 / 12 - 1) < 0.01)
-    
+
     def good(name: str) -> bool:
         return name == best
-    
+
     return answer(q, options_where(q, good))
 
 
 def _s11(q) -> str:
-    a,b,c = page(
+    a, b, c = page(
         q,
         r"A\ parabola\ is\ the\ graph\ of\ \\\(f\\\),\ with\ \\\(f\(1\)\ =\ (.+?)\\\),\ \\\(f\(7\)\ =\ (.+?)\\\)\ and\ \\\(f'\(1\)\ =\ (.+?)\\\)\.\ What\ is\ \\\(f'\(7\)\\\)\?",
     )
@@ -136,4 +151,14 @@ def _s15(q) -> str:
     return answer(q, frac(d(lambda t: t * (int(a) * t + int(b)), int(c))))
 
 
-CHECKS = {"s05": _s05, "s07": _s07, "s08": _s08, "s09": _s09, "s11": _s11, "s12": _s12, "s13": _s13, "s14": _s14, "s15": _s15}
+CHECKS = {
+    "s05": _s05,
+    "s07": _s07,
+    "s08": _s08,
+    "s09": _s09,
+    "s11": _s11,
+    "s12": _s12,
+    "s13": _s13,
+    "s14": _s14,
+    "s15": _s15,
+}

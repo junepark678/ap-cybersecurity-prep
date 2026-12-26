@@ -5,7 +5,19 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, frac, graph_value, graphs, lim, mpmath, need, options_where, page, row
+from apcy.trainer.templates.bc._q622 import (
+    Fraction,
+    answer,
+    frac,
+    graph_value,
+    graphs,
+    lim,
+    mpmath,
+    need,
+    options_where,
+    page,
+    row,
+)
 
 
 def _s07(q) -> str:
@@ -60,7 +72,7 @@ def _s10(q) -> str:
 
 
 def _s12(q) -> str:
-    t, = page(
+    (t,) = page(
         q,
         r"\\\(f\\\)\ and\ \\\(g\\\)\ are\ differentiable\ with\ continuous\ derivatives\.\ The\ table\ gives\ some\ of\ their\ values\.",
         r"(TABLE .*)",
@@ -93,7 +105,12 @@ def _s14(q) -> str:
         q,
         r"A\ student\ uses\ L'Hospital's\ rule\ on\ \\\(\\lim_\{x\ \\to\ \\infty\}\ \\frac\{x\}\{\\sqrt\{16x\^\{2\}\ \+\ 9\}\}\\\)\ and\ after\ two\ uses\ has\ the\ first\ quotient\ again\.\ Which\ is\ true\ of\ the\ limit\?",
     )
-    return answer(q, r"It is \(\frac{1}{4}\)." if abs(mpmath.mpf(10) ** 9 / mpmath.sqrt(16 * mpmath.mpf(10) ** 18 + 9) - 0.25) < 1e-12 else "unknown")
+    return answer(
+        q,
+        r"It is \(\frac{1}{4}\)."
+        if abs(mpmath.mpf(10) ** 9 / mpmath.sqrt(16 * mpmath.mpf(10) ** 18 + 9) - 0.25) < 1e-12
+        else "unknown",
+    )
 
 
 CHECKS = {"s07": _s07, "s09": _s09, "s10": _s10, "s12": _s12, "s13": _s13, "s14": _s14}

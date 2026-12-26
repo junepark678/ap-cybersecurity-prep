@@ -7,7 +7,17 @@ from __future__ import annotations
 
 import re
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, bisect, frac, need, options_where, page, points, row
+from apcy.trainer.templates.bc._q622 import (
+    Fraction,
+    answer,
+    bisect,
+    frac,
+    need,
+    options_where,
+    page,
+    points,
+    row,
+)
 
 
 def _s07(q) -> str:
@@ -105,23 +115,29 @@ def _s14(q) -> str:
 
 
 def _s15(q) -> str:
-    g, = page(
+    (g,) = page(
         q,
         r"The\ graph\ of\ \\\(f\\\)\ is\ a\ parabola\.",
         r"FIGURE (.*)",
         r"Through\ which\ marked\ point\ do\ exactly\ two\ tangent\ lines\ of\ the\ graph\ pass\?",
     )
     n = r"(−?\d+)"
-    (vx, vy), (px, py) = [(int(a.replace("−", "-")), int(b.replace("−", "-"))) for a, b in (re.search(rf"lowest point \({n}, {n}\)", g).groups(), re.search(rf"through \({n}, {n}\)", g).groups())]
+    (vx, vy), (px, py) = [
+        (int(a.replace("−", "-")), int(b.replace("−", "-")))
+        for a, b in (
+            re.search(rf"lowest point \({n}, {n}\)", g).groups(),
+            re.search(rf"through \({n}, {n}\)", g).groups(),
+        )
+    ]
     k = Fraction(py - vy, (px - vx) ** 2)
     marks = {name: (int(x), int(y)) for name, x, y in re.findall(r"([PQRS])\((\d), (\d)\)", g)}
     need(len(marks) == 4)
-    
+
     def good(name: str) -> bool:
         x, y = marks[name]
         # tangents at a through (x, y): a quadratic in a with discriminant 4k(k(x-vx)^2 + vy - y)
         return k * (x - vx) ** 2 + vy - y > 0
-    
+
     return answer(q, options_where(q, good))
 
 
