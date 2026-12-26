@@ -143,7 +143,7 @@ more:
   prompt:
   - type: paragraph
     text: |-
-      The function \(f\) is twice differentiable, \(f''\) never changes sign, and \(f(0) = 2\), \(f(1) = 3\), \(f(2) = 6\), \(f(3) = 11\). Which must be true?
+      The function \(f\) is twice differentiable, \(f''\) is never 0, and \(f(0) = 2\), \(f(1) = 3\), \(f(2) = 6\), \(f(3) = 11\). Which must be true?
   - type: paragraph
     text: 1. \(f\) is concave down on \((0, 3)\).
   - type: paragraph
@@ -162,7 +162,7 @@ more:
   - do:
     - type: paragraph
       text: |-
-        Since \(f''\) never changes sign and \(f'\) rises, \(f\) is concave up.
+        \(f''\) is never 0, so it keeps one sign. Since \(f'\) rises, \(f\) is concave up.
     why: |-
       Choice 1 would make \(f'\) fall. Choice 2 reads the even steps of 2 as showing more than three points can. Choice 4 is ruled out by the given fact.
   answer:
