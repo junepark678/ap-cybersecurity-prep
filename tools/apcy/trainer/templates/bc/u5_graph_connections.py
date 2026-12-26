@@ -665,7 +665,7 @@ def _s24(q, found) -> str:
     for letter, f in _graphs("fall-choices").items():
         off[letter] = max(
             abs((f(x + step) - f(x - step)) / (2 * step) - drawn(x))
-            for x in (-3.5 + 0.1 * i for i in range(65))
+            for x in (-3.5 + 0.1 * i for i in range(63))
         )
     (letter,) = [letter for letter, worst in off.items() if worst < 0.05]
     return _letter(q, letter)

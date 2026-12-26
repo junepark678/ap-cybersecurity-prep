@@ -4,20 +4,20 @@ kind: function-graph
 title: A derivative with three zeros
 window:
   x:
-  - '-3.6'
-  - 3
+  - '-3.5'
+  - '2.8'
   y:
-  - -5
-  - 3
+  - -4
+  - '3.5'
 grid:
   step: 1
 scale: 56
 curves:
 - id: f
-  expr: -0.1*(x^4-9*x^2+4*x+12)
+  expr: -0.15*exp(x/4)*x*(x+3)*(x-2)^2
   domain:
-  - '-3.6'
-  - 3
+  - '-3.5'
+  - '2.8'
   label:
     text: y = f′(x)
     x: '0.5'

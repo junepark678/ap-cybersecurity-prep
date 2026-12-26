@@ -1302,18 +1302,18 @@ items:
   stem:
   - type: figure
     src: figures/touch-and-two.svg
-    sha256: 047b6c52e35da1396ef6cb8cd0d5e3782e10426dde35743b5ca614e8df3f39a8
+    sha256: c807cb39db943c0f30c31a70bcda908916f98fc7ac085375e390733c41b1de9c
     alt: The graph of a derivative that rises through the x-axis, falls back through it, and later comes up to touch it from below.
-    long_description: The graph of f′ rises from below the axis and crosses it upward at x = −3, crosses it downward at x = −1, comes up from below to touch it at x = 2, and falls again.
+    long_description: The graph of f′ rises from below the axis and crosses it upward at x = −3, crosses it downward at x = 0, comes up from below to touch it at x = 2, and falls again.
     caption: The graph of f′.
   - type: paragraph
     text: |-
-      The graph of \(f'\), the derivative of \(f\), is shown. It crosses the axis at \(x = -3\) and at \(x = -1\), and touches it at \(x = 2\).
+      The graph of \(f'\), the derivative of \(f\), is shown. It crosses the axis at \(x = -3\) and at \(x = 0\), and touches it at \(x = 2\).
   - type: figure
     src: figures/fall-choices.svg
-    sha256: 59b5bb74bae6b6099e4e21a68682f635f56826137147e388ed7443a26a251d8c
-    alt: Four candidate graphs, A to D, on the interval from −3.6 to 3.
-    long_description: Graph A falls to a low point near x = −3, rises to a high point near x = −1 and then falls all the way. Graph B falls to a low point near x = −3, rises to a high point near x = −1, falls, is level for a moment near x = 2 and falls again. Graph C falls to a low point near x = −3, rises to a high point near x = −1, falls to a deep low point near x = 2 and rises. Graph D rises through the x-axis at x = −3, crosses it downward at x = −1, comes up to touch it at x = 2 and falls.
+    sha256: 0525aadd28ea81689df24eebd380ab29bbc8a424c0dd2aa2427b9da54dd153c4
+    alt: Four candidate graphs, A to D, on the interval from −3.5 to 2.8.
+    long_description: Graph A falls to a low point at x = −3, rises to a high point at x = 0 and then falls all the way. Graph B falls to a low point at x = −3, rises to a high point at x = 0, falls, is level for a moment at x = 2 and falls again. Graph C falls to a low point at x = −3, rises to a high point at x = 0, falls to a low point at x = 2 and rises. Graph D rises through the x-axis at x = −3, crosses it downward at x = 0, comes up to touch it at x = 2 and falls.
     caption: Graphs A to D.
   - type: paragraph
     text: Which graph could be the graph of \(f\)?
@@ -1333,7 +1333,7 @@ items:
       content:
       - type: paragraph
         text: Graph B
-      feedback: It turns up at −3, turns down at −1, and is level at 2 without turning.
+      feedback: It turns up at −3, turns down at 0, and is level at 2 without turning.
     - id: c
       correct: false
       content:
@@ -1352,7 +1352,7 @@ items:
   explanation:
   - type: paragraph
     text: |-
-      \(f'\) changes from negative to positive at \(-3\) and from positive to negative at \(-1\), so \(f\) has a low point at \(-3\) and a high point at \(-1\). At 2 the sign of \(f'\) stays negative, so \(f\) is level there and goes on falling.
+      \(f'\) changes from negative to positive at \(-3\) and from positive to negative at 0, so \(f\) has a low point at \(-3\) and a high point at 0. At 2 the sign of \(f'\) stays negative, so \(f\) is level there and goes on falling.
   origin:
     kind: authored
     author: sonnet-5.6
