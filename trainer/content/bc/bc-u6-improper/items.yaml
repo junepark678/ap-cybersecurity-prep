@@ -210,7 +210,7 @@ items:
   stem:
   - type: figure
     src: figures/pole.svg
-    sha256: 2d2c2cdd5160dbf7eca188fa8c439fea26cc0fe96132ac98fb3706e519b901a6
+    sha256: 6fc6cde8c797292e6fdf1342ef383c804a67714d9018bdef0f8a134a1eb8cb1e
     alt: Graph of f for x from 0 to 6, with a dashed vertical line that the curve runs up along.
     long_description: The curve rises ever more steeply toward the dashed line from each side. The dashed line is x = 3, written beside it. Elsewhere the curve is smooth and low.
     caption: The graph of f.
