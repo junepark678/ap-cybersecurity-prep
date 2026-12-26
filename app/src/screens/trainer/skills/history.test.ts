@@ -47,6 +47,25 @@ describe('the answers behind a strength', () => {
   });
 });
 
+it('gives a page about one skill, one set or one answer the same as the whole log does', () => {
+  const lines = syntheticLog(index, { answers: 3000, days: 200 });
+  // A reset of everything names no skill, and counts on the page of each.
+  const write = lineWriter(), cut = lines[Math.floor(lines.length / 2)];
+  const all = [...lines, write(PHONE, { type: 'reset', t: cut.t, scope: 'all', upto: { [cut.dev]: cut.seq } })];
+  const whole = readHistory(all, index);
+  expect(whole.answers.some(({ reset }) => reset)).toBe(true);
+  for (const { id } of index.skills) {
+    const of = ({ skill }: { skill: string }) => skill === id;
+    expect(readHistory(all, index, id).answers.filter(of)).toEqual(whole.answers.filter(of));
+  }
+  for (const [set, plan] of [...whole.sets].slice(-40)) {
+    const part = readHistory(all, index, set), of = ({ answer }: { answer: AnswerEvent | null }) => answer?.set === set;
+    expect([part.sets.get(set), part.answers.filter(of)]).toEqual([plan, whole.answers.filter(of)]);
+    expect(summarise(all, index, part, set)).toEqual(summarise(all, index, whole, set));
+  }
+  for (const entry of whole.answers.slice(-40)) expect({ ...readHistory(all, index, entry.id).answers.find(({ id }) => id === entry.id), repeated: entry.repeated, counts: entry.counts }).toEqual(entry);
+});
+
 it('takes a question as withdrawn when any of its rows says so', () => {
   const bank = { ...index, voids: [{ id: 'x', revs: [1], reason: '' }, { id: 'x', revs: [3], reason: '' }] };
   expect([1, 2, 3].map(rev => isVoid(bank, 'x', rev))).toEqual([true, false, true]);
