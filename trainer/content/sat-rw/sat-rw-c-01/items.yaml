@@ -60,17 +60,17 @@ items:
   difficulty: medium
   est_seconds: 60
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Early accounts of the reef’s recovery were enthusiastic, describing coral cover that had doubled in five years. A marine ecologist does not dispute the figure but tempers the enthusiasm by noting that most of the new growth belongs to a single fast-spreading species, which one unusually warm summer could destroy."}]
-  stem: [{type: paragraph, text: "What does the word “tempers” mean in the text?"}]
+  passage: [{type: paragraph, text: "The captain of our quiz team has a gift for exploiting whoever turns up. A plumber who joined for the company now fields every question about pipes and rivers, and a retired dancer who was sure she knew nothing has become our authority on rhythm. Neither of them has looked so pleased in years."}]
+  stem: [{type: paragraph, text: "What does the word “exploiting” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "provokes"}], feedback: "“Temper” can suggest anger, but nobody is being angered here. The ecologist gives a reason to be less excited.", trap: usual-meaning}
-      - {id: b, correct: false, content: [{type: paragraph, text: "toughens"}], feedback: "A smith tempers steel to toughen it, but the ecologist’s point makes the good news weaker, not stronger.", trap: usual-meaning}
-      - {id: c, correct: false, content: [{type: paragraph, text: "rejects"}], feedback: "The ecologist “does not dispute the figure,” so the good news is not thrown out. It is made more cautious.", trap: wrong-shade}
-      - {id: d, correct: true, content: [{type: paragraph, text: "moderates"}], feedback: "The figure is accepted and a worry is added, which lowers the excitement without removing it."}
-  explanation: [{type: paragraph, text: "The pattern “does not dispute … but” signals a partial correction. The fact that one species accounts for the growth is a reason for less enthusiasm, so to temper is to moderate."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "taking unfair advantage of"}], feedback: "To exploit people often means to use them unfairly, but the two who are put to use here have not looked so pleased in years.", trap: usual-meaning}
+      - {id: b, correct: true, content: [{type: paragraph, text: "making good use of"}], feedback: "The captain finds what each newcomer already knows and gives it a job to do, to the pleasure of both."}
+      - {id: c, correct: false, content: [{type: paragraph, text: "wearing out"}], feedback: "Taking every question on a subject is heavy use, but nothing suggests that anyone is tired. Both seem the better for it.", trap: wrong-shade}
+      - {id: d, correct: false, content: [{type: paragraph, text: "recruiting"}], feedback: "“Joined” and “turns up” bring new members to mind, but these two are already on the team. The text tells what the captain does with them.", trap: half-read}
+  explanation: [{type: paragraph, text: "The two examples show the gift at work: each member is handed the subject that suits what that person already knows, and both are pleased. Here to exploit people is to put what they have to good use."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s05
