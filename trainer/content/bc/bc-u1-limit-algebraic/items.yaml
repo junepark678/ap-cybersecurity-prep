@@ -340,8 +340,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The product rule holds only when both limits are not 0.
-        feedback: Limits of 0 are allowed in the product rule.
+          text: The product \(x \cdot \frac{1}{x}\) has no value at \(x = 0\).
+        feedback: That is true, but a limit never uses the point itself. The fault is the step that splits the limit.
       - id: d
         correct: false
         content:

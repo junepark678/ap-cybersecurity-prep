@@ -533,10 +533,8 @@ items:
       near:
       - value: '21'
         feedback: At \(k = \pm 10\) the bottom has a zero.
-        trap: zero-of-bottom
       - value: '9'
         feedback: Negative values of \(k\) count too, and so does 0.
-        trap: zero-of-bottom
     explanation:
     - type: paragraph
       text: The bottom has no real zero when \(k^{2} - 100 < 0\), so \(k = -9, \ldots, 9\).
@@ -607,7 +605,7 @@ items:
     - type: paragraph
       text: The function \(f\) is continuous for all real \(x\), and \(f(4) = 7\).
     - type: math-display
-      tex: \lim_{x \to 3} x f\left(\frac{x^{2} - 9}{x - 3} - 2\right) + x
+      tex: \lim_{x \to 3} \left(x f\left(\frac{x^{2} - 9}{x - 3} - 2\right) + x\right)
     - type: paragraph
       text: What is this limit?
     answer:

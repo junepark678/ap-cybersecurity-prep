@@ -325,8 +325,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The graph rises on both sides of \(x = 3\), so it never settles.
-        feedback: Rising on each side does not stop each side from heading to a height.
+          text: As \(x \to 3\), \(f\) heads to 4 from both sides, but \(f(3)\) is missing.
+        feedback: From the right the graph heads to 2, not to 4. A missing value alone would not stop a limit.
     explanation:
     - type: paragraph
       text: 'The reason is the two sides: 4 on the left and 2 on the right. The missing value and the open circles alone would not stop a limit.'

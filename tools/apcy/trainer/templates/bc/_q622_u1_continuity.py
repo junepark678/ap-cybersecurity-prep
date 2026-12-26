@@ -124,7 +124,7 @@ def _s15(q) -> str:
     a, v, b, s, c, t = page(
         q,
         r"The\ function\ \\\(f\\\)\ is\ continuous\ for\ all\ real\ \\\(x\\\),\ and\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\.",
-        r"\\lim_\{x\ \\to\ (.+?)\}\ x\ f\\left\(\\frac\{x\^\{2\}\ \-\ (.+?)\}\{x\ \-\ (.+?)\}\ \-\ (.+?)\\right\)\ \+\ x",
+        r"\\lim_\{x\ \\to\ (.+?)\}\ \\left\(x\ f\\left\(\\frac\{x\^\{2\}\ \-\ (.+?)\}\{x\ \-\ (.+?)\}\ \-\ (.+?)\\right\)\ \+\ x\\right\)",
         r"What\ is\ this\ limit\?",
     )
     return answer(

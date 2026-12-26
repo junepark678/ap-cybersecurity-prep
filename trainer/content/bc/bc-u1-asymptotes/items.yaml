@@ -142,10 +142,10 @@ items:
       text: The graph of \(f\) is shown, with the lines that it approaches drawn dashed.
     - type: figure
       src: figures/lines.svg
-      sha256: c24b0e94e79b2a0e8404a27693d512fc413fbb5b263a4f8b8845875c8fabc2d1
+      sha256: feafb7e936d4d8e972191ada485a9a63e072960fa092fa6f586a1b4762f9cc36
       alt: Graph of f nearing a vertical line at x = 1 and the horizontal dashed line y = 2.
-      long_description: 'The graph of f is a falling curve right of x = 1: it passes through (2, 3), (3, 2.5) and (6, 2.2), climbs without bound as x comes to 1 from the right, and nears the dashed line y = 2 as x grows.'
-      caption: The graphs of f (solid) and h (dashed).
+      long_description: 'The graph of f is a falling curve right of x = 1: it passes through (2, 3), (3, 2.5) and (6, 2.2), climbs without bound as x comes to 1 from the right, and nears the dashed line y = 2 as x grows. The lines x = 1 and y = 2 are drawn dashed.'
+      caption: The graph of f (solid) and the lines it approaches (dashed).
     - type: paragraph
       text: Which pair of equations gives its asymptotes?
     answer:
@@ -313,7 +313,6 @@ items:
         trap: one-end
       - value: '-2'
         feedback: This changes the sign of the right level instead of the input.
-        trap: lost-sign
     explanation:
     - type: paragraph
       text: \(f(-x)\) runs through the left end of the graph, where the level is \(-1\).
@@ -355,8 +354,8 @@ items:
         trap: lost-sign
         content:
         - type: paragraph
-          text: \(\frac{3x + 1}{x + 2}\)
-        feedback: Its vertical asymptote is \(x = -2\).
+          text: \(\frac{3x - 6}{x + 2}\)
+        feedback: The bottom is 0 at \(-2\), so its vertical asymptote is \(x = -2\). At 2 it is the top that is 0.
       - id: d
         correct: false
         trap: wrong-comparison
@@ -444,7 +443,6 @@ items:
         trap: bottom-zero
       - value: '2'
         feedback: '\((x^{2} - 5)^{2} = 1\) means \(x^{2} - 5 = 1\) or \(-1\): both count.'
-        trap: one-end
     explanation:
     - type: paragraph
       text: The logarithm is 0 where \(x^{2} = 4\) or 6, which gives four lines. At \(x = \pm \sqrt{5}\) the fraction goes to 0.
@@ -467,10 +465,10 @@ items:
       text: The function \(f(x) = \frac{ax + b}{x + d}\) has the graph shown, with its asymptotes dashed.
     - type: figure
       src: figures/hyperbola.svg
-      sha256: 05df57048985725b97cfc3d7142e577e427870e9ee38ee45cd4ebe4d221cdd4e
+      sha256: f0a87c4f58b4cc8417b6b6233c11bba42d17c82543bed8349fb6c5778b512e42
       alt: Graph of one branch of f with a vertical asymptote at x = 2 and a dashed line at y = 3.
-      long_description: One branch of the graph of f is shown, falling through (3, 7), (4, 5) and (6, 4). It climbs without bound as x comes to 2 from the right and nears the dashed line y = 3.
-      caption: The graphs of f (solid) and h (dashed).
+      long_description: One branch of the graph of f is shown, falling through (3, 7), (4, 5) and (6, 4). It climbs without bound as x comes to 2 from the right and nears the dashed line y = 3. The lines x = 2 and y = 3 are drawn dashed.
+      caption: The graph of f (solid) and its asymptotes (dashed).
     - type: paragraph
       text: The graph passes through \((6, 4)\). What is \(f(10)\)?
     answer:
@@ -486,7 +484,6 @@ items:
         trap: lost-sign
       - value: '3'
         feedback: That is the level approached, not the value at 10.
-        trap: wrong-comparison
     explanation:
     - type: paragraph
       text: \(f(x) = 3 + \frac{k}{x - 2}\), and \(f(6) = 4\) gives \(k = 4\), so \(f(10) = 3 + \frac{4}{8} = \frac{7}{2}\).
@@ -529,14 +526,14 @@ items:
         trap: wrong-comparison
         content:
         - type: paragraph
-          text: It has \(y = 0\) as horizontal asymptote and grows without bound as \(x\) comes to 0 from the right.
+          text: It has \(y = 0\) as horizontal asymptote and grows without bound only as \(x\) comes to 0 from the right.
         feedback: As \(x \to \infty\), \(\frac{1}{x} \to 0\) and \(e^{0} = 1\).
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: It has no asymptote at \(x = 0\), since \(e^{1/x}\) is positive.
-        feedback: A positive function can grow without bound.
+          text: It has \(y = 0\) as horizontal asymptote and grows without bound on both sides of \(x = 0\).
+        feedback: As \(x \to \infty\) or \(x \to -\infty\), \(\frac{1}{x} \to 0\) and \(e^{0} = 1\). Just left of 0 the exponent is large and negative, so the values go to 0 there.
     explanation:
     - type: paragraph
       text: 'Look at \(\frac{1}{x}\) first: \(0\) at both ends, \(+\infty\) and \(-\infty\) at the two sides of 0.'

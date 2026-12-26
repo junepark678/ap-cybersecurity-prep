@@ -79,21 +79,18 @@ def _s22(q) -> str:
         r"(TABLE .*)",
         r"On\ which\ interval\ must\ \\\(f\(g\(x\)\)\ =\ (.+?)\\\)\ have\ a\ solution\?",
     )
-    return answer(
-        q,
-        options_where(q, lambda o: False)
-        if False
-        else (lambda s: s[0] if len(s) == 1 else "not one")(
-            [
-                rf"\(({a}, {a + 1})\)"
-                for a in (1, 2, 3)
-                if (row(t, "f(x)")[row(t, "g(x)")[a]] - int(k))
-                * (row(t, "f(x)")[row(t, "g(x)")[a + 1]] - int(k))
-                < 0
-            ]
-            or ["On none of these"]
-        ),
-    )
+    f, g = row(t, "f(x)"), row(t, "g(x)")
+    need(int(k) not in f.values() and set(g.values()) <= set(f))
+
+    def forced(a: int) -> bool:
+        # g is continuous, so between a and a + 1 it passes every table point between its two
+        # end values, and the composite takes the value of f at each of them.
+        low, high = sorted((g[a], g[a + 1]))
+        seen = [f[x] - int(k) for x in f if low <= x <= high]
+        return min(seen) < 0 < max(seen)
+
+    (only,) = [rf"\(({a}, {a + 1})\)" for a in (1, 2, 3) if forced(a)] or ["On none of these"]
+    return answer(q, only)
 
 
 def _s23(q) -> str:

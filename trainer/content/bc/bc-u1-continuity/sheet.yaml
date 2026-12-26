@@ -111,7 +111,7 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: \(g(x) = \sqrt{x^{2} - 4x + c}\). For which constants \(c\) is \(g\) continuous on the whole real line?
+    text: \(g(x) = \sqrt{x^{2} - 4x + c}\). Which describes all constants \(c\) for which \(g\) is continuous on the whole real line?
   - type: paragraph
     text: 1. \(c \ge 4\)
   - type: paragraph

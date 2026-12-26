@@ -735,12 +735,12 @@ items:
       - - \(g(x)\)
         - '2'
         - '3'
-        - '1'
         - '4'
+        - '1'
       - - \(f(x)\)
-        - '7'
         - '3'
         - '9'
+        - '7'
         - '5'
     - type: paragraph
       text: On which interval must \(f(g(x)) = 4\) have a solution?
@@ -750,34 +750,32 @@ items:
       options:
       - id: a
         correct: false
-        trap: wrong-level
         content:
         - type: paragraph
           text: \((2, 3)\)
-        feedback: \(f(g(x))\) runs from 9 to \(f(1) = 7\), which does not surround 4.
+        feedback: The composite starts at \(f(3) = 7\) and ends at \(f(4) = 5\). Both are above 4, so nothing forces it down to 4.
       - id: b
-        correct: false
-        trap: wrong-level
-        content:
-        - type: paragraph
-          text: \((3, 4)\)
-        feedback: \(f(g(x))\) runs from 7 to 5, which does not surround 4.
-      - id: c
         correct: true
         content:
         - type: paragraph
+          text: \((3, 4)\)
+        feedback: \(f(g(3)) = f(4) = 5\) and \(f(g(4)) = f(1) = 3\), and 4 lies between them.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
           text: \((1, 2)\)
-        feedback: \(f(g(1)) = f(2) = 3\) and \(f(g(2)) = f(3) = 9\).
+        feedback: This reads the row of \(f\) alone, from 3 to 9. The composite starts at \(f(2) = 9\) and ends at \(f(3) = 7\), both above 4.
       - id: d
         correct: false
         trap: outside-range
         content:
         - type: paragraph
           text: On none of these
-        feedback: On \((1, 2)\) the composite runs from 3 to 9.
+        feedback: On \((3, 4)\) the composite runs from 5 to 3.
     explanation:
     - type: paragraph
-      text: 'Follow the composite: inside first, then the outer function.'
+      text: 'Follow the composite, inside first: its values at 1, 2, 3 and 4 are \(f(2) = 9\), \(f(3) = 7\), \(f(4) = 5\) and \(f(1) = 3\). Only 5 and 3 have 4 between them.'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -870,8 +868,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(p'\) and \(q'\) differ somewhere, so the swimmers were level.
-        feedback: Different speeds give no equal positions.
+          text: \(p - q\) is positive at 1 and negative at 2, so it is 0 in between.
+        feedback: A change of sign is not enough by itself. The argument has to say that \(p - q\) is continuous.
     explanation:
     - type: paragraph
       text: A sign change of a continuous difference gives a zero.
@@ -938,24 +936,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous, \(f(1) < 0 < f(2)\), \(f(1.5) < 0\) and \(f(1.75) > 0\). What is the midpoint of the shortest interval between these points that must hold a zero?
+      text: \(f\) is continuous, \(f(1) < 0 < f(2)\), \(f(1.5) < 0\) and \(f(1.75) < 0\). What is the midpoint of the shortest interval between these points that must hold a zero?
     answer:
       kind: numeric
       accept:
-      - 13/8
+      - '1.875'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: 5/4
-        feedback: This is the midpoint of \([1, 1.5]\), where \(f\) does not change sign.
-      - value: 3/2
+      - value: '1.625'
+        feedback: This is the middle of \([1.5, 1.75]\). Both values there are negative, so nothing forces a zero between them.
+      - value: '1.75'
+        feedback: This is the middle of \([1.5, 2]\). The value at 1.75 is negative too, so the interval can be halved once more.
+      - value: '1.5'
         feedback: This is the middle of \([1, 2]\), which is not the shortest.
-      - value: 7/4
-        feedback: This is an end of the interval.
     explanation:
     - type: paragraph
-      text: The sign changes between 1.5 and 1.75, with midpoint \(\frac{13}{8}\).
+      text: The values at 1, 1.5 and 1.75 are negative and the value at 2 is positive. The sign changes only between 1.75 and 2, with midpoint 1.875.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1301,12 +1299,11 @@ items:
       near:
       - value: '12'
         feedback: 10 itself is taken, at \(x = 0\).
-        trap: outside-range
       - value: '10'
         feedback: 'Values below 0 count too: \(k = -2\), \(-1\) and 0 are reached.'
     explanation:
     - type: paragraph
-      text: \(f\) takes 10 and comes as close to 2 as wanted, so it takes \(-2, \ldots, 10\).
+      text: \(f\) takes 10 at \(x = 0\) and comes as close to \(-2.5\) as wanted, so it takes every value from 10 down to just above \(-2.5\). The integers among them are \(-2, \ldots, 10\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1559,7 +1556,7 @@ items:
       columns:
       - \(x\)
       - '1'
-      - '4'
+      - '3'
       - '5'
       - '9'
       - '12'
@@ -1584,8 +1581,8 @@ items:
       near:
       - value: '8'
         feedback: This is \((12, 20)\). There is a shorter gap with a change of sign.
-      - value: '1'
-        feedback: Between 4 and 5 both values are negative.
+      - value: '2'
+        feedback: These are the shortest gaps, from 1 to 3 and from 3 to 5. All three values there are negative.
     explanation:
     - type: paragraph
       text: The sign changes on \((5, 9)\), length 4, and on \((12, 20)\), length 8.

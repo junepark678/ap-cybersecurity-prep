@@ -262,7 +262,6 @@ items:
         feedback: A sine always lies between them.
       - id: b
         correct: false
-        trap: oscillation-misjudged
         content:
         - type: paragraph
           text: \(x \sin \frac{1}{x}\) cannot be squeezed, since it has no value at 0.
@@ -407,7 +406,6 @@ items:
         feedback: This swaps the point and the value.
       - id: c
         correct: false
-        trap: argument-not-matched
         content:
         - type: paragraph
           text: \(\lim_{x \to 3} f(x) = 3\)
@@ -416,8 +414,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(\lim_{x \to 3} f(x) = 0\)
-        feedback: 0 is the bound, and 3 is not the point.
+          text: \(\lim_{x \to 1} f(x) = 0\)
+        feedback: 0 is the limit of the bound \(g\), and so of \(|f(x) - 3|\). Then \(f\) itself goes to 3.
     explanation:
     - type: paragraph
       text: \(3 - g(x) \le f(x) \le 3 + g(x)\), and \(g(x) \to 0\) at 1.
