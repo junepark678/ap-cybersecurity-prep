@@ -954,32 +954,32 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The probability that a song chosen at random from a playlist is a jazz song is \(\frac{2}{7}\). After 9 more jazz songs are added to the playlist, the probability is \(\frac{1}{2}\).
+      text: The probability that a song chosen at random from a playlist is a jazz song is \(\frac{2}{7}\). After 15 more jazz songs are added to the playlist, the probability is \(\frac{1}{2}\).
     - type: paragraph
       text: How many songs were on the playlist at first?
     answer:
       kind: numeric
       accept:
-      - '21'
+      - '35'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '42'
+      - value: '70'
         trap: wrong-base
-        feedback: This takes the 9 songs to be the whole rise from 2/7 to 1/2. The playlist grows too.
-      - value: '30'
-        feedback: This is the number of songs after the 9 are added.
-      - value: '6'
+        feedback: This takes the 15 songs to be the whole rise from 2/7 to 1/2. The playlist grows too.
+      - value: '50'
+        feedback: This is the number of songs after the 15 are added.
+      - value: '10'
         trap: wrong-part
         feedback: This is the number of jazz songs at first.
     explanation:
     - type: paragraph
       text: 'With \(n\) songs at first:'
     - type: math-display
-      tex: \frac{\frac{2}{7}n + 9}{n + 9} = \frac{1}{2}
+      tex: \frac{\frac{2}{7}n + 15}{n + 15} = \frac{1}{2}
     - type: paragraph
-      text: So \(\frac{4}{7}n + 18 = n + 9\) and \(n = 21\).
+      text: So \(\frac{4}{7}n + 30 = n + 15\) and \(n = 35\).
     origin:
       kind: authored
       author: sonnet-5.6

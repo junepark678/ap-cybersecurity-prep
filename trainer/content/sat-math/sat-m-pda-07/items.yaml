@@ -1988,13 +1988,13 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A health office posts a call for volunteers. Of a city's adults, 650 sign up online and 250 by mail. The office then draws 150 of these volunteers at random and asks how often they see a dentist. The city has 40,000 adults.
+      text: A health office posts a call for volunteers. Of a city's adults, 650 sign up online and 250 by mail. The office drops the 120 sign-ups of people who live outside the city, then draws 150 of the rest at random and asks how often they see a dentist. The city has 40,000 adults.
     - type: paragraph
       text: To how many adults can the results reasonably be applied?
     answer:
       kind: numeric
       accept:
-      - '900'
+      - '780'
       tolerance: null
       entry: sat
       unit: null
@@ -2004,14 +2004,16 @@ items:
         feedback: The 150 were drawn at random, but only from those who had signed up.
       - value: '150'
         trap: randomness-mixed
-        feedback: A random draw lets the 150 speak for all who signed up.
+        feedback: A random draw lets the 150 speak for all who were in the draw.
+      - value: '900'
+        feedback: This keeps the 120 who live elsewhere. They were dropped before the draw.
       - value: '650'
         feedback: This leaves out those who signed up by mail.
     explanation:
     - type: paragraph
-      text: 'The draw was made from the volunteers, so it speaks for them and no further:'
+      text: 'The draw was made from the volunteers who live in the city, so it speaks for them and no further:'
     - type: math-display
-      tex: 650 + 250 = 900
+      tex: 650 + 250 - 120 = 780
     origin:
       kind: authored
       author: sonnet-5.6

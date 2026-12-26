@@ -181,13 +181,14 @@ def _s40(q):
 def _s48(q):
     n = says(
         q,
-        "A health office posts a call for volunteers. Of a city's adults, # sign up online "
-        "and # by mail. The office then draws # of these volunteers at random and asks how "
-        "often they see a dentist. The city has # adults.",
+        "A health office posts a call for volunteers. Of a city's adults, # sign up "
+        "online and # by mail. The office drops the # sign-ups of people who live "
+        "outside the city, then draws # of the rest at random and asks how often they"
+        " see a dentist. The city has # adults.",
         "To how many adults can the results reasonably be applied?",
     )
-    online, mail, _, _ = n
-    return online + mail
+    online, mail, outside, _, _ = n
+    return online + mail - outside
 
 
 def _s53(q):
