@@ -53,3 +53,100 @@ traps:
     right: 'A power of \(n\) above 1 wins over any logarithm. At power 1 the logarithm needs a power above 1.'
 checks: [bc-u10-integral-p-s03, bc-u10-integral-p-s01]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Does \(\sum \dfrac{1}{n^{2/3}}\) converge?'
+  - 'type': 'paragraph'
+    'text': '1. No: it is a p-series with \(p < 1\).'
+  - 'type': 'paragraph'
+    'text': '2. Yes: its terms approach 0.'
+  - 'type': 'paragraph'
+    'text': '3. Yes: \(p > 0\).'
+  - 'type': 'paragraph'
+    'text': '4. No: its terms do not approach 0.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Read the exponent: \(p = \dfrac{2}{3}\).'
+    'why': 'Every p-series question starts there.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(p \le 1\) means divergence: choice 1.'
+    'why': 'The terms do approach 0, which decides nothing.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For which \(p\) does \(\sum \dfrac{n}{n^{p} + 1}\) converge?'
+  - 'type': 'paragraph'
+    'text': '1. \(p > 1\)'
+  - 'type': 'paragraph'
+    'text': '2. \(p > 0\)'
+  - 'type': 'paragraph'
+    'text': '3. \(p > 2\)'
+  - 'type': 'paragraph'
+    'text': '4. \(p \ge 2\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'For large \(n\) the term behaves like \(n^{1-p}\).'
+    'why': 'Compare the powers.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'It needs \(p - 1 > 1\), so \(p > 2\): choice 3.'
+    'why': 'Choice 4 keeps p = 2, where the term behaves like 1/n.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which of these series converges?'
+  - 'type': 'paragraph'
+    'text': '1. \(\sum \dfrac{\ln n}{n}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\sum_{n=2}^{\infty} \dfrac{1}{n \ln n}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sum_{n=2}^{\infty} \dfrac{1}{n \sqrt{\ln n}}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\sum_{n=2}^{\infty} \dfrac{1}{n (\ln n)^{3/2}}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'With \(u = \ln x\), the integral of \(\dfrac{1}{x (\ln x)^{q}}\) becomes \(\int u^{-q} du\).'
+    'why': 'Substitution turns it into a p-integral.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'It converges for \(q > 1\): choice 4.'
+    'why': 'The others have q of 1 or less, or an ln n on top.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Does \(\sum \dfrac{n^{2}}{\sqrt{n^{7} + 2}}\) converge?'
+  - 'type': 'paragraph'
+    'text': '1. No: it behaves like \(\sum \dfrac{1}{n}\).'
+  - 'type': 'paragraph'
+    'text': '2. Yes: it behaves like \(\sum \dfrac{1}{n^{3/2}}\).'
+  - 'type': 'paragraph'
+    'text': '3. No: its terms grow.'
+  - 'type': 'paragraph'
+    'text': '4. Yes: it behaves like \(\sum \dfrac{1}{n^{5}}\).'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\sqrt{n^{7}} = n^{7/2}\).'
+    'why': 'A root halves the power.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The term behaves like \(n^{2 - 7/2} = n^{-3/2}\): choice 2.'
+    'why': 'Choice 4 subtracts 2 from 7 without the root.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'

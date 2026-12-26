@@ -51,3 +51,100 @@ traps:
     right: 'Write out the first few terms and count them.'
 checks: [bc-u10-series-basics-s03, bc-u10-series-basics-s02]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is \(S_{3}\) for \(\sum_{n=1}^{\infty} \dfrac{1}{n^{2}}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\dfrac{1}{9}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{49}{36}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{5}{4}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{13}{36}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(S_{3} = 1 + \dfrac{1}{4} + \dfrac{1}{9}\).'
+    'why': 'A partial sum adds the first terms.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'It is \(\dfrac{49}{36}\): choice 2.'
+    'why': 'Choice 1 is the third term, choice 3 is S_2, and choice 4 drops the first term.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Does \(\sum \dfrac{n}{2n + 100}\) converge?'
+  - 'type': 'paragraph'
+    'text': '1. No: its terms approach \(\dfrac{1}{2}\).'
+  - 'type': 'paragraph'
+    'text': '2. Yes: its terms are small at the start.'
+  - 'type': 'paragraph'
+    'text': '3. Yes: its terms approach \(\dfrac{1}{2}\).'
+  - 'type': 'paragraph'
+    'text': '4. No: its terms approach 0 too slowly.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Take the limit of the terms first.'
+    'why': 'It is the cheapest test.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{n}{2n+100} \to \dfrac{1}{2}\), not 0: choice 1.'
+    'why': 'Small early terms say nothing, and the limit here is not 0.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A series has \(S_{n} = 3 - \dfrac{2}{n}\). Which is \(a_{1} + \sum_{n=2}^{\infty} a_{n}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(1\)'
+  - 'type': 'paragraph'
+    'text': '2. \(4\)'
+  - 'type': 'paragraph'
+    'text': '3. \(5\)'
+  - 'type': 'paragraph'
+    'text': '4. \(3\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'This is every term of the series, so it is the sum.'
+    'why': 'Read the expression before computing.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The sum is \(\lim S_{n} = 3\): choice 4.'
+    'why': 'Choice 1 is a_1, choice 2 adds a_1 twice, and choice 3 adds the two numbers.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'The terms of \(\sum a_{n}\) are \(a_{n} = \sqrt{n+1} - \sqrt{n}\). What does the series do?'
+  - 'type': 'paragraph'
+    'text': '1. It converges, since \(a_{n} \to 0\).'
+  - 'type': 'paragraph'
+    'text': '2. It converges to 1.'
+  - 'type': 'paragraph'
+    'text': '3. It diverges, since \(S_{N} = \sqrt{N+1} - 1\).'
+  - 'type': 'paragraph'
+    'text': '4. It diverges, since \(a_{n}\) does not approach 0.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The sum of the first \(N\) terms telescopes to \(\sqrt{N+1} - 1\).'
+    'why': 'Write out a few terms.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'That grows without bound: choice 3.'
+    'why': 'Choice 1 reads too much into terms that go to 0, and choice 4 is wrong about the terms.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
