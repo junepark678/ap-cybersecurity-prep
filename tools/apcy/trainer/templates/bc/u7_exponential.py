@@ -844,7 +844,7 @@ CHECKS = {
         "places.",
         _time_to_triple,
     ),
-    "s14": when_asked("What is the temperature of the room, in degrees?", _room),
+    "s14": when_asked("What is the temperature of the hall, in degrees?", _room),
     "s15": when_asked(
         "When is the amount greatest? Give a decimal to three places.", _greatest_amount
     ),

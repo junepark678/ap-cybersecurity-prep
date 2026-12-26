@@ -114,7 +114,7 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A block of ice loses mass at \(3t^{2} + 2\) grams per hour. It weighs 200 grams at \(t = 1\). What does it weigh at \(t = 3\)?
+    text: A wet towel loses mass at \(3t^{2} + 2\) grams per hour. It weighs 200 grams at \(t = 1\). What does it weigh at \(t = 3\)?
   - type: paragraph
     text: 1. 170 grams
   - type: paragraph

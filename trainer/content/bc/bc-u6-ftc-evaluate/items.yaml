@@ -309,7 +309,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The temperature in a pottery studio changes at the rate \(r(t)\), in degrees per minute, where \(t\) is in minutes.
+    text: The temperature in a seed vault changes at the rate \(r(t)\), in degrees per minute, where \(t\) is in minutes.
   - type: paragraph
     text: What does \(\int_{2}^{10} r(t)\,dt\) give?
   answer:
@@ -419,7 +419,7 @@ items:
     long_description: 'The graph of r runs straight from each point to the next: (0, 6), (2, 6), (4, 0), (6, −4), (8, −4).'
     caption: The graph of r, in visitors per minute.
   - type: paragraph
-    text: A museum holds 40 visitors at \(t = 0\). The graph shows the net rate \(r(t)\), in visitors per minute, at which the number of visitors changes.
+    text: A planetarium holds 40 visitors at \(t = 0\). The graph shows the net rate \(r(t)\), in visitors per minute, at which the number of visitors changes.
   - type: paragraph
     text: How many visitors does it hold at minute 7? Give the number.
   answer:
@@ -435,7 +435,7 @@ items:
       feedback: This counts the part below the axis as arrivals. There visitors are leaving.
     - value: '10'
       trap: lower-value
-      feedback: This is the change from minute 0 to minute 7. The museum held 40 visitors at the start.
+      feedback: This is the change from minute 0 to minute 7. The planetarium held 40 visitors at the start.
     - value: '36'
       trap: wrong-antiderivative
       feedback: This adds \(r(7)\) to 40. The rate has to be added up over the time.

@@ -496,7 +496,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A cup stands in a room of constant temperature, and its temperature obeys Newton's law of cooling. The table gives three readings.
+    text: A metal casting stands in a hall of constant temperature, and its temperature obeys Newton's law of cooling. The table gives three readings.
   - type: table
     columns:
     - minutes
@@ -509,7 +509,7 @@ items:
       - \(66\)
       - \(54\)
   - type: paragraph
-    text: What is the temperature of the room, in degrees?
+    text: What is the temperature of the hall, in degrees?
   answer:
     kind: numeric
     accept:
@@ -526,7 +526,7 @@ items:
       feedback: This lets the fall of 12 go on for two more steps. The falls halve each time.
   explanation:
   - type: paragraph
-    text: 'The excess over the room temperature \(R\) is multiplied by one factor: \((66 - R)^{2} = (90 - R)(54 - R)\), so \(R = 42\).'
+    text: 'The excess over the hall temperature \(R\) is multiplied by one factor: \((66 - R)^{2} = (90 - R)(54 - R)\), so \(R = 42\).'
   origin:
     kind: authored
     author: sonnet-5.6
