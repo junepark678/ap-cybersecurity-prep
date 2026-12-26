@@ -352,6 +352,8 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
   /** Moved just now: the switch comes up again on the other page, and keeps the focus. */
   const switched = useRef(false);
   useEffect(() => { switched.current = false; });
+  /** The learner pressed Start on the first page, so the question that comes takes the focus as after any other press. */
+  const began = useRef(false);
 
   // The controller also counts the draft's time, which the log does not hold.
   const [open, setOpen] = useState<Resumable | null | undefined>(undefined);
@@ -463,6 +465,7 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
           await next!.up.open(nextSet(fold(log.lines(), index), index, log.lines(), choices));
           // Who begins with it need not be told later that it is on.
           next!.device.news();
+          began.current = true;
           setVersion(value => value + 1);
         } catch { setFailed('changeFailed'); }
       } : () => begin(async () => { await save(); await sets.retry(); return sets.start(nextSet(fold(log.lines(), index), index, log.lines(), choices, chosen === null ? {} : { minutes: chosen })); }))}
@@ -471,7 +474,7 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
   }
   if (on) return <>{backend.device ? <Awake device={backend.device} /> : null}<NextUpPage nextUp={next!.up} index={index} pack={backend.pack} items={items} choice={nextSet(state, index, log.lines(), choices)} words={choiceWords(choice, index)}
     notice={<>{stays ? <Notice>{nextText.unsavedSwitch}</Notice> : null}{notice}</>}
-    news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} today={() => todayWords(log.lines(), clock())} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
+    news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} today={() => todayWords(log.lines(), clock())} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet && !began.current} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
     onSwitchOff={() => { void turn(false); }} onOther={() => go(resume)} onSettings={() => nav.go('settings')} /></>;
   return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes} notice={notice} resuming={resuming}
     choice={choice} choiceWords={choiceWords(choice, index)} onChoose={() => nav.go('choose')} switched={switched.current} onSwitch={next ? () => { void turn(true); } : undefined}

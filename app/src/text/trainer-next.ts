@@ -12,7 +12,7 @@ export const nextText = {
 
   choose: 'What is asked: {choice}',
   /** The way back to a set that was begun from a skill, a sheet or placement. */
-  other: { focus: 'Your focus session is still open.', placement: 'Your placement is still open.', skill: 'Your set on {skill} is still open.' },
+  other: { focus: 'Your focus session is still open.', placement: 'Your placement is still open.', skill: 'Your set on {skill} is still open.', skills: 'Your set on {count} skills is still open.' },
 
   /** The first page of a new learner. */
   lead: 'One question after another. Every answer is explained, and what comes next follows from the ones before.',
