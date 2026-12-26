@@ -207,10 +207,10 @@ export function releaseSteps(ctx) {
       };
       // Parts of it wait for questions to load.
       let text = '';
-      for (let again = 0, same = 0; again < 30 && same < 2; again += 1) {
+      for (let again = 0, same = 0; again < 120 && same < 2; again += 1) {
         await wait(700);
         const now = read();
-        same = now && now === text ? same + 1 : 0;
+        same = now && now === text && !now.includes('Looking at your wrong answers') ? same + 1 : 0;
         text = now;
       }
       find(/^Back$/)?.click();
@@ -682,7 +682,7 @@ export function releaseSteps(ctx) {
     try {
       await desktop.start();
       await desktop.go('Start');
-      await desktop.page(async () => { await atQuestion(); await answerKeys(); });
+      await desktop.page(async () => { await atQuestion(); await answerKey(itemOnScreen()); });
       const trace = `${desktop.seen}/logs/set.strace`;
       // The processes that carry this run's token, by the numbers they have inside the container.
       const pids = desktop.pids().map(pid => /^NSpid:\s+(.*)$/m.exec(readFileSync(`/proc/${pid}/status`, 'utf8'))[1].trim().split(/\s+/).at(-1));

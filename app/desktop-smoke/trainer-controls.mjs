@@ -101,22 +101,25 @@ const registered = async (file, key) => {
   }
   throw new Error(file + ' did not register');
 };
-/** The right answer of every question of the build, read once for the page from the packs it ships. */
-const answerKeys = () => globalThis.__answerKeys ??= (async () => {
-  const index = await registered('index.js', 'trainer/index');
-  const keys = new Map();
-  for (const entry of index.packs) {
+/** The right answer of a question of the build. A release's bank is large, so a skill's pack is read when a question of it is first on screen. */
+const answerKey = async item => {
+  const keys = globalThis.__answerKeys ??= new Map();
+  if (!keys.has(item)) {
+    const index = globalThis.__bankIndex ??= await registered('index.js', 'trainer/index');
+    // An id begins with its skill's, and one skill's id can begin another's.
+    const [skill] = index.skills.map(({ id }) => id).filter(id => item.startsWith(id + '-')).sort((a, b) => b.length - a.length);
+    const entry = index.packs.find(pack => pack.skills.includes(skill));
     for (const { id, answer } of (await registered(entry.file, 'trainer/pack/' + entry.id)).items) {
       keys.set(id, answer.kind === 'choice' ? { option: answer.options.find(option => option.correct).id } : { kind: answer.kind, text: answer.accept[0] });
     }
   }
-  return keys;
-})();
+  return keys.get(item);
+};
 /** One answer of the kind wanted: 'right', 'wrong' or 'unknown'. Leaves the verdict on screen. */
 const respond = async (kind, fresh) => {
   await atQuestion(fresh);
   if (kind !== 'unknown') {
-    const key = (await answerKeys()).get(itemOnScreen());
+    const key = await answerKey(itemOnScreen());
     const options = [...document.querySelectorAll('[data-option]')];
     if (options.length) options.find(option => (option.dataset.option === key?.option) === (kind === 'right'))?.click();
     else typeIn(document.querySelector('.TrainerEntry__field'), kind === 'right' && key ? key.text : key?.kind === 'short' ? 'zzz' : '-987');
