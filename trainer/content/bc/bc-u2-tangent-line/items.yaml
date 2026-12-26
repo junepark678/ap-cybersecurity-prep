@@ -296,7 +296,7 @@ items:
     sha256: 59402fa3f78159b3609b69e2fc7c51cd7fc6d196340679239ffb1283bfbd92ff
     alt: Curve with its tangent line at x = 3.
     long_description: The graph of f is a curve that rises ever more steeply from (0, 3.5) through (3, 5). The tangent line, drawn dashed, passes through (0, 2), (3, 5) and (4, 6).
-    caption: The graphs of f (solid) and t (dashed).
+    caption: The graph of f (solid) and its tangent line t at x = 3 (dashed).
   - type: paragraph
     text: What is \(f'(3)\)?
   answer:

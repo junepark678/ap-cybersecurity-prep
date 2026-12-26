@@ -260,7 +260,7 @@ items:
       content:
       - type: paragraph
         text: \(x = 4.5\)
-      feedback: 'A value below 5 is not favoured: 4.5 is farther from 5 than 5.2.'
+      feedback: 'A value below 5 is not favored: 4.5 is farther from 5 than 5.2.'
     - id: c
       correct: false
       trap: wrong-line

@@ -111,8 +111,8 @@ more:
     why: Put both into the product rule.
   - do:
     - type: paragraph
-      text: \(1\) is \(\frac{4}{4}\) without the product rule, \(4\) takes \(h'(2)\) for \(f'(2)\), and \(0\) drops the term with \(f'(2)\).
-    why: Each term of the product rule counts.
+      text: \(1\) is \(\frac{4}{4}\) without the product rule, \(4\) takes \(h'(2)\) for \(f'(2)\), and \(0\) leaves the factor \(f(2)\) out of the first term.
+    why: Each term of the product rule has a value and a derivative.
   answer:
   - type: paragraph
     text: The fourth choice.

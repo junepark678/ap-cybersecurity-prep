@@ -67,7 +67,7 @@ more:
     why: Point-slope form.
   - do:
     - type: paragraph
-      text: The second swaps the coordinates, the third turns the slope over, and the fourth takes the slope 1.
+      text: The first choice swaps the coordinates, the third turns the slope over, and the fourth takes the slope 1.
     why: Each number has one place.
   answer:
   - type: paragraph

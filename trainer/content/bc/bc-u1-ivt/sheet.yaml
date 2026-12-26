@@ -91,11 +91,11 @@ more:
     why: A statement and its converse are different.
   - do:
     - type: paragraph
-      text: Take \(g(x) = x\) for \(x < 1\) and \(g(x) = 3 - x\) for \(x \ge 1\). Then \(g(0) = 0\), \(g(2) = 1\), every value between them is taken, and \(g\) jumps at 1. So the first choice.
+      text: Take \(g(x) = 2x\) for \(x < 1\) and \(g(x) = x - 1\) for \(x \ge 1\). Then \(g(0) = 0\), \(g(2) = 1\), every value between them is taken, and \(g\) jumps at 1. So the first choice.
     why: One example is enough to break a claim.
   - do:
     - type: paragraph
-      text: The same example is not continuous, not increasing, and takes values near \(\frac{1}{2}\) twice.
+      text: The same example is not continuous, not increasing, and takes \(\frac{1}{2}\) twice, at \(\frac{1}{4}\) and \(\frac{3}{2}\).
     why: It breaks all three other claims at once.
   answer:
   - type: paragraph

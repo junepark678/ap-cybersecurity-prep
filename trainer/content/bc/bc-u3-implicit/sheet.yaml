@@ -151,7 +151,7 @@ more:
     why: Then set \(y\) to 0.
   - do:
     - type: paragraph
-      text: \(3\) is the \(x\) of the point, \(\frac{25}{4}\) is where the line meets the \(y\)-axis, and \(0\) is the centre of the circle.
+      text: \(3\) is the \(x\) of the point, \(\frac{25}{4}\) is where the line meets the \(y\)-axis, and \(0\) is the center of the circle.
     why: Set \(y = 0\), not \(x = 0\).
   answer:
   - type: paragraph
