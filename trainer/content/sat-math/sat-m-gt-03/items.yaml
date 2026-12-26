@@ -451,31 +451,31 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A straight slide is 13 feet long. Its lower end is 12 feet, measured along level ground, from the point directly below its top.
+      text: The two legs of a right triangle are 28 and 45 centimeters long.
     - type: paragraph
-      text: What is the tangent of the angle that the slide makes with the ground?
+      text: What is the sine of the smallest angle of the triangle?
     answer:
       kind: numeric
       accept:
-      - 5/12
+      - 28/53
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: 12/13
+      - value: 45/53
         trap: ratio-mixed
-        feedback: 'This is the cosine: ground distance over slide.'
-      - value: 5/13
+        feedback: This is the sine of the other acute angle, the one across from the leg of 45.
+      - value: 28/45
         trap: ratio-mixed
-        feedback: 'This is the sine: height over slide.'
-      - value: 12/5
+        feedback: This is the tangent of the smallest angle. A sine is taken over the hypotenuse.
+      - value: 53/28
         trap: ratio-mixed
-        feedback: This turns the tangent upside down.
+        feedback: This turns the sine upside down. A sine is never more than 1.
     explanation:
     - type: paragraph
-      text: The height is \(\sqrt{13^2 - 12^2} = 5\).
+      text: The hypotenuse is \(\sqrt{28^2 + 45^2} = 53\).
     - type: paragraph
-      text: Tangent is height over ground distance, \(\frac{5}{12}\).
+      text: The smallest angle is across from the shortest side, 28, so its sine is \(\frac{28}{53}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -673,31 +673,33 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A rectangular banner has a diagonal 26 inches long. Its height and width are in the ratio 5 to 12.
+      text: From a lookout tower, a ranger whose eyes are 24 meters above level ground sees a campfire on that ground. The line from the ranger's eyes to the fire makes an angle with the horizontal, a level line, and the sine of that angle is \(\frac{3}{5}\).
     - type: paragraph
-      text: What is the area of the banner, in square inches?
+      text: How many meters is it in a straight line from the ranger's eyes to the fire?
     answer:
       kind: numeric
       accept:
-      - '240'
+      - '40'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '120'
-        trap: wrong-quantity
-        feedback: This halves the product, which gives one triangle, not the banner.
-      - value: '68'
-        trap: wrong-quantity
-        feedback: This is the distance around the banner.
-      - value: '60'
+      - value: 72/5
         trap: ratio-mixed
-        feedback: This multiplies 5 by 12 without scaling to the diagonal of 26.
+        feedback: This takes 3/5 of the height. The height is 3/5 of the line to the fire, so divide.
+      - value: '30'
+        trap: ratio-mixed
+        feedback: This uses 4/5, as if the angle were measured from the upright tower. It is measured from a level line.
+      - value: '32'
+        trap: wrong-quantity
+        feedback: This is the distance along the ground. The question asks for the line to the fire.
     explanation:
     - type: paragraph
-      text: 5, 12 and 13 scale by 2 to 10, 24 and 26.
+      text: The level line at the eyes is parallel to the ground, so the angle at the fire equals the angle given.
+    - type: paragraph
+      text: At the fire, the height of 24 is the opposite side and the line to the fire is the hypotenuse.
     - type: math-display
-      tex: 10 \cdot 24 = 240
+      tex: \frac{24}{d} = \frac{3}{5}, \; d = 40
     origin:
       kind: authored
       author: sonnet-5.6
@@ -769,30 +771,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A rectangular meadow is 50 meters wide and 120 meters long. A straight path crosses it from one corner to the opposite corner.
+      text: A rectangular meadow is 36 meters wide and 77 meters long. A straight path crosses it from one corner to the opposite corner.
     - type: paragraph
       text: How many meters shorter is the path than the walk along two sides of the meadow between the same corners?
     answer:
       kind: numeric
       accept:
-      - '40'
+      - '28'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '130'
+      - value: '85'
         trap: wrong-quantity
         feedback: This is the length of the path itself.
-      - value: '70'
+      - value: '41'
         feedback: This is the difference of the two sides.
-      - value: '170'
+      - value: '113'
         trap: wrong-quantity
         feedback: This is the walk along the two sides.
     explanation:
     - type: paragraph
-      text: The path is \(\sqrt{50^2 + 120^2} = 130\).
+      text: The path is \(\sqrt{36^2 + 77^2} = 85\).
     - type: math-display
-      tex: 50 + 120 - 130 = 40
+      tex: 36 + 77 - 85 = 28
     origin:
       kind: authored
       author: sonnet-5.6

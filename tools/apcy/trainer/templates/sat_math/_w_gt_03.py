@@ -63,12 +63,11 @@ def _s13(q):
 def _s14(q):
     n = says(
         q,
-        "A straight slide is # feet long. Its lower end is # feet, measured along level "
-        "ground, from the point directly below its top.",
-        "What is the tangent of the angle that the slide makes with the ground?",
+        "The two legs of a right triangle are # and # centimeters long.",
+        "What is the sine of the smallest angle of the triangle?",
     )
-    long, along = n
-    return exact(math.sqrt(long**2 - along**2)) / along
+    a, b = n
+    return min(a, b) / exact(math.hypot(a, b))
 
 
 def _s15(q):
@@ -119,13 +118,14 @@ def _s18(q):
 def _s19(q):
     n = says(
         q,
-        "A rectangular banner has a diagonal # inches long. Its height and width are in "
-        "the ratio # to #.",
-        "What is the area of the banner, in square inches?",
+        "From a lookout tower, a ranger whose eyes are # meters above level ground sees a "
+        "campfire on that ground. The line from the ranger's eyes to the fire makes an "
+        "angle with the horizontal, a level line, and the sine of that angle is "
+        "\\(\\frac{#}{#}\\).",
+        "How many meters is it in a straight line from the ranger's eyes to the fire?",
     )
-    long, a, b = n
-    k = long / exact(math.hypot(a, b))
-    return a * k * b * k
+    height, top, bottom = n
+    return Fraction(height * bottom, top)
 
 
 def _s20(q):

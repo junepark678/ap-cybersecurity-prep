@@ -469,31 +469,31 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: At the same time of day, a student who is 5 feet tall casts a shadow 4 feet long, and a flagpole casts a shadow 28 feet long. The ground is level.
+      text: At the same time of day, a student who is 6 feet tall casts a shadow 8 feet long, and a flagpole casts a shadow 36 feet long. The ground is level.
     - type: paragraph
       text: How tall is the flagpole, in feet?
     answer:
       kind: numeric
       accept:
-      - '35'
+      - '27'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '22.4'
+      - value: '48'
         trap: wrong-pair
-        feedback: This takes 4 to 5 for height to shadow. The student is taller than the shadow.
-      - value: '29'
+        feedback: This takes 8 to 6 for height to shadow. The student is shorter than the shadow.
+      - value: '34'
         trap: scale-misused
-        feedback: This adds the difference of 1 foot. The sides differ by a factor, not a fixed amount.
-      - value: '27'
+        feedback: This takes away the difference of 2 feet. The sides differ by a factor, not a fixed amount.
+      - value: '38'
         trap: scale-misused
-        feedback: This takes 1 foot from the shadow. Heights and shadows are in one ratio.
+        feedback: This adds 2 feet to the shadow. Heights and shadows are in one ratio.
     explanation:
     - type: paragraph
       text: The triangles are similar, so height over shadow is the same.
     - type: math-display
-      tex: \frac{h}{28} = \frac{5}{4}, \; h = 35
+      tex: \frac{h}{36} = \frac{6}{8}, \; h = 27
     origin:
       kind: authored
       author: sonnet-5.6
