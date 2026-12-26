@@ -455,18 +455,16 @@ items:
         'feedback': 'Both facts fix the region.'
       - 'id': 'b'
         'correct': false
-        'trap': 'wrong-limits'
         'content':
         - 'type': 'paragraph'
-          'text': 'The circle \(r = 4\cos\theta\) is drawn once as \(\theta\) runs through an interval of length \(\pi\).'
+          'text': 'The circle \(r = 4\cos\theta\) is drawn exactly once as \(\theta\) runs through an interval of length \(\pi\), and the limits of this integral mark out the middle part of one such interval.'
         'feedback': 'True, but that interval gives the whole circle.'
       - 'id': 'c'
         'correct': false
-        'trap': 'wrong-limits'
         'content':
         - 'type': 'paragraph'
-          'text': '\(\cos\theta\) is positive between these angles, so \(r = 4\cos\theta\) is positive there.'
-        'feedback': 'It is positive on the wider interval from −π/2 to π/2 as well.'
+          'text': 'The circle \(r = 4\cos\theta\) is drawn with a positive \(r\) as \(\theta\) runs through an interval of length \(\pi\), and the limits of this integral lie within one such interval.'
+        'feedback': 'r is positive from −π/2 to π/2, so this does not say why the integral stops at π/3.'
       - 'id': 'd'
         'correct': false
         'content':

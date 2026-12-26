@@ -245,14 +245,14 @@ items:
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': 'x'
-        'feedback': 'The x of the sine cancels the x of e^x.'
+          'tex': '\dfrac{x^{3}}{6}'
+        'feedback': 'This is the cubic term of e^x alone. The x² of e^x comes before it.'
       - 'id': 'c'
         'correct': false
         'content':
         - 'type': 'math-inline'
-          'tex': '2x'
-        'feedback': 'This adds the series of sin x. It is taken away.'
+          'tex': 'x'
+        'feedback': 'The x of the sine cancels the x of e^x.'
       - 'id': 'd'
         'correct': false
         'content':
@@ -307,8 +307,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'Differentiate the series for \(\dfrac{1}{1 - x}\) twice, which raises the powers by 3.'
-        'feedback': 'Differentiating lowers powers.'
+          'text': 'Put \(u = x^{3}\): then \(\dfrac{1}{1 - u}\) differs from \(\dfrac{1}{1 + x^{3}}\) only by a constant factor.'
+        'feedback': 'The two differ by the factor (1 − x³)/(1 + x³), which changes with x.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(\dfrac{1}{1 + x^{3}} = \dfrac{1}{1 - (-x^{3})}\).'

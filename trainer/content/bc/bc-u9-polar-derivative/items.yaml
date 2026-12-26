@@ -556,7 +556,7 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': '\(x\) decreases and \(y\) increases, since the angle of the point increases while it stays in the first quadrant.'
+          'text': '\(x\) decreases and \(y\) increases, since the angle of the point increases while it stays in the first quadrant, and that carries it to the left and upward.'
         'feedback': 'A fast enough fall of r lowers y as well.'
     'explanation':
     - 'type': 'paragraph'

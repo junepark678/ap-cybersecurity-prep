@@ -362,8 +362,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'That \(\dfrac{n}{n^{2} + 1}\) decreases from some \(n\) on.'
-        'feedback': 'The test needed this too, and it has been used.'
+          'text': 'That \(\sum \left(\dfrac{n}{n^{2} + 1}\right)^{2}\) diverges.'
+        'feedback': 'The sum of the squares converges, and it does not decide what the sizes themselves add up to.'
       - 'id': 'd'
         'correct': false
         'content':
