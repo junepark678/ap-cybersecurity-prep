@@ -133,3 +133,31 @@ reviews:
   note: 'level: medium; f(8)=-8 and slope -4 give L(7.9)=-7.6; f second derivative <0 makes this an overestimate
     (B).'
   ruling: null
+- item: bc-u4-linearization-s08
+  rev: 1
+  hash: 4ef1a34ce275cb68efcca713305674bacf6822072109d4202d46e38f613b237b
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; away from a, f′ can change while the tangent keeps the fixed slope f′(a).'
+  ruling: null
+- item: bc-u4-linearization-s12
+  rev: 1
+  hash: 76e287f831586692730267cbc0cab116ca586080037559c4a886ad8af0d559ce
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; both values exceed the shared tangent estimate, and f bends away more slowly.'
+  ruling: null
+- item: bc-u4-linearization-s11
+  rev: 1
+  hash: 873135479611284b7f15274578feb6f396ccecd4382bb6f244aca1f78099086a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; on (1,1.2) the graph is concave down, so it lies below its tangent at 1 and the
+    tangent estimate is an overestimate.'
+  ruling: null

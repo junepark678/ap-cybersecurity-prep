@@ -100,3 +100,13 @@ reviews:
   note: 'level: easy; The nearby values approach -0.5 on each side; the x=4 value is irrelevant; reread
     B. Question values: x=4; nearby values approach -0.5.'
   ruling: null
+- item: bc-u1-limit-graph-table-s07
+  rev: 1
+  hash: bd3c2a1b6c2d8bc0ff1310407bacfe5b123f0113649fe9673790b358236cf423
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; existence of the two-sided limit with value 8 forces the left-hand limit to equal
+    8; option C states that.'
+  ruling: null

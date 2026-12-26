@@ -220,3 +220,12 @@ reviews:
   agrees: true
   note: 'level: easy; at t=4, v=109 and a=52 are positive, so right and speeding (C).'
   ruling: null
+- item: bc-u4-rectilinear-motion-s11
+  rev: 1
+  hash: 0851f9d852f477e9e6e2db91082e45f46c65027f47dab23d24ff6ec65ad8832d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; a continuous velocity changing sign at t=4 establishes a direction change.'
+  ruling: null
