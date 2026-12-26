@@ -131,3 +131,292 @@ reviews:
   note: 'level: medium; Random assignment supports causation for these volunteers and similar participants;
     option C states this scope.'
   ruling: null
+- item: sat-m-pda-07-s18
+  rev: 1
+  hash: 3b89d87974afd5710c34661164694dfad3cd7655f1f74dc4f6bb3e99ea1240ea
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; concert attendance did not randomly select families, so the sample may be unrepresentative;
+    D is weaker because nearly all recipients replied.'
+  ruling: null
+- item: sat-m-pda-07-s20
+  rev: 1
+  hash: 8654c8fac4bbd55404df191582a4297e1d11429c0772b32849e6b7cc0cabdd88
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; knee pain can prompt stick use, explaining the association; B is wrong because the
+    survey link alone does not show that sticks cause pain.'
+  ruling: null
+- item: sat-m-pda-07-s34
+  rev: 1
+  hash: e7901c297754b90be70fc793b097c04371b2cc09a5b058ce8fc055486e075015
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; random assignment of extra staff supports a causal comparison; D is wrong because
+    staffing was assigned by chance rather than in response to sales.'
+  ruling: null
+- item: sat-m-pda-07-s41
+  rev: 1
+  hash: 1c84865e174cdce6b9761d80793cc81ab5ed6b715448a92269f5c41dcef382c3
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; random assignment supports causation and a random sample with full participation
+    supports generalizing to state nurses; C is wrong because both assignment and sampling were randomized.'
+  ruling: null
+- item: sat-m-pda-07-s47
+  rev: 1
+  hash: 94cf1fc9ffe598e0638d54ed16ac431f07acd56e734fa1928b37e6ab34034457
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; a scorer unaware of treatment reduces expectation bias in the measured outcome;
+    A is wrong because random sampling helps generalization, not attribution of a score gap to cream.'
+  ruling: null
+- item: sat-m-pda-07-s50
+  rev: 1
+  hash: c9966db23edbb997de9f48bc7556908aed54aca6694a9312d098cceea2ba679f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; giving both methods at the same time removes the time-of-day confound; C is wrong
+    because the method was already assigned by chance.'
+  ruling: null
+- item: sat-m-pda-07-s51
+  rev: 1
+  hash: c2307278f1abec5d5bb98a2fa55b1c7d92c0b4fd322d4e135a7379d5ef61d292
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a pressure gap among people with no outside exercise undermines that as the full
+    explanation; A supports the reader’s explanation instead.'
+  ruling: null
+- item: sat-m-pda-07-s52
+  rev: 1
+  hash: 03460afde3986202958dedb94994a97b6b1bc7fc5125abdc6fafe65d40c2a1f5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; random assignment supports a causal effect of being offered the app, and random
+    county sampling supports population inference; D is wrong because it treats voluntary use as the randomized
+    exposure.'
+  ruling: null
+- item: sat-m-pda-07-s16
+  rev: 1
+  hash: fba456df2470fc35bc208f915ff8d481e326f0ff6089caef37307c6c68dd5bda
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; randomly sample from debate club membership; C samples the whole school, not the
+    target group.'
+  ruling: null
+- item: sat-m-pda-07-s26
+  rev: 1
+  hash: ddecaeba26b7010138291fc0f3d5d36285805276eefe4b04eae1f54d667cc20b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; random assignment enables a cause comparison within those sampled; D confuses
+    assignment with random sampling.'
+  ruling: null
+- item: sat-m-pda-07-s28
+  rev: 1
+  hash: 817c5899d4ab18cba548e98a5a135c2a71b8cb6ca6d1f7f500f47a77585b6123
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; random assignment supports an average benefit for similar golfers, not a guaranteed
+    individual gain; C still guarantees Lee improves.'
+  ruling: null
+- item: sat-m-pda-07-s30
+  rev: 1
+  hash: e407c7be81d2a29f3dc767826ad29d7fe911241aaec0ab959bec77ac063b1469
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; students may hide criticism from the cafeteria worker; D’s question is neutral and
+    does not lead either way.'
+  ruling: null
+- item: sat-m-pda-07-s33
+  rev: 1
+  hash: 57c7a34c7a1ee8f10be74cbbfe164da4beb129b131f1f5a920caf86f42c09979
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a steady home routine could cause both breakfast and attendance; C instead makes
+    breakfast itself causal.'
+  ruling: null
+- item: sat-m-pda-07-s35
+  rev: 1
+  hash: ccec6a164794e1dcc76b81d60855718628c81262f6c723250735440fe0df2152
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; only 38 daily and 91 weekly learners remained, so selective dropout can explain
+    scores; D wrongly says learners chose their plan.'
+  ruling: null
+- item: sat-m-pda-07-s44
+  rev: 1
+  hash: 4bc94e870b18d70c552cc8ae0c2d20ed0505087cd140ffa580dc3d35c7ea066c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the observational comparison cannot establish volunteering causes happiness; B
+    is a possible alternative explanation, not unsupported.'
+  ruling: null
+- item: sat-m-pda-07-s49
+  rev: 1
+  hash: a3e1fa36bbde90c10314d606fbfb9630811bfd309d5ce752e2c856654d81ccc0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; weekday midday calls underrepresent adults who are at work; A concerns response
+    bias, while the main issue is coverage.'
+  ruling: null
+- item: sat-m-pda-07-s57
+  rev: 1
+  hash: 4623c3b236bd1695c8b18756b5c17c8fcdd56cfb63285735c9091b48975b771c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a four-week result cannot establish a three-year trend; B is false because game
+    assignment was by chance.'
+  ruling: null
+- item: sat-m-pda-07-s61
+  rev: 1
+  hash: 4301a3459027874c3ab4d62ecc2ccc5f63a0d2eb26a381e8a1877bcb5ed5e27f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; volunteers and no random population sample do not support a claim about any adult;
+    A’s causal reading is supported by chance assignment.'
+  ruling: null
+- item: sat-m-pda-07-s15
+  rev: 1
+  hash: 1d43679168ab4d2629c7d62bb742abae6cb1156cd533721906d291b49590db7c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; chance assignment supports a causal effect among similar 18-to-30-year-olds, not
+    young children; A is within the tested age group.'
+  ruling: null
+- item: sat-m-pda-07-s27
+  rev: 1
+  hash: a1015702a4c576dbaf1a6f5b36ca17b4fc8be3c4ea689e26536b39fe05f73b00
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; only firefighters were randomly sampled from their full staff list; D improperly
+    extends one random sample to both jobs.'
+  ruling: null
+- item: sat-m-pda-07-s32
+  rev: 1
+  hash: 0807336801896cb5413cfc137b1f31db25e429d876d865ebcb945f2f938f647c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; random assignment to app and comparison groups isolates the app effect; D has
+    no control for normal score change.'
+  ruling: null
+- item: sat-m-pda-07-s43
+  rev: 1
+  hash: f3f639345f86f0effa8f1a6f697fd3694fb4c75232f67577ff7511e6d06a6fdb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the random sample is intended to represent all nursery young plants; C is about
+    blinding, not random sampling.'
+  ruling: null
+- item: sat-m-pda-07-s46
+  rev: 1
+  hash: b7f0f799f4495b9c84bb079012683e9338f9959b36ea23101cce87969e126b12
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; separate random samples represent renters and owners; C does not ensure useful
+    estimates for each group.'
+  ruling: null
+- item: sat-m-pda-07-s59
+  rev: 1
+  hash: 16c20175d8d3975355e38d3bd4d47104aa901f384d620f7d99c5ecb9b65a537f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the trial supports an average causal effect for similar volunteers, not all workers;
+    B removes causation and is too weak.'
+  ruling: null
+- item: sat-m-pda-07-s42
+  rev: 1
+  hash: 601c45c54173ead6af339f87b1d8f2a5bc2d21d09547dccf3ac013ad1d7dba3b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; the computer randomly assigns sunscreen use in Step 3.'
+  ruling: null
+- item: sat-m-pda-07-s60
+  rev: 1
+  hash: 86112383cbe7581ef49ea17a33e3db9bc66f78bf3275c95a5dc858fa61da23e0
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the random sample can describe city drivers, while random assignment in the volunteer
+    trial supports cause.'
+  ruling: null
+- item: sat-m-pda-07-s19
+  rev: 1
+  hash: 74791cff45ca3948aa91550ba43cdff155f20147fcc33362732fe0ca5736eb12
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; random assignment of volunteers to meditate or not addresses self-selection as
+    a cause of stress differences.'
+  ruling: null
+- item: sat-m-pda-07-s31
+  rev: 1
+  hash: 1515cfcb1fae2ae9255ecf14421fec3f5e46dbe89519eb5471c817a64aa93867
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; randomly drawing participants from all town adults improves generalization to
+    that population.'
+  ruling: null
+- item: sat-m-pda-07-s45
+  rev: 1
+  hash: 4d6c43e26fac5c4288926f1b6a97becba1248e4b2d8ca92f30e8dc2e2783bb7b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the random sample was drawn from people who used the rink during January.'
+  ruling: null
