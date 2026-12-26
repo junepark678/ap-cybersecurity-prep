@@ -142,10 +142,10 @@ async function note(store: PrivateStore, choosing: boolean): Promise<void> {
 }
 
 /**
- * The store as the pass gets it. The pass writes the same file and knows nothing of the note, so `noted` says whether
+ * The store as the pass gets it. The pass writes the same file and knows nothing of the note, so `pending` says whether
  * its text gets one. `kept` runs one write of the file after the other, the pass's and those of `note`.
  */
-function keepingNote(store: PrivateStore, noted: () => boolean): { store: PrivateStore; kept: <T>(job: () => Promise<T>) => Promise<T> } {
+function keepingNote(store: PrivateStore, pending: () => boolean): { store: PrivateStore; kept: <T>(job: () => Promise<T>) => Promise<T> } {
   let tail: Promise<unknown> = Promise.resolve();
   const kept = <T>(job: () => Promise<T>): Promise<T> => {
     const run = tail.then(job);
@@ -157,7 +157,7 @@ function keepingNote(store: PrivateStore, noted: () => boolean): { store: Privat
     store: {
       read: (path, offset, max) => store.read(path, offset, max), append: (path, text, size) => store.append(path, text, size),
       list: () => store.list(),
-      replace: (path, text, size) => path === KEPT ? kept(() => store.replace(path, noted() ? withNote(text) : text, size)) : store.replace(path, text, size)
+      replace: (path, text, size) => path === KEPT ? kept(() => store.replace(path, pending() ? withNote(text) : text, size)) : store.replace(path, text, size)
     }
   };
 }
