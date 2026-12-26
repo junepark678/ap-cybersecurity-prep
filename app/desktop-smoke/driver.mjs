@@ -10,7 +10,7 @@ import { createServer } from 'node:net';
 import { join } from 'node:path';
 
 import { WebDriverClient } from './webdriver.mjs';
-import { processesWithToken, listeningSockets } from './procfs.mjs';
+import { processesWithToken } from './procfs.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -161,9 +161,4 @@ export function launchSecond({ appPath, env, timeoutMs = 15_000 }) {
     child.on('exit', (code, signal) => done({ exited: true, code, signal }));
     child.on('error', (error) => done({ exited: false, code: null, signal: String(error) }));
   });
-}
-
-/** Sockets the driver tree listens on, to prove it stays on loopback. */
-export function driverListeners(token) {
-  return listeningSockets(processesWithToken(token).map((entry) => entry.pid));
 }

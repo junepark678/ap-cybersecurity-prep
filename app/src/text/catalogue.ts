@@ -770,7 +770,6 @@ export const text = {
   sheetNew: 'New highlight:',
   sheetEdit: 'Edit highlight:',
   sheetQuote: '“{quote}”',
-  editHighlight: 'Edit highlight {order} “{quote}”',
   highlightColour: 'Highlight colour',
   highlightColourIs: 'Highlight colour: {colour}',
   highlightColours: 'Highlight colours',
@@ -963,14 +962,7 @@ export const text = {
   evidenceSource: 'The source {source} does not exist.',
   evidenceRow: 'The row {row} does not exist in source {source}.',
   assessedLo: 'The assessed learning objectives must equal the union of the parts’ objectives.',
-  assessedSkills: 'The assessed skills must equal the set of the parts’ skills.',
-
-  // Content blocks (#77): names a screen reader gives the parts that carry no visible words of their own.
-  blockRowNumber: 'Row',
-  blockTable: 'Table',
-  blockCode: 'Code or terminal output',
-  blockLog: 'Log',
-  blockFigureUnavailable: 'Figure: {alt}'
+  assessedSkills: 'The assessed skills must equal the set of the parts’ skills.'
 } as const;
 
 export function t<K extends keyof typeof text>(id: K, values: Record<string, string | number> = {}): string {

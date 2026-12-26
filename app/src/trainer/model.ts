@@ -1,9 +1,9 @@
-// The learner model (ADR 0010 section 3.8): strengths, due dates and open sets, computed from the whole log each time.
-// It is a pure function of the lines and the index and reads no clock. It uses only + - * /, comparisons and integers,
+// The learner model (ADR 0010 section 3.8): strengths, due dates and open sets, computed from the whole log.
+// It is a pure function of the lines and the index and reads no clock. What it remembers of the last log only saves time. It uses only + - * /, comparisons and integers,
 // and adds in the order the ADR states, so that every engine rounds alike. The lint rule for this file keeps it so.
 import type { TrainerEvent } from '../content/generated/trainer-event';
 import type {
-  Band, Difficulty, LearnerState, Line, OpenSet, Program, SkillState, TrainerIndex
+  Band, Difficulty, LearnerState, Line, OpenSet, Program, SetPlan, SkillState, TrainerIndex
 } from './types';
 import { applyPrefs, defaultPrefs } from './prefs';
 
@@ -79,20 +79,75 @@ const order = (a: Line, b: Line): number => a.t - b.t || compare(a.id, b.id) || 
 const band = (n: number, strength: number): Band =>
   n < 3 ? 'new' : strength < 0.5 ? 'shaky' : strength < 0.75 ? 'building' : 'solid';
 
+/** What a fold of a whole log leaves for the next one, which goes on from here when the log has only grown at its end. */
+interface Base {
+  index: TrainerIndex;
+  /** In order. */
+  lines: readonly Line[];
+  tallies: Map<string, Tally>;
+  resets: Map<string, Map<string, number>>;
+  flagged: Set<string>;
+  prefs: LearnerState['prefs'];
+  /** The sets without an end, in the order of their starts, and the answers to each. */
+  starts: { line: Line; plan: SetPlan }[];
+  runs: Map<string, Pick<OpenSet, 'done' | 'lastT'>>;
+  /** Every set the log names. */
+  sets: Set<string>;
+  seen: LearnerState['seen'];
+  recent: Program[];
+}
+const nothing = (index: TrainerIndex): Base => ({
+  index, lines: [], resets: new Map(), flagged: new Set(), prefs: defaultPrefs(), starts: [], runs: new Map(), sets: new Set(),
+  seen: new Map(), recent: [],
+  tallies: new Map(index.skills.map(({ id, group, program }) =>
+    [id, { group, program, W: 0, G: 0, n: 0, misses: 0, step: 0, stepAt: 0, lastT: null, lastMiss: null }]))
+});
+/** Only spares work: the state is the same with and without it. */
+let base: Base | null = null;
+/** What is kept, apart from the state that the same fold handed out: whoever holds that may write to it. */
+const kept = (from: Base): Base => ({
+  ...from, flagged: new Set(from.flagged), seen: new Map(from.seen), recent: [...from.recent],
+  runs: new Map([...from.runs].map(([set, { done, lastT }]) => [set, { done: [...done], lastT }]))
+});
+/** With more new lines than this the whole log is read again, and the next fold goes on from its end. */
+const MANY = 2000;
+
+/** The lines after those of `base`, in order, or null when they do not all come after it. */
+function added(lines: readonly Line[], { lines: before }: Base): Line[] | null {
+  if (lines.length < before.length || lines.length - before.length > MANY) return null;
+  for (let i = 0; i < before.length; i += 1) if (lines[i] !== before[i]) return null;
+  const rest = lines.slice(before.length).sort(order);
+  if (!rest.length) return rest;
+  const ids = new Set(rest.map(line => line.id));
+  return before.length && order(before[before.length - 1], rest[0]) >= 0 || before.some(line => ids.has(line.id)) ? null : rest;
+}
+
 export function foldLearner(lines: readonly Line[], index: TrainerIndex): FoldedState {
-  const tallies = new Map<string, Tally>(index.skills.map(({ id, group, program }) =>
-    [id, { group, program, W: 0, G: 0, n: 0, misses: 0, step: 0, stepAt: 0, lastT: null, lastMiss: null }]));
+  const rest = base?.index === index ? added(lines, base) : null;
+  const grown = rest && goOn(base!, rest);
+  if (grown) return grown.state;
+  const whole = goOn(nothing(index), [...lines].sort(order))!;
+  // A part of the log, such as a set's summary folds, does not take the place of the whole.
+  if (base?.index !== index || lines.length >= base.lines.length) base = kept(whole.base);
+  return whole.state;
+}
+
+/** The fold of `from` and then `lines`, or null when one of these changes what an earlier line counts for. */
+function goOn(from: Base, lines: readonly Line[]): { state: FoldedState; base: Base } | null {
+  const { index } = from;
+  // Only a fold from nothing meets a reset, and it gathers them in a map of its own: `from` may be kept, and is never written to.
+  const resets = from.lines.length ? from.resets : new Map<string, Map<string, number>>();
+  const tallies = new Map([...from.tallies].map(([id, tally]) => [id, { ...tally }]));
   const voided = new Set(index.voids.flatMap(({ id, revs }) => revs === 'all' ? [id] : revs.map(rev => `${id}@${rev}`)));
 
   // A first pass: a reset and a `set_end` apply wherever they stand in the order, so both are gathered before counting.
   const records: { line: Line; record: TrainerEvent }[] = [];
-  /** Per scope, the highest `seq` of each device that a reset covers. */
-  const resets = new Map<string, Map<string, number>>();
   const ended = new Set<string>();
-  const flagged = new Set<string>();
-  let prefs = defaultPrefs();
+  const flagged = new Set(from.flagged);
+  let { prefs } = from;
+  const started = [...from.starts];
   const ids = new Set<string>();
-  for (const line of [...lines].sort(order)) {
+  for (const line of lines) {
     // A record counts once by its id, whatever its type: every line of an id after the first is skipped.
     if (ids.has(line.id)) continue;
     ids.add(line.id);
@@ -100,9 +155,15 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
     const record = JSON.parse(line.raw) as TrainerEvent;
     records.push({ line, record });
     if (record.type === 'reset') {
+      if (from.lines.length) return null;
+      // Per scope, the highest `seq` of each device that a reset covers.
       const bounds = resets.get(record.scope) ?? new Map<string, number>();
       resets.set(record.scope, bounds);
       for (const [dev, seq] of Object.entries(record.upto)) bounds.set(dev, Math.max(seq, bounds.get(dev) ?? 0));
+    } else if (record.type === 'set_start') {
+      const { set, mode, minutes, program, skills } = record;
+      if (from.sets.has(set)) return null;
+      started.push({ line, plan: { set, mode, minutes, program, skills } });
     } else if (record.type === 'set_end') {
       ended.add(record.set);
     } else if (record.type === 'flag') {
@@ -112,31 +173,34 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
     }
   }
 
-  const openSets = new Map<string, OpenSet>();
-  for (const { line, record } of records) {
-    if (record.type !== 'set_start' || ended.has(record.set)) continue;
-    const { set, mode, minutes, program, skills } = record;
-    openSets.set(line.dev, { plan: { set, mode, minutes, program, skills }, done: [], lastT: line.t });
-  }
-  const open = new Map([...openSets.values()].map(value => [value.plan.set, value]));
+  const starts = started.filter(({ plan }) => !ended.has(plan.set));
+  const runs: Base['runs'] = new Map(starts.map(({ plan: { set } }) => {
+    const { done, lastT } = from.runs.get(set) ?? { done: [], lastT: 0 };
+    return [set, { done: [...done], lastT }];
+  }));
 
   const covered = (skill: string, { dev, seq }: Line): boolean =>
     seq <= (resets.get('all')?.get(dev) ?? 0) || seq <= (resets.get(skill)?.get(dev) ?? 0);
-  const seen: LearnerState['seen'] = new Map();
-  const recent: Program[] = [];
+  const seen: LearnerState['seen'] = new Map(from.seen);
+  const recent = [...from.recent];
   /** The items each set has an answer to: one answer per showing. */
   const shown = new Map<string, Set<string>>();
   for (const { line, record } of records) {
     if (record.type === 'answer') {
       const { set, item, rev, skill, d, ok, why } = record;
+      let items = shown.get(set);
+      if (!items) {
+        const before = from.runs.get(set);
+        // Which items a set that has ended had shown is not kept.
+        if (!before && from.sets.has(set)) return null;
+        shown.set(set, items = new Set(before?.done.map(answer => answer.item)));
+      }
       const tally = tallies.get(skill);
       seen.set(item, { t: line.t, ok });
       if (tally) recent.push(tally.program);
-      const items = shown.get(set) ?? new Set<string>();
-      shown.set(set, items);
       const again = items.has(item);
       items.add(item);
-      const running = open.get(set);
+      const running = runs.get(set);
       if (running) {
         running.lastT = Math.max(running.lastT, line.t);
         if (!again) running.done.push({ item, skill, d, ok, why });
@@ -147,6 +211,16 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
       const tally = tallies.get(record.skill);
       if (tally && !covered(record.skill, line)) count(tally, line.t, record.d, record.ok, true);
     }
+  }
+  recent.splice(0, recent.length - RECENT);
+
+  const openSets = new Map<string, OpenSet>();
+  for (const { line, plan } of starts) openSets.set(line.dev, { plan, done: [], lastT: line.t });
+  // Of two devices with the same open set, the later one has its answers.
+  for (const open of new Map([...openSets.values()].map(value => [value.plan.set, value])).values()) {
+    const { done, lastT } = runs.get(open.plan.set)!;
+    open.done = done;
+    open.lastT = Math.max(open.lastT, lastT);
   }
 
   // The group sums run over its skills in the order of the index.
@@ -171,8 +245,11 @@ export function foldLearner(lines: readonly Line[], index: TrainerIndex): Folded
   }
 
   return {
-    skills, facts, groupRate: rates, seen, flagged, openSets,
-    recent: recent.slice(-RECENT),
-    prefs
+    state: { skills, facts, groupRate: rates, seen, flagged, openSets, recent, prefs },
+    // To be kept only after a whole fold: after going on, `lines` and `sets` are those of the new lines alone.
+    base: {
+      index, lines, tallies, resets, flagged, prefs, starts, runs, seen, recent,
+      sets: new Set([...shown.keys(), ...ended, ...starts.map(({ plan }) => plan.set)])
+    }
   };
 }

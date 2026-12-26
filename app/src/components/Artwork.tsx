@@ -3,7 +3,6 @@ import { artwork, type ArtworkName } from '../assets/generated/artwork';
 import type { IconNode } from '../assets/generated/icons';
 
 export type { ArtworkName };
-export const ARTWORK_NAMES = Object.keys(artwork) as ArtworkName[];
 
 const draw = ([tag, attributes, children]: IconNode, key: number): VNode => h(tag, { ...attributes, key }, children.map(draw));
 

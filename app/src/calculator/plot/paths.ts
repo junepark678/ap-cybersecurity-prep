@@ -304,6 +304,3 @@ export function* sampleSequence(source: SequenceSource, allowance: Budget): Gene
   }
   return { from: range.from, to: range.to, terms, undefinedAt, failure: null };
 }
-
-/** The most terms a sequence may have, for the diagnostics that name it. */
-export const SEQUENCE_LIMIT = LIMITS.maxSequenceTerms;
