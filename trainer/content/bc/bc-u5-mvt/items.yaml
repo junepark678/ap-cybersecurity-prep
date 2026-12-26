@@ -1,0 +1,637 @@
+schema_version: 1
+skill: bc-u5-mvt
+items:
+  - id: bc-u5-mvt-s01
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = \sqrt{x}\). The Mean Value Theorem applies to \(f\) on \([1, 9]\).'
+      - type: paragraph
+        text: 'What is the value of \(c\) in \((1, 9)\) that the theorem guarantees?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '5', feedback: 'This is the midpoint of the interval. For \(\sqrt{x}\), \(c\) is not in the middle.'}
+        - {value: '1/4', trap: wrong-theorem, feedback: 'This is the average rate of change. The question asks where \(f''\) equals it.'}
+    explanation:
+      - type: paragraph
+        text: 'The average rate of change is \(\frac{3 - 1}{9 - 1} = \frac{1}{4}\). Solve \(\frac{1}{2\sqrt{c}} = \frac{1}{4}\) to get \(c = 4\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s01'}
+  - id: bc-u5-mvt-s02
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'To which of these functions, on the interval given, does Rolle''s theorem apply?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(f(x) = x^{2} - 4x\) on \([0, 4]\)'}]
+          feedback: 'A polynomial is continuous and differentiable, and \(f(0) = f(4) = 0\).'
+        - id: b
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: '\(f(x) = |x - 2|\) on \([0, 4]\)'}]
+          feedback: 'The ends agree, but \(f\) has a corner at \(x = 2\), so it is not differentiable there.'
+        - id: c
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: '\(f(x) = \frac{1}{(x - 2)^{2}}\) on \([0, 4]\)'}]
+          feedback: 'The ends agree, but \(f\) is not continuous at \(x = 2\).'
+        - id: d
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: '\(f(x) = x^{2} - 3x\) on \([0, 4]\)'}]
+          feedback: 'Here \(f(0) = 0\) and \(f(4) = 4\). Rolle''s theorem needs equal values at the ends.'
+    explanation:
+      - type: paragraph
+        text: 'Rolle''s theorem needs three things: continuous on \([a, b]\), differentiable on \((a, b)\), and \(f(a) = f(b)\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s03
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = |x - 2|\). Why does the Mean Value Theorem not guarantee a number \(c\) in \((0, 5)\) with \(f''(c) = \frac{f(5) - f(0)}{5}\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(f\) is not differentiable at \(x = 2\).'}]
+          feedback: 'The theorem needs a derivative at every point of \((0, 5)\), and the corner at 2 has none.'
+        - id: b
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: '\(f\) is not continuous at \(x = 2\).'}]
+          feedback: 'Both sides approach \(f(2) = 0\), so \(f\) is continuous there. The trouble is the corner.'
+        - id: c
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: '\(f(0)\) and \(f(5)\) are not equal.'}]
+          feedback: 'Equal values at the ends are needed for Rolle''s theorem, not for the Mean Value Theorem.'
+        - id: d
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'It does guarantee one, since \(f\) is continuous.'}]
+          feedback: 'Continuity alone is not enough. The theorem also needs differentiability inside the interval.'
+    explanation:
+      - type: paragraph
+        text: '\(f\) is continuous but has a corner at 2, inside the interval. So one condition fails.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s04
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = x^{3}\).'
+      - type: paragraph
+        text: 'Find the value of \(c\) in \((-1, 2)\) that satisfies the conclusion of the Mean Value Theorem for \(f\) on \([-1, 2]\).'
+    answer:
+      kind: numeric
+      accept: ['1']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '-1', trap: interval-ends, feedback: '\(f''(-1) = 3\) matches, but \(-1\) is an end. The theorem puts \(c\) strictly inside.'}
+        - {value: '3', trap: wrong-theorem, feedback: 'This is the average rate of change. The question asks where \(f''\) equals it.'}
+    explanation:
+      - type: paragraph
+        text: 'The average rate is \(\frac{8 - (-1)}{3} = 3\). Then \(3c^{2} = 3\) gives \(c = \pm 1\), and only 1 lies inside \((-1, 2)\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s04'}
+  - id: bc-u5-mvt-s05
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is differentiable for all \(x\). The table gives some values of \(f\).'
+      - type: table
+        columns: ['\(x\)', '\(f(x)\)']
+        rows:
+          - ['1', '4']
+          - ['3', '10']
+          - ['6', '1']
+      - type: paragraph
+        text: 'Which statement must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(f''(c) = -3\) for some \(c\) in \((3, 6)\)'}]
+          feedback: 'The average rate of change on \([3, 6]\) is \(\frac{1 - 10}{3} = -3\), and the Mean Value Theorem applies.'
+        - id: b
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: '\(f(c) = 3\) for some \(c\) in \((1, 3)\)'}]
+          feedback: '3 is the rate of change there, not a value of \(f\). Nothing forces \(f\) below 4.'
+        - id: c
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: '\(f''(c) = 7\) for some \(c\) in \((1, 3)\)'}]
+          feedback: '7 is the average of the two values. The rate of change on \([1, 3]\) is 3.'
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: '\(f''(3) = 0\)'}]
+          feedback: '\(f\) rises and later falls, but the table does not say where it turns.'
+    explanation:
+      - type: paragraph
+        text: 'Divide each change in \(f\) by the change in \(x\). The theorem promises that slope as a value of \(f''\) inside the same interval.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s06
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A car passes mile marker 12 at 1:00 and mile marker 22 at 1:08. Its position is a differentiable function of time.'
+      - type: paragraph
+        text: 'Which statement about its speed between 1:00 and 1:08 must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'At some instant it was exactly 75 miles per hour.'}]
+          feedback: 'The average speed is 10 miles in \(\frac{2}{15}\) hour, or 75, and the Mean Value Theorem gives an instant with that speed.'
+        - id: b
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'At 1:04 it was exactly 75 miles per hour.'}]
+          feedback: 'The theorem says that such an instant exists, not when it happens.'
+        - id: c
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'It was never more than 75 miles per hour.'}]
+          feedback: '75 is the average. The car may have gone faster for part of the time.'
+        - id: d
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'It was at least 75 miles per hour the whole time.'}]
+          feedback: '75 is the average. The car may have gone slower for part of the time.'
+    explanation:
+      - type: paragraph
+        text: 'The Mean Value Theorem turns an average rate into a rate at some instant.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s07
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is differentiable for all \(x\), \(f(2) = 5\), and \(f''(x) \le 3\) for all \(x\).'
+      - type: paragraph
+        text: 'What is the greatest possible value of \(f(6)\)?'
+    answer:
+      kind: numeric
+      accept: ['17']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '12', feedback: 'This is the greatest possible rise, \(3 \cdot 4\). Add the starting value \(f(2) = 5\).'}
+        - {value: '23', feedback: 'The interval from 2 to 6 has length 4, not 6.'}
+    explanation:
+      - type: paragraph
+        text: 'By the Mean Value Theorem, \(f(6) - f(2) = 4f''(c)\) for some \(c\), which is at most 12. So \(f(6) \le 17\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s07'}
+  - id: bc-u5-mvt-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A particle moves on a line with differentiable velocity \(v(t)\). The table gives some values.'
+      - type: table
+        columns: ['\(t\)', '\(v(t)\)']
+        rows:
+          - ['0', '4']
+          - ['2', '10']
+          - ['5', '7']
+          - ['9', '15']
+      - type: paragraph
+        text: 'Which statement must be true?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The acceleration equals 2 at some time in \((5, 9)\).'}]
+          feedback: '\(\frac{15 - 7}{9 - 5} = 2\), and the Mean Value Theorem applies to \(v\).'
+        - id: b
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'The velocity equals \(-1\) at some time in \((2, 5)\).'}]
+          feedback: '\(-1\) is the rate of change of the velocity there, so it is a value of the acceleration.'
+        - id: c
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'The acceleration equals 11 at some time in \((5, 9)\).'}]
+          feedback: '11 is the average of 7 and 15. The rate of change on this interval is 2.'
+        - id: d
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'The acceleration equals \(-3\) at some time in \((2, 5)\).'}]
+          feedback: '\(-3\) is the change in velocity. Divide it by the 3 units of time: the rate is \(-1\).'
+    explanation:
+      - type: paragraph
+        text: 'Acceleration is \(v''(t)\). On each interval the theorem gives the average rate of change of \(v\) as a value of \(v''\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/slope-graph.svg
+        sha256: a768d15bb7341060cbb53890c8894a53707b987bb016854e9e23c68a45a0c7aa
+        alt: 'Graph of the curve y = f′(x) on the interval from x = 0 to 6, with no marked points.'
+        long_description: 'The curve y = f′(x) is drawn through the points (0, 3), (2, 0), (3, 2), (4, 0) and (6, 1). Between neighbouring points the curve y = f′(x) is a line segment: it falls from (0, 3) to (2, 0), rises from (2, 0) to (3, 2), falls from (3, 2) to (4, 0) and rises from (4, 0) to (6, 1).'
+        caption: 'The graph of f′, the derivative of f.'
+      - type: paragraph
+        text: 'The graph of \(f''\) is shown for \(0 \le x \le 6\), with \(f(0) = 1\) and \(f(6) = 7\).'
+      - type: paragraph
+        text: 'How many values of \(c\) in \((0, 6)\) satisfy the conclusion of the Mean Value Theorem for \(f\) on \([0, 6]\)?'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '4', trap: interval-ends, feedback: '\(f''(6) = 1\) too, but 6 is an end. The theorem puts \(c\) strictly inside.'}
+        - {value: '2', trap: wrong-theorem, feedback: 'This counts where \(f'' = 0\). Here the average rate is 1, so count where \(f'' = 1\).'}
+    explanation:
+      - type: paragraph
+        text: 'The average rate is \(\frac{7 - 1}{6} = 1\). The line at height 1 meets the graph of \(f''\) three times inside the interval.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s09'}
+  - id: bc-u5-mvt-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A train''s velocity \(v(t)\), in miles per hour, is differentiable, with \(v(0) = 20\) and \(v(10) = 80\).'
+      - type: paragraph
+        text: 'Which reason shows that \(v(t) = 50\) for some \(t\) in \((0, 10)\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'Intermediate Value Theorem: \(v\) is continuous and 50 is between 20 and 80.'}]
+          feedback: 'A differentiable function is continuous, and a continuous function takes every value between its end values.'
+        - id: b
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'Mean Value Theorem: 50 is the average of \(v(0)\) and \(v(10)\).'}]
+          feedback: 'The Mean Value Theorem is about the rate of change of a function, not the average of its end values.'
+        - id: c
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'Mean Value Theorem: \(\frac{v(10) - v(0)}{10} = 6\).'}]
+          feedback: 'This gives a time when the acceleration is 6. It says nothing about when the velocity is 50.'
+        - id: d
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'Extreme Value Theorem: \(v\) has a least and a greatest value on \([0, 10]\).'}]
+          feedback: 'That theorem gives the extreme values. It does not by itself give the value 50.'
+    explanation:
+      - type: paragraph
+        text: 'A value of \(v\) calls for the Intermediate Value Theorem. A value of \(v''\) would call for the Mean Value Theorem.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s11
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'The function \(f\) is twice differentiable. The table gives some values of \(f\).'
+      - type: table
+        columns: ['\(x\)', '\(f(x)\)']
+        rows:
+          - ['0', '3']
+          - ['2', '8']
+          - ['5', '1']
+          - ['7', '1']
+          - ['10', '6']
+      - type: paragraph
+        text: 'What is the least number of zeros that \(f''\) can have in \((0, 10)\)?'
+    answer:
+      kind: numeric
+      accept: ['2']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '1', feedback: 'This counts only the pair of equal values. \(f\) also rises and then falls, so \(f''\) changes sign earlier.'}
+        - {value: '3', feedback: 'One zero can serve twice: \(f\) falls, turns once between 5 and 7, and rises.'}
+    explanation:
+      - type: paragraph
+        text: 'The Mean Value Theorem makes \(f''\) positive somewhere in \((0, 2)\), negative in \((2, 5)\) and positive in \((7, 10)\). Two changes of sign need two zeros, and two are enough.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s11'}
+  - id: bc-u5-mvt-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = \sqrt{4 - x^{2}}\). Does Rolle''s theorem apply to \(f\) on \([-2, 2]\), and what does it give?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'Yes, and \(f''(c) = 0\) at \(c = 0\).'}]
+          feedback: '\(f\) is continuous on \([-2, 2]\), differentiable inside, and 0 at both ends.'
+        - id: b
+          correct: false
+          trap: interval-ends
+          content: [{type: paragraph, text: 'No: \(f\) is not differentiable at \(x = -2\) or \(x = 2\).'}]
+          feedback: 'Differentiability is needed only inside the interval. At the ends continuity is enough.'
+        - id: c
+          correct: false
+          trap: interval-ends
+          content: [{type: paragraph, text: 'Yes, and \(f''(c) = 0\) at \(c = -2\) and at \(c = 2\).'}]
+          feedback: 'At the ends the tangent is vertical and \(f''\) has no value. \(c\) is inside the interval.'
+        - id: d
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'No: \(f\) is not continuous at \(x = -2\) or \(x = 2\).'}]
+          feedback: '\(f(x)\) goes to 0 from inside the interval, which is \(f(\pm 2)\).'
+    explanation:
+      - type: paragraph
+        text: 'The vertical tangents are at the ends, where only continuity is asked. \(f''(x) = \frac{-x}{\sqrt{4 - x^{2}}}\) is zero at 0.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = x\) for \(0 \le x < 1\), and \(f(1) = 0\). Then \(f(0) = f(1) = 0\), but \(f''(x) = 1\) for every \(x\) in \((0, 1)\).'
+      - type: paragraph
+        text: 'Why does this not contradict Rolle''s theorem?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: '\(f\) is not continuous on \([0, 1]\).'}]
+          feedback: 'As \(x\) goes to 1 from the left, \(f(x)\) goes to 1, but \(f(1) = 0\).'
+        - id: b
+          correct: false
+          trap: interval-ends
+          content: [{type: paragraph, text: '\(f\) is not differentiable on \((0, 1)\).'}]
+          feedback: 'Inside the interval \(f(x) = x\), which is differentiable. The break is at the end.'
+        - id: c
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: '\(f(0)\) and \(f(1)\) are not equal.'}]
+          feedback: 'Both are 0, so this condition holds.'
+        - id: d
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'The theorem only promises a point where the slope is 0 or 1.'}]
+          feedback: 'Rolle''s theorem promises slope 0, when its conditions hold.'
+    explanation:
+      - type: paragraph
+        text: 'Continuity is needed on the closed interval, ends included. A single jump at one end is enough to lose the theorem.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = x^{2}\) for \(0 \le x \le 2\), and \(f(x) = 6 - x\) for \(2 < x \le 4\).'
+      - type: paragraph
+        text: 'Which statement is true about the numbers \(c\) in \((0, 4)\) with \(f''(c) = \frac{f(4) - f(0)}{4}\)?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'There is one, though the Mean Value Theorem does not guarantee it.'}]
+          feedback: '\(f\) has a corner at 2, yet \(f''(x) = 2x\) equals \(\frac{1}{2}\) at \(x = \frac{1}{4}\).'
+        - id: b
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'There is none, because \(f\) is not differentiable at \(x = 2\).'}]
+          feedback: 'A failed condition only removes the guarantee. Such a number can still exist, and here one does.'
+        - id: c
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'There are infinitely many, since \(f''\) goes from above \(\frac{1}{2}\) to below it.'}]
+          feedback: '\(f''\) jumps from 4 to \(-1\) at the corner. It takes the value \(\frac{1}{2}\) only once.'
+        - id: d
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'There are two, one on each side of the corner.'}]
+          feedback: 'On the right side the slope is \(-1\) everywhere, never \(\frac{1}{2}\).'
+    explanation:
+      - type: paragraph
+        text: 'The average rate is \(\frac{2 - 0}{4} = \frac{1}{2}\). On \((0, 2)\), \(2x = \frac{1}{2}\) at \(x = \frac{1}{4}\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s14'}
+  - id: bc-u5-mvt-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 150
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'Let \(f(x) = x^{3}\) for \(x \le 1\), and \(f(x) = ax + b\) for \(x > 1\). The constants \(a\) and \(b\) are chosen so that the Mean Value Theorem applies to \(f\) on \([0, 2]\).'
+      - type: paragraph
+        text: 'What is \(f(2)\)?'
+    answer:
+      kind: numeric
+      accept: ['4']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '8', trap: conditions-not-checked, feedback: 'This uses \(x^{3}\) at 2. For \(x > 1\) the rule is \(ax + b\).'}
+        - {value: '-2', feedback: 'This is \(b\). The question asks for \(f(2) = 2a + b\).'}
+        - {value: '3', feedback: 'This is \(a\). The question asks for \(f(2) = 2a + b\).'}
+    explanation:
+      - type: paragraph
+        text: 'Differentiable at 1 gives \(a = 3\), and continuous at 1 gives \(3 + b = 1\), so \(b = -2\). Then \(f(2) = 4\).'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s15'}
+  - id: bc-u5-mvt-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: paragraph
+        text: 'A function \(g\) is continuous on \([1, 9]\). Nothing is known about its derivative.'
+      - type: table
+        columns: ['\(x\)', '\(g(x)\)']
+        rows:
+          - ['1', '7']
+          - ['5', '2']
+          - ['9', '10']
+      - type: paragraph
+        text: 'Which conclusion is guaranteed?'
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: 'The graph of \(g\) reaches the height 4 somewhere between \(x = 1\) and \(x = 5\).'}]
+          feedback: '\(g\) is continuous and 4 lies between 7 and 2, so the Intermediate Value Theorem applies.'
+        - id: b
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'The slope of \(g\) equals 2 somewhere between \(x = 5\) and \(x = 9\).'}]
+          feedback: '2 is the average rate of change, but \(g\) may have no derivative. The Mean Value Theorem cannot be used.'
+        - id: c
+          correct: false
+          trap: conditions-not-checked
+          content: [{type: paragraph, text: 'The graph of \(g\) has a horizontal tangent somewhere between \(x = 1\) and \(x = 9\).'}]
+          feedback: '\(g\) falls and rises, but it may turn at a corner, where there is no tangent.'
+        - id: d
+          correct: false
+          trap: wrong-theorem
+          content: [{type: paragraph, text: 'The graph of \(g\) reaches the height 12 somewhere between \(x = 5\) and \(x = 9\).'}]
+          feedback: '12 is not between 2 and 10. The theorem promises only values between those at the ends.'
+    explanation:
+      - type: paragraph
+        text: 'Only continuity is given. That is enough for a value of \(g\) between two known values, and for nothing about a slope.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}
+  - id: bc-u5-mvt-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags: {lo: [], code: null}
+    passage: null
+    stem:
+      - type: figure
+        src: figures/secant-wave.svg
+        sha256: 6874d953f0789aa233e77e0087286bdcd47e22719d4a54b7579d9913096fd6d2
+        alt: Graph of f with the straight line through its two end points.
+        long_description: The graph of f rises from (0, 0) to (6, 6) and is drawn with the straight line through those two points. The graph is above the line between x = 0 and x = 2, below it between x = 2 and x = 4, and above it between x = 4 and x = 6, bulging once on each of the three stretches.
+        caption: The graph of f and the secant line through its end points.
+      - type: paragraph
+        text: 'The function \(f\) is differentiable, and its graph is shown for \(0 \le x \le 6\) with the line through its end points.'
+      - type: paragraph
+        text: 'For how many values of \(c\) in \((0, 6)\) is the tangent line at \(x = c\) parallel to that line?'
+    answer:
+      kind: numeric
+      accept: ['3']
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+        - {value: '2', trap: wrong-theorem, feedback: 'These are the points where the graph crosses the line. A parallel tangent has the same slope, not the same point.'}
+        - {value: '0', trap: wrong-theorem, feedback: 'These would be horizontal tangents. The line has slope 1, not 0.'}
+    explanation:
+      - type: paragraph
+        text: 'Slide the line while keeping its direction: it touches the graph once on each of the three bulges. The Mean Value Theorem promises at least one such point.'
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: machine, hook: 'bc._u5_mvt:s17'}
+  - id: bc-u5-mvt-s18
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The function \(f\) is differentiable for all \(x\), \(f(2) = 3\), and \(f(7) = 13\).
+    - type: paragraph
+      text: The Mean Value Theorem guarantees a number \(c\) in \((2, 7)\) with \(f'(c) = k\). What is \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '10'
+        feedback: This is the change in \(f\). Divide it by the length of the interval.
+      - value: '0.5'
+        feedback: This divides the change in \(x\) by the change in \(f\).
+      - value: 16/9
+        feedback: This divides the sum of the values by the sum of the ends. Both are differences.
+    explanation:
+    - type: paragraph
+      text: 'The guaranteed value of \(f''\) is the average rate of change: \(\frac{13 - 3}{7 - 2} = 2\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._u5_mvt:s18

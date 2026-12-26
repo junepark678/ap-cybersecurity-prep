@@ -1,0 +1,89 @@
+{
+ "items": {
+  "bc-u5-graph-connections-s01": {
+   "hash": "8e2599ff3cbcd42122bdf56895604e332853830b873a3c656e347fb621f32f51",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s02": {
+   "hash": "a5aa7d92b84be661c88592187a37859c6304127013be2cb6eddedc309eda0725",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s03": {
+   "hash": "54b137e05858efb6fd82f71389ff81a1f892dd7713e7245da081b34a16401bd6",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s04": {
+   "hash": "02e99caa0aab4fff68b0ae1f6644f08b8b40ea7d8f1e5e740e7f7f700ff97c2c",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s05": {
+   "hash": "fbf3d739e5bc469e9b0595a38d1de7a1ec1384cb5687a750d0ff902e6e18429c",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s06": {
+   "hash": "e588fd84416b9edfc16341900f19b90f615ec7c8fd306056a810b7773cf05b00",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s07": {
+   "hash": "70e2727562adcb30247cc8542419aca8d8e6fc451fc27e2a61523832b92f1a0e",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s08": {
+   "hash": "290b7ad3331eeb5ecd1633754b07209c64aa328f268eef6cc248b9012b956eca",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s09": {
+   "hash": "590a828f016f2540aa249ad7a2d976354e902e65e1c76ce6304b75691a58b6d7",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s10": {
+   "hash": "e4d65894cb90b916914192d609587ee28f0aa391333133ee9fd78843f22b7fc8",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s11": {
+   "hash": "2d334aaaf66353ff861251418b3d6c7b330acd0795bf25ae1e2f46456d9a47bd",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s12": {
+   "hash": "d81a61aea6c111796eb95c0cf0881189eaf5fffcfb69bae6e71e00804bdb415a",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s13": {
+   "hash": "d32133b2ec2831de303381b82446ff2776292e15a5d266c76a91a3eeebb32835",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s14": {
+   "hash": "0824e0e6f0ec7a709edc9e2fb0fc30627df784058add206fae2d24c33e1e9783",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s15": {
+   "hash": "4d00eca25b6d60fc766e16669b01374bd08ab383f2cacedf9ff155cdb3d17a0a",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s16": {
+   "hash": "4d4d6d5f5da6cae0f473e9bedcad04a4a32297592c90b7811e0a6e22bac5f31e",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s17": {
+   "hash": "c0c95951d4470fe0209c5416d9aa98b19833e18a63741f663ee41a5abec24060",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s18": {
+   "hash": "0a70e1b91e874dbb79eac1b3c1bd9f6a8d6a54197eb731cbb191d2a59326fa81",
+   "rev": 1
+  },
+  "bc-u5-graph-connections-s19": {
+   "hash": "4ea698f65b93a5f9c08d7c6d44a47ab531f03d8734ee0b68404d69bc7ab6fc69",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u5-graph-connections",
+ "templates": {
+  "t1": {
+   "count": 37,
+   "digest": "e75e11435c6c9d7de3f7655913e7a540872887abb4531557ca5595f9b396b41e",
+   "version": 1
+  }
+ }
+}

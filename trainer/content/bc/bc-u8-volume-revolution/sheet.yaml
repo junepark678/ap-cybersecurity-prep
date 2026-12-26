@@ -1,0 +1,66 @@
+schema_version: 1
+skill: bc-u8-volume-revolution
+rev: 1
+title: Volumes of revolution
+minutes: 5
+key_idea:
+  - type: paragraph
+    text: 'First find the axis of revolution, and cut across it. A horizontal axis means integrating in \(x\), a vertical axis in \(y\), with every graph written as \(x\) in terms of \(y\).'
+  - type: paragraph
+    text: 'Each cut is a disk or a washer. A radius is the distance from the axis to a boundary of the region. The volume is \(\pi \int (R^{2} - r^{2})\), where \(R\) reaches the boundary farther from the axis and \(r\) the nearer one, and \(r = 0\) if the region lies against the axis along its whole length.'
+worked:
+  - prompt:
+      - type: paragraph
+        text: 'The region enclosed by \(y = 3x\) and \(y = x^{2} + 2\) is revolved about the \(x\)-axis. What is the volume?'
+      - type: paragraph
+        text: '1. \(\frac{\pi}{30}\)'
+      - type: paragraph
+        text: '2. \(\frac{\pi}{6}\)'
+      - type: paragraph
+        text: '3. \(\frac{22\pi}{15}\)'
+      - type: paragraph
+        text: '4. \(21\pi\)'
+    steps:
+      - do: [{type: paragraph, text: 'The graphs meet at \(x = 1\) and \(x = 2\). The axis is horizontal, so integrate in \(x\).'}]
+        why: 'The limits are x-values of the meeting points.'
+      - do: [{type: paragraph, text: 'Between them the line is farther from the axis: \(R = 3x\) and \(r = x^{2} + 2\).'}]
+        why: 'Test \(x = 1.5\): the heights are 4.5 and 4.25.'
+      - do: [{type: paragraph, text: '\(\pi \int_{1}^{2} \left(9x^{2} - \left(x^{2} + 2\right)^{2}\right)\,dx = \frac{22\pi}{15}\): choice 3.'}]
+        why: 'Each radius is squared before subtracting.'
+      - do: [{type: paragraph, text: 'Choice 1 squares \(3x - x^{2} - 2\), choice 2 is \(\pi\) times the area, and choice 4 forgets the hole.'}]
+        why: 'These are the three usual slips.'
+    answer: [{type: paragraph, text: '\(\frac{22\pi}{15}\)'}]
+  - prompt:
+      - type: paragraph
+        text: 'The region in the first quadrant bounded by \(y = x^{2}\), \(y = 4\) and the \(y\)-axis is revolved about the line \(y = 6\). Which integral gives the volume?'
+      - type: paragraph
+        text: '1. \(\pi \int_{0}^{2} \left(\left(6 - x^{2}\right)^{2} - 4\right)\,dx\)'
+      - type: paragraph
+        text: '2. \(\pi \int_{0}^{2} \left(\left(6 + x^{2}\right)^{2} - 100\right)\,dx\)'
+      - type: paragraph
+        text: '3. \(\pi \int_{0}^{2} \left(4 - x^{2}\right)^{2}\,dx\)'
+      - type: paragraph
+        text: '4. \(\pi \int_{0}^{4} \left(\left(6 - x^{2}\right)^{2} - 4\right)\,dx\)'
+    steps:
+      - do: [{type: paragraph, text: 'The axis \(y = 6\) is above the region, so integrate in \(x\) from 0 to 2.'}]
+        why: 'The curve reaches height 4 at \(x = 2\). This rules out choice 4, which uses a y-value as a limit.'
+      - do: [{type: paragraph, text: 'The distance from the axis down to the curve is \(6 - x^{2}\), and down to the line \(y = 4\) it is 2.'}]
+        why: 'A distance is the upper value less the lower one. This rules out choice 2, which adds.'
+      - do: [{type: paragraph, text: 'The curve is farther from the axis, so \(R = 6 - x^{2}\) and \(r = 2\): choice 1.'}]
+        why: 'Choice 3 squares the gap between the curve and the line, which makes the line the axis.'
+    answer: [{type: paragraph, text: '\(\pi \int_{0}^{2} \left(\left(6 - x^{2}\right)^{2} - 4\right)\,dx\)'}]
+traps:
+  - id: radius-not-squared
+    wrong: 'Integrate the radius, or \(2\pi r\), or the area of the region.'
+    right: 'A cross section is a disk: integrate \(\pi r^{2}\), squaring inside the integral.'
+  - id: washer-difference
+    wrong: 'Square the gap: \(\pi (R - r)^{2}\). Or drop the hole.'
+    right: 'Subtract the hole from the disk: \(\pi R^{2} - \pi r^{2}\).'
+  - id: radius-from-axis
+    wrong: 'Measure the radius from a coordinate axis when the axis of revolution is another line.'
+    right: 'A radius is the distance from that line. For \(y = -1\) it is \(f(x) + 1\); for \(y = 6\), \(6 - f(x)\).'
+  - id: wrong-variable
+    wrong: 'Put x-values as limits with \(dy\), or heights as radii about a vertical axis.'
+    right: 'The variable runs along the axis. Limits, radii and \(d\) all use it.'
+checks: [bc-u8-volume-revolution-s05, bc-u8-volume-revolution-s03, bc-u8-volume-revolution-s01]
+see_also: []

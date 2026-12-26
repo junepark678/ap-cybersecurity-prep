@@ -1,0 +1,374 @@
+schema_version: 1
+skill: bc-u8-area
+items:
+- id: bc-u8-area-s01
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the area of the region bounded by the graph of \(y = 9 - x^{2}\) and the \(x\)-axis?
+  answer:
+    kind: numeric
+    accept:
+    - '36'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '18'
+      trap: wrong-region
+      feedback: This is the half with \(x \ge 0\). The graph meets the axis at \(-3\) and at \(3\).
+    - value: '54'
+      feedback: This is the integral of 9 alone. Subtract the integral of \(x^{2}\).
+  explanation:
+  - type: paragraph
+    text: The graph meets the axis at \(x = \pm 3\), so the area is \(\int_{-3}^{3} \left(9 - x^{2}\right)\,dx = 54 - 18 = 36\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s01
+- id: bc-u8-area-s02
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/between.svg
+    sha256: 209777015ad278bba5b4f8bf64c3a09608a6739e8c8aafa357096664670c5751
+    alt: A shaded region between a parabola and a line.
+    long_description: The parabola y = 4x − x² and the line y = x meet at (0, 0) and at (3, 3). The region R lies between them.
+    caption: The region R.
+  - type: paragraph
+    text: Which integral gives the area of the shaded region \(R\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{3} \left(3x - x^{2}\right)\,dx\)
+      feedback: The parabola less the line is \(3x - x^{2}\), from one meeting point to the other.
+    - id: b
+      correct: false
+      trap: curves-swapped
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{3} \left(x^{2} - 3x\right)\,dx\)
+      feedback: This takes the upper graph from the lower one and is negative.
+    - id: c
+      correct: false
+      trap: wrong-region
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{3} \left(4x - x^{2}\right)\,dx\)
+      feedback: This is all the area under the parabola, down to the axis.
+    - id: d
+      correct: false
+      trap: wrong-region
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{4} \left(3x - x^{2}\right)\,dx\)
+      feedback: The region ends where the graphs meet, at \(x = 3\).
+  explanation:
+  - type: paragraph
+    text: The area is the integral of the upper graph less the lower graph between the points where they meet.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s02
+- id: bc-u8-area-s03
+  rev: 1
+  difficulty: easy
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/twice.svg
+    sha256: d1357e4677dc45457284e5a20ef76802775723d7a5017dff689818aefe2db02d
+    alt: A shaded region between a parabola and a line.
+    long_description: The parabola y = x² and the line y = x + 2 cross at (−1, 1) and at (2, 4). The region R lies between them.
+    caption: The region R.
+  - type: paragraph
+    text: What is the area of the shaded region \(R\)?
+  answer:
+    kind: numeric
+    accept:
+    - '4.5'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '7.5'
+      trap: wrong-region
+      feedback: This is the area under the line. Subtract the area under the parabola.
+    - value: '3'
+      trap: wrong-region
+      feedback: This is the area under the parabola. The region lies between it and the line.
+    - value: '-4.5'
+      trap: curves-swapped
+      feedback: 'An area is positive: subtract the lower graph from the upper one.'
+  explanation:
+  - type: paragraph
+    text: The graphs cross at \(x = -1\) and \(x = 2\), so the area is \(\int_{-1}^{2} \left(x + 2 - x^{2}\right)\,dx = 4.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s03
+- id: bc-u8-area-s04
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which integral gives the area of the region enclosed by the graph of \(x = y^{2}\) and the line \(x = 4\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\int_{-2}^{2} \left(4 - y^{2}\right)\,dy\)
+      feedback: In \(y\), the line is on the right and the curve on the left, from \(y = -2\) to \(y = 2\).
+    - id: b
+      correct: false
+      trap: wrong-region
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{4} \sqrt{x}\,dx\)
+      feedback: This is only the half above the \(x\)-axis.
+    - id: c
+      correct: false
+      trap: wrong-variable
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{4} \left(4 - y^{2}\right)\,dy\)
+      feedback: These limits are values of \(x\). The integral is in \(y\).
+    - id: d
+      correct: false
+      trap: curves-swapped
+      content:
+      - type: paragraph
+        text: \(\int_{-2}^{2} \left(y^{2} - 4\right)\,dy\)
+      feedback: This takes the right graph from the left one and is negative.
+  explanation:
+  - type: paragraph
+    text: The curve and the line meet where \(y^{2} = 4\). Each horizontal strip runs from \(x = y^{2}\) to \(x = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s04
+- id: bc-u8-area-s05
+  rev: 1
+  difficulty: medium
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The graphs of the continuous functions \(f\) and \(g\) cross several times for \(0 \le x \le 6\). Which gives the total area between them on this interval?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{6} \left|f(x) - g(x)\right|\,dx\)
+      feedback: The absolute value counts each part as positive, whichever graph is on top.
+    - id: b
+      correct: false
+      trap: no-split
+      content:
+      - type: paragraph
+        text: \(\left|\int_{0}^{6} \left(f(x) - g(x)\right)\,dx\right|\)
+      feedback: Parts with opposite signs cancel inside the integral before the absolute value acts.
+    - id: c
+      correct: false
+      trap: no-split
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{6} \left(f(x) - g(x)\right)\,dx\)
+      feedback: Where \(g\) is above \(f\) this counts the area as negative.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\int_{0}^{6} \left(\left|f(x)\right| - \left|g(x)\right|\right)\,dx\)
+      feedback: This compares the distances of the two graphs from the axis, not from each other.
+  explanation:
+  - type: paragraph
+    text: The height of a vertical strip between the graphs is \(\left|f(x) - g(x)\right|\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-area-s06
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the total area of the regions between the graph of \(y = 3x^{2} - 12\) and the \(x\)-axis for \(0 \le x \le 3\)?
+  answer:
+    kind: numeric
+    accept:
+    - '23'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '9'
+      trap: no-split
+      feedback: This is the size of \(\int_{0}^{3} y\,dx\). The graph changes sides at \(x = 2\), so split there.
+    - value: '16'
+      trap: wrong-region
+      feedback: This is only the part below the axis.
+    - value: '-9'
+      trap: no-split
+      feedback: This is the integral with signs. An area is positive.
+  explanation:
+  - type: paragraph
+    text: Below the axis, \(\int_{0}^{2} \left(12 - 3x^{2}\right)\,dx = 16\). Above it, \(\int_{2}^{3} \left(3x^{2} - 12\right)\,dx = 7\). The total is 23.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s06
+- id: bc-u8-area-s07
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The line \(x = h\) cuts the region under the graph of \(y = \frac{1}{x}\), above the \(x\)-axis, for \(1 \le x \le 16\) into two parts of equal area. What is \(h\)?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '8.5'
+      feedback: This is the middle of the interval. The graph is higher on the left.
+    - value: '8'
+      feedback: 'This halves 16. Halve the area: \(\ln h = \frac{1}{2}\ln 16\).'
+  explanation:
+  - type: paragraph
+    text: \(\int_{1}^{h} \frac{1}{x}\,dx = \ln h\), and this is half of \(\ln 16\), so \(h = \sqrt{16} = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s07
+- id: bc-u8-area-s08
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A continuous function \(f\) satisfies \(\int_{0}^{5} f(x)\,dx = 2\) and \(\int_{0}^{5} \left|f(x)\right|\,dx = 10\). What is the total area between the graph of \(f\) and the \(x\)-axis where the graph is below the axis?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6'
+      trap: wrong-region
+      feedback: This is the area above the axis.
+    - value: '8'
+      feedback: This is the difference of the two integrals, which is twice the area below.
+    - value: '12'
+      feedback: This is the sum of the two integrals, which is twice the area above.
+  explanation:
+  - type: paragraph
+    text: With \(A\) above and \(B\) below, \(A - B = 2\) and \(A + B = 10\), so \(B = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s08
+- id: bc-u8-area-s09
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the total area of the regions enclosed by the graph of \(y = x^{3} - 4x\) and the \(x\)-axis?
+  answer:
+    kind: numeric
+    accept:
+    - '8'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '0'
+      trap: no-split
+      feedback: This adds the two parts with their signs. Both areas count as positive.
+    - value: '4'
+      trap: wrong-region
+      feedback: This is one of the two regions.
+  explanation:
+  - type: paragraph
+    text: The graph meets the axis at \(-2\), \(0\) and \(2\). Each of the two regions has area \(\int_{0}^{2} \left(4x - x^{3}\right)\,dx = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s09

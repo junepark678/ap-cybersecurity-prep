@@ -1,0 +1,50 @@
+{
+ "items": {
+  "bc-u8-volume-revolution-s01": {
+   "hash": "7c734363072f0b236b7dc7641eb4e2fc73c152570953a6b961b8a880b445fd61",
+   "rev": 1
+  },
+  "bc-u8-volume-revolution-s02": {
+   "hash": "bc79ac5e42d4afbab8864d2a54e86252d06b79c16387d667fda92bd10fa40558",
+   "rev": 1
+  },
+  "bc-u8-volume-revolution-s03": {
+   "hash": "d267da3e8dd96f45b30598c58a016a211cb36188ab12ab6aa0b7e08fdf3ebf05",
+   "rev": 1
+  },
+  "bc-u8-volume-revolution-s04": {
+   "hash": "ad980ef1c4da8774aa48eb65a97e608b5f899f9480ec69f6605c58a6e6b8d9da",
+   "rev": 1
+  },
+  "bc-u8-volume-revolution-s05": {
+   "hash": "62b7d34c0aa901ab4ccf3452b2ff68d7a021618f16a6f01d11c1f3c6c40973ad",
+   "rev": 1
+  },
+  "bc-u8-volume-revolution-s06": {
+   "hash": "6c9a782754563bd79227081989ab2f66a2148e675b11cc65945a52dc0087816d",
+   "rev": 1
+  },
+  "bc-u8-volume-revolution-s07": {
+   "hash": "d0b9f91b59e48af915f3809a826bd867ed0880b13ec5b9b27ac0587f7f52232e",
+   "rev": 1
+  },
+  "bc-u8-volume-revolution-s08": {
+   "hash": "6c03f970e863732f5f681ed815c54fec1440d4f2c777b275dd8a750b82b441c2",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u8-volume-revolution",
+ "templates": {
+  "t1": {
+   "count": 120,
+   "digest": "6dbe2e713e26ba24d8035fb69de7d01e92fd0d4cea102f66ce8ff1d10d6a3d21",
+   "version": 1
+  },
+  "t2": {
+   "count": 120,
+   "digest": "c26c34b436e3c109ea2d87d8700a565ecf6baa46971532126861386f0af1d8ae",
+   "version": 1
+  }
+ }
+}

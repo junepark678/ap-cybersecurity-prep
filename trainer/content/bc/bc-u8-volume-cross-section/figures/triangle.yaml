@@ -1,0 +1,39 @@
+schema_version: 1
+id: triangle
+kind: region
+title: Region under a line
+window:
+  x:
+  - -1
+  - 8
+  y:
+  - -1
+  - 4
+grid:
+  step: 1
+curves:
+- id: f
+  expr: 2-x/3
+  domain:
+  - -0.5
+  - 7
+  label:
+    text: y = 2 − x/3
+    x: '2.4'
+    y: '1.8'
+    anchor: start
+- id: z
+  expr: '0'
+  domain:
+  - -0.5
+  - 7.5
+  label:
+    text: y = 0
+    x: '6.4'
+    y: '0.3'
+    anchor: start
+region:
+  upper: f
+  lower: z
+  from: 0
+  to: 6

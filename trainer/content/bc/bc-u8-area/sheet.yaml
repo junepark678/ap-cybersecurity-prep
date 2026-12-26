@@ -1,0 +1,70 @@
+schema_version: 1
+skill: bc-u8-area
+rev: 1
+title: Area between curves
+minutes: 4
+key_idea:
+- type: paragraph
+  text: The area between two graphs is the integral of the upper one less the lower one, or of the right one less the left one in \(y\).
+- type: paragraph
+  text: 'Find where they meet, and see which is on top in each part: if they change places, integrate each part by itself. Use \(y\) when the horizontal strips are simpler.'
+worked:
+- prompt:
+  - type: paragraph
+    text: What is the area of the region enclosed by \(y = x\) and \(y = x^{2}\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{6}\)
+  - type: paragraph
+    text: 2. \(\frac{1}{2}\)
+  - type: paragraph
+    text: 3. \(\frac{1}{3}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The graphs meet at 0 and 1, and the line is on top.
+    why: So the integrand is \(x - x^{2}\), not one graph alone, which would give choice 2 or 3.
+  - do:
+    - type: paragraph
+      text: \(\int_{0}^{1} \left(x - x^{2}\right)\,dx = \frac{1}{2} - \frac{1}{3}\).
+    why: That is choice 1.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: \(\frac{1}{6}\).'
+- prompt:
+  - type: paragraph
+    text: What is the area between \(y = x\) and the \(x\)-axis for \(-1 \le x \le 1\)?
+  - type: paragraph
+    text: 1. 0
+  - type: paragraph
+    text: 2. 1
+  - type: paragraph
+    text: 3. 2
+  steps:
+  - do:
+    - type: paragraph
+      text: The line is below the axis for \(x < 0\) and above it for \(x > 0\).
+    why: Choice 1 is the integral with signs, where the parts cancel.
+  - do:
+    - type: paragraph
+      text: Each part is a triangle of area \(\frac{1}{2}\).
+    why: The total is 1, choice 2. Choice 3 forgets the half in the area of a triangle.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: 1.'
+traps:
+- id: curves-swapped
+  wrong: Subtracting the upper graph from the lower one.
+  right: 'An area is positive: upper less lower, or right less left.'
+- id: no-split
+  wrong: Integrating across a crossing in one piece.
+  right: Split at each crossing and add the sizes.
+- id: wrong-variable
+  wrong: Using values of x as the limits of an integral in y.
+  right: The limits belong to the variable of integration.
+- id: wrong-region
+  wrong: Taking the area under one graph, or past the meeting points.
+  right: Read which graphs and lines bound the region.
+checks:
+- bc-u8-area-s01
+- bc-u8-area-s06
+see_also: []

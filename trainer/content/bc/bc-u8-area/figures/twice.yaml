@@ -1,0 +1,39 @@
+schema_version: 1
+id: twice
+kind: region
+title: Region R between two graphs
+window:
+  x:
+  - -3
+  - 4
+  y:
+  - -1
+  - 6
+grid:
+  step: 1
+curves:
+- id: f
+  expr: x+2
+  domain:
+  - -2.5
+  - 3.5
+  label:
+    text: y = x + 2
+    x: '2.4'
+    y: '3.9'
+    anchor: start
+- id: g
+  expr: x^2
+  domain:
+  - -2.4
+  - 2.4
+  label:
+    text: y = x²
+    x: '-1.7'
+    y: '5.3'
+    anchor: start
+region:
+  upper: f
+  lower: g
+  from: -1
+  to: 2

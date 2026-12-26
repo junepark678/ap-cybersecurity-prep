@@ -1,0 +1,83 @@
+schema_version: 1
+skill: bc-u5-implicit-behavior
+rev: 1
+title: Behavior of implicitly defined curves
+minutes: 4
+key_idea:
+- type: paragraph
+  text: Differentiate both sides, treating \(y\) as a function of \(x\), and solve for \(\frac{dy}{dx}\).
+- type: paragraph
+  text: 'Numerator zero: horizontal tangent. Denominator zero: vertical tangent. Its sign: rising or falling. Always check that the point is on the curve. For concavity differentiate again; at a point where \(\frac{dy}{dx} = 0\), the terms with \(\frac{dy}{dx}\) drop out.'
+worked:
+- prompt:
+  - type: paragraph
+    text: Where does \(x^{2} + 4y^{2} = 16\) have a horizontal tangent?
+  - type: paragraph
+    text: 1. \((4, 0)\) and \((-4, 0)\)
+  - type: paragraph
+    text: 2. \((0, 2)\) and \((0, -2)\)
+  - type: paragraph
+    text: 3. \((2, 0)\) and \((-2, 0)\)
+  - type: paragraph
+    text: 4. \((0, 4)\) and \((0, -4)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{dy}{dx} = -\frac{x}{4y}\).
+    why: It is 0 where \(x = 0\).
+  - do:
+    - type: paragraph
+      text: 'Put \(x = 0\) into the curve: \(y = \pm 2\).'
+    why: Choice 2. Choice 4 forgets the 4 in front of \(y^{2}\).
+  - do:
+    - type: paragraph
+      text: Choices 1 and 3 have \(y = 0\).
+    why: There the tangent is vertical, and choice 3 is not even on the curve.
+  answer:
+  - type: paragraph
+    text: Choice 2.
+- prompt:
+  - type: paragraph
+    text: A curve has \(\frac{dy}{dx} = x - y\). At \((1, 1)\), which is true?
+  - type: paragraph
+    text: 1. \(y\) has a relative maximum.
+  - type: paragraph
+    text: 2. \(y\) has a relative minimum.
+  - type: paragraph
+    text: 3. The curve is rising.
+  - type: paragraph
+    text: 4. The tangent is vertical.
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{dy}{dx} = 0\) at the point.
+    why: Choices 3 and 4 are wrong.
+  - do:
+    - type: paragraph
+      text: \(\frac{d^{2}y}{dx^{2}} = 1 - \frac{dy}{dx} = 1\).
+    why: 'Positive: concave up.'
+  - do:
+    - type: paragraph
+      text: Level and concave up.
+    why: A relative minimum, not a maximum.
+  answer:
+  - type: paragraph
+    text: Choice 2.
+traps:
+- id: slope-sign
+  wrong: Losing a sign when solving for dy/dx.
+  right: Keep the minus when a term changes sides.
+- id: dy-dx-flipped
+  wrong: Exchanging horizontal and vertical tangents.
+  right: 'Horizontal: the top of dy/dx is zero.'
+- id: point-on-curve
+  wrong: Keeping a value that gives no point of the curve.
+  right: Put it back into the equation.
+- id: second-sign
+  wrong: Turning the sign of the second derivative around.
+  right: Positive bends up, negative bends down.
+checks:
+- bc-u5-implicit-behavior-s07
+- bc-u5-implicit-behavior-s08
+- bc-u5-implicit-behavior-s09
+see_also: []

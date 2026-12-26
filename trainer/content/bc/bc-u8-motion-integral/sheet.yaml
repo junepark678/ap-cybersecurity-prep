@@ -1,0 +1,74 @@
+schema_version: 1
+skill: bc-u8-motion-integral
+rev: 1
+title: Motion on a line with integrals
+minutes: 4
+key_idea:
+- type: paragraph
+  text: The integral of velocity is the change in position, and the integral of speed, \(\left|v(t)\right|\), is the distance traveled.
+- type: paragraph
+  text: Add the starting position to get a position. Split the integral where the velocity changes sign for a distance, and check turns and ends for a farthest point.
+worked:
+- prompt:
+  - type: paragraph
+    text: A particle has \(v(t) = 4 - 2t\). What is the distance it travels from \(t = 0\) to \(t = 3\)?
+  - type: paragraph
+    text: 1. 3
+  - type: paragraph
+    text: 2. 5
+  - type: paragraph
+    text: 3. 4
+  steps:
+  - do:
+    - type: paragraph
+      text: The velocity is 0 at \(t = 2\), where the particle turns.
+    why: Choice 1 integrates across the turn.
+  - do:
+    - type: paragraph
+      text: The parts are \(\int_{0}^{2} v = 4\) and \(\int_{2}^{3} v = -1\).
+    why: Choice 3 takes the first part only.
+  - do:
+    - type: paragraph
+      text: 'Add their sizes: \(4 + 1 = 5\).'
+    why: That is choice 2.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: 5.'
+- prompt:
+  - type: paragraph
+    text: A particle has \(v(t) = 2t\) and \(x(1) = 7\). What is \(x(3)\)?
+  - type: paragraph
+    text: 1. 8
+  - type: paragraph
+    text: 2. 16
+  - type: paragraph
+    text: 3. 15
+  steps:
+  - do:
+    - type: paragraph
+      text: The change from 1 to 3 is \(t^{2}\) from 1 to 3, which is 8.
+    why: Choice 1 stops here.
+  - do:
+    - type: paragraph
+      text: 'Add the position at \(t = 1\): \(7 + 8 = 15\).'
+    why: Choice 3, not 16, which drops the lower limit.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: 15.'
+traps:
+- id: distance-for-displacement
+  wrong: Giving the displacement for the distance, or the reverse.
+  right: Distance counts every part as positive.
+- id: initial-position
+  wrong: Leaving out the known position.
+  right: Position is the known position plus the change.
+- id: turn-missed
+  wrong: Not splitting or checking where the velocity changes sign.
+  right: Find the zeros of the velocity first.
+- id: average-confused
+  wrong: Mixing average velocity, average speed and a total.
+  right: An average divides by the time, and speed uses the absolute value.
+checks:
+- bc-u8-motion-integral-s01
+- bc-u8-motion-integral-s08
+see_also: []

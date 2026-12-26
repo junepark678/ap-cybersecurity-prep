@@ -1,0 +1,11 @@
+schema_version: 1
+id: derivative-bends
+kind: derivative-graph
+title: Graph of the derivative of f
+window: {x: [-3, 6], y: [-3, 3]}
+grid: {step: 1}
+describe: vertices
+curves:
+  - id: d
+    data: [[-3, -2], [-1, 2], [0, 0], [1, 2], [2, 2], [4, -2], [6, -1]]
+    label: {text: 'y = f′(x)', x: 4, y: '1.4', anchor: start}

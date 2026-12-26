@@ -36,7 +36,7 @@ GRAPH_LETTERS = "ABCD"
 # The inputs each kind takes besides the common ones: an input of another kind is refused (a
 # `field` on a graph, a `polar` on a region), so a figure carries only what its kind draws.
 COMMON_KEYS = frozenset({"schema_version", "id", "kind", "title", "window", "grid", "label_every"})
-COMMON_KEYS |= {"scale", "describe"}
+COMMON_KEYS |= {"scale", "describe", "x_title"}
 KIND_KEYS = {
     "function-graph": frozenset({"curves", "points"}),
     "derivative-graph": frozenset({"curves", "points"}),
@@ -640,7 +640,8 @@ def _grid(add: Any, frame: _Frame, step: float, spec: dict[str, Any], kind: str)
                 )
         add(
             f'<text x="{_text(frame.left + frame.width / 2)}" '
-            f'y="{_text(frame.top + frame.height + 33)}" font-style="italic">x</text>'
+            f'y="{_text(frame.top + frame.height + 33)}" font-style="italic">'
+            f'{_escape(spec.get("x_title", "x"))}</text>'
         )
         add(
             f'<text x="{_text(frame.left - 34)}" y="{_text(frame.top + frame.height / 2)}" '
