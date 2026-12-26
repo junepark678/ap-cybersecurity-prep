@@ -277,68 +277,54 @@ items:
   - id: sat-m-pda-07-s14
     rev: 1
     difficulty: easy
-    est_seconds: 40
+    est_seconds: 70
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A hockey team picks 150 of its 1,100 season-ticket holders at random and asks them about snack prices.
+      text: 'A town asked 800 of its adults which of three uses they would most like for an empty lot: 352 named a garden, 248 a skate park and 200 parking. A poster says that most of those asked named a garden.'
     - type: paragraph
-      text: To which group can the results most reasonably be applied?
+      text: How many more of the 800 would have had to name a garden for the poster to be right?
     answer:
-      kind: choice
-      order: shuffle
-      options:
-      - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: All 1,100 of the team's season-ticket holders
-        feedback: Every season-ticket holder could have been picked, and no one else.
-      - id: b
-        correct: false
-        content:
-        - type: paragraph
-          text: Everyone who attends any of the team's games this season
-        trap: overgeneralized
-        feedback: People who buy single tickets had no chance to be picked.
-      - id: c
-        correct: false
-        content:
-        - type: paragraph
-          text: Only the 150 holders who were asked
-        trap: randomness-mixed
-        feedback: Picking at random is done so that the result speaks for the whole list.
-      - id: d
-        correct: false
-        content:
-        - type: paragraph
-          text: Season-ticket holders of all hockey teams
-        trap: overgeneralized
-        feedback: Holders of other teams were not part of the draw.
+      kind: numeric
+      accept:
+      - '49'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '48'
+        feedback: This reaches 400, which is half. Most means more than half, so one more is needed.
+      - value: '104'
+        feedback: This is the lead of the garden over the skate park, which it already has.
+      - value: '448'
+        feedback: This is the number who named one of the other two uses.
     explanation:
     - type: paragraph
-      text: A random sample describes the group it was drawn from.
+      text: 'A garden had the largest share, but most means more than half of 800, so at least 401:'
+    - type: math-display
+      tex: 401 - 352 = 49
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: blind
+      kind: machine
+      hook: sat_math._w_pda_07:s14
   - id: sat-m-pda-07-s15
     rev: 1
     difficulty: easy
-    est_seconds: 50
+    est_seconds: 55
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A music school splits 40 violin students into two groups by drawing names. One group practices in two short sessions a day and the other in one long session. After a month, the two-session group makes fewer mistakes.
+      text: In a trial, chance gave ginger candy to 60 adults aged 18 to 30 before a long car ride and plain candy to 60 others of that age. A smaller share of the ginger group felt sick.
     - type: paragraph
-      text: Which conclusion is best supported?
+      text: Which claim goes beyond what the trial shows?
     answer:
       kind: choice
       order: shuffle
@@ -347,31 +333,31 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: For students like these, two short sessions led to fewer mistakes.
-        feedback: Chance formed the groups, so the difference can be called an effect.
+          text: Ginger candy would ease car sickness in young children too.
+        feedback: No child took part, so the trial says nothing firm about children.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Two short sessions and fewer mistakes are linked, with no cause shown.
+          text: Among people like these, aged 18 to 30, the ginger candy kept some from feeling sick.
         trap: randomness-mixed
-        feedback: The drawing of names evens out other differences, so cause can be claimed.
+        feedback: Chance set who got the ginger, so this is supported for people like those tried.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: All violinists everywhere would do better with two sessions.
-        trap: overgeneralized
-        feedback: Only students of one school took part.
+          text: The gap comes from the ginger candy, not from who tends to get sick.
+        trap: randomness-mixed
+        feedback: Drawing by chance evens out who tends to get sick, so this is supported.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: The long session made the other students forget how to play.
-        feedback: The study compares mistakes; it shows nothing about forgetting.
+          text: On those rides, fewer in the ginger group felt sick than in the other.
+        feedback: This only reports what was seen.
     explanation:
     - type: paragraph
-      text: Random assignment supports a cause for people like those in the study.
+      text: The trial tried the candy on adults of 18 to 30. It says nothing firm about other ages.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -387,7 +373,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A principal wants to learn what the students of a whole high school think about a later start time.
+      text: A principal wants to learn what the members of the school's debate club think about a later start time.
     - type: paragraph
       text: Which sample is most likely to represent them?
     answer:
@@ -398,29 +384,29 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: 200 names drawn at random from the list of all students
-        feedback: Every student has the same chance of being asked.
+          text: 30 names drawn at random from the list of club members
+        feedback: Every member has the same chance of being asked.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: The first 200 students to arrive at school on one Monday morning
-        feedback: Early arrivals may well feel differently about a later start.
+          text: A random draw of 30 names from the list of all the students
+        feedback: Most of those drawn would not be in the club.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Every student in the school's two senior classes
-        feedback: Younger students are left out entirely.
+          text: Every member of the club who is in the last year of school
+        feedback: Younger members are left out entirely.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Any students who fill in a form posted by the door
+          text: The club members who fill in a form posted by the school door
         feedback: Those with strong views are the likeliest to fill it in.
     explanation:
     - type: paragraph
-      text: A random draw from everyone in the group gives the fairest picture of it.
+      text: A random draw from the very group asked about gives the fairest picture of it.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -429,52 +415,53 @@ items:
   - id: sat-m-pda-07-s17
     rev: 1
     difficulty: easy
-    est_seconds: 50
+    est_seconds: 60
     tags:
       lo: []
       code: null
     passage: null
     stem:
+    - type: table
+      columns:
+      - Cooking class
+      - Passed the test
+      - Did not pass
+      rows:
+      - - Took it
+        - '36'
+        - '44'
+      - - Did not take it
+        - '12'
+        - '28'
     - type: paragraph
-      text: An egg farm collects 9,000 eggs between 6 a.m. and 6 p.m. and wants to check the shell thickness of that day's eggs.
+      text: The table shows the results of a food-safety test for a random sample of a city's cooks. A poster says that 75% of the cooks who took the class passed.
     - type: paragraph
-      text: Which method is most likely to give a representative sample?
+      text: What percent of the cooks who took the class in fact passed?
     answer:
-      kind: choice
-      order: shuffle
-      options:
-      - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: Give each egg a number and draw 100 numbers at random.
-        feedback: Eggs from every hour have the same chance of being checked.
-      - id: b
-        correct: false
-        content:
-        - type: paragraph
-          text: Check the first 100 eggs that are collected early in the morning.
-        feedback: Morning eggs may differ from those laid later.
-      - id: c
-        correct: false
-        content:
-        - type: paragraph
-          text: Let a worker pick out 100 eggs that look typical.
-        feedback: A person's choice leans toward what they expect to see.
-      - id: d
-        correct: false
-        content:
-        - type: paragraph
-          text: Test 100 eggs that were found cracked.
-        feedback: Cracked eggs are likely to have thinner shells.
+      kind: numeric
+      accept:
+      - '45'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '75'
+        feedback: This is the percent of those who passed that took the class. The poster read the table the wrong way round.
+      - value: '30'
+        feedback: This divides by all 120 cooks. Only those who took the class are asked about.
+      - value: '36'
+        feedback: This is the number who took the class and passed, not the percent.
     explanation:
     - type: paragraph
-      text: Numbering every egg and drawing at random leaves nothing to habit.
+      text: 'Of the \(36 + 44 = 80\) cooks who took the class, 36 passed:'
+    - type: math-display
+      tex: \frac{36}{80} = 45\%
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: blind
+      kind: machine
+      hook: sat_math._w_pda_07:s17
   - id: sat-m-pda-07-s18
     rev: 1
     difficulty: easy
@@ -496,27 +483,26 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Those who replied may differ from those who did not.
+          text: Those who sent it back may differ from those who did not.
         feedback: Families with strong feelings are likelier to answer.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: A group of 70 families is always too few to use.
-        feedback: A random 70 can tell something. The trouble is who chose to answer.
+          text: No random draw decided which families were given the survey.
+        feedback: All 900 were sent the survey, so there was no draw to get wrong.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: No family was assigned by chance to get homework.
-        trap: randomness-mixed
-        feedback: This is a survey of views, not a test of a treatment.
+          text: A person who asked face to face may have steered the answers.
+        feedback: The survey was sent and returned. No one asked face to face.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Every family of the school was sent the same survey.
-        feedback: Sending everyone the same questions is good practice.
+          text: Families at the other schools of the town were never asked.
+        feedback: The question is about the families of this school only.
     explanation:
     - type: paragraph
       text: When people choose whether to answer, the answers can lean one way.
@@ -578,7 +564,7 @@ items:
   - id: sat-m-pda-07-s20
     rev: 1
     difficulty: easy
-    est_seconds: 45
+    est_seconds: 50
     tags:
       lo: []
       code: null
@@ -602,22 +588,20 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Larger shoes help a child to sit still and so to pay more attention while reading.
-        trap: cause-claimed
-        feedback: This takes the link for a cause.
+          text: Taller children have larger feet and can run faster than others.
+        feedback: Height goes with foot size, but running is not tied to reading here.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Reading more makes a child's feet grow faster.
-        trap: cause-claimed
-        feedback: This turns the cause around, and reading does not grow feet.
+          text: Children with many books at home read better and know more words.
+        feedback: Books may help reading, but nothing ties them to shoe size.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Some children with small feet read very well.
-        feedback: Single cases do not explain why the trend exists.
+          text: Children who sleep well are calmer in class and remember more.
+        feedback: This is tied to nothing about the size of a child's feet.
     explanation:
     - type: paragraph
       text: A third thing tied to both quantities can produce a link between them.
@@ -665,48 +649,37 @@ items:
       hook: sat_math._w_pda_07:s21
   - id: sat-m-pda-07-s22
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
     passage: null
     stem:
-    - type: table
-      columns:
-      - Joined the climbing club
-      - Members
-      rows:
-      - - Before this year
-        - 1,800
-      - - Spring of this year
-        - '350'
-      - - Fall of this year
-        - '250'
     - type: paragraph
-      text: The club draws a random sample from the members who joined this year and asks about its new walls.
+      text: In a charity drive, the 25 volunteers who phoned raised a mean of 80 dollars each, and the 25 who went door to door raised a mean of 74 dollars each.
     - type: paragraph
-      text: To how many members can the results reasonably be applied?
+      text: What is the least number of the volunteers who phoned that must have raised more than 74 dollars?
     answer:
       kind: numeric
       accept:
-      - '600'
+      - '1'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '2400'
+      - value: '13'
+        feedback: 'This is more than half of 25. A higher mean does not say how many people are higher: one large sum can lift it.'
+      - value: '25'
         trap: overgeneralized
-        feedback: This counts members who had no chance to be drawn.
-      - value: '1800'
-        feedback: This is the group that was left out of the draw.
-      - value: '250'
-        feedback: This counts the fall only. The spring members joined this year too.
+        feedback: This takes the mean to hold for each volunteer. A mean can be 80 with most of the sums far below it.
+      - value: '0'
+        feedback: If none of them had raised more than 74 dollars, their mean could not be 80.
     explanation:
     - type: paragraph
-      text: 'The sample was drawn from all who joined this year:'
-    - type: math-display
-      tex: 350 + 250 = 600
+      text: If every one of them had raised 74 dollars or less, their mean would be 74 or less. So at least one raised more.
+    - type: paragraph
+      text: 'One is enough: 24 sums of 74 and one of 224 have a mean of 80.'
     origin:
       kind: authored
       author: sonnet-5.6
@@ -876,7 +849,7 @@ items:
   - id: sat-m-pda-07-s26
     rev: 1
     difficulty: easy
-    est_seconds: 50
+    est_seconds: 55
     tags:
       lo: []
       code: null
@@ -894,27 +867,28 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Saying that a difference between the groups was caused by the tool
+          text: Saying that the tool caused a difference between the two groups
         feedback: Chance assignment is what allows a claim of cause.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Applying the results of the trial to every one of the company's employees
+          text: Speaking for all of the company's employees, not just those picked
         trap: randomness-mixed
         feedback: That comes from picking the 300 at random, not from the coin.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Making sure that both groups get exactly the same scores
-        feedback: Chance evens groups out on average but does not make scores equal.
+          text: Stating the share of all the employees who would welcome such a tool
+        trap: randomness-mixed
+        feedback: That needs a random sample that is asked. No coin is needed for it.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Raising the number of employees who take part
-        feedback: The coin only divides those already picked.
+          text: Comparing the same employees' work before and after they got the tool
+        feedback: 'That needs no coin: any group can be measured twice.'
     explanation:
     - type: paragraph
       text: Random selection widens whom a result describes; random assignment supports cause.
@@ -925,7 +899,7 @@ items:
       kind: blind
   - id: sat-m-pda-07-s27
     rev: 1
-    difficulty: medium
+    difficulty: easy
     est_seconds: 60
     tags:
       lo: []
@@ -933,9 +907,9 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A bike shop draws a random sample of the customers on its email list and asks whether they would pay for a repair class.
+      text: To compare how far they walk in a day, a researcher draws 200 of a county's firefighters at random from the full staff list and puts up a poster to ask for office clerks. Of the county's many clerks, 200 reply.
     - type: paragraph
-      text: To which group can the results most reasonably be applied?
+      text: The results can reasonably be applied to which of these groups in the county?
     answer:
       kind: choice
       order: shuffle
@@ -944,31 +918,32 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Customers who are on the shop's email list
-        feedback: The draw was made from that list.
+          text: Its firefighters as a whole, though not its clerks as a whole
+        feedback: The firefighters were drawn at random from all of them. The clerks chose themselves.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: All of the people who have ever shopped there
-        trap: overgeneralized
-        feedback: Shoppers who never gave an email address could not be drawn.
+          text: Its office clerks as a whole, though not its firefighters as a whole
+        trap: randomness-mixed
+        feedback: This turns the two around. The clerks replied to a poster.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: The adults of the town where the shop is
+          text: Both jobs as a whole, since one of the two samples was random
         trap: overgeneralized
-        feedback: Most of them were never on the list.
+        feedback: A random draw of firefighters says nothing about how the clerks who replied were picked.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Only those on the list who chose to open the email
-        feedback: The sample was drawn at random from the whole list, so it speaks for the list.
+          text: Neither job, since a comparison needs two samples drawn at random
+        trap: randomness-mixed
+        feedback: The firefighters' sample still speaks for the county's firefighters.
     explanation:
     - type: paragraph
-      text: Name the list from which the sample was drawn, and stop there.
+      text: Each sample speaks for a whole group only if it was drawn from that group at random.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -976,15 +951,15 @@ items:
       kind: blind
   - id: sat-m-pda-07-s28
     rev: 1
-    difficulty: medium
-    est_seconds: 65
+    difficulty: hard
+    est_seconds: 95
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: In a random sample of a county's households, those with a vegetable garden eat more vegetables than those without one. Each household chose for itself whether to garden.
+      text: Chance split 80 volunteer golfers into two groups. For a month one group practiced a new putting drill and the other did not. After the month, the drill group needed, on average, 2 fewer putts a round than the other group. Lee, a golfer like these, now takes up the drill.
     - type: paragraph
       text: Which statement is best supported?
     answer:
@@ -995,32 +970,30 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Across the county, gardening households tend to eat more vegetables.
-        feedback: A random sample shows a link for the county's households.
+          text: On average the drill helps golfers like these, yet Lee may gain nothing.
+        feedback: An experiment shows the mean effect. It promises no single golfer a gain.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Planting a vegetable garden is what makes a county household eat more vegetables.
-        trap: cause-claimed
-        feedback: Households chose to garden, so cause is not shown.
+          text: Without the drill, Lee would need about 2 more putts a round than with it.
+        feedback: 2 is the gap between two group means. It is not what each golfer gains.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Eating more vegetables leads county households to plant gardens.
-        trap: cause-claimed
-        feedback: The study cannot tell which way a cause runs, if there is one.
+          text: Lee is sure to improve, though perhaps by less than 2 putts a round.
+        feedback: Some golfers may gain nothing or do worse even when the group gains.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Households everywhere with gardens eat more vegetables.
-        trap: overgeneralized
-        feedback: Only the county's households were sampled.
+          text: The drill goes with fewer putts in golfers like these but may not cause that.
+        trap: randomness-mixed
+        feedback: Chance formed the groups, so the gap in means can be called an effect.
     explanation:
     - type: paragraph
-      text: A random sample without assignment shows a link in the sampled population.
+      text: The drill lowered the mean for golfers like these. A mean says nothing sure about one golfer.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1048,13 +1021,13 @@ items:
         - Random draw from the full member list
         - '120'
       - - '3'
+        - Random draw from the members of the swim classes
+        - '200'
+      - - '4'
         - Every member who fills in a card at the desk
         - '800'
-      - - '4'
-        - The members of the swim classes
-        - '200'
     - type: paragraph
-      text: A gym wants to know what all its members think of new opening hours. Which plan gives results that can best be applied to all members?
+      text: A gym wants to know what the members of its swim classes think of new pool hours. Which plan gives results that can best be applied to them?
     answer:
       kind: choice
       order: shuffle
@@ -1063,32 +1036,30 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Plan 2
-        feedback: Every member has a chance to be drawn, which matters more than the number.
+          text: Plan 3
+        feedback: It draws at random from the very group asked about.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Plan 1
-        trap: overgeneralized
-        feedback: It leaves out members who come only at weekends.
+          text: Plan 2
+        feedback: A draw from all members takes in many who do not swim in the classes.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Plan 3
-        trap: size-fixes
-        feedback: The 800 chose themselves and may not be like the rest.
+          text: Plan 1
+        feedback: Weekday visitors are not the same group as the swim classes.
       - id: d
         correct: false
         content:
         - type: paragraph
           text: Plan 4
-        trap: overgeneralized
-        feedback: Members of one kind of class are not all the members.
+        trap: size-fixes
+        feedback: Those who fill in a card choose themselves, and most may not be in the classes.
     explanation:
     - type: paragraph
-      text: A random draw from the whole list can speak for the whole list.
+      text: Draw at random from the group that the question is about.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1098,14 +1069,14 @@ items:
   - id: sat-m-pda-07-s30
     rev: 1
     difficulty: medium
-    est_seconds: 65
+    est_seconds: 70
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A cafeteria worker, in uniform, stands by the lunch line and asks students face to face whether they like the food.
+      text: A cafeteria worker, in uniform, stands by the lunch line and asks each student, face to face, "Do you like today's food?"
     - type: paragraph
       text: What is the most likely problem with the answers?
     answer:
@@ -1116,27 +1087,26 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Students may hide dislike from a person who serves the food.
+          text: Students may not tell a person who serves the food that they dislike it.
         feedback: Who asks can push the answer one way.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: The students were not assigned to eat their lunch from that line by chance.
-        trap: randomness-mixed
-        feedback: No treatment is being tested here.
+          text: The wording pushes each student toward one of the two answers.
+        feedback: The question is plain. The trouble is who asks it.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Too many students eat lunch to ask every one of them.
-        feedback: A sample need not include everyone.
+          text: Only those with strong views are likely to take the trouble to reply.
+        feedback: Each student in line is asked in person, so replying takes no trouble.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Each student is asked the same yes-or-no question.
-        feedback: Asking everyone the same thing is good practice.
+          text: Memories of food eaten some weeks before may well be wrong.
+        feedback: The question is about the food of that day.
     explanation:
     - type: paragraph
       text: Answers can be biased when the person asking has a stake in them.
@@ -1218,26 +1188,27 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Let chance give half the class the app and half another method.
+          text: Let chance give half of the class the app and half another way to study.
         feedback: A comparison group shows what would have happened anyway.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Have the same 30 students take one more test after another month with the app.
-        feedback: Without a comparison, other causes of the rise remain.
+          text: Draw the 30 students at random from all of the students in the school.
+        trap: randomness-mixed
+        feedback: This widens whom the result describes, but all would still have the app.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Give the app to a second whole class as well.
-        feedback: Both classes would have the app, so there is still nothing to compare.
+          text: Give a longer and harder test, so that small gains show up more clearly.
+        feedback: A finer test still leaves nothing to compare the rise with.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Ask the students whether they feel the app helped.
-        feedback: Feelings about the app do not measure its effect.
+          text: Have all 30 students use the app for a second month and test them again.
+        feedback: Without a comparison, other causes of the rise remain.
     explanation:
     - type: paragraph
       text: An effect is measured against a similar group that did not get the treatment.
@@ -1249,7 +1220,7 @@ items:
   - id: sat-m-pda-07-s33
     rev: 1
     difficulty: medium
-    est_seconds: 65
+    est_seconds: 75
     tags:
       lo: []
       code: null
@@ -1267,27 +1238,26 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Homes with a steady routine serve breakfast and get students out on time.
+          text: A steady routine at home puts breakfast out and gets students out on time.
         feedback: The routine would produce both breakfast and good attendance.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Some students who skip breakfast have never missed a class.
-        feedback: Exceptions do not explain the overall pattern.
+          text: Living far from the school makes it harder to get to every class.
+        feedback: This bears on missed classes only, not on who eats breakfast.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Breakfast gives students the energy to get through the whole school morning without leaving.
-        trap: cause-claimed
-        feedback: This says breakfast is the cause, which the question rules out.
+          text: Students who enjoy cooking are more likely to make themselves a breakfast.
+        feedback: This bears on breakfast only, not on missed classes.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: The school counts an absence the same way for everyone.
-        feedback: A fair way of counting explains no difference.
+          text: A good night's sleep lifts a student's mood and helps memory in class.
+        feedback: This ties two things together, but neither is breakfast or attendance.
     explanation:
     - type: paragraph
       text: A third factor tied to both can create a link.
@@ -1299,19 +1269,16 @@ items:
   - id: sat-m-pda-07-s34
     rev: 1
     difficulty: medium
-    est_seconds: 85
+    est_seconds: 70
     tags:
       lo: []
       code: null
     passage: null
     stem:
-    - type: figure
-      src: figures/stores.svg
-      sha256: 79d37fee9c7032d1f6d9631a9bb9a7682d883b57e9c4f8e53b6e4e6dac7ef68d
-      alt: Scatterplot of the number of staff on duty and the daily sales of six stores.
-      long_description: 'Horizontal axis: Staff on duty. Vertical axis: Daily sales (hundreds of dollars). The points are (2, 10), (4, 20), (6, 30), (6, 40), (8, 40) and (10, 50).'
     - type: paragraph
-      text: The points show six stores of one chain. A manager says that adding staff to a small store will raise its sales. What is the best reply?
+      text: Among six stores of one chain, those with more staff on duty have higher daily sales. A manager says that adding staff to a small store will raise its sales.
+    - type: paragraph
+      text: What is the best reply?
     answer:
       kind: choice
       order: shuffle
@@ -1320,28 +1287,28 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Busy stores may be given more staff, so the cause could run the other way.
+          text: Busy stores may be given more staff, so sales may drive the staffing instead.
         feedback: A link does not show which quantity drives the other.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: The claim holds, as sales rise in step with staff across the points.
+          text: The claim holds, as the stores with more staff on duty sell more each day.
         trap: cause-claimed
-        feedback: The points show a link, not that staff bring the sales.
+        feedback: This shows a link, not that staff bring the sales.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: There is no link here, since two stores with six staff sell unlike amounts.
-        feedback: The points still rise from left to right.
+          text: Six stores are too few to show any link at all between staff and sales.
+        feedback: A link was seen. What is missing is a trial of added staff.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Six stores are enough to show that staff raise sales in every store.
+          text: Watching all six stores is enough to show what added staff would do.
         trap: size-fixes
-        feedback: No number of observed stores alone shows a cause.
+        feedback: Watching every store is still not the same as trying extra staff in one.
     explanation:
     - type: paragraph
       text: The data show an association. Adding staff was never tried as a treatment.
@@ -1352,54 +1319,55 @@ items:
       kind: blind
   - id: sat-m-pda-07-s35
     rev: 1
-    difficulty: medium
-    est_seconds: 70
+    difficulty: hard
+    est_seconds: 100
     tags:
       lo: []
       code: null
     passage: null
     stem:
-    - type: table
-      columns:
-      - Area of town
-      - Households
-      rows:
-      - - Ash
-        - '700'
-      - - Birch
-        - '450'
-      - - Cedar
-        - '900'
-      - - Dale
-        - '350'
     - type: paragraph
-      text: A researcher draws a random sample of households from the Birch and Dale areas together.
+      text: 'Chance gave 200 adults who signed up to learn Portuguese either a short lesson every day or one long lesson a week, 100 in each plan. After six months only those still coming were tested: 38 of the daily group and 91 of the weekly group. The daily learners who were tested scored higher.'
     - type: paragraph
-      text: To how many households can the results reasonably be applied?
+      text: Which statement is best supported?
     answer:
-      kind: numeric
-      accept:
-      - '800'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '2400'
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: The gap may come from who stayed on, so the plan cannot be given the credit.
+        feedback: Far more daily learners left, and those who stayed may be the keenest.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: For learners like these, a short daily lesson teaches more than a long weekly one.
+        feedback: Chance formed the groups at the start, but only 38 of 100 daily learners remain.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Adults in general would learn more Portuguese from a short lesson every day.
         trap: overgeneralized
-        feedback: This counts all four areas. Two of them had no chance to be drawn.
-      - value: '1600'
-        feedback: This adds Ash and Cedar, the areas left out.
+        feedback: Only adults who signed up were tried, and many of them then left.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Lessons and scores are only linked here, as the adults picked their own plan.
+        trap: randomness-mixed
+        feedback: Chance, not the adults, gave out the plans. The trouble is who was tested.
     explanation:
     - type: paragraph
-      text: 'Only the Birch and Dale households could be drawn:'
-    - type: math-display
-      tex: 450 + 350 = 800
+      text: Many more daily learners stopped coming, so the two tested groups no longer differ by plan alone.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: machine
-      hook: sat_math._w_pda_07:s35
+      kind: blind
   - id: sat-m-pda-07-s36
     rev: 1
     difficulty: medium
@@ -1761,7 +1729,7 @@ items:
   - id: sat-m-pda-07-s43
     rev: 1
     difficulty: medium
-    est_seconds: 55
+    est_seconds: 60
     tags:
       lo: []
       code: null
@@ -1779,28 +1747,27 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Let the share found stand for all the young plants
+          text: Let the share found stand for all of the nursery's young plants
         feedback: A random draw lets a sample speak for the group.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Show what makes the roots of some plants healthy
+          text: Let a gap between two kinds of care be called an effect of the care
         trap: randomness-mixed
-        feedback: No treatment was given, so no cause can be shown.
+        feedback: That is the work of giving out the care by chance. Nothing was assigned here.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Make certain that exactly 75% of all have healthy roots
-        feedback: A sample gives an estimate, not a certain share.
+          text: Make the share among the 60 equal to the share among all the plants
+        feedback: A sample gives an estimate, not the exact share.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Put the plants into groups that get unlike care
-        trap: randomness-mixed
-        feedback: Nothing was assigned in this study.
+          text: Keep the person who checks from knowing how each plant was cared for
+        feedback: That is another safeguard. The draw chooses which plants are checked.
     explanation:
     - type: paragraph
       text: Random selection is for describing a larger group.
@@ -1830,29 +1797,30 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Volunteering would make an adult of the city happier.
+          text: Volunteering would make an adult of the city report more happiness.
         feedback: No one was assigned to volunteer, so this cause is not shown.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Happier reports are linked with volunteering among the city's adults.
-        feedback: This is exactly the link that was found.
+          text: City adults who were never asked likely show the same pattern.
+        trap: randomness-mixed
+        feedback: The sample was random, so the link reaches the city's adults.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: The adults sampled who volunteer report more happiness.
-        feedback: This simply restates what was seen in the sample.
+          text: Those asked who volunteer reported more happiness than those asked who do not.
+        feedback: This restates what was seen in the sample.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Some other factor might explain the link that was found.
-        feedback: An observational study leaves this open.
+          text: Some other factor, such as free time, might explain what was found.
+        feedback: A study without assignment leaves this open.
     explanation:
     - type: paragraph
-      text: The study shows a link, so any claim of cause goes beyond it.
+      text: The study shows a link among the city's adults, so a claim of cause goes beyond it.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1931,28 +1899,28 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Sample renters at random from all renters, and owners from all owners.
+          text: Draw a random sample of renters and, apart from it, a random sample of owners.
         feedback: Each group is sampled from all of its own members.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Ask the first 100 renters and 100 owners who visit city hall.
-        trap: size-fixes
-        feedback: Equal numbers do not help when people come on their own errands.
+          text: Report a single figure from one random sample of all the city's residents.
+        feedback: One figure for everyone does not tell the two groups apart.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Have one random sample of owners say what they believe the renters think of the rule.
-        feedback: Owners cannot report for renters.
+          text: Let chance show half of a sample of renters a new wording of the rule.
+        trap: randomness-mixed
+        feedback: That tests the wording. It asks no owner.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Draw a random sample of renters and owners from one street.
-        trap: overgeneralized
-        feedback: One street is not the city.
+          text: Ask the first 100 renters and the first 100 owners who come to city hall.
+        trap: size-fixes
+        feedback: Equal numbers do not help when people come on their own errands.
     explanation:
     - type: paragraph
       text: Each group needs its own random sample from all of its members.
@@ -1971,7 +1939,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A building manager wants the view of all residents of a large apartment building.
+      text: A building manager wants the view of the residents who have no parking space about a new package locker.
     - type: paragraph
       text: Which plan is most likely to give a representative sample?
     answer:
@@ -1982,29 +1950,29 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Give every resident a number and draw 50 numbers.
-        feedback: Each resident has the same chance to be asked.
+          text: Number only the residents who lack a space and draw 40 of the numbers.
+        feedback: Each resident in the group asked about has the same chance.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Take every third name on the list of residents who rent a parking space.
-        feedback: The method looks orderly, but residents without a space can never be picked.
+          text: Give every resident of the building a number and draw 40 of them.
+        feedback: Many of those drawn would have a parking space.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Knock on every door of the two lowest floors.
-        feedback: Residents of upper floors may see things otherwise.
+          text: Draw 40 residents at random from the list of those with a space.
+        feedback: This samples the other group.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Ask each resident who passes the lobby from 7 to 8 a.m.
-        feedback: Those at home or away early or late are missed.
+          text: Ask the first 40 residents without a space who answer an email.
+        feedback: Those who answer first chose themselves.
     explanation:
     - type: paragraph
-      text: 'An orderly method is not enough: the list must hold everyone.'
+      text: Draw at random from a list of exactly the group asked about.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2013,55 +1981,43 @@ items:
   - id: sat-m-pda-07-s48
     rev: 1
     difficulty: hard
-    est_seconds: 90
+    est_seconds: 80
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: A call center has 2,000 workers. A manager draws 100 of them at random, then lets chance give half of the 100 a new headset. Those with the new headset make fewer errors.
+      text: A health office posts a call for volunteers. Of a city's adults, 650 sign up online and 250 by mail. The office then draws 150 of these volunteers at random and asks how often they see a dentist. The city has 40,000 adults.
     - type: paragraph
-      text: Which conclusion is best supported?
+      text: To how many adults can the results reasonably be applied?
     answer:
-      kind: choice
-      order: shuffle
-      options:
-      - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: For the center's workers, the new headset reduced errors.
-        feedback: Random selection covers all 2,000, and random assignment supports cause.
-      - id: b
-        correct: false
-        content:
-        - type: paragraph
-          text: The new headset reduced errors for those 100 workers, and no further.
-        trap: randomness-mixed
-        feedback: The 100 were drawn at random, so the result reaches all 2,000.
-      - id: c
-        correct: false
-        content:
-        - type: paragraph
-          text: Among the center's workers, headsets and errors are merely linked.
-        trap: randomness-mixed
-        feedback: Chance assigned the headsets, so cause can be claimed.
-      - id: d
-        correct: false
-        content:
-        - type: paragraph
-          text: Workers in call centers anywhere will err less with the headset.
+      kind: numeric
+      accept:
+      - '900'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40000'
         trap: overgeneralized
-        feedback: Only one center was sampled.
+        feedback: The 150 were drawn at random, but only from those who had signed up.
+      - value: '150'
+        trap: randomness-mixed
+        feedback: A random draw lets the 150 speak for all who signed up.
+      - value: '650'
+        feedback: This leaves out those who signed up by mail.
     explanation:
     - type: paragraph
-      text: Both kinds of chance are present, for the one center.
+      text: 'The draw was made from the volunteers, so it speaks for them and no further:'
+    - type: math-display
+      tex: 650 + 250 = 900
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: blind
+      kind: machine
+      hook: sat_math._w_pda_07:s48
   - id: sat-m-pda-07-s49
     rev: 1
     difficulty: medium
@@ -2083,27 +2039,26 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Adults who are away at work then are unlikely to answer.
+          text: Adults who are at work during the calls are unlikely to answer them.
         feedback: The people the question is most about are largely missed.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: The numbers are not chosen by chance from any list.
-        feedback: The numbers were drawn at random. The trouble is who picks up.
+          text: People may tell a caller that they walk more often than they do.
+        feedback: That can happen in any survey, but here whole groups are not reached at all.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: No adult is assigned by chance to a way of getting to work.
-        trap: randomness-mixed
-        feedback: No treatment is being tested.
+          text: Some may not recall which way they traveled on days a month back.
+        feedback: The question is about how they get to work, which they know.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Those who answer could give a reply in their own words.
-        feedback: Free replies are not what makes the sample lean.
+          text: Those with strong views on traffic may be likelier to call back.
+        feedback: The researcher does the calling, and no one is asked to call back.
     explanation:
     - type: paragraph
       text: A random list can still miss part of a population if some rarely answer.
@@ -2164,7 +2119,7 @@ items:
   - id: sat-m-pda-07-s51
     rev: 1
     difficulty: hard
-    est_seconds: 85
+    est_seconds: 90
     tags:
       lo: []
       code: null
@@ -2188,20 +2143,21 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: A person's blood pressure changes somewhat from hour to hour.
-        feedback: Hourly changes affect both groups alike and explain no gap.
+          text: People who eat little salt tend to have lower blood pressure than others.
+        feedback: Salt is tied to blood pressure here, but not to who takes the stairs.
       - id: c
-        correct: false
-        content:
-        - type: paragraph
-          text: Some of the adults who take the stairs at work turn out to have high blood pressure anyway.
-        feedback: Exceptions do not explain the average difference.
-      - id: d
         correct: false
         content:
         - type: paragraph
           text: In buildings with slow elevators, more adults take the stairs.
         feedback: This explains who takes the stairs, but it is tied to nothing that lowers blood pressure, so it explains no gap.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Climbing a few flights works the heart and so brings blood pressure down.
+        trap: cause-claimed
+        feedback: This says the stairs are the cause, which is not another explanation.
     explanation:
     - type: paragraph
       text: Another explanation needs a factor tied to both the habit and the outcome.
@@ -2219,48 +2175,49 @@ items:
       code: null
     passage: null
     stem:
-    - type: table
-      columns:
-      - Members
-      - Live in town
-      - Live outside town
-      rows:
-      - - Adults
-        - '540'
-        - '210'
-      - - Under 18
-        - '180'
-        - '70'
     - type: paragraph
-      text: A pool draws a random sample from all of its members who are adults, live in town, or both.
+      text: A researcher draws 500 adults of a county at random and offers each of them a free app that stores passwords. Of them, 180 choose to use it. A year later, those who used it had fewer accounts broken into than the other 320.
     - type: paragraph
-      text: To how many members can the results reasonably be applied?
+      text: Which statement is best supported?
     answer:
-      kind: numeric
-      accept:
-      - '930'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '540'
-        feedback: This counts only those who are both. A member with either mark could be drawn.
-      - value: '1470'
-        feedback: This adds the adults and the town members, so 540 people are counted twice.
-      - value: '1000'
-        trap: overgeneralized
-        feedback: This counts members under 18 who live outside town. They could not be drawn.
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Among the county's adults, using the app goes with fewer break-ins to accounts.
+        feedback: The 500 speak for the county, and they chose whether to use the app.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The app prevents break-ins for the county's adults, since chance picked the 500.
+        trap: cause-claimed
+        feedback: Chance picked who was offered the app, not who used it.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: A link can be claimed only for the 180, since they chose to use the app.
+        trap: randomness-mixed
+        feedback: The 500 were drawn at random, so what is seen among them speaks for the county.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: For the 180 the app prevented break-ins, though maybe not for other adults.
+        trap: cause-claimed
+        feedback: Those who chose the app may be more careful in other ways too.
     explanation:
     - type: paragraph
-      text: 'Only those under 18 who live outside town could not be drawn:'
-    - type: math-display
-      tex: 540 + 210 + 180 = 930
+      text: Random selection lets the link speak for the county. The adults chose whether to use the app, so no cause is shown.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: machine
-      hook: sat_math._w_pda_07:s52
+      kind: blind
   - id: sat-m-pda-07-s53
     rev: 1
     difficulty: medium
@@ -2449,48 +2406,39 @@ items:
     stem:
     - type: table
       columns:
-      - Study
-      - People
-      - How they were found
-      - Who decided the program
+      - Age
+      - Speaks a second language
+      - Does not
       rows:
-      - - K
-        - '140'
-        - Volunteers
-        - Chance
-      - - L
-        - '350'
-        - Random sample
-        - The people
-      - - M
-        - '75'
-        - Volunteers
-        - The people
-      - - N
+      - - Under 40
         - '90'
-        - Random sample
-        - Chance
+        - '270'
+      - - 40 or over
+        - '60'
+        - '40'
     - type: paragraph
-      text: How many more people were in studies that can show only a link than in studies that can show cause?
+      text: The table shows a random sample of a town's workers. A report points out that most of those in the sample who speak a second language are under 40.
+    - type: paragraph
+      text: By how many percentage points is a worker of 40 or over in the sample more likely than a worker under 40 to speak a second language?
     answer:
       kind: numeric
       accept:
-      - '195'
+      - '35'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '425'
-        feedback: This is the number in studies with only a link. Subtract those in studies that can show cause.
-      - value: '225'
-        feedback: This splits the studies by how people were found, not by who decided.
-      - value: '230'
-        feedback: This is the number in studies that can show cause.
+      - value: '20'
+        feedback: This compares 60% with 40%, the ages of those who speak one. Take each age group as the whole instead.
+      - value: '30'
+        feedback: This compares the counts 90 and 60. The two age groups are of unlike size.
+      - value: '25'
+        feedback: This is the percent for workers under 40 alone.
     explanation:
     - type: paragraph
-      text: 'Link only: \(350 + 75 = 425\). Cause: \(140 + 90 = 230\).'
+      text: Under 40, \(\frac{90}{360} = 25\%\) speak one. From 40 up, \(\frac{60}{100} = 60\%\) do.
     - type: math-display
-      tex: 425 - 230 = 195
+      tex: 60 - 25 = 35
     origin:
       kind: authored
       author: sonnet-5.6
@@ -2499,59 +2447,55 @@ items:
       hook: sat_math._w_pda_07:s56
   - id: sat-m-pda-07-s57
     rev: 1
-    difficulty: medium
-    est_seconds: 90
+    difficulty: hard
+    est_seconds: 95
     tags:
       lo: []
       code: null
     passage: null
     stem:
-    - type: table
-      columns:
-      - Study
-      - People
-      - How they were found
-      - Who decided the program
-      rows:
-      - - K
-        - '140'
-        - Random sample
-        - The people
-      - - L
-        - '320'
-        - Volunteers
-        - The people
-      - - M
-        - '75'
-        - Random sample
-        - The people
-      - - N
-        - '90'
-        - Random sample
-        - Chance
     - type: paragraph
-      text: In how many of these studies can the finding be applied to a larger group as a link only, with no cause shown?
+      text: A district draws 200 of its middle school students at random and lets chance give half of them a vocabulary game for four weeks. The game group learns more new words than the other half. The district then says that the lead will keep growing if students play the game for three years.
+    - type: paragraph
+      text: What is the best reply?
     answer:
-      kind: numeric
-      accept:
-      - '2'
-      tolerance: null
-      entry: sat
-      unit: null
-      near:
-      - value: '3'
-        feedback: This counts study L, whose volunteers speak only for themselves.
-      - value: '1'
-        feedback: This counts only one of K and M. Both drew at random and let people choose.
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Four weeks of play cannot show what happens over three years.
+        feedback: Only four weeks were tried, however well the students were chosen.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: The claim is sound, since chance both drew the students and split them.
+        feedback: Chance gives reach and cause for what was tried, not for a longer time.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Nothing shows that the game caused the lead, since the students chose to play.
+        trap: randomness-mixed
+        feedback: Chance chose who played, so cause can be claimed for those four weeks.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The result holds for the 200 alone, not for the district's other students.
+        trap: randomness-mixed
+        feedback: The 200 were drawn at random, so the result reaches the district's middle school students.
     explanation:
     - type: paragraph
-      text: Studies K and M drew at random but did not assign.
+      text: A study supports claims about what it tried. It tried four weeks.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: machine
-      hook: sat_math._w_pda_07:s57
+      kind: blind
   - id: sat-m-pda-07-s58
     rev: 1
     difficulty: medium
@@ -2623,33 +2567,17 @@ items:
       hook: sat_math._w_pda_07:s58
   - id: sat-m-pda-07-s59
     rev: 1
-    difficulty: medium
-    est_seconds: 90
+    difficulty: hard
+    est_seconds: 100
     tags:
       lo: []
       code: null
     passage: null
     stem:
-    - type: table
-      columns:
-      - Study
-      - How people were found
-      - Who decided the diet
-      rows:
-      - - A
-        - Volunteers at a clinic
-        - Chance
-      - - B
-        - Volunteers at a clinic
-        - The volunteers
-      - - C
-        - Random sample of a province's adults
-        - The adults
-      - - D
-        - Members of a cooking club
-        - Chance
     - type: paragraph
-      text: A health office wants to report a link between a diet and weight for all adults of the province, without claiming a cause. Which study supports that report?
+      text: 'In a trial with volunteers from one company, chance gave half of them a padded floor mat to stand on at work. The mat group reported less foot pain. A report says: "This mat eases foot pain in all workers who stand."'
+    - type: paragraph
+      text: Which change makes the report's sentence one that the trial supports?
     answer:
       kind: choice
       order: shuffle
@@ -2658,38 +2586,37 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Study C
-        feedback: Its random sample reaches all the province's adults, and a link is what it shows.
+          text: Replace "all workers who stand" with "people like these volunteers".
+        feedback: Chance supports the word eases, and the reach stops at people like those tried.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: Study A
-        trap: overgeneralized
-        feedback: Its volunteers cannot speak for the whole province.
+          text: Replace "eases foot pain in" with "goes with less foot pain in".
+        trap: randomness-mixed
+        feedback: Chance gave out the mats, so eases is fair. The words that go too far are all workers.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: Study B
+          text: Change the last words to "every worker at the company who stands".
         trap: overgeneralized
-        feedback: Neither a random sample nor a province-wide view is here.
+        feedback: The volunteers were not drawn from the company's workers.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Study D
+          text: Insert the words "on average" just after "eases foot pain".
         trap: overgeneralized
-        feedback: A cooking club is not the province's adults.
+        feedback: An average effect is still claimed for all workers, most of them never tried.
     explanation:
     - type: paragraph
-      text: Only a random sample of the province's adults can carry a finding to all of them.
+      text: Assignment by chance supports cause. Volunteers from one company stand only for people like them.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: machine
-      hook: sat_math._w_pda_07:s59
+      kind: blind
   - id: sat-m-pda-07-s60
     rev: 1
     difficulty: hard
@@ -2763,26 +2690,27 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Beet juice makes any adult run faster.
+          text: Beet juice makes any adult run a bit faster.
         feedback: Only volunteers who already jog took part.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: For joggers like these, the juice made them faster.
-        feedback: Chance assigned the drinks, so this is supported.
+          text: The juice, and not the runners' habits, accounts for the gap in speed.
+        trap: randomness-mixed
+        feedback: Chance assigned the drinks, so this is supported for these runners.
       - id: c
         correct: false
         content:
         - type: paragraph
-          text: In this study, the juice group ran faster than the water group.
-        feedback: This just reports what was seen.
+          text: In this study the juice group ran faster than the water group did.
+        feedback: This reports what was seen.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: Chance, not the runners, set who drank the juice.
-        feedback: This describes the design that was used.
+          text: To say this of all joggers, a study would need to sample them at random.
+        feedback: 'True: these joggers volunteered, so this is a fair limit to state.'
     explanation:
     - type: paragraph
       text: A result for volunteers who jog does not reach all adults.

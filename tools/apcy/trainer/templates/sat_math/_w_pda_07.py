@@ -12,6 +12,31 @@ from apcy.trainer.templates.sat_math._measure import says
 from apcy.trainer.templates.sat_math._written import choose, text
 
 
+def _s14(q):
+    n = says(
+        q,
+        "A town asked # of its adults which of three uses they would most like for an "
+        "empty lot: # named a garden, # a skate park and # parking. A poster says that "
+        "most of those asked named a garden.",
+        "How many more of the # would have had to name a garden for the poster to be right?",
+    )
+    asked, garden, *_ = n
+    return asked // 2 + 1 - garden
+
+
+def _s17(q):
+    n = says(
+        q,
+        "Cooking class | Passed the test | Did not pass / Took it | # | # / Did not take "
+        "it | # | #",
+        "The table shows the results of a food-safety test for a random sample of a city's "
+        "cooks. A poster says that #% of the cooks who took the class passed.",
+        "What percent of the cooks who took the class in fact passed?",
+    )
+    a, b, _, _, _ = n
+    return a * 100 / (a + b)
+
+
 def _s21(q):
     n = says(
         q,
@@ -27,14 +52,13 @@ def _s21(q):
 def _s22(q):
     n = says(
         q,
-        "Joined the climbing club | Members / Before this year | # / Spring of this year | "
-        "# / Fall of this year | #",
-        "The club draws a random sample from the members who joined this year and asks "
-        "about its new walls.",
-        "To how many members can the results reasonably be applied?",
+        "In a charity drive, the # volunteers who phoned raised a mean of # dollars each, "
+        "and the # who went door to door raised a mean of # dollars each.",
+        "What is the least number of the volunteers who phoned that must have raised more "
+        "than # dollars?",
     )
-    *_, spring, fall = n
-    return spring + fall
+    _, phoned, _, _, mark = n
+    return 1 if phoned > mark else 0
 
 
 def _s23(q):
@@ -81,26 +105,15 @@ def _s29(q):
     says(
         q,
         "Plan | How members are picked | Number asked / # | Random draw from members who "
-        "visit on weekdays | # / # | Random draw from the full member list | # / # | Every "
-        "member who fills in a card at the desk | # / # | The members of the swim classes "
-        "| #",
-        "A gym wants to know what all its members think of new opening hours. Which plan "
-        "gives results that can best be applied to all members?",
+        "visit on weekdays | # / # | Random draw from the full member list | # / # | "
+        "Random draw from the members of the swim classes | # / # | Every member who fills "
+        "in a card at the desk | #",
+        "A gym wants to know what the members of its swim classes think of new pool hours. "
+        "Which plan gives results that can best be applied to them?",
     )
     rows = q.stem[0]["rows"]
-    right = [f"Plan {row[0]}" for row in rows if row[1] == "Random draw from the full member list"]
+    right = [f"Plan {row[0]}" for row in rows if row[1].endswith("of the swim classes")]
     return choose(q, lambda c: [text(c)] == right)
-
-
-def _s35(q):
-    n = says(
-        q,
-        "Area of town | Households / Ash | # / Birch | # / Cedar | # / Dale | #",
-        "A researcher draws a random sample of households from the Birch and Dale areas together.",
-        "To how many households can the results reasonably be applied?",
-    )
-    a, b, c, d = n
-    return b + d
 
 
 def _s36(q):
@@ -165,16 +178,16 @@ def _s40(q):
     return sum(Fraction(row[1]) for row in rows if row[2] == "Random sample")
 
 
-def _s52(q):
+def _s48(q):
     n = says(
         q,
-        "Members | Live in town | Live outside town / Adults | # | # / Under # | # | #",
-        "A pool draws a random sample from all of its members who are adults, live in "
-        "town, or both.",
-        "To how many members can the results reasonably be applied?",
+        "A health office posts a call for volunteers. Of a city's adults, # sign up online "
+        "and # by mail. The office then draws # of these volunteers at random and asks how "
+        "often they see a dentist. The city has # adults.",
+        "To how many adults can the results reasonably be applied?",
     )
-    a, b, _, c, d = n
-    return a + b + c
+    online, mail, _, _ = n
+    return online + mail
 
 
 def _s53(q):
@@ -219,28 +232,16 @@ def _s55(q):
 def _s56(q):
     says(
         q,
-        "Study | People | How they were found | Who decided the program / K | # | "
-        "Volunteers | Chance / L | # | Random sample | The people / M | # | Volunteers | "
-        "The people / N | # | Random sample | Chance",
-        "How many more people were in studies that can show only a link than in studies "
-        "that can show cause?",
+        "Age | Speaks a second language | Does not / Under # | # | # / # or over | # | #",
+        "The table shows a random sample of a town's workers. A report points out that "
+        "most of those in the sample who speak a second language are under #.",
+        "By how many percentage points is a worker of # or over in the sample more likely "
+        "than a worker under # to speak a second language?",
     )
     rows = q.stem[0]["rows"]
-    link = sum(Fraction(r[1]) for r in rows if r[3] != "Chance")
-    return link - sum(Fraction(r[1]) for r in rows if r[3] == "Chance")
-
-
-def _s57(q):
-    says(
-        q,
-        "Study | People | How they were found | Who decided the program / K | # | Random "
-        "sample | The people / L | # | Volunteers | The people / M | # | Random sample | "
-        "The people / N | # | Random sample | Chance",
-        "In how many of these studies can the finding be applied to a larger group as a "
-        "link only, with no cause shown?",
-    )
-    rows = q.stem[0]["rows"]
-    return Fraction(sum(r[2] == "Random sample" and r[3] != "Chance" for r in rows))
+    a, b = Fraction(rows[0][1]), Fraction(rows[0][2])
+    c, d = Fraction(rows[1][1]), Fraction(rows[1][2])
+    return 100 * c / (c + d) - 100 * a / (a + b)
 
 
 def _s58(q):
@@ -259,39 +260,24 @@ def _s58(q):
     return choose(q, lambda c: [text(c)] == right)
 
 
-def _s59(q):
-    says(
-        q,
-        "Study | How people were found | Who decided the diet / A | Volunteers at a clinic "
-        "| Chance / B | Volunteers at a clinic | The volunteers / C | Random sample of a "
-        "province's adults | The adults / D | Members of a cooking club | Chance",
-        "A health office wants to report a link between a diet and weight for all adults "
-        "of the province, without claiming a cause. Which study supports that report?",
-    )
-    rows = q.stem[0]["rows"]
-    right = [f"Study {r[0]}" for r in rows if r[1].startswith("Random sample")]
-    return choose(q, lambda c: [text(c)] == right)
-
-
 CHECKS = {
+    "s14": _s14,
+    "s17": _s17,
     "s21": _s21,
     "s22": _s22,
     "s23": _s23,
     "s24": _s24,
     "s25": _s25,
     "s29": _s29,
-    "s35": _s35,
     "s36": _s36,
     "s37": _s37,
     "s38": _s38,
     "s39": _s39,
     "s40": _s40,
-    "s52": _s52,
+    "s48": _s48,
     "s53": _s53,
     "s54": _s54,
     "s55": _s55,
     "s56": _s56,
-    "s57": _s57,
     "s58": _s58,
-    "s59": _s59,
 }

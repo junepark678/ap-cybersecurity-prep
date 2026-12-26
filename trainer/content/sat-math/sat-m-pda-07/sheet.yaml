@@ -51,124 +51,132 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: A science museum draws at random 80 of the people who bought a yearly pass this year and asks them about the gift shop. To which group can the results be applied?
+    text: A farmers' market wants to know what its shoppers think of new opening hours. It draws 40 names at random from a list that shoppers signed on one Saturday morning, emails each a short and plain question, and all 40 reply. What is the main weakness?
   - type: paragraph
-    text: 1. Only the 80 people asked
+    text: 1. The people asked may want to please the person who asks
   - type: paragraph
-    text: 2. The people who bought a yearly pass this year
+    text: 2. Those who shop only on other days or later could not be drawn
   - type: paragraph
-    text: 3. Everyone who visits the museum
+    text: 3. The question may be worded to favor one answer
   - type: paragraph
-    text: 4. Pass holders of all museums
+    text: 4. Only those with strong views may choose to reply
   steps:
   - do:
     - type: paragraph
-      text: The draw was from this year's pass buyers, so choice 2.
-    why: A random sample speaks for the list it came from.
+      text: 'The draw was fair among the names on the list. Ask who could not be on it: anyone who shops at another time. Choice 2.'
+    why: A fair draw from a short list is still short of those left off it.
   - do:
     - type: paragraph
-      text: Rule out choice 1. A sample of one is picked to learn about the rest.
-    why: Each of the other pass buyers could have been drawn.
+      text: Rule out choice 1. No one asks face to face here.
+    why: The question went by email.
   - do:
     - type: paragraph
-      text: Rule out choices 3 and 4. A day visitor and a holder at another museum had no chance to be drawn.
-    why: The result cannot reach beyond the list.
+      text: Rule out choice 3. The question is short and plain.
+    why: Nothing in it leans one way.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. All 40 replied.
+    why: No one chose whether to be counted.
   answer:
   - type: paragraph
-    text: This year's pass buyers, choice 2.
+    text: Shoppers of other times are missed, choice 2.
 - level: medium
   prompt:
   - type: paragraph
-    text: A random sample of a town's adults finds that those with a bird feeder report a better mood than those without one. Which statement is best supported?
+    text: Households in a town that own a piano are found to buy more books than households without one. Which of these, if true, could explain the link without the piano being the cause?
   - type: paragraph
-    text: 1. A feeder raises the mood of an adult in the town
+    text: 1. Households with a piano tend to live in larger houses
   - type: paragraph
-    text: 2. A good mood makes town adults put up feeders
+    text: 2. Households with a child at school tend to buy more books
   - type: paragraph
-    text: 3. The same link holds for adults everywhere
+    text: 3. Some households with no piano buy a great many books
   - type: paragraph
-    text: 4. Among the town's adults, having a feeder goes with a better mood
+    text: 4. Households with higher incomes can more easily afford both
   steps:
   - do:
     - type: paragraph
-      text: 'The sample is random, so a link can be said of the town''s adults: choice 4.'
-    why: Chance picked the people.
+      text: 'Look for one thing that goes with owning a piano and with buying books. Money does both: choice 4.'
+    why: A factor behind both makes them rise together.
   - do:
     - type: paragraph
-      text: Rule out choice 1. A retired adult with time for a garden may both fill a feeder and feel good.
-    why: Nothing was assigned.
+      text: Rule out choice 1. The size of the house is tied to the piano, but nothing ties it to books here.
+    why: A factor tied to one side explains no link.
   - do:
     - type: paragraph
-      text: Rule out choice 2. The study does not show which came first.
-    why: A link has no direction.
+      text: Rule out choice 2. It is tied to books, not to pianos.
+    why: Again only one side is touched.
   - do:
     - type: paragraph
-      text: Rule out choice 3. No adult outside the town could be drawn.
-    why: The sample sets the reach.
+      text: Rule out choice 3. A few exceptions do not explain the trend.
+    why: A link is about households on average.
   answer:
   - type: paragraph
     text: Choice 4.
 - level: hard
   prompt:
   - type: paragraph
-    text: Members of a dance troupe volunteer for a study, and a coin decides which of them stretch before a show. Those who stretch hold a pose longer. Which conclusion is best supported?
+    text: In one study, 4,000 adults of a state, drawn at random, say whether they keep a diary and rate their mood. In another, chance tells 30 of 60 volunteers to keep a diary and the other 30 not to. In both, diary keepers report a better mood. Which is best supported?
   - type: paragraph
-    text: 1. Stretching helped people like these dancers hold a pose longer
+    text: 1. The second can show an effect for people like its volunteers, the first only a link in the state
   - type: paragraph
-    text: 2. Stretching helps every adult to hold a pose longer
+    text: 2. The first shows that a diary lifts mood, as 4,000 is far more than 60
   - type: paragraph
-    text: 3. Stretching and longer poses are linked, with no cause shown
+    text: 3. The second shows that a diary lifts the mood of all adults in the state
   - type: paragraph
-    text: 4. No conclusion can be drawn, since the dancers volunteered
+    text: 4. Neither supports anything, as neither study has both kinds of chance
   steps:
   - do:
     - type: paragraph
-      text: 'The coin assigned the stretching, so for people like these it can be called the cause: choice 1.'
-    why: Assignment by chance evens out the groups.
+      text: 'Take the studies one at a time. The first drew at random but assigned nothing: a link for the state''s adults.'
+    why: People chose whether to keep a diary.
   - do:
     - type: paragraph
-      text: Rule out choice 2. An adult who never dances was not in the study.
-    why: Volunteers from one troupe are not every adult.
+      text: 'The second assigned by chance but used volunteers: an effect, for people like them. Choice 1.'
+    why: Each kind of chance gives its own thing.
   - do:
     - type: paragraph
-      text: Rule out choice 3. The coin, not the dancer, set who stretched, so habits cannot explain the gap.
-    why: This is what chance assignment is for.
+      text: Rule out choice 2. A larger sample does not assign anyone.
+    why: Size sharpens the estimate of the link, nothing more.
   - do:
     - type: paragraph
-      text: Rule out choice 4. Volunteering limits who is described, not whether the experiment shows an effect.
-    why: Both ideas must be kept apart.
+      text: Rule out choice 3. The 60 were not drawn from the state.
+    why: Volunteers limit the reach.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. One kind of chance still supports one kind of conclusion.
+    why: A missing part limits a study; it does not empty it.
   answer:
   - type: paragraph
     text: Choice 1.
 - level: hard
   prompt:
   - type: paragraph
-    text: A coach lets the players who ask for it use a new balance drill, and they later fall less often than the others. Which change would best let the coach credit the drill?
+    text: Chance gave 40 volunteer archers either a new grip or their usual one for a week. Those with the new grip hit the center more often. Which conclusion is best supported?
   - type: paragraph
-    text: 1. Time the players for twice as long
+    text: 1. The new grip would help every archer, young or old, hit the center more
   - type: paragraph
-    text: 2. Give the drill to more players who ask
+    text: 2. Using the new grip for a year would keep adding to the hits
   - type: paragraph
-    text: 3. Draw names to decide which players do the drill
+    text: 3. For archers like these, the new grip raised the hits over that week
   - type: paragraph
-    text: 4. Ask a random set of players whether the drill helps
+    text: 4. The grip and more hits are only linked, as the archers volunteered
   steps:
   - do:
     - type: paragraph
-      text: 'Players who ask may be keener or more agile, so the coach must not let them choose: choice 3.'
-    why: Drawing names evens these out.
+      text: 'Chance set the grip, so the word raised is fair for archers like these, over the week tried: choice 3.'
+    why: An effect reaches as far as what was tried.
   - do:
     - type: paragraph
-      text: Rule out choice 1. A keen player is still in the drill group.
-    why: Time does not repair how the groups were made.
+      text: Rule out choice 1. Only these volunteers were tried.
+    why: Other archers may differ.
   - do:
     - type: paragraph
-      text: Rule out choice 2. More players who ask are all of the keen kind.
-    why: Size does not repair self-choice.
+      text: Rule out choice 2. The trial lasted a week.
+    why: Nothing shows what longer use does.
   - do:
     - type: paragraph
-      text: Rule out choice 4. A player's opinion does not measure falls.
-    why: An opinion is not a comparison.
+      text: Rule out choice 4. Volunteering limits who is described, not whether chance shows an effect.
+    why: The two ideas must be kept apart.
   answer:
   - type: paragraph
     text: Choice 3.
