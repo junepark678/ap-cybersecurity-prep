@@ -538,7 +538,7 @@ items:
         'correct': true
         'content':
         - 'type': 'paragraph'
-          'text': '\(x\) decreases, and \(y\) may increase or decrease.'
+          'text': '\(x\) decreases and \(y\) may go either way, since \(x''\) has two negative terms and \(y''\) has one of each sign.'
         'feedback': 'x′ is a sum of two negative terms; y′ is a negative and a positive term.'
       - 'id': 'b'
         'correct': false
@@ -551,13 +551,13 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': '\(y\) decreases, and \(x\) may increase or decrease.'
+          'text': '\(y\) decreases and \(x\) may go either way, since \(r\) falls while \(\theta\) rises.'
         'feedback': 'This swaps the two coordinates.'
       - 'id': 'd'
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': '\(x\) decreases and \(y\) increases, since the angle of the point is increasing.'
+          'text': '\(x\) decreases and \(y\) increases, since the angle of the point increases while it stays in the first quadrant.'
         'feedback': 'A fast enough fall of r lowers y as well.'
     'explanation':
     - 'type': 'paragraph'

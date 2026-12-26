@@ -457,7 +457,7 @@ items:
     - 'type': 'paragraph'
       'text': 'A geometric series has sum 6.'
     - 'type': 'paragraph'
-      'text': 'Which are all the possible values of its first term \(a\), with \(a \neq 0\)?'
+      'text': 'Which gives all the possible values of its first term \(a \neq 0\), with a correct reason?'
     'answer':
       'kind': 'choice'
       'order': 'shuffle'
@@ -466,29 +466,28 @@ items:
         'correct': true
         'content':
         - 'type': 'paragraph'
-          'text': '\(0 < a < 12\)'
-        'feedback': 'a = 6(1 − r) with r between −1 and 1.'
+          'text': '\(0 < a < 12\), since \(a = 6(1 - r)\) with \(-1 < r < 1\).'
+        'feedback': 'Every ratio of size below 1 is used, and no other.'
       - 'id': 'b'
         'correct': false
         'trap': 'sign'
         'content':
         - 'type': 'paragraph'
-          'text': '\(0 < a < 6\)'
-        'feedback': 'This forgets that the ratio may be negative.'
+          'text': '\(0 < a < 6\), since each later term adds to the sum.'
+        'feedback': 'With a negative ratio the later terms also take away.'
       - 'id': 'c'
         'correct': false
-        'trap': 'no-convergence'
         'content':
         - 'type': 'paragraph'
-          'text': '\(a > 6\)'
-        'feedback': 'This allows negative ratios only, and then lets them pass −1.'
+          'text': '\(a > 0\), since the first term has the same sign as the sum.'
+        'feedback': 'The signs do agree, but a cannot be as large as we like: a = 6(1 − r) stays below 12.'
       - 'id': 'd'
         'correct': false
         'trap': 'sign'
         'content':
         - 'type': 'paragraph'
-          'text': '\(6 < a < 12\)'
-        'feedback': 'This allows only negative ratios.'
+          'text': '\(6 < a < 12\), since a first term can be above 6 only with a negative ratio.'
+        'feedback': 'That is true of a above 6, but the first term may also be 6 or less.'
     'explanation':
     - 'type': 'paragraph'
       'text': '\(a = 6(1 - r)\), and \(-1 < r < 1\) gives \(0 < a < 12\), with \(a = 6\) at \(r = 0\).'
