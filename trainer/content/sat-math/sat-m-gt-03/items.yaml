@@ -322,7 +322,6 @@ items:
         content:
         - type: paragraph
           text: '28'
-        trap: wrong-quantity
         feedback: This goes across and up twice, a distance around a box.
     explanation:
     - type: paragraph
@@ -412,31 +411,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The diagonals of a rhombus, a four-sided figure with equal sides, meet at right angles and cut each other in half. One diagonal is 10 centimeters long and the other is 24 centimeters long.
+      text: The diagonals of a rhombus, a four-sided figure with equal sides, meet at right angles and cut each other in half. One diagonal is 14 centimeters long and the other is 48 centimeters long.
     - type: paragraph
       text: What is the length, in centimeters, of one side of the rhombus?
     answer:
       kind: numeric
       accept:
-      - '13'
+      - '25'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '26'
-        trap: wrong-quantity
+      - value: '50'
         feedback: This uses the whole diagonals as legs. Each leg is half a diagonal.
-      - value: '17'
+      - value: '31'
         trap: pythagoras-slip
         feedback: This adds the half diagonals.
-      - value: '169'
+      - value: '625'
         trap: pythagoras-slip
         feedback: This is the square of the side.
     explanation:
     - type: paragraph
-      text: The half diagonals 5 and 12 are legs.
+      text: The half diagonals 7 and 24 are legs.
     - type: math-display
-      tex: \sqrt{5^2 + 12^2} = 13
+      tex: \sqrt{7^2 + 24^2} = 25
     origin:
       kind: authored
       author: sonnet-5.6
@@ -567,7 +565,6 @@ items:
         content:
         - type: paragraph
           text: '90'
-        trap: wrong-quantity
         feedback: An acute angle is less than 90 degrees.
     explanation:
     - type: paragraph
@@ -740,15 +737,15 @@ items:
       - id: c
         correct: false
         content:
-        - type: paragraph
-          text: $108
+        - type: math-inline
+          tex: '108'
         trap: wrong-quantity
         feedback: This uses the slanted side of 6 as each triangle's height.
       - id: d
         correct: false
         content:
-        - type: paragraph
-          text: $18
+        - type: math-inline
+          tex: '18'
         trap: wrong-quantity
         feedback: This is one triangle, with the slanted side used as its height.
     explanation:
@@ -787,7 +784,6 @@ items:
         trap: wrong-quantity
         feedback: This is the length of the path itself.
       - value: '70'
-        trap: wrong-quantity
         feedback: This is the difference of the two sides.
       - value: '170'
         trap: wrong-quantity
@@ -917,15 +913,15 @@ items:
       - id: b
         correct: false
         content:
-        - type: paragraph
-          text: $12
+        - type: math-inline
+          tex: '12'
         trap: wrong-quantity
         feedback: This is TB, the slanted side from B to the top.
       - id: c
         correct: false
         content:
-        - type: paragraph
-          text: $6
+        - type: math-inline
+          tex: '6'
         trap: wrong-quantity
         feedback: This is BF, the distance from B to the foot.
       - id: d
@@ -956,31 +952,31 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A cone has a base radius of 5 centimeters and a volume of \(100\pi\) cubic centimeters. The volume of a cone is \(\frac{1}{3}\pi r^2 h\).
+      text: A cone has a base radius of 8 centimeters and a volume of \(320\pi\) cubic centimeters. The volume of a cone is \(\frac{1}{3}\pi r^2 h\).
     - type: paragraph
       text: What is the slant height of the cone, the distance from its tip to a point on the edge of its base, in centimeters?
     answer:
       kind: numeric
       accept:
-      - '13'
+      - '17'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '12'
+      - value: '15'
         trap: wrong-quantity
         feedback: This is the height straight up, one leg of the triangle.
-      - value: '17'
+      - value: '23'
         trap: pythagoras-slip
         feedback: This adds the radius to the height.
-      - value: '169'
+      - value: '289'
         trap: pythagoras-slip
         feedback: This is the square of the slant height.
     explanation:
     - type: paragraph
-      text: \(\frac{1}{3} \cdot 25 h = 100\) gives \(h = 12\).
+      text: \(\frac{1}{3} \cdot 64 h = 320\) gives \(h = 15\).
     - type: math-display
-      tex: \sqrt{5^2 + 12^2} = 13
+      tex: \sqrt{8^2 + 15^2} = 17
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1013,10 +1009,8 @@ items:
         trap: wrong-quantity
         feedback: This is the product of the legs. The area is half of it.
       - value: '36'
-        trap: wrong-quantity
         feedback: This takes the area of a square on half of the legs' sum.
       - value: '54'
-        trap: wrong-quantity
         feedback: This takes half of 12 times 9, as if 9 were a height.
     explanation:
     - type: paragraph
@@ -1212,8 +1206,8 @@ items:
       hook: sat_math._w_gt_03:s30
   - id: sat-m-gt-03-s31
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 90
     tags:
       lo: []
       code: null
@@ -1235,7 +1229,6 @@ items:
       unit: null
       near:
       - value: '13'
-        trap: wrong-quantity
         feedback: This takes 7 from AB, which is 20. AD is not a part of AB.
       - value: '20'
         trap: wrong-quantity

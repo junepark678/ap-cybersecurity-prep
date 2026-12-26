@@ -248,13 +248,11 @@ items:
       unit: null
       near:
       - value: '40'
-        trap: equal-or-supplementary
         feedback: This takes the angle from 180. Angles all the way around a point add to 360.
       - value: '235'
         trap: stops-early
         feedback: This is the sum of the two given angles.
       - value: '85'
-        trap: equal-or-supplementary
         feedback: This takes 95 from 180. The three angles do not form a straight line.
     explanation:
     - type: paragraph
@@ -302,14 +300,12 @@ items:
         content:
         - type: paragraph
           text: '108'
-        trap: wrong-pair
         feedback: This is the angle of a five-sided figure.
       - id: d
         correct: false
         content:
         - type: paragraph
           text: '135'
-        trap: wrong-pair
         feedback: This is the angle of an eight-sided figure.
     explanation:
     - type: paragraph
@@ -430,15 +426,15 @@ items:
     stem:
     - type: figure
       src: figures/bow.svg
-      sha256: 1248eb2d6551c5163388ed4438d9bebb370fb6375c7b1b83fd075ce1769384c6
+      sha256: 6e3368ac5f1594af4760d73826b2da06833e73f2d6ae1a8550cc7e752deb295d
       alt: Segments AD and BC cross at E, and segments AB and CD are drawn.
-      long_description: The labelled points are E, A, B, C and D. Segment AE has no label. Segment ED has no label. Segment BE has no label. Segment EC has no label. Segment AB has no label. Segment CD has no label. Angle BAE is labelled 40°. Angle ABE is labelled 75°. Angle DCE is labelled 50°. Angle CDE is labelled x°.
+      long_description: The labelled points are E, A, B, C and D. Segment AE has no label. Segment ED has no label. Segment BE has no label. Segment EC has no label. Segment AB has no label. Segment CD has no label. Angle BAE is labelled 40°. Angle ABE is labelled 75°. Angle DCE is labelled 55°. Angle CDE is labelled x°.
     - type: paragraph
       text: Segments AD and BC cross at point E. What is the value of \(x\)?
     answer:
       kind: numeric
       accept:
-      - '65'
+      - '60'
       tolerance: null
       entry: sat
       unit: null
@@ -449,14 +445,14 @@ items:
       - value: '75'
         trap: wrong-pair
         feedback: This matches angle D with angle B.
-      - value: '115'
+      - value: '65'
         trap: stops-early
-        feedback: This is the angle at E in each triangle.
+        feedback: This is the angle at E in each triangle. Take it and the 55° from 180 for the angle at D.
     explanation:
     - type: paragraph
       text: The two angles at E are vertical, so they are equal.
     - type: paragraph
-      text: In triangle ABE it is \(180 - 40 - 75 = 65\), and in triangle CDE, \(x = 180 - 50 - 65 = 65\).
+      text: In triangle ABE it is \(180 - 40 - 75 = 65\), and in triangle CDE, \(x = 180 - 55 - 65 = 60\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -568,7 +564,7 @@ items:
       src: figures/zigzag.svg
       sha256: f1d8c6b13e32ec0e01bd0fc9a5e733733e2dd32471f123d9a7feb80a973c6e94
       alt: Parallel lines m and n joined by a path that bends once at V.
-      long_description: The labelled points are A, B and V. The top line through A is parallel to the bottom line through B. Segments AV and VB join them. The angle at A between the top line and AV is labelled 35°. The angle at B between the bottom line and BV is labelled 50°. Angle AVB is labelled x°.
+      long_description: The labelled points are A, B and V. The top line through A is parallel to the bottom line through B. Segments AV and VB join them, and V lies between the lines, to the right of both A and B. The angle at A between AV and the part of the top line to the right of A is labelled 35°. The angle at B between BV and the part of the bottom line to the right of B is labelled 50°. Angle AVB is labelled x°.
     - type: paragraph
       text: The top line and the bottom line are parallel. What is the value of \(x\)?
     answer:
@@ -581,7 +577,7 @@ items:
       near:
       - value: '95'
         trap: equal-or-supplementary
-        feedback: This takes the sum from 180. The angle at V opens to the right, where the two given angles add.
+        feedback: This takes the sum from 180. A line through V parallel to the other two cuts the angle at V into 35 and 50, so the two add.
       - value: '15'
         feedback: This subtracts one given angle from the other.
       - value: '50'
@@ -610,7 +606,7 @@ items:
       src: figures/fan.svg
       sha256: 3db8d132d1e18301c7edf6a0f4bf7e0bf1344198b0b93927f6f12c1123b19bbc
       alt: A point P on the top line joined to two points Q and R on a parallel bottom line.
-      long_description: The labelled points are P, Q and R. The line through P is parallel to the line through Q and R. The angle between the top line and PQ, on the left of P, is labelled 62°. Angle PRQ is labelled 48°. Angle QPR is labelled x°.
+      long_description: The labelled points are P, Q and R. The line through P is parallel to the line through Q and R, and Q is to the left of R. The angle between the top line and PQ, on the left of P, is labelled 62°. Angle PRQ is labelled 48°. Angle QPR is labelled x°.
     - type: paragraph
       text: The top line through P is parallel to the line through Q and R. What is the value of \(x\)?
     answer:
@@ -856,7 +852,7 @@ items:
       unit: null
       near:
       - value: '100'
-        trap: equal-or-supplementary
+        trap: stops-early
         feedback: This is the angle BDA, on the other side of D.
       - value: '60'
         trap: stops-early
@@ -925,7 +921,7 @@ items:
     stem:
     - type: figure
       src: figures/tilt.svg
-      sha256: 2f18cefb75d424f4d7f0b81e68bfaef1201d0edd42a24a3a8630f24f6dfdb2ee
+      sha256: 5cf87764215170a240b35bd1063b77a92b633c4a4f83ecc626affa41d01efdf8
       alt: Lines r and s crossed by line t, with one angle marked at each crossing.
       long_description: The labelled points are P and Q. Line r passes through P, line s passes through Q, and line t passes through both. The angle at P between r and t, below r and to the right of t, is labelled p°. The angle at Q between s and t, above s and to the left of t, is labelled q°.
     - type: paragraph
@@ -982,7 +978,6 @@ items:
       unit: null
       near:
       - value: '145'
-        trap: equal-or-supplementary
         feedback: This takes 125° as the angle inside the shape at D. The inside angle there is 235°.
       - value: '75'
         trap: stops-early
@@ -1044,7 +1039,7 @@ items:
   - id: sat-m-gt-02-s27
     rev: 1
     difficulty: hard
-    est_seconds: 120
+    est_seconds: 130
     tags:
       lo: []
       code: null
@@ -1056,31 +1051,29 @@ items:
       alt: Four-sided figure ABCD with parallel sides AB and CD and both diagonals.
       long_description: The labelled points are A, B, C, D and E. Segment AB is labelled 12. Segment BC has no label. Segment CD is labelled 8. Segment DA has no label. Segment AE has no label. Segment EC has no label. Segment BE has no label. Segment ED has no label.
     - type: paragraph
-      text: Sides AB and CD are parallel, and the diagonals meet at E. The area of triangle ABE is 54. What is the area of triangle ADE?
+      text: Sides AB and CD are parallel, and the diagonals meet at E. The area of triangle ABE is 54. What is the area of ABCD?
     answer:
       kind: numeric
       accept:
-      - '36'
+      - '150'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '24'
-        trap: wrong-pair
-        feedback: This is the area of triangle CDE. The question asks for the side triangle.
-      - value: '81'
-        trap: wrong-pair
-        feedback: This divides 54 by the ratio of 8 to 12, turned upside down.
-      - value: '16'
+      - value: '162'
         trap: scale-misused
-        feedback: This scales 36 by the square of the ratio again.
+        feedback: This takes triangle CDE as 36, two thirds of 54. CDE is similar to ABE, so its area is 54 times the square of two thirds, 24.
+      - value: '78'
+        feedback: This adds triangles ABE and CDE, 54 and 24. The two triangles at the sides, 36 each, are part of ABCD too.
+      - value: '114'
+        feedback: This counts one of the triangles at the sides. ADE and BCE are 36 each.
     explanation:
     - type: paragraph
-      text: 'Triangles ABE and CDE are similar with ratio \(12 : 8 = 3 : 2\), so \(BE : ED = 3 : 2\).'
+      text: 'Triangles ABE and CDE are similar with ratio \(12 : 8 = 3 : 2\), so the area of CDE is \(54 \cdot \frac{4}{9} = 24\) and \(BE : ED = 3 : 2\).'
     - type: paragraph
-      text: 'Triangles ABE and ADE share the height from A, so their areas are as \(BE : ED\).'
+      text: 'Triangles ABE and ADE share the height from A, so their areas are as \(BE : ED\), and ADE is 36. In the same way BCE is 36.'
     - type: math-display
-      tex: 54 \cdot \frac{2}{3} = 36
+      tex: 54 + 24 + 36 + 36 = 150
     origin:
       kind: authored
       author: sonnet-5.6

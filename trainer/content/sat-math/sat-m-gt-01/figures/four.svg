@@ -5,7 +5,7 @@
 <text class="title" x="12" y="22" font-weight="bold" fill="#111111">Four circles at the corners of a square</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
 <circle class="round" data-center="A" cx="124" cy="288" r="80"/>
-<line class="radius" data-center="A" x1="124" y1="288" x2="204" y2="288"/>
+<line class="radius" data-center="A" x1="124" y1="288" x2="67.43" y2="344.57"/>
 <circle class="round" data-center="B" cx="284" cy="288" r="80"/>
 <circle class="round" data-center="C" cx="284" cy="128" r="80"/>
 <circle class="round" data-center="D" cx="124" cy="128" r="80"/>
@@ -19,11 +19,11 @@
 <circle class="vertex" data-id="B" cx="284" cy="288" r="3"/>
 <circle class="vertex" data-id="C" cx="284" cy="128" r="3"/>
 <circle class="vertex" data-id="D" cx="124" cy="128" r="3"/>
-<text class="point-label" data-id="A" x="114.1" y="302.9">A</text>
+<text class="point-label" data-id="A" x="110" y="293">A</text>
 <text class="point-label" data-id="B" x="293.9" y="302.9">B</text>
 <text class="point-label" data-id="C" x="293.9" y="123.1">C</text>
 <text class="point-label" data-id="D" x="114.1" y="123.1">D</text>
-<text class="circle-label" data-center="A" x="164" y="278">4</text>
+<text class="circle-label" data-center="A" x="105.62" y="330.18">4</text>
 </g>
 </g>
 </svg>

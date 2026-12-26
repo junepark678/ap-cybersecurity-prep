@@ -19,6 +19,9 @@
 <circle class="vertex" data-id="Q" cx="188.12" cy="254.19" r="3"/>
 <text class="point-label" data-id="P" x="144.88" y="155.7">P</text>
 <text class="point-label" data-id="Q" x="181.52" y="271.54">Q</text>
+<text class="segment-label" data-from="P" data-to="R2" x="212" y="132.19">r</text>
+<text class="segment-label" data-from="Q" data-to="S2" x="256.06" y="272.19">s</text>
+<text class="segment-label" data-from="T1" data-to="P" x="129.03" y="102.96">t</text>
 <text class="angle-label" data-at="P" data-from="R2" data-to="Q" x="184.75" y="168.86">p°</text>
 <text class="angle-label" data-at="Q" data-from="S1" data-to="P" x="159.37" y="237.53">q°</text>
 </g>

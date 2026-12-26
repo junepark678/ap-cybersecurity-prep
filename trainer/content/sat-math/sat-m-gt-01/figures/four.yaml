@@ -33,6 +33,7 @@ circles:
 - center: A
   radius: 4
   label: '4'
+  radius_angle: 225
 - center: B
   radius: 4
 - center: C

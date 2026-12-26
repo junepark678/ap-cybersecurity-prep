@@ -1232,32 +1232,32 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: In the \(xy\)-plane, the point \((7, k)\) lies on the circle with equation \((x - 4)^2 + (y + 1)^2 = 25\), and \(k > 0\).
+      text: In the \(xy\)-plane, the point \((9, k)\) lies on the circle with equation \((x - 4)^2 + (y + 1)^2 = 169\), and \(k > 0\).
     - type: paragraph
       text: What is the value of \(k\)?
     answer:
       kind: numeric
       accept:
-      - '3'
+      - '11'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '5'
+      - value: '13'
         trap: sign-flipped
         feedback: This puts k − 1 in the second square. The equation has y + 1.
-      - value: '15'
+      - value: '143'
         trap: radius-mixed
-        feedback: This sets k + 1 equal to 16. The square of k + 1 is 16.
-      - value: '4'
-        feedback: 4 is k + 1. Take the 1 off.
+        feedback: This sets k + 1 equal to 144. The square of k + 1 is 144.
+      - value: '12'
+        feedback: 12 is k + 1. Take the 1 off.
     explanation:
     - type: paragraph
-      text: 'Put in \(x = 7\):'
+      text: 'Put in \(x = 9\):'
     - type: math-display
-      tex: 9 + (k + 1)^2 = 25
+      tex: 25 + (k + 1)^2 = 169
     - type: paragraph
-      text: So \(k + 1 = 4\) or \(-4\), and the positive \(k\) is 3.
+      text: So \(k + 1 = 12\) or \(-12\), and the positive \(k\) is 11.
     origin:
       kind: authored
       author: sonnet-5.6

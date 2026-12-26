@@ -17,8 +17,8 @@ points:
   y: '-1.125'
   label: B
 - id: C
-  x: '4.289'
-  y: '2'
+  x: '3.833'
+  y: '1.787'
   label: C
 - id: D
   x: '3.064'
@@ -49,7 +49,7 @@ angles:
 - at: C
   from: D
   to: E
-  label: 50°
+  label: 55°
 - at: D
   from: C
   to: E

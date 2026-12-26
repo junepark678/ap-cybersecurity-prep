@@ -35,12 +35,18 @@ segments:
   to: P
 - from: P
   to: R2
+  label: r
+  side: left
 - from: S1
   to: Q
 - from: Q
   to: S2
+  label: s
+  side: right
 - from: T1
   to: P
+  label: t
+  side: right
 - from: P
   to: Q
 - from: Q

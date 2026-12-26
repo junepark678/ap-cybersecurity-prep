@@ -624,13 +624,12 @@ items:
       unit: null
       near:
       - value: '30'
-        trap: missing-part
+        trap: wrong-measure
         feedback: This is the area of the smallest box around the points.
       - value: '15'
-        trap: missing-part
         feedback: This takes half the box. No side of the triangle lies along the box.
       - value: '16'
-        trap: missing-part
+        trap: wrong-measure
         feedback: This is what was cut away from the box, not what is left.
     explanation:
     - type: paragraph
@@ -750,7 +749,6 @@ items:
       unit: null
       near:
       - value: '160'
-        trap: wrong-scaling
         feedback: This squares the difference of the radii. Take one circle's area from the other's.
       - value: '360'
         trap: missing-part
@@ -832,30 +830,30 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A metal ball of radius 3 centimeters is melted and poured into cone molds. Each cone has a radius of 1 centimeter and a height of 4 centimeters. No metal is lost.
+      text: A metal ball of radius 3 centimeters is melted and poured into cone molds. Each cone has a radius of 1 centimeter and a height of 2 centimeters. No metal is lost.
     - type: paragraph
       text: The volume of a sphere is \(\frac{4}{3}\pi r^3\), and the volume of a cone is \(\frac{1}{3}\pi r^2 h\). How many cones can be filled?
     answer:
       kind: numeric
       accept:
-      - '27'
+      - '54'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '9'
+      - value: '18'
         trap: missing-part
         feedback: This leaves the one third out of the cone.
-      - value: '81'
-        trap: missing-part
-        feedback: This takes a third of the cone's volume twice over.
+      - value: '27'
+        trap: wrong-scaling
+        feedback: This is 3 cubed, as if each cone were a ball of radius 1. A cone is not a small copy of the ball, so work out both volumes.
       - value: '36'
         feedback: This is the ball's volume divided by pi. Divide by the volume of one cone.
     explanation:
     - type: paragraph
-      text: The ball holds \(36\pi\) and each cone \(\frac{4}{3}\pi\).
+      text: The ball holds \(36\pi\) and each cone \(\frac{2}{3}\pi\).
     - type: math-display
-      tex: 36 \div \frac{4}{3} = 27
+      tex: 36 \div \frac{2}{3} = 54
     origin:
       kind: authored
       author: sonnet-5.6
@@ -890,7 +888,6 @@ items:
         trap: wrong-measure
         feedback: This is the area of the base, in square centimeters. Divide it by the length.
       - value: '0.02'
-        trap: wrong-scaling
         feedback: This divides liters by centimeters. Change the liters to cubic centimeters first.
       - value: '200'
         trap: wrong-measure
@@ -959,7 +956,7 @@ items:
     stem:
     - type: figure
       src: figures/four.svg
-      sha256: b7314f22020fafd3d7707736c7537b85beeeba4866499864057f5945becaa4b5
+      sha256: 1068b3f31ecef438413c542481a2b95bce3eba5701382412c12a695253881457
       alt: A square with a circle centered at each corner.
       long_description: The labelled points are A, B, C and D. ABCD is a square. A circle is centered at each of A, B, C and D. The radius of the circle centered at A is labelled 4. Circles on neighboring corners touch at the middle of a side.
     - type: paragraph
@@ -1144,8 +1141,8 @@ items:
       hook: sat_math._w_gt_01:s28
   - id: sat-m-gt-01-s29
     rev: 1
-    difficulty: hard
-    est_seconds: 110
+    difficulty: medium
+    est_seconds: 90
     tags:
       lo: []
       code: null
@@ -1271,8 +1268,8 @@ items:
       - id: d
         correct: false
         content:
-        - type: paragraph
-          text: $240
+        - type: math-inline
+          tex: '240'
         trap: wrong-measure
         feedback: This is the area of the label, not the volume of the can.
     explanation:

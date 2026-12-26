@@ -98,9 +98,10 @@ def _s16(q):
     n = says(
         q,
         "The labelled points are A, B and V. The top line through A is parallel to the "
-        "bottom line through B. Segments AV and VB join them. The angle at A between the "
-        "top line and AV is labelled #°. The angle at B between the bottom line and BV is "
-        "labelled #°. Angle AVB is labelled x°.",
+        "bottom line through B. Segments AV and VB join them, and V lies between the lines, "
+        "to the right of both A and B. The angle at A between AV and the part of the top "
+        "line to the right of A is labelled #°. The angle at B between BV and the part of "
+        "the bottom line to the right of B is labelled #°. Angle AVB is labelled x°.",
         "The top line and the bottom line are parallel. What is the value of \\(x\\)?",
     )
     a, b = n
@@ -111,8 +112,9 @@ def _s17(q):
     n = says(
         q,
         "The labelled points are P, Q and R. The line through P is parallel to the line "
-        "through Q and R. The angle between the top line and PQ, on the left of P, is "
-        "labelled #°. Angle PRQ is labelled #°. Angle QPR is labelled x°.",
+        "through Q and R, and Q is to the left of R. The angle between the top line and PQ, "
+        "on the left of P, is labelled #°. Angle PRQ is labelled #°. Angle QPR is "
+        "labelled x°.",
         "The top line through P is parallel to the line through Q and R. What is the value "
         "of \\(x\\)?",
     )
@@ -251,10 +253,10 @@ def _s27(q):
         "no label. Segment EC has no label. Segment BE has no label. Segment ED has no "
         "label.",
         "Sides AB and CD are parallel, and the diagonals meet at E. The area of triangle "
-        "ABE is #. What is the area of triangle ADE?",
+        "ABE is #. What is the area of ABCD?",
     )
     ab, cd, area = n
-    return area * cd / ab
+    return area * (ab + cd) ** 2 / ab**2
 
 
 def _s28(q):
