@@ -658,8 +658,8 @@ items:
       trap: rate-for-amount
       content:
       - type: paragraph
-        text: More flour flows in than out at \(t = 0\), and more flows out than in at \(t = 8\).
-      feedback: True, and these are rates at two instants. They say that the amount rises at first and falls at the end, not how far.
+        text: At first the silo gains 2 kilograms a minute and at the end it loses 2 a minute, so the two cancel.
+      feedback: Equal rates at two instants do not give equal amounts. The silo gains 5 kilograms and loses 9.
     - id: d
       correct: false
       content:

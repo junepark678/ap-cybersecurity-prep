@@ -137,7 +137,7 @@ more:
   - do:
     - type: paragraph
       text: 'There \(A = 9 - \frac{k^{2}}{4}\), and this is at least 0 when \(k \le 6\).'
-    why: Choice 2 only keeps the outflow of one minute within the 9 liters. Choice 3 makes \(A(1) = 0\), but that drum is far below empty at \(t = 3\). Choice 4 sets the time \(\frac{k}{2}\) equal to 9 instead of the amount equal to 0.
+    why: Choice 2 only keeps the outflow of one minute within the 9 liters. Choice 3 makes \(A(1) = 0\), but the formula then gives \(-12\) at \(t = 3\). Choice 4 sets the time \(\frac{k}{2}\) equal to 9 instead of the amount equal to 0.
   answer:
   - type: paragraph
     text: 'Choice 1: 6.'
