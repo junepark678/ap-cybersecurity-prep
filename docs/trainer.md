@@ -90,8 +90,9 @@ how the set went and which questions to look at again, and can begin another.
 **Leave** stops a set in the middle. Every checked answer is already saved. For
 12 hours, **Continue** on **Start** takes you back.
 
-You can move the switch at any time, also in the middle of a question. It holds
-for the device you are on, not for your other one. A focus session, placement and
+You can move the switch at any time, also in the middle of a question. From a
+set, press **Leave** first: your place in it is kept. The switch holds for the
+device you are on, not for your other one. A focus session, placement and
 a set that you begin under **Skills** end with their summary either way.
 
 The other pages:

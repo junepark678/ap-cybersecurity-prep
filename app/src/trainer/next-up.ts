@@ -357,6 +357,16 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     if (now?.phase === 'question' && !now.text && !same(now.plan, choice)) propose(begins(doneIn(now.plan)));
   }
 
+  /** The set that was running as `now` comes back into view. */
+  async function back(now: ReturnType<typeof running>): Promise<void> {
+    await engine.setHidden(false);
+    // It was away for so long that its set is over. The question it left stays.
+    if (!now || running()) return;
+    // What was entered goes with its question, and never to another one.
+    if (now.phase === 'question' && askable(now.pick)) propose(begins([], now.pick), now.text);
+    else propose(begins([]));
+  }
+
   /** From the answer on screen to that question. */
   const goOn = async (next: Way): Promise<void> => {
     const { pick, plan } = next;
@@ -422,14 +432,7 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
       }
       if (cover || hidden) return engine.setHidden(hidden);
       const now = running();
-      await queued(() => holding(async () => {
-        await engine.setHidden(false);
-        // It was away for so long that its set is over. The question it left stays.
-        if (!now || running()) return;
-        // What was entered goes with its question, and never to another one.
-        if (now.phase === 'question' && askable(now.pick)) propose(begins([], now.pick), now.text);
-        else propose(begins([]));
-      }));
+      await queued(() => holding(() => back(now)));
     },
     ahead(wanted) {
       if (wanted) return engine.ahead(wanted);
@@ -459,8 +462,15 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
           // Back to the choice of the set that is still open under it.
           if (now && ours(now.plan) && same(now.plan, choice)) {
             note.write(null);
-            void engine.setHidden(away);
-            return set(null);
+            if (away) {
+              void engine.setHidden(true);
+              return set(null);
+            }
+            // The set may have been left for so long that coming back to it ends it: then its question stays, as when the app comes back.
+            return holding(async () => {
+              cover = null;
+              await back(now);
+            });
           }
           return propose(begins(now ? doneIn(now.plan) : []));
         }

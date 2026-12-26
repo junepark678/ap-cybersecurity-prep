@@ -345,6 +345,35 @@ describe('the choice', () => {
   });
 });
 
+describe('a choice that goes back to the set under the question, after a night', () => {
+  it('has a question on screen and saves its answer, and never shows the end of that set', async () => {
+    const { start, of, wait } = device();
+    const { engine, nextUp } = start(), { sets } = nextUp;
+    // Begun with Start, and left at its second question.
+    expect(await engine.start(all)).toBe(true);
+    await engine.check(right);
+    await engine.next();
+    const { plan: old } = at(engine, 'question');
+    await engine.setHidden(true);
+    await nextUp.open(reading);
+    await sets.setHidden(false);
+    expect(at(sets, 'question').plan.program).toBe('sat-rw');
+    await sets.setHidden(true);
+    wait(13 * HOUR);
+    await sets.setHidden(false);
+    await nextUp.open(all);
+    // What the plain controller still has to do settles first.
+    await engine.retry();
+    const { plan, pick } = at(sets, 'question');
+    expect(plan.set).not.toBe(old.set);
+    await sets.check(right);
+    expect(at(sets, 'checked')).toMatchObject({ saved: 'saved', pick });
+    expect(of('set_end')).toMatchObject([{ set: old.set, reason: 'left' }]);
+    expect(of('answer').slice(-1)).toMatchObject([{ set: plan.set, n: 1, item: pick.item }]);
+    expect(of('set_start').map(({ set }) => set)).toEqual([old.set, plan.set]);
+  });
+});
+
 describe('a question that cannot be asked any more while it is on screen', () => {
   /** What the other device, or a pack that goes, does to the question of that skill. */
   const changes = {
