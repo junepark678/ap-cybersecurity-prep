@@ -30,12 +30,10 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from fractions import Fraction
-from functools import cache
 from random import Random
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
-    COUNT,
     Choices,
     Draft,
     Option,
@@ -51,7 +49,6 @@ from apcy.trainer.templates.sat_math import _common as c
 
 SKILL = "sat-m-am-01"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
-T2_VERSION = 2
 
 
 def _quadratic(a: int, b: int, constant: int) -> str:
@@ -684,11 +681,11 @@ def _top(rng: Random) -> Draft:
 
 # (the story, whether the thing cools, the temperatures it can start at)
 BODIES = (
-    ("A bowl of soup is set down in a room", True, (70, 95)),
+    ("A mug of cocoa is set down in a room", True, (70, 95)),
     ("A cup of tea is set down in a room", True, (70, 95)),
-    ("A loaf of bread is taken out of an oven into a room", True, (60, 95)),
+    ("A pan of sauce is taken off a stove in a room", True, (60, 95)),
     ("A bottle of juice is taken out of a refrigerator into a room", False, (2, 8)),
-    ("A carton of milk is taken out of a refrigerator into a room", False, (2, 8)),
+    ("A can of lemonade is taken out of a refrigerator into a room", False, (2, 8)),
 )
 LATER = r"What is the temperature, in degrees Celsius, after # minutes?"
 # (the factor, how many periods). A factor of one half after two periods would put the key halfway
@@ -847,22 +844,7 @@ T2 = {
 }
 
 
-@cache
-def _starts(level: str) -> dict:
-    """The states in which the build hands t2 its variants, each with the variant's number."""
-    seeds = (f"{SKILL}/t2{level}/{T2_VERSION}/{n}" for n in range(1, COUNT + 1))
-    return {Random(seed).getstate(): number for number, seed in enumerate(seeds, 1)}
-
-
-def _first_stream(level: str, rng: Random) -> None:
-    """The build seeds a variant with the template's version. Seed it as version 1 did, so that
-    the forms that did not change since then print as they did."""
-    if number := _starts(level).get(rng.getstate()):
-        rng.seed(f"{SKILL}/t2{level}/1/{number}")
-
-
 def draw_models(rng: Random, level: str) -> Draft:
-    _first_stream(level, rng)
     return c.drawn(T2[level], rng)
 
 
@@ -1167,12 +1149,13 @@ TEMPLATES = [
     ),
     Template(
         "t2",
-        T2_VERSION,
+        2,
         ("easy", "medium", "hard"),
         draw_models,
         solve_models,
         est_seconds={"easy": 55, "medium": 75, "hard": 100},
         author=AUTHOR,
+        seed_version=1,
     ),
 ]
 

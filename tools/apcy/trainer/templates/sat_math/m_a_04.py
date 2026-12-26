@@ -31,14 +31,13 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
-from functools import cache, partial
+from functools import partial
 from itertools import permutations
 from math import gcd, isqrt
 from random import Random
 
 from apcy.trainer import distract, mathread, mathwrite
 from apcy.trainer.template import (
-    COUNT,
     Choices,
     Draft,
     Option,
@@ -54,7 +53,6 @@ from apcy.trainer.templates.sat_math import _common as common
 
 SKILL = "sat-m-a-04"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
-T2_VERSION = 2
 
 # (who sold, what was counted, the first kind, the second kind)
 SALES = (
@@ -813,6 +811,7 @@ def _shared_case(sign: int, rng: Random) -> Draft:
 
     first = mathwrite.signed_sum([(p, "k"), (q, "")])
     second = mathwrite.signed_sum([(r, "k"), (t, "")])
+    spread = mathwrite.signed_sum([(s * p, "k"), (s * q, "")])
     factor = mathwrite.number(s)
     return Draft(
         stem=[
@@ -827,6 +826,7 @@ def _shared_case(sign: int, rng: Random) -> Draft:
                 "line only if the whole right side follows:"
             ),
             math(rf"{second} = {factor}\left({first}\right)", display=True),
+            math(f"{second} = {spread}", display=True),
             math(f"k = {key}", display=True),
         ],
         identity=f"shared {one * a} {one * b} {two} {p} {q} {r} {t}",
@@ -1156,22 +1156,7 @@ SPECIAL = {
 }
 
 
-@cache
-def _starts(level: str) -> dict:
-    """The states in which the build hands t2 its variants, each with the variant's number."""
-    seeds = (f"{SKILL}/t2{level}/{T2_VERSION}/{n}" for n in range(1, COUNT + 1))
-    return {Random(seed).getstate(): number for number, seed in enumerate(seeds, 1)}
-
-
-def _first_stream(level: str, rng: Random) -> None:
-    """The build seeds a variant with the template's version. Seed it as version 1 did, so that
-    the forms that did not change since then print as they did."""
-    if number := _starts(level).get(rng.getstate()):
-        rng.seed(f"{SKILL}/t2{level}/1/{number}")
-
-
 def draw_special(rng: Random, level: str) -> Draft:
-    _first_stream(level, rng)
     if level != "easy":
         return common.drawn(SPECIAL[level], rng)
     # The status is taken in turn, so that each is the key as often as the others.
@@ -2083,11 +2068,12 @@ TEMPLATES = [
     ),
     Template(
         "t2",
-        T2_VERSION,
+        2,
         ("easy", "medium", "hard"),
         draw_special,
         solve_special,
         est_seconds={"easy": 50, "medium": 75, "hard": 100},
         author=AUTHOR,
+        seed_version=1,
     ),
 ]

@@ -27,13 +27,12 @@ from __future__ import annotations
 
 import re
 from fractions import Fraction
-from functools import cache, partial
+from functools import partial
 from math import isqrt
 from random import Random
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import (
-    COUNT,
     Choices,
     Draft,
     Option,
@@ -50,7 +49,6 @@ from apcy.trainer.templates.sat_math import _common as c
 SKILL = "sat-m-am-02"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 TURNS: dict = {}
-T2_VERSION = 2
 
 
 def _quadratic(a: int, b: int, constant: int) -> str:
@@ -611,7 +609,7 @@ def _side(rng: Random) -> Draft:
                 f"The positive root is x = {x}, so the {first} is {x} and the {second} is {x + d}."
             ),
         ],
-        identity=f"side {d} {x} {asked} {thing}",
+        identity=f"side {d} {x} {asked == first}",
     )
 
 
@@ -654,28 +652,30 @@ def _lands(rng: Random) -> Draft:
             ),
             paragraph(f"The positive root is t = {land}."),
         ],
-        identity=f"lands {land} {back} {story}",
+        identity=f"lands {land} {back}",
     )
 
 
-# (the rectangle, what lies around it, its shorter side, its longer side, the border's width), in
-# feet, each number as (low, high)
+# (the rectangle, what lies around it, its shorter side, its longer side, what the border adds to a
+# side, which is twice its width), in feet, each number as (low, high)
 BORDERS = (
-    ("A rectangular mural", "A painted border", (5, 10), (8, 18), (2, 4)),
-    ("A rectangular flower bed", "A gravel border", (4, 12), (7, 20), (2, 5)),
-    ("A rectangular patio", "A brick border", (8, 14), (10, 22), (2, 5)),
-    ("A rectangular pool", "A tile border", (10, 16), (18, 30), (3, 7)),
+    ("A rectangular mural", "A painted border", (5, 10), (8, 18), (3, 6)),
+    ("A rectangular flower bed", "A gravel border", (4, 12), (7, 20), (3, 8)),
+    ("A rectangular patio", "A brick border", (8, 14), (10, 22), (4, 10)),
+    ("A rectangular pool", "A tile border", (10, 16), (18, 30), (6, 14)),
 )
 WIDE = r"What is the width of the border, in feet?"
 
 
 def _border(rng: Random) -> Draft:
     """A border of one width on all four sides. It lengthens each side at both ends."""
-    thing, around, short, long, widths = rng.choice(BORDERS)
-    w, length, x = rng.randint(*short), rng.randint(*long), rng.randint(*widths)
-    if length - w < 2:
-        raise Reject("a rectangle that is not nearly square")
-    wide, tall = w + 2 * x, length + 2 * x
+    thing, around, short, long, both_ends = rng.choice(BORDERS)
+    w, length, added = rng.randint(*short), rng.randint(*long), rng.randint(*both_ends)
+    if length - w < 2 or added > w:
+        raise Reject("a rectangle that is not nearly square, and no border wider than half of it")
+    # The width is often a half, so that trying 1, 2, 3 and 4 does not replace the equation.
+    x = Fraction(added, 2)
+    wide, tall = w + added, length + added
     total, inside = wide * tall, w * length
     # What one operation on two printed numbers gives must not be the key.
     pairs = ((w, length), (total, w), (total, length))
@@ -686,7 +686,7 @@ def _border(rng: Random) -> Draft:
     corners = Fraction(total - inside, 2 * (w + length))
     slips = [
         (
-            2 * x,
+            added,
             "This adds the width once to each side. The border lies at both ends of a side, so "
             "each side grows by twice its width.",
         ),
@@ -694,7 +694,6 @@ def _border(rng: Random) -> Draft:
         (
             corners,
             "This leaves out the four square corners of the border, which belong to its area.",
-            "step",
         ),
     ]
     return Draft(
@@ -714,7 +713,7 @@ def _border(rng: Random) -> Draft:
                 f"The two brackets differ by {length - w}, and the two numbers that differ by "
                 f"{length - w} and multiply to {total} are {wide} and {tall}."
             ),
-            math(rf"{w} + 2x = {wide}, \quad x = {x}", display=True),
+            math(rf"{w} + 2x = {wide}, \quad x = {mathwrite.number(x)}", display=True),
         ],
         identity=f"border {w} {length} {x}",
     )
@@ -863,22 +862,7 @@ T2 = {
 }
 
 
-@cache
-def _starts(level: str) -> dict:
-    """The states in which the build hands t2 its variants, each with the variant's number."""
-    seeds = (f"{SKILL}/t2{level}/{T2_VERSION}/{n}" for n in range(1, COUNT + 1))
-    return {Random(seed).getstate(): number for number, seed in enumerate(seeds, 1)}
-
-
-def _first_stream(level: str, rng: Random) -> None:
-    """The build seeds a variant with the template's version. Seed it as version 1 did, so that
-    the forms that did not change since then print as they did."""
-    if number := _starts(level).get(rng.getstate()):
-        rng.seed(f"{SKILL}/t2{level}/1/{number}")
-
-
 def draw_words(rng: Random, level: str) -> Draft:
-    _first_stream(level, rng)
     if level != "hard":
         return c.drawn(T2[level], rng)
     if rng.random() < 0.5:
@@ -1125,12 +1109,13 @@ TEMPLATES = [
     ),
     Template(
         "t2",
-        T2_VERSION,
+        2,
         ("easy", "medium", "hard"),
         draw_words,
         solve_words,
         est_seconds={"easy": 55, "medium": 80, "hard": 100},
         author=AUTHOR,
+        seed_version=1,
     ),
 ]
 
