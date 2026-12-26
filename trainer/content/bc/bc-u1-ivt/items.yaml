@@ -669,8 +669,8 @@ items:
       kind: blind
   - id: bc-u1-ivt-s21
     rev: 1
-    difficulty: medium
-    est_seconds: 75
+    difficulty: easy
+    est_seconds: 45
     tags:
       lo: []
       code: null
