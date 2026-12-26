@@ -83,9 +83,11 @@ repository; `~/packs-work` stands for any directory outside every git checkout, 
 for your sync folder.
 
 1. **See what is weak.** The app writes `reports/<device>.json` into the folder: when it starts, when
-   you leave it, and every ten minutes while it is open. **Write everything I have** on **Sync**
-   writes it at once. This turns the reports into one page: weak skills, missed questions with their
-   traps, goals. It refuses to write inside a git checkout.
+   you leave it on a phone, and every ten minutes while it is open. After you close the window on a
+   computer the report can be up to ten minutes behind. **Write everything I have** on **Sync**
+   writes it at once, so press that first if you have just answered. This turns the reports into one
+   page: weak skills, missed questions with their traps, goals. It refuses to write inside a git
+   checkout.
 
    ```sh
    mkdir -p ~/packs-work/loops

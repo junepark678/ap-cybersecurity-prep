@@ -117,7 +117,11 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     // A pass that reads everything writes it too: the first one after a start, and that of "Write everything I have".
     if (!report || !(all || leaving || now < reported || now - reported >= REPORT_EVERY)) return;
     const lines = log.lines();
-    await report.write(folder, scanned.entries, all).then(() => { reported = now; told = lines; }, pass.fail);
+    await report.write(folder, scanned.entries, all).then(() => { reported = now; told = lines; }, (error: unknown) => {
+      // The next pass tries again: it would otherwise say that all is well with the report still behind.
+      reported = -Infinity;
+      pass.fail(error);
+    });
   }
 
   async function runPass(): Promise<void> {

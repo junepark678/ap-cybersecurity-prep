@@ -510,5 +510,15 @@ describe('the report', () => {
     await on.pass();
     expect(on.sync.state.error).toBeNull();
     expect(on.report().format).toBe(1);
+
+    // Later too, with no ten minutes gone by since the last report.
+    await on.log.append({ type: 'prefs', minutes: 10 });
+    on.folder.replace = async path => { throw nativeFailure(path.startsWith('reports/') ? 'no-space' : 'io'); };
+    await on.sync.writeEverything();
+    expect(on.sync.state.error).toBe('no-space');
+    on.folder.replace = replace;
+    await on.pass();
+    expect(on.sync.state.error).toBeNull();
+    expect(on.report().goals.minutes).toBe(10);
   });
 });

@@ -172,6 +172,17 @@ describe('mirroring and importing', () => {
     expect(a.sync.state.error).toBeNull();
   });
 
+  it('reads its own month again after writing it, also where the folder gives no file times', async () => {
+    const a = await device({ listed: () => 0 });
+    await a.answer();
+    await a.sync.run();
+    const path = month(a), whole = a.replica.get(path)!.text;
+    // Damaged at the same size before the next pass, so that nothing in the listing tells.
+    a.replica.set(path, { text: `${'\0'.repeat(20)}${whole.slice(20)}`, mtime: tick() });
+    await a.sync.run();
+    expect(a.replica.get(path)!.text).toBe(whole);
+  });
+
   it('takes a half-copied month now and the rest later, with no error', async () => {
     const a = await device(), b = await device();
     const sent = [await a.answer(), await a.answer(), await a.answer()];
