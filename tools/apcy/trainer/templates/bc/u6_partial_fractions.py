@@ -638,10 +638,23 @@ CHECKS = {
     "s06": when_asked(
         r"Which form can \(f(x)\) have, for constants \(A\) and \(B\)?", _form_of_the_graph
     ),
-    "s07": when_asked(r"What is \(a\)?", _pole_from_residue),
-    "s08": when_asked(r"What is \(k\)?", _given_ratio),
+    "s07": when_asked(
+        r"What is \(a\)?",
+        _pole_from_residue,
+        r"For a number \(a > 0\), \(\frac{30}{x^{2} - a^{2}} = \frac{A}{x - a} + "
+        r"\frac{B}{x + a}\), and \(A = 2.5\).",
+    ),
+    "s08": when_asked(
+        r"What is \(k\)?",
+        _given_ratio,
+        r"\(\frac{kx + 5}{(x - 1)(x + 2)} = \frac{A}{x - 1} + \frac{B}{x + 2}\) "
+        r"for a constant \(k\), and \(B = 3A\).",
+    ),
     "s09": when_asked(
-        r"What is \(\int_{2}^{3} f(x)\,dx\)? Give a decimal to three places.", _from_two_values
+        r"What is \(\int_{2}^{3} f(x)\,dx\)? Give a decimal to three places.",
+        _from_two_values,
+        r"\(f(x) = \frac{A}{x - 1} + \frac{B}{x + 1}\), where \(A\) and \(B\) are "
+        r"constants. The table gives two values.",
     ),
     "s10": when_asked(r"What is \(k\)?", _upper_limit),
     "s12": when_asked(
@@ -654,7 +667,11 @@ CHECKS = {
         _value_of_the_integral,
     ),
     "s14": when_asked("What is its value? Give a decimal to three places.", _the_convergent_one),
-    "s15": when_asked(r"Which gives the signs of \(A\) and \(B\)?", _signs_of_the_constants),
+    "s15": when_asked(
+        r"Which gives the signs of \(A\) and \(B\)?",
+        _signs_of_the_constants,
+        r"The graph shows \(f(x) = \frac{A}{x + 1} + \frac{B}{x - 2}\).",
+    ),
     "s16": when_asked(
         r"What is \(\int_{5}^{8} f(x)\,dx\)? Give a decimal to three places.",
         _from_the_marked_point,

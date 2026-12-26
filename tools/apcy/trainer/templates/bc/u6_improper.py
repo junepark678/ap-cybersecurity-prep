@@ -932,21 +932,39 @@ CHECKS = {
     ),
     "s03": when_asked(r"What is \(p\)?", _power_for),
     "s04": _both_converge,
-    "s05": when_asked(r"What is \(\int_{2}^{\infty} f(x)\,dx\)?", _from_marked_point),
+    "s05": when_asked(
+        r"What is \(\int_{2}^{\infty} f(x)\,dx\)?",
+        _from_marked_point,
+        r"The graph shows \(f(x) = \frac{c}{x^{2}}\), where \(c\) is a constant.",
+    ),
     "s07": when_asked(
         "Which of these integrals is improper?",
         _holds_the_asymptote,
         r"The graph of \(f\) is shown. The dashed line is a vertical asymptote.",
     ),
-    "s09": when_asked(r"What is \(\int_{0}^{\infty} f(x)\,dx\)?", _graph_then_tail),
+    "s09": when_asked(
+        r"What is \(\int_{0}^{\infty} f(x)\,dx\)?",
+        _graph_then_tail,
+        r"The graph shows \(f\) for \(0 \le x \le 2\). For \(x > 2\), \(f(x) = "
+        r"\frac{8}{x^{3}}\).",
+    ),
     "s11": when_asked(r"What is \(k\)?", _start_of_tail),
     "s13": when_asked(
         r"What is \(\int_{0}^{\infty} \frac{dx}{\sqrt{x}\,(x + 1)}\)? Give a decimal to three "
         "places.",
         _both_ends,
     ),
-    "s14": when_asked(r"What is \(\int_{2}^{\infty} f'(x)\,dx\)?", _change_to_the_line),
-    "s16": when_asked(r"What is \(k\)? Give a fraction or a decimal.", _rate_of_decay),
+    "s14": when_asked(
+        r"What is \(\int_{2}^{\infty} f'(x)\,dx\)?",
+        _change_to_the_line,
+        r"The graph shows \(f\) for \(x \ge 2\). \(f'\) is continuous, and the "
+        r"dashed line is a horizontal asymptote.",
+    ),
+    "s16": when_asked(
+        r"What is \(k\)? Give a fraction or a decimal.",
+        _rate_of_decay,
+        r"For a constant \(k\), \(\int_{0}^{\infty} e^{(k - 2)x}\,dx = 4\).",
+    ),
     "s17": when_asked(
         r"What is \(\int_{2}^{\infty} \frac{f'(x)}{1 + \left(f(x)\right)^{2}}\,dx\)? Give a "
         "decimal to three places.",

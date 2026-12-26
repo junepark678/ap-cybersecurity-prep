@@ -779,13 +779,21 @@ CHECKS = {
         r"By how much is \(y(4)\) greater than the value that Euler's method with 4 equal steps "
         "gives?",
         _short_of_the_integral,
+        r"\(\frac{dy}{dx} = g(x)\) with \(y(0) = 2\), where the graph of \(g\) is " r"shown.",
     ),
     "s11": when_asked(
         r"What number do the estimates approach as \(n \to \infty\)? Give a decimal to three "
         "places.",
         _limit_of_the_estimates,
+        r"Euler's method with \(n\) equal steps estimates \(y(1)\) for "
+        r"\(\frac{dy}{dx} = y\), \(y(0) = 1\).",
     ),
-    "s12": when_asked(r"What is the estimate of \(f(3)\) minus \(f(3)\)?", _tangent_less_curve),
+    "s12": when_asked(
+        r"What is the estimate of \(f(3)\) minus \(f(3)\)?",
+        _tangent_less_curve,
+        r"The graph shows a solution \(f\) and its tangent line at \(x = 1\). One "
+        r"step of Euler's method goes from \(x = 1\) to \(x = 3\).",
+    ),
     "s13": when_asked(
         r"What is the largest \(h\) for which no value is negative? Give a decimal to three "
         "places.",
@@ -795,6 +803,7 @@ CHECKS = {
         r"Euler's method estimates \(y(2)\). By how much does the value with 4 steps exceed the "
         "value with 2 steps? Give a fraction or a decimal.",
         _four_less_two,
+        r"\(\frac{dy}{dx} = g(x)\) and \(y(0) = 0\). The table gives values of " r"\(g\).",
     ),
     "s16": when_asked(r"The two estimates differ by 0.125. What is \(h > 0\)?", _step_from_the_gap),
 }

@@ -829,6 +829,8 @@ CHECKS = {
     "s09": when_asked(
         "After how many hours does it grow at 12 units per hour? Give a decimal to three places.",
         _doubled_rate,
+        r"A quantity satisfies \(\frac{dy}{dt} = ky\) with \(y(0) = 40\). At \(t "
+        r"= 0\) it grows at 6 units per hour.",
     ),
     "s11": when_asked(
         "What percent of the amount present is lost in one hour? Give a decimal to three places.",

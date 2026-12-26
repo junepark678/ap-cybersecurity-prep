@@ -806,8 +806,18 @@ CHECKS = {
     "s13": when_asked(
         r"At what positive \(x\) does \(y\) first equal 1? Give a decimal to three places.",
         _first_reaches_one,
+        r"\(y\) satisfies \(\frac{dy}{dx} = 2x\sqrt{1 - y^{2}}\) with \(y(0) = " r"0\).",
     ),
-    "s14": when_asked(r"What is \(k\)? Give a fraction or a decimal.", _constant_of_square),
+    "s14": when_asked(
+        r"What is \(k\)? Give a fraction or a decimal.",
+        _constant_of_square,
+        r"\(y\) satisfies \(\frac{dy}{dx} = k y^{2}\) for a constant \(k\).",
+    ),
     "s15": when_asked(r"What is \(y(1)\)? Give a decimal to three places.", _value_later),
-    "s16": when_asked(r"At what value of \(x\) is \(y = 4\)?", _time_to_reach),
+    "s16": when_asked(
+        r"At what value of \(x\) is \(y = 4\)?",
+        _time_to_reach,
+        r"\(y\) satisfies \(\frac{dy}{dx} = \frac{1}{u(y)}\) with \(y(0) = 1\), "
+        r"where the graph of \(u\) is shown.",
+    ),
 }

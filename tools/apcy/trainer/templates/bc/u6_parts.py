@@ -748,7 +748,12 @@ CHECKS = {
         r"What is \(\int_{0}^{1} x^{3} e^{x}\,dx\)? Give a decimal to three places.",
         _integral_of_line,
     ),
-    "s12": when_asked(r"What is \(\int_{0}^{\pi} f''(x)\sin x\,dx\)?", _parts_twice),
+    "s12": when_asked(
+        r"What is \(\int_{0}^{\pi} f''(x)\sin x\,dx\)?",
+        _parts_twice,
+        r"\(f''\) is continuous, \(\int_{0}^{\pi} f(x)\sin x\,dx = 5\), and \(f\) "
+        r"takes these values.",
+    ),
     "s13": when_asked(r"What is \(\int_{0}^{1} e^{\sqrt{x}}\,dx\)?", _integral_of_line),
     "s15": when_asked(
         r"What is \(\int_{1}^{e} \left(\ln x\right)^{2}\,dx\)? Give a decimal to three places.",

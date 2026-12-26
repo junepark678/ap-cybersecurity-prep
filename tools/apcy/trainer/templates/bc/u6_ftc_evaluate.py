@@ -958,7 +958,11 @@ CHECKS = {
         _by_quadrature,
     ),
     "s11": when_asked(
-        "How many visitors does it hold at minute 8? Give the number.", _rate_from_start
+        "How many visitors does it hold at minute 8? Give the number.",
+        _rate_from_start,
+        r"A museum holds 40 visitors at \(t = 0\). The graph shows the net rate "
+        r"\(r(t)\), in visitors per minute, at which the number of visitors "
+        r"changes.",
     ),
     "s12": when_asked(
         r"What is \(\int_{1}^{2} \frac{d}{dx}\left(x^{2} \cdot 2^{x}\right)\,dx\)?",

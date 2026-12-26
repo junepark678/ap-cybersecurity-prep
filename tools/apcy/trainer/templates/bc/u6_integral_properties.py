@@ -1015,7 +1015,12 @@ CHECKS = {
     "s05": when_asked(r"What is \(\int_{0}^{6} f(x)\,dx\)?", _stepped),
     "s06": when_asked(r"For which \(k > 0\) is \(\int_{0}^{k} f(x)\,dx = 0\)?", _balanced_end),
     "s07": when_asked("Which of these integrals is greatest?", _greatest_integral),
-    "s09": when_asked(r"What is \(\int_{1}^{3} g(x)\,dx\)?", _from_sum_and_difference),
+    "s09": when_asked(
+        r"What is \(\int_{1}^{3} g(x)\,dx\)?",
+        _from_sum_and_difference,
+        r"Suppose that \(\int_{1}^{3} \left(f(x) + g(x)\right)\,dx = 10\) and "
+        r"\(\int_{1}^{3} \left(f(x) - g(x)\right)\,dx = 4\).",
+    ),
     "s10": when_asked(
         r"By how much is \(\int_{0}^{6} \left|f(x)\right|\,dx\) greater than "
         r"\(\left|\int_{0}^{6} f(x)\,dx\right|\)?",
@@ -1027,7 +1032,12 @@ CHECKS = {
         _even_and_raised,
         r"The function \(f\) is even. Its graph for \(x \ge 0\) is shown.",
     ),
-    "s14": when_asked(r"What is \(\int_{3}^{6} f(x)\,dx\)?", _mirrored_sum),
+    "s14": when_asked(
+        r"What is \(\int_{3}^{6} f(x)\,dx\)?",
+        _mirrored_sum,
+        r"A continuous function \(f\) satisfies \(f(x) + f(6 - x) = 7\) for every "
+        r"\(x\), and \(\int_{0}^{3} f(x)\,dx = 4\).",
+    ),
     "s15": when_asked(
         r"Which of these can be the value of \(\int_{0}^{4} f(x)\,dx\)?",
         _between_bounds,
