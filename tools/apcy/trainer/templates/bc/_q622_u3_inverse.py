@@ -1,5 +1,8 @@
 """Machine checks of the written questions of bc-u3-inverse (#622), each reading the whole page."""
 
+# The page patterns are kept unbroken.
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 from apcy.trainer.templates.bc._q622 import Fraction, answer, d, frac, mpmath, page, row

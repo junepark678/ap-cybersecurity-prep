@@ -20,7 +20,6 @@ from apcy.trainer.templates.bc._depth622 import (
     option,
     page,
     sides,
-    table,
 )
 from apcy.trainer.templates.bc._shared import (
     function_of_x,

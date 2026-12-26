@@ -31,6 +31,103 @@ worked:
       - do: [{type: paragraph, text: '\(1 + 2(-0.1) = 0.8\).'}]
         why: 'The change in x is negative.'
     answer: [{type: paragraph, text: '0.8'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(f(1) = 4\) and \(f'(1) = 3\). Using the tangent line, what is \(f(1.1)\)?
+  - type: paragraph
+    text: 1. 4.1
+  - type: paragraph
+    text: 2. 7
+  - type: paragraph
+    text: 3. 4.3
+  - type: paragraph
+    text: 4. 4.03
+  steps:
+  - do:
+    - type: paragraph
+      text: \(L(x) = 4 + 3(x - 1)\).
+    why: Write the line.
+  - do:
+    - type: paragraph
+      text: \(L(1.1) = 4.3\). So the third choice.
+    why: Put in the target.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Estimate \(\sqrt[3]{8.12}\) with a tangent line.
+  - type: paragraph
+    text: 1. 2.04
+  - type: paragraph
+    text: 2. 2.12
+  - type: paragraph
+    text: 3. 2.005
+  - type: paragraph
+    text: 4. 2.01
+  steps:
+  - do:
+    - type: paragraph
+      text: 'At \(a = 8\): \(y = 2 + \frac{1}{12}(x - 8)\).'
+    why: The slope is \(\frac{1}{3 \cdot 4}\).
+  - do:
+    - type: paragraph
+      text: \(2 + \frac{0.12}{12} = 2.01\). So the fourth choice.
+    why: Put in the target.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(f(0) = 2\) and \(\frac{dy}{dx} = y^{2}\). Estimate \(f(0.1)\).
+  - type: paragraph
+    text: 1. 2.4
+  - type: paragraph
+    text: 2. 2.2
+  - type: paragraph
+    text: 3. 2.1
+  - type: paragraph
+    text: 4. 4.2
+  steps:
+  - do:
+    - type: paragraph
+      text: The slope at 0 is \(2^{2} = 4\).
+    why: Use the equation at the point.
+  - do:
+    - type: paragraph
+      text: \(2 + 0.1 \cdot 4 = 2.4\). So the first choice.
+    why: Step along the line.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(f''(x) < 0\) near 5, \(f(5) = 10\) and \(f'(5) = 2\). Which value could \(f(5.5)\) have?
+  - type: paragraph
+    text: 1. 11.3
+  - type: paragraph
+    text: 2. 10.8
+  - type: paragraph
+    text: 3. 11
+  - type: paragraph
+    text: 4. 11.5
+  steps:
+  - do:
+    - type: paragraph
+      text: The tangent estimate is \(10 + 1 = 11\).
+    why: Find it first.
+  - do:
+    - type: paragraph
+      text: The graph lies below the tangent, so the value is under 11. So the second choice.
+    why: Concave down means below.
+  answer:
+  - type: paragraph
+    text: The second choice.
 traps:
   - id: wrong-line
     wrong: 'Give only the change, the value at the point, or the exact value, or mix two points.'

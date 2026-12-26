@@ -1,5 +1,8 @@
 """Machine checks of the written questions of bc-u2-definition (#622), each reading the whole page."""
 
+# The page patterns are kept unbroken.
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 from apcy.trainer.templates.bc._q622 import (
@@ -10,6 +13,7 @@ from apcy.trainer.templates.bc._q622 import (
     graphs,
     lim,
     page,
+    row,
     slope_at,
 )
 
@@ -38,12 +42,13 @@ def _s11(q) -> str:
 
 
 def _s12(q) -> str:
-    a, b = page(
+    (t,) = page(
         q,
-        r"\\lim_\{h\ \\to\ 0\}\ \\frac\{\((.+?)\ \+\ (.+?)h\)\^\{3\}\ \-\ \(2\ \-\ h\)\^\{3\}\}\{h\}",
-        r"What\ is\ this\ limit\?",
+        r"\\\(f\\\)\ and\ \\\(g\\\)\ are\ differentiable\.\ The\ table\ gives\ values\ of\ their\ derivatives\.",
+        r"(TABLE .*)",
+        r"What\ is\ \\\(\\lim_\{h\ \\to\ 0\}\ \\frac\{f\(1\ \+\ 2h\)\ \-\ f\(1\)\}\{g\(1\ \+\ h\)\ \-\ g\(1\)\}\\\)\?",
     )
-    return answer(q, frac(lim(lambda h: ((int(a) + int(b) * h) ** 3 - (int(a) - h) ** 3) / h, 0)))
+    return answer(q, frac(Fraction(2 * int(row(t, "f'(x)")[1]), int(row(t, "g'(x)")[1]))))
 
 
 def _s13(q) -> str:

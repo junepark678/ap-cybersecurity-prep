@@ -1,5 +1,8 @@
 """Machine checks of the written questions of bc-u1-ivt (#622), each reading the whole page."""
 
+# The page patterns are kept unbroken.
+# ruff: noqa: E501
+
 from __future__ import annotations
 
 from apcy.trainer.templates.bc._q622 import answer, graph_value, graphs, options_where, page, row

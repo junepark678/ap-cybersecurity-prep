@@ -16,7 +16,7 @@ from apcy.trainer.templates.bc._depth622 import graphs, page, table
 from apcy.trainer.templates.bc._shared import function_of_x, graph_side, graph_value
 
 __all__ = [
-    "Fraction", "answer", "bisect", "blows", "d", "fn", "frac", "graph_side", "graph_value", "graphs",
+    "Fraction", "answer", "bisect", "blows", "d", "fn", "frac", "graph_side", "graph_value", "graphs",  # noqa: E501
     "lim", "mpmath", "options_where", "page", "re", "row", "slope_at", "table", "tables", "tex",
 ]  # fmt: skip
 

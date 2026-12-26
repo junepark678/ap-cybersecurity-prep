@@ -455,27 +455,39 @@ items:
       code: null
     passage: null
     stem:
-    - type: math-display
-      tex: \lim_{h \to 0} \frac{(2 + 3h)^{3} - (2 - h)^{3}}{h}
     - type: paragraph
-      text: What is this limit?
+      text: \(f\) and \(g\) are differentiable. The table gives values of their derivatives.
+    - type: table
+      columns:
+      - \(x\)
+      - '1'
+      - '2'
+      rows:
+      - - \(f'(x)\)
+        - '6'
+        - '9'
+      - - \(g'(x)\)
+        - '4'
+        - '5'
+    - type: paragraph
+      text: What is \(\lim_{h \to 0} \frac{f(1 + 2h) - f(1)}{g(1 + h) - g(1)}\)?
     answer:
       kind: numeric
       accept:
-      - '48'
+      - '3'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '24'
-        feedback: 'The two parts move in opposite directions: \(3 f''(2) + f''(2)\).'
-        trap: lost-sign
-      - value: '12'
-        feedback: This is \(f'(2)\). The inputs are \(4h\) apart.
+      - value: 3/2
+        feedback: The top changes input by \(2h\), so it tends to \(2 f'(1) h\).
         trap: lost-factor
+      - value: 18/5
+        feedback: Both functions are at 1, not at 2.
+        trap: value-for-derivative
     explanation:
     - type: paragraph
-      text: With \(f(x) = x^{3}\), the limit is \(4 f'(2) = 48\).
+      text: 'Divide top and bottom by \(h\): \(\frac{2 f''(1)}{g''(1)} = \frac{12}{4}\).'
     origin:
       kind: authored
       author: sonnet-5.6
