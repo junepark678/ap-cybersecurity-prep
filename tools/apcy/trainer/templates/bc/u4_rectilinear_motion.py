@@ -30,8 +30,11 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc._depth622 import graphs, option, page
 from apcy.trainer.templates.bc._shared import (
     drawn,
+    function_of_x,
+    graph_value,
     match,
     nonzero,
     segments,
@@ -780,4 +783,157 @@ def _s07(q) -> str:
     return only
 
 
-CHECKS = {"s02": _s02, "s03": _s03, "s04": _s04, "s07": _s07}
+FIG = r"FIGURE (.*)"
+
+
+def _s08(q) -> str:
+    said, _ = page(
+        q,
+        r"A particle moves along a line\. The graph shows its position \\\(x\\\), in meters, at "
+        r"time \\\(t\\\) seconds\.",
+        FIG,
+        r"(On which interval is the speed of the particle greatest\?)",
+    )
+    speeds = {}
+    for x1, y1, x2, y2, _left, _right in graphs(said)["x"]:
+        speeds[rf"\\\({x1} < t < {x2}\\\)"] = abs((y2 - y1) / (x2 - x1))
+    fastest = max(speeds, key=speeds.get)
+    if list(speeds.values()).count(speeds[fastest]) != 1:
+        raise ValueError("two intervals share the greatest speed")
+    return option(q, fastest)
+
+
+def _s09(q) -> str:
+    low, high, said = page(
+        q,
+        r"A particle moves along a line\. The graph shows its velocity \\\(v\\\) at time \\\(t\\\) "
+        r"for \\\((\d+) \\le t \\le (\d+)\\\)\.",
+        FIG,
+        r"At what time does the particle change direction\?",
+    )
+    pieces = graphs(said)["v"]
+    step = Fraction(1, 1000)
+    changes = []
+    previous = 0
+    for k in range(int(low) * 1000, int(high) * 1000 + 1):
+        v = graph_value(pieces, k * step)
+        if v == 0:
+            continue
+        sign = 1 if v > 0 else -1
+        if previous and sign != previous:
+            last = k
+            while graph_value(pieces, (last - 1) * step) != 0:
+                last -= 1
+            changes.append((last - 1) * step)
+        previous = sign
+    (only,) = changes
+    return str(only)
+
+
+def _s10(q) -> str:
+    said, at = page(
+        q,
+        r"The graph shows the velocity \\\(v\\\), in meters per second, of a sled at time "
+        r"\\\(t\\\) seconds\.",
+        FIG,
+        r"What is the acceleration of the sled, in meters per second per second, at "
+        r"\\\(t = (\d+)\\\)\?",
+    )
+    pieces = graphs(said)["v"]
+    h = Fraction(1, 100)
+    slopes = {
+        (graph_value(pieces, int(at) + h) - graph_value(pieces, int(at))) / h,
+        (graph_value(pieces, int(at)) - graph_value(pieces, int(at) - h)) / h,
+    }
+    (slope,) = slopes
+    return str(slope)
+
+
+def _s12(q) -> str:
+    v, a, at = page(
+        q,
+        r"A particle moves along a line\. At \\\(t = \d+\\\) its velocity is \\\((-?\d+)\\\) and "
+        r"its acceleration is \\\((-?\d+)\\\)\.",
+        r"Which explains why its speed is increasing at \\\(t = (\d+)\\\)\?",
+    )
+    if not (int(v) < 0 and int(a) < 0):
+        raise ValueError("not both negative")
+    return option(q, r"The velocity and the acceleration are both negative\.")
+
+
+def _s13(q) -> str:
+    at, xa, va, xb, vb, asked = page(
+        q,
+        r"At \\\(t = (\d+)\\\), "
+        r"particle \\\(A\\\) is at \\\(x = (-?\d+)\\\) with velocity (-?\d+), "
+        r"and particle \\\(B\\\) is at \\\(x = (-?\d+)\\\) with velocity (-?\d+)\. Both move on "
+        r"the same line\.",
+        r"How is the distance between them changing at \\\(t = (\d+)\\\)\?",
+    )
+    if at != asked:
+        raise ValueError("another time")
+    h = Fraction(1, 1000)
+    gap = lambda s: abs((int(xb) + int(vb) * s) - (int(xa) + int(va) * s))  # noqa: E731
+    rate = (gap(h) - gap(-h)) / (2 * h)
+    word = "increasing" if rate > 0 else "decreasing"
+    units = "unit" if abs(rate) == 1 else "units"
+    return option(q, rf"It is {word} by {abs(rate)} {units} per second\.")
+
+
+def _printed_position(said: str):
+    formula = match(
+        r"A particle moves along the \\\(x\\\)-axis with position \\\(x\(t\) = (.*)\\\) for "
+        r"\\\(t \\ge 0\\\)(?:, where \\\(k\\\) is a constant)?\.",
+        said,
+    )[1]
+    return formula
+
+
+def _s14(q) -> str:
+    formula = _printed_position(plain_text([q.stem[0]]))
+    match(r"For which times is it moving toward the origin\?", plain_text([q.stem[-1]]))
+    f = function_of_x(formula.replace("t", "x"))
+    with mpmath.workdps(30):
+        times = [mpmath.mpf(k) / 20 + mpmath.mpf("0.013") for k in range(0, 200)]
+        toward = [abs(f(t + mpmath.mpf("1e-6"))) < abs(f(t)) for t in times]
+    claims = {
+        r"\(0 < t < 1\) and \(3 < t < 5\)": lambda t: 0 < t < 1 or 3 < t < 5,
+        r"\(0 < t < 3\)": lambda t: 0 < t < 3,
+        r"\(3 < t < 5\) only": lambda t: 3 < t < 5,
+        r"\(1 < t < 3\) and \(t > 5\)": lambda t: 1 < t < 3 or t > 5,
+    }
+    (found,) = (
+        name
+        for name, content in q.options.items()
+        if [claims[plain_text(content)](t) for t in times] == toward
+    )
+    return found
+
+
+def _s15(q) -> str:
+    formula = _printed_position(plain_text([q.stem[0]]))
+    match(
+        r"What is the least value of \\\(k\\\) for which the particle never moves to the left\?",
+        plain_text([q.stem[-1]]),
+    )
+    x = mathread.read_expr(formula)
+    with mpmath.workdps(40):
+        slowest = min(
+            mpmath.diff(lambda s: x(t=s, k=0), mpmath.mpf(n) / 100) for n in range(0, 1001)
+        )
+    return str(int(mpmath.nint(-slowest)))
+
+
+CHECKS = {
+    "s02": _s02,
+    "s03": _s03,
+    "s04": _s04,
+    "s07": _s07,
+    "s08": _s08,
+    "s09": _s09,
+    "s10": _s10,
+    "s12": _s12,
+    "s13": _s13,
+    "s14": _s14,
+    "s15": _s15,
+}
