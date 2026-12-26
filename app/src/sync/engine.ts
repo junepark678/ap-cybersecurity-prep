@@ -19,6 +19,8 @@ const PERIOD = 60_000;
 /** The first wait after a failed pass. It doubles with each further one, up to the longest. */
 const RETRY = 5_000;
 const LONGEST_RETRY = 5 * 60_000;
+/** How far the report may fall behind while the app is in use. Leaving the app writes it at once. */
+const REPORT_EVERY = 10 * 60_000;
 
 export interface Sync {
   readonly state: SyncState;
@@ -60,6 +62,8 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
   let pressed = 0, noted = 0;
   /** When every file was last read, so that a change that shows in neither size nor time is found within a day. */
   let readAll = 0;
+  /** When the report was last brought up to date and of which lines, and whether the app has been left since. */
+  let reported = -Infinity, told: readonly Line[] | null = null, left = false;
   const mismatched = new Set<string>();
   // Both only spare work on a pass with nothing new.
   let summarised: readonly Line[] | null = null;
@@ -84,7 +88,7 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     await carry(pass, stored, due.sort(), missing);
   }
 
-  async function sync(pass: Pass, press: number): Promise<void> {
+  async function sync(pass: Pass, press: number, leaving: boolean): Promise<void> {
     const now = clock();
     if (now < readAll || now - readAll >= WAIT) known = new Map();
     const all = !known.size;
@@ -107,8 +111,11 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     if (all) readAll = now;
     await mirror(pass);
     await missingLines(pass, press);
-    // Step 7: after the import, so that it also covers what has just arrived.
-    await report?.write(folder, scanned.entries, all).catch(pass.fail);
+    // Step 7: after the import, so that it also covers what has just arrived. Not after each answer: it is for the
+    // desktop tool that writes new questions, and each version of it is a file for the synchroniser to send.
+    if (!report || !(all || pass.forced || leaving || now < reported || now - reported >= REPORT_EVERY)) return;
+    const lines = log.lines();
+    await report.write(folder, scanned.entries, all).then(() => { reported = now; told = lines; }, pass.fail);
   }
 
   async function runPass(): Promise<void> {
@@ -118,7 +125,8 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
     const answers = answered;
     let behind = false;
     const failures: unknown[] = [];
-    const press = pressed, forced = press > noted;
+    const press = pressed, forced = press > noted, leaving = left;
+    left = false;
     if (reread || forced) known = new Map();
     reread = false;
     let { folder: found, label } = state;
@@ -129,7 +137,7 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
       if (found === 'ready') {
         const fail = (error: unknown): void => { failures.push(error); };
         const pass: Pass = { log, store, folder, files: new Map(), known, fail, behind: () => { behind = true; }, forced, mismatched };
-        await sync(pass, press);
+        await sync(pass, press, leaving);
         unsynced = status.marker === false && [...pass.files.keys()].every(path => path.startsWith(`v1/${log.dev}/`));
       } else {
         known = new Map();
@@ -193,9 +201,12 @@ export function createSync({ log, store, folder, clock, packs, report }: SyncOpt
         return;
       }
       clearTimeout(period);
-      // A phone freezes a hidden app within seconds, so what has not gone out is tried once more now. No retry follows
-      // while hidden.
-      if (leaving && (answered > sent || failed)) void run();
+      // A phone freezes a hidden app within seconds, so what has not gone out is tried once more now, and the report
+      // is brought up to date. No retry follows while hidden.
+      if (leaving && (answered > sent || failed || (report && told !== log.lines()))) {
+        left = true;
+        void run();
+      }
     },
     answered() {
       answered++;

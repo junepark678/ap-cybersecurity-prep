@@ -71,6 +71,8 @@ async function app(kept = device()) {
   return {
     log, store, folder, shared, shelf, bank, sync, sets, loads,
     pass: () => { kept.wait(1000); return sync.run(); },
+    /** A pass that brings the report up to date: ten minutes after the last one that did. */
+    told: () => { kept.wait(10 * 60_000); return sync.run(); },
     wait: kept.wait,
     restart: () => app(kept),
     drop(name: string, value: unknown) { shared.set(`packs/${name}.json`, typeof value === 'string' ? value : JSON.stringify(value)); },
@@ -227,7 +229,7 @@ describe('removing or replacing a pack', () => {
     on.drop('mine', PACK);
     await on.pass();
     await answerWrong(on);
-    await on.pass();
+    await on.told();
     const before = foldLearner(on.log.lines(), on.bank.index()).skills.get('cy-1-2');
     expect(before).toMatchObject({ n: 2, misses: 2 });
     expect(on.report().missed.map(({ item, trap }) => [item, trap])).toEqual([['x-mine-003', 'router-for-firewall'], ['x-mine-002', 'second-for-first']]);
@@ -237,7 +239,7 @@ describe('removing or replacing a pack', () => {
     expect(foldLearner(on.log.lines(), on.bank.index()).skills.get('cy-1-2')).toEqual(before);
     // The misses are still named, each with the trap the last report gave it.
     await on.log.append({ type: 'prefs', minutes: 10 });
-    await on.pass();
+    await on.told();
     expect(on.report().missed.map(({ item, trap }) => [item, trap])).toEqual([['x-mine-003', 'router-for-firewall'], ['x-mine-002', 'second-for-first']]);
   });
 
@@ -262,7 +264,7 @@ describe('removing or replacing a pack', () => {
     await on.pass();
     await answerWrong(on);
     on.drop('mine', { ...PACK, items: PACK.items.map((item: TrainerItem) => ({ ...item, rev: 2 })) });
-    await on.pass();
+    await on.told();
     expect(on.report().missed.map(({ trap }) => trap)).toEqual([null, null]);
   });
 });
@@ -380,7 +382,7 @@ describe('the report', () => {
     const sets = on.sets();
     await sets.start(QUICK, asks(['x-mine-003', 'cy-1-2']));
     await sets.check({ kind: 'short', given: 'my secret words', ok: false });
-    await on.pass();
+    await on.told();
     const report = on.report();
     expect(validReport(report), JSON.stringify(validReport.errors)).toBe(true);
     expect(report.goals).toMatchObject({ minutes: 10, stars: ['cy-1-2'], programs: { cy: { on: true, exam: '2027-05-10' } } });
@@ -408,12 +410,53 @@ describe('the report', () => {
     await createSync({ log: on.log, store: on.store, folder: on.folder, clock: () => 1_900_000_000_000, report: createReport({ log: on.log, index: on.bank.index, pack: on.bank.pack }) }).run();
     expect(writes).toBe(1);
     await answerWrong(on);
-    await on.pass();
+    await on.told();
     await on.pass();
     expect(writes).toBe(2);
     on.shared.delete(`reports/${on.log.dev}.json`);
-    await on.pass();
+    await on.told();
     expect(writes).toBe(3);
+  });
+
+  it('waits for ten minutes of use, for the app to be left, or to be asked for everything', async () => {
+    const on = await app();
+    const text = () => on.shared.get(`reports/${on.log.dev}.json`);
+    const written = async (how: () => Promise<void>) => {
+      const before = text();
+      await how();
+      return text() !== before;
+    };
+    on.drop('mine', PACK);
+    await on.pass();
+    expect(text()).toBeDefined();
+    await answerWrong(on);
+    expect(await written(on.pass)).toBe(false);
+    on.wait(9 * 60_000);
+    expect(await written(on.pass)).toBe(false);
+    on.wait(60_000);
+    expect(await written(on.pass)).toBe(true);
+
+    // Left with a change the report does not hold, although the folder has every answer.
+    on.sync.visible(true);
+    await on.sync.run();
+    await on.log.append({ type: 'prefs', minutes: 10 });
+    expect(await written(on.pass)).toBe(false);
+    expect(await written(async () => { on.sync.visible(false); await on.sync.run(); })).toBe(true);
+    expect(on.report().goals.minutes).toBe(10);
+    // Left again with nothing new: no pass at all.
+    on.sync.visible(true);
+    await on.sync.run();
+    let lists = 0;
+    const list = on.folder.list;
+    on.folder.list = () => { lists++; return list(); };
+    on.sync.visible(false);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    expect(lists).toBe(0);
+    on.sync.stop();
+
+    await on.log.append({ type: 'prefs', minutes: 15 });
+    expect(await written(on.pass)).toBe(false);
+    expect(await written(() => on.sync.writeEverything())).toBe(true);
   });
 
   it('that cannot be written is an error of the pass, which the next one makes good', async () => {
