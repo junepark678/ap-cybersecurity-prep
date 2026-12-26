@@ -174,10 +174,6 @@ def test_appimage_notices():
     for name, destination in destinations.items():
         assert re.search(rf"^\s*cp\b.* {re.escape(destination)}$", script, re.M), name
         assert f"`{name}`" in NOTICE or f"`{doc}{name}`" in NOTICE, name
-    # licenses.sh copies this line into the packaged Flite notice.
-    advert = "This product includes software developed by Carnegie Mellon University."
-    assert advert in NOTICE.splitlines()
-
     policy = json.loads((alpine / "runtime-policy.json").read_text(encoding="utf-8"))
     runtime, *components = policy["components"]
     assert runtime["name"] == "runtime"

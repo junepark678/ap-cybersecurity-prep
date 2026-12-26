@@ -73,8 +73,7 @@ can enforce a single instance.
 ### Linux graphics and DMA-BUF
 
 The AppImage uses CPU painting by default, with WebKit compositing and DMA-BUF
-disabled. Set `PRACTICE_EXAM_RENDERER=gl` before launching from a terminal to
-try compositing with the bundled Mesa software renderer.
+disabled. It carries no graphics driver and needs none.
 
 ### Start a sitting and keep your work
 
