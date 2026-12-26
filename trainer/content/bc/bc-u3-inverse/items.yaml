@@ -374,7 +374,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: missing-rule
         content:
         - type: paragraph
           text: \(g(y) = \frac{1}{f(y)}\), and the reciprocal of a decreasing function decreases.
@@ -474,12 +473,13 @@ items:
       entry: plain
       unit: null
       near:
+      - value: -3/8
+        feedback: The chain rule on \(\frac{1}{f'(g(x))}\) brings one more factor \(g'(x) = \frac{1}{4}\).
+        trap: missing-rule
       - value: 1/6
         feedback: \(g''\) is not \(\frac{1}{f''}\).
-        trap: no-reciprocal
       - value: -3/2
         feedback: Two more factors \(\frac{1}{f'}\) are needed.
-        trap: missing-rule
     explanation:
     - type: paragraph
       text: \(g'' = -\frac{f''(g)}{f'(g)^{3}} = -\frac{6}{64}\).
@@ -510,7 +510,6 @@ items:
       near:
       - value: 3/4
         feedback: The inner factor 3 belongs in the slope of \(h\), which is then turned over.
-        trap: missing-rule
       - value: 1/4
         feedback: The slope of \(h\) is \(3 f'\).
         trap: missing-rule
@@ -539,29 +538,29 @@ items:
       sha256: 8db610f64e281bbb31305ba362df561f0c63fd60bdec87454e7594714ba46c73
       alt: Falling curve with its tangent line at (2, 3).
       long_description: The graph of f is a falling curve through (1, 5.3), (2, 3) and (4, 0.2). The tangent line, drawn dashed, passes through (1, 5), (2, 3) and (3, 1).
-      caption: The graphs of f (solid) and t (dashed).
+      caption: The graph of f (solid) and its tangent line at (2, 3) (dashed).
     - type: paragraph
-      text: \(g\) is the inverse of \(f\). What is the derivative of \(x g(x)\) at \(x = 3\)?
+      text: \(g\) is the inverse of \(f\). What is the derivative of \(x^{2} g(x)\) at \(x = 3\)?
     answer:
       kind: numeric
       accept:
-      - 1/2
+      - 15/2
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '2'
-        feedback: This is \(g(3)\) alone.
+      - value: '12'
+        feedback: This is \(2x g(x)\) alone. The term \(x^{2} g'(x)\) is missing.
         trap: missing-rule
-      - value: -1/2
-        feedback: This is \(g'(3)\) alone.
+      - value: -9/2
+        feedback: This is \(x^{2} g'(x)\) alone. The term \(2x g(x)\) is missing.
         trap: missing-rule
-      - value: '-4'
-        feedback: \(g'(3)\) is the reciprocal of the slope.
+      - value: '-6'
+        feedback: \(g'(3)\) is the reciprocal of the slope \(-2\), so the second term is \(9 \cdot \left(-\frac{1}{2}\right)\).
         trap: no-reciprocal
     explanation:
     - type: paragraph
-      text: \(g(3) = 2\) and \(g'(3) = -\frac{1}{2}\), so \(g(3) + 3 g'(3) = 2 - \frac{3}{2}\).
+      text: \(g(3) = 2\) and \(g'(3) = -\frac{1}{2}\), so \(2 \cdot 3 \cdot g(3) + 9 g'(3) = 12 - \frac{9}{2}\).
     origin:
       kind: authored
       author: sonnet-5.6

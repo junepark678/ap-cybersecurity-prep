@@ -218,7 +218,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: chain-factor
         content:
         - type: paragraph
           text: Because every term of the equation gets this factor when differentiated.
@@ -231,7 +230,6 @@ items:
         feedback: The chain rule gives the inner derivative.
       - id: c
         correct: false
-        trap: product-rule
         content:
         - type: paragraph
           text: Because \(y^{3}\) is a product of \(x\) and \(y\).
@@ -459,7 +457,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The curves \(x^{2} + y^{2} = 5\) and \(x y = 2\) both pass through \((2, 1)\). What are their slopes there?
+      text: The curves \(x^{2} + y^{2} = 5\) and \(x y = 2\) both pass through \((2, 1)\). What are their slopes there, in that order?
     answer:
       kind: choice
       order: shuffle
@@ -555,7 +553,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: At how many points of the curve \(y^{2} = (x^{2} - 1)^{2}(x + 3)\) is the tangent line horizontal?
+      text: At how many points of the curve \(y^{2} = x^{2}(2 - x^{2})\) is the tangent line horizontal?
     answer:
       kind: numeric
       accept:
@@ -564,15 +562,15 @@ items:
       entry: plain
       unit: null
       near:
-      - value: '6'
-        feedback: At \(x = \pm 1\) both \(y\) and the top of the slope formula are 0, and two branches cross with slopes that are not 0.
-        trap: solving-slip
+      - value: '5'
+        feedback: At \((0, 0)\) the top of the slope formula is 0, but so is \(y\). Two branches cross there with slopes \(\sqrt{2}\) and \(-\sqrt{2}\).
+      - value: '3'
+        feedback: These are the values of \(x\) at which the top is 0. \(x = 0\) gives no such point, and \(x = 1\) and \(x = -1\) give two each.
       - value: '2'
-        feedback: Each such \(x\) gives two points, \(y\) and \(-y\).
-        trap: point-slip
+        feedback: Each of \(x = 1\) and \(x = -1\) gives two points, \(y = 1\) and \(y = -1\).
     explanation:
     - type: paragraph
-      text: \(y' = \frac{(x^{2} - 1)(5x^{2} + 12x - 1)}{2y}\). The roots of \(5x^{2} + 12x - 1\) give two values of \(x\) with two points each.
+      text: \(2y y' = 4x - 4x^{3}\), so \(y' = \frac{2x(1 - x^{2})}{y}\). The top is 0 at \(x = \pm 1\), where \(y = \pm 1\), which gives four points. At \(x = 0\) also \(y = 0\), and the branches \(y = \pm x \sqrt{2 - x^{2}}\) cross there with slopes \(\pm \sqrt{2}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -646,7 +644,6 @@ items:
       near:
       - value: '-2'
         feedback: '\(\cos(x + y) (1 + y'') = 2\): the 1 counts.'
-        trap: chain-factor
       - value: '1'
         feedback: \(\cos \pi = -1\), not 1.
         trap: solving-slip

@@ -183,7 +183,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: wrong-rule
         content:
         - type: paragraph
           text: A square root is always positive, so \(\cos y\) is positive whatever values \(y\) is allowed to take.
@@ -204,8 +203,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(y'\) is defined to be positive.
-        feedback: It is found, not defined.
+          text: \(y\) lies between 0 and \(\pi\), where the sine is not negative.
+        feedback: That is the range of \(\arccos\), and it settles the sign of \(\sin y\) in that derivative. Here \(y = \arcsin x\).
     explanation:
     - type: paragraph
       text: The sign comes from the range of the inverse function.
@@ -235,7 +234,6 @@ items:
       near:
       - value: '0'
         feedback: \(\arcsin 0 = 0\) is the value, not the slope.
-        trap: wrong-rule
     explanation:
     - type: paragraph
       text: \(f'(x) = \frac{1}{\sqrt{1 - (x - 2)^{2}}}\).
@@ -326,7 +324,6 @@ items:
         feedback: It only approaches 0.
       - id: b
         correct: false
-        trap: wrong-rule
         content:
         - type: paragraph
           text: The greatest slope is \(\frac{\pi}{2}\).
@@ -439,8 +436,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Each of the two functions adds a constant amount on the whole interval.
-        feedback: Neither one is constant.
+          text: Their derivatives are equal, so the two functions differ by a constant.
+        feedback: That holds for \(\arcsin x\) and \(-\arccos x\). Here the two derivatives are opposite, and it is the sum that is constant.
     explanation:
     - type: paragraph
       text: \(\frac{1}{\sqrt{1 - x^{2}}} - \frac{1}{\sqrt{1 - x^{2}}} = 0\).
@@ -518,7 +515,6 @@ items:
         feedback: The derivative needs \(e^{x} < 1\).
       - id: d
         correct: false
-        trap: wrong-rule
         content:
         - type: paragraph
           text: \(x \le 1\)
@@ -593,8 +589,8 @@ items:
       hook: bc._q622_u3_inverse_trig:s14
   - id: bc-u3-inverse-trig-s15
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
@@ -612,7 +608,6 @@ items:
       near:
       - value: '4'
         feedback: This is \(x^{2}\).
-        trap: half-squared
       - value: '5'
         feedback: Solve \(1 + x^{2} = 5\).
     explanation:

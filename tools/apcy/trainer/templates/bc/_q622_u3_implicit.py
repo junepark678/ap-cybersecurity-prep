@@ -57,7 +57,7 @@ def _s10(q) -> str:
 def _s11(q) -> str:
     a, b = page(
         q,
-        r"The\ curves\ \\\(x\^\{2\}\ \+\ y\^\{2\}\ =\ 5\\\)\ and\ \\\(x\ y\ =\ 2\\\)\ both\ pass\ through\ \\\(\((.+?),\ (.+?)\)\\\)\.\ What\ are\ their\ slopes\ there\?",
+        r"The\ curves\ \\\(x\^\{2\}\ \+\ y\^\{2\}\ =\ 5\\\)\ and\ \\\(x\ y\ =\ 2\\\)\ both\ pass\ through\ \\\(\((.+?),\ (.+?)\)\\\)\.\ What\ are\ their\ slopes\ there,\ in\ that\ order\?",
     )
     return answer(q, rf"\({frac(Fraction(-int(a), int(b)))}\) and {tex(Fraction(-int(b), int(a)))}")
 

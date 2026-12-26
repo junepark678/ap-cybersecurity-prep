@@ -140,7 +140,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: inner-dropped
         content:
         - type: paragraph
           text: Because the 3 is a constant multiple of \(f\), which can be taken out in front of the derivative.
@@ -149,7 +148,7 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: \(3x\) changes 3 times as fast as \(x\), so \(f(3x)\) does too.
+          text: \(3x\) changes 3 times as fast as \(x\), so \(f\) runs through its values 3 times as fast.
         feedback: The inner rate multiplies the outer one.
       - id: c
         correct: false
@@ -222,8 +221,8 @@ items:
       hook: bc._q622_u3_chain:s05
   - id: bc-u3-chain-s06
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
@@ -233,28 +232,31 @@ items:
       text: The graphs of \(f\) and \(g\) are shown.
     - type: figure
       src: figures/compose.svg
-      sha256: 3db54db7a0f2e9d04eb5ce718df64ab4596036c4c143fe1d3acae8234d9b6308
+      sha256: f132aa40234e26d51e763de3df182d44987c3eda2776823706969c97cf435ccd
       alt: Graphs of f and g made of straight segments.
-      long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 1), closed at its left end; from (2, 1) to (5, 7), closed at its right end. The graph of g is made of straight segments: from (0, 1) to (4, 5), closed at its left end and closed at its right end.'
+      long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 1), closed at its left end; from (2, 1) to (5, 7), closed at its right end. The graph of g is made of straight segments: from (0, 5) to (4, 1), closed at its left end and closed at its right end.'
       caption: The graphs of f (solid) and g (dashed).
     - type: paragraph
-      text: What is the derivative of \(f(g(x))\) at \(x = 1.5\)?
+      text: What is the derivative of \(f(g(x))\) at \(x = 1\)?
     answer:
       kind: numeric
       accept:
-      - '2'
+      - '-2'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: 1/2
-        feedback: This is \(f'(1.5)\) times \(g'(1.5)\). \(f'\) is taken at \(g(1.5)\).
+      - value: '2'
+        feedback: This is \(f'(4)\) alone. The slope of \(g\), which is \(-1\), is still missing.
+        trap: inner-dropped
+      - value: -1/2
+        feedback: This is \(f'(1)\) times \(g'(1)\). \(f'\) is taken at \(g(1) = 4\).
         trap: outer-at-x
       - value: '1'
-        feedback: This is \(g'(1.5)\) alone.
+        feedback: This adds the two slopes, 2 and \(-1\). They multiply.
     explanation:
     - type: paragraph
-      text: \(g(1.5) = 2.5\), and \(f'(2.5) \cdot g'(1.5) = 2 \cdot 1\).
+      text: \(g(1) = 4\), and \(f'(4) \cdot g'(1) = 2 \cdot (-1)\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -478,7 +480,7 @@ items:
         feedback: There are three factors, one for each \(f\).
         trap: inner-dropped
       - value: '6'
-        feedback: Factors multiply.
+        feedback: This is \(3 + 3\), or \(f(2) \cdot f'(2)\). The derivative is the product of three slopes, each 3.
       - value: '3'
         feedback: Only the outermost derivative is taken here.
         trap: inner-dropped
@@ -553,7 +555,7 @@ items:
         feedback: \(f'(9)\) is read, but the inner derivative 3 is missing.
         trap: inner-dropped
       - value: '-6'
-        feedback: \(9 = 1 + 8\), not a point on the falling side.
+        feedback: This is \(3 f'(3)\). \(f'\) is taken at \(3x = 9\), and \(9 = 1 + 2 \cdot 4\) lies on the rising side.
       - value: '-2'
         feedback: This reads \(f'(3)\).
         trap: outer-at-x

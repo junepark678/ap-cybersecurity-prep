@@ -45,7 +45,7 @@ def _s14(q) -> str:
         q,
         r"The\ graph\ of\ the\ decreasing\ function\ \\\(f\\\)\ and\ its\ tangent\ line\ at\ \\\(\(2,\ 3\)\\\),\ dashed,\ are\ shown\.",
         r"FIGURE (.*)",
-        r"\\\(g\\\)\ is\ the\ inverse\ of\ \\\(f\\\)\.\ What\ is\ the\ derivative\ of\ \\\(x\ g\(x\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
+        r"\\\(g\\\)\ is\ the\ inverse\ of\ \\\(f\\\)\.\ What\ is\ the\ derivative\ of\ \\\(x\^\{2\}\ g\(x\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
     )
     need(
         (2, 3) in points(g)[:3]
@@ -53,7 +53,10 @@ def _s14(q) -> str:
         and [x for x, _ in points(g)[:3]] == sorted({x for x, _ in points(g)[:3]})
     )
     return answer(
-        q, frac(2 + int(a) * Fraction(1, -2)) if "(1, 5), (2, 3) and (3, 1)" in g else "no"
+        q,
+        frac(2 * int(a) * 2 + int(a) ** 2 * Fraction(1, -2))
+        if "(1, 5), (2, 3) and (3, 1)" in g
+        else "no",
     )
 
 

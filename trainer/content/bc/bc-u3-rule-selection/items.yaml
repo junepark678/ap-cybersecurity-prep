@@ -212,7 +212,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: rule-shape
         content:
         - type: paragraph
           text: \(x^{3} + 2x^{-1}\)
@@ -225,7 +224,6 @@ items:
         feedback: Divide each term by \(x\).
       - id: c
         correct: false
-        trap: composite-or-product
         content:
         - type: paragraph
           text: \((x^{3} + 2) x^{-1}\)
@@ -234,8 +232,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(x^{2} + 2\)
-        feedback: The 2 is divided by \(x\) as well.
+          text: \(x^{4} + 2x\)
+        feedback: Dividing by \(x\) lowers each power by one. This multiplies by \(x\).
     explanation:
     - type: paragraph
       text: Termwise division gives two powers.
@@ -268,7 +266,6 @@ items:
         feedback: A constant multiple passes through the derivative.
       - id: b
         correct: false
-        trap: rule-shape
         content:
         - type: paragraph
           text: The quotient rule does not apply to functions over numbers.
@@ -281,7 +278,6 @@ items:
         feedback: It is 0.
       - id: d
         correct: false
-        trap: composite-or-product
         content:
         - type: paragraph
           text: \(f\) has no derivative in the bottom.
@@ -311,14 +307,13 @@ items:
       options:
       - id: a
         correct: false
-        trap: rule-shape
         content:
         - type: paragraph
           text: \(\ln(x^{5})\) and \(\ln x\)
         feedback: \(\ln(x^{5}) = 5 \ln x\).
       - id: b
         correct: false
-        trap: inner-rule-first
+        trap: skipped-second-rule
         content:
         - type: paragraph
           text: \(e^{5x}\) and \(e^{x}\)
@@ -394,7 +389,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: composite-or-product
         content:
         - type: paragraph
           text: Only the chain rule applies.
@@ -407,7 +401,6 @@ items:
         feedback: \((x^{2} + 1)^{-1}\) is a composite and a quotient.
       - id: c
         correct: false
-        trap: composite-or-product
         content:
         - type: paragraph
           text: Only the quotient rule applies.
@@ -458,14 +451,13 @@ items:
         feedback: \(f' = 0\) everywhere, so \(f'(g(1)) g'(1) = 0\).
       - id: b
         correct: false
-        trap: rule-shape
         content:
         - type: paragraph
           text: Only \((f + g)'\)
         feedback: It is \(0 + 1\).
       - id: c
         correct: false
-        trap: skipped-second-rule
+        trap: rule-shape
         content:
         - type: paragraph
           text: Only \((f g)'\)
@@ -506,7 +498,6 @@ items:
       near:
       - value: '1'
         feedback: \(\arcsin(\sin x) = x\) only for \(x\) between \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\).
-        trap: rule-shape
     explanation:
     - type: paragraph
       text: The chain rule gives \(\frac{\cos x}{\sqrt{1 - \sin^{2} x}} = \frac{\cos x}{\lvert \cos x \rvert}\), which is \(-1\) at 2.
@@ -549,7 +540,7 @@ items:
       - value: 3/2
         feedback: The reciprocal has a minus sign in its derivative.
         trap: rule-shape
-      - value: 1/12
+      - value: 1/4
         feedback: This divides \(f'\) by \((f^{2})'\).
         trap: rule-shape
     explanation:
@@ -595,7 +586,7 @@ items:
         trap: skipped-second-rule
       - value: '77'
         feedback: \(f'\) is taken at \(2 g(2) = 6\), not at 2.
-        trap: inner-rule-first
+        trap: rule-shape
     explanation:
     - type: paragraph
       text: \(h'(2) = f'(6) (g(2) + 2 g'(2)) = 5 \cdot 11\).
@@ -628,7 +619,7 @@ items:
         feedback: \(2 f g - 2 g f = 0\).
       - id: b
         correct: false
-        trap: inner-rule-first
+        trap: skipped-second-rule
         content:
         - type: paragraph
           text: \(2 f(x) - 2 g(x)\)
@@ -641,7 +632,6 @@ items:
         feedback: 'This gives both terms a minus sign: only the second is subtracted.'
       - id: d
         correct: false
-        trap: inner-rule-first
         content:
         - type: paragraph
           text: \(2 g(x) - 2 f(x)\)

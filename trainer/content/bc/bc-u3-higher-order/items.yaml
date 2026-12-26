@@ -176,8 +176,8 @@ items:
       src: figures/slopes.svg
       sha256: f38e601262fc76ee7092c8243d83cf242c23fb91fa43797efa39683be1d2ba0a
       alt: Graph of the derivative of f, made of two straight segments.
-      long_description: 'The graph of d is made of straight segments: from (0, 1) to (2, 5), closed at its left end; from (2, 5) to (6, 1), closed at its right end.'
-      caption: The graph of d.
+      long_description: 'The graph of f'' is made of straight segments: from (0, 1) to (2, 5), closed at its left end; from (2, 5) to (6, 1), closed at its right end.'
+      caption: The graph of f', the derivative of f.
     - type: paragraph
       text: What is \(f''(4)\)?
     answer:
@@ -238,7 +238,6 @@ items:
         feedback: \((ax^{2})'' = 2a\).
       - id: d
         correct: false
-        trap: too-few
         content:
         - type: paragraph
           text: They must be equal, since each derivative can be undone.
@@ -275,7 +274,6 @@ items:
         trap: too-few
       - value: '3'
         feedback: This removes only \(x^{2}\).
-        trap: too-few
     explanation:
     - type: paragraph
       text: One more than the degree.
@@ -455,7 +453,6 @@ items:
         feedback: The inner derivative \(-1\) turns the sign each time, so the signs cancel.
       - value: '1'
         feedback: 'Each step also brings down a factor: \(4!\).'
-        trap: too-few
     explanation:
     - type: paragraph
       text: The \(n\)th derivative is \(n! (1 - x)^{-n - 1}\).
@@ -478,10 +475,10 @@ items:
       text: The graph shows \(f'\), the derivative of \(f\).
     - type: figure
       src: figures/product.svg
-      sha256: ef8e5b4020b221c330cd12cd9df3ecdbe16cb38f06035bbc42c8f12eaed56c4b
+      sha256: 38148dced3fb4cf5d399a1b5f51d040b5295fc3c3dd7279216907d8a5136be24
       alt: Height 4 up to x = 2, then a falling segment.
-      long_description: 'The graph of d is made of straight segments: from (0, 4) to (2, 4), closed at its left end; from (2, 4) to (6, −4), closed at its right end.'
-      caption: The graph of d.
+      long_description: 'The graph of f'' is made of straight segments: from (0, 4) to (2, 4), closed at its left end; from (2, 4) to (5, −2), closed at its right end.'
+      caption: The graph of f', the derivative of f.
     - type: paragraph
       text: Let \(h(x) = x f'(x)\). Find \(h'(3)\).
     answer:
@@ -509,8 +506,8 @@ items:
       hook: bc._q622_u3_higher_order:s13
   - id: bc-u3-higher-order-s14
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
@@ -520,9 +517,9 @@ items:
       text: The graph shows \(f(x) = a \sin(bx)\) with \(b > 0\).
     - type: figure
       src: figures/sine.svg
-      sha256: 963bbaa812e35b56bad746ced490773166de6062f12707a200dadb0ae828546c
+      sha256: a638b7f13b7f0204bd232d51ede63dfa1a91f09b3f082754f632d6a17c20df5e
       alt: One period of a sine curve with height 3.
-      long_description: The graph is a sine curve that rises from (0, 0) to a maximum of 3 at x = π/4, returns to 0 at π/2, falls to −3 at 3π/4 and returns to 0 at π.
+      long_description: The graph is a sine curve that rises from (0, 0) to a maximum of 3 at x = π/4, returns to 0 at π/2, falls to −3 at 3π/4 and returns to 0 at π. The maximum is marked (π/4, 3).
       caption: The graph of f.
     - type: paragraph
       text: What is the fifth derivative of \(f\) at \(x = 0\)?

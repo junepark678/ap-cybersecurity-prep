@@ -25,7 +25,7 @@ def _s06(q) -> str:
         r"FIGURE (.*)",
         r"What\ is\ \\\(f''\((.+?)\)\\\)\?",
     )
-    return answer(q, frac(slope_at(graphs(g)["d"], int(a))))
+    return answer(q, frac(slope_at(graphs(g)["f'"], int(a))))
 
 
 def _s08(q) -> str:
@@ -65,7 +65,7 @@ def _s13(q) -> str:
         r"Let\ \\\(h\(x\)\ =\ x\ f'\(x\)\\\)\.\ Find\ \\\(h'\((.+?)\)\\\)\.",
     )
     return answer(
-        q, frac(graph_value(graphs(g)["d"], int(a)) + int(a) * slope_at(graphs(g)["d"], int(a)))
+        q, frac(graph_value(graphs(g)["f'"], int(a)) + int(a) * slope_at(graphs(g)["f'"], int(a)))
     )
 
 
@@ -78,7 +78,7 @@ def _s14(q) -> str:
     )
     need(
         re.findall(r"-?[0-9]+|π", g.replace("−", "-"))
-        == ["0", "0", "3", "π", "4", "0", "π", "2", "-3", "3", "π", "4", "0", "π"]
+        == ["0", "0", "3", "π", "4", "0", "π", "2", "-3", "3", "π", "4", "0", "π", "π", "4", "3"]
     )
     return answer(q, str(3 * 2**5) if "maximum of 3 at x = π/4" in g and o == "fifth" else "no")
 
