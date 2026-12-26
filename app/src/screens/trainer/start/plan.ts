@@ -100,8 +100,8 @@ export const ADDED_PROGRAM: Program = 'bc';
  * of the goals says otherwise (ADR 0010 section 3.6), so one who began without it has it on unasked. A record that
  * names it, or an answered question of it, ends this.
  */
-export const addedUnasked = ({ prefs, seen }: LearnerState, index: TrainerIndex, lines: readonly Line[]): boolean =>
-  prefs.programs[ADDED_PROGRAM].on && programsWithQuestions(index).includes(ADDED_PROGRAM) && !namesProgram(lines, ADDED_PROGRAM)
+export const addedUnasked = ({ seen }: LearnerState, index: TrainerIndex, lines: readonly Line[]): boolean =>
+  programsWithQuestions(index).includes(ADDED_PROGRAM) && !namesProgram(lines, ADDED_PROGRAM)
   && ![...seen.keys()].some(item => item.startsWith(`${ADDED_PROGRAM}-`));
 
 /** What is said in place of the Start button's words when there is nothing to ask. */

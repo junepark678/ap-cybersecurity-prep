@@ -37,8 +37,8 @@ export const startText = {
   arrived: 'This device now has your progress from {names}.',
   arrivedSeen: 'OK',
 
-  /** To a learner who began before the program came, with the way to be rid of it. */
-  added: '{program} is new here, and your sets include it.',
+  /** To a learner who has answered nothing of a program that came later. At first up to two questions in three are of it. */
+  added: 'Your sets now include {program}, more often until it has caught up.',
   addedOff: 'Turn it off',
 
   changeFailed: 'This change is not saved yet.',

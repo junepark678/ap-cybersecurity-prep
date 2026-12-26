@@ -203,10 +203,10 @@ Update both devices. Until you do, the older one may say that another device
 uses a newer Trainer.
 
 An update may bring a program. **Calculus BC** is one: it arrives switched on,
-and **Start** says so until you have answered one of its questions. Its new
-skills then come first in your sets, so that it catches up with the others. If
-you are not preparing for it, press **Turn it off** there. **Settings**
-switches it on again.
+and **Start** says so until you have answered one of its questions. It comes
+more often at first, so that it catches up with the others: up to two questions
+in three come from it. If you are not preparing for it, press **Turn it off**
+there. **Settings** switches it on again.
 
 ## Add your own questions
 
@@ -266,7 +266,7 @@ come first.
 | The set length could not be saved. | Free some space, then choose the length again. |
 | This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Leave** and start a new set. |
 | This question is not in this version of the app. Leave, and start a new set. | Do that. The question came from a pack that is gone, or from another version. |
-| … is new here, and your sets include it. | An update brought this program. Keep it, or press **Turn it off**. **Settings** switches it on again. |
+| Your sets now include …, more often until it has caught up. | At first up to two questions in three come from this program, also when skills of another are due. Keep it, or press **Turn it off**. **Settings** switches it on again. |
 | No program is switched on. | Turn one on in **Settings**. |
 | There are no questions for the programs that are switched on.<br>There are no sheets for the programs that are switched on. | Turn on another program in **Settings**. |
 | This copy of the app has no Trainer questions. | Ask the person who gave you the file for another one. |
