@@ -39,12 +39,12 @@ def asked(patterns: list[str], solve: Callable) -> Callable:
     def check(q):
         if len(q.stem) != len(patterns):
             raise ValueError("another question: the blocks differ")
-        numbers: list[Fraction] = []
+        numbers: list[mpmath.mpf] = []
         for pattern, block in zip(patterns, q.stem, strict=True):
             found = re.fullmatch(pattern, _text(block))
             if found is None:
                 raise ValueError(f"a sentence this does not know: {_text(block)!r}")
-            numbers += [Fraction(group) for group in found.groups()]
+            numbers += [mpmath.mpf(group) for group in found.groups()]
         return _exact(solve(numbers, q))
 
     return check
@@ -68,6 +68,12 @@ def _mp(value) -> mpmath.mpf:
     if isinstance(value, Fraction):
         return mpmath.mpf(value.numerator) / value.denominator
     return mpmath.mpf(value)
+
+
+def formula(content: list, **values) -> mpmath.mpf:
+    """The value of the one formula of an option."""
+    (block,) = content
+    return mathread.read_expr(block["tex"])(**values)
 
 
 def root(f: Callable, low, high) -> mpmath.mpf:

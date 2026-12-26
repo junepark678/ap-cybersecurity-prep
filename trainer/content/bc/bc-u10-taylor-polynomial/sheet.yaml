@@ -50,3 +50,100 @@ traps:
     right: 'Multiply the coefficient of \((x-a)^{n}\) by \(n!\).'
 checks: [bc-u10-taylor-polynomial-s03, bc-u10-taylor-polynomial-s02]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is the first-degree Taylor polynomial of \(f(x) = \sqrt{x}\) about \(x = 9\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(3 + \dfrac{1}{6}(x - 9)\)'
+  - 'type': 'paragraph'
+    'text': '2. \(3 + \dfrac{1}{3}(x - 9)\)'
+  - 'type': 'paragraph'
+    'text': '3. \(3 + \dfrac{1}{6}x\)'
+  - 'type': 'paragraph'
+    'text': '4. \(9 + \dfrac{1}{6}(x - 3)\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(f(9) = 3\) and \(f''(9) = \dfrac{1}{6}\).'
+    'why': 'Value and slope at the center.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(3 + \dfrac{1}{6}(x - 9)\): choice 1.'
+    'why': 'Choice 2 drops the 2 in the derivative, choice 3 uses x, and choice 4 swaps the center and the value.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'The polynomial \(P(x) = 1 - x + 4x^{3}\) is the third-degree Taylor polynomial of \(f\) about 0. What is \(f''''''(0)\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(4\)'
+  - 'type': 'paragraph'
+    'text': '2. \(12\)'
+  - 'type': 'paragraph'
+    'text': '3. \(24\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{2}{3}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The coefficient of \(x^{3}\) is \(\dfrac{f''''''(0)}{3!}\).'
+    'why': 'Taylor''s formula.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(f''''''(0) = 6 \cdot 4 = 24\): choice 3.'
+    'why': 'Choice 1 is the coefficient, choice 2 multiplies by 3, and choice 4 divides.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A function has \(f(2) = 0\), \(f''(2) = 0\) and \(f''''(2) = -6\). Which is its second-degree Taylor polynomial about 2, and what does \(f\) have there?'
+  - 'type': 'paragraph'
+    'text': '1. \(-6(x-2)^{2}\), a maximum'
+  - 'type': 'paragraph'
+    'text': '2. \(-3(x-2)^{2}\), a maximum'
+  - 'type': 'paragraph'
+    'text': '3. \(-3(x-2)^{2}\), a minimum'
+  - 'type': 'paragraph'
+    'text': '4. \(-3x^{2}\), a maximum'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The coefficient is \(\dfrac{-6}{2} = -3\).'
+    'why': 'Divide by 2!.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(f'' = 0\) and \(f'''' < 0\) give a relative maximum: choice 2.'
+    'why': 'Choice 1 keeps the derivative, choice 3 reverses the test, and choice 4 loses the center.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For \(f(x) = \sin(2x)\), which is the Taylor polynomial of degree 3 about 0, evaluated at \(x = \dfrac{1}{2}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(1 - \dfrac{1}{3}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(1 - \dfrac{1}{48}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{1}{2} - \dfrac{1}{48}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(1 - \dfrac{1}{6}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\sin u \approx u - \dfrac{u^{3}}{6}\) with \(u = 2x\).'
+    'why': 'Substitute into a known series.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'At \(x = \dfrac{1}{2}\), \(u = 1\): \(1 - \dfrac{1}{6}\), choice 4.'
+    'why': 'The others do not put the whole of 2x into each term.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
