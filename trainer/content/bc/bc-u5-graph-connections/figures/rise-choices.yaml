@@ -1,0 +1,18 @@
+schema_version: 1
+id: rise-choices
+kind: option-graphs
+title: Four candidate graphs
+window:
+  x:
+  - -3
+  - '3.4'
+  y:
+  - '-3.5'
+  - '4.5'
+grid:
+  step: 1
+graphs:
+  A: 0.4*exp(x/2)*(2*x^2-16*x+38)-12
+  B: 0.15*(x^5/5-3*x^3-2*x^2+12*x)+0.5
+  C: 0.25*(x^4/4-2*x^3/3-5*x^2/2+6*x)+0.5
+  D: 0.15*(x^4-9*x^2-4*x+12)

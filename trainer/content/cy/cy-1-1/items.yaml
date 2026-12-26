@@ -1677,55 +1677,46 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s39
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags:
     lo: [1.1.C]
-    code: 1.D
+    code: 1.B
   passage:
-  - {type: paragraph, text: 'A cinema rates each account after a scam call. Likelihood is High if the
-      caller now has all that the sign-in asks for, otherwise Low. Impact is High if the account moves
-      money, otherwise Low. A texted code works for the account it was sent for.'}
-  - type: table
-    columns: [Account, Sign-in asks, Money]
-    rows:
-    - [Refunds, 'password, code', 'yes']
-    - [Schedule, 'password, code', 'no']
-  - {type: paragraph, text: 'A worker told the caller the password both accounts share, then read out
-      a code just texted for the schedule.'}
+  - {type: paragraph, text: 'A caller running a “village history” survey gets a beekeeper’s full name, birth date, childhood street and first dog’s name. Nothing is opened or installed, and the beekeeper gives away no password or code.'}
+  - {type: paragraph, text: 'A seed shop’s website lets anyone who gives that street and dog name choose a new password for the beekeeper’s account. The old password came from a password tool, so nobody could guess it.'}
   stem:
-  - {type: paragraph, text: 'How is the refunds account rated?'}
+  - {type: paragraph, text: 'Using those four facts and nothing else, what can the caller not do?'}
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: false
-      content:
-      - {type: paragraph, text: 'High likelihood, high impact'}
-      feedback: The code that was read out was for the schedule, so the refunds sign-in is still short
-        of one.
-    - id: b
       correct: true
       content:
-      - {type: paragraph, text: 'Low likelihood, high impact'}
-      feedback: A code is still missing for refunds, and the account moves money.
+      - {type: paragraph, text: 'Get into the seed shop account and leave the old password working'}
+      feedback: 'This is out of reach. The way in from these facts is to choose a new password, and that ends the old one. The beekeeper would find that theirs had stopped working.'
+    - id: b
+      correct: false
+      trap: password-only
+      content:
+      - {type: paragraph, text: 'Shut the beekeeper out of their own account at the seed shop'}
+      feedback: 'The caller can. Choosing a new password ends the old one, so the beekeeper is locked out. The old one is not needed for that.'
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'High likelihood, low impact'}
-      feedback: 'This is the schedule’s rating: its sign-in is complete and it moves no money.'
+      - {type: paragraph, text: 'Pass as the beekeeper on a phone line that checks name and birth date'}
+      feedback: 'The caller can. They hold both things the line checks, and whoever answers cannot tell that the wrong person is giving them.'
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Low likelihood, low impact'}
-      feedback: Likelihood is right, but the refunds account moves money.
+      - {type: paragraph, text: 'Read what is stored in the beekeeper’s account at the seed shop'}
+      feedback: 'The caller can. After choosing a new password they are inside the account, and can see whatever it holds.'
   explanation:
-  - {type: paragraph, text: 'The caller holds the shared password, but the only code given opens the schedule.
-      Refunds still lacks its code, so likelihood is Low. The account moves money, so impact is High.'}
+  - {type: paragraph, text: 'Facts about a person let someone else pose as them and answer the questions that reset a password. They do not reveal the password in use. A reset replaces it, so its owner finds that the old one no longer works.'}
   origin: {kind: authored, author: sonnet-5.6}
-  check: {kind: machine, hook: 'cy._topic_1_1:s39'}
+  check: {kind: blind}
 - id: cy-1-1-s40
   rev: 1
   difficulty: hard

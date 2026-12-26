@@ -130,3 +130,12 @@ reviews:
   note: 'level: hard; horizontal washers about x=2 have squared radii 2^2 and y^2, area pi(4-y^2), exceeding
     the y-axis disk pi(2-y)^2 for 0<y<2; option D states this.'
   ruling: null
+- item: bc-u8-volume-revolution-t2m-009
+  rev: 1
+  hash: 61d228c3ac85c897edb3e41138832cc1b9aac60c179b91f1ebb3fb4923cbfa51
+  author: sonnet-5.6
+  solver: luna
+  given: 3/10
+  agrees: true
+  note: 'level: medium; shell method gives k=2∫₀¹x(√x−x²)dx=2(2/5−1/4)=3/10.'
+  ruling: null

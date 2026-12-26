@@ -372,3 +372,12 @@ reviews:
   note: 'level: easy; The dog’s name can be discovered and guessed, so using it as the secret weakens
     the check. Wording/facts: no material ambiguity or technical error identified.'
   ruling: null
+- item: cy-1-4-s28
+  rev: 2
+  hash: d6593aa3a8beff2e3b57e90e5aa95ce23cfc446bc7f3f15f0928db9336df4300
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; Theo spoke the secret word aloud on a crowded bus, so it may have been overheard.'
+  ruling: null

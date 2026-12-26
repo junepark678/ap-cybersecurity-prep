@@ -1,6 +1,6 @@
 schema_version: 1
 skill: bc-u9-polar-area
-rev: 1
+rev: 2
 title: Area enclosed by a polar curve
 minutes: 4
 key_idea:
@@ -13,15 +13,15 @@ key_idea:
 worked:
   - prompt:
       - type: paragraph
-        text: 'Find the area inside the inner loop of \(r = 2 - 4\sin\theta\).'
+        text: 'Find the total area enclosed by the two loops of \(r^{2} = 9\sin 2\theta\).'
     steps:
-      - do: [{type: paragraph, text: 'Solve \(r = 0\): \(\sin\theta = \frac{1}{2}\), so \(\theta = \frac{\pi}{6}\) and \(\theta = \frac{5\pi}{6}\).'}]
-        why: 'A loop starts and ends at the pole.'
-      - do: [{type: paragraph, text: 'Between them \(\sin\theta > \frac{1}{2}\), so \(r < 0\): this is the inner loop.'}]
-        why: 'A negative \(r\) draws the small loop for this curve.'
-      - do: [{type: paragraph, text: 'Integrate \(\frac{1}{2}\left(4 - 16\sin\theta + 16\sin^{2}\theta\right)\) from \(\frac{\pi}{6}\) to \(\frac{5\pi}{6}\), using \(\sin^{2}\theta = \frac{1}{2}\left(1 - \cos 2\theta\right)\).'}]
-        why: 'The square of sine needs the double angle identity.'
-    answer: [{type: math-display, tex: 'A = 4\pi - 6\sqrt{3}'}]
+      - do: [{type: paragraph, text: '\(r^{2}\) cannot be negative, so there is a curve only where \(\sin 2\theta \ge 0\): \(0 \le \theta \le \frac{\pi}{2}\) and \(\pi \le \theta \le \frac{3\pi}{2}\).'}]
+        why: 'An integral from 0 to \(2\pi\) would also run over angles with no curve, and there it subtracts.'
+      - do: [{type: paragraph, text: 'One loop, from \(r = 0\) to \(r = 0\), has area \(\frac{1}{2}\int_{0}^{\frac{\pi}{2}} 9\sin 2\theta \, d\theta = \frac{9}{2}\).'}]
+        why: 'The integrand is \(r^{2}\) itself, which is given. It is not squared again.'
+      - do: [{type: paragraph, text: 'The second loop matches the first, so the total is \(2 \cdot \frac{9}{2} = 9\).'}]
+        why: 'Each loop is counted once.'
+    answer: [{type: math-display, tex: 'A = 9'}]
   - prompt:
       - type: paragraph
         text: 'Which integral gives the area of the circle \(r = 5\sin\theta\)?'

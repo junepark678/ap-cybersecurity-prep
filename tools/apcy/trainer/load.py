@@ -20,6 +20,8 @@ from apcy.yamlio import LoadError, load_json, load_yaml
 CONTENT = Path("trainer/content")
 SKILLS = Path("trainer/skills.json")
 WITHDRAWN = Path("trainer/withdrawn.yaml")
+# Why a question was withdrawn. `mock`: the question gave away a mock question.
+REASONS = ("wrong-key", "unclear", "out-of-scope", "mock")
 SKILL_FILES = ("items.yaml", "sheet.yaml", "review.yaml", "lock.json")
 TEMPLATE_KEY = re.compile(r"-(t\d{1,2})[emh]-\d{3}$")  # in a variant's id
 
@@ -62,6 +64,7 @@ class Item:
     path: str
     line: int | None = None
     template_author: str = ""  # who wrote a variant's template; a ported one names only its drill
+    withdrawn: bool = False  # this revision is in withdrawn.yaml: no pack, count or solve holds it
 
     @property
     def id(self) -> str:
@@ -134,15 +137,15 @@ def _withdrawn(path: Path, shown: str, report: Report) -> list[dict[str, Any]]:
             and set(row) == {"id", "revs", "reason", "void"}
             and isinstance(row["id"], str)
             and (row["revs"] == "all" or isinstance(row["revs"], list))
-            and row["reason"] in ("wrong-key", "unclear", "out-of-scope")
+            and row["reason"] in REASONS
             and isinstance(row["void"], bool)
         ):
             good.append(row)
         else:
             report.add(
                 shown,
-                f"withdrawn[{number}]: expected {{id, revs: all | [1], reason: wrong-key | "
-                "unclear | out-of-scope, void: true | false}",
+                f"withdrawn[{number}]: expected {{id, revs: all | [1], reason: "
+                f"{' | '.join(REASONS)}, void: true | false}}",
             )
     return good
 
@@ -272,6 +275,8 @@ def load(
             *_authored(skill),
             *([] if source else _variants(skill, only)),
         ]
+        for item in skill.items:
+            item.withdrawn = bank.withdrawal(item.id, item.data.get("rev")) is not None
     if only is not None:
         others = tuple(
             f"{name}{end}"

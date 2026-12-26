@@ -1615,7 +1615,7 @@ items:
   check:
     kind: blind
 - id: cy-3-1-s28
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags:
@@ -1624,12 +1624,12 @@ items:
     code: 2.D
   passage:
   - type: paragraph
-    text: A cafe’s order tablets use its Wi-Fi with no protection but the Wi-Fi’s own encryption. Its card reader
-      uses the same Wi-Fi and encrypts its own data too. The register and the door camera are cabled to the switch.
-      A neighbor has defeated the Wi-Fi encryption.
+    text: A worker at a law office plugged a wireless box of their own into a network jack, so that a
+      phone would work better at their desk. It let people in the parking lot onto the office network.
+      The box has now been removed.
   stem:
   - type: paragraph
-    text: Which of these can the neighbor now read and change?
+    text: Which change stops another box of this kind from working on the office network?
   answer:
     kind: choice
     order: shuffle
@@ -1638,29 +1638,30 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: The tablets’ orders
-      feedback: Their one protection is gone, so they can be read and altered.
+        text: Each switch port takes its listed device’s hardware address and no other
+      feedback: A box that is not on the list gets nothing through the jack.
     - id: b
       correct: false
       content:
       - type: paragraph
-        text: The card reader’s payments
-      feedback: The reader’s own encryption still covers its data.
+        text: The firewall refuses each connection that is started from out on the internet
+      feedback: The box sits inside the firewall, so people who join it never cross it.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: The register’s daily totals
-      feedback: The register is cabled, so its traffic is not on the air.
+        text: The passphrase of the office’s own wireless network is changed to a longer one
+      feedback: The box made a wireless network of its own, with its own passphrase.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: The door camera’s video
-      feedback: The camera is cabled, so a neighbor’s radio does not hear it.
+        text: A vulnerability scanner checks the office servers for known flaws each month
+      feedback: A scan looks for flaws in what it is pointed at. It does not keep a box off a jack.
   explanation:
   - type: paragraph
-    text: Traffic on the air is open where the Wi-Fi’s encryption was its one protection.
+    text: A rogue access point gets its way in through a jack that takes whatever is plugged into it.
+      The control has to sit at that jack.
   origin:
     kind: authored
     author: sonnet-5.6

@@ -374,6 +374,28 @@ def _option(printed, words):
     return found
 
 
+def _swapped(printed):
+    """The one offered attempt that the list treats differently once two rules change places."""
+    (listing,) = [block for block in printed.stem if block["type"] == "list"]
+    rules = [_RULE.fullmatch(item).groups() for item in listing["items"]]
+    swap = re.search(r"swaps rules (\d) and (\d)", _page(printed, "stem"))
+    first, second = (int(number) - 1 for number in swap.groups())
+    swapped = list(rules)
+    swapped[first], swapped[second] = rules[second], rules[first]
+
+    def differs(content) -> bool:
+        protocol, port, source = re.fullmatch(
+            r"(TCP|UDP) port (\d+) from ([\d.]+)", content[0]["text"]
+        ).groups()
+        before, after = (
+            _first(listed, "inbound", protocol, port, source)[1] for listed in (rules, swapped)
+        )
+        return before != after
+
+    (found,) = [key for key, content in printed.options.items() if differs(content)]
+    return found
+
+
 def _rule_option(printed):
     """The offered rule that says what the requirement asks."""
     block, port = re.search(
@@ -641,6 +663,7 @@ def _still_in(printed):
 
 
 CHECKS = {
+    "s09": _swapped,
     "s19": _rule_option,
     "s23": _default,
     "s24": _outward,

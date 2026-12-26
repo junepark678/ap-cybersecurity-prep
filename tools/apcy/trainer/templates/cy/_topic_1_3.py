@@ -36,7 +36,7 @@ def _s18(q) -> str:
     if "wrote a tool" in test:
         signs.append(r"Wrote their own|Wrote a |Built a new tool")
     if "changed one" in test:
-        signs.append(r"\baltered it\b")
+        signs.append(r"\b(altered|edited|changed)\b.*\bfilter\b")
     if "nobody had recorded" in test:
         signs.append(r"Found a flaw nobody had recorded")
     (intruders,) = _lists(q)

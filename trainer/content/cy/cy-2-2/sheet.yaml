@@ -1,6 +1,6 @@
 schema_version: 1
 skill: cy-2-2
-rev: 2
+rev: 3
 title: Physical Weaknesses and Attacks
 minutes: 5
 key_idea:
@@ -88,20 +88,27 @@ more:
   - {type: paragraph, text: '4. High, because the files can be reached without passing the lock'}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'At a film studio a worker holds the outer door for a person who claims to be the new cleaner without a badge yet. The person later slips through the edit room door behind a second worker, who does not notice. No new cleaner was hired. What happened at the two doors, in order?'}
-  - {type: paragraph, text: '1. Tailgating, then piggybacking'}
-  - {type: paragraph, text: '2. Piggybacking, then tailgating'}
-  - {type: paragraph, text: 3. Piggybacking at both doors}
-  - {type: paragraph, text: 4. Tailgating at both doors}
+  - {type: paragraph, text: 'Two laptops are carried off from a design studio. Each has a disk that stays
+      encrypted until somebody signs in after start-up. Laptop A had been shut down. Laptop B had been
+      left on, signed in and unlocked. Which files can the thief now read?'}
+  - {type: paragraph, text: '1. None, since both disks are encrypted'}
+  - {type: paragraph, text: '2. Those on B, which was taken while signed in'}
+  - {type: paragraph, text: '3. Those on both, since the thief has the machines'}
+  - {type: paragraph, text: '4. Those on A, since a shut laptop asks for no password'}
   steps:
   - do:
-    - {type: paragraph, text: Judge the outer door by itself.}
-    why: 'The first worker knew the person was coming in and chose to allow it, fooled by the story. That is piggybacking.'
+    - {type: paragraph, text: Take laptop A.}
+    why: It was off, so nobody has signed in since it last started. Its disk stays unreadable.
   - do:
-    - {type: paragraph, text: Judge the inner door by itself.}
-    why: 'The second worker did not know anyone followed. That is tailgating, and the story told earlier to someone else does not change it.'
+    - {type: paragraph, text: Take laptop B.}
+    why: It was signed in and open, so the thief uses it as its owner would. Encryption does not stand
+      in the way, which rules out 1.
+  - do:
+    - {type: paragraph, text: Test the other two.}
+    why: Holding a machine does not undo encryption, so 3 is wrong. 4 has it backward, since a
+      laptop that was shut down needs the sign-in before its disk opens.
   answer:
-  - {type: paragraph, text: '2. Piggybacking, then tailgating'}
+  - {type: paragraph, text: '2. Those on B, which was taken while signed in'}
 traps:
 - {id: name-by-scene, wrong: 'Naming a physical attack by where it happens, such as calling anything at a door tailgating.', right: 'Ask how access or information was gained: watched, found in waste, followed, let in or copied.'}
 - {id: price-is-risk, wrong: Rating physical risk by what the item costs., right: 'Rate by what is exposed: sensitive material, a foothold toward it, or neither, and how likely use is.'}

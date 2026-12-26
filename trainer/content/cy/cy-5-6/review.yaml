@@ -434,3 +434,13 @@ reviews:
   note: 'level: hard; deciding fact: step 4 replaces the protected comparison baseline with the altered
     page, so later checks match; wording: clear.'
   ruling: null
+- item: cy-5-6-s26
+  rev: 2
+  hash: 829d9e5c4f7f30029994e9e08677b56c77344027f33aefcec26983671edbe517
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; a changed SHA-256 digest indicates different stored bytes, even when spreadsheet
+    values appear unchanged after saving.'
+  ruling: null

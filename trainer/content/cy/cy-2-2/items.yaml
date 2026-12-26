@@ -638,52 +638,56 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-2-s16
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags:
     lo: [2.2.A]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A water lab’s annex is a 20-minute drive from its main building, which holds the main door and the lab door. Each person has one badge.'}
+  - {type: paragraph, text: 'A brewery changes the code of its back door every Monday at 07:00, and
+      staff get the new code only on a paper slip. After a break-in, this is put together from the
+      camera and the door record. No other footage shows the stranger.'}
   - type: log
     rows:
-    - {n: 1, text: '08:31 main-door   sberg   ok'}
-    - {n: 2, text: '08:38 main-door   asato   ok'}
-    - {n: 3, text: '08:45 annex-door  sberg   ok'}
-    - {n: 4, text: '09:01 lab-door    pclaes  ok'}
-    - {n: 5, text: '09:03 annex-door  asato   ok'}
-    - {n: 6, text: '09:22 main-door   pclaes  ok'}
+    - {n: 1, text: 'Fri 17:50  camera  stranger films fingers on the keypad'}
+    - {n: 2, text: 'Mon 07:00  door    code changed'}
+    - {n: 3, text: 'Mon 08:00  camera  staff drop their slips in the bin'}
+    - {n: 4, text: 'Mon 12:30  camera  stranger goes through the bin'}
+    - {n: 5, text: 'Mon 23:15  door    opens to new code; stranger enters'}
   stem:
-  - {type: paragraph, text: 'Which two rows show that a badge exists in two copies?'}
+  - {type: paragraph, text: 'Which attack gave the stranger the code that opened the door?'}
   answer:
     kind: choice
-    order: fixed
+    order: shuffle
     options:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'Rows 1 and 3'}
-      feedback: 'One badge is read in both buildings 14 minutes apart, with a 20-minute drive between them.'
+      - {type: paragraph, text: Dumpster diving}
+      feedback: The new code was on the slips, and the stranger searched the bin that held them.
     - id: b
       correct: false
+      trap: name-by-scene
       content:
-      - {type: paragraph, text: 'Rows 2 and 5'}
-      feedback: 'The two places are 20 minutes apart and the reads are 25 minutes apart, so one badge could make both.'
+      - {type: paragraph, text: Shoulder surfing}
+      feedback: The filming on Friday could only catch the old code, which stopped working on Monday.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'Rows 3 and 5'}
-      feedback: 'These are two different badges arriving at the annex.'
+      - {type: paragraph, text: Tailgating}
+      feedback: The stranger followed nobody in. The door opened to a code.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Rows 4 and 6'}
-      feedback: 'Both doors are in the main building, so one person can easily use them 21 minutes apart.'
+      - {type: paragraph, text: Piggybacking}
+      feedback: Nobody let the stranger in. The door opened to a code.
   explanation:
-  - {type: paragraph, text: 'Compare two reads of the same badge with the travel time between the doors. One card cannot get from one building to the other faster than a person can carry it, so a second card is the likely answer.'}
+  - {type: paragraph, text: 'Ask which of the things the stranger did could have given the code in use
+      that night. The keypad was watched before the code changed, and the bin was searched after the
+      new one was thrown away.'}
   origin: {kind: authored, author: sonnet-5.6}
-  check: {kind: machine, hook: 'cy._topic_2_2:s16'}
+  check: {kind: blind}
 - id: cy-2-2-s17
   rev: 1
   difficulty: easy

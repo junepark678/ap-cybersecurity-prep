@@ -1,6 +1,6 @@
 schema_version: 1
 skill: cy-4-2
-rev: 1
+rev: 2
 title: Passwords, Hashes and Factors
 minutes: 6
 key_idea:
@@ -120,34 +120,36 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A notary keeps two scans of a deed that differ in one date. Both have the MD5 digest d41f9a.
-      Their SHA-256 digests are 9c20e4 and 77b1a8. Digests are cut short here.
+    text: A download page offers a file and prints its SHA-256 digest beside it. The two match, but an
+      intruder may be able to edit the page.
   - type: paragraph
-    text: What can be said about the two files?
+    text: What does the match show?
   - type: paragraph
-    text: 1. They are the same file, since their MD5 digests agree.
+    text: 1. The file is the maker’s, as no two files are known to share such a digest.
   - type: paragraph
-    text: 2. SHA-256 has failed, since it disagrees with MD5.
+    text: 2. The file was changed on the way, as its digest came from the same page.
   - type: paragraph
-    text: 3. They differ, and they are a collision under MD5.
+    text: 3. The file is the one the page describes, though the page itself may be altered.
   - type: paragraph
-    text: 4. Nothing can be said until a third function breaks the tie.
+    text: 4. Nothing can be told, as a digest catches accidents and no more.
   steps:
   - do:
     - type: paragraph
-      text: Start with the difference. One function applied to one input gives one digest.
-    why: Unequal SHA-256 digests mean unequal files.
+      text: Ask what was compared. The file was compared with a value that the page supplied.
+    why: A match ties the file to that value and to nothing else.
   - do:
     - type: paragraph
-      text: Now read the MD5 digests. Two different inputs share one value.
-    why: That is what a collision is, and MD5 has practical collision weaknesses.
+      text: Ask who could set the value. Anybody able to edit the page can swap the file and its digest
+        together.
+    why: That is why 1 fails, however strong the hash is.
   - do:
     - type: paragraph
-      text: Set aside a vote between functions.
-    why: Agreement under a weak function cannot outweigh a difference under any function.
+      text: Test the other two.
+    why: A digest from the same page is no sign of a change, so 2 is wrong. A strong hash does catch a
+      deliberate change when the value compared is a trusted one, so 4 is wrong.
   answer:
   - type: paragraph
-    text: 3. They differ, and they are a collision under MD5.
+    text: 3. The file is the one the page describes, though the page itself may be altered.
 - level: hard
   prompt:
   - type: paragraph

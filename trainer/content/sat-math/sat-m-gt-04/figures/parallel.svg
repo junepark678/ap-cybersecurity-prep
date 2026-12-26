@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="304" viewBox="0 0 430 304" role="img" font-family="sans-serif" font-size="14">
+<title>A circle between two parallel lines</title>
+<rect width="430" height="304" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="18" data-xmin="-9" data-ymax="6">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">A circle between two parallel lines</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="Z" cx="206" cy="156" r="108"/>
+<line class="segment" data-from="A" data-to="B" x1="44" y1="48" x2="386" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="44" y1="264" x2="386" y2="264"/>
+<line class="segment" data-from="E" data-to="F" x1="350" y1="48" x2="350" y2="264" stroke-dasharray="6 4"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<text class="segment-label" data-from="E" data-to="F" x="364" y="160">12</text>
+</g>
+</g>
+</svg>

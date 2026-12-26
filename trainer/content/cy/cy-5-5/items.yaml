@@ -1666,3 +1666,39 @@ items:
       - {type: paragraph, text: "A fix reaches the people who need it when it is active without their doing anything."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+
+  - id: cy-5-5-s45
+    rev: 1
+    difficulty: medium
+    est_seconds: 65
+    tags: {lo: ["5.5.A"], code: "2.C"}
+    passage:
+      - {type: paragraph, text: "A language lesson app ships with recording switched off, and a teacher can switch it on for a lesson. A parent says, “If it can record at all, then it is not secure by default.”"}
+    stem:
+      - {type: paragraph, text: "Is the parent right?"}
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+        - id: a
+          correct: true
+          content: [{type: paragraph, text: "No: what counts is that the safe setting is on at first use"}]
+          feedback: "Secure by default describes how a product starts. An owner may still choose to change that."
+        - id: b
+          correct: false
+          trap: design-or-default
+          content: [{type: paragraph, text: "Yes: a secure default is a setting that nobody can change"}]
+          feedback: "A default is where a setting starts. It is not a setting that is locked."
+        - id: c
+          correct: false
+          trap: design-or-default
+          content: [{type: paragraph, text: "Yes: it would have to leave out anything open to misuse"}]
+          feedback: "A feature may be offered. The point is that nobody is exposed to it without choosing to be."
+        - id: d
+          correct: false
+          content: [{type: paragraph, text: "No: any starting setting will do, since teachers choose"}]
+          feedback: "The starting setting matters most, because many people never change it."
+    explanation:
+      - {type: paragraph, text: "A product is secure by default when it protects its users before anybody has set anything. Offering a riskier choice later does not undo that."}
+    origin: {kind: authored, author: sonnet-5.6}
+    check: {kind: blind}

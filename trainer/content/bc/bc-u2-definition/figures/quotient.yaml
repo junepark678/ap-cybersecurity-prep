@@ -1,0 +1,31 @@
+schema_version: 1
+id: quotient
+kind: function-graph
+title: Graph of q
+x_title: h
+window:
+  x:
+  - -3
+  - 3
+  y:
+  - -2
+  - 8
+grid:
+  step: 1
+scale: 28
+curves:
+- id: q
+  expr: 3+2*x
+  domain:
+  - '-2.4'
+  - '2.4'
+  label:
+    text: y = q(h)
+    x: '1.2'
+    y: 4
+    anchor: start
+points:
+- curve: q
+  x: 0
+  y: 3
+  mark: hollow

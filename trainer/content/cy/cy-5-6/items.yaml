@@ -961,42 +961,36 @@ items:
     check: {kind: blind}
 
   - id: cy-5-6-s26
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: ["5.6.D"], code: "3.D"}
     passage:
-      - {type: paragraph, text: "A choir’s treasurer recorded a SHA-256 digest of the dues file. A month later a helper ran this on a Mac, got a value unlike the recorded one and reported that the file had changed:"}
-      - type: code
-        variant: terminal
-        text: |-
-          $ shasum dues.csv
-          c1f4e2a9…5c3b2a10  dues.csv
-      - {type: paragraph, text: "The recorded value is 64 characters long, and the new one is 40."}
+      - {type: paragraph, text: "A club’s treasurer recorded the SHA-256 digest of the dues file. Later a helper opened the file in a spreadsheet program, changed no figure, pressed Save and closed it. The file’s SHA-256 digest is now different."}
     stem:
-      - {type: paragraph, text: "What did the helper get wrong?"}
+      - {type: paragraph, text: "What does the new digest show?"}
     answer:
       kind: choice
       order: shuffle
       options:
         - id: a
           correct: true
-          content: [{type: paragraph, text: "The command worked out a different hash from the recorded one"}]
-          feedback: "With no algorithm named, shasum computes SHA-1. Run it with -a 256 and compare that value."
+          content: [{type: paragraph, text: "The stored bytes changed, though the figures may read the same"}]
+          feedback: "A digest is worked out from the bytes of a file, and a program can write the same figures in another form."
         - id: b
           correct: false
-          content: [{type: paragraph, text: "The record is a month old and should have been renewed first"}]
-          feedback: "A baseline stays good while the file is meant to stay the same. Age does not change a digest."
+          content: [{type: paragraph, text: "The file’s bytes are the same, and its date in the folder is new"}]
+          feedback: "The date that a folder shows for a file is kept outside the file and is not hashed. A new digest means that bytes inside the file differ."
         - id: c
           correct: false
-          content: [{type: paragraph, text: "A Mac works out digests in its own way, so they differ"}]
-          feedback: "SHA-256 gives the same value on any computer. The difference here is the algorithm."
+          content: [{type: paragraph, text: "The digest tool is at fault, as the helper changed no figure"}]
+          feedback: "The tool reads bytes, not figures, and it is right to report that they differ."
         - id: d
           correct: false
-          content: [{type: paragraph, text: "A new value should be checked against a backup first"}]
-          feedback: "A backup can show what changed, but values from two algorithms have not shown that anything did."
+          content: [{type: paragraph, text: "Somebody other than the helper has since edited a figure"}]
+          feedback: "Saving alone can change the bytes, so a new digest does not show that a figure was edited."
     explanation:
-      - {type: paragraph, text: "Two digests can be compared when both come from one algorithm. A 64-character value and a 40-character value do not."}
+      - {type: paragraph, text: "A matching digest means the same bytes. A digest that differs means other bytes, which need not mean other figures: opening and saving a file can rewrite it."}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
 
