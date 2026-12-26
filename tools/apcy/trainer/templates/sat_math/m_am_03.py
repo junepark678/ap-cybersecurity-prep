@@ -813,10 +813,19 @@ def _drawn_sum(q) -> Fraction:
     return Fraction(sum(y for _, y in _drawn(q)))
 
 
-def _negative_x(q) -> Fraction:
-    _asked(q, r"with \(x < 0\). What is the value of \(x\) in that solution?")
-    ((x, _),) = [point for point in _integer_solutions(q) if point[0] < 0]
-    return Fraction(x)
+def _first_graph_only(q) -> str:
+    """s02: the one point that fits the first equation and fails the second."""
+    _asked(q, "is on the graph of the first equation but is not a solution of the system?")
+    first, second = (mathread.read_equation(tex) for tex in _displayed(q))
+
+    def fits(tex: str) -> bool:
+        x, y = map(int, tex.strip("()").split(", "))
+        on_first, on_second = (
+            c.value(left, x=x, y=y) == c.value(right, x=x, y=y) for left, right in (first, second)
+        )
+        return on_first and not on_second
+
+    return _one(q, fits)
 
 
 def _fitting_pair(q) -> str:
@@ -1312,7 +1321,7 @@ def _both_sides(q) -> Fraction:
 
 CHECKS = {
     "s01": _drawn_pair,
-    "s02": _negative_x,
+    "s02": _first_graph_only,
     "s03": _drawn_sum,
     "s04": _once,
     "s05": _sum_of_a_b,

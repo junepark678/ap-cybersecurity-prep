@@ -1,0 +1,39 @@
+schema_version: 1
+id: parallel
+kind: geometry
+title: A circle between two parallel lines
+scale: 18
+points:
+- id: A
+  x: -9
+  y: 6
+- id: B
+  x: 10
+  y: 6
+- id: C
+  x: -9
+  y: -6
+- id: D
+  x: 10
+  y: -6
+- id: E
+  x: 8
+  y: 6
+- id: F
+  x: 8
+  y: -6
+- id: Z
+  x: 0
+  y: 0
+segments:
+- from: A
+  to: B
+- from: C
+  to: D
+- from: E
+  to: F
+  label: '12'
+  style: dashed
+circles:
+- center: Z
+  radius: 6
