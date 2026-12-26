@@ -448,24 +448,24 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: What is \(\lim_{x \to 0} \frac{\sqrt{x + 4} - 2}{\sin 3x}\)?
+    text: What is \(\lim_{x \to \infty} \frac{\ln(3x)}{\ln(x^{4} + 1)}\)?
   answer:
     kind: numeric
     accept:
-    - 1/12
-    tolerance: '0.001'
+    - 1/4
+    tolerance: null
     entry: plain
     unit: null
     near:
-    - value: 1/4
-      feedback: The derivative of \(\sin 3x\) has a factor 3.
+    - value: 3/4
+      feedback: 'The derivative of \(\ln(3x)\) is \(\frac{1}{x}\): the 3 cancels.'
       trap: inner-derivative
-    - value: 1/3
-      feedback: The top has derivative \(\frac{1}{2 \sqrt{x + 4}}\).
-      trap: inner-derivative
+    - value: '0'
+      feedback: Both logarithms grow without bound.
+      trap: form-not-checked
   explanation:
   - type: paragraph
-    text: \(\frac{1/4}{3} = \frac{1}{12}\).
+    text: The quotient of the derivatives is \(\frac{x^{4} + 1}{4x^{4}}\), which tends to \(\frac{1}{4}\).
   origin:
     kind: authored
     author: sonnet-5.6

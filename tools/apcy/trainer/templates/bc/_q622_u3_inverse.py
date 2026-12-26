@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, d, frac, mpmath, page, row
+from apcy.trainer.templates.bc._q622 import Fraction, answer, frac, page
 
 
 def _s08(q) -> str:
@@ -16,26 +16,7 @@ def _s08(q) -> str:
     return answer(q, rf"\(f(3) = {v}\) and \(f'(3) \neq 0\).")
 
 
-def _s09(q) -> str:
-    a, t = page(
-        q,
-        r"\\\(g\\\)\ is\ the\ inverse\ of\ \\\(f\\\)\.\ The\ table\ gives\ values\ of\ \\\(g\\\)\ and\ \\\(g'\\\)\.\ What\ is\ \\\(f'\((.+?)\)\\\)\?",
-        r"(TABLE .*)",
-    )
-    return answer(
-        q, frac(1 / next(row(t, "g'(y)")[y] for y in row(t, "g(y)") if row(t, "g(y)")[y] == int(a)))
-    )
-
-
-def _s13(q) -> str:
-    a, b = page(
-        q,
-        r"\\\(g\\\)\ is\ the\ inverse\ of\ \\\(f\(x\)\ =\ (.+?)x\ \+\ e\^\{(.+?)x\}\\\)\.\ What\ is\ \\\(g'\(1\)\\\)\?",
-    )
-    return answer(q, frac(1 / d(lambda x: int(a) * x + mpmath.e ** (int(b) * x), 0)))
-
-
-def _s14(q) -> str:
+def _s12(q) -> str:
     (v,) = page(
         q,
         r"\\\(g\\\)\ is\ the\ inverse\ of\ \\\(f\(x\)\ =\ x\^\{3\}\ \+\ x\\\)\.\ What\ is\ \\\(g''\((.+?)\)\\\)\?",
@@ -50,7 +31,7 @@ def _s14(q) -> str:
     )
 
 
-def _s15(q) -> str:
+def _s13(q) -> str:
     a, b, c, m = page(
         q,
         r"\\\(f\\\)\ is\ increasing,\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\(6\)\ =\ (.+?)\\\)\.\ Let\ \\\(h\(x\)\ =\ f\((.+?)x\)\\\)\ and\ let\ \\\(k\\\)\ be\ the\ inverse\ of\ \\\(h\\\)\.\ What\ is\ \\\(k'\(7\)\\\)\?",
@@ -58,7 +39,7 @@ def _s15(q) -> str:
     return answer(q, frac(Fraction(1, int(m) * int(c))) if b == "7" else "no")
 
 
-def _s16(q) -> str:
+def _s14(q) -> str:
     g, a = page(
         q,
         r"The\ graph\ of\ the\ decreasing\ function\ \\\(f\\\)\ and\ its\ tangent\ line\ at\ \\\(\(2,\ 3\)\\\),\ dashed,\ are\ shown\.",
@@ -70,7 +51,7 @@ def _s16(q) -> str:
     )
 
 
-def _s17(q) -> str:
+def _s15(q) -> str:
     a, b, c, e = page(
         q,
         r"\\\(f\\\)\ is\ increasing\ with\ inverse\ \\\(g\\\),\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\(1\)\ =\ (.+?)\\\)\.\ What\ is\ the\ derivative\ of\ \\\(g\(x\^\{2\}\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
@@ -78,4 +59,4 @@ def _s17(q) -> str:
     return answer(q, frac(Fraction(2 * int(e), int(c))) if int(e) ** 2 == int(b) else "no")
 
 
-CHECKS = {"s08": _s08, "s09": _s09, "s13": _s13, "s14": _s14, "s15": _s15, "s16": _s16, "s17": _s17}
+CHECKS = {"s08": _s08, "s12": _s12, "s13": _s13, "s14": _s14, "s15": _s15}

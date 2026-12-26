@@ -27,14 +27,6 @@ def _s07(q) -> str:
 
 
 def _s10(q) -> str:
-    c, v = page(
-        q,
-        r"Let\ \\\(f\(x\)\ =\ \\arccos\\left\(\\frac\{x\}\{(.+?)\}\\right\)\\\)\.\ What\ is\ \\\(f'\(\\sqrt\{(.+?)\}\)\\\)\?",
-    )
-    return answer(q, frac(d(lambda x: mpmath.acos(x / int(c)), mpmath.sqrt(int(v)))))
-
-
-def _s11(q) -> str:
     page(
         q,
         r"Which\ is\ the\ derivative\ of\ \\\(\\arctan\(e\^\{x\}\)\\\)\?",
@@ -52,7 +44,7 @@ def _s11(q) -> str:
     )
 
 
-def _s13(q) -> str:
+def _s12(q) -> str:
     (a,) = page(
         q,
         r"Let\ \\\(f\(x\)\ =\ \\arctan\\left\(\\frac\{1\ \+\ x\}\{1\ \-\ x\}\\right\)\\\)\.\ What\ is\ \\\(f'\((.+?)\)\\\)\?",
@@ -60,7 +52,7 @@ def _s13(q) -> str:
     return answer(q, frac(d(lambda x: mpmath.atan((1 + x) / (1 - x)), int(a))))
 
 
-def _s15(q) -> str:
+def _s14(q) -> str:
     (t,) = page(
         q,
         r"Let\ \\\(h\(x\)\ =\ f\(\\arcsin\ x\)\\\)\.",
@@ -79,7 +71,7 @@ def _s15(q) -> str:
     )
 
 
-def _s16(q) -> str:
+def _s15(q) -> str:
     (c,) = page(
         q,
         r"At\ which\ positive\ \\\(x\\\)\ does\ \\\(g\(x\)\ =\ \\arctan\ x\ \-\ \\frac\{x\}\{(.+?)\}\\\)\ have\ a\ horizontal\ tangent\ line\?",
@@ -87,4 +79,4 @@ def _s16(q) -> str:
     return answer(q, frac(bisect(lambda x: d(lambda t: mpmath.atan(t) - t / int(c), x), 0, 50)))
 
 
-CHECKS = {"s07": _s07, "s10": _s10, "s11": _s11, "s13": _s13, "s15": _s15, "s16": _s16}
+CHECKS = {"s07": _s07, "s10": _s10, "s12": _s12, "s14": _s14, "s15": _s15}

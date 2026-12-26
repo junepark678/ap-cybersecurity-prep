@@ -570,24 +570,35 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Let \(h(x) = (\sin^{2} x + \cos^{2} x)^{10} x^{3}\). What is \(h'(2)\)?
+      text: Let \(h(x) = f(x g(x))\), with \(g(2) = 3\) and \(g'(2) = 4\).
+    - type: table
+      columns:
+      - \(x\)
+      - '2'
+      - '6'
+      rows:
+      - - \(f'(x)\)
+        - '7'
+        - '5'
+    - type: paragraph
+      text: What is \(h'(2)\)?
     answer:
       kind: numeric
       accept:
-      - '12'
+      - '55'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '120'
-        feedback: The first factor is the constant 1, so it has no derivative.
-        trap: rule-shape
-      - value: '8'
-        feedback: That is \(x^{3}\), not its derivative.
+      - value: '40'
+        feedback: 'The inside \(x g(x)\) is a product: its derivative has \(g(2)\) as well.'
         trap: skipped-second-rule
+      - value: '77'
+        feedback: \(f'\) is taken at \(2 g(2) = 6\), not at 2.
+        trap: inner-rule-first
     explanation:
     - type: paragraph
-      text: \(h(x) = x^{3}\), so \(h'(2) = 3 \cdot 4\).
+      text: \(h'(2) = f'(6) (g(2) + 2 g'(2)) = 5 \cdot 11\).
     origin:
       kind: authored
       author: sonnet-5.6

@@ -413,24 +413,39 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The curve \(x^{2} + xy + y^{2} = 7\) has two points with \(x = 1\). What is the sum of the slopes of the curve at these points?
+      text: At which of these points does the curve \(x^{2} - xy + y^{2} = 3\) have a vertical tangent line?
     answer:
-      kind: numeric
-      accept:
-      - '-1'
-      tolerance: null
-      entry: plain
-      unit: null
-      near:
-      - value: -4/5
-        feedback: This is the slope at one point only.
-        trap: point-slip
-      - value: '-3'
-        feedback: 'Differentiate \(xy\) as a product: \(y + x y''\).'
-        trap: product-rule
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: solving-slip
+        content:
+        - type: paragraph
+          text: \((1, 2)\)
+        feedback: There the top \(y - 2x\) is 0, so the tangent is horizontal.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \((2, 1)\)
+        feedback: There \(2y - x = 0\) and \(y - 2x \neq 0\).
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \((1, -1)\)
+        feedback: There the slope is 1.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \((\sqrt{3}, 0)\)
+        feedback: There the slope is 2.
     explanation:
     - type: paragraph
-      text: \(y = 2\) or \(-3\), and \(y' = -\frac{2x + y}{x + 2y}\) gives \(-\frac{4}{5}\) and \(-\frac{1}{5}\).
+      text: \(\frac{dy}{dx} = \frac{y - 2x}{2y - x}\), vertical where only the bottom is 0.
     origin:
       kind: authored
       author: sonnet-5.6

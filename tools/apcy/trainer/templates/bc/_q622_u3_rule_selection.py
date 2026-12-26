@@ -16,6 +16,7 @@ from apcy.trainer.templates.bc._q622 import (
     mpmath,
     options_where,
     page,
+    row,
     slope_at,
 )
 
@@ -68,11 +69,13 @@ def _s12(q) -> str:
 
 
 def _s14(q) -> str:
-    n, a = page(
+    a, b, e, t = page(
         q,
-        r"Let\ \\\(h\(x\)\ =\ \(\\sin\^\{2\}\ x\ \+\ \\cos\^\{2\}\ x\)\^\{10\}\ x\^\{(.+?)\}\\\)\.\ What\ is\ \\\(h'\((.+?)\)\\\)\?",
+        r"Let\ \\\(h\(x\)\ =\ f\(x\ g\(x\)\)\\\),\ with\ \\\(g\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(g'\(2\)\ =\ (.+?)\\\)\.",
+        r"(TABLE .*)",
+        r"What\ is\ \\\(h'\(2\)\\\)\?",
     )
-    return answer(q, str(int(n) * int(a) ** (int(n) - 1)))
+    return answer(q, frac(int(row(t, "f'(x)")[int(a) * int(b)]) * (int(b) + int(a) * int(e))))
 
 
 CHECKS = {"s06": _s06, "s09": _s09, "s11": _s11, "s12": _s12, "s14": _s14}

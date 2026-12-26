@@ -6,8 +6,8 @@
 from __future__ import annotations
 
 from apcy.trainer.templates.bc._q622 import (
+    Fraction,
     answer,
-    d,
     frac,
     graph_value,
     graphs,
@@ -49,10 +49,22 @@ def _s09(q) -> str:
 def _s10(q) -> str:
     a, b = page(
         q,
-        r"What\ is\ \\\(\\lim_\{x\ \\to\ 0\}\ \\frac\{\\sqrt\{x\ \+\ (.+?)\}\ \-\ 2\}\{\\sin\ (.+?)x\}\\\)\?",
+        r"What\ is\ \\\(\\lim_\{x\ \\to\ \\infty\}\ \\frac\{\\ln\((.+?)x\)\}\{\\ln\(x\^\{(.+?)\}\ \+\ 1\)\}\\\)\?",
     )
     return answer(
-        q, frac(d(lambda x: mpmath.sqrt(x + int(a)), 0) / d(lambda x: mpmath.sin(int(b) * x), 0))
+        q,
+        frac(
+            Fraction(
+                int(
+                    mpmath.nint(
+                        1000
+                        * mpmath.log(int(a) * mpmath.mpf(10) ** 100000)
+                        / mpmath.log(mpmath.mpf(10) ** (100000 * int(b)) + 1)
+                    )
+                ),
+                1000,
+            )
+        ),
     )
 
 

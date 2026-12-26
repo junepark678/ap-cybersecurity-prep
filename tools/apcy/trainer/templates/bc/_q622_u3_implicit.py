@@ -35,18 +35,21 @@ def _s09(q) -> str:
 
 
 def _s10(q) -> str:
-    c, a = page(
+    (c,) = page(
         q,
-        r"The\ curve\ \\\(x\^\{2\}\ \+\ xy\ \+\ y\^\{2\}\ =\ (.+?)\\\)\ has\ two\ points\ with\ \\\(x\ =\ (.+?)\\\)\.\ What\ is\ the\ sum\ of\ the\ slopes\ of\ the\ curve\ at\ these\ points\?",
+        r"At\ which\ of\ these\ points\ does\ the\ curve\ \\\(x\^\{2\}\ \-\ xy\ \+\ y\^\{2\}\ =\ (.+?)\\\)\ have\ a\ vertical\ tangent\ line\?",
     )
     return answer(
         q,
-        frac(
-            sum(
-                -(2 * int(a) + y) / Fraction(int(a) + 2 * y)
-                for y in range(-20, 21)
-                if int(a) ** 2 + int(a) * y + y * y == int(c)
-            )
+        options_where(
+            q,
+            lambda t: (
+                "," in t
+                and "sqrt" not in t
+                and (lambda x, y: x * x - x * y + y * y == int(c) and 2 * y == x)(
+                    *map(int, t.strip("()").split(","))
+                )
+            ),
         ),
     )
 

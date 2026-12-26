@@ -361,58 +361,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Let \(f(x) = \arccos\left(\frac{x}{3}\right)\). What is \(f'(\sqrt{5})\)?
-    answer:
-      kind: numeric
-      accept:
-      - -1/2
-      tolerance: null
-      entry: plain
-      unit: null
-      near:
-      - value: 1/2
-        feedback: The derivative of \(\arccos\) is negative.
-        trap: wrong-rule
-      - value: -3/2
-        feedback: The inner derivative \(\frac{1}{3}\) is missing.
-        trap: no-inner-derivative
-    explanation:
-    - type: paragraph
-      text: \(f'(x) = -\frac{1}{\sqrt{9 - x^{2}}} = -\frac{1}{2}\).
-    origin:
-      kind: authored
-      author: sonnet-5.6
-    check:
-      kind: machine
-      hook: bc._q622_u3_inverse_trig:s10
-  - id: bc-u3-inverse-trig-s11
-    rev: 1
-    difficulty: medium
-    est_seconds: 75
-    tags:
-      lo: []
-      code: null
-    passage: null
-    stem:
-    - type: paragraph
       text: Which is the derivative of \(\arctan(e^{x})\)?
     answer:
       kind: choice
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: \(\frac{e^{x}}{1 + e^{2x}}\)
-        feedback: \(\frac{1}{1 + u^{2}} u'\) with \(u = e^{x}\).
-      - id: b
         correct: false
         trap: no-inner-derivative
         content:
         - type: paragraph
           text: \(\frac{1}{1 + e^{2x}}\)
         feedback: The inner derivative is missing.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\frac{e^{x}}{1 + e^{2x}}\)
+        feedback: \(\frac{1}{1 + u^{2}} u'\) with \(u = e^{x}\).
       - id: c
         correct: false
         trap: half-squared
@@ -435,8 +401,8 @@ items:
       author: sonnet-5.6
     check:
       kind: machine
-      hook: bc._q622_u3_inverse_trig:s11
-  - id: bc-u3-inverse-trig-s12
+      hook: bc._q622_u3_inverse_trig:s10
+  - id: bc-u3-inverse-trig-s11
     rev: 1
     difficulty: medium
     est_seconds: 75
@@ -452,30 +418,30 @@ items:
       order: shuffle
       options:
       - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Its derivative is 0, because the two derivatives are opposite.
+        feedback: A function with derivative 0 on an interval is constant.
+      - id: b
         correct: false
         content:
         - type: paragraph
           text: Each of the two functions is itself constant on the whole interval.
         feedback: Neither is.
-      - id: b
+      - id: c
         correct: false
         trap: wrong-rule
         content:
         - type: paragraph
           text: Their derivatives are equal.
         feedback: Then the sum would grow.
-      - id: c
+      - id: d
         correct: false
         content:
         - type: paragraph
           text: The sum is 0 at every point.
         feedback: It is \(\frac{\pi}{2}\).
-      - id: d
-        correct: true
-        content:
-        - type: paragraph
-          text: Its derivative is 0, because the two derivatives are opposite.
-        feedback: A function with derivative 0 on an interval is constant.
     explanation:
     - type: paragraph
       text: \(\frac{1}{\sqrt{1 - x^{2}}} - \frac{1}{\sqrt{1 - x^{2}}} = 0\).
@@ -484,7 +450,7 @@ items:
       author: sonnet-5.6
     check:
       kind: blind
-  - id: bc-u3-inverse-trig-s13
+  - id: bc-u3-inverse-trig-s12
     rev: 1
     difficulty: hard
     est_seconds: 100
@@ -517,8 +483,8 @@ items:
       author: sonnet-5.6
     check:
       kind: machine
-      hook: bc._q622_u3_inverse_trig:s13
-  - id: bc-u3-inverse-trig-s14
+      hook: bc._q622_u3_inverse_trig:s12
+  - id: bc-u3-inverse-trig-s13
     rev: 1
     difficulty: hard
     est_seconds: 100
@@ -540,18 +506,18 @@ items:
           text: \(x \le 0\)
         feedback: At 0 the derivative has 0 below.
       - id: b
-        correct: true
-        content:
-        - type: paragraph
-          text: \(x < 0\)
-        feedback: The derivative needs \(e^{x} < 1\).
-      - id: c
         correct: false
         trap: no-inner-derivative
         content:
         - type: paragraph
           text: All \(x\)
         feedback: \(e^{x} > 1\) is outside the domain of \(\arcsin\).
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x < 0\)
+        feedback: The derivative needs \(e^{x} < 1\).
       - id: d
         correct: false
         trap: wrong-rule
@@ -567,7 +533,7 @@ items:
       author: sonnet-5.6
     check:
       kind: blind
-  - id: bc-u3-inverse-trig-s15
+  - id: bc-u3-inverse-trig-s14
     rev: 1
     difficulty: hard
     est_seconds: 100
@@ -594,18 +560,18 @@ items:
       order: shuffle
       options:
       - id: a
-        correct: true
-        content:
-        - type: paragraph
-          text: \(2 \sqrt{3}\)
-        feedback: \(f'\left(\frac{\pi}{6}\right) \cdot \frac{2}{\sqrt{3}}\).
-      - id: b
         correct: false
         trap: wrong-rule
         content:
         - type: paragraph
           text: \(\frac{10}{\sqrt{3}}\)
         feedback: \(f'\) is taken at \(\arcsin \frac{1}{2} = \frac{\pi}{6}\).
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(2 \sqrt{3}\)
+        feedback: \(f'\left(\frac{\pi}{6}\right) \cdot \frac{2}{\sqrt{3}}\).
       - id: c
         correct: false
         trap: no-inner-derivative
@@ -627,8 +593,8 @@ items:
       author: sonnet-5.6
     check:
       kind: machine
-      hook: bc._q622_u3_inverse_trig:s15
-  - id: bc-u3-inverse-trig-s16
+      hook: bc._q622_u3_inverse_trig:s14
+  - id: bc-u3-inverse-trig-s15
     rev: 1
     difficulty: hard
     est_seconds: 100
@@ -660,4 +626,4 @@ items:
       author: sonnet-5.6
     check:
       kind: machine
-      hook: bc._q622_u3_inverse_trig:s16
+      hook: bc._q622_u3_inverse_trig:s15
