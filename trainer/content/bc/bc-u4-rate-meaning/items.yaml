@@ -869,7 +869,7 @@ items:
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: 2 meters from the heater, the temperature is about 4 degrees below zero.
+        text: 2 meters from the heater, the temperature is about 4 degrees lower than right at the heater itself.
       feedback: \(T'(2)\) is a rate, not a temperature.
     - id: d
       correct: false
@@ -1007,15 +1007,15 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The graph shows \(S'(t)\), the rate of change of the amount \(S(t)\) of salt in a tank, in grams per minute.
+    text: The graph shows \(S'(t)\), the rate of change of the amount \(S(t)\) of compost in a heap, in kilograms per week.
   - type: figure
-    src: figures/salt-rate.svg
+    src: figures/compost-rate.svg
     sha256: 4700d03bcb4b2d56cd0ed95803739b09906d87a15606e6eb3c39c60c530cb566
     alt: 'Graph of the rate S prime against time t: positive and falling, negative and falling, negative and rising, positive and rising.'
     long_description: 'The graph of S'' is made of straight segments: from (0, 4) to (2, 0), closed at its left end; from (2, 0) to (4, −3); from (4, −3) to (6, 0); from (6, 0) to (8, 3), closed at its right end.'
     caption: Graph of S'.
   - type: paragraph
-    text: On which interval is the amount of salt decreasing faster and faster?
+    text: On which interval is the amount of compost decreasing faster and faster?
   answer:
     kind: choice
     order: shuffle
@@ -1348,7 +1348,7 @@ items:
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: At 90 km/h, the economy is about 0.2 km per liter.
+        text: At 90 km/h, the car goes about 0.2 kilometers on each liter, which is its fuel economy there.
       feedback: \(E'(90)\) is a rate of change, not the economy.
     - id: b
       correct: false
@@ -1388,7 +1388,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The table gives \(n'(t)\), the rate of change of the number of fish in a lake, in fish per week, at four times.
+    text: The table gives \(n'(t)\), the rate of change of the number of herons in a marsh, in birds per week, at four times.
   - type: table
     columns:
     - \(t\)
@@ -1403,7 +1403,7 @@ items:
       - '-45'
       - '-10'
   - type: paragraph
-    text: At which of these times is the number of fish changing fastest?
+    text: At which of these times is the number of herons changing fastest?
   answer:
     kind: numeric
     accept:
@@ -1413,7 +1413,7 @@ items:
     unit: null
     near:
     - value: '2'
-      feedback: 30 is the largest entry, but 45 fish a week, falling, is a faster change.
+      feedback: 30 is the largest entry, but 45 birds a week, falling, is a faster change.
       trap: wrong-direction
     - value: '11'
       feedback: The number falls slowly there.
@@ -1458,7 +1458,7 @@ items:
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: '\(C''(6) > C''(2)\): 600 items cost more than 200 items.'
+        text: '\(C''(6) > C''(2)\): making 600 items costs more in all than making 200 items does.'
       feedback: That compares total costs, not the rates.
     - id: b
       correct: true
@@ -1523,7 +1523,7 @@ items:
       trap: wrong-direction
       content:
       - type: paragraph
-        text: Water is flowing out at 3 liters per minute.
+        text: Water is flowing out of the tank, at a rate of 3 liters per minute at that very moment.
       feedback: A falling \(R\) is a slower inflow. \(R(3)\) is still positive.
     - id: c
       correct: false
@@ -1629,7 +1629,7 @@ items:
       trap: instant-not-span
       content:
       - type: paragraph
-        text: At year 7 the town will be exactly 3 percent larger than at year 6.
+        text: At year 7 the town will be exactly 3 percent larger than it was at year 6, no more and no less.
       feedback: The value holds at one instant. The rate can change over the year.
     - id: c
       correct: true
@@ -1687,7 +1687,7 @@ items:
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: It rises, because each extra chair adds to the total cost.
+        text: It rises, because each extra chair adds to the total cost, and so to the cost of every chair.
       feedback: The average rises only if the added cost is above the average.
     - id: d
       correct: false
@@ -1768,7 +1768,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A cup of coffee has temperature \(H(t)\) degrees Celsius after \(t\) minutes.
+    text: A bowl of soup has temperature \(H(t)\) degrees Celsius after \(t\) minutes.
   - type: paragraph
     text: Which shows that it is cooling more slowly at minute 10 than at minute 5?
   answer:
@@ -1795,7 +1795,7 @@ items:
       content:
       - type: paragraph
         text: \(H(10) < H(5)\)
-      feedback: The temperatures say the coffee cooled between, not how fast at each time.
+      feedback: The temperatures say the soup cooled between, not how fast at each time.
     - id: d
       correct: true
       content:
@@ -1832,7 +1832,7 @@ items:
       trap: amount-for-rate
       content:
       - type: paragraph
-        text: Rising, because 100 people are added for each square kilometer added.
+        text: Rising, because 100 new people arrive for each new square kilometer that the town adds each year.
       feedback: The new ground takes 100 people per square kilometer, fewer than the 250 there now.
     - id: b
       correct: false

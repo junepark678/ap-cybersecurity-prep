@@ -105,7 +105,7 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A shop sells \(N(p)\) kites per week at a price of \(p\) dollars, with \(N'(p) < 0\) and \(N''(p) > 0\). Which describes a rise in price?
+    text: A shop sells \(N(p)\) umbrellas per week at a price of \(p\) dollars, with \(N'(p) < 0\) and \(N''(p) > 0\). Which describes a rise in price?
   - type: paragraph
     text: 1. Sales rise, by more for each further dollar.
   - type: paragraph

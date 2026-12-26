@@ -177,10 +177,10 @@ def _s20(q) -> str:
 def _s21(q) -> str:
     said, _ = page(
         q,
-        r"The graph shows \\\(S'\(t\)\\\), the rate of change of the amount \\\(S\(t\)\\\) of salt "
-        r"in a tank, in grams per minute\.",
+        r"The graph shows \\\(S'\(t\)\\\), the rate of change of the amount "
+        r"\\\(S\(t\)\\\) of compost in a heap, in kilograms per week\.",
         FIG,
-        r"(On which interval is the amount of salt decreasing faster and faster\?)",
+        r"(On which interval is the amount of compost decreasing faster and faster\?)",
     )
     pieces = graphs(said)["S'"]
     good = []
@@ -247,10 +247,10 @@ def _s25(q) -> str:
 def _s28(q) -> str:
     _, rows = page(
         q,
-        r"(The table gives \\\(n'\(t\)\\\), the rate of change of the number of fish in a lake, in "
-        r"fish per week, at four times\.)",
+        r"(The table gives \\\(n'\(t\)\\\), the rate of change of the number of herons in a marsh, "
+        r"in birds per week, at four times\.)",
         r"(TABLE .*)",
-        r"At which of these times is the number of fish changing fastest\?",
+        r"At which of these times is the number of herons changing fastest\?",
     )
     header, rates = table(rows)
     speeds = {t: abs(int(v)) for t, v in zip(header[1:], rates[1:], strict=True)}
