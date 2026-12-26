@@ -1,0 +1,43 @@
+schema_version: 1
+id: kite
+kind: geometry
+title: Two lines from P that touch a circle
+scale: 22
+points:
+- id: P
+  x: '-10.2372'
+  y: 0
+  label: P
+- id: O
+  x: 0
+  y: 0
+  label: O
+- id: A
+  x: '-1.5629'
+  y: '3.682'
+  label: A
+- id: B
+  x: '-1.5629'
+  y: '-3.682'
+  label: B
+segments:
+- from: P
+  to: A
+- from: P
+  to: B
+- from: O
+  to: A
+- from: O
+  to: B
+angles:
+- at: P
+  from: A
+  to: B
+  label: 46°
+- at: O
+  from: A
+  to: B
+  label: x°
+circles:
+- center: O
+  radius: 4

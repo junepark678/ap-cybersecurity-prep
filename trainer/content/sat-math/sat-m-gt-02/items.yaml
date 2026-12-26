@@ -223,3 +223,1030 @@ items:
       - {type: math-display, tex: '\frac{8}{4} = \frac{12}{6} = 2'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_gt_02:s08'}
+  - id: sat-m-gt-02-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/rays.svg
+      sha256: df083e81491a7c0bd4b413ad0902f7151aa58081cc9a6fa1845178cc01ea93f9
+      alt: Three rays from one point with three angles between them.
+      long_description: Three rays, to A, B and C, start at one point. The angle between the rays to A and B is labelled 140°. The angle between the rays to B and C is labelled 95°. The angle between the rays to C and A is labelled x°.
+    - type: paragraph
+      text: Three rays start at one point, as shown. What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '125'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40'
+        feedback: This takes the angle from 180. Angles all the way around a point add to 360.
+      - value: '235'
+        trap: stops-early
+        feedback: This is the sum of the two given angles.
+      - value: '85'
+        feedback: This takes 95 from 180. The three angles do not form a straight line.
+    explanation:
+    - type: paragraph
+      text: The angles around the point add to 360 degrees.
+    - type: math-display
+      tex: 360 - 140 - 95 = 125
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s09
+  - id: sat-m-gt-02-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: All six sides of a hexagon have the same length, and all six of its angles have the same measure.
+    - type: paragraph
+      text: What is the measure, in degrees, of one of its interior angles?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '120'
+        feedback: The six angles add to 720, so each is 120.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: '60'
+        trap: equal-or-supplementary
+        feedback: This is the turn at each corner, the exterior angle.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '108'
+        feedback: This is the angle of a five-sided figure.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: '135'
+        feedback: This is the angle of an eight-sided figure.
+    explanation:
+    - type: paragraph
+      text: A hexagon splits into four triangles, \(4 \cdot 180 = 720\), and \(720 \div 6 = 120\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s10
+  - id: sat-m-gt-02-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which set of three lengths can be the sides of a triangle?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 5, 8, 12
+        feedback: 5 plus 8 is 13, more than 12, so the sides can meet.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 3, 4, 8
+        feedback: 3 plus 4 is 7, less than 8.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 6, 6, 12
+        feedback: 6 plus 6 is exactly 12, so the three would lie flat.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 2, 9, 13
+        feedback: 2 plus 9 is 11, less than 13.
+    explanation:
+    - type: paragraph
+      text: The two shorter sides must add to more than the longest.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s11
+  - id: sat-m-gt-02-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Two angles of a triangle measure \(35^\circ\) and \(55^\circ\).
+    - type: paragraph
+      text: What kind of triangle is it?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: A right triangle
+        feedback: The third angle is 90 degrees.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: An acute triangle
+        trap: stops-early
+        feedback: The third angle is not below 90 degrees.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: An obtuse triangle
+        feedback: No angle is above 90 degrees.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: An isosceles triangle
+        feedback: No two of 35, 55 and 90 are equal.
+    explanation:
+    - type: paragraph
+      text: \(180 - 35 - 55 = 90\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s12
+  - id: sat-m-gt-02-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/bow.svg
+      sha256: 6e3368ac5f1594af4760d73826b2da06833e73f2d6ae1a8550cc7e752deb295d
+      alt: Segments AD and BC cross at E, and segments AB and CD are drawn.
+      long_description: The labelled points are E, A, B, C and D. E lies on segment AD and on segment BC. Segment AE has no label. Segment ED has no label. Segment BE has no label. Segment EC has no label. Segment AB has no label. Segment CD has no label. Angle BAE is labelled 40°. Angle ABE is labelled 75°. Angle DCE is labelled 55°. Angle CDE is labelled x°.
+    - type: paragraph
+      text: Segments AD and BC cross at point E. What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '60'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '40'
+        trap: wrong-pair
+        feedback: This matches angle D with angle A. The two triangles are not known to be similar.
+      - value: '75'
+        trap: wrong-pair
+        feedback: This matches angle D with angle B.
+      - value: '65'
+        trap: stops-early
+        feedback: This is the angle at E in each triangle. Take it and the 55° from 180 for the angle at D.
+    explanation:
+    - type: paragraph
+      text: The two angles at E are vertical, so they are equal.
+    - type: paragraph
+      text: In triangle ABE it is \(180 - 40 - 75 = 65\), and in triangle CDE, \(x = 180 - 55 - 65 = 60\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s13
+  - id: sat-m-gt-02-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: At the same time of day, a student who is 6 feet tall casts a shadow 8 feet long, and a flagpole casts a shadow 36 feet long. The ground is level.
+    - type: paragraph
+      text: How tall is the flagpole, in feet?
+    answer:
+      kind: numeric
+      accept:
+      - '27'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '48'
+        trap: wrong-pair
+        feedback: This takes 8 to 6 for height to shadow. The student is shorter than the shadow.
+      - value: '34'
+        trap: scale-misused
+        feedback: This takes away the difference of 2 feet. The sides differ by a factor, not a fixed amount.
+      - value: '38'
+        trap: scale-misused
+        feedback: This adds 2 feet to the shadow. Heights and shadows are in one ratio.
+    explanation:
+    - type: paragraph
+      text: The triangles are similar, so height over shadow is the same.
+    - type: math-display
+      tex: \frac{h}{36} = \frac{6}{8}, \; h = 27
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s14
+  - id: sat-m-gt-02-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: One angle of an isosceles triangle measures \(100^\circ\).
+    - type: paragraph
+      text: What is the measure, in degrees, of one of the other angles?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '40'
+        feedback: The 100 degree angle cannot be one of the equal pair, so the others share 80.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: '100'
+        feedback: Two angles of 100 would pass 180.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '80'
+        trap: stops-early
+        feedback: This is the sum of the other two angles.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: '50'
+        feedback: This halves 100 instead of the 80 left over.
+    explanation:
+    - type: paragraph
+      text: \((180 - 100) \div 2 = 40\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s15
+  - id: sat-m-gt-02-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/zigzag.svg
+      sha256: f1d8c6b13e32ec0e01bd0fc9a5e733733e2dd32471f123d9a7feb80a973c6e94
+      alt: Parallel lines m and n joined by a path that bends once at V.
+      long_description: The labelled points are A, B and V. The top line through A is parallel to the bottom line through B. Segments AV and VB join them, and V lies between the lines, to the right of both A and B. The angle at A between AV and the part of the top line to the right of A is labelled 35°. The angle at B between BV and the part of the bottom line to the right of B is labelled 50°. Angle AVB is labelled x°.
+    - type: paragraph
+      text: The top line and the bottom line are parallel. What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '85'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '95'
+        trap: equal-or-supplementary
+        feedback: This takes the sum from 180. A line through V parallel to the other two cuts the angle at V into 35 and 50, so the two add.
+      - value: '15'
+        feedback: This subtracts one given angle from the other.
+      - value: '50'
+        feedback: This takes the angle at V to equal the angle at B alone.
+    explanation:
+    - type: paragraph
+      text: Draw a line through V parallel to both. It splits the angle into parts of 35 and 50.
+    - type: math-display
+      tex: 35 + 50 = 85
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s16
+  - id: sat-m-gt-02-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/fan.svg
+      sha256: 3db8d132d1e18301c7edf6a0f4bf7e0bf1344198b0b93927f6f12c1123b19bbc
+      alt: A point P on the top line joined to two points Q and R on a parallel bottom line.
+      long_description: The labelled points are P, Q and R. The line through P is parallel to the line through Q and R, and Q is to the left of R. The angle between the top line and PQ, on the left of P, is labelled 62°. Angle PRQ is labelled 48°. Angle QPR is labelled x°.
+    - type: paragraph
+      text: The top line through P is parallel to the line through Q and R. What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '70'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '110'
+        trap: stops-early
+        feedback: This adds 62 and 48. The three angles of the triangle add to 180.
+      - value: '62'
+        trap: wrong-pair
+        feedback: This is the angle at Q inside the triangle.
+      - value: '118'
+        trap: equal-or-supplementary
+        feedback: This takes 62 from 180, the other angle on the line.
+    explanation:
+    - type: paragraph
+      text: Angle PQR equals the 62 degrees on the other side of PQ, as alternate angles.
+    - type: math-display
+      tex: 180 - 62 - 48 = 70
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s17
+  - id: sat-m-gt-02-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The interior angles of a five-sided figure measure \(90^\circ\), \(90^\circ\), \(x^\circ\), \(x^\circ\) and \(x^\circ\).
+    - type: paragraph
+      text: What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '120'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '60'
+        feedback: This treats the figure's angles as adding to 360, as in a four-sided one.
+      - value: '180'
+        feedback: This adds to 720, the sum for six sides.
+      - value: '108'
+        feedback: This takes all five angles to be equal.
+    explanation:
+    - type: paragraph
+      text: Five sides make three triangles, so the sum is \(540\).
+    - type: math-display
+      tex: \frac{540 - 180}{3} = 120
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s18
+  - id: sat-m-gt-02-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/slant.svg
+      sha256: 4f5a09d0f1eb58c58ccce5438e87caf007d478e1caccb7ffee94b4852809405e
+      alt: Triangle ABC with a segment from D on AB to E on AC.
+      long_description: The labelled points are A, B, C, D and E. D lies on side AB and E lies on side AC of triangle ABC. Segment AD is labelled 9. Segment DB is labelled 3. Segment BC has no label. Segment CE has no label. Segment EA is labelled 8. Segment DE has no label. Angle ADE is labelled y°. Angle ECB is labelled y°.
+    - type: paragraph
+      text: In the figure, the two angles marked \(y^\circ\) have the same measure. \(AB = 12\). What is the length of \(AC\)?
+    answer:
+      kind: numeric
+      accept:
+      - '13.5'
+      - 27/2
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 32/3
+        trap: wrong-pair
+        feedback: This matches AD with AB, as if DE were parallel to BC. The equal angles match AD with AC.
+      - value: '13'
+        trap: scale-misused
+        feedback: This takes AC to be longer than AD by as much as AB is longer than AE. Similar triangles scale; they do not grow by equal steps.
+      - value: 11/2
+        feedback: This is EC. The question asks for all of AC.
+    explanation:
+    - type: paragraph
+      text: Triangles ADE and ACB share angle A and have the angles marked y, so they are similar.
+    - type: math-display
+      tex: \frac{AD}{AC} = \frac{AE}{AB}, \; \frac{9}{AC} = \frac{8}{12}, \; AC = 13.5
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s19
+  - id: sat-m-gt-02-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Triangle
+      - First angle
+      - Second angle
+      rows:
+      - - P
+        - 40°
+        - 60°
+      - - Q
+        - 40°
+        - 80°
+      - - R
+        - 60°
+        - 70°
+      - - S
+        - 50°
+        - 50°
+    - type: paragraph
+      text: The table gives two angles of each of four triangles. Which two triangles are similar?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: P with Q
+        feedback: Their angles are both 40, 60 and 80 degrees.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: R with P
+        trap: stops-early
+        feedback: Both show 60 degrees, but R has 50 as its third angle and P has 80.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Q with R
+        trap: wrong-pair
+        feedback: Their angles are not the same three.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: S with R
+        trap: wrong-pair
+        feedback: Both have a 50 degree angle, but R has 60 and 70 while S has 50 and 80.
+    explanation:
+    - type: paragraph
+      text: 'Find each third angle: P has 80, Q has 60, R has 50 and S has 80.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s20
+  - id: sat-m-gt-02-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/halves.svg
+      sha256: a422d9b2259727e410e1ed30a71e54dc24524897b90d17036086951bcb6ceecc
+      alt: Segments AC and BD cross at E, with segments AB and CD drawn.
+      long_description: The labelled points are E, A, B, C and D. E lies on segment AC and on segment BD. Segment AB is labelled 9. Segment AE has no label. Segment BE has no label. Segment EC has no label. Segment ED has no label. Segment CD has no label.
+    - type: paragraph
+      text: Segments AC and BD bisect each other at E, so each is cut into two equal halves. \(AC = 12\) and \(BD = 10\). What is the perimeter of triangle CDE?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '31'
+        feedback: This adds all of AC and all of BD. Only half of each is a side of CDE.
+      - value: '11'
+        trap: stops-early
+        feedback: This adds only the two halves, 6 and 5. The third side, CD, matches AB.
+      - value: '40'
+        feedback: This adds the perimeters of both triangles.
+    explanation:
+    - type: paragraph
+      text: Triangles ABE and CDE are congruent by two sides and the angle between them, so \(CD = 9\).
+    - type: math-display
+      tex: 6 + 5 + 9 = 20
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s21
+  - id: sat-m-gt-02-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In triangle ABC, angle A measures \(50^\circ\) and angle C measures \(70^\circ\). Segment BD cuts angle ABC into two equal angles, and D lies on side AC.
+    - type: paragraph
+      text: What is the measure, in degrees, of angle BDC?
+    answer:
+      kind: numeric
+      accept:
+      - '80'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '100'
+        trap: stops-early
+        feedback: This is the angle BDA, on the other side of D.
+      - value: '60'
+        trap: stops-early
+        feedback: This is angle ABC. Only half of it lies in triangle BDC.
+      - value: '30'
+        trap: stops-early
+        feedback: This is half of angle ABC, not the angle at D.
+    explanation:
+    - type: paragraph
+      text: Angle ABC is \(180 - 50 - 70 = 60\), so angle DBC is 30.
+    - type: math-display
+      tex: 180 - 30 - 70 = 80
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s22
+  - id: sat-m-gt-02-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Each exterior angle of a polygon with equal sides and equal angles measures \(24^\circ\).
+    - type: paragraph
+      text: How many sides does the polygon have?
+    answer:
+      kind: numeric
+      accept:
+      - '15'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '7.5'
+        feedback: This divides 180 by 24. The exterior angles add to 360.
+      - value: '156'
+        trap: stops-early
+        feedback: This is the measure of each interior angle.
+      - value: '17'
+        feedback: This adds two sides, as in the interior angle sum.
+    explanation:
+    - type: paragraph
+      text: One full turn of 360 is shared by the exterior angles.
+    - type: math-display
+      tex: 360 \div 24 = 15
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s23
+  - id: sat-m-gt-02-s24
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/tilt.svg
+      sha256: 5cf87764215170a240b35bd1063b77a92b633c4a4f83ecc626affa41d01efdf8
+      alt: Lines r and s crossed by line t, with one angle marked at each crossing.
+      long_description: The labelled points are P and Q. Line r passes through P, line s passes through Q, and line t passes through both. The angle at P between r and t, below r and to the right of t, is labelled p°. The angle at Q between s and t, above s and to the left of t, is labelled q°.
+    - type: paragraph
+      text: In the figure, \(p = x + 52\) and \(q = 3x + 8\). For what value of \(x\) are lines r and s parallel?
+    answer:
+      kind: numeric
+      accept:
+      - '22'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '30'
+        trap: equal-or-supplementary
+        feedback: This sets the two angles to add to 180. Alternate angles are equal when the lines are parallel.
+      - value: '74'
+        trap: stops-early
+        feedback: This is the measure of each marked angle.
+      - value: '11'
+        feedback: This adds x to 3x. Take x from both sides.
+    explanation:
+    - type: paragraph
+      text: The marked angles are alternate interior angles, so parallel lines need them equal.
+    - type: math-display
+      tex: x + 52 = 3x + 8, \; x = 22
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s24
+  - id: sat-m-gt-02-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/dart.svg
+      sha256: d5121dd6cd5ecce661b8f9f69058f26b5d3d0aa08432229122f002516e3f7af4
+      alt: Triangle ABC with a point D inside joined to B and C.
+      long_description: The labelled points are B, C, A and D. The segments form the closed outline BACD. The outline turns inward at D. Segment AB has no label. Segment BD has no label. Segment DC has no label. Segment CA has no label. Angle BAC is labelled 50°. Angle ABD is labelled x°. Angle DCA is labelled 40°. Angle BDC is labelled 125°.
+    - type: paragraph
+      text: The figure shows the four-sided shape ABDC, whose corner D points into it. What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '35'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '145'
+        feedback: This takes 125° as the angle inside the shape at D. The inside angle there is 235°.
+      - value: '75'
+        trap: stops-early
+        feedback: This takes only the angle at A from 125°. The angle at C counts too.
+      - value: '90'
+        feedback: This puts 50°, 40° and x° in one triangle. They are not the angles of one triangle.
+    explanation:
+    - type: paragraph
+      text: The four angles inside the shape add to 360°, and the one at D is \(360 - 125 = 235\).
+    - type: math-display
+      tex: x = 360 - 235 - 50 - 40 = 35
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s25
+  - id: sat-m-gt-02-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: To find the height of a lamppost, a student lays a small mirror flat on level ground 24 feet from the foot of the post. Standing 4 feet beyond the mirror, on the side away from the post, the student sees the top of the post in the mirror. The student's eyes are 5 feet above the ground, and the angle of sight to the mirror equals the angle from the mirror to the post.
+    - type: paragraph
+      text: How tall is the lamppost, in feet?
+    answer:
+      kind: numeric
+      accept:
+      - '30'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '35'
+        trap: wrong-pair
+        feedback: This uses 28 feet for the post's side. The mirror is 24 feet from the post.
+      - value: '19.2'
+        trap: wrong-pair
+        feedback: This turns one ratio upside down.
+      - value: '25'
+        trap: scale-misused
+        feedback: This adds the difference of 20 to 5. The sides are in a ratio, not a fixed difference.
+    explanation:
+    - type: paragraph
+      text: The two right triangles at the mirror are similar.
+    - type: math-display
+      tex: \frac{h}{24} = \frac{5}{4}, \; h = 30
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s26
+  - id: sat-m-gt-02-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 130
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/trap.svg
+      sha256: e72f7d8cfce55b51b47cf4092a6768a4b07b7cb28d0df4a81096555bec2e0971
+      alt: Four-sided figure ABCD with parallel sides AB and CD and both diagonals.
+      long_description: The labelled points are A, B, C, D and E. E lies on segment AC and on segment BD. Segment AB is labelled 12. Segment BC has no label. Segment CD is labelled 8. Segment DA has no label. Segment AE has no label. Segment EC has no label. Segment BE has no label. Segment ED has no label.
+    - type: paragraph
+      text: Sides AB and CD are parallel, and the diagonals meet at E. The area of triangle ABE is 54. What is the area of ABCD?
+    answer:
+      kind: numeric
+      accept:
+      - '150'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '162'
+        trap: scale-misused
+        feedback: This takes triangle CDE as 36, two thirds of 54. CDE is similar to ABE, so its area is 54 times the square of two thirds, 24.
+      - value: '78'
+        feedback: This adds triangles ABE and CDE, 54 and 24. The two triangles at the sides, 36 each, are part of ABCD too.
+      - value: '114'
+        feedback: This counts one of the triangles at the sides. ADE and BCE are 36 each.
+    explanation:
+    - type: paragraph
+      text: 'Triangles ABE and CDE are similar with ratio \(12 : 8 = 3 : 2\), so the area of CDE is \(54 \cdot \frac{4}{9} = 24\) and \(BE : ED = 3 : 2\).'
+    - type: paragraph
+      text: 'Triangles ABE and ADE share the height from A, so their areas are as \(BE : ED\), and ADE is 36. In the same way BCE is 36.'
+    - type: math-display
+      tex: 54 + 24 + 36 + 36 = 150
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s27
+  - id: sat-m-gt-02-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: ABCD is a square. Triangle ABE has three equal sides and lies outside the square, on side AB.
+    - type: paragraph
+      text: What is the measure, in degrees, of angle ADE?
+    answer:
+      kind: numeric
+      accept:
+      - '15'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '30'
+        trap: stops-early
+        feedback: This is the sum of the two base angles of triangle ADE.
+      - value: '150'
+        feedback: This is angle DAE, at the other corner.
+      - value: '45'
+        feedback: This treats DE as a diagonal of the square.
+    explanation:
+    - type: paragraph
+      text: \(AD = AE\), and angle DAE is \(90 + 60 = 150\).
+    - type: math-display
+      tex: \frac{180 - 150}{2} = 15
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s28
+  - id: sat-m-gt-02-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In triangle ABC, angle A measures \(56^\circ\). The segments that cut angles B and C into equal halves meet at point I inside the triangle.
+    - type: paragraph
+      text: What is the measure, in degrees, of angle BIC?
+    answer:
+      kind: numeric
+      accept:
+      - '118'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '124'
+        trap: stops-early
+        feedback: This takes 56 from 180. Only half of angles B and C lie in triangle BIC.
+      - value: '62'
+        trap: stops-early
+        feedback: This is the sum of the two half angles, not the angle at I.
+      - value: '112'
+        trap: scale-misused
+        feedback: This doubles angle A.
+    explanation:
+    - type: paragraph
+      text: Angles B and C add to \(180 - 56 = 124\), so their halves add to 62.
+    - type: math-display
+      tex: 180 - 62 = 118
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s29
+  - id: sat-m-gt-02-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In triangle ABC, point D is on side AB, point E is on side AC, and DE is parallel to BC. The area of triangle ADE is 36, the area of the four-sided figure DBCE is 64, and \(DE = 12\).
+    - type: paragraph
+      text: What is the length of \(BC\)?
+    answer:
+      kind: numeric
+      accept:
+      - '20'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '16'
+        trap: wrong-pair
+        feedback: This compares the two given areas. 64 is not the area of triangle ABC.
+      - value: 100/3
+        trap: scale-misused
+        feedback: This scales the side by the ratio of the areas. Sides scale by the square root.
+      - value: 64/3
+        trap: scale-misused
+        feedback: This scales the side by 64 over 36, the ratio of the two given areas. Add them to get the area of ABC, then take the square root.
+    explanation:
+    - type: paragraph
+      text: The area of ABC is \(36 + 64 = 100\).
+    - type: math-display
+      tex: \frac{BC}{12} = \sqrt{\frac{100}{36}} = \frac{5}{3}, \; BC = 20
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_02:s30
+  - id: sat-m-gt-02-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In triangles ABC and DEF, \(AB = DE\) and \(BC = EF\).
+    - type: paragraph
+      text: Which additional fact is NOT enough to prove that the triangles are congruent?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Angle A equals angle D
+        feedback: That angle is not between the two given sides, and two different triangles can fit.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Angle B equals angle E
+        feedback: This is the angle between the given sides, so it is enough.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Side AC equals side DF
+        feedback: Three pairs of equal sides are enough.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Angles B and E are both right angles
+        feedback: A right angle between the sides is enough.
+    explanation:
+    - type: paragraph
+      text: Two sides and an angle prove congruence when the angle lies between the sides.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind

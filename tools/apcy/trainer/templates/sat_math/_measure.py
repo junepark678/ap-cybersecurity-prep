@@ -115,6 +115,30 @@ def asks(line: str, check: Callable) -> Callable:
     return checked
 
 
+def printed(block: dict) -> str:
+    """A block as a solver reads it: a figure by its description, a table by its cells."""
+    if block["type"] == "figure":
+        return block["long_description"]
+    if block["type"] == "table":
+        return " / ".join(" | ".join(row) for row in [block["columns"], *block["rows"]])
+    return plain_text([block])
+
+
+def says(q: Printed, *patterns: str) -> list[Fraction]:
+    """The numbers of a hand-written question whose every block reads as its pattern, in order; any
+    other wording is refused. ``#`` in a pattern is a number that the check reads."""
+    if len(q.stem) != len(patterns):
+        raise ValueError(f"{len(q.stem)} blocks, not {len(patterns)}")
+    found: list[Fraction] = []
+    for block, pattern in zip(q.stem, patterns, strict=True):
+        whole = re.escape(pattern).replace(re.escape("#"), f"({NUMBER})")
+        read = re.fullmatch(whole, printed(block))
+        if not read:
+            raise ValueError(f"another question: {printed(block)!r}")
+        found += [number(text) for text in read.groups()]
+    return found
+
+
 def walk(gap: Callable[[float], float], low: float, high: float) -> float:
     """The point between low and high where gap changes sign, found by halving."""
     below = gap(low) < 0

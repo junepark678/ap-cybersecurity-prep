@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="430.08" viewBox="0 0 408 430.08" role="img" font-family="sans-serif" font-size="14">
+<title>An arrowhead shape</title>
+<rect width="408" height="430.08" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="32" data-xmin="0" data-ymax="10.69">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">An arrowhead shape</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="225.86" y1="48" x2="44" y2="390.08"/>
+<line class="segment" data-from="B" data-to="D" x1="44" y1="390.08" x2="207.42" y2="306.82"/>
+<line class="segment" data-from="D" data-to="C" x1="207.42" y1="306.82" x2="364" y2="390.08"/>
+<line class="segment" data-from="C" data-to="A" x1="364" y1="390.08" x2="225.86" y2="48"/>
+<path class="angle-arc" data-at="A" data-from="B" data-to="C" d="M 216.47 65.66 A 20 20 0 0 0 233.35 66.54"/>
+<path class="angle-arc" data-at="B" data-from="A" data-to="D" d="M 53.39 372.42 A 20 20 0 0 1 61.82 381"/>
+<path class="angle-arc" data-at="C" data-from="D" data-to="A" d="M 346.34 380.69 A 20 20 0 0 1 356.51 371.54"/>
+<path class="angle-arc" data-at="D" data-from="B" data-to="C" d="M 189.6 315.9 A 20 20 0 0 0 225.08 316.21"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="B" cx="44" cy="390.08" r="3"/>
+<circle class="vertex" data-id="C" cx="364" cy="390.08" r="3"/>
+<circle class="vertex" data-id="A" cx="225.86" cy="48" r="3"/>
+<circle class="vertex" data-id="D" cx="207.42" cy="306.82" r="3"/>
+<text class="point-label" data-id="B" x="32.2" y="402.62">B</text>
+<text class="point-label" data-id="C" x="375.51" y="403.05">C</text>
+<text class="point-label" data-id="A" x="226.78" y="39.03">A</text>
+<text class="point-label" data-id="D" x="205.68" y="325.71">D</text>
+<text class="angle-label" data-at="A" data-from="B" data-to="C" x="223.97" y="88.95">50°</text>
+<text class="angle-label" data-at="B" data-from="A" data-to="D" x="69.68" y="369.85">x°</text>
+<text class="angle-label" data-at="C" data-from="D" data-to="A" x="339.91" y="368.32">40°</text>
+<text class="angle-label" data-at="D" data-from="B" data-to="C" x="207.11" y="347.81">125°</text>
+</g>
+</g>
+</svg>

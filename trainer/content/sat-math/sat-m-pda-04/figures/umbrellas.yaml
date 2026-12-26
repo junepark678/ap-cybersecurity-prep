@@ -1,0 +1,32 @@
+schema_version: 1
+id: umbrellas
+kind: scatterplot
+title: Umbrellas sold by a shop in several months
+x_label: Days with rain
+y_label: Umbrellas sold
+x:
+  min: 0
+  max: 12
+  step: 2
+y:
+  min: 0
+  max: 80
+  step: 10
+points:
+- x: 2
+  y: 30
+- x: 4
+  y: 50
+- x: 6
+  y: 40
+- x: 8
+  y: 60
+- x: 10
+  y: 70
+- x: 12
+  y: 80
+scale: 4
+x_scale: 24
+line:
+  slope: 5
+  intercept: 20

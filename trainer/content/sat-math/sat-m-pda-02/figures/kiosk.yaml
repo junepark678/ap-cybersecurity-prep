@@ -1,0 +1,27 @@
+schema_version: 1
+id: kiosk
+kind: line-graph
+title: Sandwiches sold at a kiosk
+x_label: Month
+y_label: Sandwiches sold
+y:
+  min: 0
+  max: 80
+  step: 5
+categories:
+- Jan
+- Feb
+- Mar
+- Apr
+- May
+series:
+- id: s0
+  label: Sold
+  values:
+  - 20
+  - 30
+  - 40
+  - 55
+  - 70
+scale: 4
+label_every: 2

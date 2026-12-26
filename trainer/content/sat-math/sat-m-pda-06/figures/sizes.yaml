@@ -1,0 +1,26 @@
+schema_version: 1
+id: sizes
+kind: line-graph
+title: Margin of error by sample size
+x_label: People in the random sample
+y_label: Margin of error (percentage points)
+y:
+  min: 0
+  max: 11
+  step: '0.5'
+categories:
+- '100'
+- '200'
+- '400'
+- '800'
+- '1600'
+series:
+- id: s0
+  label: Margin
+  values:
+  - 10
+  - 7
+  - 5
+  - '3.5'
+  - '2.5'
+scale: 32

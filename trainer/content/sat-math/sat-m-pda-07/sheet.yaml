@@ -47,6 +47,139 @@ worked:
       - do: [{type: paragraph, text: 'Rule out choice 4.'}]
         why: 'The two groups walked different amounts.'
     answer: [{type: paragraph, text: 'A link, choice 3.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A farmers' market wants to know what its shoppers think of new opening hours. It draws 40 names at random from a list that shoppers signed on one Saturday morning, emails each a short and plain question, and all 40 reply. What is the main weakness?
+  - type: paragraph
+    text: 1. The people asked may want to please the person who asks
+  - type: paragraph
+    text: 2. Those who shop only on other days or later could not be drawn
+  - type: paragraph
+    text: 3. The question may be worded to favor one answer
+  - type: paragraph
+    text: 4. Only those with strong views may choose to reply
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The draw was fair among the names on the list. Ask who could not be on it: anyone who shops at another time. Choice 2.'
+    why: A fair draw from a short list is still short of those left off it.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. No one asks face to face here.
+    why: The question went by email.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. The question is short and plain.
+    why: Nothing in it leans one way.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. All 40 replied.
+    why: No one chose whether to be counted.
+  answer:
+  - type: paragraph
+    text: Shoppers of other times are missed, choice 2.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Households in a town that own a piano are found to buy more books than households without one. Which of these, if true, could explain the link without the piano being the cause?
+  - type: paragraph
+    text: 1. Households with a piano tend to live in larger houses
+  - type: paragraph
+    text: 2. Households with a child at school tend to buy more books
+  - type: paragraph
+    text: 3. Some households with no piano buy a great many books
+  - type: paragraph
+    text: 4. Households with higher incomes can more easily afford both
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Look for one thing that goes with owning a piano and with buying books. Money does both: choice 4.'
+    why: A factor behind both makes them rise together.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. The size of the house is tied to the piano, but nothing ties it to books here.
+    why: A factor tied to one side explains no link.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. It is tied to books, not to pianos.
+    why: Again only one side is touched.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. A few exceptions do not explain the trend.
+    why: A link is about households on average.
+  answer:
+  - type: paragraph
+    text: Choice 4.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: In one study, 4,000 adults of a state, drawn at random, say whether they keep a diary and rate their mood. In another, chance tells 30 of 60 volunteers to keep a diary and the other 30 not to. In both, diary keepers report a better mood. Which is best supported?
+  - type: paragraph
+    text: 1. The second can show an effect for people like its volunteers, the first only a link in the state
+  - type: paragraph
+    text: 2. The first shows that a diary lifts mood, as 4,000 is far more than 60
+  - type: paragraph
+    text: 3. The second shows that a diary lifts the mood of all adults in the state
+  - type: paragraph
+    text: 4. Neither supports anything, as neither study has both kinds of chance
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Take the studies one at a time. The first drew at random but assigned nothing: a link for the state''s adults.'
+    why: People chose whether to keep a diary.
+  - do:
+    - type: paragraph
+      text: 'The second assigned by chance but used volunteers: an effect, for people like them. Choice 1.'
+    why: Each kind of chance gives its own thing.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. A larger sample does not assign anyone.
+    why: Size sharpens the estimate of the link, nothing more.
+  - do:
+    - type: paragraph
+      text: Rule out choice 3. The 60 were not drawn from the state.
+    why: Volunteers limit the reach.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. One kind of chance still supports one kind of conclusion.
+    why: A missing part limits a study; it does not empty it.
+  answer:
+  - type: paragraph
+    text: Choice 1.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Chance gave 40 volunteer archers either a new grip or their usual one for a week. Those with the new grip hit the center more often. Which conclusion is best supported?
+  - type: paragraph
+    text: 1. The new grip would help every archer, young or old, hit the center more
+  - type: paragraph
+    text: 2. Using the new grip for a year would keep adding to the hits
+  - type: paragraph
+    text: 3. For archers like these, the new grip raised the hits over that week
+  - type: paragraph
+    text: 4. The grip and more hits are only linked, as the archers volunteered
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Chance set the grip, so the word raised is fair for archers like these, over the week tried: choice 3.'
+    why: An effect reaches as far as what was tried.
+  - do:
+    - type: paragraph
+      text: Rule out choice 1. Only these volunteers were tried.
+    why: Other archers may differ.
+  - do:
+    - type: paragraph
+      text: Rule out choice 2. The trial lasted a week.
+    why: Nothing shows what longer use does.
+  - do:
+    - type: paragraph
+      text: Rule out choice 4. Volunteering limits who is described, not whether chance shows an effect.
+    why: The two ideas must be kept apart.
+  answer:
+  - type: paragraph
+    text: Choice 3.
 traps:
   - id: cause-claimed
     wrong: 'Call a link a cause when people chose their own treatment.'

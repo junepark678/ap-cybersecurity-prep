@@ -228,3 +228,1024 @@ items:
       - {type: paragraph, text: 'The side that is opposite angle A is the side next to angle B, and both are divided by the hypotenuse.'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_gt_03:s09'}
+  - id: sat-m-gt-03-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which set of three lengths forms a right triangle?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 8, 15, 17
+        feedback: 64 plus 225 is 289, the square of 17.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: 6, 8, 14
+        trap: pythagoras-slip
+        feedback: 14 is 6 plus 8. The squares must add, not the sides.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: 4, 5, 6
+        feedback: 16 plus 25 is 41, not 36.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: 5, 12, 14
+        feedback: 25 plus 144 is 169, which is 13 squared, not 14 squared.
+    explanation:
+    - type: paragraph
+      text: The squares of the two shorter sides must add to the square of the longest.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s10
+  - id: sat-m-gt-03-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/points.svg
+      sha256: 004433917bdb59e74464c10aa8e9545872a96278fc4d201243b7f55c92df7b84
+      alt: Three points on a grid.
+      long_description: 'Horizontal axis: x. Vertical axis: y. The points are (2, 1), (8, 9) and (10, 4).'
+    - type: paragraph
+      text: What is the greatest distance between two of the points in the graph?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '10'
+        feedback: For the two points farthest apart the legs are 6 and 8, so the distance is 10.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: '14'
+        trap: pythagoras-slip
+        feedback: This adds the legs. The distance is the slanted side.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '100'
+        trap: pythagoras-slip
+        feedback: This is the square of the greatest distance.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: '28'
+        feedback: This goes across and up twice, a distance around a box.
+    explanation:
+    - type: paragraph
+      text: \(\sqrt{6^2 + 8^2} = 10\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s11
+  - id: sat-m-gt-03-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Slide
+      - Height of top (m)
+      - Distance along the ground (m)
+      rows:
+      - - A
+        - '4'
+        - '9'
+      - - B
+        - '5'
+        - '6'
+      - - C
+        - '7'
+        - '12'
+      - - D
+        - '3'
+        - '2'
+    - type: paragraph
+      text: Each slide is straight. Which slide makes the greatest angle with the level ground?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Slide D
+        feedback: Its height over its ground distance, 3 over 2, is the greatest.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Slide C
+        trap: wrong-quantity
+        feedback: It is the tallest, but it is also very long along the ground.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Slide B
+        trap: wrong-quantity
+        feedback: 5 over 6 is less than 3 over 2.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Slide A
+        trap: ratio-mixed
+        feedback: 4 over 9 is the smallest of the ratios.
+    explanation:
+    - type: paragraph
+      text: The greatest angle has the greatest tangent, height over ground distance.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s12
+  - id: sat-m-gt-03-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The diagonals of a rhombus, a four-sided figure with equal sides, meet at right angles and cut each other in half. One diagonal is 14 centimeters long and the other is 48 centimeters long.
+    - type: paragraph
+      text: What is the length, in centimeters, of one side of the rhombus?
+    answer:
+      kind: numeric
+      accept:
+      - '25'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '50'
+        feedback: This uses the whole diagonals as legs. Each leg is half a diagonal.
+      - value: '31'
+        trap: pythagoras-slip
+        feedback: This adds the half diagonals.
+      - value: '625'
+        trap: pythagoras-slip
+        feedback: This is the square of the side.
+    explanation:
+    - type: paragraph
+      text: The half diagonals 7 and 24 are legs.
+    - type: math-display
+      tex: \sqrt{7^2 + 24^2} = 25
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s13
+  - id: sat-m-gt-03-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The two legs of a right triangle are 28 and 45 centimeters long.
+    - type: paragraph
+      text: What is the sine of the smallest angle of the triangle?
+    answer:
+      kind: numeric
+      accept:
+      - 28/53
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 45/53
+        trap: ratio-mixed
+        feedback: This is the sine of the other acute angle, the one across from the leg of 45.
+      - value: 28/45
+        trap: ratio-mixed
+        feedback: This is the tangent of the smallest angle. A sine is taken over the hypotenuse.
+      - value: 53/28
+        trap: ratio-mixed
+        feedback: This turns the sine upside down. A sine is never more than 1.
+    explanation:
+    - type: paragraph
+      text: The hypotenuse is \(\sqrt{28^2 + 45^2} = 53\).
+    - type: paragraph
+      text: The smallest angle is across from the shortest side, 28, so its sine is \(\frac{28}{53}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s14
+  - id: sat-m-gt-03-s15
+    rev: 1
+    difficulty: easy
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The two legs of a right triangle are in the ratio 3 to 4, and the hypotenuse is 35 inches long.
+    - type: paragraph
+      text: What is the length, in inches, of the shorter leg?
+    answer:
+      kind: numeric
+      accept:
+      - '21'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '15'
+        trap: ratio-mixed
+        feedback: This takes 3 sevenths of 35. The hypotenuse is not the two legs added.
+      - value: '28'
+        trap: wrong-quantity
+        feedback: This is the longer leg.
+      - value: '26.25'
+        trap: ratio-mixed
+        feedback: This takes 3 fourths of 35, but 35 is not the longer leg.
+    explanation:
+    - type: paragraph
+      text: Legs 3 and 4 go with hypotenuse 5, and \(35 = 5 \cdot 7\).
+    - type: math-display
+      tex: 3 \cdot 7 = 21
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s15
+  - id: sat-m-gt-03-s16
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Angle \(A\) is an acute angle of a right triangle, and \(\sin A = \cos A\).
+    - type: paragraph
+      text: What is the measure, in degrees, of angle \(A\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '45'
+        feedback: The two legs are then equal, so the two acute angles are equal.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: '30'
+        trap: special-mixed
+        feedback: The sine of 30 degrees is one half, and its cosine is not.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '60'
+        trap: special-mixed
+        feedback: The cosine of 60 degrees is one half, and its sine is not.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: '90'
+        feedback: An acute angle is less than 90 degrees.
+    explanation:
+    - type: paragraph
+      text: \(\sin A = \cos A\) means the legs match, so both acute angles are 45 degrees.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s16
+  - id: sat-m-gt-03-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/twice.svg
+      sha256: 9ad05609faaa9961a90c82f847d566aa4d5552f661a896a7ec0c07002122a23a
+      alt: Right triangle ABC with a second right triangle ACD on its long side.
+      long_description: The labelled points are A, B, C and D. Segment AB is labelled 12. Segment BC is labelled 9. Segment AC has no label. Segment CD is labelled 20. Segment DA has no label. Angle CBA is marked as a right angle. Angle ACD is marked as a right angle.
+    - type: paragraph
+      text: What is the length of segment AD?
+    answer:
+      kind: numeric
+      accept:
+      - '25'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '15'
+        trap: wrong-quantity
+        feedback: This is AC, the side the two triangles share.
+      - value: '41'
+        trap: pythagoras-slip
+        feedback: This adds the three labelled lengths.
+      - value: '625'
+        trap: pythagoras-slip
+        feedback: This is the square of AD.
+    explanation:
+    - type: paragraph
+      text: \(AC = \sqrt{12^2 + 9^2} = 15\).
+    - type: math-display
+      tex: AD = \sqrt{15^2 + 20^2} = 25
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s17
+  - id: sat-m-gt-03-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/tent.svg
+      sha256: 5aacf3a27ba5a684cf05122ff787e3fd205ed72fab49cbb2f390b7613254ba49
+      alt: Three buoys marked on a grid.
+      long_description: 'Horizontal axis: East (km). Vertical axis: North (km). The points are (2, 1), (14, 1) and (8, 9).'
+    - type: paragraph
+      text: A sailing course runs straight from buoy to buoy around the three buoys in the graph. How long is one lap, in kilometers?
+    answer:
+      kind: numeric
+      accept:
+      - '32'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '28'
+        trap: wrong-quantity
+        feedback: This takes the two slanted sides as 8, which is the height.
+      - value: '48'
+        trap: wrong-quantity
+        feedback: This is the area, not the distance around.
+      - value: '20'
+        trap: wrong-quantity
+        feedback: This adds only the two slanted sides.
+    explanation:
+    - type: paragraph
+      text: The base is 12, and each slanted side is \(\sqrt{6^2 + 8^2} = 10\).
+    - type: math-display
+      tex: 12 + 10 + 10 = 32
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s18
+  - id: sat-m-gt-03-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: From a lookout tower, a ranger whose eyes are 24 meters above level ground sees a campfire on that ground. The line from the ranger's eyes to the fire makes an angle with the horizontal, a level line, and the sine of that angle is \(\frac{3}{5}\).
+    - type: paragraph
+      text: How many meters is it in a straight line from the ranger's eyes to the fire?
+    answer:
+      kind: numeric
+      accept:
+      - '40'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 72/5
+        trap: ratio-mixed
+        feedback: This takes 3/5 of the height. The height is 3/5 of the line to the fire, so divide.
+      - value: '30'
+        trap: ratio-mixed
+        feedback: This uses 4/5, as if the angle were measured from the upright tower. It is measured from a level line.
+      - value: '32'
+        trap: wrong-quantity
+        feedback: This is the distance along the ground. The question asks for the line to the fire.
+    explanation:
+    - type: paragraph
+      text: The level line at the eyes is parallel to the ground, so the angle at the fire equals the angle given.
+    - type: paragraph
+      text: At the fire, the height of 24 is the opposite side and the line to the fire is the hypotenuse.
+    - type: math-display
+      tex: \frac{24}{d} = \frac{3}{5}, \; d = 40
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s19
+  - id: sat-m-gt-03-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A regular hexagon splits into six equal triangles, each with all three sides 6 inches long.
+    - type: paragraph
+      text: What is the area of the hexagon, in square inches?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 54\sqrt{3}
+        feedback: Each triangle has height 3 root 3 and area 9 root 3, and there are six.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 9\sqrt{3}
+        trap: wrong-quantity
+        feedback: This is the area of one of the six triangles.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: '108'
+        trap: wrong-quantity
+        feedback: This uses the slanted side of 6 as each triangle's height.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: '18'
+        trap: wrong-quantity
+        feedback: This is one triangle, with the slanted side used as its height.
+    explanation:
+    - type: paragraph
+      text: The height of each triangle is \(3\sqrt{3}\).
+    - type: math-display
+      tex: 6 \cdot \frac{1}{2} \cdot 6 \cdot 3\sqrt{3} = 54\sqrt{3}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s20
+  - id: sat-m-gt-03-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A rectangular meadow is 36 meters wide and 77 meters long. A straight path crosses it from one corner to the opposite corner.
+    - type: paragraph
+      text: How many meters shorter is the path than the walk along two sides of the meadow between the same corners?
+    answer:
+      kind: numeric
+      accept:
+      - '28'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '85'
+        trap: wrong-quantity
+        feedback: This is the length of the path itself.
+      - value: '41'
+        feedback: This is the difference of the two sides.
+      - value: '113'
+        trap: wrong-quantity
+        feedback: This is the walk along the two sides.
+    explanation:
+    - type: paragraph
+      text: The path is \(\sqrt{36^2 + 77^2} = 85\).
+    - type: math-display
+      tex: 36 + 77 - 85 = 28
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s21
+  - id: sat-m-gt-03-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In a right triangle, the tangent of one acute angle is \(\frac{3}{4}\), and the area of the triangle is 54 square units.
+    - type: paragraph
+      text: What is the length of the hypotenuse?
+    answer:
+      kind: numeric
+      accept:
+      - '15'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '5'
+        trap: ratio-mixed
+        feedback: This is the hypotenuse of the 3-4-5 triangle, whose area is 6.
+      - value: '45'
+        trap: ratio-mixed
+        feedback: This scales by 9, the ratio of the areas. Lengths scale by its square root.
+      - value: '9'
+        trap: wrong-quantity
+        feedback: This is the shorter leg.
+    explanation:
+    - type: paragraph
+      text: Legs \(3k\) and \(4k\) have area \(6k^2 = 54\), so \(k = 3\).
+    - type: math-display
+      tex: 5k = 15
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s22
+  - id: sat-m-gt-03-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/nest.svg
+      sha256: 057f70167d8f6414a23e25961de96eab402d33dc45d258c018e016be48986623
+      alt: Right triangle ABC with segment DE drawn at right angles to AC.
+      long_description: The labelled points are A, C, B, D and E. D lies on side AB and E lies on side AC of triangle ABC. Segment AE has no label. Segment EC has no label. Segment CB has no label. Segment BD has no label. Segment DA is labelled 5. Segment DE is labelled 3. Angle DEA is marked as a right angle. Angle BCA is marked as a right angle.
+    - type: paragraph
+      text: In the figure, \(AB = 20\). What is the length of \(BC\)?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '9'
+        trap: ratio-mixed
+        feedback: This scales 3 by 15 over 5, the length of BD. Use all of AB.
+      - value: '18'
+        trap: ratio-mixed
+        feedback: This adds 15, the length of BD, to 3. The sides grow by a factor.
+      - value: '16'
+        trap: wrong-quantity
+        feedback: This is AC, the other leg of the large triangle.
+    explanation:
+    - type: paragraph
+      text: The two right triangles share angle A, so \(\frac{BC}{AB} = \frac{DE}{AD} = \frac{3}{5}\).
+    - type: math-display
+      tex: \frac{3}{5} \cdot 20 = 12
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s23
+  - id: sat-m-gt-03-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/light.svg
+      sha256: 64045d3a503decef4090dfaf3a3f91f537e7a8da881f16e58c8ba9148866fe62
+      alt: A vertical segment TF with two points A and B on level ground looking up at T.
+      long_description: The labelled points are A, B, F and T. B lies on segment AF. Segment AB is labelled 12. Segment BF has no label. Segment FT has no label. Segment TA has no label. Segment TB has no label. Angle FAT is labelled 30°. Angle FBT is labelled 60°. Angle BFT is marked as a right angle.
+    - type: paragraph
+      text: TF is a lighthouse on level ground, and lengths are in meters. What is the height TF?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 6\sqrt{3}
+        feedback: Angle ATB is 30, so TB is 12, and the height is 12 times the sine of 60.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: '12'
+        trap: wrong-quantity
+        feedback: This is TB, the slanted side from B to the top.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: '6'
+        trap: wrong-quantity
+        feedback: This is BF, the distance from B to the foot.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 12\sqrt{3}
+        trap: wrong-quantity
+        feedback: This is TA, the slanted side from A to the top.
+    explanation:
+    - type: paragraph
+      text: Angle ATB is \(60 - 30 = 30\), so \(TB = AB = 12\).
+    - type: paragraph
+      text: In right triangle TBF, \(TF = 12 \cdot \frac{\sqrt{3}}{2} = 6\sqrt{3}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s24
+  - id: sat-m-gt-03-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A cone has a base radius of 8 centimeters and a volume of \(320\pi\) cubic centimeters. The volume of a cone is \(\frac{1}{3}\pi r^2 h\).
+    - type: paragraph
+      text: What is the slant height of the cone, the distance from its tip to a point on the edge of its base, in centimeters?
+    answer:
+      kind: numeric
+      accept:
+      - '17'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '15'
+        trap: wrong-quantity
+        feedback: This is the height straight up, one leg of the triangle.
+      - value: '23'
+        trap: pythagoras-slip
+        feedback: This adds the radius to the height.
+      - value: '289'
+        trap: pythagoras-slip
+        feedback: This is the square of the slant height.
+    explanation:
+    - type: paragraph
+      text: \(\frac{1}{3} \cdot 64 h = 320\) gives \(h = 15\).
+    - type: math-display
+      tex: \sqrt{8^2 + 15^2} = 17
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s25
+  - id: sat-m-gt-03-s26
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A right triangle has a hypotenuse of length 9 and a perimeter of 21.
+    - type: paragraph
+      text: What is the area of the triangle?
+    answer:
+      kind: numeric
+      accept:
+      - 63/4
+      - '15.75'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 63/2
+        trap: wrong-quantity
+        feedback: This is the product of the legs. The area is half of it.
+      - value: '36'
+        feedback: This takes the area of a square on half of the legs' sum.
+      - value: '54'
+        feedback: This takes half of 12 times 9, as if 9 were a height.
+    explanation:
+    - type: paragraph
+      text: The legs add to 12, and \(a^2 + b^2 = 81\).
+    - type: math-display
+      tex: 2ab = 12^2 - 81 = 63
+    - type: paragraph
+      text: The area is \(\frac{ab}{2} = \frac{63}{4}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s26
+  - id: sat-m-gt-03-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A four-sided figure has two parallel sides of lengths 10 and 22. Each of its other two sides has length 10.
+    - type: paragraph
+      text: What is the area of the figure?
+    answer:
+      kind: numeric
+      accept:
+      - '128'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '160'
+        trap: wrong-quantity
+        feedback: This uses a slanted side of 10 as the height.
+      - value: '256'
+        trap: wrong-quantity
+        feedback: This leaves out the factor of one half.
+      - value: '80'
+        trap: wrong-quantity
+        feedback: This takes only the rectangle of 10 by 8 in the middle.
+    explanation:
+    - type: paragraph
+      text: The longer side overhangs by 6 at each end, so the height is \(\sqrt{10^2 - 6^2} = 8\).
+    - type: math-display
+      tex: \frac{10 + 22}{2} \cdot 8 = 128
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s27
+  - id: sat-m-gt-03-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A board 25 feet long leans against a straight dock wall, with its foot 7 feet from the wall. The foot then slides 13 feet farther from the wall, and the top slides down the wall.
+    - type: paragraph
+      text: How many feet does the top of the board slide down?
+    answer:
+      kind: numeric
+      accept:
+      - '9'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '13'
+        trap: pythagoras-slip
+        feedback: This takes the top to move as far as the foot.
+      - value: '15'
+        trap: wrong-quantity
+        feedback: This is the height of the top after the slide.
+      - value: '24'
+        trap: wrong-quantity
+        feedback: This is the height of the top before the slide.
+    explanation:
+    - type: paragraph
+      text: The top starts at \(\sqrt{25^2 - 7^2} = 24\) and ends at \(\sqrt{25^2 - 20^2} = 15\).
+    - type: math-display
+      tex: 24 - 15 = 9
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s28
+  - id: sat-m-gt-03-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 120
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A closed box is 12 inches long, 4 inches wide and 5 inches high. An ant walks on the outside of the box from one bottom corner to the top corner farthest from it.
+    - type: paragraph
+      text: What is the length, in inches, of the shortest path the ant can take?
+    answer:
+      kind: numeric
+      accept:
+      - '15'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '21'
+        trap: pythagoras-slip
+        feedback: This follows three edges. Crossing two faces on a slant is shorter.
+      - value: '17'
+        trap: pythagoras-slip
+        feedback: This goes along the length and then up, on two straight stretches.
+      - value: '13'
+        trap: wrong-quantity
+        feedback: This is the diagonal of the 12 by 5 face. It ends at a corner 4 inches short of the far one.
+    explanation:
+    - type: paragraph
+      text: Unfold two faces into one rectangle. The three ways give \(\sqrt{12^2 + 9^2}\), \(\sqrt{16^2 + 5^2}\) and \(\sqrt{17^2 + 4^2}\).
+    - type: paragraph
+      text: The shortest is \(\sqrt{225} = 15\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s29
+  - id: sat-m-gt-03-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/two.svg
+      sha256: 1464075eaa966095f4243da653af4292fb10bcbe4f41e843d4ef424331f4d4cd
+      alt: Triangle ABC with a height from C to the bottom side AB.
+      long_description: The labelled points are A, D, B and C. D lies on side AB of triangle ABC. Segment AD has no label. Segment DB has no label. Segment BC has no label. Segment CA has no label. Segment CD is labelled 6, drawn dashed. Angle DAC is labelled 45°. Angle CBD is labelled 30°. Angle BDC is marked as a right angle.
+    - type: paragraph
+      text: In triangle ABC, segment CD is a height. What is the length of AB?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 6 + 6\sqrt{3}
+        feedback: AD equals CD, 6, and DB is 6 times root 3.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: 6 + 2\sqrt{3}
+        trap: special-mixed
+        feedback: This gives DB as 6 over root 3, the shorter leg. DB is the longer leg.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 12 + 6\sqrt{2}
+        trap: wrong-quantity
+        feedback: This adds the two slanted sides, AC and CB, not the parts of AB.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: 4\sqrt{3} + 6\sqrt{2}
+        trap: special-mixed
+        feedback: This adds the slanted sides and takes CB from the wrong leg.
+    explanation:
+    - type: paragraph
+      text: \(AD = 6\) and \(DB = 6\sqrt{3}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s30
+  - id: sat-m-gt-03-s31
+    rev: 1
+    difficulty: medium
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/cut.svg
+      sha256: 19eb5c7b69ccff1a152f421ecb1d0e39f4439c04cb477ce3b19215f255fb3796
+      alt: Right triangle ABC with segment AD from A to side CB.
+      long_description: The labelled points are C, A, B and D. D lies on side CB of triangle ACB. Segment AC is labelled 12. Segment CD has no label. Segment DB is labelled 7. Segment BA has no label. Segment AD has no label. Angle ACD is marked as a right angle.
+    - type: paragraph
+      text: In right triangle ABC, \(CB = 16\). What is the length of \(AD\)?
+    answer:
+      kind: numeric
+      accept:
+      - '15'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '13'
+        feedback: This takes 7 from AB, which is 20. AD is not a part of AB.
+      - value: '20'
+        trap: wrong-quantity
+        feedback: This is AB, the long side of the large triangle.
+      - value: '9'
+        trap: wrong-quantity
+        feedback: This is CD, a leg of the small triangle.
+    explanation:
+    - type: paragraph
+      text: \(CD = 16 - 7 = 9\).
+    - type: math-display
+      tex: AD = \sqrt{12^2 + 9^2} = 15
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_gt_03:s31

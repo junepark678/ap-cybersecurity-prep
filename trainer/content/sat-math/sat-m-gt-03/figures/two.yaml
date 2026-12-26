@@ -1,0 +1,49 @@
+schema_version: 1
+id: two
+kind: geometry
+title: Two special triangles side by side
+scale: 21
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: D
+  x: 6
+  y: 0
+  label: D
+- id: B
+  x: '16.3923'
+  y: 0
+  label: B
+- id: C
+  x: 6
+  y: 6
+  label: C
+segments:
+- from: A
+  to: D
+- from: D
+  to: B
+- from: B
+  to: C
+- from: C
+  to: A
+- from: C
+  to: D
+  label: '6'
+  side: left
+  style: dashed
+angles:
+- at: A
+  from: D
+  to: C
+  label: 45°
+- at: B
+  from: C
+  to: D
+  label: 30°
+- at: D
+  from: B
+  to: C
+  right: true

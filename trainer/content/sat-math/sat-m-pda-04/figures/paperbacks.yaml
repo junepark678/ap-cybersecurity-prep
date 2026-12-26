@@ -1,0 +1,32 @@
+schema_version: 1
+id: paperbacks
+kind: scatterplot
+title: Length and mass of paperback books
+x_label: Pages (hundreds)
+y_label: Mass (grams)
+x:
+  min: 0
+  max: 8
+  step: 1
+y:
+  min: 0
+  max: 500
+  step: 50
+points:
+- x: 1
+  y: 150
+- x: 2
+  y: 200
+- x: 3
+  y: 200
+- x: 4
+  y: 300
+- x: 5
+  y: 350
+- x: 6
+  y: 450
+- x: 7
+  y: 450
+scale: 1
+x_scale: 50
+label_every: 2

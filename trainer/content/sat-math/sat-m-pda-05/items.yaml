@@ -171,3 +171,1087 @@ items:
       - {type: paragraph, text: 'The red chips are three fifths of the total, so the total splits into 5 equal parts: it is a multiple of 5.'}
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'sat_math.m_pda_05:s07'}
+  - id: sat-m-pda-05-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/strip.svg
+      sha256: 8e453f5b2da81d2fd19166181ff730586bba42adfe8efadea86bf2b21ab983d0
+      alt: A rectangle divided by one segment into a left part and a right part, with the widths of the two parts labeled.
+      long_description: A rectangle ABCD is cut by segment EF, with E on side AB and F on side DC, into a left rectangle AEFD and a right rectangle EBCF. Segment AE is labeled 3 and segment EB is labeled 5.
+    - type: paragraph
+      text: A point is chosen at random inside rectangle \(ABCD\). What is the probability that it lies inside rectangle \(AEFD\)?
+    answer:
+      kind: numeric
+      accept:
+      - 3/8
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 3/5
+        trap: wrong-base
+        feedback: This compares the left part with the right part. Compare it with the whole rectangle.
+      - value: 5/8
+        trap: wrong-part
+        feedback: This is the probability of landing in the right part.
+    explanation:
+    - type: paragraph
+      text: 'The two parts have the same height, so their areas compare as their widths: 3 out of \(3 + 5 = 8\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s08
+  - id: sat-m-pda-05-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 55
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A bag holds 4 red chips and 8 blue chips. One chip will be chosen at random.
+    - type: paragraph
+      text: Which change makes the probability of choosing a red chip \(\frac{1}{2}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Put in 4 more red chips
+        feedback: Then there are 8 red and 8 blue chips.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: Take out 2 blue chips
+        feedback: Then there are 4 red among 10 chips, which is 2/5.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Add 2 chips of each color
+        feedback: Then there are 6 red among 16 chips. Equal additions do not make equal numbers.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Swap out 2 blue chips and bring in 6 red
+        feedback: 'Then there are 10 red and 6 blue chips: more than half are red.'
+    explanation:
+    - type: paragraph
+      text: A probability of one half needs as many red chips as blue ones.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s09
+  - id: sat-m-pda-05-s10
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A team's next game can end in a win, a tie or a loss. The probability of a win is 0.15, and the probability of a tie is 0.25.
+    - type: paragraph
+      text: What is the probability of a loss?
+    answer:
+      kind: numeric
+      accept:
+      - '0.6'
+      - 3/5
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '0.4'
+        trap: wrong-part
+        feedback: This is the probability of a win or a tie. Take it from 1.
+      - value: '0.85'
+        trap: wrong-part
+        feedback: This is the probability of anything but a win, which includes a tie.
+    explanation:
+    - type: paragraph
+      text: 'The three probabilities add to 1:'
+    - type: math-display
+      tex: 1 - 0.15 - 0.25 = 0.6
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s10
+  - id: sat-m-pda-05-s11
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Each letter of the word PROBABILITY is written on its own card, and one of the cards is chosen at random.
+    - type: paragraph
+      text: What is the probability that the card shows a vowel (A, E, I, O or U)?
+    answer:
+      kind: numeric
+      accept:
+      - 4/11
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 3/11
+        trap: wrong-part
+        feedback: This counts the letter I once. Each of the two cards with an I counts.
+      - value: 4/7
+        trap: wrong-base
+        feedback: This compares the vowels with the consonants. Divide by all 11 cards.
+      - value: 1/3
+        trap: wrong-base
+        feedback: This counts different letters. The cards, not the different letters, are equally likely.
+    explanation:
+    - type: paragraph
+      text: 'The word has 11 letters, and O, A, I and I are vowels: 4 of 11.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s11
+  - id: sat-m-pda-05-s12
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Number of bicycles
+      - Probability
+      rows:
+      - - '0'
+        - '0.30'
+      - - '1'
+        - '0.45'
+      - - '2'
+        - '0.15'
+      - - 3 or more
+        - '0.10'
+    - type: paragraph
+      text: The table gives the probabilities for the number of bicycles owned by a household chosen at random. What is the probability that the household owns at least 2 bicycles?
+    answer:
+      kind: numeric
+      accept:
+      - '0.25'
+      - 1/4
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '0.15'
+        trap: wrong-part
+        feedback: This is the probability of exactly 2. At least 2 takes in 3 or more as well.
+      - value: '0.1'
+        trap: wrong-part
+        feedback: This leaves out the households with exactly 2.
+      - value: '0.7'
+        feedback: This is the probability of at least 1.
+    explanation:
+    - type: paragraph
+      text: 'At least 2 means 2, or 3 or more: \(0.15 + 0.10 = 0.25\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s12
+  - id: sat-m-pda-05-s13
+    rev: 1
+    difficulty: easy
+    est_seconds: 50
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A spinner was spun 40 times, and it stopped on blue 14 times.
+    - type: paragraph
+      text: Based on these results, how many times would it be expected to stop on blue in 200 spins?
+    answer:
+      kind: numeric
+      accept:
+      - '70'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '174'
+        feedback: This adds the 160 extra spins to 14. The share of blue stays the same, not the number of other colors.
+      - value: '35'
+        feedback: This is the percent of spins that stop on blue. Take that percent of 200.
+      - value: '7'
+        feedback: This takes a fifth of 35 percent. Blue comes up 14 times in every 40.
+    explanation:
+    - type: paragraph
+      text: 200 spins are 5 times 40 spins, so expect \(5 \cdot 14 = 70\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s13
+  - id: sat-m-pda-05-s14
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A cube with faces numbered 1 to 6 is rolled once, and each face is equally likely.
+    - type: paragraph
+      text: Which of these results has a probability of \(\frac{1}{3}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: 5 or 6
+        feedback: That is 2 faces of 6.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: An even number
+        trap: wrong-part
+        feedback: 2, 4 and 6 are 3 faces of 6, a probability of one half.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: Less than 3 or more than 4
+        feedback: 'That is 1, 2, 5 and 6: 4 faces of 6.'
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: A number divisible by 6
+        trap: wrong-part
+        feedback: Only 6 is, so the probability is 1 out of 6.
+    explanation:
+    - type: paragraph
+      text: A probability of one third is 2 of the 6 faces.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s14
+  - id: sat-m-pda-05-s15
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/tiles.svg
+      sha256: a89f5ef8d03d307b7c28c39ec06bf46f6dcb1d57e6c60a3bc0404150d2b7ce94
+      alt: Bar graph of the numbers of blue, green and red tiles in a bag.
+      long_description: 'Horizontal axis: Color. Vertical axis: Number of tiles. Tiles by color: Blue: 6; Green: 9; Red: 5.'
+    - type: paragraph
+      text: A blue tile is taken out of the bag and not put back. Then one of the tiles left is chosen at random. What is the probability that it is blue?
+    answer:
+      kind: numeric
+      accept:
+      - 5/19
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 6/19
+        trap: wrong-part
+        feedback: This counts 6 blue tiles. One of them has already gone.
+      - value: 1/4
+        trap: wrong-base
+        feedback: This takes 5 out of 20. There are only 19 tiles left.
+      - value: 3/10
+        feedback: This is the probability before any tile is taken.
+    explanation:
+    - type: paragraph
+      text: There were \(6 + 9 + 5 = 20\) tiles. Now 5 of 19 are blue.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s15
+  - id: sat-m-pda-05-s16
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Grade
+      - Students
+      - Percent in a club
+      rows:
+      - - '10'
+        - '120'
+        - 25%
+      - - '11'
+        - '80'
+        - 40%
+    - type: paragraph
+      text: One of these 200 students is chosen at random. What is the probability that the student is not in a club?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: '0.69'
+        feedback: '90 students of grade 10 and 48 of grade 11 are not in a club: 138 of 200.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: '0.31'
+        trap: wrong-part
+        feedback: This is the probability that the student is in a club.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: '0.675'
+        trap: wrong-base
+        feedback: This averages 75% and 60%. Grade 10 is the larger group.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: '0.35'
+        feedback: This takes 25 and 40 away from 100. The percents belong to different groups.
+    explanation:
+    - type: paragraph
+      text: 'Not in a club: \(0.75 \cdot 120 = 90\) and \(0.60 \cdot 80 = 48\).'
+    - type: math-display
+      tex: \frac{138}{200} = 0.69
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s16
+  - id: sat-m-pda-05-s17
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/dartboard.svg
+      sha256: 3b2d05165d9d6766651cf3ebfc55405347cab2f9b41a1677c6363e3366855fe1
+      alt: Two circles with the same center, with the radius of each labeled.
+      long_description: Two circles have the same center O. Point A lies on the smaller circle, and segment OA is labeled 2. Point B lies on the larger circle, and segment OB is labeled 6.
+    - type: paragraph
+      text: A point is chosen at random inside the larger circle. What is the probability that it is outside the smaller circle?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \frac{8}{9}
+        feedback: The small circle has area 4π of 36π, one ninth, so eight ninths are outside it.
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{1}{9}
+        trap: wrong-part
+        feedback: This is the probability of landing inside the small circle.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{2}{3}
+        feedback: This compares the radii, 2 and 6. Area grows with the square of the radius.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{4}{9}
+        feedback: This squares the difference of the radii, 4. Take one area from the other.
+    explanation:
+    - type: paragraph
+      text: The areas are \(4\pi\) and \(36\pi\).
+    - type: math-display
+      tex: \frac{36\pi - 4\pi}{36\pi} = \frac{8}{9}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s17
+  - id: sat-m-pda-05-s18
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A whole number from 1 to 50 is chosen at random, and it turns out to be even.
+    - type: paragraph
+      text: What is the probability that it is a multiple of 4?
+    answer:
+      kind: numeric
+      accept:
+      - 12/25
+      - '0.48'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 6/25
+        trap: wrong-base
+        feedback: This divides by all 50 numbers. Only the 25 even numbers are possible now.
+      - value: 1/2
+        feedback: Half of the multiples of 2 up to 48 are multiples of 4, but 50 is one more that is not.
+    explanation:
+    - type: paragraph
+      text: There are 25 even numbers from 1 to 50, and 12 of them are multiples of 4.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s18
+  - id: sat-m-pda-05-s19
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A company has 200 employees, and 80 of them cycle to work. When one of those who cycle is chosen at random, the probability that this person wears glasses is 0.35.
+    - type: paragraph
+      text: When one of all 200 employees is chosen at random, what is the probability that the person cycles to work and does not wear glasses?
+    answer:
+      kind: numeric
+      accept:
+      - '0.26'
+      - 13/50
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '0.65'
+        trap: wrong-base
+        feedback: This is the share of the cyclists who do not wear glasses. The question chooses from all 200.
+      - value: '0.14'
+        trap: wrong-part
+        feedback: This is the probability of a cyclist who does wear glasses.
+      - value: '0.325'
+        feedback: This takes 65 employees out of 200. The 65 is a percent of the 80 cyclists.
+    explanation:
+    - type: paragraph
+      text: Of the 80 cyclists, \(0.65 \cdot 80 = 52\) do not wear glasses.
+    - type: math-display
+      tex: \frac{52}{200} = 0.26
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s19
+  - id: sat-m-pda-05-s20
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A spinner stops on red, blue or green. It is twice as likely to stop on red as on blue, and the probability that it stops on green is 0.1.
+    - type: paragraph
+      text: What is the probability that it stops on red?
+    answer:
+      kind: numeric
+      accept:
+      - '0.6'
+      - 3/5
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '0.3'
+        feedback: This is the probability of blue. Red is twice that.
+      - value: '0.45'
+        trap: wrong-part
+        feedback: This halves what is left, as if red and blue were equally likely.
+      - value: '0.2'
+        feedback: This doubles green. The word twice compares red with blue.
+    explanation:
+    - type: paragraph
+      text: Red and blue share \(0.9\), in the ratio 2 to 1.
+    - type: math-display
+      tex: \frac{2}{3} \cdot 0.9 = 0.6
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s20
+  - id: sat-m-pda-05-s21
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A box holds only red, green and blue buttons. There are twice as many red buttons as green buttons, and three times as many blue buttons as red buttons.
+    - type: paragraph
+      text: One button is chosen at random from the box. What is the probability that it is red?
+    answer:
+      kind: numeric
+      accept:
+      - 2/9
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 1/3
+        feedback: This takes the blue buttons to be three times the green ones. They are three times the red ones.
+      - value: 2/3
+        trap: wrong-base
+        feedback: This compares the red buttons with the red and green ones only. The blue ones can be chosen too.
+      - value: 1/4
+        feedback: This leaves the green buttons out and takes 2 of 2 + 6. The green ones can be chosen too.
+    explanation:
+    - type: paragraph
+      text: For each green button there are 2 red ones and \(3 \cdot 2 = 6\) blue ones.
+    - type: math-display
+      tex: \frac{2}{1 + 2 + 6} = \frac{2}{9}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s21
+  - id: sat-m-pda-05-s22
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Size
+      - Vanilla
+      - Chocolate
+      rows:
+      - - Small
+        - '0.15'
+        - '0.25'
+      - - Large
+        - '0.36'
+        - '0.24'
+    - type: paragraph
+      text: The table gives the share of all the customers of a stand who bought each kind of cone. A customer who bought a small cone is chosen at random. What is the probability that the cone was vanilla?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: \frac{3}{8}
+        feedback: 'Small cones are 0.15 + 0.25 = 0.40 of all, and vanilla small ones 0.15: 0.15 ÷ 0.40.'
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{3}{20}
+        trap: wrong-base
+        feedback: 0.15 is the share of all customers. Only those with a small cone can be chosen.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{5}{17}
+        trap: reversed
+        feedback: This is the probability that a vanilla cone is small, with the condition turned around.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{3}{5}
+        trap: wrong-base
+        feedback: This compares vanilla with chocolate among small cones. Divide by both.
+    explanation:
+    - type: paragraph
+      text: 'Divide the share of small vanilla by the share of all small cones: \(\frac{0.15}{0.40} = \frac{3}{8}\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s22
+  - id: sat-m-pda-05-s23
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A box holds red, blue and green pens. The probability that a pen chosen at random is red is \(\frac{1}{3}\), and the probability that it is blue is \(\frac{1}{4}\). The box holds 10 green pens.
+    - type: paragraph
+      text: How many pens are in the box?
+    answer:
+      kind: numeric
+      accept:
+      - '24'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '30'
+        trap: wrong-part
+        feedback: This triples the 10 green pens. A third is the share of red, not of green.
+      - value: '15'
+        trap: wrong-part
+        feedback: This takes the 10 green pens to be all the pens that are not red, two thirds of the box. Blue pens are not red either.
+      - value: '12'
+        feedback: 12 is a common denominator of the two fractions. The green share is 5 of those 12 parts.
+    explanation:
+    - type: paragraph
+      text: Green is \(1 - \frac{1}{3} - \frac{1}{4} = \frac{5}{12}\) of the box, and that is 10 pens.
+    - type: math-display
+      tex: 10 \div \frac{5}{12} = 24
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s23
+  - id: sat-m-pda-05-s24
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Grade
+      - Answered yes
+      - Answered no
+      rows:
+      - - Junior
+        - x
+        - '30'
+      - - Senior
+        - '72'
+        - '16'
+    - type: paragraph
+      text: When one of the students who answered yes is chosen at random, the probability that the student is a junior is \(\frac{5}{8}\). What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '120'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '50'
+        trap: reversed
+        feedback: This divides x by the juniors, x + 30. The student is chosen from those who answered yes.
+      - value: '45'
+        trap: wrong-base
+        feedback: This takes five eighths of 72. The 72 seniors are the other three eighths.
+    explanation:
+    - type: paragraph
+      text: The yes answers are \(x + 72\), so \(\frac{x}{x + 72} = \frac{5}{8}\).
+    - type: math-display
+      tex: 8x = 5x + 360, \quad x = 120
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s24
+  - id: sat-m-pda-05-s25
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The probability that a song chosen at random from a playlist is a jazz song is \(\frac{2}{7}\). After 15 more jazz songs are added to the playlist, the probability is \(\frac{1}{2}\).
+    - type: paragraph
+      text: How many songs were on the playlist at first?
+    answer:
+      kind: numeric
+      accept:
+      - '35'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '70'
+        trap: wrong-base
+        feedback: This takes the 15 songs to be the whole rise from 2/7 to 1/2. The playlist grows too.
+      - value: '50'
+        feedback: This is the number of songs after the 15 are added.
+      - value: '10'
+        trap: wrong-part
+        feedback: This is the number of jazz songs at first.
+    explanation:
+    - type: paragraph
+      text: 'With \(n\) songs at first:'
+    - type: math-display
+      tex: \frac{\frac{2}{7}n + 15}{n + 15} = \frac{1}{2}
+    - type: paragraph
+      text: So \(\frac{4}{7}n + 30 = n + 15\) and \(n = 35\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s25
+  - id: sat-m-pda-05-s26
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/two-disks.svg
+      sha256: 9dff4968849003d31a58c2f09025e05d91854eb81353ddb95daaf5c6bc5e6ded
+      alt: A rectangle holding two equal circles side by side, each touching the other and the sides of the rectangle.
+      long_description: A rectangle ABCD has side AB labeled 12. Inside it are two circles of the same size, side by side. They touch each other, and each touches the top, the bottom and one of the other two sides of the rectangle.
+    - type: paragraph
+      text: The two circles are the same size. A point is chosen at random inside the rectangle. What is the probability that it is outside both circles?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: math-inline
+          tex: 1 - \frac{\pi}{4}
+        feedback: 'The rectangle is 12 by 6, area 72. Each circle has radius 3, area 9π: 1 − 18π/72.'
+      - id: b
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{\pi}{4}
+        trap: wrong-part
+        feedback: This is the probability of landing inside a circle.
+      - id: c
+        correct: false
+        content:
+        - type: math-inline
+          tex: 1 - \frac{\pi}{8}
+        trap: wrong-part
+        feedback: This takes out one circle only.
+      - id: d
+        correct: false
+        content:
+        - type: math-inline
+          tex: \frac{\pi}{8}
+        trap: wrong-part
+        feedback: This is the chance of landing inside one circle only.
+    explanation:
+    - type: paragraph
+      text: The circles fill the height, so the rectangle is 12 by 6 and each radius is 3.
+    - type: math-display
+      tex: \frac{72 - 18\pi}{72} = 1 - \frac{\pi}{4}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s26
+  - id: sat-m-pda-05-s27
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: School A has 200 students, and 30% of them study music. School B has 300 students, and \(x\)% of them study music. When one of the 500 students is chosen at random, the probability that the student studies music is 0.42.
+    - type: paragraph
+      text: What is the value of \(x\)?
+    answer:
+      kind: numeric
+      accept:
+      - '50'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '54'
+        trap: wrong-base
+        feedback: This takes 42 to be the average of 30 and x. The schools are not the same size.
+      - value: '12'
+        trap: wrong-part
+        feedback: This takes 30 from 42. The two percents are not added to make 42.
+      - value: '150'
+        feedback: This is the number of music students at school B. The question asks for the percent.
+    explanation:
+    - type: paragraph
+      text: There are \(0.42 \cdot 500 = 210\) music students, \(60\) of them at school A. So school B has \(150\) of its \(300\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s27
+  - id: sat-m-pda-05-s28
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/tea.svg
+      sha256: a131e0f9fe68dc4b3f3e602603c8061fc027fb1aee71ae3b358e623b398b8748
+      alt: Bar graph of the percent of the people asked in two towns who prefer tea.
+      long_description: 'Horizontal axis: Town. Vertical axis: Percent who prefer tea. Percent by town: East: 60; West: 30.'
+    - type: paragraph
+      text: In East, 200 people were asked, and in West, 600 people were asked. One of the people who prefer tea is chosen at random. What is the probability that the person is from East?
+    answer:
+      kind: numeric
+      accept:
+      - 2/5
+      - '0.4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: 2/3
+        trap: wrong-base
+        feedback: This compares the percents, 60 out of 90. Turn each into a number of people first.
+      - value: 3/20
+        trap: wrong-base
+        feedback: This divides East's 120 tea drinkers by all 800 asked. Only tea drinkers can be chosen.
+      - value: 3/5
+        trap: reversed
+        feedback: This is the share of East's people who prefer tea, with the condition turned around.
+    explanation:
+    - type: paragraph
+      text: East has \(0.6 \cdot 200 = 120\) tea drinkers and West \(0.3 \cdot 600 = 180\).
+    - type: math-display
+      tex: \frac{120}{120 + 180} = \frac{2}{5}
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s28
+  - id: sat-m-pda-05-s29
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: table
+      columns:
+      - Group
+      - Passed
+      - Did not pass
+      rows:
+      - - P
+        - '12'
+        - '20'
+      - - Q
+        - k
+        - '9'
+    - type: paragraph
+      text: One member of group P is chosen at random, and one of all the people who passed is chosen at random. The probability that the member of group P passed is half the probability that the person who passed is in group P. What is the value of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '4'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '52'
+        trap: reversed
+        feedback: This takes the probabilities the other way around, with a member's probability twice the other.
+      - value: '12'
+        feedback: With 12 the probability that one who passed is in P would be one half, and it has to be three quarters.
+      - value: '20'
+        trap: reversed
+        feedback: With 20 the two probabilities would be equal.
+    explanation:
+    - type: paragraph
+      text: A member of P passed with probability \(\frac{12}{32} = \frac{3}{8}\). So \(\frac{12}{12 + k} = \frac{3}{4}\) and \(k = 4\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s29
+  - id: sat-m-pda-05-s30
+    rev: 1
+    difficulty: hard
+    est_seconds: 90
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A box holds 24 green balls and 22 white balls. Some white balls are to be taken out so that the probability of choosing a green ball at random is greater than \(\frac{3}{5}\).
+    - type: paragraph
+      text: What is the least number of white balls that must be taken out?
+    answer:
+      kind: numeric
+      accept:
+      - '7'
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '6'
+        feedback: With 6 taken out the probability is exactly 3/5. It has to be greater.
+      - value: '16'
+        trap: wrong-part
+        feedback: This is the number of white balls left when the probability is exactly 3/5. The question asks how many are taken out.
+      - value: '39'
+        trap: wrong-part
+        feedback: This is the number of balls left.
+    explanation:
+    - type: paragraph
+      text: With \(k\) taken out, \(\frac{24}{46 - k} > \frac{3}{5}\) means \(46 - k < 40\), so \(k > 6\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s30
+  - id: sat-m-pda-05-s31
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The probability that a household chosen at random in a town has a garden is 0.6. Of the households with a garden, half also have a shed. The probability that a household has neither a garden nor a shed is 0.25.
+    - type: paragraph
+      text: What is the probability that a household chosen at random has a shed?
+    answer:
+      kind: numeric
+      accept:
+      - '0.45'
+      - 9/20
+      tolerance: null
+      entry: sat
+      unit: null
+      near:
+      - value: '0.3'
+        trap: wrong-part
+        feedback: These are the households with a shed and a garden. Some without a garden have a shed too.
+      - value: '0.15'
+        trap: wrong-part
+        feedback: These are the households with a shed and no garden.
+      - value: '0.75'
+        trap: wrong-part
+        feedback: This is the probability of a garden or a shed.
+    explanation:
+    - type: paragraph
+      text: 'Garden and shed: \(0.3\). No garden: \(0.4\), of which \(0.25\) have neither, so \(0.15\) have a shed only.'
+    - type: math-display
+      tex: 0.3 + 0.15 = 0.45
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: sat_math._w_pda_05:s31

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="328" height="228" viewBox="0 0 328 228" role="img" font-family="sans-serif" font-size="14">
+<title>Plan of a room</title>
+<rect width="328" height="228" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="40" data-xmin="0" data-ymax="3.5">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Plan of a room</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="188" x2="284" y2="188"/>
+<line class="segment" data-from="B" data-to="C" x1="284" y1="188" x2="284" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="284" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="188"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="188" r="3"/>
+<circle class="vertex" data-id="B" cx="284" cy="188" r="3"/>
+<circle class="vertex" data-id="C" cx="284" cy="48" r="3"/>
+<circle class="vertex" data-id="D" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="31.91" y="200.05">A</text>
+<text class="point-label" data-id="B" x="296.09" y="200.05">B</text>
+<text class="point-label" data-id="C" x="296.09" y="45.95">C</text>
+<text class="point-label" data-id="D" x="31.91" y="45.95">D</text>
+<text class="segment-label" data-from="A" data-to="B" x="164" y="206">6</text>
+<text class="segment-label" data-from="B" data-to="C" x="298" y="122">3.5</text>
+</g>
+</g>
+</svg>
