@@ -1,0 +1,42 @@
+schema_version: 1
+id: silo
+kind: function-graph
+x_title: t
+title: Flow in and flow out
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 8
+grid:
+  step: 1
+curves:
+- id: r
+  data:
+  - - 0
+    - 6
+  - - 2
+    - 6
+  - - 4
+    - 2
+  - - 8
+    - 2
+  label:
+    text: y = r(t)
+    x: '1'
+    y: '6.5'
+    anchor: middle
+- id: s
+  style: dashed
+  data:
+  - - 0
+    - 4
+  - - 8
+    - 4
+  label:
+    text: y = s(t)
+    x: '6.5'
+    y: '4.5'
+    anchor: middle

@@ -1,0 +1,46 @@
+schema_version: 1
+id: vat
+kind: function-graph
+x_title: t
+title: Filling and emptying
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 10
+grid:
+  step: 1
+curves:
+- id: r
+  data:
+  - - 0
+    - 3
+  - - 3
+    - 8
+  - - 5
+    - 9
+  - - 8
+    - 5
+  label:
+    text: y = r(t)
+    x: '1.9'
+    y: '8.2'
+    anchor: end
+- id: s
+  style: dashed
+  data:
+  - - 0
+    - 2
+  - - 3
+    - 2
+  - - 5
+    - 6
+  - - 8
+    - 6
+  label:
+    text: y = s(t)
+    x: '2.2'
+    y: '1.1'
+    anchor: middle
