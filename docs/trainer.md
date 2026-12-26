@@ -78,6 +78,12 @@ and why it comes. There is no length to choose and nothing to finish. Stop when
 you like, in the middle of a question too: it is there when you come back, with
 what you entered. Looking at a question without touching it counts for nothing.
 
+When you miss the first question on a new skill, or miss a skill twice in a row,
+something short to read comes first: its key idea or an example. It asks nothing
+and is not recorded, and the next question is on that skill. **Skip** goes
+straight to another question. A skill has one such piece in a sitting. Under each
+explanation a line counts today's questions and how many you had right.
+
 **Off**, as it is on the computer: **Start** offers a set of 2 to 20 minutes.
 **Next** brings its next question. After the last one, press **Finish**. You see
 how the set went and which questions to look at again, and can begin another.

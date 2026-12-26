@@ -309,6 +309,7 @@ test('the first page of a new learner leads into it', async ({ page, appUrl }) =
   await expect(notice(page)).not.toContainText(nextText.news);
   await button(page, `${nextText.start} ${nextText.startHolds}`).click();
   await question(page);
+  await expect(notice(page), 'no program was added for who is new').not.toContainText(programNames.bc);
   expect(await own(page, 'set_start')).toHaveLength(0);
   // What nobody has touched is still there, and is not the first page again.
   await page.goto(address(appUrl, 'phone'));
@@ -424,20 +425,22 @@ test('the first set of a new learner, and the first question of Next up, are of 
 
 test('what Start has loaded is there at the tap, drawing and all', async ({ page, appUrl }) => {
   await page.setViewportSize({ width: 412, height: 915 });
-  await device(page, { files: [], kept: timed('bc-u6-ftc-evaluate') });
-  let drawings = 0, shut = false;
-  await page.route('**/trainer/figures/**', async route => {
-    drawings++;
-    if (!shut) await route.fallback();
+  // Its questions without a drawing have been asked.
+  const asked = history().replace(/x-old-3(\d)1/g, (_, k: string) => `x-fxtrainer-03${Number(k) * 2 + 1}`).replace(/bc-u3-chain/g, 'bc-u6-ftc-evaluate');
+  await device(page, { files: [[`trainer/seen/${OTHER}.jsonl`, asked]], kept: timed('bc-u6-ftc-evaluate') });
+  // A drawing is loaded with an image of its own, before the page has one.
+  await page.addInitScript(() => {
+    const { Image } = window;
+    window.Image = class extends Image { constructor() { super(); sessionStorage.setItem('e2e:drawings', String(Number(sessionStorage.getItem('e2e:drawings')) + 1)); } };
   });
+  const drawings = () => page.evaluate(() => Number(sessionStorage.getItem('e2e:drawings')));
   await page.goto(address(appUrl, 'phone'));
-  await expect.poll(() => drawings, 'its drawing is loaded ahead').toBeGreaterThan(0);
+  await expect.poll(drawings, 'its drawing is loaded ahead').toBe(1);
   await page.waitForTimeout(SETTLED);
-  // From now on no drawing arrives. The one that is there already is not asked for again.
-  shut = true;
   await button(page, /^Start 5 minutes: /).click();
-  await expect(page.locator('.TrainerQuestion img, .TrainerQuestion .PlanFigure__image').first()).toBeVisible({ timeout: 1500 });
+  await expect(page.locator('.TrainerQuestion .PlanFigure__image').first()).toBeVisible();
   await expect(entry(page)).toBeVisible();
+  expect(await drawings(), 'and not asked for again').toBe(1);
 });
 
 test('Start counts what is chosen, and another set at the end of one is of what is chosen by then', async ({ page, appUrl }) => {

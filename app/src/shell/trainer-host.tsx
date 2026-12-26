@@ -439,8 +439,9 @@ function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
     setVersion(value => value + 1);
     toTitle();
   }}>{fill(startText.arrived, { names: inWords(arrived) })}</Notice> : null;
-  // Beside whatever else is said: the next set already draws on the added program. The first page asks about it itself.
-  const added = !fresh && isEverything(choice) && addedUnasked(state, index, log.lines())
+  // Beside whatever else is said: the next set already draws on the added program. The first page asks about it itself, and
+  // nothing was added for who has just come from there to a first question.
+  const added = !isNew(log.lines(), state) && isEverything(choice) && addedUnasked(state, index, log.lines())
     ? <Notice icon="check" action={startText.addedOff} onAction={() => go(turnOffAdded)}>{fill(startText.added, { program: programNames[ADDED_PROGRAM] })}</Notice> : null;
   const notice = failed ? <Notice action={failed === 'lengthFailed' ? undefined : trainerText.tryAgain} onAction={() => again.current()}>{startText[failed]}</Notice>
     : <>
