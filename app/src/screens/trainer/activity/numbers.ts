@@ -1,6 +1,6 @@
 // The numbers of Progress and of a skill's page: what is counted, and what may be said about it (ADR 0010, C48).
 // Everything here comes from the two periods of `periodsOf`, so every number on the page is about the same weeks.
-import type { Difficulty, Program, TrainerIndex } from '../../../trainer/types';
+import type { Band, Difficulty, Program, TrainerIndex } from '../../../trainer/types';
 import { daysBetween, midnight, shiftDay } from '../skills/days';
 import type { Answered, History } from '../skills/history';
 
@@ -27,12 +27,14 @@ export interface Periods { before: number | null; now: number; days: number }
 export interface Change { verdict: 'more' | 'fewer' | 'same' | 'few'; now: number; before: number }
 export interface Middle { ms: number | null; total: number }
 export interface Pair<T> { now: T; before: T }
-export interface SkillNumbers { skill: string; count: Count; change: Change; time: Middle; level: Difficulty | null }
+export interface SkillNumbers { skill: string; count: Count; time: Middle; level: Difficulty | null }
 export interface Numbers {
   periods: Periods;
   /** Questions seen for the first time, by level. */
   levels: ({ d: Difficulty } & Pair<Count>)[];
   total: Pair<Count>;
+  /** Answers of the later period to questions that were seen before. */
+  again: number;
   change: Change;
   times: ({ program: Program } & Pair<Middle>)[];
   /** Skills that take longer than the test gives, the furthest over it first. */
@@ -54,6 +56,7 @@ export function periodsOf(first: number, now: number, longer: boolean): Periods 
 }
 
 export const shareOf = ({ right, total }: Count): number | null => total < FEW ? null : right / total;
+export const inSeconds = (ms: number): number => Math.round(ms / 1000);
 export const percent = (share: number): number => Math.round(share * 100);
 const countOf = (answers: readonly Answered[]): Count => ({ right: answers.filter(({ ok }) => ok).length, total: answers.length });
 
@@ -121,7 +124,7 @@ export function numbersOf(history: History, index: TrainerIndex, inside: (skill:
   const programs = new Map(index.skills.map(({ id, program }) => [id, program]));
   const all = history.answers.filter(({ skill }) => inside(skill)), counted = all.filter(({ answer, counts }) => answer && counts);
   if (!counted.length) return null;
-  const longer = [...history.before.keys()].some(inside);
+  const longer = [...history.older].some(inside);
   const periods = periodsOf(counted[0].t, now, longer), start = periods.before ?? periods.now;
   const split = (answers: readonly Answered[]): Pair<Answered[]> => ({
     now: answers.filter(({ t }) => t >= periods.now), before: answers.filter(({ t }) => t >= start && t < periods.now),
@@ -141,17 +144,19 @@ export function numbersOf(history: History, index: TrainerIndex, inside: (skill:
   const skills = index.skills.filter(({ id }) => asked.has(id)).map(({ id: skill }): SkillNumbers => {
     const answers = bySkill.get(skill) ?? [];
     const most = LEVELS.map(d => ({ d, total: answers.filter(answer => answer.d === d).length })).reduce((a, b) => b.total >= a.total && b.total ? b : a);
-    return { skill, count: countOf(answers), change: changeOf(split(answers), programs), time: middleOf(answers), level: most.total ? most.d : null };
+    return { skill, count: countOf(answers), time: middleOf(answers), level: most.total ? most.d : null };
   });
   return {
     periods, skills,
     levels: LEVELS.map(d => ({ d, ...both(split(byLevel.get(d) ?? []), countOf) })),
     total: both(halves, countOf),
+    again: counted.filter(({ first, t }) => !first && t >= periods.now).length,
     change: changeOf(halves, programs),
     times: [...new Set(index.skills.map(({ program }) => program))].filter(program => byProgram.has(program)).map(program => ({ program, ...both(split(byProgram.get(program)!), middleOf) })),
     slow: skills.flatMap(({ skill, time: { ms, total } }) => {
       const seconds = TEST_SECONDS[programs.get(skill)!];
-      return ms !== null && ms > seconds * 1000 ? [{ skill, ms, total, seconds }] : [];
+      // By the whole seconds that the page shows: 71.4 against 71 would read "71 seconds, not 71".
+      return ms !== null && inSeconds(ms) > seconds ? [{ skill, ms, total, seconds }] : [];
     }).sort((a, b) => b.ms / b.seconds - a.ms / a.seconds),
     kept: both(split(afterBreak(all, history.before)), countOf),
   };
@@ -159,16 +164,16 @@ export function numbersOf(history: History, index: TrainerIndex, inside: (skill:
 
 // ---- The table ----------------------------------------------------------------------------------------------------
 
-export type Column = 'share' | 'change' | 'answers' | 'time' | 'level';
-export interface Row extends SkillNumbers { answers: number }
+export type Column = 'share' | 'strength' | 'answers' | 'time' | 'level';
+export interface Row extends SkillNumbers { answers: number; band: Band; strength: number }
 
-const change = ({ change: { verdict, now, before } }: Row): number | null => verdict === 'few' ? null : now - before;
 /** What a column sorts by. Null where there is too little to give a number. */
 export const VALUES: Record<Column, (row: Row) => number | null> = {
-  share: ({ count }) => shareOf(count), change, answers: ({ answers }) => answers, time: ({ time }) => time.ms, level: ({ level }) => level && LEVELS.indexOf(level),
+  share: ({ count }) => shareOf(count), strength: ({ band, strength }) => band === 'new' ? null : strength,
+  answers: ({ answers }) => answers, time: ({ time }) => time.ms, level: ({ level }) => level && LEVELS.indexOf(level),
 };
 /** The order a column has at first: what may need work is on top. */
-export const FIRST_UP: Record<Column, boolean> = { share: true, change: true, answers: false, time: false, level: true };
+export const FIRST_UP: Record<Column, boolean> = { share: true, strength: true, answers: false, time: false, level: true };
 
 /** Sorts by a column. A skill without a number there comes last either way, and equal ones keep the order they had. */
 export function sortRows(rows: readonly Row[], column: Column, up: boolean): Row[] {

@@ -9,7 +9,7 @@ afterEach(() => { if (home === undefined) delete process.env.TZ; else process.en
 
 const at = (iso: string) => Date.parse(iso);
 const answer = (iso: string, ms = 60_000, more: Partial<Answered> = {}) => ({ id: iso, t: at(iso), skill: 's', d: 'm', ok: true, answer: { ms } as AnswerEvent, voided: false, repeated: false, counts: true, first: true, ...more }) as Answered;
-const weeks = (answers: Answered[], now: string, sheets: { t: number; ms: number }[] = []) => activityWeeks({ answers, sheets, sets: new Map(), before: new Map() }, at(now));
+const weeks = (answers: Answered[], now: string, sheets: { t: number; ms: number }[] = []) => activityWeeks({ answers, sheets, sets: new Map(), before: new Map(), older: new Set() }, at(now));
 
 describe('the days', () => {
   it.each([['UTC', 'Sat 19 Dec'], ['America/Los_Angeles', 'Sat 19 Dec'], ['Asia/Seoul', 'Sun 20 Dec']])('puts an answer on the day of the learner in %s', (zone, name) => {

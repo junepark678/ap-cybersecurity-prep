@@ -30,6 +30,8 @@ export interface History {
   sets: Map<string, SetPlan>;
   /** Of a history read from a day on: when the skills asked since were last asked before it, resets and withdrawn questions apart. */
   before: Map<string, number>;
+  /** All skills that were asked before that day, by the same rule. */
+  older: Set<string>;
 }
 
 export function isVoid({ voids }: TrainerIndex, item: string, rev: number): boolean {
@@ -61,7 +63,7 @@ function field(raw: string, name: keyof typeof MARKS): string {
  */
 export function readHistory(lines: readonly Line[], index: TrainerIndex, about = '', since = 0): History {
   const known = new Set(index.skills.map(({ id }) => id));
-  const history: History = { answers: [], sheets: [], sets: new Map(), before: new Map() };
+  const history: History = { answers: [], sheets: [], sets: new Map(), before: new Map(), older: new Set() };
   const resets = new Map<string, number>();
   const records: [Line, TrainerEvent][] = [];
   const old: Line[] = [];
@@ -82,7 +84,7 @@ export function readHistory(lines: readonly Line[], index: TrainerIndex, about =
   const shown = new Map<string, string>();
   if (old.length) {
     const wanted = new Set<string>(), going = new Set<string>(), skills = new Set<string>(), withdrawn = new Set(index.voids.map(({ id }) => id));
-    const begun = new Set<string>();
+    const begun = new Set<string>(), settled = new Set<string>();
     for (const [, record] of records) {
       if (record.type !== 'answer') continue;
       wanted.add(record.item);
@@ -98,13 +100,14 @@ export function readHistory(lines: readonly Line[], index: TrainerIndex, about =
         if (going.has(set)) shown.set(item, `${shown.get(item) ?? ''} ${set}`);
         else if (!shown.has(item)) shown.set(item, '');
       }
-      // Once each skill asked since has its earlier day, no other one matters.
-      if (!skills.size) continue;
+      // The latest answer to a skill says all there is to know. Its other questions are met again and again.
+      if (settled.has(item)) continue;
       const skill = field(raw, 'skill');
-      if (!history.before.has(skill) && known.has(skill) && !covers('all', line) && !covers(skill, line)
+      if (history.older.has(skill) || !known.has(skill)) settled.add(item);
+      else if (!covers('all', line) && !covers(skill, line)
         && !(withdrawn.has(item) && isVoid(index, item, (JSON.parse(raw) as AnswerEvent).rev))) {
-        history.before.set(skill, line.t);
-        skills.delete(skill);
+        history.older.add(skill);
+        if (skills.has(skill)) history.before.set(skill, line.t);
       }
     }
   }

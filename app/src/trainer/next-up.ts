@@ -306,11 +306,21 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
   }
   const give = ({ kind, given, ok }: NonNullable<Extract<Cover, { kind: 'question' }>['answer']>) =>
     given === null ? engine.dontKnow(kind) : engine.check({ kind, given, ok });
-  const answer = (what: NonNullable<Extract<Cover, { kind: 'question' }>['answer']>): Promise<void> => queued(async () => {
-    if (cover?.kind === 'feedback' || (cover && cover.answer)) return;
-    if (await begin()) await give(what);
-    else change(cover as Extract<Cover, { kind: 'question' }>, { answer: what });
-  });
+  /** The question on screen, which an answer is meant for. */
+  const asked = (): string | null => {
+    const now = shown();
+    return now.phase === 'question' ? `${now.pick.item} ${now.pick.rev}` : null;
+  };
+  const answer = (what: NonNullable<Extract<Cover, { kind: 'question' }>['answer']>): Promise<void> => {
+    const of = asked();
+    return queued(async () => {
+      if (cover?.kind === 'feedback' || (cover && cover.answer)) return;
+      // Back after a night, another question may have taken its place while Check was pressed. It gets no answer of the old one.
+      if (asked() !== of) return;
+      if (await begin()) await give(what);
+      else change(cover as Extract<Cover, { kind: 'question' }>, { answer: what });
+    });
+  };
 
   /** Whether that set is one that Next up goes on with. Start and Next up begin those of this mode, and nothing else does (`choice.ts`). */
   const ours = (plan: SetPlan): boolean => plan.mode === 'quick';
@@ -355,6 +365,16 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
   function turned() {
     const now = running();
     if (now?.phase === 'question' && !now.text && !same(now.plan, choice)) propose(begins(doneIn(now.plan)));
+  }
+
+  /** The set that was running as `now` comes back into view. */
+  async function back(now: ReturnType<typeof running>): Promise<void> {
+    await engine.setHidden(false);
+    // It was away for so long that its set is over. The question it left stays.
+    if (!now || running()) return;
+    // What was entered goes with its question, and never to another one.
+    if (now.phase === 'question' && askable(now.pick)) propose(begins([], now.pick), now.text);
+    else propose(begins([]));
   }
 
   /** From the answer on screen to that question. */
@@ -422,14 +442,7 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
       }
       if (cover || hidden) return engine.setHidden(hidden);
       const now = running();
-      await queued(() => holding(async () => {
-        await engine.setHidden(false);
-        // It was away for so long that its set is over. The question it left stays.
-        if (!now || running()) return;
-        // What was entered goes with its question, and never to another one.
-        if (now.phase === 'question' && askable(now.pick)) propose(begins([], now.pick), now.text);
-        else propose(begins([]));
-      }));
+      await queued(() => holding(() => back(now)));
     },
     ahead(wanted) {
       if (wanted) return engine.ahead(wanted);
@@ -459,8 +472,15 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
           // Back to the choice of the set that is still open under it.
           if (now && ours(now.plan) && same(now.plan, choice)) {
             note.write(null);
-            void engine.setHidden(away);
-            return set(null);
+            if (away) {
+              void engine.setHidden(true);
+              return set(null);
+            }
+            // The set may have been left for so long that coming back to it ends it: then its question stays, as when the app comes back.
+            return holding(async () => {
+              cover = null;
+              await back(now);
+            });
           }
           return propose(begins(now ? doneIn(now.plan) : []));
         }

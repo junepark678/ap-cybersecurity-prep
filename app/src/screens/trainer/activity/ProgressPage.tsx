@@ -14,15 +14,14 @@ import { hasQuestions } from '../skills/model';
 import { ProgramFilter } from '../skills/ProgramFilter';
 import { inView } from '../skills/view';
 import { Days, Export } from './Days';
-import { changeWords, countWords, inSeconds, Levels, Mistakes, periodWords, Time, useTraps } from './Parts';
-import { numbersOf, type Numbers } from './numbers';
+import { changeWords, countWords, Levels, Mistakes, periodWords, Times, useTraps } from './Parts';
+import { inSeconds, numbersOf, type Numbers } from './numbers';
 import { SkillTable, type TableView } from './SkillTable';
 import './Numbers.css';
 
 const FILTER_GROUP = 'trainer-progress-program';
 const WEAK = 4;
 const SLOW = 3;
-const MISTAKES = 3;
 
 /** How the page was left: from which skill's row, if any, scrolled how far, and how the table stood. */
 export interface PageLeft { skill: string | null; scroll: number; view: TableView }
@@ -48,7 +47,7 @@ export interface ProgressPageProps {
   onExport?: () => void;
 }
 
-/** The learner's numbers: better or not, what is weak, how long a question takes, which mistakes come back; then every skill and the days. */
+/** The learner's numbers: better or not, what is weak, how long a question takes, which mistakes were made more than once; then every skill and the days. */
 export function ProgressPage({ state, index, history, now, program, left, notice, pack, onProgram, onLeave, onSkill, onPractise, onSheet, onStart, onSettings, onExport }: ProgressPageProps) {
   const body = useRef<HTMLDivElement>(null), view = useRef(left.view);
   const page = () => body.current?.closest('.TrainerPage');
@@ -68,7 +67,10 @@ export function ProgressPage({ state, index, history, now, program, left, notice
   const today = midnight(now);
   const numbers = useMemo(() => numbersOf(history, index, inside, today), [history, index, name, today]);
   const traps = useTraps(history.answers, name, ({ skill }) => inside(skill), index, pack);
-  const rows = useMemo(() => numbers?.skills.map(skill => ({ ...skill, answers: state.skills.get(skill.skill)!.n })) ?? [], [numbers, state]);
+  const rows = useMemo(() => numbers?.skills.map(skill => {
+    const { n: answers, band, strength } = state.skills.get(skill.skill)!;
+    return { ...skill, answers, band, strength };
+  }) ?? [], [numbers, state]);
 
   const mine = index.skills.filter(({ id }) => inside(id)).map(skill => ({ ...skill, ...state.skills.get(skill.id)! }));
   const weak = mine.filter(({ band, misses }) => misses && (band === 'shaky' || band === 'building')).sort((a, b) => a.strength - b.strength).slice(0, WEAK);
@@ -99,7 +101,7 @@ export function ProgressPage({ state, index, history, now, program, left, notice
       {numbers ? <>
         <section class="Numbers__time" aria-labelledby="numbers-time">
           <h2 id="numbers-time">{numbersText.time}</h2>
-          {numbers.times.map(time => <Time key={time.program} {...time} name={on.length > 1 ? programNames[time.program] : null} />)}
+          <Times times={numbers.times} name={of => on.length > 1 ? programNames[of] : null} />
           {numbers.times.some(({ now: { ms } }) => ms !== null) ? <p class="Quiet">{numbersText.timeAbout}</p> : null}
           {numbers.slow.length ? <>
             <p>{numbersText.slow}</p>
@@ -111,7 +113,7 @@ export function ProgressPage({ state, index, history, now, program, left, notice
         </section>
         <section class="Numbers__mistakes" aria-labelledby="numbers-mistakes">
           <h2 id="numbers-mistakes">{numbersText.mistakes}</h2>
-          <Mistakes result={traps} most={MISTAKES} index={index} now={now} onSheet={onSheet && (skill => { leave(null); onSheet(skill); })} />
+          <Mistakes result={traps} index={index} now={now} onSheet={onSheet && (skill => { leave(null); onSheet(skill); })} />
         </section>
         <section class="Numbers__kept" aria-labelledby="numbers-kept">
           <h2 id="numbers-kept">{numbersText.kept}</h2>

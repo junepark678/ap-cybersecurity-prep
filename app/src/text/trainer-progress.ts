@@ -14,15 +14,18 @@ export const numbersText = {
 
   // Better or not.
   more: 'You get more right than before',
-  same: 'You get about as many right as before',
+  same: 'No clear change from before',
   fewer: 'You get fewer right than before',
   few: 'Too few answers to tell yet',
   like: 'With questions of the same skills and levels, {now}% are right now. Before, it was {before}%.',
-  likeSkill: 'With questions of the same level, {now}% are right now. Before, it was {before}%.',
-  fewHelp: 'You have answered {now} new questions now and {before} before. A change shows after about 100 in each period, a large one sooner.',
+  answered: 'New questions answered: {now} now and {before} before.',
+  fewHelp: 'A change shows after about 100 new questions in Now and in Before. A big change shows sooner.',
+  // The questions at the levels that fit the learner run out before the rest do.
+  fewNew: 'Most questions you get now are ones you have seen before, so there is little new to compare.',
   firstDay: 'From tomorrow on, your latest answers are set against the ones before them.',
-  periods: 'Now is since {now}. Before is {from} to {to}. Only questions that were new to you are counted.',
-  periodsOneDay: 'Now is since {now}. Before is {from}. Only questions that were new to you are counted.',
+  periods: 'Now is {now}. Before is {before}. Only questions that were new to you are counted.',
+  since: 'since {day}',
+  range: '{from} to {to}',
   period: 'Only questions that were new to you are counted.',
 
   // Still weak.
@@ -36,18 +39,17 @@ export const numbersText = {
   // Time.
   time: 'Time for a question',
   seconds: '{seconds} seconds',
-  gives: 'The test gives about {seconds}.',
-  timeBefore: 'Before, it was {seconds}.',
+  gives: 'The test gives about {seconds} seconds.',
+  timeBefore: 'Before, you took {seconds} seconds.',
   timeFew: 'Too few answers to tell.',
   slow: 'These take longer than the test gives:',
   slowRow: '{seconds} seconds, not {gives}',
   timeAbout: 'Half of your answers were faster than this and half slower.',
 
   // Mistakes.
-  mistakes: 'Mistakes that come back',
-  mistake: 'The mistake you make most',
+  mistakes: 'Mistakes you made more than once',
   mistakesLooking: 'Looking at your wrong answers…',
-  mistakesNone: 'No mistake stands out in the last 8 weeks.',
+  mistakesNone: 'No mistake twice in the last 8 weeks.',
   mistakesFailed: 'Some questions could not be opened, so a mistake may be missing here.',
   fell: 'You made it {fell} of the {chances} times it could happen, last on {day}.',
   fellRecent: 'You made it {fell} of the {chances} times it could happen, last {day}.',
@@ -60,13 +62,10 @@ export const numbersText = {
 
   // Every skill.
   skills: 'Every skill',
-  skillsAbout: 'From questions that were new to you in the last 8 weeks. “Answers” are all that ever counted.',
+  skillsAbout: 'From questions that were new to you in the last 8 weeks. “All answers” counts every answer, old ones too.',
   sortBy: 'Sort by',
   skill: 'Skill',
-  columns: { share: 'Right', change: 'Change', answers: 'Answers', time: 'Time', level: 'Level' },
-  up: 'Up {points} points',
-  down: 'Down {points} points',
-  about: 'About the same',
+  columns: { share: 'Right', strength: 'Strength', answers: 'All answers', time: 'Time', level: 'Level' },
   tooFew: 'Too few to tell',
   noneNew: 'None new',
   missing: 'None',

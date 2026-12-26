@@ -9,6 +9,7 @@ import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { chooseText } from '../src/text/trainer-choose.ts';
 import { goalsText } from '../src/text/trainer-goals.ts';
 import { nextText } from '../src/text/trainer-next.ts';
+import { numbersText } from '../src/text/trainer-progress.ts';
 import { setText } from '../src/text/trainer-set.ts';
 import { sheetText } from '../src/text/trainer-sheets.ts';
 import { skillsText } from '../src/text/trainer-skills.ts';
@@ -309,11 +310,13 @@ test('the first page of a new learner leads into it', async ({ page, appUrl }) =
   await expect(notice(page)).not.toContainText(nextText.news);
   await button(page, `${nextText.start} ${nextText.startHolds}`).click();
   await question(page);
+  await expect(title(page), 'whoever pressed Start hears what came').toBeFocused();
   await expect(notice(page), 'no program was added for who is new').not.toContainText(programNames.bc);
   expect(await own(page, 'set_start')).toHaveLength(0);
   // What nobody has touched is still there, and is not the first page again.
   await page.goto(address(appUrl, 'phone'));
   await question(page);
+  await expect(title(page), 'nobody asked for this one').not.toBeFocused();
   await enter(page);
   await check(page);
   await page.goto(address(appUrl, 'phone'));
@@ -591,15 +594,34 @@ test('a set of one skill keeps its end and its summary, and that leads back', as
   await expect(notice(page)).not.toContainText('is still open.');
 });
 
+test('a set of several skills that was left open is named by their number', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page);
+  await page.goto(address(appUrl, 'phone'));
+  await question(page);
+  await way(page, trainerText.progress).click();
+  const practise = page.getByRole('button', { name: new RegExp(`^${fill(numbersText.practise, { count: '\\d+' })}$`) });
+  const count = Number((await practise.innerText()).match(/\d+/)![0]);
+  await practise.click();
+  await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
+  await button(page, setText.leave).click();
+  await way(page, trainerText.start).click();
+  await question(page);
+  await expect(notice(page)).toContainText(fill(nextText.other.skills, { count }));
+});
+
 test('a question that waited while its skill was practised elsewhere begins a set of its own', async ({ page, appUrl }) => {
   await page.setViewportSize({ width: 412, height: 915 });
   await device(page, { files: [], kept: about('cy-1-1') });
   await page.goto(address(appUrl, 'phone'));
   await button(page, `${nextText.start} ${nextText.startHolds}`).click();
-  const { skill, words } = await question(page);
+  const { skill } = await question(page);
   await way(page, trainerText.skills).click();
   await page.getByRole('button', { name: new RegExp(skill) }).first().click();
   await button(page, skillsText.practise).click();
+  await expect(title(page)).toHaveText(fill(setText.question, { n: 1 }));
+  // Often the one that waited, and sometimes another: the id of the set decides.
+  const { words } = await question(page);
   await miss(page);
   await button(page, setText.leave).click();
   await way(page, trainerText.start).click();

@@ -244,6 +244,36 @@ describe('an interruption', () => {
     expect(of('answer')).toEqual([]);
   });
 
+  it('drops an answer that was pressed on the old question while another one took its place', async () => {
+    const { open, wait, log, of } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    await sets.type('a');
+    const { pick: { item, rev } } = at(sets, 'question');
+    await log.append({ type: 'flag', item, rev, reason: 'unclear', on: true });
+    await sets.setHidden(true);
+    wait(13 * HOUR);
+    const back = sets.setHidden(false);
+    expect(at(sets, 'question').pick.item, 'still on screen while its set ends').toBe(item);
+    await Promise.all([back, sets.check(right)]);
+    const next = at(sets, 'question');
+    expect(next.pick.item).not.toBe(item);
+    expect(next.text).toBe('');
+    expect(of('answer')).toEqual([]);
+    await sets.check(wrong);
+    expect(of('answer')).toMatchObject([{ item: next.pick.item, given: 'b' }]);
+  });
+
+  it.each([['the same version', 0, 'c'], ['a newer version', 1, '']])('comes back after a restart with what was entered for it: %s of the question', async (_, newer, text) => {
+    const { open, index, wait } = device();
+    const { nextUp } = await open(), { sets } = nextUp;
+    await sets.type('c');
+    const { pick: { item, rev, skill } } = at(sets, 'question');
+    await sets.setHidden(true);
+    index.pools[skill].find(({ id }) => id === item)!.rev += newer;
+    wait(HOUR);
+    expect(at((await open()).nextUp.sets, 'question')).toMatchObject({ text, pick: { item, rev: rev + newer } });
+  });
+
   it('holds an answer that cannot be saved until a retry does', async () => {
     const { open, log, of } = device();
     const { nextUp } = await open(), { sets } = nextUp;
@@ -342,6 +372,35 @@ describe('the choice', () => {
     expect(at(cold.sets, 'question')).toMatchObject({ pick, text: 'a' });
     expect((await go(cold))!.skill).toBeDefined();
     expect(at(cold.sets, 'question').plan.skills).toEqual([]);
+  });
+});
+
+describe('a choice that goes back to the set under the question, after a night', () => {
+  it('has a question on screen and saves its answer, and never shows the end of that set', async () => {
+    const { start, of, wait } = device();
+    const { engine, nextUp } = start(), { sets } = nextUp;
+    // Begun with Start, and left at its second question.
+    expect(await engine.start(all)).toBe(true);
+    await engine.check(right);
+    await engine.next();
+    const { plan: old } = at(engine, 'question');
+    await engine.setHidden(true);
+    await nextUp.open(reading);
+    await sets.setHidden(false);
+    expect(at(sets, 'question').plan.program).toBe('sat-rw');
+    await sets.setHidden(true);
+    wait(13 * HOUR);
+    await sets.setHidden(false);
+    await nextUp.open(all);
+    // What the plain controller still has to do settles first.
+    await engine.retry();
+    const { plan, pick } = at(sets, 'question');
+    expect(plan.set).not.toBe(old.set);
+    await sets.check(right);
+    expect(at(sets, 'checked')).toMatchObject({ saved: 'saved', pick });
+    expect(of('set_end')).toMatchObject([{ set: old.set, reason: 'left' }]);
+    expect(of('answer').slice(-1)).toMatchObject([{ set: plan.set, n: 1, item: pick.item }]);
+    expect(of('set_start').map(({ set }) => set)).toEqual([old.set, plan.set]);
   });
 });
 

@@ -44,6 +44,8 @@ export interface NextUpPageProps {
 
 const otherWords = ({ plan }: OpenSet, index: TrainerIndex): string => plan.mode === 'focus' ? nextText.other.focus
   : plan.mode === 'placement' ? nextText.other.placement
+  // "Practise these 4" on Progress: no one skill names it.
+  : plan.skills.length > 1 ? fill(nextText.other.skills, { count: plan.skills.length })
   : fill(nextText.other.skill, { skill: index.skills.find(({ id }) => id === plan.skills[0])?.title ?? '' });
 
 /** Start with Next up on: the next question itself, and after each answer the one after it. */
