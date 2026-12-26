@@ -186,7 +186,8 @@ export function releaseSteps(ctx) {
     await side.go('Skills');
     return side.page(async () => {
       await wait(1000);
-      return [...document.querySelectorAll('.TrainerList li')].filter(shown).map(row => row.innerText.replace(/\s+/g, ' ').trim());
+      // By their text, not their layout, which differs between the two screens.
+      return [...document.querySelectorAll('.TrainerList li')].filter(shown).map(row => row.textContent.replace(/\s+/g, ' ').trim());
     });
   }
   /** The page of days and numbers, Activity or Progress by build: its whole text, whatever the width of the screen shows of it. */
@@ -202,10 +203,10 @@ export function releaseSteps(ctx) {
       };
       // Parts of it wait for questions to load.
       let text = '';
-      for (let again = 0; again < 30; again += 1) {
+      for (let again = 0, same = 0; again < 30 && same < 2; again += 1) {
         await wait(700);
         const now = read();
-        if (now && now === text) break;
+        same = now && now === text ? same + 1 : 0;
         text = now;
       }
       find(/^Back$/)?.click();
