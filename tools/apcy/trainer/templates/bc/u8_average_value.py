@@ -645,6 +645,72 @@ def _s08(q, found) -> Fraction:
     return _exact(mpmath.diff(mean, x))
 
 
+def _drawn_average(q, a: int, b: int, name: str = "f") -> Fraction:
+    points = drawn_curve(SKILL, q, name)
+    area = 0.0
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        low, high = max(x0, a), min(x1, b)
+        if high > low:
+            middle = (low + high) / 2
+            area += (high - low) * (y0 + (middle - x0) * (y1 - y0) / (x1 - x0))
+    return Fraction(round(area / (b - a), 2)).limit_denominator(100)
+
+
+def _s09(q, found) -> Fraction:
+    return _drawn_average(q, int(found[3]), int(found[4]))
+
+
+def _s10(q, found) -> str:
+    average = _drawn_average(q, int(found[3]), int(found[4]))
+    lines = {
+        identifier: int(re.fullmatch(r"\\\(y = (\d+)\\\)", plain_text(content))[1])
+        for identifier, content in q.options.items()
+    }
+    (identifier,) = [i for i, height in lines.items() if height == average]
+    return identifier
+
+
+def _s11(q, found) -> str:
+    a, b = int(found[1]), int(found[2])
+    averages = {}
+    for identifier, content in q.options.items():
+        f = function(re.fullmatch(r"\\\(y = (.+)\\\)", plain_text(content))[1])
+        averages[identifier] = mpmath.quad(f, [a, b]) / (b - a)
+    return max(averages, key=averages.get)
+
+
+def _s12(q, found) -> Fraction:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    amount = {int(row[0]): int(row[1]) for row in table["rows"]}
+    a, b = int(found[1]), int(found[2])
+    return Fraction(amount[b] - amount[a], b - a)
+
+
+def _s15(q, found) -> str:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    integrals = {int(re.search(r", (\d+)\]", row[0])[1]): int(row[1]) for row in table["rows"]}
+    stretch, a, b = int(found[1]), int(found[2]), int(found[3])
+    if a:
+        raise ValueError("the integrals start at 0")
+    truth = Fraction(integrals[stretch * b], stretch * (b - a))
+    (identifier,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if plain_text(content) == rf"\({truth}\)"
+    ]
+    return identifier
+
+
+def _s16(q, found) -> Fraction:
+    period, again, whole, one, short, part, end = (int(found[i]) for i in range(1, 8))
+    if not period == again == whole:
+        raise ValueError("the integral is not over one period")
+    periods, rest = divmod(end, period)
+    if rest != short:
+        raise ValueError("the rest of the interval is not the integral given")
+    return Fraction(periods * one + part, end)
+
+
 CHECKS = {
     "s02": asked(
         r"A continuous function \(f\) satisfies \(\int_{§}^{§} f(x)\,dx = §\). What is the "
@@ -673,5 +739,36 @@ CHECKS = {
         r"A function \(f\) is continuous, and \(A(x)\) is its average value on \([0, x]\) for "
         r"\(x > 0\). Given \(f(§) = §\) and \(A(§) = §\), what is \(A'(§)\)?",
         check=_s08,
+    ),
+    "s09": asked(
+        r"The graph of \(f\) is shown for \(§ \le x \le §\). It is one full period of a "
+        r"cosine curve. What is the average value of \(f\) on \([§, §]\)?",
+        check=_s09,
+    ),
+    "s10": asked(
+        r"The graph of \(f\) is shown for \(§ \le x \le §\). Which level line is at the "
+        r"height of the average value of \(f\) on \([§, §]\)?",
+        check=_s10,
+    ),
+    "s11": asked(
+        r"Which of these functions has the greatest average value on \([§, §]\)?",
+        check=_s11,
+    ),
+    "s12": asked(
+        r"Water flows into a tank at the rate \(R(t)\), and none flows out. The table shows "
+        r"the amount \(W(t)\) in the tank and the rate. What is the average value of \(R\), "
+        r"in liters per minute, over \(§ \le t \le §\)? Give the exact value.",
+        check=_s12,
+    ),
+    "s15": asked(
+        r"The function \(f\) is continuous, and the table gives two of its integrals.",
+        r"What is the average value of \(g(x) = f(§x)\) on \([§, §]\)?",
+        check=_s15,
+    ),
+    "s16": asked(
+        r"The function \(f\) is continuous and has period §, so \(f(x + §) = f(x)\) for every "
+        r"\(x\). Also \(\int_{0}^{§} f(x)\,dx = §\) and \(\int_{0}^{§} f(x)\,dx = §\). What "
+        r"is the average value of \(f\) on \([0, §]\)?",
+        check=_s16,
     ),
 }

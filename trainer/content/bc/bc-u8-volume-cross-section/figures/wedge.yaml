@@ -1,0 +1,39 @@
+schema_version: 1
+id: wedge
+kind: function-graph
+grid:
+  step: 1
+title: The base of a solid
+window:
+  x:
+  - 0
+  - 5
+  y:
+  - 0
+  - 5
+curves:
+- id: f
+  data:
+  - - 0
+    - 4
+  - - 2
+    - 4
+  - - 4
+    - 2
+  label:
+    text: y = f(x)
+    x: '1'
+    y: '4.4'
+- id: g
+  style: dashed
+  data:
+  - - 0
+    - 1
+  - - 2
+    - 1
+  - - 4
+    - 2
+  label:
+    text: y = g(x)
+    x: '1'
+    y: '0.5'

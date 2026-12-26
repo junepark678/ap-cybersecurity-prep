@@ -1,0 +1,38 @@
+schema_version: 1
+id: lens
+kind: function-graph
+title: The base of a solid
+window:
+  x:
+  - -1
+  - 6
+  y:
+  - -2
+  - 3
+scale: 50
+grid:
+  step: 1
+curves:
+- id: f
+  expr: sqrt(x)
+  domain:
+  - 0
+  - 6
+  label:
+    text: x = y²
+    x: '1'
+    y: '1.6'
+- id: h
+  expr: -sqrt(x)
+  domain:
+  - 0
+  - 3
+- id: g
+  expr: x-2
+  domain:
+  - 0
+  - 5
+  label:
+    text: x = y + 2
+    x: '3.3'
+    y: '0.5'

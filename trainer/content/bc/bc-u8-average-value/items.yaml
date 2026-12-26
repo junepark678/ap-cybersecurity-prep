@@ -345,3 +345,401 @@ items:
   check:
     kind: machine
     hook: bc.u8_average_value:s08
+- id: bc-u8-average-value-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/wave.svg
+    sha256: 660738e01ed238b0ae472a22ee1e60a3eee31f8755a8fcc32f6c6ab9dc1327c2
+    alt: A cosine-shaped graph that falls from a high point to a low point and rises again.
+    long_description: The graph of f starts at (0, 6), falls to its lowest point (3, 2) and rises to (6, 6), in the shape of one full period of a cosine curve.
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph of \(f\) is shown for \(0 \le x \le 6\). It is one full period of a cosine curve. What is the average value of \(f\) on \([0, 6]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6'
+      trap: other-average
+      feedback: This is the mean of the two end values. The graph spends part of the interval well below them.
+    - value: '24'
+      trap: divide-by-length
+      feedback: This is \(\int_{0}^{6} f(x)\,dx\). Divide by the length of the interval, 6.
+    - value: '2'
+      feedback: This is how far the graph goes above and below its middle level, not the level itself.
+  explanation:
+  - type: paragraph
+    text: Over a full period the parts of a cosine curve above its middle line \(y = 4\) and below it have equal area, so the average is 4.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s09
+- id: bc-u8-average-value-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/levels.svg
+    sha256: f64d22af14a5a1a1bafcd4196171a85b9bb9abaaa6454301f21e3589a133ea8b
+    alt: A graph that rises and then stays level, with three dashed level lines.
+    long_description: The graph of f is drawn through the points (0, 0), (3, 6) and (9, 6), with straight segments. Dashed level lines are drawn at y = 3, y = 4 and y = 5.
+    caption: The graph of f and the lines y = 3, y = 4 and y = 5.
+  - type: paragraph
+    text: The graph of \(f\) is shown for \(0 \le x \le 9\). Which level line is at the height of the average value of \(f\) on \([0, 9]\)?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: \(y = 3\)
+      feedback: This is halfway between the least and greatest values. The graph is above it for most of the interval.
+    - id: b
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: \(y = 4\)
+      feedback: This is the mean of the values at 0, 3 and 9. The long level part counts by its length.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(y = 5\)
+      feedback: The area between the graph and this line is the same below it as above it.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y = 6\)
+      feedback: This is the value \(f\) keeps longest. The rise from 0 pulls the average below it.
+  explanation:
+  - type: paragraph
+    text: The area under the graph is \(9 + 36 = 45\), and \(\frac{45}{9} = 5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s10
+- id: bc-u8-average-value-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Which of these functions has the greatest average value on \([0, 1]\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y = x\)
+      feedback: Its average is \(\frac{1}{2}\), and \(\sqrt{x}\) lies above it.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y = x^{2}\)
+      feedback: Its average is \(\frac{1}{3}\). Below 1, a square is less than the number.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(y = \sqrt{x}\)
+      feedback: On \((0, 1)\) its graph lies above the other three, and its average is \(\frac{2}{3}\).
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(y = x^{3}\)
+      feedback: Between 0 and 1 the highest power is the smallest. Its average is \(\frac{1}{4}\).
+  explanation:
+  - type: paragraph
+    text: For \(0 < x < 1\), \(x^{3} < x^{2} < x < \sqrt{x}\), so \(\sqrt{x}\) has the greatest average.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s11
+- id: bc-u8-average-value-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - \(t\) (minutes)
+    - \(W(t)\) (liters)
+    - \(R(t)\) (liters per minute)
+    rows:
+    - - '0'
+      - '30'
+      - '8'
+    - - '2'
+      - '50'
+      - '12'
+    - - '5'
+      - '85'
+      - '12'
+    - - '10'
+      - '155'
+      - '16'
+  - type: paragraph
+    text: Water flows into a tank at the rate \(R(t)\), and none flows out. The table shows the amount \(W(t)\) in the tank and the rate. What is the average value of \(R\), in liters per minute, over \(0 \le t \le 10\)? Give the exact value.
+  answer:
+    kind: numeric
+    accept:
+    - 25/2
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '12'
+      trap: other-average
+      feedback: This is the mean of the four rates in the table, at times that are unevenly spaced. The amounts give the exact total.
+    - value: 63/5
+      feedback: This comes from a trapezoidal sum of the rates, which only estimates. The two amounts give the exact change.
+    - value: '125'
+      trap: divide-by-length
+      feedback: This is the total inflow. Divide by the 10 minutes.
+  explanation:
+  - type: paragraph
+    text: \(\int_{0}^{10} R(t)\,dt = W(10) - W(0) = 125\) liters, so the average rate is \(\frac{125}{10} = 12.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s12
+- id: bc-u8-average-value-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/steps.svg
+    sha256: 6c4710792ee156bbd80f70ac263744f3be063ac2c909bbdbe32dcf0dce75ba53
+    alt: A graph made of two level pieces with a jump between them.
+    long_description: The graph of f is level at height 1 from x = 0 to a hollow point at (2, 1), then level at height 4 from a filled point at (2, 4) to (4, 4).
+    caption: The graph of f.
+  - type: paragraph
+    text: The graph of \(f\) is shown for \(0 \le x \le 4\). The average value of \(f\) on \([0, 4]\) is \(\frac{5}{2}\), yet \(f(x)\) is never \(\frac{5}{2}\). Which explains why this can happen?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) has no derivative at \(x = 2\), and only a differentiable function reaches its average.
+      feedback: Continuity is enough. \(\left|x - 2\right|\) has no derivative at 2 and still takes its average value.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Half the interval has the value 1 and half the value 4, so the average falls between them.
+      feedback: True, and it says why the average is \(\frac{5}{2}\), not why no \(x\) gives that value. A continuous rise from 1 to 4 would.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: A function with a jump has no integral, so \(\frac{5}{2}\) is not truly its average value.
+      feedback: 'The integral exists: the two rectangles have areas 2 and 8.'
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) jumps at \(x = 2\), so nothing makes it take the values that lie between 1 and 4.
+      feedback: A continuous function takes every value between two of its values. This one is not continuous.
+  explanation:
+  - type: paragraph
+    text: A continuous function on a closed interval takes its average value. \(f\) is not continuous at 2, and it skips from 1 to 4.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-average-value-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous on \([a, b]\). Which argument shows that \(f\) takes its average value somewhere on \([a, b]\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: The Mean Value Theorem gives a \(c\) where \(f(c)\) is the average rate of change of \(f\), which is its average.
+      feedback: |-
+        That theorem is about \(f'(c)\), and the average rate of change of \(f\) is not the average value of \(f\).
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The average is halfway between \(f(a)\) and \(f(b)\), and a continuous \(f\) takes every value between these.
+      feedback: The second part is true and the first is not. For \(x^{2}\) on \([0, 3]\) the average is 3, not \(\frac{9}{2}\).
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The average is between the least and greatest values of \(f\), and a continuous \(f\) takes every value between those.
+      feedback: Both parts hold for every continuous function on \([a, b]\).
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: A continuous \(f\) has a least and a greatest value, and its average is halfway between them, so \(f\) takes it.
+      feedback: The average need not be halfway. For \(x^{2}\) on \([0, 3]\) it is 3, and halfway is \(\frac{9}{2}\).
+  explanation:
+  - type: paragraph
+    text: If \(m \le f \le M\), then the average lies from \(m\) to \(M\). By the Intermediate Value Theorem a continuous \(f\) takes that value.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-average-value-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous, and the table gives two of its integrals.
+  - type: table
+    columns:
+    - Interval \([a, b]\)
+    - \(\int_{a}^{b} f(x)\,dx\)
+    rows:
+    - - \([0, 2]\)
+      - '10'
+    - - \([0, 6]\)
+      - '42'
+  - type: paragraph
+    text: What is the average value of \(g(x) = f(3x)\) on \([0, 2]\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: other-average
+      content:
+      - type: paragraph
+        text: \(5\)
+      feedback: This is the average of \(f\) on \([0, 2]\). As \(x\) runs over \([0, 2]\), \(3x\) runs over \([0, 6]\).
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(7\)
+      feedback: \(\int_{0}^{2} f(3x)\,dx = \frac{1}{3} \cdot 42 = 14\), and \(\frac{14}{2} = 7\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(21\)
+      feedback: This divides by the length 2 and leaves out the factor \(\frac{1}{3}\) from the change of variable.
+    - id: d
+      correct: false
+      trap: divide-by-length
+      content:
+      - type: paragraph
+        text: \(14\)
+      feedback: This is \(\int_{0}^{2} g(x)\,dx\). Divide by the length, 2.
+  explanation:
+  - type: paragraph
+    text: With \(u = 3x\), \(\int_{0}^{2} f(3x)\,dx = \frac{1}{3}\int_{0}^{6} f(u)\,du = 14\). The average over \([0, 2]\) is 7.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s15
+- id: bc-u8-average-value-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous and has period 4, so \(f(x + 4) = f(x)\) for every \(x\). Also \(\int_{0}^{4} f(x)\,dx = 12\) and \(\int_{0}^{1} f(x)\,dx = 6\). What is the average value of \(f\) on \([0, 9]\)?
+  answer:
+    kind: numeric
+    accept:
+    - 10/3
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      trap: other-average
+      feedback: This is the average over one period. \([0, 9]\) holds two periods and one more unit, where \(f\) is larger than usual.
+    - value: 8/3
+      feedback: This counts two periods and leaves out the last unit, from 8 to 9.
+    - value: '30'
+      trap: divide-by-length
+      feedback: This is \(\int_{0}^{9} f(x)\,dx\). Divide by 9.
+  explanation:
+  - type: paragraph
+    text: \(\int_{0}^{9} f = 2 \cdot 12 + \int_{8}^{9} f = 24 + 6 = 30\), since \(f\) on \([8, 9]\) repeats \(f\) on \([0, 1]\). The average is \(\frac{30}{9} = \frac{10}{3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_average_value:s16
