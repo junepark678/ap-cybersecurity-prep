@@ -93,9 +93,9 @@ more:
 - level: medium
   prompt:
   - type: paragraph
-    text: A rod lies on \(0 \le x \le 4\), in metres, and has \(3\sqrt{x}\) kilograms per metre at \(x\). What is \(\lim_{n\to\infty}\sum_{k=1}^{n} 3\sqrt{\frac{4k}{n}}\cdot\frac{4}{n}\)?
+    text: A rod lies on \(0 \le x \le 4\), in meters, and has \(3\sqrt{x}\) kilograms per meter at \(x\). What is \(\lim_{n\to\infty}\sum_{k=1}^{n} 3\sqrt{\frac{4k}{n}}\cdot\frac{4}{n}\)?
   - type: paragraph
-    text: 1. 6 kilograms per metre
+    text: 1. 6 kilograms per meter
   - type: paragraph
     text: 2. 16 kilograms
   - type: paragraph
@@ -105,7 +105,7 @@ more:
   steps:
   - do:
     - type: paragraph
-      text: Each term is a mass per metre times a length \(\frac{4}{n}\), so it is the mass of a short piece, nearly.
+      text: Each term is a mass per meter times a length \(\frac{4}{n}\), so it is the mass of a short piece, nearly.
     why: The units of one term say what the sum adds up.
   - do:
     - type: paragraph
