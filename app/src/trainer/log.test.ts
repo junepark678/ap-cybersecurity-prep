@@ -396,6 +396,23 @@ describe('append', () => {
     expect(lists).not.toHaveBeenCalled();
   });
 
+  it('does so too when the record is stamped into the next month, after one of a device whose clock is ahead (#687)', async () => {
+    const now = Date.UTC(2026, 11, 31, 23, 59, 30);
+    const store = fakePrivateStore(), clock = () => now;
+    const one = await open(store, { clock });
+    await one.append(answer(1));
+    const two = await open(store, { clock, seed: 2 });
+    const ahead = await open(fakePrivateStore(), { clock: () => now + 60_000, seed: 3 });
+    await ahead.append(answer(2));
+    await one.importLines(ahead.lines());
+    await two.append(answer(3));
+    // December is this log's own month and has grown, and the record goes to January, where no size says so.
+    const line = await one.append(answer(4));
+    expect(new Date(line.t).toISOString().slice(0, 7)).toBe('2027-01');
+    expect(line.seq).toBe(4);
+    expect(new Set(one.lines().filter(({ dev }) => dev === one.dev).map(({ seq }) => seq)).size).toBe(4);
+  });
+
   it('rebuilds a failed line, under the same id, when its seq has gone to another process', async () => {
     const { store, files, tear } = faulty();
     const one = await open(store), two = await open(store, { seed: 2 });
