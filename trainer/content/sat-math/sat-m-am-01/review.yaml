@@ -271,3 +271,139 @@ reviews:
   agrees: true
   note: 'level: easy; the outputs increase by 8 each step from f(0)=8, matching 8x+8.'
   ruling: null
+- item: sat-m-am-01-t2e-010
+  rev: 2
+  hash: 92b15309db1372b30c7cabb1e7d21adbc443ec7a4d31b79a2d50955fd21e26d0
+  author: sonnet-5.6
+  solver: luna
+  given: '17'
+  agrees: true
+  note: 'level: medium; multiply by (1/2)^5; the amount remains positive.'
+  ruling: null
+- item: sat-m-am-01-t2e-039
+  rev: 2
+  hash: b44ab1e756aeabd5b51da6d3784df4f2d3aed5d786d1ecabb02d84ffe9a6747a
+  author: sonnet-5.6
+  solver: luna
+  given: '2160'
+  agrees: true
+  note: 'level: easy; multiply 80 by 3^3.'
+  ruling: null
+- item: sat-m-am-01-t2e-022
+  rev: 2
+  hash: 27d1e8040f3ebe20e3dce8eab6c02f95737c03b782d7fb69ef930a0d88f79343
+  author: sonnet-5.6
+  solver: luna
+  given: '400'
+  agrees: true
+  note: 'level: easy; multiply 25 by 2^4.'
+  ruling: null
+- item: sat-m-am-01-t2e-031
+  rev: 2
+  hash: 067ac33b8ba6785420c4ad29565a7cdae7265782395f103cb7989f728ab5f887
+  author: sonnet-5.6
+  solver: luna
+  given: '400'
+  agrees: true
+  note: 'level: easy; multiply 25 by 2^4.'
+  ruling: null
+- item: sat-m-am-01-t2e-006
+  rev: 2
+  hash: d7000084aadc20ac8918762067fdf2dbb895618e1f2cb45c84428da90dd6ad60
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; a 4% daily increase has growth factor 1.04.'
+  ruling: null
+- item: sat-m-am-01-t2h-002
+  rev: 2
+  hash: 1aa72efd2cdd5d13f088dec20781ac92566bdc047ad7f61772ef4845f5fb6c3d
+  author: sonnet-5.6
+  solver: luna
+  given: '25'
+  agrees: true
+  note: 'level: medium; the temperature difference halves each 20 minutes, so after three intervals it
+    is 64/8=8 and the tea is 17+8=25°C.'
+  ruling: null
+- item: sat-m-am-01-t2h-001
+  rev: 2
+  hash: ff04fb42269567ba2523355368fe34036bc13a5a68ef63f2b2062c50510d425b
+  author: sonnet-5.6
+  solver: luna
+  given: '8'
+  agrees: true
+  note: 'level: hard; f(3)/f(1)=b^2=16, so b=4 and a=f(1)/b=8=f(0).'
+  ruling: null
+- item: sat-m-am-01-t2m-038
+  rev: 2
+  hash: 76db2efab333046c0733c42ee4daa472b3b4a235f42db607b50c4cb4a70adaa5
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; vertex time is -10/(2·-5)=1 second.'
+  ruling: null
+- item: sat-m-am-01-t2m-018
+  rev: 2
+  hash: 6b4d00b00e6cc02ef796db07079694481ea7711f0cf7756519b0df42960caf9a
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; vertex time is -10/(2·-5)=1 second.'
+  ruling: null
+- item: sat-m-am-01-t2m-002
+  rev: 2
+  hash: a7452d6bba60fceeceede318d4588b9419da675de1920867ad2381b74fe4380c
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: easy; vertex time is -10/(2·-5)=1 second.'
+  ruling: null
+- item: sat-m-am-01-t2m-011
+  rev: 2
+  hash: 5ab67f13f63669e91b108afd3fbec98e9faf24cd8090c39d6206c626f9760c46
+  author: sonnet-5.6
+  solver: luna
+  given: '24'
+  agrees: true
+  note: 'level: medium; vertex time is 2 seconds and h(2)=-20+40+4=24 meters.'
+  ruling: null
+- item: sat-m-am-01-t2m-010
+  rev: 2
+  hash: 94bc3e54f2b70148edaea91829e3ab53b08813b3b7d7fb28a803f2fe69aaccdc
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: medium; vertex time is 1 second and h(1)=-5+10+2=7 meters.'
+  ruling: null
+- item: sat-m-am-01-t2m-016
+  rev: 2
+  hash: f99d53132e526d554406df0cdf269df8158ff3e9e9517b7d63e29964c9f0b7e2
+  author: sonnet-5.6
+  solver: luna
+  given: '19'
+  agrees: true
+  note: 'level: medium; vertex time is 1 second and h(1)=-5+10+14=19 meters.'
+  ruling: null
+- item: sat-m-am-01-t2m-005
+  rev: 2
+  hash: d05391ae1eeb97cb0d67224b24df4fa5e1a807b3302890a7f5af175a366f10d8
+  author: sonnet-5.6
+  solver: luna
+  given: '9'
+  agrees: true
+  note: 'level: medium; vertex time is 1 second and h(1)=-5+10+4=9 meters.'
+  ruling: null
+- item: sat-m-am-01-t2m-023
+  rev: 2
+  hash: 061e8eaba7d450e3090501f8fa82bbcd487bcfefa8fe9e1f78fbd553ff29795c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; each step multiplies by 4 and f(0)=8, matching 8·4^x; option D states that equation.'
+  ruling: null
