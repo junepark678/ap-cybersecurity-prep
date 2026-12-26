@@ -253,3 +253,13 @@ reviews:
   note: 'level: medium; near (2,7), denominator stays positive while numerator changes positive to negative,
     so y'' changes + to −.'
   ruling: null
+- item: bc-u5-implicit-behavior-s11
+  rev: 1
+  hash: 294654ba29427cc16ac71a0bfbbb5472735e419b42893b821ae1230b107eb51b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; implicit differentiation gives y′ = −(2x+3y)/(3x+8y), so at either x-axis crossing
+    the slope is −2/3; no wording issue.'
+  ruling: null
