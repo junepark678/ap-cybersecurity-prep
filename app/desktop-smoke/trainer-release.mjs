@@ -567,8 +567,7 @@ export function releaseSteps(ctx) {
       await desktop.go('Start');
       await desktop.page(async () => {
         for (let k = 0; k < 9; k += 1) await respond(k % 3 === 0 ? 'right' : k % 3 === 1 ? 'wrong' : 'unknown');
-        await press(NAMES.goOn);
-        await until(asking, 'the next question');
+        await atQuestion();
       });
       const before = { attempts: await stored(desktop), ...trainerFiles(desktop) };
       const attempts = Object.keys(before.attempts).map(key => ({ id: key.split(':attempt:')[1] }));
@@ -597,7 +596,7 @@ export function releaseSteps(ctx) {
       await desktop.shot('update-desktop-attempt');
       await home(desktop);
       await desktop.go('Start');
-      await desktop.page(async () => { await wait(500); if (!asking()) await press(NAMES.resume); await until(asking, 'the open set'); await respond('wrong'); await press(NAMES.goOn); await respond('unknown'); });
+      await desktop.page(async () => { await wait(500); if (!asking()) await press(NAMES.resume); await until(asking, 'the open set'); await respond('wrong'); await respond('unknown'); });
       const last = trainerFiles(desktop);
       note('desktop: lines new after two more answers', kept('desktop', before, last));
       const added = last.log.answers.filter(({ id }) => !before.log.answers.some(one => one.id === id)).map(({ raw }) => JSON.parse(raw));
