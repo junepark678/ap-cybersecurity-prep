@@ -4,7 +4,7 @@
 import { draftFile, type Draft } from './draft';
 import { nextPick, findItem } from './picker';
 import { createSetController, type Answer, type SetController, type SetDeps, type SetView } from './set';
-import type { AnswerEvent, DoneAnswer, LearnerState, OpenSet, Pick, SetPlan, TrainerIndex } from './types';
+import type { AnswerEvent, Difficulty, DoneAnswer, LearnerState, OpenSet, Pick, SetPlan, TrainerIndex } from './types';
 
 /** A set before it has an id: what `SetController.start` takes. */
 export type SetChoice = Omit<SetPlan, 'set'>;
@@ -38,8 +38,8 @@ const SITTING_MS = 12 * 60 * 60 * 1000;
 type Checked = Extract<SetView, { phase: 'checked' }>;
 /** What is on screen in place of the running set's own view. */
 type Cover =
-  /** A question whose set has not begun. `seen` is how long it has been looked at, up to `since`; `answer` is one that could not be saved. */
-  | { kind: 'question'; plan: SetPlan; pick: Pick; text: string; seen: number; since: number | null; answer: Omit<Answer, 'given'> & { given: string | null } | null; saving: boolean }
+  /** A question whose set has not begun. It stands since `from`. `seen` is how long it has been looked at, up to `since`; `answer` is one that could not be saved. */
+  | { kind: 'question'; plan: SetPlan; pick: Pick; from: number; text: string; seen: number; since: number | null; answer: Omit<Answer, 'given'> & { given: string | null } | null; saving: boolean }
   /** The feedback that was on screen when the app closed. Its set is open and has not been continued. */
   | { kind: 'feedback'; view: Checked };
 /** `plan` is there when the question begins a set. With a piece it comes first, and `past` is the question for who skips it. */
@@ -67,18 +67,29 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
 
   /** While set, the controller finds these alone in the bank. The second is the one just answered, so it picks the first. */
   let only: readonly [Pick, Pick?] | null = null;
-  /** The id that the next set gets, and how long its first question has been looked at. */
-  let reserved: string | null = null, own = '', behind = 0;
+  /** How long the first question of the set that begins has been looked at. */
+  let behind = 0;
+  /** The levels of the questions that were shown or announced: they are asked as they were then, whatever becomes of their pack. */
+  const levels = new Map<string, Difficulty>();
+  function levelOf({ item, rev, skill }: Pick): Difficulty | undefined {
+    const key = `${item} ${rev}`, d = levels.get(key) ?? findItem(deps.index, skill, item)?.d;
+    if (d) levels.set(key, d);
+    return d;
+  }
   const bankOf = (...picks: readonly (Pick | undefined)[]): TrainerIndex => {
     const pools: TrainerIndex['pools'] = {};
     for (const pick of picks) {
-      const d = pick && findItem(deps.index, pick.skill, pick.item)?.d;
+      const d = pick && levelOf(pick);
       if (d) (pools[pick.skill] ??= []).push({ id: pick.item, rev: pick.rev, d, s: 0 });
     }
     return { ...deps.index, voids: [], pools };
   };
-  /** Flagged while it was on screen, a question still takes its answer. */
-  const asking = (state: LearnerState, { item }: Pick): LearnerState => ({ ...state, flagged: new Set([...state.flagged].filter(id => id !== item)) });
+  /** Flagged while it was on screen, or its program switched off on another device, a question still takes its answer. */
+  function asking(state: LearnerState, { item, skill }: Pick): LearnerState {
+    const program = deps.index.skills.find(({ id }) => id === skill)?.program, { programs } = state.prefs;
+    return { ...state, flagged: new Set([...state.flagged].filter(id => id !== item)),
+      prefs: program ? { ...state.prefs, programs: { ...programs, [program]: { ...programs[program], on: true } } } : state.prefs };
+  }
   let folded: { lines: unknown; index: TrainerIndex; state: LearnerState } | null = null;
   const learner = (): LearnerState => {
     const lines = log.lines(), { index } = deps;
@@ -90,19 +101,16 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     get index() { return only ? bankOf(...only) : deps.index; },
     fold: () => only ? asking(learner(), only[0]) : learner(),
     clock: () => clock() - behind,
-    random: bytes => {
-      own = reserved ?? random(bytes);
-      reserved = null;
-      return own;
-    },
   });
-  /** The id that the controller will give the next set. It is `wanted` unless the controller has settled on one already. */
-  function nextId(wanted: string | null = null): string {
-    reserved = wanted;
-    // Asked for what comes, it settles on the id.
-    engine.ahead(choice);
-    reserved = null;
-    return own;
+  /**
+   * The id of the set that the next question begins, which is Next up's own. The controller settles on another for the
+   * sets that begin elsewhere, and such a set can come before this one.
+   */
+  let settled: string | null = null;
+  const begunAs = (id: string): boolean => log.lines().some(({ type, raw }) => type === 'set_start' && raw.includes(id));
+  function nextId(): string {
+    if (settled === null || begunAs(settled)) settled = random(16);
+    return settled;
   }
   async function asks<T>(pick: Pick, work: () => Promise<T>, answered?: Pick): Promise<T> {
     only = [pick, answered];
@@ -198,6 +206,9 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     return !!of && findItem(deps.index, skill, item)?.rev === rev && !flagged.has(item)
       && (choice.skills.length ? choice.skills.includes(skill) : choice.program ? of.program === choice.program : prefs.programs[of.program].on);
   }
+  /** Whether a set begun elsewhere here has asked it meanwhile. */
+  const askedSince = ({ pick: { item }, from }: Extract<Cover, { kind: 'question' }>): boolean =>
+    log.lines().some(({ type, dev, t, raw }) => type === 'answer' && dev === log.dev && t >= from && raw.includes(`"${item}"`));
   /** The packs that did not load. Until the next answer the others come first. */
   const passed = new Set<string>();
   const packOf = (skill: string) => deps.index.packs.find(({ skills }) => skills.includes(skill))?.id ?? skill;
@@ -211,8 +222,11 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     return pick && { plan, pick: nextPick(asking(learner(), pick), bankOf(pick), plan, [], now) ?? pick };
   }
   function propose(next: { plan: SetPlan; pick: Pick } | null, text = '', seen = 0) {
-    if (next) void engine.setHidden(true);
-    set(next && { kind: 'question', ...next, text, seen, since: away ? null : clock(), answer: null, saving: false });
+    if (next) {
+      levelOf(next.pick);
+      void engine.setHidden(true);
+    }
+    set(next && { kind: 'question', ...next, from: clock(), text, seen, since: away ? null : clock(), answer: null, saving: false });
     if (!next) note.write(null);
   }
   const doneIn = (plan: SetPlan): readonly DoneAnswer[] => {
@@ -245,6 +259,7 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
       // The question after a piece is on its skill.
       const own = piece && nextPick(learner(), { ...deps.index, pools: { [piece.skill]: deps.index.pools[piece.skill] ?? [] } }, { ...now.plan, ...choice }, done, clock());
       const way = own && askable(own) ? going ? { pick: own, plan: null } : begins(done, own) : null;
+      for (const each of [past.pick, way?.pick]) if (each) levelOf(each);
       told = { of, choice: wanted, past, piece: way && piece, ...way ?? past };
     }
     return told;
@@ -266,20 +281,19 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
     await engine.retry();
     // The time on this question so far is the new set's, and none of the one that it ends.
     await engine.setHidden(false);
-    reserved = now.plan.set;
     behind = now.seen + (now.since === null ? 0 : clock() - now.since);
-    const { set: id, ...rest } = now.plan;
+    // The id goes along, in place of the controller's own. One that a set has already, as another window can bring it about, is not used again.
+    const plan: SetPlan = begunAs(now.plan.set) ? { ...now.plan, set: nextId() } : now.plan;
     let begun: boolean;
     try {
-      begun = await asks(now.pick, () => engine.start(rest));
+      begun = await asks(now.pick, () => engine.start(plan));
     } catch {
       begun = false;
     } finally {
-      reserved = null;
       behind = 0;
     }
     if (!begun) return false;
-    first = { set: id, pick: now.pick };
+    first = { set: plan.set, pick: now.pick };
     // Typing goes on meanwhile.
     for (let text = ''; ;) {
       const wanted = (cover as typeof now).text;
@@ -331,7 +345,10 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
       if (askable({ item, rev, skill, why })) return propose(begins([], { item, rev, skill, why }), given ?? '', spent);
     }
     if (note && (note.text || same(note.plan, choice)) && askable(note.pick) && !((learner().seen.get(note.pick.item)?.t ?? 0) > note.at)
-      && !log.lines().some(({ type, raw }) => type === 'set_start' && raw.includes(note.plan.set))) return propose({ ...note, plan: { ...note.plan, set: nextId(note.plan.set) } }, note.text, note.seen);
+      && !begunAs(note.plan.set)) {
+      settled = note.plan.set;
+      return propose({ plan: note.plan, pick: note.pick }, note.text, note.seen);
+    }
     propose(begins([]));
   }
   /** The choice may have changed since the running set began. A question that nothing was entered for gives way at once. */
@@ -408,7 +425,10 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
       await queued(() => holding(async () => {
         await engine.setHidden(false);
         // It was away for so long that its set is over. The question it left stays.
-        if (now && !running()) propose(now.phase === 'question' && askable(now.pick) ? begins([], now.pick) : begins([]), now.phase === 'question' ? now.text : '');
+        if (!now || running()) return;
+        // What was entered goes with its question, and never to another one.
+        if (now.phase === 'question' && askable(now.pick)) propose(begins([], now.pick), now.text);
+        else propose(begins([]));
       }));
     },
     ahead(wanted) {
@@ -435,7 +455,7 @@ export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engin
         if (onScreen() && !upcoming()?.piece) keepRead(null);
         const now = running();
         if (cover?.kind === 'question') {
-          if (cover.text || cover.answer || (same(cover.plan, choice) && askable(cover.pick))) return;
+          if (cover.text || cover.answer || (same(cover.plan, choice) && askable(cover.pick) && !askedSince(cover))) return;
           // Back to the choice of the set that is still open under it.
           if (now && ours(now.plan) && same(now.plan, choice)) {
             note.write(null);
