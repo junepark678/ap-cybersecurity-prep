@@ -63,6 +63,7 @@ pub fn run() {
             #[cfg(target_os = "linux")]
             {
                 platform::refuse_blob_documents(&window);
+                platform::turn_off_webgl(&window);
                 platform::print_to_downloads(&window);
                 marking_status::install(&window);
             }
