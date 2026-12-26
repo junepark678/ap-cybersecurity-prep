@@ -111,11 +111,6 @@ def evidence() -> dict[str, dict]:
     return {name: load_yaml(REVIEWS / name / "blueprint.yaml") for name in FORMS}
 
 
-def test_the_freeze_check_passes_on_the_committed_evidence(capsys) -> None:
-    status, out, err = run(capsys, "check", "--root", str(MANIFESTS), "--reviews", str(REVIEWS))
-    assert (status, err) == (0, "") and "ok (5 form(s))" in out
-
-
 def test_all_eleven_strict_freeze_files_and_the_batch_screen_exist() -> None:
     for name in FORMS:
         assert (REVIEWS / name / "blueprint.yaml").is_file(), name

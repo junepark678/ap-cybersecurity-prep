@@ -24,10 +24,16 @@ def digests(directory: Path) -> dict[str, str]:
     }
 
 
+def test_the_whole_bank_is_compiled_by_a_gate() -> None:
+    gates = (ROOT / "registry/gates.txt").read_text(encoding="utf-8").splitlines()
+    assert "uv run apcy trainer compile -o build/trainer" in gates
+
+
 def test_the_drills_compile_with_stable_ids_and_identical_bytes(tmp_path: Path) -> None:
     before = digests(ROOT / "study/drills")
+    # The drills are Cybersecurity's. The gate above compiles the other programs.
     for name in ("first", "second"):
-        assert compile_packs(ROOT, tmp_path / name).problems == []
+        assert compile_packs(ROOT, tmp_path / name, programs=("cy",)).problems == []
     assert digests(ROOT / "study/drills") == before
     assert digests(tmp_path / "first") == digests(tmp_path / "second")
 
