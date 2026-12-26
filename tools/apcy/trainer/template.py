@@ -997,6 +997,7 @@ def _verify(item: dict, solve: Callable) -> None:
         raise _Wrong("; ".join(f"{path}: {message}" for path, message in errors[:3]))
     _check_text(item)
     checks = {"choice": _check_choice, "numeric": _check_numeric, "short": _check_short}
+    mathread.forget()
     checks[item["answer"]["kind"]](item, solve)
 
 
