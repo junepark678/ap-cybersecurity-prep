@@ -30,6 +30,7 @@ from apcy.trainer.template import (
     Option,
     Printed,
     Reject,
+    formulas,
     math,
     paragraph,
     plain_text,
@@ -38,6 +39,7 @@ from apcy.trainer.templates.bc._shared import decimal, frac, typed, work
 from apcy.trainer.templates.bc._u10 import (
     apart,
     asked,
+    body_of,
     exact_term,
     named,
     read_named,
@@ -961,6 +963,94 @@ def _s05(q) -> str:
     return only
 
 
+def _points(q) -> list[tuple[int, Fraction]]:
+    (figure,) = [b for b in q.stem if b["type"] == "figure"]
+    return [
+        (int(n), Fraction(v))
+        for n, v in re.findall(r"\((\d+), (\d+(?:\.\d+|/\d+)?)\)", figure["long_description"])
+    ]
+
+
+def _row(q) -> list[Fraction]:
+    (table,) = [b for b in q.stem if b["type"] == "table"]
+    return [Fraction(str(v)) for v in table["rows"][0][1:]]
+
+
+def _by_value(q, fits) -> str:
+    (only,) = [i for i, content in q.options.items() if fits(Fraction(content[0]["tex"]))]
+    return only
+
+
+def _s06(q) -> str:
+    text = plain_text(q.stem[:1])
+    high, low = (Fraction(v) for v in re.findall(r"= (0\.\d+)", text))
+    return _by_value(q, lambda value: min(high, low) < value < max(high, low))
+
+
+def _s07(q) -> Fraction:
+    count = int(re.search(r"first (\d+) terms", plain_text(q.stem[:1]))[1])
+    (tex,) = formulas(q.stem[1:-1])
+    start = int(re.search(r"n=(\d+)", tex)[1])
+    term = mathread.read_expr(body_of(tex.replace(f"n={start}", "n=1")))
+    return abs(term.exact(n=start + count))
+
+
+def _s08(q) -> Fraction:
+    sums = dict(_points(q))
+    used = int(re.search(r"S_\{(\d+)\}", plain_text(q.stem[-1:]))[1])
+    return abs(sums[used + 1] - sums[used])
+
+
+def _s10(q) -> str:
+    """The error itself against the sine is not used: the next term of the series is."""
+    limit = Fraction(re.search(r"less than \\\((0\.\d+)\\\)", plain_text(q.stem))[1])
+    fit = [
+        Fraction(c[0]["tex"])
+        for c in q.options.values()
+        if Fraction(c[0]["tex"]) ** 5 / 120 < limit
+    ]
+    return _by_value(q, lambda value: value == max(fit))
+
+
+def _s11(q) -> Fraction:
+    at = Fraction(re.search(r"P_\{3\}\((0\.\d+)\)", plain_text(q.stem[-1:]))[1])
+    if len(set(re.findall(r"0\.\d+", plain_text(q.stem)))) != 1:
+        raise ValueError("two different points are named")
+    values = _row(q)
+    order = int(re.search(r"P_\{(\d+)\}", plain_text(q.stem[-1:]))[1]) + 1
+    return abs(values[order]) * at**order / factorial(order)
+
+
+def _s12(q) -> Fraction:
+    """The third term of the integrand's series, integrated by quadrature."""
+    top = mpmath.mpf(re.search(r"int_\{0\}\^\{(0\.\d+)\}", plain_text(q.stem[:1]))[1])
+    with mpmath.workdps(30):
+        third = mpmath.quad(
+            lambda x: mpmath.diff(lambda u: mpmath.exp(-u), 0, 2) / 2 * x**4, [0, top]
+        )
+        return Fraction(mpmath.nstr(third, 20)).limit_denominator(1000)
+
+
+def _s13(q) -> Fraction:
+    sizes = _row(q)
+    start = next(
+        n for n in range(len(sizes)) if all(a >= b for a, b in zip(sizes[n:], sizes[n + 1 :]))
+    )
+    return Fraction(start)
+
+
+def _s15(q) -> Fraction:
+    text = plain_text(q.stem[:1])
+    term = mathread.read_expr(body_of(re.search(r"S = (\\sum.*?)\\\)", text)[1]))
+    low, high = (int(n) for n in re.findall(r"S_\{(\d+)\}", text))
+    if (
+        re.findall(r"S_\{(\d+)\}", plain_text(q.stem[1:])) != [str(low), str(high)]
+        or high != low + 1
+    ):
+        raise ValueError("other partial sums are named")
+    return abs(term.exact(n=high)) / 2
+
+
 CHECKS = {
     "s01": when_asked(
         r"The Maclaurin polynomial of degree \d+ for \\\(f\\\) is used to estimate "
@@ -987,5 +1077,56 @@ CHECKS = {
         r"Let \\\(P\\\) be the value at \\\(x = .*?\\\) of the Maclaurin polynomial of degree "
         r"\d+ for \\\(f\\\)\. Which statement does the alternating series error bound give\?",
         _s05,
+    ),
+    "s06": when_asked(
+        r"The sizes of the terms of an alternating series decrease to 0\. Its partial sums include "
+        r"\\\(S_\{7\} = 0\.\d+\\\) and \\\(S_\{8\} = 0\.\d+\\\)\.\n"
+        r"Which of these could be the sum of the series\?",
+        _s06,
+    ),
+    "s07": when_asked(
+        r"The sum of the first \d+ terms of the series below is used for its sum\. What bound "
+        r"does the alternating series error bound give for the error\?\n"
+        r"Give a fraction or a decimal to three places\.",
+        _s07,
+    ),
+    "s08": when_asked(
+        r"The graph shows partial sums of an alternating series whose term sizes decrease to 0\.\n"
+        r"\\\(S_\{\d+\}\\\) is used for the sum\. What bound does the alternating series error "
+        r"bound give for the error\?",
+        _s08,
+    ),
+    "s10": when_asked(
+        r"\\\(\\sin x\\\) is estimated by \\\(x - \\dfrac\{x\^\{3\}\}\{6\}\\\)\. Which is the "
+        r"greatest of these values of \\\(x\\\) at which the alternating series error bound is "
+        r"less than \\\(0\.\d+\\\)\?",
+        _s10,
+    ),
+    "s11": when_asked(
+        r"The table gives the derivatives of \\\(f\\\) at 0\. At \\\(x = 0\.\d+\\\) the "
+        r"Maclaurin series of \\\(f\\\) alternates in sign, and the sizes of its terms decrease "
+        r"to 0\.\nWhat bound does the alternating series error bound give for the error when "
+        r"\\\(P_\{\d+\}\(0\.\d+\)\\\) is used for \\\(f\(0\.\d+\)\\\)\?",
+        _s11,
+    ),
+    "s12": when_asked(
+        r"\\\(\\int_\{0\}\^\{0\.\d+\} e\^\{-x\^\{2\}\} \\, dx\\\) is estimated by integrating "
+        r"the first two nonzero terms of the Maclaurin series of \\\(e\^\{-x\^\{2\}\}\\\)\.\n"
+        r"What bound does the alternating series error bound give for the error\?",
+        _s12,
+    ),
+    "s13": when_asked(
+        r"The table gives the sizes \\\(b_\{n\}\\\) of the first six terms of .*\. After "
+        r"\\\(b_\{6\}\\\) the sizes keep decreasing to 0\.\n"
+        r"What is the least \\\(N\\\) for which the alternating series test guarantees "
+        r"\\\(\|S - S_\{N\}\| \\le b_\{N\+1\}\\\)\?",
+        _s13,
+    ),
+    "s15": when_asked(
+        r"For \\\(S = \\sum.*\\\), the number halfway between \\\(S_\{\d+\}\\\) and "
+        r"\\\(S_\{\d+\}\\\) is used as an estimate\.\n"
+        r"Knowing that \\\(S\\\) lies between \\\(S_\{\d+\}\\\) and \\\(S_\{\d+\}\\\), what is "
+        r"the least bound for the error of this estimate\?",
+        _s15,
     ),
 }

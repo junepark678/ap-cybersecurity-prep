@@ -186,3 +186,492 @@ items:
         tex: '\left|\frac{a_{n+1}}{a_{n}}\right| = \frac{\left|x-2\right|}{n+1} \to 0'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_interval:s05'}
+  - 'id': 'bc-u10-interval-s06'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 40
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Nothing is known about the numbers \(c_{n}\). At which value of \(x\) must the series below converge?'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=0}^{\infty} c_{n} (3x+12)^{n}'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '-4'
+        'feedback': 'There \(3x + 12 = 0\), so every term after the first is 0.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-center'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '4'
+        'feedback': 'Here \(3x + 12 = 24\), so the terms depend on the \(c_{n}\).'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'wrong-center'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '-12'
+        'feedback': 'Set the whole of \(3x + 12\) to 0 and solve for \(x\).'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-center'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '12'
+        'feedback': 'Here \(3x + 12 = 48\). The center is where this is 0.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'A power series is sure to converge at its center, where the power is 0: \(3x + 12 = 0\) at \(x = -4\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_interval:s06'
+  - 'id': 'bc-u10-interval-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 40
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The interval of convergence of a power series is shown.'
+    - 'type': 'figure'
+      'src': 'figures/line-radius.svg'
+      'sha256': '3f1a070849dd84d9232da8d98542bb56d40b2bcd1e918bf48d4f1ef6231a4a7d'
+      'alt': 'A number line with the interval from −7 to 3 marked: a filled dot at −7 and an open dot at 3.'
+      'long_description': 'A number line from −9 to 5. A thick bar joins a filled dot at −7 to an open dot at 3.'
+      'caption': 'Where the series converges.'
+    - 'type': 'paragraph'
+      'text': 'What is the radius of convergence of the series?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '5'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '10'
+        'trap': 'not-solved'
+        'feedback': 'This is the length of the interval. The radius is half of it.'
+      - 'value': '3'
+        'trap': 'wrong-center'
+        'feedback': 'This is the right end. The radius is measured from the middle of the interval.'
+      - 'value': '7'
+        'trap': 'wrong-center'
+        'feedback': 'This is the distance from 0 to the left end. The center is not 0.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The interval runs from \(-7\) to \(3\), so its length is 10 and the radius is 5. The dots do not change the radius.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_interval:s07'
+  - 'id': 'bc-u10-interval-s08'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Which of these could be the interval of convergence of a power series centered at \(x = 2\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '(-1, 5]'
+        'feedback': 'Both ends are 3 from the center 2. One end may be included and the other not.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-center'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '[2, 8)'
+        'feedback': 'This starts at the center. The interval reaches equally far to both sides of it.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'wrong-center'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '[0, 5)'
+        'feedback': 'This interval has center 2.5. Count the distance from 2 to each end.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-center'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '(0, 5]'
+        'feedback': 'The ends are 2 and 3 away from 2. Both ends must be equally far.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The interval of convergence has the center of the series at its middle. Only the ends may differ, in whether they belong to it.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_interval:s08'
+  - 'id': 'bc-u10-interval-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For a power series \(\sum_{n=1}^{\infty} b_{n} (x-c)^{n}\), let \(L(x)\) be the limit of the size of the ratio of term \(n+1\) to term \(n\). The table gives three values.'
+    - 'type': 'table'
+      'columns':
+      - '\(x\)'
+      - '\(-1\)'
+      - '\(1\)'
+      - '\(5\)'
+      'rows':
+      - - '\(L(x)\)'
+        - '1.6'
+        - '0.8'
+        - '0.8'
+    - 'type': 'paragraph'
+      'text': 'What is the radius of convergence of the series?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '2.5'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '2'
+        'trap': 'not-solved'
+        'feedback': 'This is the distance from the center to \(x = 1\), where the limit is 0.8, not yet 1.'
+      - 'value': '1.6'
+        'trap': 'not-solved'
+        'feedback': 'This is a value of \(L\). Find the distance from the center at which \(L\) reaches 1.'
+      - 'value': '5'
+        'trap': 'not-solved'
+        'feedback': 'This is the length of the interval. The radius is half of it.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(L(x)\) is a number times \(|x - c|\). Equal values at 1 and 5 put \(c\) at 3. At distance 2 the limit is 0.8, so it is 1 at distance \(2.5\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_interval:s09'
+  - 'id': 'bc-u10-interval-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A power series centered at \(x = 0\) converges at \(x = -3\).'
+    - 'type': 'paragraph'
+      'text': 'Which is a correct reason why it converges at \(x = 2\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges absolutely at every point nearer its center than a point where it converges.'
+        'feedback': 'The point 2 is nearer to 0 than \(-3\) is.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'end-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Each term at \(x = 2\) is smaller in size than at \(x = -3\), so the comparison test applies.'
+        'feedback': 'Comparison needs the sizes at \(-3\) to have a sum, and at an end of the interval they may not.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'mirror'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'A series that converges at \(x = -3\) converges at \(x = 3\), and 2 lies between 0 and 3.'
+        'feedback': 'It need not converge at 3: the two ends of an interval may differ.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'end-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The terms at \(x = -3\) alternate and shrink, so those at \(x = 2\) do too.'
+        'feedback': 'Nothing says that the coefficients have one sign, so the terms at \(-3\) need not alternate.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The radius is at least 3, and inside the radius a power series converges absolutely.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-interval-s11'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A student puts \(x = -1\) into the series below. Which conclusion comes with a correct reason?'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=1}^{\infty} \frac{(x-2)^{2n}}{n \cdot 9^{n}}'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since the even power makes each term there the same as in the harmonic series.'
+        'feedback': '\((-3)^{2n} = 9^{n}\), so the term is \(\frac{1}{n}\).'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'mirror'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges by the alternating series test, since \(x - 2\) is negative there.'
+        'feedback': 'The power is \(2n\), which is even, so no term is negative.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'end-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since the terms there go to 0 and each is smaller than the one before.'
+        'feedback': 'Terms that shrink to 0 need not have a sum.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'end-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since the ratio of one term to the one before has limit 1 there.'
+        'feedback': 'The verdict holds, but a limit of 1 decides nothing.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'At \(x = -1\) the term is \(\dfrac{(-3)^{2n}}{n \cdot 9^{n}} = \dfrac{1}{n}\), so the series is the harmonic series and diverges.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-interval-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A power series was tested at four points.'
+    - 'type': 'table'
+      'columns':
+      - '\(x\)'
+      - '\(-4\)'
+      - '\(-1\)'
+      - '\(5\)'
+      - '\(8\)'
+      'rows':
+      - - 'The series'
+        - 'diverges'
+        - 'converges'
+        - 'converges'
+        - 'diverges'
+    - 'type': 'paragraph'
+      'text': 'What is the greatest value that the center of the series can have?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '3.5'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '2'
+        'trap': 'wrong-center'
+        'feedback': 'This is halfway between \(-1\) and 5. The center need not be there.'
+      - 'value': '6.5'
+        'trap': 'wrong-center'
+        'feedback': 'This is halfway between 5 and 8. Then \(-1\), farther from the center than 8, would have to converge.'
+      - 'value': '5'
+        'trap': 'wrong-center'
+        'feedback': 'With center 5 the point \(-1\) is 6 away and converges, so 8, only 3 away, could not diverge.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Every point where it converges must be no farther from the center than any point where it diverges. The binding pair is \(-1\) and 8: \(c - (-1) \le 8 - c\), so \(c \le 3.5\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_interval:s12'
+  - 'id': 'bc-u10-interval-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The interval of convergence of \(\sum_{n=0}^{\infty} c_{n} x^{n}\) is shown.'
+    - 'type': 'figure'
+      'src': 'figures/line-nine.svg'
+      'sha256': 'f679634901e528ae39cd5d05ae5fbf044b27f60788079dc18cc5ba17f28527b1'
+      'alt': 'A number line with the interval from −9 to 9 marked, with open dots at both ends.'
+      'long_description': 'A number line from −11 to 11. A thick bar joins an open dot at −9 to an open dot at 9.'
+      'caption': 'The interval of convergence of the first series.'
+    - 'type': 'paragraph'
+      'text': 'What is the radius of convergence of \(\sum_{n=0}^{\infty} c_{n} (2x-4)^{2n}\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '1.5'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '4.5'
+        'trap': 'not-solved'
+        'feedback': 'This divides 9 by 2. The quantity that must stay below 9 is \((2x-4)^{2}\).'
+      - 'value': '3'
+        'trap': 'not-solved'
+        'feedback': 'This is the bound for \(|2x - 4|\). Divide by 2 to get the distance from 2.'
+      - 'value': '9'
+        'trap': 'not-solved'
+        'feedback': 'This is the radius of the first series. In the second, 2x - 4 squared takes the place of x.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The second series converges when \((2x-4)^{2} < 9\), that is \(|2x - 4| < 3\), or \(|x - 2| < 1.5\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_interval:s13'
+  - 'id': 'bc-u10-interval-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For which value of \(k\) does this series converge conditionally at \(x = 9\)?'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=1}^{\infty} \frac{(2x-k)^{n}}{n \cdot 4^{n}}'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '22'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '14'
+        'trap': 'mirror'
+        'feedback': 'This makes \(x = 9\) the other end, where the terms are \(\frac{1}{n}\) and the series diverges.'
+      - 'value': '13'
+        'trap': 'wrong-center'
+        'feedback': 'This drops the 2 in front of \(x\).'
+      - 'value': '5'
+        'trap': 'mirror'
+        'feedback': 'This drops the 2 and takes the end where the series diverges.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Conditional convergence happens at the end where the terms are \(\dfrac{(-1)^{n}}{n}\), that is \(2x - k = -4\). At \(x = 9\), \(k = 22\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc.u10_interval:s14'
+  - 'id': 'bc-u10-interval-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A power series centered at \(x = 0\) has radius of convergence 3. Which of these is impossible?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges absolutely at \(x = 3\) and diverges at \(x = -3\).'
+        'feedback': 'The sizes of the terms are the same at 3 and at −3, so absolute convergence at one gives it at the other.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'mirror'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges at \(x = 3\) and diverges at \(x = -3\).'
+        'feedback': 'This happens when the convergence at 3 is conditional, as for \(\sum \frac{(-x)^{n}}{n \cdot 3^{n}}\).'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'end-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges conditionally at \(x = 3\) and at \(x = -3\).'
+        'feedback': 'This happens, for example, for \(\sum \frac{(-1)^{n} x^{2n}}{n \cdot 9^{n}}\).'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'end-not-tested'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges at \(x = 3\) and at \(x = -3\).'
+        'feedback': 'This happens, for example, for \(\sum \frac{x^{n}}{3^{n}}\).'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'At \(x = 3\) and \(x = -3\) the terms have the same sizes. If those sizes have a sum, the series converges at both.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
