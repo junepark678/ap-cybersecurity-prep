@@ -413,9 +413,10 @@ test('a store of the app that does not open says so, can be tried again, and is 
   await button(page, trainerText.tryAgain).click();
   await expect(page.getByText(trainerText.openFailed)).toBeVisible();
   await shot('store-failed-412x915', 'viewport');
-  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  // The notes of this device are there, such as the switch of Next up, and nothing of the log.
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(key => !key.startsWith('apcy:')))).toEqual([]);
   await page.evaluate(() => window.native!.fail('list', null));
   await button(page, trainerText.tryAgain).click();
   await expect(start(page)).toBeVisible();
-  expect(await page.evaluate(() => localStorage.length)).toBe(0);
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(key => !key.startsWith('apcy:')))).toEqual([]);
 });

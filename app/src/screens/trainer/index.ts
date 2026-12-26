@@ -6,7 +6,7 @@ export { createSheetMemory, leaveSheets, type SheetMemory } from './sheets/memor
 export { isInSet, isSheetPlace, type SheetPlace } from './sheets/places';
 export { FocusScreen } from './focus/FocusScreen';
 export { useSetClock } from './set/hooks';
-export { createItems } from './set/question';
+export { createItems, type Items } from './set/question';
 export { PacksScreen, SettingsScreen, SyncNotice, SyncScreen, openSyncSetup, type PackList, type SyncSetup } from './sync';
 export { Progress, wholeList, type ListView } from './skills/Progress';
 export { isProgress, sectionOf, type ProgressPlace } from './skills/places';
@@ -20,6 +20,7 @@ export { arrivedFrom, hasProgress, isNew, Welcome, type Asked } from './welcome/
 export { JoinScreen } from './welcome/JoinScreen';
 export { choiceNote, choiceWords, currentChoice, type Note } from './start/choice';
 export { isEverything, nextSet, type SetChoice } from './start/next';
-export { nextSwitch, questionNote, type NextSwitch } from './next/device';
+export { nextSwitch, questionNote, readNote, type NextSwitch } from './next/device';
 export { NextUpPage } from './next/NextUpPage';
+export { todayWords } from './next/today';
 export { ADDED_PROGRAM, addedUnasked, emptyWords, outlook, startWords } from './start/plan';

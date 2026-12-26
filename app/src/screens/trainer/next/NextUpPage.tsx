@@ -10,17 +10,21 @@ import { Button, Notice, Page } from '../layout';
 import { useLate, useSetView } from '../set/hooks';
 import { SetScreen, type SetScreenProps } from '../set/SetScreen';
 import { ChoiceButton, NextSwitch } from './NextBar';
+import { PiecePage } from './PiecePage';
 
 export interface NextUpPageProps {
   nextUp: NextUp;
   index: TrainerIndex;
   pack: SetScreenProps['pack'];
+  items: SetScreenProps['items'];
   /** What is asked, as a set of it, and its words. */
   choice: SetChoice;
   words: string;
   notice?: ComponentChildren;
   /** What needs no attention. It stands over the first question of a visit only. */
   news?: ComponentChildren;
+  /** "12 today, 9 right". */
+  today: () => string;
   /** Said when there is nothing to ask. */
   empty: string;
   /** The switch was moved just now, so it keeps the focus that it had. */
@@ -41,7 +45,7 @@ const otherWords = ({ plan }: OpenSet, index: TrainerIndex): string => plan.mode
   : fill(nextText.other.skill, { skill: index.skills.find(({ id }) => id === plan.skills[0])?.title ?? '' });
 
 /** Start with Next up on: the next question itself, and after each answer the one after it. */
-export function NextUpPage({ nextUp, index, pack, choice: given, words: name, notice, news, empty, switched, quiet, onFlag, onTrap, onChoose, onSwitchOff, onOther, onSettings }: NextUpPageProps) {
+export function NextUpPage({ nextUp, index, pack, items, choice: given, words: name, notice, news, today, empty, switched, quiet, onFlag, onTrap, onChoose, onSwitchOff, onOther, onSettings }: NextUpPageProps) {
   // As it was when the page opened: what sync brings changes nothing under the learner's finger.
   const [{ choice, words }] = useState({ choice: given, words: name });
   const [ready, setReady] = useState(false);
@@ -51,15 +55,15 @@ export function NextUpPage({ nextUp, index, pack, choice: given, words: name, no
     return () => { here = false; };
   }, [nextUp]);
   const view = useSetView(nextUp.sets);
-  const asks = view.phase === 'question' || view.phase === 'checked';
-  const loading = useLate(!ready && !asks);
+  const asks = view.phase === 'question' || view.phase === 'checked', piece = view.phase === 'reading' ? nextUp.piece() : null;
+  const loading = useLate(!ready && !asks && !piece);
   const question = asks ? `${view.plan.set} ${view.n} ${view.pick.item}` : null, opened = useRef<string | null>(null);
   opened.current ??= question;
   const other = ready ? nextUp.other() : null;
 
   const move = useRef<HTMLInputElement>(null), moved = useRef(switched);
   useLayoutEffect(() => {
-    if (!moved.current || !(asks || ready)) return;
+    if (!moved.current || !(asks || piece || ready)) return;
     moved.current = false;
     move.current?.focus({ preventScroll: true });
   }, [asks, ready]);
@@ -73,10 +77,11 @@ export function NextUpPage({ nextUp, index, pack, choice: given, words: name, no
     {question === opened.current ? news : null}
     {other ? <Notice icon="check" action={startText.resume} onAction={onOther}>{otherWords(other, index)}</Notice> : null}
   </>;
+  if (piece) return <PiecePage key={piece.skill} nextUp={nextUp} piece={piece} index={index} pack={pack} quiet={quiet && opened.current === null} bar={bar} notice={said} />;
   if (!asks) return <Page title={trainerText.area} bar={bar} class="TrainerNext" notice={said}
     action={ready ? <Button variant="primary" onClick={onSettings}>{startText.openSettings}</Button> : null}>
     {ready ? <p>{empty}</p> : loading ? <p>{setText.loading}</p> : null}
   </Page>;
-  return <SetScreen sets={nextUp.sets} index={index} pack={pack} onFlag={onFlag} onTrap={onTrap} onEnd={() => {}} onLeave={() => {}} intercept={() => () => {}}
-    flow={{ quiet: quiet && question === opened.current, bar, notice: said, coming: nextUp.coming, onPass: () => { void nextUp.pass(); } }} />;
+  return <SetScreen sets={nextUp.sets} index={index} pack={pack} items={items} onFlag={onFlag} onTrap={onTrap} onEnd={() => {}} onLeave={() => {}} intercept={() => () => {}}
+    flow={{ quiet: quiet && question === opened.current, bar, notice: said, coming: nextUp.coming, reads: () => nextUp.piece() !== null, today, onPass: () => { void nextUp.pass(); } }} />;
 }

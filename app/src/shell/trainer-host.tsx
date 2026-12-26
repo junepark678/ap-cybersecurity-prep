@@ -5,8 +5,8 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, choiceNote, choiceWords, Choose, createItems, createSheetMemory, currentChoice, emptyWords, FocusScreen, Goals, hasProgress, isEverything, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, nextSet, nextSwitch, NextUpPage, Notice, outlook, PacksScreen, Page, Progress, questionNote, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
-  type Asked, type FinishedMocks, type NextSwitch, type Note, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
+import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, choiceNote, choiceWords, Choose, createItems, createSheetMemory, currentChoice, emptyWords, FocusScreen, Goals, hasProgress, isEverything, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, nextSet, nextSwitch, NextUpPage, Notice, outlook, PacksScreen, Page, Progress, questionNote, readNote, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, todayWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+  type Asked, type FinishedMocks, type Items, type NextSwitch, type Note, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
 import { createReport } from '../sync/report';
@@ -79,7 +79,7 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   reading.catch(() => {});
   const clock = Date.now;
   const over = (index: TrainerIndex | null, store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>, phone = false): TrainerBackend => {
-    const made = index && createNextUp({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }, questionNote(storage));
+    const made = index && createNextUp({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }, questionNote(storage), readNote(storage));
     const backend: TrainerBackend = {
       index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock, arrivalSeen: hasProgress(log.lines()),
       sets: made && made.engine, next: made && { up: made.nextUp, device: nextSwitch(storage, phone) }, choice: choiceNote(() => storage),
@@ -189,6 +189,8 @@ export function TrainerHost({ onHome, byItself = false, saveFile, mocks, open = 
   const attempt = () => { setBackend('opening'); open().then(setBackend, () => setBackend('failed')); };
   useEffect(attempt, []);
   const index = useBank(typeof backend === 'object' ? backend : null);
+  // One for every page, so that what Start loads is there at the tap. A new index means new or changed packs, so what was loaded before them is not asked again.
+  const items = useMemo(() => index && typeof backend === 'object' ? createItems(index, backend.pack) : null, [index, backend]);
 
   // Each arrival puts focus on the page's heading, or on the control the page names for a return to it, also when the page it arrived at has just finished opening.
   useLayoutEffect(() => {
@@ -209,11 +211,11 @@ export function TrainerHost({ onHome, byItself = false, saveFile, mocks, open = 
       : place === 'start' || place === 'set' || isSheetPlace(place) ? !index || !backend.sets ? message(trainerText.noQuestions)
         : place === 'start' ? <>
           {nextOn && backend.device ? <Awake device={backend.device} /> : null}
-          <Start key={place} backend={backend} index={index} sets={backend.sets} nav={nav} mocks={mocks} asked={asked.current} quiet={!arrived.current} />
+          <Start key={place} backend={backend} index={index} items={items!} sets={backend.sets} nav={nav} mocks={mocks} asked={asked.current} quiet={!arrived.current} />
         </>
         : <>
           {backend.device && staysOn(place) ? <Awake device={backend.device} /> : null}
-          {place === 'set' ? <Running key={place} backend={backend} index={index} sets={backend.sets} nav={nav} memory={memory} /> : <>
+          {place === 'set' ? <Running key={place} backend={backend} index={index} items={items!} sets={backend.sets} nav={nav} memory={memory} /> : <>
             {isInSet(place) ? <SetClock sets={backend.sets} /> : null}
             <Sheets index={index} log={backend.log} sets={backend.sets} fold={backend.fold} clock={backend.clock} pack={backend.pack} memory={memory} place={place} go={nav.go} back={nav.back}
               startSet={(choice, steps) => startSet(backend.sets!, nav, choice, steps)} />
@@ -293,11 +295,11 @@ function SetClock({ sets }: { sets: SetController }) {
 }
 
 /** The set on screen: a focus session, or any other. */
-function Running({ backend, index, sets, nav, memory }: { backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav; memory: SheetMemory }) {
+function Running({ backend, index, items, sets, nav, memory }: { backend: TrainerBackend; index: TrainerIndex; items: Items; sets: SetController; nav: TrainerNav; memory: SheetMemory }) {
   const { log, pack, clock } = backend;
   const view = sets.view();
   const props = {
-    sets, index, pack, onFlag: log.append.bind(log), onEnd: (set: string) => nav.go(`summary/${set}`), onLeave: () => { nav.back(); }, intercept: nav.intercept,
+    sets, index, pack, items, onFlag: log.append.bind(log), onEnd: (set: string) => nav.go(`summary/${set}`), onLeave: () => { nav.back(); }, intercept: nav.intercept,
     onTrap: (skill: string, trap: string) => nav.go(`trap/${skill}/${trap}`),
   };
   return view.phase !== 'idle' && view.plan.mode === 'focus'
@@ -332,8 +334,8 @@ const inWords = (names: readonly string[]): string =>
   names.length > 1 ? fill(goalsText.and, { one: names.slice(0, -1).join(', '), other: names[names.length - 1] }) : names[0];
 
 /** Start, over the learner's state as the log gives it. For one who has not begun it is the first run. */
-function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
-  backend: TrainerBackend; index: TrainerIndex; sets: SetController; nav: TrainerNav; mocks?: FinishedMocks; asked: Asked; quiet: boolean;
+function Start({ backend, index, items, sets, nav, mocks, asked, quiet }: {
+  backend: TrainerBackend; index: TrainerIndex; items: Items; sets: SetController; nav: TrainerNav; mocks?: FinishedMocks; asked: Asked; quiet: boolean;
 }) {
   const { log, fold, clock } = backend;
   const [version, setVersion] = useState(0);
@@ -423,7 +425,6 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
   const fresh = isNew(log.lines(), state) && !(on && next!.up.waiting()) && startWords(outlook(state, index, now), minutes) !== null;
   // The questions behind the button, while the learner looks at the page. Decided anew with each tick, so that it does not
   // stay with what was due yesterday. Next up loads its own.
-  const items = useMemo(() => createItems(index, backend.pack), [index]);
   const ahead = JSON.stringify(quick);
   useEffect(() => { if (on ? fresh : open !== undefined) items.ahead(open ? open.coming : sets.ahead(quick)); }, [items, open, on, fresh, ahead, state, now]);
   const programs = programsWithQuestions(index);
@@ -465,9 +466,9 @@ function Start({ backend, index, sets, nav, mocks, asked, quiet }: {
       onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
       onOpen={place => place === 'join' ? join() : nav.go(place)} />;
   }
-  if (on) return <NextUpPage nextUp={next!.up} index={index} pack={backend.pack} choice={nextSet(state, index, log.lines(), choices)} words={choiceWords(choice, index)}
+  if (on) return <NextUpPage nextUp={next!.up} index={index} pack={backend.pack} items={items} choice={nextSet(state, index, log.lines(), choices)} words={choiceWords(choice, index)}
     notice={<>{stays ? <Notice>{nextText.unsavedSwitch}</Notice> : null}{notice}</>}
-    news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
+    news={news ? <Notice icon="check" action={nextText.newsOff} onAction={() => { void turn(false); }}>{nextText.news}</Notice> : added} today={() => todayWords(log.lines(), clock())} empty={emptyWords(state, index)} switched={switched.current} quiet={quiet} onChoose={() => nav.go('choose')} onFlag={log.append.bind(log)} onTrap={(skill, trap) => nav.go(`trap/${skill}/${trap}`)}
     onSwitchOff={() => { void turn(false); }} onOther={() => go(resume)} onSettings={() => nav.go('settings')} />;
   return <StartScreen state={state} index={index} open={open} now={now} minutes={minutes} notice={notice} resuming={resuming}
     choice={choice} choiceWords={choiceWords(choice, index)} onChoose={() => nav.go('choose')} switched={switched.current} onSwitch={next ? () => { void turn(true); } : undefined}

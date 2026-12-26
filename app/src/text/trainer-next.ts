@@ -21,6 +21,17 @@ export const nextText = {
 
   /** Beside "Try again", for a question that does not load. */
   another: 'Another question',
+  /** On the piece to read that can come between two questions, and the way past it. */
+  toRead: 'Something to read',
+  skip: 'Skip',
+  /** The button that goes on from it, to a question on the same skill. */
+  ask: 'Next question',
+  onIt: 'on this skill',
+
+  /** Under an explanation. Without a right answer it only counts. */
+  today: '{count} today, {right} right',
+  todayCount: '{count} today',
+
   packMissing: 'The pack with your last question has not loaded yet. This is another question.',
   missing: 'This question is not in this version of the app.',
   unsavedSwitch: 'Next up stays on until your answer is saved.',
@@ -29,4 +40,6 @@ export const nextText = {
 /** Why the next question comes, under its name on the button. */
 export const comingText = {
   due: 'due for review', weak: 'weak spot', new: 'new', retry: 'once more', stretch: 'harder', chosen: '', placement: '',
+  /** Something to read about it, before a question on it. */
+  read: 'a short read first',
 } as const;

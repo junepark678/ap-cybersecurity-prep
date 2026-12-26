@@ -9,6 +9,7 @@ import { fill, programNames, trainerText } from '../src/text/trainer.ts';
 import { chooseText } from '../src/text/trainer-choose.ts';
 import { nextText } from '../src/text/trainer-next.ts';
 import { setText } from '../src/text/trainer-set.ts';
+import { sheetText } from '../src/text/trainer-sheets.ts';
 import { skillsText } from '../src/text/trainer-skills.ts';
 import { startText } from '../src/text/trainer-start.ts';
 
@@ -56,9 +57,15 @@ function history(dev = OTHER, at = NOW - 4 * DAY): string {
 }
 
 const address = (appUrl: string, host: Host, next = 'default') => new URL(host === 'phone' ? `gallery-trainer.html?platform=android&next=${next}` : `index.html?next=${next}`, appUrl).href;
-interface Made { files?: [string, string][]; shared?: [string, string][]; state?: string; kept?: { [key: string]: string } }
-/** A device before the app is opened on it for the first time: one with a history, unless `files` says otherwise. */
-async function device(page: Page, { files = [[`trainer/seen/${OTHER}.jsonl`, history()]], shared = [], state = 'off', kept = {} }: Made = {}) {
+interface Made { files?: [string, string][]; shared?: [string, string][]; state?: string; kept?: { [key: string]: string }; pieces?: boolean }
+/** The skills of the fixture bank that have something short to read, which is all of them. */
+const SHEETS = ['cy-1-1', 'cy-1-2', 'cy-3-4', 'bc-u3-chain', 'bc-u3-implicit', 'bc-u6-ftc-evaluate', 'sat-rw-i-01', 'sat-rw-c-01', 'sat-rw-c-03', 'sat-m-a-01', 'sat-m-a-02', 'sat-m-am-01'];
+/**
+ * A device before the app is opened on it for the first time: one with a history, unless `files` says otherwise. The
+ * answers of most tests are right or wrong as it happens, so that what a miss brings to read has been read on it already.
+ */
+async function device(page: Page, { files = [[`trainer/seen/${OTHER}.jsonl`, history()]], shared = [], state = 'off', kept = {}, pieces = false }: Made = {}) {
+  if (!pieces) kept = { 'apcy:next-up-read': JSON.stringify({ on: null, had: Object.fromEntries(SHEETS.map(skill => [skill, NOW])) }), ...kept };
   await page.addInitScript(([native, kept]) => {
     if (!sessionStorage.getItem('e2e:native')) {
       sessionStorage.setItem('e2e:native', native);
@@ -499,6 +506,180 @@ test('the exam app opens where it was used last', async ({ page, appUrl }) => {
   await expect(button(page, trainerText.homeOpen)).toBeVisible();
   await expect(page.locator('.Trainer')).toHaveCount(0);
 });
+
+/** Next up on, asking about these skills alone. */
+const about = (...skills: string[]) => ({ ...ON, 'apcy:trainer-choice': JSON.stringify({ program: null, skills, t: NOW }) });
+const piece = (page: Page) => page.locator('.NextPiece');
+async function miss(page: Page) {
+  await question(page);
+  await page.waitForTimeout(SETTLED);
+  await button(page, setText.dontKnow).click();
+  await expect(verdict(page)).toBeVisible();
+  await page.waitForTimeout(SETTLED);
+}
+const onward = async (page: Page) => { await page.waitForTimeout(SETTLED); await primary(page).click(); };
+
+for (const [host, width, height] of HOSTS) {
+  test(`the first miss of a new skill brings its key idea once, and then a question on it: ${host}`, async ({ page, appUrl }) => {
+    await page.setViewportSize({ width, height });
+    await device(page, { kept: about('cy-1-1', 'cy-1-2'), pieces: true });
+    const again = () => page.goto(address(appUrl, host));
+    await again();
+    await miss(page);
+    const skill = await coming(page);
+    await expect(primary(page)).toContainText('a short read first');
+    await expect(piece(page)).toHaveCount(0);
+    const written = await own(page), draft = () => page.evaluate(() => window.native!.files.get('trainer/draft.json'));
+    const kept = await draft(), before = await taps(page);
+
+    await onward(page);
+    await expect(piece(page)).toContainText(nextText.toRead);
+    await expect(title(page)).toHaveText(skill);
+    await expect(piece(page).getByRole('heading', { name: sheetText.keyIdea })).toBeVisible();
+    await expect(entry(page), 'it asks nothing').toHaveCount(0);
+    await expect(button(page, setText.check)).toHaveCount(0);
+    const words = (await piece(page).textContent())!;
+    // Closed or left on it, the app comes back to it.
+    await page.clock.fastForward(MINUTE);
+    await again();
+    await expect(piece(page)).toBeVisible();
+    await expect(piece(page)).toHaveText(words);
+    await way(page, trainerText.skills).click();
+    await way(page, trainerText.start).click();
+    await expect(piece(page)).toHaveText(words);
+    await expect(primary(page)).toHaveText(`${nextText.ask} ${nextText.onIt}`);
+    const between = await taps(page);
+    await onward(page);
+    expect((await question(page)).skill).toBe(skill);
+    expect(await taps(page) - between).toBe(1);
+    expect(before).toBeLessThan(between);
+    expect(await own(page), 'nothing of it is written').toEqual(written);
+    expect(await draft()).not.toBe(kept);
+
+    // Missed again, which is twice in a row, it had its piece already.
+    await miss(page);
+    await expect(primary(page)).not.toContainText('a short read first');
+    await onward(page);
+    await question(page);
+    await expect(piece(page)).toHaveCount(0);
+  });
+}
+
+test('one press skips what there is to read, and the question is the one that would have come', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { kept: about('cy-1-1', 'cy-1-2'), pieces: true });
+  await page.goto(address(appUrl, 'phone'));
+  await miss(page);
+  const skill = await coming(page), before = await taps(page);
+  await onward(page);
+  await expect(piece(page)).toBeVisible();
+  await page.waitForTimeout(SETTLED);
+  await button(page, nextText.skip).click();
+  // The picker leaves a skill alone for a while after a question on it.
+  expect((await question(page)).skill).not.toBe(skill);
+  await expect(piece(page)).toHaveCount(0);
+  expect(await taps(page) - before).toBe(2);
+});
+
+test('the second miss in a row brings an example with every step, and Enter goes on from it', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await device(page, { kept: about('bc-u3-chain'), pieces: true });
+  await page.goto(address(appUrl, 'desk'));
+  await miss(page);
+  await expect(primary(page), 'asked before, and missed once in this sitting').not.toContainText('a short read first');
+  await onward(page);
+  await miss(page);
+  await page.keyboard.press('Enter');
+  await expect(piece(page).getByRole('heading', { name: sheetText.example })).toBeVisible();
+  await expect(piece(page).locator('.SheetSteps > li').last()).toBeVisible();
+  await expect(piece(page).getByRole('heading', { name: sheetText.answer })).toBeVisible();
+  await expect(title(page)).toBeFocused();
+  await page.waitForTimeout(SETTLED);
+  await page.keyboard.press('Enter');
+  expect((await question(page)).skill).toBe('Chain rule');
+  expect(await own(page, 'answer')).toHaveLength(2);
+});
+
+test('a long sitting without a right answer has one piece for a skill at most, and timed sets have none', async ({ page, appUrl }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page, { pieces: true });
+  await page.goto(address(appUrl, 'phone'));
+  const seen: string[] = [];
+  for (let n = 1; n <= 24; n++) {
+    await miss(page);
+    const skill = await coming(page), reads = (await primary(page).innerText()).includes('a short read first');
+    await onward(page);
+    if (reads) {
+      await expect(piece(page)).toBeVisible();
+      seen.push(skill);
+      await page.waitForTimeout(SETTLED);
+      if (n % 2) await button(page, nextText.skip).click();
+      else await primary(page).click();
+    }
+    await expect(piece(page)).toHaveCount(0);
+  }
+  expect(seen.length).toBeGreaterThan(3);
+  expect(new Set(seen).size).toBe(seen.length);
+  expect(await own(page, 'answer')).toHaveLength(24);
+
+  // Switched off over a piece, the set goes on with a question.
+  await page.evaluate(() => { localStorage.removeItem('apcy:next-up-read'); });
+  await page.goto(address(appUrl, 'phone'));
+  for (let n = 0; n < 12 && !await piece(page).count(); n++) { await miss(page); await onward(page); await page.waitForTimeout(100); }
+  await expect(piece(page)).toBeVisible();
+  await move(page).click();
+  await expect(piece(page)).toHaveCount(0);
+  await expect(title(page)).toHaveText(/^Question/);
+  for (let n = 0; n < 4; n++) {
+    if (!await verdict(page).count()) await miss(page);
+    if (!await button(page, setText.next).count()) break;
+    await onward(page);
+    await expect(piece(page)).toHaveCount(0);
+  }
+});
+
+test('one quiet line counts the questions of today', async ({ page, appUrl }) => {
+  await page.setViewportSize({ width: 412, height: 915 });
+  await device(page);
+  await page.goto(address(appUrl, 'phone'));
+  const line = page.locator('.TrainerExplanation__skill');
+  await question(page);
+  await expect(page.getByText(/\btoday\b/)).toHaveCount(0);
+  await miss(page);
+  await expect(line).toHaveText('1 today');
+  await onward(page);
+  for (let n = 2; n <= 6; n++) {
+    await question(page);
+    await enter(page);
+    await check(page);
+    const right = (await own(page, 'answer')).filter(({ ok }) => ok).length;
+    await expect(line).toHaveText(right ? `${n} today, ${right} right` : `${n} today`);
+    await onward(page);
+  }
+  // The next day begins again.
+  await question(page);
+  await page.clock.fastForward(DAY);
+  await page.goto(address(appUrl, 'phone'));
+  await miss(page);
+  await expect(line).toHaveText('1 today');
+});
+
+for (const [skill, kind] of [['cy-1-1', 'idea'], ['bc-u3-chain', 'example']] as const) for (const [width, height] of [[360, 640], [412, 915], [960, 540], [1440, 900]] as const) for (const text of [1, 2]) {
+  test(`the ${kind} to read fits ${width}x${height}${text === 2 ? ' with the text at twice its size' : ''}`, async ({ page, appUrl, shot }) => {
+    await page.setViewportSize({ width, height });
+    if (text === 2) await page.addInitScript(() => { document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '200%'; }); });
+    await device(page, { kept: about(skill), pieces: true });
+    await page.goto(address(appUrl, width > 600 ? 'desk' : 'phone'));
+    for (let misses = kind === 'idea' ? 1 : 2; misses > 0; misses--) { await miss(page); await onward(page); }
+    await expect(piece(page).getByRole('heading', { name: kind === 'idea' ? sheetText.keyIdea : sheetText.example })).toBeVisible();
+    await shot(`next-up-${kind}-${width}x${height}${text === 2 ? '-text200' : ''}`, 'viewport');
+    await expectFits(page);
+    await expect(primary(page)).toBeInViewport({ ratio: 1 });
+    await expect(button(page, nextText.skip)).toBeInViewport({ ratio: 1 });
+    if (text === 1 && height > 600) await expect(piece(page), 'one screen').toBeInViewport({ ratio: 1 });
+  });
+}
 
 for (const [width, height] of [[360, 640], [412, 915], [960, 540], [1440, 900]] as const) for (const text of [1, 2]) {
   test(`it fits ${width}x${height}${text === 2 ? ' with the text at twice its size' : ''}`, async ({ page, appUrl, shot }) => {

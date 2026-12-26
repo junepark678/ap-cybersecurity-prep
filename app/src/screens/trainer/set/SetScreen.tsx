@@ -10,6 +10,7 @@ import { gradeAnswer } from '../../../trainer/grade';
 import type { SetController, SetView } from '../../../trainer/set';
 import type { Pick, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import { Button, Notice, Page } from '../layout';
+import { Coming } from '../next/Coming';
 import { placementLength } from '../welcome/placement';
 import { Choices, Entry, Verdict, verdictWord } from './Answer';
 import { Content } from './Content';
@@ -23,6 +24,8 @@ export interface SetScreenProps {
   index: TrainerIndex;
   /** Loads the questions of a group. */
   pack: (skill: string) => Promise<TrainerPack>;
+  /** The questions loaded so far, also by the page before. Without them the screen keeps its own. */
+  items?: Items;
   onFlag: (record: FlagRecord) => Promise<unknown>;
   /** The set is over. Its end has a page of its own. */
   onEnd: (set: string) => void;
@@ -47,6 +50,10 @@ export interface Flow {
   notice?: ComponentChildren;
   /** With the answer on screen saved: the question that `next` brings, or null when there is none. */
   coming: () => Pick | null;
+  /** Whether something about its skill comes first, to read. */
+  reads: () => boolean;
+  /** How many questions today, and how many of them right. */
+  today: () => string;
   /** Another question in place of one that this copy of the app does not hold. */
   onPass: () => void;
 }
@@ -58,14 +65,14 @@ const titleOf = (index: TrainerIndex, { plan, n }: Running): string => plan.mode
   ? fill(goalsText.questionOf, { n, of: Math.max(n, placementLength(index, plan.program)) }) : fill(setText.question, { n });
 
 /** The running set (#532): one question at a time with its feedback. */
-export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept, onTrap, corner, flow }: SetScreenProps) {
+export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept, onTrap, corner, flow, items: given }: SetScreenProps) {
   const now = useSetView(sets);
   // The last question stays until the end of the set is written, so that the page of the end reads the log once and not twice.
   const last = useRef(now);
   if (now.phase !== 'ended' || now.saved !== 'saving') last.current = now;
   const view = last.current;
   // A new index means new or changed packs, so what was loaded before them is not asked again.
-  const items = useMemo(() => createItems(index, pack), [index]);
+  const items = useMemo(() => given ?? createItems(index, pack), [given, index]);
   useSetClock(sets, corner === undefined ? true : null);
   const guard = useLeaveGuard(view.phase === 'checked' && !flow ? view.saved : 'saved', intercept, onLeave);
   // While the learner reads the feedback.
@@ -115,12 +122,6 @@ function useItem(items: Items, pick: Pick): { item: TrainerItem | null; failed: 
 
 /** A second tap or key press so soon after the page changed was meant for the page before. */
 const SETTLE_MS = 350;
-
-/** The button that goes on, with what it brings and why. */
-const Coming = ({ pick, skill }: { pick: Pick; skill: string }) => <span class="Coming">
-  <span>{fill(nextText.coming, { skill })}</span>{' '}
-  {comingText[pick.why] ? <span class="Coming__why">{comingText[pick.why]}</span> : null}
-</span>;
 
 function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTrap, corner, flow, next }: {
   view: Running; title: string; sets: SetController; items: Items; skill: string;
@@ -246,7 +247,7 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
         <button ref={primary} type="button" class="TrainerButton TrainerButton--primary" aria-disabled={unsaved || saving || (!item && !failed && !missing) || undefined}
           data-idle={item && !locked && !answered ? '' : undefined}
           onKeyDown={event => { if (event.repeat) event.preventDefault(); }} onClick={goOn}>
-          {missing ? flow ? setText.next : setText.leave : failed ? trainerText.tryAgain : saving ? setText.saving : !shown ? setText.check : next ? <Coming {...next} /> : finish && !flow ? setText.finish : setText.next}
+          {missing ? flow ? setText.next : setText.leave : failed ? trainerText.tryAgain : saving ? setText.saving : !shown ? setText.check : next ? <Coming skill={next.skill} why={flow!.reads() ? comingText.read : comingText[next.pick.why]} /> : finish && !flow ? setText.finish : setText.next}
         </button>
       </div>
       {item ? <p class="TrainerSet__keys">{item.answer.kind === 'choice' ? setText.keys : setText.keysTyped}</p> : null}
@@ -266,7 +267,7 @@ function Question({ view, title, sets, items, skill, keys, onFlag, onLeave, onTr
         {verdict ? <section class="TrainerExplanation">
           <h2>{setText.explanation}</h2>
           <Content item={item} id="explanation" blocks={item.explanation} />
-          <p class="TrainerExplanation__skill">{fill(setText.skill, { skill })}</p>
+          <p class="TrainerExplanation__skill">{flow ? flow.today() : fill(setText.skill, { skill })}</p>
           {trap && onTrap ? <Button onClick={() => onTrap(pick.skill, trap)}>{setText.trap}</Button> : null}
         </section> : null}
         <Flag pick={pick} open={flagging} onOpen={setFlagging} onFlag={onFlag} />

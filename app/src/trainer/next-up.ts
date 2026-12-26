@@ -18,8 +18,10 @@ export interface NextUp {
   open(choice: SetChoice): Promise<void>;
   /** With an answer on screen and saved: the question that `next` will bring. Null when nothing is left to ask. */
   coming(): Pick | null;
-  /** Another question in place of the one on screen, which cannot be shown. */
+  /** Another question in place of the one on screen, which cannot be shown, or of the piece to read. */
   pass(): Promise<void>;
+  /** The short piece that comes before that question, or is on screen: what it is of, and what serves best. */
+  piece(): Piece | null;
   /** Whether a question has been on screen that no set was begun for. */
   waiting(): boolean;
   /** The set that the learner chose elsewhere and left open: a focus session, a placement, the practice of one skill. The first answer here ends it. */
@@ -28,6 +30,11 @@ export interface NextUp {
   close(): Promise<'set' | 'start' | 'failed'>;
 }
 
+/** Something short to read about a skill that was just missed: its idea at the first miss of a new skill, an example at the second in a row. */
+export interface Piece { skill: string; kind: 'idea' | 'example' }
+/** A sitting ends with a pause this long. A skill has one piece in a sitting. */
+const SITTING_MS = 12 * 60 * 60 * 1000;
+
 type Checked = Extract<SetView, { phase: 'checked' }>;
 /** What is on screen in place of the running set's own view. */
 type Cover =
@@ -35,15 +42,19 @@ type Cover =
   | { kind: 'question'; plan: SetPlan; pick: Pick; text: string; seen: number; since: number | null; answer: Omit<Answer, 'given'> & { given: string | null } | null; saving: boolean }
   /** The feedback that was on screen when the app closed. Its set is open and has not been continued. */
   | { kind: 'feedback'; view: Checked };
-interface Coming { of: string; choice: string; pick: Pick | null; plan: SetPlan | null }
+/** `plan` is there when the question begins a set. With a piece it comes first, and `past` is the question for who skips it. */
+interface Coming extends Way { of: string; choice: string; piece: Piece | null; past: Way }
+interface Way { pick: Pick | null; plan: SetPlan | null }
+/** On this device: the piece on screen, after which answer, and the skills that had theirs. */
+interface Read { on: Piece & { of: string } | null; had: { [skill: string]: number } }
 /** The draft as the set controller writes it, with the time on the question. */
 type TimedDraft = Draft & { spent?: number };
 
 const same = (a: SetChoice, b: SetChoice): boolean =>
   a.program === b.program && a.skills.length === b.skills.length && a.skills.every(skill => b.skills.includes(skill));
 
-/** `engine` is the controller over the same log, for everything that is not Next up. */
-export function createNextUp(deps: SetDeps, note: Note): { engine: SetController; nextUp: NextUp } {
+/** `engine` is the controller over the same log, for everything that is not Next up. `reading` keeps which pieces were read. Without it there are none. */
+export function createNextUp(deps: SetDeps, note: Note, reading?: Note): { engine: SetController; nextUp: NextUp } {
   const { log, store, clock, random } = deps;
   const listeners = new Set<() => void>();
   let choice: SetChoice = { mode: 'quick', minutes: 5, program: null, skills: [] };
@@ -101,13 +112,44 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
   // ---- The screen ---------------------------------------------------------------------------------------------------
 
   const running = (view = engine.view()) => view.phase === 'idle' || view.phase === 'ended' ? null : view;
+  /** The answer that is on screen, or was before the piece that is. */
+  const checked = (): Checked | null => {
+    const now = cover?.kind === 'feedback' ? cover.view : cover ? null : engine.view();
+    return now?.phase === 'checked' ? now : null;
+  };
+  const answerOf = ({ plan, n }: Checked): string => `${plan.set} ${n}`;
+  let pieces: Read | null = null;
+  function read(): Read {
+    if (pieces) return pieces;
+    try {
+      const { on, had } = JSON.parse(reading?.read() ?? 'null') as Read;
+      pieces = { on: on && typeof on.skill === 'string' && typeof on.of === 'string' ? on : null, had: typeof had === 'object' && had ? had : {} };
+    } catch { pieces = { on: null, had: {} }; }
+    return pieces;
+  }
+  /** The piece on screen. It stands over the answer it follows, and over nothing else. */
+  function onScreen(): Read['on'] {
+    const now = checked(), { on } = read();
+    return on && now?.saved === 'saved' && answerOf(now) === on.of ? on : null;
+  }
+  function keepRead(on: Read['on']) {
+    if (on === read().on) return;
+    const had = Object.entries(read().had).filter(([, t]) => Math.abs(clock() - t) < SITTING_MS);
+    pieces = { on, had: { ...Object.fromEntries(had), ...on && { [on.skill]: clock() } } };
+    reading?.write(JSON.stringify(pieces));
+  }
   /** The question a set began with stays the same object, so that the screen keeps what it has drawn. */
   let first: { set: string; pick: Pick } | null = null;
   let last: { from: unknown; view: SetView } | null = null;
   function shown(): SetView {
     if (held) return held;
-    const from = cover ?? engine.view();
+    const on = onScreen(), from = on ?? cover ?? engine.view();
     if (last?.from === from) return last.view;
+    if (on) {
+      const { plan } = checked()!;
+      last = { from, view: { phase: 'reading', plan, skill: on.skill, checks: 0, more: false } };
+      return last.view;
+    }
     let view: SetView;
     if (cover?.kind === 'feedback') view = cover.view;
     else if (cover) {
@@ -177,16 +219,33 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
     const open = learner().openSets.get(log.dev);
     return open?.plan.set === plan.set ? open.done : [];
   };
+  /** The piece that this answer calls for: the first miss of a skill never asked before, or the second in a row in this sitting. */
+  function pieceAfter(now: Checked): Piece | null {
+    const { skill } = now.pick, had = read().had[skill];
+    if (!reading || now.ok || !deps.index.sheets.some(sheet => sheet.skill === skill) || (had !== undefined && Math.abs(clock() - had) < SITTING_MS)) return null;
+    const lines = log.lines(), before: AnswerEvent[] = [];
+    for (let at = lines.length - 1; at >= 0 && before.length < 2; at -= 1) {
+      if (lines[at].type !== 'answer' || !lines[at].raw.includes(`"${skill}"`)) continue;
+      const answer = JSON.parse(lines[at].raw) as AnswerEvent;
+      if (answer.skill === skill) before.push(answer);
+    }
+    const [, one] = before;
+    return !one ? { skill, kind: 'idea' } : !one.ok && clock() - one.t < SITTING_MS ? { skill, kind: 'example' } : null;
+  }
   /** What follows the answer on screen, found once for it: neither sync nor the clock changes it under the eye. */
   function upcoming(): Coming | null {
-    const now = shown();
-    if (now.phase !== 'checked' || now.saved !== 'saved') return null;
-    const of = `${now.plan.set} ${now.n}`, wanted = JSON.stringify(choice);
+    const now = checked();
+    if (now?.saved !== 'saved') return null;
+    const of = answerOf(now), wanted = JSON.stringify(choice);
     if (told?.of !== of || told.choice !== wanted) {
-      const done = doneIn(now.plan);
-      const pick = same(now.plan, choice) && !now.last ? nextPick(learner(), deps.index, now.plan, done, clock()) : null;
-      const other = pick ? null : begins(done);
-      told = { of, choice: wanted, pick: pick ?? other?.pick ?? null, plan: other?.plan ?? null };
+      const done = doneIn(now.plan), going = same(now.plan, choice) && !now.last;
+      const pick = going ? nextPick(learner(), deps.index, now.plan, done, clock()) : null;
+      const past: Way = pick ? { pick, plan: null } : begins(done) ?? { pick: null, plan: null };
+      const piece = onScreen() ?? pieceAfter(now);
+      // The question after a piece is on its skill.
+      const own = piece && nextPick(learner(), { ...deps.index, pools: { [piece.skill]: deps.index.pools[piece.skill] ?? [] } }, { ...now.plan, ...choice }, done, clock());
+      const way = own && askable(own) ? going ? { pick: own, plan: null } : begins(done, own) : null;
+      told = { of, choice: wanted, past, piece: way && piece, ...way ?? past };
     }
     return told;
   }
@@ -281,6 +340,24 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
     if (now?.phase === 'question' && !now.text && !same(now.plan, choice)) propose(begins(doneIn(now.plan)));
   }
 
+  /** From the answer on screen to that question. */
+  const goOn = async (next: Way): Promise<void> => {
+    const { pick, plan } = next;
+    passed.clear();
+    keepRead(null);
+    await holding(async () => {
+      const resumed = cover?.kind === 'feedback' ? cover.view.pick : null;
+      cover = null;
+      if (pick && !plan) await asks(pick, async () => { await (resumed ? engine.resume() : engine.next()); }, resumed ?? undefined);
+      else {
+        if (resumed) await engine.resume();
+        await engine.end();
+      }
+      // The time of a set that was continued may be up only now.
+      if (plan || !running()) propose(pick && (plan ? { plan, pick } : begins([], pick)));
+    });
+  };
+
   const sets: SetController = {
     ...engine,
     view: shown,
@@ -299,19 +376,11 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
     next: () => queued(async () => {
       const next = upcoming();
       if (!next) return;
-      const { pick, plan } = next;
-      passed.clear();
-      await holding(async () => {
-        const resumed = cover?.kind === 'feedback' ? cover.view.pick : null;
-        cover = null;
-        if (pick && !plan) await asks(pick, async () => { await (resumed ? engine.resume() : engine.next()); }, resumed ?? undefined);
-        else {
-          if (resumed) await engine.resume();
-          await engine.end();
-        }
-        // The time of a set that was continued may be up only now.
-        if (plan || !running()) propose(pick && (plan ? { plan, pick } : begins([], pick)));
-      });
+      if (next.piece && !onScreen()) {
+        keepRead({ ...next.piece, of: next.of });
+        return show();
+      }
+      await goOn(next);
     }),
     retry: () => queued(async () => {
       const now = cover;
@@ -344,8 +413,8 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
     },
     ahead(wanted) {
       if (wanted) return engine.ahead(wanted);
-      const next = upcoming(), now = shown();
-      return next?.pick && now.phase === 'checked' ? { plan: next.plan ?? now.plan, skill: next.pick.skill, pick: next.pick } : null;
+      const next = upcoming(), now = checked();
+      return next?.pick && now ? { plan: next.plan ?? now.plan, skill: next.pick.skill, pick: next.pick } : null;
     },
     time: () => cover ? { ms: 0, limit: choice.minutes * 60_000 } : engine.time(),
   };
@@ -359,9 +428,11 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
         return open && !ours(open.plan) ? open : null;
       },
       coming: () => upcoming()?.pick ?? null,
+      piece: () => upcoming()?.piece ?? null,
       open: wanted => queued(async () => {
         choice = wanted;
         told = null;
+        if (onScreen() && !upcoming()?.piece) keepRead(null);
         const now = running();
         if (cover?.kind === 'question') {
           if (cover.text || cover.answer || (same(cover.plan, choice) && askable(cover.pick))) return;
@@ -382,7 +453,8 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
         });
       }),
       pass: () => queued(async () => {
-        const now = shown();
+        const now = shown(), next = now.phase === 'reading' && upcoming();
+        if (next) return goOn(next.past);
         if (now.phase !== 'question') return;
         const { item, skill } = now.pick;
         passed.add(packOf(skill));
@@ -391,6 +463,7 @@ export function createNextUp(deps: SetDeps, note: Note): { engine: SetController
       waiting: () => cover?.kind === 'question' || kept() !== null,
       close: () => queued(async () => {
         const now = cover;
+        keepRead(null);
         if (now?.kind === 'question' && !now.text && !now.answer) {
           note.write(null);
           set(null);

@@ -1,7 +1,7 @@
 import type { Note } from '../../../trainer/next-up';
 
 type Held = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-const SWITCH = 'apcy:next-up', TOLD = 'apcy:next-up-told', QUESTION = 'apcy:next-up-question';
+const SWITCH = 'apcy:next-up', TOLD = 'apcy:next-up-told', QUESTION = 'apcy:next-up-question', READ = 'apcy:next-up-read';
 
 /** Whether Next up is on. It belongs to this device: it is in no log and no sync folder. */
 export interface NextSwitch {
@@ -44,3 +44,5 @@ export function nextSwitch(storage: Held, byDefault: boolean): NextSwitch {
 
 /** The question on screen that nothing is written of in the log yet. */
 export const questionNote = (storage: Held): Note => kept(storage, QUESTION);
+/** The piece on screen that was to be read, and the skills that had theirs. */
+export const readNote = (storage: Held): Note => kept(storage, READ);

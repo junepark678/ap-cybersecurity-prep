@@ -14,13 +14,13 @@ const all: SetChoice = { mode: 'quick', minutes: 5, program: null, skills: [] };
 const reading: SetChoice = { ...all, program: 'sat-rw' };
 
 function device(index = syntheticIndex()) {
-  let now = Date.UTC(2027, 1, 1), ids = 0, note: string | null = null;
+  let now = Date.UTC(2027, 1, 1), ids = 0, note: string | null = null, read: string | null = null;
   const clock = () => now, log = fakeEventLog(clock), store = fakePrivateStore(clock);
   const deps = { log, store, index, fold: foldLearner, clock, random: (bytes: number) => ((++ids * 0x9e3779b1) >>> 0).toString(16).padStart(bytes * 2, '0') };
-  const start = () => createNextUp(deps, { read: () => note, write: text => { note = text; } });
+  const start = (pieces = false) => createNextUp(deps, { read: () => note, write: text => { note = text; } }, pieces ? { read: () => read, write: text => { read = text; } } : undefined);
   const records = () => log.lines().map(line => JSON.parse(line.raw) as TrainerEvent);
   const of = <T extends TrainerEvent['type']>(type: T) => records().filter((r): r is Extract<TrainerEvent, { type: T }> => r.type === type);
-  const open = async (choice = all) => { const made = start(); await made.nextUp.open(choice); await made.nextUp.sets.setHidden(false); return made; };
+  const open = async (choice = all, pieces = false) => { const made = start(pieces); await made.nextUp.open(choice); await made.nextUp.sets.setHidden(false); return made; };
   return { log, store, index, deps, start, open, records, of, wait: (ms: number) => { now += ms; }, note: () => note };
 }
 function at<P extends SetView['phase']>(sets: SetController, phase: P): Extract<SetView, { phase: P }> {
@@ -376,5 +376,102 @@ describe('the switch', () => {
     at(nextUp.sets, 'checked');
     expect(await nextUp.close()).toBe('set');
     expect(at(engine, 'question').n).toBe(2);
+  });
+});
+
+describe('something short to read', () => {
+  const withSheets = () => { const index = syntheticIndex(); return device({ ...index, sheets: index.skills.map(({ id, title }) => ({ skill: id, rev: 1, title, minutes: 5 })) }); };
+  /** Answers of one skill, long ago enough to be another sitting, so that no other skill is new either. */
+  const known = async ({ log, index, wait }: ReturnType<typeof device>, ok = true) => {
+    const set = 'e'.repeat(32);
+    await log.append({ type: 'set_start', set, mode: 'quick', minutes: 5, program: null, skills: [] });
+    let n = 0;
+    for (const { id: skill } of index.skills) for (const d of ['e', 'm', 'h'] as const) await log.append({ type: 'answer', set, n: ++n, item: `x-${skill}-${d}`, rev: 1, skill, d, kind: 'choice', given: 'a', ok, ms: 9000, why: 'new' });
+    await log.append({ type: 'set_end', set, reason: 'done', ms: 9000 });
+    wait(20 * HOUR);
+  };
+  const opened = async (world: ReturnType<typeof device>, choice = all) => (await world.open(choice, true)).nextUp;
+
+  it('comes after the first miss of a new skill, once, and then a question on that skill', async () => {
+    const world = withSheets(), nextUp = await opened(world), { sets } = nextUp;
+    const { skill } = at(sets, 'question').pick;
+    await sets.check(wrong);
+    const lines = world.records().length;
+    expect(nextUp.piece()).toEqual({ skill, kind: 'idea' });
+    const next = nextUp.coming();
+    expect(next!.skill).toBe(skill);
+    await sets.next();
+    expect(at(sets, 'reading').skill).toBe(skill);
+    world.wait(30_000);
+    expect(world.records(), 'reading writes nothing').toHaveLength(lines);
+    await sets.next();
+    expect(at(sets, 'question').pick.item).toBe(next!.item);
+    await sets.check(wrong);
+    expect(nextUp.piece(), 'once for a skill in a sitting').toBeNull();
+    expect(world.of('set_start')).toHaveLength(1);
+    expect(world.of('answer').map(({ skill }) => skill)).toEqual([skill, skill]);
+  });
+
+  it('is not there after a right answer', async () => {
+    const world = withSheets(), nextUp = await opened(world);
+    await nextUp.sets.check(right);
+    expect(nextUp.piece()).toBeNull();
+    await nextUp.sets.next();
+    at(nextUp.sets, 'question');
+  });
+
+  it('is an example after the second miss in a row, and not after the first one of a skill that is known', async () => {
+    const world = withSheets();
+    await known(world, false);
+    const skill = 'sat-rw-c-01', nextUp = await opened(world, { ...all, skills: [skill] }), { sets } = nextUp;
+    await sets.check(wrong);
+    expect(nextUp.piece(), 'the last miss was in another sitting').toBeNull();
+    await sets.next();
+    await sets.check(wrong);
+    expect(nextUp.piece()).toEqual({ skill, kind: 'example' });
+  });
+
+  it('is passed over with one press, for the question that would have come without it', async () => {
+    const world = withSheets(), nextUp = await opened(world), { sets } = nextUp;
+    const { skill } = at(sets, 'question').pick;
+    await sets.check(wrong);
+    await sets.next();
+    at(sets, 'reading');
+    await nextUp.pass();
+    expect(at(sets, 'question').pick.skill).not.toBe(skill);
+    await sets.check(right);
+    expect(world.of('answer')).toHaveLength(2);
+  });
+
+  it('is there again after a kill, and so is what comes after it', async () => {
+    const world = withSheets(), nextUp = await opened(world), { skill } = at(nextUp.sets, 'question').pick;
+    await nextUp.sets.check(wrong);
+    await nextUp.sets.next();
+    const next = nextUp.coming();
+    world.wait(HOUR);
+    const cold = await opened(world);
+    expect(at(cold.sets, 'reading').skill).toBe(skill);
+    expect(cold.piece()?.skill).toBe(skill);
+    await cold.sets.next();
+    expect(at(cold.sets, 'question').pick.skill).toBe(next!.skill);
+    // The set was over while the app was away: it goes on in another.
+    expect(world.of('answer')).toHaveLength(1);
+  });
+
+  it('comes in a new sitting again, and gives way to another choice and to the switch', async () => {
+    const world = withSheets(), nextUp = await opened(world, reading), { sets } = nextUp;
+    await sets.check(wrong);
+    await sets.next();
+    at(sets, 'reading');
+    await nextUp.open({ ...all, program: 'cy' });
+    at(sets, 'checked');
+    expect(nextUp.coming()!.skill).toMatch(/^cy-/);
+    await nextUp.open(reading);
+    expect(nextUp.piece(), 'it had its turn').toBeNull();
+    await sets.next();
+    await sets.check(wrong);
+    if (nextUp.piece()) await sets.next();
+    expect(await nextUp.close()).toBe('set');
+    at(sets, 'checked');
   });
 });
