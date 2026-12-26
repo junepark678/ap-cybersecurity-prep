@@ -7,7 +7,7 @@ One candidate, on the AppImage and on the phone app, on 2026-12-27. Synthetic le
 | Part | Value |
 | --- | --- |
 | Commit of every artifact | `6f029caab3c93f67a7d58218e2ae83327e22b17d` (`te-train-14`, #695) |
-| Content version | TBD-CONTENT |
+| Content version | `65d0057d41a871e7`: 128 packs, 24,127 questions, read from the release AppImage |
 | Version of the phone app | 0.1.0, version code 29971768 |
 
 | Artifact | SHA-256 | Bytes |
@@ -16,7 +16,7 @@ One candidate, on the AppImage and on the phone app, on 2026-12-27. Synthetic le
 | Signed release APK, x86_64 (tested on the emulator) | `c386f6e0d7bfd679b88b04bc4d2e791a0090a112236dffd2235b46036f7bca26` | 11,787,582 |
 | Signed release APK, arm64 (for the phone) | `711c786e7e00d6b07a3a0c165d9d9a87486e7f36aee5b50c48bee54575547123` | 11,173,185 |
 
-The fortnight needs builds that a script can drive, so it ran on the development APK (`b55555e5…`) and AppImage (`c5f8b95e…`) of the same commit, with the same content version. The update and the network checks ran on the release artifacts.
+The fortnight needs builds that a script can drive, so it ran on development builds of the same commit, made with the release's bank in place of the sample one (APK `c2aeb1ca…`, AppImage `3dd8e2a8…`). The update and the network checks ran on the release artifacts.
 
 ## The boxes of #559
 
@@ -25,26 +25,54 @@ The fortnight needs builds that a script can drive, so it ran on the development
 | Both artifacts from one commit; hashes, sizes, content version recorded | Passed | The tables above. |
 | `coverage --require-targets`; every variant and item machine-checked or blind-solved | Targets passed; 73 questions without either record | The command has no `--require-targets`. `apcy trainer coverage --require-release` and `--require-full` both pass: 128 of 128 skills are at their targets. Of 24,127 questions, 21,469 are machine-checked and 2,585 blind-solved. The other 73 are topic-drill questions, for which the Trainer's content holds neither. |
 | 1,400 answers over 14 days on two devices end equal, none lost or doubled | TBD | TBD-FORTNIGHT |
-| Mock exam suites pass; saved attempts from the previous release open unchanged | TBD | Exam suites: 2,026 tests passed in Chromium and WebKit on `83eca87d9`; of the Trainer only `set.ts` and `next-up.ts` changed after it. The Trainer's 653 tests passed on the candidate commit, and the merge gate ran 10,124 tests. TBD-ATTEMPTS |
+| Mock exam suites pass; saved attempts from the previous release open unchanged | Passed | Exam suites: 2,026 tests passed in Chromium and WebKit on `83eca87d9`; of the Trainer only `set.ts` and `next-up.ts` changed after it. The Trainer's 653 tests passed on the candidate commit, and the merge gate ran 10,124 tests. A finished and an unfinished attempt made with the previous AppImage open unchanged in the new one. |
 | The bank against all 15 forms: closest 20 pairs, read | Done before these runs (#626) | Recorded in `audits/trainer/README.md`, which these runs did not open. |
-| Neither artifact opens a network connection | TBD | TBD-NETWORK |
+| Neither artifact opens a network connection | Passed | The release APK has no INTERNET permission, and no socket line of the phone app's user was seen. The desktop container had only loopback; under `strace` the release app made no internet socket, connection or send. |
 | Installed on the user's phone, a set done there appears on the desktop | Open | Not tried on the user's own phone. |
 | Astra reads the log, merge and folder code | Done | GPT-6.3 Astra read the code three times. Each finding was fixed and tested or is listed as a limit, and its own reproductions were run again on the candidate commit. |
 | Remaining limits are listed | Done | Below. |
 
 ## The fortnight
 
-TBD-DETAIL-FORTNIGHT
+Two runs passed. The second one counts for the box. The first one used the development builds as they come, which hold the sample bank of 64 questions in 12 skills and not the release's.
+
+| | On the release's bank (counts) | On the sample bank |
+| --- | --- | --- |
+| Builds | APK `c2aeb1ca…`, AppImage `3dd8e2a8…` | APK `b55555e5…`, AppImage `c5f8b95e…` |
+| Content version | TBD-FC | `baf927eed6893ea6` |
+| Answers, phone and desktop | TBD-FA | 1,400: 700 and 700 |
+| Lines in each log, none lost or doubled | TBD-FL | 1,520 |
+| Right, wrong, "I don't know" | TBD-FR | 881, 311, 208 |
+| Sets begun, ended, of chosen skills | TBD-FS | 59, 57, 9 |
+| Skills with answers; strength and due date equal | TBD-FK | 12 |
+| Skills, Progress and "On this device", middle and end | TBD-FP | equal |
+| Seconds until logs and folders agreed, middle and end | TBD-FG | 62, 63 |
+| Answers a minute, desktop and phone | TBD-FM | 54, 56 |
+| Time, load of the machine | TBD-FT | 1,114 s, 3 |
 
 ## The update
 
-TBD-DETAIL-UPDATE
+From version code 29971511 to 29971768, 283 s, passed.
+
+| | Phone (`adb install -r`) | Desktop (new AppImage, same home) |
+| --- | --- | --- |
+| Before | 42 lines, 35 answers. A whole set of 23 answers, and a second one left open at Question 13 after 12. | A finished mock exam (18 of 60), another with 7 answers, at question 8. 11 Trainer lines, 9 answers, an open set. |
+| Lines | All there byte for byte, none twice; same device id. New at first start: one `device` line. | All there byte for byte, none twice. New at first start: none. |
+| Progress | Opened with Next up on at the question that was waiting, in the same words. With Next up switched off it was Question 13 of the same set; two more answers went into that set. | Both attempts unchanged in storage and on screen. Two more answers went into the open set. |
+
+## Network
+
+- Release APK (`aapt2`): the only permission is the app's own `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`.
+- Phone: `/proc/net/{tcp,tcp6,udp,udp6}` held no line of the app's user, in 46 samples over the update and in the samples of both fortnights.
+- Desktop: the container had one interface, `lo`. Under `strace`, 20 s from the start of the release app without automation, and a set of 12 answers in it, showed no internet socket, `connect` or `send`.
 
 ## How it was run
 
-`tools/trainer-sync-proof.sh` with the steps `update`, `two-weeks` and `no-network`, on the Android emulator (API 37) and on the desktop app in a container that has only loopback, each with a throwaway profile. The two sides share a folder through Syncthing.
+`tools/trainer-sync-proof.sh` with the steps `update`, `two-weeks` and `no-network` (`app/desktop-smoke/trainer-release.mjs`), on the Android emulator (API 37) and on the desktop app in a container that has only loopback, each with a throwaway profile. The two sides share a folder through Syncthing.
 
 The fortnight's answers were written by the apps' own screens: the script chose options, typed values and pressed the buttons through each app's debugging protocol. Most answers were right, some wrong, some "I don't know". Sets were left in the middle and taken up later, some days had one device only, Syncthing was off on each side for three days, one program was off for three days, Next up was on for some days, and some sets were of chosen skills.
+
+Two checks of the script were wrong at first and were corrected: it compared the table of skills before asking for all of its rows, of which a phone shows five and a wide window ten, and it took Next up for off after the update. Neither was a fault of the app.
 
 The update installs the previous release (26 December, version code 29971511), makes progress, an open set and saved mock exam attempts with it, and then puts the new release over it: `adb install -r` on the emulator, the new AppImage on the same home on the desktop.
 
@@ -60,7 +88,7 @@ Fourteen days, the last of them today, so no record is dated in the future. The 
 Of the runs:
 
 - No physical phone was used: the emulator only. The app was not tried on the user's own phone.
-- The fortnight ran on development builds, because a release build of the phone app cannot be driven by a script at this speed.
+- The fortnight ran on development builds, because a release build of the phone app cannot be driven by a script at this speed. A development build normally holds a sample bank of 64 questions; the one that counts here was built with the release's bank.
 - On the desktop, times taken outside the page, such as a file's modification time, stayed real during the fortnight.
 - The desktop app has a listening socket and a connection on 127.0.0.1 while the script drives it. They belong to the automation. Under `strace`, a start without it and a set of answers made no internet socket, connection or send.
 - The sockets were sampled at intervals, which can miss a very short connection. The phone app has no permission to open one, and the desktop container has no network but loopback.
