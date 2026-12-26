@@ -110,3 +110,597 @@ items:
         text: 'With \(p(x) = \sin\left(\frac{1}{x}\right)\) and \(q = -p\), the sum is 0 and has a limit. With \(q = p\), the sum is \(2\sin\left(\frac{1}{x}\right)\) and has none.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: bc-u1-limit-graph-table-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/moved-value.svg
+      sha256: 8d89827bffb6f339633e9e6424ac7cfd817977e086f6cd5658e6682cfa5fc3dc
+      alt: Graph of f in several straight segments with a jump, a corner, open circles and one separate filled point.
+      long_description: 'The graph of f is made of straight segments: from (−4, 1) to (−2, 3), closed at its left end and open at its right end; from (−2, 1) to (0, 2), closed at its left end and open at its right end; from (0, 2) to (2, 0), open at its left end and closed at its right end; from (2, 0) to (3, 1), open at its right end; from (3, 1) to (5, 3), open at its left end and closed at its right end; a single closed point at (0, 4).'
+      caption: The graph of f.
+    - type: paragraph
+      text: At which of these values of \(x\) does \(f\) have a limit that differs from the value of \(f\) there?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: value-not-limit
+        content:
+        - type: paragraph
+          text: \(x = -2\)
+        feedback: The two sides head to different heights, so there is no limit to compare.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x = 0\)
+        feedback: Both sides head to 2, and the filled point is at 4.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x = 2\)
+        feedback: The corner is at height 0 and \(f(2) = 0\), so limit and value agree.
+      - id: d
+        correct: false
+        trap: value-not-limit
+        content:
+        - type: paragraph
+          text: \(x = 3\)
+        feedback: The sides meet at height 1, but \(f(3)\) has no value to differ from it.
+    explanation:
+    - type: paragraph
+      text: 'A limit that differs from the value needs three things: both sides head to one height, \(f\) has a value, and the value is another one. Only \(x = 0\) has all three.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s05
+  - id: bc-u1-limit-graph-table-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives values of \(f\) at points near \(x = 2\).
+    - type: table
+      columns:
+      - \(x\)
+      - '2.1'
+      - '2.01'
+      - '2.001'
+      rows:
+      - - \(f(x)\)
+        - '7.3'
+        - '7.03'
+        - '7.003'
+    - type: paragraph
+      text: What can be estimated about \(\lim_{x \to 2} f(x)\) from this table?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Nothing yet, because no entry shows the left side.
+        feedback: Every input is above 2. The entries only suggest a right-hand limit of 7.
+      - id: b
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: It is about 7, because the entries approach 7.
+        feedback: That estimates \(\lim_{x \to 2^{+}} f(x)\). The left side could head elsewhere.
+      - id: c
+        correct: false
+        trap: nearest-entry
+        content:
+        - type: paragraph
+          text: It is about 7.003, because \(2.001\) is nearest to 2.
+        feedback: This copies the nearest entry, and still from one side only.
+      - id: d
+        correct: false
+        trap: value-not-limit
+        content:
+        - type: paragraph
+          text: It does not exist, because the table has no value at \(x = 2\).
+        feedback: A limit needs no value at the point.
+    explanation:
+    - type: paragraph
+      text: A two-sided limit needs both sides. The table has inputs on the right of 2 only, so it supports an estimate of \(\lim_{x \to 2^{+}} f(x)\) and nothing about the left.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s06
+  - id: bc-u1-limit-graph-table-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 40
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: It is known that \(\lim_{x \to 5} f(x) = 8\).
+    - type: paragraph
+      text: Which statement must be true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: value-not-limit
+        content:
+        - type: paragraph
+          text: \(f(5) = 8\)
+        feedback: The value at 5 may be anything, or missing.
+      - id: b
+        correct: false
+        trap: value-not-limit
+        content:
+        - type: paragraph
+          text: \(f\) is defined at \(x = 5\)
+        feedback: A limit needs no value at the point.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\lim_{x \to 8} f(x) = 5\)
+        feedback: This exchanges the input and the height the graph heads to.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\lim_{x \to 5^{-}} f(x) = 8\)
+        feedback: A two-sided limit holds from each side.
+    explanation:
+    - type: paragraph
+      text: The limit 8 means that \(f(x)\) heads to 8 as \(x\) approaches 5 from either side. It says nothing about \(f(5)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u1-limit-graph-table-s08
+    rev: 1
+    difficulty: medium
+    est_seconds: 60
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/gap.svg
+      sha256: 6d3a593c3876b28544290b34378c56fb05c7fc3b8434fea55d32b9d0edee8a5f
+      alt: Graph of f in two rising segments with open circles at x = 3.
+      long_description: 'The graph of f is made of straight segments: from (0, 1) to (3, 4), closed at its left end and open at its right end; from (3, 2) to (6, 5), open at its left end and closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: Which statement explains why \(\lim_{x \to 3} f(x)\) does not exist?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: value-not-limit
+        content:
+        - type: paragraph
+          text: \(f(3)\) is not defined, so there is no height to approach.
+        feedback: A function can have a limit where it has no value.
+      - id: b
+        correct: false
+        trap: value-not-limit
+        content:
+        - type: paragraph
+          text: The graph has no point at \(x = 3\), so it is broken there.
+        feedback: A graph with one missing point can still have a limit, when both sides meet.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: As \(x \to 3\), \(f\) heads to 4 from the left and to 2 from the right.
+        feedback: Two different one-sided limits rule out a limit.
+      - id: d
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: The graph rises on both sides of \(x = 3\), so it never settles.
+        feedback: Rising on each side does not stop each side from heading to a height.
+    explanation:
+    - type: paragraph
+      text: 'The reason is the two sides: 4 on the left and 2 on the right. The missing value and the open circles alone would not stop a limit.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s08
+  - id: bc-u1-limit-graph-table-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/bounce.svg
+      sha256: 61610edf0295bdacfaa7af0cbb850d5c3003985fbdae06a7805e981c19616074
+      alt: Graphs of a rising line f below the x-axis near x = 2 and a V-shaped g that touches the axis at x = 2.
+      long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (0, −5) to (4, −1), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (0, 2) to (2, 0), closed at its left end; from (2, 0) to (4, 2), closed at its right end.'
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: Which describes \(\lim_{x \to 2} \frac{f(x)}{g(x)}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: It is \(\infty\).
+        feedback: \(g\) is positive near 2, but \(f\) is negative there.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: It is \(-\infty\).
+        feedback: \(f\) heads to \(-3\) while \(g\) heads to 0 through positive numbers on both sides.
+      - id: c
+        correct: false
+        trap: limit-laws
+        content:
+        - type: paragraph
+          text: It is 0.
+        feedback: A number near \(-3\) divided by a number near 0 is large, not small.
+      - id: d
+        correct: false
+        trap: limit-laws
+        content:
+        - type: paragraph
+          text: It is \(-3\).
+        feedback: This is the limit of \(f\) alone. The denominator goes to 0.
+    explanation:
+    - type: paragraph
+      text: Near 2, \(f(x)\) is near \(-3\) and \(g(x)\) is a small positive number on both sides. The quotient is large and negative.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s09
+  - id: bc-u1-limit-graph-table-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 80
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The table gives values of \(f\) near \(x = 4\).
+    - type: table
+      columns:
+      - \(x\)
+      - '3.9'
+      - '3.99'
+      - '3.999'
+      - '4'
+      - '4.001'
+      - '4.01'
+      - '4.1'
+      rows:
+      - - \(f(x)\)
+        - '5.7'
+        - '5.97'
+        - '5.997'
+        - '1'
+        - '6.003'
+        - '6.03'
+        - '6.3'
+    - type: paragraph
+      text: Suppose that \(\lim_{x \to 4} \left(f(x) + kx\right) = 18\) for a constant \(k\). What is the best estimate of \(k\)?
+    answer:
+      kind: numeric
+      accept:
+      - '3'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 17/4
+        feedback: This uses \(f(4) = 1\). The limit uses the height the entries head to, 6.
+        trap: value-not-limit
+      - value: '12'
+        feedback: \(6 + 4k = 18\) gives \(4k = 12\). Divide by 4.
+        trap: limit-laws
+      - value: '6'
+        feedback: This is the limit of \(f\). The question asks for \(k\).
+        trap: limit-laws
+    explanation:
+    - type: paragraph
+      text: The entries put \(\lim_{x \to 4} f(x)\) at 6, whatever \(f(4)\) is. Then \(6 + 4k = 18\), so \(k = 3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s10
+  - id: bc-u1-limit-graph-table-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 70
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/breaks.svg
+      sha256: 374ac3fe1cbd7de8b6e0d0e31b5678d6c5c80fd13e0c3f66457390d47e548a77
+      alt: Graph of f in straight segments with jumps, a corner, an open circle and a separate filled point.
+      long_description: 'The graph of f is made of straight segments: from (−4, −1) to (−2, 2), closed at its left end and open at its right end; from (−2, 0) to (0, 2), closed at its left end; from (0, 2) to (1, 1), open at its right end; from (1, 1) to (3, 3), open at its left end and closed at its right end; from (3, 1) to (4, 2), open at its left end and closed at its right end; a single closed point at (1, 3).'
+      caption: The graph of f.
+    - type: paragraph
+      text: For how many values of \(x\) with \(-4 < x < 4\) does \(\lim_{x \to a} f(x)\) not exist, where \(a\) is that value?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '3'
+        feedback: At \(x = 1\) both sides head to 1. The filled point above does not matter.
+        trap: value-not-limit
+      - value: '4'
+        feedback: A corner and a point moved away still have the same height on both sides.
+        trap: value-not-limit
+      - value: '1'
+        feedback: Check both places where one segment ends and another starts elsewhere, at \(x = -2\) and \(x = 3\).
+        trap: wrong-side
+    explanation:
+    - type: paragraph
+      text: 'The limit fails only where the two sides head to different heights: at \(x = -2\) (2 and 0) and at \(x = 3\) (3 and 1).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s11
+  - id: bc-u1-limit-graph-table-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graphs of \(g\) and \(f\) are shown.
+    - type: figure
+      src: figures/inner.svg
+      sha256: 1e24ecd519bc60e7090f81d3dcaf6ff851bb17b1627288adb4367e13d03aa7f3
+      alt: Graph of g, level at first and then rising.
+      long_description: 'The graph of g is made of straight segments: from (0, 1) to (2, 1), closed at its left end; from (2, 1) to (4, 3), closed at its right end.'
+      caption: The graph of g.
+    - type: figure
+      src: figures/outer.svg
+      sha256: 965c65dbb3f3c693b3b82afd1311076511c02313f462c64f7e79990b2eeeda34
+      alt: Graph of f, a rising line with an open circle at x = 1 and a separate filled point above it.
+      long_description: 'The graph of f is made of straight segments: from (−1, 0) to (1, 2), closed at its left end and open at its right end; from (1, 2) to (3, 4), open at its left end and closed at its right end; a single closed point at (1, 5).'
+      caption: The graph of f.
+    - type: paragraph
+      text: What is \(\lim_{x \to 2^{-}} f(g(x))\)?
+    answer:
+      kind: numeric
+      accept:
+      - '5'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '2'
+        feedback: On the left of 2, \(g(x)\) is exactly 1, so \(f(g(x))\) is \(f(1)\). It does not approach 1, so the limit of \(f\) at 1 is not used.
+        trap: limit-laws
+      - value: '1'
+        feedback: This is the limit of \(g\). Now put it into \(f\).
+        trap: limit-laws
+      - value: '3'
+        feedback: This reads \(f\) at the input 2. The input of \(f\) is \(g(x)\), which is 1.
+        trap: wrong-side
+    explanation:
+    - type: paragraph
+      text: For \(x\) just below 2, \(g(x) = 1\), so \(f(g(x)) = f(1) = 5\). The inner values sit at 1 and never only approach it, so the value \(f(1)\) is what counts.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s12
+  - id: bc-u1-limit-graph-table-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/two-jumps.svg
+      sha256: d05c29bf45bc6f672a3c4a364d9a5892288d61403aee40b378c526d03b6c4744
+      alt: Graphs of f and g, each with a jump at x = 2.
+      long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (−1, 1) to (2, 4), closed at its left end and open at its right end; from (2, 1) to (5, −2), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (−1, −4) to (2, −1), closed at its left end and open at its right end; from (2, 2) to (5, 2), closed at its left end and closed at its right end.'
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: Which describes \(\lim_{x \to 2} \left(f(x) + g(x)\right)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: It equals 5.
+        feedback: This adds the two sides of \(f\). Add \(f\) and \(g\) on the same side.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: It equals 3.
+        feedback: 'Both sides of the sum give 3: \(4 + (-1)\) on the left and \(1 + 2\) on the right.'
+      - id: c
+        correct: false
+        trap: limit-laws
+        content:
+        - type: paragraph
+          text: It equals 6.
+        feedback: This adds all four one-sided limits. Each side is a sum of its own.
+      - id: d
+        correct: false
+        trap: limit-laws
+        content:
+        - type: paragraph
+          text: It does not exist, because neither limit does.
+        feedback: Separate limits failing does not decide the sum. Add on each side.
+    explanation:
+    - type: paragraph
+      text: On the left the sum heads to \(4 + (-1) = 3\) and on the right to \(1 + 2 = 3\). The sides agree, so the sum has a limit although \(f\) and \(g\) do not.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s13
+  - id: bc-u1-limit-graph-table-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 110
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/matched.svg
+      sha256: 72ee2a6fb04dbb3c0426a29998597c27591f8141dec763ec04ee02527802841f
+      alt: Graphs of f and g, each with a jump at x = 1.
+      long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (−1, 3) to (1, 5), closed at its left end and open at its right end; from (1, 1) to (4, 1), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (−1, 0) to (1, 1), closed at its left end and open at its right end; from (1, 3) to (4, 4), closed at its left end and closed at its right end.'
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: For what value of the constant \(c\) does \(\lim_{x \to 1} \left(f(x) + c g(x)\right)\) exist?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '-2'
+        feedback: Set \(5 + c \cdot 1\) equal to \(1 + c \cdot 3\), and keep the signs while collecting \(c\).
+        trap: limit-laws
+      - value: 1/2
+        feedback: The multiple \(c\) is on \(g\), not on \(f\).
+        trap: limit-laws
+      - value: '4'
+        feedback: This is the size of the jump of \(f\) alone. The jump of \(g\) must cancel it.
+        trap: wrong-side
+    explanation:
+    - type: paragraph
+      text: 'The limit exists when both sides agree: \(5 + c = 1 + 3c\), so \(c = 2\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s14
+  - id: bc-u1-limit-graph-table-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: figure
+      src: figures/over-zero.svg
+      sha256: 4f2e70cee4151a0bacd1946a678b6d0c6ecf4f5fec102af60e670edb5c303f7b
+      alt: Graphs of a step function f with a jump at x = 1 and a line g that crosses the x-axis at x = 1.
+      long_description: 'The graphs of f, drawn solid, and g, drawn dashed, on the same axes. The graph of f is made of straight segments: from (−1, −2) to (1, −2), closed at its left end and open at its right end; from (1, 2) to (3, 2), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (−1, −2) to (3, 2), closed at its left end and closed at its right end.'
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: Which describes \(\lim_{x \to 1} \frac{f(x)}{g(x)}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: limit-laws
+        content:
+        - type: paragraph
+          text: It does not exist, because \(f\) has no limit at 1.
+        feedback: A jump in \(f\) does not decide the quotient. Look at its sign and size on each side.
+      - id: b
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: It does not exist, because one side is \(\infty\) and the other \(-\infty\).
+        feedback: The sign of \(g\) changes at 1, and so does the sign of \(f\). The two changes cancel.
+      - id: c
+        correct: false
+        trap: wrong-side
+        content:
+        - type: paragraph
+          text: It is \(-\infty\).
+        feedback: On the left the quotient of two negative numbers is positive.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: It is \(\infty\).
+        feedback: On the left both are negative, and on the right both are positive, so the quotient grows without bound and stays positive.
+    explanation:
+    - type: paragraph
+      text: Left of 1, \(f = -2\) and \(g < 0\) near 0, so the quotient is large and positive. Right of 1, \(f = 2\) and \(g > 0\). Both sides give \(\infty\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc.u1_limit_graph_table:s15
