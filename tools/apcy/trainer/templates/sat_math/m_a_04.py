@@ -32,6 +32,7 @@ from __future__ import annotations
 import re
 from fractions import Fraction
 from functools import cache, partial
+from itertools import permutations
 from math import gcd, isqrt
 from random import Random
 
@@ -740,29 +741,47 @@ def _shared_right(rng: Random) -> Draft:
     return common.drawn((partial(_shared_case, sign),), rng)
 
 
-def _shared_case(sign: int, rng: Random) -> Draft:
-    """Two multiples of one left side, with k in both right sides: k makes the right sides follow
-    the same multiple."""
+def _within_one_step(key: int, shown: list[int]) -> bool:
+    """Whether the key, sign aside, is a printed number or one operation on two of them."""
+    reach: set = set(shown)
+    for x, y in permutations(shown, 2):
+        reach |= {x + y, abs(x - y), x * y, Fraction(x, y)}
+    return abs(key) in reach
+
+
+def _shared_numbers(sign: int, rng: Random) -> tuple[int, ...] | None:
+    """One try at the coefficients, the key and the two right sides."""
     a, b = rng.randint(2, 5), common.nonzero(rng, -5, 5)
     one, two = rng.sample((1, 2, 3, 4), 2)
-    key = sign * rng.randint(1, 12)
+    key = sign * rng.randint(2, 25)
     p, r = common.nonzero(rng, -5, 5), common.nonzero(rng, -9, 9)
     q = common.nonzero(rng, -12, 12)
     s = Fraction(two, one)
     t = s * (p * key + q) - r * key
+    # plain numbers, one value of k, and a right side that needs the multiple
     if gcd(a, b) != 1 or abs(b) == 1 or gcd(one, two) != 1:
-        raise Reject("a system in plain numbers")
-    if key == 1 or r == s * p or r == p or not p * key + q:
-        raise Reject("one value of k that needs the multiple")
-    if t.denominator != 1 or not t or abs(t) > 40:
-        raise Reject("plain constants")
-    t = int(t)
-    # One operation on two numbers of the right sides must not give the key.
-    pairs = [
-        (x, y) for i, x in enumerate((p, q, r, t)) for j, y in enumerate((p, q, r, t)) if i != j
-    ]
-    if any(key in (x + y, x - y, x * y, Fraction(x, y)) for x, y in pairs):
-        raise Reject("a key that can be told")
+        return None
+    if r == s * p or r == p or not p * key + q or t.denominator != 1 or not t or abs(t) > 60:
+        return None
+    # the digits of the two equations, where a coefficient of 1 is not written
+    shown = [one * a, one * abs(b), two * a, two * abs(b), abs(q), abs(int(t))]
+    shown += [abs(value) for value in (p, r) if abs(value) != 1]
+    if _within_one_step(key, shown):
+        return None
+    return a, b, one, two, key, p, q, r, int(t)
+
+
+def _shared_case(sign: int, rng: Random) -> Draft:
+    """Two multiples of one left side, with k in both right sides: k makes the right sides follow
+    the same multiple."""
+    # Few keys are out of reach of one operation, so try here and not by redrawing the family.
+    for _ in range(2000):
+        if numbers := _shared_numbers(sign, rng):
+            break
+    else:
+        raise Reject("a key that cannot be told")
+    a, b, one, two, key, p, q, r, t = numbers
+    s = Fraction(two, one)
     slips = [
         (
             Fraction(t - q, p - r),

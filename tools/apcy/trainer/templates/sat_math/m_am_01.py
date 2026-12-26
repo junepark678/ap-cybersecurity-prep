@@ -717,8 +717,10 @@ def _toward_room(rng: Random) -> Draft:
     key = int(room + way * gap * ratio**n)
     period = rng.choice((20, 30, 40))
     printed = (room, start, middle, period, n * period)
-    # One sum or difference of two printed numbers must not give the key.
-    plain = {a + sign * b for a in printed for b in printed for sign in (1, -1)}
+    # One operation on two printed numbers must not give the key.
+    plain = {
+        value for a in printed for b in printed for value in (a + b, a - b, a * b, Fraction(a, b))
+    }
     if key in plain or key in printed:
         raise Reject("a temperature that can be told")
     rest = abs(middle - room)  # the difference after one period

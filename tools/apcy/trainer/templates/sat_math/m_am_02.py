@@ -679,7 +679,9 @@ def _border(rng: Random) -> Draft:
     total, inside = wide * tall, w * length
     # What one operation on two printed numbers gives must not be the key.
     pairs = ((w, length), (total, w), (total, length))
-    if x in {w, length} or any(x in (abs(a - b), a + b, Fraction(a, b)) for a, b in pairs):
+    if x in {w, length} or any(
+        x in (abs(a - b), a + b, a * b, Fraction(max(a, b), min(a, b))) for a, b in pairs
+    ):
         raise Reject("a width that can be told")
     corners = Fraction(total - inside, 2 * (w + length))
     slips = [
