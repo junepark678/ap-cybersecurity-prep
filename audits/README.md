@@ -40,3 +40,7 @@ Fable and Astra re-audited, independently, only what changed after `rc-1`: the c
 After the #317 follow-up (#331), both text auditors re-checked the rebuilt lines at `8de68421` and appended a section headed "Re-check after #331 (8de68421)" to their own rc-2 text report. Astra's is in `audits/text/astra-rc2.md` at `ea135ad`, and Fable's is in `audits/text/fable-rc2.md` at `33fc156`. Both merged unchanged, and neither needed any path replaced.
 
 `audits/SUMMARY.md` (#104) summarizes every audit for the repository owner: counts, findings, changes, acceptances, what was re-run for `rc-2`, and the environments. `audits/acceptance/` holds the two auditors' confirmations of it.
+
+## Trainer comparison (#558)
+
+`audits/trainer/` holds the comparison of the practice material with the published references and with our own mock forms, at `c96878dc3c298c4d7594a329d25be78f9b3fa260`: one report and one row table for each of the four programs, and [a summary](trainer/README.md) with the ruling on every finding, the second search, the sessions and the SHA-256 of each file as its auditor pushed it.
