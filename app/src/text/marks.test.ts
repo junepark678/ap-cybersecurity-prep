@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { blockText } from './blocks';
 import { calculatorText } from './calculator';
 import { calculatorLabText } from './calculator-lab';
 import { text } from './catalogue';
@@ -11,12 +12,14 @@ const MARKS = /AP\s*®|\bAP\b/i;
 const ENTRY_STEPS = /sign[ -]?in|log[ -]?in|check[ -]?in|room code|start code|pledge|proctor/i;
 
 describe('the text catalogue', () => {
+  const all = Object.entries({ ...text, ...blockText });
+
   it('carries no owner mark (R14)', () => {
-    expect(Object.entries(text).filter(([, value]) => MARKS.test(value))).toEqual([]);
+    expect(all.filter(([, value]) => MARKS.test(value))).toEqual([]);
   });
 
   it('names no sign-in, check-in, code, pledge or proctor step (R11)', () => {
-    expect(Object.entries(text).filter(([, value]) => ENTRY_STEPS.test(value))).toEqual([]);
+    expect(all.filter(([, value]) => ENTRY_STEPS.test(value))).toEqual([]);
   });
 
   it('keeps the window title neutral', () => {

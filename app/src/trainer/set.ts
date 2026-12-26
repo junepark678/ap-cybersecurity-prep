@@ -177,7 +177,7 @@ export function createSetController(deps: SetDeps): SetController {
   function storedMs(set: string, draft: SetDraft | null): number {
     let answers = 0;
     for (const line of log.lines()) {
-      if (line.type !== 'answer') continue;
+      if (line.type !== 'answer' || !line.raw.includes(set)) continue;
       const record = JSON.parse(line.raw) as AnswerEvent;
       if (record.set === set) answers += record.ms;
     }

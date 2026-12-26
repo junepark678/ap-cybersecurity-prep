@@ -1,4 +1,4 @@
-// Loads the Trainer's compiled bank (ADR 0010 section 3.5): the index at start, one group pack when it is wanted.
+// Loads the Trainer's compiled bank (ADR 0010 section 3.5): the index at start, the pack of one skill when it is wanted.
 // Each file is a classic script that registers on APCY_DATA, so it loads under the unchanged policy over http,
 // file:// and the Tauri origin. The `trainer` module takes only types from here: the host passes it what was loaded.
 import type { ErrorObject } from 'ajv';
@@ -15,9 +15,9 @@ import { trainerScript } from './trainer-script';
 export type TrainerPackErrorCode = 'missing' | 'broken' | 'wrong-hash' | 'invalid';
 
 export class TrainerPackError extends Error {
-  /** `group` is null when it is the index that failed. */
-  constructor(readonly code: TrainerPackErrorCode, readonly group: string | null, readonly problems: readonly string[] = []) {
-    super(`Trainer ${group === null ? 'index' : `pack ${group}`}: ${code}${problems.length ? ` (${problems[0]})` : ''}`);
+  /** `skill` is null when it is the index that failed. */
+  constructor(readonly code: TrainerPackErrorCode, readonly skill: string | null, readonly problems: readonly string[] = []) {
+    super(`Trainer ${skill === null ? 'index' : `pack ${skill}`}: ${code}${problems.length ? ` (${problems[0]})` : ''}`);
     this.name = 'TrainerPackError';
   }
 }
@@ -32,8 +32,8 @@ async function sha256(text: string): Promise<string> {
 
 export interface TrainerPackLoader {
   index(): Promise<TrainerIndex>;
-  /** A group the index does not list is `missing`. */
-  pack(group: string): Promise<TrainerPack>;
+  /** A skill the index does not list is `missing`. */
+  pack(skill: string): Promise<TrainerPack>;
 }
 
 /** What loads is kept; what fails is not, so asking again reads the file again and other packs are not touched. */
@@ -50,14 +50,14 @@ export function createTrainerPackLoader(env: ScriptEnvironment = browserScriptEn
     return promise;
   }
 
-  async function registered(path: string, key: string, group: string | null): Promise<unknown> {
+  async function registered(path: string, key: string, skill: string | null): Promise<unknown> {
     delete env.registry[key];
     try {
       await env.inject(base + path);
     } catch {
-      throw new TrainerPackError('missing', group);
+      throw new TrainerPackError('missing', skill);
     }
-    if (!Object.prototype.hasOwnProperty.call(env.registry, key)) throw new TrainerPackError('broken', group);
+    if (!Object.prototype.hasOwnProperty.call(env.registry, key)) throw new TrainerPackError('broken', skill);
     const value = env.registry[key];
     delete env.registry[key];
     return value;
@@ -71,15 +71,15 @@ export function createTrainerPackLoader(env: ScriptEnvironment = browserScriptEn
 
   return {
     index,
-    async pack(group) {
-      const entry = (await index()).packs.find(pack => pack.id === group);
-      if (!entry) throw new TrainerPackError('missing', group);
-      const key = `trainer/pack/${group}`;
+    async pack(skill) {
+      const entry = (await index()).packs.find(pack => pack.id === skill);
+      if (!entry) throw new TrainerPackError('missing', skill);
+      const key = `trainer/pack/${skill}`;
       return once(key, async () => {
-        const value = await registered(entry.file, key, group);
+        const value = await registered(entry.file, key, skill);
         // These are the bytes the build validated (scripts/trainer-packs.mjs): checking the schema again would cost
         // about half of the load.
-        if (await sha256(trainerScript(key, value)) !== entry.hash) throw new TrainerPackError('wrong-hash', group);
+        if (await sha256(trainerScript(key, value)) !== entry.hash) throw new TrainerPackError('wrong-hash', skill);
         return value as TrainerPack;
       });
     },

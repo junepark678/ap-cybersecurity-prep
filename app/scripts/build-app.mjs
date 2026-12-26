@@ -272,8 +272,8 @@ async function checkRelease(dist, main, options, holds) {
   console.log(`build: release ${basename(dist)}/ ${bytes} bytes, ${holds}`);
 }
 
-// The exam engine, its storage, content and screens: none of it belongs in the Trainer alone.
-const EXAM_CODE = /^src\/(?:engine|storage|annotations|shell\/(?:app|trainer-mocks)|content\/(?:exam-catalogue|semantic|plan-catalogue|generated\/profiles)|screens\/(?!trainer\/))/;
+// The exam engine, its storage, content, screens and words: none of it belongs in the Trainer alone.
+const EXAM_CODE = /^src\/(?:engine|storage|annotations|shell\/(?:app|trainer-mocks)|content\/(?:exam-catalogue|semantic|plan-catalogue|generated\/profiles)|text\/catalogue|screens\/(?!trainer\/))/;
 
 // `--trainer-only` (#526): the Android build's content. No exam code, form, answer file, figure or catalogue.
 async function buildTrainer({ release, releasePrograms, bank, fonts, dist }) {
@@ -287,15 +287,14 @@ async function buildTrainer({ release, releasePrograms, bank, fonts, dist }) {
   await copyFonts(fonts, dist);
   await writeBank(bank, resolve(dist, 'trainer'));
   await writeNotices(dist, release);
-  // The generated validators are one file that a bundler cannot take apart, so this build makes the Trainer's alone.
-  // Anything that reached for an exam validator would then fail to build.
+  // This build makes the Trainer's validators alone, so anything that reached for an exam validator fails to build.
   const { generateValidators } = await import('./gen.mjs');
   const trainerValidators = { name: 'trainer-validators', setup: ({ onLoad }) => {
     onLoad({ filter: /[\\/]content[\\/]generated[\\/]validators\.js$/ },
       async () => ({ contents: await generateValidators(name => name.startsWith('validateTrainer')), loader: 'js' }));
   } };
   const main = await bundler(dist, { __APCY_RELEASE__: JSON.stringify(release), __APCY_VERSION__: JSON.stringify(appVersion(release)) }, true, [trainerValidators])('src/main-trainer.tsx', 'app.js');
-  // What is left in the bundle after tree shaking: nothing of the exam engine, its storage or its screens.
+  // What is left in the bundle after tree shaking: nothing of the exam engine, its storage, its screens or its words.
   for (const output of Object.values(main.metafile.outputs)) {
     for (const [name, { bytesInOutput }] of Object.entries(output.inputs)) {
       if (bytesInOutput && EXAM_CODE.test(name)) throw new Error(`exam code in the Trainer build: ${name}`);

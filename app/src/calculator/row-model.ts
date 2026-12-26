@@ -2,7 +2,6 @@ import { COORDINATES, INDEXED_CALLS, PATH_PARAMETER, type Comparison, type Node,
 import { BUILTINS, CONSTANTS } from './functions';
 import { LIMITS } from './limits';
 import type { ParseOutcome } from './parser';
-import { finish } from './scheduler';
 import type { Failure, RowInput, RowKind, Span } from './types';
 
 /** One use of a name inside a row, in source order. */
@@ -78,12 +77,6 @@ function overflowRow(input: RowInput, index: number): AnalyzedRow {
     usesAngle: false, dependencies: NONE,
     staticFailure: { code: 'limitExceeded', span: wholeRow(input.text), message: `A calculator can have at most ${LIMITS.maxRows} rows.` }
   };
-}
-
-/** Builds the row model in one go (see `planRowModel`). Throws `TypeError` for duplicate row ids. */
-export function buildRowModel(inputs: readonly RowInput[], parse: (text: string) => ParseOutcome): RowModel {
-  assertUniqueIds(inputs);
-  return finish(planRowModel(inputs, parse));
 }
 
 /**

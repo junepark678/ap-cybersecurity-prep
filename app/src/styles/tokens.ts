@@ -27,7 +27,7 @@ export const SEPARATOR = {
 
 const px = (value: number) => `${value}px`;
 
-export const TOKENS: Token[] = [
+const tokenList = (): Token[] => [
   // ----------------------------------------------------------------------------------------------- colours
   { name: '--colour-page', value: '#ffffff', ids: ['UI-FRAME-02'], note: 'Page background, edge to edge' },
   { name: '--colour-ink', value: '#1c1c1c', ids: ['UI-TYPE-05', 'UI-TIMER-03', 'UI-QBAR-03', 'UI-FOOT-03'], note: 'Primary text, number box, timer digits, question pill' },
@@ -276,6 +276,7 @@ export const TOKENS: Token[] = [
   { name: '--focus-width', value: px(3), ids: ['UI-FOCUS-01', 'UI-DIR-05', 'DEC-10'], note: 'Focus ring thickness' },
   { name: '--focus-radius', value: px(4), ids: ['UI-FOCUS-01', 'DEC-10'], note: 'Focus ring corner on square controls (small radius)' },
 ];
+export const TOKENS: Token[] = /* @__PURE__ */ tokenList();
 
 /** The stylesheet `pnpm gen` writes to src/styles/tokens.css. */
 export function tokensCss(tokens: Token[] = TOKENS): string {

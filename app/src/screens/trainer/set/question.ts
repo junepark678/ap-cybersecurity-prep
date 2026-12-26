@@ -21,9 +21,9 @@ export function optionOrder(set: string, item: TrainerItem): Choice[] {
 const packOf = (index: TrainerIndex, skill: string) => index.packs.find(({ skills }) => skills.includes(skill))?.id;
 
 /** Finds a question that was asked before, as it is now. Null when this copy of the app does not hold it. */
-export const itemFinder = (index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>) => async (skill: string, item: string): Promise<TrainerItem | null> => {
-  const group = packOf(index, skill);
-  return group === undefined ? null : (await pack(group)).items.find(({ id }) => id === item) ?? null;
+export const itemFinder = (index: TrainerIndex, pack: (skill: string) => Promise<TrainerPack>) => async (skill: string, item: string): Promise<TrainerItem | null> => {
+  const held = packOf(index, skill);
+  return held === undefined ? null : (await pack(held)).items.find(({ id }) => id === item) ?? null;
 };
 
 export interface Items {
@@ -34,7 +34,7 @@ export interface Items {
 }
 
 /** Keeps the loaded packs at hand, so that the next question of a loaded pack is there at once. Make a new one for a new index. */
-export function createItems(index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>): Items {
+export function createItems(index: TrainerIndex, pack: (skill: string) => Promise<TrainerPack>): Items {
   const loaded = new Map<string, TrainerPack>();
   return {
     ready: pick => {

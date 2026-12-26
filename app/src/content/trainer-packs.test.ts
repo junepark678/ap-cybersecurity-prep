@@ -34,7 +34,7 @@ const index = (() => {
   return registry['trainer/index'] as TrainerIndex;
 })();
 
-it('loads the index, then each group pack when it is wanted, checked against the hash the compiler wrote', async () => {
+it('loads the index, then the pack of each skill when it is wanted, checked against the hash the compiler wrote', async () => {
   const { loader, injected } = page();
   expect((await loader.index()).content_version).toBe(index.content_version);
   expect(injected).toEqual(['trainer/index.js']);
@@ -45,25 +45,25 @@ it('loads the index, then each group pack when it is wanted, checked against the
 
 it.each([
   ['missing', null],
-  ['broken', read('packs/bc-u3.js').slice(0, 2000)],
-  ['wrong-hash', read('packs/bc-u3.js').replace('"difficulty":"easy"', '"difficulty":"hard"')],
-] as const)('names the group of a %s pack, leaves the others working and reads it again when asked', async (code, text) => {
-  const { loader, changed } = page({ 'packs/bc-u3.js': text });
-  const error = await loader.pack('bc-u3').catch(error => error);
+  ['broken', read('packs/bc-u3-chain.js').slice(0, 2000)],
+  ['wrong-hash', read('packs/bc-u3-chain.js').replace('"difficulty":"easy"', '"difficulty":"hard"')],
+] as const)('names the skill of a %s pack, leaves the others working and reads it again when asked', async (code, text) => {
+  const { loader, changed } = page({ 'packs/bc-u3-chain.js': text });
+  const error = await loader.pack('bc-u3-chain').catch(error => error);
   expect(error).toBeInstanceOf(TrainerPackError);
-  expect(error).toMatchObject({ code, group: 'bc-u3' });
-  expect(error.message).toContain('bc-u3');
-  expect((await loader.pack('cy-u3')).id).toBe('cy-u3');
-  delete changed['packs/bc-u3.js'];
-  expect((await loader.pack('bc-u3')).id).toBe('bc-u3');
+  expect(error).toMatchObject({ code, skill: 'bc-u3-chain' });
+  expect(error.message).toContain('bc-u3-chain');
+  expect((await loader.pack('cy-3-4')).id).toBe('cy-3-4');
+  delete changed['packs/bc-u3-chain.js'];
+  expect((await loader.pack('bc-u3-chain')).id).toBe('bc-u3-chain');
 });
 
 it('trusts the build for a pack with the listed hash, and still checks a value from elsewhere', async () => {
-  const text = trainerScript('trainer/pack/bc-u3', { format: 1, id: 'bc-u3', items: [], sheets: [] });
+  const text = trainerScript('trainer/pack/bc-u3-chain', { format: 1, id: 'bc-u3-chain', items: [], sheets: [] });
   const listed = structuredClone(index);
-  listed.packs.find(pack => pack.id === 'bc-u3')!.hash = createHash('sha256').update(text).digest('hex');
-  const { loader } = page({ 'index.js': trainerScript('trainer/index', listed), 'packs/bc-u3.js': text });
-  const taken = await loader.pack('bc-u3');
+  listed.packs.find(pack => pack.id === 'bc-u3-chain')!.hash = createHash('sha256').update(text).digest('hex');
+  const { loader } = page({ 'index.js': trainerScript('trainer/index', listed), 'packs/bc-u3-chain.js': text });
+  const taken = await loader.pack('bc-u3-chain');
   expect(taken.items).toEqual([]);
   // The schema wants at least one item, so this would be refused if the loader validated it.
   expect(validateTrainerPackShape(taken)).toBe(false);
@@ -71,9 +71,9 @@ it('trusts the build for a pack with the listed hash, and still checks a value f
 
 it('refuses an index that is not its schema', async () => {
   const { loader } = page({ 'index.js': trainerScript('trainer/index', { format: 1 }) });
-  await expect(loader.index()).rejects.toMatchObject({ code: 'invalid', group: null });
+  await expect(loader.index()).rejects.toMatchObject({ code: 'invalid', skill: null });
 });
 
-it('reports a broken index without a group', async () => {
-  await expect(page({ 'index.js': '' }).loader.index()).rejects.toMatchObject({ code: 'broken', group: null });
+it('reports a broken index without a skill', async () => {
+  await expect(page({ 'index.js': '' }).loader.index()).rejects.toMatchObject({ code: 'broken', skill: null });
 });

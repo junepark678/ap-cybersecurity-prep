@@ -46,10 +46,11 @@ function readLine(raw: string): Line | null {
   try { value = JSON.parse(raw); } catch { return null; }
   if (typeof value !== 'object' || value === null) return null;
   const { v, id, dev, seq, t, type } = value as Record<string, unknown>;
-  if (!counts(v) || !counts(seq) || !counts(t) || typeof type !== 'string') return null;
-  if (typeof id !== 'string' || !HEX32.test(id) || typeof dev !== 'string' || !HEX16.test(dev)) return null;
-  if (v === 1 && TYPES.get(type)?.(value) === false) return null;
-  return { id, dev, seq: seq as number, t: t as number, type, v: v as number, raw };
+  // The check of a known type covers the envelope too.
+  const check = v === 1 ? TYPES.get(type as string) : undefined;
+  if (check ? !check(value) : !counts(v) || !counts(seq) || !counts(t) || typeof type !== 'string'
+    || typeof id !== 'string' || !HEX32.test(id) || typeof dev !== 'string' || !HEX16.test(dev)) return null;
+  return { id, dev, seq, t, type, v, raw } as Line;
 }
 
 export function parseSegment(text: string): Segment {
@@ -101,8 +102,9 @@ export async function readPrivate(store: PrivateStore, path: string): Promise<st
 }
 
 export const openEventLog: OpenEventLog = async (store, clock, random, describe) => {
-  const held = new Map<string, Line>();
+  /** The line that counts of each id, and by their bytes those that lost a merge, which are few. Together, all that is held. */
   const best = new Map<string, Line>();
+  const beaten = new Map<string, Line>();
   const topSeq = new Map<string, number>();
   const sizes = new Map<string, number>();
   // Files that have to be read again before they are written.
@@ -116,14 +118,21 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   const listeners = new Set<() => void>();
   let merged: Line[] | null = null, all: Line[] | null = null;
   let changed = false, described = false;
+  const stored = (): Line[] => (all ??= [...best.values(), ...beaten.values()]);
   /** The latest description of this installation, also from before it took a new id. */
   let known: DeviceDescription | null = null;
   let dev = '';
 
+  function holds({ id, raw }: Pick<Line, 'id' | 'raw'>): boolean {
+    const other = best.get(id);
+    return !!other && (other.raw === raw || beaten.has(raw));
+  }
   function hold(line: Line): void {
-    if (held.has(line.raw)) return;
-    held.set(line.raw, line);
+    if (holds(line)) return;
+    const other = best.get(line.id);
     keep(best, line);
+    const loser = best.get(line.id) === line ? other : line;
+    if (loser) beaten.set(loser.raw, loser);
     topSeq.set(line.dev, Math.max(topSeq.get(line.dev) ?? 0, line.seq));
     merged = all = null;
     changed = true;
@@ -173,7 +182,7 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   function stamp(event: NewEvent | { type: 'device' }): number {
     const now = clock();
     let last = 0;
-    for (const line of held.values()) if (line.t > last && line.t <= now + AHEAD) last = line.t;
+    for (const line of stored()) if (line.t > last && line.t <= now + AHEAD) last = line.t;
     if (event.type !== 'device') last = Math.max(last, replaced(event));
     return nextStamp(now, last);
   }
@@ -191,7 +200,7 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   /** Writes a `device` record when none is held for this id, or the latest one says something else. */
   async function announce(renamed?: string): Promise<void> {
     let latest: Line | undefined;
-    for (const line of held.values())
+    for (const line of stored())
       if (line.dev === dev && line.v === 1 && line.type === 'device' && (!latest || line.seq > latest.seq)) latest = line;
     const was = latest && JSON.parse(latest.raw) as DeviceDescription;
     known = was ?? known;
@@ -243,7 +252,7 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   /** Puts what was lost of the goals into one record with `write`, the later change last. False when nothing of it is left. */
   function takeUp(write: Pending): boolean {
     // One whose line did reach its file is not lost.
-    const all = (lost.includes(write) ? lost : [...lost, write]).filter(other => other === write || !(other.line && held.has(other.line.raw)));
+    const all = (lost.includes(write) ? lost : [...lost, write]).filter(other => other === write || !(other.line && holds(other.line)));
     // From here on, trying one of the others again means this write.
     for (const other of all) if (other !== write) other.into = write;
     lost = [];
@@ -262,7 +271,7 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   async function appendNow(event: NewEvent, write: Pending): Promise<Line> {
     // Preferences and flags are stamped after what they replace, which a failed import may have left in its file.
     await settle(event.type === 'prefs' || event.type === 'flag' ? 'trainer/' : 'trainer/own/');
-    if (write.line && held.has(write.line.raw)) return best.get(write.line.id)!;
+    if (write.line && holds(write.line)) return best.get(write.line.id)!;
     // With later choices in every field it names, the latest record held says what counts.
     if (event.type === 'prefs' && !takeUp(write)) return log.lines().filter(({ type, v }) => type === 'prefs' && v === 1).pop()!;
     const { body, line: prior } = write;
@@ -304,7 +313,7 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
   const log: DeviceLog = {
     get dev() { return dev; },
     lines: () => (merged ??= [...best.values()].sort(byTime)),
-    stored: () => (all ??= [...held.values()]),
+    stored,
     append(event) {
       let run = running.get(event);
       if (!run) {
@@ -332,16 +341,16 @@ export const openEventLog: OpenEventLog = async (store, clock, random, describe)
       return run;
     },
     importLines(lines) {
-      const raws = lines.map(line => line.raw);
+      const given = lines.map(({ id, raw }) => ({ id, raw }));
       return queue(async () => {
         await settle('trainer/');
         const byDevice = new Map<string, Map<string, Line>>();
-        for (const raw of raws) {
+        for (const one of given) {
           // Read again from the bytes, so nothing unreadable can get into the private files.
-          const line = held.has(raw) ? null : readLine(raw);
-          if (!line) continue;
+          const line = holds(one) ? null : readLine(one.raw);
+          if (!line || holds(line)) continue;
           const group = byDevice.get(line.dev) ?? new Map<string, Line>();
-          byDevice.set(line.dev, group.set(raw, line));
+          byDevice.set(line.dev, group.set(line.raw, line));
         }
         let count = 0;
         for (const [from, group] of byDevice) {
