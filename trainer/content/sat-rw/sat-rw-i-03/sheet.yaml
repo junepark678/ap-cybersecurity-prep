@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-i-03
-rev: 2
+rev: 3
 title: Command of Evidence
 minutes: 6
 key_idea:
@@ -20,7 +20,7 @@ worked:
           - ["Clear", "5", "38"]
           - ["Cloudy", "4", "6"]
       - type: paragraph
-        text: "Which choice most effectively uses data from the table to support the worker’s statement?"
+        text: "Which use of the data in the table best supports the worker’s statement?"
       - type: paragraph
         text: "1. On clear nights 5% of covered seedlings were lost and 38% of uncovered ones; on cloudy nights, 4% and 6%."
       - type: paragraph
@@ -41,7 +41,7 @@ worked:
       - type: paragraph
         text: "A principal says that the school’s lunchroom became quieter because round tables replaced the long ones."
       - type: paragraph
-        text: "Which finding, if true, would most directly weaken the principal’s explanation?"
+        text: "Taken as true, which finding would best weaken the principal’s explanation?"
       - type: paragraph
         text: "1. Some students say that they prefer the long tables."
       - type: paragraph
@@ -72,7 +72,7 @@ more:
           - ["Thriller", "1,200", "850"]
           - ["Documentary", "400", "700"]
       - type: paragraph
-        text: "Which choice most effectively uses data from the table to support the manager’s statement?"
+        text: "Which use of the data in the table best supports the manager’s statement?"
       - type: paragraph
         text: "1. The documentary’s audience grew from 400 to 700, while the comedy’s fell from 900 to 600 and the thriller’s from 1,200 to 850."
       - type: paragraph
@@ -94,7 +94,7 @@ more:
       - type: paragraph
         text: "A piano tuner believes that pianos go out of tune mainly because the dampness of the air around them changes, and not because they are played hard."
       - type: paragraph
-        text: "Which finding, if true, would most directly support the tuner’s belief?"
+        text: "Taken as true, which finding would best support the tuner’s belief?"
       - type: paragraph
         text: "1. Pianos in one music school go out of tune most during the weeks of examinations, when they are played hardest."
       - type: paragraph
@@ -118,7 +118,7 @@ more:
       - type: paragraph
         text: "A dairy farmer fitted fans in one barn before the summer and left a second barn without them. A graph shows the milk given per cow each day in each barn. In the mild weeks of early June the line for the barn with fans stands at 24 liters and the other at 28. In the hot weeks that followed, the first line dips to 23 and the second falls to 22. The farmer concludes that the fans protected the milk yield from the heat."
       - type: paragraph
-        text: "Which choice most effectively uses data from the graph to support the farmer’s conclusion?"
+        text: "Which use of the data in the graph best supports the farmer’s conclusion?"
       - type: paragraph
         text: "1. During the hot weeks, cows in the barn with fans gave 23 liters a day and cows in the other barn gave 22."
       - type: paragraph
@@ -142,7 +142,7 @@ more:
       - type: paragraph
         text: "A student argues that in one memoir the writer, walking through an old school as an adult, finds that the building is as it was and that she is the one who has changed."
       - type: paragraph
-        text: "Which quotation from the memoir most effectively illustrates the student’s argument?"
+        text: "Which quotation from the memoir best supports the student’s argument?"
       - type: paragraph
         text: "1. They have painted the long hall yellow and taken out the benches, and I walked down it like any stranger."
       - type: paragraph

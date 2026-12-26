@@ -109,6 +109,8 @@ for (const platform of ['linux', 'android'] as const) {
 }
 
 const line = fill(startText.arrived, { names: 'Laptop and Tablet' });
+/** The arrival line, whoever it names. These made-up devices have no Calculus BC, so Start also says that it is there. */
+const arrival = (page: Page) => notice(page).getByText(startText.arrived.split('{')[0]);
 async function joinFolder(page: Page, appUrl: string) {
   await page.setViewportSize({ width: 412, height: 915 });
   await first(page, appUrl, 'android', [LAPTOP, TABLET]);
@@ -124,7 +126,7 @@ test('after a join Start names the devices whose progress arrived, and not again
   await page.reload();
   await expect(heading(page, trainerText.area)).toBeVisible();
   await expect(page.locator('.TrainerStart')).toContainText('Words in Context');
-  await expect(notice(page)).toBeEmpty();
+  await expect(arrival(page)).toHaveCount(0);
 });
 
 test('the line about arrived progress goes for good when it is dismissed', async ({ page, appUrl, shot }) => {
@@ -132,11 +134,11 @@ test('the line about arrived progress goes for good when it is dismissed', async
   await joinFolder(page, appUrl);
   await look(page, shot, 'joined');
   await button(page, startText.arrivedSeen).click();
-  await expect(notice(page)).toBeEmpty();
+  await expect(arrival(page)).toHaveCount(0);
   await expect(heading(page, trainerText.area)).toBeFocused();
   await way(page, trainerText.skills).click();
   await way(page, trainerText.start).click();
-  await expect(notice(page)).toBeEmpty();
+  await expect(arrival(page)).toHaveCount(0);
 });
 
 test('progress that arrives later is named too, and the first set ends the line', async ({ page, appUrl }) => {
@@ -152,7 +154,7 @@ test('progress that arrives later is named too, and the first set ends the line'
   await expect(page.locator('.TrainerChoiceRow, .TrainerEntry').first()).toBeVisible();
   await page.goBack();
   await expect(heading(page, trainerText.area)).toBeVisible();
-  await expect(notice(page)).toBeEmpty();
+  await expect(arrival(page)).toHaveCount(0);
 });
 
 test('a device with progress of its own is told nothing of the kind', async ({ page, appUrl }) => {
@@ -168,7 +170,7 @@ test('a device with progress of its own is told nothing of the kind', async ({ p
   await expect(page.locator('.TrainerSync')).toContainText('Laptop');
   await way(page, trainerText.start).click();
   await expect(heading(page, trainerText.area)).toBeVisible();
-  await expect(notice(page)).toBeEmpty();
+  await expect(arrival(page)).toHaveCount(0);
 });
 
 test('a pack that is cut short shows as still arriving, and is then loaded or refused', async ({ page, appUrl, shot }) => {

@@ -59,7 +59,7 @@ items:
     kind: machine
     hook: sat_math.m_am_03:s01
 - id: sat-m-am-03-s02
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 50
   tags:
@@ -68,35 +68,45 @@ items:
   passage: null
   stem:
   - type: math-display
-    tex: y = x^{2}
+    tex: y = x^{2} - 18
   - type: math-display
-    tex: y = 2x + 3
+    tex: y = -3x
   - type: paragraph
-    text: The system has a solution \((x, y)\) with \(x < 0\). What is the value of \(x\) in that solution?
+    text: Which of these points is on the graph of the first equation but is not a solution of the system?
   answer:
-    kind: numeric
-    accept:
-    - '-1'
-    tolerance: null
-    entry: sat
-    unit: null
-    near:
-    - value: '3'
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: math-inline
+        tex: (4, -2)
+      feedback: Here 4² − 18 is −2, so the first equation holds, but −3 · 4 is −12, so the second fails.
+    - id: b
+      correct: false
+      trap: check
+      content:
+      - type: math-inline
+        tex: (3, -9)
+      feedback: This point fits both equations, so it is a solution of the system.
+    - id: c
+      correct: false
+      trap: check
+      content:
+      - type: math-inline
+        tex: (-6, 18)
+      feedback: This point fits both equations, so it is a solution of the system.
+    - id: d
+      correct: false
       trap: asked
-      feedback: This is x in the other solution.
-    - value: '1'
-      trap: sign
-      feedback: 1 is y there. The question asks for x, which is negative.
-    - value: '-3'
-      trap: sign
-      feedback: The factors are x − 3 and x + 1.
+      content:
+      - type: math-inline
+        tex: (2, -6)
+      feedback: This point fits y = −3x, but 2² − 18 is −14, not −6, so it is not on the first graph.
   explanation:
   - type: paragraph
-    text: 'Set the two equal:'
-  - type: math-display
-    tex: x^{2} - 2x - 3 = 0
-  - type: paragraph
-    text: The roots are 3 and −1; the negative one is −1.
+    text: A solution of the system fits both equations. The point (4, −2) fits the first one only.
   origin:
     kind: authored
     author: sonnet-5.6

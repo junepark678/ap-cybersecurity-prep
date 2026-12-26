@@ -1,0 +1,38 @@
+schema_version: 1
+id: sideways
+kind: function-graph
+title: A region between a parabola and a line
+window:
+  x:
+  - -1
+  - 10
+  y:
+  - -3
+  - 4
+scale: 30
+grid:
+  step: 1
+curves:
+- id: f
+  expr: sqrt(x)
+  domain:
+  - 0
+  - 10
+  label:
+    text: x = y²
+    x: '3'
+    y: '2.4'
+- id: h
+  expr: -sqrt(x)
+  domain:
+  - 0
+  - 6
+- id: g
+  expr: (x-3)/2
+  domain:
+  - 0
+  - 10
+  label:
+    text: x = 2y + 3
+    x: '6'
+    y: '0.6'

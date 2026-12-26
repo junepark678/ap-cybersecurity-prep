@@ -1,0 +1,18 @@
+schema_version: 1
+id: four
+kind: option-graphs
+title: Four graphs
+window:
+  x:
+  - 0
+  - 4
+  y:
+  - -2
+  - 3
+grid:
+  step: 1
+graphs:
+  A: 3*sin(pi*x/4)
+  B: sin(3*pi*x/2)
+  C: sqrt(abs(4-(x-2)^2))
+  D: 2-abs(x-2)

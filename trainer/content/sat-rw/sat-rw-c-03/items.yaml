@@ -2,14 +2,14 @@ schema_version: 1
 skill: sat-rw-c-03
 items:
   - id: sat-rw-c-03-s01
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 50
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Drinking fountains are a poor use of a park’s money. Most visitors now carry their own bottles, so there is little call for a tap on a post."}
       - {type: paragraph, text: "Text 2: Stand by the fountain near our playground on a warm afternoon and you will see a line. Nearly everyone in it is holding a bottle. They have drunk what they brought and have come for more."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the argument in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -23,14 +23,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s02
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 75
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: In April our town’s weekly paper began printing a page of children’s drawings, and sales that month were a fifth higher than in March. Families, it seems, will buy a paper with their children’s work in it. The page should stay."}
       - {type: paragraph, text: "Text 2: April was also the month the old mill burned. The paper’s report on the fire sold out and had to be printed again. I am fond of the drawings, but how many copies they sold is something these figures cannot tell us."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to what Text 1 concludes from the sales figures?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to what Text 1 concludes from the sales figures?"}]
     answer:
       kind: choice
       order: shuffle
@@ -44,14 +44,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s03
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 55
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A beginner should not lean on a tuning app. Its needle shows when a string is right, but watching a needle teaches no one to hear it, and a violinist who cannot hear pitch will struggle to play in tune."}
       - {type: paragraph, text: "Text 2: My tuning app is the reason I did not give up the violin in my first month. It is not the reason I can now tune by ear. That began when a teacher had me switch it off and listen to two strings together until the wobble between them slowed and stopped."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -65,14 +65,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s04
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The oldest trees in a working forest should never be felled. Their hollows and peeling bark shelter owls, bats and beetles that young trunks cannot house, and such shelter takes well over a century to form."}
       - {type: paragraph, text: "Text 2: Nothing young can stand in for a veteran tree, which is why sparing the veterans is only half the task. Every one of them will one day fall. Unless a forester now chooses younger trees to be left until they too are old and hollow, we will have saved this shelter for one lifetime and no longer."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the rule proposed in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the rule proposed in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -86,14 +86,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s05
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 75
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A walking map should be judged first by whether its paths are where it says they are. Clear design matters too, but a handsome map that leads you into a bog is worse than an ugly one that does not."}
       - {type: paragraph, text: "Text 2: Most walking maps sold today pass that test, as any map must. Where they let walkers down is elsewhere. Every track, fence and footbridge is drawn in, so thickly that a tired person in the rain cannot pick out the way home."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the ranking of qualities in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the ranking of qualities in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -107,14 +107,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s06
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 75
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Teachers should hand essays back within a week. Comments help only while students still remember the choices they made. After a month, a note about the second paragraph might as well concern a stranger’s work."}
       - {type: paragraph, text: "Text 2: If students are going to revise the same essay, a quick return is worth almost any sacrifice. If the next task is something quite different, say a lab report after a short story, speed buys much less. What counts then is a comment the student can carry over, even if it takes longer to write."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the rule about timing in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the rule about timing in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -128,14 +128,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s07
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 55
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Murals painted in mineral pigments ought to keep their color in strong sun far longer than murals painted in dyes made from plants. Our town is about to order a mural for a south-facing wall, yet no one here has compared the two on such a wall."}
       - {type: paragraph, text: "Text 2: We hung two painted boards side by side on the south wall of the library from June to September. At the end, the mineral colors looked as they had on the first day. The plant colors had faded so far that the red was now a weak pink."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the results reported in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the results reported in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -149,14 +149,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s08
-    rev: 2
+    rev: 3
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The rain garden by the school was planted partly to bring in insects, and in that it has failed. Each day last July, a volunteer counted the butterflies there at noon and found no more than had visited the bare lawn the July before."}
       - {type: paragraph, text: "Text 2: Much of that garden is evening primrose and honeysuckle, which give off their strongest scent toward dusk. The moths they attract, like many other insects, come out as the light goes. A noon count would miss them whether they numbered ten or ten thousand."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the verdict in the first sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the verdict in the first sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -170,14 +170,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s09
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Every language teacher faces a choice. Stop students to correct them, and they grow accurate but hesitant. Let them talk on, and they grow fluent but careless. No lesson can serve both ends."}
       - {type: paragraph, text: "Text 2: While a student tells me about her weekend, I say nothing and take notes. When she has finished, we go back over three of her errors, and she tries those sentences again. The story comes out whole, and the mistakes do not slip past."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the choice described in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the choice described in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -191,14 +191,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s10
-    rev: 2
+    rev: 3
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: I have walked every orchard in this valley that has borne fruit for eighty years or more, and nearly all of them face north. The lesson for a grower is plain: a north slope gives an orchard a long life."}
       - {type: paragraph, text: "Text 2: North slopes may well be kind to fruit trees, but a tour of the survivors cannot show it. We would need to know how many orchards were planted on each side of the valley to begin with. If nine growers in ten chose the north side, nine survivors in ten could face north even if slope made no difference at all."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the lesson drawn in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the lesson drawn in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -212,14 +212,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s11
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Our branch library sees few visitors on Friday mornings. The town should close it then and save the cost of heating and staffing a nearly empty room."}
       - {type: paragraph, text: "Text 2: Friday mornings are quiet, it is true. That is when the staff can take books to residents who cannot leave home, a job that a busy afternoon never allows."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the proposal in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -233,14 +233,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s12
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Twenty years ago you could not see your feet in the shallows of the mere. Today you can watch perch three meters down. The change followed the county’s rule that farms keep fertilizer well back from the water. Less fertilizer washing in meant fewer algae, and fewer algae meant clear water. The neighboring county should adopt the same rule."}
       - {type: paragraph, text: "Text 2: The mere is far clearer than it was. But small striped mussels, unknown here until the rule was a few years old, now crust almost every rock, and each one strains algae from the water all day. The two inlets they have not reached, both fed by streams that cross the same farms as the rest, are as murky as ever."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to Text 1’s explanation of the clearer water?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to Text 1’s explanation of the clearer water?"}]
     answer:
       kind: choice
       order: shuffle
@@ -254,14 +254,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s13
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Subtitles in the language of a film are a gift to anyone learning it. A word that slips past the ear is caught by the eye, and the learner stays with the story instead of giving up."}
       - {type: paragraph, text: "Text 2: In my first year of Portuguese, subtitles kept me watching. By my third, I noticed that I was reading each film and hardly hearing it. Now I switch them on only for a second viewing."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -275,14 +275,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s14
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The hard wooden seats are part of what our old theater is. Put in padded armchairs and you have a new theater inside an old shell. Patrons who want comfort can bring cushions."}
       - {type: paragraph, text: "Text 2: People walk out of our theater at the interval rubbing their backs. A building that sends its audience home early will not stay open long enough to be preserved. Keep the handsome old seat frames, and pad them."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the position taken in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the position taken in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -296,14 +296,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s15
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Students in a drawing class who comment on one another’s sketches go on to make better final drawings. The reason is plain: each of them receives many more comments than one teacher could ever give."}
       - {type: paragraph, text: "Text 2: In my classes, too, these exchanges lift the final drawings. Last term, though, I had one group pin up their sketches and look at them in silence, with no comments spoken or written. Their final drawings improved as much as those in my other groups."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to Text 1’s account of why the exchanges help?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to Text 1’s account of why the exchanges help?"}]
     answer:
       kind: choice
       order: shuffle
@@ -317,14 +317,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s16
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Ramps cut into curbs were built for people in wheelchairs. Anyone who has pushed a stroller or dragged a suitcase knows that they now serve far more people than that. Design for those who find a task hardest, and others often gain."}
       - {type: paragraph, text: "Text 2: Captions were added to videos for viewers who cannot hear them. Today they are read on crowded trains, in waiting rooms and beside sleeping babies by people whose hearing is perfectly good."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the information in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the information in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -338,14 +338,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s17
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Since our school began giving a certificate for every ten books a pupil finishes, the number of books finished has doubled. Whatever one thinks of certificates, our children are reading far more."}
       - {type: paragraph, text: "Text 2: My daughter does finish twice as many books as before. She now picks the thinnest ones on the shelf, and the long story she loved lies half read, since it would count as only one."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -359,14 +359,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s18
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The handwritten thank-you note is dying, and no one will miss it. A message on a phone can carry the very same words, and it arrives the same day."}
       - {type: paragraph, text: "Text 2: My neighbor keeps a shoebox of notes from people she once fed or put up for the night, and on bad days she reads through it. I have yet to meet anyone who keeps a shoebox of phone messages."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim that no one will miss the handwritten note?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the claim that no one will miss the handwritten note?"}]
     answer:
       kind: choice
       order: shuffle
@@ -380,14 +380,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s19
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A pun is the one thing a translator cannot carry across. Words that sound alike in one language will not sound alike in another, so the honest course is to give the meaning and admit the loss in a footnote."}
       - {type: paragraph, text: "Text 2: When my author puns, I do not reach for a footnote. I build a new pun close by, even if the baker in the joke has to become a butcher. Readers came to laugh, and no footnote has ever made them do it."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -401,14 +401,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s20
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: We were promised that taking down the old stone dam would bring the trout back. Two summers on, the river below is a brown trench, the gravel where trout once laid their eggs is buried in silt from behind the dam, and anglers catch fewer fish than before. The removal has failed."}
       - {type: paragraph, text: "Text 2: A dam that has trapped mud for a century lets much of it go when it falls, and the first years downstream are usually ugly. High water then carries the silt away over several seasons and uncovers the gravel again. The thing to watch is whether trout come to breed above the old wall, where they could not go before."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the verdict at the end of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the verdict at the end of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -422,14 +422,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s21
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A museum that shows a copy where visitors expect the real thing lets them down. People travel to stand before what was actually there. A replica, however skillful, shows only what something looked like."}
       - {type: paragraph, text: "Text 2: Our replica of the old loom can be worked. Visitors throw the shuttle and feel the frame jar their arms, and they leave knowing something about weaving that the silent original behind its glass could never have told them."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -443,14 +443,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s22
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: When our street lamps were fitted with hoods that throw light only downward, the people on the hill got their stars back. The glow that had hidden all but the brightest was gone, and the pavements stayed as well lit as before."}
       - {type: paragraph, text: "Text 2: The meadow behind my house had no fireflies while the old lamp glared into it. They find mates by flashing, which is hard to do against a glare. Since the lamp was hooded, I have counted dozens on a June night."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the report in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the report in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -464,14 +464,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s23
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: This spring the town council ordered that grain be sold only by a measure stamped at the hall. The motive is not hard to find. For years buyers had complained that one dealer’s bushel was smaller than another’s, and the order answered them at last: a stamped measure holds what it claims to hold."}
       - {type: paragraph, text: "Text 2: Buyers had grumbled about short measure for longer than anyone can remember, and successive councils had heard them with great patience. What was new this spring was a town toll, charged on each bushel of grain sold. A toll counted in bushels is of little use to a treasurer if every dealer’s bushel is a different size. Buyers have gained by the order, and the council is pleased to say so."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to Text 1’s account of why the order was made?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to Text 1’s account of why the order was made?"}]
     answer:
       kind: choice
       order: shuffle
@@ -485,14 +485,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s24
-    rev: 2
+    rev: 3
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The river has now reached our lower streets three times in five years, and no one can call that bad luck any longer. We should raise a wall along the bank before another wet winter comes."}
       - {type: paragraph, text: "Text 2: A wall would keep our own feet dry and hurry the water on to the villages below. If the town bought back the meadows upstream and let the river spread across them, the flood would arrive lower and later, for them and for us."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the proposal in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -506,14 +506,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s25
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Strict forms are good for a young poet. Hunting for a rhyme drives the mind past its first thought to a second and a third, and the third is often the one worth keeping."}
       - {type: paragraph, text: "Text 2: I learned a great deal from writing sonnets, chiefly how many bad lines a rhyme can talk a person into. What pushed me past my first thought was reading each poem aloud to a friend who would not pretend to like it."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the argument in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -527,14 +527,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s26
-    rev: 2
+    rev: 3
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Letting pupils choose their own books is often praised as a way to get them reading. The praise should be tempered. A child who already loves stories will seize the chance and read more. One who dislikes them has no favorites to reach for, and free choice is no gift to someone who wants none of what is offered."}
       - {type: paragraph, text: "Text 2: Last autumn I gave the twelve pupils in my class who said they hated reading the run of the library cart. By December ten of them were finishing more books than they had all year. My keen readers, who had always managed to find what they wanted, carried on much as before. One boy had never known that there were books about engines."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the argument in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -548,14 +548,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s27
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: I would like our school to compost its lunch scraps, but I doubt that it can. Young children cannot be expected to sort peelings from wrappers, and a bin full of plastic spoils the whole heap."}
       - {type: paragraph, text: "Text 2: We began composting lunch scraps last September. The six-year-olds turned out to be the strictest sorters we had. They would fish a wrapper out of the bin and march it back to whoever had dropped it."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the doubt expressed in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the doubt expressed in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -569,14 +569,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s28
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: We stop reading to children once they can read for themselves, as though teaching them had been the only point. A voice telling a story is a pleasure at any age, and grown people are foolish to give it up."}
       - {type: paragraph, text: "Text 2: On night shifts at the care home I read to residents whose eyes tire quickly. Most of them were once great readers. They are not looking to be taught anything. They want to know what happens next."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -590,14 +590,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s29
-    rev: 2
+    rev: 3
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A realist novel owes us the ordinary. This one, set in a mill town, begins faithfully enough with shift bells and rent books. Then the mill burns, a long-lost uncle leaves a fortune, and by the last page a weaver’s daughter owns half the valley. Whatever the book is, it is not realism."}
       - {type: paragraph, text: "Text 2: Mills did burn, and now and then a poor woman did come into money. What makes this novel realist is not how common its events are but how they are lived through. The new heiress still counts coal into the scuttle lump by lump, wakes at the hour of a bell that no longer rings for her, and hides bread from her own servants."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the verdict in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the verdict in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -611,14 +611,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s30
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Since we moved into one open room, people talk to colleagues on other teams far more than they used to. Chance remarks now solve problems that once waited for a meeting. We should never go back to separate offices."}
       - {type: paragraph, text: "Text 2: There is far more talk, as anyone can hear, and some of it has spared us meetings. But the people who write our reports now come in an hour early to finish before it starts. Give them two quiet rooms and leave the rest open."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the final sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the final sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -632,14 +632,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s31
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Since beavers came back to the upper valley, the stream no longer runs dry in August. Their dams hold the spring water and let it out slowly. Few things could have done so much good for so little money."}
       - {type: paragraph, text: "Text 2: The August water is real, and the gardens downstream are grateful. My hay meadow, just above the largest dam, has been under water since April. A benefit that one neighbor pays for is not as cheap as it looks."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -653,14 +653,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s32
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: I cleared my desk of everything but the job in hand, and for a month I finished more each day than before. Anyone who wants to work well should start by tidying."}
       - {type: paragraph, text: "Text 2: I did the same for a month and counted my finished pages. The number did not budge, and I lost a good deal of time hunting for notes that I had filed away."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the advice in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -674,14 +674,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s33
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The town dance school has far more applicants than places, and this year it drew names from a hat. Nothing could be fairer. No child was helped by a parent who knew whom to ask, and none was turned away for dancing badly at the age of seven."}
       - {type: paragraph, text: "Text 2: A hat treats every name alike, and that is worth something. But one girl had been begging to learn to dance since she was four, and one boy’s name was put in by a hopeful aunt while he was at football practice. They had exactly the same chance."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the sentence “Nothing could be fairer” in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the sentence “Nothing could be fairer” in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -695,14 +695,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s34
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A seed bank is the best insurance a crop can have. Store the seeds of every old variety cold and dry, and whatever happens out in the fields, nothing is lost."}
       - {type: paragraph, text: "Text 2: Cold storage has saved varieties that would otherwise be gone. But pests and weather go on changing while seeds sit still. A variety sown every year changes with them; one in the vault will meet the future just as it was on the day it went in."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the words “nothing is lost” in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the words “nothing is lost” in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -716,14 +716,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s35
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: When the market town put a clock in its tower, hours that had stretched and shrunk with the daylight became equal. Within a few years the weavers’ agreements named the hour at which work began. A public clock, it seems, invites people to be exact with one another."}
       - {type: paragraph, text: "Text 2: The village school where my mother taught had no bell until the year the new wing was built. Once it was hung, parents who had always sent their children along ‘in the morning’ began to ask whether the day started at eight or a quarter past."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the account in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the account in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -737,14 +737,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s36
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Since the council stopped mowing the roadside verges until late summer, bees and hoverflies have multiplied along them. Leaving grass alone seems to be all that insects ask."}
       - {type: paragraph, text: "Text 2: The uncut verges do hum. Walk them in June and you will see why: clover, vetch and daisies now live long enough to flower. By the depot, where the verge is nothing but coarse grass, the long growth is as quiet as ever."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -758,14 +758,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s37
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: My robot vacuum learned the shape of my apartment in a single afternoon and has not struck a wall since. Chair legs are another matter. It circles them as if each one were new."}
       - {type: paragraph, text: "Text 2: Machines can now trace the walls of a room with great accuracy. What still defeats the ones my team builds is the sock that was not there yesterday."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -779,14 +779,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s38
-    rev: 2
+    rev: 3
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The poet’s early books sprawl; her last holds nothing longer than eight lines. By then her hands had stiffened badly, and a few lines at a sitting were all that she could set down. The shortness of the late poems is the mark of her illness."}
       - {type: paragraph, text: "Text 2: Her hands did fail her. Yet in those same years she dictated letters that run to many pages, and the drafts of the late poems show her cutting twenty lines to six. Someone who can manage only a little does not begin with so much."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -800,14 +800,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s39
-    rev: 2
+    rev: 3
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Beginners should follow recipes to the gram. Cooks who improvise before they know what salt and heat will do learn only that dinner can go wrong in mysterious ways."}
       - {type: paragraph, text: "Text 2: Careful measuring teaches a great deal, and I measured for years. What it never taught me was to judge. I began to cook on the day I put a spoon in the pot and asked what was missing."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the advice in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -821,14 +821,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s40
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Ants from nests scattered across the whole hillside can be put together without any fighting. They will carry one another’s young and share food. By any sensible test this is a single colony, many millions strong, and it should be counted as one."}
       - {type: paragraph, text: "Text 2: That ants from distant nests accept one another is well shown. Yet a worker from the north end of the slope never meets one from the south, and food found at one end fills no mouths at the other. A colony is a body of insects that provide for one another. On this hillside there are many, which happen to be on good terms."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim that the hillside holds a single colony?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the claim that the hillside holds a single colony?"}]
     answer:
       kind: choice
       order: shuffle
@@ -842,14 +842,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s41
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The quiet car on our trains has been a failure. Someone always takes a call in it, and the rest of us spend the journey glaring. The railway should give up and do away with it."}
       - {type: paragraph, text: "Text 2: Calls in the quiet car are maddening. But on my line there is no sign on the door, only a small sticker beside one seat. Before we abolish the thing, let us try telling people where it is."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -863,14 +863,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s42
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: I believe the beams of the old tithe barn were felled in the winter of 1611. My only evidence is a line in a steward’s account book, “for oak, great barn,” and a busy man may write down a payment long after the thing was bought."}
       - {type: paragraph, text: "Text 2: We took cores from six of the barn’s beams. In each, the outermost ring, complete right up to the bark, grew in the summer of 1611, and none shows any growth from the following spring."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the results in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the results in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -884,14 +884,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s43
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The old ice house behind the manor was a poor store. By August half of what had gone into it had melted away. That the family went on using it for eighty years shows how little they minded waste."}
       - {type: paragraph, text: "Text 2: Half did melt, no question. But the ice cost nothing beyond a week’s cutting each winter on the family’s own pond, and what was left in August was still more than the dairy and the sickroom could use."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -905,14 +905,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s44
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Every winter evening, thousands of crows settle in the trees around the mall’s parking lot. What draws them is warmth. The pavement soaks up sun all day and gives it back after dark, and on a cold night a crow needs every degree."}
       - {type: paragraph, text: "Text 2: The warmth is worth something to them; on the bitterest nights they crowd the trees nearest the pavement. Yet on mild evenings too they fly over the old quarry, a wider and darker sweep of sun-baked rock with good trees on it, and carry on to the mall. The quarry has no lamps. Under lamps a roosting crow can see an owl coming."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the explanation given in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the explanation given in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -926,14 +926,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s45
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Watching a film a second time is a wasted evening. There are more good films than anyone could see, and the surprise that makes a story work is already spent."}
       - {type: paragraph, text: "Text 2: The second time is when I see how the thing was built: the glance in the first scene that I took for nothing, the door left open on purpose. I would give up three new films for that."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the first sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the first sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -947,14 +947,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s46
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: People tell me that one green bottle dropped into the bin for clear glass does no harm. It does: clear glass made from a mixed batch comes out tinted, and tinted glass cannot be sold as clear."}
       - {type: paragraph, text: "Text 2: At the plant where I work, cameras and jets of air pick colored pieces out of the crushed glass, and they catch nearly all of them. Pieces too small for them to see are another story, so a load that arrives already sorted still fetches a better price."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -968,14 +968,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s47
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A farmer who gives up the plow keeps the soil’s structure. Roots and worms open channels that a blade would smear shut, rain soaks in where it once ran off, and after a few seasons the harvests equal or beat what plowing gave. There is no longer any good reason to turn the earth."}
       - {type: paragraph, text: "Text 2: On the light, sloping field above my house that account holds in every particular; I stopped plowing it ten years ago and would not go back. The heavy clay by the creek is another matter. Left unturned, it stayed cold and waterlogged into May, I sowed late, and the harvest fell short three springs running."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -989,14 +989,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s48
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Our streets honor people whose names mean nothing to anyone now. The town should rename them for those who served it within living memory."}
       - {type: paragraph, text: "Text 2: We ought to honor our recent neighbors, and gladly. But a renamed street sends mail astray and drivers round in circles for years. The new footbridge, the playground and the reading room have no names at all."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the proposal in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1010,14 +1010,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s49
-    rev: 2
+    rev: 3
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: In the old river towns, written agreements appear first in dealings between strangers. A man selling timber to his cousin took the cousin’s word; selling to a merchant he would never see again, he wanted marks on paper. Writing, on this showing, is what people reach for when trust is thin."}
       - {type: paragraph, text: "Text 2: The same towns left a later set of papers: agreements between brothers dividing a father’s land. Few men can have trusted one another more than some of these did, as their letters show. But they knew that their children, who might not, would one day farm the two halves. The paper was written for readers not yet born."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1031,14 +1031,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s50
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The nurses on our night ward are sharper since we raised the lights to daytime brightness, and they miss fewer entries on the charts. The lights should stay as they are all night."}
       - {type: paragraph, text: "Text 2: The nurses are more alert, and that protects patients. The patients, however, are trying to sleep. Bright lamps at the desk and in the medicine room, with the beds left in dim light, would serve both."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1052,14 +1052,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s51
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: What matters about a neighborhood mural is the finished wall. People will be looking at it for twenty years, so it should be painted by someone who can really paint."}
       - {type: paragraph, text: "Text 2: Ours was painted by sixty residents, and parts of it wobble. I often see people stop to show their children the patch they did. No one would stop like that before a flawless wall by a stranger."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the view in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the view in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1073,14 +1073,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s52
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Garden bird feeders do what people hope they will. In streets where households have put them up and kept them filled, the number of birds counted each winter has climbed year after year. A sack of seed is about the cheapest help a town can offer its wildlife, and more households should be encouraged to buy one."}
       - {type: paragraph, text: "Text 2: The winter totals in my street have climbed too. Almost all of the rise is finches and sparrows, which come to seed and crowd round it. The wrens and thrushes, which take little from a feeder and dislike a crowd, are each scarcer than they were. A count that adds every bird together records the first change and buries the second."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim that feeders do what people hope?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the claim that feeders do what people hope?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1094,14 +1094,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s53
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: I miss the library’s card catalog. Thumbing through a drawer for one title, I would come across a dozen books I had never thought to look for."}
       - {type: paragraph, text: "Text 2: The search box finds what I ask for in seconds, and I would not go back to drawers. I do still wander along the shelves now and then, for the sake of what I did not ask for."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1115,14 +1115,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s54
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: We lit a side chamber of the cave with a copy of an ancient stone lamp burning animal fat. The flame was steady, the colors showed true, and we could see well enough to draw on the wall for an hour. The long argument over how the painters saw what they were doing can now be closed."}
       - {type: paragraph, text: "Text 2: The trial shows that a fat lamp would have been enough for the work. So, very likely, would a bundle of burning pine. Beneath the painted panels the floor holds a great deal of charcoal from pine splints, laid down in the same layer as the painters’ lumps of pigment, and no one has found a lamp there."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1136,14 +1136,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s55
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The council should refuse the new garden plots in the hollow below the church. Frost settles there, and sooner or later whoever digs will wake to a spring’s seedlings turned black."}
       - {type: paragraph, text: "Text 2: I have gardened in that hollow for nine years and lost my early crop twice. I knew that I might. The soil is the best in the district, and seven good springs are worth two bad ones to me. Warn people, and let them choose."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the proposal in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1157,14 +1157,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s56
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: People shown photographs of dogs named each dog’s mood correctly far more often than chance would allow. Dogs, it seems, wear their feelings on their faces."}
       - {type: paragraph, text: "Text 2: Those photographs showed the whole scene: a leash in an owner’s hand, an empty bowl, a vet’s steel table. When my students cut each picture down to the face alone, viewers did no better than if they had guessed."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1178,14 +1178,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s57
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Volunteers sorting pictures of galaxies on their home computers have done in months what one astronomer could not have done in a lifetime. We should invite the public into such work far more often."}
       - {type: paragraph, text: "Text 2: Volunteers are quick and there are many of them, but any one may mistake a smudge for a spiral. Our project shows each picture to forty people and trusts a label only when most of them agree."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1199,14 +1199,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s58
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A dictionary should record the words people actually use, including those that teachers mark wrong. A reader who meets “ain’t” in a song or a letter needs to be able to find it, and a book that pretends the word does not exist has failed that reader."}
       - {type: paragraph, text: "Text 2: I used to want my dictionary to stand guard over the language. Then I took a post as a nurse among the hill farms, where patients told me they were “starved” on mornings when they were merely very cold. The one book on my shelf that helped me was the one with no interest in whether they ought to say it."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the argument in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1220,14 +1220,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s59
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A shop where families swap outgrown school uniforms sounds kind, but it will stand empty. No child wants to be seen in another child’s castoffs."}
       - {type: paragraph, text: "Text 2: Ours washes and presses everything, takes out the old name tags and hangs it all by size. It is open to every family, not just those short of money. Half the school has used it, and no one can tell whose blazer was new."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the objection in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the objection in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1241,14 +1241,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s60
-    rev: 2
+    rev: 3
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The salt marsh should be left to nature. Cutting the grass there every August, as the village does, is one more way of bending wild land to human habit."}
       - {type: paragraph, text: "Text 2: The marsh that people love was made by centuries of grazing and cutting. Leave it alone and tall coarse grass closes over it, and the birds that nest in short turf go elsewhere. Here, nature has long worked with a blade in its hand."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the first sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the first sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1262,14 +1262,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s61
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Listening to a recording of a book is pleasant enough, but it is not reading. The listener can drift off for a page and the voice carries on regardless."}
       - {type: paragraph, text: "Text 2: If reading means training your eyes to take in print, a recording will not do it. If it means following an argument or living with a character for three weeks, mine did both while I drove. Ask what the hour is for before you say whether it counts."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the verdict that listening “is not reading”?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the verdict that listening “is not reading”?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1283,14 +1283,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s62
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Parents should praise a child’s effort and not just the result. A child told “you worked hard at that” learns that trying is worth something even when the drawing comes out wrong."}
       - {type: paragraph, text: "Text 2: I praise effort too. But my son soon noticed when I said it about work he had dashed off in a minute, and after that the words meant nothing to him. The praise has to be true."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the advice in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1304,14 +1304,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s63
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: In several trials, people who were told the ending of a short story beforehand rated their enjoyment as highly as people who were not, and sometimes higher. The fuss about spoilers is evidently misplaced: knowing the ending does a reader no harm."}
       - {type: paragraph, text: "Text 2: I do not doubt those ratings; I have reread mysteries with great pleasure. But a first reading offers something that no later one can, the chance to guess and be wrong. A reader who is told the ending may like the story just as much and still have been robbed of that."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1325,14 +1325,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s64
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Homework in the primary years should be dropped. Children that young who are sent home with worksheets learn little from them except to dislike school."}
       - {type: paragraph, text: "Text 2: My daughter is eight. Her teacher asks the class to read with someone at home for ten minutes each night, and it has become the part of the day she looks forward to. That is homework too."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the proposal in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the proposal in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1346,14 +1346,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s65
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: People bury coins when they are afraid. A man who hears that an army is on the road puts his savings in a pot, digs a hole and means to come back. When a hoard turns up, then, we may read it as the trace of a bad year and of someone who did not survive it."}
       - {type: paragraph, text: "Text 2: Many hoards surely began that way. The one from the spring at our site did not. Each of its coins had been bent double before it went into the water, and a bent coin buys nothing. Whoever threw them in was giving them up."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the way of reading hoards proposed in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the way of reading hoards proposed in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1367,14 +1367,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s66
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Since our firm began enrolling new staff in the pension plan unless they opted out, nearly all of them have stayed in it. Given the chance, it turns out, people want to save for old age."}
       - {type: paragraph, text: "Text 2: Nearly all stay, yes. Under the old rule, when a form had to be filled in to join, fewer than half did, and they were much the same sort of people. What the new figure shows is how seldom anyone changes whatever they were handed."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1388,14 +1388,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s67
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Lynx returned to the valley ten years ago, and the willows along the river, long chewed to stumps by deer, are chest high again. The cats have saved the trees: deer that must watch their backs cannot stand browsing by the water all day."}
       - {type: paragraph, text: "Text 2: The willows are up, and lynx may have a part in it. But the past six summers were unusually wet. Behind the old fence, where no deer has reached in twenty years, the willows have shot up just as fast."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the explanation in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the explanation in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1409,14 +1409,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s68
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Students should study in silence. Music takes up part of the attention that reading needs, however much the listener insists that it helps."}
       - {type: paragraph, text: "Text 2: When I test my students, songs with words do slow their reading. Quiet instrumental music makes no difference that I can find, and for the dull job of copying out vocabulary it seems to keep them at the desk longer."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the rule in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the rule in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1430,14 +1430,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s69
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Our school should collect phones at the door. A phone in a pocket buzzes, and even the pupil who does not look at it spends a moment wondering who it was."}
       - {type: paragraph, text: "Text 2: I was against the new rule that phones stay in lockers, and I still think it is hard on pupils who care for a relative at home. I cannot deny, though, that my classes now hold a thought for longer."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1451,14 +1451,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s70
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A restorer who fills a gap in an old painting should match the surrounding paint so closely that no visitor can find the repair. The picture was made to be seen whole, not as a record of its injuries."}
       - {type: paragraph, text: "Text 2: I fill gaps too, because a hole drags the eye from everything around it. But I lay the new color in fine upright strokes. From across the room they vanish; from a hand’s breadth away anyone can tell which part is mine."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the standard set in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the standard set in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1472,14 +1472,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s71
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Our elders’ account of the great flood cannot be treated as history. In one family the water came at night, in another at noon. One telling has a drowned ox, the next a drowned child. A story that shifts so freely has been remade by everyone who passed it on."}
       - {type: paragraph, text: "Text 2: The hour and the ox do wander. But all seven families that I recorded say that the water reached the sill of the old chapel. Last year a mason scraping that wall found a line of river silt at the height of the sill. Some parts of a story are held on to more tightly than others."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the judgment in the first sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the judgment in the first sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1493,14 +1493,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s72
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Making the city museum free on the first Sunday of each month has brought in families who never came before. The city should do the same for the gallery."}
       - {type: paragraph, text: "Text 2: I sell tickets at the museum, so I see who comes on free Sundays. Many of them ask me where the entrance to the halls is, or whether they are allowed to take photographs. Regular visitors do not need to ask."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim in the first sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the claim in the first sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1514,14 +1514,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s73
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: When we need new ideas, we should gather in one room. In our trial, teams of five who talked together for half an hour produced three times as many ideas as a single person given the same half hour."}
       - {type: paragraph, text: "Text 2: Five people will naturally think of more than one does. The test that matters sets a team of five against five people who each work alone and then pool their lists. When my colleagues and I ran that one, the five who worked alone came out ahead."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the evidence offered in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the evidence offered in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1535,14 +1535,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s74
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The new telescope has detected water vapor in the atmosphere of a small planet orbiting a distant star. Water is the first thing that life requires. We have, at last, found a world where something could live."}
       - {type: paragraph, text: "Text 2: Vapor is what water becomes when it is not liquid, and this planet circles so close to its star that its day side would melt lead. Three teams have now read the same signal, so the steam is there. Finding it is no surprise, and it is little help to anything alive."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1556,14 +1556,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s75
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A large survey found that people who cycle to work report better moods than people who drive. A town that wants happier residents should get them onto bicycles."}
       - {type: paragraph, text: "Text 2: I run a scheme that lends bicycles to commuters. The people who sign up are mostly the ones who already bounce in through the door. Those who are tired or low ask about the bus. Before we credit the pedals, we should know what mood people were in before they chose them."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the advice in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1577,14 +1577,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s76
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Our choir takes anyone who turns up, whether or not they can sing. We are not very good, and on Thursdays I am happier than on any other day of the week."}
       - {type: paragraph, text: "Text 2: I sang for twelve years in a choir that auditioned, and I loved the sound we made. Last winter I joined one that does not. We go flat in the second verse, and I walk home grinning."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1598,14 +1598,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s77
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Adding color to old black-and-white photographs does a great service. The people in them stop looking like figures from a vanished world and start to look like neighbors we might meet at the shop."}
       - {type: paragraph, text: "Text 2: That is exactly what the color does, and it is why I distrust it. A century ago is not next door. Those people thought and feared differently from us, and the grey of the print reminds us of the distance. Tint their cheeks and we begin to suppose that we know them."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the service that Text 1 describes?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the service that Text 1 describes?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1619,14 +1619,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s78
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: In our laboratory, tasters who ate the same dessert from a white plate and from a black one judged it sweeter on the white. Restaurants could cut sugar simply by choosing their plates."}
       - {type: paragraph, text: "Text 2: We put that to work for a month, using white plates and a quarter less sugar. Our diners, who were talking, pouring wine and looking at one another, sent back as many complaints of tartness as you would expect if the plates had been black."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the report in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the report in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1640,14 +1640,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s79
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: After the earthquake, dozens of people in the district told me that their dogs had been restless the night before, pacing and whining. So many separate witnesses cannot all be imagining it. Dogs evidently sense a quake before it comes."}
       - {type: paragraph, text: "Text 2: I believe them that their dogs paced. Dogs pace on many nights, and on most of those nights nothing follows and nobody remembers it. A vet in my town had kept a nightly log of boarded dogs for two years before the quake. The night before it looks like any other."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the reasoning in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1661,14 +1661,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s80
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: With the reservoir this low, the town is right to ban the watering of lawns. A brown lawn recovers when the rain returns, and drinking water cannot be conjured up."}
       - {type: paragraph, text: "Text 2: The lawn ban is sensible. While we are about it, the two fountains outside the town hall and the car wash run by the council should stop as well. It is hard to ask residents to let their grass die while the town sprays water for show."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the view in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the view in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1682,14 +1682,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s81
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Free parking is what keeps a main street alive. Charge for the spaces and shoppers will drive to the mall, where parking costs nothing."}
       - {type: paragraph, text: "Text 2: I want our main street full too, so one Saturday I wrote down the plates in the free spaces every hour. More than half the cars sat there from nine to five. Most belonged to people who work in the shops. A small charge after the first hour would turn those spaces over to customers."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the argument in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1703,14 +1703,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s82
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Our team has worked from home for two years, and the fears were unfounded. Projects finish on time and clients are content. Whatever the office was for, we have shown that we can do without it."}
       - {type: paragraph, text: "Text 2: The dates are met; I have the charts. What the charts cannot show is how Priya and the two others who joined last spring are coming along. In the office they would have overheard a hundred awkward calls by now. At home they have heard none, and it will be years before a finished project reveals the gap."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1724,14 +1724,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s83
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Teenagers will not read novels from two centuries ago. The long sentences defeat them by the second page, and the manners and money troubles of the characters mean nothing to them. Schools should assign books written in their own lifetime."}
       - {type: paragraph, text: "Text 2: My fifteen-year-olds groaned at the first chapter of a very old novel about an orphan. We read it aloud together for a week, stopping whenever someone lost the thread. By the third week three of them had gone ahead without being asked, and one wanted to know what else the author had written."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim in the first sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the claim in the first sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1745,14 +1745,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s84
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The hill city was emptied by drought. Its stone reservoirs could hold only a few months of water, and tree rings from the region show a run of very dry years. No city could have lasted through them."}
       - {type: paragraph, text: "Text 2: The dry years are clear in the rings, and I do not question them. They fall, however, nearly two centuries after the youngest pottery and the latest hearth in the city. By then there was no one left in it to be thirsty."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the explanation in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the explanation in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1766,14 +1766,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s85
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A white roof turns sunlight back into the sky before it can warm the rooms below. In a summer of heat waves, painting roofs white is about the cheapest relief a city can buy, and every roof should get a coat."}
       - {type: paragraph, text: "Text 2: The summer savings are real. In our northern town, though, heating runs for seven months and cooling for scarcely three weeks. A dark roof collects warmth all winter that a white one throws away. For most houses here, the yearly bill would go up."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the point made in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the point made in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1787,14 +1787,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s86
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Publishing the drafts that a dead poet never released is a betrayal. She chose what the world should see. To print the rest is to overrule someone who can no longer object."}
       - {type: paragraph, text: "Text 2: A poet’s wishes should carry great weight. In this case, though, we know them. She dated each notebook and left them to the college library with a note asking that “some patient reader” make what use of them they could."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the objection in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the objection in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1808,14 +1808,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s87
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Gym class should not be graded. A mark for running a mile slowly teaches a child only that exercise is one more thing to fail at."}
       - {type: paragraph, text: "Text 2: I agree that nobody should be marked on how fast they run. But turning up, changing and trying are within every child’s power, and a grade for those tells them that the class is not just a break."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the position in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the position in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1829,14 +1829,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s88
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Some doubted that the old mare could count, so her owner let a stranger ask the questions. Asked for three and four, she struck the ground seven times and stopped. With the owner out of the stable, no one could have been signaling her. The horse can add."}
       - {type: paragraph, text: "Text 2: Sending the owner away was a sensible step, but the stranger knew the answer too. A person who is waiting for the seventh tap tends to lift the head or draw a breath when it comes, without meaning to. I would be persuaded by one trial in which nobody present knew the sum."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the reasoning in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1850,14 +1850,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s89
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Fines are how a library teaches people to return things. Abolish them and books will sit on kitchen tables for months, since there is no longer any reason to hurry."}
       - {type: paragraph, text: "Text 2: Our library dropped fines two years ago. The share of books back within a week of the due date is almost what it was, and several hundred people who had stopped coming, owing a few dollars, have taken out cards again."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the prediction in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the prediction in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1871,14 +1871,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s90
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The new touch screens in the pottery gallery are a triumph. Children who used to race through now stop there for ten minutes at a time."}
       - {type: paragraph, text: "Text 2: I watched for an afternoon from my stool by the door. Child after child matched a cartoon pot on the screen, then crossed to the case to hunt for the real one and called a parent over to see it."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the praise in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the praise in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1892,14 +1892,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s91
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Open almost any farm diary from two hundred years ago and there is the weather, noted day after day: rain, wind, frost. Nothing shows more clearly how completely the writers’ minds were ruled by the sky."}
       - {type: paragraph, text: "Text 2: Many of those diaries are printed almanacs with a narrow column headed “Weather” beside every date. An owner who filled it in was doing what the page asked. The diaries written in blank books, which ask for nothing, are far more often about debts, visitors and sore backs."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the inference in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the inference in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1913,14 +1913,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s92
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Gardeners should plant native shrubs where they can. The insects of a region evolved alongside them and can feed on their leaves, which is often not true of plants brought from abroad."}
       - {type: paragraph, text: "Text 2: I switched my hedge to native shrubs for a plainer reason: they have lived through this valley’s frosts and droughts for thousands of years, and I no longer have to nurse them."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the advice in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1934,14 +1934,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s93
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The speed humps on School Lane have worked. In the year since they went in there has been a single minor collision there, against five the year before. Every street near a school should have them."}
       - {type: paragraph, text: "Text 2: School Lane is certainly quieter. I live one street over, where the drivers now go to avoid the humps. We had one collision the year before and four this year. Humps on a single street mostly move the danger around."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim in the first sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the claim in the first sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1955,14 +1955,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s94
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A director who cuts scenes from a great play is telling the audience that they know better than the author what matters. If a work is worth staging, it is worth staging whole."}
       - {type: paragraph, text: "Text 2: No production gives the whole of anything. The author wrote for an afternoon crowd that ate, talked and came and went; our silent, seated evening has already changed the piece. So the question is never whether to alter it but which alteration loses least."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the standard set in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the standard set in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1976,14 +1976,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s95
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: We invited people over seventy to join a weekly walking group. After a year, those who had joined did better on memory tests than those who had not. Walking, it seems, protects the memory."}
       - {type: paragraph, text: "Text 2: I helped to run those walks, and the same doubt had occurred to us, so we had tested everyone, joiners or not, before the year began. The two groups’ scores were level then, and among the walkers, those who came most weeks gained the most."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1997,14 +1997,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s96
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Children should still be taught to write by hand. Forming each letter helps them to remember it, and a child who knows the letters well reads with less effort."}
       - {type: paragraph, text: "Text 2: Keep the handwriting lessons. A pencil needs no charging, and a person who can leave a readable note will never be stranded by a flat battery."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2018,14 +2018,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s97
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: We grew lettuce in sixty pots, half with the new seaweed feed and half without. The fed plants were nearly twice as heavy at harvest. Growers who adopt the feed can expect their yields to soar."}
       - {type: paragraph, text: "Text 2: I have no quarrel with the pot trial. A pot holds a fistful of soil, soon emptied of what a plant needs, so anything added shows at once. My fields have metres of soil beneath them. I fed four strips and left four, and at harvest I could not tell them apart."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2039,14 +2039,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s98
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Night cameras in the wood caught badgers on 40 occasions five years ago and on 130 this year. Whatever we have been doing to protect them is plainly working."}
       - {type: paragraph, text: "Text 2: I set those cameras both times, and the old ones woke so slowly that they often missed what had passed, so I would not rest much on the two numbers. Each spring, though, I also walk the wood and count the burrows with fresh digging. There were six in use then, and there are fourteen now."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2060,14 +2060,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s99
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Practising scales is where young musicians lose heart. An hour of going up and down is not music, and the same skills can be picked up from pieces they actually want to play."}
       - {type: paragraph, text: "Text 2: Scales are dull, and I would not give a child an hour of them. Ten minutes is another matter. A pupil who has run the scale of a piece a few times meets its hard passages as something already in the fingers, and then gets to enjoy them."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the view in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the view in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2081,14 +2081,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s100
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The old causeway across the marsh was surely built by the abbey. The abbey’s accounts show it paying to repair the causeway year after year, and monks do not spend money on other people’s roads."}
       - {type: paragraph, text: "Text 2: In that country, whoever was granted land beside a road was bound to mend it, whether or not they had laid a stone of it. The abbey was given the marsh edge in 1190, and its first payment for the causeway comes the very next year. The repairs are real enough; what the accounts show is a duty taken over."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the argument in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the argument in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2102,14 +2102,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s101
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Sleeping late at the weekend undoes a week of short nights. A few long mornings and the debt is paid."}
       - {type: paragraph, text: "Text 2: I slept till noon every Saturday for a year while working early shifts. I woke pleased with myself and was yawning at my desk again by Monday afternoon, with Sunday night’s sleep wrecked besides."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim made in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the claim made in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2123,14 +2123,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s102
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Each year the share of adults who tell surveys that they read a book in the past month grows smaller. We are turning into a people who do not read."}
       - {type: paragraph, text: "Text 2: Library loans and book sales here have held steady for twenty years. The survey asks about “a book,” and many people who read a long novel on a phone, or hear one on the train, do not think to count it."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the final sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the final sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2144,14 +2144,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s103
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: When the steel sculpture went up in the station square, letters called it a heap of scrap. Twenty years on, people arrange to meet under it, and a plan to move it drew a petition. Those who chose it have been proved right, and the next committee need not fear an outcry."}
       - {type: paragraph, text: "Text 2: I signed that petition. I would have signed one for the old kiosk, too, or for anything I had walked past on so many mornings. Fondness grows on whatever stays put, so ours tells us little about whether the choice was a good one."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the lesson that Text 1 draws from the petition?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the lesson that Text 1 draws from the petition?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2165,14 +2165,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s104
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Our town’s fireworks night is a fine tradition, and I would hate to lose it. I shut my old dog in the bathroom with the radio on, and she shakes until the last bang."}
       - {type: paragraph, text: "Text 2: The fireworks should end. Every year the farm beside the green has to bring its sheep indoors, and they still crowd into a corner and will not feed until morning."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2186,14 +2186,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s105
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: I stopped putting grades on first drafts and wrote comments only. Pupils who used to glance at the mark and drop the page now read what I wrote and change their work."}
       - {type: paragraph, text: "Text 2: I tried comments without grades for a term. My pupils were unsure whether a remark meant a small slip or a serious failing, and several who most needed to revise decided that they were doing fine."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the experience reported in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the experience reported in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2207,14 +2207,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s106
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A phone can now turn a menu, a sign or a letter from a foreign language into ours in a second, and usually well. Schools may as well give up teaching languages. The problem they were solving has been solved."}
       - {type: paragraph, text: "Text 2: The machines are good, and getting better. But I did not learn Greek to read menus. I learned it and found that there were questions I had never thought to ask, because my own language sorts the world another way. No phone can have that surprise on my behalf."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the reasoning in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2228,14 +2228,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s107
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: The burnt grain from the village ovens is nearly all barley. We can say with confidence that these people lived on barley and ate little else."}
       - {type: paragraph, text: "Text 2: The ovens were for drying grain, so grain is what one finds in them. Behind the houses lies a rubbish heap that took in a whole year’s kitchen waste. It is packed with fish bones and mussel shells, with hazel shells by the basketful among them."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the last sentence of Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the last sentence of Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2249,14 +2249,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s108
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: We gave our workshop a four-day week for three months with no loss of pay. Output held steady and sick days fell. We are making the change permanent."}
       - {type: paragraph, text: "Text 2: I would not count on those three months. People who have been handed a free Friday will work hard to keep it while they know that they are being watched. The test is what output looks like once the arrangement feels ordinary."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the doubt raised in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the doubt raised in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2270,14 +2270,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s109
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: One morning a week, our supermarket dims the lights and turns off the music. My son, who cannot bear noise, can now come shopping with me."}
       - {type: paragraph, text: "Text 2: I went to the quiet morning by accident. I am seventy-eight and hard of hearing, and for once I could follow what the woman at the cheese counter was saying. I have gone on that morning ever since."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the practice described in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the practice described in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2291,14 +2291,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s110
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: For three hundred years visitors have loved these ancient statues as pure white marble, and painters and poets have learned from them in that form. To show painted copies beside them is to spoil a thing of proven worth."}
       - {type: paragraph, text: "Text 2: Traces of red and blue in the folds show that the sculptors did not think their work finished while it was white. Three centuries of love for the bare marble are real, and they have made fine things. They are a history of the people who looked, though, and not of the people who carved."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the objection to painted copies in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the objection to painted copies in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2312,14 +2312,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s111
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: When a small child is building with blocks, the best thing an adult can do is often to say nothing. A lesson dropped into the middle of play tends to end the play."}
       - {type: paragraph, text: "Text 2: I once watched my nephew work for ten minutes to make a bridge stand. I began to explain how to set the blocks. He listened politely, got up and went to find the cat."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the advice in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2333,14 +2333,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s112
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: After a month with a flashcard program that brings each word back just before it is forgotten, my students could give the meaning of nine new words in ten. No other method I have tried comes close."}
       - {type: paragraph, text: "Text 2: My students reach the same scores with those programs. Ask them to tell a story, though, and most of the new words stay away. Knowing a word when it is shown to you is one thing, and reaching for it when you need it is another."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2354,14 +2354,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s113
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Clearing the dead branches and low shrubs from a forest starves a fire of its ladder to the treetops. In stands thinned this way, fires have stayed low and most mature trees have lived. Every forest near a town should be cleared like this."}
       - {type: paragraph, text: "Text 2: On still days I have watched a fire reach a thinned stand and drop to the ground, as described. Our worst fires, though, come with autumn gales. Then the flames travel from crown to crown, or embers fly a mile ahead, and what lies under the trees hardly matters."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the recommendation in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the recommendation in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2375,14 +2375,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s114
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Runners who take no day off believe that they are building strength. Strength is in fact built while the body mends, and a plan without rest leaves no time for mending."}
       - {type: paragraph, text: "Text 2: I ran every day for two years and called rest a waste. An injury gave me three weeks on the sofa. In my first race afterward I ran faster than I had in all that time, and I have kept Mondays free since."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2396,14 +2396,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s115
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Surveys show that people are far likelier to stock up and stay home for a named winter storm than for an unnamed one. A name makes danger feel real. We should name heat waves too."}
       - {type: paragraph, text: "Text 2: A storm is named only when forecasters expect it to be severe, so the named ones are also called dangerous on every screen. People may be answering the forecast and not the name."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning about storms in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the reasoning about storms in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2417,14 +2417,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s116
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 45
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A family recipe is a way of tasting what our grandparents tasted. Change the lard to oil or cut the sugar, and the thread is broken."}
       - {type: paragraph, text: "Text 2: My grandmother changed that recipe every time flour or money ran short. What she handed me was a cake and a habit of making do. I use oil, and I think of her when I do."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the claim made in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the claim made in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2438,14 +2438,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s117
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: A poem written in a local dialect shuts its doors on most readers, who give a page one reading and move on. A poet with something to say should say it in words that everyone can follow."}
       - {type: paragraph, text: "Text 2: People said this of the poems I love best. Read them aloud, slowly, and the strange words mostly explain themselves. And some of what they say, the particular scorn of a fisher’s wife for a fair-weather friend, would die in any other speech."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 1 most likely respond to the defense offered in Text 2?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 1 to react to the defense offered in Text 2?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2459,14 +2459,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s118
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Handing every child on the team a medal teaches that showing up is as good as playing well. Children are not fooled. They learn that medals mean nothing and stop caring about them."}
       - {type: paragraph, text: "Text 2: My under-nines know exactly who scored and who did not, so no, the medals fool nobody. But I count who signs up again in spring, and since we began giving them, more of the weaker players have come back. A child who returns can still get better."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the objection in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the objection in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2480,14 +2480,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s119
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 70
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Schools should teach touch typing early. A child who must hunt for each key spends the lesson hunting, with little attention left for what to say."}
       - {type: paragraph, text: "Text 2: I have taught typing to seven-year-olds and to eleven-year-olds. The older ones learned it in a few weeks. The younger ones, whose hands could barely span the keys, struggled all year and picked up habits that I later had to undo."}
-    stem: [{type: paragraph, text: "Based on the texts, how would the author of Text 2 most likely respond to the recommendation in Text 1?"}]
+    stem: [{type: paragraph, text: "How would you expect the author of Text 2 to react to the recommendation in Text 1?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2501,14 +2501,14 @@ items:
     check: {kind: blind}
 
   - id: sat-rw-c-03-s120
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 95
     tags: {lo: [], code: null}
     passage:
       - {type: paragraph, text: "Text 1: Our old station should be returned to the way it looked on the day it opened. The later canopy and the ticket windows of the 1950s are clutter. Strip them away and the architect’s building will stand clear again."}
       - {type: paragraph, text: "Text 2: I would keep the canopy and the windows. Three generations waited under that roof and counted coins at that glass, and a building is also what has happened to it. Restored to opening day, it would be handsome and would remember no one."}
-    stem: [{type: paragraph, text: "Based on the texts, both authors would most likely agree with which statement?"}]
+    stem: [{type: paragraph, text: "Which statement would both authors most likely accept?"}]
     answer:
       kind: choice
       order: shuffle

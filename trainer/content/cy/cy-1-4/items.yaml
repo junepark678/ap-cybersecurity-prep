@@ -1190,21 +1190,23 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s28
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags:
     lo: [1.4.B]
     code: 2.A
   passage:
-  - {type: paragraph, text: 'A voice like Ravi’s phones to ask for a loan. Ravi and the friend who answers
-      have a secret word. These are the first lines of the call:'}
+  - {type: paragraph, text: 'Dina and her grandson Theo agreed a secret word, to be asked for when
+      anybody calls as Theo and wants money. Four calls came this month:'}
   - type: list
     style: ordered
-    items: ['Friend: “It really is me, by the way.”', 'Friend: “Our word is heron.”', 'Voice: “Great,
-        heron.”', 'Voice: “Now, about the money.”']
+    items: ['Theo rang while alone at home, and gave the word when she asked for it.', 'A caller asked
+        for money, could not give the word and hung up.', 'Theo rang from a packed bus, and when she
+        asked, he said the word out loud.', 'A caller asked her for the first letter of the word, and
+        she refused.']
   stem:
-  - {type: paragraph, text: 'At which line did the word stop being of use on this call?'}
+  - {type: paragraph, text: 'After which call should the two agree on a new word?'}
   answer:
     kind: choice
     order: fixed
@@ -1212,26 +1214,26 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: Line 1}
-      feedback: Saying who you are hands the caller nothing that the word protects.
+      - {type: paragraph, text: Call 1}
+      feedback: The word was asked for and given where nobody else could hear it.
     - id: b
-      correct: true
-      content:
-      - {type: paragraph, text: Line 2}
-      feedback: The friend said the word first, so hearing it back proves nothing.
-    - id: c
       correct: false
       content:
-      - {type: paragraph, text: Line 3}
-      feedback: The voice repeated what it had just heard. The harm came before.
+      - {type: paragraph, text: Call 2}
+      feedback: The caller failed the test and learned nothing, so the word still works.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Call 3}
+      feedback: Strangers on the bus may know it now, and it tests a caller only while others do not.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: Line 4}
-      feedback: A request is the reason to ask for the word. It does not spoil it.
+      - {type: paragraph, text: Call 4}
+      feedback: She gave nothing away, not even a part of the word.
   explanation:
-  - {type: paragraph, text: The secret word is a test of the caller who wants something. Ask for it and
-      wait. A word that you have just said proves nothing when it is said back.}
+  - {type: paragraph, text: 'A secret word proves something only while it stays secret. It should be
+      changed once others may have heard it, even if the call where that happened was real.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-4-s29

@@ -323,6 +323,8 @@ class Template:
     drill: str | None = None
     author: str = "template"
     count: int | dict[str, int] = COUNT  # variants of a level; a dict names every level
+    # The earlier version whose seeds a later one keeps, so that its unchanged forms print the same.
+    seed_version: int | None = None
 
     def wanted(self, level: str) -> int:
         return self.count[level] if isinstance(self.count, dict) else self.count
@@ -469,6 +471,8 @@ def _declared(path: Path, root: Path) -> tuple[str, list[Template]]:
             raise ValueError(f"template key {template.key!r} is not t1 to t99")
         if not isinstance(template.version, int) or template.version < 1:
             raise ValueError(f"{template.key}: version is a positive integer")
+        if template.seed_version not in (None, *range(1, template.version)):
+            raise ValueError(f"{template.key}: seed_version is an earlier version")
         if not template.levels or set(template.levels) - set(LEVELS):
             raise ValueError(f"{template.key}: levels are among {tuple(LEVELS)}")
         per_level = isinstance(template.count, dict)
@@ -926,7 +930,8 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
     for level in drawing.levels:
         wanted = drawing.wanted(level)
         for number in range(1, wanted + 1):
-            rng = Random(f"{skill}/{key}{level}/{drawing.version}/{number}")
+            seed = drawing.seed_version or drawing.version
+            rng = Random(f"{skill}/{key}{level}/{seed}/{number}")
             try:
                 for _ in range(ATTEMPTS):
                     try:

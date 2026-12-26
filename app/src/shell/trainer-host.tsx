@@ -5,19 +5,19 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
 import { createReport } from '../sync/report';
-import { fill, trainerText } from '../text/trainer';
+import { fill, programNames, trainerText } from '../text/trainer';
 import { goalsText } from '../text/trainer-goals';
 import { startText } from '../text/trainer-start';
 import { openEventLog } from '../trainer/log';
 import { foldLearner } from '../trainer/model';
 import { createBank, type Bank } from '../trainer/packs';
 import { programsWithQuestions } from '../trainer/picker';
-import { hasPrefs, latestPrefs } from '../trainer/prefs';
+import { hasPrefs, latestPrefs, type NewPrefs } from '../trainer/prefs';
 import { createSetController, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
 import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
@@ -273,6 +273,9 @@ async function openPlacement({ sets, log }: TrainerBackend, program: Program): P
   return sets.start({ mode: 'placement', minutes: latestPrefs(log.lines()).minutes, program, skills: [] });
 }
 
+/** One object, so that trying again writes it once. */
+const ADDED_OFF: NewPrefs = { type: 'prefs', programs: { [ADDED_PROGRAM]: { on: false } } };
+
 /** "A, B and C". */
 const inWords = (names: readonly string[]): string =>
   names.length > 1 ? fill(goalsText.and, { one: names.slice(0, -1).join(', '), other: names[names.length - 1] }) : names[0];
@@ -299,7 +302,7 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
   // The choice holds for this visit even if it could not be saved.
   const [chosen, setChosen] = useState<number | null>(null);
   const minutes = chosen ?? state.prefs.minutes;
-  const [failed, setFailed] = useState<'startFailed' | 'lengthFailed' | null>(null);
+  const [failed, setFailed] = useState<'startFailed' | 'lengthFailed' | 'changeFailed' | null>(null);
   const starting = useRef(false);
 
   function choose(value: number) {
@@ -321,6 +324,12 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
     else if (sets.lacksPack()) setVersion(value => value + 1);
     else setFailed('startFailed');
   }
+  // The button goes with its line, so focus moves to the heading.
+  const toTitle = () => document.querySelector<HTMLElement>('.TrainerPage__title')?.focus({ preventScroll: true });
+  function turnOffAdded() {
+    setFailed(null);
+    log.append(ADDED_OFF).then(toTitle, () => setFailed('changeFailed'));
+  }
   // An answer that could not be saved is tried once more first: no set starts over it.
   const start = () => begin(async () => { await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); });
   // A set with nothing left to ask ends as it is continued, and the set screen leads to its end.
@@ -341,12 +350,17 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
   const arrival = arrived.length ? <Notice icon="check" action={startText.arrivedSeen} onAction={() => {
     backend.arrivalSeen = true;
     setVersion(value => value + 1);
-    // The button goes, so focus moves to the heading.
-    document.querySelector<HTMLElement>('.TrainerPage__title')?.focus({ preventScroll: true });
+    toTitle();
   }}>{fill(startText.arrived, { names: inWords(arrived) })}</Notice> : null;
-  const notice = failed ? <Notice action={failed === 'startFailed' ? trainerText.tryAgain : undefined} onAction={() => again.current()}>{startText[failed]}</Notice>
-    : <SyncNotice sync={backend.sync ?? null} clock={clock} line={sets.lacksPack() ? startText.packMissing : null} news={arrival}
-      onOpen={() => fresh && (backend.sync?.view().pass?.folder ?? 'off') === 'off' ? join() : nav.go('sync')} />;
+  // Beside whatever else is said: the next set already draws on the added program. The first page asks about it itself.
+  const added = !fresh && addedUnasked(state, index, log.lines())
+    ? <Notice icon="check" action={startText.addedOff} onAction={() => go(turnOffAdded)}>{fill(startText.added, { program: programNames[ADDED_PROGRAM] })}</Notice> : null;
+  const notice = failed ? <Notice action={failed === 'lengthFailed' ? undefined : trainerText.tryAgain} onAction={() => again.current()}>{startText[failed]}</Notice>
+    : <>
+      <SyncNotice sync={backend.sync ?? null} clock={clock} line={sets.lacksPack() ? startText.packMissing : null} news={arrival}
+        onOpen={() => fresh && (backend.sync?.view().pass?.folder ?? 'off') === 'off' ? join() : nav.go('sync')} />
+      {added}
+    </>;
   const join = () => { asked.held = true; nav.go('join'); };
   if (fresh) {
     const used = usedMocks(log.lines());

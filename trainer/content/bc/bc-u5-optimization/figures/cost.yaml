@@ -1,0 +1,40 @@
+schema_version: 1
+id: cost
+kind: function-graph
+title: Total cost
+window:
+  x:
+  - 0
+  - 9
+  y:
+  - 0
+  - 8
+grid:
+  step: 1
+curves:
+- id: c
+  expr: (x^3/12-x^2+4*x)/2
+  domain:
+  - 0
+  - 9
+  label:
+    text: y = C(x)
+    x: '1'
+    y: '4.6'
+points:
+- curve: c
+  x: 2
+  y: '2.3333333'
+  mark: filled
+- curve: c
+  x: 4
+  y: '2.6666667'
+  mark: filled
+- curve: c
+  x: 6
+  y: 3
+  mark: filled
+- curve: c
+  x: 8
+  y: '5.3333333'
+  mark: filled

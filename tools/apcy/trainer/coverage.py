@@ -51,14 +51,14 @@ def _target(skill: Skill) -> Target:
 
 
 def _written(skill: Skill) -> list[Item]:
-    return [item for item in skill.items if item.origin != "template"]
+    return [item for item in skill.items if item.origin != "template" and not item.withdrawn]
 
 
 def _families(skill: Skill) -> dict[str, set[str]]:
     """The levels of each template."""
     families: dict[str, set[str]] = {}
     for item in skill.of("template"):
-        if match := TEMPLATE_KEY.search(item.id):
+        if not item.withdrawn and (match := TEMPLATE_KEY.search(item.id)):
             families.setdefault(match[1], set()).add(item.data["difficulty"])
     return families
 

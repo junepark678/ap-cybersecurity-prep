@@ -81,3 +81,106 @@ checks:
 - bc-u5-evt-critical-s10
 - bc-u5-evt-critical-s12
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is continuous on \([1, 4]\). What does the Extreme Value Theorem promise?
+  - type: paragraph
+    text: |-
+      1. \(f'(c) = 0\) for some \(c\) in \((1, 4)\).
+  - type: paragraph
+    text: 2. There are \(c\) and \(d\) in \([1, 4]\) with \(f(c) \le f(x) \le f(d)\) for every \(x\) in \([1, 4]\).
+  - type: paragraph
+    text: 3. \(f(1)\) and \(f(4)\) are the least and greatest values of \(f\).
+  - type: paragraph
+    text: 4. \(f\) takes its greatest value at exactly one point of \([1, 4]\).
+  steps:
+  - do:
+    - type: paragraph
+      text: The theorem gives a least and a greatest value on a closed interval, each taken somewhere in it.
+    why: It says that they exist, and nothing about where. Choice 3 puts them at the ends.
+  - do:
+    - type: paragraph
+      text: So there are such points \(c\) and \(d\).
+    why: Choice 1 fails for \(f(x) = x\). Choice 4 fails for a constant function.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: There are \(c\) and \(d\) in \([1, 4]\) with \(f(c) \le f(x) \le f(d)\) for every \(x\) in \([1, 4]\).'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What are all the values that \(f(x) = x^{3} - 3x\) takes on \([0, 2]\)?
+  - type: paragraph
+    text: 1. \([-2, 2]\)
+  - type: paragraph
+    text: 2. \([0, 2]\)
+  - type: paragraph
+    text: 3. \([-2, 0]\)
+  - type: paragraph
+    text: 4. \((-2, 2)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        \(f'(x) = 3x^{2} - 3\) is 0 at \(x = 1\), so compare \(f(0) = 0\), \(f(1) = -2\) and \(f(2) = 2\).
+    why: The range runs from the least value to the greatest. Choice 2 uses the ends only.
+  - do:
+    - type: paragraph
+      text: A continuous \(f\) takes every value between \(-2\) and 2.
+    why: Choice 3 stops at \(f(0)\). Choice 4 leaves out the two values that \(f\) does take.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: \([-2, 2]\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which describes all constants \(k\) for which the least value of \(f(x) = x^{2} - 2kx\) on \([0, 3]\) occurs at an end of the interval?
+  - type: paragraph
+    text: 1. \(0 < k < 3\)
+  - type: paragraph
+    text: 2. \(k \le 0\) only
+  - type: paragraph
+    text: 3. \(k \le 0\) or \(k \ge 3\)
+  - type: paragraph
+    text: 4. \(k \ge 3\) only
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        \(f'(x) = 2x - 2k\), so the only critical point is \(x = k\), where \(f\) is least on the whole line.
+    why: The least value is at an end exactly when \(k\) is not inside the interval. Choice 1 is the opposite case.
+  - do:
+    - type: paragraph
+      text: So \(k \le 0\) or \(k \ge 3\).
+    why: Choices 2 and 4 each keep one side and forget the other end.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: \(k \le 0\) or \(k \ge 3\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: |-
+      The function \(f\) is differentiable on \([a, b]\), with \(f'(a) > 0\) and \(f'(b) < 0\). Where is the absolute maximum value of \(f\) on \([a, b]\)?
+  - type: paragraph
+    text: 1. At \(x = a\)
+  - type: paragraph
+    text: 2. At \(x = b\)
+  - type: paragraph
+    text: 3. It could be at an end or inside.
+  - type: paragraph
+    text: 4. At a point inside \((a, b)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        \(f'(a) > 0\), so \(f\) takes larger values just to the right of \(a\).
+    why: So the greatest value is not at \(a\), and choice 1 is out.
+  - do:
+    - type: paragraph
+      text: |-
+        \(f'(b) < 0\), so \(f\) takes larger values just to the left of \(b\). The maximum is inside.
+    why: Choices 2 and 3 are ruled out, since neither end can hold the greatest value.
+  answer:
+  - type: paragraph
+    text: 'Choice 4: At a point inside \((a, b)\).'

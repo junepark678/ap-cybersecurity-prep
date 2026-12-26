@@ -566,6 +566,34 @@ def _s13(q, found) -> str:
     return _option_at(q, _extreme(f, 0, 2 * mpmath.pi, "maximum"))
 
 
+def _s17(q, found) -> Fraction:
+    f = function(found[1])
+    a, b = int(found[2]), int(found[3])
+    return settled(min(f(a + mpmath.mpf(b - a) * i / 4000) for i in range(4001)))
+
+
+def _s18(q, found) -> Fraction:
+    a, b, at, value = (int(found[i]) for i in (1, 2, 3, 4))
+    if (a, b) != (int(found[5]), int(found[6])):
+        raise ValueError("two different intervals")
+    points = drawn_curve(SKILL, q, "f")
+
+    def slope(x):
+        (x0, y0), (x1, y1) = next(p for p in zip(points, points[1:]) if p[0][0] <= x <= p[1][0])
+        return y0 + (x - x0) * (y1 - y0) / (x1 - x0)
+
+    step = 0.001
+    running, low, known = 0.0, 0.0, None
+    for i in range(round((b - a) / step) + 1):
+        x = a + i * step
+        if known is None and x >= at - 1e-9:
+            known = running
+        low = min(low, running)
+        if x < b - 1e-9:
+            running += slope(x + step / 2) * step
+    return Fraction(round(value - known + low, 2)).limit_denominator(100)
+
+
 CHECKS = {
     "s03": asked(
         _SHOWN_F, r"What is the absolute minimum value of \(f\) on \([-3, 4]\)?", check=_s03
@@ -609,5 +637,14 @@ CHECKS = {
         _SHOWN_F,
         r"At what value of \(x\) does \(f\) have its absolute maximum on \([-3, 4]\)?",
         check=_s14,
+    ),
+    "s17": asked(
+        r"Let \(f(x) = §\). What is the absolute minimum value of \(f\) on \([§, §]\)?",
+        check=_s17,
+    ),
+    "s18": asked(
+        r"The function \(f\) is continuous, its derivative is shown for \(§ \le x \le §\), "
+        r"and \(f(§) = §\). What is the absolute minimum value of \(f\) on \([§, §]\)?",
+        check=_s18,
     ),
 }

@@ -2,12 +2,12 @@ schema_version: 1
 skill: sat-rw-i-02
 items:
   - id: sat-rw-i-02-s01
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A ferry company carries bicycles free on every sailing that leaves before seven in the morning and charges for them on all later ones. Each weekday morning Ferran rides to the dock and takes the quarter past six boat to work, wheeling his bicycle aboard. His trip to work therefore ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -20,12 +20,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s02
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A cut onion stings the eyes, and a natural guess is that its sharp smell does the harm, reaching the eyes by way of the nose. But a cook who wears a swimmer’s nose clip and breathes through the mouth weeps over a fresh onion as freely as ever. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -38,12 +38,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s03
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Friday soup sales at a café rose after a new recipe went on the menu. On two later Fridays a missing ingredient forced the kitchen back to the old recipe, as a sign by the door announced, and sales were just as high as on the other Fridays since the change. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -56,12 +56,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s04
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Everything on show in one small museum either belongs to it or is on loan. Visitors may photograph what the museum owns but nothing lent to it. Every lent object has a green card beside it, and so, confusingly, do a few of the museum’s own newest purchases. A visitor stops before a bronze lamp that has no card. The visitor may therefore ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -74,12 +74,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s05
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On the cliffs of one gorge, a small fern grows on every ledge that is both shaded and damp all year, and on no ledge that lacks either condition. One ledge, tucked under an overhang on the north face, never receives any direct sun, yet it carries no fern at all. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -92,12 +92,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s06
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A chronicle written long after the event reports that floods swept away a town’s only bridge one April. The town’s toll book, however, was filled in day by day and was checked every quarter by two of its officials. It shows carts paying the bridge toll, due only from those that crossed on the bridge itself, all through May and June of that same year, in about the numbers usual for late spring. If the toll book is accurate, it suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -110,12 +110,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s07
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Wind turbines went up along one valley in 2019, and the lapwings that nest in the fields below are now few. Pupils at the village school have counted the nests in those fields every spring for thirty years, walking the same lines in the same week each time. Their records show that the number of nests had already fallen to its present low level by 2015 and has stayed about there ever since. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -128,12 +128,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s08
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On a bare, windswept ridge the pines rarely grow taller than a person, while pines of the same species in the valley below reach many times that height. The ridge trees might belong to a stunted strain. To find out, a forester raised seedlings from ridge seed and from valley seed side by side in a sheltered nursery. After fifteen years the two groups stood equally tall, and both already towered over the grown trees on the ridge. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -146,12 +146,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s09
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A village council has nine members. It may not vote unless at least six are present, and a proposal passes when more than half of those present vote for it. Tea spilled on the minutes of one meeting has hidden the count of votes. The page still shows that a proposal to close the old ford to carts was passed, and a letter written that week makes clear that at least three members were away. It follows, therefore, that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -164,12 +164,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s10
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In one town, homes with water meters use less water, on average, than homes without them, and the town’s water company offers this difference as proof that meters save water. A meter is fitted only when a household asks for one, and over five years hundreds of households have asked. Yet the total amount of water used in the town’s homes has not fallen at all, and the number of homes is unchanged. If all of these figures are right, it must be true that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -182,12 +182,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s11
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Paper made from wood pulp yellows much faster than paper made from cotton rag, because wood carries a substance called lignin that breaks down in light and air. An archivist opening a sealed box finds two pamphlets that were printed in the same week of 1894, put away unread the same day, and left together ever since. One is still nearly white. The other has turned deep yellow and grown brittle at the edges. It therefore seems likely that the yellow pamphlet ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -200,12 +200,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s12
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "How do turkey vultures find a dead animal in thick forest? One suggestion has been that they watch from the air until they catch sight of it, or of other scavengers gathering. Researchers tested this by placing carcasses on the forest floor and covering each one with a layer of leaves, so that nothing of it showed and no other animal could be seen feeding. The vultures still came down beside most of the covered carcasses within a day or two. These birds, it therefore appears, ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -218,12 +218,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s13
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A small zoo wanted to know why visitors lingered so much longer at its otter pool than at the other enclosures along the same path. The staff suspected that the otters were not the whole draw. For a month they left every animal where it was and moved the path’s one long bench from the otter pool to the tortoise yard. Visitors now hurried past the otters and stood or sat for minutes watching the tortoises. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -236,12 +236,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s14
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A botanist wanted to know what wakes the seeds of a meadow flower. She stored half of a large batch in damp sand in a refrigerator for eight weeks and kept the rest dry on a warm shelf. Each half was then divided again, some seeds being sown on the surface of the soil in the light and others buried in the dark. Only one of the four lots came up in quantity: the chilled seeds left in the light. A gardener who keeps a packet indoors all winter and presses the seeds onto a sunny bed in May should therefore expect ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -254,12 +254,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s15
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A view of a mountain valley has long been thought to be the work of a painter whose diaries record a single visit to that valley, in 1802, and who died in 1840. A conservator has now found that the bright green of the trees in the foreground contains a pigment that was not manufactured until 1814, and that this green belongs to the first layer of paint, not to any later repair. If the picture really is this painter’s, it follows, therefore, that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -272,12 +272,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s16
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Through a dry July, hives that a beekeeper had set on scales grew steadily lighter. She first supposed that her colonies were dwindling, yet counts of the bees going in and out, and inspections of the combs, showed them to be as populous as in June. No honey had been taken from the hives by her, and she found no sign of raids by other insects. Nectar, however, was hard to come by: most flowers within flying distance had shriveled. The lost weight therefore most likely represents ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -290,12 +290,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s17
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Households north of the river in one town had for years recycled far more of their waste than households south of it. Some officials pointed out that the north had been given large recycling bins and the south small ones; others blamed habit. The town then issued every home on both sides the same large bin and weighed what each street put out. Within a year the southern streets were recycling as large a share as the northern ones, where the share had hardly moved, and they still were a year later. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -308,12 +308,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s18
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Desert ants that forage across bare sand walk home in a nearly straight line over ground with no landmarks. To learn how they judge the distance, researchers caught ants at a feeder and lengthened their legs with glued bristles before letting them walk back. These ants marched well past the nest before beginning to search for it. Other ants, fitted with the same bristles before they ever left the nest, so that they made both journeys on them, began searching in about the right place. Taken together, the results suggest that an ant ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -326,12 +326,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s19
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "How did people in one district say “join” three hundred years ago? No recording exists, but a local poet left several thousand rhymed lines. Wherever pronunciation can be checked by other means, those rhymes prove strikingly exact: the verse does not pair two sounds that merely resemble each other. Again and again, in solemn poems and comic ones alike, the poet rhymes “join” with “line” and with “shine,” and never remarks on it or apologizes. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -344,12 +344,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s20
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A city offered free reading tutoring to any eight-year-old who wished to come. At the end of the year, children who had attended at least twenty sessions had gained markedly more on a reading test than classmates who had attended fewer or none, although the two groups had begun the year with the same average score. The city’s report concludes that the tutoring produced the extra gain. The report’s conclusion therefore rests on the assumption that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -362,12 +362,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s21
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In sea turtles, the sex of a hatchling is not fixed when the egg is laid. It depends on how warm the sand around the nest is during the middle weeks of incubation, with warmer sand producing more females and cooler sand more males. Biologists have recorded sand temperatures on one nesting beach for thirty years. Over that time the sand in the laying season has grown steadily warmer. Other conditions there have changed little. It therefore seems likely that hatchlings leaving the beach now ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -380,12 +380,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s22
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A slab of ancient mudstone, now standing on edge in a quarry wall, is covered with small round pits of the kind that raindrops leave in soft mud. Across the middle runs a line of three-toed footprints, and the question is when their maker passed. A geologist examining the slab with a lens finds that wherever a foot came down, the pits have been squashed flat or wiped out, and that no print has any pits inside it. She therefore concludes that the animal ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -398,12 +398,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s23
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A city forester walking a newly built district counts dozens of maple seedlings coming up in cracks along the curbs. Maples spread by winged seeds that the wind can carry some distance, and a maple seed that does not sprout dies within a few years. For decades the district was open pavement and bare lots, and every maple planted in it since is still too young to bear any seed at all. No one has sown or planted the seedlings. The seed that produced these seedlings therefore ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -416,12 +416,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s24
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Highway engineers set out to learn why some steel guardrail posts fail early. They noticed that steel guardrail posts standing close to the pavement were rusting much faster than identical posts set well back from it. Rain, age and coating were the same for both. The road is busy along its whole length, but on one long stretch, which drains into a reservoir, no salt is ever spread in winter. There the posts beside the pavement rust no faster than the distant ones. Taken together, these observations suggest that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -434,12 +434,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s25
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Most warm-country grasses capture carbon from the air by a different chemical route from the one that trees and shrubs use, and the difference leaves a mark that passes into the teeth of whatever eats them. Paleontologists tested the enamel of horse teeth from two layers of rock in one basin. Teeth from the lower, older layer carry the mark of trees and shrubs. Teeth from the upper layer carry, overwhelmingly, the mark of warm-country grasses. It therefore appears that the horses of the later period ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -452,12 +452,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s26
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Peat cutters working far out on a wide bog have uncovered dozens of large oak stumps. The stumps stand upright, two meters below the present surface, with their roots still spreading through the firm mineral soil beneath the peat, just as they grew. Oaks of that size cannot grow in waterlogged peat; they need ground that drains. Peat, for its part, forms where water lingers and dead plants cannot fully rot, and it thickens very slowly. It therefore follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -470,12 +470,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s27
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A valley glacier grows in any year when more snow is added to it in winter than it loses in the warmer months, and shrinks when the reverse is true. Researchers who have measured one glacier for twenty years report that its winters have been bringing noticeably more snow than they did when the work began. They also report that the glacier has lost ice, on balance, in every one of those years, and faster lately than at first. Taken together, these findings suggest that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -488,12 +488,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s28
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A young sunflower faces east at dawn, follows the sun westward during the day and swings back east overnight, well before sunrise. To see what drives the movement, researchers brought plants indoors under a lamp that stayed fixed overhead, at a constant temperature. For several days the plants went on swinging from east to west and back. Plants were then given an artificial sun that crossed from one side to the other on a thirty-hour cycle, and their movements became ragged and poorly matched to it. Together these results suggest that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -506,12 +506,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s29
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A housing cooperative stopped taking repair requests on paper slips, which residents could drop in a box by the stairs, and began requiring them to be filed through a website after signing in. Monthly requests fell by half, and the board announced that the buildings had never been in better shape. The caretaker’s routine inspections, made as before, turn up about as many broken fittings each month as they used to. The drop in requests, moreover, came all at once, in the first month of the new system. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -524,12 +524,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s30
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In every known copy of one early book of poems, a single page between two stanzas is blank. Readers have called it a printer’s accident. Books of that kind were printed on large sheets, each side of a sheet taking several pages of type at one pull, so that when a side was missed, all its pages came out empty together. Here the other pages on the same side are printed as usual, and the blank has its own page number at the top. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -542,12 +542,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s31
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Plants that leave the wind to move their pollen generally release it in great clouds of small, dry, smooth grains, since most of it will miss its mark. Plants that rely on insects and other animals can afford to make far less, and their grains tend to be sticky or rough, so that they cling to a visitor’s body. A botanist studying a newly described flower from a mountain meadow finds that it produces only a little pollen, in grains covered with tiny hooks and a gluey film. This suggests that the flower ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -560,12 +560,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s32
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A county library saw its e-book loans jump by a third in March, and staff were pleased to credit a poster campaign that began that month. When they broke the figures down by branch, however, they found that loans had risen just as sharply among readers registered at the four branches where the posters never arrived from the printer. Another thing had happened in March: the library lifted its rule that no reader could borrow more than two e-books at a time. Taken together, these facts suggest that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -578,12 +578,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s33
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Students asked why a steel bench in the school yard feels so much colder on a winter morning than the wooden one beside it. They first held a thermometer against each and found the two at the same temperature, having stood in the same air all night. They then learned that steel carries heat away from whatever touches it many times faster than wood does. A warm hand laid on either bench starts to lose heat. The difference that people notice must therefore come from ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -596,12 +596,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s34
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A family has always held that their farmhouse was built in 1640. To check, a specialist took narrow cores from the great beams and matched the pattern of wide and narrow rings in the wood against a long regional record. Because several beams still keep their bark, the year in which each tree was last growing can be read exactly: every one was felled in the winter of 1722. The beams are notched into the stone walls in a way that shows they went in as the walls rose. This suggests that the house as it now stands ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -614,12 +614,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s35
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A historian working through a moneylender’s ledger from an upland village found that most households borrowed silver coin each spring and, in the margin beside nearly every loan, repaid it in coin by the following winter, year after year. The natural assumption was that they sold part of the harvest. But the tithe records for the same decades show that the village grew barely enough grain to feed itself, and no market toll was ever charged on grain leaving it. If both sets of records are reliable, they suggest that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -632,12 +632,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s36
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Salmon that have spent years at sea return to the very stream where they hatched, and biologists have long wondered how they choose correctly where a river divides. In one trial, fish that had already swum up one of two branches were caught, taken back below the fork and released. Those left as they were nearly all returned to the branch they had first chosen. Others had their nostrils gently plugged, which leaves sight untouched; these fish divided almost evenly between the two branches. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -650,12 +650,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s37
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Transport researchers compared districts that had tried to get more people cycling to work. Some had built lanes separated from traffic, some had added locked sheds for bicycles at offices and stations, some had done both and some neither. Commuting by bicycle rose markedly only in the districts that had done both; either measure alone left it about where it had been. A town council now plans to build separated lanes along every main road but has set aside nothing for places to leave a bicycle safely. The study suggests that the council should therefore expect ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -668,12 +668,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s38
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Students in a chemistry laboratory complained that the reading for one white powder crept steadily upward while it sat on the balance. Their instructor blamed the balance, which is old and slow to warm up, and a technician set out to test this over a term of practical classes. The reading for the powder climbed by much the same amount when the balance had just been switched on as when it had been running all day. Samples of sand and of metal, weighed late and early, held perfectly steady. The findings therefore suggest that the creeping ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -686,12 +686,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s39
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "To learn how much adults in a region exercise, researchers drew a large sample and split it at random. Half were telephoned by an interviewer; half were mailed the same questions to fill in alone. Nothing else differed. Those who were telephoned reported nearly an hour more exercise a week than those who wrote, a gap far too large for the chance make-up of the two halves to explain, and nearly everyone in both halves replied. These results suggest that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -704,12 +704,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s40
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Barn owls can take mice on nights so dark that an observer sees nothing at all, and several senses have been proposed to account for it. In a sealed, lightless room with a floor of dry leaves, researchers recorded owls with a camera sensitive to infrared. The birds struck running mice accurately. They struck just as accurately at a wad of paper, about the size of a mouse, that was drawn rustling through the leaves on a thread. With one ear lightly plugged, the same owls repeatedly missed. The results therefore indicate that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -722,12 +722,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s41
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Ecologists have found again and again that, other things being equal, a larger island supports more kinds of land bird than a smaller one, because it offers more sorts of habitat and can hold populations big enough to last. A survey team is about to visit two islands that lie the same distance from the mainland and share the same climate and vegetation. One is about ten times the size of the other. Before landing, the team can therefore reasonably expect to find that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -740,12 +740,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s42
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A home-goods chain noticed that one model of kettle was being brought back far more often than any other. The buyer in charge assumed that its heating element was failing and arranged to have a hundred of the returned kettles tested. Ninety-eight of them boiled water perfectly well. She then read the slips that customers had filled in at the counter. Again and again they described a lid that stuck so fast that filling the kettle had become a struggle. The evidence therefore suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -758,12 +758,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s43
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Pond skaters stand and dart on water that would swallow a pebble of the same weight. One student’s suggestion was that they float as a cork does, by being lighter than the water they push aside. The class noticed, however, that the insects’ bodies are held clear of the surface on the tips of long legs. When a drop of detergent, which weakens the tension in the skin of the water, was added to the tank, the skaters at once began to sink. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -776,12 +776,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s44
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A shrub on one island comes in two forms, one bearing red berries and one yellow, growing side by side and fruiting in the same weeks. Ecologists who netted the fruit-eating birds found red seeds in their droppings several times as often as yellow ones, although both forms set about the same number of berries. In a separate trial, seeds of either color that had passed through a bird sprouted far more readily than seeds that simply fell to the ground. Together these findings suggest that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -794,12 +794,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s45
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The diaries kept by the crew of one polar station grow markedly shorter in the second winter, and writers on the expedition once took this as a sign that the men’s spirits had collapsed. A historian has since set the diaries beside the storekeeper’s book, which shows that paper was rationed from midsummer on. She also sorted the diarists. The few who had brought thick notebooks of their own went on writing at their former length all winter, in much the same cheerful or grumbling vein as before. It seems, therefore, that the shorter entries ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -812,12 +812,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s46
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Excavating a hill settlement some three hundred kilometers from the nearest shore, archaeologists recovered hundreds of small bones from the rubbish pits. A specialist identified many of them as belonging to a fish that lives only in the open sea and was never found in any river. The bones come from layers laid down over several centuries, and they include backbones and tail bones but almost no heads. If the identification is correct, it therefore follows that the people of the settlement ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -830,12 +830,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s47
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A tree grows on a volcanic island that rose from the sea far from any other land, so every plant there descends from something that crossed the water. The tree’s seeds are large and heavy, much too heavy for any wind to carry. In trials they were dead after three days in salt water, and the shortest drift from the mainland takes several weeks. The species also grows on the mainland, and genetic study shows that the island trees are recent offshoots of those. It therefore seems likely that the first seeds ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -848,12 +848,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s48
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Painters often draw small things, such as ears and fingernails, in habitual ways that they scarcely notice, and these habits help to tell one hand from another. In the undisputed works of one workshop master, every ear has the same curled lobe. A large altarpiece is recorded in the church accounts as his: he contracted for it and was paid in full. Yet none of the thirty ears on its figures is of his kind; they fall into two other types, each known from the work of an assistant. This indicates that in this case ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -866,12 +866,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s49
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When a frog disappeared from the streams of a mountain range over some fifteen years, two explanations were put forward: a warming climate and a disease carried in water. The two predict different histories. Warming should empty the low, warm streams first and spare the high, cold ones longest. A disease should strike wherever it arrives and travel outward from there. Old survey records show that the losses began in a single valley and spread year by year into neighboring ones, taking high streams and low streams in the same season. This pattern suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -884,12 +884,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s50
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Violins made by a few old workshops are prized above all others, and their tone is usually given as the reason. In one study, experienced soloists tried old and new instruments in dim light, wearing darkened glasses so that they could not tell which was which. Most chose a new violin as the one they would take on tour, and as a group they guessed an instrument’s age no better than by tossing a coin. Listeners in a concert hall fared no better. These results suggest that the high standing of the old instruments ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -902,12 +902,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s51
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Over six summers, researchers followed the males of a marsh songbird, counting how many different song types each one sang and noting when it won a mate. Males with more song types tended to be paired earlier in the season. The team also found that pairs formed early often had time to raise two broods of young before autumn, while late pairs almost always managed just one. Taken together, these results suggest that males with more song types ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -920,12 +920,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s52
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In a simple pipe, the longer the column of air inside, the lower the note it sounds, provided the width and the arrangement of holes are alike. Archaeologists have recovered two bone pipes from the same burial. Both are open at each end, have no finger holes and are of nearly identical bore, but one is about a third longer than the other. Both are sound enough to be copied exactly and blown. It therefore seems likely that a copy of the longer pipe will ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -938,12 +938,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s53
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A shopkeeper filled her window with umbrellas one Monday and sold twice as many that week as in the week before. Her assistant gave the display the credit, but she was not so sure. She compared notes with two other shops on the same street, neither of which had changed its window at all, and found that their umbrella sales had also doubled. It had rained on every day of the second week, after a fortnight without a drop. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -956,12 +956,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s54
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "It is often said that autumn leaves turn color only because the green fades and reveals what was underneath all along. A researcher tested leaves from one maple every week from June to November. The yellow pigments were present in every sample, outlasting the green that had hidden them. The red pigment was another matter: there was none to be found in the summer samples, and it built up in September and October, while the leaf was already losing its green. These results indicate that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -974,12 +974,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s55
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "People shown a list of words tend to remember the ones they read aloud better than the ones they read silently. In a later study, psychologists gave some volunteers a list to be read half aloud and half silently, and gave others a list to be read entirely one way or entirely the other. In the mixed list, spoken words were recalled much better than silent ones. Between the people who read everything aloud and those who read everything silently, the difference nearly vanished. This suggests that the benefit of speaking a word ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -992,12 +992,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s56
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A regional health office wants to know how common a certain winter cough is, but it has no way of counting coughs. What it has are the records of clinics, which show that visits for this cough were twice as frequent last winter as they were five winters earlier. An official concludes that about twice as many people are now catching it. The records count visits, however, and it is illness that the official wants to count. The conclusion therefore depends on supposing that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1010,12 +1010,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s57
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A city raised its fine for painting graffiti, and in the following year its street counts found a tenth fewer painted walls than in the year before. Officials announced that the fine was working. A reporter then asked for the counts from earlier years, which had been made on the same streets in the same way. In each of the five years before the fine was raised, the number had also fallen by about a tenth, and the latest drop was no steeper than the rest. The record therefore suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1028,12 +1028,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s58
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In one river district, farmers who have taken up a new variety of wheat harvest far more per field than their neighbors who have not, and the seed company advertises the gap. An agronomist persuaded a number of the adopters to sow some of their fields with the new variety and others with the old, treating both alike. On those farms the old wheat yielded just about as heavily as the new, and both far out-yielded the fields of the neighbors. The results suggest that the adopters’ large harvests ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1046,12 +1046,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s59
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Some jays bury thousands of seeds in autumn and recover a great many of them months later. To learn how, a researcher let captive birds hide seeds in trays of sand. While the birds were away she dug up some of the seeds and reburied them a short distance off, smoothing the surface. Returning, the jays dug again and again at the places where they themselves had put the seeds, and seldom at the places where the seeds now lay. This indicates that in recovering their stores the birds ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1064,12 +1064,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s60
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Starlings from northern Europe fly southwest each autumn to their winter grounds. In a large experiment, thousands were netted partway along the journey, ringed, carried several hundred kilometers to the southeast and released. Ring recoveries later showed that birds making the trip for the first time carried on southwest, and so finished well to one side of the usual winter range. Older birds, which had made the journey before, mostly turned northwest and reached it. These results suggest that experience gives a starling ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1082,12 +1082,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s61
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A household’s electricity bill came to the same sum this winter as last, to the cent. The bill is nothing but the number of units used multiplied by the price of a unit, and that price doubled between the two winters. It follows that this winter the household ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1100,12 +1100,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s62
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When Maren lets herself in, the house is silent and her brother’s note says only “Gone out.” The kettle, though, is still too hot to touch. Their old kettle cools enough to be held within half an hour of boiling, and apart from Maren only her brother has a key. Maren can reasonably conclude that her brother ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1118,12 +1118,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s63
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A pendulum clock keeps time by the swing of its rod, and a longer rod swings more slowly. Metal grows very slightly longer as it warms. The brass rod in a certain hall clock has no device to make up for this, and the hall is far warmer in August than in January. If the clock is right in January, then in August it should ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1136,12 +1136,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s64
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Two counts of one hill parish survive, made forty years apart by the same rules. The number of inhabited houses is exactly the same in both. The number of people living in the parish, however, fell by a third between them, and neither count lists anyone as living outside a house. It therefore follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1154,12 +1154,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s65
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Light from a flash of lightning reaches an onlooker almost at once, while the sound of the thunder takes about three seconds to cover each kilometer. Siv, watching from her window, counts twelve seconds between a flash and its thunder and, some minutes later, six seconds for another. It follows that the second stroke ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1172,12 +1172,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s66
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In a strict canon, one singer leads and a second repeats the leader’s line note for note, entering four measures later and stopping at the moment the leader stops. Of one such piece for two voices, only the second singer’s part survives. It follows that the leader’s part can be rebuilt ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1190,12 +1190,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s67
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A principal reports that attendance has risen: last year, on a typical day, 90 of every 100 enrolled students were present, and this year 95 of every 100 are. Yet the cafeteria, which serves a lunch to every student present, now dishes up fewer lunches on a typical day than it did last year. If both accounts are right, then ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1208,12 +1208,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s68
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Amara has already paid, and cannot get back, this month’s rent on her flower stall, which works out to 10 dollars a working day. After buying her flowers she usually takes in 60 dollars a day there. A shop offers her 55 dollars a day, for the same hours, to work its counter, starting at once or next month as she likes. If money is all that matters to her, she should ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1226,12 +1226,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s69
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A certain flatworm lives as an adult in herons. Its eggs pass into the water, where the young must enter a particular kind of snail; only after growing there can they leave it and infect a fish, and a heron that eats the fish completes the round. Nothing else will serve at any step. In a pond joined to no other water, fish that hatched there are found to carry the worm, though two careful searches have turned up no snail of that kind. It follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1244,12 +1244,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s70
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A dramatist left three full drafts of one play, all in her own hand and none of them dated. In the first, the heroine’s mother is alive at the final curtain; in the second and third, she has died before the play begins. A loose page, on the yellow paper of the first draft and unlike the paper of the others, has the heroine speak of “the year we buried Mother.” If the page was written for this play, it suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1262,12 +1262,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s71
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A parish chest had a single lock that would open only when three different keys were turned in it together, one held by the vicar and one by each of two wardens. No copies of the keys had been made. On a Monday the chest was found locked and unforced but missing its silver cup, which had been seen inside on Friday just before the lid was shut. It follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1280,12 +1280,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s72
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A ringing alarm clock is set on a soft pad inside a glass jar, and a pump slowly draws the air out. The hammer can be seen striking as briskly as before, yet the ringing grows faint and almost dies. When the air is let back in, the sound returns at its old strength. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1298,12 +1298,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s73
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A hardware shop wants to know why some people who come in leave without buying anything. Its owner prints a short set of questions on the back of every receipt and asks customers to answer them on the way out. A receipt is printed only when something is paid for. Whatever the answers say, they therefore ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1316,12 +1316,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s74
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Theo’s program for the evening lists Marianne as the queen, with no note of any change. At the door, ushers were handing out a printed slip headed “Tonight,” which named an understudy in the part. An usher tells him that each evening’s program is printed that morning with the players then expected, and that a slip is run off only for a change that arises later but before the doors open. It follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1334,12 +1334,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s75
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A rainbow forms only in the part of the sky directly opposite the sun, when light comes back out of falling drops toward the watcher. A woman writes that on a summer evening, as the sun was going down in the west, she stood on her porch and watched a rainbow over the hills where the sun was setting. If her account of where the sun was is right, then ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1352,12 +1352,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s76
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The caretaker of a glasshouse was away all winter. Finding the lemon tree in full leaf in March, she concludes that the heating never failed for any long stretch. No one has moved or replaced the tree. Her conclusion takes for granted that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1370,12 +1370,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s77
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A small college has ten courses. Nine of them have ten students each, and the tenth, a required survey of world history, has a hundred and ten. The college’s brochure reports, correctly, that its average class has twenty students. No student takes more than one of these courses. It therefore follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1388,12 +1388,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s78
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A dog barks furiously when a recording of a doorbell is played through a speaker in the hall. It is played again every few minutes all afternoon, and by the twentieth time she lies still with her eyes open. Less than a minute after the last of these, a neighbor raps on the door, and she is up at once and barking as loudly as at the start. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1406,12 +1406,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s79
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Until a certain year a kingdom’s silver pennies were nearly pure; after it they held much more copper, and within a few years the new coins far outnumbered the old in every market of the kingdom. A pot dug up from under a farmhouse floor holds three hundred pennies, every one of the old pure kind, together with a lead market token of a sort first issued ten years after the change. If the pot was filled at one time, it is reasonable to infer that its owner ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1424,12 +1424,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s80
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A parcel firm received a fifth more complaints this year than last. Over the same year it delivered twice as many parcels, at the same prices and to the same towns. It also added a button to its tracking page that lets a customer complain in a few seconds, where before it took a letter or a long wait on the telephone, and nothing else about how complaints are counted has changed. These facts suggest that, parcel for parcel, the firm’s service ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1442,12 +1442,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s81
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Grandfather will not unlock the shop until he has read the morning paper from the front page to the back, and in thirty years, Anouk says, he has not once made an exception. Passing at nine, she sees the door standing open and him serving a customer. If she is right about him, then this morning he ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1460,12 +1460,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s82
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A library counts visits with a beam across its only doorway. The counter adds one each time a person passes through, in either direction, and it misses nobody. Everyone who comes in leaves again before closing. On Tuesday the counter stood at 600 at the end of the day. That day, therefore, the library had ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1478,12 +1478,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s83
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A town survey asked every adult to write down their age. Far more of them put 30, 40 or 50 than put 29, 31, 39 or 41. The town’s register of births shows about the same number from one year to the next, with no rush every tenth year. Few people have moved in from outside, and neither deaths nor departures could well have picked out those born in the years between. This suggests that many of the people surveyed ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1496,12 +1496,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s84
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A young fish of one stream species adds one fine ring a day to a small stone in its ear, beginning on the day it hatches. A biologist who had never seen it before netted such a fish on June 20 and counted sixty rings on the stone. The eggs of this species do not hatch in water below a certain warmth, which the stream first reached that year on April 1 and did not fall below again. The rings therefore show that the fish ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1514,12 +1514,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s85
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A city counts a boarding every time a passenger steps onto any of its buses. Last spring it replaced many long routes with short ones that meet at hubs, so that a journey once made on one bus now often takes two. Since then boardings are up by a quarter. A large survey of households, taken before and after, finds that residents make about as many journeys by bus as they did. These facts suggest that the rise in boardings ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1532,12 +1532,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s86
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In one written version of a folktale, a queen gives the hero two feathers, one white and one black, and sends him off. He uses the white one at the river and the black one at the gate. Near the end, without any warning, he is said to reach into his coat for the red one. Nowhere earlier is a red feather so much as mentioned, and the teller does not stop to explain it. This suggests that the version ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1550,12 +1550,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s87
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "All the trout in a farm pond were found dead one August morning. Three causes were proposed: a poison washed in from a neighbor’s field, water too warm for trout, and a night-time shortage of oxygen, which can occur when thick weed uses it up after dark. No rain had fallen for weeks, and nothing reaches the pond from the field except in rain. The water, probed each afternoon at its warmest, had stayed cool enough for trout all summer. The pond was choked with weed. Of the three causes, ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1568,12 +1568,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s88
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Dr. Weil notes in the margin every fault that she thinks a student is able to mend, and she is not known to let one slip past. Leo gave her two chapters on Monday. The first came back red from top to bottom. The second came back without a single mark, and with it a slip that read, “Do not show this one to anybody. It is not good enough.” It follows that Dr. Weil ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1586,12 +1586,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s89
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "After speed bumps were laid on a certain street, the number of collisions there fell from twelve in one year to five in the next. The council announced that the bumps had made each journey along the street safer. Some residents point out that the street is used differently now, and that certain drivers go round by another road to avoid the bumps. The council’s conclusion can stand only if ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1604,12 +1604,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s90
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The line “the river keeps its own accounts” appears in a book of poems that Hallam published in 2008. The same words stand, undated, on a page of a notebook kept by Hallam’s friend Ruta. Ruta filled that notebook strictly from front to back, and a page well before the one with the line is dated March 2010. The two have exchanged verses since they were students, and neither has ever said a word about where the line came from. Whatever else passed between them, it follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1622,12 +1622,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s91
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A more reactive metal will push a less reactive one out of a solution of its salt. An iron nail dipped in a blue copper solution comes out coated with copper, and a strip of zinc left in a solution of an iron salt collects iron. It follows that, in the blue copper solution, ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1640,12 +1640,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s92
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Only first books may be entered for the Harrow Prize. Dede’s novel, her first book, was published and entered last year. This year Dede has brought out a book of poems, the first she has written in verse. Under the rule, she ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1658,12 +1658,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s93
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "An object floats in a liquid if it is less dense than the liquid and sinks if it is denser. A fresh egg lowered into a glass of tap water goes to the bottom. Moved to a glass of water in which plenty of salt has been stirred, the same egg bobs at the top. It follows that the egg ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1676,12 +1676,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s94
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Under the rules of one profession, no one may begin training before the age of eighteen, the training then takes seven full years, and only a person who has finished it may be licensed. The public register, which gives the year of each license but no dates of birth, shows that Anders was licensed in 2019. A colleague calls him a late starter but does not say at what age he began. If the rules were kept in his case, Anders ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1694,12 +1694,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s95
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Clover draws nitrogen from the air only with the help of certain bacteria that live in its roots. A grower bakes a batch of sand until nothing in it is alive, adds every food that clover needs except nitrogen, and sows clover in two pots of it. Into one she stirs a spoonful of soil from an old clover field; into the other, a spoonful of the same soil after baking it. The first pot thrives and the second turns yellow. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1712,12 +1712,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s96
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The Moon goes once around Earth in about twenty-seven days, and all that time it keeps the same side turned toward us. A body that did not turn at all would go on pointing each of its sides at the same distant stars, and so, as it circled Earth, would show us one side after another. It follows that the Moon ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1730,12 +1730,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s97
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Two hand copies of an old poem survive. In the older one, a passage of four lines sits between two lines that both end with the word “morning.” The younger copy has the first of those two lines and then goes straight on with what follows the second, so that four lines and one “morning” line are missing and the sense breaks off. Nowhere else do the two differ by more than a letter. It is most likely that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1748,12 +1748,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s98
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In a certain tree frog, females choose mates by their calls. Placed between two speakers that play the same recording at the same volume, a female hops to whichever is nearer, and so sounds louder to her. In a second trial the positions are unchanged, but the call from the farther speaker has been lowered in pitch, as a large male’s would be. She now usually passes the nearer speaker and goes on to the farther one. These results suggest that to a female ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1766,12 +1766,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s99
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The stone road that leads to an old fort carries two deep ruts, worn by cart wheels set about 1.4 meters apart, and no other ruts are on it. The only gate on that side is a passage between stone posts 1.2 meters wide, as old as the road and never widened or narrowed since. A cart cannot draw its wheels closer together, and accounts show that the fort was supplied by this road for years. It follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1784,12 +1784,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s100
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "At one company, a larger share of women than of men in the sales department were promoted last year, and the same was true in engineering, the only other department. Yet taking the company as a whole, a smaller share of its women than of its men were promoted. No one worked in both departments or moved between them, and all these figures are correct. It follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1802,12 +1802,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s101
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Noor’s sister plays her violin only when she believes that the apartment is empty; if she knows that anyone else is in, the case stays shut. Coming up the stairs early one afternoon, Noor hears the violin through the door, played in her sister’s unmistakable way. Her sister, she can tell, ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1820,12 +1820,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s102
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A certain kind of candle burns down half an inch in an hour. Odile lit a new one, 10 inches tall, when the power failed, and blew it out when the power came back. It now stands 8½ inches tall. It follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1838,12 +1838,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s103
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "At a certain café, seven of every ten lunch customers order the set lunch, which costs eight dollars, and nobody who orders it buys anything else. There are no discounts. When the owner added up a month of lunch takings, the set lunch had brought in less than half of all the money, though its sales had been as steady as ever. It follows that the other three in ten ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1856,12 +1856,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s104
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The nectar of one meadow flower lies at the bottom of a narrow tube 15 millimeters long. A certain bumblebee’s tongue reaches 9 millimeters, and its head and body are far too broad to enter the tube. Yet observers see these bees visit the flowers again and again and leave with nectar, and many of the flowers have a small ragged hole near the base of the tube. The petals cannot be forced apart without tearing, and no torn petals are found. This suggests that the bees ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1874,12 +1874,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s105
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A fire last spring destroyed a firm’s head office along with every paper then stored inside it. A signed contract dated two years before the fire has now been produced, on paper that shows no trace of smoke or scorching. If the contract is genuine and is the signed original rather than a copy, it follows that on the day of the fire it ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1892,12 +1892,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s106
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Pavel leaves his bicycle at home only on days when he takes the bus, and he takes the bus only when it is raining as he sets out. His mother, away from the house all morning, comes back at noon to find the bicycle in the hall. Pavel left for work at eight, as usual, and has not been back since. She can therefore conclude that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1910,12 +1910,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s107
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Two matching glass thermometers, each with a dark liquid in a thin tube, hang side by side in the shade of an open yard and agree all morning. At noon a gardener moves one of them a few steps into full sun, where the same brisk breeze that crosses the shade keeps the air well mixed. Within minutes the moved one reads six degrees higher than the other, which has not changed at all. This suggests that the reading in the sun ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1928,12 +1928,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s108
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Last May firefighters pressed the test button on the smoke alarm in every home in a village, and found a working one in four homes out of ten. This May they went back without warning, tested in the same way and found a working one in seven out of ten. No home had been built or pulled down in between. It follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1946,12 +1946,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s109
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A novelist told every interviewer that she never read what critics wrote about her. One critic, in a small journal with few readers, complained that the sea captain in her second novel was never once seen at sea. In the revised edition two years later there was one new chapter and no other change: the captain in a gale. Her papers hold no earlier draft of such a scene, and none of her other books was ever altered after it appeared. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1964,12 +1964,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s110
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A community hall has 40 members. Thirty of them sing in its choir, twenty-five act in its plays and five do neither. Everyone who acts is also on the list of people who paint the scenery, and the list is pinned by the door for all to see, though nobody has yet counted the names on it. From these facts it follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -1982,12 +1982,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s111
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Water boils at a lower temperature high in the mountains than it does by the sea. How fast an egg cooks depends on how hot the water around it is, and boiling water grows no hotter however fiercely it boils. At a hut far up a mountain, a walker boils an egg for exactly as many minutes as suits her at home on the coast. The egg will therefore ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2000,12 +2000,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s112
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The town library is locked all day on Mondays, and no one but the librarian has a key. Jun tells his brother that he met the new doctor “at the library, beside the atlases,” and, a moment later, that it was on the day of the great storm. The storm, as his brother remembers very well, struck on a Monday. Unless Jun had some way into a locked library, ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2018,12 +2018,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s113
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A certain retreat house allows no one under its roof, staff or guest, to eat meat unless the house nurse has listed that person as needing it for their health. The kitchen’s receipts show meat bought fresh and served at table in every week of last year. The nurse’s own list for the year has been lost. If the rule was obeyed, it follows that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2036,12 +2036,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s114
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A small club has eleven members. One of them, Farida, is friends with all the other ten, and those ten have no friendships within the club except the one with her. A newcomer works out, for each member, how many friends that member’s friends have on average, and sets it beside the member’s own number of friends. It follows that, in this club, ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2054,12 +2054,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s115
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In a certain country the number of the year changed not on January 1 but on March 25, so that the day after March 24, 1720, was March 25, 1721. A merchant there, who always dated letters in the usual way of the place, wrote one dated April 3, 1720, and another dated February 10, 1720. Both letters are genuine and correctly dated. It follows that the February letter was ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2072,12 +2072,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s116
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Without her glasses Hesper cannot make out the hands of the clock across the room, and her glasses have been lying on the seat of her car since breakfast. From her armchair, where she has sat for an hour without getting up or speaking to anyone, she announces correctly that it is twenty past four. She has no watch, and it is now the afternoon. If her answer was not a lucky guess, ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2090,12 +2090,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s117
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A researcher keeps lizards of one kind in four tanks: a cool room with pale ground, a cool room with dark ground, a warm room with pale ground and a warm room with dark ground. Each lizard is given several days to settle before its shade is recorded. In the cool room the lizards turn equally dark, whatever lies under them. In the warm room those on pale ground turn pale and those on dark ground stay dark. These results suggest that the color of the ground ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2108,12 +2108,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s118
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A survey of one region finds that town households own a piano far more often than farm households do. Town households are also richer on average, and among all households the richer are the likelier to own one. The researcher therefore sets town and farm households of about the same income side by side. The town households still own pianos much more often. This suggests that ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2126,12 +2126,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s119
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Visitors to an old market town often remark that builders three centuries ago plainly knew their trade, since the houses of that age still standing there are solid and true. The town then had some nine hundred houses, and about sixty of them remain. Houses that sagged or leaked were, as a rule, the first to be pulled down and replaced. The sixty therefore ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle
@@ -2144,12 +2144,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-i-02-s120
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A grower’s tomatoes split badly in hot summers, which are also the summers when her watering is most uneven, since her tank runs low and she floods the beds after dry gaps. In mild summers it lasts, she waters steadily and only a few fruit split. She holds that the flooding splits the fruit and that heat does nothing to it. If she is right, then in a hot summer when a larger tank lets her water steadily, the fruit should ______"}]
-    stem: [{type: paragraph, text: "Which choice most logically completes the text?"}]
+    stem: [{type: paragraph, text: "Which ending follows most logically from the rest of the text?"}]
     answer:
       kind: choice
       order: shuffle

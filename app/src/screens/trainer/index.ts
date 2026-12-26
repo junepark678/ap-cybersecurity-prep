@@ -16,4 +16,4 @@ export { isGoals, type GoalsPlace } from './goals/places';
 export { MOCK_PROGRAMS, unusedEvidence, usedMocks, type FinishedMock, type FinishedMocks } from './goals/mocks';
 export { arrivedFrom, hasProgress, isNew, Welcome, type Asked } from './welcome/Welcome';
 export { JoinScreen } from './welcome/JoinScreen';
-export { outlook, startWords } from './start/plan';
+export { ADDED_PROGRAM, addedUnasked, outlook, startWords } from './start/plan';

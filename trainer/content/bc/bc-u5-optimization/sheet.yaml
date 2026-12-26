@@ -77,3 +77,104 @@ checks:
 - bc-u5-optimization-s05
 - bc-u5-optimization-s06
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: At which \(x\) is the graph of \(y = -x^{3} + 3x^{2}\) steepest upward?
+  - type: paragraph
+    text: 1. \(0\)
+  - type: paragraph
+    text: 2. \(1\)
+  - type: paragraph
+    text: 3. \(2\)
+  - type: paragraph
+    text: 4. \(3\)
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        The quantity to make greatest is the slope, \(y' = -3x^{2} + 6x\).
+    why: |-
+      Steepest means greatest \(y'\), not greatest \(y\). Choice 3 is where \(y\) has its relative maximum.
+  - do:
+    - type: paragraph
+      text: |-
+        \(y'' = -6x + 6\) changes from positive to negative at \(x = 1\).
+    why: So the slope is greatest at 1. At choices 1 and 3 the slope is 0, and at choice 4 it is negative.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: \(1\).'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: At time 0 a point P is at \((10, 0)\) and moves left at 1 unit per second. At the same time a point Q leaves \((0, 0)\) and moves up at 2 units per second. What is the least distance between them?
+  - type: paragraph
+    text: 1. \(10\)
+  - type: paragraph
+    text: 2. \(2\)
+  - type: paragraph
+    text: 3. \(4\sqrt{5}\)
+  - type: paragraph
+    text: 4. \(8\)
+  steps:
+  - do:
+    - type: paragraph
+      text: At time \(t\) the square of the distance is \((10 - t)^{2} + (2t)^{2}\).
+    why: Both positions depend on \(t\). Choice 1 is the distance at the start.
+  - do:
+    - type: paragraph
+      text: The derivative \(10t - 20\) is 0 at \(t = 2\), where the square is \(64 + 16 = 80\).
+    why: So the distance is \(4\sqrt{5}\). Choice 2 is the time, and choice 4 counts the move of P only.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: \(4\sqrt{5}\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A window is a rectangle topped by a half disk of radius \(r\). Its outer edge has length \(P\). Which \(r\) gives the greatest area?
+  - type: paragraph
+    text: 1. \(\frac{P}{\pi + 2}\)
+  - type: paragraph
+    text: 2. \(\frac{P}{\pi + 8}\)
+  - type: paragraph
+    text: 3. \(\frac{P}{2\pi + 4}\)
+  - type: paragraph
+    text: 4. \(\frac{P}{\pi + 4}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The edge is \(2r + 2h + \pi r = P\), so \(A = 2rh + \frac{\pi r^{2}}{2} = Pr - 2r^{2} - \frac{\pi r^{2}}{2}\).
+    why: The diameter between the two parts is not on the outer edge. Choice 2 counts it too.
+  - do:
+    - type: paragraph
+      text: |-
+        \(A' = P - 4r - \pi r = 0\) gives \(r = \frac{P}{\pi + 4}\).
+    why: Choice 1 is the largest \(r\) allowed, with no rectangle left. Choice 3 uses a whole circle.
+  answer:
+  - type: paragraph
+    text: 'Choice 4: \(\frac{P}{\pi + 4}\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A fence 8 m high stands 1 m from a tall wall. What is the length of the shortest ladder that reaches from the ground over the fence to the wall?
+  - type: paragraph
+    text: 1. \(5\sqrt{5}\) m
+  - type: paragraph
+    text: 2. \(9\sqrt{2}\) m
+  - type: paragraph
+    text: 3. \(\sqrt{65}\) m
+  - type: paragraph
+    text: 4. \(9\) m
+  steps:
+  - do:
+    - type: paragraph
+      text: With the foot \(x\) m beyond the fence, similar triangles give height \(\frac{8(x + 1)}{x}\) on the wall.
+    why: Choice 3 is the line from the foot of the wall to the top of the fence, which is no ladder over it.
+  - do:
+    - type: paragraph
+      text: \(L^{2} = (x + 1)^{2}\left(1 + \frac{64}{x^{2}}\right)\) is least at \(x = 4\), where \(L = 5\sqrt{5}\).
+    why: Choice 2 is the ladder at 45 degrees, which is longer. Choice 4 adds the two given lengths.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: \(5\sqrt{5}\) m.'

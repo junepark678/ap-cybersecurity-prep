@@ -1,0 +1,39 @@
+schema_version: 1
+id: steps
+kind: function-graph
+title: A graph with a jump
+window:
+  x:
+  - 0
+  - 5
+  y:
+  - 0
+  - 5
+grid:
+  step: 1
+curves:
+- id: f
+  data:
+  - - 0
+    - 1
+  - - 2
+    - 1
+  label:
+    text: y = f(x)
+    x: '0.8'
+    y: '1.4'
+- id: g
+  data:
+  - - 2
+    - 4
+  - - 4
+    - 4
+points:
+- curve: f
+  x: 2
+  y: 1
+  mark: hollow
+- curve: g
+  x: 2
+  y: 4
+  mark: filled

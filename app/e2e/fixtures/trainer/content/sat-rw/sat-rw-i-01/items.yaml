@@ -21,7 +21,7 @@ items:
       each spring before ordering anything new.'
   stem:
   - type: paragraph
-    text: Which choice best states the main idea of the text?
+    text: What is the main idea of the text?
   answer:
     kind: choice
     order: shuffle
@@ -74,7 +74,7 @@ items:
       only one of them daily. By autumn the daily bed had yielded less, and its roots showed signs of rot.
   stem:
   - type: paragraph
-    text: Which choice best states the main idea of the text?
+    text: What is the main idea of the text?
   answer:
     kind: choice
     order: shuffle
@@ -139,7 +139,7 @@ items:
       - '11'
   stem:
   - type: paragraph
-    text: Which choice uses data from the table to support the claim that small tools were borrowed far more than
+    text: Which use of the data in the table best supports the claim that small tools were borrowed far more than
       large ones?
   answer:
     kind: choice

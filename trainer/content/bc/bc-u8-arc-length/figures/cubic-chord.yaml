@@ -1,0 +1,49 @@
+schema_version: 1
+id: cubic-chord
+kind: region
+title: A region between a curve and a segment
+window:
+  x:
+  - -2
+  - 6
+  y:
+  - 0
+  - 10
+grid:
+  step: 1
+scale: 44
+curves:
+- id: f
+  expr: 3*x
+  domain:
+  - 0
+  - 3
+- id: g
+  expr: x^3/3
+  domain:
+  - 0
+  - 3
+  label:
+    text: y = x³/3
+    x: '2.8'
+    y: '3.4'
+points:
+- curve: f
+  x: 0
+  y: 0
+  label:
+    text: (0, 0)
+    dx: -40
+    dy: -8
+- curve: f
+  x: 3
+  y: 9
+  label:
+    text: (3, 9)
+    dx: 8
+    dy: 4
+region:
+  upper: f
+  lower: g
+  from: 0
+  to: 3

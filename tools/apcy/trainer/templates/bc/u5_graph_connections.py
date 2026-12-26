@@ -24,10 +24,12 @@ from fractions import Fraction
 from random import Random
 
 import mpmath
+import yaml
 
+from apcy import bc_calc_expr as expr
 from apcy.trainer.template import Draft, Printed, Reject, Template, paragraph, plain_text
 from apcy.trainer.templates.bc._shared import decimal, drawn, match, unprinted
-from apcy.trainer.templates.bc._u5_u8 import asked, crossings, drawn_curve
+from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked, crossings, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import CORNERS, TABLE, four, number, table_stem, union
 from apcy.trainer.templates.bc._u5_u8_read import corner_table, exactly, grid, sign_changes
 
@@ -608,6 +610,68 @@ def _s19(q, found) -> int:
     return len(crossings(drawn_curve(SKILL, q), -1.5))
 
 
+def _graphs(name: str) -> dict:
+    path = CONTENT / SKILL / "figures" / f"{name}.yaml"
+    spec = yaml.safe_load(path.read_text())
+    return {letter: expr.compile_expr(text, ("x",)) for letter, text in spec["graphs"].items()}
+
+
+def _letter(q, letter: str) -> str:
+    (identifier,) = [
+        i for i, content in q.options.items() if plain_text(content) == f"Graph {letter}"
+    ]
+    return identifier
+
+
+def _s22(q, found) -> str:
+    if any(found[i] != "0" for i in (1, 2, 3, 5, 8, 9)):
+        raise ValueError("the signs are compared with 0")
+    if not found[4] == found[6] == found[7] == found[10]:
+        raise ValueError("one corner only")
+    corner, limit = float(found[7]), float(found[11])
+    step = 1e-4
+    broken = {}
+    for letter, f in _graphs("corner-four").items():
+        slope = lambda x: (f(x + step) - f(x - step)) / (2 * step)  # noqa: E731
+        bend = lambda x: f(x + step) - 2 * f(x) + f(x - step)  # noqa: E731
+        probes = [0.05 + 0.1 * i for i in range(60) if abs(0.05 + 0.1 * i - corner) > 0.02]
+        misses = [
+            any((slope(x) > 0) != (x < corner) for x in probes),
+            abs((f(corner + step) - f(corner)) / step - (f(corner) - f(corner - step)) / step)
+            < 0.1,
+            any(bend(x) <= 0 for x in probes),
+            abs(f(40.0) - limit) > 0.01,
+        ]
+        broken[letter] = sum(misses)
+    if any(count > 2 for count in broken.values()):
+        raise ValueError(f"a wrong graph breaks too much: {broken}")
+    (letter,) = [letter for letter, count in broken.items() if count == 0]
+    return _letter(q, letter)
+
+
+def _s24(q, found) -> str:
+    spec = yaml.safe_load((CONTENT / SKILL / "figures" / "positive-slope.yaml").read_text())
+    drawn = expr.compile_expr(spec["curves"][0]["expr"], ("x",))
+    low, high = float(found[1]), float(found[2])
+    xs = [low + 0.01 * i for i in range(int(round((high - low) * 100)) + 1)]
+    heights = [drawn(x) for x in xs]
+    if min(heights) <= 0:
+        raise ValueError("the derivative does not stay above the axis")
+    turns = [
+        (round(x, 2), now > before)
+        for x, before, now, after in zip(xs[1:], heights, heights[1:], heights[2:])
+        if (now - before) * (after - now) <= 0 and now != before
+    ]
+    if turns != [(2.0, True), (5.0, False)]:  # the places that the feedback names
+        raise ValueError(f"other high and low points: {turns}")
+    step = 1e-4
+    off = {}
+    for letter, f in _graphs("bend-choices").items():
+        off[letter] = max(abs((f(x + step) - f(x - step)) / (2 * step) - drawn(x)) for x in xs)
+    (letter,) = [letter for letter, worst in off.items() if worst < 0.05]
+    return _letter(q, letter)
+
+
 CHECKS = {
     "s04": asked(
         r"A function \(f\) has the derivative \(f'\) drawn here on the interval \([-3, 6]\).",
@@ -633,5 +697,18 @@ CHECKS = {
         r"Let \(h(x) = f(x) + \frac{3x}{2}\). At how many values of \(x\) in \((-3, 6)\) does "
         r"\(h\) have a relative extremum?",
         check=_s19,
+    ),
+    "s22": asked(
+        r"The function \(f\) is continuous for \(x \ge §\), \(f'(x) > §\) on \((§, §)\), "
+        r"\(f'(x) < §\) for \(x > §\), and \(f'(§)\) does not exist.",
+        r"Also \(f''(x) > §\) for every \(x > §\) except \(x = §\), and \(f(x)\) tends to § "
+        r"as \(x \to \infty\).",
+        r"Which graph could be the graph of \(f\)?",
+        check=_s22,
+    ),
+    "s24": asked(
+        r"The graph of \(f'\), the derivative of \(f\), is shown for \(§ \le x \le §\).",
+        r"Which graph could be the graph of \(f\)?",
+        check=_s24,
     ),
 }

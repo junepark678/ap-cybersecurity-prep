@@ -1,0 +1,24 @@
+schema_version: 1
+id: positive-slope
+kind: function-graph
+title: A derivative that stays above the axis
+window:
+  x:
+  - 0
+  - 7
+  y:
+  - -1
+  - 3
+grid:
+  step: 1
+scale: 56
+curves:
+- id: f
+  expr: 1.05+0.75*sin(pi*(x-0.5)/3)
+  domain:
+  - 0
+  - 7
+  label:
+    text: y = f′(x)
+    x: '3'
+    y: '2.2'

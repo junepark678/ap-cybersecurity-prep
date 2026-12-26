@@ -1,0 +1,26 @@
+schema_version: 1
+id: spindle
+kind: function-graph
+title: A graph made of two segments
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 5
+grid:
+  step: 1
+curves:
+- id: f
+  data:
+  - - 0
+    - 3
+  - - 4
+    - 3
+  - - 7
+    - 0
+  label:
+    text: y = f(x)
+    x: '2'
+    y: '3.4'

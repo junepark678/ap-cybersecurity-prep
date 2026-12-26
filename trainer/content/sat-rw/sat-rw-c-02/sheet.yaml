@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-c-02
-rev: 2
+rev: 3
 title: Text Structure and Purpose
 minutes: 6
 key_idea:
@@ -15,7 +15,7 @@ worked:
       - type: paragraph
         text: "Electric bicycles flatten hills, and some riders worry that they also take the exercise out of cycling. They do take out some of it. People who own them, however, tend to ride farther and more often than they did before, which may make up much of the loss."
       - type: paragraph
-        text: "Which choice best describes the function of the sentence “They do take out some of it”?"
+        text: "What does the sentence “They do take out some of it” do in the text?"
       - type: paragraph
         text: "1. It grants part of a worry before showing that it is not the whole story."
       - type: paragraph
@@ -38,7 +38,7 @@ worked:
       - type: paragraph
         text: "In a tall stone church, a choir’s quick pieces came out blurred, because each syllable was still echoing when the next arrived. The director slowed everything down. The words came clear, but the liveliest songs now dragged. For those she kept the old speed and moved the singers forward, close to the listeners."
       - type: paragraph
-        text: "Which choice best describes the overall structure of the text?"
+        text: "Which description best matches the way the text is organized?"
       - type: paragraph
         text: "1. A problem, a remedy with a cost, and another remedy where that cost is too high"
       - type: paragraph
@@ -63,7 +63,7 @@ more:
       - type: paragraph
         text: "To tell whether a melon is ripe, turn it over. The patch where it rested on the ground starts out pale or white. As the fruit ripens, that patch deepens to a creamy yellow."
       - type: paragraph
-        text: "Which choice best states the main purpose of the text?"
+        text: "What is the main purpose of the text?"
       - type: paragraph
         text: "1. To explain why one side of a melon is paler than the rest of it"
       - type: paragraph
@@ -85,7 +85,7 @@ more:
       - type: paragraph
         text: "Visitors often complain that the drawing room of our local museum is too dim. The lamps are kept low on purpose. The colors in its old wallpaper fade a little with every hour of strong light, and none of that fading can ever be undone."
       - type: paragraph
-        text: "Which choice best describes the function of the sentence beginning “The lamps are kept” in the text as a whole?"
+        text: "What does the sentence beginning “The lamps are kept” do in the text?"
       - type: paragraph
         text: "1. It repeats the visitors’ complaint in the museum’s own words."
       - type: paragraph
@@ -109,7 +109,7 @@ more:
       - type: paragraph
         text: "When our town square got bins with heavy lids, the litter that crows used to drag across the paving almost vanished. Some of the crows moved on to the outdoor tables, where they now snatch crusts from plates. The square is still far cleaner than it was. It is not, the café owners would add, any more peaceful."
       - type: paragraph
-        text: "Which choice best describes the overall structure of the text?"
+        text: "Which description best matches the way the text is organized?"
       - type: paragraph
         text: "1. A change and its success are reported, and a side effect then cancels the success."
       - type: paragraph
@@ -133,7 +133,7 @@ more:
       - type: paragraph
         text: "My sister remembers every birthday in the family and sends each card in good time. I used to call it a gift, something she was born with and I was not. Then I saw the back of her kitchen door, where a calendar hangs, gray with pencil. I am not sure that this leaves me any better excuse than before."
       - type: paragraph
-        text: "Which choice best states the main purpose of the text?"
+        text: "What is the main purpose of the text?"
       - type: paragraph
         text: "1. To praise a sister for a natural gift that the narrator does not share"
       - type: paragraph

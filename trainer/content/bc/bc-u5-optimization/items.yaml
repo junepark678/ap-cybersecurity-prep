@@ -338,3 +338,388 @@ items:
   check:
     kind: machine
     hook: bc.u5_optimization:s08
+- id: bc-u5-optimization-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: |-
+      A volume \(V(x)\) is continuous on \([0, L]\), with \(V(0) = V(L) = 0\) and \(V(x) > 0\) between. \(V\) is differentiable inside, and \(V'(x) = 0\) only at \(x = c\). Why is \(V(c)\) the greatest volume?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(V'(c) = 0\), and a point where the derivative is 0 is where \(V\) is greatest.
+      feedback: A derivative of 0 can also belong to a minimum or to neither.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: The ends give 0, less than the values inside, so only \(c\) can give the greatest value.
+      feedback: A continuous \(V\) has a greatest value, and the ends cannot hold it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(V\) is continuous on \([0, L]\), so it has a greatest value somewhere there.
+      feedback: True, and it does not say that the greatest value is at \(c\).
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(V(c)\) is greater than \(V(0)\), so \(V\) has been rising on the way to \(x = c\).
+      feedback: Comparing with one end does not show that nothing is higher.
+  explanation:
+  - type: paragraph
+    text: \(V\) has a greatest value on \([0, L]\). It is not at an end, so it is at a critical point, and \(c\) is the only one.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-optimization-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/profit.svg
+    sha256: 51dc1d9c761cf77d713fc705bc8deaaa3ab09ceaef0e5585848f066c42a424da
+    alt: A revenue curve R that rises and then levels off, and a straight cost line C.
+    long_description: The revenue curve R rises from (0, 0) through (2, 5) and (4, 8) to (6, 9) and falls to (8, 8). The cost line C runs from (0, 1) to (8, 9).
+    caption: Revenue R and cost C against the number of items x.
+  - type: paragraph
+    text: The graph shows the revenue \(R\) and the cost \(C\) of making and selling \(x\) items. At which \(x\) is the profit greatest?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \(x = 6\)
+      feedback: Revenue is greatest there, but the cost has grown too. Profit is the gap \(R - C\).
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(x = 4\)
+      feedback: Here the gap between the curves is widest, 3.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(x = 0\)
+      feedback: The cost is least there, but the revenue is 0.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(x = 8\)
+      feedback: At 8 the cost is above the revenue.
+  explanation:
+  - type: paragraph
+    text: The profit is the height of \(R\) above \(C\). It grows until \(x = 4\), where \(R\) has the same slope as \(C\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-optimization-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/triangle.svg
+    sha256: 5c29afbc3606991a35216a09ccb26b31c8d7ce7cd56eb11e394258a700d0f049
+    alt: A right triangle with its legs on the two axes.
+    long_description: The hypotenuse joins the point 4 on the y-axis to the point 6 on the x-axis. The legs lie on the axes.
+    caption: The triangle, with its legs on the axes.
+  - type: paragraph
+    text: A rectangle has two sides along the legs of the triangle shown and one corner on the hypotenuse. Let \(x\) be the side along the horizontal leg. Which gives the area \(A(x)\) and the values of \(x\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: constraint
+      content:
+      - type: paragraph
+        text: \(A = x\left(6 - \frac{3x}{2}\right)\), \(0 \le x \le 4\)
+      feedback: This exchanges the legs. The horizontal leg is 6.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: \(A = x\left(4 - \frac{2x}{3}\right)\), \(0 \le x \le 6\)
+      feedback: The corner is on \(y = 4 - \frac{2x}{3}\).
+    - id: c
+      correct: false
+      trap: domain-ends
+      content:
+      - type: paragraph
+        text: \(A = x\left(4 - \frac{2x}{3}\right)\), \(0 \le x \le 4\)
+      feedback: The height formula is right, but \(x\) can run along the whole leg of 6.
+    - id: d
+      correct: false
+      trap: constraint
+      content:
+      - type: paragraph
+        text: \(A = x\left(6 - \frac{3x}{2}\right)\), \(0 \le x \le 6\)
+      feedback: This height is negative near \(x = 6\).
+  explanation:
+  - type: paragraph
+    text: The hypotenuse is \(y = 4 - \frac{2x}{3}\), so the area is \(x\left(4 - \frac{2x}{3}\right)\) for \(0 \le x \le 6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-optimization-s12
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A rectangle has two sides on the positive \(x\)- and \(y\)-axes and a corner \((x, y)\) on the curve \(y = \frac{12}{(x + 1)^{2}}\) with \(x \ge 2\). What is its greatest area?
+  answer:
+    kind: numeric
+    accept:
+    - 8/3
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: '3'
+      trap: domain-ends
+      feedback: |-
+        This is the area at \(x = 1\), where \(A' = 0\). That \(x\) is not allowed here.
+    - value: '2'
+      trap: critical-not-value
+      feedback: This is the best \(x\). The question asks for the area.
+  explanation:
+  - type: paragraph
+    text: |-
+      \(A(x) = \frac{12x}{(x + 1)^{2}}\) has \(A'(x) = \frac{12(1 - x)}{(x + 1)^{3}} < 0\) for \(x \ge 2\). So the greatest area is \(A(2) = \frac{8}{3}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_optimization:s12
+- id: bc-u5-optimization-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cost.svg
+    sha256: d7df163557ac99e4ea34ca2b23db27dd55be668d39a9f53e01fdec21af1f3c40
+    alt: A rising total cost curve with four marked points.
+    long_description: The curve starts at (0, 0) and rises, flattening near x = 4 and then steepening. The marked points are (2, 2.3), (4, 2.7), (6, 3) and (8, 5.3).
+    caption: Total cost C(x) against the number of items x.
+  - type: paragraph
+    text: The graph shows the total cost \(C(x)\) of making \(x\) items. The cost per item is the total cost divided by the number of items. At which marked point is the cost per item least?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \(x = 2\)
+      feedback: The total cost is small there, but it is divided by few items.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(x = 4\)
+      feedback: The curve is flattest there, so one more item costs least. That is not the cost per item.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(x = 6\)
+      feedback: The line from the origin to the point is least steep there.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(x = 8\)
+      feedback: The line from the origin to this point is steeper than the line to the point at 6.
+  explanation:
+  - type: paragraph
+    text: \(\frac{C(x)}{x}\) is the slope of the line from the origin to the point of the curve. It is least where that line touches the curve, at \(x = 6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-optimization-s14
+  rev: 1
+  difficulty: hard
+  est_seconds: 180
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/river.svg
+    sha256: 1d8f9171e96c6fa5a8b1050fd6dc542e6f16fcc0ad71806394a05fbba8609fd9
+    alt: A river 1 km wide, with point A on one bank, P straight across from it, and B 4 km along the other bank.
+    long_description: P is directly across the river from A, 1 km away. B is on the same bank as P, 4 km from P.
+    caption: A on one bank, P opposite it, and B downstream.
+  - type: paragraph
+    text: A cable runs from \(A\) to \(B\). It costs 5 thousand dollars per km under the river and 4 thousand per km on land. It crosses to some point on the far bank and then follows the bank to \(B\). What is the least cost, in thousands of dollars?
+  answer:
+    kind: numeric
+    accept:
+    - '19'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '21'
+      feedback: This crosses straight to \(P\) and follows the whole bank. A slanted crossing saves money.
+    - value: 4/3
+      trap: critical-not-value
+      feedback: This is the best distance from \(P\), in km. The question asks for the cost.
+  explanation:
+  - type: paragraph
+    text: Landing \(x\) km from \(P\) costs \(5\sqrt{x^{2} + 1} + 4(4 - x)\). The derivative is 0 when \(5x = 4\sqrt{x^{2} + 1}\), so \(x = \frac{4}{3}\), and the cost is \(\frac{25}{3} + \frac{32}{3} = 19\). The ends cost more, 21 at \(x = 0\) and \(5\sqrt{17} \approx 20.6\) at \(x = 4\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_optimization:s14
+- id: bc-u5-optimization-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A tangent line to \(y = e^{-x}\) at a point with \(x \ge 0\) cuts a triangle off the first quadrant. What is the greatest area of such a triangle?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: constraint
+      content:
+      - type: paragraph
+        text: \(\frac{1}{e}\)
+      feedback: This is the greatest rectangle under the curve, \(x e^{-x}\). The triangle is cut by the tangent line.
+    - id: b
+      correct: false
+      trap: constraint
+      content:
+      - type: paragraph
+        text: \(\frac{4}{e}\)
+      feedback: This leaves out the half in the area of a triangle.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(\frac{2}{e}\)
+      feedback: The point of tangency is at \(x = 1\).
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{1}{2}\)
+      feedback: This is the triangle of the tangent at \(x = 0\). The area grows from there.
+  explanation:
+  - type: paragraph
+    text: The tangent at \(x = a\) meets the axes at \(1 + a\) and \((1 + a)e^{-a}\). The area \(\frac{(1 + a)^{2}e^{-a}}{2}\) has derivative \(\frac{(1 + a)(1 - a)e^{-a}}{2}\), positive for \(a < 1\) and negative for \(a > 1\). So it is greatest at \(a = 1\), where it is \(\frac{2}{e}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-optimization-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: What is the greatest volume of a right circular cylinder that fits inside a sphere of radius \(\sqrt{3}\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: constraint
+      content:
+      - type: paragraph
+        text: \(2\pi\)
+      feedback: 'This writes \(r^{2} + h^{2} = 3\). Only half the height goes into the right triangle: \(r^{2} + \frac{h^{2}}{4} = 3\).'
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(4\sqrt{3}\pi\)
+      feedback: This is the volume of the sphere. The cylinder does not fill it.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{9\sqrt{3}\pi}{4}\)
+      feedback: |-
+        This takes \(h = \sqrt{3}\) without finding where \(V'\) is 0.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(4\pi\)
+      feedback: The best height is \(h = 2\), with \(r^{2} = 2\).
+  explanation:
+  - type: paragraph
+    text: |-
+      \(V = \pi\left(3 - \frac{h^{2}}{4}\right)h\) has \(V' = \pi\left(3 - \frac{3h^{2}}{4}\right)\), positive for \(h < 2\) and negative for \(h > 2\). So \(V\) is greatest at \(h = 2\), where \(V = \pi \cdot 2 \cdot 2 = 4\pi\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

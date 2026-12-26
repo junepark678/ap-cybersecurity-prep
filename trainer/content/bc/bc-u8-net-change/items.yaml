@@ -343,3 +343,478 @@ items:
   check:
     kind: machine
     hook: bc.u8_net_change:s08
+- id: bc-u8-net-change-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A sensor at the door of a library adds 1 to its count for each person who passes, whether going in or coming out. With \(t\) in hours, people go in at \(E(t) = 6t + 20\) people per hour and come out at \(L(t) = 4t + 5\) people per hour.
+  - type: paragraph
+    text: By how much does the count go up from \(t = 0\) to \(t = 4\)?
+  answer:
+    kind: numeric
+    accept:
+    - '180'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '76'
+      feedback: This takes those who come out away from those who go in, which tells how the number inside changes. The sensor counts both, so add them.
+    - value: '128'
+      feedback: This counts only the people who go in. The sensor also counts each person who comes out.
+    - value: '52'
+      feedback: This counts only the people who come out. The sensor also counts each person who goes in.
+    - value: '65'
+      trap: rate-for-amount
+      feedback: This adds the two rates at \(t = 4\), which gives people per hour. Integrate over the 4 hours.
+  explanation:
+  - type: paragraph
+    text: Every passing is counted, so the count grows at \(E(t) + L(t) = 10t + 25\), and \(\int_{0}^{4} (10t + 25)\,dt = 180\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s09
+- id: bc-u8-net-change-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - \(t\) (hours)
+    - Liters of water in the cistern
+    rows:
+    - - '0'
+      - '40'
+    - - '2'
+      - '70'
+    - - '6'
+      - '55'
+  - type: paragraph
+    text: From \(t = 0\) to \(t = 6\), 90 liters of water flowed into the cistern. How many liters flowed out of it during the same time?
+  answer:
+    kind: numeric
+    accept:
+    - '75'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '15'
+      feedback: This is only the change in the amount, \(55 - 40\). Water flowed in as well, so more than this flowed out.
+    - value: '105'
+      feedback: This adds the rise of 15 liters to the 90. The amount rose, so less flowed out than flowed in.
+    - value: '35'
+      trap: initial-amount
+      feedback: This takes the last reading from the inflow and leaves out the 40 liters that were there at the start.
+    - value: '60'
+      feedback: This uses the reading at \(t = 2\). The question runs to \(t = 6\).
+  explanation:
+  - type: paragraph
+    text: The amount at the end is the amount at the start, plus what flowed in, less what flowed out. So \(55 = 40 + 90 - \text{out}\), and 75 liters flowed out.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s10
+- id: bc-u8-net-change-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 45
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The number of bicycles at a rental dock changes at the rate \(R(t)\) bicycles per hour, where \(R\) is continuous, and \(\int_{2}^{6} R(t)\,dt = 0\). Which must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(t = 6\) just as many bicycles are parked there as at \(t = 2\).
+      feedback: The integral is the net change of the number from \(t = 2\) to \(t = 6\), and it is 0.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: No bicycle is taken from the dock or returned to it between \(t = 2\) and \(t = 6\).
+      feedback: Returns and rentals can cancel. \(R\) may be positive for a while and negative later.
+    - id: c
+      correct: false
+      trap: rate-for-amount
+      content:
+      - type: paragraph
+        text: The number of bicycles changes at the same rate at \(t = 6\) as at \(t = 2\).
+      feedback: That is \(R(6) = R(2)\), a statement about two rates. The integral is about the amount that builds up between.
+    - id: d
+      correct: false
+      trap: initial-amount
+      content:
+      - type: paragraph
+        text: The dock holds no bicycles at all at \(t = 6\), whatever it held at \(t = 2\).
+      feedback: The integral is the change, not the number. A change of 0 keeps whatever was there.
+  explanation:
+  - type: paragraph
+    text: The integral of the rate is the number at \(t = 6\) less the number at \(t = 2\), so the two numbers are equal. It says nothing more about what happened between.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-net-change-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 70
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Coal is loaded onto a barge at \(R(t)\) kilograms per minute, where \(R\) has a continuous derivative. What does \(\int_{1}^{4} R'(t)\,dt = 30\) say?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At \(t = 4\) coal is loaded 30 kilograms per minute faster than at \(t = 1\).
+      feedback: The integral of \(R'\) is \(R(4) - R(1)\), the change in the rate of flow.
+    - id: b
+      correct: false
+      trap: rate-for-amount
+      content:
+      - type: paragraph
+        text: From \(t = 1\) to \(t = 4\), 30 kilograms of coal are loaded onto the barge.
+      feedback: That is \(\int_{1}^{4} R(t)\,dt\). Here the integrand is \(R'\), which says how fast the rate changes.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Coal is loaded faster and faster all the way from \(t = 1\) to \(t = 4\).
+      feedback: The integral compares only the two ends. \(R\) can fall for a while and still end 30 higher.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: At \(t = 4\) coal is loaded onto the barge at 30 kilograms per minute.
+      feedback: This reads a change as a value. \(R(4) = R(1) + 30\), and \(R(1)\) is not given.
+  explanation:
+  - type: paragraph
+    text: \(\int_{1}^{4} R'(t)\,dt = R(4) - R(1)\). \(R\) is a rate, so this is a change of rate, in kilograms per minute.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-net-change-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A sump pump removes water from a cellar at \(r(t)\) liters per minute, where \(t\) is the time in hours.
+  - type: paragraph
+    text: Which expression gives the number of liters that the pump removes from \(t = 1\) to \(t = 3\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(60\int_{1}^{3} r(t)\,dt\)
+      feedback: In one hour \(r\) liters per minute amount to \(60 r\) liters.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\int_{1}^{3} r(t)\,dt\)
+      feedback: Here \(r\) counts liters per minute and \(dt\) counts hours. Each hour holds 60 minutes of pumping.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{1}{60}\int_{1}^{3} r(t)\,dt\)
+      feedback: An hour holds 60 minutes of pumping, so the number is 60 times as large, not a sixtieth.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{1}{60}\int_{60}^{180} r(t)\,dt\)
+      feedback: These limits run from hour 60 to hour 180, but \(t\) counts hours, so they stay 1 and 3. The factor is upside down as well.
+  explanation:
+  - type: paragraph
+    text: The pump removes \(60\,r(t)\) liters per hour, and \(t\) counts hours, so the limits stay 1 and 3.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s13
+- id: bc-u8-net-change-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/vat.svg
+    sha256: e7145b19a456d93ea61a3b67ffce414d5fd25db5c03e0aba330bf9781bbf9f5f
+    alt: Graphs of a filling rate and an emptying rate, made of line segments.
+    long_description: The graph of r is drawn through the points (0, 3), (3, 8), (5, 9) and (8, 5), and the graph of s, dashed, through (0, 2), (3, 2), (5, 6) and (8, 6), with straight segments.
+    caption: The filling rate r(t) (solid) and the emptying rate s(t) (dashed), in liters per minute. The horizontal axis shows the time t.
+  - type: paragraph
+    text: Cider flows into a vat at the rate \(r(t)\) and out of it at the rate \(s(t)\) for \(0 \le t \le 8\), with \(t\) in minutes. At what time is the amount of cider in the vat increasing fastest?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '5'
+      trap: rates-added
+      feedback: Here \(r\) is greatest, but cider also flows out at 6 liters per minute, so the vat gains only 3 liters per minute.
+    - value: '7.25'
+      trap: end-or-turn
+      feedback: Here the two rates are equal and the amount stops rising. Look for the widest gap with \(r\) above \(s\).
+  explanation:
+  - type: paragraph
+    text: The amount rises at \(r(t) - s(t)\). This gap grows from 1 at \(t = 0\) to 6 at \(t = 3\) and then shrinks.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s14
+- id: bc-u8-net-change-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/silo.svg
+    sha256: 865b292696d8bb9dd669dea3c6d0319e204a4daa4977d0571581e081dcb0ddfb
+    alt: Graphs of the rate of flour into a silo and the rate of flour out of it.
+    long_description: The graph of r is drawn through the points (0, 6), (2, 6), (4, 2) and (8, 2), with straight segments, and the graph of s, dashed, is the horizontal line at height 4.
+    caption: The rate in, r(t) (solid), and the rate out, s(t) (dashed), in kilograms per minute. The horizontal axis shows the time t.
+  - type: paragraph
+    text: Flour flows into a silo at the rate \(r(t)\) and out of it at the rate \(s(t)\) for \(0 \le t \le 8\), with \(t\) in minutes. At some time \(t > 0\) the silo holds exactly as much flour as it held at \(t = 0\). Which is a complete reason?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: The silo gains flour up to \(t = 3\) and after that loses more than it had gained.
+      feedback: The amount goes above where it began and ends below it, and it cannot jump, so it passes its first value on the way down.
+    - id: b
+      correct: false
+      trap: end-or-turn
+      content:
+      - type: paragraph
+        text: The two rates cross at \(t = 3\), so the amount turns there and heads back down.
+      feedback: True, and heading down is not arriving. A loss smaller than the gain would leave the silo above its first level.
+    - id: c
+      correct: false
+      trap: rate-for-amount
+      content:
+      - type: paragraph
+        text: At first the silo gains 2 kilograms a minute and at the end it loses 2 a minute, so the two cancel.
+      feedback: Equal rates at two instants do not give equal amounts. The silo gains 5 kilograms and loses 9.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: The rate out is above the rate in for more minutes than it is below the rate in.
+      feedback: True, and minutes are not kilograms. What counts is the area between the graphs.
+  explanation:
+  - type: paragraph
+    text: The silo gains 5 kilograms from \(t = 0\) to \(t = 3\) and loses 9 kilograms from \(t = 3\) to \(t = 8\). The amount changes without jumps, so it is back at its first value somewhere between.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-net-change-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/syrup.svg
+    sha256: 97085193ca1c0539d549836d66b9aec378fcc07f607e116cec9048a55883d24d
+    alt: Graphs of the rate of syrup into a tank and the rate of syrup out of it.
+    long_description: The graph of r is drawn through the points (0, 2), (2, 8), (4, 8) and (8, 0), with straight segments, and the graph of s, dashed, is the horizontal line at height 4.
+    caption: The rate in, r(t) (solid), and the rate out, s(t) (dashed), in liters per minute. The horizontal axis shows the time t.
+  - type: paragraph
+    text: A syrup tank at a bottling plant holds 50 liters at \(t = 0\). Syrup flows in at the rate \(r(t)\) and out at the rate \(s(t)\) for \(0 \le t \le 8\), with \(t\) in minutes. How many liters have flowed into the tank by the time when it holds the most?
+  answer:
+    kind: numeric
+    accept:
+    - '38'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '14'
+      feedback: This is how much the amount has grown by \(t = 6\). The question asks for what flowed in, so nothing is taken away.
+    - value: '64'
+      feedback: This is the amount in the tank at that time. The question asks only for what has flowed in.
+    - value: '42'
+      trap: end-or-turn
+      feedback: This is what flows in by \(t = 8\). The tank holds the most at \(t = 6\), where the rate in drops below the rate out.
+    - value: '24'
+      trap: rates-added
+      feedback: This is what has flowed out by \(t = 6\).
+  explanation:
+  - type: paragraph
+    text: The amount falls a little at first, rises while \(r > s\), and falls after \(t = 6\). At \(t = 6\) it is 14 liters above its start, so it is greatest there. The area under \(r\) from 0 to 6 is \(10 + 16 + 12 = 38\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s16
+- id: bc-u8-net-change-s17
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A fountain holds at most 100 liters, and any water that would raise it higher spills over. It holds 84 liters at \(t = 0\). Water is pumped in at 10 liters per minute, and a drain that is slowly opened lets water out at \(2t\) liters per minute, with \(t\) in minutes.
+  - type: paragraph
+    text: How many liters are in the fountain at \(t = 10\)?
+  answer:
+    kind: numeric
+    accept:
+    - '75'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '84'
+      feedback: This adds all that was pumped in and takes off all that the drain let out, as if nothing had spilled.
+    - value: '100'
+      feedback: The fountain is full only for a while. After \(t = 5\) the drain lets out more than is pumped in.
+    - value: '9'
+      feedback: This is the water that spilled. The question asks what is in the fountain at \(t = 10\).
+  explanation:
+  - type: paragraph
+    text: The fountain is full at \(t = 2\) and spills while the inflow exceeds the outflow, until \(t = 5\). From then on it loses \(\int_{5}^{10} (2t - 10)\,dt = 25\) liters from 100, which leaves 75.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_net_change:s17
+- id: bc-u8-net-change-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 140
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - Hours
+    - People who enter
+    - People who leave
+    rows:
+    - - \([0, 2]\)
+      - '80'
+      - '30'
+    - - \([2, 4]\)
+      - '20'
+      - '75'
+    - - \([4, 7]\)
+      - '90'
+      - '60'
+    - - \([7, 9]\)
+      - '15'
+      - '55'
+  - type: paragraph
+    text: People enter and leave a food court, with \(t\) in hours. The rate of entering is greater than the rate of leaving for \(0 < t < 2\) and \(4 < t < 7\), and less for \(2 < t < 4\) and \(7 < t < 9\). Which is a complete reason that the food court holds the most people at \(t = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: end-or-turn
+      content:
+      - type: paragraph
+        text: At \(t = 2\) the rate of entering less the rate of leaving changes from positive to negative, so the number of people stops rising there.
+      feedback: True, and it gives a relative maximum. There is another at \(t = 7\).
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: More people enter from \(t = 0\) to \(t = 2\) than in any other interval of the table, so there are most at \(t = 2\).
+      feedback: From 4 to 7, 90 enter, more than 80. And those who leave count too.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: From \(t = 0\) to \(t = 2\) the number of people grows by more than it grows from \(t = 4\) to \(t = 7\).
+      feedback: True, and two gains do not compare the two numbers. The loss between them counts too.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The number rises up to \(t = 2\), and from \(t = 2\) to \(t = 7\), where it peaks again, more people leave than enter.
+      feedback: It compares the number at 2 with the start and with the only other peak. After 7 it falls.
+  explanation:
+  - type: paragraph
+    text: The candidates are \(t = 0\), 2, 7 and 9. The number rises from 0 to 2 and falls from 7 to 9. From 2 to 7 it changes by \(-55 + 30 = -25\), so it is greatest at \(t = 2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

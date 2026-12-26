@@ -33,7 +33,7 @@ uv run apcy lint safety && uv run apcy lint style && uv run apcy registry check 
 
 Questions for one learner go in a dropped pack, not in this tree: [docs/trainer-packs.md](../docs/trainer-packs.md).
 
-An id is shipped once it is in `lock.json` on main; changing its passage, stem, answer or explanation then needs a higher `rev`. Before that, edit at `rev` 1 and run `lock` again. Only a change to the question or the key needs a new blind solve. A redrawn `cy-` figure needs its new `sha256`, a new solve and, once shipped, a higher `rev`.
+An id is shipped once it is in `lock.json` on main; changing its passage, stem, answer or explanation then needs a higher `rev`. Before that, edit at `rev` 1 and run `lock` again. Only a change to the question or the key needs a new blind solve, and a set question line reworded as `question-lines.yaml` lists it needs none. A redrawn `cy-` figure needs its new `sha256`, a new solve and, once shipped, a higher `rev`.
 
 ## 2. Rules for every item
 
@@ -56,7 +56,7 @@ items:
     est_seconds: 40             # easy about 40, medium 65, hard 90
     tags: {lo: [], code: null}  # Cybersecurity only: objectives and a skill code
     passage: [{type: paragraph, text: "The ridge trail is the shortest way to the lookout. ______ most hikers take the old logging road, which adds two miles but stays dry in spring."}]
-    stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+    stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
     answer:
       kind: choice              # four options, one correct
       order: shuffle            # fixed only for ordered numbers

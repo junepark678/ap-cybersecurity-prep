@@ -121,8 +121,13 @@ function bucketRank(bucket: Bucket, skill: Skill, state: LearnerState, asked: nu
   return [known.lastT ?? 0];
 }
 
-/** Rule 2: the programs, the one furthest below its share of the recent answers first. */
-function rankPrograms(state: LearnerState, programs: readonly Program[], set: string, asOf: number): Program[] {
+/**
+ * Rule 2: the programs, the one furthest below its share of the recent answers first. With `apart`, one that gave both of
+ * the last two answers goes behind the others whatever its share, so that catching up does not fill a whole set (C41).
+ */
+function rankPrograms(
+  state: LearnerState, programs: readonly Program[], set: string, asOf: number, apart: boolean
+): Program[] {
   const today = Math.floor(asOf / DAY);
   const weight = (program: Program): number => {
     const { exam } = state.prefs.programs[program];
@@ -136,9 +141,11 @@ function rankPrograms(state: LearnerState, programs: readonly Program[], set: st
   // w / total - count / length, multiplied by total * length so that equal shares tie exactly.
   const lack = new Map(programs.map(program => [program,
     length ? weight(program) * length - state.recent.filter(seen => seen === program).length * total : weight(program)]));
+  const [older, last] = state.recent.slice(-2);
+  const twice = apart && older === last ? last : undefined;
   const left = [...programs], ranked: Program[] = [];
   while (left.length) {
-    const next = best(left, program => program, set, program => [-lack.get(program)!]);
+    const next = best(left, program => program, set, program => [Number(program === twice), -lack.get(program)!]);
     ranked.push(next);
     left.splice(left.indexOf(next), 1);
   }
@@ -186,7 +193,7 @@ export function nextPick(
   const last = done[done.length - 1]?.skill, older = done[done.length - 2]?.skill;
   const excluded = chosen ? [[]] : [[last, older], [last], []];
 
-  for (const program of rankPrograms(state, programs, plan.set, asOf)) {
+  for (const program of rankPrograms(state, programs, plan.set, asOf, !chosen)) {
     for (const without of excluded) {
       for (const bucket of buckets) {
         const members = candidates.filter(skill => skill.program === program && !without.includes(skill.id)

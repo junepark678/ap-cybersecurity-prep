@@ -1039,3 +1039,323 @@ items:
   check:
     kind: machine
     hook: bc.u5_graph_connections:s19
+- id: bc-u5-graph-connections-s20
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/derivative-waves.svg
+    sha256: 8b487d621603e24f6e4f6bd434e0b1df3935442bb30c197b8d1fdf6da155c38d
+    alt: Graph of the derivative of f, made of line segments.
+    long_description: The graph of f′ is drawn through the points (−3, −2), (−1, 2), (1, −2), (3, 2) and (6, −1), with a straight segment between neighboring points.
+    caption: The graph of f′, the derivative of f, on [−3, 6].
+  - type: paragraph
+    text: |-
+      The graph of \(f'\), the derivative of \(f\), is shown for \(-3 \le x \le 6\). Why is the graph of \(f\) concave down on \((3, 6)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) changes from positive to negative somewhere between \(x = 3\) and \(x = 6\).
+      feedback: This gives a relative maximum of \(f\) at 5. It says nothing about the bending of the whole interval.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) is decreasing all the way from \(x = 3\) to \(x = 6\).
+      feedback: |-
+        A falling \(f'\) means a graph of \(f\) that bends down.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) is below its value at \(x = 3\) everywhere on \((3, 6)\).
+      feedback: True, and staying below one value is not the same as falling all the way.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) has a corner at \(x = 3\), where it takes its greatest value.
+      feedback: |-
+        True, and it marks a change at 3. The bending after it comes from the slope of \(f'\) on \((3, 6)\).
+  explanation:
+  - type: paragraph
+    text: |-
+      The graph of \(f\) is concave down where \(f'\) is decreasing, and \(f'\) falls from 2 to \(-1\) on \((3, 6)\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-graph-connections-s21
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/derivative-waves.svg
+    sha256: 8b487d621603e24f6e4f6bd434e0b1df3935442bb30c197b8d1fdf6da155c38d
+    alt: Graph of the derivative of f, made of line segments.
+    long_description: The graph of f′ is drawn through the points (−3, −2), (−1, 2), (1, −2), (3, 2) and (6, −1), with a straight segment between neighboring points.
+    caption: The graph of f′, the derivative of f, on [−3, 6].
+  - type: paragraph
+    text: The derivative of \(f\) is drawn for \(-3 \le x \le 6\). What shows that \(f(5)\) is greater than \(f(2)\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) is greater at \(x = 4\) than it is at \(x = 2\).
+      feedback: This compares two slopes of \(f\), not two values of \(f\).
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) is increasing all the way from \(x = 2\) to \(x = 5\).
+      feedback: |-
+        \(f'\) falls after \(x = 3\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          The graph of \(f\) is concave up at \(x = 2\), since \(f'\) is rising there.
+      feedback: True, and the bending at one point does not compare \(f(2)\) with \(f(5)\).
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) is positive at every \(x\) between 2 and 5.
+      feedback: So \(f\) increases from 2 to 5.
+  explanation:
+  - type: paragraph
+    text: |-
+      On \((2, 5)\) the graph of \(f'\) is above the axis, so \(f\) is increasing on \([2, 5]\) and \(f(2) < f(5)\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-graph-connections-s22
+  rev: 1
+  difficulty: medium
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: |-
+      The function \(f\) is continuous for \(x \ge 0\), \(f'(x) > 0\) on \((0, 2)\), \(f'(x) < 0\) for \(x > 2\), and \(f'(2)\) does not exist.
+  - type: paragraph
+    text: |-
+      Also \(f''(x) > 0\) for every \(x > 0\) except \(x = 2\), and \(f(x)\) tends to 1 as \(x \to \infty\).
+  - type: figure
+    src: figures/corner-four.svg
+    sha256: 92c0f2fbc0f02b7ff6c10a076cd9e624ef24ac314e138406290b2ee5f12a3c60
+    alt: Four graphs, A to D, each rising to a high point at x = 2 and then falling.
+    long_description: Graph A rises from (0, 0) with a downward bend to a corner at (2, 3), then falls with an upward bend toward the height 1. Graph B rises from (0, 0) with an upward bend to a corner at (2, 3), then falls with an upward bend toward the height 1. Graph C rises from near (0, 1.1) to a rounded top at (2, 3) and falls toward the height 1. Graph D rises from (0, 0) with an upward bend to a corner at (2, 3), then falls with an upward bend toward the height 0.
+    caption: Graphs A to D.
+  - type: paragraph
+    text: Which graph could be the graph of \(f\)?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: Graph A
+      feedback: |-
+        Its rising part bends down, so \(f'' < 0\) on \((0, 2)\).
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Graph B
+      feedback: It has the corner, the bending on both sides and the right limit.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: Graph C
+      feedback: |-
+        Its top is rounded, so \(f'(2) = 0\) exists, and near the top it bends down.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Graph D
+      feedback: Its falling part tends to 0, not to 1.
+  explanation:
+  - type: paragraph
+    text: Only Graph B rises and bends up before 2, has a corner at 2, and then falls, bending up, toward the height 1.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_graph_connections:s22
+- id: bc-u5-graph-connections-s23
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/three-turns.svg
+    sha256: 41ec496086a0ba8d58d733e8a06fd6a6d2af15e4658ce2194bc982ce49eaeabb
+    alt: The graph of a derivative that rises to a peak, falls through the axis to a low point and rises again.
+    long_description: The graph of f′ is drawn through the points (0, 1), (2, 3), (6, -1) and (8, 1), with straight segments.
+    caption: The graph of f′.
+  - type: paragraph
+    text: |-
+      The graph of \(f'\), the derivative of \(f\), is shown for \(0 \le x \le 8\). Consider these statements.
+  - type: paragraph
+    text: I. \(f\) has a relative maximum at \(x = 2\).
+  - type: paragraph
+    text: II. \(f\) has a relative maximum at \(x = 5\).
+  - type: paragraph
+    text: III. The graph of \(f\) has a point of inflection at \(x = 6\).
+  - type: paragraph
+    text: Which of the statements are true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: I only
+      feedback: |-
+        At 2 the graph shown has its peak, but that graph is \(f'\). There \(f' > 0\), so \(f\) is rising.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: II only
+      feedback: |-
+        III is true too: \(f'\) changes from falling to rising at 6.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: II and III only
+      feedback: |-
+        \(f'\) changes from positive to negative at 5, and from decreasing to increasing at 6.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: I and III only
+      feedback: |-
+        I is false: \(f'(2) = 3\) is not 0.
+  explanation:
+  - type: paragraph
+    text: |-
+      I is false, since \(f'(2) > 0\). II is true: \(f'\) changes sign from positive to negative at 5. III is true: \(f'\) has its low point at 6.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-graph-connections-s24
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/positive-slope.svg
+    sha256: 9a6812d2935e57bdc5871e768718e3de221f581ffe0b7c491fef8df9bbc1b5c7
+    alt: The graph of a derivative that stays above the x-axis while it rises, falls and rises again.
+    long_description: The graph of f′ stays above the x-axis. It rises to a high point at x = 2, falls to a low point at x = 5 that is still above the axis, and rises again.
+    caption: The graph of f′.
+  - type: paragraph
+    text: |-
+      The graph of \(f'\), the derivative of \(f\), is shown for \(0 \le x \le 7\).
+  - type: figure
+    src: figures/bend-choices.svg
+    sha256: 0928ab7dee37fc77241c328a0a3b9b9defd54ab42034e5faf90e0efe41afe647
+    alt: Four candidate graphs, A to D, on the interval from 0 to 7.
+    long_description: Graph A rises all the way, bending downward up to x = 2, upward from there to x = 5 and downward after that. Graph B rises all the way, bending upward up to x = 2, downward from there to x = 5 and upward after that. Graph C rises to a high point at x = 2, falls to a low point at x = 5 and rises again. Graph D rises all the way, bending upward up to x = 2 and downward from there to the right end.
+    caption: Graphs A to D.
+  - type: paragraph
+    text: Which graph could be the graph of \(f\)?
+  answer:
+    kind: choice
+    order: fixed
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Graph A
+      feedback: |-
+        It is least steep at 2 and steepest at 5. \(f'\) is greatest at 2 and smallest at 5, so it is the other way round.
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: Graph B
+      feedback: It rises all the way, is steepest at 2 and least steep at 5, and changes its bend at both.
+    - id: c
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: Graph C
+      feedback: |-
+        This has the shape of \(f'\) itself and falls from 2 to 5. There \(f' > 0\), so \(f\) rises.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: Graph D
+      feedback: |-
+        It keeps flattening after 5. \(f'\) rises again there, so \(f\) gets steeper and bends upward.
+  explanation:
+  - type: paragraph
+    text: |-
+      \(f' > 0\), so \(f\) rises all the way. \(f'\) rises up to 2, falls from 2 to 5 and rises after 5, so the graph of \(f\) bends up, then down, then up. The turns of \(f'\) are changes of bend of \(f\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_graph_connections:s24

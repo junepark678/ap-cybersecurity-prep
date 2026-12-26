@@ -1,0 +1,40 @@
+schema_version: 1
+id: radii
+kind: region
+title: A region and an axis of revolution
+window:
+  x:
+  - -1
+  - 4
+  y:
+  - -1
+  - 5
+grid:
+  step: 1
+curves:
+- id: f
+  expr: 2*x
+  domain:
+  - '-0.5'
+  - '2.5'
+  label:
+    text: y = 2x
+    x: '0.1'
+    y: '2.2'
+- id: g
+  expr: x^2
+  domain:
+  - '-1'
+  - '2.2'
+  label:
+    text: y = x²
+    x: '1.7'
+    y: '1.2'
+region:
+  upper: f
+  lower: g
+  from: 0
+  to: 2
+axis:
+  y: 4
+  label: y = 4

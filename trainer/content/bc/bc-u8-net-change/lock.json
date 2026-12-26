@@ -31,6 +31,46 @@
   "bc-u8-net-change-s08": {
    "hash": "4a2b5abdad4372de3c844e8a7c3f6d87286e3a8cecb4d0a0ea51f85427e52932",
    "rev": 1
+  },
+  "bc-u8-net-change-s09": {
+   "hash": "fdfcb8184069d859c92a4fbabf27c4966fc88faec4a86bac9ada9b0555272190",
+   "rev": 1
+  },
+  "bc-u8-net-change-s10": {
+   "hash": "2caaedfdd14f1559e5213eced02972bbcc145e0a03d2e66d56a05bf58bb10c95",
+   "rev": 1
+  },
+  "bc-u8-net-change-s11": {
+   "hash": "ccdc9742abb6940ed6236512ef67892762acae6201eaba2d4e856b60d821338c",
+   "rev": 1
+  },
+  "bc-u8-net-change-s12": {
+   "hash": "691a3fb7d38407ea8b227af5e955eeee9eddc6bc831ef249ccdb4fb64e792284",
+   "rev": 1
+  },
+  "bc-u8-net-change-s13": {
+   "hash": "8a35fdde0e041240162fbca41c37fce3dcf2cfb74536d108b65e5442abd5176c",
+   "rev": 1
+  },
+  "bc-u8-net-change-s14": {
+   "hash": "c4c155620b74db549582f426fe96b9fee7081a0aa451e606921ec497478b5573",
+   "rev": 1
+  },
+  "bc-u8-net-change-s15": {
+   "hash": "4ff5640c9fd75fb6de335984eccfe0b2738ee04f0f0795c370a5ff110606194a",
+   "rev": 1
+  },
+  "bc-u8-net-change-s16": {
+   "hash": "0a73d6f3235a057ee47cf7004a0ba5fd977bc146d44572bb3bc3d664b1014200",
+   "rev": 1
+  },
+  "bc-u8-net-change-s17": {
+   "hash": "76047d91122e75eee149dd840bad97829bac5096064d50ba757a6bc378abac7c",
+   "rev": 1
+  },
+  "bc-u8-net-change-s18": {
+   "hash": "9e081bde33c326734651097732bdc15391282bdb8cbf09cc62665c6aaaba5941",
+   "rev": 1
   }
  },
  "schema_version": 1,

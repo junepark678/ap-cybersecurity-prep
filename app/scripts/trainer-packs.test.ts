@@ -141,7 +141,7 @@ it('gives APCY_TRAINER_BANK no say in a release', () => {
 
 it('names the finished programs to the AppImage pipeline, each with content for all of its skills', () => {
   const run = spawnSync(process.execPath, ['scripts/trainer-packs.mjs', '--release-programs'], { cwd: app, encoding: 'utf8' });
-  expect(run.stdout).toBe('cy sat-rw sat-math\n');
+  expect(run.stdout).toBe('cy bc sat-rw sat-math\n');
   const lacking = skills.filter(({ id, program }) => RELEASE_PROGRAMS.includes(program) && !existsSync(join(repo, 'trainer/content', program, id)));
   expect(lacking).toEqual([]);
 });
@@ -217,6 +217,6 @@ it('asks the same of a desktop release once that carries the Trainer', () => {
 }, 60_000);
 
 it('refuses a bank over its size limits', () => {
-  const files = new Map([['index.js', Buffer.alloc(10)], ['packs/bc-u3.js', Buffer.alloc(4_000_001)]]);
-  expect(() => bankSizes({ files, index: { packs: [] } })).toThrow(/pack size 4000001 bytes is over/);
+  const files = new Map([['index.js', Buffer.alloc(10)], ['packs/bc-u3.js', Buffer.alloc(5_000_001)]]);
+  expect(() => bankSizes({ files, index: { packs: [] } })).toThrow(/pack size 5000001 bytes is over/);
 });

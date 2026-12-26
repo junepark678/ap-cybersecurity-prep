@@ -16,7 +16,7 @@ items:
       though people spread out across the day.'
   stem:
   - type: paragraph
-    text: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?
+    text: How would you expect the author of Text 2 to react to the claim in Text 1?
   answer:
     kind: choice
     order: shuffle
@@ -71,7 +71,7 @@ items:
       than the short essay collections.'
   stem:
   - type: paragraph
-    text: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?
+    text: How would you expect the author of Text 2 to react to the claim in Text 1?
   answer:
     kind: choice
     order: shuffle
@@ -126,7 +126,7 @@ items:
       from any centre.'
   stem:
   - type: paragraph
-    text: Based on the texts, how would the author of Text 2 most likely respond to the claim in Text 1?
+    text: How would you expect the author of Text 2 to react to the claim in Text 1?
   answer:
     kind: choice
     order: shuffle

@@ -1,0 +1,42 @@
+schema_version: 1
+id: syrup
+kind: function-graph
+x_title: t
+title: Syrup flowing in and out
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 9
+grid:
+  step: 1
+curves:
+- id: r
+  data:
+  - - 0
+    - 2
+  - - 2
+    - 8
+  - - 4
+    - 8
+  - - 8
+    - 0
+  label:
+    text: y = r(t)
+    x: '5.6'
+    y: '7'
+    anchor: start
+- id: s
+  style: dashed
+  data:
+  - - 0
+    - 4
+  - - 8
+    - 4
+  label:
+    text: y = s(t)
+    x: '2'
+    y: '3.3'
+    anchor: middle

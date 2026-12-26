@@ -1,6 +1,6 @@
 schema_version: 1
 skill: cy-2-1
-rev: 1
+rev: 2
 title: Cyber Foundations
 minutes: 5
 key_idea:
@@ -88,23 +88,27 @@ more:
   - {type: paragraph, text: 3. Ending the counter so that no line forms}
 - level: hard
   prompt:
-  - {type: paragraph, text: 'A clinic’s alert tool flagged a break-in to its patient files. A technician then restored the files from a backup. Which labels fit the alert tool and the restoring?'}
-  - {type: paragraph, text: '1. Alert tool: technical and detective. Restoring: technical and corrective'}
-  - {type: paragraph, text: '2. Alert tool: technical and preventative. Restoring: technical and corrective'}
-  - {type: paragraph, text: '3. Alert tool: managerial and detective. Restoring: managerial and corrective'}
-  - {type: paragraph, text: '4. Alert tool: technical and corrective. Restoring: technical and preventative'}
+  - {type: paragraph, text: 'A clinic’s risk record rates a flaw in its booking page: likelihood low,
+      since using it takes rare skill, and severity $6,000 for each break-in. This week a free guide
+      began to circulate that lets a beginner use the flaw. How should the record change?'}
+  - {type: paragraph, text: '1. Likelihood goes up, and severity stays the same'}
+  - {type: paragraph, text: '2. Severity goes up, and likelihood stays the same'}
+  - {type: paragraph, text: '3. Both go up, since more people can now do the harm'}
+  - {type: paragraph, text: '4. Neither changes, since the flaw is the same as before'}
   steps:
   - do:
-    - {type: paragraph, text: 'Ask what each one acts on.'}
-    why: 'The tool watches files and the backup returns them. Both work on the digital side, so both are technical, whoever starts the restore.'
+    - {type: paragraph, text: Ask what the guide changes.}
+    why: It widens the set of people who can use the flaw, so an attack is more likely. Choice 4 looks
+      at the flaw alone.
   - do:
-    - {type: paragraph, text: 'Ask what the tool does for the clinic.'}
-    why: 'It reported the break-in. It neither stopped it nor put anything back, so it is detective.'
+    - {type: paragraph, text: Ask what one break-in would now cost.}
+    why: It reaches the same page and the same records as before, so severity stays. That rules out 2.
   - do:
-    - {type: paragraph, text: 'Ask when the restoring helps.'}
-    why: 'It returns things to normal after the harm, so it is corrective.'
+    - {type: paragraph, text: Keep the two ratings apart.}
+    why: The number of possible attackers belongs to likelihood. Counting it again as harm, as in 3,
+      counts it twice.
   answer:
-  - {type: paragraph, text: '1. Alert tool: technical and detective. Restoring: technical and corrective'}
+  - {type: paragraph, text: '1. Likelihood goes up, and severity stays the same'}
 traps:
 - {id: surface-label, wrong: 'Naming a tactic, attacker or phase by how it feels or looks, such as calling each sign-in initial access.', right: 'Find the fact that defines the label: the words that persuade, what the attacker wants or what the step achieves.'}
 - {id: one-factor, wrong: 'Rating a risk or choosing a response from one fact, such as how easy the attack is.', right: 'Rate likelihood and severity separately, then weigh what a response costs against the loss expected.'}

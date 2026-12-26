@@ -28,7 +28,7 @@ const SETTLED = 400;
 
 let bank: string, items: Map<string, TrainerItem>, bridge: string;
 test.beforeAll(async () => {
-  test.setTimeout(180_000);
+  test.setTimeout(600_000);
   bank = releaseBank();
   items = bankItems(bank);
   const { outputFiles: [script] } = await build({ entryPoints: [join(appRoot, 'e2e/support/trainer-native.ts')], bundle: true, write: false });

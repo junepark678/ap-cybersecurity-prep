@@ -27,10 +27,11 @@ from random import Random
 
 import mpmath
 
+from apcy import bc_calc_expr
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
 from apcy.trainer.templates.bc._shared import drawn, match, unprinted, work
-from apcy.trainer.templates.bc._u5_u8 import asked
+from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked, drawn_curve
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import function, settled
 
@@ -599,6 +600,140 @@ def _s07(q, found) -> str:
     return _only([i for i, v in _values(q).items() if abs(v - truth) < mpmath.mpf("1e-6")])
 
 
+def _s08(q, found) -> Fraction:
+    points = drawn_curve(SKILL, q, "f")
+    a, b = int(found[1]), int(found[2])
+    if (round(points[0][0]), round(points[-1][0])) != (a, b):
+        raise ValueError("the graph does not span the interval")
+    total = sum(math.dist(p, r) for p, r in zip(points, points[1:]))
+    return Fraction(round(total, 2)).limit_denominator(100)
+
+
+def _closest(q, value) -> str:
+    (identifier,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if abs(_printed_value(plain_text(content)) - value) < 1e-6
+    ]
+    return identifier
+
+
+def _printed_value(text: str):
+    return mathread.read_expr(text.removeprefix("\\(").removesuffix("\\)"))()
+
+
+def _s09(q, found) -> str:
+    f = function(found[1])
+    a, b = int(found[2]), int(found[3])
+    length = mpmath.quad(lambda x: mpmath.sqrt(1 + mpmath.diff(f, x) ** 2), [a, (a + b) / 2, b])
+    # the slope is unbounded at the end of a quarter circle, so compare to four places
+    (identifier,) = [
+        identifier
+        for identifier, content in q.options.items()
+        if abs(_printed_value(plain_text(content)) - length) < 1e-3
+    ]
+    return identifier
+
+
+def _s10(q, found) -> str:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    spec = (CONTENT / SKILL / figure["src"]).with_suffix(".yaml").read_text(encoding="utf-8")
+    graphs = dict(re.findall(r"^  ([A-D]): (.+)$", spec, re.M))
+    a, left, b, right = (int(found[i]) for i in (1, 2, 3, 4))
+    lengths = {}
+    for letter, text in graphs.items():
+        f = bc_calc_expr.compile_expr(text.strip("'"), ("x",))
+        xs = [a + (b - a) * i / 4000 for i in range(4001)]
+        points = [(x, f(x)) for x in xs]
+        if abs(f(a) - left) > 1e-6 or abs(f(b) - right) > 1e-6:
+            raise ValueError("a graph has other ends")
+        lengths[letter] = sum(math.dist(p, r) for p, r in zip(points, points[1:]))
+    longest = max(lengths, key=lengths.get)
+    others = max(v for k, v in lengths.items() if k != longest)
+    if lengths[longest] < 1.2 * others:
+        raise ValueError("no graph is clearly longest")
+    (identifier,) = [i for i, c in q.options.items() if plain_text(c) == f"Graph {longest}"]
+    return identifier
+
+
+def _s11(q, found) -> str:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    spec = (CONTENT / SKILL / figure["src"]).with_suffix(".yaml").read_text(encoding="utf-8")
+    ends = [(int(found[1]), int(found[2])), (int(found[3]), int(found[4]))]
+    low, high = ends[0][0], ends[1][0]
+    truth = 0
+    for text in re.findall(r"expr: (.+)", spec):
+        f = bc_calc_expr.compile_expr(text.strip("'"), ("x",))
+        if any(abs(f(x) - y) > 1e-9 for x, y in ends):
+            raise ValueError("a side has other ends")
+        truth += mpmath.quad(lambda x: mpmath.sqrt(1 + mpmath.diff(f, x) ** 2), [low, high])
+    right = []
+    option = r"\\\((?:(.+?) \+ )?\\int_\{(-?\d+)\}\^\{(\d+)\} \\sqrt\{1 \+ (.+?)\}\\,dx\\\)"
+    for identifier, content in q.options.items():
+        side, a, b, under = re.fullmatch(option, plain_text(content)).groups()
+        inside = function(under)
+        value = mpmath.quad(lambda x: mpmath.sqrt(1 + inside(x)), [int(a), int(b)])
+        if side:
+            value += mathread.read_expr(side)()
+        if abs(value - truth) < 1e-6:
+            right.append(identifier)
+    (identifier,) = right
+    return identifier
+
+
+def _s12(q, found) -> Fraction:
+    inner = function(found[3], "t")
+    a, b = int(found[4]), int(found[5])
+    return settled(mpmath.quad(lambda x: mpmath.sqrt(1 + inner(x) ** 2), [a, b]))
+
+
+def _s13(q, found) -> str:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    values = {int(x): int(y) for x, y in table["rows"]}
+    turn, after, level = int(found[1]), int(found[2]), int(found[3])
+    xs = sorted(values)
+    rises = [values[x] for x in xs if x <= turn]
+    falls = [values[x] for x in xs if x >= after]
+    if turn != after or rises != sorted(rises) or falls != sorted(falls, reverse=True):
+        raise ValueError("the table does not rise and then fall")
+    low, high = (x for x in xs if values[x] == level)
+    option = (
+        r"\\\(\\int_\{(\d+)\}\^\{(\d+)\} \\sqrt\{1 \+ \\left\((f'?)\(x\)\\right\)\^\{2\}\}\\,dx\\\)"
+    )
+    right = []
+    for identifier, content in q.options.items():
+        a, b, name = re.fullmatch(option, plain_text(content)).groups()
+        if (int(a), int(b), name) == (low, high, "f'"):
+            right.append(identifier)
+    (identifier,) = right
+    return identifier
+
+
+def _s16(q, found) -> str:
+    start, end, finish, again = (int(found[i]) for i in (1, 2, 3, 4))
+    if end != again:
+        raise ValueError("two different ends")
+    shortest = math.dist((0, start), (end, finish))
+    (identifier,) = [
+        i
+        for i, content in q.options.items()
+        if _printed_value(plain_text(content)) < shortest - 1e-9
+    ]
+    return identifier
+
+
+def _s17(q, found) -> Fraction:
+    power = int(found[1])
+
+    def left(k):
+        # 1 + y'^2 less the square of (power x^2 + k x^-2), at a point of the curve
+        x = mpmath.mpf("1.3")
+        slope = power * x ** (power - 1) - k / x**2
+        return 1 + slope**2 - (power * x**2 + k / x**2) ** 2
+
+    return settled(mpmath.findroot(left, 0.1))
+
+
 CHECKS = {
     "s01": asked(
         r"For which curve does \(§\) give the length from \(x = §\) to \(x = §\)?", check=_s01
@@ -626,5 +761,47 @@ CHECKS = {
     ),
     "s07": asked(
         r"Which is the length of the curve \(x = §\) from \(y = §\) to \(y = e\)?", check=_s07
+    ),
+    "s08": asked(
+        r"The graph of \(f\) shown is made of three segments. What is the length of the graph "
+        r"from \(x = §\) to \(x = §\)?",
+        check=_s08,
+    ),
+    "s09": asked(
+        r"What is the length of the graph of \(y = §\) from \(x = §\) to \(x = §\)?",
+        check=_s09,
+    ),
+    "s10": asked(
+        r"Each of the four graphs runs from \((§, §)\) to \((§, §)\). Which one is longest?",
+        check=_s10,
+    ),
+    "s11": asked(
+        r"The shaded region is bounded by the curve shown and the line segment from \((§, §)\) "
+        r"to \((§, §)\). Which expression gives its perimeter?",
+        check=_s11,
+    ),
+    "s12": asked(
+        r"For \(x \ge §\), let \(f(x) = \int_{§}^{x} §\,dt\). What is the length of the graph "
+        r"of \(f\) from \(x = §\) to \(x = §\)? Give a fraction or a decimal to three places.",
+        check=_s12,
+    ),
+    "s13": asked(
+        r"The function \(f\) has a continuous derivative, is increasing for \(x \le §\) and is "
+        r"decreasing for \(x \ge §\). The table gives some of its values. Which integral gives "
+        r"the length of the part of the graph of \(f\) that lies on or above the line "
+        r"\(y = §\)?",
+        check=_s13,
+    ),
+    "s16": asked(
+        r"A function \(f\) has a continuous derivative, \(f(0) = §\) and \(f(§) = §\). Which "
+        r"of these cannot be the length of the graph of \(f\) from \(x = 0\) to \(x = §\)?",
+        check=_s16,
+    ),
+    "s17": asked(
+        r"Let \(y = x^{§} + \frac{k}{x}\) for \(x > 0\), where \(k\) is a positive constant. "
+        r"For which \(k\) is \(1 + \left(\frac{dy}{dx}\right)^{2}\) the square of a sum of "
+        r"two terms, one in \(x^{2}\) and one in \(\frac{1}{x^{2}}\)? Give a fraction or a "
+        r"decimal to three places.",
+        check=_s17,
     ),
 }

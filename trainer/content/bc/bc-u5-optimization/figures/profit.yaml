@@ -1,0 +1,32 @@
+schema_version: 1
+id: profit
+kind: function-graph
+title: Revenue and cost
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 10
+grid:
+  step: 1
+curves:
+- id: r
+  expr: (12*x-x^2)/4
+  domain:
+  - 0
+  - 8
+  label:
+    text: R
+    x: '7'
+    y: '9.2'
+- id: c
+  expr: x+1
+  domain:
+  - 0
+  - 8
+  label:
+    text: C
+    x: '1'
+    y: '1.2'

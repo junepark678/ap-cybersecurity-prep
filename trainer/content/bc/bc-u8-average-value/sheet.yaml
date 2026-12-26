@@ -68,3 +68,102 @@ checks:
 - bc-u8-average-value-s02
 - bc-u8-average-value-s03
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Let \(f(x) = 2\) for \(0 \le x < 1\) and \(f(x) = 5\) for \(1 \le x \le 4\). What is the average value of \(f\) on \([0, 4]\)?
+  - type: paragraph
+    text: 1. \(\frac{7}{2}\)
+  - type: paragraph
+    text: 2. \(\frac{17}{4}\)
+  - type: paragraph
+    text: 3. \(17\)
+  - type: paragraph
+    text: 4. \(\frac{17}{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\int_{0}^{4} f(x)\,dx = 2 \cdot 1 + 5 \cdot 3 = 17\).
+    why: Each value counts for as long as it lasts. Choice 1 gives both values the same weight.
+  - do:
+    - type: paragraph
+      text: The average is \(\frac{17}{4}\).
+    why: Choice 3 is the integral itself. Choice 4 divides by the number of pieces, not by the length.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: \(\frac{17}{4}\).'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What are the average values of \(\sin x\) on \([0, \pi]\) and on \([0, 2\pi]\)?
+  - type: paragraph
+    text: 1. \(\frac{2}{\pi}\) and 0
+  - type: paragraph
+    text: 2. \(\frac{2}{\pi}\) and \(\frac{2}{\pi}\)
+  - type: paragraph
+    text: 3. 2 and 0
+  - type: paragraph
+    text: 4. \(\frac{1}{2}\) and 0
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{1}{\pi}\int_{0}^{\pi} \sin x\,dx = \frac{2}{\pi}\).
+    why: The integral is 2 and the length is \(\pi\). Choice 3 leaves the integral undivided.
+  - do:
+    - type: paragraph
+      text: On \([0, 2\pi]\) the area below the axis cancels the area above, so the average is 0.
+    why: Area below counts as negative. Choice 2 counts it as positive, and choice 4 takes half of the greatest value.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: \(\frac{2}{\pi}\) and 0.'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: |-
+      The derivative of \(f\) is continuous, \(f(0) = 2\) and \(f(3) = 5\). What is the average value of \(f(x) f'(x)\) on \([0, 3]\)?
+  - type: paragraph
+    text: 1. \(1\)
+  - type: paragraph
+    text: 2. \(21\)
+  - type: paragraph
+    text: 3. \(\frac{7}{2}\)
+  - type: paragraph
+    text: 4. \(7\)
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        \(f f'\) is the derivative of \(\frac{1}{2}f^{2}\), so \(\int_{0}^{3} f(x) f'(x)\,dx = \frac{25 - 4}{2} = \frac{21}{2}\).
+    why: The formula for \(f\) is not needed. Choice 1 is the average rate of change of \(f\).
+  - do:
+    - type: paragraph
+      text: The average is \(\frac{1}{3} \cdot \frac{21}{2} = \frac{7}{2}\).
+    why: Choice 2 is \(25 - 4\), with no half and no division. Choice 4 divides but leaves out the half.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: \(\frac{7}{2}\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is continuous for \(x \ge 0\), and \(f(x)\) tends to 3 as \(x\) grows. What does the average value of \(f\) on \([0, b]\) do as \(b\) grows?
+  - type: paragraph
+    text: 1. It tends to 0, since the integral is divided by \(b\).
+  - type: paragraph
+    text: 2. It grows without bound, since the integral does.
+  - type: paragraph
+    text: 3. It tends to \(\frac{3}{2}\).
+  - type: paragraph
+    text: 4. It tends to 3.
+  steps:
+  - do:
+    - type: paragraph
+      text: For large \(b\) almost all of \([0, b]\) lies where \(f(x)\) is close to 3.
+    why: A fixed first stretch matters less and less. Choice 2 forgets the division by \(b\).
+  - do:
+    - type: paragraph
+      text: So the integral is about \(3b\), and the average tends to 3.
+    why: Choice 1 forgets that the integral grows like \(b\). Choice 3 takes a mean of 3 and 0.
+  answer:
+  - type: paragraph
+    text: 'Choice 4: It tends to 3.'

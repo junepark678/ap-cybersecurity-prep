@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-c-03
-rev: 2
+rev: 3
 title: Cross-Text Connections
 minutes: 6
 key_idea:
@@ -17,7 +17,7 @@ worked:
       - type: paragraph
         text: "Text 2: I sent ours a week early for a year. Most members opened them on the morning of the meeting, as they always had."
       - type: paragraph
-        text: "Based on the texts, how would the author of Text 2 most likely respond to the reasoning in Text 1?"
+        text: "How would you expect the author of Text 2 to react to the reasoning in Text 1?"
       - type: paragraph
         text: "1. Sending materials earlier does not make people read them earlier."
       - type: paragraph
@@ -40,7 +40,7 @@ worked:
       - type: paragraph
         text: "Text 2: I sew my own buttons and always will. When the lining tore, though, I took the coat to a tailor, and I was glad I had not tried."
       - type: paragraph
-        text: "Based on the texts, both authors would most likely agree with which statement?"
+        text: "Which statement would both authors most likely accept?"
       - type: paragraph
         text: "1. Every repair to a coat can be learned in minutes."
       - type: paragraph
@@ -63,7 +63,7 @@ more:
       - type: paragraph
         text: "Text 2: Late hours mean splashing and shouting under my window, and I have complained about it. Still, after a day on my feet I have been glad to slip in at eight."
       - type: paragraph
-        text: "Based on the texts, both authors would most likely agree with which statement?"
+        text: "Which statement would both authors most likely accept?"
       - type: paragraph
         text: "1. Evening hours at the pool bring no trouble to anyone who lives close by."
       - type: paragraph
@@ -85,7 +85,7 @@ more:
       - type: paragraph
         text: "Text 2: The grumbling is there. But a person who writes that a letter due on Tuesday did not arrive until Wednesday is a person who expected it on Tuesday. To me these pages show how much people had come to count on the mail."
       - type: paragraph
-        text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"
+        text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"
       - type: paragraph
         text: "1. The mail of those years was never really late, whatever the letters may say."
       - type: paragraph
@@ -111,7 +111,7 @@ more:
       - type: paragraph
         text: "Text 2: I want my knives to outlast me, and it is true that the stone takes a little metal each time. But a dull knife gets forced. People saw and twist with it until the edge chips, and grinding out a chip takes away more than a year of light touches."
       - type: paragraph
-        text: "Based on the texts, how would the author of Text 2 most likely respond to the advice in Text 1?"
+        text: "How would you expect the author of Text 2 to react to the advice in Text 1?"
       - type: paragraph
         text: "1. Knives should be sharpened after every use, however much steel that costs."
       - type: paragraph
@@ -135,7 +135,7 @@ more:
       - type: paragraph
         text: "Text 2: Before buying pots, look at which rooms have them. In my school they are the rooms with tall south windows. Nothing survives a term on the sills of the others."
       - type: paragraph
-        text: "Based on the texts, how would the author of Text 2 most likely respond to the conclusion in Text 1?"
+        text: "How would you expect the author of Text 2 to react to the conclusion in Text 1?"
       - type: paragraph
         text: "1. The higher scores may be due to the light that also keeps the plants alive."
       - type: paragraph

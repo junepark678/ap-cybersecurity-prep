@@ -836,6 +836,77 @@ def _meetings(f, level) -> list:
     return [x for x, _ in sign_changes(lambda x: f(x) - level, grid(-30, 30, 2400))]
 
 
+def _height(q, name: str, x) -> float:
+    points = drawn_curve(SKILL, q, name)
+    (x0, y0), (x1, y1) = next(p for p in zip(points, points[1:]) if p[0][0] <= x <= p[1][0])
+    return y0 + (x - x0) * (y1 - y0) / (x1 - x0)
+
+
+def _s09(q, found) -> Fraction:
+    at = int(found[3])
+    if not int(found[1]) <= at <= int(found[2]):
+        raise ValueError("outside the base")
+    return Fraction(round((_height(q, "f", at) - _height(q, "g", at)) ** 2, 1)).limit_denominator(
+        10
+    )
+
+
+def _s10(q, found) -> str:
+    a, b = int(found[1]), int(found[2])
+    truth = mpmath.quad(lambda x: function(found[3])(x) ** 2, [a, b])
+    base = (
+        r"The region between \\\(y = (.+?)\\\) and the \\\(x\\\)-axis for "
+        r"\\\((-?\d+) \\le x \\le (-?\d+)\\\)\."
+    )
+    right = []
+    for identifier, content in q.options.items():
+        side, low, high = re.fullmatch(base, plain_text(content)).groups()
+        f = function(side)
+        if abs(mpmath.quad(lambda x: f(x) ** 2, [int(low), int(high)]) - truth) < 1e-7:
+            right.append(identifier)
+    (identifier,) = right
+    return identifier
+
+
+def _s11(q, found) -> Fraction:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    rows = [[int(cell) for cell in row] for row in table["rows"]]
+    if (rows[0][0], rows[-1][0]) != (int(found[1]), int(found[2])):
+        raise ValueError("the table does not span the interval")
+    return sum(Fraction(x1 - x0, 2) * (w0**2 + w1**2) for (x0, w0), (x1, w1) in zip(rows, rows[1:]))
+
+
+def _s13(q, found) -> Fraction:
+    a, b = int(found[1]), int(found[2])
+    steps = 2000
+    width = (b - a) / steps
+    middles = [a + (i + 0.5) * width for i in range(steps)]
+    volume = sum((_height(q, "f", x) - _height(q, "g", x)) ** 2 * width for x in middles)
+    return Fraction(round(volume, 2)).limit_denominator(100)
+
+
+def _s14(q, found) -> Fraction:
+    upper = drawn_curve(SKILL, q, "f")
+    line = drawn_curve(SKILL, q, "g")
+    # the parabola x = c y^2 and the line x = m y + d, both read from the drawing
+    x, y = upper[-1]
+    c = x / y**2
+    (x0, y0), (x1, y1) = line[0], line[-1]
+    m = (x1 - x0) / (y1 - y0)
+    d = x0 - m * y0
+    c, m, d = (round(value, 2) for value in (c, m, d))
+    root = mpmath.sqrt(m**2 + 4 * c * d)
+    low, high = (m - root) / (2 * c), (m + root) / (2 * c)
+    return settled(mpmath.quad(lambda t: (m * t + d - c * t**2) ** 2, [low, high]))
+
+
+def _s16(q, found) -> int:
+    volume, taller, wider, longer = (int(found[i]) for i in (1, 2, 3, 4))
+    if wider != longer:
+        raise ValueError("the second base does not cover the stretched graph")
+    return volume * taller**2 * wider
+
+
 CHECKS = {
     "s02": asked(
         r"The base of a solid is the region between the graph of \(y = §\) and the \(x\)-axis for "
@@ -878,5 +949,42 @@ CHECKS = {
         r"sections perpendicular to the \(y\)-axis are semicircles with their diameters in the "
         r"base. The volume is \(k\pi\). What is \(k\)?",
         check=_s08,
+    ),
+    "s09": asked(
+        r"The base of a solid is the region between the graphs of \(f\) and \(g\) for \(§ \le "
+        r"x \le §\). Its cross sections perpendicular to the \(x\)-axis are squares. What is "
+        r"the area of the cross section at \(x = §\)?",
+        check=_s09,
+    ),
+    "s10": asked(
+        r"A solid whose cross sections perpendicular to the \(x\)-axis are squares has volume "
+        r"\(\int_{§}^{§} \left(§\right)^{2}\,dx\). Which of these can be the base of the solid?",
+        check=_s10,
+    ),
+    "s11": asked(
+        r"The base of a solid has width \(w(x)\), measured perpendicular to the \(x\)-axis. "
+        r"Each cross section perpendicular to the \(x\)-axis is a square with one side across "
+        r"the base. Use a trapezoidal sum with the three subintervals in the table to "
+        r"estimate the volume for \(§ \le x \le §\), in cubic centimeters.",
+        check=_s11,
+    ),
+    "s13": asked(
+        r"The base of a solid is the region between the graphs of \(f\) and \(g\) for \(§ \le "
+        r"x \le §\). Its cross sections perpendicular to the \(x\)-axis are squares. What is "
+        r"its volume?",
+        check=_s13,
+    ),
+    "s14": asked(
+        r"The base of a solid is the region enclosed by the two graphs shown. Its cross "
+        r"sections perpendicular to the \(y\)-axis are squares. What is its volume?",
+        check=_s14,
+    ),
+    "s16": asked(
+        r"The function \(f\) is positive. The base of a solid is the region under \(y = "
+        r"f(x)\) for \(0 \le x \le b\), its cross sections perpendicular to the \(x\)-axis "
+        r"are squares, and its volume is §. A second solid is built the same way on the "
+        r"region under \(y = §f\left(\frac{x}{§}\right)\) for \(0 \le x \le §b\). What is its "
+        r"volume?",
+        check=_s16,
     ),
 }

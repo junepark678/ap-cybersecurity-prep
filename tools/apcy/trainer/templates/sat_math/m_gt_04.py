@@ -905,16 +905,22 @@ def _choose(q: Printed, holds) -> str:
     return found
 
 
-def _outside_touch(q: Printed) -> Fraction:
-    """s10: the second radius is grown until the circles just meet."""
-    first, apart = says(
+def _between_lines(q: Printed) -> Fraction:
+    """s10: a circle half way between the lines is grown until it reaches both."""
+    apart, again = says(
         q,
-        "Two circles touch at one point, each outside the other. A circle with center A has a "
-        "radius labeled #. A segment joins the centers A and B and is labeled #.",
-        "In the figure, the circles with centers \\(A\\) and \\(B\\) touch at exactly one point. "
-        "What is the radius of the circle with center \\(B\\)?",
+        "Two parallel lines lie one above the other. A circle between them touches each line at "
+        "one point. A dashed segment that joins the two lines at right angles to them is labeled "
+        "#.",
+        "In the figure, the two lines are parallel, and the circle touches each of them at exactly "
+        "one point. The distance between the lines is #. The area of the circle is \\(k\\pi\\). "
+        "What is the value of \\(k\\)?",
     )
-    return exact(walk(lambda b: float(first) + b - float(apart), 0.0, float(apart)))
+    if apart != again:
+        raise ValueError("two distances")
+    half = float(apart) / 2
+    radius = walk(lambda r: (half + r) - float(apart), 0.0, float(apart))
+    return exact(radius**2)
 
 
 def _radians_of(q: Printed) -> Fraction:
@@ -1137,19 +1143,17 @@ def _cut_off(q: Printed) -> Fraction:
     return exact(_m.dist(p, c) + _m.dist(c, d) + _m.dist(d, p))
 
 
-def _between_chords(q: Printed) -> Fraction:
-    """s24: the chords are placed where their ends lie on the circle."""
-    upper, lower, radius = says(
+def _slanted_touch(q: Printed) -> Fraction:
+    """s24: the line is raised until its point closest to the center is on the circle."""
+    (square,) = says(
         q,
-        "A circle has center O. Chords AB and CD are parallel, with AB above O and CD below O. "
-        "Segment AB is labeled #, segment CD is labeled # and radius OB is labeled #.",
-        "In the figure, chords \\(AB\\) and \\(CD\\) are parallel, and \\(O\\) is the center. "
-        "What is the distance between the two chords?",
+        "In the \\(xy\\)-plane, the line \\(y = x + k\\), where \\(k\\) is a positive constant, "
+        "touches the circle below at exactly one point.",
+        "x^{2} + y^{2} = #",
+        "What is the value of \\(k\\)?",
     )
-    r = float(radius)
-    high = walk(lambda y: _m.hypot(float(upper) / 2, y) - r, 0.0, r)
-    low = walk(lambda y: _m.hypot(float(lower) / 2, y) - r, 0.0, r)
-    return exact(high + low)
+    r = _m.sqrt(square)
+    return exact(walk(lambda k: _m.hypot(-k / 2, k / 2) - r, 0.0, 2 * r))
 
 
 def _short_side(q: Printed) -> Fraction:
@@ -1380,7 +1384,7 @@ CHECKS = {
         r"What is the value of \(k\)?",
         _area,
     ),
-    "s10": _outside_touch,
+    "s10": _between_lines,
     "s11": _radians_of,
     "s12": _touching_line,
     "s13": _base_angle,
@@ -1394,7 +1398,7 @@ CHECKS = {
     "s21": _around_square,
     "s22": _scaled_sector,
     "s23": _cut_off,
-    "s24": _between_chords,
+    "s24": _slanted_touch,
     "s25": _short_side,
     "s26": _three_radii,
     "s27": _larger_of_two,

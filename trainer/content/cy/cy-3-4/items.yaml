@@ -493,7 +493,7 @@ items:
   check:
     kind: blind
 - id: cy-3-4-s09
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags:
@@ -503,60 +503,57 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A library's administrator manages a server from 10.63.20.5 over SSH, TCP port 22. Other staff
-      on 10.63.20.0/24 use its web pages and are to be kept off SSH. The administrator now cannot connect.
-  - type: paragraph
-    text: The firewall reads the list from the top and stops at the first rule that fits.
+    text: A firewall reads this list from the top and stops at the first rule that fits.
   - type: list
     style: ordered
     items:
-    - Deny inbound TCP port 22 from 10.63.20.0/24;
-    - Allow inbound TCP port 22 from 10.63.20.5;
-    - Allow inbound TCP ALL from 10.63.20.0/24;
+    - Deny inbound TCP port 22 from 10.63.30.50;
+    - Allow inbound TCP ALL from 10.63.30.0/24;
+    - Deny inbound TCP port 3389 from ALL;
     - Deny inbound ALL ALL from ALL;
   - type: paragraph
-    text: Which single change lets the administrator in and still keeps other staff off SSH?
+    text: An administrator swaps rules 2 and 3 and changes nothing else. Which connection attempt now
+      ends differently?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: TCP port 3389 from 10.63.30.8
+      feedback: The broad allow used to fit it first. Now the deny for port 3389 does.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: TCP port 22 from 10.63.30.50
+      feedback: Rule 1 fits it before and after, and rule 1 did not move.
+    - id: c
       correct: false
       trap: order-ignored
       content:
       - type: paragraph
-        text: Move rule 1 below rule 3
-      feedback: Rule 3 then fits staff SSH before the deny rule is reached.
-    - id: b
-      correct: true
-      content:
-      - type: paragraph
-        text: Swap rules 1 and 2
-      feedback: The one computer is allowed first, and the rest of the block still meets the SSH deny
-        rule.
-    - id: c
-      correct: false
-      trap: too-broad
-      content:
-      - type: paragraph
-        text: Delete rule 1
-      feedback: 'The administrator gets in, but so does other staff: rule 3 fits their SSH too.'
+        text: TCP port 3389 from 203.0.113.70
+      feedback: The allow rule does not cover that address, so the deny for port 3389 fits it in both
+        orders.
     - id: d
       correct: false
-      trap: too-broad
       content:
       - type: paragraph
-        text: Move rule 3 to the top
-      feedback: It fits any TCP port from the block, so each staff computer gets SSH.
+        text: TCP port 22 from 10.63.30.8
+      feedback: The deny for port 3389 does not fit port 22, so the broad allow still takes it.
   explanation:
   - type: paragraph
-    text: The allow rule for one computer has to come before the deny rule for its block, and the deny
-      rule has to stay before the broad allow rule.
+    text: Moving two rules past each other changes only what both of them fit. Here that is port 3389
+      from the 10.63.30.0/24 block.
   origin:
     kind: authored
     author: sonnet-5.6
   check:
-    kind: blind
+    kind: machine
+    hook: cy.topic_3_4:s09
 - id: cy-3-4-s10
   rev: 1
   difficulty: medium

@@ -1,0 +1,35 @@
+schema_version: 1
+id: slice
+kind: function-graph
+grid:
+  step: 1
+title: The base of a solid
+window:
+  x:
+  - 0
+  - 6
+  y:
+  - 0
+  - 7
+curves:
+- id: f
+  data:
+  - - 0
+    - 4
+  - - 4
+    - 6
+  label:
+    text: y = f(x)
+    x: '1'
+    y: '5.3'
+- id: g
+  style: dashed
+  data:
+  - - 0
+    - 0
+  - - 4
+    - 4
+  label:
+    text: y = g(x)
+    x: '2.6'
+    y: '1.6'

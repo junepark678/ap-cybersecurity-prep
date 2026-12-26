@@ -76,7 +76,7 @@ Then read a level's options.
 2. Rule on disagreements as the README says. A row binds to the printed question and key.
 3. `uv run apcy trainer lock <skill>` comes last; `check` then refuses silent changes.
 
-Until the lock is on `main`, keep `version` 1 and relock after changes. Afterwards changed output needs a higher `version` and new solves.
+Until the lock is on `main`, keep `version` 1 and relock after changes. Afterwards changed output needs a higher `version` and new solves. If only some forms changed, name in `seed_version` the version whose draws the others keep.
 
 ## Cost
 

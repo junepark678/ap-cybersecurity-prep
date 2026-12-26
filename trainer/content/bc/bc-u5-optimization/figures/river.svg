@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="426" height="214" viewBox="0 0 426 214" role="img" font-family="sans-serif" font-size="12">
+<title>A cable across a river</title>
+<desc>A dashed segment runs up from P to A, labeled 1 km. A solid segment runs right from P to B, labeled 4 km.</desc>
+<rect width="426" height="214" fill="#ffffff"/>
+<line id="segment-across" x1="82" y1="138" x2="82" y2="66" stroke="#111111" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line id="segment-along" x1="82" y1="138" x2="370" y2="138" stroke="#111111" stroke-width="2.2"/>
+<circle id="vertex-A" cx="82" cy="66" r="3" fill="#111111"/>
+<text x="82" y="57" text-anchor="middle">A</text>
+<circle id="vertex-B" cx="370" cy="138" r="3" fill="#111111"/>
+<text x="370" y="155" text-anchor="middle">B</text>
+<circle id="vertex-P" cx="82" cy="138" r="3" fill="#111111"/>
+<text x="82" y="155" text-anchor="middle">P</text>
+<text id="label-across" x="114.4" y="102" text-anchor="middle">1 km</text>
+<text id="label-along" x="226" y="159.6" text-anchor="middle">4 km</text>
+</svg>

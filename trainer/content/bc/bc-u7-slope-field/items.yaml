@@ -89,7 +89,7 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u7_slope_field:s03'}
   - id: bc-u7-slope-field-s04
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 75
     tags: {lo: [], code: null}
@@ -102,7 +102,7 @@ items:
         long_description: 'Short segments at the points with whole coordinates from −3 to 3. Their slopes, listed for x = −3, −2, −1, 0, 1, 2, 3 in turn: at y = 3: −3/2, −3/2, −3/2, −3/2, −3/2, −3/2, −3/2; at y = 2: 0, 0, 0, 0, 0, 0, 0; at y = 1: 1/2, 1/2, 1/2, 1/2, 1/2, 1/2, 1/2; at y = 0: 0, 0, 0, 0, 0, 0, 0; at y = −1: −3/2, −3/2, −3/2, −3/2, −3/2, −3/2, −3/2; at y = −2: −4, −4, −4, −4, −4, −4, −4; at y = −3: −15/2, −15/2, −15/2, −15/2, −15/2, −15/2, −15/2.'
         caption: 'A slope field.'
       - type: paragraph
-        text: 'This is the slope field of a differential equation. A solution passes through \((0, 1)\).'
+        text: 'This is the slope field of a differential equation. A solution passes through \((0, 3)\).'
       - type: paragraph
         text: 'Judging by the field, what value does \(y\) approach on this solution as \(x\) grows without bound?'
     answer:
@@ -112,11 +112,11 @@ items:
       entry: plain
       unit: null
       near:
-        - {value: '0', trap: follow-point, feedback: 'The solution leaves \((0, 1)\) rising, so it moves away from 0 as \(x\) grows.'}
-        - {value: '1', trap: follow-point, feedback: '1 is where the solution starts. The segments there rise.'}
+        - {value: '0', trap: follow-point, feedback: 'The solution falls toward the flat row at \(y = 2\) and cannot cross it, so it never gets down to 0.'}
+        - {value: '3', trap: follow-point, feedback: '3 is where the solution starts. The segments there fall.'}
     explanation:
       - type: paragraph
-        text: 'Between the flat rows the segments rise, so the solution climbs from 1 and flattens as it nears the row \(y = 2\).'
+        text: 'The segments on the row \(y = 3\) fall, and those on the row \(y = 2\) are flat, so the solution comes down from 3 and levels off toward 2.'
       - type: paragraph
         text: 'It cannot cross the constant solution on that row.'
     origin: {kind: authored, author: sonnet-5.6}

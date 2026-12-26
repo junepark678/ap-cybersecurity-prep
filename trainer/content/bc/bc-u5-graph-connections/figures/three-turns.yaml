@@ -1,0 +1,28 @@
+schema_version: 1
+id: three-turns
+kind: function-graph
+title: The graph of a derivative
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - -2
+  - 4
+grid:
+  step: 1
+curves:
+- id: d
+  data:
+  - - 0
+    - 1
+  - - 2
+    - 3
+  - - 6
+    - -1
+  - - 8
+    - 1
+  label:
+    text: y = f′(x)
+    x: '2.6'
+    y: '3.1'

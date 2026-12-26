@@ -31,7 +31,9 @@ const PHONE_SIZE = [412, 915] as const, DESK_SIZE = [1440, 900] as const;
 
 let bank: string, items: Map<string, TrainerItem>, bridge: string;
 test.beforeAll(async () => {
-  test.setTimeout(180_000);
+  test.setTimeout(600_000);
+  // The tests of the release need its bank, which takes longer to compile than a test may take.
+  releaseBank();
   bank = releaseBank(['sat-rw']);
   items = bankItems(bank);
   const { outputFiles: [script] } = await build({ entryPoints: [join(appRoot, 'e2e/support/trainer-native.ts')], bundle: true, write: false });

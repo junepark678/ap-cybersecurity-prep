@@ -377,3 +377,13 @@ reviews:
   agrees: true
   note: 'level: medium; the change record and current closed-port test confirm the reported issue is fixed.'
   ruling: null
+- item: cy-3-1-s28
+  rev: 2
+  hash: 88b8dcf2fa7d4575918080dbee85b8d221a344bd8db41b48815109322d758340
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; restricting each switch port to its assigned hardware address blocks an unauthorized
+    box on that jack.'
+  ruling: null

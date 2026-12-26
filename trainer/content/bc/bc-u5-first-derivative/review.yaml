@@ -169,3 +169,22 @@ reviews:
   note: 'level: medium; a positive-to-negative sign change of continuous f'' at 4 proves f increases then
     decreases, hence a relative maximum.'
   ruling: null
+- item: bc-u5-first-derivative-s16
+  rev: 1
+  hash: 8f95446d9f016674bf448039727922eee4127d16768f88f2658e19cca57ec92c
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; continuity of f′ gives a zero with a + to − sign transition between 3 and 5, hence
+    a relative maximum.'
+  ruling: null
+- item: bc-u5-first-derivative-s14
+  rev: 1
+  hash: f0fe14db79dcf7fc86607cdeb1e6bc69a864e1701af8f779cbaa833010acc66c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; f''=3x²+2+cos x≥1 everywhere, which proves strict increase.'
+  ruling: null

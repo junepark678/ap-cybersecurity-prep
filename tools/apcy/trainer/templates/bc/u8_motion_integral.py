@@ -697,6 +697,69 @@ GRAPH = (
     r"\(0 \le t \le 8\)."
 )
 
+
+def _speed_area(points, a, b, size=abs) -> float:
+    steps = 4000
+    width = (b - a) / steps
+    total = 0.0
+    for i in range(steps):
+        t = a + (i + 0.5) * width
+        (x0, y0), (x1, y1) = next(p for p in zip(points, points[1:]) if p[0][0] <= t <= p[1][0])
+        total += size(y0 + (t - x0) * (y1 - y0) / (x1 - x0)) * width
+    return total
+
+
+def _s09(q, found) -> Fraction:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    rows = [[int(cell) for cell in row] for row in table["rows"]]
+    if (rows[0][0], rows[-1][0]) != (int(found[1]), int(found[2])):
+        raise ValueError("the table does not span the interval")
+    return sum(Fraction(t1 - t0, 2) * (v0 + v1) for (t0, v0), (t1, v1) in zip(rows, rows[1:]))
+
+
+def _s10(q, found) -> str:
+    a, b = int(found[1]), int(found[2])
+    points = drawn_curve(SKILL, q, "v")
+    halves = [(a, (a + b) / 2), ((a + b) / 2, b)]
+    first, second = (_speed_area(points, low, high) for low, high in halves)
+    if abs(first - second) < 0.05:
+        raise ValueError("the halves are equal")
+    low, high = halves[0] if first > second else halves[1]
+    truth = rf"From \(t = {low:g}\) to \(t = {high:g}\)."
+    (identifier,) = [i for i, content in q.options.items() if plain_text(content) == truth]
+    return identifier
+
+
+def _s11(q, found) -> Fraction:
+    points = drawn_curve(SKILL, q, "v")
+    moved = _speed_area(points, 0, int(found[2]), size=lambda v: v)
+    return int(found[1]) + Fraction(round(moved, 2)).limit_denominator(100)
+
+
+def _s12(q, found) -> Fraction:
+    at, rate, head, speed = (int(found[i]) for i in (1, 2, 3, 4))
+    meet = mpmath.findroot(lambda t: at + rate * t**2 / 2 - head - speed * t, head)
+    return settled(meet)
+
+
+def _s14(q, found) -> Fraction:
+    at, rate, head, speed = (int(found[i]) for i in (1, 2, 3, 4))
+    gap = lambda t: head + speed * t - at - mpmath.mpf(rate) * t**2 / 2  # noqa: E731
+    top = mpmath.findroot(lambda t: speed - rate * t, 1)
+    return settled(gap(top))
+
+
+def _s16(q, found) -> Fraction:
+    slope, end, again = int(found[1]), int(found[2]), int(found[3])
+    if end != again:
+        raise ValueError("two different end times")
+    bend = lambda t: t**2 - slope * t  # noqa: E731
+    k = -mpmath.quad(bend, [0, end]) / end
+    v = lambda t: bend(t) + k  # noqa: E731
+    zeros = [z for z, _ in sign_changes(v, grid(0, end, 600))]
+    return settled(mpmath.quad(lambda t: abs(v(t)), [0, *zeros, end]))
+
+
 CHECKS = {
     "s01": asked(
         GRAPH, r"What is the displacement of the particle from \(t = 0\) to \(t = 8\)?", check=_s01
@@ -733,5 +796,40 @@ CHECKS = {
         r"negative for \(§ < t < §\), where \(\int_{0}^{2} v(t)\,dt = §\) and "
         r"\(\int_{2}^{5} v(t)\,dt = §\). What is its average speed for \(0 \le t \le 5\)?",
         check=_s08,
+    ),
+    "s09": asked(
+        r"A particle moves along the \(x\)-axis with continuous velocity \(v(t)\). Use a "
+        r"trapezoidal sum with the three subintervals in the table to estimate its "
+        r"displacement, in meters, from \(t = §\) to \(t = §\).",
+        check=_s09,
+    ),
+    "s10": asked(
+        r"A particle moves along a line with the velocity \(v(t)\) shown for \(§ \le t \le "
+        r"§\). In which half does it travel the greater distance?",
+        check=_s10,
+    ),
+    "s11": asked(
+        r"A particle moves along the \(x\)-axis with the velocity \(v(t)\) shown, and \(x(0) "
+        r"= §\). What is \(x(§)\)?",
+        check=_s11,
+    ),
+    "s12": asked(
+        r"Particles A and B move along the \(x\)-axis. A starts at \(x = §\) with velocity "
+        r"\(§t\). B starts at \(x = §\) with constant velocity §. At what time \(t > 0\) does "
+        r"A reach B?",
+        check=_s12,
+    ),
+    "s14": asked(
+        r"Particle A starts at \(x = §\) with velocity \(§t\). Particle B starts at \(x = §\) "
+        r"with constant velocity §. Until A reaches B, what is the greatest distance between "
+        r"them?",
+        check=_s14,
+    ),
+    "s16": asked(
+        r"A particle moves along the \(x\)-axis with velocity \(v(t) = t^{2} - §t + k\), "
+        r"where \(k\) is a constant. At \(t = §\) it is back where it was at \(t = 0\). What "
+        r"total distance does it travel from \(t = 0\) to \(t = §\)? Give a fraction or a decimal "
+        r"to three places.",
+        check=_s16,
     ),
 }

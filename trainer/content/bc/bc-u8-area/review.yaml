@@ -682,3 +682,22 @@ reviews:
   agrees: true
   note: 'level: easy; integrate the pointwise vertical distance |f−g| across 0≤x≤6; no extra domain ambiguity.'
   ruling: null
+- item: bc-u8-area-s12
+  rev: 1
+  hash: 6138b6652e6d8e4ac6704371772e425fe5082e96b971e56a8b22904d9128a684
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; f-g is negative before the crossing at x=3, so that portion is subtracted; option
+    A states this.'
+  ruling: null
+- item: bc-u8-area-s14
+  rev: 1
+  hash: 42c739aa9efcb5676e8cbbb7582c88d33faf71afcd30d6860da3f156fb58e848
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; horizontal slices run from x=y^2 to x=2y+3 for -1<=y<=3; option C states this.'
+  ruling: null

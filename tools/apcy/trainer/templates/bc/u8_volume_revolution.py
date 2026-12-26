@@ -36,9 +36,9 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import PI, drawn, match, terminates, typed, unprinted, work
-from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked, when_asked
+from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked, drawn_curve, when_asked
 from apcy.trainer.templates.bc._u5_u8_draw import exact_decimal
-from apcy.trainer.templates.bc._u5_u8_read import settled
+from apcy.trainer.templates.bc._u5_u8_read import function, settled
 
 SKILL = "bc-u8-volume-revolution"
 AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
@@ -1229,6 +1229,66 @@ def _s07(q, found) -> int:
     return settled(volume / mpmath.pi)
 
 
+def _s09(q, found) -> str:
+    (figure,) = [block for block in q.stem if block["type"] == "figure"]
+    spec = (CONTENT / SKILL / figure["src"]).with_suffix(".yaml").read_text(encoding="utf-8")
+    axis = int(re.search(r"axis:\s*\n\s*y: (-?\d+)", spec)[1])
+    at = (int(found[1]) + int(found[2])) / 2
+    heights = [_drawn_height(q, name, at) for name in ("f", "g")]
+    radii = sorted((abs(axis - height) for height in heights), reverse=True)
+    math = r"\\\(((?:(?!\\\)).)*)\\\)"
+    right = []
+    for identifier, content in q.options.items():
+        outer, inner = (function(tex)(at) for tex in re.findall(math, plain_text(content)))
+        if abs(outer - radii[0]) < 0.01 and abs(inner - radii[1]) < 0.01:
+            right.append(identifier)
+    (identifier,) = right
+    return identifier
+
+
+def _drawn_height(q, name: str, x) -> float:
+    points = drawn_curve(SKILL, q, name)
+    (x0, y0), (x1, y1) = next(p for p in zip(points, points[1:]) if p[0][0] <= x <= p[1][0])
+    return y0 + (x - x0) * (y1 - y0) / (x1 - x0)
+
+
+def _s10(q, found) -> int:
+    a, b = int(found[1]), int(found[2])
+    steps = 2000
+    width = (b - a) / steps
+    total = sum(_drawn_height(q, "f", a + (i + 0.5) * width) ** 2 * width for i in range(steps))
+    return Fraction(round(total, 1)).limit_denominator(10)
+
+
+def _s13(q, found) -> Fraction:
+    (table,) = [block for block in q.stem if block["type"] == "table"]
+    rows = [[int(cell) for cell in row] for row in table["rows"]]
+    if (rows[0][0], rows[-1][0]) != (int(found[1]), int(found[2])):
+        raise ValueError("the table does not span the interval")
+    return sum(
+        Fraction(x1 - x0, 2) * (f0**2 - g0**2 + f1**2 - g1**2)
+        for (x0, f0, g0), (x1, f1, g1) in zip(rows, rows[1:])
+    )
+
+
+def _s14(q, found) -> Fraction:
+    line, end, volume = function(found[1]), int(found[2]), int(found[3])
+
+    def solid(k):
+        return mpmath.quad(lambda x: (line(x) - k) ** 2 - k**2, [0, end])
+
+    return settled(mpmath.findroot(lambda k: solid(k) - volume, -1))
+
+
+def _s15(q, found) -> int:
+    length, above, about_axis, line = (int(found[i]) for i in (1, 3, 5, 6))
+    if {int(found[2]), int(found[4])} != {length} or line >= 0:
+        raise ValueError("another interval or line")
+    out = -line
+    # the radius is f + out and the hole out: what is left is f^2 + 2 out f
+    return about_axis + 2 * out * above
+
+
 CHECKS = {
     "s01": when_asked(
         (
@@ -1283,5 +1343,35 @@ CHECKS = {
         r"for \(x \ge §\). \(R\) is revolved about the \(x\)-axis.",
         r"The volume of the solid is \(k\pi\). What is \(k\)?",
         check=_s07,
+    ),
+    "s09": asked(
+        r"The shaded region \(R\) is revolved about the dashed line. What are the outer and "
+        r"inner radii of the washer at \(x\), for \(§ < x < §\)?",
+        check=_s09,
+    ),
+    "s10": asked(
+        r"The region between the graph of \(f\) and the \(x\)-axis, for \(§ \le x \le §\), is "
+        r"revolved about the \(x\)-axis. The volume of the solid is \(k\pi\). What is \(k\)?",
+        check=_s10,
+    ),
+    "s13": asked(
+        r"The functions \(f\) and \(g\) are continuous, and \(f(x) > g(x) > 0\) on \([§, "
+        r"§]\). The region between their graphs is revolved about the \(x\)-axis. A "
+        r"trapezoidal sum with the two subintervals in the table estimates the volume as "
+        r"\(k\pi\). What is \(k\)?",
+        check=_s13,
+    ),
+    "s14": asked(
+        r"Let \(k < 0\). The region bounded by the line \(y = §\), the \(x\)-axis and the "
+        r"line \(x = §\) is revolved about the line \(y = k\), and the volume of the solid is "
+        r"\(§\pi\). What is \(k\)?",
+        check=_s14,
+    ),
+    "s15": asked(
+        r"The function \(f\) is continuous, \(f(x) \ge 0\) on \([0, §]\), and \(\int_{0}^{§} "
+        r"f(x)\,dx = §\). When the region between the graph of \(f\) and the \(x\)-axis on "
+        r"\([0, §]\) is revolved about the \(x\)-axis, the volume is \(§\pi\). When it is "
+        r"revolved about the line \(y = §\), the volume is \(k\pi\). What is \(k\)?",
+        check=_s15,
     ),
 }

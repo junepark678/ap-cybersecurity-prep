@@ -110,3 +110,32 @@ reviews:
   agrees: true
   note: 'level: medium; the radius must be √x to make cross-sectional area πx, matching the stated integral.'
   ruling: null
+- item: bc-u8-volume-revolution-s12
+  rev: 1
+  hash: af87a6910eac898fcfbfb7ae2fa078194fa6fe8ef1609337f157b18946107a22
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; washer area is π[(2x+1)²−(x²+1)²]; the student squares the difference of radii
+    instead of subtracting their squares.'
+  ruling: null
+- item: bc-u8-volume-revolution-s11
+  rev: 1
+  hash: 881f324dc0acc9f81f33435dd8fa191d904a14fac6a5329ad3d369ca81c05d86
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: hard; horizontal washers about x=2 have squared radii 2^2 and y^2, area pi(4-y^2), exceeding
+    the y-axis disk pi(2-y)^2 for 0<y<2; option D states this.'
+  ruling: null
+- item: bc-u8-volume-revolution-t2m-009
+  rev: 1
+  hash: 61d228c3ac85c897edb3e41138832cc1b9aac60c179b91f1ebb3fb4923cbfa51
+  author: sonnet-5.6
+  solver: luna
+  given: 3/10
+  agrees: true
+  note: 'level: medium; shell method gives k=2∫₀¹x(√x−x²)dx=2(2/5−1/4)=3/10.'
+  ruling: null

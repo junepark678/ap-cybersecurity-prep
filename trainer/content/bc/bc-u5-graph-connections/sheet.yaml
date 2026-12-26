@@ -67,3 +67,122 @@ checks:
 - bc-u5-graph-connections-s08
 - bc-u5-graph-connections-s10
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: |-
+      Four points are on the graph of \(f\). At A the height is 5 and the graph is almost level. At B the height is 1 and it rises steeply. At C the height is 4 and it rises gently. At D the height is 3 and it falls steeply. At which point is \(f'\) greatest?
+  - type: paragraph
+    text: 1. A
+  - type: paragraph
+    text: 2. B
+  - type: paragraph
+    text: 3. C
+  - type: paragraph
+    text: 4. D
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        \(f'\) is the slope of the graph, not its height.
+    why: Choice 1 is the highest point, where the slope is near 0.
+  - do:
+    - type: paragraph
+      text: The greatest slope is the steepest rise, at B.
+    why: Choice 3 rises less steeply. Choice 4 is steep, but its slope is negative.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: B.'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: |-
+      A function \(f\) has \(f'(x) = 2\) for every \(x\) in \((1, 4)\). Which describes \(f\) there?
+  - type: paragraph
+    text: 1. \(f(x) = 2\)
+  - type: paragraph
+    text: 2. \(f(x) = 2x\)
+  - type: paragraph
+    text: 3. Its graph is a parabola.
+  - type: paragraph
+    text: 4. Its graph is a line of slope 2.
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        A level graph of \(f'\) means a constant slope of \(f\).
+    why: |-
+      A constant slope gives a straight line. Choice 1 takes the height of \(f'\) for the height of \(f\).
+  - do:
+    - type: paragraph
+      text: So \(f(x) = 2x + C\) for some constant \(C\).
+    why: Choice 2 fixes \(C = 0\) without reason. Choice 3 would need a slope that changes.
+  answer:
+  - type: paragraph
+    text: 'Choice 4: Its graph is a line of slope 2.'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: |-
+      The function \(f\) is twice differentiable and even, so \(f(-x) = f(x)\). What can be said of \(f'\) and \(f''\)?
+  - type: paragraph
+    text: |-
+      1. \(f'\) and \(f''\) are both odd.
+  - type: paragraph
+    text: |-
+      2. \(f'\) is even and \(f''\) is odd.
+  - type: paragraph
+    text: |-
+      3. \(f'\) is odd and \(f''\) is even.
+  - type: paragraph
+    text: |-
+      4. \(f'\) and \(f''\) are both even.
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        Differentiate \(f(-x) = f(x)\) to get \(-f'(-x) = f'(x)\).
+    why: |-
+      So \(f'\) is odd: mirrored points of the graph have opposite slopes. This rules out choices 2 and 4.
+  - do:
+    - type: paragraph
+      text: |-
+        Differentiate again to get \(f''(-x) = f''(x)\).
+    why: |-
+      So \(f''\) is even: the two halves bend the same way. Choice 1 loses the second minus sign.
+  answer:
+  - type: paragraph
+    text: |-
+      Choice 3: \(f'\) is odd and \(f''\) is even.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: |-
+      The graph of \(f'\) is made of two rising segments that meet at \(x = 2\), of slope 1 before it and slope 3 after it. What is true of \(f\) at \(x = 2\)?
+  - type: paragraph
+    text: |-
+      1. \(f''(2)\) does not exist, and \(f\) is concave up on both sides.
+  - type: paragraph
+    text: 2. \(f\) has a corner there.
+  - type: paragraph
+    text: |-
+      3. \(f''(2) = 2\), halfway between the slopes.
+  - type: paragraph
+    text: 4. \(f\) has a point of inflection there.
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        \(f'\) has a corner at 2, so \(f'\) has no derivative there.
+    why: |-
+      So \(f''(2)\) does not exist, and choice 3 is wrong. But \(f'(2)\) exists, so the graph of \(f\) has no corner there, and choice 2 is wrong too.
+  - do:
+    - type: paragraph
+      text: |-
+        \(f'\) rises before and after 2.
+    why: So \(f\) bends up on both sides, and choice 4 is wrong.
+  answer:
+  - type: paragraph
+    text: |-
+      Choice 1: \(f''(2)\) does not exist, and \(f\) is concave up on both sides.
