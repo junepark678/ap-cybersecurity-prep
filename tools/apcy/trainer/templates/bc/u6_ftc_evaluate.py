@@ -32,6 +32,7 @@ from apcy.trainer.template import (
     plain_text,
 )
 from apcy.trainer.templates.bc._shared import decimal, frac, nonzero, typed, work
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._u6 import (
     INTEGRAL_IS,
     by_level,
@@ -882,6 +883,61 @@ def _written_as_g(q) -> str:
     return name
 
 
+
+def _end_values(q) -> mpmath.mpf:
+    """F is drawn: its values at the two limits, read from the figure."""
+    big, _ = read_graph(SKILL, q.stem[0])
+    low, high, _, _ = deep.integral(deep.tex(q)[-1])
+    return big(deep.number(high)) - big(deep.number(low))
+
+
+def _by_quadrature(q) -> mpmath.mpf:
+    return deep.definite(deep.tex(q)[-1])
+
+
+def _rate_from_start(q) -> mpmath.mpf:
+    rate, xs = read_graph(SKILL, q.stem[0])
+    (start,) = deep.shown(q, r"holds (\d+) visitors")
+    (end,) = deep.shown(q, r"at minute (\d+)\?")
+    return int(start) + graph_area(rate, xs, 0, int(end))
+
+
+def _of_a_derivative(q) -> mpmath.mpf:
+    low, high, body, _ = deep.integral(deep.tex(q)[0])
+    inner = re.fullmatch(r"\\frac\{d\}\{dx\}\\left\((.*)\\right\)", body)[1]
+    f = deep.function(inner)
+    return deep.area(lambda x: mpmath.diff(f, x), deep.number(low), deep.number(high))
+
+
+def _product_rule_back(q) -> mpmath.mpf:
+    """The integral of (x g(x))' along a straight g through the two entries."""
+    values = deep.table(q)["g(x)"]
+    low, high, _, _ = deep.integral(deep.tex(q)[-1])
+    a, b = deep.number(low), deep.number(high)
+    slope = (values[b] - values[a]) / (b - a)
+    return deep.area(lambda x: values[a] + slope * (x - a) + x * slope, a, b)
+
+
+def _half_change(q) -> mpmath.mpf:
+    values = deep.table(q)["F(x)"]
+    scale, = deep.shown(q, r"F'\(x\) = (\d+)f\(x\)")
+    at, start = deep.shown(q, r"G\((\d+)\) = (\d+)\\\)")
+    (end,) = deep.shown(q, r"What is \\\(G\((\d+)\)\\\)")
+    a, b = int(at), int(end)
+    rate = (values[b] - values[a]) / (b - a) / int(scale)
+    return int(start) + deep.area(lambda x: rate, a, b)
+
+
+def _with_a_term(q) -> mpmath.mpf:
+    b, a, change = deep.shown(q, r"F\((\d+)\) - F\((\d+)\) = (-?\d+)")
+    (extra,) = deep.shown(q, r"G'\(x\) = f\(x\) \+ ([^\\]+)\\\)")
+    at, start = deep.shown(q, r"G\((\d+)\) = (-?\d+)\\\)\.")
+    (end,) = deep.shown(q, r"What is \\\(G\((\d+)\)\\\)")
+    if (at, end) != (a, b):
+        raise ValueError("the change of F is over another interval")
+    return int(start) + int(change) + deep.area(deep.function(extra), int(at), int(end))
+
+
 CHECKS = {
     "s01": when_asked(
         r"What is \(\int_{1}^{6} f(x)\,dx\)?",
@@ -893,4 +949,23 @@ CHECKS = {
     "s05": when_asked(
         r"Which of these is equal to \(\int_{1}^{2} \sin\left(x^{2}\right)\,dx\)?", _written_as_g
     ),
+    "s06": when_asked(
+        r"What is \(\int_{1}^{5} f(x)\,dx\)?",
+        _end_values,
+        r"The function \(F\) is an antiderivative of \(f\), and the graph shown is that of \(F\).",
+    ),
+    "s07": when_asked(
+        r"What is \(\int_{1}^{e} \left(\ln x + 1\right)\,dx\)? Give a decimal to three places.",
+        _by_quadrature,
+    ),
+    "s11": when_asked(
+        "How many visitors does it hold at minute 8? Give the number.", _rate_from_start
+    ),
+    "s12": when_asked(
+        r"What is \(\int_{1}^{2} \frac{d}{dx}\left(x^{2} \cdot 2^{x}\right)\,dx\)?",
+        _of_a_derivative,
+    ),
+    "s13": when_asked(r"What is \(\int_{1}^{4} f(x)\,dx\)?", _product_rule_back),
+    "s14": when_asked(r"What is \(G(5)\)? Give a fraction or a decimal.", _half_change),
+    "s15": when_asked(r"What is \(G(3)\)?", _with_a_term),
 }

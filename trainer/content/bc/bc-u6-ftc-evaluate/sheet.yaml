@@ -62,3 +62,100 @@ checks:
 - bc-u6-ftc-evaluate-s02
 - bc-u6-ftc-evaluate-s03
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(F(x) = \frac{x^{4}}{4} + 10\) is an antiderivative of \(x^{3}\). What is \(\int_{0}^{2} x^{3}\,dx\)?
+  - type: paragraph
+    text: 1. \(14\)
+  - type: paragraph
+    text: 2. \(4\)
+  - type: paragraph
+    text: 3. \(24\)
+  - type: paragraph
+    text: 4. \(8\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(F(2) = 14\) and \(F(0) = 10\).
+    why: Any antiderivative will do, this one too.
+  - do:
+    - type: paragraph
+      text: \(14 - 10 = 4\).
+    why: The constant stands in both values, so it cancels.
+  answer:
+  - type: paragraph
+    text: 2. \(4\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(F\) is an antiderivative of the continuous function \(f\), and \(F\) is decreasing. What is true of \(\int_{2}^{5} f(x)\,dx\)?
+  - type: paragraph
+    text: 1. It is positive
+  - type: paragraph
+    text: 2. It is 0
+  - type: paragraph
+    text: 3. Its sign cannot be told
+  - type: paragraph
+    text: 4. It is negative
+  steps:
+  - do:
+    - type: paragraph
+      text: The integral is \(F(5) - F(2)\).
+    why: Turn the integral into the two values that are known to compare.
+  - do:
+    - type: paragraph
+      text: \(F\) is decreasing, so \(F(5) < F(2)\).
+    why: The later value is the smaller one.
+  answer:
+  - type: paragraph
+    text: 4. It is negative
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A block of ice loses mass at \(3t^{2} + 2\) grams per hour. It weighs 200 grams at \(t = 1\). What does it weigh at \(t = 3\)?
+  - type: paragraph
+    text: 1. 170 grams
+  - type: paragraph
+    text: 2. 230 grams
+  - type: paragraph
+    text: 3. 30 grams
+  - type: paragraph
+    text: 4. 167 grams
+  steps:
+  - do:
+    - type: paragraph
+      text: The mass lost is \(\left[t^{3} + 2t\right]_{1}^{3} = 33 - 3 = 30\) grams.
+    why: Integrate from the time of the known mass, which is 1 and not 0.
+  - do:
+    - type: paragraph
+      text: \(200 - 30 = 170\).
+    why: The rate is a loss, so the change is taken away.
+  answer:
+  - type: paragraph
+    text: 1. 170 grams
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{\pi} \left|\cos x\right|\,dx\)?
+  - type: paragraph
+    text: 1. \(0\)
+  - type: paragraph
+    text: 2. \(1\)
+  - type: paragraph
+    text: 3. \(2\)
+  - type: paragraph
+    text: 4. \(\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\cos x\) changes sign at \(\frac{\pi}{2}\), so split there.
+    why: One antiderivative of \(\cos x\) does not serve for its absolute value.
+  - do:
+    - type: paragraph
+      text: Each half is 1, so the integral is 2.
+    why: \(\sin \pi - \sin 0 = 0\) would let the halves cancel.
+  answer:
+  - type: paragraph
+    text: 3. \(2\)
