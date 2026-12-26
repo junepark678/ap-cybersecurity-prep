@@ -409,7 +409,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: A zero in a bottom never gives an asymptote.
+          text: A zero in a bottom never gives a vertical asymptote on its own.
         feedback: It often does, when the function grows without bound.
       - id: d
         correct: false

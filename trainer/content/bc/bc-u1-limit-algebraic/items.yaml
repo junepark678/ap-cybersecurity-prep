@@ -145,7 +145,7 @@ items:
         trap: zero-over-zero
         content:
         - type: paragraph
-          text: They are the same function, since \(x - 3\) cancels.
+          text: They are one and the same function at every \(x\), since the factor \(x - 3\) cancels in the quotient.
         feedback: \(f(3)\) does not exist and \(g(3) = 6\), so the functions differ.
       - id: c
         correct: false
@@ -340,7 +340,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: A product with a factor that goes to 0 has no limit.
+          text: A product with one factor that goes to 0 and one that grows without bound never has a limit.
         feedback: \(x \cdot x\) goes to 0, for example.
       - id: c
         correct: false

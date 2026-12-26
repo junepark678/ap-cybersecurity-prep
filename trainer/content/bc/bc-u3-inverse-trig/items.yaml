@@ -186,7 +186,7 @@ items:
         trap: wrong-rule
         content:
         - type: paragraph
-          text: A square root is always positive, so \(\cos y\) is too.
+          text: A square root is always positive, so \(\cos y\) is positive whatever values \(y\) is allowed to take.
         feedback: \(\cos^{2} y = 1 - x^{2}\) allows both signs.
       - id: b
         correct: true
@@ -322,7 +322,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The slope is 0 far to the right.
+          text: The slope is 0 far to the right, and it is also 0 far to the left.
         feedback: It only approaches 0.
       - id: b
         correct: false
@@ -418,8 +418,8 @@ items:
         trap: half-squared
         content:
         - type: paragraph
-          text: \(\frac{e^{x}}{1 + e^{x^{2}}}\)
-        feedback: \((e^{x})^{2} = e^{2x}\).
+          text: \(\frac{1}{1 + e^{x^{2}}}\)
+        feedback: The inner derivative is missing, and \((e^{x})^{2} = e^{2x}\).
       - id: d
         correct: false
         trap: wrong-rule
@@ -455,7 +455,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Both functions are constant.
+          text: Each of the two functions is itself constant on the whole interval.
         feedback: Neither is.
       - id: b
         correct: false

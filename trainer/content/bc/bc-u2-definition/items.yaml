@@ -246,7 +246,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The limit of a quotient never allows substitution.
+          text: The limit of a quotient never allows substitution, whatever the values of its parts.
         feedback: It does when the bottom is not 0.
       - id: c
         correct: false
@@ -384,7 +384,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Because \(f'(a)\) is 0 whenever \(h\) is squared.
+          text: Because \(f'(a)\) is automatically 0 whenever the step \(h\) is squared in the quotient.
         feedback: The derivative of \(f\) does not depend on the limit used.
       - id: d
         correct: false

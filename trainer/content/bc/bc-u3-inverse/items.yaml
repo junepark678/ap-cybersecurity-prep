@@ -221,7 +221,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The reflection turns the sign of every slope.
+          text: The reflection turns the sign of every slope, and then the size is turned over.
         feedback: That is a reflection in an axis.
       - id: b
         correct: true
@@ -427,7 +427,7 @@ items:
         trap: missing-rule
         content:
         - type: paragraph
-          text: \(g(y) = \frac{1}{f(y)}\), which decreases.
+          text: \(g(y) = \frac{1}{f(y)}\), and the reciprocal of a decreasing function decreases.
         feedback: The inverse is not the reciprocal.
       - id: b
         correct: true

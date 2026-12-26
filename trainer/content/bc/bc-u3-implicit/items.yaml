@@ -221,7 +221,7 @@ items:
         trap: chain-factor
         content:
         - type: paragraph
-          text: Because every term gets this factor.
+          text: Because every term of the equation gets this factor when differentiated.
         feedback: \(x^{2}\) does not.
       - id: b
         correct: true
@@ -506,7 +506,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: The curve has no points near \((0, 0)\).
+          text: The curve has no points anywhere near \((0, 0)\), so there is no slope to find.
         feedback: It has two branches there.
       - id: b
         correct: false

@@ -491,7 +491,7 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Because the top has no derivative.
+        text: Because the top swings forever, so it has no derivative that the rule could use.
       feedback: \(\cos x\) is differentiable.
     - id: b
       correct: true

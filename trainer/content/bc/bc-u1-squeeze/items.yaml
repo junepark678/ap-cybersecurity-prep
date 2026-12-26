@@ -420,8 +420,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(\lim_{x \to 1} f(x) = 0\)
-        feedback: 0 is the bound, not the value of \(f\).
+          text: \(\lim_{x \to 3} f(x) = 0\)
+        feedback: 0 is the bound, and 3 is not the point.
     explanation:
     - type: paragraph
       text: \(3 - g(x) \le f(x) \le 3 + g(x)\), and \(g(x) \to 0\) at 1.
@@ -510,7 +510,7 @@ items:
         trap: oscillation-misjudged
         content:
         - type: paragraph
-          text: It does not exist.
+          text: It is \(-1\).
         feedback: The swinging is squeezed by the factor \(x\).
       - id: c
         correct: true

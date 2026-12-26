@@ -157,7 +157,7 @@ items:
         trap: numbers-before-rates
         content:
         - type: paragraph
-          text: Because the numbers make the derivative harder.
+          text: Because putting numbers in first would make the derivative much harder to work out.
         feedback: They would make it easier and wrong.
       - id: c
         correct: false
@@ -378,7 +378,7 @@ items:
         trap: rate-factor-missing
         content:
         - type: paragraph
-          text: The volume grows ever more slowly.
+          text: The volume of water in the cone grows ever more slowly, since there is less room left.
         feedback: The volume grows at the constant rate.
       - id: d
         correct: true

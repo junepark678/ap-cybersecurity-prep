@@ -348,7 +348,7 @@ items:
       trap: tangent-or-normal
       content:
       - type: paragraph
-        text: A tangent line only has to meet the curve once.
+        text: A tangent line only has to meet the curve exactly once, and this line does that.
       feedback: Meeting once is not the test.
     - id: c
       correct: false
@@ -494,7 +494,7 @@ items:
       trap: value-or-intercept
       content:
       - type: paragraph
-        text: A tangent line must pass through the origin.
+        text: A tangent line must pass through the origin, which this line does not do at all.
       feedback: Tangent lines need not.
     - id: d
       correct: false

@@ -418,7 +418,7 @@ items:
         trap: rule-twice
         content:
         - type: paragraph
-          text: 'Nothing: the formula is right for every \(f\).'
+          text: 'Nothing is missing: the formula holds for every \(f\) that can be differentiated twice.'
         feedback: 'Try \(f(x) = x\): \((x^{2})'''' = 2\).'
       - id: d
         correct: false

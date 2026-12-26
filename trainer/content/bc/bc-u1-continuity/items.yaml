@@ -189,7 +189,7 @@ items:
         trap: value-not-compared
         content:
         - type: paragraph
-          text: A function with a value at 0 is continuous at 0.
+          text: Every function that has a value at an endpoint of its domain is continuous at that endpoint.
         feedback: A value can stand apart from the graph.
       - id: c
         correct: false
@@ -402,8 +402,8 @@ items:
         trap: match-values
         content:
         - type: paragraph
-          text: Both pieces have slope 2 at 1.
-        feedback: Equal slopes say nothing about whether the pieces meet.
+          text: Both one-sided slopes at 1 are 2, and both pieces are polynomials.
+        feedback: Slopes say nothing about whether the pieces meet.
       - id: d
         correct: false
         trap: value-not-compared

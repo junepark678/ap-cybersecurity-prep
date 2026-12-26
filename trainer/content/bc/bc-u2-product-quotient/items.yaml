@@ -211,7 +211,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Only one of the two functions changes at a time.
+          text: Only one of the two functions changes at a time, so the two effects are found separately.
         feedback: Both change together.
     explanation:
     - type: paragraph
@@ -374,7 +374,7 @@ items:
         trap: quotient-order
         content:
         - type: paragraph
-          text: \(f\) increases and \(g\) decreases, so \(f g' - f' g\) is positive.
+          text: \(f\) increases and \(g\) decreases, so the top \(f g' - f' g\) of the rule is positive here.
         feedback: The order in the numerator is \(f' g - f g'\), and this one is negative.
       - id: d
         correct: false

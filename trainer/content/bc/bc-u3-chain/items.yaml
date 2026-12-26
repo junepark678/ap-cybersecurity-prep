@@ -143,7 +143,7 @@ items:
         trap: inner-dropped
         content:
         - type: paragraph
-          text: Because the 3 is a constant multiple of \(f\).
+          text: Because the 3 is a constant multiple of \(f\), which can be taken out in front of the derivative.
         feedback: The 3 is inside \(f\), not in front.
       - id: b
         correct: true
@@ -346,8 +346,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(3x \cdot 2^{3x - 1}\)
-        feedback: The power rule needs the variable in the base.
+          text: \(3x \cdot 2^{3x - 1} \ln 2\)
+        feedback: The power rule does not apply to a variable exponent.
       - id: d
         correct: false
         content:
@@ -402,7 +402,7 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: Because \(f(g(x))\) is constant.
+          text: Because \(f(g(x))\) is then constant near 2, and a constant has the derivative 0.
         feedback: A zero derivative at one point is not a constant function.
     explanation:
     - type: paragraph
@@ -657,11 +657,11 @@ items:
         feedback: \(f'\) is taken at \(\sqrt{x}\), so \(g\) at \(x\).
       - id: b
         correct: false
-        trap: inner-dropped
+        trap: outer-at-x
         content:
         - type: paragraph
-          text: \(g(\sqrt{x})\)
-        feedback: Here \((\sqrt{x})^{2} = x\), and the inner derivative is missing.
+          text: \(\frac{g(x^{2})}{\sqrt{x}}\)
+        feedback: \(f'\) is taken at \(\sqrt{x}\), and \(\sqrt{x}\) has a 2 below in its derivative.
       - id: c
         correct: true
         content:
