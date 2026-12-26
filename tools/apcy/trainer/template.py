@@ -423,8 +423,9 @@ def _file_digest(stamp: tuple) -> str:
 
 
 def _drawings(program: str) -> list[Path]:
-    """The drawings and drawing specs of a program's content, which its templates read back to
-    prove their keys."""
+    """The drawings and drawing specs of a program's content. Today only the machine checks of the
+    written items read them back, and those are never kept; a template's proof that reads one
+    finds it in its name."""
     folder = ROOT / "trainer/content" / program.replace("_", "-")
     return sorted(folder.glob("*/figures/*"))
 
