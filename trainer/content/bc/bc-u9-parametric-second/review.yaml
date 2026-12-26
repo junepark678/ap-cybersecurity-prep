@@ -1,0 +1,85 @@
+schema_version: 1
+skill: bc-u9-parametric-second
+reviews:
+- item: bc-u9-parametric-second-t1h-006
+  rev: 1
+  hash: b79236c07ed5e7bdb1e84beb17716525853f5e4965030b03fb94620ab2e6a30f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; d²y/dx² = (44-4t)/e^t, positive exactly when t < 11; no wording issue.'
+  ruling: null
+- item: bc-u9-parametric-second-t1m-015
+  rev: 1
+  hash: 3b4a5ab6ce4ac842af85364ed09ada20b4140576c1f75f114d41b950d3e4fed2
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; dy/dx = 4e^(3t), then divide its t derivative by dx/dt = e^t to get 12e^(2t).'
+  ruling: null
+- item: bc-u9-parametric-second-t2h-032
+  rev: 1
+  hash: cbc7a0506e5961b40fc7e028ad5854c79d7b542e0a7733b04293d45e7ab1f810
+  author: sonnet-5.6
+  solver: luna
+  given: 1/6
+  agrees: true
+  note: 'level: hard; horizontal tangent means t=-1, then differentiating the slope and dividing by x''
+    gives d²y/dx² = 1/6.'
+  ruling: null
+- item: bc-u9-parametric-second-t2e-019
+  rev: 1
+  hash: caaecb57f0c21a795eb20c44306b93ddc933e2fac46d7492d5464a453c7c6488
+  author: sonnet-5.6
+  solver: luna
+  given: 46/25
+  agrees: true
+  note: 'level: medium; d²y/dx² = (18t - 8)/25, evaluated at 3.'
+  ruling: null
+- item: bc-u9-parametric-second-t2e-039
+  rev: 1
+  hash: d80d036c8c969e2f2a023b0a59cf9aba5f78e182d346e0e3f94a3e9d61629112
+  author: sonnet-5.6
+  solver: luna
+  given: 3/2
+  agrees: true
+  note: 'level: medium; differentiate dy/dx = (-3t^2 - 12t)/2 with respect to t and divide by 2.'
+  ruling: null
+- item: bc-u9-parametric-second-t2h-023
+  rev: 1
+  hash: e1dc3fc5415c141e7f1135bef4e31f2f8a8c8566f9ff98ae6399cb96a89daf98
+  author: sonnet-5.6
+  solver: luna
+  given: '1'
+  agrees: true
+  note: 'level: medium; x = 4 gives t = 1, then (d/dt)(dy/dx)/(dx/dt) = 6/6.'
+  ruling: null
+- item: bc-u9-parametric-second-t2h-038
+  rev: 1
+  hash: 0a3c0f6873cce2de0f7255d08bcc5df97e6ac6476e6ceac6ff176ce7181d0b31
+  author: sonnet-5.6
+  solver: luna
+  given: '-1'
+  agrees: true
+  note: 'level: medium; x = -2 gives t = -1, then (8t + 4)/(3t^2 + 1) = -1.'
+  ruling: null
+- item: bc-u9-parametric-second-t2m-020
+  rev: 1
+  hash: 11718e206ceea6fb1a45b1ded0b51d72dcb779888826ab2e7e791f4d138333b8
+  author: sonnet-5.6
+  solver: luna
+  given: 11/27
+  agrees: true
+  note: 'level: medium; use (y-double-prime x-prime - y-prime x-double-prime)/(x-prime)^3 at t = 3.'
+  ruling: null
+- item: bc-u9-parametric-second-t2m-039
+  rev: 1
+  hash: 9cb3958503d98d561f356487df252a5f94473612312a4ec5705b878930ff8cc1
+  author: sonnet-5.6
+  solver: luna
+  given: -13/4
+  agrees: true
+  note: 'level: medium; apply the parametric second derivative formula at t = -1.'
+  ruling: null

@@ -1,0 +1,122 @@
+schema_version: 1
+skill: bc-u9-parametric-derivative
+reviews:
+- item: bc-u9-parametric-derivative-t1e-038
+  rev: 1
+  hash: b8ce8529566a6e57d8409c29588204f9f4a8dafef02c6afba609c1e5c39cd0a4
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; dy/dx = (dy/dt)/(dx/dt) = 7e^(7t)/(2t-7); denominator is nonzero on the curve''s
+    regular points.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t1m-036
+  rev: 1
+  hash: 84953768eb5ae466dbe1c0e9c54b3f8f6da1017e3939c117193fb8bfe1a66e61
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; at t=1 the point is (-4,-4) and slope is 2/3, giving the C tangent line.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t1m-037
+  rev: 1
+  hash: 7b26094c7aae2bbee438cf72602834f0ffbd5d6df0482a5e34bfe39a55fb65a0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; at t=-1 the point is (5,1) and slope is -1/6, giving the B tangent line.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2e-011
+  rev: 1
+  hash: f2725779d8daa8ff73b6948a55f4333611b450fc04a07674f0a61e876630da32
+  author: sonnet-5.6
+  solver: luna
+  given: 10/9
+  agrees: true
+  note: 'level: easy; evaluate dy/dt = 10 and dx/dt = 9 at t = 2.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2e-034
+  rev: 1
+  hash: 9bda1467f9640db7e31606560c8e5a99c2124e013950acc245b0f021c59b5bd9
+  author: sonnet-5.6
+  solver: luna
+  given: -8/3
+  agrees: true
+  note: 'level: easy; evaluate dy/dt = 32 and dx/dt = -12 at t = -3.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2h-003
+  rev: 1
+  hash: 60482c5ecf5833a15f30f4c3cad93f51404df1801a0497875650a912181554ad
+  author: sonnet-5.6
+  solver: luna
+  given: '4'
+  agrees: true
+  note: 'level: hard; cancel the common t factor where defined, then solve t - 4 = 0; at t = 0 the quotient
+    is undefined.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2h-020
+  rev: 1
+  hash: 4a53affa80198d5a3374eb8e84c8b286ac76b07d60c7032f09b14a1e5afae540
+  author: sonnet-5.6
+  solver: luna
+  given: '6'
+  agrees: true
+  note: 'level: medium; set (3t^2 - 96)/(2t) = 1 and keep the positive root.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2h-017
+  rev: 1
+  hash: 5b43c69d91f00e49d62c48fc095d6b1e73ef0ca8e8f4c41d0f0e595effb8be1b
+  author: sonnet-5.6
+  solver: luna
+  given: '2'
+  agrees: true
+  note: 'level: medium; set (3t^2 - 28)/(2t) = -4 and keep the positive root.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2m-013
+  rev: 1
+  hash: b8d3675eb5fb576058a7f61cf502255b7e937b481e3bd5296da8e643835e8b3f
+  author: sonnet-5.6
+  solver: luna
+  given: '7'
+  agrees: true
+  note: 'level: medium; slope is 1 at t = 4, so the line through (-1, 6) has intercept 7.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2m-006
+  rev: 1
+  hash: 774a8ede89fb460399471641d5340ca21d09e39e9df5a516e1f81e1260699605
+  author: sonnet-5.6
+  solver: luna
+  given: 12/31
+  agrees: true
+  note: 'level: medium; the point occurs at t = 3, where dy/dx = 12/31.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2m-040
+  rev: 1
+  hash: b7eed7a473aab929ae18ef870d8dfd53841d17a2f085d6aa99afea594dd95086
+  author: sonnet-5.6
+  solver: luna
+  given: -1/19
+  agrees: true
+  note: 'level: medium; the point occurs at t = 2, where dy/dx = -1/19.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2m-028
+  rev: 1
+  hash: 560d9331de59c4b381ca25157cf1fe25ce61e3296c2759fd090e1711fe6d3b3b
+  author: sonnet-5.6
+  solver: luna
+  given: -2/7
+  agrees: true
+  note: 'level: medium; the point occurs at t = -3, where dy/dx = -8/28.'
+  ruling: null
+- item: bc-u9-parametric-derivative-t2m-009
+  rev: 1
+  hash: 15698125f65ef9b81b20231e0b6661587e6d4eb73e291dc5279c4c2712635eaa
+  author: sonnet-5.6
+  solver: luna
+  given: 5/7
+  agrees: true
+  note: 'level: medium; the point occurs at t = -1, where dy/dx = 5/7.'
+  ruling: null
