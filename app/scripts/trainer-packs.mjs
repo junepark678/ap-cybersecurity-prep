@@ -75,8 +75,11 @@ export async function readBank(root, { complete = false, programs = RELEASE_PROG
     if (!bytes) throw new Error(`Trainer bank: ${name} is missing`);
     if (createHash('sha256').update(bytes).digest('hex') !== entry.hash)
       throw new Error(`Trainer bank: ${name} does not have the hash in the index`);
-    if (registered(name, bytes, `trainer/pack/${entry.id}`, validateTrainerPackShape).id !== entry.id)
-      throw new Error(`Trainer bank: ${name} holds another pack`);
+    const pack = registered(name, bytes, `trainer/pack/${entry.id}`, validateTrainerPackShape);
+    if (pack.id !== entry.id) throw new Error(`Trainer bank: ${name} holds another pack`);
+    // The app asks for a pack by its skill, and adds the dropped questions of that skill to it (src/trainer/packs.ts).
+    if (entry.skills.length !== 1 || entry.skills[0] !== entry.id || [...pack.items, ...pack.sheets].some(({ skill }) => skill !== entry.id))
+      throw new Error(`Trainer bank: pack ${entry.id} must hold the skill ${entry.id} and no other`);
     listed.add(name);
   }
   for (const name of files.keys()) {
