@@ -752,3 +752,70 @@ items:
   check:
     kind: machine
     hook: bc.u8_net_change:s17
+- id: bc-u8-net-change-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 140
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - Hours
+    - Cars that enter
+    - Cars that leave
+    rows:
+    - - \([0, 2]\)
+      - '80'
+      - '30'
+    - - \([2, 4]\)
+      - '20'
+      - '75'
+    - - \([4, 7]\)
+      - '90'
+      - '60'
+    - - \([7, 9]\)
+      - '15'
+      - '55'
+  - type: paragraph
+    text: Cars enter and leave a parking garage, with \(t\) in hours. The rate of entering is greater than the rate of leaving for \(0 < t < 2\) and \(4 < t < 7\), and less for \(2 < t < 4\) and \(7 < t < 9\). Which is a complete reason that the garage holds the most cars at \(t = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: end-or-turn
+      content:
+      - type: paragraph
+        text: At \(t = 2\) the rate of entering less the rate of leaving changes from positive to negative, so the number of cars stops rising there.
+      feedback: True, and it gives a relative maximum. There is another at \(t = 7\).
+    - id: b
+      correct: false
+      trap: end-or-turn
+      content:
+      - type: paragraph
+        text: From \(t = 0\) to \(t = 2\) more cars enter than leave, and from \(t = 2\) to \(t = 4\) more cars leave than enter.
+      feedback: True, and it says nothing about the gain from 4 to 7.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: From \(t = 0\) to \(t = 2\) the number of cars grows by more than it grows from \(t = 4\) to \(t = 7\).
+      feedback: True, and two gains do not compare the two numbers. The loss between them counts too.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The number rises up to \(t = 2\), and from \(t = 2\) to \(t = 7\), where it peaks again, more cars leave than enter.
+      feedback: It compares the number at 2 with the start and with the only other peak. After 7 it falls.
+  explanation:
+  - type: paragraph
+    text: The candidates are \(t = 0\), 2, 7 and 9. The number rises from 0 to 2 and falls from 7 to 9. From 2 to 7 it changes by \(-55 + 30 = -25\), so it is greatest at \(t = 2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

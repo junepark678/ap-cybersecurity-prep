@@ -356,31 +356,33 @@ items:
   stem:
   - type: figure
     src: figures/wave.svg
-    sha256: 660738e01ed238b0ae472a22ee1e60a3eee31f8755a8fcc32f6c6ab9dc1327c2
+    sha256: 516950e796734940fe63d9d5fc13c5520ecab3c199f921b6ac8a4de6774e4639
     alt: A cosine-shaped graph that falls from a high point to a low point and rises again.
-    long_description: The graph of f starts at (0, 6), falls to its lowest point (3, 2) and rises to (6, 6), in the shape of one full period of a cosine curve.
+    long_description: The graph of f starts at (0, 7), falls to its lowest point (3, 3) and rises to (6, 7), in the shape of one full period of a cosine curve.
     caption: The graph of f.
   - type: paragraph
     text: The graph of \(f\) is shown for \(0 \le x \le 6\). It is one full period of a cosine curve. What is the average value of \(f\) on \([0, 6]\)?
   answer:
     kind: numeric
     accept:
-    - '4'
+    - '5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '6'
+    - value: '7'
       trap: other-average
-      feedback: This is the mean of the two end values. The graph spends part of the interval well below them.
-    - value: '24'
+      feedback: This is the mean of the two end values. The graph spends most of the interval below them.
+    - value: '30'
       trap: divide-by-length
       feedback: This is \(\int_{0}^{6} f(x)\,dx\). Divide by the length of the interval, 6.
     - value: '2'
       feedback: This is how far the graph goes above and below its middle level, not the level itself.
+    - value: '4'
+      feedback: This is how far the graph falls from its highest to its lowest point, not the level it swings about.
   explanation:
   - type: paragraph
-    text: Over a full period the parts of a cosine curve above its middle line \(y = 4\) and below it have equal area, so the average is 4.
+    text: Over a full period the parts of a cosine curve above its middle line \(y = 5\) and below it have equal area, so the average is 5.
   origin:
     kind: authored
     author: sonnet-5.6

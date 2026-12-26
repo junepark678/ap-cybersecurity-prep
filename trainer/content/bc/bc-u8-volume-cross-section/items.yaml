@@ -561,7 +561,7 @@ items:
     hook: bc.u8_volume_cross_section:s13
 - id: bc-u8-volume-cross-section-s14
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 150
   tags:
     lo: []

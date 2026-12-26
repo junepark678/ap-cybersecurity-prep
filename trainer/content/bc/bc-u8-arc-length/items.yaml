@@ -524,7 +524,7 @@ items:
     hook: bc.u8_arc_length:s11
 - id: bc-u8-arc-length-s12
   rev: 1
-  difficulty: medium
+  difficulty: hard
   est_seconds: 100
   tags:
     lo: []
@@ -720,7 +720,7 @@ items:
     kind: blind
 - id: bc-u8-arc-length-s16
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 80
   tags:
     lo: []

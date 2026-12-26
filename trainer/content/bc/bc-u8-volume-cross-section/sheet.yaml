@@ -144,24 +144,24 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: The base of a solid is the region under \(y = \sqrt{x}\) for \(0 \le x \le 4\), and its cross sections perpendicular to the \(x\)-axis are squares. For which \(h\) does the plane \(x = h\) cut the solid into two parts of equal volume?
+    text: Two solids stand along \(0 \le x \le 6\). At each \(x\), the cross section of the first is a square of side \(s(x)\), and that of the second is a rectangle \(2s(x)\) wide and \(\frac{s(x)}{2}\) high. Here \(s\) is continuous and positive. Which is true of their volumes?
   - type: paragraph
-    text: 1. \(2\)
+    text: 1. The second is larger, since its base is twice as wide.
   - type: paragraph
-    text: 2. \(2\sqrt{2}\)
+    text: 2. The two volumes are equal.
   - type: paragraph
-    text: 3. \(4^{\frac{2}{3}}\)
+    text: 3. The first is larger, since it is twice as high.
   - type: paragraph
-    text: 4. \(1\)
+    text: 4. Which is larger depends on the function \(s\).
   steps:
   - do:
     - type: paragraph
-      text: The section at \(x\) has area \(x\), so the volume up to \(h\) is \(\frac{h^{2}}{2}\), and the whole is 8.
-    why: Halve the volume, not the length. Choice 1 is half way along the base.
+      text: At each \(x\) the areas are \(s(x)^{2}\) and \(2s(x) \cdot \frac{s(x)}{2} = s(x)^{2}\).
+    why: A volume adds up areas of cross sections, so compare the areas. Choice 1 compares widths only, and choice 3 heights only.
   - do:
     - type: paragraph
-      text: \(\frac{h^{2}}{2} = 4\) gives \(h = 2\sqrt{2}\).
-    why: Choice 3 halves the area of the base. Choice 4 is where the side is half its greatest length.
+      text: Both volumes are \(\int_{0}^{6} s(x)^{2}\,dx\).
+    why: 'Equal areas at every \(x\) give equal volumes, with no integral to work out. Choice 4 is wrong: the common value depends on \(s\), but the equality does not.'
   answer:
   - type: paragraph
-    text: 'Choice 2: \(2\sqrt{2}\).'
+    text: 'Choice 2: The two volumes are equal.'

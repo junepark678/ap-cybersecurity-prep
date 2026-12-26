@@ -8,16 +8,16 @@ window:
   - 6
   y:
   - 0
-  - 7
+  - '7.5'
 grid:
   step: 1
 curves:
 - id: f
-  expr: 4+2*cos(pi*x/3)
+  expr: 5+2*cos(pi*x/3)
   domain:
   - 0
   - 6
   label:
     text: y = f(x)
     x: '2.2'
-    y: '5.3'
+    y: '6.2'

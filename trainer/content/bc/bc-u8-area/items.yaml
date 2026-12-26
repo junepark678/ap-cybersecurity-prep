@@ -135,7 +135,7 @@ items:
     kind: machine
     hook: bc.u8_area:s03
 - id: bc-u8-area-s04
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags:
@@ -144,41 +144,41 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Which integral gives the area of the region enclosed by the graph of \(x = y^{2}\) and the line \(x = 4\)?
+    text: Which integral gives the area of the region enclosed by the graph of \(x = y^{2} - 2y\) and the line \(x = 8\)?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: true
+      correct: false
+      trap: wrong-variable
       content:
       - type: paragraph
-        text: \(\int_{-2}^{2} \left(4 - y^{2}\right)\,dy\)
-      feedback: In \(y\), the line is on the right and the curve on the left, from \(y = -2\) to \(y = 2\).
+        text: \(\int_{-1}^{8} \left(8 + 2y - y^{2}\right)\,dy\)
+      feedback: The region reaches from \(x = -1\) to \(x = 8\), but the integral is in \(y\), so its limits are values of \(y\).
     - id: b
       correct: false
       trap: wrong-region
       content:
       - type: paragraph
-        text: \(\int_{0}^{4} \sqrt{x}\,dx\)
-      feedback: This is only the half above the \(x\)-axis.
+        text: \(\int_{0}^{4} \left(8 + 2y - y^{2}\right)\,dy\)
+      feedback: This is only the part above the \(x\)-axis. The parabola meets \(x = 8\) at \(y = -2\) and at \(y = 4\).
     - id: c
-      correct: false
-      trap: wrong-variable
+      correct: true
       content:
       - type: paragraph
-        text: \(\int_{0}^{4} \left(4 - y^{2}\right)\,dy\)
-      feedback: These limits are values of \(x\). The integral is in \(y\).
+        text: \(\int_{-2}^{4} \left(8 + 2y - y^{2}\right)\,dy\)
+      feedback: Each level strip runs from the parabola to the line, \(8 - (y^{2} - 2y)\) long, for \(-2 \le y \le 4\).
     - id: d
       correct: false
       trap: curves-swapped
       content:
       - type: paragraph
-        text: \(\int_{-2}^{2} \left(y^{2} - 4\right)\,dy\)
+        text: \(\int_{-2}^{4} \left(y^{2} - 2y - 8\right)\,dy\)
       feedback: This takes the right graph from the left one and is negative.
   explanation:
   - type: paragraph
-    text: The curve and the line meet where \(y^{2} = 4\). Each horizontal strip runs from \(x = y^{2}\) to \(x = 4\).
+    text: The graphs meet where \(y^{2} - 2y = 8\), at \(y = -2\) and \(y = 4\). Each horizontal strip runs from the parabola on the left to the line on the right.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -568,7 +568,7 @@ items:
     hook: bc.u8_area:s13
 - id: bc-u8-area-s14
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 100
   tags:
     lo: []

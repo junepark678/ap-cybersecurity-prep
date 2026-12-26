@@ -390,9 +390,9 @@ items:
   stem:
   - type: figure
     src: figures/halves.svg
-    sha256: 3dd8a17773a3993423d7a3c6c0161aabb25d43e2128052d39b5c8559b76467e6
-    alt: A velocity graph made of line segments, level at first, then below the axis, then rising.
-    long_description: The graph of v is drawn through the points (0, 3), (4, 3), (5, -5), (7, -5) and (8, 5), with straight segments.
+    sha256: 9fd73911b0feb0c257a0c7adc4582fa8b5383259304dfd18d6ea9cb327955c2f
+    alt: A velocity graph made of line segments, level at first, then below the axis, then above it.
+    long_description: The graph of v is drawn through the points (0, 2), (3, 2), (4, 0), (5, -5), (6, 0), (7, 5) and (8, 5), with straight segments.
     caption: The velocity v(t). The horizontal axis shows the time t.
   - type: paragraph
     text: A particle moves along a line with the velocity \(v(t)\) shown for \(0 \le t \le 8\). In which half of the time does it travel farther?
@@ -406,19 +406,19 @@ items:
       content:
       - type: paragraph
         text: From \(t = 0\) to \(t = 4\).
-      feedback: From 4 to 8 the position changes by only \(-11\), but the particle goes on, back and on again, about 14.6 in all against 12.
+      feedback: From 4 to 8 the position changes by only \(\frac{5}{2}\), but the particle goes back 5 and then on \(\frac{15}{2}\), \(\frac{25}{2}\) in all against 7.
     - id: b
       correct: true
       content:
       - type: paragraph
         text: From \(t = 4\) to \(t = 8\).
-      feedback: Counting every area as positive gives about 14.6, against 12 in the first half.
+      feedback: Counting every area as positive gives \(\frac{25}{2}\), against 7 in the first half.
     - id: c
       correct: false
       content:
       - type: paragraph
         text: It travels the same distance in each half.
-      feedback: 'The areas between the graph and the axis differ: 12 and about 14.6.'
+      feedback: 'The areas between the graph and the axis differ: 7 and \(\frac{25}{2}\).'
     - id: d
       correct: false
       content:
@@ -427,7 +427,7 @@ items:
       feedback: Distance comes from the velocity alone.
   explanation:
   - type: paragraph
-    text: The distance is the area between the graph and the \(t\)-axis. It is 12 from 0 to 4 and \(\frac{117}{8}\) from 4 to 8.
+    text: The distance is the area between the graph and the \(t\)-axis. It is 7 from 0 to 4 and \(\frac{25}{2}\) from 4 to 8.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -549,8 +549,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Its average velocity from 0 to 5 is negative, so at some time it must have crossed back over 0.
-      feedback: That says it ends to the left of 0, and nothing about having been to the right.
+        text: Its average velocity from 0 to 5 is negative, so it ends to the left of where it started.
+      feedback: True, and a particle that only ever goes left ends there too. It does not show that this one passes 0 again.
     - id: d
       correct: true
       content:
@@ -689,3 +689,56 @@ items:
   check:
     kind: machine
     hook: bc.u8_motion_integral:s16
+- id: bc-u8-motion-integral-s17
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/peaks.svg
+    sha256: 0ea1694d5c33a2fd7e4502de63b6234b8a1b564029543fb29393a79c1439513d
+    alt: A velocity graph that is above the axis, then below it, then above it and then below it.
+    long_description: The graph of v is drawn through the points (0, 2), (1, 2), (2, 0), (3, -2), (4, 0), (5, 2), (6, 2), (7, 0), (8, -2) and (9, -2), with straight segments.
+    caption: The velocity v(t). The horizontal axis shows the time t.
+  - type: paragraph
+    text: A particle moves along the \(x\)-axis with the velocity \(v(t)\) shown for \(0 \le t \le 9\). Which is a complete reason that it is farthest to the right at \(t = 7\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \(v\) changes from positive to negative at \(t = 7\), so the position stops rising there and falls for all the rest of the time shown.
+      feedback: True, and it gives a relative maximum. The position also has one at \(t = 2\).
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The area between the graph and the axis from \(t = 4\) to \(t = 7\) is larger than the area between them from \(t = 0\) to \(t = 2\).
+      feedback: True, and between these two times the particle moves back. The area below the axis from 2 to 4 has to be counted.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: From \(t = 0\) to \(t = 7\) there is more area above the axis than below it, and \(v < 0\) after \(t = 7\).
+      feedback: True, and it puts \(t = 7\) ahead of the start and of all later times, but not of \(t = 2\).
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(v > 0\) before \(t = 2\), \(v < 0\) after \(t = 7\), and from 2 to 7 there is more area above the axis than below it.
+      feedback: The only places where the position can be greatest are 0, 2, 7 and 9, and all are compared.
+  explanation:
+  - type: paragraph
+    text: The position rises up to \(t = 2\) and falls after \(t = 7\), so the candidates are 2 and 7. From 2 to 7 it changes by \(-2 + 4 = 2\), so it is greatest at \(t = 7\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
