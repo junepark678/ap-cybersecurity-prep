@@ -109,7 +109,14 @@ async function readSchema(name) {
 /** `wanted` narrows the exports by name: the Trainer-only build takes its own validators, without the exam's (#526). */
 export async function generateValidators(wanted = () => true) {
   const schemas = await Promise.all((await schemaFiles()).map(readSchema));
-  const ajv = new Ajv2020({ schemas, allErrors: true, strict: true, code: { source: true, esm: true } });
+  // Two choices keep the shipped code small; neither changes what is accepted or which errors are reported. A referenced
+  // schema is one function that its users call (`inlineRefs`). And no `unevaluated*` keyword is in use, so the bookkeeping
+  // for them is left out: Ajv2020 turns it on itself, hence after the constructor. It also hangs a property on every
+  // validator, which kept a bundler from dropping the ones nothing calls.
+  if (schemas.some(schema => /"unevaluated(Properties|Items)"/.test(JSON.stringify(schema))))
+    throw new Error('A schema uses unevaluatedProperties or unevaluatedItems: turn `unevaluated` back on in gen.mjs.');
+  const ajv = new Ajv2020({ schemas, allErrors: true, strict: true, inlineRefs: false, code: { source: true, esm: true } });
+  ajv.opts.unevaluated = false;
   const exports = {};
   for (const [exportName, file] of Object.entries(ENTRY_POINTS)) {
     if (wanted(exportName)) exports[exportName] = (await readSchema(file)).$id;
