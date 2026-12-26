@@ -30,7 +30,7 @@ The `i` and `c` skills and `e-01`; not `s-01`, `s-02` or `e-02`.
 
 ## `i-01` Central ideas and details
 
-**Stems:** "Which choice best states the main idea of the text?" or "According to the text, ...?" One passage.
+**Stems:** "What is the main idea of the text?" or "According to the text, ...?" One passage.
 
 > To cut leftover bread, a bakery stopped baking everything at dawn and held some dough for an afternoon batch. Waste fell, as intended. Afternoon sales also rose: people walking home caught the smell and bought loaves they had not planned on.
 
@@ -45,7 +45,7 @@ The `i` and `c` skills and `e-01`; not `s-01`, `s-02` or `e-02`.
 
 ## `i-02` Inferences
 
-**Stem:** "Which choice most logically completes the text?" The passage builds an argument and stops at a blank after "therefore" or "suggests that".
+**Stem:** "Which ending follows most logically from the rest of the text?" The passage builds an argument and stops at a blank after "therefore" or "suggests that".
 
 The key must follow from the text and must not be stated in it. If you can underline one sentence that says it, it is not an inference.
 
@@ -62,7 +62,7 @@ The key must follow from the text and must not be stated in it. If you can under
 
 ## `i-03` Command of evidence
 
-**Stems:** "Which finding, if true, would most directly support the claim?" (or "weaken"); "Which quotation from the text best illustrates the claim?"; "Which choice most effectively uses data from the table to complete the statement?" A table is a `table` block after the paragraph.
+**Stems:** "Which finding, if true, would do the most to support the claim?" (or "weaken"); "Which quotation from the story best supports the claim?"; "Which use of the data in the table best supports the claim?"; "Which ending do the data in the table support best?" A table is a `table` block after the paragraph.
 
 > A student proposes that robins in her town start singing earlier on busy streets to get ahead of traffic noise, not because brighter streetlights wake them.
 
@@ -85,7 +85,7 @@ For "The data bear the claim out: ______" the key is "busier Mill Street began 4
 
 ## `c-01` Words in context
 
-**Stems:** "Which choice best completes the text?" or "As used in the text, what does the word “x” most nearly mean?" About two completions for each meaning item. In meaning items at least two options are real senses of the word, and no wrong sense may give an equally sensible sentence. In one meaning item of five the everyday sense is the key.
+**Stems:** "Which word or phrase best fits the blank?" or "What does the word “x” mean in the text?" About two completions for each meaning item. In meaning items at least two options are real senses of the word, and no wrong sense may give an equally sensible sentence. In one meaning item of five the everyday sense is the key.
 
 > For a week after the move, the old cat stayed behind the washing machine. By the second week she was ______: at dusk she walked the length of every room, and only a banging door sent her back.
 
@@ -100,7 +100,7 @@ For "The data bear the claim out: ______" the key is "busier Mill Street began 4
 
 ## `c-02` Text structure and purpose
 
-**Stems:** "Which choice best states the main purpose of the text?"; "Which choice best describes the overall structure of the text?"; "Which choice best describes the function of the sentence beginning “...” in the text as a whole?"
+**Stems:** "What is the main purpose of the text?"; "Which description best matches the way the text is organized?"; "What does the sentence beginning “...” do in the text?"
 
 > Octopuses are known for changing color, and the usual explanation is camouflage. But an octopus often darkens sharply while facing another over pale sand, where turning dark only makes it stand out. Some of its color changes, it seems, are meant to be seen.
 
@@ -117,7 +117,7 @@ Function of the sentence beginning "But an octopus":
 
 ## `c-03` Cross-text connections
 
-**Stem:** "Based on the texts, how would the author of Text 2 most likely respond to ... in Text 1?" or "...what would both authors agree on?" Two paragraphs beginning "Text 1: " and "Text 2: ".
+**Stem:** "How would you expect the author of Text 2 to react to ... in Text 1?" or "Which statement would both authors most likely accept?" Two paragraphs beginning "Text 1: " and "Text 2: ".
 
 > Text 1: Cities should line new streets with fast-growing trees. A sapling that needs forty years to spread will cool no one waiting for a bus today.
 >
@@ -134,7 +134,7 @@ Function of the sentence beginning "But an octopus":
 
 ## `e-01` Rhetorical synthesis
 
-**Stem:** "The student wants to ... . Which choice most effectively uses information from the notes to accomplish this goal?" First paragraph: "While researching a topic, a student has taken these notes:". Then one paragraph per note, each beginning "• ".
+**Stem:** "The student wants to ... . Which version best draws on the notes to achieve this goal?" First paragraph: "A student has made these notes for a piece of writing:". Then one paragraph per note, each beginning "• ".
 
 > • A tide mill is a water mill driven by the sea's rise and fall.
 > • Its pond fills at high tide and is released through a wheel at low tide.
@@ -156,7 +156,7 @@ Options may run to about 130 characters.
 
 ## `e-02` Transitions
 
-**Stem:** "Which choice completes the text with the most logical transition?"
+**Stem:** "Which transition best fits the logic of the text?"
 
 > Many desert animals escape the heat by coming out only after dark. ______ the kangaroo rat spends the day in a sealed burrow and gathers its seeds at night.
 
@@ -173,7 +173,7 @@ Never offer two words with the same relation.
 
 ## `s-01` Boundaries
 
-**Stem:** "Which choice completes the text so that it follows the conventions of standard English?" Options give the words around the mark. Wrong options break a rule; never offer a second mark that works.
+**Stem:** "Select the option that completes the text in edited standard English." Options give the words around the mark. Wrong options break a rule; never offer a second mark that works.
 
 > The seed vault is kept far below ______ cold slows the changes that would otherwise age the seeds.
 
