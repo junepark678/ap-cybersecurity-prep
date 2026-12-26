@@ -5,7 +5,7 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, createItems, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
@@ -18,9 +18,9 @@ import { foldLearner } from '../trainer/model';
 import { createBank, type Bank } from '../trainer/packs';
 import { programsWithQuestions } from '../trainer/picker';
 import { hasPrefs, latestPrefs, type NewPrefs } from '../trainer/prefs';
-import { createSetController, type SetController, type Step } from '../trainer/set';
+import { createSetController, type Resumable, type SetController, type Step } from '../trainer/set';
 import { webPrivateStore } from '../trainer/store-web';
-import type { EventLog, FoldLearner, OpenSet, Program, SetPlan, TrainerIndex } from '../trainer/types';
+import type { EventLog, FoldLearner, Program, SetPlan, TrainerIndex } from '../trainer/types';
 import { appVersion } from './version';
 import { bindPhone } from './trainer-android';
 import { bindBack, createTrainerNav, isDestination, type Place, type TrainerNav } from './trainer-nav';
@@ -51,22 +51,28 @@ const randomHex = (bytes: number): string => [...crypto.getRandomValues(new Uint
 
 const timeZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+/** The questions of this build, or null where it has none: `missing` in a browser, and `broken` in the desktop host, which answers with a page. */
+async function readIndex(loader: TrainerPackLoader): Promise<TrainerIndex | null> {
+  try {
+    const read = await loader.index();
+    return read.packs.length ? read : null;
+  } catch (error) {
+    if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
+    return null;
+  }
+}
+
 /**
  * Opens the bank, the log and the set over them. Inside the app the log is in the app's own files and sync runs over
  * it; a browser keeps the log in its storage and has no sync folder. The app never falls back to the browser's storage:
  * a store that does not open rejects, as does a fault in the index other than there being none.
  */
 export async function openBackend(loader: TrainerPackLoader, native: NativeBridge | null, storage: Storage): Promise<TrainerBackend> {
-  let index: TrainerIndex | null = null;
-  try {
-    const read = await loader.index();
-    if (read.packs.length) index = read;
-  } catch (error) {
-    // A build without a bank: `missing` in a browser, and `broken` in the desktop host, which answers with a page.
-    if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
-  }
+  // Read while the log is: neither needs the other to begin.
+  const reading = readIndex(loader);
+  reading.catch(() => {});
   const clock = Date.now;
-  const over = (store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>): TrainerBackend => {
+  const over = (index: TrainerIndex | null, store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>): TrainerBackend => {
     const backend: TrainerBackend = {
       index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock, arrivalSeen: hasProgress(log.lines()),
       sets: index && createSetController({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }),
@@ -77,11 +83,13 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   };
   if (!native) {
     const store = webPrivateStore(storage);
-    return over(store, await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: appVersion, tz: timeZone() })));
+    const log = await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: appVersion, tz: timeZone() }));
+    return over(await reading, store, log);
   }
   const { store, folder, device } = native;
   const { name, platform } = await device.info();
   const log = await openEventLog(store, clock, randomHex, async () => ({ name, platform, app: appVersion, tz: timeZone() }));
+  const index = await reading;
   // Without questions of its own the app takes no packs: there is no skill they could belong to.
   const bank = index ? createBank(index, loader.pack) : undefined;
   const skills = new Set(index?.skills.map(skill => skill.id));
@@ -91,7 +99,7 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   const sync = openSyncSetup({ log, store, folder, platform, clock, createSync: options => createSync({ ...options, packs, report }) });
   const packsArrive = packs && (() => packsArrival(packs.looked, sync));
   // No copy: `over` goes on writing to the object it made.
-  return Object.assign(over(store, sync.log, bank, packsArrive), { packs, sync, device });
+  return Object.assign(over(index, store, sync.log, bank, packsArrive), { packs, sync, device });
 }
 
 /** The longest that Continue waits for the pack of the question it is to put back. */
@@ -226,15 +234,35 @@ function useBank(backend: TrainerBackend | null): TrainerIndex | null {
 /** Where the learner reads or thinks for longer than a screen waits: a question, a focus session and a sheet. */
 const staysOn = (place: Place): boolean => place === 'set' || isInSet(place) || place.startsWith('sheet/');
 
-/** Keeps the screen on while such a page is open and in view. Where that cannot be had, the screen goes off as it always does. */
+/** A device put down on a question does not stay lit for good: after this long without a touch or a key, the screen may go off. */
+export const IDLE_MS = 10 * 60_000;
+
+/**
+ * Holds the screen on while the page is in view and somebody uses it, and says so only when that changes. The returned
+ * function lets the screen go.
+ */
+export function holdScreen(keep: (on: boolean) => void, page: Document): () => void {
+  let held = false;
+  let idle: ReturnType<typeof setTimeout> | undefined;
+  const hold = (on: boolean) => { if (on !== held) keep(held = on); };
+  const read = () => {
+    clearTimeout(idle);
+    hold(!page.hidden);
+    if (held) idle = setTimeout(hold, IDLE_MS, false);
+  };
+  const signs = ['visibilitychange', 'pointerdown', 'keydown', 'wheel', 'scroll'];
+  for (const sign of signs) page.addEventListener(sign, read, { capture: true, passive: true });
+  read();
+  return () => {
+    clearTimeout(idle);
+    for (const sign of signs) page.removeEventListener(sign, read, { capture: true });
+    hold(false);
+  };
+}
+
+/** Keeps the screen on while such a page is open and in use. Where that cannot be had, the screen goes off as it always does. */
 function Awake({ device }: { device: DeviceHost }) {
-  useEffect(() => {
-    const keep = (on: boolean) => { void device.keepAwake(on).catch(() => {}); };
-    const read = () => keep(!document.hidden);
-    read();
-    document.addEventListener('visibilitychange', read);
-    return () => { document.removeEventListener('visibilitychange', read); keep(false); };
-  }, [device]);
+  useEffect(() => holdScreen(on => { void device.keepAwake(on).catch(() => {}); }, document), [device]);
   return null;
 }
 
@@ -292,7 +320,7 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
   const state = useMemo(() => fold(log.lines(), index), [log, fold, index, version]);
 
   // The controller also counts the draft's time, which the log does not hold.
-  const [open, setOpen] = useState<OpenSet | null | undefined>(undefined);
+  const [open, setOpen] = useState<Resumable | null | undefined>(undefined);
   useLayoutEffect(() => {
     let here = true;
     void sets.resumable().catch(() => null).then(found => { if (here) setOpen(found); });
@@ -331,13 +359,19 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
     log.append(ADDED_OFF).then(toTitle, () => setFailed('changeFailed'));
   }
   // An answer that could not be saved is tried once more first: no set starts over it.
-  const start = () => begin(async () => { await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); });
+  const quick: Omit<SetPlan, 'set'> = { mode: 'quick', minutes, program: null, skills: [] };
+  const start = () => begin(async () => { await sets.retry(); return sets.start(quick); });
   // A set with nothing left to ask ends as it is continued, and the set screen leads to its end.
   const [resuming, setResuming] = useState(false);
   const resume = () => begin(async () => {
     setResuming(true);
     try { return await sets.resume() || sets.view().phase === 'ended'; } finally { setResuming(false); }
   });
+
+  // The questions behind the button, while the learner looks at the page. Decided anew with each tick, so that it does not
+  // stay with what was due yesterday.
+  const items = useMemo(() => createItems(index, backend.pack), [index]);
+  useEffect(() => { if (open !== undefined) items.ahead(open ? open.coming : sets.ahead(quick)); }, [items, open, minutes, state, now]);
 
   const fresh = isNew(log.lines(), state) && startWords(outlook(state, index, now), minutes) !== null;
   const programs = programsWithQuestions(index);
@@ -368,7 +402,7 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
       mocks={finished.filter(attempt => !used.has(attempt)).length} notice={notice}
       // What the page asks about has its answer once goals have arrived, also when it is their arrival that closes the page.
       onSave={async change => { if (!hasPrefs(log.lines())) await log.append(change); }}
-      onStart={save => go(() => begin(async () => { await save(); await sets.retry(); return sets.start({ mode: 'quick', minutes, program: null, skills: [] }); }))}
+      onStart={save => go(() => begin(async () => { await save(); await sets.retry(); return sets.start(quick); }))}
       onPlacement={(program, save) => go(() => begin(async () => { await save(); return program ? openPlacement(backend, program) : true; }, program ? 'set' : 'placement'))}
       onOpen={place => place === 'join' ? join() : nav.go(place)} />;
   }
@@ -378,6 +412,8 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
 
 /** Draws the Trainer alone, as the phone app does (#543). */
 export function mountTrainer(element: HTMLElement): void {
+  // Before anything is drawn: the effect that asks for it runs only after the first paint.
+  void openForWindow();
   const nav = createTrainerNav();
   const phone = bindPhone(nav);
   let again = !!phone?.inSet();
@@ -398,4 +434,6 @@ export function mountTrainer(element: HTMLElement): void {
     return backend;
   }
   render(<TrainerHost nav={nav} open={open} />, element);
+  // The fonts of the questions, before one is opened. Fetched with a question, they come a moment after it and move it.
+  for (const family of ['Noto Serif', 'Noto Sans Math', 'Roboto Mono']) document.fonts.load(`16px "${family}"`).catch(() => {});
 }
