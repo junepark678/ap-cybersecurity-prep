@@ -1054,15 +1054,15 @@ items:
     unit: null
     near:
     - value: '35'
-      feedback: 'This takes the slope 7 as the limit of \(f\). The limit of \(f\) is its value, \(-3\), because \(f\) is continuous there.'
+      feedback: This takes the slope 7 as the limit of \(f\). The limit of \(f\) is its value, \(-3\), because \(f\) is continuous there.
       trap: assumed-more
     - value: '0'
-      feedback: 'This takes the limit of \(f\) to be 0. A limit of 0 belongs to \(f(x) - f(4)\), not to \(f(x)\).'
+      feedback: This takes the limit of \(f\) to be 0. A limit of 0 belongs to \(f(x) - f(4)\), not to \(f(x)\).
     - value: '-12'
-      feedback: 'This is the limit of \(x f(x)\) alone. Add the limit of \(f(x)\).'
+      feedback: This is the limit of \(x f(x)\) alone. Add the limit of \(f(x)\).
   explanation:
   - type: paragraph
-    text: A function with a derivative at 4 is continuous there, so \(\lim_{x \to 4} f(x) = f(4) = -3\). The limit of the sum is \(-3 + 4 = 1\).
+    text: A function with a derivative at 4 is continuous there, so \(\lim_{x \to 4} f(x) = f(4) = -3\) and \(\lim_{x \to 4} x f(x) = 4 \cdot (-3) = -12\). The limit is \(-3 - 12 = -15\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -1769,7 +1769,7 @@ items:
   - type: paragraph
     text: Let \(f(x) = \begin{cases} x^{p} & x > 0 \\ 0 & x \le 0 \end{cases}\), where \(p\) is a positive constant.
   - type: paragraph
-    text: For which values of \(p\) is \(f\) differentiable at \(x = 0\)?
+    text: Which describes all \(p\) for which \(f\) is differentiable at \(x = 0\)?
   answer:
     kind: choice
     order: shuffle
@@ -1785,20 +1785,20 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: \(p > 1\) only
+        text: \(p > 1\)
       feedback: The right-hand quotient \(h^{p - 1}\) goes to 0, matching the left side.
     - id: c
       correct: false
       trap: one-side
       content:
       - type: paragraph
-        text: \(p \ge 1\) only
+        text: \(p \ge 1\)
       feedback: At \(p = 1\) the slopes are 0 and 1.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: \(p \ge 2\) only
+        text: \(p \ge 2\)
       feedback: \(p = \frac{3}{2}\) works too, since \(h^{\frac{1}{2}}\) goes to 0.
   explanation:
   - type: paragraph

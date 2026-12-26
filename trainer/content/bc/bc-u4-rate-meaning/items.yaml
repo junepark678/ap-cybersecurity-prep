@@ -1308,19 +1308,19 @@ items:
     unit: null
     near:
     - value: '95'
-      feedback: 'This is \(R''(5) \cdot n''(5) - 25\). The input of \(R\) is a number of lamps, and at hour 5 that number is 40.'
+      feedback: This is \(R'(5) \cdot n'(5) - 25\). The input of \(R\) is a number of lamps, and at hour 5 that number is 40.
       trap: wrong-unit
     - value: '72'
-      feedback: 'This is how fast the revenue rises. Take away the 25 dollars spent each hour.'
+      feedback: This is how fast the revenue rises. Take away the 25 dollars spent each hour.
     - value: '-13'
-      feedback: '\(R''(40)\) is in dollars per lamp. Multiply by the lamps per hour before taking away 25.'
+      feedback: \(R'(40)\) is in dollars per lamp. Multiply by the lamps per hour before taking away 25.
       trap: wrong-unit
     - value: '455'
-      feedback: 'This is \(R''(40) \cdot n(5) - 25\), with the number of lamps for their rate.'
+      feedback: This is \(R'(40) \cdot n(5) - 25\), with the number of lamps for their rate.
       trap: amount-for-rate
   explanation:
   - type: paragraph
-    text: 'Dollars per lamp times lamps per hour gives dollars per hour: \(R''(40) \cdot n''(5) = 12 \cdot 6 = 72\).'
+    text: 'Dollars per lamp times lamps per hour gives dollars per hour: \(R''(40) \cdot n''(5) = 12 \cdot 6 = 72\). Taking away the 25 dollars spent each hour leaves a profit that rises by \(72 - 25 = 47\) dollars per hour.'
   origin:
     kind: authored
     author: sonnet-5.6

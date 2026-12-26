@@ -584,7 +584,7 @@ def _s37(q) -> str:
         plain_text([q.stem[0]]),
     )
     match(
-        r"For which values of \\\(p\\\) is \\\(f\\\) differentiable at \\\(x = 0\\\)\?",
+        r"Which describes all \\\(p\\\) for which \\\(f\\\) is differentiable at \\\(x = 0\\\)\?",
         plain_text([q.stem[-1]]),
     )
     with mpmath.workdps(60):
@@ -596,10 +596,10 @@ def _s37(q) -> str:
             ]
             passing += [tenth / 10] if quotient[1] < quotient[0] < 1 else []
     claims = {
-        r"\(p > 1\) only": lambda p: p > 1,
+        r"\(p > 1\)": lambda p: p > 1,
         r"All \(p > 0\)": lambda p: p > 0,
-        r"\(p \ge 1\) only": lambda p: p >= 1,
-        r"\(p \ge 2\) only": lambda p: p >= 2,
+        r"\(p \ge 1\)": lambda p: p >= 1,
+        r"\(p \ge 2\)": lambda p: p >= 2,
     }
     (found,) = (
         name
