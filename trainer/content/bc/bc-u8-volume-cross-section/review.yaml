@@ -134,3 +134,22 @@ reviews:
   note: 'level: medium; each slice has base length √x, and a semicircle with that diameter has area πx/8,
     matching the given volume.'
   ruling: null
+- item: bc-u8-volume-cross-section-s12
+  rev: 1
+  hash: ce565bee5ec76fc94ca809f94c8128b3260c080defeb8c8fed30b765b98fcda8
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; square each section side first, then integrate x; option A describes the error.'
+  ruling: null
+- item: bc-u8-volume-cross-section-s15
+  rev: 1
+  hash: 648d032f09525b358937787bae4e0669d9ea54a7bb3b5c818cd5be5177f77042
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; perpendicular x cuts give volume 191/30 while y cuts give 81/10, so the squared
+    side integrals differ; option B states this.'
+  ruling: null

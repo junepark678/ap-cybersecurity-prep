@@ -149,3 +149,42 @@ reviews:
   note: 'level: medium; f''(1)=0 but the factor (x-1)^2 leaves f'' negative on both sides, so there is
     no extremum there.'
   ruling: null
+- item: bc-u5-evt-critical-s19
+  rev: 1
+  hash: 030835f2665337f9651066b61e1cd71f5f99851f299ee92cf6cc599b970a0485
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'level: medium; the tails approach 0 while f(1)=3, so extrema are attained on a sufficiently large
+    compact interval; f is continuous.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: A positive function that tends to 0 on both sides, such as 3/(1 + (x - 1)^2), comes ever nearer
+      0 and takes no least value. Only the maximum is forced.
+- item: bc-u5-evt-critical-s15
+  rev: 1
+  hash: 55e01573f6b1342d2f2deb1359f64fa0e57b9c97943ae83812d33881785207b5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: d. level: medium; the minimum is at the endpoint x=1, where Fermat''s interior-point
+    condition does not apply; C is true about existence but does not explain the nonzero derivative.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The Extreme Value Theorem says that a least value exists. It does not say why the derivative
+      may differ from 0 there, which is what is asked. The solver chose the key and says the same of the
+      other option.
+- item: bc-u5-evt-critical-s16
+  rev: 1
+  hash: defeb0aa7d407d15382b1132d95d2b1e7aad709add797f239b0d655dce2eee26
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; compare both endpoints and both critical points: f(2)=9 is greater than 3, 1,
+    and 7.'
+  ruling: null

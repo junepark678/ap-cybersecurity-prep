@@ -172,3 +172,22 @@ reviews:
   note: 'level: medium; f'' increases up to 3 then decreases after 3, so f changes from concave up to
     concave down and has an inflection at 3.'
   ruling: null
+- item: bc-u5-concavity-s15
+  rev: 1
+  hash: a88ec9508133a338243bb16dcda89aaf0f7fb750f7035e6f0bc3b2292ea1432a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; f′ switches from increasing to decreasing, so f″ changes sign and concavity changes.'
+  ruling: null
+- item: bc-u5-concavity-s17
+  rev: 1
+  hash: 7583921c491c82899d648d76978fffc51ba5176686ce23ea787d017e3ecc9d87
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; on the segment from (3,−2) to (5,0), f″(4)=−1, so the critical point is a relative
+    maximum.'
+  ruling: null

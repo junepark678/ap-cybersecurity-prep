@@ -167,3 +167,38 @@ reviews:
   note: 'level: easy; integrating |v| adds the magnitudes of all signed motion and therefore gives total
     distance.'
   ruling: null
+- item: bc-u8-motion-integral-s13
+  rev: 1
+  hash: e621232357829744894ea004082fe7df4e50624e397412b98f6def89f06bc986
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; positions are x(2)=6 and x(5)=6−9=−3; continuity gives a zero between.'
+  ruling: null
+- item: bc-u8-motion-integral-s17
+  rev: 1
+  hash: 7eb9ac095ff826fca340f7a498d5ca50985eb7bbf1586cdb3e898303d3889426
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: c. level: hard; the graph shows position rises to t=2, is lower at t=4, then
+    gains more positive than negative area through t=7, and falls after. D is also defensible when combined
+    with the depicted graph’s net area comparison, which makes x(7) exceed the earlier local high at t=2.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The other option compares t = 7 with the start and with later times, but not with t = 2, where
+      the position also has a relative maximum. The solver had to add that comparison from the graph,
+      so the option alone is not complete.
+- item: bc-u8-motion-integral-s15
+  rev: 1
+  hash: 059df384180d798efa29ca35dbda1e21bc3242b595931d51cf9779e2c63905f7
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; relative displacement is area between velocities, 18-5=13, exceeding the 10-unit
+    lead; option B.'
+  ruling: null

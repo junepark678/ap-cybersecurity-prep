@@ -192,3 +192,64 @@ reviews:
   note: 'level: medium; dx/dy = 3y\u00b2+1 > 0 and y\u2032\u2032 = -6y/(3y\u00b2+1)\u00b3, so it rises
     and is concave up for x < 0.'
   ruling: null
+- item: bc-u5-implicit-behavior-s10
+  rev: 1
+  hash: e655dc872931898bf272d17779b1c8e4dcb2ce6367e94563e2b4f7737342c984
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; at Q the denominator is zero while the numerator is nonzero, forcing a vertical
+    tangent.'
+  ruling: null
+- item: bc-u5-implicit-behavior-s11
+  rev: 1
+  hash: 255d4f574769076f8139d09d47dcd46d15cc5cc2517d8cd63700b515cc83fe99
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at y=0, x=±√7 and implicit differentiation gives y''=−2 at both crossings.'
+  ruling: null
+- item: bc-u5-implicit-behavior-s12
+  rev: 1
+  hash: e06d1a9790a0b417a79e7907aee11126067fb73f03ee42991bfffce10d54af74
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'also defensible: b. level: easy; y cannot be zero on xy²=8, so the numerator never vanishes;
+    B also proves it since x>0 and the slope is always negative.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The curve has points with y below 0, where the slope is positive, so the slope is not negative
+      at every point. That option is false.
+- item: bc-u5-implicit-behavior-s13
+  rev: 1
+  hash: f46bb4f0b6b587709339b312cd344bfeca4828c36a24240caf829b7a9b711a9d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; on the negative branch y=−√(x+4), y''=1/(2y)<0 and y''''=−1/(4y³)>0.'
+  ruling: null
+- item: bc-u5-implicit-behavior-s14
+  rev: 1
+  hash: dd30e7d362b100f1762582fed6208e4f1cce28ae70e8286feec9d9a2879335bb
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; near 0 the branches are y=±x√(x+3), with slopes ±√3 at the origin.'
+  ruling: null
+- item: bc-u5-implicit-behavior-s16
+  rev: 1
+  hash: 4947a5fb151828267be62df749e759973d498d324bc18f76a9669e0dde3362a0
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; near (2,7), denominator stays positive while numerator changes positive to negative,
+    so y'' changes + to −.'
+  ruling: null
