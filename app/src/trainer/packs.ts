@@ -8,41 +8,37 @@ export function withPacks(base: TrainerIndex, dropped: readonly TrainerPack[]): 
   const items = dropped.flatMap(pack => pack.items);
   if (!items.length) return base;
   const pools = { ...base.pools };
-  const packs = base.packs.map(pack => ({ ...pack, skills: [...pack.skills] }));
+  const packs = [...base.packs];
   for (const { skill, id, rev, difficulty, est_seconds } of items) {
     pools[skill] = [...pools[skill] ?? [], { id, rev, d: LEVEL[difficulty], s: est_seconds }];
     if (packs.some(pack => pack.skills.includes(skill))) continue;
-    // A skill that no built-in question belongs to: its group gets an entry without a file.
-    const { group, program } = base.skills.find(found => found.id === skill)!;
-    const entry = packs.find(pack => pack.id === group);
-    if (entry) entry.skills.push(skill);
-    else packs.push({ id: group, program, file: '', hash: '', skills: [skill] });
+    // A skill that no built-in question belongs to gets an entry without a file.
+    packs.push({ id: skill, program: base.skills.find(found => found.id === skill)!.program, file: '', hash: '', skills: [skill] });
   }
   return { ...base, pools, packs };
 }
 
 export interface Bank {
   index(): TrainerIndex;
-  /** The questions of a group: the built-in ones, and the dropped ones of its skills. */
-  pack(group: string): Promise<TrainerPack>;
+  /** The questions of a skill: the built-in ones, and the dropped ones. */
+  pack(id: string): Promise<TrainerPack>;
   /** Called after the dropped packs changed, and so the index. */
   subscribe(listener: () => void): () => void;
   drop(packs: readonly TrainerPack[]): void;
 }
 
-/** `load` reads a built-in group pack. */
-export function createBank(base: TrainerIndex, load: (group: string) => Promise<TrainerPack>): Bank {
+/** `load` reads a built-in pack. */
+export function createBank(base: TrainerIndex, load: (id: string) => Promise<TrainerPack>): Bank {
   let dropped: readonly TrainerPack[] = [];
   let index: TrainerIndex = base;
   const listeners = new Set<() => void>();
   return {
     index: () => index,
-    async pack(group) {
-      const skills = new Set(index.packs.find(pack => pack.id === group)?.skills);
-      const added = dropped.flatMap(pack => pack.items).filter(item => skills.has(item.skill));
-      if (!added.length) return load(group);
-      const built = base.packs.some(pack => pack.id === group) ? await load(group) : null;
-      return { format: 1, id: group, items: [...built?.items ?? [], ...added] as TrainerPack['items'], sheets: built?.sheets ?? [] };
+    async pack(id) {
+      const added = dropped.flatMap(pack => pack.items).filter(item => item.skill === id);
+      if (!added.length) return load(id);
+      const built = base.packs.some(pack => pack.id === id) ? await load(id) : null;
+      return { format: 1, id, items: [...built?.items ?? [], ...added] as TrainerPack['items'], sheets: built?.sheets ?? [] };
     },
     subscribe(listener) {
       listeners.add(listener);

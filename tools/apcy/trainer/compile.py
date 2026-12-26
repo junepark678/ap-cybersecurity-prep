@@ -1,7 +1,7 @@
 """`apcy trainer compile -o DIR`: the packs the app loads (ADR 0010 section 3.5).
 
     DIR/index.js                      APCY_DATA["trainer/index"]
-    DIR/packs/<group>.js              APCY_DATA["trainer/pack/<group>"]
+    DIR/packs/<skill>.js              APCY_DATA["trainer/pack/<skill>"]
     DIR/figures/<skill>/<name>.svg
 
 Nothing is written unless the whole bank passes `apcy trainer check`. The same content gives the
@@ -84,44 +84,35 @@ def pool(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def build(bank: Bank) -> dict[str, bytes]:
     """Every output file by its path under the output directory. The bank must have passed."""
     files: dict[str, bytes] = {}
-    groups: dict[str, list[Skill]] = {}
-    for skill in bank.skills.values():
-        groups.setdefault(skill.row["group"], []).append(skill)
     packs, pools, sheets = [], {}, []
-    for group, skills in groups.items():
-        items, group_sheets, holding = [], [], []
-        for skill in skills:
-            mine = []
-            for item in skill.items:
-                if item.withdrawn:
-                    continue
-                data = {"skill": skill.id, **copy.deepcopy(item.data)}
-                _move_figures(skill, block_lists(data), files)
-                mine.append(data)
-            if not mine:
+    for skill in bank.skills.values():
+        items, held = [], []
+        for item in skill.items:
+            if item.withdrawn:
                 continue
-            items += mine
-            holding.append(skill.id)
-            pools[skill.id] = pool(mine)
-            if skill.sheet is not None:
-                sheet = copy.deepcopy(skill.sheet)
-                _move_figures(skill, _sheet_lists(sheet), files)
-                group_sheets.append(sheet)
-                sheets.append({name: sheet[name] for name in ("skill", "rev", "title", "minutes")})
+            data = {"skill": skill.id, **copy.deepcopy(item.data)}
+            _move_figures(skill, block_lists(data), files)
+            items.append(data)
         if not items:
             continue
+        pools[skill.id] = pool(items)
+        if skill.sheet is not None:
+            sheet = copy.deepcopy(skill.sheet)
+            _move_figures(skill, _sheet_lists(sheet), files)
+            held.append(sheet)
+            sheets.append({name: sheet[name] for name in ("skill", "rev", "title", "minutes")})
         data = script(
-            f"trainer/pack/{group}",
-            {"format": 1, "id": group, "items": items, "sheets": group_sheets},
+            f"trainer/pack/{skill.id}",
+            {"format": 1, "id": skill.id, "items": items, "sheets": held},
         )
-        files[f"packs/{group}.js"] = data
+        files[f"packs/{skill.id}.js"] = data
         packs.append(
             {
-                "id": group,
-                "program": skills[0].program,
-                "file": f"packs/{group}.js",
+                "id": skill.id,
+                "program": skill.program,
+                "file": f"packs/{skill.id}.js",
                 "hash": hashlib.sha256(data).hexdigest(),
-                "skills": holding,
+                "skills": [skill.id],
             }
         )
     hashes = "".join(pack["hash"] for pack in packs)

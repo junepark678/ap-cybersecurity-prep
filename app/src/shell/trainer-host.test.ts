@@ -17,7 +17,7 @@ const storage = (values = new Map<string, string>()) => ({
 const fault = (code: TrainerPackErrorCode) => loader(() => Promise.reject(new TrainerPackError(code, null)));
 
 it('opens on the index of a build with questions, and hands on the way to read a pack', async () => {
-  const index = holding('bc-u3');
+  const index = holding('bc-u3-chain');
   const from = loader(async () => index);
   const backend = await openBackend(from, null, storage());
   expect(backend.index).toBe(index);
@@ -40,7 +40,7 @@ it.each(['wrong-hash', 'invalid'] as const)('fails to open on a %s index', async
 describe('the store', () => {
   beforeEach(() => { vi.stubGlobal('document', { visibilityState: 'visible', addEventListener: () => {} }); });
   afterEach(() => { vi.unstubAllGlobals(); });
-  const bank = loader(async () => holding('sat-rw-c'));
+  const bank = loader(async () => holding('sat-rw-c-01'));
   const prefs = { type: 'prefs' as const, minutes: 10 };
   const app = () => {
     const store = fakePrivateStore(), folder = fakeSyncFolder(() => '');

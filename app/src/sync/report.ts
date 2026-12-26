@@ -47,16 +47,16 @@ function missedAnswers(lines: readonly Line[], index: TrainerIndex, flagged: Rea
 
 /** `before` is what the report of this device last listed: a trap named there is not looked up again. */
 export async function buildReport(
-  lines: readonly Line[], index: TrainerIndex, pack: (group: string) => Promise<TrainerPack>, before: ReportDocument['missed'] = []
+  lines: readonly Line[], index: TrainerIndex, pack: (skill: string) => Promise<TrainerPack>, before: ReportDocument['missed'] = []
 ): Promise<ReportDocument> {
   const state = foldLearner(lines, index);
   const packs = new Map<string, Promise<TrainerPack | null>>();
   /** The trap the wrong answer fell into. Null when the question is no longer here as it was answered. */
   async function trapOf({ item, rev, skill, given }: AnswerEvent): Promise<string | null> {
-    const group = index.packs.find(({ skills }) => skills.includes(skill))?.id;
-    if (group === undefined || given === null) return null;
-    if (!packs.has(group)) packs.set(group, pack(group).catch(() => null));
-    const found = (await packs.get(group))?.items.find(other => other.id === item && other.rev === rev);
+    const held = index.packs.find(({ skills }) => skills.includes(skill))?.id;
+    if (held === undefined || given === null) return null;
+    if (!packs.has(held)) packs.set(held, pack(held).catch(() => null));
+    const found = (await packs.get(held))?.items.find(other => other.id === item && other.rev === rev);
     if (!found) return null;
     try {
       const grade = gradeAnswer(found.answer, given);
@@ -65,7 +65,7 @@ export async function buildReport(
       return null;
     }
   }
-  // A miss is the same miss by its question, revision and time, and so is its trap. Looking it up loads a whole pack.
+  // A miss is the same miss by its question, revision and time, and so is its trap. Looking it up loads the pack of its skill.
   const key = (item: string, rev: number, t: number): string => `${item} ${rev} ${t}`;
   const named = new Map(before.map(row => [key(row.item, row.rev, row.t), row.trap]));
   const missed: ReportDocument['missed'] = [];
@@ -101,7 +101,7 @@ export interface Report {
 }
 
 export function createReport({ log, index, pack }: {
-  log: EventLog; index: () => TrainerIndex; pack: (group: string) => Promise<TrainerPack>;
+  log: EventLog; index: () => TrainerIndex; pack: (skill: string) => Promise<TrainerPack>;
 }): Report {
   let made: { lines: readonly Line[]; index: TrainerIndex; missed: ReportDocument['missed']; text: string } | null = null;
   /** What the folder's file was last seen to hold. */
