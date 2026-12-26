@@ -67,6 +67,98 @@
   "bc-u7-slope-field-s17": {
    "hash": "c48687667217f8fd5415114b9fb7f24e2e96d919290250251ccc3a7c3c494c6d",
    "rev": 1
+  },
+  "bc-u7-slope-field-s18": {
+   "hash": "b85e4ad48bab1d92ca427a1dc3bd61ae2e4beee6d05b58963e6319a7b4e65019",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s19": {
+   "hash": "c4b8c8420e96341e82856485e56a4740b3dbcdbea64d49feef413c915cf3f21b",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s20": {
+   "hash": "28e33ad0e4ea99205daa9fc7c72cc512e7edc3e91590fa4cf63b66c99cff2673",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s21": {
+   "hash": "0d3f3f45a01e956d54d6a4a60cb3e5d2d2e7cdc538b1ce2b8383b0436263fe0f",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s22": {
+   "hash": "5a0efe67c968991e2d5160a448dce9476b6fa034acaa3d42d1db74ff73c0cb2e",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s23": {
+   "hash": "c20bad620eab9ad0f32bc30fa894219361f20f1632aee8261d8acd340e888a3c",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s24": {
+   "hash": "d0bf652ee329cd55e5985ea4de97b2452cb68e4924338ff9be24c4462ec63507",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s25": {
+   "hash": "89cf31447e428d3ecbde36402e9100c8254d050a9b42f9b668eeb7ef73d353f2",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s26": {
+   "hash": "5ea1ad04b5d317807c5b57e35dc3ac4a177d91d349ed2e3b9eac60f437b5fb6e",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s27": {
+   "hash": "cec27dcae66cd2938964d668af53fc888dee2bb23b92f6dc19de84ffc7e8ed63",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s28": {
+   "hash": "d0c7d172f49b38f7cffb1ae4b2f44162b96d3f50fe291bec161e13e0334a46c1",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s29": {
+   "hash": "26219b925c4429ef130c068499e87a024c65d4946980e8c795ce784ad2221419",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s30": {
+   "hash": "1066a0165be7c9588ca0d7fa6e2dae0716c1c3b62f64248835a98c6f2530b795",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s31": {
+   "hash": "e95e103d2f949c3dece3ed93901e597748253fe9c8742ac17b044d0a0f4e0378",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s32": {
+   "hash": "094ded84ae1c01c18d0911474e39241789d9e1603968dd9a7efb49645028bfac",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s33": {
+   "hash": "dc6447f3c4a84dac1dcef2155b7320b0995eb30e5c4ce8f77f345888020fa520",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s34": {
+   "hash": "3d70d5da8a38746d0359384ccda84aee28856c3e607184c5ee706633fb5dabb3",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s35": {
+   "hash": "975b20f1b39822ae79257b54c3808b719399500b70d2d1eaa49c46ce641a5170",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s36": {
+   "hash": "c0259a65353f6be8e990799a5b04a882a6a2aad34b460d229a00cc44f747aaf7",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s37": {
+   "hash": "3a97d2763e150326a660ad6dc4dc6369cef7c7e7e80d3b276ffe6084f05cc80e",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s38": {
+   "hash": "a1cb7a705df96e7485d7ba8950c85f05ecb36e3d7e17b73279ed218d5ea0bda3",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s39": {
+   "hash": "4a9943136179d4039c8b4ef6676db02baf52b526102ea70f8087e05d38ac0d72",
+   "rev": 1
+  },
+  "bc-u7-slope-field-s40": {
+   "hash": "821b910ce152847f18cba2bd8494e7030ded824b1c0cd4c8ddf372a14fb82839",
+   "rev": 1
   }
  },
  "schema_version": 1,

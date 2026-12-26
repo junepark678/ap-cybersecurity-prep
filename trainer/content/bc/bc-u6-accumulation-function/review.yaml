@@ -266,3 +266,24 @@ reviews:
   agrees: true
   note: 'level: easy; g double prime=-2x, positive for x < 0.'
   ruling: null
+- item: bc-u6-accumulation-function-s10
+  rev: 1
+  hash: fe47f8b923ee3628de411806bfb11c2a46c68bbcc59472f8055828ece3a640e5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f changes from negative to positive, so g'' changes from negative to positive;
+    A and B are true locally but alone do not prove a minimum, and D compares values without proving a
+    minimum at x=1.'
+  ruling: null
+- item: bc-u6-accumulation-function-s13
+  rev: 1
+  hash: b255aa213c78321f6c473b3433bf87e59db268463d15a2b3e282da6f25de0b09
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f<0 gives g''<0 and f increasing gives g''''>0 on 8<x<9; B only establishes increasing
+    f and positive slope, not that g decreases.'
+  ruling: null

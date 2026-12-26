@@ -74,3 +74,23 @@ reviews:
   agrees: true
   note: 'level: medium; complete the square as 9-(x-1) squared, yielding 6 arcsin((x-1)/3)+C.'
   ruling: null
+- item: bc-u6-algebraic-prep-s12
+  rev: 1
+  hash: 298fb33d39d161870c97b018a1ba24e1857443eaabd39c7fb3d7cad67bf57439
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; rewrite 1 as (e^x + 1 - e^x)/(e^x + 1), exposing the derivative of the denominator
+    in one numerator term.'
+  ruling: null
+- item: bc-u6-algebraic-prep-s14
+  rev: 1
+  hash: 33071605d30c16946bbf2852b1b9cb5a1405edfd4a3ae6a9e6144eae5ac35481
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; division by the single term x distributes over the numerator sum, while division
+    by x^2 + 1 does not distribute over a sum.'
+  ruling: null

@@ -15,6 +15,54 @@
   "bc-u7-separable-s04": {
    "hash": "a1c53aaa155830c57259191679724e34550eaf5c4727efc6d0ceaf0797862b72",
    "rev": 1
+  },
+  "bc-u7-separable-s05": {
+   "hash": "88d41ab8d699220cc1b24418852c27e06612d0a68755780ebd2f568bbad02d12",
+   "rev": 1
+  },
+  "bc-u7-separable-s06": {
+   "hash": "98ce75f352150c412adb455ec14c82b2df524754313d3036f2ff019d086a1eae",
+   "rev": 1
+  },
+  "bc-u7-separable-s07": {
+   "hash": "95001d9914bc09d5a81b38cd2d0cdfffcfd2992d6dfb540ea3dd2f687597bb4c",
+   "rev": 1
+  },
+  "bc-u7-separable-s08": {
+   "hash": "e0c1af3d722a807b7f5f4acdfc8694251169a1f98c86f4ae8e572b4503ebc94b",
+   "rev": 1
+  },
+  "bc-u7-separable-s09": {
+   "hash": "1e3b01ef836d0b5d0bf0072f3564048207eeaed55a9ca61c02e52422f96efe2e",
+   "rev": 1
+  },
+  "bc-u7-separable-s10": {
+   "hash": "0791de9006d6ecfa88e8e7a3464abbce25eac3f562d2b8d8c04b225bb0a248e4",
+   "rev": 1
+  },
+  "bc-u7-separable-s11": {
+   "hash": "7d1d35b9a98cc6c90e61532fe9094027b55ead0d5fd6ec88a5f5bc4b9bb674c2",
+   "rev": 1
+  },
+  "bc-u7-separable-s12": {
+   "hash": "d6f195816788067b710a583a4964097a31453ed36efc871dd7a086532cb52187",
+   "rev": 1
+  },
+  "bc-u7-separable-s13": {
+   "hash": "d064e4cbe247d7e81262092dc6c298b0c6fa27a2d0051972a6001bb5082fcfc1",
+   "rev": 1
+  },
+  "bc-u7-separable-s14": {
+   "hash": "07c9a24ca4c2e13c56db89007e41c851e1769479d5eef4291cbd8fbb10c64236",
+   "rev": 1
+  },
+  "bc-u7-separable-s15": {
+   "hash": "c6de92ec2ed48a74b1297cc84c5897aaf2a30d13126125036259ef599c70b216",
+   "rev": 1
+  },
+  "bc-u7-separable-s16": {
+   "hash": "fb588de89062a29cf4b456e01d02218d61dbe42e129e896600ce3993b86a3480",
+   "rev": 1
   }
  },
  "schema_version": 1,

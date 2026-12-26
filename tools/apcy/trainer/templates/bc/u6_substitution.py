@@ -32,6 +32,7 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._shared import drawn, frac, nonzero, operand, typed, work
 from apcy.trainer.templates.bc._u6 import (
     EQUAL_TO,
@@ -43,6 +44,7 @@ from apcy.trainer.templates.bc._u6 import (
     plus_c,
     power_of,
     quadrature,
+    read_graph,
     scaled,
     solve_antiderivative,
     u_power,
@@ -1698,6 +1700,73 @@ def _s06(q) -> str:
     return _only(antiderivatives(beyond_one(lambda x: expr(x=x)), options))
 
 
+def _multiple_of_du(q) -> mpmath.mpf:
+    (inner,) = deep.shown(q, r"u = (.*?)\\\)")
+    (part,) = deep.shown(q, r"that \\\(\((.*?)\)\\,dx = c\\,du")
+    u, v = deep.function(inner), deep.function(part)
+    ratios = [v(x) / mpmath.diff(u, x) for x in (0.3, 1.7, 2.9)]
+    if max(ratios) - min(ratios) > 1e-8:
+        raise ValueError("not a constant multiple")
+    return mpmath.nint(ratios[0] * 10**8) / 10**8
+
+
+def _log_of_g(q) -> mpmath.mpf:
+    """The integral of g'/g along a straight positive g through the entries."""
+    values = deep.table(q)["g(x)"]
+    low, high, body, _ = deep.integral(deep.tex(q)[-1])
+    if body != r"\frac{g'(x)}{g(x)}":
+        raise ValueError("another integrand")
+    a, b = deep.number(low), deep.number(high)
+    slope = (values[b] - values[a]) / (b - a)
+    return deep.area(lambda x: slope / (values[a] + slope * (x - a)), a, b)
+
+
+def _inside_turned(q) -> mpmath.mpf:
+    f, xs = read_graph(SKILL, q.stem[0])
+    low, high, body, _ = deep.integral(deep.tex(q)[-1])
+    shift = int(re.fullmatch(r"f\((\d+) - x\)", body)[1])
+    cuts = [shift - x for x in xs]
+    return deep.area(lambda x: f(shift - x), int(low), int(high), cuts)
+
+
+def _equal_in_u(q) -> str:
+    value = deep.definite(deep.tex(q)[-1])
+
+    def same(text):
+        front, rest = text.split(r"\int", 1)
+        factor = deep.number(front) if front else 1
+        return abs(factor * deep.definite(r"\int" + rest) - value) < 1e-8
+
+    return deep.pick(q, same)
+
+
+def _root_below(q) -> mpmath.mpf:
+    return deep.definite(deep.tex(q)[-1])
+
+
+def _times_slope(q) -> mpmath.mpf:
+    g, xs = read_graph(SKILL, q.stem[0])
+    low, high, body, _ = deep.integral(deep.tex(q)[-1])
+    if body != r"g(x)\,g'(x)":
+        raise ValueError("another integrand")
+    a, b = int(low), int(high)
+    pieces = [a, *(x for x in xs if a < x < b), b]
+    return sum(
+        deep.area(lambda x: g(x) * (g(right) - g(left)) / (right - left), left, right)
+        for left, right in zip(pieces, pieces[1:])
+    )
+
+
+def _arctangent_of_f(q) -> mpmath.mpf:
+    values = deep.table(q)["f(x)"]
+    low, high, body, _ = deep.integral(deep.tex(q)[-1])
+    if body != r"\frac{f'(x)}{1 + \left(f(x)\right)^{2}}":
+        raise ValueError("another integrand")
+    a, b = deep.number(low), deep.number(high)
+    slope = (values[b] - values[a]) / (b - a)
+    return deep.area(lambda x: slope / (1 + (values[a] + slope * (x - a)) ** 2), a, b)
+
+
 CHECKS = {
     "s01": when_asked(
         r"For which integral does this leave only a constant times \(\int u^{5}\,du\)?", _s01
@@ -1707,4 +1776,25 @@ CHECKS = {
     "s04": when_asked("What should be changed on the right side?", _s04),
     "s05": when_asked(VALUE, _s05),
     "s06": when_asked(r"Which of these is this integral, for \(x > 1\)?", _s06),
+    "s08": when_asked(r"What is \(c\)? Give a fraction or a decimal.", _multiple_of_du),
+    "s09": when_asked(
+        r"What is \(\int_{1}^{3} \frac{g'(x)}{g(x)}\,dx\)? Give a decimal to three places.",
+        _log_of_g,
+        r"The function \(g\) is positive and has a continuous derivative. The table gives some "
+        "of its values.",
+    ),
+    "s10": when_asked(r"What is \(\int_{1}^{5} f(5 - x)\,dx\)?", _inside_turned),
+    "s11": when_asked(
+        r"Which integral is equal to \(\int_{0}^{1} x^{3} e^{x^{2}}\,dx\)?", _equal_in_u
+    ),
+    "s12": when_asked(
+        r"What is \(\int_{0}^{4} \frac{1}{1 + \sqrt{x}}\,dx\)? Give a decimal to three places.",
+        _root_below,
+    ),
+    "s14": when_asked(r"What is \(\int_{0}^{4} g(x)\,g'(x)\,dx\)?", _times_slope),
+    "s15": when_asked(
+        r"What is \(\int_{0}^{2} \frac{f'(x)}{1 + \left(f(x)\right)^{2}}\,dx\)? Give a decimal "
+        "to three places.",
+        _arctangent_of_f,
+    ),
 }

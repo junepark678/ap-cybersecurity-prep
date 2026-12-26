@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="316" viewBox="0 0 330 316" role="img" font-family="sans-serif" font-size="13">
+<title>The points of Euler's method</title>
+<rect width="330" height="316" fill="#ffffff"/>
+<g class="grid" stroke="#d0d0d0" stroke-width="0.8">
+<line x1="46" y1="30" x2="46" y2="282"/>
+<line x1="126" y1="30" x2="126" y2="282"/>
+<line x1="206" y1="30" x2="206" y2="282"/>
+<line x1="286" y1="30" x2="286" y2="282"/>
+<line x1="46" y1="282" x2="286" y2="282"/>
+<line x1="46" y1="254" x2="286" y2="254"/>
+<line x1="46" y1="226" x2="286" y2="226"/>
+<line x1="46" y1="198" x2="286" y2="198"/>
+<line x1="46" y1="170" x2="286" y2="170"/>
+<line x1="46" y1="142" x2="286" y2="142"/>
+<line x1="46" y1="114" x2="286" y2="114"/>
+<line x1="46" y1="86" x2="286" y2="86"/>
+<line x1="46" y1="58" x2="286" y2="58"/>
+<line x1="46" y1="30" x2="286" y2="30"/>
+</g>
+<g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
+<line x1="46" y1="282" x2="296" y2="282"/>
+<line x1="46" y1="282" x2="46" y2="24"/>
+</g>
+<g class="ticks" fill="#111111" text-anchor="middle">
+<text x="46" y="299">0</text>
+<text x="126" y="299">1</text>
+<text x="206" y="299">2</text>
+<text x="286" y="299">3</text>
+<text x="37" y="286" text-anchor="end">0</text>
+<text x="37" y="258" text-anchor="end">1</text>
+<text x="37" y="230" text-anchor="end">2</text>
+<text x="37" y="202" text-anchor="end">3</text>
+<text x="37" y="174" text-anchor="end">4</text>
+<text x="37" y="146" text-anchor="end">5</text>
+<text x="37" y="118" text-anchor="end">6</text>
+<text x="37" y="90" text-anchor="end">7</text>
+<text x="37" y="62" text-anchor="end">8</text>
+<text x="37" y="34" text-anchor="end">9</text>
+</g>
+<text x="302" y="277" font-style="italic" fill="#111111">x</text>
+<polyline class="curve" points="46,254 126,226 206,170 286,58" fill="none" stroke="#111111" stroke-width="2.4"/>
+<circle class="mark" cx="46" cy="254" r="3.6" fill="#111111"/>
+<circle class="mark" cx="126" cy="226" r="3.6" fill="#111111"/>
+<circle class="mark" cx="206" cy="170" r="3.6" fill="#111111"/>
+<circle class="mark" cx="286" cy="58" r="3.6" fill="#111111"/>
+<text x="54" y="18" fill="#111111" font-style="italic">y</text>
+</svg>

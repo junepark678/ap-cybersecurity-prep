@@ -61,3 +61,100 @@ checks:
 - bc-u7-logistic-s04
 - bc-u7-logistic-s05
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: A population satisfies \(\frac{dP}{dt} = 0.5P\left(1 - \frac{P}{80}\right)\). How fast does it grow when \(P = 20\)?
+  - type: paragraph
+    text: 1. \(10\)
+  - type: paragraph
+    text: 2. \(20\)
+  - type: paragraph
+    text: 3. \(7.5\)
+  - type: paragraph
+    text: 4. \(0.75\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Put 20 into both places: \(0.5 \cdot 20 \cdot \left(1 - \frac{20}{80}\right)\).'
+    why: The rate depends on the size now, so no solving is needed.
+  - do:
+    - type: paragraph
+      text: \(10 \cdot 0.75 = 7.5\).
+    why: The bracket is the share of the capacity still free.
+  answer:
+  - type: paragraph
+    text: 3. \(7.5\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: 'A population satisfies \(\frac{dP}{dt} = 0.4P\left(1 - \frac{P}{250}\right)\) with \(P(3) = 250\). What is \(P(10)\)?'
+  - type: paragraph
+    text: '1. \(250\)'
+  - type: paragraph
+    text: '2. \(125\)'
+  - type: paragraph
+    text: '3. \(950\)'
+  - type: paragraph
+    text: '4. It cannot be found without solving the equation'
+  steps:
+  - do:
+    - type: paragraph
+      text: 'At \(P = 250\) the bracket is 0, so \(\frac{dP}{dt} = 0\).'
+    why: 'Look at the rate at the given value before trying to solve anything.'
+  - do:
+    - type: paragraph
+      text: 'The constant function \(P = 250\) solves the equation and passes through the given value, so it is the solution.'
+    why: 'A population at its capacity stays there, so no later time changes it.'
+  answer:
+  - type: paragraph
+    text: '1. \(250\)'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Model \(A\) is \(\frac{dP}{dt} = 0.2P\left(1 - \frac{P}{2000}\right)\) and model \(B\) is \(\frac{dP}{dt} = 0.0002P\left(2000 - P\right)\). How do their rates compare for \(0 < P < 2000\)?
+  - type: paragraph
+    text: 1. \(A\) is faster at every size
+  - type: paragraph
+    text: 2. \(B\) is faster at every size
+  - type: paragraph
+    text: 3. They are equal at every size
+  - type: paragraph
+    text: 4. \(A\) is faster below 1000, \(B\) above
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Write both in one form: \(B = 0.4P\left(1 - \frac{P}{2000}\right)\).'
+    why: The two numbers in front do not mean the same thing until the forms match.
+  - do:
+    - type: paragraph
+      text: \(0.4\) is twice \(0.2\).
+    why: Capacity and shape agree, so only the constant differs.
+  answer:
+  - type: paragraph
+    text: 2. \(B\) is faster at every size
+- level: hard
+  prompt:
+  - type: paragraph
+    text: In \(\frac{dP}{dt} = kP(M - P)\) the capacity \(M\) is doubled and \(k\) is kept. What happens to the greatest rate of growth?
+  - type: paragraph
+    text: 1. It stays the same
+  - type: paragraph
+    text: 2. It doubles
+  - type: paragraph
+    text: 3. It becomes eight times as large
+  - type: paragraph
+    text: 4. It becomes four times as large
+  steps:
+  - do:
+    - type: paragraph
+      text: 'The greatest rate is at \(P = \frac{M}{2}\): \(k \cdot \frac{M}{2} \cdot \frac{M}{2} = \frac{kM^{2}}{4}\).'
+    why: Write the rate as a formula in M before changing M.
+  - do:
+    - type: paragraph
+      text: It holds \(M^{2}\), so doubling \(M\) multiplies it by 4.
+    why: Both the size and the room left have doubled.
+  answer:
+  - type: paragraph
+    text: 4. It becomes four times as large

@@ -15,6 +15,54 @@
   "bc-u6-riemann-s04": {
    "hash": "4718beeca61188dae932f915cbf576cd5080a553e1cce652ba36d551f1d92235",
    "rev": 1
+  },
+  "bc-u6-riemann-s05": {
+   "hash": "485bcba5a91fe63d56748a30e0f26b39c858b4549affb2490d01af32a1332c1c",
+   "rev": 1
+  },
+  "bc-u6-riemann-s06": {
+   "hash": "281843aafcf1390585f0d926061c3a97c9c84f9d53a4e1ccf003ca974366f5a5",
+   "rev": 1
+  },
+  "bc-u6-riemann-s07": {
+   "hash": "c76c99975145a6e7137a8684c92cfa529f7ba305a43a8459f7a950f5df1199be",
+   "rev": 1
+  },
+  "bc-u6-riemann-s08": {
+   "hash": "d2d77e1caa96096ae9d7d3302cfae03dd4d9e4da04146325e3c569405af87da2",
+   "rev": 1
+  },
+  "bc-u6-riemann-s09": {
+   "hash": "56eb695734412a3bebd64bf9a9e86ab4de79e23f961f6d229ea39d9844d3b795",
+   "rev": 1
+  },
+  "bc-u6-riemann-s10": {
+   "hash": "5061f7ac72f324f8d38f4c955e882081966750b36dddf1f9cb10b3eb805e9321",
+   "rev": 1
+  },
+  "bc-u6-riemann-s11": {
+   "hash": "9c75a4e7afe2fde5f52e3fea22008535a898b27afe7d3cb554f1c6f14148deb4",
+   "rev": 1
+  },
+  "bc-u6-riemann-s12": {
+   "hash": "9daaaf2e71214c60bfc9548ddcafb4376b7fc835f9f3b408e2eb8839d13f9104",
+   "rev": 1
+  },
+  "bc-u6-riemann-s13": {
+   "hash": "1a1c268a3cf84286396cf3114368dde3581bca1846a8941c6773d19ffdea8d02",
+   "rev": 1
+  },
+  "bc-u6-riemann-s14": {
+   "hash": "b0dcab1a5056e16a193dd737eed7bfd2b4ada35a3d51d4aa13bbee3eca3f1d4f",
+   "rev": 1
+  },
+  "bc-u6-riemann-s15": {
+   "hash": "e0836925c9ee8e9d149295726fef9cfb8150fb79793dbc1b083c020cf2a8e974",
+   "rev": 1
+  },
+  "bc-u6-riemann-s16": {
+   "hash": "89f22c00e4d8740dc56196ad14d06ecfb84b31402be0c3eab415992a1101b507",
+   "rev": 1
   }
  },
  "schema_version": 1,

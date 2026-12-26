@@ -31,11 +31,14 @@ from apcy.trainer.template import (
     paragraph,
     plain_text,
 )
+from apcy.trainer.templates.bc import _deep as deep
 from apcy.trainer.templates.bc._shared import decimal, nonzero, typed, work
 from apcy.trainer.templates.bc._u6 import (
     by_level,
+    graph_area,
     joined,
     options,
+    read_graph,
     scaled,
     two_by_two,
     value_typed,
@@ -688,6 +691,117 @@ def _left_end(q) -> mpmath.mpf:
     return mpmath.sqrt(start**2 - 2 * mpmath.exp(value) / front)
 
 
+def _area_of_h(q) -> mpmath.mpf:
+    h, xs = read_graph(SKILL, q.stem[0])
+    top, bottom = deep.shown(q, r"\\frac\{y\((\d+)\)\}\{y\((\d+)\)\}")
+    return graph_area(h, xs, int(bottom), int(top))
+
+
+def _stepped(q, rate: str) -> tuple:
+    """(the rate as a function of x and y, the start) of the printed equation."""
+    f = deep.rate(rate)
+    x0, y0 = deep.shown(q, r"y\((\d+)\) = (\d+)")
+    return f, int(x0), int(y0)
+
+
+def _followed(f, x0, y0, x1) -> mpmath.mpf:
+    """The solution by many Runge-Kutta steps."""
+    x, y, n = mpmath.mpf(x0), mpmath.mpf(y0), 600
+    h = (x1 - x) / n
+    for _ in range(n):
+        a = f(x, y)
+        b = f(x + h / 2, y + h * a / 2)
+        c = f(x + h / 2, y + h * b / 2)
+        d = f(x + h, y + h * c)
+        x, y = x + h, y + h * (a + 2 * b + 2 * c + d) / 6
+    return mpmath.nint(y * 10**6) / 10**6
+
+
+def _value_later(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f, x0, y0 = _stepped(q, rate)
+    (at,) = deep.shown(q, r"What is \\\(y(?:\\left)?\((.*?)(?:\\right)?\)\\\)")
+    return _followed(f, x0, y0, deep.number(at))
+
+
+def _which_curve(q) -> str:
+    """The option whose slopes the drawn curve has."""
+    (curve,), _ = deep.drawn_points(SKILL, q.stem[0])
+    steps = [
+        ((x0 + x1) / 2, (y0 + y1) / 2, (y1 - y0) / (x1 - x0))
+        for (x0, y0), (x1, y1) in zip(curve[20:140], curve[30:150])
+    ]
+
+    def same(text):
+        f = deep.rate(text.split(" = ", 1)[1])
+        return all(
+            abs(f(mpmath.mpf(x), mpmath.mpf(y)) - m) < 0.08 * (1 + abs(m))
+            for x, y, m in steps[::20]
+        )
+
+    return deep.pick(q, same)
+
+
+def _far_value(q) -> mpmath.mpf:
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    f, x0, y0 = _stepped(q, rate)
+
+    # In t = 1/x the far end is t = 0.
+    def turned(t, y):
+        return -f(1 / t, y) / t**2
+
+    return mpmath.nint(_followed(turned, 1 / mpmath.mpf(x0), y0, mpmath.mpf("1e-9")) * 1000) / 1000
+
+
+def _from_antiderivative(q) -> mpmath.mpf:
+    values = deep.table(q)["G(x)"]
+    at, start = deep.shown(q, r"y\((\d+)\) = (\d+)")
+    (end,) = deep.shown(q, r"What is \\\(y\((\d+)\)\\\)")
+    change = values[int(end)] - values[int(at)]
+    return mpmath.findroot(lambda y: (y**2 - int(start) ** 2) / 2 - change, int(start) + 1)
+
+
+def _first_reaches_one(q) -> mpmath.mpf:
+    """Near y = 1 the root spoils stepping, so x is integrated against the angle whose sine is y."""
+    (rate,) = deep.shown(q, r"\\frac\{dy\}\{dx\} = (.*?)\\\)")
+    if rate != r"2x\sqrt{1 - y^{2}}":
+        raise ValueError("another equation")
+    x2 = mpmath.quad(lambda y: 1 / mpmath.sqrt(1 - y**2), [0, 1])
+    return mpmath.nint(mpmath.sqrt(x2) * 1000) / 1000
+
+
+def _constant_of_square(q) -> mpmath.mpf:
+    values = deep.table(q)["y"]
+    (x0, y0), (x1, y1) = values.items()
+    k = mpmath.quad(lambda y: 1 / y**2, [y0, y1]) / (x1 - x0)
+    return mpmath.nint(k * 10**8) / 10**8
+
+
+def _time_to_reach(q) -> mpmath.mpf:
+    u, ys = read_graph(SKILL, q.stem[0])
+    (start,) = deep.shown(q, r"y\(0\) = (\d+)")
+    (end,) = deep.shown(q, r"is \\\(y = (\d+)\\\)")
+    return graph_area(u, ys, int(start), int(end))
+
+
+def _rest_value(q) -> mpmath.mpf:
+    """The starting value at which the right side is 0 for every x."""
+    f = deep.rate(deep.tex(q)[0].split("=", 1)[1])
+    if "constant function" not in deep.said(q):
+        raise ValueError("another question")
+    return mpmath.findroot(lambda y: f(mpmath.mpf("0.3"), y), 1)
+
+
+def _companion(q) -> mpmath.mpf:
+    """Both solutions solved with the constant g that takes u to its given value."""
+    a, b, c = (
+        mpmath.mpf(v) for v in deep.shown(q, r"u\(0\) = (\d+).*v\(0\) = (\d+).*u\(2\) = (\d+)")
+    )
+    shift = int(deep.shown(q, r"g\(x\)\\left\(y \+ (\d+)\\right\)")[0])
+    g = mpmath.findroot(lambda g: (a + shift) * mpmath.exp(2 * g) - shift - c, 0.5)
+    return mpmath.nint(((b + shift) * mpmath.exp(2 * g) - shift) * 10**8) / 10**8
+
+
 CHECKS = {
     "s01": when_asked("Which of these differential equations is separable?", _separable),
     "s03": when_asked(
@@ -697,5 +811,35 @@ CHECKS = {
         r"The largest interval, containing 2, on which the solution is defined is \(x > k\). "
         r"What is \(k\)? Give a decimal to three places.",
         _left_end,
+    ),
+    "s05": when_asked(r"What is \(\ln\frac{y(4)}{y(0)}\)?", _area_of_h),
+    "s08": when_asked(r"What is \(v(2)\)?", _companion),
+    "s09": when_asked(
+        "Which one?", _which_curve, "The curve shown is a solution of one of these equations."
+    ),
+    "s10": when_asked(
+        r"What is \(\lim_{x \to \infty} y\)? Give a decimal to three places.", _far_value
+    ),
+    "s11": when_asked(r"What is \(y(4)\)?", _from_antiderivative),
+    "s13": when_asked(
+        r"At what positive \(x\) does \(y\) first equal 1? Give a decimal to three places.",
+        _first_reaches_one,
+        r"\(y\) satisfies \(\frac{dy}{dx} = 2x\sqrt{1 - y^{2}}\) with \(y(0) = " r"0\).",
+    ),
+    "s14": when_asked(
+        r"What is \(k\)? Give a fraction or a decimal.",
+        _constant_of_square,
+        r"\(y\) satisfies \(\frac{dy}{dx} = k y^{2}\) for a constant \(k\).",
+    ),
+    "s15": when_asked(
+        r"For one value of \(y(0)\) the solution is a constant function. What is that value? "
+        "Give a fraction or a decimal.",
+        _rest_value,
+    ),
+    "s16": when_asked(
+        r"At what value of \(x\) is \(y = 4\)?",
+        _time_to_reach,
+        r"\(y\) satisfies \(\frac{dy}{dx} = \frac{1}{u(y)}\) with \(y(0) = 1\), "
+        r"where the graph of \(u\) is shown.",
     ),
 }

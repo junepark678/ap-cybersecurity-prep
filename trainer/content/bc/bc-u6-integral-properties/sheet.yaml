@@ -58,3 +58,100 @@ checks:
 - bc-u6-integral-properties-s02
 - bc-u6-integral-properties-s05
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Let \(f(x) = 2\) for \(0 \le x \le 3\) and \(f(x) = -1\) for \(3 < x \le 5\). What is \(\int_{0}^{5} f(x)\,dx\)?
+  - type: paragraph
+    text: 1. \(8\)
+  - type: paragraph
+    text: 2. \(5\)
+  - type: paragraph
+    text: 3. \(4\)
+  - type: paragraph
+    text: 4. \(1\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Split at the jump: \(2 \cdot 3\) and \(-1 \cdot 2\).'
+    why: A jump at one point does not change an integral, so the pieces are taken apart there.
+  - do:
+    - type: paragraph
+      text: \(6 - 2 = 4\).
+    why: The piece below the axis counts as negative.
+  answer:
+  - type: paragraph
+    text: 3. \(4\)
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{-3}^{3} \left(x^{5} - 2x + 1\right)\,dx\)?
+  - type: paragraph
+    text: 1. \(6\)
+  - type: paragraph
+    text: 2. \(0\)
+  - type: paragraph
+    text: 3. \(3\)
+  - type: paragraph
+    text: 4. \(12\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(x^{5}\) and \(-2x\) are odd, so each integrates to 0.
+    why: Sort the terms by symmetry before finding any antiderivative.
+  - do:
+    - type: paragraph
+      text: The constant 1 over a width of 6 gives 6.
+    why: A constant is even, and it does not cancel.
+  answer:
+  - type: paragraph
+    text: 1. \(6\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\int_{0}^{\pi} \cos^{3} x\,dx\)?
+  - type: paragraph
+    text: 1. \(\frac{4}{3}\)
+  - type: paragraph
+    text: 2. \(0\)
+  - type: paragraph
+    text: 3. \(\frac{2}{3}\)
+  - type: paragraph
+    text: 4. \(\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\cos(\pi - x) = -\cos x\), so the integrand takes opposite values at \(x\) and \(\pi - x\).
+    why: Symmetry about the middle of the interval does the work of an antiderivative.
+  - do:
+    - type: paragraph
+      text: The two halves cancel.
+    why: The odd power keeps the sign of the cosine.
+  answer:
+  - type: paragraph
+    text: 2. \(0\)
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is continuous and decreasing. How does \(A = \int_{0}^{1} f(x)\,dx\) compare with \(B = \int_{0}^{1} f\left(x^{2}\right)\,dx\)?
+  - type: paragraph
+    text: 1. \(A > B\)
+  - type: paragraph
+    text: 2. \(A = B\)
+  - type: paragraph
+    text: 3. It depends on the sign of \(f\)
+  - type: paragraph
+    text: 4. \(A < B\)
+  steps:
+  - do:
+    - type: paragraph
+      text: For \(0 < x < 1\), \(x^{2} < x\).
+    why: Compare the two inputs first.
+  - do:
+    - type: paragraph
+      text: A decreasing \(f\) is larger at the smaller input, so \(f(x^{2}) > f(x)\).
+    why: The integral keeps an inequality that holds on the whole interval.
+  answer:
+  - type: paragraph
+    text: 4. \(A < B\)

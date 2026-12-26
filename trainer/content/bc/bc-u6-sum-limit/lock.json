@@ -15,6 +15,50 @@
   "bc-u6-sum-limit-s04": {
    "hash": "827a5ad11eb0b059c6eadac3994ddac5b4fd5668b81875e348146aa07287a8be",
    "rev": 1
+  },
+  "bc-u6-sum-limit-s05": {
+   "hash": "575c2a7f51c5fdfa3c8591509e366bcf819212bb697f2162c5f28994e25bab57",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s07": {
+   "hash": "9118e7a69d8edbbe38c31f14b560808838c5df793382703c856e5f39082c6de2",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s08": {
+   "hash": "e97ba8849b9eb0a5d3c38555eab3aac3aae6df6d30177a71b13dd2ff87c7d231",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s09": {
+   "hash": "6fa56dc7f6109937b2b4a00b2b3d4b56efec0c3c4b0b847b5385299b4cfbd505",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s10": {
+   "hash": "83468a81091fa030feb6b24cfb844859cffcedef6f76d54d0fa9846b2b79ac42",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s11": {
+   "hash": "a02da0a23a1d82523caa985e7e485a179d85c10a53bbd70ead38dc987a81214a",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s12": {
+   "hash": "570792464df4e99d872209d083646e88b6e21572839e14345ec72a0ce9bb74e4",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s13": {
+   "hash": "2c8968178cdaa0b8498ff832d7edb0f7b4128c4b4f987664f830bdbed509508d",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s14": {
+   "hash": "72d0d5818b99739872f2f7e0b62ee31f7af5fffd9550061ef0937e918215cc9b",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s15": {
+   "hash": "4f361f78c10a36e84d6d388159694242339628bf466cd3d57ed117029059ba73",
+   "rev": 1
+  },
+  "bc-u6-sum-limit-s16": {
+   "hash": "60e377c4674cd6ea9f0298d292e04f319279a10ed3b3fbf4057f449d1842c325",
+   "rev": 1
   }
  },
  "schema_version": 1,
