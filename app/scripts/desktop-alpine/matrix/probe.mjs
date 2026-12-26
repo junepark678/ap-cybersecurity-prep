@@ -349,6 +349,9 @@ async function firstSession(client) {
   check('page: document title is Practice Exam', page.title === TITLE, page.title);
   await catalogueSession(client);
   check('page: vendored fonts are loaded', page.fonts.length > 0, page.fonts);
+  // No Mesa driver is shipped, so the shell must refuse WebGL (platform.rs). A
+  // view that offers it loses its web process here and fails what follows.
+  check('page: there is no WebGL', await client.execute(`return !document.createElement('canvas').getContext('webgl')`));
 
   // Keys typed at the display server (xdotool, XTEST) must reach a focused field.
   await client.execute(`const field = document.createElement('input'); field.id = 'apcy-matrix-field';
