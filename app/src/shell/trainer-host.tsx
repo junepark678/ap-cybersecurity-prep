@@ -51,22 +51,28 @@ const randomHex = (bytes: number): string => [...crypto.getRandomValues(new Uint
 
 const timeZone = (): string => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
+/** The questions of this build, or null where it has none: `missing` in a browser, and `broken` in the desktop host, which answers with a page. */
+async function readIndex(loader: TrainerPackLoader): Promise<TrainerIndex | null> {
+  try {
+    const read = await loader.index();
+    return read.packs.length ? read : null;
+  } catch (error) {
+    if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
+    return null;
+  }
+}
+
 /**
  * Opens the bank, the log and the set over them. Inside the app the log is in the app's own files and sync runs over
  * it; a browser keeps the log in its storage and has no sync folder. The app never falls back to the browser's storage:
  * a store that does not open rejects, as does a fault in the index other than there being none.
  */
 export async function openBackend(loader: TrainerPackLoader, native: NativeBridge | null, storage: Storage): Promise<TrainerBackend> {
-  let index: TrainerIndex | null = null;
-  try {
-    const read = await loader.index();
-    if (read.packs.length) index = read;
-  } catch (error) {
-    // A build without a bank: `missing` in a browser, and `broken` in the desktop host, which answers with a page.
-    if (!(error instanceof TrainerPackError && (error.code === 'missing' || error.code === 'broken'))) throw error;
-  }
+  // Read while the log is: neither needs the other to begin.
+  const reading = readIndex(loader);
+  reading.catch(() => {});
   const clock = Date.now;
-  const over = (store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>): TrainerBackend => {
+  const over = (index: TrainerIndex | null, store: PrivateStore, log: EventLog, bank?: Bank, packsArrive?: () => Promise<boolean>): TrainerBackend => {
     const backend: TrainerBackend = {
       index, bank, pack: bank?.pack ?? loader.pack, log, fold: foldLearner, clock, arrivalSeen: hasProgress(log.lines()),
       sets: index && createSetController({ log, store, get index() { return bank?.index() ?? index!; }, packsArrive, fold: foldLearner, clock, random: randomHex }),
@@ -77,11 +83,13 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   };
   if (!native) {
     const store = webPrivateStore(storage);
-    return over(store, await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: appVersion, tz: timeZone() })));
+    const log = await openEventLog(store, clock, randomHex, async () => ({ name: 'Browser', platform: 'web', app: appVersion, tz: timeZone() }));
+    return over(await reading, store, log);
   }
   const { store, folder, device } = native;
   const { name, platform } = await device.info();
   const log = await openEventLog(store, clock, randomHex, async () => ({ name, platform, app: appVersion, tz: timeZone() }));
+  const index = await reading;
   // Without questions of its own the app takes no packs: there is no skill they could belong to.
   const bank = index ? createBank(index, loader.pack) : undefined;
   const skills = new Set(index?.skills.map(skill => skill.id));
@@ -91,7 +99,7 @@ export async function openBackend(loader: TrainerPackLoader, native: NativeBridg
   const sync = openSyncSetup({ log, store, folder, platform, clock, createSync: options => createSync({ ...options, packs, report }) });
   const packsArrive = packs && (() => packsArrival(packs.looked, sync));
   // No copy: `over` goes on writing to the object it made.
-  return Object.assign(over(store, sync.log, bank, packsArrive), { packs, sync, device });
+  return Object.assign(over(index, store, sync.log, bank, packsArrive), { packs, sync, device });
 }
 
 /** The longest that Continue waits for the pack of the question it is to put back. */
@@ -378,6 +386,8 @@ function Start({ backend, index, sets, nav, mocks, asked }: {
 
 /** Draws the Trainer alone, as the phone app does (#543). */
 export function mountTrainer(element: HTMLElement): void {
+  // Before anything is drawn: the effect that asks for it runs only after the first paint.
+  void openForWindow();
   const nav = createTrainerNav();
   const phone = bindPhone(nav);
   let again = !!phone?.inSet();
