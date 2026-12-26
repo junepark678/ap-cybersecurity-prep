@@ -13,11 +13,12 @@
   .Trainer h2 { font-size: var(--trainer-lead); font-weight: var(--weight-medium); line-height: var(--trainer-lead-line); }
 
   .TrainerNav {
-    flex: none; display: flex; gap: 4px; background: var(--trainer-quiet); border-top: 1px solid var(--trainer-rule);
+    /* Four tabs stand in one row, and in two where large text leaves them no room. */
+    flex: none; display: flex; flex-wrap: wrap; gap: 4px; background: var(--trainer-quiet); border-top: 1px solid var(--trainer-rule);
     padding: 6px calc(8px + var(--trainer-inset-right)) calc(6px + var(--trainer-inset-bottom)) calc(8px + var(--trainer-inset-left));
   }
   .TrainerNav__item {
-    flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    flex: 1 1 4.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     min-width: var(--trainer-touch); min-height: 54px; border: 1px solid transparent; border-radius: var(--trainer-radius-small);
     color: var(--trainer-ink-quiet); font-size: var(--trainer-small); font-weight: var(--weight-medium); line-height: var(--trainer-small-line);
   }
@@ -90,7 +91,7 @@
   /* Wide, or a phone on its side: a side column, and the action takes its place in the page. */
   @media (min-width: 720px), (min-width: 480px) and (max-height: 480px) {
     .Trainer { --edge: 32px; flex-direction: row; }
-    .TrainerNav { flex-direction: column; gap: 6px; width: calc(max(96px, 4.25rem) + var(--trainer-inset-left)); overflow: hidden auto; border-top: 0; border-right: 1px solid var(--trainer-rule);
+    .TrainerNav { flex-flow: column nowrap; gap: 6px; width: calc(max(96px, 4.25rem) + var(--trainer-inset-left)); overflow: hidden auto; border-top: 0; border-right: 1px solid var(--trainer-rule);
       padding: calc(12px + var(--trainer-inset-top)) 8px calc(12px + var(--trainer-inset-bottom)) calc(8px + var(--trainer-inset-left)); }
     .TrainerNav__item { flex: none; }
     .TrainerCorner { display: none; }

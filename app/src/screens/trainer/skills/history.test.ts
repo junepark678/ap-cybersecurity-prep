@@ -8,7 +8,7 @@ import { DAY, foldLearner } from '../../../trainer/model';
 import { explain, type Explanation } from '../../../trainer/explain';
 import type { AnswerEvent, Line, TrainerIndex } from '../../../trainer/types';
 import { summarise } from '../summary/summary';
-import { isVoid, readHistory } from './history';
+import { isVoid, readHistory, setOf, type Answered, type History } from './history';
 import { arrange, dueWords, hasQuestions, pullingGroup, whyWords } from './model';
 
 const registry: Record<string, unknown> = {};
@@ -45,6 +45,43 @@ describe('the answers behind a strength', () => {
     expect(answers[4]).toMatchObject({ voided: true });
     expect(foldLearner(lines, index).skills.get('bc-u3-chain')).toMatchObject({ n: 2, misses: 1 });
   });
+});
+
+it('gives a page about one skill, one set or one answer the same as the whole log does', () => {
+  const lines = syntheticLog(index, { answers: 3000, days: 200 });
+  // A reset of everything names no skill, and counts on the page of each.
+  const write = lineWriter(), cut = lines[Math.floor(lines.length / 2)];
+  const all = [...lines, write(PHONE, { type: 'reset', t: cut.t, scope: 'all', upto: { [cut.dev]: cut.seq } })];
+  const whole = readHistory(all, index);
+  expect(whole.answers.some(({ reset }) => reset)).toBe(true);
+  for (const { id } of index.skills) {
+    const of = ({ skill }: { skill: string }) => skill === id;
+    expect(readHistory(all, index, id).answers.filter(of)).toEqual(whole.answers.filter(of));
+  }
+  for (const [set, plan] of [...whole.sets].slice(-40)) {
+    // Whether a question was seen before is not known from one set, and no such page asks it.
+    const part = readHistory(all, index, set);
+    const plain = (answers: Answered[]) => answers.map(entry => ({ ...entry, first: null }));
+    const of = ({ answers }: { answers: Answered[] }) => plain(answers.filter(({ answer }) => answer?.set === set));
+    const summary = (history: History) => { const made = summarise(all, index, history, set); return { ...made, answers: plain(made.answers) }; };
+    expect([part.sets.get(set), of(part)]).toEqual([plan, of(whole)]);
+    expect(summary(part)).toEqual(summary(whole));
+  }
+  // A second answer in a set is one too when its page alone is read.
+  const twice = whole.answers.filter(({ repeated }) => repeated);
+  expect(twice.length).toBeGreaterThan(0);
+  for (const entry of [...whole.answers.slice(-40), ...twice.slice(-40)])
+    expect({ ...readHistory(all, index, setOf(all, entry.id)).answers.find(({ id }) => id === entry.id), first: entry.first }).toEqual(entry);
+});
+
+it('says which skills were asked before the day it is read from, and when those asked since were', () => {
+  const write = lineWriter(), at = (days: number, given: Given[]) => answered(write, given, { set: String(days).padStart(32, '0'), at: NOW - days * DAY });
+  // The latest answer to cy-1-2 is withdrawn, so the one before it stands.
+  const bank = { ...index, voids: [{ id: 'cy-1-2-s02', revs: 'all' as const, reason: '' }] };
+  const lines = [...at(90, [['cy-1-1-s01', 'cy-1-1', true], ['cy-1-2-s01', 'cy-1-2', true]]), ...at(80, [['cy-3-4-s01', 'cy-3-4', true]]), ...at(70, [['cy-1-2-s02', 'cy-1-2', true]]), ...at(5, [['cy-1-2-s03', 'cy-1-2', true], ['x-fxtrainer-020', 'bc-u3-chain', true]])];
+  const { before, older } = readHistory(lines, bank, '', NOW - 56 * DAY);
+  expect([...before]).toEqual([['cy-1-2', NOW - 90 * DAY + 60_000]]);
+  expect([...older].sort()).toEqual(['cy-1-1', 'cy-1-2', 'cy-3-4']);
 });
 
 it('takes a question as withdrawn when any of its rows says so', () => {

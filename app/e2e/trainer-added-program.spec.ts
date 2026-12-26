@@ -5,6 +5,7 @@ import { expect, test } from './fixtures.ts';
 import { expectNoHorizontalOverflow } from './harness.ts';
 import { appRoot } from './support/paths.ts';
 import { bankItems, releaseBank, serveBank } from './support/trainer-bank.ts';
+import { enterTrainer } from './support/trainer-open.ts';
 import type {} from './support/trainer-native.ts';
 import type { TrainerItem } from '../src/trainer/types.ts';
 import { gradeAnswer } from '../src/trainer/grade.ts';
@@ -50,12 +51,18 @@ const program = (page: Page, name: string) => page.getByRole('switch', { name, e
 
 async function open(page: Page, appUrl: string, host: Host) {
   await page.goto(new URL(host === 'android' ? 'gallery-trainer.html?platform=android' : 'index.html', appUrl).href);
-  if (host !== 'android') await button(page, trainerText.homeOpen).click();
+  if (host !== 'android') await enterTrainer(page);
   await expect(heading(page, trainerText.area)).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
 }
 async function begin(page: Page, appUrl: string, host: Host, bank: string) {
   if (host === 'android') await page.addInitScript(bridge);
+  // WebKit gives what one page preloaded to the next without asking for it again, here the index of the build before. No
+  // app meets that: the page with the preload is the phone's, whose web view is Chromium's.
+  if (host === 'android' && page.context().browser()?.browserType().name() === 'webkit') await page.route('**/gallery-trainer.html*', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/<link rel="preload"[^>]*>/, '') });
+  });
   await page.clock.install({ time: NOW });
   await serveBank(page, bank);
   await open(page, appUrl, host);

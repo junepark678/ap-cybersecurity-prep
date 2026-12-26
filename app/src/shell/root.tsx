@@ -37,6 +37,7 @@ import { EXAM_PROFILES } from '../content/generated/profiles';
 import { isPlanFile, usePlanHost, type PlanHost } from './plan-host';
 import { maxPlanFileBytes } from '../storage/plan-attempts';
 import { downloadTrainerLog } from '../storage/files';
+import { noteTrainer, opensInTrainer } from './opening';
 import { TrainerHost } from './trainer-host';
 import { createTrainerMocks, type MockSources } from './trainer-mocks';
 
@@ -510,23 +511,31 @@ function Window({ exams, loader, plans, trainer }: { exams: CatalogueEntry[]; lo
 
 /**
  * The Trainer over the window (#531). The window stays mounted and hidden beneath, as under a plan sitting, so its
- * clocks and records go on; coming back puts focus on Home's Trainer button.
+ * clocks and records go on; coming back puts focus on Home's Trainer button. The app opens in the Trainer when that was
+ * used last, and then `homeMade` is false, since the window beneath has nothing to do, until Home is first asked for.
  */
-function useTrainer(sources: Omit<MockSources, 'storage'>): { home: HomeTrainer; screen: VNode | null } {
-  const [open, setOpen] = useState(false);
+function useTrainer(sources: Omit<MockSources, 'storage'>): { home: HomeTrainer; homeMade: boolean; screen: VNode | null } {
+  const [byItself, setByItself] = useState(() => opensInTrainer(Date.now()));
+  const [open, setOpen] = useState(byItself);
+  const homeMade = useRef(!open);
+  if (!open) homeMade.current = true;
   const [mocks] = useState(() => createTrainerMocks({ ...sources, storage: () => localStorage }));
   const buttonRef = useRef<HTMLButtonElement>(null);
   const returning = useRef(false);
   useLayoutEffect(() => {
+    noteTrainer(open);
     if (!open && returning.current) buttonRef.current?.focus();
     returning.current = open;
   }, [open]);
-  return { home: { buttonRef, onOpen: () => setOpen(true) }, screen: open ? <TrainerHost onHome={() => setOpen(false)} saveFile={downloadTrainerLog} mocks={mocks} /> : null };
+  return {
+    home: { buttonRef, onOpen: () => setOpen(true) }, homeMade: homeMade.current,
+    screen: open ? <TrainerHost onHome={() => { setByItself(false); setOpen(false); }} byItself={byItself} saveFile={downloadTrainerLog} mocks={mocks} /> : null,
+  };
 }
 
 /**
- * The page root. A catalogue that cannot be used ends in a sentence on screen; otherwise the window opens on home,
- * and nothing reopens until the student chooses Resume (DEC-29). Versioned forms from the build's plan catalogue
+ * The page root. A catalogue that cannot be used ends in a sentence on screen; otherwise the window opens on home, or in
+ * the Trainer when that was used last (#674), and no sitting reopens until the student chooses Resume (DEC-29). Versioned forms from the build's plan catalogue
  * (#435) are listed on the same Home; their setup and sitting take the window while open, over the legacy window,
  * which keeps its own state beneath. A window with plans but no legacy catalogue lists the plans alone.
  */
@@ -543,7 +552,7 @@ function LegacyWindow({ exams }: { exams: CatalogueEntry[] }) {
   const [loader] = useState(() => createExamDataLoader());
   const trainer = useTrainer({ exams, examLoader: loader, plans: [], planLoader: null });
   return <>
-    <div hidden={!!trainer.screen}><Window exams={exams} loader={loader} trainer={trainer.home} /></div>
+    {trainer.homeMade ? <div hidden={!!trainer.screen}><Window exams={exams} loader={loader} trainer={trainer.home} /></div> : null}
     {trainer.screen}
   </>;
 }
@@ -553,7 +562,7 @@ function PlanWindow({ exams, entries }: { exams: CatalogueEntry[]; entries: Para
   const plans = usePlanHost(entries);
   const trainer = useTrainer({ exams, examLoader: loader, plans: entries, planLoader: plans.loader });
   return <>
-    <div hidden={!!plans.screen || !!trainer.screen}><Window exams={exams} loader={loader} plans={plans} trainer={trainer.home} /></div>
+    {trainer.homeMade ? <div hidden={!!plans.screen || !!trainer.screen}><Window exams={exams} loader={loader} plans={plans} trainer={trainer.home} /></div> : null}
     {plans.screen}
     {trainer.screen}
   </>;

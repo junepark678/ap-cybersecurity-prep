@@ -4,7 +4,7 @@ import type { NativeError } from '../native/types';
 import { fakeDeviceHost, fakePrivateStore, fakeSyncFolder } from '../trainer/fakes';
 import type { Line, TrainerIndex } from '../trainer/types';
 import { arrivedFrom } from '../screens/trainer';
-import { openBackend, packsArrival } from './trainer-host';
+import { holdScreen, IDLE_MS, openBackend, packsArrival } from './trainer-host';
 import { appVersion } from './version';
 
 const loader = (index: () => Promise<TrainerIndex>): TrainerPackLoader => ({ index, pack: () => Promise.reject(new Error('unused')) });
@@ -17,11 +17,20 @@ const storage = (values = new Map<string, string>()) => ({
 const fault = (code: TrainerPackErrorCode) => loader(() => Promise.reject(new TrainerPackError(code, null)));
 
 it('opens on the index of a build with questions, and hands on the way to read a pack', async () => {
-  const index = holding('bc-u3');
+  const index = holding('bc-u3-chain');
   const from = loader(async () => index);
   const backend = await openBackend(from, null, storage());
   expect(backend.index).toBe(index);
   expect(backend.pack).toBe(from.pack);
+});
+
+it('opens the log while the index is still read', async () => {
+  let give = (_: TrainerIndex) => {};
+  const values = new Map<string, string>();
+  const opening = openBackend(loader(() => new Promise(done => { give = done; })), null, storage(values));
+  await vi.waitFor(() => expect(values.size).toBeGreaterThan(0));
+  give(holding('bc-u3'));
+  expect((await opening).index).not.toBeNull();
 });
 
 it.each(['missing', 'broken'] as const)('has no questions where the index is %s', async code => {
@@ -40,7 +49,7 @@ it.each(['wrong-hash', 'invalid'] as const)('fails to open on a %s index', async
 describe('the store', () => {
   beforeEach(() => { vi.stubGlobal('document', { visibilityState: 'visible', addEventListener: () => {} }); });
   afterEach(() => { vi.unstubAllGlobals(); });
-  const bank = loader(async () => holding('sat-rw-c'));
+  const bank = loader(async () => holding('sat-rw-c-01'));
   const prefs = { type: 'prefs' as const, minutes: 10 };
   const app = () => {
     const store = fakePrivateStore(), folder = fakeSyncFolder(() => '');
@@ -163,5 +172,44 @@ describe('the wait for a dropped pack', () => {
     expect(found).toBeUndefined();
     await vi.advanceTimersByTimeAsync(1);
     expect(found).toBe(false);
+  });
+});
+
+describe('the screen', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  const open = (hidden = false) => {
+    const page = Object.assign(new EventTarget(), { hidden });
+    const said: boolean[] = [];
+    const see = (shown: boolean) => { page.hidden = !shown; page.dispatchEvent(new Event('visibilitychange')); };
+    const release = holdScreen(on => said.push(on), page as unknown as Document);
+    return { page, said, see, release };
+  };
+
+  it('stays on while the page is used, goes back to the system after a while without a touch, and is held again by the next', () => {
+    const { page, said } = open();
+    vi.advanceTimersByTime(IDLE_MS - 1);
+    page.dispatchEvent(new Event('scroll'));
+    vi.advanceTimersByTime(IDLE_MS - 1);
+    expect(said).toEqual([true]);
+    vi.advanceTimersByTime(1);
+    expect(said).toEqual([true, false]);
+    page.dispatchEvent(new Event('pointerdown'));
+    page.dispatchEvent(new Event('keydown'));
+    expect(said).toEqual([true, false, true]);
+  });
+
+  it('is not held for a page out of sight, and is let go when the page is left', () => {
+    const { said, see, release, page } = open(true);
+    vi.advanceTimersByTime(IDLE_MS);
+    expect(said).toEqual([]);
+    see(true);
+    see(false);
+    see(true);
+    release();
+    page.dispatchEvent(new Event('pointerdown'));
+    expect(said).toEqual([true, false, true, false]);
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

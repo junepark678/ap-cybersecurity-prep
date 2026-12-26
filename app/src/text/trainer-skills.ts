@@ -1,10 +1,9 @@
-/** The words of Skills, a skill's page, an old question, the end of a set and Activity (#535). */
+/** The words of Skills, a skill's page, an old question, the end of a set and the days (#535). */
 export const bandNames = { shaky: 'Shaky', building: 'Building', solid: 'Solid', new: 'New' } as const;
 export const levelNames = { e: 'Easy', m: 'Medium', h: 'Hard' } as const;
 
 export const skillsText = {
   back: 'Back',
-  activity: 'Activity',
 
   // The list.
   program: 'Program',
@@ -51,7 +50,8 @@ export const skillsText = {
   // An old question.
   opening: 'Opening the question…',
   openFailed: 'The question could not be opened.',
-  gone: 'This question has been withdrawn or is not in this copy of the app. Your answer still counts.',
+  gone: 'This question has been withdrawn or is not in this copy of the app.',
+  stillCounts: 'Your answer still counts.',
   voided: 'This question was withdrawn because it had a mistake. Your answer to it does not count.',
   changed: 'This question has changed since you answered it.',
   optionGone: 'The option you chose is no longer in this question.',
@@ -73,7 +73,7 @@ export const skillsText = {
   done: 'Done',
   again: 'Another {minutes} minutes',
 
-  // Activity.
+  // The days, on Progress.
   activityEmpty: 'Nothing in the last 4 weeks. The days you use the Trainer will show here.',
   day: 'Day',
   questions: 'Questions',

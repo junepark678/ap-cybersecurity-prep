@@ -17,8 +17,6 @@ export type Scoring = Profile['scoring'];
 export type ReviewScope = Module['review'];
 export type CalculatorMode = Module['tools']['calculator']['mode'];
 
-/** The profile every legacy package is read under (ADR 0003 sections 1 and 2: `cyber/1` is the legacy lens). */
-export const LEGACY_PROFILE = 'cyber/1';
 /** The program and edition of the legacy lens. */
 export const LEGACY_PROGRAM = 'cyber';
 export const LEGACY_EDITION = '1';

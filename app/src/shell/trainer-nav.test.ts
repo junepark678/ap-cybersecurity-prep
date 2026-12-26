@@ -49,6 +49,19 @@ describe('the Trainer history', () => {
     expect([nav.back(), nav.place()]).toEqual([true, 'sheets']);
   });
 
+  it('goes back from a set to where the grid of skills was opened, and from the grid to a running question', () => {
+    const nav = createTrainerNav();
+    nav.go('skills');
+    nav.go('choose');
+    expect([nav.back(), nav.place()]).toEqual([true, 'skills']);
+    nav.go('choose');
+    nav.go('set');
+    nav.go('choose');
+    expect([nav.back(), nav.place()]).toEqual([true, 'set']);
+    nav.go('summary/one');
+    expect([nav.back(), nav.place()]).toEqual([true, 'skills']);
+  });
+
   it('goes back page by page, and makes a set and its end one stop', () => {
     const nav = createTrainerNav();
     nav.go('skills');

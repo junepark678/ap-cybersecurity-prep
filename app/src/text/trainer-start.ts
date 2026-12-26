@@ -25,6 +25,12 @@ export const startText = {
   firstSet: 'Every skill is new. Your first sets show which ones need work.',
   nothingDue: 'Nothing is due.',
   nothingDueOrWeak: 'Nothing is due or weak.',
+  /** The same for one program, or for some skills. */
+  firstSetIn: 'Every skill of {program} is new. Your first sets show which ones need work.',
+  firstSetChosen: 'The skills you chose are new. Your first sets show which ones need work.',
+  nothingDueIn: 'Nothing is due in {of}.',
+  nothingDueOrWeakIn: 'Nothing is due or weak in {of}.',
+  chosenSkills: 'the skills you chose',
   nextLater: 'The next review is later today.',
   nextTomorrow: 'The next review is tomorrow.',
   nextDays: 'The next review is in {days} days.',

@@ -5,10 +5,10 @@ import { trainerText } from '../../../text/trainer';
 import { Corners } from './corners';
 import './Layout.css';
 
-export type Destination = 'start' | 'skills' | 'sheets' | 'settings';
+export type Destination = 'start' | 'skills' | 'sheets' | 'progress' | 'settings';
 
 const DESTINATIONS: { id: Destination; icon: IconName }[] = [
-  { id: 'start', icon: 'start' }, { id: 'skills', icon: 'skills' }, { id: 'sheets', icon: 'sheets' }, { id: 'settings', icon: 'settings' },
+  { id: 'start', icon: 'start' }, { id: 'skills', icon: 'skills' }, { id: 'sheets', icon: 'sheets' }, { id: 'progress', icon: 'progress' }, { id: 'settings', icon: 'settings' },
 ];
 
 /**

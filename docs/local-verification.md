@@ -18,6 +18,9 @@ python3.12 tools/verify_local.py "$SHA" --publish --branch fix/example
 
 # Verify and publish just the missing check
 python3.12 tools/verify_local.py "$SHA" --job guard --publish --branch fix/example
+
+# Prove every question template again
+python3.12 tools/verify_local.py "$SHA" --cold
 ```
 
 The default runs both jobs. Use `--job content` or `--job guard` to select one.
@@ -43,7 +46,7 @@ and publishes to the commit it tested. The lock files are in
 
 Each job starts in a fresh directory built directly from the resolved commit's
 Git objects. The two jobs of one run share a synced Python environment and uv
-cache. Uncommitted changes, replacement objects, archive attributes
+cache, and the proved templates described below. Uncommitted changes, replacement objects, archive attributes
 (`export-ignore` and `export-subst`) and checkout filters cannot change its
 inputs. The runner checks object IDs and types, directory entries, file bytes
 and modes before starting the job. Only directories and regular files with Git
@@ -55,6 +58,28 @@ exit. Redirect stdout and stderr to retain the commit, commands, output and
 exit codes. Tests inherit only PATH and, when set, PYTEST_WORKERS, plus a
 temporary HOME and TMPDIR, the shared uv paths and the indicated pytest option. This keeps publisher environment credentials out of
 the jobs. Code can still read files or processes under your account.
+
+## Proved templates
+
+Proving the question templates is most of the work of a cold check, so the
+runner keeps each template's proved items in
+`~/.cache/apcy-verify/templates` and hands the place to the jobs as
+`APCY_TEMPLATE_CACHE`. A file's name is a digest of everything the proof read
+or ran with: the template, the modules of `apcy` it imports, the schemas, the
+program's drawings, `uv.lock`, and the interpreter and machine
+(`_cache_key` in `tools/apcy/trainer/template.py`). A template that opens any
+other file of the repository while it runs fails. A file is written whole and
+moved into place, and one that is cut short or is not the result its name asks
+for is proved again. Runs that fill the place take turns.
+
+The whole bank is about 30 MB. A change to the engine or to `uv.lock` adds
+another set. A run removes what none has read for 14 days, and the oldest
+beyond 1 GiB.
+
+`--cold` neither reads nor writes the place; deleting the directory empties it.
+`make check`, hosted CI and release builds do not use it unless
+`APCY_TEMPLATE_CACHE` is set for them: a fresh tree there starts with no proofs.
+A template or module edited while a build runs is proved, but not kept.
 
 Publication requires every selected job to pass. The default publishes both
 successes only if both pass. A single-job run writes only that job's status.

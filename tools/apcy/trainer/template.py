@@ -84,6 +84,7 @@ Comparisons: integers, fractions and strings are exact. An ``mpf`` matches withi
 from __future__ import annotations
 
 import ast
+import fcntl
 import hashlib
 import json
 import os
@@ -91,8 +92,10 @@ import platform
 import re
 import sys
 import tempfile
-from collections.abc import Callable, Collection, Sequence
+import time
+from collections.abc import Callable, Collection, Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager, suppress
 from dataclasses import dataclass, field
 from fractions import Fraction
 from functools import lru_cache, partial
@@ -109,10 +112,14 @@ from apcy.package import canonical_json
 from apcy.schemas import schema_dir, schema_errors
 from apcy.trainer import mathread, mathwrite
 
+_STARTED = time.time_ns()  # the modules this process runs are as they were by now
 ROOT = Path(__file__).resolve().parents[3]
 TEMPLATE_ROOT = Path(__file__).with_name("templates")
-CACHE_DIR = ROOT / "build/trainer-cache"
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
+# Where proved templates are kept, by a name of everything they were proved from. A fresh tree has
+# none. `tools/verify_local.py` names a place outside its throwaway tree, to prove nothing twice.
+CACHE_DIR = Path(os.environ.get("APCY_TEMPLATE_CACHE") or ROOT / "build/trainer-cache")
+LOCKFILE = ROOT / "uv.lock"  # the versions of every package a template can use
 LEVELS = {"easy": "e", "medium": "m", "hard": "h"}
 COUNT = 40  # variants of a level, unless a template declares fewer
 # Draws allowed for one variant before the template is said to be unable to fill it.
@@ -417,14 +424,108 @@ def _file_digest(stamp: tuple) -> str:
     return hashlib.sha256(stamp[0].read_bytes()).hexdigest()
 
 
-def _cache_key(path: Path, key: str) -> str:
-    """A name for one template's output: every source that could change it."""
+def _drawings(program: str) -> list[Path]:
+    """The drawings and drawing specs of a program's content. Today only the machine checks of the
+    written items read them back, and those are never kept; a template's proof that reads one
+    finds it in its name."""
+    folder = ROOT / "trainer/content" / program.replace("_", "-")
+    return sorted(folder.glob("*/figures/*"))
+
+
+def _drawings_digest(program: str) -> str:
+    rows = [f"{path.relative_to(ROOT)} {_file_digest(_stamp(path))}" for path in _drawings(program)]
+    return hashlib.sha256("\n".join(rows).encode()).hexdigest()
+
+
+@lru_cache(maxsize=None)
+def _interpreter() -> tuple[str, ...]:
+    """What runs a template besides files: the interpreter, its arithmetic and the machine's."""
+    libc = " ".join(platform.libc_ver())
+    flags = f"optimize {sys.flags.optimize}"
+    return sys.version, platform.machine(), libc, flags, mpmath.__version__, mpmath.libmp.BACKEND
+
+
+def _cache_key(path: Path, key: str, drawings: str) -> str:
+    """A name for one template's output: everything that could change it."""
     sources = source_closure(path, Path(__file__))
     schemas = sorted(schema_dir().glob("*.schema.json"))
-    parts = [key, str(COUNT), str(ATTEMPTS), platform.python_version(), mpmath.__version__]
+    parts = [key, str(COUNT), str(ATTEMPTS), *_interpreter(), _file_digest(_stamp(LOCKFILE))]
     parts.append(f"{path.parent.name}/{path.name}")
+    parts.append(drawings)
     parts.extend(_file_digest(_stamp(file)) for file in (*sources, *schemas))
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()
+
+
+def _read(stored: Path | None) -> list[dict] | None:
+    """The items a kept file holds; None unless it is whole and says it is the result asked for."""
+    if stored is None:
+        return None
+    try:
+        header, body = stored.read_bytes().split(b"\n", 1)
+    except (OSError, ValueError):
+        return None
+    if header != f"{stored.stem} {hashlib.sha256(body).hexdigest()}".encode():
+        return None
+    with suppress(OSError):
+        os.utime(stored)  # whoever prunes the place keeps what is still used
+    return json.loads(body)
+
+
+def _keep(stored: Path, items: list[dict]) -> None:
+    """Write the whole file beside its place and move it in, so that no reader sees a part."""
+    body = json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode()
+    stored.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("wb", dir=stored.parent, suffix=".tmp", delete=False) as out:
+        out.write(f"{stored.stem} {hashlib.sha256(body).hexdigest()}\n".encode() + body)
+    os.replace(out.name, stored)
+
+
+# A proof may be kept only if its name covers every file that went into it. While a template runs,
+# the files it opens are listed here.
+_opened: list[str] | None = None
+
+
+def _note(event: str, args: tuple) -> None:
+    if _opened is not None and event == "open" and isinstance(args[0], str):
+        _opened.append(args[0])
+
+
+@contextmanager
+def _watching() -> Iterator[list[str]]:
+    global _opened
+    if not getattr(_watching, "installed", False):
+        sys.addaudithook(_note)  # for the life of the process: it cannot be taken out
+        _watching.installed = True
+    before, _opened = _opened, []
+    try:
+        yield _opened
+    finally:
+        _opened = before
+
+
+def _unnamed(path: Path, opened: list[str]) -> list[str]:
+    """The files of the repository among ``opened`` that the name of this proof does not cover."""
+    named = {*source_closure(path, Path(__file__)), *_drawings(path.parent.name)}
+    named.update(schema_dir().glob("*.schema.json"))
+    found = set()
+    for name in set(opened):
+        file = Path(os.path.abspath(name))
+        if file.parent.name == "__pycache__":  # Python reading what it compiled from a source
+            file = file.parents[1] / f"{file.name.split('.')[0]}.py"
+        installed = any(file.is_relative_to(at) for at in (sys.prefix, sys.base_prefix))
+        if file.is_relative_to(ROOT) and not installed and file not in named:
+            found.add(file.relative_to(ROOT).as_posix())
+    return sorted(found)
+
+
+def _edited(path: Path, begun: int) -> bool:
+    """Whether a source changed while this process ran, so that the proof may not be of what the
+    name was made from: ``path`` is read anew by each build, the rest is imported once."""
+    path = path.resolve()
+    others = {*source_closure(path, Path(__file__)), *schema_dir().glob("*.schema.json")} - {path}
+    return path.stat().st_ctime_ns > begun or any(
+        file.stat().st_ctime_ns > _STARTED for file in others
+    )
 
 
 def _fixed(function: Callable, *args):
@@ -909,6 +1010,7 @@ def _verify(item: dict, solve: Callable) -> None:
         raise _Wrong("; ".join(f"{path}: {message}" for path, message in errors[:3]))
     _check_text(item)
     checks = {"choice": _check_choice, "numeric": _check_numeric, "short": _check_short}
+    mathread.forget()
     checks[item["answer"]["kind"]](item, solve)
 
 
@@ -971,28 +1073,42 @@ def _run_template(path: Path, skill: str, key: str) -> tuple[list[dict], list[Fa
     return items, failures
 
 
-def _stored(path: Path, key: str, cache: Path | None) -> Path | None:
-    return None if cache is None else Path(cache) / f"{_cache_key(path, key)}.json"
-
-
 def _unit(args: tuple) -> tuple[list[dict], list[Failure]]:
-    path, skill, key, cache = args
-    stored = _stored(path, key, cache)
-    if stored is not None and stored.is_file():
-        return json.loads(stored.read_bytes()), []
+    path, skill, key, stored, begun = args
     try:
-        items, failures = _run_template(path, skill, key)
+        with _watching() as opened:
+            items, failures = _run_template(path, skill, key)
+        failures += [
+            Failure(skill, key, "", None, f"reads {name}, which the name of its proof leaves out")
+            for name in _unnamed(path, opened)
+        ]
     except Exception as error:
         return [], [Failure(skill, key, "", None, _describe(error))]
-    if stored is not None and not failures:
-        stored.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile("wb", dir=stored.parent, delete=False) as out:
-            out.write(json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode())
-        os.replace(out.name, stored)
+    if stored is not None and not failures and not _edited(path, begun):
+        _keep(stored, items)
     return items, failures
 
 
 # -- the whole build -----------------------------------------------------------
+
+
+@contextmanager
+def _filling(cache: Path | None) -> Iterator[Callable | None]:
+    """One process at a time fills a cache. Those that wait then read what it made: several gates
+    load the bank at once. Yields what a worker calls first: it inherits the lock, and would hold
+    it for ever if this process were killed."""
+    if cache is None:
+        yield None
+        return
+    cache = Path(cache)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    with cache.with_name(cache.name + ".lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f"Waiting for the build that holds {lock.name}", file=sys.stderr, flush=True)
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield lock.close
 
 
 def _skill_named(path: Path) -> str | None:
@@ -1017,6 +1133,8 @@ def build(
     wanted = {skill} if isinstance(skill, str) else skill
     units = []
     keys: set[tuple[str, str]] = set()
+    begun = time.time_ns()
+    drawings = {} if cache is None else {name: _drawings_digest(name) for name in PREFIXES}
     for path in discover(root):
         try:
             owner, templates = _declared(path, root)
@@ -1033,21 +1151,29 @@ def build(
             keys.add((owner, template.key))
             result.authors.setdefault(owner, {})[template.key] = template.author
             if wanted is None or owner in wanted:
-                units.append((path, owner, template.key, cache))
+                stored = None
+                if cache is not None:
+                    name = _cache_key(path, template.key, drawings[path.parent.name])
+                    stored = Path(cache) / f"{name}.proof"
+                units.append((path, owner, template.key, stored, begun))
     # Only what has to be generated is worth a process: reading a proved template is not.
-    fresh = [
-        unit
-        for unit in units
-        if (stored := _stored(unit[0], unit[2], cache)) is None or not stored.is_file()
-    ]
-    workers = min(processes or min(8, os.cpu_count() or 1), len(fresh))
-    made = {}
-    if workers > 1:
-        with ProcessPoolExecutor(workers) as pool:
-            made = dict(zip(fresh, pool.map(_unit, fresh)))
-    outputs = [made.get(unit) or _unit(unit) for unit in units]
+    kept = {unit: _read(unit[3]) for unit in units}
+    made = {unit: (items, []) for unit, items in kept.items() if items is not None}
+    if len(made) < len(units):
+        with _filling(cache) as release:
+            # Another process may have proved some while this one waited.
+            late = {unit: _read(unit[3]) for unit in units if unit not in made}
+            made.update((unit, (items, [])) for unit, items in late.items() if items is not None)
+            fresh = [unit for unit in units if unit not in made]
+            workers = min(processes or min(8, os.cpu_count() or 1), len(fresh))
+            if workers > 1:
+                with ProcessPoolExecutor(workers, initializer=release) as pool:
+                    made.update(zip(fresh, pool.map(_unit, fresh)))
+            else:
+                made.update((unit, _unit(unit)) for unit in fresh)
+    outputs = [made[unit] for unit in units]
     asked: dict[tuple[str, str], str] = {}
-    for (path, owner, key, _), (items, failures) in zip(units, outputs):
+    for (path, owner, key, *_), (items, failures) in zip(units, outputs):
         result.variants.setdefault(owner, []).extend(items)
         result.failures.extend(failures)
         for item in items:

@@ -8,10 +8,10 @@ const home = process.env.TZ;
 afterEach(() => { if (home === undefined) delete process.env.TZ; else process.env.TZ = home; });
 
 const at = (iso: string) => Date.parse(iso);
-const answer = (iso: string, ms = 60_000, more: Partial<Answered> = {}) => ({ id: iso, t: at(iso), skill: 's', d: 'm', ok: true, answer: { ms } as AnswerEvent, voided: false, repeated: false, counts: true, ...more }) as Answered;
-const weeks = (answers: Answered[], now: string, sheets: { t: number; ms: number }[] = []) => activityWeeks({ answers, sheets, sets: new Map() }, at(now));
+const answer = (iso: string, ms = 60_000, more: Partial<Answered> = {}) => ({ id: iso, t: at(iso), skill: 's', d: 'm', ok: true, answer: { ms } as AnswerEvent, voided: false, repeated: false, counts: true, first: true, ...more }) as Answered;
+const weeks = (answers: Answered[], now: string, sheets: { t: number; ms: number }[] = []) => activityWeeks({ answers, sheets, sets: new Map(), before: new Map(), older: new Set() }, at(now));
 
-describe('Activity', () => {
+describe('the days', () => {
   it.each([['UTC', 'Sat 19 Dec'], ['America/Los_Angeles', 'Sat 19 Dec'], ['Asia/Seoul', 'Sun 20 Dec']])('puts an answer on the day of the learner in %s', (zone, name) => {
     process.env.TZ = zone;
     const days = weeks([answer('2026-12-19T22:30:00Z')], '2026-12-25T09:00:00Z').flatMap(week => week.days);

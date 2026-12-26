@@ -1,17 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { describe, expect, it } from 'vitest';
-import type { TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
+import { describe, expect, it, vi } from 'vitest';
+import type { SetPlan, TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import { setText } from '../../../text/trainer-set';
 import { createItems, numberProblem, optionOrder, shortcut } from './question';
 
 const registry: Record<string, unknown> = {};
-for (const file of ['index', 'packs/cy-u1', 'packs/cy-u3'])
+for (const file of ['index', 'packs/cy-1-1', 'packs/cy-1-2', 'packs/cy-3-4'])
   runInNewContext(readFileSync(resolve(import.meta.dirname, `../../../../e2e/fixtures/trainer/compiled/${file}.js`), 'utf8'), { self: { APCY_DATA: registry } });
 const index = registry['trainer/index'] as TrainerIndex;
 const packOf = (id: string) => registry[`trainer/pack/${id}`] as TrainerPack;
-const item = (id: string): TrainerItem => [...packOf('cy-u1').items, ...packOf('cy-u3').items].find(found => found.id === id)!;
+const item = (id: string): TrainerItem => [...packOf('cy-1-1').items, ...packOf('cy-1-2').items, ...packOf('cy-3-4').items].find(found => found.id === id)!;
 const ids = (set: string, id = 'x-fxtrainer-001') => optionOrder(set, item(id)).map(option => option.id).join('');
 
 describe('the order of the options (#532)', () => {
@@ -35,14 +35,14 @@ describe('the order of the options (#532)', () => {
 describe('the questions at hand', () => {
   const pick = { item: 'x-fxtrainer-001', rev: 1, skill: 'cy-1-1', why: 'new' as const };
 
-  it('are there at once when the pack is loaded, also for another skill of the group', async () => {
+  it('are there at once when the pack is loaded', async () => {
     const asked: string[] = [];
     const items = createItems(index, async group => { asked.push(group); return packOf(group); });
     expect(items.ready(pick)).toBeUndefined();
     await items.load(pick);
     expect(items.ready(pick)?.id).toBe(pick.item);
-    expect(items.ready({ ...pick, item: 'x-fxtrainer-007', skill: 'cy-1-2' })?.id).toBe('x-fxtrainer-007');
-    expect(asked).toEqual(['cy-u1']);
+    expect(items.ready({ ...pick, item: 'x-fxtrainer-007', skill: 'cy-1-2' })).toBeUndefined();
+    expect(asked).toEqual(['cy-1-1']);
   });
 
   it('are null when the pack holds no such question, and a pack that failed can be asked for again', async () => {
@@ -53,6 +53,62 @@ describe('the questions at hand', () => {
     fail = false;
     await items.load(pick);
     expect(items.ready({ ...pick, rev: 9 })).toBeNull();
+  });
+
+  it('are fetched ahead, with the pack of a sheet too, and a failure is left for the time they are needed', async () => {
+    const asked: string[] = [];
+    let fail = false;
+    const items = createItems(index, async group => { asked.push(group); if (fail) throw new Error('missing'); return packOf(group); });
+    const plan: SetPlan = { set: 'a', mode: 'quick', minutes: 5, program: null, skills: [] };
+    items.ahead(null);
+    expect(asked).toEqual([]);
+    items.ahead({ plan, skill: pick.skill, pick });
+    await new Promise(done => { setTimeout(done); });
+    expect(items.ready(pick)?.id).toBe(pick.item);
+    items.ahead({ plan, skill: pick.skill, pick });
+    expect(asked, 'once').toEqual(['cy-1-1']);
+    fail = true;
+    items.ahead({ plan, skill: 'cy-3-4', pick: null });
+    await new Promise(done => { setTimeout(done); });
+    expect(asked).toEqual(['cy-1-1', 'cy-3-4']);
+  });
+
+  it('are not there before their drawing is, and are there without one that does not load', async () => {
+    const images: { src: string; onload(): void; onerror(): void }[] = [];
+    vi.stubGlobal('Image', class { constructor() { images.push(this as never); } });
+    try {
+      const stem = [{ type: 'figure', src: 'figures/cy-1-1/a.svg' }];
+      const drawn = { ...packOf('cy-1-1'), items: packOf('cy-1-1').items.map(found => ({ ...found, stem })) } as unknown as TrainerPack;
+      for (const end of ['onload', 'onerror'] as const) {
+        const items = createItems(index, async () => drawn), loaded = items.load(pick);
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(items.ready(pick)).toBeUndefined();
+        const image = images.pop()!;
+        expect(image.src).toBe('trainer/figures/cy-1-1/a.svg');
+        image[end]();
+        await loaded;
+        expect(items.ready(pick)?.id).toBe(pick.item);
+      }
+    } finally { vi.unstubAllGlobals(); }
+  });
+
+  it('are shown without a drawing that has not come in three seconds', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('Image', class {});
+    try {
+      const stem = [{ type: 'figure', src: 'figures/cy-1-1/a.svg' }];
+      const items = createItems(index, async () => ({ ...packOf('cy-1-1'), items: packOf('cy-1-1').items.map(found => ({ ...found, stem })) }) as unknown as TrainerPack);
+      const loaded = items.load(pick);
+      await vi.advanceTimersByTimeAsync(2900);
+      expect(items.ready(pick)).toBeUndefined();
+      await vi.advanceTimersByTimeAsync(200);
+      await loaded;
+      expect(items.ready(pick)?.id).toBe(pick.item);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
   });
 });
 

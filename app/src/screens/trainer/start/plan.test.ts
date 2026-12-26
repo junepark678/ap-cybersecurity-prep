@@ -134,3 +134,26 @@ describe('whether to say that Calculus BC has come', () => {
     expect(told([], { ...index, pools: { 'sat-rw-c-01': index.pools['sat-rw-c-01'] } })).toBe(false);
   });
 });
+
+describe('Start for a choice', () => {
+  const reading = { program: 'sat-rw', skills: [] } as const, words = (state: LearnerState, choice: { program: 'sat-rw' | null; skills: string[] }) =>
+    [startWords(outlook(state, index, NOW, choice), 5)?.name, leadWords(outlook(state, index, NOW, choice), NOW, choice)];
+  const of = (state: LearnerState, choice: { program: 'sat-rw' | null; skills: string[] }) => {
+    const { due, weak, fresh, stretch } = outlook(state, index, NOW, choice);
+    return [...due, ...weak, ...fresh, ...stretch];
+  };
+
+  it('counts and lists what it holds, and nothing else', () => {
+    const state = learner('three-due-two-weak'), all = of(state, { program: null, skills: [] });
+    const some = { ...reading, skills: [] };
+    expect(ids(of(state, some)).sort()).toEqual(ids(all.filter(({ program }) => program === 'sat-rw')).sort());
+    const one = all[0].id;
+    expect(ids(of(state, { program: null, skills: [one] }))).toEqual([one]);
+  });
+
+  it('names it where there is nothing to list', () => {
+    const state = learner('brand-new');
+    expect(words(state, { program: 'sat-rw', skills: [] })).toEqual(['Start 5 minutes: new skills', 'Every skill of Reading and Writing is new. Your first sets show which ones need work.']);
+    expect(words(state, { program: null, skills: ['sat-rw-c-01', 'cy-3-4'] })[1]).toBe('The skills you chose are new. Your first sets show which ones need work.');
+  });
+});

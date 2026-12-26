@@ -67,8 +67,8 @@ test('the Trainer bank is part of the embedded inventory where the tree carries 
   const { dist, check } = fixture(context, []);
   assert.deepEqual(Object.keys((await check()).hashes), ['app.js', 'exams/catalog.js']);
   mkdirSync(join(dist, 'trainer/packs'), { recursive: true });
-  writeFileSync(join(dist, 'trainer/packs/bc-u3.js'), '/* synthetic pack */');
-  assert.ok((await check()).hashes['trainer/packs/bc-u3.js']);
+  writeFileSync(join(dist, 'trainer/packs/bc-u3-chain.js'), '/* synthetic pack */');
+  assert.ok((await check()).hashes['trainer/packs/bc-u3-chain.js']);
 });
 
 test('the scripts of the Licences page are part of the embedded inventory', async context => {
@@ -213,7 +213,8 @@ for (const selected of [[], ids]) {
     const { catalogue } = fixture(context, selected);
     const expected = expectedPage(catalogue);
     const lines = selected.length ? [
-      'Practice Exam', text.homePrivacy, text.homeStorage, 'Available practice exams', text.examsLead,
+      'Practice Exam', text.homePrivacy, text.homeStorage,
+      'Trainer', 'Short sets on the skills that need work.', 'Open the Trainer', 'Available practice exams', text.examsLead,
       ...[3, 1].flatMap(n => ['Practice Exam ' + n, '60 multiple-choice questions and a written section', 'Choose', 'Not started']),
       text.filesHeading, text.filesLead, text.importAttempt,
     ] : ['Available practice exams', 'The exam catalogue could not be loaded.',
@@ -228,8 +229,8 @@ for (const selected of [[], ids]) {
     if (selected.length) defects.push(
       { items: selected.toReversed() }, { catalogue: { ...catalogue, exams: catalogue.exams.toReversed() } },
       { catalogue: { ...catalogue, exams: catalogue.exams.map(e => ({ ...e, hash: 'a'.repeat(64) })) } },
-      { lines: lines.with(5, 'Practice Exam 1') }, { lines: lines.with(6, '8 questions') },
-      { lines: lines.with(7, 'Loading') }, { lines: lines.with(8, 'Completed') },
+      { lines: lines.toSpliced(3, 3) }, { lines: lines.with(8, 'Practice Exam 1') }, { lines: lines.with(9, '8 questions') },
+      { lines: lines.with(10, 'Loading') }, { lines: lines.with(11, 'Completed') },
     );
     for (const defect of defects) assert.throws(() => checkPage({ ...page, ...defect }, expected));
   });

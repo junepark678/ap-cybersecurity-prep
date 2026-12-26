@@ -19,7 +19,7 @@
   .Switch::before { content: ''; position: absolute; top: 5px; left: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--trainer-edge-ink); }
   .Switch:checked { border-color: var(--colour-accent); background: var(--trainer-soft); }
   .Switch:checked::before { top: 2px; left: 22px; width: 24px; height: 24px; background: var(--colour-accent); }
-  .Program__exam { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-bottom: 8px; color: var(--trainer-ink-quiet); }
+  .Program__exam { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-bottom: 8px; color: var(--trainer-ink-quiet); }
   .Program__exam > :first-child { margin-right: auto; }
   .Program__date { display: flex; align-items: center; gap: 4px; }
   .Program__exam .TrainerList__state { flex-basis: 100%; text-align: right; }

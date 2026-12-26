@@ -73,8 +73,7 @@ can enforce a single instance.
 ### Linux graphics and DMA-BUF
 
 The AppImage uses CPU painting by default, with WebKit compositing and DMA-BUF
-disabled. Set `PRACTICE_EXAM_RENDERER=gl` before launching from a terminal to
-try compositing with the bundled Mesa software renderer.
+disabled. It carries no graphics driver and needs none.
 
 ### Start a sitting and keep your work
 
@@ -99,11 +98,15 @@ for recovery. Resuming requires the original form version.
 
 ## The Trainer
 
-The Trainer is short daily practice: sets of questions on the skills that need
-work, and a focus sheet for each skill. Every answer is explained. It opens
-from **Open the Trainer** in the desktop app, and it is also a separate Android
-app. Each works on its own. To share progress between the two, Syncthing, a
-separate program, copies a folder between your computer and your phone.
+The Trainer is short daily practice: questions on the skills that need work, one
+after another or in short sets, and a focus sheet for each skill. You can also
+choose the skills on a grid. Every answer is explained, and **Progress** shows
+whether you get better, what is still weak and which mistakes come back.
+
+The Trainer opens from **Open the Trainer** in the desktop app, and it is also a
+separate Android app. Each works on its own. To share progress between the two,
+Syncthing, a separate program, copies a folder between your computer and your
+phone.
 
 [The Trainer guide](docs/trainer.md) covers installing both, sharing progress,
 updating, adding your own questions and removing everything.

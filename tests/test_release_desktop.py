@@ -79,7 +79,6 @@ def package(folder: Path, rust: bytes, expected: dict):
         {
             _DOC + "ALPINE-PACKAGES.tsv": alpine,
             _DOC + notice: b"package notice",
-            _DOC + "licenses/flite/ADVERTISING.txt": b"acknowledgement",
             "usr/share/example": b"package data",
         }
     )
@@ -308,8 +307,9 @@ def test_populated_catalogue_and_launch_evidence(desktop: Path):
     [
         (None, None),
         ({"sat-rw"}, None),
-        (None, "trainer/packs/bc-u3.js"),
-        ({"sat-rw"}, "trainer/packs/sat-rw-s.js"),
+        (None, "trainer/packs/bc-u3-chain.js"),
+        ({"sat-rw"}, "trainer/packs/sat-rw-s-01.js"),
+        (None, "licences/texts.js"),
         (set(), None),
     ],
 )
@@ -319,11 +319,12 @@ def test_embedded_trainer_bank_has_whole_programs(desktop: Path, programs, lacki
     data = json.loads(path.read_bytes())
     skills = json.loads((ROOT / "trainer/skills.json").read_bytes())["skills"]
     names = {
-        f"trainer/packs/{skill['group']}.js"
+        f"trainer/packs/{skill['id']}.js"
         for skill in skills
         if programs is None or skill["program"] in programs
     }
     names |= {"trainer/index.js", "trainer/figures/cy-3-4/network.svg"}
+    names |= {"licences/index.js", "licences/texts.js"}
     for name in names - {lacking}:
         data["embeddedAssets"][name] = digest(name.encode())
     write(path, data)
@@ -331,7 +332,7 @@ def test_embedded_trainer_bank_has_whole_programs(desktop: Path, programs, lacki
     write_embedding(folder, expected, data["embeddedAssets"])
     checksums(folder)
     if lacking or programs == set():
-        with pytest.raises(ValueError, match="Trainer bank"):
+        with pytest.raises(ValueError, match="Trainer bank|complete catalogue inventory"):
             desktop_files(desktop, COMMIT)
     else:
         assert desktop_files(desktop, COMMIT)
@@ -878,9 +879,9 @@ def test_intake_of_real_alpine_appimage(tmp_path):
     paths = desktop_files(root, commit)
     assert len(paths) == 18
     bundle = next(path for path in paths if path.name == IMAGE)
-    assert bundle.stat().st_size > 100_000_000
+    assert 80_000_000 < bundle.stat().st_size < 95_000_000  # without a Mesa driver and Flite
     inventory = json.loads(bundle.with_name("appimage-inventory.json").read_bytes())
-    assert len(inventory["binaries"]) >= 170
+    assert len(inventory["binaries"]) >= 150
     assert any("webkit2gtk" in owner for owner in inventory["binaries"].values())
 
 
@@ -918,7 +919,7 @@ def test_notice_gate_on_real_alpine_appdir(tmp_path):
         package_notice,
         "ALPINE-PACKAGES.tsv",
         "THIRD-PARTY-LICENSES.txt",
-        "spdx/BSD-4-Clause.txt",
+        "spdx/BSD-3-Clause.txt",
         "appimage-runtime/ATTRIBUTION.txt",
         *runtime_notices,
     ):

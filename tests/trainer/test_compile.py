@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -24,10 +25,21 @@ def digests(directory: Path) -> dict[str, str]:
     }
 
 
+def test_the_whole_bank_is_compiled_by_a_gate() -> None:
+    gates = (ROOT / "registry/gates.txt").read_text(encoding="utf-8").splitlines()
+    assert "uv run apcy trainer compile -o build/trainer" in gates
+    # The gate holds the programs a release ships to what its build asks of them.
+    listed = (ROOT / "app/scripts/trainer-packs.mjs").read_text(encoding="utf-8")
+    programs = re.findall(r"'([a-z-]+)'", re.search(r"RELEASE_PROGRAMS = \[(.*)\]", listed)[1])
+    paths = " ".join(f"trainer/content/{program}" for program in programs)
+    assert f"uv run apcy trainer coverage --require-release {paths}" in gates
+
+
 def test_the_drills_compile_with_stable_ids_and_identical_bytes(tmp_path: Path) -> None:
     before = digests(ROOT / "study/drills")
+    # The drills are Cybersecurity's. The gate above compiles the other programs.
     for name in ("first", "second"):
-        assert compile_packs(ROOT, tmp_path / name).problems == []
+        assert compile_packs(ROOT, tmp_path / name, programs=("cy",)).problems == []
     assert digests(ROOT / "study/drills") == before
     assert digests(tmp_path / "first") == digests(tmp_path / "second")
 
@@ -69,14 +81,14 @@ def test_packs_pools_voids_and_withdrawals(tree: Tree) -> None:
     (output / "packs").mkdir(parents=True)
     (output / "packs/stale.js").write_text("old")
     assert compile_packs(tree.root, output).problems == []
-    assert sorted(digests(output)) == ["index.js", "packs/sat-m-a.js"]
+    assert sorted(digests(output)) == ["index.js", f"packs/{SKILL}.js"]
     index = payload((output / "index.js").read_bytes())
-    data = (output / "packs/sat-m-a.js").read_bytes()
+    data = (output / f"packs/{SKILL}.js").read_bytes()
     assert index["packs"] == [
         {
-            "id": "sat-m-a",
+            "id": SKILL,
             "program": "sat-math",
-            "file": "packs/sat-m-a.js",
+            "file": f"packs/{SKILL}.js",
             "hash": hashlib.sha256(data).hexdigest(),
             "skills": [SKILL],
         }
@@ -89,7 +101,7 @@ def test_packs_pools_voids_and_withdrawals(tree: Tree) -> None:
     assert index["voids"] == [{"id": f"{SKILL}-s09", "revs": [1]}]
     assert len(index["skills"]) == 128
     assert [item["skill"] for item in payload(data)["items"]] == [SKILL] * 3
-    assert data.startswith(b'(function(r){r["trainer/pack/sat-m-a"]=')
+    assert data.startswith(f'(function(r){{r["trainer/pack/{SKILL}"]='.encode())
 
 
 def test_nothing_is_written_when_the_check_fails(tree: Tree) -> None:
@@ -142,7 +154,7 @@ def test_compile_can_be_limited_to_programs(tree: Tree, monkeypatch: pytest.Monk
     monkeypatch.chdir(tree.root)
     assert cli.main(["compile", "--program", "sat-math", "-o", "dist"]) == 0
     index = payload((tree.root / "dist/index.js").read_bytes())
-    assert [pack["id"] for pack in index["packs"]] == ["sat-m-a"]
+    assert [pack["id"] for pack in index["packs"]] == [SKILL]
     assert {skill["program"] for skill in index["skills"]} == {"sat-math"}
     assert cli.main(["compile", "--program", "sat-math", "--program", "cy", "-o", "both"]) == 1
 
@@ -160,7 +172,7 @@ def test_a_withdrawn_variant_is_in_no_pack_or_pool(
     assert report.problems == []
     files = build(bank)
     kept = [f"{SKILL}-t1m-001", f"{SKILL}-t1m-003"]
-    assert [item["id"] for item in payload(files["packs/sat-m-a.js"])["items"]] == kept
+    assert [item["id"] for item in payload(files[f"packs/{SKILL}.js"])["items"]] == kept
     index = payload(files["index.js"])
     assert [entry["id"] for entry in index["pools"][SKILL]] == kept
     assert index["voids"] == []

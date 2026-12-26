@@ -1,7 +1,7 @@
 # The Trainer
 
-The Trainer gives short sets of questions on the skills that need work, and
-one-page sheets to read. Every answer is explained.
+The Trainer asks questions on the skills that need work, one after another or in
+short sets, and has one-page sheets to read. Every answer is explained.
 
 You have two files:
 
@@ -16,7 +16,7 @@ The Trainer does not predict a score.
 
 1. [Install on your computer](#install-on-your-computer)
 2. [Install on your phone](#install-on-your-phone)
-3. [Do your first set](#do-your-first-set)
+3. [Answer your first questions](#answer-your-first-questions)
 4. [Share progress between the two](#share-progress-between-the-two)
 5. [Update](#update)
 6. [Add your own questions](#add-your-own-questions)
@@ -34,7 +34,8 @@ You need a 64-bit Intel or AMD computer running Linux with a normal desktop.
 3. Open it. You see a window headed **Practice Exam**.
 4. Press **Open the Trainer**. You see the Trainer's first page.
 
-**Home**, at the left, takes you back to the mock exams.
+**Home**, at the left, takes you back to the mock exams. The app opens where you
+were last: in the Trainer, or at the mock exams.
 
 If nothing happens, start the file from a terminal to see why. If it says
 something about FUSE, install your distribution's `fuse3` package, or start it
@@ -53,7 +54,7 @@ You need Android 8 or newer. You do not need Google services or an app store.
 4. Press **Install**.
 5. Open **Trainer**. You see the first page.
 
-## Do your first set
+## Answer your first questions
 
 The first page asks which programs you are preparing for. Every program is on.
 Turn off the ones you do not need. You may add an exam date: in the three weeks
@@ -62,27 +63,77 @@ up to it, that program counts double when questions are shared out.
 If you already use the Trainer on your other device, do not answer yet. Go to
 [Share progress between the two](#share-progress-between-the-two) first.
 
-1. Press **Start 5 minutes**. You see a question.
+1. Press **Start** on the phone, or **Start 5 minutes** on the computer. You see
+   a question.
 2. Choose or type an answer and press **Check**. You see whether it is right,
    and why. If you have no idea, press **I don’t know**.
-3. Press **Next**. After the last question, press **Finish**. You see how the
-   set went and which questions to look at again.
+3. Go on with the button that now stands where **Check** was.
 
+There are two ways to go on, and the switch **Next up** at the top of **Start**
+chooses between them.
+
+**On**, as it is on the phone: open the app, and the next question is there. The
+button after an answer names the one that comes, such as **Next up: Boundaries**,
+and why it comes. There is no length to choose and nothing to finish. Stop when
+you like, in the middle of a question too: it is there when you come back, with
+what you entered. Looking at a question without touching it counts for nothing.
+
+When you miss the first question on a new skill, or miss a skill twice in a row,
+something short to read comes first: its key idea or an example. It asks nothing
+and is not recorded, and the next question is on that skill. **Skip** goes
+straight to another question. A skill has one such piece in a sitting. Under each
+explanation a line counts today's questions and how many you had right.
+
+**Off**, as it is on the computer: **Start** offers a set of 2 to 20 minutes.
+**Next** brings its next question. After the last one, press **Finish**. You see
+how the set went and which questions to look at again, and can begin another.
 **Leave** stops a set in the middle. Every checked answer is already saved. For
 12 hours, **Continue** on **Start** takes you back.
 
+You can move the switch at any time, also in the middle of a question. From a
+set, press **Leave** first: your place in it is kept. The switch holds for the
+device you are on, not for your other one. A focus session, placement and
+a set that you begin under **Skills** end with their summary either way.
+
 The other pages:
 
-- **Start**: the next set, and its length from 2 to 20 minutes.
-- **Skills**: every skill with its strength and when it is due.
+- **Skills**: every skill with its strength and when it is due. **Choose
+  skills** opens the grid described below.
 - **Sheets**: the key idea, a worked example and common traps of a skill. Some
   hold more: open **More worked examples** below the quick checks. A focus
   session reads a sheet and then asks questions, for 15 to 45 minutes.
+- **Progress**: whether you get better, what is still weak, how long a question
+  takes and which mistakes you made more than once. See
+  [What the numbers mean](#what-the-numbers-mean).
 - **Settings** (the gear on the phone): programs and exam dates, placement,
   sync, question packs, the licences of what the app contains, and its version.
 
 **Placement**, on the first page or in **Settings**, asks a few questions from
 every unit to see where to begin. It has no time limit.
+
+### Choose what to practise
+
+Without a choice, the Trainer picks from all the skills of your programs. To
+practise only some of them:
+
+1. Press the line that says what is asked, such as **All skills**: over the
+   question, or on **Start** above the button. **Choose skills** under **Skills**
+   opens the same page. Every skill is a tile with its strength: **Shaky**,
+   **Building**, **Solid** or **New**.
+2. Tap the tiles you want. **All** beside a unit or a program takes all of it.
+   **Find a skill** searches the names of skills and units. The buttons below it
+   show one program at a time, and a number on one says how many of its skills
+   you have chosen. Neither changes your choice.
+3. Press **Practise 3 skills**, or Enter on a tile if you use a keyboard. The
+   number is that of your choice.
+
+With several skills, the questions change between them and leave none out. The
+same skill comes three times in a row only when the others have no question left.
+
+Your choice stays when you leave the page or close the app. With **Next up** on,
+the next question follows it at once; one that you have begun to answer stays
+until it is answered. Your other device has the choice once you have answered a
+question of it. **All skills** ends it.
 
 ## Share progress between the two
 
@@ -249,6 +300,56 @@ Reviews follow a ladder of waits: 0, 1, 3, 7, 14, 30 and 60 days.
 
 Answers you bring in from a mock exam count half.
 
+## What the numbers mean
+
+**Progress** looks at the last 8 weeks. **Now** is the last 4 weeks and
+**Before** is the 4 weeks before them. If you started later, each is half of
+the time so far. The buttons at the top choose one program or all. It counts the
+answers of all your devices, but not answers from a mock exam, withdrawn
+questions or what you have reset.
+
+- **Better or not.** The Trainer asks harder questions as you get better and
+  brings back what you missed, so your share of right answers hardly moves. The
+  page therefore sets like against like: easy questions against easy ones, and a
+  skill against itself where it has five answers in both periods. Only
+  questions that were new to you count. It says that you get more or fewer right
+  only when chance alone would seldom give such a difference. **No clear change
+  from before** can still hide a small one.
+- **Too few answers to tell yet** is the usual answer in the first weeks. At 5
+  minutes a day it can take 8 weeks before even a clear change shows. At 20
+  minutes a day it takes about 4 to 8 weeks. After some months with one program,
+  most questions at your level are ones you have seen before. The page then says
+  that there is little new to compare.
+- **Still weak**: up to four **Shaky** or **Building** skills, the weakest
+  first. **Practise these** starts a set on them.
+- **Time for a question**: half of your answers were faster and half slower.
+  **I don’t know** and questions left open for 5 minutes or more do not count.
+  The black line on a bar is the time that test gives: the length of a part of
+  the test, divided by its questions. For Calculus it is the part without a
+  calculator.
+- **Mistakes you made more than once**: up to three, those you made most often
+  first. This is a count and does not show a habit: with a few wrong answers in
+  a skill, nearly everyone makes one of its mistakes twice. For Cybersecurity
+  only one wrong option in five names its mistake, so few show there. **Read the
+  sheet** shows how to avoid it.
+- **After a break of a week**: how often you were right when a skill came back
+  after 7 days or more.
+- **Every skill**: the weakest is on top, by its **Strength**. **Right** and
+  **Time** are from questions that were new to you in the last 8 weeks, and
+  **Level** is the one asked most. **All answers** counts every answer, old ones
+  too, and those of mock exams.
+
+The page of a skill has its levels, its time and its mistakes. It does not say
+whether you got better at it: one skill gets only a few new questions in 4
+weeks.
+
+Under five answers, the page gives a count and no percentage.
+
+The numbers cannot tell what result you will have in the exam. The questions are
+not those of the exam, and you answer them without its pressure. They also
+cannot tell why something changed: a new unit or tired evenings look the same as
+forgetting.
+
 ## When something looks wrong
 
 While you use the Trainer, on any of its pages. The rows about losing an answer
@@ -264,7 +365,11 @@ come first.
 | Your progress could not be opened. Nothing was deleted. | Press **Try again**. If it stays, free some space and restart the device. Do not uninstall the app or delete its files: that deletes your progress. |
 | The set did not start, because it could not be saved.<br>The questions did not start. | Free some space, then press **Try again**. |
 | The set length could not be saved. | Free some space, then choose the length again. |
-| This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Leave** and start a new set. |
+| This question could not be loaded. Your progress is safe. | Press **Try again**. If it stays, press **Another question**, or **Leave** and start a new set. |
+| This question is not in this version of the app. | Press **Next**: another question comes. The missing one came from a pack that is gone, or from another version. |
+| The pack with your last question has not loaded yet. This is another question. | Nothing. Go on with this one. |
+| Nothing is left of the skills you chose. | You have flagged their last question. Press **Choose skills** and choose others, or **All skills**. |
+| Next up stays on until your answer is saved. | Free some space, then press **Try again**. After that, move the switch. |
 | This question is not in this version of the app. Leave, and start a new set. | Do that. The question came from a pack that is gone, or from another version. |
 | Your sets now include …, more often until it has caught up. | At first up to two questions in three come from this program, also when skills of another are due. Keep it, or press **Turn it off**. **Settings** switches it on again. |
 | No program is switched on. | Turn one on in **Settings**. |
@@ -272,6 +377,7 @@ come first.
 | This copy of the app has no Trainer questions. | Ask the person who gave you the file for another one. |
 | The star could not be saved.<br>The flag could not be saved.<br>The reset could not be saved. Everything still counts.<br>Not every question could be saved. | Free some space, then press **Try again**. The last one is about mock exam results. |
 | This sheet could not be loaded.<br>The question could not be opened.<br>The mock exams could not be read. Nothing was changed. | Press **Try again**. If it stays, restart the app. |
+| Some questions could not be opened, so a mistake may be missing here. | The other numbers are right. Open **Progress** again later. If it stays, restart the app. |
 | This sheet is not in this version of the app. | Choose another under **Sheets**. If your other device has it, [update](#update) this one. |
 | Not listed: … that this copy of the app cannot read. | [Update](#update) the app. Those mock exams stay as they are. |
 
@@ -284,6 +390,7 @@ Messages about the folder are on **Settings**, **Sync**. Some also show on
 | Progress stays on this device. | Sync is off. To turn it on, press **Choose folder**. |
 | Up to date. | Nothing. The folder has everything from this device. Syncthing shows whether your other devices have it yet. |
 | Up to date. Last answers from …: …. | The same as above. |
+| The folder does not have everything from … yet. That device puts it there itself, or this one does within a day.<br>The folder does not have everything from … other devices yet. They put it there themselves, or this one does within a day. | Nothing has to be done. You see this after the folder was emptied or made again: this device still holds what the other device wrote, and the folder does not yet. To have it written now, press **Write everything I have**. |
 | Syncthing does not seem to sync this folder yet. | The folder holds everything from this device, but nothing copies it. In Syncthing, share the folder with your other device. If you deleted it and made it again, do what the row **The sync folder is not there** below says about Syncthing. Nothing is wrong if you use the folder without Syncthing or, on Android, if it lies inside a folder that Syncthing already shares: the phone shows the line then too. |
 | Your latest progress goes into the folder in a moment. | Wait a few seconds, with the app open. |
 | Some progress from … has not arrived (… records). Syncthing may still be copying. | Open Syncthing on both devices and wait. If it stays, press **Write everything I have** on the other device. |
@@ -384,8 +491,8 @@ flags, and each device's name. It sends none of it anywhere.
 every device you sync with. They stay in the files, but you cannot make them
 count again.
 
-To keep a copy of your Trainer record to read, on the computer open **Skills**,
-**Activity** and press **Save to Downloads**. The app cannot load this file
+To keep a copy of your Trainer record to read, on the computer open
+**Progress** and press **Save to Downloads** at its end. The app cannot load this file
 again, so it is not a backup. To move to a new device, share progress with it
 first.
 

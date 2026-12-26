@@ -16,6 +16,8 @@ import './trainer-boundary';
 const hex = (bytes: number) => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
 
 const set = { failure: null as NativeError | null, delay: 0, appends: 0, packDelay: 0, packFails: false, packLacks: null as string | null };
+// `set=` in the address holds from the start: Start loads the first question ahead.
+Object.assign(set, JSON.parse(new URLSearchParams(location.search).get('set') ?? '{}'));
 window.trainerSet = set;
 const wait = (ms: number) => ms ? new Promise(done => { setTimeout(done, ms); }) : Promise.resolve();
 
@@ -37,10 +39,10 @@ render(<TrainerHost nav={nav} open={async () => {
   const index = new URLSearchParams(location.search).has('all') ? withAllSheets(bank) : bank;
   window.trainerRun = { nav, log, strength: skill => foldLearner(log.lines(), index).skills.get(skill)!.strength };
   const sets = createSetController({ log, store, index, fold: foldLearner, clock: Date.now, random: hex });
-  const pack = async (group: string) => {
+  const pack = async (skill: string) => {
     await wait(set.packDelay);
     if (set.packFails) throw new Error('refused');
-    const pack = packWithTestItems(index, await loader.pack(group));
+    const pack = packWithTestItems(index, await loader.pack(skill));
     return { ...pack, items: pack.items.filter(({ id }) => id !== set.packLacks) };
   };
   return { index, sets, pack, log, fold: foldLearner, clock: Date.now };

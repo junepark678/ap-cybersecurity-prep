@@ -148,7 +148,8 @@ const shown = (xpath) => until(async () => (await client.findElements('xpath', x
 const click = async (xpath) => client.clickElement(await shown(xpath));
 const heading = (words) => shown(`//h1[normalize-space()="${words}"]`);
 const button = (words) => `//button[normalize-space()="${words}"]`;
-const openTrainer = async () => { await click(button('Open the Trainer')); await heading('Trainer'); };
+// The app opens there by itself when the Trainer was used last.
+const openTrainer = async () => { await click(`${button('Open the Trainer')} | //h1[normalize-space()="Trainer"]`); await heading('Trainer'); };
 
 /** The answers in the learner's own log, read from the disk. */
 function answersOnDisk() {
@@ -336,8 +337,7 @@ async function main() {
   await check('trainer.journey-export', async () => {
     await click(button('Leave'));
     await heading('Trainer');
-    await click(button('Skills'));
-    await click(button('Activity'));
+    await click(button('Progress'));
     await click(button('Save to Downloads'));
     // The shell's stage in Downloads is hidden, and the file appears under its public name only when it is whole.
     const saved = () => readdirSync(profile.downloads).filter((name) => !name.startsWith('.'));
@@ -354,10 +354,11 @@ async function main() {
     await close();
     const [first, ...later] = problems.violations;
     assert.deepEqual(first, [], 'the first launch logged its one refusal before the fallback check, and nothing after');
-    // Each later launch logs the refused ipc:// request of its first command, and nothing else.
+    // Each later launch logs the refused ipc:// request of its first command, and nothing else. One that opens in the
+    // Trainer by itself makes that request before anybody listens here.
     assert.equal(later.length, 3);
     for (const refusals of later) {
-      assert.ok(refusals.length >= 1 && refusals.length <= 2, JSON.stringify(refusals));
+      assert.ok(refusals.length <= 2, JSON.stringify(refusals));
       for (const violation of refusals) {
         assert.equal(violation.directive, 'connect-src');
         assert.match(violation.blocked, /^ipc:\/\/localhost\/trainer_/);

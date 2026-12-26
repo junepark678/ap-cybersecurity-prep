@@ -12,6 +12,8 @@ export interface SyntheticOptions {
   now?: number;
   /** The questions of the content, so that what the learner gave fits them. Any other skill gets questions of invented ids. */
   items?: readonly TrainerItem[];
+  /** How much likelier a right answer gets each week. Below 0 the learner gets worse. */
+  drift?: number;
 }
 
 const hex = (value: number, digits: number) => value.toString(16).padStart(digits, '0');
@@ -57,7 +59,7 @@ export function givenFor(item: TrainerItem, ok: boolean, chance: number): string
  * Sets on most days from two devices, over a year or less. Some skills are strong, some weak and some never met; there
  * are answers from mock exams, sheets, a question answered twice in a set, a reset and a star.
  */
-export function syntheticLog(index: TrainerIndex, { answers, days, seed = 535, now = NOW, items = [] }: SyntheticOptions): Line[] {
+export function syntheticLog(index: TrainerIndex, { answers, days, seed = 535, now = NOW, items = [], drift = 0 }: SyntheticOptions): Line[] {
   const next = numbers(seed), pick = <T>(list: readonly T[]): T => list[Math.floor(next() * list.length)];
   const write = lineWriter();
   const lines: Line[] = [];
@@ -91,7 +93,7 @@ export function syntheticLog(index: TrainerIndex, { answers, days, seed = 535, n
       const { id: skill } = pick(met), known = bySkill.get(skill);
       const item = known && pick(known);
       const d: Difficulty = item ? item.difficulty[0] as Difficulty : pick(['e', 'm', 'h'] as const);
-      const ok = next() < ability.get(skill)!;
+      const ok = next() < ability.get(skill)! + drift * (t - now + days * DAY) / (7 * DAY);
       previous = {
         type: 'answer', t, set, n, item: item?.id ?? `${skill}-s${String(1 + Math.floor(next() * 30)).padStart(2, '0')}`, rev: item?.rev ?? 1, skill, d,
         kind: item?.answer.kind ?? 'choice', given: item ? givenFor(item, ok, next()) : pick(['a', 'b', 'c', 'd'] as const), ok, ms, why: 'weak'

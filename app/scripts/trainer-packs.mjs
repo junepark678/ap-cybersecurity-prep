@@ -20,7 +20,7 @@ export const RELEASE_PROGRAMS = ['cy', 'bc', 'sat-rw', 'sat-math'];
 export const FIXTURE_BANK = resolve(import.meta.dirname, '../e2e/fixtures/trainer/compiled');
 
 /** Bytes. `embedded` is what Tauri adds to the program: each file as its own Brotli stream at quality 9. */
-export const LIMITS = { raw: 40_000_000, pack: 5_000_000, index: 1_000_000, embedded: 8_000_000 };
+export const LIMITS = { raw: 80_000_000, pack: 1_500_000, index: 1_000_000, embedded: 8_000_000 };
 
 // A question or stimulus id of a mock exam, which the Trainer never shows.
 const MOCK_ID = /\b(?:exam|bc|sat)-[1-5](?:-[a-z0-9]+)*-[qs]\d{2}\b/;
@@ -53,8 +53,8 @@ function registered(name, bytes, key, validate) {
 }
 
 /**
- * Every file of a bank, held in memory, after checking it. `complete` is for a release: exactly the group packs of
- * `programs`, questions and a sheet for each of their skills, and nothing of the fixture.
+ * Every file of a bank, held in memory, after checking it. `complete` is for a release: exactly the skills
+ * of `programs`, each with its pack, questions and a sheet, and nothing of the fixture.
  */
 export async function readBank(root, { complete = false, programs = RELEASE_PROGRAMS } = {}) {
   if (!existsSync(resolve(root, 'index.js'))) throw new Error(`Trainer bank: no index.js in ${root}`);
@@ -75,8 +75,11 @@ export async function readBank(root, { complete = false, programs = RELEASE_PROG
     if (!bytes) throw new Error(`Trainer bank: ${name} is missing`);
     if (createHash('sha256').update(bytes).digest('hex') !== entry.hash)
       throw new Error(`Trainer bank: ${name} does not have the hash in the index`);
-    if (registered(name, bytes, `trainer/pack/${entry.id}`, validateTrainerPackShape).id !== entry.id)
-      throw new Error(`Trainer bank: ${name} holds another pack`);
+    const pack = registered(name, bytes, `trainer/pack/${entry.id}`, validateTrainerPackShape);
+    if (pack.id !== entry.id) throw new Error(`Trainer bank: ${name} holds another pack`);
+    // The app asks for a pack by its skill, and adds the dropped questions of that skill to it (src/trainer/packs.ts).
+    if (entry.skills.length !== 1 || entry.skills[0] !== entry.id || [...pack.items, ...pack.sheets].some(({ skill }) => skill !== entry.id))
+      throw new Error(`Trainer bank: pack ${entry.id} must hold the skill ${entry.id} and no other`);
     listed.add(name);
   }
   for (const name of files.keys()) {
@@ -85,17 +88,13 @@ export async function readBank(root, { complete = false, programs = RELEASE_PROG
   }
   if (complete) {
     const skills = await releaseSkills(programs);
-    const groups = [...new Set(skills.map(skill => skill.group))];
     const release = `a release of ${programs.join(', ')}`;
-    const lacking = groups.filter(group => !listed.has(`packs/${group}.js`));
-    if (lacking.length) throw new Error(`Trainer bank: ${release} needs all ${groups.length} group packs; missing ${lacking.join(', ')}`);
-    const stray = index.packs.find(entry => !groups.includes(entry.id));
+    const stray = index.packs.find(entry => !skills.some(({ id }) => id === entry.id));
     if (stray) throw new Error(`Trainer bank: pack ${stray.id} is not part of ${release}`);
-    // The compiler writes a group's pack when any one of its skills has a question.
     const sheets = new Set(index.sheets.map(sheet => sheet.skill));
-    const short = skills.filter(({ id }) => !index.pools[id]?.length || !sheets.has(id)).map(({ id }) => id);
+    const short = skills.filter(({ id }) => !listed.has(`packs/${id}.js`) || !index.pools[id]?.length || !sheets.has(id)).map(({ id }) => id);
     if (short.length) {
-      throw new Error(`Trainer bank: ${release} needs questions and a sheet for every skill; ${short.length} lack one or both: ` +
+      throw new Error(`Trainer bank: ${release} needs a pack with questions and a sheet for every skill; ${short.length} lack something: ` +
         short.slice(0, 8).join(', ') + (short.length > 8 ? ', ...' : ''));
     }
     for (const [name, bytes] of files) {
