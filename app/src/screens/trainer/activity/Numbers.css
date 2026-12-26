@@ -1,7 +1,7 @@
 @layer screens {
   /* Progress (#677), and the numbers on a skill's page. Sizes that follow the text are in rem, so 200 % text still fits. */
   .Trainer .Quiet { color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
-  .TextButton { min-width: 44px; max-width: 100%; min-height: 44px; padding: 8px 0; font: inherit; white-space: normal; border-radius: var(--focus-radius); color: var(--colour-accent-pressed); font-weight: var(--weight-medium); text-align: left;
+  .NumbersLink { min-width: 44px; max-width: 100%; min-height: 44px; padding: 8px 0; font: inherit; white-space: normal; border-radius: var(--focus-radius); color: var(--colour-accent-pressed); font-weight: var(--weight-medium); text-align: left;
     text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
   .Numbers__parts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--trainer-space-4); }
   .Numbers__parts > .ProgramFilter { margin-bottom: calc(var(--trainer-space-3) - var(--trainer-space-4)); }
@@ -42,7 +42,7 @@
   .Mistakes li { display: grid; gap: 4px; }
   .Trainer .Mistakes .Blocks { font: inherit; }
   .Mistakes li + li { padding-top: 12px; border-top: 1px solid var(--trainer-rule); }
-  .Mistakes .TextButton { justify-self: start; }
+  .Mistakes .NumbersLink { justify-self: start; }
 
   /* The table. Narrow: a skill is a block, and each number has the name of its column before it. */
   .NumbersTable { container-type: inline-size; }
@@ -80,7 +80,7 @@
   }
 
   @media (hover: hover) {
-    .TextButton:hover, .NumbersTable thead button:hover { color: var(--colour-ink); }
+    .NumbersLink:hover, .NumbersTable thead button:hover { color: var(--colour-ink); }
   }
   @media (forced-colors: active) {
     :is(.Level__way, .Level__mark:not(.Level__mark--before), .Level__key:not(.Level__key--before), .Time__line::before) { forced-color-adjust: none; border-color: CanvasText; background: CanvasText; }

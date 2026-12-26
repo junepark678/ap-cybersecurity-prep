@@ -96,7 +96,7 @@ export function Mistakes({ result, most, index, now, onSheet }: { result: Found 
     {result.traps.length ? <ul class="Mistakes">{result.traps.slice(0, most).map(({ skill, trap, words, fell, chances, last }) => <li key={`${skill} ${trap}`}>
       <Sentence item={{ id: `mistake-${skill}`, skill }} id={trap} words={words} />
       <p class="Quiet">{fill(daysBetween(last, now) < 2 ? numbersText.fellRecent : numbersText.fell, { fell, chances, day: daysBetween(last, now) < 2 ? dayName(last, now).toLowerCase() : dayName(last, now) })}</p>
-      {onSheet ? <button type="button" class="TextButton" onClick={() => onSheet(skill)}>{fill(numbersText.sheet, { skill: titleOf(index, skill) })}</button> : null}
+      {onSheet ? <button type="button" class="NumbersLink" onClick={() => onSheet(skill)}>{fill(numbersText.sheet, { skill: titleOf(index, skill) })}</button> : null}
     </li>)}</ul> : result.failed ? null : <p>{numbersText.mistakesNone}</p>}
     {result.failed ? <p>{numbersText.mistakesFailed}</p> : null}
   </>;

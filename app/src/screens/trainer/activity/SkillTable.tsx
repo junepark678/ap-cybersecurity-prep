@@ -61,7 +61,7 @@ export function SkillTable({ rows, index, view, arrive, onView, onOpen }: {
         </th>)}
       </tr></thead>
       <tbody role="rowgroup">{shown.map(row => <tr key={row.skill} role="row">
-        <th scope={NAME} role="rowheader"><button type="button" class="TextButton" data-arrive={row.skill === arrive || undefined} onClick={() => onOpen(row.skill)}>{titleOf(index, row.skill)}</button></th>
+        <th scope={NAME} role="rowheader"><button type="button" class="NumbersLink" data-arrive={row.skill === arrive || undefined} onClick={() => onOpen(row.skill)}>{titleOf(index, row.skill)}</button></th>
         {COLUMNS.map(id => <td key={id} role="cell" class={VALUES[id](row) === null ? 'NumbersTable__none' : undefined} data-kept={id === 'share' || id === column || undefined} data-name={numbersText.columns[id]}>{cellWords(id, row)}</td>)}
       </tr>)}</tbody>
     </table>
