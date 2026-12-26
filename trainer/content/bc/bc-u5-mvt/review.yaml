@@ -86,3 +86,148 @@ reviews:
   agrees: true
   note: 'level: easy; continuity and endpoint values 7 and 2 force height 4 at an interior point by IVT.'
   ruling: null
+- item: bc-u5-mvt-s34
+  rev: 1
+  hash: 7303b11a3f083015c11d81428a6fafd96f6b11a1a994f3f8913d7e12408425f7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; apply Rolle to the difference of positions, equal at both endpoints, to get equal
+    velocities at some interior time.'
+  ruling: null
+- item: bc-u5-mvt-s40
+  rev: 1
+  hash: 391e1525a565810cdca5b8125c74f58ca31dcee24d86e387f7b3affc08a96c4f
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; from 9<c<16, 1/8<1/(2√c)<1/6; adding 3 gives option B.'
+  ruling: null
+- item: bc-u5-mvt-s20
+  rev: 1
+  hash: 09589a2960365251a861227ff5c6d5b80bae770edadb6f1fa12f2bdfbdeb51bf
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; on [2,5] the graph is continuous including its filled endpoint value and differentiable
+    on (2,5); the corner is only an endpoint.'
+  ruling: null
+- item: bc-u5-mvt-s21
+  rev: 1
+  hash: dc96dc99a16e9e0cf6ce23e34c589f340b6b70d8a6865f143428a57306052d9a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; MVT additionally requires continuity at both endpoints of the closed interval.'
+  ruling: null
+- item: bc-u5-mvt-s22
+  rev: 1
+  hash: df82a72d993225ca9ed0f288baedc831361c9cf09e30d4faca8a4d886c0ec3ac
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; MVT gives some interior c with f''(c) equal to the secant slope (f(6)−f(2))/4.'
+  ruling: null
+- item: bc-u5-mvt-s23
+  rev: 1
+  hash: 0e70336cde0e70b3de4b22109db460f55721189d4e022e7ac67f8ed3badebe63
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; a derivative that never vanishes has constant sign by Darboux, and endpoint values
+    force f decreasing, so f(2) lies strictly between 3 and 8.'
+  ruling: null
+- item: bc-u5-mvt-s24
+  rev: 1
+  hash: ad67c9afcceab5f46a6b38c55d7f2bca3b4f1b598a3cb71e500ac15e88e55e7b
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; equal endpoint values are required for Rolle''s theorem, not for the Mean Value
+    Theorem.'
+  ruling: null
+- item: bc-u5-mvt-s27
+  rev: 1
+  hash: 63ef0e0261123e94dd185f7f2b840f4b54728841f1c1dbcfdee26c50545add34
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the secant slope is 3, so MVT forces some f''(c)=3, contradicting f''<3 everywhere;
+    D allows equality.'
+  ruling: null
+- item: bc-u5-mvt-s28
+  rev: 1
+  hash: eb11622a85722aa977ff1c6be2592a4c5dab537e33c1624c22d5e13b69b2b4af
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; if both continuity and differentiability hypotheses held, MVT would guarantee
+    such a c, so at least one fails.'
+  ruling: null
+- item: bc-u5-mvt-s29
+  rev: 1
+  hash: c30d49a2a793d06eda795cdfa2121b07e41192b508a8813db0ef7d497cd66148
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; for x²−5x the derivative at the midpoint equals the secant slope on every interval.'
+  ruling: null
+- item: bc-u5-mvt-s31
+  rev: 1
+  hash: 221afec3bcf4872703a08be481b24e0ffa8a1028ac4cb9000173c1498d821847
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; f² preserves equal endpoint values and differentiability, so Rolle''s theorem
+    applies to it.'
+  ruling: null
+- item: bc-u5-mvt-s35
+  rev: 1
+  hash: bb041cb444e9bd3ad572580f70379e2be8914d66acd6f9a12c05f5e2b57ccbbb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; f(1)−1²=f(4)−4², so Rolle on f(x)−x² yields f''(c)=2c.'
+  ruling: null
+- item: bc-u5-mvt-s37
+  rev: 1
+  hash: 2e29d98d2c918aa7cdac2b8a603d7674026a7d254187599c5d82706ab38fe3e5
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; secant slopes on [0,2] and [2,5] are 4 and −2; continuity of f'' forces the intermediate
+    value −1.'
+  ruling: null
+- item: bc-u5-mvt-s38
+  rev: 1
+  hash: 1024f7da4f3153bdd3638de275a1ce8a67630b7eb149535901265a4302f1aced
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; MVT gives f''=3 somewhere in (0,2) and f''=1 somewhere in (2,4); MVT applied to
+    f'' then forces f''''<0 somewhere between.'
+  ruling: null
+- item: bc-u5-mvt-s39
+  rev: 1
+  hash: 8fe26d0fe66dab9d693c4398352741695d30a168136812ccdf3ae322ab219a89
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; three line intersections would give two zeros of f''−m and then a zero of f'''',
+    contradicting strict convexity; two are possible.'
+  ruling: null

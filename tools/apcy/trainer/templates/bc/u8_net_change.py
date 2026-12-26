@@ -652,6 +652,66 @@ def _s08(q, found) -> int:
     return settled(mpmath.findroot(amount, 20))
 
 
+def _s09(q, found) -> Fraction:
+    into, out = function(found[1], "t"), function(found[2], "t")
+    return _exact(mpmath.quad(lambda t: into(t) + out(t), [int(found[3]), int(found[4])]))
+
+
+def _s10(q, found) -> int:
+    (rows,) = [block["rows"] for block in q.stem if block["type"] == "table"]
+    held = {int(t): int(liters) for t, liters in rows}
+    return held[int(found[1])] + int(found[3]) - held[int(found[2])]
+
+
+def _s13(q, found) -> str:
+    # a stand-in rate: only an expression that turns minutes into hours matches it
+    rate = lambda t: t * t + 3  # noqa: E731
+    truth = mpmath.quad(lambda t: 60 * rate(t), [int(found[1]), int(found[2])])
+    option = r"\\\((?:(60)|\\frac\{1\}\{(60)\})?\\int_\{(\d+)\}\^\{(\d+)\} r\(t\)\\,dt\\\)"
+    right = []
+    for identifier, content in q.options.items():
+        times, parts, low, high = re.fullmatch(option, plain_text(content)).groups()
+        factor = mpmath.mpf(times or 1) / int(parts or 1)
+        if abs(factor * mpmath.quad(rate, [int(low), int(high)]) - truth) < mpmath.mpf("1e-7"):
+            right.append(identifier)
+    (identifier,) = right
+    return identifier
+
+
+def _drawn(q) -> tuple:
+    return _line(drawn_curve(SKILL, q, "r")), _line(drawn_curve(SKILL, q, "s"))
+
+
+def _s14(q, found) -> Fraction:
+    into, out = _drawn(q)
+    end = int(found[1])
+    times = [end * i / 800 for i in range(801)]
+    gaps = [round(into(t) - out(t), 3) for t in times]
+    (best,) = [t for t, gap in zip(times, gaps) if gap == max(gaps)]
+    return Fraction(round(best, 2)).limit_denominator(100)
+
+
+def _s16(q, found) -> Fraction:
+    into, out = _drawn(q)
+    end = int(found[2])
+    times = [end * i / 800 for i in range(801)]
+    amount, flowed, most = float(found[1]), 0.0, (float(found[1]), 0.0)
+    for a, b in zip(times, times[1:]):
+        amount += _summed(lambda t: into(t) - out(t), a, b, 1)
+        flowed += _summed(into, a, b, 1)
+        most = max(most, (amount, flowed))
+    return Fraction(round(most[1], 1)).limit_denominator(10)
+
+
+def _s17(q, found) -> Fraction:
+    most, amount = int(found[1]), float(found[2])
+    into, slope, end = int(found[3]), int(found[4]), int(found[5])
+    step = end / 100000
+    for i in range(100000):
+        amount = min(most, amount + (into - slope * (i + 0.5) * step) * step)
+    return Fraction(round(amount, 2)).limit_denominator(100)
+
+
 CHECKS = {
     "s02": asked(
         r"A lake holds § fish at \(t = 0\). The number of fish changes at the rate \(R(t)\) per "
@@ -691,5 +751,44 @@ CHECKS = {
         r"A tank holds § liters at \(t = 0\). Water enters at § liters per minute and leaves at "
         r"\(§\) liters per minute. At what time \(t > 0\) is the tank first empty?",
         check=_s08,
+    ),
+    "s09": asked(
+        r"A sensor at the door of a library adds 1 to its count for each person who passes, "
+        r"whether going in or coming out. With \(t\) in hours, people go in at \(E(t) = §\) people "
+        r"per hour and come out at \(L(t) = §\) people per hour.",
+        r"By how much does the count go up from \(t = §\) to \(t = §\)?",
+        check=_s09,
+    ),
+    "s10": asked(
+        r"From \(t = §\) to \(t = §\), § liters of water flowed into the cistern. How many liters "
+        r"flowed out of it during the same time?",
+        check=_s10,
+    ),
+    "s13": asked(
+        r"A sump pump removes water from a cellar at \(r(t)\) liters per minute, where \(t\) is "
+        r"the time in hours.",
+        r"Which expression gives the number of liters that the pump removes from \(t = §\) to "
+        r"\(t = §\)?",
+        check=_s13,
+    ),
+    "s14": asked(
+        r"Cider flows into a vat at the rate \(r(t)\) and out of it at the rate \(s(t)\) for "
+        r"\(0 \le t \le §\), with \(t\) in minutes. At what time is the amount of cider in the vat "
+        r"increasing fastest?",
+        check=_s14,
+    ),
+    "s16": asked(
+        r"A syrup tank at a bottling plant holds § liters at \(t = 0\). Syrup flows in at the "
+        r"rate \(r(t)\) and out at the rate \(s(t)\) for \(0 \le t \le §\), with \(t\) in minutes. "
+        r"How many liters have flowed into the tank by the time when it holds the most?",
+        check=_s16,
+    ),
+    "s17": asked(
+        r"A fountain holds at most § liters, and any water that would raise it higher spills "
+        r"over. It holds § liters at \(t = 0\). Water is pumped in at § liters per minute, and a "
+        r"drain that is slowly opened lets water out at \(§t\) liters per minute, with \(t\) in "
+        r"minutes.",
+        r"How many liters are in the fountain at \(t = §\)?",
+        check=_s17,
     ),
 }

@@ -1,0 +1,31 @@
+schema_version: 1
+id: trough
+kind: function-graph
+title: The graph of a derivative
+window:
+  x:
+  - 0
+  - 10
+  y:
+  - -3
+  - 3
+grid:
+  step: 1
+scale: 36
+curves:
+- id: f
+  data:
+  - - 0
+    - 2
+  - - 2
+    - -2
+  - - 3
+    - -2
+  - - 5
+    - 2
+  - - 9
+    - 2
+  label:
+    text: y = f′(x)
+    x: '6'
+    y: '2.4'

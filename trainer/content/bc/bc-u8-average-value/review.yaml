@@ -222,3 +222,24 @@ reviews:
   note: 'level: medium; continuity and strict increase put the interval average strictly between endpoint
     values; the average need not be at the midpoint.'
   ruling: null
+- item: bc-u8-average-value-s13
+  rev: 1
+  hash: 0159c70c9ee743c91497e33200d78734ae6f84e7739ef8a9f0986afa969a2684
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; the deciding step is that the intermediate value theorem requires continuity,
+    and the jump lets f omit 5/2. D is true but only computes the average; it does not explain why f misses
+    it.'
+  ruling: null
+- item: bc-u8-average-value-s14
+  rev: 1
+  hash: 8e8576294d30856496b0ba75d793a941e3bc9f513462a7764a55fc8087abaed3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; the integral average lies between the minimum and maximum, and continuity supplies
+    every intermediate value; option A.'
+  ruling: null

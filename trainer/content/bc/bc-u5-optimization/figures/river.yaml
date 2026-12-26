@@ -1,0 +1,41 @@
+schema_version: 1
+id: river
+kind: diagram
+title: A cable across a river
+window:
+  x:
+  - '-0.5'
+  - '4.5'
+  y:
+  - '-0.5'
+  - '1.5'
+scale: 72
+vertices:
+  A:
+    x: 0
+    y: 1
+    label_side: above
+  P:
+    x: 0
+    y: 0
+    label_side: below
+  B:
+    x: 4
+    y: 0
+    label_side: below
+segments:
+  across:
+    from: P
+    to: A
+    style: dashed
+    label:
+      text: 1 km
+      x: '0.45'
+      y: '0.5'
+  along:
+    from: P
+    to: B
+    label:
+      text: 4 km
+      x: '2'
+      y: '-0.3'

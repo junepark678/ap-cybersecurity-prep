@@ -349,3 +349,41 @@ reviews:
   note: 'level: easy; the integral of the rate is the net volume change, so the tank has 30 fewer liters
     at minute 4.'
   ruling: null
+- item: bc-u8-net-change-s12
+  rev: 1
+  hash: db9c81e5bfec9c7ee378d14e28291ac715aeea0f2a9d219fad8c4b8ce5de255f
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; FTC gives R(4)−R(1)=30, so the loading rate at t=4 is 30 kg/min greater.'
+  ruling: null
+- item: bc-u8-net-change-s18
+  rev: 1
+  hash: 5a8c30b97c7b72a33003ba4d896157edbfe7bd3fd9f851ba035252dcc554b1ae
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; net changes are +50, −55, +30, −40; the later local peak at 7 is 25 below the
+    peak at 2.'
+  ruling: null
+- item: bc-u8-net-change-s11
+  rev: 1
+  hash: 4ae5b374e733e72192f0e4a85a0d7f996f91f318c60618e1c65928f90cb50d33
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; integral of rate is net change in bicycle count, here zero; option C.'
+  ruling: null
+- item: bc-u8-net-change-s15
+  rev: 1
+  hash: 592186e78ef3de8b953f839ed411124037785e23e96924abe25164792bf3e627
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; net gain to t=3 is 5, then net loss through t=8 is 9, so continuity forces a return
+    to the starting amount; option B.'
+  ruling: null

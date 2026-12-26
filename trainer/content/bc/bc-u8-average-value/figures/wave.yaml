@@ -1,0 +1,23 @@
+schema_version: 1
+id: wave
+kind: function-graph
+title: A wave-shaped graph
+window:
+  x:
+  - 0
+  - 6
+  y:
+  - 0
+  - '7.5'
+grid:
+  step: 1
+curves:
+- id: f
+  expr: 5+2*cos(pi*x/3)
+  domain:
+  - 0
+  - 6
+  label:
+    text: y = f(x)
+    x: '2.2'
+    y: '6.2'

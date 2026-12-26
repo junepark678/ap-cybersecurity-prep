@@ -1,0 +1,24 @@
+schema_version: 1
+id: triangle
+kind: function-graph
+title: A right triangle
+window:
+  x:
+  - 0
+  - 7
+  y:
+  - 0
+  - 5
+grid:
+  step: 1
+curves:
+- id: h
+  data:
+  - - 0
+    - 4
+  - - 6
+    - 0
+  label:
+    text: hypotenuse
+    x: '2'
+    y: '3.4'

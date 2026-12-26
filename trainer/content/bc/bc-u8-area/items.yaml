@@ -135,7 +135,7 @@ items:
     kind: machine
     hook: bc.u8_area:s03
 - id: bc-u8-area-s04
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags:
@@ -144,41 +144,41 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Which integral gives the area of the region enclosed by the graph of \(x = y^{2}\) and the line \(x = 4\)?
+    text: Which integral gives the area of the region enclosed by the graph of \(x = y^{2} - 2y\) and the line \(x = 8\)?
   answer:
     kind: choice
     order: shuffle
     options:
     - id: a
-      correct: true
+      correct: false
+      trap: wrong-variable
       content:
       - type: paragraph
-        text: \(\int_{-2}^{2} \left(4 - y^{2}\right)\,dy\)
-      feedback: In \(y\), the line is on the right and the curve on the left, from \(y = -2\) to \(y = 2\).
+        text: \(\int_{-1}^{8} \left(8 + 2y - y^{2}\right)\,dy\)
+      feedback: The region reaches from \(x = -1\) to \(x = 8\), but the integral is in \(y\), so its limits are values of \(y\).
     - id: b
       correct: false
       trap: wrong-region
       content:
       - type: paragraph
-        text: \(\int_{0}^{4} \sqrt{x}\,dx\)
-      feedback: This is only the half above the \(x\)-axis.
+        text: \(\int_{0}^{4} \left(8 + 2y - y^{2}\right)\,dy\)
+      feedback: This is only the part above the \(x\)-axis. The parabola meets \(x = 8\) at \(y = -2\) and at \(y = 4\).
     - id: c
-      correct: false
-      trap: wrong-variable
+      correct: true
       content:
       - type: paragraph
-        text: \(\int_{0}^{4} \left(4 - y^{2}\right)\,dy\)
-      feedback: These limits are values of \(x\). The integral is in \(y\).
+        text: \(\int_{-2}^{4} \left(8 + 2y - y^{2}\right)\,dy\)
+      feedback: Each level strip runs from the parabola to the line, \(8 - (y^{2} - 2y)\) long, for \(-2 \le y \le 4\).
     - id: d
       correct: false
       trap: curves-swapped
       content:
       - type: paragraph
-        text: \(\int_{-2}^{2} \left(y^{2} - 4\right)\,dy\)
+        text: \(\int_{-2}^{4} \left(y^{2} - 2y - 8\right)\,dy\)
       feedback: This takes the right graph from the left one and is negative.
   explanation:
   - type: paragraph
-    text: The curve and the line meet where \(y^{2} = 4\). Each horizontal strip runs from \(x = y^{2}\) to \(x = 4\).
+    text: The graphs meet where \(y^{2} - 2y = 8\), at \(y = -2\) and \(y = 4\). Each horizontal strip runs from the parabola on the left to the line on the right.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -372,3 +372,337 @@ items:
   check:
     kind: machine
     hook: bc.u8_area:s09
+- id: bc-u8-area-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/segments.svg
+    sha256: 14bb43dd6013fccd50024fb4e61b9fda5e2a1845171ec9e7afbf7d76815282d8
+    alt: The graphs of f and g, made of line segments, with g below f.
+    long_description: The graph of f is drawn through the points (0, 4), (2, 6), (4, 6) and (6, 4), and the graph of g, dashed, through (0, 1), (2, 1), (4, 3) and (6, 3), with straight segments.
+    caption: The graphs of f (solid) and g (dashed).
+  - type: paragraph
+    text: The graphs of \(f\) and \(g\) are shown for \(0 \le x \le 6\). What is the area of the region between the two graphs from \(x = 0\) to \(x = 6\)?
+  answer:
+    kind: numeric
+    accept:
+    - '20'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '32'
+      trap: wrong-region
+      feedback: This is the whole area under the graph of \(f\). Take away the area under \(g\), which is 12.
+    - value: '12'
+      trap: wrong-region
+      feedback: This is the area under \(g\), which lies below the region.
+    - value: '44'
+      feedback: This adds the two areas. The region lies between the graphs, so subtract.
+  explanation:
+  - type: paragraph
+    text: The area under \(f\) is \(10 + 12 + 10 = 32\), and under \(g\) it is \(2 + 4 + 6 = 12\). The region between them has area \(32 - 12 = 20\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s10
+- id: bc-u8-area-s11
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: For which region is the area \(\int_{0}^{2} \left(4 - x^{2}\right)\,dx\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-region
+      content:
+      - type: paragraph
+        text: The region bounded by \(y = x^{2}\), the \(x\)-axis and the line \(x = 2\).
+      feedback: Its top is \(x^{2}\) and its bottom is 0, so its area is \(\int_{0}^{2} x^{2}\,dx\).
+    - id: b
+      correct: false
+      trap: wrong-region
+      content:
+      - type: paragraph
+        text: The region bounded by \(y = 4 - x^{2}\) and the \(x\)-axis.
+      feedback: This region runs from \(x = -2\) to \(x = 2\), so it has twice the area.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: The region in the first quadrant bounded by \(y = x^{2}\), \(y = 4\) and the \(y\)-axis.
+      feedback: Its top is 4 and its bottom is \(x^{2}\), from \(x = 0\) to \(x = 2\).
+    - id: d
+      correct: false
+      trap: wrong-region
+      content:
+      - type: paragraph
+        text: The region bounded by \(y = x^{2}\), the \(x\)-axis and the line \(x = 4\).
+      feedback: Its top is \(x^{2}\), and it runs to \(x = 4\). In the integral, 4 is a height, not an end.
+  explanation:
+  - type: paragraph
+    text: The integrand is top less bottom. With top \(y = 4\), bottom \(y = x^{2}\) and \(0 \le x \le 2\) it is \(4 - x^{2}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s11
+- id: bc-u8-area-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 75
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cross.svg
+    sha256: 7d8cfb85af0d2429617238f6093a21f5e86951fbdf16aa81af2d4b84333e32ae
+    alt: The graphs of f, a rising line, and g, a level dashed line, which cross once.
+    long_description: The graph of f is the line from (0, 1) to (4, 5), and the graph of g, dashed, is the level line from (0, 4) to (4, 4). They cross at (3, 4).
+    caption: The graphs of f (solid) and g (dashed).
+  - type: paragraph
+    text: The graphs of \(f\) and \(g\) are shown for \(0 \le x \le 4\). A student gives \(\int_{0}^{4} \left(f(x) - g(x)\right)\,dx\) as the total area of the regions between them. Why is this wrong?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: no-split
+      content:
+      - type: paragraph
+        text: The two graphs cross, so the two regions cancel each other and the integral is 0.
+      feedback: 'The regions are not the same size: one has area \(4.5\) and the other \(0.5\), so the integral is \(-4\).'
+    - id: b
+      correct: true
+      content:
+      - type: paragraph
+        text: On part of the interval \(f - g\) is negative, so the region there is taken away, not added.
+      feedback: Left of \(x = 3\) the graph of \(f\) is below the graph of \(g\).
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The integral is the area under \(f\) less the area under \(g\), and both graphs are above the \(x\)-axis.
+      feedback: True, and in that difference the region where \(g\) is higher counts against the region where \(f\) is higher. It does not say what goes wrong.
+    - id: d
+      correct: false
+      trap: no-split
+      content:
+      - type: paragraph
+        text: An integral cannot run past a point where the two graphs meet, so this one has no value.
+      feedback: It has a value, \(-4\). Its two parts only have different signs.
+  explanation:
+  - type: paragraph
+    text: 'An area counts both regions as positive: \(\int_{0}^{4} \left|f(x) - g(x)\right|\,dx = 4.5 + 0.5 = 5\).'
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-area-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/corner.svg
+    sha256: 604b6bcb138ea9a3b97829027335367ec1d498fdf10e3f7058b3dc9895968670
+    alt: A parabola and a falling line on coordinate axes.
+    long_description: The parabola y = x², with its lowest point at (0, 0), and the line y = 2 − x. They meet at (−2, 4) and at (1, 1), and the line meets the x-axis at (2, 0).
+    caption: The graphs of y = x² and y = 2 − x.
+  - type: paragraph
+    text: What is the area of the region in the first quadrant bounded by the graph of \(y = x^{2}\), the line \(y = 2 - x\) and the \(x\)-axis? Give a fraction or a decimal to three places.
+  answer:
+    kind: numeric
+    accept:
+    - 5/6
+    tolerance: '0.001'
+    entry: plain
+    unit: null
+    near:
+    - value: 7/6
+      trap: wrong-region
+      feedback: This is the region between the curve, the line and the \(y\)-axis. The region asked for rests on the \(x\)-axis.
+    - value: 9/2
+      trap: wrong-region
+      feedback: This is the region between the curve and the line, which the \(x\)-axis does not bound.
+    - value: 8/3
+      trap: no-split
+      feedback: This is the area under the parabola as far as \(x = 2\). After \(x = 1\) the top of the region is the line.
+    - value: 1/3
+      trap: wrong-region
+      feedback: This is only the part under the parabola. The part under the line from \(x = 1\) to \(x = 2\) belongs too.
+  explanation:
+  - type: paragraph
+    text: The curve and the line meet at \(x = 1\). The area is \(\int_{0}^{1} x^{2}\,dx + \int_{1}^{2} (2 - x)\,dx = \frac{1}{3} + \frac{1}{2} = \frac{5}{6}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s13
+- id: bc-u8-area-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/sideways.svg
+    sha256: 9635cf6201c51afeaf02a5ba305614eb18f54492642c61aba8194c3761008548
+    alt: A parabola opening to the right and a line that cross twice.
+    long_description: The parabola x = y², opening to the right from the origin, and the line x = 2y + 3. They cross at (1, −1) and at (9, 3) and enclose one region.
+    caption: The parabola x = y² and the line x = 2y + 3.
+  - type: paragraph
+    text: The figure shows a parabola and a line, which enclose a region \(R\). The area of \(R\) takes two integrals with respect to \(x\) but only one with respect to \(y\). Why is one enough with respect to \(y\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Right of \(x = 1\), every vertical line through \(R\) runs from the line up to the parabola.
+      feedback: True, and left of \(x = 1\) both ends are on the parabola, which is why \(x\) needs two integrals.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The line can be solved for \(x\) without a square root, unlike the parabola solved for \(y\).
+      feedback: True, and it only eases the algebra. The number of integrals depends on which graphs bound the strips.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Every horizontal line through \(R\) enters it on the parabola and leaves it on the line.
+      feedback: One expression, right less left, then gives the width at every height.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(R\) lies to the right of the \(y\)-axis, so no horizontal strip of it has a negative width.
+      feedback: True, and it says nothing about which graph each end of a strip lies on. A width is never negative.
+  explanation:
+  - type: paragraph
+    text: With respect to \(y\), the left end is always \(x = y^{2}\) and the right end \(x = 2y + 3\), for \(-1 \le y \le 3\). With respect to \(x\), the lower end changes graph at \(x = 1\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-area-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The line \(y = k\) divides the region between the graphs of \(y = x^{2}\) and \(y = 4\) into two parts of equal area. What is \(k\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\frac{8}{3}\)
+      feedback: This treats the part above the line as a rectangle 4 units wide. It is narrower than that.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(2\)
+      feedback: 'Half the height does not give half the area: the region is wider at the top.'
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(\left(\frac{8}{3}\right)^{\frac{2}{3}}\)
+      feedback: This takes the part below the line for a whole rectangle, \(2\sqrt{k}\) wide and \(k\) high. The part of that rectangle under the parabola is not in the region.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(4^{\frac{2}{3}}\)
+      feedback: Below the line the area is \(\frac{4}{3}k^{\frac{3}{2}}\), and half of \(\frac{32}{3}\) is \(\frac{16}{3}\).
+  explanation:
+  - type: paragraph
+    text: The part below \(y = k\) has area \(\int_{-\sqrt{k}}^{\sqrt{k}} (k - x^{2})\,dx = \frac{4}{3}k^{\frac{3}{2}}\). The whole region has area \(\frac{32}{3}\). So \(\frac{4}{3}k^{\frac{3}{2}} = \frac{16}{3}\), and \(k = 4^{\frac{2}{3}}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s15
+- id: bc-u8-area-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The region \(R\) is bounded by the graph of \(y = x^{2}\), the line tangent to that graph at \(x = 3\), and the \(x\)-axis. What is the area of \(R\)?
+  answer:
+    kind: numeric
+    accept:
+    - 9/4
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '9'
+      trap: no-split
+      feedback: This is the area under the parabola from 0 to 3. The triangle under the tangent line is not part of \(R\).
+    - value: 27/4
+      trap: wrong-region
+      feedback: This is the triangle under the tangent line. \(R\) is what lies under the parabola outside that triangle.
+    - value: 9/8
+      trap: wrong-region
+      feedback: This is only the part between the parabola and the tangent line from \(x = \frac{3}{2}\) to \(x = 3\). The part under the parabola from 0 to \(\frac{3}{2}\) belongs to \(R\) too.
+    - value: 63/4
+      feedback: This adds the triangle to the area under the parabola. Take it away.
+  explanation:
+  - type: paragraph
+    text: The tangent line is \(y = 6x - 9\), which meets the \(x\)-axis at \(x = \frac{3}{2}\). The area is \(\int_{0}^{3} x^{2}\,dx - \frac{1}{2} \cdot \frac{3}{2} \cdot 9 = 9 - \frac{27}{4} = \frac{9}{4}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_area:s16

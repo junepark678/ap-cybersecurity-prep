@@ -331,3 +331,362 @@ items:
   check:
     kind: machine
     hook: bc.u8_volume_cross_section:s08
+- id: bc-u8-volume-cross-section-s09
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/slice.svg
+    sha256: 1a77ed80b37eb581584f064cc9922bc820012d91cfeb1bfa7fb7862792e2e75e
+    alt: Two rising straight segments, the graph of f above the graph of g.
+    long_description: The graph of f is the segment from (0, 4) to (4, 6), and the graph of g, dashed, the segment from (0, 0) to (4, 4).
+    caption: The graphs of f (solid) and g (dashed).
+  - type: paragraph
+    text: The base of a solid is the region between the graphs of \(f\) and \(g\) for \(0 \le x \le 4\). Its cross sections perpendicular to the \(x\)-axis are squares. What is the area of the cross section at \(x = 2\)?
+  answer:
+    kind: numeric
+    accept:
+    - '9'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '25'
+      feedback: This squares the height of the graph of \(f\). The side of the square reaches only from \(g\) to \(f\).
+    - value: '3'
+      trap: side-length
+      feedback: This is the side of the square at \(x = 2\), not its area.
+    - value: '21'
+      feedback: This is \(f(2)^{2} - g(2)^{2}\). The side is \(f(2) - g(2)\), and that difference is squared.
+  explanation:
+  - type: paragraph
+    text: At \(x = 2\), \(f(2) = 5\) and \(g(2) = 2\), so the side is 3 and the area is 9.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s09
+- id: bc-u8-volume-cross-section-s10
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: A solid whose cross sections perpendicular to the \(x\)-axis are squares has volume \(\int_{0}^{2} \left(4 - x^{2}\right)^{2}\,dx\). Which of these can be the base of the solid?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: side-length
+      content:
+      - type: paragraph
+        text: The region between \(y = \left(4 - x^{2}\right)^{2}\) and the \(x\)-axis for \(0 \le x \le 2\).
+      feedback: The integrand is already the area of a square, so the side is \(4 - x^{2}\), not its square.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: The region between \(y = 4 - x^{2}\) and the \(x\)-axis for \(-2 \le x \le 2\).
+      feedback: This solid runs from \(x = -2\), so it has twice the volume.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: The region between \(y = \left(4 - x^{2}\right)^{2}\) and the \(x\)-axis for \(-2 \le x \le 2\).
+      feedback: The integrand is already the area of a square, so the side is \(4 - x^{2}\). The limits run from 0 as well, not from \(-2\).
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: The region between \(y = 4 - x^{2}\) and the \(x\)-axis for \(0 \le x \le 2\).
+      feedback: The side is \(4 - x^{2}\) and each square has area \(\left(4 - x^{2}\right)^{2}\).
+  explanation:
+  - type: paragraph
+    text: The integrand of a volume by squares is the side squared. So the side is \(4 - x^{2}\) on \(0 \le x \le 2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s10
+- id: bc-u8-volume-cross-section-s11
+  rev: 1
+  difficulty: medium
+  est_seconds: 110
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - \(x\) (cm)
+    - \(w(x)\) (cm)
+    rows:
+    - - '0'
+      - '2'
+    - - '3'
+      - '4'
+    - - '5'
+      - '5'
+    - - '9'
+      - '3'
+  - type: paragraph
+    text: The base of a solid has width \(w(x)\), measured perpendicular to the \(x\)-axis. Each cross section perpendicular to the \(x\)-axis is a square with one side across the base. Use a trapezoidal sum with the three subintervals in the table to estimate the volume for \(0 \le x \le 9\), in cubic centimeters.
+  answer:
+    kind: numeric
+    accept:
+    - '139'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '34'
+      trap: side-length
+      feedback: This estimates the area of the base. Each width has to be squared to give the area of a section.
+    - value: '1156'
+      trap: side-length
+      feedback: This squares the estimate of the area of the base. Square each width first, then add.
+  explanation:
+  - type: paragraph
+    text: The areas are 4, 16, 25 and 9. The sum is \(\frac{3}{2}(4 + 16) + \frac{2}{2}(16 + 25) + \frac{4}{2}(25 + 9) = 139\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s11
+- id: bc-u8-volume-cross-section-s12
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The base of a solid is the region between \(y = \sqrt{x}\) and the \(x\)-axis for \(0 \le x \le 4\), and its cross sections perpendicular to the \(x\)-axis are squares. A student gives the volume as \(\left(\int_{0}^{4} \sqrt{x}\,dx\right)^{2}\). What is wrong?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: wrong-variable
+      content:
+      - type: paragraph
+        text: The limits should run from 0 to 2, the values of \(y\) on the base, since squares need those.
+      feedback: The sections stand perpendicular to the \(x\)-axis, so \(x\) runs from 0 to 4.
+    - id: b
+      correct: false
+      trap: wrong-shape
+      content:
+      - type: paragraph
+        text: A solid built on this curve needs the factor \(\pi\), just as a solid of revolution does.
+      feedback: The sections are squares, and no circle comes into them.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: Squaring has to be done section by section, not once after all the sides are added up.
+      feedback: The volume is \(\int_{0}^{4} x\,dx = 8\), not \(\left(\frac{16}{3}\right)^{2}\).
+    - id: d
+      correct: false
+      trap: side-length
+      content:
+      - type: paragraph
+        text: Each side is \(2\sqrt{x}\), since the base reaches as far below the \(x\)-axis as above it.
+      feedback: The base lies between the graph and the \(x\)-axis only, so the side is \(\sqrt{x}\).
+  explanation:
+  - type: paragraph
+    text: A volume adds the areas of the sections, \(\int_{0}^{4} \left(\sqrt{x}\right)^{2}\,dx\). Squaring after adding gives another number.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-volume-cross-section-s13
+  rev: 1
+  difficulty: medium
+  est_seconds: 140
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/wedge.svg
+    sha256: 816bb5119a4b66305f693e91b27037e1d8a273078a2c492c6fbd3ca1eac37e2b
+    alt: The graphs of f and g, made of segments, which meet at the right end.
+    long_description: The graph of f is drawn through the points (0, 4), (2, 4) and (4, 2), and the graph of g, dashed, through (0, 1), (2, 1) and (4, 2), with straight segments.
+    caption: The graphs of f (solid) and g (dashed).
+  - type: paragraph
+    text: The base of a solid is the region between the graphs of \(f\) and \(g\) for \(0 \le x \le 4\). Its cross sections perpendicular to the \(x\)-axis are squares. What is its volume?
+  answer:
+    kind: numeric
+    accept:
+    - '24'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '9'
+      trap: side-length
+      feedback: This is the area of the base. Square the side at each \(x\) before adding.
+    - value: '44'
+      feedback: This integrates \(f^{2} - g^{2}\). The side is \(f - g\), and that difference is squared.
+    - value: '27'
+      feedback: This lets the area of the square fall evenly from 9 to 0 on the right part. The side falls evenly, so the area falls faster, and that part has volume 6, not 9.
+  explanation:
+  - type: paragraph
+    text: For \(0 \le x \le 2\) the side is 3, giving 18. For \(2 \le x \le 4\) it falls evenly from 3 to 0, giving \(\int_{2}^{4} \left(6 - \frac{3x}{2}\right)^{2}\,dx = 6\). The volume is 24.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s13
+- id: bc-u8-volume-cross-section-s14
+  rev: 1
+  difficulty: medium
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/lens.svg
+    sha256: 0ec22cb97f1968fc0eb52771d2a0882599fe8bef2907d5dd7b8ccb48cef562cd
+    alt: A parabola opening to the right and a line that cross twice.
+    long_description: The parabola x = y², opening to the right from the origin, and the line x = y + 2. They cross at (1, −1) and at (4, 2) and enclose one region.
+    caption: The parabola x = y² and the line x = y + 2.
+  - type: paragraph
+    text: The base of a solid is the region enclosed by the two graphs shown. Its cross sections perpendicular to the \(y\)-axis are squares. What is its volume?
+  answer:
+    kind: numeric
+    accept:
+    - 81/10
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: 191/30
+      trap: wrong-variable
+      feedback: This puts the squares perpendicular to the \(x\)-axis, which gives another solid.
+    - value: 9/2
+      trap: side-length
+      feedback: This is the area of the base. Each width \(y + 2 - y^{2}\) has to be squared.
+    - value: 72/5
+      feedback: This subtracts the squares of the two \(x\)-values. The side is their difference, and that is squared.
+  explanation:
+  - type: paragraph
+    text: At height \(y\) the side runs from \(x = y^{2}\) to \(x = y + 2\), for \(-1 \le y \le 2\). The volume is \(\int_{-1}^{2} \left(y + 2 - y^{2}\right)^{2}\,dy = \frac{81}{10}\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s14
+- id: bc-u8-volume-cross-section-s15
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/lens.svg
+    sha256: 0ec22cb97f1968fc0eb52771d2a0882599fe8bef2907d5dd7b8ccb48cef562cd
+    alt: A parabola opening to the right and a line that cross twice.
+    long_description: The parabola x = y², opening to the right from the origin, and the line x = y + 2. They cross at (1, −1) and at (4, 2) and enclose one region.
+    caption: The parabola x = y² and the line x = y + 2.
+  - type: paragraph
+    text: Two solids have as their base the region enclosed by the graphs shown. One has square cross sections perpendicular to the \(x\)-axis, the other perpendicular to the \(y\)-axis. Must their volumes be equal?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      content:
+      - type: paragraph
+        text: Yes. Each solid is made of squares that stand on the whole of the same base.
+      feedback: True that both cover the base. The heights of the squares over a point differ.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: Yes. Adding the sides along either axis gives the same area, so the sums of squares agree.
+      feedback: The sides do add to the same area both ways. Their squares need not.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: No. Squares perpendicular to the \(x\)-axis need two integrals, and that solid is the larger.
+      feedback: How many integrals are needed says nothing about size. That solid is the smaller one.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: No. The two cuts give different side lengths, and the squares of those need not add alike.
+      feedback: Here the volumes are \(\frac{191}{30}\) and \(\frac{81}{10}\).
+  explanation:
+  - type: paragraph
+    text: The area of the base comes out the same in either direction, but a volume by squares adds the squares of the sides, and these depend on the direction of the cut.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u8-volume-cross-section-s16
+  rev: 1
+  difficulty: hard
+  est_seconds: 130
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is positive. The base of a solid is the region under \(y = f(x)\) for \(0 \le x \le b\), its cross sections perpendicular to the \(x\)-axis are squares, and its volume is 10. A second solid is built the same way on the region under \(y = 3f\left(\frac{x}{2}\right)\) for \(0 \le x \le 2b\). What is its volume?
+  answer:
+    kind: numeric
+    accept:
+    - '180'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '60'
+      trap: side-length
+      feedback: A side 3 times as long gives a square 9 times as large, not 3 times.
+    - value: '90'
+      feedback: This makes the squares 9 times as large and forgets that the solid is also twice as long.
+    - value: '30'
+      trap: side-length
+      feedback: This multiplies by 3 only. The squares grow 9 times and the solid is twice as long.
+  explanation:
+  - type: paragraph
+    text: The volume is \(\int_{0}^{2b} 9f\left(\frac{x}{2}\right)^{2}\,dx = 18\int_{0}^{b} f(u)^{2}\,du = 18 \cdot 10 = 180\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u8_volume_cross_section:s16

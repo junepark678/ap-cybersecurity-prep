@@ -319,3 +319,64 @@ reviews:
   note: 'level: hard; for square-wire length p in [0,40], total area is p²/16+(40-p)²/(4π), a convex quadratic
     whose endpoint values are 100 and 400/π, so all wire goes to the circle.'
   ruling: null
+- item: bc-u5-optimization-s13
+  rev: 1
+  hash: 6af8602aa54fc8fbebe562f1a587fb45dc3aa15295180fe949fb796eb9e0f997
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; compare C(x)/x at the marked inputs: 1.15, 0.675, 0.5, and 0.6625, so x=6 is least.'
+  ruling: null
+- item: bc-u5-optimization-s09
+  rev: 1
+  hash: a85ec92ab83735006a2926e0b038fe44e20aed89a2b616b2bb5a32beda34ef17
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; the endpoints have value 0 and every interior value is positive, so a maximum
+    is interior; the only interior critical point is c.'
+  ruling: null
+- item: bc-u5-optimization-s10
+  rev: 1
+  hash: ae6336ca14023fbe165a74e60a2f300d1ee5fec95de716fd9322904360db4b18
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; profits at x=0,2,4,6,8 are −1,2,3,2,−1, so x=4 is greatest.'
+  ruling: null
+- item: bc-u5-optimization-s11
+  rev: 1
+  hash: 1c79354f27230da533185c569214f871fd7caeac009513b969c09103f5399b4a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; the hypotenuse is y=4−2x/3, and the horizontal coordinate ranges from 0 to 6.'
+  ruling: null
+- item: bc-u5-optimization-s15
+  rev: 1
+  hash: a12fbb376819ab7d470d4effd87321c4966d438937d56f0da44275e45ebc7cb2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: medium; tangency at a≥0 gives area ½e^(−2a)(1+a)², decreasing for a>0, with maximum 1/2
+    at a=0.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The tangent at a meets the axes at 1 + a and (1 + a)e^(-a), so the area has the factor e^(-a)
+      and not its square. It is greatest at a = 1, where it is 2/e, about 0.74, more than the 1/2 at a
+      = 0.
+- item: bc-u5-optimization-s16
+  rev: 1
+  hash: 054a1ac2bbff14e525c68e9b4e60a18f1d76e42ffe500aef5a79a29f815b76d5
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: hard; V=2πr²√(3−r²) is maximized at r²=2, giving height 2 and volume 4π.'
+  ruling: null

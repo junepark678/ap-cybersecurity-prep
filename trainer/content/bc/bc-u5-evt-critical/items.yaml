@@ -676,3 +676,253 @@ items:
   check:
     kind: machine
     hook: bc.u5_evt_critical:s14
+- id: bc-u5-evt-critical-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 60
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: |-
+      On \([1, 3]\) the least value of \(f(x) = x^{2}\) is \(f(1) = 1\), although \(f'(1) = 2\), not 0. Why is this no contradiction?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: At an end of an interval a least value can occur where the derivative is not 0.
+      feedback: Only an extremum inside the interval forces the derivative to be 0 there.
+    - id: b
+      correct: false
+      trap: ends-forgotten
+      content:
+      - type: paragraph
+        text: |-
+          The function has no least value on \([1, 3]\), since \(f'(x)\) is never 0 on it.
+      feedback: A continuous function on a closed interval has a least value. Here it is at the end.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          The point \(x = 1\) is a critical point of \(f\), since \(f'(1) = 2\) exists and is positive.
+      feedback: |-
+        A critical point is where \(f'\) is 0 or does not exist.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) is continuous on \([1, 3]\), so the Extreme Value Theorem gives it a least value there.
+      feedback: |-
+        True, and it says that a least value exists, not why \(f'\) may differ from 0 there.
+  explanation:
+  - type: paragraph
+    text: The theorem that a derivative is 0 at an extremum is about points inside an interval. At the end \(x = 1\) there is nothing on one side.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-evt-critical-s16
+  rev: 1
+  difficulty: medium
+  est_seconds: 80
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: table
+    columns:
+    - \(x\)
+    - \(f(x)\)
+    rows:
+    - - '0'
+      - '3'
+    - - '2'
+      - '9'
+    - - '5'
+      - '1'
+    - - '6'
+      - '7'
+  - type: paragraph
+    text: |-
+      The function \(f\) is differentiable on \([0, 6]\), and \(f'(x) = 0\) only at \(x = 2\) and \(x = 5\). The table gives values of \(f\). Which argument shows that the absolute maximum value of \(f\) is at \(x = 2\)?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: ends-forgotten
+      content:
+      - type: paragraph
+        text: |-
+          \(f'\) changes from positive to negative at \(x = 2\), so \(f\) rises to there and then falls.
+      feedback: This shows a relative maximum. \(f\) rises again after 5 and could end higher.
+    - id: b
+      correct: false
+      trap: ends-forgotten
+      content:
+      - type: paragraph
+        text: \(f(2)\) is greater than \(f(0)\) and \(f(5)\), and \(f\) falls all the way from 2 to 5.
+      feedback: True, and the end \(x = 6\) has not been compared.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: |-
+          \(f'(2) = 0\), and \(x = 2\) is the first critical point inside the interval.
+      feedback: True, and the order of the critical points says nothing about their heights.
+    - id: d
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f(2)\) is greater than \(f(0)\), \(f(5)\) and \(f(6)\), and there is no other candidate.
+      feedback: The candidates are the ends and the critical points, and \(f(2)\) is the largest.
+  explanation:
+  - type: paragraph
+    text: The absolute maximum of a continuous function on \([0, 6]\) is at an end or a critical point. Of 3, 9, 1 and 7 the largest is 9.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-evt-critical-s17
+  rev: 1
+  difficulty: medium
+  est_seconds: 120
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: Let \(f(x) = 2x + \left|x^{2} - 9\right|\). What is the absolute minimum value of \(f\) on \([-5, 0]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-6'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '6'
+      trap: derivative-undefined
+      feedback: |-
+        This compares the ends only. \(f\) has a corner at \(x = -3\), where \(f'\) does not exist.
+    - value: '-3'
+      trap: place-for-value
+      feedback: This is where the minimum occurs. The question asks for the value there.
+    - value: '9'
+      feedback: This is the greatest value, not the least.
+    - value: '-10'
+      feedback: |-
+        This drops the absolute value: \(x^{2} + 2x - 9\) is \(-10\) at \(x = -1\). Between \(-3\) and 0, \(\left|x^{2} - 9\right| = 9 - x^{2}\).
+  explanation:
+  - type: paragraph
+    text: |-
+      \(f'\) does not exist at \(x = -3\) and is 0 nowhere in \((-5, 0)\). The values are \(f(-5) = 6\), \(f(-3) = -6\) and \(f(0) = 9\), so the least is \(-6\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s17
+- id: bc-u5-evt-critical-s18
+  rev: 1
+  difficulty: hard
+  est_seconds: 150
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/slope-graph.svg
+    sha256: 5c17795c0da01212ae8757c5321d5d9cef44b2ee7d00581b13ade3ba18fc1ad0
+    alt: The graph of a derivative, positive, then negative, then positive near the right end.
+    long_description: The graph of f′ is drawn through the points (0, 2), (3, 2), (5, -2), (7, -2) and (8, 2), with straight segments.
+    caption: The graph of f′.
+  - type: paragraph
+    text: The function \(f\) is continuous, its derivative is shown for \(0 \le x \le 8\), and \(f(3) = 2\). What is the absolute minimum value of \(f\) on \([0, 8]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-4'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: -5/2
+      trap: ends-forgotten
+      feedback: This is the value at the critical point \(x = 7.5\) inside the interval. The left end is lower.
+    - value: '8'
+      feedback: |-
+        Going back from 3 to 0 takes the area away from \(f(3)\), since \(f' > 0\) there.
+    - value: '-2'
+      feedback: |-
+        This is the value at \(x = 8\), and also the lowest height of the graph of \(f'\). Neither is the least value of \(f\).
+  explanation:
+  - type: paragraph
+    text: The candidates are \(x = 0\), 4, 7.5 and 8. \(f(0) = 2 - 6 = -4\), \(f(4) = 3\), \(f(7.5) = -\frac{5}{2}\) and \(f(8) = -2\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s18
+- id: bc-u5-evt-critical-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 90
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: paragraph
+    text: The function \(f\) is continuous for all \(x\), \(f(1) = 3\), and \(f(x)\) tends to 0 as \(x \to \infty\) and as \(x \to -\infty\). Which of these statements must be true?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: false
+      trap: evt-conditions
+      content:
+      - type: paragraph
+        text: \(f\) has an absolute maximum value and it has an absolute minimum value.
+      feedback: A positive bell shape comes ever nearer 0 and takes no least value.
+    - id: b
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) has an absolute minimum value, which may not be at any critical point.
+      feedback: A positive bell shape has no least value at all.
+    - id: c
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f\) has an absolute maximum value, but perhaps no minimum.
+      feedback: Far out \(f\) is below 3, so the greatest value on a long closed interval is the greatest of all.
+    - id: d
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f\) need not have an absolute maximum value, since its domain is not closed.
+      feedback: The theorem does not apply to the whole line, but the two limits and \(f(1) = 3\) still force a maximum.
+  explanation:
+  - type: paragraph
+    text: Choose \(N > 1\) so large that \(f(x) < 3\) for \(\left|x\right| > N\). The greatest value of \(f\) on \([-N, N]\) is at least 3, so it is the greatest value everywhere. \(f(x) = \frac{3}{1 + (x - 1)^{2}}\) has no least value.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind

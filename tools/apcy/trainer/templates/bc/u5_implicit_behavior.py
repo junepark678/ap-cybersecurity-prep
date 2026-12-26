@@ -583,6 +583,14 @@ def _s08(q, found) -> int:
     return settled(max(y for _, y in _tangent_points(curve, True)))
 
 
+def _s15(q, found) -> Fraction:
+    total, height = int(found[3]), int(found[5])
+    on_level = lambda k: (k * height / 2) ** 2 - k * (k * height / 2) * height + height**2 - total  # noqa: E731
+    roots = [k for k in (Fraction(i, 100) for i in range(1, 1001)) if on_level(k) == 0]
+    (k,) = roots
+    return k
+
+
 CHECKS = {
     "s03": asked(
         r"At what value of \(x\) does the circle \(§\) have its horizontal tangents?", check=_s03
@@ -602,4 +610,9 @@ CHECKS = {
         check=lambda q, found: _s05(q, found) if found[1].startswith("x =") else _s07(q, found),
     ),
     "s08": asked(r"What is the greatest value of \(y\) on the curve \(§\)?", check=_s08),
+    "s15": asked(
+        r"The curve \(x^{§} + kxy + y^{§} = §\), where \(k > §\), has a horizontal tangent "
+        r"line at a point with \(y = §\). What is \(k\)?",
+        check=_s15,
+    ),
 }

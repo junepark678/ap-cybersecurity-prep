@@ -55,6 +55,26 @@
   "bc-u5-concavity-s14": {
    "hash": "d3028d3996d04b9ab32e8af6e0403b97c979c027460e8463b03ced74650660c2",
    "rev": 1
+  },
+  "bc-u5-concavity-s15": {
+   "hash": "5cf673ae64c742471d850927ae5497f55ad99573e49add550dabe51bede83d76",
+   "rev": 1
+  },
+  "bc-u5-concavity-s16": {
+   "hash": "17ef0b9ffc574a187526a58a1206c22a97ed35b1f30484ce84a5f29279478922",
+   "rev": 1
+  },
+  "bc-u5-concavity-s17": {
+   "hash": "7f2b469381517e1330a6e0551e7e21270261a48ff49ff2a53e9be8db968b2b4a",
+   "rev": 1
+  },
+  "bc-u5-concavity-s18": {
+   "hash": "59368a9d64352ae2b5f626962875268c726be58989db828f29d21155aca57ba4",
+   "rev": 1
+  },
+  "bc-u5-concavity-s19": {
+   "hash": "d82e57394ebc50d3ae261890ce91911ac090a43adf81172a58e36eaef58991c9",
+   "rev": 1
   }
  },
  "schema_version": 1,

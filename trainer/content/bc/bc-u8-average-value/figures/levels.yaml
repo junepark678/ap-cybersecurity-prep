@@ -1,0 +1,59 @@
+schema_version: 1
+id: levels
+kind: function-graph
+title: A graph and three level lines
+window:
+  x:
+  - 0
+  - 10
+  y:
+  - 0
+  - 7
+grid:
+  step: 1
+curves:
+- id: f
+  data:
+  - - 0
+    - 0
+  - - 3
+    - 6
+  - - 9
+    - 6
+  label:
+    text: y = f(x)
+    x: '5'
+    y: '6.4'
+- id: p
+  style: dashed
+  data:
+  - - 0
+    - 3
+  - - 9
+    - 3
+  label:
+    text: y = 3
+    x: '9.2'
+    y: '2.85'
+- id: q
+  style: dashed
+  data:
+  - - 0
+    - 4
+  - - 9
+    - 4
+  label:
+    text: y = 4
+    x: '9.2'
+    y: '3.85'
+- id: r
+  style: dashed
+  data:
+  - - 0
+    - 5
+  - - 9
+    - 5
+  label:
+    text: y = 5
+    x: '9.2'
+    y: '4.85'

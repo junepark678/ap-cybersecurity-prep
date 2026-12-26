@@ -290,3 +290,36 @@ reviews:
   note: 'level: medium; the values rise by 4 then 3, positive increments that decrease as required by
     f''>0 and f''''<0.'
   ruling: null
+- item: bc-u5-graph-connections-s23
+  rev: 1
+  hash: bda238730879f33555e4ac412fd63fc386c077ee90648ef4257179035e09d3c5
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; f′ crosses + to − at 5 and has a local minimum at 6, so II and III hold; f′ is
+    positive at 2.'
+  ruling: null
+- item: bc-u5-graph-connections-s20
+  rev: 1
+  hash: 60cc2cc5821a8a33d32219cb03539f163133d0ea66ac17d28ab810b22b8cd270
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: c. level: medium; f'' decreases throughout (3,6), so f is concave down; A is
+    also true here, but being below f''(3) alone does not establish concavity.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: Staying below the value at 3 is true but does not make the derivative fall on the whole interval,
+      so it is no reason for the bending. The solver chose the key and notes this itself.
+- item: bc-u5-graph-connections-s21
+  rev: 1
+  hash: 6f4556572e4b0ccb44462fd5502560ac75db120b18d08b0105e68002d434a62a
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; f'' stays positive on (2,5), so f(5)−f(2)=∫₂⁵f''(x)dx>0.'
+  ruling: null

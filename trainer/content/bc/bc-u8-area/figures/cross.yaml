@@ -1,0 +1,35 @@
+schema_version: 1
+id: cross
+kind: function-graph
+title: Two graphs that cross
+window:
+  x:
+  - 0
+  - 4
+  y:
+  - 0
+  - 5
+grid:
+  step: 1
+curves:
+- id: f
+  data:
+  - - 0
+    - 1
+  - - 4
+    - 5
+  label:
+    text: f
+    x: '1.2'
+    y: '1.6'
+- id: g
+  style: dashed
+  data:
+  - - 0
+    - 4
+  - - 4
+    - 4
+  label:
+    text: g
+    x: '1.2'
+    y: '4.4'

@@ -35,6 +35,34 @@
   "bc-u5-implicit-behavior-s09": {
    "hash": "439d3d91954f25beb5b333b92befa81416958113dc1448fe9ce448971b3d8f8d",
    "rev": 1
+  },
+  "bc-u5-implicit-behavior-s10": {
+   "hash": "83f9e1c3a69dce5cc41f793d3a1419c3fe7c6ccf762cdb51f42b48ec2bb233ae",
+   "rev": 1
+  },
+  "bc-u5-implicit-behavior-s11": {
+   "hash": "7cbfcc452d95b1d94dac25530ac441b6a316b6c41ea76a146291f3e4c3ab6e43",
+   "rev": 1
+  },
+  "bc-u5-implicit-behavior-s12": {
+   "hash": "59d361fff3e64582c21011bd056231c5a2ca6820addf67bff4f1c829fb9fbd74",
+   "rev": 1
+  },
+  "bc-u5-implicit-behavior-s13": {
+   "hash": "f7c8796b9ef729484296fc3c13c875053ae90ade9ed2879c037d0c879233637b",
+   "rev": 1
+  },
+  "bc-u5-implicit-behavior-s14": {
+   "hash": "ac2d1aa707590b5d08a57f51ab46eb45b5c47cbd4b0e5e66ae331a70488e682a",
+   "rev": 1
+  },
+  "bc-u5-implicit-behavior-s15": {
+   "hash": "8dcd68d40b36b36c62003ccb976ca9b4fb344d5106398461ace148ebab288cc4",
+   "rev": 1
+  },
+  "bc-u5-implicit-behavior-s16": {
+   "hash": "5c19ff08f21714811925f25af8d88bdfe389d4d3040c03d9ca77ba9dbbf26390",
+   "rev": 1
   }
  },
  "schema_version": 1,

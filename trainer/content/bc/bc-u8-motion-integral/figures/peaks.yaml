@@ -1,0 +1,41 @@
+schema_version: 1
+id: peaks
+kind: function-graph
+title: A velocity graph
+x_title: t
+window:
+  x:
+  - 0
+  - 9
+  y:
+  - -3
+  - 3
+grid:
+  step: 1
+curves:
+- id: v
+  data:
+  - - 0
+    - 2
+  - - 1
+    - 2
+  - - 2
+    - 0
+  - - 3
+    - -2
+  - - 4
+    - 0
+  - - 5
+    - 2
+  - - 6
+    - 2
+  - - 7
+    - 0
+  - - 8
+    - -2
+  - - 9
+    - -2
+  label:
+    text: y = v(t)
+    x: '0.3'
+    y: '2.5'

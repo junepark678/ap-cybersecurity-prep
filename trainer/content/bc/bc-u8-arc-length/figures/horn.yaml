@@ -1,0 +1,36 @@
+schema_version: 1
+id: horn
+kind: region
+title: A region with one curved side
+window:
+  x:
+  - 0
+  - 7
+  y:
+  - 0
+  - 9
+grid:
+  step: 1
+curves:
+- id: f
+  expr: x*sqrt(x)
+  domain:
+  - 0
+  - 4
+  label:
+    text: y = x√x
+    x: '1'
+    y: '4'
+- id: g
+  expr: '0'
+  domain:
+  - 0
+  - 4
+region:
+  upper: f
+  lower: g
+  from: 0
+  to: 4
+axis:
+  x: 4
+  label: x = 4

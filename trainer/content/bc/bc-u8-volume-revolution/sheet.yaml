@@ -64,3 +64,101 @@ traps:
     right: 'The variable runs along the axis. Limits, radii and \(d\) all use it.'
 checks: [bc-u8-volume-revolution-s05, bc-u8-volume-revolution-s03, bc-u8-volume-revolution-s01]
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is positive on \([0, 2]\). The region under its graph, revolved about the \(x\)-axis, has volume \(5\pi\). What is the volume when \(f\) is replaced by \(2f\)?
+  - type: paragraph
+    text: 1. \(10\pi\)
+  - type: paragraph
+    text: 2. \(20\pi\)
+  - type: paragraph
+    text: 3. \(5\pi\)
+  - type: paragraph
+    text: 4. \(40\pi\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Each cross section is now a disk of radius \(2f(x)\), of area \(4\pi f(x)^{2}\).
+    why: The radius doubles, so every disk has four times the area. Choice 1 doubles the volume along with the radius.
+  - do:
+    - type: paragraph
+      text: The volume is \(4 \cdot 5\pi = 20\pi\).
+    why: Choice 3 changes nothing, as if only the length mattered. Choice 4 doubles the length too, which has not changed.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: \(20\pi\).'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: The region between the line \(y = x\) and the \(x\)-axis for \(-1 \le x \le 2\) is revolved about the \(x\)-axis. What is the volume?
+  - type: paragraph
+    text: 1. \(\frac{7\pi}{3}\)
+  - type: paragraph
+    text: 2. \(\frac{8\pi}{3}\)
+  - type: paragraph
+    text: 3. \(3\pi\)
+  - type: paragraph
+    text: 4. \(\frac{5\pi}{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: At \(x\) the radius is \(\left|x\right|\), and its square is \(x^{2}\) on both sides of 0.
+    why: Squaring removes the sign, so no split is needed. Choice 1 counts the part left of 0 as negative.
+  - do:
+    - type: paragraph
+      text: \(\pi\int_{-1}^{2} x^{2}\,dx = 3\pi\).
+    why: Choice 2 leaves out the cone left of 0. Choice 4 is \(\pi\) times the area of the region.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: \(3\pi\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Let \(R\) be the region between the graph of \(y = \frac{1}{x}\) and the \(x\)-axis for \(x \ge 1\). Which is true of the area of \(R\) and the volume of the solid formed by revolving \(R\) about the \(x\)-axis?
+  - type: paragraph
+    text: 1. Both are infinite.
+  - type: paragraph
+    text: 2. The area is finite and the volume is infinite.
+  - type: paragraph
+    text: 3. The area is \(\pi\) and the volume is infinite.
+  - type: paragraph
+    text: 4. The area is infinite and the volume is \(\pi\).
+  steps:
+  - do:
+    - type: paragraph
+      text: The area up to \(b\) is \(\int_{1}^{b} \frac{1}{x}\,dx = \ln b\), which grows without bound.
+    why: 'So choices 2 and 3 are wrong: the area has no finite value.'
+  - do:
+    - type: paragraph
+      text: The volume up to \(b\) is \(\pi\int_{1}^{b} \frac{1}{x^{2}}\,dx = \pi\left(1 - \frac{1}{b}\right)\), which tends to \(\pi\).
+    why: Squaring makes the integrand fall fast enough. Choice 1 expects the solid to behave as the region does.
+  answer:
+  - type: paragraph
+    text: 'Choice 4: The area is infinite and the volume is \(\pi\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The region between the graph of \(y = x^{2}\) and the line \(y = k\), for \(0 \le x \le 1\), is revolved about the line \(y = k\). For which \(k\) is the volume least?
+  - type: paragraph
+    text: 1. \(\frac{1}{3}\)
+  - type: paragraph
+    text: 2. \(\frac{1}{2}\)
+  - type: paragraph
+    text: 3. \(\frac{1}{4}\)
+  - type: paragraph
+    text: 4. \(1\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The radius at \(x\) is \(\left|x^{2} - k\right|\), so \(V(k) = \pi\int_{0}^{1} (x^{2} - k)^{2}\,dx = \pi\left(\frac{1}{5} - \frac{2k}{3} + k^{2}\right)\).
+    why: The volume is a function of \(k\), so write it out before looking for its least value. Choice 2 takes the line halfway between the heights 0 and 1.
+  - do:
+    - type: paragraph
+      text: |-
+        \(V'(k) = \pi\left(2k - \frac{2}{3}\right)\) is zero at \(k = \frac{1}{3}\), the average of \(x^{2}\) on \([0, 1]\).
+    why: Choice 3 is the height of the graph at \(x = \frac{1}{2}\). Choice 4 puts the line along the top of the graph.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: \(\frac{1}{3}\).'

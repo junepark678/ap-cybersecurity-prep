@@ -68,3 +68,100 @@ checks:
 - bc-u8-volume-cross-section-s02
 - bc-u8-volume-cross-section-s08
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: The cross sections of a solid perpendicular to the \(x\)-axis have area \(A(x)\) square centimeters, with \(x\) in centimeters. What does \(\int_{2}^{5} A(x)\,dx = 40\) say?
+  - type: paragraph
+    text: 1. The section at \(x = 5\) is 40 square centimeters larger than the one at \(x = 2\).
+  - type: paragraph
+    text: 2. The average area of the sections from \(x = 2\) to \(x = 5\) is 40 square centimeters.
+  - type: paragraph
+    text: 3. The part of the solid between \(x = 2\) and \(x = 5\) has volume 40 cubic centimeters.
+  - type: paragraph
+    text: 4. The base of the solid has area 40 square centimeters between \(x = 2\) and \(x = 5\).
+  steps:
+  - do:
+    - type: paragraph
+      text: \(A(x)\,dx\) is an area times a length, the volume of a thin slice.
+    why: Read the units first. Choice 1 describes \(A(5) - A(2)\), which is an area.
+  - do:
+    - type: paragraph
+      text: Adding the slices from 2 to 5 gives the volume of that part of the solid.
+    why: Choice 2 would divide by the length 3. Choice 4 would add widths, not areas.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: The part of the solid between \(x = 2\) and \(x = 5\) has volume 40 cubic centimeters.'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: A solid 6 centimeters long has volume 90 cubic centimeters. What is the average area of its cross sections perpendicular to its length?
+  - type: paragraph
+    text: 1. 15 square centimeters
+  - type: paragraph
+    text: 2. 90 square centimeters
+  - type: paragraph
+    text: 3. 540 square centimeters
+  - type: paragraph
+    text: 4. 45 square centimeters
+  steps:
+  - do:
+    - type: paragraph
+      text: The volume is \(\int_{0}^{6} A(x)\,dx = 90\).
+    why: Volume is the integral of the section area, whatever the shape. Choice 2 takes that integral for the average.
+  - do:
+    - type: paragraph
+      text: The average of \(A\) is \(\frac{1}{6} \cdot 90 = 15\).
+    why: Choice 3 multiplies by the length, and choice 4 divides by 2, as if there were two ends to average.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: 15 square centimeters.'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: A pyramid 6 units high has a square base of side 4. What is its volume, found from its square cross sections?
+  - type: paragraph
+    text: 1. \(48\)
+  - type: paragraph
+    text: 2. \(96\)
+  - type: paragraph
+    text: 3. \(12\)
+  - type: paragraph
+    text: 4. \(32\)
+  steps:
+  - do:
+    - type: paragraph
+      text: At height \(h\) the side is \(4\left(1 - \frac{h}{6}\right)\), by similar triangles.
+    why: The side shrinks evenly, so the area does not. Choice 1 lets the area shrink evenly, and choice 2 does not shrink it at all.
+  - do:
+    - type: paragraph
+      text: \(\int_{0}^{6} 16\left(1 - \frac{h}{6}\right)^{2}\,dh = 32\).
+    why: Choice 3 integrates the side in place of the area.
+  answer:
+  - type: paragraph
+    text: 'Choice 4: \(32\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Two solids stand along \(0 \le x \le 6\). At each \(x\), the cross section of the first is a square of side \(s(x)\), and that of the second is a rectangle \(2s(x)\) wide and \(\frac{s(x)}{2}\) high. Here \(s\) is continuous and positive. Which is true of their volumes?
+  - type: paragraph
+    text: 1. The second is larger, since its base is twice as wide.
+  - type: paragraph
+    text: 2. The two volumes are equal.
+  - type: paragraph
+    text: 3. The first is larger, since it is twice as high.
+  - type: paragraph
+    text: 4. Which is larger depends on the function \(s\).
+  steps:
+  - do:
+    - type: paragraph
+      text: At each \(x\) the areas are \(s(x)^{2}\) and \(2s(x) \cdot \frac{s(x)}{2} = s(x)^{2}\).
+    why: A volume adds up areas of cross sections, so compare the areas. Choice 1 compares widths only, and choice 3 heights only.
+  - do:
+    - type: paragraph
+      text: Both volumes are \(\int_{0}^{6} s(x)^{2}\,dx\).
+    why: 'Equal areas at every \(x\) give equal volumes, with no integral to work out. Choice 4 is wrong: the common value depends on \(s\), but the equality does not.'
+  answer:
+  - type: paragraph
+    text: 'Choice 2: The two volumes are equal.'

@@ -68,3 +68,100 @@ checks:
 - bc-u8-area-s01
 - bc-u8-area-s06
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: For \(0 \le x \le 5\), let \(g(x) = f(x) + 3\), where \(f\) is continuous. What is the area of the region between the graphs of \(f\) and \(g\) on this interval?
+  - type: paragraph
+    text: 1. It cannot be found without knowing \(f\).
+  - type: paragraph
+    text: 2. \(3\)
+  - type: paragraph
+    text: 3. \(5\)
+  - type: paragraph
+    text: 4. \(15\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The gap between the graphs is \(g(x) - f(x) = 3\) at every \(x\).
+    why: An area between graphs needs only the gap, and \(f\) drops out of it. So choice 1 is wrong.
+  - do:
+    - type: paragraph
+      text: \(\int_{0}^{5} 3\,dx = 15\).
+    why: Choice 2 is the gap alone and choice 3 the width alone. The area takes both.
+  answer:
+  - type: paragraph
+    text: 'Choice 4: \(15\).'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is the area of the region bounded by the graph of \(y = \ln x\), the \(x\)-axis, the \(y\)-axis and the line \(y = 1\)?
+  - type: paragraph
+    text: 1. \(1\)
+  - type: paragraph
+    text: 2. \(e - 1\)
+  - type: paragraph
+    text: 3. \(e\)
+  - type: paragraph
+    text: 4. \(e^{e} - e\)
+  steps:
+  - do:
+    - type: paragraph
+      text: At height \(y\) the region runs from \(x = 0\) to \(x = e^{y}\).
+    why: Each level strip has one left end and one right end, while upright strips change their floor at \(x = 1\). Choice 1 is \(\int_{1}^{e} \ln x\,dx\), the area under the curve, which is another region.
+  - do:
+    - type: paragraph
+      text: \(\int_{0}^{1} e^{y}\,dy = e - 1\).
+    why: Choice 3 is the whole rectangle from 0 to \(e\), curve or no curve. Choice 4 puts the \(x\)-values 1 and \(e\) into an integral in \(y\).
+  answer:
+  - type: paragraph
+    text: 'Choice 2: \(e - 1\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The area between the graphs of the continuous functions \(f\) and \(g\) from \(x = 0\) to \(x = b\) is 6. What is the area between the graphs of \(y = f\left(\frac{x}{2}\right)\) and \(y = g\left(\frac{x}{2}\right)\) from \(x = 0\) to \(x = 2b\)?
+  - type: paragraph
+    text: 1. \(12\)
+  - type: paragraph
+    text: 2. \(6\)
+  - type: paragraph
+    text: 3. \(24\)
+  - type: paragraph
+    text: 4. \(3\)
+  steps:
+  - do:
+    - type: paragraph
+      text: At \(x\) the new gap is the old gap at \(\frac{x}{2}\).
+    why: The graphs are stretched sideways and not upward. Choice 2 keeps the area, as if a stretch changed nothing.
+  - do:
+    - type: paragraph
+      text: With \(u = \frac{x}{2}\), \(\int_{0}^{2b} \left|f\left(\frac{x}{2}\right) - g\left(\frac{x}{2}\right)\right|\,dx = 2\int_{0}^{b} \left|f(u) - g(u)\right|\,du = 12\).
+    why: Choice 3 stretches in both directions, though no height changed. Choice 4 halves the width where it doubles.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: \(12\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is the area of the region between the graphs of \(y = \frac{1}{x}\) and \(y = \frac{1}{x + 1}\) for \(x \ge 1\)?
+  - type: paragraph
+    text: 1. \(0\)
+  - type: paragraph
+    text: 2. \(\frac{1}{2}\)
+  - type: paragraph
+    text: 3. \(\ln 2\)
+  - type: paragraph
+    text: 4. It is infinite, since the area under each graph is infinite.
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\int_{1}^{b} \left(\frac{1}{x} - \frac{1}{x + 1}\right)\,dx = \ln \frac{b}{b + 1} + \ln 2\).
+    why: Subtract before taking the limit, since neither area alone has a value. So choice 4 does not follow.
+  - do:
+    - type: paragraph
+      text: As \(b\) grows, \(\frac{b}{b + 1}\) tends to 1, and the area is \(\ln 2\).
+    why: Choice 1 takes the shrinking gap for the area. Choice 2 is the gap at \(x = 1\), which is a height.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: \(\ln 2\).'

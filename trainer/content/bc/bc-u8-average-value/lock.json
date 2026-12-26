@@ -31,6 +31,38 @@
   "bc-u8-average-value-s08": {
    "hash": "7085765d52626d604108703195bff705cc54901e73d026e465ca7ea4f566879e",
    "rev": 1
+  },
+  "bc-u8-average-value-s09": {
+   "hash": "eeee7c6b713a373f85998768384f6a36e511d17eed01fce5ea0c19f3dcf78eaa",
+   "rev": 1
+  },
+  "bc-u8-average-value-s10": {
+   "hash": "97a94be8031b5890e61a9298dae187e45e78349fe0e0f7bfb59f9c2b8468c931",
+   "rev": 1
+  },
+  "bc-u8-average-value-s11": {
+   "hash": "0c6ded61d8997562981f845758498ce8ffe1600be8dcbb29b0f2e189cc76f4ae",
+   "rev": 1
+  },
+  "bc-u8-average-value-s12": {
+   "hash": "e2974c333c2850a7892d458e4eeaa33829b1302553a9d939445a2fb208803a5b",
+   "rev": 1
+  },
+  "bc-u8-average-value-s13": {
+   "hash": "bb49fca31a51f8a4e0cb21cc9a07a10539aa65c7165b301cac2c43b0f6a095ac",
+   "rev": 1
+  },
+  "bc-u8-average-value-s14": {
+   "hash": "4027a2a8d4b6a7baf397ead6fe3ecfa982d5f42acd68a88b028105c5a3430638",
+   "rev": 1
+  },
+  "bc-u8-average-value-s15": {
+   "hash": "e6261422d65b628e125dee345276e94da42d4daa4cf0a0ae6b6b112f8390d0cb",
+   "rev": 1
+  },
+  "bc-u8-average-value-s16": {
+   "hash": "c433e08b3140b675e3316d3e451bb4b4a07bb32253c5782f6e0703fa73f5e20d",
+   "rev": 1
   }
  },
  "schema_version": 1,

@@ -66,3 +66,107 @@ traps:
     right: 'Use its height above the axis. Its own peaks and slopes say nothing about where \(f\) rises.'
 checks: [bc-u5-first-derivative-s04, bc-u5-first-derivative-s05, bc-u5-first-derivative-s02]
 see_also: []
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is increasing on \([1, 4]\). Which must be true?
+  - type: paragraph
+    text: |-
+      1. \(f'(x) > 0\) for every \(x\) in \((1, 4)\).
+  - type: paragraph
+    text: |-
+      2. \(f'(2)\) exists.
+  - type: paragraph
+    text: 3. \(f(2) < f(3)\).
+  - type: paragraph
+    text: 4. \(f(1) > 0\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Increasing means that a larger input gives a larger value.
+    why: It compares values and asks nothing of a derivative. So choice 2 need not hold.
+  - do:
+    - type: paragraph
+      text: Since \(2 < 3\), \(f(2) < f(3)\).
+    why: Choice 1 fails for \((x - 2)^{3}\), whose slope is 0 at 2. Choice 4 is about the sign of \(f\), which increasing does not fix.
+  answer:
+  - type: paragraph
+    text: 'Choice 3: \(f(2) < f(3)\).'
+- level: medium
+  prompt:
+  - type: paragraph
+    text: The function \(f\) has a relative maximum at \(x = 2\). What does \(g(x) = 5 - f(x)\) have at \(x = 2\)?
+  - type: paragraph
+    text: 1. A relative maximum
+  - type: paragraph
+    text: 2. A relative minimum
+  - type: paragraph
+    text: 3. Neither a relative maximum nor a relative minimum
+  - type: paragraph
+    text: 4. It depends on the value of \(f(2)\).
+  steps:
+  - do:
+    - type: paragraph
+      text: Near 2, \(f(x) \le f(2)\), so \(5 - f(x) \ge 5 - f(2)\).
+    why: The minus sign turns the order of values round. Choice 1 keeps it.
+  - do:
+    - type: paragraph
+      text: So \(g\) has a relative minimum at 2.
+    why: Adding 5 moves the graph and changes no kind, so choices 3 and 4 do not arise.
+  answer:
+  - type: paragraph
+    text: 'Choice 2: A relative minimum.'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: |-
+      Let \(f'(x) = g(x)(x - 3)\), where \(g\) is continuous and negative for every \(x\). Which must be true?
+  - type: paragraph
+    text: 1. \(f\) is increasing for \(x < 3\) and decreasing for \(x > 3\).
+  - type: paragraph
+    text: 2. \(f\) is decreasing for \(x < 3\) and increasing for \(x > 3\).
+  - type: paragraph
+    text: 3. \(f\) is decreasing for every \(x\).
+  - type: paragraph
+    text: 4. Nothing can be said about \(f\) until \(g\) is known.
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        For \(x < 3\), \(x - 3 < 0\) and \(g(x) < 0\), so \(f'(x) > 0\).
+    why: A product of two negatives is positive. Choice 3 looks at \(g\) alone.
+  - do:
+    - type: paragraph
+      text: |-
+        For \(x > 3\), \(f'(x) < 0\).
+    why: So the sign of \(g\) is all that is needed, and choice 4 is wrong. Choice 2 forgets that \(g\) is negative.
+  answer:
+  - type: paragraph
+    text: 'Choice 1: \(f\) is increasing for \(x < 3\) and decreasing for \(x > 3\).'
+- level: hard
+  prompt:
+  - type: paragraph
+    text: The function \(f\) is differentiable, positive and increasing for \(x > 0\). Which of these must be increasing for \(x > 0\)?
+  - type: paragraph
+    text: 1. \(\frac{f(x)}{x}\)
+  - type: paragraph
+    text: 2. \(x - f(x)\)
+  - type: paragraph
+    text: 3. \(\frac{1}{f(x)}\)
+  - type: paragraph
+    text: 4. \(x f(x)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: |-
+        \(\frac{d}{dx}\left(x f(x)\right) = f(x) + x f'(x)\).
+    why: Both terms are at least 0 and the first is positive, so \(x f(x)\) increases.
+  - do:
+    - type: paragraph
+      text: The others can fail.
+    why: |-
+      Choice 1 falls for \(f(x) = \sqrt{x}\). Choice 2 falls when \(f' > 1\). Choice 3 always falls, since \(f\) rises.
+  answer:
+  - type: paragraph
+    text: 'Choice 4: \(x f(x)\).'

@@ -26,11 +26,12 @@ from fractions import Fraction
 from random import Random
 
 import mpmath
+import yaml
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
 from apcy.trainer.templates.bc._shared import decimal, drawn, match, terminates, unprinted, work
-from apcy.trainer.templates.bc._u5_u8 import asked
+from apcy.trainer.templates.bc._u5_u8 import CONTENT, asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import settled
 
@@ -1164,6 +1165,28 @@ def _s08(q, found) -> int:
     return settled(value)
 
 
+def _s12(q, found) -> Fraction:
+    top, shift, power, start = (int(found[i]) for i in (1, 2, 3, 4))
+    area = lambda x: x * mpmath.mpf(top) / (x + shift) ** power  # noqa: E731
+    return settled(max(area(start + mpmath.mpf(i) / 100) for i in range(20001)))
+
+
+def _s14(q, found) -> Fraction:
+    wet, dry = int(found[1]), int(found[2])
+    points = {name: (vertex["x"], vertex["y"]) for name, vertex in _river()["vertices"].items()}
+    across = float(points["A"][1]) - float(points["P"][1])
+    along = float(points["B"][0]) - float(points["P"][0])
+    costs = [
+        wet * mpmath.hypot(x, across) + dry * (along - x)
+        for x in (mpmath.mpf(along) * i / 3000 for i in range(3001))
+    ]
+    return Fraction(round(float(min(costs)), 3)).limit_denominator(100)
+
+
+def _river() -> dict:
+    return yaml.safe_load((CONTENT / SKILL / "figures" / "river.yaml").read_text())
+
+
 CHECKS = {
     "s08": asked(
         r"What is the least possible sum of two positive numbers whose product is §?",
@@ -1191,5 +1214,17 @@ CHECKS = {
         r"What is the \(x\)-coordinate of the point on the graph of \(y = §\) closest to the "
         r"point \((§, 0)\)?",
         check=_s07,
+    ),
+    "s12": asked(
+        r"A rectangle has two sides on the positive \(x\)- and \(y\)-axes and a corner \((x, "
+        r"y)\) on the curve \(y = \frac{§}{(x + §)^{§}}\) with \(x \ge §\). What is its "
+        r"greatest area?",
+        check=_s12,
+    ),
+    "s14": asked(
+        r"A cable runs from \(A\) to \(B\). It costs § thousand dollars per km under the "
+        r"river and § thousand per km on land. It crosses to some point on the far bank and "
+        r"then follows the bank to \(B\). What is the least cost, in thousands of dollars?",
+        check=_s14,
     ),
 }
