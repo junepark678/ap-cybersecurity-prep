@@ -1,0 +1,32 @@
+schema_version: 1
+id: corner
+kind: function-graph
+title: A parabola and a line
+window:
+  x:
+  - -2
+  - 3
+  y:
+  - -1
+  - 4
+grid:
+  step: 1
+curves:
+- id: f
+  expr: x^2
+  domain:
+  - -2
+  - 2
+  label:
+    text: y = x²
+    x: '0.3'
+    y: '3.3'
+- id: g
+  expr: 2-x
+  domain:
+  - -2
+  - 3
+  label:
+    text: y = 2 − x
+    x: '1.5'
+    y: '1.2'

@@ -623,6 +623,71 @@ def _s09(q, found) -> Fraction:
     return _s01(q, found)
 
 
+def _s10(q, found) -> Fraction:
+    a, b = int(found[3]), int(found[4])
+    top, bottom = (drawn_curve(SKILL, q, name) for name in ("f", "g"))
+
+    def height(points, x):
+        (x0, y0), (x1, y1) = next(p for p in zip(points, points[1:]) if p[0][0] <= x <= p[1][0])
+        return y0 + (x - x0) * (y1 - y0) / (x1 - x0)
+
+    steps = 2000
+    width = (b - a) / steps
+    middles = [a + (i + 0.5) * width for i in range(steps)]
+    area = sum(abs(height(top, x) - height(bottom, x)) * width for x in middles)
+    return Fraction(round(area, 2)).limit_denominator(100)
+
+
+def _s11(q, found) -> str:
+    truth = mpmath.quad(function(found[3]), [int(found[1]), int(found[2])])
+    math = r"\\\(y = ((?:(?!\\\)).)*)\\\)"
+    right = []
+    for identifier, content in q.options.items():
+        text = plain_text(content)
+        curve, *rest = re.findall(math, text)
+        f = function(curve)
+        if "the \\(y\\)-axis" in text:
+            level = function(rest[0])(0)
+            end = mpmath.findroot(lambda x: f(x) - level, 1.5)
+            area = mpmath.quad(lambda x: level - f(x), [0, end])
+        elif "the line" in text:
+            end = int(re.search(r"the line \\\(x = (\d+)\\\)", text)[1])
+            area = mpmath.quad(f, [0, end])
+        else:
+            low, high = (mpmath.findroot(f, start) for start in (-3, 3))
+            area = mpmath.quad(f, [low, high])
+        if abs(area - truth) < mpmath.mpf("1e-7"):
+            right.append(identifier)
+    (identifier,) = right
+    return identifier
+
+
+def _s13(q, found) -> Fraction:
+    curve, line = function(found[1]), function(found[2])
+    meet = mpmath.findroot(lambda x: curve(x) - line(x), 0.7)
+    end = mpmath.findroot(line, 1.5)
+    return settled(mpmath.quad(curve, [0, meet]) + mpmath.quad(line, [meet, end]))
+
+
+def _s15(q, found) -> str:
+    curve, top = function(found[1]), int(found[2])
+
+    def below(level):
+        end = mpmath.sqrt(level)
+        return mpmath.quad(lambda x: level - curve(x), [-end, end])
+
+    half = below(top) / 2
+    level = mpmath.findroot(lambda k: below(k) - half, top / 2)
+    return _of_options(q, level)
+
+
+def _s16(q, found) -> Fraction:
+    curve, at = function(found[1]), int(found[2])
+    slope = mpmath.diff(curve, at)
+    cross = at - curve(at) / slope
+    return settled(mpmath.quad(curve, [0, at]) - (at - cross) * curve(at) / 2)
+
+
 CHECKS = {
     "s01": asked(
         r"What is the area of the region bounded by the graph of \(y = §\) and the \(x\)-axis?",
@@ -657,5 +722,29 @@ CHECKS = {
         r"What is the total area of the regions enclosed by the graph of \(y = §\) and the "
         r"\(x\)-axis?",
         check=_s09,
+    ),
+    "s10": asked(
+        r"The graphs of \(f\) and \(g\) are shown for \(§ \le x \le §\). What is the area of "
+        r"the region between the two graphs from \(x = §\) to \(x = §\)?",
+        check=_s10,
+    ),
+    "s11": asked(
+        r"Which region has area \(\int_{§}^{§} \left(§\right)\,dx\)?",
+        check=_s11,
+    ),
+    "s13": asked(
+        r"What is the area of the region bounded by the graph of \(y = §\), the line \(y = "
+        r"§\) and the \(x\)-axis?",
+        check=_s13,
+    ),
+    "s15": asked(
+        r"The line \(y = k\) cuts the region between the graphs of \(y = §\) and \(y = §\) "
+        r"into two parts of equal area. What is \(k\)?",
+        check=_s15,
+    ),
+    "s16": asked(
+        r"The region \(R\) is bounded by the graph of \(y = §\), the line tangent to that "
+        r"graph at \(x = §\), and the \(x\)-axis. What is the area of \(R\)?",
+        check=_s16,
     ),
 }
