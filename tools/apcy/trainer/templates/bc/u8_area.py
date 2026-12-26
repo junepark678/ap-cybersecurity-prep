@@ -729,7 +729,7 @@ CHECKS = {
         check=_s10,
     ),
     "s11": asked(
-        r"Which region has area \(\int_{§}^{§} \left(§\right)\,dx\)?",
+        r"For which region is the area \(\int_{§}^{§} \left(§\right)\,dx\)?",
         check=_s11,
     ),
     "s13": asked(
@@ -738,7 +738,7 @@ CHECKS = {
         check=_s13,
     ),
     "s15": asked(
-        r"The line \(y = k\) cuts the region between the graphs of \(y = §\) and \(y = §\) "
+        r"The line \(y = k\) divides the region between the graphs of \(y = §\) and \(y = §\) "
         r"into two parts of equal area. What is \(k\)?",
         check=_s15,
     ),

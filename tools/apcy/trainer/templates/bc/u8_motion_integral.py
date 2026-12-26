@@ -805,7 +805,7 @@ CHECKS = {
     ),
     "s10": asked(
         r"A particle moves along a line with the velocity \(v(t)\) shown for \(§ \le t \le "
-        r"§\). In which half of this time does it travel farther?",
+        r"§\). In which half of the time does it travel farther?",
         check=_s10,
     ),
     "s11": asked(

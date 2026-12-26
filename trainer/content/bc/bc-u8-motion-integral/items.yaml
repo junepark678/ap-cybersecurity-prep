@@ -395,7 +395,7 @@ items:
     long_description: The graph of v is drawn through the points (0, 3), (4, 3), (5, -5), (7, -5) and (8, 5), with straight segments.
     caption: The velocity v(t). The horizontal axis shows the time t.
   - type: paragraph
-    text: A particle moves along a line with the velocity \(v(t)\) shown for \(0 \le t \le 8\). In which half of this time does it travel farther?
+    text: A particle moves along a line with the velocity \(v(t)\) shown for \(0 \le t \le 8\). In which half of the time does it travel farther?
   answer:
     kind: choice
     order: shuffle

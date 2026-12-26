@@ -424,7 +424,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Which region has area \(\int_{0}^{2} \left(4 - x^{2}\right)\,dx\)?
+    text: For which region is the area \(\int_{0}^{2} \left(4 - x^{2}\right)\,dx\)?
   answer:
     kind: choice
     order: shuffle
@@ -629,7 +629,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The line \(y = k\) cuts the region between the graphs of \(y = x^{2}\) and \(y = 4\) into two parts of equal area. What is \(k\)?
+    text: The line \(y = k\) divides the region between the graphs of \(y = x^{2}\) and \(y = 4\) into two parts of equal area. What is \(k\)?
   answer:
     kind: choice
     order: shuffle
