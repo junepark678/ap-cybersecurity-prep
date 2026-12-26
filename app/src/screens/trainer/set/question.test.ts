@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { TrainerIndex, TrainerItem, TrainerPack } from '../../../trainer/types';
 import { setText } from '../../../text/trainer-set';
 import { createItems, numberProblem, optionOrder, shortcut } from './question';
@@ -53,6 +53,26 @@ describe('the questions at hand', () => {
     fail = false;
     await items.load(pick);
     expect(items.ready({ ...pick, rev: 9 })).toBeNull();
+  });
+
+  it('are not there before their drawing is, and are there without one that does not load', async () => {
+    const images: { src: string; onload(): void; onerror(): void }[] = [];
+    vi.stubGlobal('Image', class { constructor() { images.push(this as never); } });
+    try {
+      const stem = [{ type: 'figure', src: 'figures/cy-1-1/a.svg' }];
+      const drawn = { ...packOf('cy-u1'), items: packOf('cy-u1').items.map(found => ({ ...found, stem })) } as unknown as TrainerPack;
+      for (const end of ['onload', 'onerror'] as const) {
+        const items = createItems(index, async () => drawn), loaded = items.load(pick);
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(items.ready(pick)).toBeUndefined();
+        const image = images.pop()!;
+        expect(image.src).toBe('trainer/figures/cy-1-1/a.svg');
+        image[end]();
+        await loaded;
+        expect(items.ready(pick)?.id).toBe(pick.item);
+      }
+    } finally { vi.unstubAllGlobals(); }
   });
 });
 
