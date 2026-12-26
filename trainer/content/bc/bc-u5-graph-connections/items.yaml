@@ -1233,20 +1233,20 @@ items:
   passage: null
   stem:
   - type: figure
-    src: figures/derivative-waves.svg
-    sha256: 8b487d621603e24f6e4f6bd434e0b1df3935442bb30c197b8d1fdf6da155c38d
-    alt: Graph of the derivative of f, made of line segments.
-    long_description: The graph of f′ is drawn through the points (−3, −2), (−1, 2), (1, −2), (3, 2) and (6, −1), with a straight segment between neighboring points.
-    caption: The graph of f′, the derivative of f, on [−3, 6].
+    src: figures/three-turns.svg
+    sha256: 41ec496086a0ba8d58d733e8a06fd6a6d2af15e4658ce2194bc982ce49eaeabb
+    alt: The graph of a derivative that rises to a peak, falls through the axis to a low point and rises again.
+    long_description: The graph of f′ is drawn through the points (0, 1), (2, 3), (6, -1) and (8, 1), with straight segments.
+    caption: The graph of f′.
   - type: paragraph
     text: |-
-      The graph of \(f'\), the derivative of \(f\), is shown for \(-3 \le x \le 6\). Consider these statements.
+      The graph of \(f'\), the derivative of \(f\), is shown for \(0 \le x \le 8\). Consider these statements.
   - type: paragraph
-    text: I. \(f\) has a relative maximum at \(x = -1\).
+    text: I. \(f\) has a relative maximum at \(x = 2\).
   - type: paragraph
-    text: II. \(f\) has a relative maximum at \(x = 0\).
+    text: II. \(f\) has a relative maximum at \(x = 5\).
   - type: paragraph
-    text: III. The graph of \(f\) has a point of inflection at \(x = 3\).
+    text: III. The graph of \(f\) has a point of inflection at \(x = 6\).
   - type: paragraph
     text: Which of the statements are true?
   answer:
@@ -1260,32 +1260,32 @@ items:
       - type: paragraph
         text: I only
       feedback: |-
-        At \(-1\) the graph shown has its peak, but that graph is \(f'\). There \(f' > 0\), so \(f\) is rising.
+        At 2 the graph shown has its peak, but that graph is \(f'\). There \(f' > 0\), so \(f\) is rising.
     - id: b
       correct: false
       content:
       - type: paragraph
         text: II only
       feedback: |-
-        III is true too: \(f'\) changes from rising to falling at 3.
+        III is true too: \(f'\) changes from falling to rising at 6.
     - id: c
       correct: true
       content:
       - type: paragraph
         text: II and III only
       feedback: |-
-        \(f'\) changes from positive to negative at 0, and from increasing to decreasing at 3.
+        \(f'\) changes from positive to negative at 5, and from decreasing to increasing at 6.
     - id: d
       correct: false
       content:
       - type: paragraph
         text: I and III only
       feedback: |-
-        I is false: \(f'(-1) = 2\) is not 0.
+        I is false: \(f'(2) = 3\) is not 0.
   explanation:
   - type: paragraph
     text: |-
-      I is false, since \(f'(-1) > 0\). II is true: \(f'\) changes sign from positive to negative at 0. III is true: \(f'\) has a peak at 3.
+      I is false, since \(f'(2) > 0\). II is true: \(f'\) changes sign from positive to negative at 5. III is true: \(f'\) has its low point at 6.
   origin:
     kind: authored
     author: sonnet-5.6
