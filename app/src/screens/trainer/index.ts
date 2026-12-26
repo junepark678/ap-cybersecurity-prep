@@ -9,6 +9,8 @@ export { useSetClock } from './set/hooks';
 export { PacksScreen, SettingsScreen, SyncNotice, SyncScreen, openSyncSetup, type PackList, type SyncSetup } from './sync';
 export { Progress, wholeList, type ListView } from './skills/Progress';
 export { isProgress, sectionOf, type ProgressPlace } from './skills/places';
+export { Choose } from './choose/Choose';
+export { choiceNote } from './start/choice';
 export { useNow } from './now';
 export { LicencesScreen } from './licences/LicencesScreen';
 export { Goals } from './goals/Goals';

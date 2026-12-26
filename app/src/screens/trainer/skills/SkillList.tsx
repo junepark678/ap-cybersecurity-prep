@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'preact/hooks';
 import { Icon } from '../../../components';
 import { classes } from '../../../components/state';
 import { programNames, trainerText } from '../../../text/trainer';
+import { chooseText } from '../../../text/trainer-choose';
 import { startText } from '../../../text/trainer-start';
 import { bandNames, skillsText } from '../../../text/trainer-skills';
 import type { Band, LearnerState, Program, Skill, TrainerIndex } from '../../../trainer/types';
@@ -28,13 +29,15 @@ export interface SkillListProps {
   /** Opens a skill, or Activity for null. */
   onLeave(skill: string | null, scroll: number): void;
   onSettings(): void;
+  /** Opens the page that chooses what is practised (#675). */
+  onChoose(): void;
 }
 
 /**
  * The skills of the programs that are on, weakest first. The order is taken on arrival and stays while the list is
  * open: when answers arrive, a row changes its words and never its place, so nothing moves under the finger.
  */
-export function SkillList({ state, index, now, program, left, onProgram, onLeave, onSettings }: SkillListProps) {
+export function SkillList({ state, index, now, program, left, onProgram, onLeave, onSettings, onChoose }: SkillListProps) {
   const list = useRef<HTMLDivElement>(null);
   const page = () => list.current?.closest('.TrainerPage');
   const groups = useMemo(() => arrange(index, state), []);
@@ -73,6 +76,7 @@ export function SkillList({ state, index, now, program, left, onProgram, onLeave
       {practised ? <ul class="BandCounts" aria-label={skillsText.overview}>
         {BANDS.map(band => <li key={band}><BandMark band={band} /><strong>{counts[band]}</strong> {bandNames[band]}</li>)}
       </ul> : <p>{skillsText.allNew}</p>}
+      <Button onClick={onChoose}>{chooseText.title}</Button>
     </div>
     <div class="SkillsPage__groups" ref={list}>
       {shown.map(({ id, title, program: of, skills }) => <section key={id} aria-labelledby={`skills-${id}`}>
