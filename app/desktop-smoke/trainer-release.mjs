@@ -12,7 +12,9 @@ import { PACKAGE } from '../e2e-android/device.mjs';
 import { netRows, socketInodes } from './procfs.mjs';
 import { NAMES } from './trainer-controls.mjs';
 
-const DAY = 86_400_000, DAYS = 14, PER_DEVICE = 700, SEED = 559;
+const DAY = 86_400_000, DAYS = 14, SEED = 559;
+// 700 a device, the 1,400 of the box. A smaller number is for trying the step itself.
+const PER_DEVICE = Number(process.env.APCY_TWO_WEEKS_ANSWERS ?? 700);
 const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('hex');
 const localDay = (t, zone) => new Intl.DateTimeFormat('en-CA', { timeZone: zone }).format(t);
 
@@ -147,21 +149,20 @@ export function releaseSteps(ctx) {
         await wait(800);
         return { by: 'the grid', skills: chosen.map(box => label(box).split(',')[0]) };
       }
-      // Not every skill of every build has questions yet: the next one that has is taken.
-      for (let tried = 0, at = -1; tried < 20; tried += 1) {
-        const rows = await until(() => { const all = [...document.querySelectorAll('.SkillRow')]; return all.length && all; }, 'the list of skills');
-        if (at < 0) at = Math.floor(picks[0] * rows.length);
-        const row = rows[(at + tried) % rows.length];
-        const skill = row.querySelector('.SkillRow__title').textContent;
-        row.click();
-        await wait(500);
-        const practiseIt = find(NAMES.practiseOne);
-        if (!practiseIt) { await press(/^Back$/); await wait(300); continue; }
-        practiseIt.click();
-        await wait(800);
-        return { by: 'the page of one skill', skills: [skill] };
-      }
-      throw new Error('the page: no skill with questions was found');
+      // The list also holds skills that this build has no questions for yet, so the pick is among those it has.
+      const index = await registered('index.js', 'trainer/index');
+      const asked = new Set(index.packs.flatMap(pack => pack.skills));
+      const titles = new Set(index.skills.filter(skill => asked.has(skill.id)).map(skill => skill.title));
+      const rows = await until(() => {
+        const all = [...document.querySelectorAll('.SkillRow')].filter(row => titles.has(row.querySelector('.SkillRow__title').textContent));
+        return all.length && all;
+      }, 'a skill with questions');
+      const row = rows[Math.floor(picks[0] * rows.length)];
+      const skill = row.querySelector('.SkillRow__title').textContent;
+      row.click();
+      await press(NAMES.practiseOne);
+      await wait(800);
+      return { by: 'the page of one skill', skills: [skill] };
     }, picks);
     for (let done = 0; done < count; done += 1) await side.page(async kind => respond(kind), rng() < 0.7 ? 'right' : 'wrong');
     if (how.by === 'the grid') {
@@ -487,9 +488,12 @@ export function releaseSteps(ctx) {
       const has = selector => [...document.querySelectorAll(selector)].find(shown);
       (await until(() => has(`[data-exam="${exam}"] button`), 'the exam on Home')).click();
       await until(() => has('.Setup'), 'Setup');
-      typeIn(await until(() => has('input[name="studentName"]'), 'the name field'), 'Synthetic learner');
+      // A form of the first kind asks for a name; one with a plan of stages does not.
+      const name = has('input[name="studentName"]');
+      if (name) typeIn(name, 'Synthetic learner');
       await wait(100);
-      has('input[name="timing"][value="untimed"]')?.click();
+      document.querySelector('.Setup input[type="radio"][value="untimed"]')?.click();
+      await wait(100);
       await press(/^Begin/);
       let answered = 0;
       for (const end = Date.now() + 150000; Date.now() < end; await wait(60)) {
@@ -523,7 +527,7 @@ export function releaseSteps(ctx) {
     await home(desktop);
     return desktop.page(async id => {
       const has = selector => [...document.querySelectorAll(selector)].find(shown);
-      (await until(() => has(`[data-attempt="${CSS.escape(id)}"] button`), 'the attempt on Home')).click();
+      (await until(() => has(`[data-attempt="${CSS.escape(id)}"] button, [data-plan-attempt="${CSS.escape(id)}"] button`), 'the attempt on Home')).click();
       await until(() => has('.Results') || has('.QuestionPane[data-question]'), 'the attempt to open');
       await wait(500);
       if (has('.Results')) return { score: document.querySelector('[data-figure="mcq-correct"]')?.textContent.trim() };
@@ -546,8 +550,10 @@ export function releaseSteps(ctx) {
     try {
       await desktop.start();
       watching = watch(() => desktop, null, 2000);
-      const exams = await desktop.page(async () => { await until(() => document.querySelector('[data-exam]'), 'the exams'); return [...new Set([...document.querySelectorAll('[data-exam]')].map(node => node.dataset.exam))]; });
-      note('desktop: exams on Home', exams);
+      // Forms of one kind first: their setup and their rows on Home are the same.
+      const cards = await desktop.page(async () => { await until(() => document.querySelector('[data-exam]'), 'the exams'); return [...document.querySelectorAll('[data-exam][data-kind]')].map(node => ({ id: node.dataset.exam, kind: node.dataset.kind })); });
+      note('desktop: exams on Home', cards);
+      const exams = [...cards].sort((a, b) => (a.kind === 'plan') - (b.kind === 'plan')).map(({ id }) => id);
       // The first is sat to its end, the second left in the middle.
       note('desktop: finished attempt', { exam: exams[0], ...await sit(desktop, exams[0]) });
       await home(desktop);
@@ -560,9 +566,8 @@ export function releaseSteps(ctx) {
         await until(asking, 'the next question');
       });
       const before = { attempts: await stored(desktop), ...trainerFiles(desktop) };
-      const records = Object.values(before.attempts).map(text => JSON.parse(text));
-      assert.equal(records.length, 2, 'two saved attempts');
-      const attempts = records.map(record => { const snapshot = record.snapshot ?? record; return { id: (snapshot.attempt ?? snapshot.state).id }; });
+      const attempts = Object.keys(before.attempts).map(key => ({ id: key.split(':attempt:')[1] }));
+      assert.equal(attempts.length, 2, 'two saved attempts');
       note('desktop: log before the update', ctx.counts(before.log));
       // Home is the page it is left on, so that the next start begins there and opens each attempt itself.
       await home(desktop);
