@@ -86,6 +86,62 @@ describe('program', () => {
     expect(picks).toHaveLength(10);
     for (const pick of picks) expect(pick.skill).toMatch(/^sat-rw-/);
   });
+
+  const programOf = (skill: string) => full.skills.find(({ id }) => id === skill)!.program;
+  const both = syntheticIndex(skill => skill.program === 'sat-rw' || skill.program === 'bc' ? FULL[skill.program] : null);
+  /** A learner with those two alone switched on. */
+  const two = () => {
+    const learner = fakeLearner(both);
+    learner.prefs.programs.cy.on = learner.prefs.programs['sat-math'].on = false;
+    return learner;
+  };
+  /** The programs of `length` questions in sets of four, each answered rightly and counted into the recent ones. */
+  const across = (learner: LearnerState, length: number): Program[] => {
+    const asked: Program[] = [];
+    let answered: DoneAnswer[] = [];
+    while (asked.length < length) {
+      if (answered.length === 4) answered = [];
+      const pick = ask(learner, both, { set: setAt(Math.floor(asked.length / 4) % 10) }, answered)!;
+      answered.push(done(pick));
+      asked.push(programOf(pick.skill));
+      learner.recent = [...learner.recent, asked[asked.length - 1]].slice(-50);
+    }
+    return asked;
+  };
+  const thrice = (asked: Program[]) => asked.filter((program, i) => program === asked[i - 1] && program === asked[i - 2]);
+  const count = (asked: Program[], program: Program) => asked.filter(seen => seen === program).length;
+
+  it('lets a program new to a long history catch up, never three times in a row', () => {
+    const learner = two();
+    learner.recent = Array<Program>(50).fill('sat-rw');
+    const asked = across(learner, 200);
+    expect(asked.slice(0, 6)).toEqual(['bc', 'bc', 'sat-rw', 'bc', 'bc', 'sat-rw']);
+    expect(thrice(asked)).toEqual([]);
+    expect(Math.abs(count(learner.recent, 'bc') - 25)).toBeLessThanOrEqual(1);
+  });
+  it('still gives the program that counts double two thirds', () => {
+    const learner = two();
+    learner.prefs.programs['sat-rw'].exam = '2027-02-10';
+    learner.recent = Array<Program>(50).fill('bc');
+    const asked = across(learner, 200);
+    expect(thrice(asked)).toEqual([]);
+    expect([33, 34]).toContain(count(learner.recent, 'sat-rw'));
+  });
+  it('asks it again at once when the others have nothing to ask', () => {
+    const index = syntheticIndex(skill => skill.program === 'bc' ? FULL.bc
+      : skill.id === A ? { hand: 1, templates: 0, levels: [] } : null);
+    const learner = fakeLearner(index);
+    learner.recent = [...Array<Program>(48).fill('sat-rw'), 'bc', 'bc'];
+    // Calculus is far below its share, yet the one Reading and Writing question comes first. Then there is no other.
+    expect(play(learner, index, 4).map(pick => programOf(pick.skill))).toEqual(['sat-rw', 'bc', 'bc', 'bc']);
+  });
+  it('leaves a set of chosen skills to the shares alone', () => {
+    const learner = two();
+    learner.recent = [...Array<Program>(48).fill('sat-rw'), 'bc', 'bc'];
+    const skills = [A, 'bc-u1-continuity'];
+    expect(programOf(ask(learner, both, { mode: 'focus', skills })!.skill)).toBe('bc');
+    expect(programOf(ask(learner, both)!.skill)).toBe('sat-rw');
+  });
 });
 
 describe('slot', () => {
