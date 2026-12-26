@@ -227,26 +227,26 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: With \(u = x^{2} + 4x + 1\), it is true that \((x + 2)\,dx = c\,du\) for a constant \(c\).
+      text: With \(u = x^{4} + 10x^{2} + 1\), it is true that \((x^{3} + 5x)\,dx = c\,du\) for a constant \(c\).
     - type: paragraph
       text: What is \(c\)? Give a fraction or a decimal.
     answer:
       kind: numeric
       accept:
-      - '0.5'
+      - '0.25'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '2'
+      - value: '4'
         trap: du-factor
-        feedback: \(du = (2x + 4)\,dx\) is twice \((x + 2)\,dx\), so \((x + 2)\,dx\) is half of \(du\).
+        feedback: \(du = (4x^{3} + 20x)\,dx\) is 4 times \((x^{3} + 5x)\,dx\), so \((x^{3} + 5x)\,dx\) is a quarter of \(du\).
       - value: '1'
         trap: du-factor
-        feedback: \(du = (2x + 4)\,dx\), not \((x + 2)\,dx\).
+        feedback: \(du = (4x^{3} + 20x)\,dx\), not \((x^{3} + 5x)\,dx\).
     explanation:
     - type: paragraph
-      text: \(du = (2x + 4)\,dx = 2(x + 2)\,dx\), so \(c = \frac{1}{2}\).
+      text: \(du = (4x^{3} + 20x)\,dx = 4(x^{3} + 5x)\,dx\), so \(c = \frac{1}{4}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -491,9 +491,9 @@ items:
     stem:
     - type: figure
       src: figures/times-slope.svg
-      sha256: e29b0f82d14d8251623247452ee1640497b333d03d3fc51e9d636aa6bcd41f5c
+      sha256: b71839d9cefc297e48d3a5d0fb506357f43a4b6bc4617e8ed36588137c80b00f
       alt: Graph of g made of straight segments, x from 0 to 4.
-      long_description: 'The graph of g runs straight from each point to the next: (0, 1), (2, 5), (4, 3).'
+      long_description: 'The graph of g runs straight from each point to the next: (0, 1), (2, 6), (4, 4).'
       caption: The graph of g.
     - type: paragraph
       text: The graph of \(g\) is shown.
@@ -502,23 +502,23 @@ items:
     answer:
       kind: numeric
       accept:
-      - '4'
+      - '7.5'
       tolerance: null
       entry: plain
       unit: null
       near:
-      - value: '14'
+      - value: '17'
         trap: leftover-x
         feedback: This is the area under the graph of \(g\). The integrand also has the factor \(g'(x)\).
-      - value: '8'
+      - value: '15'
         trap: wrong-rule
         feedback: With \(u = g(x)\) the antiderivative is \(\frac{u^{2}}{2}\). This leaves out the 2.
-      - value: '2'
+      - value: '3'
         trap: leftover-x
         feedback: This is \(g(4) - g(0)\). The factor \(g(x)\) is still there.
     explanation:
     - type: paragraph
-      text: With \(u = g(x)\) the integral is \(\left[\frac{u^{2}}{2}\right]_{1}^{3} = 4\).
+      text: With \(u = g(x)\) the integral is \(\left[\frac{u^{2}}{2}\right]_{1}^{4} = 7.5\).
     origin:
       kind: authored
       author: sonnet-5.6

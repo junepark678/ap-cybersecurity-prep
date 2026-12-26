@@ -517,26 +517,26 @@ items:
     rows:
     - - \(2\)
       - \(40\)
-      - \(15\)
+      - \(9\)
   - type: paragraph
     text: What is the constant of proportionality? Give a fraction or a decimal.
   answer:
     kind: numeric
     accept:
-    - '0.5'
+    - '0.3'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '0.75'
+    - value: '0.45'
       trap: rate-words
       feedback: This uses \(A = 40\) where \(100 - A = 60\) belongs.
-    - value: '0.125'
+    - value: '0.075'
       trap: rate-words
-      feedback: 'Inversely proportional means \(t\) divides: \(15 = \frac{k \cdot 60}{2}\).'
+      feedback: 'Inversely proportional means \(t\) divides: \(9 = \frac{k \cdot 60}{2}\).'
   explanation:
   - type: paragraph
-    text: \(\frac{dA}{dt} = \frac{k(100 - A)}{t}\), so \(15 = 30k\).
+    text: \(\frac{dA}{dt} = \frac{k(100 - A)}{t}\), so \(9 = 30k\).
   origin:
     kind: authored
     author: sonnet-5.6

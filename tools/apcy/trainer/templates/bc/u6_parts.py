@@ -751,16 +751,19 @@ CHECKS = {
     "s12": when_asked(
         r"What is \(\int_{0}^{\pi} f''(x)\sin x\,dx\)?",
         _parts_twice,
-        r"\(f''\) is continuous, \(\int_{0}^{\pi} f(x)\sin x\,dx = 5\), and \(f\) "
+        r"\(f''\) is continuous, \(\int_{0}^{\pi} f(x)\sin x\,dx = 9\), and \(f\) "
         r"takes these values.",
     ),
-    "s13": when_asked(r"What is \(\int_{0}^{1} e^{\sqrt{x}}\,dx\)?", _integral_of_line),
+    "s13": when_asked(
+        r"What is \(\int_{0}^{4} e^{\sqrt{x}}\,dx\)? Give a decimal to three places.",
+        _integral_of_line,
+    ),
     "s15": when_asked(
         r"What is \(\int_{1}^{e} \left(\ln x\right)^{2}\,dx\)? Give a decimal to three places.",
         _integral_of_line,
     ),
     "s16": when_asked(
-        r"What is \(\int_{1}^{5} g(y)\,dy\)?",
+        r"What is \(\int_{2}^{7} g(y)\,dy\)?",
         _of_the_inverse,
         r"The graph of \(f\) is shown, and \(g\) is the inverse of \(f\).",
     ),

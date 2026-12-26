@@ -355,23 +355,23 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: For a number \(k > 2\), \(\int_{2}^{k} \frac{1}{x(x - 1)}\,dx = \ln 1.5\).
+    text: For a number \(k > 2\), \(\int_{2}^{k} \frac{1}{x(x - 1)}\,dx = \ln 1.6\).
   - type: paragraph
     text: What is \(k\)?
   answer:
     kind: numeric
     accept:
-    - '4'
+    - '5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '3'
+    - value: '2.357'
       trap: log-rule
-      feedback: This solves \(\frac{k - 1}{k} = \frac{2}{3}\). At 2 the term is \(\ln\frac{1}{2}\), so \(\frac{k - 1}{k} = \frac{1}{2} \cdot 1.5\).
+      feedback: This takes the two fractions to be added. \(\frac{1}{x(x - 1)} = \frac{1}{x - 1} - \frac{1}{x}\).
   explanation:
   - type: paragraph
-    text: An antiderivative is \(\ln\frac{x - 1}{x}\), so \(\frac{2(k - 1)}{k} = 1.5\) and \(k = 4\).
+    text: An antiderivative is \(\ln\frac{x - 1}{x}\), so \(\frac{2(k - 1)}{k} = 1.6\) and \(k = 5\).
   origin:
     kind: authored
     author: sonnet-5.6

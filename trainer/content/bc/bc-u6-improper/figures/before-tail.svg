@@ -1,41 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="378" height="240" viewBox="0 0 378 240" role="img" font-family="sans-serif" font-size="13">
-<title>The graph of f from 0 to 2</title>
-<rect width="378" height="240" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="280" viewBox="0 0 310 280" role="img" font-family="sans-serif" font-size="13">
+<title>The graph of f</title>
+<rect width="310" height="280" fill="#ffffff"/>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.8">
-<line x1="46" y1="30" x2="46" y2="206"/>
-<line x1="94" y1="30" x2="94" y2="206"/>
-<line x1="142" y1="30" x2="142" y2="206"/>
-<line x1="190" y1="30" x2="190" y2="206"/>
-<line x1="238" y1="30" x2="238" y2="206"/>
-<line x1="286" y1="30" x2="286" y2="206"/>
-<line x1="334" y1="30" x2="334" y2="206"/>
-<line x1="46" y1="206" x2="334" y2="206"/>
-<line x1="46" y1="162" x2="334" y2="162"/>
-<line x1="46" y1="118" x2="334" y2="118"/>
-<line x1="46" y1="74" x2="334" y2="74"/>
-<line x1="46" y1="30" x2="334" y2="30"/>
+<line x1="46" y1="30" x2="46" y2="246"/>
+<line x1="156" y1="30" x2="156" y2="246"/>
+<line x1="266" y1="30" x2="266" y2="246"/>
+<line x1="46" y1="246" x2="266" y2="246"/>
+<line x1="46" y1="210" x2="266" y2="210"/>
+<line x1="46" y1="174" x2="266" y2="174"/>
+<line x1="46" y1="138" x2="266" y2="138"/>
+<line x1="46" y1="102" x2="266" y2="102"/>
+<line x1="46" y1="66" x2="266" y2="66"/>
+<line x1="46" y1="30" x2="266" y2="30"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="46" y1="206" x2="344" y2="206"/>
-<line x1="46" y1="206" x2="46" y2="24"/>
+<line x1="46" y1="246" x2="276" y2="246"/>
+<line x1="46" y1="246" x2="46" y2="24"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
-<text x="46" y="223">0</text>
-<text x="94" y="223">1</text>
-<text x="142" y="223">2</text>
-<text x="190" y="223">3</text>
-<text x="238" y="223">4</text>
-<text x="286" y="223">5</text>
-<text x="334" y="223">6</text>
-<text x="37" y="210" text-anchor="end">0</text>
-<text x="37" y="166" text-anchor="end">1</text>
-<text x="37" y="122" text-anchor="end">2</text>
-<text x="37" y="78" text-anchor="end">3</text>
-<text x="37" y="34" text-anchor="end">4</text>
+<text x="46" y="263">0</text>
+<text x="156" y="263">1</text>
+<text x="266" y="263">2</text>
+<text x="37" y="250" text-anchor="end">0</text>
+<text x="37" y="214" text-anchor="end">1</text>
+<text x="37" y="178" text-anchor="end">2</text>
+<text x="37" y="142" text-anchor="end">3</text>
+<text x="37" y="106" text-anchor="end">4</text>
+<text x="37" y="70" text-anchor="end">5</text>
+<text x="37" y="34" text-anchor="end">6</text>
 </g>
-<text x="350" y="201" font-style="italic" fill="#111111">x</text>
-<polyline class="curve" points="46,74 142,162" fill="none" stroke="#111111" stroke-width="2.4"/>
-<circle class="mark" cx="46" cy="74" r="3.6" fill="#111111"/>
-<circle class="mark" cx="142" cy="162" r="3.6" fill="#111111"/>
+<text x="282" y="241" font-style="italic" fill="#111111">x</text>
+<polyline class="curve" points="46,66 266,174" fill="none" stroke="#111111" stroke-width="2.4"/>
+<circle class="mark" cx="46" cy="66" r="3.6" fill="#111111"/>
+<circle class="mark" cx="266" cy="174" r="3.6" fill="#111111"/>
 <text x="54" y="18" fill="#111111" font-style="italic">y = f(x)</text>
 </svg>

@@ -319,34 +319,34 @@ items:
   stem:
   - type: figure
     src: figures/before-tail.svg
-    sha256: a7976f10af4791dbda24187e1d644b6be4b850dd1b7c0b1ef94319f795d54d80
+    sha256: 07181a60ecaa3fc7772717761562ea238a4e1645b77db40e352ffe582ded94ef
     alt: Graph of f for x from 0 to 2 only, one straight segment.
-    long_description: 'The graph of f runs straight from each point to the next: (0, 3), (2, 1).'
+    long_description: 'The graph of f runs straight from each point to the next: (0, 5), (2, 2).'
     caption: The graph of f for x from 0 to 2.
   - type: paragraph
-    text: The graph shows \(f\) for \(0 \le x \le 2\). For \(x > 2\), \(f(x) = \frac{8}{x^{3}}\).
+    text: The graph shows \(f\) for \(0 \le x \le 2\). For \(x > 2\), \(f(x) = \frac{16}{x^{3}}\).
   - type: paragraph
     text: What is \(\int_{0}^{\infty} f(x)\,dx\)?
   answer:
     kind: numeric
     accept:
-    - '5'
+    - '9'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '1'
+    - value: '2'
       trap: ignored-point
       feedback: This is the part beyond 2 alone. Add the area under the segment.
-    - value: '4'
+    - value: '7'
       trap: no-limit
-      feedback: This is the area up to 2 alone. The part beyond 2 is \(\int_{2}^{\infty} \frac{8}{x^{3}}\,dx = 1\).
-    - value: '8'
+      feedback: This is the area up to 2 alone. The part beyond 2 is \(\int_{2}^{\infty} \frac{16}{x^{3}}\,dx = 2\).
+    - value: '11'
       trap: p-rule
-      feedback: The antiderivative of \(\frac{8}{x^{3}}\) is \(-\frac{4}{x^{2}}\), which gives 1 from 2 on, not 4.
+      feedback: The antiderivative of \(\frac{16}{x^{3}}\) is \(-\frac{8}{x^{2}}\), which gives 2 from 2 on, not 4.
   explanation:
   - type: paragraph
-    text: The area to 2 is 4, and \(\int_{2}^{\infty} 8x^{-3}\,dx = \frac{4}{2^{2}} = 1\).
+    text: The area to 2 is 7, and \(\int_{2}^{\infty} 16x^{-3}\,dx = \frac{8}{2^{2}} = 2\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -363,26 +363,26 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: For a number \(k > 0\), \(\int_{k}^{\infty} \frac{3}{x^{4}}\,dx = 0.125\).
+    text: For a number \(k > 0\), \(\int_{k}^{\infty} \frac{3}{x^{4}}\,dx = 0.008\).
   - type: paragraph
     text: What is \(k\)?
   answer:
     kind: numeric
     accept:
-    - '2'
+    - '5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '8'
+    - value: '125'
       trap: p-rule
       feedback: This is \(k^{3}\). Take the cube root.
-    - value: '0.5'
+    - value: '0.2'
       trap: p-rule
-      feedback: This is \(\frac{1}{k}\) for \(k = 2\). Solve \(k^{-3} = 0.125\) for \(k\).
+      feedback: This is \(\frac{1}{k}\) for \(k = 5\). Solve \(k^{-3} = 0.008\) for \(k\).
   explanation:
   - type: paragraph
-    text: \(\int_{k}^{\infty} 3x^{-4}\,dx = k^{-3}\), and \(k^{-3} = 0.125\) gives \(k = 2\).
+    text: \(\int_{k}^{\infty} 3x^{-4}\,dx = k^{-3}\), and \(k^{-3} = 0.008\) gives \(k = 5\).
   origin:
     kind: authored
     author: sonnet-5.6

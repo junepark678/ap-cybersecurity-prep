@@ -126,9 +126,9 @@ items:
   stem:
   - type: figure
     src: figures/h-factor.svg
-    sha256: 32840ca7d4cce7719280ebaec1005727a80761e0ce935a0ea687adceea0fdf5e
+    sha256: 8e7074a86f613b7799e8f328470a1164bf93737f1119f4cc821b7d0fa8ec2356
     alt: Graph of h made of straight segments, x from 0 to 4.
-    long_description: 'The graph of h runs straight from each point to the next: (0, 2), (2, 2), (4, −1).'
+    long_description: 'The graph of h runs straight from each point to the next: (0, 4), (2, 4), (4, −3).'
     caption: The graph of h.
   - type: paragraph
     text: \(y > 0\) satisfies \(\frac{dy}{dx} = y\,h(x)\), where the graph of \(h\) is shown.
@@ -137,20 +137,20 @@ items:
   answer:
     kind: numeric
     accept:
-    - '5'
+    - '9'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '-1'
+    - value: '-3'
       trap: bad-separation
       feedback: This is \(h(4)\). The change in \(\ln y\) is the integral of \(h\) from 0 to 4.
-    - value: '-3'
+    - value: '-7'
       trap: bad-separation
       feedback: This is \(h(4) - h(0)\). Since \(\frac{1}{y}\frac{dy}{dx} = h(x)\), \(h\) is integrated.
   explanation:
   - type: paragraph
-    text: \(\ln y(4) - \ln y(0) = \int_{0}^{4} h(x)\,dx = 5\), the signed area.
+    text: \(\ln y(4) - \ln y(0) = \int_{0}^{4} h(x)\,dx = 9\), the signed area.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -531,26 +531,26 @@ items:
     rows:
     - - \(y\)
       - \(2\)
-      - \(8\)
+      - \(5\)
   - type: paragraph
     text: What is \(k\)? Give a fraction or a decimal.
   answer:
     kind: numeric
     accept:
-    - '0.125'
+    - '0.1'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '0.462'
+    - value: '0.305'
       trap: bad-separation
-      feedback: This is \(\frac{\ln 4}{3}\), the constant for \(\frac{dy}{dx} = ky\). Here the rate is \(ky^{2}\).
-    - value: '2'
+      feedback: This is \(\frac{\ln 2.5}{3}\), the constant for \(\frac{dy}{dx} = ky\). Here the rate is \(ky^{2}\).
+    - value: '1'
       trap: bad-separation
-      feedback: This is \(\frac{8 - 2}{3}\), an average rate.
+      feedback: This is \(\frac{5 - 2}{3}\), an average rate.
   explanation:
   - type: paragraph
-    text: \(-\frac{1}{y} = kx + C\), so \(3k = \frac{1}{2} - \frac{1}{8} = \frac{3}{8}\).
+    text: \(-\frac{1}{y} = kx + C\), so \(3k = \frac{1}{2} - \frac{1}{5} = \frac{3}{10}\).
   origin:
     kind: authored
     author: sonnet-5.6

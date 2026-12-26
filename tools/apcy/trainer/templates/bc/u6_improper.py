@@ -946,7 +946,7 @@ CHECKS = {
         r"What is \(\int_{0}^{\infty} f(x)\,dx\)?",
         _graph_then_tail,
         r"The graph shows \(f\) for \(0 \le x \le 2\). For \(x > 2\), \(f(x) = "
-        r"\frac{8}{x^{3}}\).",
+        r"\frac{16}{x^{3}}\).",
     ),
     "s11": when_asked(r"What is \(k\)?", _start_of_tail),
     "s13": when_asked(

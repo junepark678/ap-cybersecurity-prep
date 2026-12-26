@@ -1018,7 +1018,7 @@ CHECKS = {
     "s09": when_asked(
         r"What is \(\int_{1}^{3} g(x)\,dx\)?",
         _from_sum_and_difference,
-        r"Suppose that \(\int_{1}^{3} \left(f(x) + g(x)\right)\,dx = 10\) and "
+        r"Suppose that \(\int_{1}^{3} \left(f(x) + g(x)\right)\,dx = 20\) and "
         r"\(\int_{1}^{3} \left(f(x) - g(x)\right)\,dx = 4\).",
     ),
     "s10": when_asked(

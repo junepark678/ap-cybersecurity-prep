@@ -268,26 +268,26 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: One step of Euler's method takes the point \((0, 2)\) to \((0.5, 3.5)\).
+    text: One step of Euler's method takes the point \((0, 2)\) to \((0.4, 3.4)\).
   - type: paragraph
     text: What is the value of \(\frac{dy}{dx}\) at \((0, 2)\)?
   answer:
     kind: numeric
     accept:
-    - '3'
+    - '3.5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '1.5'
+    - value: '1.4'
       trap: step-size
-      feedback: This is the change in \(y\). Divide it by the step, 0.5.
-    - value: '7'
+      feedback: This is the change in \(y\). Divide it by the step, 0.4.
+    - value: '8.5'
       trap: step-size
-      feedback: This is \(\frac{3.5}{0.5}\). Only the change in \(y\), 1.5, is divided by the step.
+      feedback: This is \(\frac{3.4}{0.4}\). Only the change in \(y\), 1.4, is divided by the step.
   explanation:
   - type: paragraph
-    text: \(\frac{3.5 - 2}{0.5} = 3\).
+    text: \(\frac{3.4 - 2}{0.4} = 3.5\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -357,9 +357,9 @@ items:
   stem:
   - type: figure
     src: figures/rate.svg
-    sha256: 48a8192727d9d2b3fa8a6cfa00c6fa27a0bb14d6eae371596845039f577aa55f
+    sha256: 8a24c33642c718cb72e3e344fb080bbf82ae5747a9fe3e81ebf62c4839930fe7
     alt: Graph of g made of straight segments, x from 0 to 4.
-    long_description: 'The graph of g runs straight from each point to the next: (0, 1), (2, 3), (4, 3).'
+    long_description: 'The graph of g runs straight from each point to the next: (0, 1), (2, 7), (4, 4).'
     caption: The graph of g.
   - type: paragraph
     text: \(\frac{dy}{dx} = g(x)\) with \(y(0) = 2\), where the graph of \(g\) is shown.
@@ -368,20 +368,20 @@ items:
   answer:
     kind: numeric
     accept:
-    - '1'
+    - '1.5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '10'
+    - value: '19'
       trap: old-slope
-      feedback: This is the exact change in \(y\). Subtract the change from Euler's method, 9.
-    - value: '9'
+      feedback: This is the exact change in \(y\). Subtract the change from Euler's method, 17.5.
+    - value: '17.5'
       trap: old-slope
-      feedback: This is the change that Euler's method gives. The exact change is 10.
+      feedback: This is the change that Euler's method gives. The exact change is 19.
   explanation:
   - type: paragraph
-    text: \(y(4) = 2 + 10 = 12\), and Euler's method gives \(2 + (1 + 2 + 3 + 3) = 11\).
+    text: \(y(4) = 2 + 19 = 21\), and Euler's method gives \(2 + (1 + 4 + 7 + 5.5) = 19.5\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -571,29 +571,29 @@ items:
     - \(1.5\)
     rows:
     - - \(g(x)\)
-      - \(3\)
+      - \(1\)
       - \(4\)
       - \(5\)
-      - \(9\)
+      - \(11\)
   - type: paragraph
     text: Euler's method estimates \(y(2)\). By how much does the value with 4 steps exceed the value with 2 steps? Give a fraction or a decimal.
   answer:
     kind: numeric
     accept:
-    - '2.5'
+    - '4.5'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '13'
+    - value: '15'
       trap: step-size
       feedback: This adds the slopes at 0.5 and 1.5 without the step size.
-    - value: '5'
+    - value: '7.5'
       trap: step-size
-      feedback: Each step of the 4 has size 0.5, and the 2 steps have size 1.
+      feedback: The 2 steps have size 1, not 0.5.
   explanation:
   - type: paragraph
-    text: Four steps give \(0.5(3 + 4 + 5 + 9) = 10.5\), and two give \(1 \cdot (3 + 5) = 8\).
+    text: Four steps give \(0.5(1 + 4 + 5 + 11) = 10.5\), and two give \(1 \cdot (1 + 5) = 6\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -612,21 +612,21 @@ items:
   - type: paragraph
     text: For \(\frac{dy}{dx} = y\) with \(y(0) = 2\), Euler's method is used to estimate \(y(h)\) with one step and with two equal steps.
   - type: paragraph
-    text: The two estimates differ by 0.125. What is \(h > 0\)?
+    text: The two estimates differ by 0.32. What is \(h > 0\)?
   answer:
     kind: numeric
     accept:
-    - '0.5'
+    - '0.8'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '0.25'
+    - value: '0.64'
       trap: step-size
       feedback: This takes the difference to be \(\frac{h}{2}\). Two steps give \(2\left(1 + \frac{h}{2}\right)^{2}\).
   explanation:
   - type: paragraph
-    text: \(2\left(1 + \frac{h}{2}\right)^{2} - 2(1 + h) = \frac{h^{2}}{2} = 0.125\), so \(h = 0.5\).
+    text: \(2\left(1 + \frac{h}{2}\right)^{2} - 2(1 + h) = \frac{h^{2}}{2} = 0.32\), so \(h = 0.8\).
   origin:
     kind: authored
     author: sonnet-5.6

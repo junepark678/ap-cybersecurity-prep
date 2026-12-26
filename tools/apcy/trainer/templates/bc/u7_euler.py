@@ -805,5 +805,5 @@ CHECKS = {
         _four_less_two,
         r"\(\frac{dy}{dx} = g(x)\) and \(y(0) = 0\). The table gives values of " r"\(g\).",
     ),
-    "s16": when_asked(r"The two estimates differ by 0.125. What is \(h > 0\)?", _step_from_the_gap),
+    "s16": when_asked(r"The two estimates differ by 0.32. What is \(h > 0\)?", _step_from_the_gap),
 }

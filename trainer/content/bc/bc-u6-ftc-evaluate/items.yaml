@@ -421,27 +421,27 @@ items:
   - type: paragraph
     text: A museum holds 40 visitors at \(t = 0\). The graph shows the net rate \(r(t)\), in visitors per minute, at which the number of visitors changes.
   - type: paragraph
-    text: How many visitors does it hold at minute 8? Give the number.
+    text: How many visitors does it hold at minute 7? Give the number.
   answer:
     kind: numeric
     accept:
-    - '46'
+    - '50'
     tolerance: null
     entry: plain
     unit: null
     near:
-    - value: '70'
+    - value: '66'
       trap: lower-value
       feedback: This counts the part below the axis as arrivals. There visitors are leaving.
-    - value: '6'
+    - value: '10'
       trap: lower-value
-      feedback: This is the change from minute 0 to minute 8. The museum held 40 visitors at the start.
+      feedback: This is the change from minute 0 to minute 7. The museum held 40 visitors at the start.
     - value: '36'
       trap: wrong-antiderivative
-      feedback: This adds \(r(8)\) to 40. The rate has to be added up over the time.
+      feedback: This adds \(r(7)\) to 40. The rate has to be added up over the time.
   explanation:
   - type: paragraph
-    text: The areas above the axis give \(12 + 6 = 18\), and those below give \(-4 - 8 = -12\). So the number is \(40 + 18 - 12 = 46\).
+    text: The areas above the axis give \(12 + 6 = 18\), and those below give \(-4 - 4 = -8\). So the number is \(40 + 18 - 8 = 50\).
   origin:
     kind: authored
     author: sonnet-5.6

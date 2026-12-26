@@ -958,7 +958,7 @@ CHECKS = {
         _by_quadrature,
     ),
     "s11": when_asked(
-        "How many visitors does it hold at minute 8? Give the number.",
+        r"How many visitors does it hold at minute 7? Give the number.",
         _rate_from_start,
         r"A museum holds 40 visitors at \(t = 0\). The graph shows the net rate "
         r"\(r(t)\), in visitors per minute, at which the number of visitors "
