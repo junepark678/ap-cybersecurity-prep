@@ -5,7 +5,7 @@ import { createLicences } from '../content/licences';
 import { createTrainerPackLoader, TrainerPackError, type TrainerPackLoader } from '../content/trainer-packs';
 import { nativeBridge, type NativeBridge } from '../native';
 import type { DeviceHost, PrivateStore } from '../native/types';
-import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, createItems, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
+import { ADDED_PROGRAM, addedUnasked, arrivedFrom, Button, choiceNote, Choose, createItems, createSheetMemory, FocusScreen, Goals, hasProgress, isGoals, isInSet, isNew, isProgress, isSheetPlace, JoinScreen, leaveSheets, LicencesScreen, MOCK_PROGRAMS, Notice, outlook, PacksScreen, Page, Progress, sectionOf, SetScreen, SettingsScreen, Sheets, StartScreen, startWords, SyncNotice, SyncScreen, openSyncSetup, TrainerLayout, usedMocks, useNow, useSetClock, Welcome, wholeList,
   type Asked, type FinishedMocks, type PackList, type SheetMemory, type SyncSetup } from '../screens/trainer';
 import { createSync } from '../sync/engine';
 import { createShelf } from '../sync/packs';
@@ -160,6 +160,7 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
   const list = useRef(wholeList());
   const asked = useRef<Asked>({ prefs: null, tried: null, held: false });
   const [memory] = useState(createSheetMemory);
+  const [note] = useState(() => choiceNote());
   const [licences] = useState(() => createLicences());
 
   // Before the first paint: a Back or an Escape that follows at once must find the Trainer listening.
@@ -189,7 +190,7 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
   }, [place, typeof backend]);
 
   const message = (words: string, action?: preact.ComponentChildren) => <Page title={trainerText.area} action={action}><p>{words}</p></Page>;
-  const at = place === 'set' || isInSet(place) ? null : place === 'join' || place === 'placement' ? 'start' : place === 'sync' || place === 'packs' || place === 'licences' || isGoals(place) ? 'settings' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
+  const at = place === 'set' || isInSet(place) ? null : place === 'join' || place === 'placement' ? 'start' : place === 'sync' || place === 'packs' || place === 'licences' || isGoals(place) ? 'settings' : place === 'choose' ? 'skills' : isSheetPlace(place) ? 'sheets' : isProgress(place) ? sectionOf(place) : place;
   return <TrainerLayout rootRef={root} at={at} onGo={nav.go} onHome={onHome}>
     {backend === 'opening' ? message(trainerText.opening)
       : backend === 'failed' ? message(trainerText.openFailed, <Button variant="primary" onClick={attempt}>{trainerText.tryAgain}</Button>)
@@ -218,6 +219,9 @@ export function TrainerHost({ onHome, saveFile, mocks, open = openForWindow, nav
             // Start says why the open placement was not gone on with.
             else if (here) nav.go('start');
           }} />
+      : place === 'choose' ? !index || !backend.sets ? message(trainerText.noQuestions)
+        : <Choose index={index} log={backend.log} fold={backend.fold} clock={backend.clock} note={note} program={list.current.program} onBack={nav.back} onSettings={() => nav.go('settings')}
+          onPractise={plan => startSet(backend.sets!, nav, plan)} />
       : isProgress(place) ? !index || !backend.sets ? message(trainerText.noQuestions)
         : <Progress place={place} index={index} log={backend.log} sets={backend.sets} list={list.current} clock={backend.clock} go={nav.go} back={nav.back}
           pack={backend.pack} startSet={choice => startSet(backend.sets!, nav, choice)} saveFile={saveFile} openSheet={skill => nav.go(`sheet/${skill}`)} />

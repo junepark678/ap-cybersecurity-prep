@@ -707,7 +707,10 @@ def _area_of(line: str) -> tuple:
 def _volume(q: Printed):
     axis, area = _area_of(plain_text([q.stem[1]]))
     side, low, high = _base(plain_text(q.stem[:1]), axis)
-    return mpmath.quad(lambda t: area(side(t), t), [low, high])
+    # A side is found by bisection, good to about 20 digits. A quadrature asked for more than its
+    # integrand holds runs to its last level.
+    with mpmath.workdps(20):
+        return mpmath.quad(lambda t: area(side(t), t), [low, high])
 
 
 def solve(q: Printed):

@@ -19,6 +19,8 @@ JOBS = {
     "content": ("make setup", "make -k check"),
     "guard": ("uv sync --locked", "uv run apcy guard"),
 }
+KEPT_DAYS = 14  # a proved template that no run has read for this long goes
+KEPT_BYTES = 1 << 30
 
 
 def run(*args, **kwargs):
@@ -140,8 +142,31 @@ def slot(count):
         os.close(handle)
 
 
-def check(sha, commands, shared=None, timings=None):
-    """Run ``commands`` in a fresh tree of ``sha``; jobs given ``shared`` use one environment."""
+def kept_templates():
+    """The place, outside the throwaway trees, where proved templates stay from run to run, pruned
+    of what is old and of what is more than it may hold. See apcy.trainer.template."""
+    directory = Path.home() / ".cache" / "apcy-verify" / "templates"
+    directory.mkdir(parents=True, exist_ok=True)
+    found = []
+    for path in (*directory.glob("*.proof"), *directory.glob("*.tmp")):
+        with contextlib.suppress(FileNotFoundError):  # another run removed it
+            stat = path.stat()
+            days = 1 if path.suffix == ".tmp" else KEPT_DAYS  # a day-old part was left behind
+            if time.time() - stat.st_mtime > days * 86400:
+                path.unlink()
+            else:
+                found.append((stat.st_mtime, stat.st_size, path))
+    total = 0
+    for _, size, path in sorted(found, reverse=True):
+        total += size
+        if total > KEPT_BYTES:
+            path.unlink(missing_ok=True)
+    return directory
+
+
+def check(sha, commands, shared=None, timings=None, kept=None):
+    """Run ``commands`` in a fresh tree of ``sha``; jobs given ``shared`` use one environment, and
+    jobs given ``kept`` take from it what was proved before."""
     with tempfile.TemporaryDirectory() as directory:
         home = Path(directory)
         root = home / "repo"
@@ -153,6 +178,8 @@ def check(sha, commands, shared=None, timings=None):
         if shared:
             env["UV_PROJECT_ENVIRONMENT"] = str(shared / "venv")
             env["UV_CACHE_DIR"] = str(shared / "uv-cache")
+        if kept:
+            env["APCY_TEMPLATE_CACHE"] = str(kept)
         for command in commands:
             if command == "make -k check":
                 env["PYTEST_ADDOPTS"] = "--junitxml=junit.xml"
@@ -202,6 +229,11 @@ def main():
         default=2,
         help="start once fewer than this many others are running (default: 2)",
     )
+    parser.add_argument(
+        "--cold",
+        action="store_true",
+        help="prove every question template again: take and keep nothing from earlier runs",
+    )
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--branch", help="current GitHub branch name, required for publication")
     args = parser.parse_args()
@@ -226,9 +258,11 @@ def main():
     passed = True
     jobs = (args.job,) if args.job else tuple(JOBS)
     with slot(args.slots), tempfile.TemporaryDirectory() as shared:
+        kept = None if args.cold else kept_templates()
+        print(f"Proved templates of earlier runs: {kept or 'not used (--cold)'}", flush=True)
         for job in jobs:
             timings = []
-            ok = check(sha, JOBS[job], Path(shared), timings)
+            ok = check(sha, JOBS[job], Path(shared), timings, kept)
             print(f"Seconds for {job}:")
             for seconds, step in timings:
                 print(f"{seconds:8.1f}  {step}")

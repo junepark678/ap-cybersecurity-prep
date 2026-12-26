@@ -1,6 +1,6 @@
 // The report of the simulation of TE1.3 (#530): synthetic learners only, driven through the real set controller and
 // fold, everything seeded, so the numbers repeat. It takes minutes, so it runs only when asked. It also holds the rows
-// the suite leaves out. `it.fails` marks a target the rules of ADR 0010 section 3.9 do not reach. To write it again:
+// the suite leaves out. To write it again:
 //   APCY_SIM_REPORT=1 npx vitest run src/trainer/simulate
 import { writeFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -14,32 +14,31 @@ const START_NAMES: Record<Start, string> = { empty: 'none', placement: 'a placem
 describe.runIf(process.env.APCY_SIM_REPORT)('the report run', () => {
   const weak = new Map<string, Awaited<ReturnType<typeof weakRuns>>>();
   const weakAt = (minutes: number, start: Start) => weak.get(`${minutes} ${start}`)!;
+  let many: Awaited<ReturnType<typeof weakRuns>>;
   beforeAll(async () => {
     for (const minutes of [5, 10, 20]) {
       for (const start of STARTS) weak.set(`${minutes} ${start}`, await weakRuns(full, start, 50, minutes));
     }
+    many = await weakRuns(full, 'empty', 300, 5);
   }, 900_000);
 
+  // A third at 5 minutes a day, where a week is about 30 questions and the new skills have three places in ten (C45).
   const known: Start[] = ['placement', 'one', 'three'];
-  it.each(known)('at 5 minutes a day, after %s: at least 35% of the first week on the four, on average', start => {
-    expect(weakAt(5, start).mean).toBeGreaterThanOrEqual(0.35);
+  it.each(known)('at 5 minutes a day, after %s: at least a third of the first week on the four, on average', start => {
+    expect(weakAt(5, start).mean).toBeGreaterThanOrEqual(1 / 3);
   });
-  it('at 10 minutes a day, after three: the same', () => {
+  it('at 10 minutes a day, after three: at least 35%', () => {
     expect(weakAt(10, 'three').mean).toBeGreaterThanOrEqual(0.35);
-  });
-  it('at 5 minutes a day, after placement: every skill within six weeks', () => {
-    expect(weakAt(5, 'placement').unasked).toBe(0);
   });
   it('at 10 minutes a day, after three: every skill within six weeks', () => {
     expect(weakAt(10, 'three').unasked).toBe(0);
   });
-  // Of 300 learners one still leaves a skill out: these 50 happen not to.
-  it('at 5 minutes a day, after one: every skill within six weeks', () => {
-    expect(weakAt(5, 'one').unasked).toBe(0);
-  });
-  const gaps: Start[] = ['empty', 'three'];
-  it.fails.each(gaps)('at 5 minutes a day, after %s: every skill within six weeks (missed: rules 2 and 3)', start => {
+  // Of 300 learners two leave a skill out from an empty log, and two after three answers a skill: these 50 do not.
+  it.each(STARTS)('at 5 minutes a day, after %s: every skill within six weeks', start => {
     expect(weakAt(5, start).unasked).toBe(0);
+  });
+  it('at 5 minutes a day, from an empty log: of 300 learners at most 5 leave a skill out in six weeks', () => {
+    expect(many.left).toBeLessThanOrEqual(5);
   });
 
   it('writes REPORT.md', async () => {
@@ -79,8 +78,9 @@ describe.runIf(process.env.APCY_SIM_REPORT)('the report run', () => {
       const r = await mixed(program);
       sources.push([program, percent(r.written), r.longest, r.twice, percent(r.weak), percent(r.due)]);
     }
-    const [bare, one, three] = (['empty', 'one', 'three'] as const).map(start => weakAt(5, start));
-    const gapIn = [...new Set([bare, one, three].flatMap(run => run.programs))].join(' and ');
+    const gaps = [5, 10, 20].flatMap(minutes => STARTS.filter(start => weakAt(minutes, start).left)
+      .map(start => `at ${minutes} minutes from ${START_NAMES[start]} by ${weakAt(minutes, start).left} learners in 50`));
+    const leaves = `${many.left} ${many.left === 1 ? 'leaves' : 'leave'} a skill out`;
     const report = `# Trainer simulation report (TE1.3, #530)
 
 Synthetic learners only. Written by \`report.test.ts\`; every run is seeded. The fold is \`model.ts\` of TE1.2 (#529).
@@ -97,8 +97,8 @@ learners never forget, skip or quit, so the report says nothing about whether th
 | No item within 30 days while unseen items remain | Met, except that a missed item may come back after 3 days, as rules 5 and 6 say. |
 | None twice in one set | Met. |
 | No skill three times running; the retry three after a miss | Met. |
-| Weak in 4 of 30: 35% in week one, after placement or earlier answers | Met on average at 5 and 10 minutes a day, after placement by little (${percent(weakAt(5, 'placement').mean)} and ${percent(weakAt(10, 'placement').mean)}), not by every learner. |
-| Every skill in six weeks | Met at 10 and 20 minutes a day. **Missed** at 5: from an empty log by ${bare.left} learners in 50 and after three answers a skill by ${three.left}; after one by ${one.left}. |
+| Weak in 4 of 30, in week one, after placement or earlier answers: a third at 5 minutes a day, 35% at 10 | Met on average, after placement by little (${percent(weakAt(5, 'placement').mean)} and ${percent(weakAt(10, 'placement').mean)}), not by every learner. |
+| Every skill in six weeks, with the two SAT programs on | ${gaps.length ? `**Missed** ${gaps.join(', ')}.` : 'Met at 5, 10 and 20 minutes a day by the 50 learners of every row.'} Of 300 learners at 5 minutes a day from an empty log, ${leaves}. With all four programs on it is missed at every length. |
 | Placement | 12 questions. Rank correlation above the floors of section 3.9. |
 
 ## The learners
@@ -146,7 +146,7 @@ row, one set a day.
 ${table(['Learner', 'Minutes a day', 'Questions', 'Not asked', 'of cy', 'of bc', 'of sat-rw', 'of sat-math'], everything)}
 
 **Cause.** Rule 2 gives each program the same share of the questions, however many skills it has, and rule 3 gives new
-skills two places in ten. Calculus has 74 skills.
+skills three places in ten. Calculus has 74 skills.
 
 ## Weak in 4 of 30 skills
 
@@ -157,7 +157,7 @@ and one in SAT Math just before the first day; their own questions count neither
 ${table(['Minutes a day', 'Earlier answers', 'Mean share', 'Lowest', 'Reached 35%', 'Learners with a skill not asked in 6 weeks', 'Most such skills'], volumes)}
 
 The suite checks the 10 minute rows from none, a placement set and one a skill. The report run checks the other 5 and 10
-minute rows.
+minute rows. The line is 35% at 10 minutes a day and a third at 5 (ADR 0010, C45).
 
 **Cause of the low shares.** Rule 3 calls a skill weak only from three answers. A placement set asks at most three
 questions a group and so leaves every SAT skill with fewer than three. Part of the first week goes to reaching three,
@@ -165,10 +165,11 @@ and at 5 minutes a day a week is about 30 questions. Single learners fall well b
 skill, the share rises with the number of the four that the answer got wrong: a weak skill answered right by luck does
 not look weak.
 
-**Cause of the gaps at 5 minutes.** The skills left out are in ${gapIn}, at most ${bare.unasked} of 30 for one learner
-from an empty log and ${Math.max(one.unasked, three.unasked)} after earlier answers. Rule 2 gives SAT Math's 20 skills the same share as SAT
+**Every skill at 5 minutes.** Rule 3 gives new skills three places in ten. With two, 16 of the 50 learners from an
+empty log left a skill out, and 94 of 300. Of the 300, ${leaves} now${many.left ? `, at most ${many.unasked} of 30, in ${many.programs.join(' and ')}` : ''}. Rule 2 gives SAT Math's 20 skills the same share as SAT
 RW's 10, so each gets about half as many questions, and missed skills, due at once, take the Due, Weak and retry places
-before a skill not yet met or not yet due.
+before a skill not yet met or not yet due. The third place is paid for by the first week's share above: a new place
+that finds a new skill is not a weak one. Once every skill is met it goes to the weak.
 
 ## Placement
 

@@ -1,0 +1,78 @@
+@layer screens {
+  /* Choosing skills on a grid (#675). A tile, a unit and a program carry the same box, so that one look says what is chosen. */
+  .ChoosePage { --grid: 60rem; --tile: 9rem; container-type: inline-size; }
+  /* Tab brings a tile into view between the heading and the buttons, not behind them. */
+  .ChoosePage.TrainerPage { scroll-padding: 5rem 0 7rem; }
+  .ChoosePage__said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ChoosePage .TrainerPage__body { padding: var(--trainer-space-1) 0 var(--trainer-space-2); }
+  .ChoosePage .SheetSearch { max-width: var(--trainer-measure); padding-bottom: var(--trainer-space-2); }
+  .ChoosePage__found { color: var(--trainer-ink-quiet); overflow-wrap: anywhere; }
+  .ChoosePage__found:empty { display: none; }
+  .ChooseProgram { max-width: var(--grid); }
+  .ProgramFilter ~ .ChooseProgram, .SheetSearch ~ .ChooseProgram { padding-top: var(--trainer-space-2); }
+  .ChooseProgram ~ .ChooseProgram { padding-top: var(--trainer-space-4); }
+  .ChooseGroup + .ChooseGroup { padding-top: var(--trainer-space-1); }
+
+  /* The whole row is the target: its box lies in one line with the boxes of the tiles below. */
+  .ChooseHead { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--trainer-space-2); min-height: var(--trainer-touch); padding-right: 11px; }
+  .ChooseHead :is(h2, h3) { min-width: 0; padding-block: 4px; overflow-wrap: break-word; }
+  .Trainer .ChooseHead h3 { margin: 0; font-size: var(--trainer-body); font-weight: var(--weight-medium); line-height: var(--trainer-body-line); }
+  .ChooseWhole { flex: none; display: flex; align-items: center; gap: 8px; min-width: var(--trainer-touch); min-height: var(--trainer-touch); color: var(--trainer-ink-quiet); font-size: var(--trainer-small); cursor: pointer; }
+  .ChooseWhole input, .SkillTile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+  .ChooseHead:has(:focus-visible) { outline: var(--focus-width) solid var(--colour-focus); border-radius: var(--focus-radius); }
+
+  .ChooseBox { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1.5px solid var(--trainer-edge-ink); border-radius: 6px; background: var(--colour-page); color: var(--colour-page); }
+  .ChooseBox .Icon { width: 18px; height: 18px; }
+  .ChooseBox--on { border-color: var(--colour-accent); background: var(--colour-accent); }
+  .ChooseBox--some { border-color: var(--colour-accent); }
+  .ChooseBox--some::before { content: ''; width: 12px; height: 3px; border-radius: 1px; background: var(--colour-accent); }
+
+  .ChooseGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile)), 1fr)); gap: 8px; }
+  .SkillTile { position: relative; display: grid; grid-template: 1fr auto / minmax(0, 1fr) auto; gap: 4px 6px; min-height: 84px; padding: 8px 10px 9px;
+    border: 1px solid var(--trainer-edge-ink); border-radius: var(--trainer-radius-small); background: var(--colour-page); cursor: pointer; }
+  .SkillTile__title { grid-column: 1 / -1; overflow-wrap: anywhere; line-height: 1.375rem; }
+  .SkillTile__state { display: flex; flex-wrap: wrap; align-items: center; align-self: end; gap: 0 6px; min-height: 24px; color: var(--trainer-ink-quiet); font-size: var(--trainer-small); line-height: var(--trainer-small-line); }
+  .SkillTile__state > span { display: inline-flex; align-items: center; gap: 5px; }
+  .SkillTile .BandMark { width: 16px; height: 16px; }
+  .SkillTile strong { color: var(--colour-ink); font-weight: var(--weight-medium); }
+  .SkillTile .ChooseBox { align-self: end; }
+  .SkillTile:has(:checked) { border-color: var(--colour-accent); background: var(--trainer-soft); box-shadow: inset 0 0 0 1px var(--colour-accent); }
+  .SkillTile:active { background: var(--trainer-soft-pressed); }
+  .SkillTile:has(:focus-visible) { outline: var(--focus-width) solid var(--colour-focus); outline-offset: 2px; }
+
+  /* At the thumb while the tiles go by, also on a wide window: what is chosen above is begun here. */
+  .ChoosePage .TrainerPage__action { position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; max-width: var(--grid); padding: var(--trainer-space-1) 0 var(--trainer-space-2); }
+  .ChooseAll { flex: 1 0 auto; border-radius: var(--trainer-radius); }
+  .ChooseAll[aria-pressed="true"] { border-color: var(--colour-accent); background: var(--trainer-soft); }
+  .ChoosePage .TrainerButton--primary { flex: 100 1 11rem; width: auto; padding: 8px 12px; text-align: center; }
+  /* Large text on a small phone: the heading scrolls away, so that a tile is always in view above the buttons. */
+  @container (max-width: 14rem) {
+    .Trainer .ChoosePage .TrainerPage__header.TrainerPage__header { position: static; }
+    .ChooseHead { flex-wrap: wrap; }
+    .ChooseHead :is(h2, h3) { min-width: min-content; }
+    .ChooseWhole { margin-left: auto; }
+  }
+
+  @media (hover: hover) {
+    .SkillTile:not(:has(:checked)):hover:not(:active) { background: var(--trainer-quiet); }
+    .SkillTile:has(:checked):hover:not(:active) { background: var(--trainer-soft-hover); }
+    .ChooseHead:has(.ChooseWhole:hover) .ChooseWhole { color: var(--colour-ink); }
+    .ChooseAll[aria-pressed="false"]:hover { background: var(--trainer-quiet); }
+  }
+  @media (min-width: 720px) {
+    .ChoosePage { --tile: 13rem; }
+    .ChoosePage.TrainerPage { padding-bottom: 0; }
+    .ChoosePage .TrainerPage__action::before { content: ''; position: absolute; right: 0; bottom: 100%; left: 0; height: 16px; background: linear-gradient(to top, var(--colour-page), transparent); pointer-events: none; }
+    .ChooseHead { justify-content: flex-start; }
+    .ChoosePage .TrainerPage__header { max-width: var(--grid); }
+    .ChooseAll { flex-grow: 0; padding: 8px 28px; }
+    .ChoosePage .TrainerButton--primary { flex: 0 1 20rem; }
+  }
+  @media (forced-colors: active) {
+    .ChoosePage .TrainerPage__action::before { display: none; }
+    .SkillTile:has(:checked) { border-color: Highlight; box-shadow: none; outline: 2px solid Highlight; outline-offset: -3px; }
+    .ChooseBox--on { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+    .ChooseBox--some::before { background: CanvasText; }
+    .ChooseAll[aria-pressed="true"] { border: 3px solid Highlight; }
+  }
+}

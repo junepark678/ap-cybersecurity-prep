@@ -35,7 +35,7 @@ export interface ProgressProps {
   list: ListView;
   /** Loads the questions of a skill. */
   pack: (skill: string) => Promise<TrainerPack>;
-  go(place: ProgressPlace | 'settings' | 'start'): void;
+  go(place: ProgressPlace | 'settings' | 'start' | 'choose'): void;
   back(): void;
   /** Begins a set in place of any open one. Rejects when it could not be saved. */
   startSet(choice: Omit<SetPlan, 'set'>): Promise<void>;
@@ -111,7 +111,8 @@ export function Progress({ place, index, log, clock, sets, list, pack, go, back,
         saveFile(log.stored().map(({ raw }) => `${raw}\n`).join(''), `trainer-log-${isoDay(clock())}.jsonl`);
       })} />;
     if (place === 'skills' || !history) return <SkillList state={state} index={index} now={now} program={program} left={list.left}
-      onProgram={choose} onLeave={(skill, scroll) => { list.left = { skill, scroll }; go(`skill/${skill}`); }} onSettings={() => go('settings')} />;
+      onProgram={choose} onLeave={(skill, scroll) => { list.left = { skill, scroll }; go(`skill/${skill}`); }}
+      onSettings={() => go('settings')} onChoose={() => go('choose')} />;
     if (place.startsWith('skill/')) return <SkillPage key={id} skill={id} state={state} index={index} history={history} now={now} notice={notice} pack={pack} onBack={back}
       onStar={on => save(() => log.append({ type: 'prefs', stars: { [id]: on } }), skillsText.starFailed)}
       onPractise={() => start({ mode: 'skill', minutes: state.prefs.minutes, program: null, skills: [id] })}

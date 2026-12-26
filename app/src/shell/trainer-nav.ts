@@ -1,8 +1,8 @@
 import type { Destination, GoalsPlace, ProgressPlace, SheetPlace } from '../screens/trainer';
 
 /** Where the Trainer is: one of its destinations, a page opened from one, the Sync page, the dropped packs, the
- * licences or the running set. `join` is the Sync page as a new learner meets it, which leads back to Start once a folder is in use. */
-export type Place = Destination | ProgressPlace | GoalsPlace | SheetPlace | 'sync' | 'packs' | 'licences' | 'join' | 'set';
+ * licences, the grid that chooses skills (#675) or the running set. `join` is the Sync page as a new learner meets it, which leads back to Start once a folder is in use. */
+export type Place = Destination | ProgressPlace | GoalsPlace | SheetPlace | 'sync' | 'packs' | 'licences' | 'join' | 'choose' | 'set';
 const DESTINATIONS: readonly Place[] = ['start', 'skills', 'sheets', 'progress', 'settings'];
 export const isDestination = (place: Place): boolean => DESTINATIONS.includes(place);
 /**
@@ -10,6 +10,8 @@ export const isDestination = (place: Place): boolean => DESTINATIONS.includes(pl
  * that begins a focus session is the same stop, so Back does not offer to begin it again.
  */
 const isSitting = (place: Place): boolean => place === 'set' || place === 'focus' || place.startsWith('summary/');
+/** What a set takes out of the way as it opens: also the grid that began it. Opening the grid from a question keeps the question to go back to. */
+const endsWithSet = (place: Place): boolean => isSitting(place) || place === 'choose';
 
 /**
  * The Trainer's own history. `back` is the one way back for the browser, Android's Back (#543) and Escape: from the
@@ -36,7 +38,7 @@ export function createTrainerNav(leave?: () => void): TrainerNav {
     place: () => trail[trail.length - 1] ?? 'start',
     go(place) {
       if (place === nav.place()) return;
-      move(place === 'start' ? [] : isDestination(place) ? [place] : [...isSitting(place) ? trail.filter(at => !isSitting(at)) : trail, place]);
+      move(place === 'start' ? [] : isDestination(place) ? [place] : [...isSitting(place) ? trail.filter(at => !endsWithSet(at)) : trail, place]);
     },
     back() {
       if (guard?.()) return true;
