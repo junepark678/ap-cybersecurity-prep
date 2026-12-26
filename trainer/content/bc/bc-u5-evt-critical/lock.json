@@ -1,0 +1,69 @@
+{
+ "items": {
+  "bc-u5-evt-critical-s01": {
+   "hash": "b970c7ccbd53c91109ed6583580ba3573077027fb9c20625fdcedac260369570",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s02": {
+   "hash": "714a6963e3c6e708f12548ba37f15889baed641095a4a2354621c4fbd8a42b17",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s03": {
+   "hash": "5cc4a4c63c9a854c2e160660774eb101181ad8c1c02d530b12b5365a76490053",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s04": {
+   "hash": "64b8ec51489f92393c9bcff313aa4401aa0e0451371e1e260594e00e07b66099",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s05": {
+   "hash": "0f9f06ab795b5824da89d3ffc8e1d6f0f91f906412a38e8b09df2177ec2940a0",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s06": {
+   "hash": "7865f6a9dcbbd05f5188240bfb67a705581752165ff5e3a147bb0f99a640f2d0",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s07": {
+   "hash": "b07a804714c176b0037ef322df3bf1f3d14a2960f8d07725fa985e13e428fa94",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s08": {
+   "hash": "41202f8ce33f0e1bdc9a12a27cb0516fc99981eb34abbff25f47a61cb79c4c79",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s09": {
+   "hash": "e90e42870bcf978cfbd366cbf2fbd53b088c3fa961df32f1d119fbcbad964db7",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s10": {
+   "hash": "720422adf4dc4480d7cb7c94eda82bd6415c15f49f71bba4ef5502bf40b227e1",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s11": {
+   "hash": "fbcadfb5a954ce1511e34392bdc73d77676a8e52a9852be8b7d9e0b3a8be4c18",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s12": {
+   "hash": "60bbabe8b8fdd22d5db12dae618b055117a4037f1a5be610e4cf2ecc9d9ed58e",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s13": {
+   "hash": "412df1e560062b8ec04c50d5183ad9ca2e26a64588ede3d089ae5f0e09182424",
+   "rev": 1
+  },
+  "bc-u5-evt-critical-s14": {
+   "hash": "97c65885586dc4f9d87dbf5c4983854726a55390c7edb75e8dc372fd82b1257d",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u5-evt-critical",
+ "templates": {
+  "t1": {
+   "count": 32,
+   "digest": "44ffab9651c32402e74d7657e92013bb802f508f78e55d8e3cfb218c63536bdb",
+   "version": 1
+  }
+ }
+}

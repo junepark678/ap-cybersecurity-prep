@@ -1,0 +1,66 @@
+{
+ "items": {
+  "bc-u5-first-derivative-s01": {
+   "hash": "0b22b1b7d6938cd52123efe58391b3750593179109c455b2177679339342f7d0",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s02": {
+   "hash": "47239a5dd4d69e43289a2a3243d666a5fa5c565652764b42bf04d0639c47b118",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s03": {
+   "hash": "f49901e8492c62095514e9088288a421c59ec1ef97d0dee846350345c47c3e09",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s04": {
+   "hash": "63a328f5c482fe293223bc765e0d2cfaf83750f724887d3648f9d2eb907313dc",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s05": {
+   "hash": "c0dba7f6a0b17831da32184c70bacfdce6d631dcef2da9d73312375a88b10d4e",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s06": {
+   "hash": "223f0a6fee96f7d37178d53bbe6715c9e0ce99f891cb966ecbc603778f28ebf9",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s07": {
+   "hash": "f13a8aa6574c643997f8ce9ab94d956b2098df7c2d0dfe0e0319ce9f9373436f",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s08": {
+   "hash": "2bd37e91a7651a71eb4ce958c40e7450c8e3f18b42a7f581de7507deac47509a",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s09": {
+   "hash": "40161eaf2f30777a395c47c0bf5b697511d8691b902df738b163a541e3118429",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s10": {
+   "hash": "f21291a02e0a95d314b3ac8c0d347afdbf67baa38213bcb722746194cf6f52c9",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s11": {
+   "hash": "91eac349059a53e9e62cc7e8ba6cedc436258ba2140ab1568a1005311670e8b8",
+   "rev": 1
+  },
+  "bc-u5-first-derivative-s12": {
+   "hash": "a5885c4fa8a24b06f486bba090f56cc25cded73142b2945b69166aed64bde415",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u5-first-derivative",
+ "templates": {
+  "t1": {
+   "count": 32,
+   "digest": "24d77d5acf142efd43973a2f3c325533fdfd3677e2d37b2d3a960de7cbebdfd3",
+   "version": 1
+  },
+  "t2": {
+   "count": 28,
+   "digest": "9b4cf9beab95a09f2f8d7bdf0f002e864928ecb3ec7377de6411ec5c2790065b",
+   "version": 1
+  }
+ }
+}

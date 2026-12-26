@@ -1,0 +1,45 @@
+{
+ "items": {
+  "bc-u5-optimization-s01": {
+   "hash": "2ff3eb2e45bf1ad94ad353870ab022056029a4fe20492db54ec445aa56ac4551",
+   "rev": 1
+  },
+  "bc-u5-optimization-s02": {
+   "hash": "dd8640b5db02b7ad790701f7e65e5eac12ab9d17c27a3cf4daa164502d7d3f09",
+   "rev": 1
+  },
+  "bc-u5-optimization-s03": {
+   "hash": "c2d2adb747195a695cb46f4ef0f1e0c7d41ab6ae0bf29e035acd6acdc4b1ed76",
+   "rev": 1
+  },
+  "bc-u5-optimization-s04": {
+   "hash": "b7eabb1f9dcda02c27a75d9df7bae1413714cb9a0a86f99f4d424ddde3960e26",
+   "rev": 1
+  },
+  "bc-u5-optimization-s05": {
+   "hash": "9541a9c36873add8be7a2902664b938a94b8a645e03e88683784e6d1367a8b2a",
+   "rev": 1
+  },
+  "bc-u5-optimization-s06": {
+   "hash": "a34cdbbc16d74ba959cf51d956681bc179a9b3fbd456f37ee11fcfa6ebadb4d9",
+   "rev": 1
+  },
+  "bc-u5-optimization-s07": {
+   "hash": "6b9b09ad21f34cbcb91ae1dfaafdb9f44d76e5514edc18a4903750eb8dacafd1",
+   "rev": 1
+  },
+  "bc-u5-optimization-s08": {
+   "hash": "812e6ccf32f18170f580c253f0fc5e7fc587091d21ced8e0e7a3c5c43dac0997",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u5-optimization",
+ "templates": {
+  "t1": {
+   "count": 64,
+   "digest": "3fca6b56905b70c4a73e33d1311b8d83715471f3c9b3759bc9c845ead25a0e8c",
+   "version": 1
+  }
+ }
+}

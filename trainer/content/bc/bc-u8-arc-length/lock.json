@@ -1,0 +1,41 @@
+{
+ "items": {
+  "bc-u8-arc-length-s01": {
+   "hash": "c15072881cfea160d85b85475a93e211f6926004a84292718e5d26110df49fa8",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s02": {
+   "hash": "32f485208af7d3d691de4de9dfd93d2704529d7fb55cedbabf35b5d604435faa",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s03": {
+   "hash": "b46bacdb108fa7412d5917e706790d5983bc3a3f63617d6d4f57a85a0dbe6e74",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s04": {
+   "hash": "1deaf56516cffd99edc150579accb77e90295863577bdc58cf83480240acbe06",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s05": {
+   "hash": "7530314d4c527f7f173c65be629ee067d9566540976ca032977900e026826ac1",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s06": {
+   "hash": "3984ebebfb9db3123b9ce5ce950531413cf20fa24d95b63f8abb07f2b240e3b1",
+   "rev": 1
+  },
+  "bc-u8-arc-length-s07": {
+   "hash": "ec1e185091a7323af2eec75efadde8abd3cdb1c0b77310343d1b45c435415a62",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u8-arc-length",
+ "templates": {
+  "t1": {
+   "count": 97,
+   "digest": "7f5ef981fc8b9589a504bf4affe8795299629cf5302e6bb4a992cc2319c8f6d6",
+   "version": 1
+  }
+ }
+}

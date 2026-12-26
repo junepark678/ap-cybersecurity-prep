@@ -1,0 +1,49 @@
+{
+ "items": {
+  "bc-u8-area-s01": {
+   "hash": "a407744c150e02ed24bab1ddacd355d5f193070ab97ede6a6d6a55334cf55cc5",
+   "rev": 1
+  },
+  "bc-u8-area-s02": {
+   "hash": "402407cee362d5119d54e749504ec410177192bf46f804e835c4cbbc3779e514",
+   "rev": 1
+  },
+  "bc-u8-area-s03": {
+   "hash": "4ce09c5606431134d27a79295b1206459f47d3594a4c6bc6cd6c9f1cb30ca7e8",
+   "rev": 1
+  },
+  "bc-u8-area-s04": {
+   "hash": "9ce063def3f3982f99ce66c24ac21f15434a3429a3f578763dcb485e7cf937b6",
+   "rev": 1
+  },
+  "bc-u8-area-s05": {
+   "hash": "2fc681d85b142edabf01b8270a6014a3e0b3b16286628e526391f24e99b9da8d",
+   "rev": 1
+  },
+  "bc-u8-area-s06": {
+   "hash": "aec96f260fb0d6636c01d1c5b8d7b8bfe54a496e06179c444e59fde90025f154",
+   "rev": 1
+  },
+  "bc-u8-area-s07": {
+   "hash": "23e9d26d2cfe57ae8e17a2d5016f41ef5db1d89d954653b0c6bce484613805e0",
+   "rev": 1
+  },
+  "bc-u8-area-s08": {
+   "hash": "9564b23274da9e640ba4ae4826f4f366d3fb6fcac432a98e56da0a5bef38fa3c",
+   "rev": 1
+  },
+  "bc-u8-area-s09": {
+   "hash": "3b3920dca11595fa5ac1fb0545ae86bea0dbc0569f1599c95a2e54ca2f2b36b8",
+   "rev": 1
+  }
+ },
+ "schema_version": 1,
+ "skill": "bc-u8-area",
+ "templates": {
+  "t1": {
+   "count": 110,
+   "digest": "e1a1c977df8f93b04e1a15fdc2d79309abb840fccda3a3e6ee0da1afd3c13b58",
+   "version": 1
+  }
+ }
+}
