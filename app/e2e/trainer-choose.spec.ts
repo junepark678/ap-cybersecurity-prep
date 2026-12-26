@@ -95,6 +95,7 @@ for (const [width, height] of [[412, 915], [360, 640], [320, 640], [1440, 900], 
     await page.getByRole('radio', { name: skillsText.allPrograms, exact: true }).check();
     await expect(page.locator('.SkillTile')).toHaveCount(128);
     await page.evaluate(() => scrollTo(0, 0));
+    expect(await button(page, chooseText.goAll).evaluate(element => element.getBoundingClientRect().bottom), 'the buttons are there without scrolling').toBeLessThanOrEqual(height);
     await keep('all');
     await page.getByRole('radio', { name: programNames.bc }).check();
     await expect(page.locator('.SkillTile')).toHaveCount(74);
@@ -114,7 +115,10 @@ test('three skills chosen: twenty questions are of these three and change betwee
   await page.setViewportSize({ width: 412, height: 915 });
   await open(page, appUrl, '', false);
   for (const title of Object.keys(THREE)) await tile(page, title).check();
+  await page.evaluate(() => { window.progress!.slowWrites = new Promise(done => { setTimeout(done, 600); }); });
   await practise(page, 3).dblclick();
+  await page.waitForTimeout(200);
+  await expect(page.locator('.TrainerPage__notice'), 'the second press is no failure').toBeEmpty();
   for (let n = 1; n <= 20; n++) {
     await expect(heading(page, fill(setText.question, { n }))).toBeVisible();
     // A page that has just changed takes no press for a moment.
