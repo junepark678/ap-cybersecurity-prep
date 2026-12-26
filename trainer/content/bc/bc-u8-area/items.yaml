@@ -536,7 +536,7 @@ items:
     long_description: The parabola y = x², with its lowest point at (0, 0), and the line y = 2 − x. They meet at (−2, 4) and at (1, 1), and the line meets the x-axis at (2, 0).
     caption: The graphs of y = x² and y = 2 − x.
   - type: paragraph
-    text: What is the area of the region bounded by the graph of \(y = x^{2}\), the line \(y = 2 - x\) and the \(x\)-axis?
+    text: What is the area of the region in the first quadrant bounded by the graph of \(y = x^{2}\), the line \(y = 2 - x\) and the \(x\)-axis? Give a fraction or a decimal to three places.
   answer:
     kind: numeric
     accept:
@@ -650,8 +650,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: \(\frac{4}{3}\)
-      feedback: This is the average of \(x^{2}\) from \(-2\) to \(2\). That line balances area above and below the curve, not the two parts of the region.
+        text: \(\left(\frac{8}{3}\right)^{\frac{2}{3}}\)
+      feedback: This takes the part below the line for a whole rectangle, \(2\sqrt{k}\) wide and \(k\) high. The part of that rectangle under the parabola is not in the region.
     - id: d
       correct: true
       content:
@@ -692,6 +692,9 @@ items:
     - value: 27/4
       trap: wrong-region
       feedback: This is the triangle under the tangent line. \(R\) is what lies under the parabola outside that triangle.
+    - value: 9/8
+      trap: wrong-region
+      feedback: This is only the part between the parabola and the tangent line from \(x = \frac{3}{2}\) to \(x = 3\). The part under the parabola from 0 to \(\frac{3}{2}\) belongs to \(R\) too.
     - value: 63/4
       feedback: This adds the triangle to the area under the parabola. Take it away.
   explanation:

@@ -392,8 +392,8 @@ items:
       trap: side-length
       content:
       - type: paragraph
-        text: The region between \(y = \left(4 - x^{2}\right)^{2}\) and the \(x\)-axis for \(-2 \le x \le 2\).
-      feedback: The integrand is already the area of a square, so the side is \(4 - x^{2}\). The limits run from 0 as well.
+        text: The region between \(y = \left(4 - x^{2}\right)^{2}\) and the \(x\)-axis for \(0 \le x \le 2\).
+      feedback: The integrand is already the area of a square, so the side is \(4 - x^{2}\), not its square.
     - id: b
       correct: false
       content:
@@ -404,8 +404,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: The region between \(y = x^{2}\) and the \(x\)-axis for \(-2 \le x \le 2\).
-      feedback: Here the side is \(x^{2}\), and the integral would be \(\int_{-2}^{2} x^{4}\,dx\).
+        text: The region between \(y = \left(4 - x^{2}\right)^{2}\) and the \(x\)-axis for \(-2 \le x \le 2\).
+      feedback: The integrand is already the area of a square, so the side is \(4 - x^{2}\). The limits run from 0 as well, not from \(-2\).
     - id: d
       correct: true
       content:
@@ -548,6 +548,8 @@ items:
       feedback: This is the area of the base. Square the side at each \(x\) before adding.
     - value: '44'
       feedback: This integrates \(f^{2} - g^{2}\). The side is \(f - g\), and that difference is squared.
+    - value: '27'
+      feedback: This lets the area of the square fall evenly from 9 to 0 on the right part. The side falls evenly, so the area falls faster, and that part has volume 6, not 9.
   explanation:
   - type: paragraph
     text: For \(0 \le x \le 2\) the side is 3, giving 18. For \(2 \le x \le 4\) it falls evenly from 3 to 0, giving \(\int_{2}^{4} \left(6 - \frac{3x}{2}\right)^{2}\,dx = 6\). The volume is 24.

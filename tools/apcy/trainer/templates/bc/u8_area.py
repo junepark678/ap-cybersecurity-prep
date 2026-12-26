@@ -733,8 +733,8 @@ CHECKS = {
         check=_s11,
     ),
     "s13": asked(
-        r"What is the area of the region bounded by the graph of \(y = §\), the line \(y = "
-        r"§\) and the \(x\)-axis?",
+        r"What is the area of the region in the first quadrant bounded by the graph of \(y = §\), "
+        r"the line \(y = §\) and the \(x\)-axis? Give a fraction or a decimal to three places.",
         check=_s13,
     ),
     "s15": asked(

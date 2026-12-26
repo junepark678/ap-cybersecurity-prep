@@ -741,7 +741,6 @@ items:
       options:
       - id: a
         correct: false
-        trap: factor-sign
         content:
         - type: paragraph
           text: \((-3, -2)\), \((-1, 1)\) and \((2, 3)\)
@@ -756,7 +755,6 @@ items:
           These are where \(g'(x) < 0\), so \(g\) is decreasing there.
       - id: c
         correct: false
-        trap: other-graph
         content:
         - type: paragraph
           text: \((0, 1)\) only

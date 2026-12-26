@@ -739,13 +739,12 @@ items:
         A corner where \(f'\) rises on both sides leaves \(f\) concave up on both.
     - id: b
       correct: false
-      trap: slope-not-height
       content:
       - type: paragraph
         text: |-
-          \(f'\) has its greatest value at \(x = 2\), so this is where the graph of \(f\) turns round.
+          \(f'\) has its greatest value at \(x = 2\), so \(f\) has a relative maximum there.
       feedback: |-
-        \(f\) does not turn round: \(f' > 0\) on both sides, so \(f\) keeps rising.
+        \(f\) has no maximum there: \(f' > 0\) on both sides, so \(f\) keeps rising.
     - id: c
       correct: true
       content:
@@ -756,6 +755,7 @@ items:
         \(f\) is concave up where \(f'\) rises and concave down where it falls.
     - id: d
       correct: false
+      trap: slope-not-height
       content:
       - type: paragraph
         text: |-
@@ -818,7 +818,7 @@ items:
       content:
       - type: paragraph
         text: |-
-          \(f\) has a relative minimum at \(x = 3\), since \(f'\) goes from minus to plus.
+          \(f\) has a relative minimum at \(x = 3\), because \(f'\) changes from negative to positive there.
       feedback: \(f\) falls before 3 and rises after it.
     - id: d
       correct: false
@@ -861,7 +861,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: slope-not-height
       content:
       - type: paragraph
         text: |-
@@ -873,7 +872,7 @@ items:
       content:
       - type: paragraph
         text: |-
-          \(f\) has a relative maximum, since \(f''(4)\) is negative.
+          \(f\) has a relative maximum at \(x = 4\), because \(f''(4)\) is negative.
       feedback: |-
         \(f'(4) = 0\) and \(f''(4) = -1\).
     - id: c
@@ -941,7 +940,7 @@ items:
       - type: paragraph
         text: \(g\) has a point of inflection at \(x = 2\).
       feedback: |-
-        \(g''(2) = -14\), so \(g\) is concave down on both sides near 2 if \(g''\) is continuous there, and \(g'(2) = 0\).
+        At a point of inflection of a twice differentiable function the second derivative is 0, and \(g''(2) = -14\).
     - id: c
       correct: false
       content:

@@ -488,7 +488,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: wrong-curve
       content:
       - type: paragraph
         text: \(4 + \int_{0}^{4} \sqrt{1 + \frac{9}{4}x}\,dx\)
@@ -502,11 +501,11 @@ items:
       feedback: Here \(x^{3}\) is the square of the function. The length integral squares the derivative.
     - id: c
       correct: false
-      trap: wrong-curve
+      trap: function-for-derivative
       content:
       - type: paragraph
-        text: \(\int_{0}^{4} \sqrt{1 + \frac{9}{4}x}\,dx\)
-      feedback: This is the curved side alone. The perimeter goes all the way round.
+        text: \(4 + \int_{0}^{4} \sqrt{1 + x^{3}}\,dx\)
+      feedback: Two things go wrong. The side along \(x = 4\), of length 8, is missing, and \(x^{3}\) is the square of the function, where the square of the derivative belongs.
     - id: d
       correct: true
       content:
@@ -533,7 +532,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: For \(x \ge 1\), let \(f(x) = \int_{1}^{x} \sqrt{t^{4} - 1}\,dt\). What is the length of the graph of \(f\) from \(x = 1\) to \(x = 3\)?
+    text: For \(x \ge 1\), let \(f(x) = \int_{1}^{x} \sqrt{t^{4} - 1}\,dt\). What is the length of the graph of \(f\) from \(x = 1\) to \(x = 3\)? Give a fraction or a decimal to three places.
   answer:
     kind: numeric
     accept:
@@ -634,7 +633,7 @@ items:
       content:
       - type: paragraph
         text: Adding 5 lifts the graph and so adds nothing, while doubling stretches \(f\) but leaves \(x\) alone, which adds \(L - (b - a)\).
-      feedback: Doubling does not add a fixed amount. For a level graph it adds nothing at all.
+      feedback: The amount added is not \(L - (b - a)\). For \(f(x) = x\) on \([0, 1]\), \(L = \sqrt{2}\), and the graph of \(2f\) has length \(\sqrt{5}\), about 0.82 more and not 0.41 more.
     - id: b
       correct: true
       content:
@@ -777,7 +776,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Let \(y = x^{3} + \frac{k}{x}\) for \(x > 0\), where \(k\) is a positive constant. For which \(k\) is \(1 + \left(\frac{dy}{dx}\right)^{2}\) the square of a sum of two terms, one in \(x^{2}\) and one in \(\frac{1}{x^{2}}\)?
+    text: Let \(y = x^{3} + \frac{k}{x}\) for \(x > 0\), where \(k\) is a positive constant. For which \(k\) is \(1 + \left(\frac{dy}{dx}\right)^{2}\) the square of a sum of two terms, one in \(x^{2}\) and one in \(\frac{1}{x^{2}}\)? Give a fraction or a decimal to three places.
   answer:
     kind: numeric
     accept:

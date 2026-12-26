@@ -1162,7 +1162,7 @@ items:
     kind: blind
 - id: bc-u5-graph-connections-s22
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 120
   tags:
     lo: []

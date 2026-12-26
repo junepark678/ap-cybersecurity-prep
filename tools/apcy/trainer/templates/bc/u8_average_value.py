@@ -768,7 +768,8 @@ CHECKS = {
     "s16": asked(
         r"The function \(f\) is continuous and has period §, so \(f(x + §) = f(x)\) for every "
         r"\(x\). Also \(\int_{0}^{§} f(x)\,dx = §\) and \(\int_{0}^{§} f(x)\,dx = §\). What "
-        r"is the average value of \(f\) on \([0, §]\)?",
+        r"is the average value of \(f\) on \([0, §]\)? Give a fraction or a decimal to three "
+        r"places.",
         check=_s16,
     ),
 }

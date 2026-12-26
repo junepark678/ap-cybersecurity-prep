@@ -159,7 +159,7 @@ more:
   prompt:
   - type: paragraph
     text: |-
-      The graph of \(f'\) is made of two rising segments, of slope 1 before \(x = 2\) and slope 3 after it. What is true of \(f\) at \(x = 2\)?
+      The graph of \(f'\) is made of two rising segments that meet at \(x = 2\), of slope 1 before it and slope 3 after it. What is true of \(f\) at \(x = 2\)?
   - type: paragraph
     text: |-
       1. \(f''(2)\) does not exist, and \(f\) is concave up on both sides.
@@ -176,7 +176,7 @@ more:
       text: |-
         \(f'\) has a corner at 2, so \(f'\) has no derivative there.
     why: |-
-      So \(f''(2)\) does not exist, and choice 3 is wrong. But \(f'(2)\) exists, so the graph of \(f\) has no corner, as choice 2 says.
+      So \(f''(2)\) does not exist, and choice 3 is wrong. But \(f'(2)\) exists, so the graph of \(f\) has no corner there, and choice 2 is wrong too.
   - do:
     - type: paragraph
       text: |-

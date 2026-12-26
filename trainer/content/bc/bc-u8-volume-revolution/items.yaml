@@ -443,7 +443,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The region between the graphs of \(y = 2x + 1\) and \(y = x^{2} + 1\), for \(0 \le x \le 2\), is revolved about the \(x\)-axis. A student gives the volume as \(\pi\int_{0}^{2} \left((2x + 1) - (x^{2} + 1)\right)^{2}\,dx\). What is wrong?
+      text: The region between the graphs of \(y = 2x + 1\) and \(y = x^{2} + 1\), for \(0 \le x \le 2\), is revolved about the \(x\)-axis. A student gives the volume as \(\pi\int_{0}^{2} \left((2x + 1) - (x^{2} + 1)\right)^{2}\,dx\). What is wrong with this?
     answer:
       kind: choice
       order: shuffle

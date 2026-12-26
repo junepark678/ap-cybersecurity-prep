@@ -828,7 +828,8 @@ CHECKS = {
     "s16": asked(
         r"A particle moves along the \(x\)-axis with velocity \(v(t) = t^{2} - §t + k\), "
         r"where \(k\) is a constant. At \(t = §\) it is back where it was at \(t = 0\). What "
-        r"total distance does it travel from \(t = 0\) to \(t = §\)?",
+        r"total distance does it travel from \(t = 0\) to \(t = §\)? Give a fraction or a decimal "
+        r"to three places.",
         check=_s16,
     ),
 }

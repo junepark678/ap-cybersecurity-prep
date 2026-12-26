@@ -987,7 +987,6 @@ items:
         feedback: This adds the slopes to \(f(1)\) without the length 4.
       - id: b
         correct: false
-        trap: conditions-not-checked
         content:
         - type: paragraph
           text: \([4, 16]\)
@@ -1282,7 +1281,7 @@ items:
     stem:
     - type: paragraph
       text: |-
-        A function \(f\) is differentiable for all \(x\), \(f(5) = 23\), and \(f'(x) \le 3\). What is the least possible value of \(f(1)\)?
+        A function \(f\) is differentiable for all \(x\), \(f(6) = 31\), and \(f'(x) \le 4\). What is the least possible value of \(f(1)\)?
     answer:
       kind: numeric
       accept:
@@ -1291,14 +1290,14 @@ items:
       entry: plain
       unit: null
       near:
-      - value: '35'
-        feedback: 'This adds \(3 \cdot 4\) to \(f(5)\). Going back from 5 to 1, the bound works the other way: \(f(5) - f(1) \le 12\).'
-      - value: '20'
-        feedback: This leaves out the length 4.
+      - value: '51'
+        feedback: 'This adds \(4 \cdot 5\) to \(f(6)\). Going back from 6 to 1, the bound works the other way: \(f(6) - f(1) \le 20\).'
+      - value: '27'
+        feedback: This leaves out the length 5.
     explanation:
     - type: paragraph
       text: |-
-        \(23 - f(1) = 4f'(c) \le 12\), so \(f(1) \ge 11\).
+        \(31 - f(1) = 5f'(c) \le 20\), so \(f(1) \ge 11\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1307,7 +1306,7 @@ items:
       hook: bc._u5_mvt:s32
   - id: bc-u5-mvt-s33
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 120
     tags:
       lo: []
@@ -1340,7 +1339,7 @@ items:
       hook: bc._u5_mvt:s33
   - id: bc-u5-mvt-s34
     rev: 1
-    difficulty: hard
+    difficulty: medium
     est_seconds: 100
     tags:
       lo: []
@@ -1349,7 +1348,7 @@ items:
     stem:
     - type: figure
       src: figures/runners.svg
-      sha256: e50e773bc9c2f292eefa9ce40d12b37fb0a94f9b115efe74c12febfc9e6c2d5f
+      sha256: 31915ac40693eb3f4092cbd102c5bcd371bfd18b4634ec9e7bc4172f68dd014f
       alt: Two position graphs, P solid and Q dashed, that start together and end together.
       long_description: Both graphs run from (0, 0) to (10, 10). The graph of P lies above the graph of Q between the ends. P bends downward and Q bends upward.
       caption: Position (vertical) against time for gliders P (solid) and Q (dashed).
@@ -1723,8 +1722,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(3 + \frac{1}{20} < \sqrt{10} < 3 + \frac{1}{18}\)
-        feedback: 'This drops the square root: \(\frac{1}{2\sqrt{c}}\), not \(\frac{1}{2c}\).'
+          text: \(3 + \frac{1}{7} < \sqrt{10} < 3 + \frac{1}{6}\)
+        feedback: 'This is true, since \(\sqrt{10} \approx 3.162\), but \(c < 16\) gives only \(\frac{1}{2\sqrt{c}} > \frac{1}{8}\). The bound \(\frac{1}{7}\) would need \(c < 12.25\).'
       - id: b
         correct: true
         content:

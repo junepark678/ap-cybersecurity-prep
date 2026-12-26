@@ -367,10 +367,8 @@ items:
     - value: '76'
       feedback: This takes those who come out away from those who go in, which tells how the number inside changes. The sensor counts both, so add them.
     - value: '128'
-      trap: rates-added
       feedback: This counts only the people who go in. The sensor also counts each person who comes out.
     - value: '52'
-      trap: rates-added
       feedback: This counts only the people who come out. The sensor also counts each person who goes in.
     - value: '65'
       trap: rate-for-amount
@@ -491,7 +489,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: Gravel pours into a hopper at \(R(t)\) kilograms per minute, where \(R\) has a continuous derivative. What does \(\int_{1}^{4} R'(t)\,dt = 30\) say?
+    text: Coal is loaded onto a barge at \(R(t)\) kilograms per minute, where \(R\) has a continuous derivative. What does \(\int_{1}^{4} R'(t)\,dt = 30\) say?
   answer:
     kind: choice
     order: shuffle
@@ -500,26 +498,26 @@ items:
       correct: true
       content:
       - type: paragraph
-        text: At \(t = 4\) gravel pours in 30 kilograms per minute faster than at \(t = 1\).
+        text: At \(t = 4\) coal is loaded 30 kilograms per minute faster than at \(t = 1\).
       feedback: The integral of \(R'\) is \(R(4) - R(1)\), the change in the rate of flow.
     - id: b
       correct: false
       trap: rate-for-amount
       content:
       - type: paragraph
-        text: From \(t = 1\) to \(t = 4\), 30 kilograms of gravel pour into the hopper.
+        text: From \(t = 1\) to \(t = 4\), 30 kilograms of coal are loaded onto the barge.
       feedback: That is \(\int_{1}^{4} R(t)\,dt\). Here the integrand is \(R'\), which says how fast the rate changes.
     - id: c
       correct: false
       content:
       - type: paragraph
-        text: Gravel pours in faster and faster all the way from \(t = 1\) to \(t = 4\).
+        text: Coal is loaded faster and faster all the way from \(t = 1\) to \(t = 4\).
       feedback: The integral compares only the two ends. \(R\) can fall for a while and still end 30 higher.
     - id: d
       correct: false
       content:
       - type: paragraph
-        text: At \(t = 4\) gravel pours into the hopper at 30 kilograms per minute.
+        text: At \(t = 4\) coal is loaded onto the barge at 30 kilograms per minute.
       feedback: This reads a change as a value. \(R(4) = R(1) + 30\), and \(R(1)\) is not given.
   explanation:
   - type: paragraph

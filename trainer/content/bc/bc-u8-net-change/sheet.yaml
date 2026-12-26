@@ -120,7 +120,7 @@ more:
 - level: hard
   prompt:
   - type: paragraph
-    text: A drum holds 9 liters at \(t = 0\). Water runs in at \(2t\) liters per minute and out at a constant \(k\) liters per minute. What is the greatest \(k\) for which the drum never runs dry?
+    text: A drum holds 9 liters at \(t = 0\). Water runs in at \(2t\) liters per minute and out at a constant \(k\) liters per minute. What is the least \(k\) for which the drum is empty at some time?
   - type: paragraph
     text: 1. 6
   - type: paragraph
@@ -133,11 +133,11 @@ more:
   - do:
     - type: paragraph
       text: The amount is \(A(t) = 9 + t^{2} - kt\). It changes at \(2t - k\), so it is least at \(t = \frac{k}{2}\).
-    why: '"Never dry" is a statement about the lowest amount, so find when that comes.'
+    why: The drum is empty at some time only if its lowest amount comes down to 0, so find when the lowest amount comes.
   - do:
     - type: paragraph
-      text: 'There \(A = 9 - \frac{k^{2}}{4}\), and this is at least 0 when \(k \le 6\).'
-    why: Choice 2 only keeps the outflow of one minute within the 9 liters. Choice 3 makes \(A(1) = 0\), but the formula then gives \(-12\) at \(t = 3\). Choice 4 sets the time \(\frac{k}{2}\) equal to 9 instead of the amount equal to 0.
+      text: 'There \(A = 9 - \frac{k^{2}}{4}\). This is 0 when \(k = 6\), and above 0 for every smaller \(k\).'
+    why: Choice 2 lets one minute of outflow empty the 9 liters, as if nothing ran in. Choice 3 makes \(A(1) = 0\), but with \(k = 6\) the drum is already empty at \(t = 3\). Choice 4 sets the time \(\frac{k}{2}\) equal to 9 instead of the amount equal to 0.
   answer:
   - type: paragraph
     text: 'Choice 1: 6.'

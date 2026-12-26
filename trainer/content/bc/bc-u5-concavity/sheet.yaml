@@ -86,7 +86,7 @@ more:
   prompt:
   - type: paragraph
     text: |-
-      The function \(f\) is twice differentiable, \(f''\) never changes sign, and \(f(0) = 2\), \(f(1) = 3\), \(f(2) = 6\), \(f(3) = 11\). Which is true?
+      The function \(f\) is twice differentiable, \(f''\) never changes sign, and \(f(0) = 2\), \(f(1) = 3\), \(f(2) = 6\), \(f(3) = 11\). Which must be true?
   - type: paragraph
     text: 1. \(f\) is concave down on \((0, 3)\).
   - type: paragraph

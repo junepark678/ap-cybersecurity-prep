@@ -479,11 +479,11 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: \(y = x^{3}\)
-      feedback: Between 0 and 1 the highest power is the smallest. Its average is \(\frac{1}{4}\).
+        text: \(y = x\sqrt{x}\)
+      feedback: Between 0 and 1, \(x\sqrt{x}\) is less than \(x\). Its average is \(\frac{2}{5}\).
   explanation:
   - type: paragraph
-    text: For \(0 < x < 1\), \(x^{3} < x^{2} < x < \sqrt{x}\), so \(\sqrt{x}\) has the greatest average.
+    text: For \(0 < x < 1\), \(x^{2} < x\sqrt{x} < x < \sqrt{x}\), so \(\sqrt{x}\) has the greatest average.
   origin:
     kind: authored
     author: sonnet-5.6
@@ -575,8 +575,8 @@ items:
       correct: false
       content:
       - type: paragraph
-        text: Half the interval has the value 1 and half the value 4, so the average falls between them.
-      feedback: True, and it says why the average is \(\frac{5}{2}\), not why no \(x\) gives that value. A continuous rise from 1 to 4 would.
+        text: The integral of \(f\) over \([0, 4]\) is 10, and 10 divided by the length 4 is \(\frac{5}{2}\).
+      feedback: True, and it only shows that the average is \(\frac{5}{2}\). It does not say why \(f\) never has that value.
     - id: c
       correct: false
       content:
@@ -715,7 +715,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: The function \(f\) is continuous and has period 4, so \(f(x + 4) = f(x)\) for every \(x\). Also \(\int_{0}^{4} f(x)\,dx = 12\) and \(\int_{0}^{1} f(x)\,dx = 6\). What is the average value of \(f\) on \([0, 9]\)?
+    text: The function \(f\) is continuous and has period 4, so \(f(x + 4) = f(x)\) for every \(x\). Also \(\int_{0}^{4} f(x)\,dx = 12\) and \(\int_{0}^{1} f(x)\,dx = 6\). What is the average value of \(f\) on \([0, 9]\)? Give a fraction or a decimal to three places.
   answer:
     kind: numeric
     accept:

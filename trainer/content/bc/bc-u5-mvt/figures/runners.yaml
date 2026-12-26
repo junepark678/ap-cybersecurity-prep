@@ -2,6 +2,7 @@ schema_version: 1
 id: runners
 kind: function-graph
 title: Two position graphs
+x_title: t
 window:
   x:
   - 0

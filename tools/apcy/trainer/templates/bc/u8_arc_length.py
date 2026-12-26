@@ -765,7 +765,7 @@ CHECKS = {
     ),
     "s12": asked(
         r"For \(x \ge §\), let \(f(x) = \int_{§}^{x} §\,dt\). What is the length of the graph "
-        r"of \(f\) from \(x = §\) to \(x = §\)?",
+        r"of \(f\) from \(x = §\) to \(x = §\)? Give a fraction or a decimal to three places.",
         check=_s12,
     ),
     "s13": asked(
@@ -782,7 +782,8 @@ CHECKS = {
     "s17": asked(
         r"Let \(y = x^{§} + \frac{k}{x}\) for \(x > 0\), where \(k\) is a positive constant. "
         r"For which \(k\) is \(1 + \left(\frac{dy}{dx}\right)^{2}\) the square of a sum of "
-        r"two terms, one in \(x^{2}\) and one in \(\frac{1}{x^{2}}\)?",
+        r"two terms, one in \(x^{2}\) and one in \(\frac{1}{x^{2}}\)? Give a fraction or a "
+        r"decimal to three places.",
         check=_s17,
     ),
 }

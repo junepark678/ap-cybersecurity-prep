@@ -498,7 +498,7 @@ items:
     kind: blind
 - id: bc-u5-optimization-s12
   rev: 1
-  difficulty: medium
+  difficulty: hard
   est_seconds: 130
   tags:
     lo: []
@@ -545,7 +545,7 @@ items:
     src: figures/cost.svg
     sha256: d7df163557ac99e4ea34ca2b23db27dd55be668d39a9f53e01fdec21af1f3c40
     alt: A rising total cost curve with four marked points.
-    long_description: The curve starts at (0, 0) and rises, flattening near x = 4 and then steepening. The marked points are at x = 2, 4, 6 and 8. A line from the origin touches the curve at x = 6.
+    long_description: The curve starts at (0, 0) and rises, flattening near x = 4 and then steepening. The marked points are (2, 2.3), (4, 2.7), (6, 3) and (8, 5.3).
     caption: Total cost C(x) against the number of items x.
   - type: paragraph
     text: The graph shows the total cost \(C(x)\) of making \(x\) items. The cost per item is the total cost divided by the number of items. At which marked point is the cost per item least?
@@ -617,7 +617,7 @@ items:
       feedback: This is the best distance from \(P\), in km. The question asks for the cost.
   explanation:
   - type: paragraph
-    text: Landing \(x\) km from \(P\) costs \(5\sqrt{x^{2} + 1} + 4(4 - x)\). The derivative is 0 when \(5x = 4\sqrt{x^{2} + 1}\), so \(x = \frac{4}{3}\), and the cost is \(\frac{25}{3} + \frac{32}{3} = 19\).
+    text: Landing \(x\) km from \(P\) costs \(5\sqrt{x^{2} + 1} + 4(4 - x)\). The derivative is 0 when \(5x = 4\sqrt{x^{2} + 1}\), so \(x = \frac{4}{3}\), and the cost is \(\frac{25}{3} + \frac{32}{3} = 19\). The ends cost more, 21 at \(x = 0\) and \(5\sqrt{17} \approx 20.6\) at \(x = 4\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -667,7 +667,7 @@ items:
       feedback: This is the triangle of the tangent at \(x = 0\). The area grows from there.
   explanation:
   - type: paragraph
-    text: The tangent at \(x = a\) meets the axes at \(1 + a\) and \((1 + a)e^{-a}\). The area \(\frac{(1 + a)^{2}e^{-a}}{2}\) has derivative \(\frac{(1 + a)(1 - a)e^{-a}}{2}\), so it is greatest at \(a = 1\), where it is \(\frac{2}{e}\).
+    text: The tangent at \(x = a\) meets the axes at \(1 + a\) and \((1 + a)e^{-a}\). The area \(\frac{(1 + a)^{2}e^{-a}}{2}\) has derivative \(\frac{(1 + a)(1 - a)e^{-a}}{2}\), positive for \(a < 1\) and negative for \(a > 1\). So it is greatest at \(a = 1\), where it is \(\frac{2}{e}\).
   origin:
     kind: authored
     author: sonnet-5.6
@@ -717,7 +717,7 @@ items:
   explanation:
   - type: paragraph
     text: |-
-      \(V = \pi\left(3 - \frac{h^{2}}{4}\right)h\) has \(V' = \pi\left(3 - \frac{3h^{2}}{4}\right) = 0\) at \(h = 2\). Then \(V = \pi \cdot 2 \cdot 2 = 4\pi\).
+      \(V = \pi\left(3 - \frac{h^{2}}{4}\right)h\) has \(V' = \pi\left(3 - \frac{3h^{2}}{4}\right)\), positive for \(h < 2\) and negative for \(h > 2\). So \(V\) is greatest at \(h = 2\), where \(V = \pi \cdot 2 \cdot 2 = 4\pi\).
   origin:
     kind: authored
     author: sonnet-5.6

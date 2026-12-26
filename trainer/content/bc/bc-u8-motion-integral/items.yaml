@@ -534,7 +534,6 @@ items:
     options:
     - id: a
       correct: false
-      trap: turn-missed
       content:
       - type: paragraph
         text: Its velocity is first positive and later negative, so it turns and comes back to where it started.
@@ -548,7 +547,6 @@ items:
       feedback: A particle can travel far without coming nearer its start. What matters is where it is.
     - id: c
       correct: false
-      trap: average-confused
       content:
       - type: paragraph
         text: Its average velocity from 0 to 5 is negative, so at some time it must have crossed back over 0.
@@ -643,7 +641,6 @@ items:
       feedback: True, and gaining is not passing. A has to gain more than 10.
     - id: d
       correct: false
-      trap: average-confused
       content:
       - type: paragraph
         text: At \(t = 5\) the velocity of A is 4, and \(4 \cdot 5 = 20\), which is more than 10.
@@ -666,7 +663,7 @@ items:
   passage: null
   stem:
   - type: paragraph
-    text: A particle moves along the \(x\)-axis with velocity \(v(t) = t^{2} - 4t + k\), where \(k\) is a constant. At \(t = 3\) it is back where it was at \(t = 0\). What total distance does it travel from \(t = 0\) to \(t = 3\)?
+    text: A particle moves along the \(x\)-axis with velocity \(v(t) = t^{2} - 4t + k\), where \(k\) is a constant. At \(t = 3\) it is back where it was at \(t = 0\). What total distance does it travel from \(t = 0\) to \(t = 3\)? Give a fraction or a decimal to three places.
   answer:
     kind: numeric
     accept:

@@ -455,7 +455,7 @@ items:
     kind: blind
 - id: bc-u5-implicit-behavior-s11
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 90
   tags:
     lo: []
@@ -651,7 +651,7 @@ items:
     kind: blind
 - id: bc-u5-implicit-behavior-s15
   rev: 1
-  difficulty: hard
+  difficulty: medium
   est_seconds: 140
   tags:
     lo: []
