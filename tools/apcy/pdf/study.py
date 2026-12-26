@@ -17,7 +17,7 @@ from markdown_it.rules_inline import StateInline, backtick
 from markdown_it.tree import SyntaxTreeNode as Node
 
 from apcy.drill_bank import SHEETS
-from apcy.drills import collection
+from apcy.drills import collection_paths
 from apcy.framework_constants import TOPICS_PER_UNIT
 from apcy.mathtex import MathProblem, scan_math_span
 from apcy.pdf.blocks import Document, Record, svg_graphic, text
@@ -183,7 +183,7 @@ def inventory(
         # comparison after cleanup rejects any source we cannot map to a booklet.
         if re.fullmatch(r"[a-z0-9-]+", source.stem) and source.stem not in books:
             books[source.stem] = (source.relative_to(root),)
-    for page in collection():
+    for page in collection_paths():
         if not page.stem.endswith("-answers"):
             sheet = Path("drills/generated") / page
             books[f"{page.parent.name}-{page.stem}"] = (
