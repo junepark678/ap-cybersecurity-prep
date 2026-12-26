@@ -19,6 +19,50 @@
   "bc-u7-logistic-s05": {
    "hash": "85823f997f6049e53e070cd35ea4f2350afa6d448aa35e1ffcaec6be3417a2e5",
    "rev": 1
+  },
+  "bc-u7-logistic-s06": {
+   "hash": "e4a077506ca7159e0606e7fc50b322caae5c9bd4ce9ee77b7d625e12aeb2ecdf",
+   "rev": 1
+  },
+  "bc-u7-logistic-s07": {
+   "hash": "7397577cb7ba2b059a94c12315de7204f2574aaa3270f8b68bf6aafc0720e3e1",
+   "rev": 1
+  },
+  "bc-u7-logistic-s08": {
+   "hash": "68d5ada94d2dc09b98f6f5a8456a40a439e793e32107c0c9683419784d1d6435",
+   "rev": 1
+  },
+  "bc-u7-logistic-s09": {
+   "hash": "6cdc9d0e26c85dd6e66128c19618271de6cc68ab8908947be460fdc32528fe18",
+   "rev": 1
+  },
+  "bc-u7-logistic-s10": {
+   "hash": "d6271deb8b624e3f323dccf8f1547b09a5192a13dc5aa69c0582afe9310f06e6",
+   "rev": 1
+  },
+  "bc-u7-logistic-s11": {
+   "hash": "593b236c18f29cef59497658c3394a6d90614ed1dc5c4a7bc80914efc4cdda17",
+   "rev": 1
+  },
+  "bc-u7-logistic-s12": {
+   "hash": "58630da1165c5a379906014b00993381f07298165ae2fbcd96bc1bf468a8c3db",
+   "rev": 1
+  },
+  "bc-u7-logistic-s13": {
+   "hash": "00265fdc03bd1fd200e870384e686755647364c9d5a7e3cbbfe73e818764e1ef",
+   "rev": 1
+  },
+  "bc-u7-logistic-s14": {
+   "hash": "0733617b8c3f380cf2239625625539cea04d156b42297de4aa3c89109b3afb85",
+   "rev": 1
+  },
+  "bc-u7-logistic-s15": {
+   "hash": "b88d3ab0ea759860675ef8353dec2f5d5bcd2a9ab9601fb55324c743475180a2",
+   "rev": 1
+  },
+  "bc-u7-logistic-s16": {
+   "hash": "b16a8dc171552a3d01bd0dd3f02b511e75427169399aae5ef15c5cf7f7885c1d",
+   "rev": 1
   }
  },
  "schema_version": 1,
