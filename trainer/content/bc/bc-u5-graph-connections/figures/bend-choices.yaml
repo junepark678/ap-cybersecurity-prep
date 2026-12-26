@@ -1,0 +1,18 @@
+schema_version: 1
+id: bend-choices
+kind: option-graphs
+title: Four candidate graphs
+window:
+  x:
+  - 0
+  - 7
+  y:
+  - -1
+  - 8
+grid:
+  step: 1
+graphs:
+  A: 1.05*x+2.25/pi*cos(pi*(x-0.5)/3)-0.62
+  B: 1.05*x-2.25/pi*cos(pi*(x-0.5)/3)+0.62
+  C: 1.05+0.75*sin(pi*(x-0.5)/3)
+  D: 8.4/(1+exp(-(x-2)/1.2))+0.05*x-1.58
