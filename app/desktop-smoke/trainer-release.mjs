@@ -456,14 +456,14 @@ export function releaseSteps(ctx) {
       const after = phoneState();
       note('phone: lines new right after the first start', kept('phone', before, after));
       // Where the new build opens with a question by itself, the same question is looked for; then the way by Start.
-      const nextUp = await onScreen(NAMES.nextUp);
-      // An update may reword a question, so it is known again by its set, its item and its number. What reads differently is listed.
-      const reworded = list => before.words.filter(line => line.length > 30 && !list.includes(line));
-      const numbered = list => list.find(line => /^Question \d/.test(line));
-      note('phone: opens', nextUp ? 'with Next up' : 'on Start');
-      if (nextUp) {
+      // The switch and its words have the same name; only the switch can be checked.
+      const named = (await ctx.device.screen()).filter(node => node.app === PACKAGE && NAMES.nextUp.test(node.words));
+      const on = named.find(node => node.checked);
+      note('phone: opens', on ? 'with Next up on' : named.length ? 'on Start, with a Next up switch that is off' : 'on Start');
+      if (on) {
         note('phone: lines of the waiting question not on the first screen', reworded(opened));
-        if (nextUp.checked) { ctx.device.touch(nextUp); await sleep(1500); }
+        ctx.device.touch(on);
+        await sleep(1500);
       }
       if (!await onScreen(NAMES.dontKnow)) await tapping(NAMES.resume);
       await ctx.device.find(NAMES.dontKnow);
