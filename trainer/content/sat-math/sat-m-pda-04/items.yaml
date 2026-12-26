@@ -342,7 +342,7 @@ items:
         content:
         - type: paragraph
           text: By the sixth day of use, a bar has lost about 20 grams.
-        feedback: This counts the loss from 90, the first point. The line starts at 100 and is at 70 on day 6.
+        feedback: The line starts at 100 and is at 70 on day 6, a loss of 30. The 20 comes from the point at 6 days, which is at 80, or from counting down from the first point, 90.
     explanation:
     - type: paragraph
       text: The line starts at 100 grams and falls 5 grams a day, so a bar that had not been used was about 100 grams.
@@ -1099,9 +1099,9 @@ items:
     stem:
     - type: figure
       src: figures/radioactive.svg
-      sha256: 298bdb62347a58b884134d611696a2eaa8530a15221c9868f198afe50f089392
+      sha256: 5e1096591f23d108733822f9446e9fc34c249de39ef62db4db7741bee9b56e6c
       alt: A curve that starts on the vertical axis and falls toward the horizontal axis.
-      long_description: 'Horizontal axis: time in days. Vertical axis: mass in grams. The horizontal axis runs from 0 to 5 and the vertical axis from 0 to 10. A curve starts at (0, 9), passes through (1, 6) and (2, 4), and keeps falling above the horizontal axis.'
+      long_description: 'Horizontal axis: time in days. Vertical axis: mass in grams. The horizontal axis runs from 0 to 8 and the vertical axis from 0 to 10. A curve starts at (0, 9), passes through (1, 6) and (2, 4), and keeps falling above the horizontal axis.'
       caption: The mass y, in grams, of a radioactive sample x days after it is first weighed.
     - type: paragraph
       text: The mass is multiplied by the same number \(b\) each day. What is the value of \(b\)?

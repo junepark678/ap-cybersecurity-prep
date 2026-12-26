@@ -290,7 +290,6 @@ items:
         content:
         - type: paragraph
           text: 1,000
-        trap: wrong-factor
         feedback: This takes 40%. The percent here is 0.4, less than one.
       - id: c
         correct: false
@@ -484,7 +483,6 @@ items:
         content:
         - type: paragraph
           text: 6.4% of 25
-        trap: wrong-factor
         feedback: 6.4% is a tenth of 64%, so this is 1.6.
     explanation:
     - type: paragraph
@@ -806,7 +804,6 @@ items:
       unit: null
       near:
       - value: '40'
-        trap: wrong-base
         feedback: 'This compares the sides: 4 is 40% of 10. Compare the areas, 36 and 100.'
       - value: '36'
         feedback: This is the percent inside the small square.
@@ -977,7 +974,6 @@ items:
         content:
         - type: paragraph
           text: 30%
-        trap: wrong-base
         feedback: This is the growth of a side. The area grows in two directions.
       - id: c
         correct: false

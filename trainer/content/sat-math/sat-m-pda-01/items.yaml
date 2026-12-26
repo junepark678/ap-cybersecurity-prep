@@ -475,7 +475,6 @@ items:
         content:
         - type: paragraph
           text: 31 kilometers per hour
-        trap: one-unit
         feedback: '31 is a larger number than 9, but the units differ: 9 meters per second is 32.4 kilometers per hour.'
       - id: c
         correct: false
@@ -1018,7 +1017,6 @@ items:
       - value: '1750'
         feedback: This averages the two densities. The second area is more than twice as large as the first, so it counts more.
       - value: '3500'
-        trap: added-difference
         feedback: This adds the two densities. Add the residents and add the areas, then divide.
       - value: '25000'
         feedback: This is the number of residents. Divide it by the whole area.
@@ -1236,8 +1234,8 @@ items:
       hook: sat_math._w_pda_01:s28
   - id: sat-m-pda-01-s29
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 80
     tags:
       lo: []
       code: null

@@ -36,13 +36,13 @@ more:
   - type: paragraph
     text: Cards numbered 1 to 30 are shuffled, and one is drawn. What is the probability that its number is a multiple of 5?
   - type: paragraph
-    text: 1. 5/30
+    text: 1. 1/6
   - type: paragraph
     text: 2. 1/5
   - type: paragraph
-    text: 3. 1/6
+    text: 3. 1/30
   - type: paragraph
-    text: 4. 5/25
+    text: 4. 4/5
   steps:
   - do:
     - type: paragraph
@@ -54,12 +54,16 @@ more:
     why: Divide by all the cards.
   - do:
     - type: paragraph
-      text: Rule out 5/30 and 5/25. The first counts five multiples, and the second leaves them out of the total.
-    why: 30 is a multiple too, and all 30 cards can be drawn.
+      text: Rule out 1/6. It counts five multiples and stops at 25.
+    why: 30 is a multiple of 5 too.
   - do:
     - type: paragraph
-      text: Rule out 1/6. It divides 5 by 30.
-    why: There are six multiples, not five.
+      text: Rule out 1/30. It is the chance of one given card.
+    why: Six cards fit, not one.
+  - do:
+    - type: paragraph
+      text: Rule out 4/5. It is the chance that the number is not a multiple of 5.
+    why: Read which part is asked.
   answer:
   - type: paragraph
     text: 1/5, choice 2.
@@ -86,7 +90,7 @@ more:
     why: New board games over board games.
   - do:
     - type: paragraph
-      text: Rule out 1/10. It divides by all 90 books.
+      text: Rule out 1/10. It divides by all 90 games.
     why: Not every game can be picked.
   - do:
     - type: paragraph

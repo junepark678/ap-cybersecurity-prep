@@ -1683,7 +1683,7 @@ def _factor_read(q) -> Fraction:
     x0, y0, x1, y1, x2, y2 = says(
         q,
         _axes("time in days", "mass in grams")
-        + "The horizontal axis runs from 0 to 5 and the vertical axis from 0 to 10. A curve "
+        + "The horizontal axis runs from 0 to 8 and the vertical axis from 0 to 10. A curve "
         "starts at (#, #), passes through (#, #) and (#, #), and keeps falling above the "
         "horizontal axis.",
         "The mass is multiplied by the same number \\(b\\) each day. What is the value of \\(b\\)?",

@@ -147,7 +147,7 @@ def _s17(q):
 def _s18(q):
     n = says(
         q,
-        "A number from # to # is chosen at random, and it turns out to be even.",
+        "A whole number from # to # is chosen at random, and it turns out to be even.",
         "What is the probability that it is a multiple of #?",
     )
     low, high, kind = n
@@ -286,8 +286,9 @@ def _s29(q):
     n = says(
         q,
         "Group | Passed | Did not pass / P | # | # / Q | k | #",
-        "For these people, the probability that a member of group P passed is half the "
-        "probability that a person who passed is in group P. What is the value of \\(k\\)?",
+        "One member of group P is chosen at random, and one of all the people who passed is "
+        "chosen at random. The probability that the member of group P passed is half the "
+        "probability that the person who passed is in group P. What is the value of \\(k\\)?",
     )
     passed, failed, _ = n[0], n[1], n[2]
     member = passed / (passed + failed)

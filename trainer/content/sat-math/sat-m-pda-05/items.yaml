@@ -410,7 +410,6 @@ items:
       unit: null
       near:
       - value: '174'
-        trap: wrong-part
         feedback: This adds the 160 extra spins to 14. The share of blue stays the same, not the number of other colors.
       - value: '35'
         feedback: This is the percent of spins that stop on blue. Take that percent of 200.
@@ -488,7 +487,7 @@ items:
     stem:
     - type: figure
       src: figures/tiles.svg
-      sha256: 117bcfee125aff5b96b7c68658c886d03ec16b8fde47d09f9a3879031488e057
+      sha256: a89f5ef8d03d307b7c28c39ec06bf46f6dcb1d57e6c60a3bc0404150d2b7ce94
       alt: Bar graph of the numbers of blue, green and red tiles in a bag.
       long_description: 'Horizontal axis: Color. Vertical axis: Number of tiles. Tiles by color: Blue: 6; Green: 9; Red: 5.'
     - type: paragraph
@@ -648,7 +647,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A number from 1 to 50 is chosen at random, and it turns out to be even.
+      text: A whole number from 1 to 50 is chosen at random, and it turns out to be even.
     - type: paragraph
       text: What is the probability that it is a multiple of 4?
     answer:
@@ -989,8 +988,8 @@ items:
       hook: sat_math._w_pda_05:s25
   - id: sat-m-pda-05-s26
     rev: 1
-    difficulty: hard
-    est_seconds: 90
+    difficulty: medium
+    est_seconds: 80
     tags:
       lo: []
       code: null
@@ -1094,7 +1093,7 @@ items:
     stem:
     - type: figure
       src: figures/tea.svg
-      sha256: f3a34d3cda38fbb87e528b8db7cbbfe1ea7bd6cf624bcff0c4e01e137169832c
+      sha256: a131e0f9fe68dc4b3f3e602603c8061fc027fb1aee71ae3b358e623b398b8748
       alt: Bar graph of the percent of the people asked in two towns who prefer tea.
       long_description: 'Horizontal axis: Town. Vertical axis: Percent who prefer tea. Percent by town: East: 60; West: 30.'
     - type: paragraph
@@ -1150,7 +1149,7 @@ items:
         - k
         - '9'
     - type: paragraph
-      text: For these people, the probability that a member of group P passed is half the probability that a person who passed is in group P. What is the value of \(k\)?
+      text: One member of group P is chosen at random, and one of all the people who passed is chosen at random. The probability that the member of group P passed is half the probability that the person who passed is in group P. What is the value of \(k\)?
     answer:
       kind: numeric
       accept:

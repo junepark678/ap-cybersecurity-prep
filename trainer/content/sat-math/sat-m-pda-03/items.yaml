@@ -213,7 +213,6 @@ items:
       - value: 5/6
         feedback: This counts the seedlings with exactly 4 leaves as well. More than 4 means 5 or 6.
       - value: '11'
-        trap: wrong-count
         feedback: This is the number of seedlings. The question asks for the fraction of all 24.
       - value: 11/18
         trap: count-or-value
@@ -346,7 +345,6 @@ items:
         trap: center-mixed
         feedback: This is the mean of the six times. The median is the middle of the times in order.
       - value: '40'
-        trap: center-mixed
         feedback: This is the range, the longest time less the shortest.
     explanation:
     - type: paragraph
@@ -502,7 +500,6 @@ items:
       - value: '14'
         feedback: This adds 2 to 12. All three numbers must average 12, so the new one brings 2 for each of them, 6 above 10.
       - value: '2'
-        trap: center-mixed
         feedback: This is the rise in the mean.
       - value: '26'
         trap: wrong-count
@@ -625,14 +622,12 @@ items:
         content:
         - type: paragraph
           text: '25'
-        trap: center-mixed
         feedback: 25 makes the range greater, but the median becomes 16.5.
       - id: c
         correct: false
         content:
         - type: paragraph
           text: '19'
-        trap: not-sorted
         feedback: 19 is inside the list's range, and the median becomes 16.5.
       - id: d
         correct: false
@@ -816,7 +811,6 @@ items:
       unit: null
       near:
       - value: '3'
-        trap: center-mixed
         feedback: This counts April, whose rainfall equals the mean. Greater than the mean leaves it out.
       - value: '50'
         feedback: This is the mean itself. Count the months above it.
@@ -847,40 +841,36 @@ items:
       - Evening shifts
       rows:
       - - '0'
-        - '2'
-        - '5'
+        - '1'
+        - '7'
       - - '1'
+        - '2'
         - '3'
-        - '4'
       - - '2'
-        - '6'
-        - '3'
-      - - '3'
         - '4'
+        - '2'
+      - - '3'
+        - '8'
         - '1'
     - type: paragraph
       text: The table shows the number of errors found in each of 28 shifts. What is the median number of errors for all 28 shifts together?
     answer:
       kind: numeric
       accept:
-      - '1.5'
-      - 3/2
+      - '2'
       tolerance: null
       entry: sat
       unit: null
       near:
-      - value: '2'
-        trap: count-or-value
+      - value: '1.5'
+        feedback: This is the middle of the error numbers 0 to 3, and also halfway between the two shifts' medians, 3 and 0. Add the two columns and count to the middle of all 28 shifts.
+      - value: '3'
         feedback: This is the median of the morning shifts only.
-      - value: '1'
-        trap: count-or-value
+      - value: '0'
         feedback: This is the median of the evening shifts only.
-      - value: '7'
-        trap: count-or-value
-        feedback: This is a middle of the counts in the table. The median is a number of errors.
     explanation:
     - type: paragraph
-      text: Together there are 7, 7, 9 and 5 shifts with 0 to 3 errors. The 14th is 1 and the 15th is 2, so the median is 1.5.
+      text: Together there are 8, 5, 6 and 9 shifts with 0 to 3 errors. In order, the 14th and the 15th shift both have 2 errors, so the median is 2.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -951,7 +941,6 @@ items:
         trap: wrong-count
         feedback: This divides the 120 missing points by 90. A new player also counts in the number of players.
       - value: '8'
-        trap: center-mixed
         feedback: 8 is the rise in the mean that is wanted, not a number of players.
     explanation:
     - type: paragraph
@@ -1041,7 +1030,6 @@ items:
       - value: '6'
         feedback: This is the value of a.
       - value: '75'
-        trap: center-mixed
         feedback: This is the total number of pets.
     explanation:
     - type: paragraph
@@ -1170,7 +1158,6 @@ items:
       unit: null
       near:
       - value: '5'
-        trap: center-mixed
         feedback: This is the difference of the two means of 9. Find the two scores that were left out.
       - value: '43'
         feedback: This is the lowest score. Take it from the highest.
@@ -1222,15 +1209,13 @@ items:
         content:
         - type: paragraph
           text: Equal to 20, the smaller median
-        trap: center-mixed
         feedback: This can happen, but the values above the medians can push it higher.
       - id: d
         correct: false
         content:
         - type: paragraph
           text: Possibly less than 20
-        trap: center-mixed
-        feedback: Ten values would have to be below 20, but each set holds too few small values for that.
+        feedback: Nine of the 18 values would have to be below 20, but each set has at most four values below 20.
     explanation:
     - type: paragraph
       text: Each set has at least 5 values at or below its median and 5 at or above. So the combined middle cannot fall outside 20 to 30.
@@ -1262,7 +1247,6 @@ items:
       unit: null
       near:
       - value: '8'
-        trap: center-mixed
         feedback: This divides 40 by the rise of 5. The 40 first has to fill the old mean of 15.
       - value: '5'
         trap: wrong-count

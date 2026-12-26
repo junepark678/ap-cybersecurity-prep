@@ -101,7 +101,7 @@ more:
   steps:
   - do:
     - type: paragraph
-      text: In one second the swimmer covers 50 ÷ 40 = 1.25 meters.
+      text: In one second the box moves 50 ÷ 40 = 1.25 meters.
     why: Start from the amount for one.
   - do:
     - type: paragraph
