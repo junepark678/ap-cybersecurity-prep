@@ -866,8 +866,11 @@ def _s06(q) -> str:
     if not all(float(x) > int(start) for x in header):
         raise ValueError("the table is not one-sided about its point")
     values = [float(x) for x in read_table(rows)[1][1:]]
-    return option(q, rf"Only the right-hand limit, .*as about {round(values[-1])}: no entry lies to "
-                  rf"the left of {start}\.")
+    return option(
+        q,
+        rf"Only the right-hand limit, .*as about {round(values[-1])}: no entry lies to "
+        rf"the left of {start}\.",
+    )
 
 
 def _s08(q) -> str:

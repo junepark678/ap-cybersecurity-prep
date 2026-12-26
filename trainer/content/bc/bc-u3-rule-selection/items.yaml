@@ -195,3 +195,451 @@ items:
         tex: 'h''(x) = 3\left(f(x)g(x)\right)^{2}\left(f''(x)g(x) + f(x)g''(x)\right)'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: bc-u3-rule-selection-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which rewriting lets \(\frac{x^{3} + 2}{x}\) be differentiated with the power rule alone?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: rule-shape
+        content:
+        - type: paragraph
+          text: \(x^{3} + 2x^{-1}\)
+        feedback: The first term must be divided too.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x^{2} + 2x^{-1}\)
+        feedback: Divide each term by \(x\).
+      - id: c
+        correct: false
+        trap: composite-or-product
+        content:
+        - type: paragraph
+          text: \((x^{3} + 2) x^{-1}\)
+        feedback: That is still a product.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x^{2} + 2\)
+        feedback: The 2 is divided by \(x\) as well.
+    explanation:
+    - type: paragraph
+      text: Termwise division gives two powers.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_rule_selection:s06
+  - id: bc-u3-rule-selection-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Why does \(\frac{f(x)}{5}\) need no quotient rule?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: It is the constant \(\frac{1}{5}\) times \(f(x)\).
+        feedback: A constant multiple passes through the derivative.
+      - id: b
+        correct: false
+        trap: rule-shape
+        content:
+        - type: paragraph
+          text: The quotient rule does not apply to functions over numbers.
+        feedback: It applies, but is not needed.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The derivative of 5 is 5.
+        feedback: It is 0.
+      - id: d
+        correct: false
+        trap: composite-or-product
+        content:
+        - type: paragraph
+          text: \(f\) has no derivative in the bottom.
+        feedback: That is not the reason.
+    explanation:
+    - type: paragraph
+      text: The bottom does not depend on \(x\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-rule-selection-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which two functions have the same derivative for \(x > 0\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: rule-shape
+        content:
+        - type: paragraph
+          text: \(\ln(x^{5})\) and \(\ln x\)
+        feedback: \(\ln(x^{5}) = 5 \ln x\).
+      - id: b
+        correct: false
+        trap: inner-rule-first
+        content:
+        - type: paragraph
+          text: \(e^{5x}\) and \(e^{x}\)
+        feedback: The first has a factor 5.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x^{5}\) and \(5x\)
+        feedback: The derivatives are \(5x^{4}\) and 5.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\ln(5x)\) and \(\ln x\)
+        feedback: \(\ln(5x) = \ln 5 + \ln x\).
+    explanation:
+    - type: paragraph
+      text: Adding a constant does not change the derivative.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-rule-selection-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(f(x) = \ln(x e^{x})\). What is \(f'(2)\)?
+    answer:
+      kind: numeric
+      accept:
+      - 3/2
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 1/2
+        feedback: \(\ln(x e^{x}) = \ln x + x\), and the \(x\) counts.
+        trap: skipped-second-rule
+      - value: '1'
+        feedback: Both terms have a derivative.
+        trap: skipped-second-rule
+    explanation:
+    - type: paragraph
+      text: \(f(x) = \ln x + x\), so \(f'(x) = \frac{1}{x} + 1\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_rule_selection:s09
+  - id: bc-u3-rule-selection-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(\frac{1}{x^{2} + 1}\) is differentiated by one student with the chain rule and by another with the quotient rule. What is true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: composite-or-product
+        content:
+        - type: paragraph
+          text: Only the chain rule applies.
+        feedback: A quotient with top 1 is allowed.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: Both rules apply and give the same derivative.
+        feedback: \((x^{2} + 1)^{-1}\) is a composite and a quotient.
+      - id: c
+        correct: false
+        trap: composite-or-product
+        content:
+        - type: paragraph
+          text: Only the quotient rule applies.
+        feedback: It is also a composite.
+      - id: d
+        correct: false
+        trap: rule-shape
+        content:
+        - type: paragraph
+          text: Both apply but the results differ by a sign.
+        feedback: Both give \(-\frac{2x}{(x^{2} + 1)^{2}}\).
+    explanation:
+    - type: paragraph
+      text: A rule is a route, not the answer.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-rule-selection-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graphs of \(f\) and \(g\) are shown.
+    - type: figure
+      src: figures/atom.svg
+      sha256: e3dee98c2d8c1421b08d3cd5b5d7963537cd43d9a2641e94c0a8938e2820ec71
+      alt: Graphs of f and g made of straight segments.
+      long_description: 'The graph of f is made of straight segments: from (0, 3) to (4, 3), closed at its left end and closed at its right end. The graph of g is made of straight segments: from (0, 0) to (2, 2), closed at its left end; from (2, 2) to (4, 0), closed at its right end.'
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: At \(x = 1\), which of \((f + g)'\), \((f g)'\) and \((f(g))'\) is zero?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: Only \((f(g))'\)
+        feedback: \(f' = 0\) everywhere, so \(f'(g(1)) g'(1) = 0\).
+      - id: b
+        correct: false
+        trap: rule-shape
+        content:
+        - type: paragraph
+          text: Only \((f + g)'\)
+        feedback: It is \(0 + 1\).
+      - id: c
+        correct: false
+        trap: skipped-second-rule
+        content:
+        - type: paragraph
+          text: Only \((f g)'\)
+        feedback: It is \(0 \cdot g + f g' = 3\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: None of them
+        feedback: The composite has slope 0.
+    explanation:
+    - type: paragraph
+      text: Put the heights and slopes of the graphs into each rule.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_rule_selection:s11
+  - id: bc-u3-rule-selection-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: What is the derivative of \(\arcsin(\sin x)\) at \(x = 2\)?
+    answer:
+      kind: numeric
+      accept:
+      - '-1'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '1'
+        feedback: \(\arcsin(\sin x) = x\) only for \(x\) between \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\).
+        trap: rule-shape
+    explanation:
+    - type: paragraph
+      text: The chain rule gives \(\frac{\cos x}{\sqrt{1 - \sin^{2} x}} = \frac{\cos x}{\lvert \cos x \rvert}\), which is \(-1\) at 2.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_rule_selection:s12
+  - id: bc-u3-rule-selection-s13
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(h(x) = \frac{f(x)}{f(x)^{2}}\) where \(f \neq 0\).
+    - type: table
+      columns:
+      - \(x\)
+      - \(f(x)\)
+      - \(f'(x)\)
+      rows:
+      - - '1'
+        - '2'
+        - '6'
+    - type: paragraph
+      text: What is \(h'(1)\)?
+    answer:
+      kind: numeric
+      accept:
+      - -3/2
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 3/2
+        feedback: The reciprocal has a minus sign in its derivative.
+        trap: rule-shape
+      - value: 1/12
+        feedback: This divides \(f'\) by \((f^{2})'\).
+        trap: rule-shape
+    explanation:
+    - type: paragraph
+      text: \(h = \frac{1}{f}\), so \(h' = -\frac{f'}{f^{2}} = -\frac{6}{4}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-rule-selection-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(h(x) = (\sin^{2} x + \cos^{2} x)^{10} x^{3}\). What is \(h'(2)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '12'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '120'
+        feedback: The first factor is the constant 1, so it has no derivative.
+        trap: rule-shape
+      - value: '8'
+        feedback: That is \(x^{3}\), not its derivative.
+        trap: skipped-second-rule
+    explanation:
+    - type: paragraph
+      text: \(h(x) = x^{3}\), so \(h'(2) = 3 \cdot 4\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_rule_selection:s14
+  - id: bc-u3-rule-selection-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Functions \(f\) and \(g\) have \(f' = g\) and \(g' = f\). What is the derivative of \(f(x)^{2} - g(x)^{2}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(0\)
+        feedback: \(2 f g - 2 g f = 0\).
+      - id: b
+        correct: false
+        trap: inner-rule-first
+        content:
+        - type: paragraph
+          text: \(2 f(x) - 2 g(x)\)
+        feedback: The chain rule needs the inner derivatives.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(4 f(x) g(x)\)
+        feedback: The second term is subtracted.
+      - id: d
+        correct: false
+        trap: inner-rule-first
+        content:
+        - type: paragraph
+          text: \(2 g(x) - 2 f(x)\)
+        feedback: The outer factor is \(2f\), and \(f' = g\).
+    explanation:
+    - type: paragraph
+      text: \((f^{2} - g^{2})' = 2 f f' - 2 g g'\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind

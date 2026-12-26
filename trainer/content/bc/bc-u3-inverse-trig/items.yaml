@@ -166,3 +166,498 @@ items:
         tex: '\frac{dy}{dx} = \frac{1}{\left(1 + x^{2}\right)\arctan x}, \quad \frac{1}{2 \cdot \frac{\pi}{4}} = \frac{2}{\pi}'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc._u3_inverse_trig:s05'}
+  - id: bc-u3-inverse-trig-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: In finding the derivative of \(\arcsin x\), one writes \(\sin y = x\) and \(\cos y \cdot y' = 1\). Why may \(\cos y\) be replaced by \(+\sqrt{1 - x^{2}}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: A square root is always positive, so \(\cos y\) is too.
+        feedback: \(\cos^{2} y = 1 - x^{2}\) allows both signs.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(y\) lies between \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\), where the cosine is not negative.
+        feedback: The range of \(\arcsin\) picks the sign.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x\) is positive.
+        feedback: \(x\) may be negative.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(y'\) is defined to be positive.
+        feedback: It is found, not defined.
+    explanation:
+    - type: paragraph
+      text: The sign comes from the range of the inverse function.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-trig-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(f(x) = \arcsin(x - 2)\). What is \(f'(2)\)?
+    answer:
+      kind: numeric
+      accept:
+      - '1'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '0'
+        feedback: \(\arcsin 0 = 0\) is the value, not the slope.
+        trap: wrong-rule
+    explanation:
+    - type: paragraph
+      text: \(f'(x) = \frac{1}{\sqrt{1 - (x - 2)^{2}}}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse_trig:s07
+  - id: bc-u3-inverse-trig-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which function has a negative derivative at every point of \(-1 < x < 1\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: \(\arcsin x\)
+        feedback: Its derivative is positive.
+      - id: b
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: \(\arctan x\)
+        feedback: Its derivative is positive.
+      - id: c
+        correct: false
+        trap: no-inner-derivative
+        content:
+        - type: paragraph
+          text: \(\arccos(-x)\)
+        feedback: The inner derivative \(-1\) turns the sign.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\arccos x\)
+        feedback: Its derivative is \(-\frac{1}{\sqrt{1 - x^{2}}}\).
+    explanation:
+    - type: paragraph
+      text: Take the sign of the rule and of the inner derivative.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-trig-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(y = \arctan x\) is shown.
+    - type: figure
+      src: figures/atan.svg
+      sha256: 4cd2ca58f3f44f24d88de27c4ab3d6dd85963d5b478a45ee07c30fb6634d7945
+      alt: S-shaped rising graph of the arctangent.
+      long_description: The graph rises from about (−6, −1.41) through (0, 0) to about (6, 1.41), steepest in the middle.
+      caption: The graph of y.
+    - type: paragraph
+      text: Which statement about its slopes is true?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: The slope is 0 far to the right.
+        feedback: It only approaches 0.
+      - id: b
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: The greatest slope is \(\frac{\pi}{2}\).
+        feedback: That is the limit of the height.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: The greatest slope is 1, at \(x = 0\), and no slope is 0.
+        feedback: The slope is \(\frac{1}{1 + x^{2}}\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: The slope is negative for \(x < 0\).
+        feedback: The graph rises everywhere.
+    explanation:
+    - type: paragraph
+      text: \(\frac{d}{dx} \arctan x = \frac{1}{1 + x^{2}}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-trig-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(f(x) = \arccos\left(\frac{x}{3}\right)\). What is \(f'(\sqrt{5})\)?
+    answer:
+      kind: numeric
+      accept:
+      - -1/2
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 1/2
+        feedback: The derivative of \(\arccos\) is negative.
+        trap: wrong-rule
+      - value: -3/2
+        feedback: The inner derivative \(\frac{1}{3}\) is missing.
+        trap: no-inner-derivative
+    explanation:
+    - type: paragraph
+      text: \(f'(x) = -\frac{1}{\sqrt{9 - x^{2}}} = -\frac{1}{2}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse_trig:s10
+  - id: bc-u3-inverse-trig-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which is the derivative of \(\arctan(e^{x})\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\frac{e^{x}}{1 + e^{2x}}\)
+        feedback: \(\frac{1}{1 + u^{2}} u'\) with \(u = e^{x}\).
+      - id: b
+        correct: false
+        trap: no-inner-derivative
+        content:
+        - type: paragraph
+          text: \(\frac{1}{1 + e^{2x}}\)
+        feedback: The inner derivative is missing.
+      - id: c
+        correct: false
+        trap: half-squared
+        content:
+        - type: paragraph
+          text: \(\frac{e^{x}}{1 + e^{x^{2}}}\)
+        feedback: \((e^{x})^{2} = e^{2x}\).
+      - id: d
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: \(\frac{e^{x}}{\sqrt{1 - e^{2x}}}\)
+        feedback: That is the rule for \(\arcsin\).
+    explanation:
+    - type: paragraph
+      text: Outer rule times inner derivative.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse_trig:s11
+  - id: bc-u3-inverse-trig-s12
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Why is \(\arcsin x + \arccos x\) constant on \(-1 < x < 1\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: Both functions are constant.
+        feedback: Neither is.
+      - id: b
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: Their derivatives are equal.
+        feedback: Then the sum would grow.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: The sum is 0 at every point.
+        feedback: It is \(\frac{\pi}{2}\).
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: Its derivative is 0, because the two derivatives are opposite.
+        feedback: A function with derivative 0 on an interval is constant.
+    explanation:
+    - type: paragraph
+      text: \(\frac{1}{\sqrt{1 - x^{2}}} - \frac{1}{\sqrt{1 - x^{2}}} = 0\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-trig-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(f(x) = \arctan\left(\frac{1 + x}{1 - x}\right)\). What is \(f'(3)\)?
+    answer:
+      kind: numeric
+      accept:
+      - 1/10
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 1/5
+        feedback: The inner derivative is missing.
+        trap: no-inner-derivative
+      - value: 1/2
+        feedback: The derivative of \(\arctan u\) has \(1 + u^{2}\) below.
+        trap: wrong-rule
+    explanation:
+    - type: paragraph
+      text: The expression simplifies to \(\frac{1}{1 + x^{2}}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse_trig:s13
+  - id: bc-u3-inverse-trig-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: For which \(x\) is \(f(x) = \arcsin(e^{x})\) differentiable?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x \le 0\)
+        feedback: At 0 the derivative has 0 below.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x < 0\)
+        feedback: The derivative needs \(e^{x} < 1\).
+      - id: c
+        correct: false
+        trap: no-inner-derivative
+        content:
+        - type: paragraph
+          text: All \(x\)
+        feedback: \(e^{x} > 1\) is outside the domain of \(\arcsin\).
+      - id: d
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: \(-1 < x < 1\)
+        feedback: The condition is on \(e^{x}\), not on \(x\).
+    explanation:
+    - type: paragraph
+      text: \(f'(x) = \frac{e^{x}}{\sqrt{1 - e^{2x}}}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-inverse-trig-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Let \(h(x) = f(\arcsin x)\).
+    - type: table
+      columns:
+      - \(u\)
+      - \(\frac{1}{2}\)
+      - \(\frac{\pi}{6}\)
+      rows:
+      - - \(f'(u)\)
+        - '5'
+        - '3'
+    - type: paragraph
+      text: What is \(h'\left(\frac{1}{2}\right)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(2 \sqrt{3}\)
+        feedback: \(f'\left(\frac{\pi}{6}\right) \cdot \frac{2}{\sqrt{3}}\).
+      - id: b
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: \(\frac{10}{\sqrt{3}}\)
+        feedback: \(f'\) is taken at \(\arcsin \frac{1}{2} = \frac{\pi}{6}\).
+      - id: c
+        correct: false
+        trap: no-inner-derivative
+        content:
+        - type: paragraph
+          text: \(3\)
+        feedback: The derivative of \(\arcsin\) is missing.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\frac{3 \sqrt{3}}{2}\)
+        feedback: The factor is \(\frac{2}{\sqrt{3}}\), not its reciprocal.
+    explanation:
+    - type: paragraph
+      text: \(h'(x) = f'(\arcsin x) \cdot \frac{1}{\sqrt{1 - x^{2}}}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse_trig:s15
+  - id: bc-u3-inverse-trig-s16
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: At which positive \(x\) does \(g(x) = \arctan x - \frac{x}{5}\) have a horizontal tangent line?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '4'
+        feedback: This is \(x^{2}\).
+        trap: half-squared
+      - value: '5'
+        feedback: Solve \(1 + x^{2} = 5\).
+    explanation:
+    - type: paragraph
+      text: \(\frac{1}{1 + x^{2}} = \frac{1}{5}\) gives \(x = 2\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_inverse_trig:s16

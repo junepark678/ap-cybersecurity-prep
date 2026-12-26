@@ -201,3 +201,452 @@ items:
         tex: '\frac{dy}{dx} = \frac{1}{3y^{2} - 3}'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u3_implicit:s05'}
+  - id: bc-u3-implicit-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Differentiating \(x^{2} + y^{3} = 7\) with respect to \(x\) gives \(2x + 3y^{2} \frac{dy}{dx} = 0\). Why does the factor \(\frac{dy}{dx}\) appear?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: chain-factor
+        content:
+        - type: paragraph
+          text: Because every term gets this factor.
+        feedback: \(x^{2}\) does not.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(y\) is a function of \(x\), so \(y^{3}\) is a composite.
+        feedback: The chain rule gives the inner derivative.
+      - id: c
+        correct: false
+        trap: product-rule
+        content:
+        - type: paragraph
+          text: Because \(y^{3}\) is a product of \(x\) and \(y\).
+        feedback: It is a power of one function.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Because the right side is a constant.
+        feedback: The factor has nothing to do with the right side.
+    explanation:
+    - type: paragraph
+      text: The variable differentiated against is \(x\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-implicit-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The curve shown has points \(P\), \(Q\), \(R\) and \(S\).
+    - type: figure
+      src: figures/loop.svg
+      sha256: 2eed94c9e166f81650369c7395eea740415dbf976966737f99ea8ed0f9791f5d
+      alt: A circle of radius 2 about the origin.
+      long_description: The curve is the circle of radius 2 about the origin. P is (1.2, 1.6), Q is (−1.2, 1.6), R is (1.2, −1.6) and S is (0, 2).
+      caption: The graphs of top (solid) and bottom (dashed).
+    - type: paragraph
+      text: At which of these points is \(\frac{dy}{dx}\) negative?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(P\)
+        feedback: 'Upper right: the curve falls as \(x\) grows.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(Q\)
+        feedback: 'Upper left: the curve rises.'
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(R\)
+        feedback: 'Lower right: the curve rises as \(x\) grows.'
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(S\)
+        feedback: At the top the slope is 0.
+    explanation:
+    - type: paragraph
+      text: 'On a circle, \(\frac{dy}{dx} = -\frac{x}{y}\): negative when \(x\) and \(y\) have the same sign.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-implicit-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which curve has \(\frac{dy}{dx} = -\frac{x}{y}\) at every point with \(y \neq 0\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: solving-slip
+        content:
+        - type: paragraph
+          text: \(x^{2} - y^{2} = 25\)
+        feedback: Here \(y' = \frac{x}{y}\).
+      - id: b
+        correct: false
+        trap: product-rule
+        content:
+        - type: paragraph
+          text: \(x y = 25\)
+        feedback: Here \(y' = -\frac{y}{x}\).
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(x + y^{2} = 25\)
+        feedback: Here \(y' = -\frac{1}{2y}\).
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(x^{2} + y^{2} = 25\)
+        feedback: \(2x + 2y y' = 0\).
+    explanation:
+    - type: paragraph
+      text: Differentiate each and solve.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-implicit-s09
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: A student finds \(\frac{dy}{dx} = -\frac{x}{3y}\) for \(x^{2} + 3y^{2} = 28\). At which of these points may the student use it for the slope of the curve?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: \((3, 2)\)
+        feedback: '\(9 + 12 = 21\): not on the curve.'
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \((4, 3)\)
+        feedback: '\(16 + 27 = 43\): not on the curve.'
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \((5, 1)\)
+        feedback: \(25 + 3 = 28\), so the point is on the curve.
+      - id: d
+        correct: false
+        trap: point-slip
+        content:
+        - type: paragraph
+          text: \((1, 5)\)
+        feedback: '\(1 + 75 = 76\): not on the curve.'
+    explanation:
+    - type: paragraph
+      text: The formula holds only for points that satisfy the equation.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_implicit:s09
+  - id: bc-u3-implicit-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The curve \(x^{2} + xy + y^{2} = 7\) has two points with \(x = 1\). What is the sum of the slopes of the curve at these points?
+    answer:
+      kind: numeric
+      accept:
+      - '-1'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: -4/5
+        feedback: This is the slope at one point only.
+        trap: point-slip
+      - value: '-3'
+        feedback: 'Differentiate \(xy\) as a product: \(y + x y''\).'
+        trap: product-rule
+    explanation:
+    - type: paragraph
+      text: \(y = 2\) or \(-3\), and \(y' = -\frac{2x + y}{x + 2y}\) gives \(-\frac{4}{5}\) and \(-\frac{1}{5}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_implicit:s10
+  - id: bc-u3-implicit-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The curves \(x^{2} + y^{2} = 5\) and \(x y = 2\) both pass through \((2, 1)\). What are their slopes there?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(-2\) and \(-\frac{1}{2}\)
+        feedback: \(-\frac{x}{y} = -2\) and \(-\frac{y}{x} = -\frac{1}{2}\).
+      - id: b
+        correct: false
+        trap: solving-slip
+        content:
+        - type: paragraph
+          text: \(-2\) and \(\frac{1}{2}\)
+        feedback: The second slope is negative.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(-\frac{1}{2}\) and \(-2\)
+        feedback: This swaps the two curves.
+      - id: d
+        correct: false
+        trap: product-rule
+        content:
+        - type: paragraph
+          text: \(-2\) and \(2\)
+        feedback: For \(xy = 2\), \(y + x y' = 0\).
+    explanation:
+    - type: paragraph
+      text: Differentiate each equation on its own.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_implicit:s11
+  - id: bc-u3-implicit-s12
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: At \((0, 0)\) on the curve \(y^{2} = x^{2}(x + 1)\), differentiating gives \(2y y' = 3x^{2} + 2x\). Why does this not give the slope there?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        content:
+        - type: paragraph
+          text: The curve has no points near \((0, 0)\).
+        feedback: It has two branches there.
+      - id: b
+        correct: false
+        trap: solving-slip
+        content:
+        - type: paragraph
+          text: The slope is \(\frac{0}{0}\), so it equals 1.
+        feedback: \(\frac{0}{0}\) has no value.
+      - id: c
+        correct: false
+        trap: solving-slip
+        content:
+        - type: paragraph
+          text: The slope is 0, since the right side is 0.
+        feedback: The left side is also 0 whatever \(y'\) is.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: At \((0, 0)\) it reads \(0 = 0\), which every value of \(y'\) satisfies.
+        feedback: Two branches cross there.
+    explanation:
+    - type: paragraph
+      text: Near 0 the curve is \(y = \pm x \sqrt{x + 1}\), with slopes 1 and \(-1\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-implicit-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: At how many points of the curve \(y^{2} = (x - 1)^{2}(x + 2)\) is the tangent line horizontal?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '3'
+        feedback: At \((1, 0)\) both \(y\) and the slope formula's top are 0, and two branches cross with slopes \(\pm \sqrt{3}\).
+        trap: solving-slip
+      - value: '1'
+        feedback: At \(x = -1\) there are two points, \(y = \pm 2\).
+        trap: point-slip
+    explanation:
+    - type: paragraph
+      text: '\(y'' = \frac{3x^{2} - 3}{2y}\): at \(x = -1\) the two points \(y = \pm 2\); at \(x = 1\) the branches cross.'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-implicit-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(y\) satisfies \(x y + g(y) = 9\) near \((2, 3)\), where \(g\) is differentiable.
+    - type: table
+      columns:
+      - \(u\)
+      - '1'
+      - '2'
+      - '3'
+      rows:
+      - - \(g'(u)\)
+        - '5'
+        - '4'
+        - '1'
+    - type: paragraph
+      text: What is \(\frac{dy}{dx}\) at that point?
+    answer:
+      kind: numeric
+      accept:
+      - '-1'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: -1/2
+        feedback: \(g'\) is taken at \(y = 3\), not at \(x = 2\).
+        trap: point-slip
+      - value: '-3'
+        feedback: Differentiating \(g(y)\) gives \(g'(y) y'\).
+        trap: chain-factor
+    explanation:
+    - type: paragraph
+      text: \(y + x y' + g'(y) y' = 0\), so \(y' = -\frac{3}{2 + 1}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_implicit:s14
+  - id: bc-u3-implicit-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(y\) satisfies \(\sin(x + y) = 2x\) near the point \((0, \pi)\). What is \(\frac{dy}{dx}\) there?
+    answer:
+      kind: numeric
+      accept:
+      - '-3'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '-2'
+        feedback: '\(\cos(x + y) (1 + y'') = 2\): the 1 counts.'
+        trap: chain-factor
+      - value: '1'
+        feedback: \(\cos \pi = -1\), not 1.
+        trap: solving-slip
+    explanation:
+    - type: paragraph
+      text: \(\cos(\pi)(1 + y') = 2\), so \(y' = -3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_implicit:s15

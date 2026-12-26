@@ -43,6 +43,103 @@ worked:
       - do: [{type: paragraph, text: 'Put both into the product rule.'}]
         why: 'Each factor is differentiated while the other stays.'
     answer: [{type: math-display, tex: 'h''(x) = 2x f(3x) + 3x^{2}f''(3x)'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Which rule comes first for \(y = x^{2} \sin x\)?
+  - type: paragraph
+    text: 1. The chain rule.
+  - type: paragraph
+    text: 2. The product rule.
+  - type: paragraph
+    text: 3. The quotient rule.
+  - type: paragraph
+    text: 4. The power rule alone.
+  steps:
+  - do:
+    - type: paragraph
+      text: The outermost operation is a product.
+    why: Find the last step of evaluating.
+  - do:
+    - type: paragraph
+      text: So differentiate as \(u v\). So the second choice.
+    why: Then each factor on its own.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: Which rule is best for \(y = \frac{x^{2} - 4x}{x}\) with \(x \neq 0\)?
+  - type: paragraph
+    text: 1. The chain rule.
+  - type: paragraph
+    text: 2. Differentiate top and bottom separately.
+  - type: paragraph
+    text: 3. Simplify to \(x - 4\) first.
+  - type: paragraph
+    text: 4. The quotient rule is the only way.
+  steps:
+  - do:
+    - type: paragraph
+      text: The fraction cancels to \(x - 4\).
+    why: Look for algebra before rules.
+  - do:
+    - type: paragraph
+      text: The derivative is 1. So the third choice.
+    why: A short route has fewer slips.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\frac{d}{dx} \ln(x^{3})\) for \(x > 0\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{x^{3}}\)
+  - type: paragraph
+    text: 2. \(\frac{3}{x^{3}}\)
+  - type: paragraph
+    text: 3. \(\ln(3x^{2})\)
+  - type: paragraph
+    text: 4. \(\frac{3}{x}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\ln(x^{3}) = 3 \ln x\).
+    why: A logarithm law turns a composite into a multiple.
+  - do:
+    - type: paragraph
+      text: So the derivative is \(\frac{3}{x}\). So the fourth choice.
+    why: Constant multiple.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: What is \(\frac{d}{dx} e^{\ln(x^{2})}\) for \(x > 0\)?
+  - type: paragraph
+    text: 1. \(2x\)
+  - type: paragraph
+    text: 2. \(e^{\ln(x^{2})}\)
+  - type: paragraph
+    text: 3. \(\frac{2}{x}\)
+  - type: paragraph
+    text: 4. \(e^{\frac{2}{x}}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(e^{\ln(x^{2})} = x^{2}\).
+    why: The functions undo each other.
+  - do:
+    - type: paragraph
+      text: The derivative is \(2x\). So the first choice.
+    why: Power rule.
+  answer:
+  - type: paragraph
+    text: The first choice.
 traps:
   - id: inner-rule-first
     wrong: 'Start with a rule that belongs inside, not with the outermost step.'

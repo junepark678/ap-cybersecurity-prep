@@ -123,3 +123,562 @@ items:
         tex: 'h''(3) = f''(g(3))g''(3) = f''(5)g''(3) = (-4)(-2) = 8 > 0'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
+  - id: bc-u3-chain-s04
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Why is the derivative of \(f(3x)\) equal to \(3 f'(3x)\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: inner-dropped
+        content:
+        - type: paragraph
+          text: Because the 3 is a constant multiple of \(f\).
+        feedback: The 3 is inside \(f\), not in front.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(3x\) changes 3 times as fast as \(x\), so \(f(3x)\) does too.
+        feedback: The inner rate multiplies the outer one.
+      - id: c
+        correct: false
+        trap: product-not-composite
+        content:
+        - type: paragraph
+          text: Because \(f(3x) = 3 f(x)\) for every \(f\).
+        feedback: That holds only for special functions.
+      - id: d
+        correct: false
+        trap: outer-at-x
+        content:
+        - type: paragraph
+          text: Because \(f'\) is taken at \(x\) and then tripled.
+        feedback: \(f'\) is taken at \(3x\).
+    explanation:
+    - type: paragraph
+      text: A change of \(h\) in \(x\) is a change of \(3h\) in the input of \(f\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-chain-s05
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which function has the derivative \(2x \cos(x^{2})\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\sin(x^{2})\)
+        feedback: Outer derivative \(\cos(x^{2})\) times inner derivative \(2x\).
+      - id: b
+        correct: false
+        trap: product-not-composite
+        content:
+        - type: paragraph
+          text: \(\sin^{2} x\)
+        feedback: Its derivative is \(2 \sin x \cos x\).
+      - id: c
+        correct: false
+        trap: product-not-composite
+        content:
+        - type: paragraph
+          text: \(x^{2} \sin x\)
+        feedback: A product has two terms.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\cos(x^{2})\)
+        feedback: Its derivative has \(-\sin(x^{2})\).
+    explanation:
+    - type: paragraph
+      text: Read the chain rule backwards.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_chain:s05
+  - id: bc-u3-chain-s06
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graphs of \(f\) and \(g\) are shown.
+    - type: figure
+      src: figures/compose.svg
+      sha256: 47a077518c36ecdcee1a944f9bef8ed8014bd63d5909cd14c355f77138a1bcff
+      alt: Graphs of f and g made of straight segments.
+      long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 1), closed at its left end; from (2, 1) to (5, 7), closed at its right end. The graph of g is made of straight segments: from (0, 1) to (4, 5), closed at its left end and closed at its right end.'
+      caption: The graphs of f (solid) and g (dashed).
+    - type: paragraph
+      text: What is the derivative of \(f(g(x))\) at \(x = 2\)?
+    answer:
+      kind: numeric
+      accept:
+      - '2'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: 1/2
+        feedback: This is \(f'(2)\) times \(g'(2)\). \(f'\) is taken at \(g(2)\).
+        trap: outer-at-x
+      - value: '1'
+        feedback: This is \(g'(2)\) alone.
+        trap: product-not-composite
+    explanation:
+    - type: paragraph
+      text: \(g(2) = 3\), and \(f'(3) \cdot g'(2) = 2 \cdot 1\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_chain:s06
+  - id: bc-u3-chain-s07
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Here \(x^{\circ}\) means \(x\) degrees. Which is the derivative of \(\sin x^{\circ}\) with respect to \(x\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: inner-dropped
+        content:
+        - type: paragraph
+          text: \(\cos x^{\circ}\)
+        feedback: The rule needs radians.
+      - id: b
+        correct: false
+        trap: inside-not-times
+        content:
+        - type: paragraph
+          text: \(\frac{180}{\pi} \cos x^{\circ}\)
+        feedback: The factor is upside down.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\frac{\pi}{180} \cos x^{\circ}\)
+        feedback: \(x^{\circ} = \frac{\pi x}{180}\) radians.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\cos\left(\frac{\pi}{180}\right)\)
+        feedback: The angle stays in the cosine.
+    explanation:
+    - type: paragraph
+      text: The inner function \(\frac{\pi x}{180}\) has derivative \(\frac{\pi}{180}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-chain-s08
+    rev: 1
+    difficulty: easy
+    est_seconds: 45
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: Which is the derivative of \(2^{3x}\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: inner-dropped
+        content:
+        - type: paragraph
+          text: \(2^{3x} \ln 2\)
+        feedback: The inner derivative is missing.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(3 \cdot 2^{3x} \ln 2\)
+        feedback: The inner derivative 3 and the logarithm of the base.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(3x \cdot 2^{3x - 1}\)
+        feedback: The power rule needs the variable in the base.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(3 \cdot 2^{3x}\)
+        feedback: The base is not \(e\).
+    explanation:
+    - type: paragraph
+      text: \((b^{u})' = b^{u} \ln b \cdot u'\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_chain:s08
+  - id: bc-u3-chain-s09
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) and \(g\) are differentiable and \(g'(2) = 0\). Why is the derivative of \(f(g(x))\) equal to 0 at \(x = 2\), whatever \(f\) is?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: true
+        content:
+        - type: paragraph
+          text: It is \(f'(g(2))\) times \(g'(2)\), and the second factor is 0.
+        feedback: A product with a zero factor.
+      - id: b
+        correct: false
+        trap: inside-not-times
+        content:
+        - type: paragraph
+          text: Because \(f'(g(2))\) is then 0 as well.
+        feedback: \(f'\) at \(g(2)\) can be anything.
+      - id: c
+        correct: false
+        trap: outer-at-x
+        content:
+        - type: paragraph
+          text: Because \(g(2) = 0\).
+        feedback: \(g'(2) = 0\) says nothing about \(g(2)\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: Because \(f(g(x))\) is constant.
+        feedback: A zero derivative at one point is not a constant function.
+    explanation:
+    - type: paragraph
+      text: The chain rule gives \(f'(g(2)) g'(2)\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind
+  - id: bc-u3-chain-s10
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f'(x) = \sqrt{x^{3} + 1}\). What is the derivative of \(f(x^{2})\) at \(x = 2\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: inner-dropped
+        content:
+        - type: paragraph
+          text: \(\sqrt{65}\)
+        feedback: The inner derivative \(2x = 4\) is missing.
+      - id: b
+        correct: false
+        trap: outer-at-x
+        content:
+        - type: paragraph
+          text: \(12\)
+        feedback: \(f'\) is taken at \(x^{2} = 4\), not at 2.
+      - id: c
+        correct: false
+        trap: inside-not-times
+        content:
+        - type: paragraph
+          text: \(\sqrt{65} + 4\)
+        feedback: The two factors multiply.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(4 \sqrt{65}\)
+        feedback: \(f'(4) \cdot 4 = \sqrt{65} \cdot 4\).
+    explanation:
+    - type: paragraph
+      text: \(\frac{d}{dx} f(x^{2}) = f'(x^{2}) \cdot 2x\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_chain:s10
+  - id: bc-u3-chain-s11
+    rev: 1
+    difficulty: medium
+    est_seconds: 75
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f(2) = 2\) and \(f'(2) = 3\). What is the derivative of \(f(f(f(x)))\) at \(x = 2\)?
+    answer:
+      kind: numeric
+      accept:
+      - '27'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '9'
+        feedback: There are three factors, one for each \(f\).
+        trap: inner-dropped
+      - value: '6'
+        feedback: Factors multiply.
+        trap: inside-not-times
+      - value: '3'
+        feedback: Only the outermost derivative is taken here.
+        trap: inner-dropped
+    explanation:
+    - type: paragraph
+      text: Each layer is at input 2, so the derivative is \(3 \cdot 3 \cdot 3\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_chain:s11
+  - id: bc-u3-chain-s12
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f(x^{3}) = x^{2}\) for \(x > 0\). What is \(f'(8)\)?
+    answer:
+      kind: numeric
+      accept:
+      - 1/3
+      tolerance: '0.001'
+      entry: plain
+      unit: null
+      near:
+      - value: '16'
+        feedback: This differentiates \(x^{2}\) at 8.
+        trap: outer-at-x
+      - value: '4'
+        feedback: Differentiating the left side gives \(f'(x^{3}) \cdot 3x^{2}\).
+        trap: inner-dropped
+    explanation:
+    - type: paragraph
+      text: '\(f''(x^{3}) \cdot 3x^{2} = 2x\). With \(x = 2\): \(f''(8) \cdot 12 = 4\).'
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_chain:s12
+  - id: bc-u3-chain-s13
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f\) has period 4, so \(f(x + 4) = f(x)\). The graph shows one period. What is the derivative of \(f(3x)\) at \(x = 3\)?
+    - type: figure
+      src: figures/period.svg
+      sha256: 0f121a0104dc7e972914e662237ba08fad95a4c68e1a0f9d47371e32e35109b6
+      alt: 'Graph of one period of f: up then down.'
+      long_description: 'The graph of f is made of straight segments: from (0, 0) to (2, 4), closed at its left end; from (2, 4) to (4, 0), closed at its right end.'
+      caption: The graph of f.
+    answer:
+      kind: numeric
+      accept:
+      - '6'
+      tolerance: null
+      entry: plain
+      unit: null
+      near:
+      - value: '2'
+        feedback: \(f'(9)\) is read, but the inner derivative 3 is missing.
+        trap: inner-dropped
+      - value: '-6'
+        feedback: \(9 = 1 + 8\), not a point on the falling side.
+      - value: '-2'
+        feedback: This reads \(f'(3)\).
+        trap: outer-at-x
+    explanation:
+    - type: paragraph
+      text: \(3 f'(9) = 3 f'(1) = 3 \cdot 2\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_chain:s13
+  - id: bc-u3-chain-s14
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: The graph of \(f\) is shown.
+    - type: figure
+      src: figures/square-up.svg
+      sha256: ce736513caae0f9e8912b465d6bdd24666b6266f02bf2faebacce777f7153c31
+      alt: Parabola crossing the x-axis at 0 and 4.
+      long_description: The graph of f is a parabola with lowest point (2, −2), through (0, 0) and (4, 0).
+      caption: The graph of f.
+    - type: paragraph
+      text: On which of these intervals is \(f(x)^{2}\) increasing throughout?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: product-not-composite
+        content:
+        - type: paragraph
+          text: \(2 < x < 4\)
+        feedback: \(f\) rises there but is negative, so \(f^{2}\) falls.
+      - id: b
+        correct: false
+        content:
+        - type: paragraph
+          text: \(-0.5 < x < 0\)
+        feedback: There \(f > 0\) and falls.
+      - id: c
+        correct: false
+        content:
+        - type: paragraph
+          text: \(1 < x < 3\)
+        feedback: The sign of the product changes at 2.
+      - id: d
+        correct: true
+        content:
+        - type: paragraph
+          text: \(0 < x < 2\)
+        feedback: There \(f < 0\) and \(f' < 0\), so \(2 f f' > 0\).
+    explanation:
+    - type: paragraph
+      text: \((f^{2})' = 2 f f'\) is positive where \(f\) and \(f'\) have the same sign.
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: machine
+      hook: bc._q622_u3_chain:s14
+  - id: bc-u3-chain-s15
+    rev: 1
+    difficulty: hard
+    est_seconds: 100
+    tags:
+      lo: []
+      code: null
+    passage: null
+    stem:
+    - type: paragraph
+      text: \(f'(x) = g(x^{2})\) for \(x > 0\). Which is the derivative of \(f(\sqrt{x})\)?
+    answer:
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: outer-at-x
+        content:
+        - type: paragraph
+          text: \(\frac{g(x^{2})}{2 \sqrt{x}}\)
+        feedback: \(f'\) is taken at \(\sqrt{x}\), so \(g\) at \(x\).
+      - id: b
+        correct: false
+        trap: inner-dropped
+        content:
+        - type: paragraph
+          text: \(g(\sqrt{x})\)
+        feedback: Here \((\sqrt{x})^{2} = x\), and the inner derivative is missing.
+      - id: c
+        correct: true
+        content:
+        - type: paragraph
+          text: \(\frac{g(x)}{2 \sqrt{x}}\)
+        feedback: \(f'(\sqrt{x}) = g(x)\).
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: \(\frac{g(x)}{\sqrt{x}}\)
+        feedback: The derivative of \(\sqrt{x}\) has a 2 below.
+    explanation:
+    - type: paragraph
+      text: \(f'(\sqrt{x}) \cdot \frac{1}{2 \sqrt{x}} = \frac{g(x)}{2 \sqrt{x}}\).
+    origin:
+      kind: authored
+      author: sonnet-5.6
+    check:
+      kind: blind

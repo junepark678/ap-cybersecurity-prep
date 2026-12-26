@@ -43,6 +43,103 @@ worked:
       - do: [{type: paragraph, text: 'Choice 3 reads the slope at \(x\), and choice 4 lost the square.'}]
         why: 'The slope of \(f\) is needed at \(g(x)\), where \(f\) equals \(x\).'
     answer: [{type: paragraph, text: 'Choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: \(g\) is the inverse of \(f\), \(f(2) = 9\) and \(f'(2) = 5\). What is \(g'(9)\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{5}\)
+  - type: paragraph
+    text: 2. 5
+  - type: paragraph
+    text: 3. \(\frac{1}{9}\)
+  - type: paragraph
+    text: 4. \(\frac{1}{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g(9) = 2\).
+    why: Turn the pair around.
+  - do:
+    - type: paragraph
+      text: \(g'(9) = \frac{1}{f'(2)}\). So the first choice.
+    why: Reciprocal of the slope at the partner point.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: \(f(x) = e^{x} + x\) has inverse \(g\). What is \(g'(1)\)?
+  - type: paragraph
+    text: 1. 2
+  - type: paragraph
+    text: 2. \(\frac{1}{2}\)
+  - type: paragraph
+    text: 3. \(\frac{1}{e + 1}\)
+  - type: paragraph
+    text: 4. 1
+  steps:
+  - do:
+    - type: paragraph
+      text: \(f(0) = 1\), so \(g(1) = 0\).
+    why: Find the input that gives 1.
+  - do:
+    - type: paragraph
+      text: \(f'(0) = 2\). So the second choice.
+    why: Then turn it over.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(g\) is the inverse of \(f\), with \(g(x) = x^{3}\) for all \(x\). What is \(f'(8)\)?
+  - type: paragraph
+    text: 1. 192
+  - type: paragraph
+    text: 2. 12
+  - type: paragraph
+    text: 3. \(\frac{1}{12}\)
+  - type: paragraph
+    text: 4. \(\frac{1}{192}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(g(2) = 8\), so \(f(8) = 2\).
+    why: Here the roles are swapped.
+  - do:
+    - type: paragraph
+      text: \(f'(8) = \frac{1}{g'(2)} = \frac{1}{12}\). So the third choice.
+    why: Use the slope of the other function.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(f(3) = 4\), \(f'(3) = 2\) and \(g\) is the inverse of \(f\). What is the tangent line to \(g\) at \(x = 4\)?
+  - type: paragraph
+    text: 1. \(y - 4 = \frac{1}{2}(x - 3)\)
+  - type: paragraph
+    text: 2. \(y - 3 = 2(x - 4)\)
+  - type: paragraph
+    text: 3. \(y - 4 = 2(x - 3)\)
+  - type: paragraph
+    text: 4. \(y - 3 = \frac{1}{2}(x - 4)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: The point on \(g\) is \((4, 3)\).
+    why: Swap the coordinates.
+  - do:
+    - type: paragraph
+      text: The slope is \(\frac{1}{2}\). So the fourth choice.
+    why: Turn the slope over.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
 traps:
   - id: wrong-point
     wrong: 'Read \(f''\) at the number given to \(g\).'

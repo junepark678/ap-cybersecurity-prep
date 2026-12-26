@@ -43,6 +43,103 @@ worked:
       - do: [{type: paragraph, text: 'Choice 4 puts \(u\) under the root, not \(u^{2}\).'}]
         why: 'The rule squares the whole inside.'
     answer: [{type: paragraph, text: 'Choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: Which is the derivative of \(\arctan(2x)\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{1 + 4x^{2}}\)
+  - type: paragraph
+    text: 2. \(\frac{2}{1 + 4x^{2}}\)
+  - type: paragraph
+    text: 3. \(\frac{2}{1 + 2x^{2}}\)
+  - type: paragraph
+    text: 4. \(\frac{2}{\sqrt{1 - 4x^{2}}}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: Use \(\frac{u'}{1 + u^{2}}\) with \(u = 2x\).
+    why: Name \(u\) first.
+  - do:
+    - type: paragraph
+      text: \(u^{2} = 4x^{2}\) and \(u' = 2\). So the second choice.
+    why: Square all of \(u\).
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is \(\frac{d}{dx} \arcsin(\sqrt{x})\) at \(x = \frac{1}{4}\)?
+  - type: paragraph
+    text: 1. \(\frac{1}{\sqrt{3}}\)
+  - type: paragraph
+    text: 2. \(\frac{\sqrt{3}}{2}\)
+  - type: paragraph
+    text: 3. \(\frac{2}{\sqrt{3}}\)
+  - type: paragraph
+    text: 4. 1
+  steps:
+  - do:
+    - type: paragraph
+      text: \(\frac{1}{\sqrt{1 - x}} \cdot \frac{1}{2 \sqrt{x}}\).
+    why: Here \(u^{2} = x\).
+  - do:
+    - type: paragraph
+      text: At \(\frac{1}{4}\) the factors are \(\frac{2}{\sqrt{3}}\) and 1. So the third choice.
+    why: Evaluate each.
+  answer:
+  - type: paragraph
+    text: The third choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: Which describes the slopes of \(y = \arctan(x^{2})\)?
+  - type: paragraph
+    text: 1. Positive everywhere.
+  - type: paragraph
+    text: 2. Negative everywhere.
+  - type: paragraph
+    text: 3. Positive left of 0, negative right of 0.
+  - type: paragraph
+    text: 4. Negative left of 0, positive right of 0.
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y' = \frac{2x}{1 + x^{4}}\).
+    why: Differentiate first.
+  - do:
+    - type: paragraph
+      text: The sign is the sign of \(x\). So the fourth choice.
+    why: The bottom is positive.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(h(x) = x \arcsin x\). What is \(h'(0)\)?
+  - type: paragraph
+    text: 1. 0
+  - type: paragraph
+    text: 2. 1
+  - type: paragraph
+    text: 3. \(\frac{\pi}{2}\)
+  - type: paragraph
+    text: 4. It does not exist.
+  steps:
+  - do:
+    - type: paragraph
+      text: \(h' = \arcsin x + \frac{x}{\sqrt{1 - x^{2}}}\).
+    why: Use the product rule.
+  - do:
+    - type: paragraph
+      text: Both terms are 0 at 0. So the first choice.
+    why: Evaluate each term.
+  answer:
+  - type: paragraph
+    text: The first choice.
 traps:
   - id: no-inner-derivative
     wrong: 'Leave out the derivative of what is inside.'

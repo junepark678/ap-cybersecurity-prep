@@ -41,6 +41,103 @@ worked:
       - do: [{type: paragraph, text: 'Choice 4 adds the two terms of the quotient rule.'}]
         why: 'The quotient rule subtracts.'
     answer: [{type: paragraph, text: 'Choice 1.'}]
+more:
+- level: easy
+  prompt:
+  - type: paragraph
+    text: What is \(f''(x)\) if \(f(x) = x^{4}\)?
+  - type: paragraph
+    text: 1. \(4x^{3}\)
+  - type: paragraph
+    text: 2. \(24x\)
+  - type: paragraph
+    text: 3. \(16x^{6}\)
+  - type: paragraph
+    text: 4. \(12x^{2}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'Differentiate once: \(4x^{3}\).'
+    why: Start with the power rule.
+  - do:
+    - type: paragraph
+      text: 'Differentiate again: \(12x^{2}\). So the fourth choice.'
+    why: Apply it once more.
+  answer:
+  - type: paragraph
+    text: The fourth choice.
+- level: medium
+  prompt:
+  - type: paragraph
+    text: What is \(\frac{d^{2}}{dx^{2}} \sin(3x)\)?
+  - type: paragraph
+    text: 1. \(-9 \sin(3x)\)
+  - type: paragraph
+    text: 2. \(-\sin(3x)\)
+  - type: paragraph
+    text: 3. \(9 \sin(3x)\)
+  - type: paragraph
+    text: 4. \(-3 \sin(3x)\)
+  steps:
+  - do:
+    - type: paragraph
+      text: 'First derivative: \(3 \cos(3x)\).'
+    why: Keep the inner factor.
+  - do:
+    - type: paragraph
+      text: 'Second: \(-9 \sin(3x)\). So the first choice.'
+    why: The inner factor appears again.
+  answer:
+  - type: paragraph
+    text: The first choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(h(x) = x e^{x}\). What is the third derivative of \(h\) at \(0\)?
+  - type: paragraph
+    text: 1. 1
+  - type: paragraph
+    text: 2. 3
+  - type: paragraph
+    text: 3. 0
+  - type: paragraph
+    text: 4. 6
+  steps:
+  - do:
+    - type: paragraph
+      text: \(h' = (x + 1) e^{x}\), then \(h'' = (x + 2) e^{x}\).
+    why: Each step adds one.
+  - do:
+    - type: paragraph
+      text: \(h''' = (x + 3) e^{x}\), which is 3 at 0. So the second choice.
+    why: Read the pattern.
+  answer:
+  - type: paragraph
+    text: The second choice.
+- level: hard
+  prompt:
+  - type: paragraph
+    text: \(y = \ln(2x)\). What is \(y''\)?
+  - type: paragraph
+    text: 1. \(-\frac{2}{x^{2}}\)
+  - type: paragraph
+    text: 2. \(\frac{1}{x}\)
+  - type: paragraph
+    text: 3. \(-\frac{1}{x^{2}}\)
+  - type: paragraph
+    text: 4. \(-\frac{1}{4x^{2}}\)
+  steps:
+  - do:
+    - type: paragraph
+      text: \(y' = \frac{1}{x}\).
+    why: The 2 cancels with the inner derivative.
+  - do:
+    - type: paragraph
+      text: \(y'' = -\frac{1}{x^{2}}\). So the third choice.
+    why: Differentiate again.
+  answer:
+  - type: paragraph
+    text: The third choice.
 traps:
   - id: too-few
     wrong: 'Stop one derivative early.'

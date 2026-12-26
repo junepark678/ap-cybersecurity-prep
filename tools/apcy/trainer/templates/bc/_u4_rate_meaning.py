@@ -248,7 +248,9 @@ def _s29(q) -> str:
     steps = [
         Fraction(y2 - y1, x2 - x1) for (x1, y1), (x2, y2) in zip(points, points[1:], strict=False)
     ]
-    if not int(one) < int(two) or not all(0 < a < b for a, b in zip(steps, steps[1:], strict=False)):
+    if not int(one) < int(two) or not all(
+        0 < a < b for a, b in zip(steps, steps[1:], strict=False)
+    ):
         raise ValueError("the points do not rise ever more steeply")
     return option(q, rf"\\\(C'\({two}\) > C'\({one}\)\\\): near {two} million requests, .*")
 
@@ -286,7 +288,9 @@ def _s33(q) -> str:
     after = (int(total) + int(marginal) * step) / (int(at) + step)
     if not after < before:
         raise ValueError("the average does not fall")
-    return option(q, r"It falls, because one more kilometer takes less fuel than the average so far\.")
+    return option(
+        q, r"It falls, because one more kilometer takes less fuel than the average so far\."
+    )
 
 
 def _s34(q) -> str:

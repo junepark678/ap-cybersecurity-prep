@@ -2,53 +2,69 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, frac, graph_value, graphs, lim, page, slope_at
+from apcy.trainer.templates.bc._q622 import (
+    Fraction,
+    answer,
+    frac,
+    graph_value,
+    graphs,
+    lim,
+    page,
+    slope_at,
+)
 
 
 def _s09(q) -> str:
-    a,b,c = page(
+    a, b, c = page(
         q,
         r"For\ small\ \\\(h\ \\neq\ 0\\\),\ \\\(f\((.+?)\ \+\ h\)\ \-\ f\(2\)\ =\ \\frac\{(.+?)h\ \+\ h\^\{2\}\}\{(.+?)\ \+\ h\}\\\)\.\ What\ is\ \\\(f'\(2\)\\\)\?",
     )
-    return answer(q, frac(lim(lambda h: (int(b)*h + h*h) / (int(c) + h) / h, 0)))
+    return answer(q, frac(lim(lambda h: (int(b) * h + h * h) / (int(c) + h) / h, 0)))
 
 
 def _s11(q) -> str:
-    g,a,b = page(
+    g, a, b = page(
         q,
         r"The\ graph\ of\ \\\(f\\\)\ is\ shown\.",
         r"FIGURE (.*)",
         r"What\ is\ \\\(\\lim_\{h\ \\to\ 0\}\ \\frac\{f\((.+?)\ \+\ h\)\ \-\ f\((.+?)\ \+\ h\)\}\{h\}\\\)\?",
     )
-    return answer(q, frac(slope_at(graphs(g)['f'], int(a)) - slope_at(graphs(g)['f'], int(b))) if graph_value(graphs(g)['f'], int(a)) == graph_value(graphs(g)['f'], int(b)) else 'no')
+    return answer(
+        q,
+        frac(slope_at(graphs(g)["f"], int(a)) - slope_at(graphs(g)["f"], int(b)))
+        if graph_value(graphs(g)["f"], int(a)) == graph_value(graphs(g)["f"], int(b))
+        else "no",
+    )
 
 
 def _s12(q) -> str:
-    a,b = page(
+    a, b = page(
         q,
         r"\\lim_\{h\ \\to\ 0\}\ \\frac\{\((.+?)\ \+\ (.+?)h\)\^\{3\}\ \-\ \(2\ \-\ h\)\^\{3\}\}\{h\}",
         r"What\ is\ this\ limit\?",
     )
-    return answer(q, frac(lim(lambda h: ((int(a) + int(b)*h)**3 - (int(a) - h)**3) / h, 0)))
+    return answer(q, frac(lim(lambda h: ((int(a) + int(b) * h) ** 3 - (int(a) - h) ** 3) / h, 0)))
 
 
 def _s13(q) -> str:
-    a,g,b = page(
+    a, g, b = page(
         q,
         r"The\ line\ tangent\ to\ the\ graph\ of\ \\\(f\\\)\ at\ \\\(x\ =\ (.+?)\\\)\ is\ shown\.",
         r"FIGURE (.*)",
         r"What\ is\ \\\(\\lim_\{x\ \\to\ 3\}\ \\frac\{x\ f\(3\)\ \-\ (.+?)\ f\(x\)\}\{x\ \-\ 3\}\\\)\?",
     )
-    return answer(q, frac(Fraction(2) - int(b) * Fraction(5)) if 'through (3, 2) and (3.4, 4)' in g else 'no')
+    return answer(
+        q, frac(Fraction(2) - int(b) * Fraction(5)) if "through (3, 2) and (3.4, 4)" in g else "no"
+    )
 
 
 def _s14(q) -> str:
-    a,p,v = page(
+    a, p, v = page(
         q,
         r"\\lim_\{n\ \\to\ \\infty\}\ \\frac\{\\left\((.+?)\ \+\ \\frac\{1\}\{n\}\\right\)\^\{(.+?)\}\ \-\ (.+?)\}\{\\frac\{1\}\{n\}\}",
         r"What\ is\ this\ limit\?",
     )
-    return answer(q, frac(lim(lambda h: ((int(a)+h)**int(p) - int(v)) / h, 0)))
+    return answer(q, frac(lim(lambda h: ((int(a) + h) ** int(p) - int(v)) / h, 0)))
 
 
 CHECKS = {"s09": _s09, "s11": _s11, "s12": _s12, "s13": _s13, "s14": _s14}
