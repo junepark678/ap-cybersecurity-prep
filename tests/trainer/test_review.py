@@ -7,8 +7,8 @@ from typing import Any
 import pytest
 import yaml
 from apcy.trainer import cli, review
-from apcy.trainer.load import load
-from conftest import Tree, make_item, paragraph
+from apcy.trainer.load import Report, load
+from conftest import ROOT, Tree, make_item, paragraph
 
 SKILL = "sat-m-a-01"
 
@@ -253,3 +253,113 @@ def test_an_item_with_three_options_gets_a_message_and_no_sheet(
     assert "no solve sheet: fix the" in capsys.readouterr().err
     entry = {"item": f"{SKILL}-s01", "hash": "0" * 12, "answer": "A"}
     assert answers(tree, entry)
+
+
+READING = "sat-rw-e-01"
+TABLE = ROOT / "trainer/question-lines.yaml"
+OLD_LEAD = "While researching a topic, a student has taken these notes:"
+NEW_LEAD = "A student has made these notes for a piece of writing:"
+OLD_ASK = (
+    "The student wants to compare two ledgers. Which choice most effectively uses information "
+    "from the notes to accomplish this goal?"
+)
+NEW_ASK = (
+    "The student wants to compare two ledgers. Which version best draws on the notes to achieve "
+    "this goal?"
+)
+
+
+def noted(lead: str, ask: str, **changes: Any) -> dict[str, Any]:
+    passage = [*paragraph(lead), *paragraph("• The older ledger lists each sale by date.")]
+    return make_item(READING, passage=passage, stem=paragraph(ask), **changes)
+
+
+def solved_in_the_old_words(tree: Tree, table: str | None = None) -> None:
+    tree.items(READING, [noted(OLD_LEAD, OLD_ASK)])
+    assert tree.lock(READING) == []
+    assert tree.solve(READING) == []
+    (tree.root / "trainer/question-lines.yaml").write_text(
+        TABLE.read_text(encoding="utf-8") if table is None else table, encoding="utf-8"
+    )
+
+
+def unsolved(tree: Tree) -> bool:
+    bank, _ = load(tree.root)
+    report = Report()
+    review.check_review(bank.skills[READING], report)
+    return any("no blind solve" in problem for problem in report.problems)
+
+
+def test_a_solve_carries_over_to_the_new_lines(tree: Tree) -> None:
+    solved_in_the_old_words(tree)
+    tree.items(READING, [noted(NEW_LEAD, NEW_ASK, rev=2)])
+    assert not unsolved(tree)
+    assert tree.lock(READING) == []
+    assert tree.problems(READING) == []
+    bank, _ = load(tree.root)
+    assert yaml.safe_load(review.solve_sheet(bank.skills[READING]))["items"] == []
+    (tree.root / "trainer/question-lines.yaml").unlink()
+    assert unsolved(tree)
+
+
+@pytest.mark.parametrize("changed", ["passage", "option", "key", "goal", "word"])
+def test_a_solve_does_not_carry_over_when_anything_else_changed(tree: Tree, changed: str) -> None:
+    solved_in_the_old_words(tree)
+    ask = {
+        "goal": NEW_ASK.replace("two ledgers", "two pages"),
+        "word": NEW_ASK.replace("best draws", "best builds"),
+    }.get(changed, NEW_ASK)
+    item = noted(NEW_LEAD, ask, rev=2)
+    if changed == "passage":
+        item["passage"][1]["text"] += " The newer one does not."
+    options = item["answer"]["options"]
+    if changed == "option":
+        options[1]["content"] = paragraph("Another entry.")
+    if changed == "key":
+        options[0]["correct"], options[1]["correct"] = False, True
+    tree.items(READING, [item])
+    assert unsolved(tree)
+
+
+def test_the_table_is_only_for_the_program_it_names(tree: Tree) -> None:
+    table = TABLE.read_text(encoding="utf-8").replace("program: sat-rw", "program: sat-math")
+    solved_in_the_old_words(tree, table)
+    tree.items(READING, [noted(NEW_LEAD, NEW_ASK, rev=2)])
+    assert unsolved(tree)
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [("Which one is it?", "Which is it?"), ("Which of them is it?", "Which is it?")],
+        [("Does {x} hold?", "Is {x} true?"), ("Which one is it?", "Is that true?")],
+        [("Which {x} is it?", "Name the {x}.")] * 2,
+        [("Does {x} show {y}?", "Is {y} shown by {x}?")],
+        [("Does {x} hold?", "Does it hold?")],
+    ],
+)
+def test_a_table_that_could_be_read_two_ways_is_refused(
+    tree: Tree, rows: list[tuple[str, str]]
+) -> None:
+    table = {
+        "schema_version": 1,
+        "program": "sat-rw",
+        "stem": [{"old": old, "new": new} for old, new in rows],
+        "notes_lead": [{"old": OLD_LEAD, "new": NEW_LEAD}],
+    }
+    solved_in_the_old_words(tree, yaml.safe_dump(table))
+    tree.items(READING, [noted(NEW_LEAD, OLD_ASK, rev=2)])
+    bank, _ = load(tree.root)
+    report = Report()
+    review.check_review(bank.skills[READING], report)
+    assert report.problems[0].startswith("trainer/question-lines.yaml: ")
+    assert unsolved(tree), "a refused table carries nothing over"
+
+
+def test_listed_words_may_not_begin_one_another(tree: Tree) -> None:
+    path = tree.root / "lines.yaml"
+    row = {"old": "Read {x} {y}?", "new": "See {x} {y}?", "words": {"x": ["a", "a b"]}}
+    table = {"schema_version": 1, "program": "sat-rw", "stem": [row], "notes_lead": []}
+    path.write_text(yaml.safe_dump(table), encoding="utf-8")
+    with pytest.raises(ValueError, match="begins or ends another"):
+        review.read_lines(path)

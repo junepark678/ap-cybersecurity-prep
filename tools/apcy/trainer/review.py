@@ -27,13 +27,18 @@ Its row holds the variant's id and the template version as `rev`, and counts onl
 version. The author is the template's `author`.
 
 A solver, an author and a ruler are told apart by model line: the one of `MODEL_LINES` in the name.
+
+`trainer/question-lines.yaml` names set question lines of one program that were reworded. A row
+also counts for a question of that program when putting the old lines back, in its stem and in the
+first paragraph of its passage, gives the hash the row holds.
 """
 
 from __future__ import annotations
 
 import re
 from fractions import Fraction
-from pathlib import Path
+from itertools import product
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 import yaml
@@ -47,6 +52,9 @@ ROW_KEYS = ("item", "rev", "hash", "author", "solver", "given", "agrees", "note"
 MODEL_LINES = ("sonnet", "opus", "haiku", "fable", "astra", "sol", "luna")
 ONE_LINE = f"one of {', '.join(MODEL_LINES)}"
 HASH_DIGITS = 12
+LINES = "question-lines.yaml"
+LINE_LISTS = ("stem", "notes_lead")  # the rows for a stem and for a passage's first paragraph
+PART = re.compile(r"\{([a-z_]+)\}")
 
 
 def model_line(name: str) -> str | None:
@@ -96,12 +104,121 @@ def blind_items(skill: Skill) -> list[Item]:
     return [*filter(needs_solve, skill.items), *chosen_variants(skill)]
 
 
-def _solves(row: dict[str, Any], item: Item) -> bool:
-    """Whether a row is about this question and key; a template's also about this version."""
-    return (
-        row.get("item") == item.id
-        and row.get("hash") == solve_hash(item.data)
-        and (item.origin != "template" or row.get("rev") == item.data["rev"])
+def _shapes(row: Any) -> list[tuple[str, str | None]]:
+    """The text a row's new line holds before and after its open part, for each listed word; the
+    second is None for a line without one. Refuses a row that could be read two ways."""
+    if not isinstance(row, dict) or not {"old", "new"} <= set(row) <= {"old", "new", "words"}:
+        raise ValueError("a row is {old, new, words}")
+    old, new, words = row["old"], row["new"], row.get("words", {})
+    names = PART.findall(new)
+    if sorted(names) != sorted(set(PART.findall(old))) or len(names) != len(set(names)):
+        raise ValueError(f"{new!r}: old and new must hold the same parts, each once")
+    open_parts = [name for name in names if name not in words]
+    if len(open_parts) > 1:
+        raise ValueError(f"{new!r}: a part could be cut in two ways")
+    for name, listed in words.items():
+        if any(a != b and (b.startswith(a) or b.endswith(a)) for a in listed for b in listed):
+            raise ValueError(f"{new!r}: a word of {name} begins or ends another")
+    pieces = PART.split(new)
+    shapes = [(pieces[0], None)]
+    for name, literal in zip(pieces[1::2], pieces[2::2], strict=True):
+        if name in open_parts:
+            shapes = [(before, literal) for before, _ in shapes]
+            continue
+        shapes = [
+            (before + word + literal, None) if after is None else (before, after + word + literal)
+            for (before, after), word in product(shapes, words[name])
+        ]
+    return shapes
+
+
+def _same_line(one: tuple[str, str | None], other: tuple[str, str | None]) -> bool:
+    """Whether some finished line has both shapes."""
+    if one[1] is None:
+        one, other = other, one
+    (before, after), (start, end) = one, other
+    if after is None:
+        return before == start
+    if end is None:
+        return (
+            len(start) > len(before + after) and start.startswith(before) and start.endswith(after)
+        )
+    return (before.startswith(start) or start.startswith(before)) and (
+        after.endswith(end) or end.endswith(after)
+    )
+
+
+def _line(row: dict[str, Any]) -> tuple[re.Pattern[str], str]:
+    words, pieces = row.get("words", {}), PART.split(row["new"])
+    pattern = re.escape(pieces[0])
+    for name, literal in zip(pieces[1::2], pieces[2::2], strict=True):
+        choice = "|".join(map(re.escape, words[name])) if name in words else ".+"
+        pattern += f"(?P<{name}>{choice})" + re.escape(literal)
+    return re.compile(pattern), row["old"]
+
+
+def read_lines(path: Path) -> dict[str, Any]:
+    """The table: its program, and for each of `LINE_LISTS` the new line's pattern beside the old
+    line. Raises ValueError or LoadError for a table that cannot be read one way only."""
+    data = read_yaml(path)
+    if not isinstance(data, dict) or set(data) != {"schema_version", "program", *LINE_LISTS}:
+        raise ValueError(f"expected {{schema_version, program, {', '.join(LINE_LISTS)}}}")
+    table: dict[str, Any] = {"program": data["program"]}
+    for part in LINE_LISTS:
+        seen: list[tuple[str, str | None]] = []
+        for row in data[part]:
+            shapes = _shapes(row)
+            if any(_same_line(shape, earlier) for shape in shapes for earlier in seen):
+                raise ValueError(f"{row['new']!r}: two rows give this line")
+            seen += shapes
+        table[part] = [_line(row) for row in data[part]]
+    return table
+
+
+def _lines(skill: Skill, report: Report | None = None) -> dict[str, Any] | None:
+    """The table for this skill's program, if the tree has one. A bad table is reported once and
+    carries no solve over."""
+    path = skill.directory.parents[2] / LINES
+    if not path.is_file():
+        return None
+    try:
+        table = read_lines(path)
+    except (LoadError, ValueError, KeyError, TypeError, AttributeError) as error:
+        problem = f"{PurePosixPath(skill.path).parents[2] / LINES}: {error}"
+        if report is not None and problem not in report.problems:
+            report.problems.append(problem)
+        return None
+    return table if table["program"] == skill.program else None
+
+
+def _old_block(block: Any, rows: list[tuple[re.Pattern[str], str]]) -> Any:
+    """A paragraph with its old line put back, or the block as it is."""
+    if isinstance(block, dict) and block.get("type") == "paragraph":
+        for pattern, old in rows:
+            if found := pattern.fullmatch(str(block.get("text"))):
+                return {**block, "text": PART.sub(lambda part: found[part[1]], old)}
+    return block
+
+
+def old_wording(data: dict[str, Any], table: dict[str, Any]) -> dict[str, Any]:
+    """The question with the table's old lines put back and nothing else changed."""
+    changed = dict(data)
+    if len(data["stem"]) == 1:
+        changed["stem"] = [_old_block(data["stem"][0], table["stem"])]
+    if passage := data.get("passage"):
+        changed["passage"] = [_old_block(passage[0], table["notes_lead"]), *passage[1:]]
+    return changed
+
+
+def _solves(row: dict[str, Any], item: Item, table: dict[str, Any] | None) -> bool:
+    """Whether a row is about this question and key, as worded now or with the table's old lines; a
+    template's also about this version."""
+    if row.get("item") != item.id:
+        return False
+    if item.origin == "template" and row.get("rev") != item.data["rev"]:
+        return False
+    return row.get("hash") == solve_hash(item.data) or (
+        table is not None and row.get("hash") == solve_hash(old_wording(item.data, table))
     )
 
 
@@ -154,11 +271,11 @@ def shown_order(data: dict[str, Any]) -> list[str]:
 
 def solve_sheet(skill: Skill) -> str:
     """YAML of every blind item that has no independent solve of its question and key."""
-    rows = _rows(skill)
+    rows, table = _rows(skill), _lines(skill)
     items = []
     for item in blind_items(skill):
         data = item.data
-        if any(_solves(row, item) and _independent(row.get("solver"), item) for row in rows):
+        if any(_solves(row, item, table) and _independent(row.get("solver"), item) for row in rows):
             continue
         entry: dict[str, Any] = {"item": item.id, "hash": sheet_hash(data)[:HASH_DIGITS]}
         if data.get("passage"):
@@ -410,10 +527,11 @@ def check_review(skill: Skill, report: Report) -> None:
         return
     file = skill.directory / "review.yaml"
     text = file.read_text(encoding="utf-8") if rows else ""
+    table = _lines(skill, report)
     unsolved, same_line = [], []
     for item in blind_items(skill):
         try:
-            mine = [r for r in rows if _solves(r, item)]
+            mine = [r for r in rows if _solves(r, item, table)]
             if _author_line(item) is None:
                 report.add(item.path, _nameless(item), item.id, item.line)
             elif not any(_independent(r["solver"], item) for r in mine):
