@@ -1,0 +1,18 @@
+schema_version: 1
+id: fall-choices
+kind: option-graphs
+title: Four candidate graphs
+window:
+  x:
+  - '-3.6'
+  - 3
+  y:
+  - -5
+  - '2.5'
+grid:
+  step: 1
+graphs:
+  A: -0.07*(x^5/5-8*x^3/3+4*x^2+15*x)+1
+  B: -0.1*(x^5/5-3*x^3+2*x^2+12*x)+0.5
+  C: 0.3*(x^4/4+2*x^3/3-5*x^2/2-6*x)+1
+  D: -0.1*(x^4-9*x^2+4*x+12)

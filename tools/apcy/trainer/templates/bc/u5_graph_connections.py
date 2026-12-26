@@ -653,19 +653,19 @@ def _s24(q, found) -> str:
     spec = yaml.safe_load((CONTENT / SKILL / "figures" / "touch-and-two.yaml").read_text())
     drawn = expr.compile_expr(spec["curves"][0]["expr"], ("x",))
     step = 1e-4
-    down, up, touch = (float(found[i]) for i in (1, 2, 3))
-    for zero, before in ((down, 1), (up, -1)):
+    up, down, touch = (float(found[i]) for i in (1, 2, 3))
+    for zero, before in ((up, -1), (down, 1)):
         if not (
             abs(drawn(zero)) < 1e-9 and drawn(zero - 0.1) * before > 0 > drawn(zero + 0.1) * before
         ):
             raise ValueError("the graph does not cross the axis that way there")
-    if not (abs(drawn(touch)) < 1e-9 and drawn(touch - 0.1) > 0 and drawn(touch + 0.1) > 0):
+    if not (abs(drawn(touch)) < 1e-9 and drawn(touch - 0.1) < 0 and drawn(touch + 0.1) < 0):
         raise ValueError("the graph does not touch the axis there")
     off = {}
-    for letter, f in _graphs("rise-choices").items():
+    for letter, f in _graphs("fall-choices").items():
         off[letter] = max(
             abs((f(x + step) - f(x - step)) / (2 * step) - drawn(x))
-            for x in (-2.4 + 0.1 * i for i in range(64))
+            for x in (-3.5 + 0.1 * i for i in range(65))
         )
     (letter,) = [letter for letter, worst in off.items() if worst < 0.05]
     return _letter(q, letter)
