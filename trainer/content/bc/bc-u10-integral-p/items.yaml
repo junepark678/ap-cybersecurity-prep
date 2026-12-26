@@ -485,8 +485,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': '\(-1 < p < 5\)'
-        'feedback': 'There g(p) is below 1.'
+          'text': '\(-0.4 < p < 4.4\)'
+        'feedback': 'This is where g(p) is below 0. A p-series converges only for an exponent above 1.'
       - 'id': 'd'
         'correct': false
         'content':
@@ -552,36 +552,36 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u10-integral-p-s13'
     'rev': 1
-    'difficulty': 'medium'
-    'est_seconds': 90
+    'difficulty': 'hard'
+    'est_seconds': 130
     'tags':
       'lo': []
       'code': null
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The number \(k\) is a whole number.'
+      'text': 'For one value of the constant \(c\), the series below converges.'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=1}^{\infty} \left(\frac{c}{2n + 1} - \frac{3}{n + 4}\right)'
     - 'type': 'paragraph'
-      'text': 'For how many \(k\) do both \(\sum n^{-k/4}\) and \(\sum n^{k/7 - 3}\) converge?'
+      'text': 'What is \(c\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '9'
+      - '6'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '10'
-        'trap': 'p-boundary'
-        'feedback': 'One end value, where an exponent is exactly 1, is counted.'
-      - 'value': '11'
-        'trap': 'p-boundary'
-        'feedback': 'Both end values, where an exponent is exactly 1, are counted.'
-      - 'value': '13'
-        'feedback': 'This is the greatest such k. The question asks how many there are: k runs from 5 to 13.'
+      - 'value': '3'
+        'feedback': 'This matches the numerators. The first fraction behaves like c/(2n), not like c/n.'
+      - 'value': '3/2'
+        'feedback': 'This turns the relation over: c/2 must equal 3.'
+      - 'value': '0'
+        'feedback': 'With c = 0 what is left behaves like −3/n, and that series diverges.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The first needs \(k > 4\), the second \(\dfrac{k}{7} - 3 < -1\), that is \(k < 14\). So \(k = 5, \dots, 13\).'
+      'text': 'The term is \(\dfrac{(c - 6)n + 4c - 3}{(2n+1)(n+4)}\). Unless \(c = 6\) it behaves like a multiple of \(\dfrac{1}{n}\), whose series diverges. For \(c = 6\) it behaves like \(\dfrac{1}{n^{2}}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

@@ -345,36 +345,35 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The figure shows the first five coefficients of the Maclaurin series of \(f\).'
+      'text': 'The figure shows the coefficients \(c_{n}\) of the Maclaurin series of \(f\) for \(n\) from 0 to 6. The pattern goes on in the same way.'
     - 'type': 'figure'
       'src': 'figures/coefficient-plot.svg'
-      'sha256': '00418f204e35f7fbddb4a9c5e877a5a20831970796eda16f9979b00c916e68e1'
-      'alt': 'Plot of the Maclaurin coefficients c_n of a function for n from 0 to 4.'
-      'long_description': 'Points (n, c_n), where c_n is the coefficient of x to the n in the Maclaurin series of f. c_0 = 1, c_1 = 2, c_2 = 1.5, c_3 = -0.5, c_4 = -1.25.'
+      'sha256': 'abc0a2eb931e87cb22d28940ce51c277ef5fb319df00938d62a34902041ea625'
+      'alt': 'Plot of the Maclaurin coefficients c_n of a function for n from 0 to 6.'
+      'long_description': 'Points (n, c_n), where c_n is the coefficient of x to the n in the Maclaurin series of f. c_0 = 2, c_1 = 0, c_2 = 2, c_3 = 0, c_4 = 2, c_5 = 0, c_6 = 2.'
     - 'type': 'paragraph'
-      'text': 'What is \(f''''''(0)\)?'
+      'text': 'What is \(f\left(\dfrac{1}{2}\right)\)?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or a decimal to three places.'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '-3'
-      'tolerance': null
+      - '8/3'
+      'tolerance': '0.001'
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '-0.5'
-        'trap': 'factorial'
-        'feedback': 'This is the coefficient. Multiply by 3!.'
-      - 'value': '-1.5'
-        'trap': 'factorial'
-        'feedback': 'Multiply by 3! = 6, not by 3.'
-      - 'value': '-30'
-        'feedback': 'This is the fourth derivative.'
-      - 'value': '-1/12'
-        'trap': 'factorial'
-        'feedback': 'The derivative is the coefficient times 3!, not divided by it.'
+      - 'value': '4'
+        'feedback': 'This puts 2 on every power. The odd coefficients are 0.'
+      - 'value': '5/2'
+        'feedback': 'This stops after the term in x². The pattern goes on.'
+      - 'value': '4/3'
+        'feedback': 'This is the sum of the even powers alone. Each has the coefficient 2.'
+      - 'value': '8/5'
+        'feedback': 'This takes alternating signs. Every nonzero coefficient is +2.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(f''''''(0) = 3! \cdot c_{3} = 6 \cdot (-0.5) = -3\).'
+      'text': '\(f(x) = 2(1 + x^{2} + x^{4} + \cdots) = \dfrac{2}{1 - x^{2}}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -391,20 +390,7 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'The table gives the derivatives of a cubic polynomial \(p\) at \(x = 1\).'
-    - 'type': 'table'
-      'columns':
-      - '\(n\)'
-      - '0'
-      - '1'
-      - '2'
-      - '3'
-      'rows':
-      - - '\(p^{(n)}(1)\)'
-        - '5'
-        - '-1'
-        - '4'
-        - '6'
+      'text': 'Let \(p\) be a cubic polynomial.'
     - 'type': 'paragraph'
       'text': 'Which statement about the Taylor series for \(p\) about \(x = 1\) is right, with its reason?'
     'answer':
@@ -427,8 +413,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'The terms stop at the cube only because the table stops at \(n = 3\), and a longer table would give the series more terms.'
-        'feedback': 'The table does stop there, but a table can stop before the derivatives do.'
+          'text': 'It has nonzero terms of every degree, since a Taylor series does not end.'
+        'feedback': 'Every derivative of a cubic from the fourth on is 0, so those terms are 0.'
       - 'id': 'd'
         'correct': false
         'content':

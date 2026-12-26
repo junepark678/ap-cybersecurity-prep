@@ -7,14 +7,6 @@ import mpmath as mp
 from apcy.trainer.templates.bc._deep625 import asked, diff, option
 
 CHECKS = {
-    "s08": asked(
-        [
-            "The function \\\\\\(f\\(x\\) = \\\\sum_\\{n=0\\}\\^\\{\\\\infty\\} a_\\{n\\}x\\^\\{n\\}\\\\\\) has the first coefficients below\\.",
-            "\\\\\\(n\\\\\\) \\| 0 \\| 1 \\| 2 \\| 3 \\| \\\\\\(a_\\{n\\}\\\\\\) \\| (4) \\| (\\-1) \\| (3) \\| (-?\\d+(?:\\.\\d+)?)",
-            "What is the coefficient of \\\\\\(x\\^\\{3\\}\\\\\\) in the series for \\\\\\(f\\(\\-(-?\\d+(?:\\.\\d+)?)x\\)\\\\\\)\\?",
-        ],
-        lambda n, q: n[3] * (-n[4]) ** 3,
-    ),
     "s10": asked(
         [
             "The functions \\\\\\(f\\\\\\) and \\\\\\(g\\\\\\) have Maclaurin series with the coefficients below\\.",

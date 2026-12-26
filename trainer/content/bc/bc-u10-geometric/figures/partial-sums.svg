@@ -38,4 +38,7 @@
 <circle cx="130" cy="204" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle cx="210" cy="132" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <circle cx="290" cy="78" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text x="130" y="194" text-anchor="middle" fill="#111111">16</text>
+<text x="210" y="122" text-anchor="middle" fill="#111111">28</text>
+<text x="290" y="68" text-anchor="middle" fill="#111111">37</text>
 </svg>

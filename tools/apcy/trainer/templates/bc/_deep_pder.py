@@ -34,17 +34,6 @@ CHECKS = {
         ],
         lambda n, q: -((0 - n[0]) / n[1]) * n[0],
     ),
-    "s12": asked(
-        [
-            "A particle moves along \\\\\\(r = (-?\\d+(?:\\.\\d+)?) \\- (-?\\d+(?:\\.\\d+)?)\\\\cos\\\\theta\\\\\\)\\. When \\\\\\(\\\\theta = \\\\dfrac\\{\\\\pi\\}\\{2\\}\\\\\\), its distance from the origin is increasing at (-?\\d+(?:\\.\\d+)?) units per second\\.",
-            "What is \\\\\\(\\\\dfrac\\{dx\\}\\{dt\\}\\\\\\) at that moment\\?",
-        ],
-        lambda n, q: (
-            diff(lambda u: (n[0] - n[1] * mp.cos(u)) * mp.cos(u), mp.pi / 2)
-            * n[2]
-            / diff(lambda u: n[0] - n[1] * mp.cos(u), mp.pi / 2)
-        ),
-    ),
     "s13": asked(
         [
             "A polar curve \\\\\\(r = f\\(\\\\theta\\)\\\\\\), with \\\\\\(x = r\\\\cos\\\\theta\\\\\\) and \\\\\\(y = r\\\\sin\\\\theta\\\\\\), has these derivatives at one angle\\.",
@@ -64,5 +53,12 @@ CHECKS = {
             if abs(diff(lambda v: (n[0] + mp.cos(v)) * mp.cos(v), u)) < 1e-9
             and abs(diff(lambda v: (n[0] + mp.cos(v)) * mp.sin(v), u)) > 1e-9
         ),
+    ),
+    "s12": asked(
+        [
+            "A point moves on the polar curve \\\\\\(r = (-?\\d+(?:\\.\\d+)?)\\\\theta \\+ (1)\\\\\\) with \\\\\\(\\\\theta \\\\ge 0\\\\\\)\\. At one moment its distance from the origin is increasing at \\\\\\((-?\\d+(?:\\.\\d+)?)\\\\\\) units per second\\.",
+            "What is \\\\\\(\\\\dfrac\\{d\\\\theta\\}\\{dt\\}\\\\\\) at that moment\\?",
+        ],
+        lambda n, q: n[2] / diff(lambda t: n[0] * t + n[1], 1),
     ),
 }

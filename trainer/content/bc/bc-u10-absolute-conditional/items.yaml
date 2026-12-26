@@ -339,11 +339,9 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'Consider the two series below.'
-    - 'type': 'math-display'
-      'tex': 'P = \sum \frac{(-1)^{n}}{\sqrt{n}}, \qquad Q = \sum \frac{(-1)^{n}}{n^{2}}'
+      'text': 'The series \(\sum_{n=1}^{\infty} \dfrac{(-1)^{n} n}{n^{2} + 1}\) converges by the alternating series test.'
     - 'type': 'paragraph'
-      'text': 'Which one converges conditionally, with its reason?'
+      'text': 'What must still be shown before it is called conditionally convergent?'
     'answer':
       'kind': 'choice'
       'order': 'shuffle'
@@ -352,31 +350,29 @@ items:
         'correct': true
         'content':
         - 'type': 'paragraph'
-          'text': 'Only \(P\): it converges by the alternating series test, and \(\sum \dfrac{1}{\sqrt{n}}\) diverges.'
-        'feedback': 'Both halves of the definition hold for P. The sizes of Q have a sum.'
+          'text': 'That \(\sum \dfrac{n}{n^{2} + 1}\) diverges.'
+        'feedback': 'Conditional means convergent while the series of sizes diverges.'
       - 'id': 'b'
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'Only \(Q\): it converges by the alternating series test, and \(\sum \dfrac{1}{n^{2}}\) converges.'
-        'feedback': 'A convergent series of sizes makes the convergence absolute.'
+          'text': 'That \(\dfrac{n}{n^{2} + 1}\) approaches 0.'
+        'feedback': 'The alternating series test has used this already.'
       - 'id': 'c'
         'correct': false
-        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'paragraph'
-          'text': 'Both: they converge by the alternating series test, and their signs alternate.'
-        'feedback': 'Alternating signs do not decide the kind of convergence.'
+          'text': 'That \(\dfrac{n}{n^{2} + 1}\) decreases from some \(n\) on.'
+        'feedback': 'The test needed this too, and it has been used.'
       - 'id': 'd'
         'correct': false
-        'trap': 'sizes-not-tested'
         'content':
         - 'type': 'paragraph'
-          'text': 'Both: they converge by the alternating series test, and \(\sum \dfrac{1}{n^{2}}\) converges.'
-        'feedback': 'That sum is about Q alone, and it makes Q converge absolutely.'
+          'text': 'That \(\sum \left(\dfrac{n}{n^{2} + 1}\right)^{2}\) converges.'
+        'feedback': 'A convergent series of squares does not show what the sizes themselves add up to.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\sum n^{-1/2}\) is a p-series with \(p = \dfrac{1}{2}\).'
+      'text': 'Conditional convergence is convergence of the series together with divergence of \(\sum |a_{n}|\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -529,8 +525,8 @@ items:
         'correct': false
         'content':
         - 'type': 'paragraph'
-          'text': 'Converge, since it is part of a series that converges.'
-        'feedback': 'Part of a conditionally convergent series need not converge.'
+          'text': 'Converge: if it diverged, the negative terms would have to diverge too, and then \(\sum a_{n}\) could not converge.'
+        'feedback': 'Both parts can diverge while the whole converges, since they cancel. That is what happens here.'
       - 'id': 'c'
         'correct': false
         'content':

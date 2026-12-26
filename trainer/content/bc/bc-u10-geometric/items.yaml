@@ -298,7 +298,7 @@ items:
       'text': 'The figure shows the first three partial sums of a geometric series.'
     - 'type': 'figure'
       'src': 'figures/partial-sums.svg'
-      'sha256': 'c40e34398f5fdbe5d529beb790ffef9d0f16bf1a33c2fdd48647f84a81cbbcc6'
+      'sha256': '23fc29596f222aed6de4599e1c1d9b20274660a884e3440a598086f203007f5e'
       'alt': 'Plot of the first three partial sums of a series: 16, 28 and 37.'
       'long_description': 'Points plotted against n. The first partial sum is 16 at n = 1, the second is 28 at n = 2, and the third is 37 at n = 3.'
     - 'type': 'paragraph'

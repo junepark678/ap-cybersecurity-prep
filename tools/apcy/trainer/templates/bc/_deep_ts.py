@@ -15,14 +15,6 @@ CHECKS = {
         ],
         lambda n, q: diff(mp.sqrt, n[0], 3) / 6,
     ),
-    "s10": asked(
-        [
-            "The figure shows the first five coefficients of the Maclaurin series of \\\\\\(f\\\\\\)\\.",
-            "Points \\(n, c_n\\), where c_n is the coefficient of x to the n in the Maclaurin series of f\\. c_0 = (1), c_1 = (2), c_2 = (1\\.5), c_3 = (-?\\d+(?:\\.\\d+)?), c_4 = (\\-1\\.25)\\. Plot of the Maclaurin coefficients c_n of a function for n from 0 to 4\\.",
-            "What is \\\\\\(f'''\\(0\\)\\\\\\)\\?",
-        ],
-        lambda n, q: 6 * n[3],
-    ),
     "s12": asked(
         [
             "Consider the series below\\.",
@@ -47,5 +39,17 @@ CHECKS = {
             "What is \\\\\\(k\\\\\\)\\?",
         ],
         lambda n, q: root(lambda k: diff(lambda x: mp.cos(k * x), 0, 4) / 24 - n[0] / n[1], 1, 5),
+    ),
+    "s10": asked(
+        [
+            "The figure shows the coefficients \\\\\\(c_\\{n\\}\\\\\\) of the Maclaurin series of \\\\\\(f\\\\\\) for \\\\\\(n\\\\\\) from 0 to 6\\. The pattern goes on in the same way\\.",
+            "Points \\(n, c_n\\), where c_n is the coefficient of x to the n in the Maclaurin series of f\\. c_0 = (-?\\d+(?:\\.\\d+)?), c_1 = (-?\\d+(?:\\.\\d+)?), c_2 = (-?\\d+(?:\\.\\d+)?), c_3 = (-?\\d+(?:\\.\\d+)?), c_4 = (-?\\d+(?:\\.\\d+)?), c_5 = (-?\\d+(?:\\.\\d+)?), c_6 = (-?\\d+(?:\\.\\d+)?)\\. Plot of the Maclaurin coefficients c_n of a function for n from 0 to 6\\.",
+            "What is \\\\\\(f\\\\left\\(\\\\dfrac\\{(-?\\d+(?:\\.\\d+)?)\\}\\{(-?\\d+(?:\\.\\d+)?)\\}\\\\right\\)\\\\\\)\\?",
+            "Give a fraction or a decimal to three places\\.",
+        ],
+        lambda n, q: (
+            sum(n[k] * (n[7] / n[8]) ** k for k in range(7))
+            + (n[7] / n[8]) ** 7 * (n[5] + n[6] * n[7] / n[8]) / (1 - (n[7] / n[8]) ** 2)
+        ),
     ),
 }

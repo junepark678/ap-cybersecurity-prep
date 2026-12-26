@@ -249,8 +249,8 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u9-polar-derivative-s08'
     'rev': 1
-    'difficulty': 'easy'
-    'est_seconds': 50
+    'difficulty': 'medium'
+    'est_seconds': 90
     'tags':
       'lo': []
       'code': null
@@ -434,36 +434,36 @@ items:
       'kind': 'blind'
   - 'id': 'bc-u9-polar-derivative-s12'
     'rev': 1
-    'difficulty': 'medium'
-    'est_seconds': 90
+    'difficulty': 'easy'
+    'est_seconds': 50
     'tags':
       'lo': []
       'code': null
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'A particle moves along \(r = 5 - 2\cos\theta\). When \(\theta = \dfrac{\pi}{2}\), its distance from the origin is increasing at 6 units per second.'
+      'text': 'A point moves on the polar curve \(r = 3\theta + 1\) with \(\theta \ge 0\). At one moment its distance from the origin is increasing at \(12\) units per second.'
     - 'type': 'paragraph'
-      'text': 'What is \(\dfrac{dx}{dt}\) at that moment?'
+      'text': 'What is \(\dfrac{d\theta}{dt}\) at that moment?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '-15'
+      - '4'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '-30'
-        'trap': 'missing-term'
-        'feedback': '6 is dr/dt, not dθ/dt. First find dθ/dt.'
-      - 'value': '-5'
-        'trap': 'missing-term'
-        'feedback': 'This is dx/dθ. Multiply by dθ/dt.'
-      - 'value': '15'
-        'feedback': 'The sine term of dx/dθ is negative.'
+      - 'value': '36'
+        'feedback': 'This multiplies 12 by dr/dθ. Here dr/dt = (dr/dθ)(dθ/dt), so divide.'
+      - 'value': '3'
+        'feedback': 'This is dr/dθ, the change of r with the angle. The question asks how fast the angle changes.'
+      - 'value': '12'
+        'feedback': 'This is dr/dt. The angle changes three times more slowly than r.'
+      - 'value': '1/4'
+        'feedback': 'This divides the wrong way round.'
     'explanation':
     - 'type': 'paragraph'
-      'text': '\(\dfrac{dr}{d\theta} = 2\), so \(\dfrac{d\theta}{dt} = 3\). \(\dfrac{dx}{d\theta} = -5\) there, so \(\dfrac{dx}{dt} = -15\).'
+      'text': '\(\dfrac{dr}{dt} = \dfrac{dr}{d\theta} \cdot \dfrac{d\theta}{dt}\), so \(12 = 3 \dfrac{d\theta}{dt}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

@@ -82,24 +82,24 @@ see_also: []
 - 'level': 'medium'
   'prompt':
   - 'type': 'paragraph'
-    'text': 'A function has \(r''(t) = \left\langle 2e^{2t}, 2t + 1 \right\rangle\) and \(r(0) = \left\langle 4, 1 \right\rangle\). Which is \(r(1)\)?'
+    'text': 'If \(r''(t) = \langle 2t, 3t^{2} \rangle\), which is the average value of \(r''\) over \(0 \le t \le 2\)?'
   - 'type': 'paragraph'
-    'text': '1. \(\left\langle e^{2} + 3, 3 \right\rangle\)'
+    'text': '1. \(\langle 2, 4 \rangle\)'
   - 'type': 'paragraph'
-    'text': '2. \(\left\langle e^{2} + 4, 3 \right\rangle\)'
+    'text': '2. \(\langle 4, 8 \rangle\)'
   - 'type': 'paragraph'
-    'text': '3. \(\left\langle 2e^{2} + 2, 4 \right\rangle\)'
+    'text': '3. \(\langle 2, 6 \rangle\)'
   - 'type': 'paragraph'
-    'text': '4. \(\left\langle e^{2}, 2 \right\rangle\)'
+    'text': '4. \(\langle 2, 3 \rangle\)'
   'steps':
   - 'do':
     - 'type': 'paragraph'
-      'text': '\(r(1) = r(0) + \int_{0}^{1} r''(t) \, dt\).'
-    'why': 'Start plus net change.'
+      'text': '\(\int_{0}^{2} r''(t) \, dt = \langle 4, 8 \rangle\).'
+    'why': 'Integrate each component.'
   - 'do':
     - 'type': 'paragraph'
-      'text': 'The integrals are \(e^{2} - 1\) and \(2\), so \(r(1) = \left\langle e^{2} + 3, 3 \right\rangle\): choice 1.'
-    'why': 'Choice 2 forgets that e^0 is 1, choice 3 uses r′, and choice 4 leaves out the start.'
+      'text': 'Divide by the length 2: \(\langle 2, 4 \rangle\), choice 1.'
+    'why': 'Choice 2 is the integral itself, choice 3 averages the two end values of r′, and choice 4 is r′ at the middle time.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 1.'

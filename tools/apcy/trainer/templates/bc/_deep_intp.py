@@ -2,16 +2,11 @@
 
 # ruff: noqa: E501
 
-from apcy.trainer.templates.bc._deep625 import asked
+import mpmath as mp
+
+from apcy.trainer.templates.bc._deep625 import asked, root
 
 CHECKS = {
-    "s13": asked(
-        [
-            "The number \\\\\\(k\\\\\\) is a whole number\\.",
-            "For how many \\\\\\(k\\\\\\) do both \\\\\\(\\\\sum n\\^\\{\\-k/(-?\\d+(?:\\.\\d+)?)\\}\\\\\\) and \\\\\\(\\\\sum n\\^\\{k/(-?\\d+(?:\\.\\d+)?) \\- (-?\\d+(?:\\.\\d+)?)\\}\\\\\\) converge\\?",
-        ],
-        lambda n, q: sum(1 for k in range(-100, 200) if k / n[0] > 1 and k / n[1] - n[2] < -1),
-    ),
     "s15": asked(
         [
             "Consider the three series below\\.",
@@ -20,6 +15,20 @@ CHECKS = {
         ],
         lambda n, q: next(
             p for p in range(1, 100) if p / n[0] > 1 and p - n[1] > 1 and p - n[2] > 1
+        ),
+    ),
+    "s13": asked(
+        [
+            "For one value of the constant \\\\\\(c\\\\\\), the series below converges\\.",
+            "\\\\sum_\\{n=1\\}\\^\\{\\\\infty\\} \\\\left\\(\\\\frac\\{c\\}\\{(-?\\d+(?:\\.\\d+)?)n \\+ 1\\} \\- \\\\frac\\{(-?\\d+(?:\\.\\d+)?)\\}\\{n \\+ 4\\}\\\\right\\)",
+            "What is \\\\\\(c\\\\\\)\\?",
+        ],
+        lambda n, q: root(
+            lambda c: (
+                mp.mpf(10) ** 9 * (c / (n[0] * mp.mpf(10) ** 9 + 1) - n[1] / (mp.mpf(10) ** 9 + 4))
+            ),
+            0.5,
+            20,
         ),
     ),
 }

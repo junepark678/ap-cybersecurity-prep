@@ -336,30 +336,30 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'For \(n \ge 1\),'
+      'text': 'A series has the terms below.'
     - 'type': 'math-display'
-      'tex': 'a_{n} = \frac{5^{n}}{2^{2n+1} + n}'
+      'tex': 'a_{n} = \frac{3^{n} + 5^{n}}{2^{n} + 7^{n}}'
     - 'type': 'paragraph'
-      'text': 'What is \(\lim_{n \to \infty} \dfrac{a_{n+1}}{a_{n}}\)?'
+      'text': 'Which number does the quotient of each term by the one before it approach?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or a decimal to three places.'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '5/4'
-      'tolerance': null
+      - '5/7'
+      'tolerance': '0.001'
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '5/2'
-        'feedback': '2^(2n) is 4^n, so the bottom grows by a factor of 4.'
-      - 'value': '5'
-        'trap': 'not-the-limit'
-        'feedback': 'The bottom grows too.'
-      - 'value': '4/5'
-        'trap': 'upside-down'
-        'feedback': 'This divides a_n by a_(n+1).'
+      - 'value': '3/2'
+        'feedback': 'This keeps the smaller power above and below. The larger power takes over.'
+      - 'value': '8/9'
+        'feedback': 'This adds the bases. 3ⁿ + 5ⁿ is not 8ⁿ.'
+      - 'value': '7/5'
+        'feedback': 'This is the ratio turned over.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The bottom behaves like \(2 \cdot 4^{n}\), so the ratio goes to \(\dfrac{5}{4}\).'
+      'text': 'For large \(n\) the term behaves like \(\left(\dfrac{5}{7}\right)^{n}\), so the ratio tends to \(\dfrac{5}{7}\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'

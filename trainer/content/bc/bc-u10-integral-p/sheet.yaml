@@ -81,24 +81,24 @@ see_also: []
 - 'level': 'medium'
   'prompt':
   - 'type': 'paragraph'
-    'text': 'For which \(p\) does \(\sum \dfrac{n}{n^{p} + 1}\) converge?'
+    'text': 'Which describes all \(p\) for which \(\sum_{n=1}^{\infty} \dfrac{\ln n}{n^{p}}\) converges?'
   - 'type': 'paragraph'
-    'text': '1. \(p > 1\)'
+    'text': '1. \(p > 0\)'
   - 'type': 'paragraph'
-    'text': '2. \(p > 0\)'
+    'text': '2. \(p \ge 1\)'
   - 'type': 'paragraph'
-    'text': '3. \(p > 2\)'
+    'text': '3. \(p > 1\)'
   - 'type': 'paragraph'
-    'text': '4. \(p \ge 2\)'
+    'text': '4. \(p > 2\)'
   'steps':
   - 'do':
     - 'type': 'paragraph'
-      'text': 'For large \(n\) the term behaves like \(n^{1-p}\).'
-    'why': 'Compare the powers.'
+      'text': 'At \(p = 1\) the terms are at least \(\dfrac{1}{n}\) from \(n = 3\) on.'
+    'why': 'Settle the boundary first.'
   - 'do':
     - 'type': 'paragraph'
-      'text': 'It needs \(p - 1 > 1\), so \(p > 2\): choice 3.'
-    'why': 'Choice 4 keeps p = 2, where the term behaves like 1/n.'
+      'text': 'For \(p > 1\), \(\ln n\) grows more slowly than any small power, so the series converges: choice 3.'
+    'why': 'Choice 1 lets in exponents below 1, choice 2 lets in p = 1, and choice 4 leaves out exponents between 1 and 2 that work.'
   'answer':
   - 'type': 'paragraph'
     'text': 'Choice 3.'

@@ -24,21 +24,20 @@ CHECKS = {
         ],
         lambda n, q: mp.limit(lambda k: (2 * k + 1) / ((k + 1) * n[0]), mp.inf),
     ),
-    "s09": asked(
-        [
-            "For \\\\\\(n \\\\ge 1\\\\\\),",
-            "a_\\{n\\} = \\\\frac\\{(-?\\d+(?:\\.\\d+)?)\\^\\{n\\}\\}\\{2\\^\\{2n\\+1\\} \\+ n\\}",
-            "What is \\\\\\(\\\\lim_\\{n \\\\to \\\\infty\\} \\\\dfrac\\{a_\\{n\\+1\\}\\}\\{a_\\{n\\}\\}\\\\\\)\\?",
-        ],
-        lambda n, q: (lambda a: a(201) / a(200))(
-            lambda k: n[0] ** k / (mp.mpf(2) ** (2 * k + 1) + k)
-        ),
-    ),
     "s14": asked(
         [
             "The ratio \\\\\\(\\\\dfrac\\{a_\\{n\\+1\\}\\}\\{a_\\{n\\}\\}\\\\\\) of a sequence of positive numbers approaches \\\\\\(\\\\dfrac\\{(-?\\d+(?:\\.\\d+)?)\\}\\{(-?\\d+(?:\\.\\d+)?)\\}\\\\\\)\\. Let \\\\\\(b_\\{n\\} = a_\\{2n\\}\\\\\\)\\.",
             "What is \\\\\\(\\\\lim \\\\dfrac\\{b_\\{n\\+1\\}\\}\\{b_\\{n\\}\\}\\\\\\)\\?",
         ],
         lambda n, q: (n[0] / n[1]) ** 2,
+    ),
+    "s09": asked(
+        [
+            "A series has the terms below\\.",
+            "a_\\{n\\} = \\\\frac\\{(-?\\d+(?:\\.\\d+)?)\\^\\{n\\} \\+ (-?\\d+(?:\\.\\d+)?)\\^\\{n\\}\\}\\{(-?\\d+(?:\\.\\d+)?)\\^\\{n\\} \\+ (-?\\d+(?:\\.\\d+)?)\\^\\{n\\}\\}",
+            "Which number does the quotient of each term by the one before it approach\\?",
+            "Give a fraction or a decimal to three places\\.",
+        ],
+        lambda n, q: mp.mpf(max(n[0], n[1])) / max(n[2], n[3]),
     ),
 }

@@ -849,8 +849,8 @@ def _which_undecided(rng: Random) -> Draft:
 
 C_INTRO = r"In the series below, \(c\) is a positive constant."
 C_Q = {
-    True: r"For which values of \(c\) does the ratio test show convergence?",
-    False: r"For which values of \(c\) does the ratio test show divergence?",
+    True: r"Which describes all \(c\) for which the ratio test shows convergence?",
+    False: r"Which describes all \(c\) for which the ratio test shows divergence?",
 }
 
 
