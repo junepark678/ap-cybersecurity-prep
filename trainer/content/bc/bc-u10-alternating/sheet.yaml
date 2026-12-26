@@ -53,3 +53,104 @@ traps:
     right: 'The test only shows convergence. For divergence, use the nth term test or another.'
 checks: [bc-u10-alternating-s02, bc-u10-alternating-s03]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which of these series meets both conditions of the alternating series test?'
+  - 'type': 'paragraph'
+    'text': '1. \(\sum (-1)^{n} \dfrac{n}{n+4}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\sum (-1)^{n} \dfrac{1}{e^{n}}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sum (-1)^{n} e^{1/n}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\sum (-1)^{n} \ln n\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The sizes must decrease and go to 0.'
+    'why': 'Check both, one series at a time.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(e^{-n}\) does both: choice 2.'
+    'why': 'The sizes of the other three approach 1, approach 1 and grow without bound.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For which of these does \(\sum (-1)^{n} b_{n}\) diverge because of the nth term test?'
+  - 'type': 'paragraph'
+    'text': '1. \(b_{n} = \dfrac{1}{n}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(b_{n} = \dfrac{\ln n}{n}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(b_{n} = \dfrac{1}{\sqrt{n}}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(b_{n} = \arctan n\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The test asks only whether the terms go to 0.'
+    'why': 'A limit other than 0 settles it.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\arctan n \to \dfrac{\pi}{2}\): choice 4.'
+    'why': 'The other three go to 0.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Let \(b_{n} = \dfrac{1}{n}\) for odd \(n\) and \(b_{n} = \dfrac{1}{2^{n}}\) for even \(n\). What does \(\sum (-1)^{n+1} b_{n}\) do?'
+  - 'type': 'paragraph'
+    'text': '1. It converges, since the sizes go to 0.'
+  - 'type': 'paragraph'
+    'text': '2. It converges by the alternating series test.'
+  - 'type': 'paragraph'
+    'text': '3. It diverges, since the positive terms have no sum and the negative ones do.'
+  - 'type': 'paragraph'
+    'text': '4. The nth term test shows that it diverges.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The sizes go to 0 but rise and fall, so the test says nothing.'
+    'why': 'Look at the conditions first.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The positive terms \(\dfrac{1}{1} + \dfrac{1}{3} + \cdots\) grow without bound, and the negative terms add to a finite number.'
+    'why': 'Split the series into its two parts.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'So the series diverges: choice 3.'
+    'why': 'Choice 4 is wrong, since the terms do go to 0.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Does \(\sum_{n=1}^{\infty} (-1)^{n} \dfrac{n^{2}}{n^{3} + 4}\) converge?'
+  - 'type': 'paragraph'
+    'text': '1. Yes, by the alternating series test on the terms from \(n = 2\) on.'
+  - 'type': 'paragraph'
+    'text': '2. No, since the sizes rise from \(n = 1\) to \(n = 2\).'
+  - 'type': 'paragraph'
+    'text': '3. No, since \(\sum \dfrac{n^{2}}{n^{3} + 4}\) diverges.'
+  - 'type': 'paragraph'
+    'text': '4. No, since the terms do not go to 0.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(f(x) = \dfrac{x^{2}}{x^{3} + 4}\) has \(f''(x) = \dfrac{x(8 - x^{3})}{(x^{3} + 4)^{2}}\), negative for \(x > 2\).'
+    'why': 'Find where the sizes start to decrease.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The sizes go to 0 and decrease from \(n = 2\) on, so it converges: choice 1.'
+    'why': 'A rise at the start changes nothing. Choice 3 is true of the sizes but says nothing about the alternating series.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'

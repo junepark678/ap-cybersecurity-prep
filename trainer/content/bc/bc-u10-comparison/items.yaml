@@ -263,3 +263,421 @@ items:
         text: 'Direct comparison shows convergence when the terms are positive and below the terms of a convergent series. \(n^{2}+4 > n^{2}\), and \(\sum \dfrac{1}{n^{2}}\) converges.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_comparison:s07'}
+  - 'id': 'bc-u10-comparison-s08'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The terms \(a_{n}\) are positive. The figure shows \(n \cdot a_{n}\), and every value, also past \(n = 10\), is greater than 2.'
+    - 'type': 'figure'
+      'src': 'figures/n-times-a.svg'
+      'sha256': 'c87bd7fbd2b9a7487317ad2ec96e220a85f9cb9729e6bca53e9c10e173545c71'
+      'alt': 'Plot of n times a_n for n from 1 to 10. The points wander, all above the line at height 2.'
+      'long_description': 'Points (n, n·a_n) for n = 1 to 10, with a dashed horizontal line at height 2. Every point lies above the line, at heights between 2.3 and 4, and the plot goes on in the same way.'
+    - 'type': 'paragraph'
+      'text': 'What follows about \(\sum a_{n}\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since \(a_{n} > \dfrac{2}{n}\) and \(\sum \dfrac{2}{n}\) diverges.'
+        'feedback': 'Terms above those of a divergent series give a divergent series.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since \(n \cdot a_{n}\) stays between two numbers, so \(a_{n}\) goes to 0.'
+        'feedback': 'Terms that go to 0 need not have a sum.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Nothing, since \(n \cdot a_{n}\) has no limit, and a comparison needs a limit.'
+        'feedback': 'Direct comparison needs an inequality, not a limit.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-direction'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since \(a_{n} < \dfrac{4}{n}\) for the values shown.'
+        'feedback': 'Being below a divergent series shows nothing.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(a_{n} > \dfrac{2}{n}\) for every \(n\), and the harmonic series diverges.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-comparison-s09'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The terms \(a_{n}\) are positive and \(b_{n} = \dfrac{1}{n}\). The values of \(\dfrac{a_{n}}{b_{n}}\) approach the number that the table suggests.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '10'
+      - '100'
+      - '1000'
+      - '10000'
+      'rows':
+      - - '\(a_{n}/b_{n}\)'
+        - '3.42'
+        - '3.04'
+        - '3.004'
+        - '3.0004'
+    - 'type': 'paragraph'
+      'text': 'What does this show about \(\sum a_{n}\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since a positive, finite limit makes it behave like \(\sum \dfrac{1}{n}\).'
+        'feedback': 'The harmonic series diverges, and so does this one.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since the limit of \(a_{n}/b_{n}\) is finite.'
+        'feedback': 'A finite positive limit copies the behavior of b, and b has no sum.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges to 3.'
+        'feedback': '3 is the limit of the ratio of terms, not a sum.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-direction'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Nothing, since the ratio is greater than 1.'
+        'feedback': 'The limit comparison test works for every positive, finite limit.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The limit 3 is positive and finite, so both series do the same.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-comparison-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The terms \(a_{n}\) and \(b_{n}\) are positive, \(\lim_{n \to \infty} \dfrac{a_{n}}{b_{n}} = 0\), and \(\sum b_{n}\) converges.'
+    - 'type': 'paragraph'
+      'text': 'Which conclusion comes with a correct reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum a_{n}\) converges, since from some term on \(a_{n} < b_{n}\).'
+        'feedback': 'A ratio that goes to 0 is below 1 in the end.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Nothing follows, since the limit comparison test needs a limit that is not 0.'
+        'feedback': 'That form of the test does not apply, but direct comparison does.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum a_{n}\) converges, since \(a_{n}\) goes to 0 faster than any series of positive terms needs.'
+        'feedback': 'Going to 0 is not enough for a sum.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-direction'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum a_{n}\) diverges, since the two series do not behave alike.'
+        'feedback': 'Smaller terms than a convergent series cannot diverge.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'For large \(n\), \(a_{n} < b_{n}\), and direct comparison applies to the tail.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-comparison-s11'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows that \(\ln x < \sqrt{x}\), and this holds for all \(x \ge 1\).'
+    - 'type': 'figure'
+      'src': 'figures/ln-and-root.svg'
+      'sha256': '4cbaa4047a332dbe0e2da51115d40fd43b2cef99090d191a9ff95d889a7b4d9a'
+      'alt': 'Graphs of y = √x, above, and y = ln x, below.'
+      'long_description': 'Graphs of y = √x, solid, and y = ln x, dashed, for x from 1 to 16. The graph of √x lies above the graph of ln x at every point shown.'
+    - 'type': 'paragraph'
+      'text': 'Which comparison shows that \(\sum \dfrac{\ln n}{n^{2}}\) converges?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\dfrac{\ln n}{n^{2}} \le \dfrac{1}{n^{3/2}}\), and \(\sum \dfrac{1}{n^{3/2}}\) converges.'
+        'feedback': 'Put √n for ln n.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-direction'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\dfrac{\ln n}{n^{2}} \ge \dfrac{1}{n^{2}}\) from \(n = 3\) on, and \(\sum \dfrac{1}{n^{2}}\) converges.'
+        'feedback': 'Being above a convergent series shows nothing.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\dfrac{\ln n}{n^{2}} \le \dfrac{1}{n}\), and \(\sum \dfrac{1}{n}\) diverges.'
+        'feedback': 'Being below a divergent series shows nothing.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\dfrac{\ln n}{n^{2}} \le \dfrac{1}{n^{2}}\), and \(\sum \dfrac{1}{n^{2}}\) converges.'
+        'feedback': 'ln n is greater than 1 from n = 3 on.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{\ln n}{n^{2}} < \dfrac{\sqrt{n}}{n^{2}} = n^{-3/2}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-comparison-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The terms \(a_{n}\) are positive and \(\sum a_{n}\) converges.'
+    - 'type': 'paragraph'
+      'text': 'Which series must also converge?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum \dfrac{a_{n}}{1 + a_{n}}\)'
+        'feedback': 'Each term is positive and smaller than a term of the given series.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum \sqrt{a_{n}}\)'
+        'feedback': 'With a = 1/n² this is the harmonic series.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'wrong-direction'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum \dfrac{1}{1 + a_{n}}\)'
+        'feedback': 'These terms approach 1.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum \dfrac{a_{n}}{n^{-2} + a_{n}}\)'
+        'feedback': 'With a = 1/n² every term is one half.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(0 < \dfrac{a_{n}}{1 + a_{n}} < a_{n}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-comparison-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(a_{n} = \dfrac{n + 3}{n^{3} - 4}\) for \(n \ge 2\).'
+    - 'type': 'paragraph'
+      'text': 'What is the least whole number \(C\) with \(a_{n} \le \dfrac{C}{n^{2}}\) for every \(n \ge 2\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '5'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '1'
+        'trap': 'wrong-compare'
+        'feedback': 'This is the limit of n²a_n. The first terms are far above it.'
+      - 'value': '2'
+        'trap': 'wrong-compare'
+        'feedback': 'At n = 2 the product n²a_n is larger than at n = 3.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(n^{2}a_{n}\) is 5 at \(n = 2\) and smaller after that.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_comp:s13'
+  - 'id': 'bc-u10-comparison-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(a_{n} = \dfrac{(-1)^{n}}{\sqrt{n}} + \dfrac{1}{n}\) and \(b_{n} = \dfrac{(-1)^{n}}{\sqrt{n}}\). Then \(\dfrac{a_{n}}{b_{n}} \to 1\), \(\sum b_{n}\) converges and \(\sum a_{n}\) diverges.'
+    - 'type': 'paragraph'
+      'text': 'Why does this not contradict the limit comparison test?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The test is for series of positive terms, and these terms are not all positive.'
+        'feedback': 'Without positive terms a ratio near 1 decides nothing.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The limit of the ratio must be less than 1, and here it equals 1.'
+        'feedback': 'Any positive, finite limit serves in the test.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The test needs both series to converge before it is used.'
+        'feedback': 'The test is used to find out whether one converges.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The terms \(b_{n}\) do not approach 0 fast enough to be compared with.'
+        'feedback': 'No speed is asked for.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The limit comparison test has the condition \(a_{n} > 0\), \(b_{n} > 0\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-comparison-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'It is known that \(\lim_{n \to \infty} n^{1/n} = 1\).'
+    - 'type': 'paragraph'
+      'text': 'What does \(\sum \dfrac{1}{n^{1 + 1/n}}\) do, and why?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since its ratio to \(\dfrac{1}{n}\) is \(n^{-1/n}\), which approaches 1.'
+        'feedback': 'Limit comparison with the harmonic series.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-compare'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since every exponent \(1 + \dfrac{1}{n}\) is greater than 1.'
+        'feedback': 'The p-series test needs one fixed exponent.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since its terms do not approach 0.'
+        'feedback': 'The terms are below 1/n, so they do approach 0.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'wrong-direction'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since each term is smaller than the term \(\dfrac{1}{n}\).'
+        'feedback': 'Smaller than a divergent series shows nothing.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1/n^{1+1/n}}{1/n} = \dfrac{1}{n^{1/n}} \to 1\), and \(\sum 1/n\) diverges.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'

@@ -46,3 +46,100 @@ traps:
     right: 'The radius carries over; test each end again.'
 checks: [bc-u10-series-operations-s03, bc-u10-series-operations-s05]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is the Maclaurin series of \(x^{2}e^{x}\) up to the term in \(x^{4}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(x^{2} + x^{3} + x^{4}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(1 + x^{2} + \dfrac{x^{4}}{2}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(x^{2} + x^{3} + \dfrac{x^{4}}{4}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(x^{2} + x^{3} + \dfrac{x^{4}}{2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(e^{x} = 1 + x + \dfrac{x^{2}}{2} + \cdots\).'
+    'why': 'Start from a known series.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Multiply each term by \(x^{2}\): choice 4.'
+    'why': 'Choice 2 puts x² in place of x, and choices 1 and 3 change a coefficient.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'The series of \(f\) is \(\sum_{n=1}^{\infty} \dfrac{x^{n}}{n^{2}}\). Which is the series of \(f''\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\sum_{n=1}^{\infty} \dfrac{x^{n-1}}{n}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\sum_{n=1}^{\infty} \dfrac{x^{n}}{n}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sum_{n=1}^{\infty} \dfrac{x^{n-1}}{n^{2}}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\sum_{n=1}^{\infty} \dfrac{x^{n+1}}{n^{3}}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The derivative of \(\dfrac{x^{n}}{n^{2}}\) is \(\dfrac{n x^{n-1}}{n^{2}}\).'
+    'why': 'Differentiate term by term.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'It is \(\dfrac{x^{n-1}}{n}\): choice 1.'
+    'why': 'Choice 2 keeps the power, choice 3 keeps the coefficient, and choice 4 integrates.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'What is \(\lim_{x \to 0} \dfrac{e^{x^{2}} - 1}{1 - \cos x}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(1\)'
+  - 'type': 'paragraph'
+    'text': '2. \(2\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{1}{2}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(0\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(e^{x^{2}} - 1 = x^{2} + \cdots\) and \(1 - \cos x = \dfrac{x^{2}}{2} - \cdots\).'
+    'why': 'Keep the first term of each.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The quotient goes to \(2\): choice 2.'
+    'why': 'Choice 1 forgets the one half, choice 3 turns the quotient over, and choice 4 puts in x = 0 too soon.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is the sum of \(\sum_{n=0}^{\infty} \dfrac{(-1)^{n}}{2n+1}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\ln 2\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{\pi}{2}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\dfrac{\pi}{4}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(1\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1}{1 + x^{2}} = \sum (-1)^{n}x^{2n}\), so \(\arctan x = \sum \dfrac{(-1)^{n}x^{2n+1}}{2n+1}\).'
+    'why': 'Integrate term by term.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The series converges at \(x = 1\), so the sum is \(\arctan 1 = \dfrac{\pi}{4}\): choice 3.'
+    'why': 'Choice 1 is the alternating harmonic series.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'

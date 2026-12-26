@@ -188,3 +188,442 @@ items:
         tex: '0.27 + 0.0027 + 0.000027 + \cdots = \sum_{n=1}^{\infty} \frac{27}{100^{n}} = \frac{3}{11}'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_geometric:s05'}
+  - 'id': 'bc-u10-geometric-s06'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table gives three terms of a geometric series \(\sum_{n=1}^{\infty} a_{n}\).'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '2'
+      - '3'
+      - '4'
+      'rows':
+      - - '\(a_{n}\)'
+        - '12'
+        - '8'
+        - '\(\dfrac{16}{3}\)'
+    - 'type': 'paragraph'
+      'text': 'What is the sum of the series?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '54'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '36'
+        'trap': 'first-term'
+        'feedback': 'This is the sum from the second term on. The series starts at n = 1.'
+      - 'value': '18'
+        'trap': 'first-term'
+        'feedback': 'This is the first term.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The ratio is \(\dfrac{2}{3}\), so \(a_{1} = 18\) and the sum is \(\dfrac{18}{1 - 2/3} = 54\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_geo:s06'
+  - 'id': 'bc-u10-geometric-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Consider the series below.'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=1}^{\infty} \frac{n}{2^{n}}'
+    - 'type': 'paragraph'
+      'text': 'Which shows that it is not a geometric series?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The ratio of the term \(n + 1\) to the term \(n\) is \(\dfrac{n+1}{2n}\), which changes with \(n\).'
+        'feedback': 'A geometric series has one fixed ratio.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'wrong-ratio'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The terms do not all have the same denominator.'
+        'feedback': 'In a geometric series the denominators differ too.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The first term is \(\dfrac{1}{2}\), and the second term is also \(\dfrac{1}{2}\).'
+        'feedback': 'Equal first terms would fit a ratio of 1. It is the third term, 3/8, that breaks it.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'no-convergence'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The limit of the ratio of consecutive terms is \(\dfrac{1}{2}\), not 0.'
+        'feedback': 'A geometric series has a ratio that need not be 0.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'A series is geometric when the quotient of consecutive terms is the same for every \(n\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-geometric-s08'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows the first three partial sums of a geometric series.'
+    - 'type': 'figure'
+      'src': 'figures/partial-sums.svg'
+      'sha256': 'a17b67111b7b7ca7466becfda577a0e62540a57bedd25a6f36c5d5b2989a3b23'
+      'alt': 'Plot of the first three partial sums of a series: 8, 12 and 14.'
+      'long_description': 'Points plotted against n. The first partial sum is 8 at n = 1, the second is 12 at n = 2, and the third is 14 at n = 3.'
+    - 'type': 'paragraph'
+      'text': 'What is the sum of the series?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '16'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '15'
+        'trap': 'first-term'
+        'feedback': 'The next jump is 1, but jumps continue after it.'
+      - 'value': '14'
+        'feedback': 'This is the third partial sum. The series goes on.'
+      - 'value': '8'
+        'trap': 'first-term'
+        'feedback': 'This is the first term.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The terms are 8, 4, 2, so the ratio is \(\dfrac{1}{2}\) and the sum is 16.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_geo:s08'
+  - 'id': 'bc-u10-geometric-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A geometric series \(\sum_{n=1}^{\infty} a_{n}\) has \(a_{2} = 12\) and \(a_{5} = \dfrac{3}{2}\).'
+    - 'type': 'paragraph'
+      'text': 'What is the sum of the series?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '48'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '24'
+        'trap': 'first-term'
+        'feedback': 'This is the first term. Divide it by 1 − r.'
+      - 'value': '768/7'
+        'trap': 'wrong-ratio'
+        'feedback': 'The ratio r satisfies r³ = 1/8, so r is 1/2, not 1/8.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(r^{3} = \dfrac{a_{5}}{a_{2}} = \dfrac{1}{8}\), so \(r = \dfrac{1}{2}\), \(a_{1} = 24\) and the sum is 48.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_geo:s09'
+  - 'id': 'bc-u10-geometric-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows squares, each joining the midpoints of the sides of the one before.'
+    - 'type': 'figure'
+      'src': 'figures/nested-squares.svg'
+      'sha256': 'f4d2ec639cae991c555479a6eb2056eb00203378f7f33b3658cd38ecd8dad70f'
+      'alt': 'Squares nested inside one another, each joining the midpoints of the sides of the one before.'
+      'long_description': 'A square with side 4. Inside it a second square joins the midpoints of its sides, a third joins the midpoints of the second, and so on without end.'
+    - 'type': 'paragraph'
+      'text': 'What is the sum of the areas of all the squares?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '32'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '54.627'
+        'trap': 'wrong-ratio'
+        'feedback': 'The sides shrink by 1/√2, so the areas shrink by 1/2.'
+      - 'value': '16'
+        'trap': 'first-term'
+        'feedback': 'This is the area of the first square alone.'
+      - 'value': '64/3'
+        'trap': 'wrong-ratio'
+        'feedback': 'The areas halve each time. They are not divided by 4.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The areas are \(16, 8, 4, \dots\), with sum \(\dfrac{16}{1 - 1/2} = 32\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_geo:s10'
+  - 'id': 'bc-u10-geometric-s11'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For the series below, let \(S\) be its sum and \(S_{N}\) the sum of its first \(N\) terms.'
+    - 'type': 'math-display'
+      'tex': '8 + 4 + 2 + 1 + \cdots'
+    - 'type': 'paragraph'
+      'text': 'What is the least \(N\) with \(S - S_{N} < 0.1\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '8'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '7'
+        'trap': 'first-term'
+        'feedback': 'This asks for the next term to be under 0.1. All the terms left out add up to twice the next one.'
+      - 'value': '9'
+        'trap': 'first-term'
+        'feedback': 'Count the first term, 8, as term number 1.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(S - S_{N} = \dfrac{16}{2^{N}}\), which is below 0.1 first at \(N = 8\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_geo:s11'
+  - 'id': 'bc-u10-geometric-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A geometric series has sum 6.'
+    - 'type': 'paragraph'
+      'text': 'Which are all the possible values of its first term \(a\), with \(a \neq 0\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(0 < a < 12\)'
+        'feedback': 'a = 6(1 − r) with r between −1 and 1.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'sign'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(0 < a < 6\)'
+        'feedback': 'This forgets that the ratio may be negative.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'no-convergence'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(a > 0\)'
+        'feedback': 'A ratio below −1 gives no sum, so a is bounded.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'sign'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(6 < a < 12\)'
+        'feedback': 'This allows only negative ratios.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(a = 6(1 - r)\), and \(-1 < r < 1\) gives \(0 < a < 12\), with \(a = 6\) at \(r = 0\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-geometric-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A geometric series has sum 16, and the sum of its first two terms is 12.'
+    - 'type': 'paragraph'
+      'text': 'What is the greatest possible value of its first term?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '24'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '8'
+        'trap': 'sign'
+        'feedback': 'This takes the ratio 1/2 only. The ratio −1/2 works as well.'
+      - 'value': '12'
+        'trap': 'first-term'
+        'feedback': 'The first term and the second add up to 12.'
+      - 'value': '32'
+        'trap': 'no-convergence'
+        'feedback': 'A ratio of −1 gives no sum.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(a = 16(1 - r)\) and \(a(1 + r) = 12\), so \(1 - r^{2} = \dfrac{3}{4}\) and \(r = \pm\dfrac{1}{2}\). The first term is 8 or 24.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_geo:s13'
+  - 'id': 'bc-u10-geometric-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The terms of the series below alternate between two patterns that continue.'
+    - 'type': 'math-display'
+      'tex': '6 + 3 + 2 + 1 + \frac{2}{3} + \frac{1}{3} + \cdots'
+    - 'type': 'paragraph'
+      'text': 'What is its sum?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '27/2'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '12'
+        'trap': 'wrong-ratio'
+        'feedback': 'This takes every ratio to be one half. After 3 comes 2, not 1.5.'
+      - 'value': '9'
+        'trap': 'first-term'
+        'feedback': 'This adds only the first of the two patterns, or only the first two terms.'
+      - 'value': '18'
+        'trap': 'wrong-ratio'
+        'feedback': 'The pairs 9, 3, 1 have ratio 1/3, not 1/2.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'In pairs the terms are \(9 + 3 + 1 + \cdots = \dfrac{9}{1 - 1/3} = \dfrac{27}{2}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_geo:s14'
+  - 'id': 'bc-u10-geometric-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows rectangles under the curve \(y = 2^{-x}\).'
+    - 'type': 'figure'
+      'src': 'figures/wide-rectangles.svg'
+      'sha256': 'd363de10994fe62dd27d28724fe7cfdda45cd7e53a1de5b252018875f96d8971'
+      'alt': 'Rectangles of width 2 under a falling curve y = 2^(-x).'
+      'long_description': 'The curve y = 2 to the power −x, with rectangles of width 2 side by side from x = 0 on, continuing without end. Each rectangle has the height of the curve at its left edge.'
+    - 'type': 'paragraph'
+      'text': 'What is the total area of all the rectangles?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or a decimal to three places.'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '8/3'
+      'tolerance': '0.001'
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '4/3'
+        'trap': 'first-term'
+        'feedback': 'Each rectangle is 2 wide.'
+      - 'value': '4'
+        'trap': 'wrong-ratio'
+        'feedback': 'From one rectangle to the next the height is divided by 4, not by 2.'
+      - 'value': '2'
+        'trap': 'first-term'
+        'feedback': 'This is the area of the first rectangle.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The areas are \(2, \dfrac{1}{2}, \dfrac{1}{8}, \dots\), with sum \(\dfrac{2}{1 - 1/4} = \dfrac{8}{3}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_geo:s15'
