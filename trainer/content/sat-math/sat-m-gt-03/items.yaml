@@ -586,7 +586,7 @@ items:
     stem:
     - type: figure
       src: figures/twice.svg
-      sha256: 285f009d736aafb4bdbd893c65159769aab71c1f13d2a3dcc38b19f560f22e23
+      sha256: 9ad05609faaa9961a90c82f847d566aa4d5552f661a896a7ec0c07002122a23a
       alt: Right triangle ABC with a second right triangle ACD on its long side.
       long_description: The labelled points are A, B, C and D. Segment AB is labelled 12. Segment BC is labelled 9. Segment AC has no label. Segment CD is labelled 20. Segment DA has no label. Angle CBA is marked as a right angle. Angle ACD is marked as a right angle.
     - type: paragraph

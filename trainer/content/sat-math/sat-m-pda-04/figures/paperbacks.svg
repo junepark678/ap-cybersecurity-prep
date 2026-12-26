@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="438" height="602" viewBox="0 0 438 602" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="602" viewBox="0 0 486 602" role="img" font-family="sans-serif" font-size="12">
 <title>Length and mass of paperback books</title>
-<rect width="438" height="602" fill="#ffffff"/>
-<g id="frame" data-kind="scatterplot" data-ymin="0" data-ymax="500" data-left="62" data-top="40" data-scale="1" data-xmin="0" data-xmax="8" data-xscale="44">
+<rect width="486" height="602" fill="#ffffff"/>
+<g id="frame" data-kind="scatterplot" data-ymin="0" data-ymax="500" data-left="62" data-top="40" data-scale="1" data-xmin="0" data-xmax="8" data-xscale="50">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Length and mass of paperback books</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
-<line x1="62" y1="540" x2="414" y2="540"/>
-<line x1="62" y1="490" x2="414" y2="490"/>
-<line x1="62" y1="440" x2="414" y2="440"/>
-<line x1="62" y1="390" x2="414" y2="390"/>
-<line x1="62" y1="340" x2="414" y2="340"/>
-<line x1="62" y1="290" x2="414" y2="290"/>
-<line x1="62" y1="240" x2="414" y2="240"/>
-<line x1="62" y1="190" x2="414" y2="190"/>
-<line x1="62" y1="140" x2="414" y2="140"/>
-<line x1="62" y1="90" x2="414" y2="90"/>
-<line x1="62" y1="40" x2="414" y2="40"/>
+<line x1="62" y1="540" x2="462" y2="540"/>
+<line x1="62" y1="490" x2="462" y2="490"/>
+<line x1="62" y1="440" x2="462" y2="440"/>
+<line x1="62" y1="390" x2="462" y2="390"/>
+<line x1="62" y1="340" x2="462" y2="340"/>
+<line x1="62" y1="290" x2="462" y2="290"/>
+<line x1="62" y1="240" x2="462" y2="240"/>
+<line x1="62" y1="190" x2="462" y2="190"/>
+<line x1="62" y1="140" x2="462" y2="140"/>
+<line x1="62" y1="90" x2="462" y2="90"/>
+<line x1="62" y1="40" x2="462" y2="40"/>
 <line x1="62" y1="40" x2="62" y2="540"/>
-<line x1="106" y1="40" x2="106" y2="540"/>
-<line x1="150" y1="40" x2="150" y2="540"/>
-<line x1="194" y1="40" x2="194" y2="540"/>
-<line x1="238" y1="40" x2="238" y2="540"/>
-<line x1="282" y1="40" x2="282" y2="540"/>
-<line x1="326" y1="40" x2="326" y2="540"/>
-<line x1="370" y1="40" x2="370" y2="540"/>
-<line x1="414" y1="40" x2="414" y2="540"/>
+<line x1="112" y1="40" x2="112" y2="540"/>
+<line x1="162" y1="40" x2="162" y2="540"/>
+<line x1="212" y1="40" x2="212" y2="540"/>
+<line x1="262" y1="40" x2="262" y2="540"/>
+<line x1="312" y1="40" x2="312" y2="540"/>
+<line x1="362" y1="40" x2="362" y2="540"/>
+<line x1="412" y1="40" x2="412" y2="540"/>
+<line x1="462" y1="40" x2="462" y2="540"/>
 </g>
 <g class="axes" stroke="#111111" stroke-width="1.4" fill="none">
-<line x1="62" y1="540" x2="414" y2="540"/>
+<line x1="62" y1="540" x2="462" y2="540"/>
 <line x1="62" y1="40" x2="62" y2="540"/>
 </g>
 <g class="ticks" fill="#111111" text-anchor="end">
@@ -39,23 +39,23 @@
 </g>
 <g class="ticks" fill="#111111" text-anchor="middle">
 <text x="62" y="558">0</text>
-<text x="106" y="558">1</text>
-<text x="150" y="558">2</text>
-<text x="194" y="558">3</text>
-<text x="238" y="558">4</text>
-<text x="282" y="558">5</text>
-<text x="326" y="558">6</text>
-<text x="370" y="558">7</text>
-<text x="414" y="558">8</text>
+<text x="112" y="558">1</text>
+<text x="162" y="558">2</text>
+<text x="212" y="558">3</text>
+<text x="262" y="558">4</text>
+<text x="312" y="558">5</text>
+<text x="362" y="558">6</text>
+<text x="412" y="558">7</text>
+<text x="462" y="558">8</text>
 </g>
-<circle class="mark" data-x="1" data-y="150" cx="106" cy="390" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="2" data-y="200" cx="150" cy="340" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="3" data-y="200" cx="194" cy="340" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="4" data-y="300" cx="238" cy="240" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="5" data-y="350" cx="282" cy="190" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="6" data-y="450" cx="326" cy="90" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<circle class="mark" data-x="7" data-y="450" cx="370" cy="90" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="x-title" x="238" y="584" text-anchor="middle" fill="#111111">Pages (hundreds)</text>
+<circle class="mark" data-x="1" data-y="150" cx="112" cy="390" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="2" data-y="200" cx="162" cy="340" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="3" data-y="200" cx="212" cy="340" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="4" data-y="300" cx="262" cy="240" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="5" data-y="350" cx="312" cy="190" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="6" data-y="450" cx="362" cy="90" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle class="mark" data-x="7" data-y="450" cx="412" cy="90" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="x-title" x="262" y="584" text-anchor="middle" fill="#111111">Pages (hundreds)</text>
 <text class="y-title" x="62" y="34" text-anchor="start" fill="#111111" font-style="italic">Mass (grams)</text>
 </g>
 </svg>

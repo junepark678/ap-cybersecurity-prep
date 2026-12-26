@@ -799,7 +799,7 @@ items:
     stem:
     - type: figure
       src: figures/sport.svg
-      sha256: 545597ce9ad6f3c1f1e6263cf5db5211ffac5b8e1da5df197831ea4ab5fb0994
+      sha256: 967d36e4c3be1d9f5cfd0278e38c42e5ffddb775ff0372fe114980e244a85184
       alt: Bar graph of the percent of a random sample at each of three schools who play a school sport.
       long_description: 'Horizontal axis: School. Vertical axis: Percent of sample. Percent by school: Oak: 32; Pine: 44; Elm: 38.'
     - type: paragraph
@@ -840,7 +840,7 @@ items:
     stem:
     - type: figure
       src: figures/snack.svg
-      sha256: bd7bc24dbbbf222a219caa3a8580884d4b4d58a65e9afcd5a3619832b508f8ea
+      sha256: 8301507533433ccc1030bc87c767fbb4e7bcaa038f4d825651201b70dce9fa11
       alt: Bar graph of the favorite snacks of the students in a sample.
       long_description: 'Horizontal axis: Snack. Vertical axis: Number of students. Students by snack: Fruit: 27; Nuts: 12; Crackers: 21.'
     - type: paragraph
@@ -1141,7 +1141,7 @@ items:
     stem:
     - type: figure
       src: figures/skate.svg
-      sha256: db11a9028b6b3d3f3c63157b3ae99888148c440d117eda8a688d941073a8e74f
+      sha256: 50edc3752d4492757afd383766d2b4208ce07996b8eaf37e1ff36d9c4b896de5
       alt: Bar graph of the percent in favor of a skate park in a random sample from each of five neighborhoods.
       long_description: 'Horizontal axis: Neighborhood. Vertical axis: Percent of sample in favor. Percent by neighborhood: North: 60; East: 50; South: 55; West: 45; Center: 70.'
     - type: paragraph
@@ -1181,9 +1181,9 @@ items:
     stem:
     - type: figure
       src: figures/yard.svg
-      sha256: 97f5598cfad45ac502949920664118980aa230338658d71f91bf6d15c79656ed
+      sha256: d86f2266188ffaaef574734a878c9fbf6ca0d0bc733492fec1519d216bff5cda
       alt: Bar graph of the yes and no answers of a random sample of adults.
-      long_description: 'Horizontal axis: Answer. Vertical axis: Number of adults. Adults by answer: Yes: 220; No: 180.'
+      long_description: 'Horizontal axis: Answer. Vertical axis: Number of adults. Adults by answer: Yes: 110; No: 90.'
     - type: paragraph
       text: A random sample of adults in a region was asked whether they own a sewing machine. The graph shows their answers. The margin of error is 5 percentage points. What is the smallest plausible percent of all adults in the region who own a sewing machine?
     answer:
@@ -1196,14 +1196,14 @@ items:
       near:
       - value: '55'
         feedback: This is the estimate itself. Take the margin from it.
-      - value: '215'
+      - value: '105'
         trap: margin-misused
         feedback: This takes 5 from the number of people. The margin is in points of percent.
       - value: '40'
         feedback: This takes 5 from 45%, the percent who said no.
     explanation:
     - type: paragraph
-      text: \(\frac{220}{400} = 55\%\).
+      text: \(\frac{110}{200} = 55\%\).
     - type: math-display
       tex: 55 - 5 = 50
     origin:
@@ -1284,7 +1284,7 @@ items:
     stem:
     - type: figure
       src: figures/voters.svg
-      sha256: 57f00cf9116a854c2115f940f33e0449e55e88e7777027ba8f5a57256d1e3f21
+      sha256: 9f6f588ebf4b7e6a6fb2f3f6e4bb8781d11395873e672a184811dc1a9923783d
       alt: Line graph of the percent of sampled voters in favor of a levy in four years.
       long_description: 'Horizontal axis: Year. Vertical axis: Percent in favor. Percent by year: 2022: 40; 2023: 44; 2024: 46; 2025: 54.'
     - type: paragraph
@@ -1621,7 +1621,7 @@ items:
     stem:
     - type: figure
       src: figures/sizes.svg
-      sha256: a73603e5380cdf7bbf4161c4c5e1b6a5b1713fa1854409785bb9d9c759844e57
+      sha256: 954e3bf3aff21d66f42cb3330bde2bf61fbb9d1c8d6274b914c24a533386494c
       alt: Line graph of the margin of error a polling group expects for five sample sizes.
       long_description: 'Horizontal axis: People in the random sample. Vertical axis: Margin of error (percentage points). Margin by people in the random sample: 100: 10; 200: 7; 400: 5; 800: 3.5; 1600: 2.5.'
     - type: paragraph
@@ -2408,7 +2408,7 @@ items:
     stem:
     - type: figure
       src: figures/clubs.svg
-      sha256: 357644f10aaaad71d70534615477eae862e47373ccf86954df61c84adbf7b84e
+      sha256: 119d86eb5f1033dc3d34d517710c3df8c6aba9386951ffe709f87b166e23d08c
       alt: Bar graph of the percent who joined a club in a random sample from each of two classes.
       long_description: 'Horizontal axis: Class. Vertical axis: Percent who joined. Percent by class: First: 70; Second: 40.'
     - type: table

@@ -871,7 +871,7 @@ items:
     stem:
     - type: figure
       src: figures/fill.svg
-      sha256: 66790ea6f34242d42d3bbd18fcf2e5c168d4326132cd66b9bf862cc7f59e9f93
+      sha256: 83e5f999f66e01c657bc7a780cf3f0d4e74efa835f55ef43e02035a49ea7f903
       alt: Line graph of the volume of water in a tank at four depths.
       long_description: 'Horizontal axis: Depth of water (cm). Vertical axis: Volume of water (liters). Volume by depth of water (cm): 0: 0; 5: 3; 10: 6; 15: 9.'
     - type: paragraph

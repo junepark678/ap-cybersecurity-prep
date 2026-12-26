@@ -363,7 +363,7 @@ items:
     stem:
     - type: figure
       src: figures/paperbacks.svg
-      sha256: 14481ce03bffb3a149fac0a1b7fc04a3a2f3a278423ad0c3d852000beb4f5ace
+      sha256: 8c6140966884aedcdce792f542cad1018a97ff4d7bed1496b1257fd8bd9adade
       alt: Scatterplot of the mass of paperback books against their number of pages.
       long_description: 'Horizontal axis: Pages (hundreds). Vertical axis: Mass (grams). The points are (1, 150), (2, 200), (3, 200), (4, 300), (5, 350), (6, 450) and (7, 450).'
     - type: paragraph

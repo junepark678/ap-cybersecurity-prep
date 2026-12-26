@@ -526,7 +526,7 @@ items:
     stem:
     - type: figure
       src: figures/sleep.svg
-      sha256: c03491d6594090ab99a02316dc880e7b655cb8ecc56b2c6491fd6aee04cb0d04
+      sha256: cdd251859404b555bd753addd6f934211ef7f3a098e9982d46c49f7507f36b60
       alt: Bar graph of the hours of sleep reported in group X and group Y.
       long_description: 'Horizontal axis: Hours of sleep. Vertical axis: Number of people. Group X by hours of sleep: 6: 8; 7: 3; 8: 3; 9: 1. Group Y by hours of sleep: 6: 1; 7: 3; 8: 4; 9: 7.'
     - type: paragraph

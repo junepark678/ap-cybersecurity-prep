@@ -1,29 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="292" height="513" viewBox="0 0 292 513" role="img" font-family="sans-serif" font-size="14">
+<svg xmlns="http://www.w3.org/2000/svg" width="513" height="292" viewBox="0 0 513 292" role="img" font-family="sans-serif" font-size="14">
 <title>Two right triangles that share a side</title>
-<rect width="292" height="513" fill="#ffffff"/>
-<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="17" data-xmin="0" data-ymax="25">
+<rect width="513" height="292" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="17" data-xmin="0" data-ymax="0">
 <text class="title" x="12" y="22" font-weight="bold" fill="#111111">Two right triangles that share a side</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
-<line class="segment" data-from="A" data-to="B" x1="44" y1="473" x2="248" y2="473"/>
-<line class="segment" data-from="B" data-to="C" x1="248" y1="473" x2="248" y2="320"/>
-<line class="segment" data-from="A" data-to="C" x1="44" y1="473" x2="248" y2="320"/>
-<line class="segment" data-from="C" data-to="D" x1="248" y1="320" x2="44" y2="48"/>
-<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="473"/>
-<polyline class="right-angle" data-at="B" data-from="C" data-to="A" points="248,462 237,462 237,473"/>
-<polyline class="right-angle" data-at="C" data-from="A" data-to="D" points="239.2,326.6 232.6,317.8 241.4,311.2"/>
+<line class="segment" data-from="A" data-to="B" x1="44" y1="48" x2="44" y2="252"/>
+<line class="segment" data-from="B" data-to="C" x1="44" y1="252" x2="197" y2="252"/>
+<line class="segment" data-from="A" data-to="C" x1="44" y1="48" x2="197" y2="252"/>
+<line class="segment" data-from="C" data-to="D" x1="197" y1="252" x2="469" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="469" y1="48" x2="44" y2="48"/>
+<polyline class="right-angle" data-at="B" data-from="C" data-to="A" points="55,252 55,241 44,241"/>
+<polyline class="right-angle" data-at="C" data-from="A" data-to="D" points="190.4,243.2 199.2,236.6 205.8,245.4"/>
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
-<circle class="vertex" data-id="A" cx="44" cy="473" r="3"/>
-<circle class="vertex" data-id="B" cx="248" cy="473" r="3"/>
-<circle class="vertex" data-id="C" cx="248" cy="320" r="3"/>
-<circle class="vertex" data-id="D" cx="44" cy="48" r="3"/>
-<text class="point-label" data-id="A" x="35.93" y="489.44">A</text>
-<text class="point-label" data-id="B" x="256.07" y="489.44">B</text>
-<text class="point-label" data-id="C" x="261.95" y="323.84">C</text>
-<text class="point-label" data-id="D" x="39.22" y="39.84">D</text>
-<text class="segment-label" data-from="A" data-to="B" x="146" y="491">12</text>
-<text class="segment-label" data-from="B" data-to="C" x="262" y="400.5">9</text>
-<text class="segment-label" data-from="C" data-to="D" x="157.2" y="179.6">20</text>
+<circle class="vertex" data-id="A" cx="44" cy="48" r="3"/>
+<circle class="vertex" data-id="B" cx="44" cy="252" r="3"/>
+<circle class="vertex" data-id="C" cx="197" cy="252" r="3"/>
+<circle class="vertex" data-id="D" cx="469" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="32.56" y="44.93">A</text>
+<text class="point-label" data-id="B" x="32.56" y="265.07">B</text>
+<text class="point-label" data-id="C" x="198.16" y="270.95">C</text>
+<text class="point-label" data-id="D" x="482.16" y="48.22">D</text>
+<text class="segment-label" data-from="A" data-to="B" x="30" y="154">12</text>
+<text class="segment-label" data-from="B" data-to="C" x="120.5" y="270">9</text>
+<text class="segment-label" data-from="C" data-to="D" x="341.4" y="165.2">20</text>
 </g>
 </g>
 </svg>

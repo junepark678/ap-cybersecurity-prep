@@ -582,22 +582,22 @@ items:
     stem:
     - type: figure
       src: figures/samples.svg
-      sha256: 6c766b567f18a6d9e0ad399a4cf714447ff3ddbea3739920b042cba2ae97ebfe
+      sha256: 7eaf35c408ebbf74cd38c50c2b9e692549874da9dfec620d12d668cacd575bfb
       alt: Bar graph of the masses of four samples.
-      long_description: 'Horizontal axis: Sample. Vertical axis: Mass (grams). Mass by sample: P: 240; Q: 360; R: 150; S: 300.'
+      long_description: 'Horizontal axis: Sample. Vertical axis: Mass (grams). Mass by sample: P: 90; Q: 120; R: 60; S: 100.'
     - type: table
       columns:
       - Sample
       - Volume (cubic centimeters)
       rows:
       - - P
-        - '80'
-      - - Q
-        - '150'
-      - - R
         - '30'
+      - - Q
+        - '50'
+      - - R
+        - '12'
       - - S
-        - '75'
+        - '25'
     - type: paragraph
       text: Density is mass divided by volume. Which sample has the greatest density?
     answer:
@@ -609,7 +609,7 @@ items:
         content:
         - type: paragraph
           text: Sample R
-        feedback: R has 150 ÷ 30 = 5 grams in each cubic centimeter.
+        feedback: R has 60 ÷ 12 = 5 grams in each cubic centimeter.
       - id: b
         correct: false
         content:
@@ -621,13 +621,13 @@ items:
         content:
         - type: paragraph
           text: Sample S
-        feedback: S has 300 ÷ 75 = 4 grams per cubic centimeter, less than R.
+        feedback: S has 100 ÷ 25 = 4 grams per cubic centimeter, less than R.
       - id: d
         correct: false
         content:
         - type: paragraph
           text: Sample P
-        feedback: P has 240 ÷ 80 = 3 grams per cubic centimeter.
+        feedback: P has 90 ÷ 30 = 3 grams per cubic centimeter.
     explanation:
     - type: paragraph
       text: The densities of P, Q, R and S are 3, 2.4, 5 and 4 grams per cubic centimeter.
@@ -1093,8 +1093,8 @@ items:
       - id: a
         correct: true
         content:
-        - type: paragraph
-          text: $20
+        - type: math-inline
+          tex: '20'
         feedback: 'One machine fills 30 bottles a minute, so 4 fill 120 a minute: 2,400 ÷ 120 = 20.'
       - id: b
         correct: false
@@ -1199,26 +1199,26 @@ items:
       - id: a
         correct: true
         content:
-        - type: paragraph
-          text: $6
+        - type: math-inline
+          tex: '6'
         feedback: 8 days of hay for 30 horses are left, 240 horse-days. 40 horses use it in 6 days.
       - id: b
         correct: false
         content:
-        - type: paragraph
-          text: $9
+        - type: math-inline
+          tex: '9'
         feedback: This shares all the hay among 40 horses. Four days of it are already eaten.
       - id: c
         correct: false
         content:
-        - type: paragraph
-          text: $5
+        - type: math-inline
+          tex: '5'
         feedback: This finds 9 days for 40 horses with all the hay and takes off 4. Those 4 days were eaten by 30 horses.
       - id: d
         correct: false
         content:
-        - type: paragraph
-          text: $24
+        - type: math-inline
+          tex: '24'
         trap: part-not-whole
         feedback: This shares what is left among the 10 new horses only.
     explanation:
@@ -1252,27 +1252,27 @@ items:
       - id: a
         correct: true
         content:
-        - type: paragraph
-          text: $27
+        - type: math-inline
+          tex: '27'
         feedback: The wheel turns 225 times a minute and goes 450 meters, which is 27 kilometers in 60 minutes.
       - id: b
         correct: false
         content:
-        - type: paragraph
-          text: $9
+        - type: math-inline
+          tex: '9'
         feedback: This lets the wheel turn once for each turn of the pedals.
       - id: c
         correct: false
         content:
-        - type: paragraph
-          text: $3
+        - type: math-inline
+          tex: '3'
         trap: wrong-way
         feedback: This divides the pedal turns by 3. The wheel turns more often than the pedals.
       - id: d
         correct: false
         content:
-        - type: paragraph
-          text: $450
+        - type: math-inline
+          tex: '450'
         trap: one-unit
         feedback: This is the speed in meters per minute.
     explanation:
@@ -1306,26 +1306,26 @@ items:
       - id: a
         correct: true
         content:
-        - type: paragraph
-          text: $4
+        - type: math-inline
+          tex: '4'
         feedback: 'The bag holds about 17.8 cups and a tray takes 3.75 cups: about 4.7 trays, so 4 full ones.'
       - id: b
         correct: false
         content:
-        - type: paragraph
-          text: $5
+        - type: math-inline
+          tex: '5'
         feedback: This rounds 4.7 up. The flour for a fifth full tray is not there.
       - id: c
         correct: false
         content:
-        - type: paragraph
-          text: $11
+        - type: math-inline
+          tex: '11'
         feedback: This is the number of batches of 24 rolls. A tray holds 60.
       - id: d
         correct: false
         content:
-        - type: paragraph
-          text: $21
+        - type: math-inline
+          tex: '21'
         trap: one-unit
         feedback: This reads the 80 ounces in the bag as 80 cups. A tray takes 3.75 cups, and each cup weighs 4.5 ounces.
     explanation:

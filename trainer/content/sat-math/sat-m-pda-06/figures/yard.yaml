@@ -1,12 +1,12 @@
 schema_version: 1
 id: yard
 kind: bar-graph
-title: Answers about sewing machines
+title: Sewing machines
 x_label: Answer
 y_label: Number of adults
 y:
   min: 0
-  max: 240
+  max: 140
   step: 20
 categories:
 - 'Yes'
@@ -15,6 +15,7 @@ series:
 - id: s0
   label: Adults
   values:
-  - 220
-  - 180
+  - 110
+  - 90
 scale: 1
+value_labels: true

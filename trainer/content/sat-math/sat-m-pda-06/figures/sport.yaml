@@ -7,7 +7,7 @@ y_label: Percent of sample
 y:
   min: 0
   max: 50
-  step: 2
+  step: 10
 categories:
 - Oak
 - Pine
@@ -19,4 +19,5 @@ series:
   - 32
   - 44
   - 38
-scale: 8
+scale: 4
+value_labels: true

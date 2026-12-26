@@ -182,7 +182,7 @@ items:
     stem:
     - type: figure
       src: figures/meeting-day.svg
-      sha256: 288ea0f6444df4616039ca8937fd932e2e79f67730b3f9ba5e22700503694177
+      sha256: 69009dae23d43a746efc5c865e220fae15ef7fb738b4b8ee8debf7576bc1c470
       alt: Bar graph of the votes for four possible meeting days.
       long_description: 'Horizontal axis: Day. Vertical axis: Number of votes. Votes by day: Mon: 12; Tue: 27; Wed: 9; Thu: 12.'
     - type: paragraph

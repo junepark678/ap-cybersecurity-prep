@@ -6,7 +6,7 @@ x_label: Class
 y_label: Percent who joined
 y:
   min: 0
-  max: 80
+  max: 70
   step: 10
 categories:
 - First
@@ -17,4 +17,4 @@ series:
   values:
   - 70
   - 40
-scale: 5
+scale: 2
