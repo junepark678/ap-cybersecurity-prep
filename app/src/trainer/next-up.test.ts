@@ -272,6 +272,19 @@ describe('the choice', () => {
     expect(of('set_start')).toHaveLength(2);
   });
 
+  it('changes the question of a set that has not begun, unless something was entered that cannot be saved yet', async () => {
+    const { open, log, records } = device();
+    const { nextUp } = await open({ ...all, program: 'cy' }), { sets } = nextUp;
+    await nextUp.open(reading);
+    const { pick } = at(sets, 'question');
+    expect(pick.skill).toMatch(/^sat-rw-/);
+    expect(records().filter(({ type }) => type !== 'device')).toEqual([]);
+    log.fail('no-space');
+    await sets.type('a');
+    await nextUp.open({ ...all, program: 'cy' });
+    expect(at(sets, 'question')).toMatchObject({ pick, text: 'a' });
+  });
+
   it('leaves a question that something was entered for, and holds from the next one', async () => {
     const { open } = device();
     const { nextUp } = await open({ ...all, program: 'cy' });
