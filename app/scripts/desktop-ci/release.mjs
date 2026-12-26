@@ -7,6 +7,7 @@ import { brotliDecompressSync } from 'node:zlib';
 import { contentStats, decodePng } from '../../desktop-smoke/png.mjs';
 import { findDuplicateKey } from '../../src/content/strict-json.ts';
 import { text, t } from '../../src/text/catalogue.ts';
+import { trainerText } from '../../src/text/trainer.ts';
 import { readHtml } from '../check-desktop-config.mjs';
 import { sha256, walk } from '../check-no-python-files.mjs';
 import { scriptJson } from '../plan-catalogue.mjs';
@@ -108,10 +109,13 @@ export function checkEmbedded(native, build, hashes) {
 
 export function expectedPage(catalogue, plans = []) {
   const items = catalogue.exams.map(exam => exam.id);
+  // The Trainer stands above the exams (#674).
+  const top = [text.windowTitle, text.homePrivacy, text.homeStorage, trainerText.area, trainerText.homeLead, trainerText.homeOpen,
+    text.heading, text.examsLead];
   // Home uses the form number, independently of the package title. An empty
   // registration has a specific detail that a missing script does not show.
   const lines = items.length ? [
-    text.windowTitle, text.homePrivacy, text.homeStorage, text.heading, text.examsLead,
+    ...top,
     ...catalogue.exams.flatMap(exam => [
       t('practiceExamTitle', { number: Number(exam.id.slice('exam-'.length)) }),
       t('examQuestions', { count: exam.question_count }), text.choose, text.examNotStarted,
@@ -147,7 +151,7 @@ export function expectedPage(catalogue, plans = []) {
   return {
     title: text.windowTitle, catalogue, planCatalogue: plans,
     items: mixed ? active.items : [...items, ...planItems],
-    lines: mixed ? [text.windowTitle, text.homePrivacy, text.homeStorage, text.heading, text.examsLead,
+    lines: mixed ? [...top,
       text.homeProgram, ...radioChoices.map(choice => choice.title), ...cardDetails(active, plans).flatMap(card =>
         [card.title, card.meta, text.choose, card.status]), text.filesHeading, text.filesLead, text.importAttempt] : lines,
     alerts: items.length || plans.length ? 0 : 1,
