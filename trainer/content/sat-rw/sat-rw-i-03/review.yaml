@@ -1208,3 +1208,502 @@ reviews:
   agrees: true
   note: 'level: medium.'
   ruling: null
+- item: sat-rw-i-03-s11
+  rev: 2
+  hash: af1f36bb261728c15aaa52fd5c10b7d66fbefc7defaa41ece876d33b7f02108c
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; wording: clear. Sewing-machine loans fell from 60 to 52, the sole decrease. The
+    other endings either describe increases or reverse the ladder values.'
+  ruling: null
+- item: sat-rw-i-03-s20
+  rev: 2
+  hash: 9680cd48df10ea46f9ad829eb9fc08394de3b40ef804a4fb30c4dd7e39cbe6f7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: false
+  note: 'also defensible: c. level: medium; wording: clear: the comparison is between the two huts. C
+    directly shows their cooler status switching. B can also be defended because the chimney hut warms
+    much less, consistent with the switch when its starting temperature is higher.'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The claim is that which hut is cooler depends on the time of day. The warming of each hut, 7
+      and 17 degrees, does not say which one was cooler at any time. Only the key compares the two huts
+      at two times.
+- item: sat-rw-i-03-s61
+  rev: 2
+  hash: 7a81314ce271c7549f36f441973771a15fdf70c98b0178e762cf390701df5cb7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; wording: clear. Old Records moved from third to second by passing Garden Hour.'
+  ruling: null
+- item: sat-rw-i-03-s73
+  rev: 2
+  hash: 453bac37189fa1fd251a3cd4f148f5db343fcde11da6380f75593617bd882d48
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; wording: clear. The story brought 50 more gifts while average gift size barely
+    changed, explaining the larger total.'
+  ruling: null
+- item: sat-rw-i-03-s81
+  rev: 2
+  hash: 2216051a151458df1754a0e7f8a9c5405c7ad93bdd47c7fdbe30ac4720441088
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; wording: clear. The upland share fell only 3 percentage points, while the other
+    falls were much larger.'
+  ruling: null
+- item: sat-rw-i-03-s93
+  rev: 2
+  hash: 4d2c3e0e2ee777bf35506d8ac47801a4e114939e81565a411f32c130dda87c17
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; wording: clear. Religious pamphlets increased from 240 to 360, so fewer printed
+    cannot explain their smaller share.'
+  ruling: null
+- item: sat-rw-i-03-s101
+  rev: 2
+  hash: 3b089bd67089200b3a266c2682f090fbe1884a891b8537435f2edc8d719aa263
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; wording: clear. Finch retained the most charge, but Heron had the most reading
+    hours.'
+  ruling: null
+- item: sat-rw-i-03-s113
+  rev: 2
+  hash: 9515e300914946ad09d6073b69335d904eea28c9b6da57e770722c014f95a102
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; wording: clear. The metered town’s use rose back near the unmetered town by 2022
+    after its 2019 drop.'
+  ruling: null
+- item: sat-rw-i-03-s02
+  rev: 3
+  hash: f8c07a6d936517a7dd85bc77caf4512c46b98fe134857752e9fe97196325f366
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; wording: clear. When weight alone differs, crabs prefer the lighter shell, directly
+    supporting weight as a factor.'
+  ruling: null
+- item: sat-rw-i-03-s06
+  rev: 2
+  hash: 9abe2b5efa4b0cf2881baa316356b63e15e1c6bfb233c19dc879f3177eb1b6fc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; wording: clear. Barley and straw in the pits directly support grain storage.'
+  ruling: null
+- item: sat-rw-i-03-s103
+  rev: 2
+  hash: 56f187a8b5be172045e4513f1a5a73dd11b31339308b9013c1a08831ed51cdb6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; wording: clear. A within-member pattern of visits tracking recent payment and
+    renewal supports the proposed payment sting.'
+  ruling: null
+- item: sat-rw-i-03-s109
+  rev: 2
+  hash: c65e114244ba61fe88c188bdcf4b0db36b4ac99825105c72b828e3238da010c4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; wording: clear. In the same loaf, cloth’s half hardened sooner, directly contradicting
+    the claim.'
+  ruling: null
+- item: sat-rw-i-03-s118
+  rev: 2
+  hash: be27a2a5159cac970d9b0f256249393830ce5f108075cd0b936bf158fb99a659
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; wording: clear. The missing village surnames appearing in another town support
+    relocation.'
+  ruling: null
+- item: sat-rw-i-03-s16
+  rev: 2
+  hash: c0edd3b38b7c62559bee63e225efbfcc85df82b3753387f605d89d8405d0df7a
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; wording: clear. The longer-rehearsing choirs already led before adopting longer
+    rehearsals, suggesting prior strength rather than rehearsal length explains the scores.'
+  ruling: null
+- item: sat-rw-i-03-s27
+  rev: 3
+  hash: c29ce9a3ce9f78b776c12b7d3665efe175466c308dc9505c83ab75f6617986eb
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; wording: clear. Frog calls alone, without rain, prompt the pond to join in.'
+  ruling: null
+- item: sat-rw-i-03-s32
+  rev: 2
+  hash: 2083c0cc44c2f9c1622783d76dbd68cf9183d9eafcf26332499ac9721afe1bb6
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; wording: clear. With same-sized choices, preference for leaf scraps indicates preference
+    for the lighter material.'
+  ruling: null
+- item: sat-rw-i-03-s38
+  rev: 2
+  hash: 82daf71f9d20cb9631ab17a76d02676ad369ccfeedf7b05dd548009ae94dbf79
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; wording: clear. Swelling clay could produce large pieces even in thin mud, weakening
+    thickness as the unique explanation.'
+  ruling: null
+- item: sat-rw-i-03-s42
+  rev: 2
+  hash: b640b2b7910adf80457744e01583ffc41086972e3ab1164839eba6c6483e8230
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; wording: clear. Among students starting equally, greater exposure predicting greater
+    gains supports the proposed benefit.'
+  ruling: null
+- item: sat-rw-i-03-s43
+  rev: 2
+  hash: 471000414d28b66b745e4e14c0c30d7384da251385366e5164fa35c712de3d78
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; wording: clear. Independent weavers with the same loom often devising the pattern
+    makes independent invention plausible.'
+  ruling: null
+- item: sat-rw-i-03-s54
+  rev: 2
+  hash: 79aca8d40c981164c961efab92e16ce21f094c9fc862f55cde47b301f710dfe2
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; wording: clear. Dated local stones can establish that patch width increases with
+    exposure time in this valley.'
+  ruling: null
+- item: sat-rw-i-03-s55
+  rev: 2
+  hash: 1002fcc0052ec4a38a6ac82332af59c2aaadb01d7a568064f63f0d060c5ad3ca
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; wording: clear. Equal tips from initially empty and half-full jars undermine the
+    idea that visible coins cause more tipping.'
+  ruling: null
+- item: sat-rw-i-03-s70
+  rev: 2
+  hash: 8773acbe9e0ce37f64464d40f09085b9892a2fabba552f652487b56db1a88420
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; wording: clear. The flock did not shrink when carts were absent, challenging the
+    claim that carts draw pigeons.'
+  ruling: null
+- item: sat-rw-i-03-s77
+  rev: 2
+  hash: 3d24e56544e26df7aed422e2f0f97e8454b4809e9782fbf97f562068381afbdc
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; wording: clear. Blocking smell disrupts return to the home pond, supporting smell
+    as the locating sense.'
+  ruling: null
+- item: sat-rw-i-03-s84
+  rev: 2
+  hash: 8d54f2897d55222818f45690484ef5153eb02ea4ab06891d1f8b20a0c5eda2fa
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; wording: clear. Lavender-side roses having as many aphids as control roses directly
+    weakens the claimed protection.'
+  ruling: null
+- item: sat-rw-i-03-s03
+  rev: 2
+  hash: 2be4bf0a53faad0fd0369fd8d96eb2440840be4921281a77886b028cc0197a19
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s05
+  rev: 2
+  hash: b6980674b03ac26ea44d567df67b040ef62678677a7b392faf12aa962ff237dc
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: false
+  note: 'also defensible: a. level: easy; clear'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The other option says that shaded stretches held more larvae in all three seasons. In spring
+      they held 42 and the open ones 45, so it is not true to the table.
+- item: sat-rw-i-03-s09
+  rev: 2
+  hash: 62d928d9f2dd93c661c1c9bf251560aa4b836a77a613ce3aa89b4dde6e3947b4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s26
+  rev: 2
+  hash: 2ffc3de774c5fcd6f0599ff2b0c0868ad63ed20c9e9b3dc19b14af63b4ac7f42
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s31
+  rev: 2
+  hash: b613d2d496546c6575d22965524a4a7d5fb1428979b1feef04210695426946f6
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s34
+  rev: 2
+  hash: 406983debfcfdafa7d14a71c1f90bdd8b6d88b0dfb87d96bf5d1b73bc5a3f95f
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s37
+  rev: 2
+  hash: 177e1a261cf9cfc256e2f258c385e3c796db4add0123fa967bd07c41604d45d3
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s39
+  rev: 2
+  hash: 2c54a0ec3c2eafc8da04c494911e5f8e5ac9eac56a776241566d3daf85c402c0
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s41
+  rev: 2
+  hash: d03548f6b7624267299db56270c7502052910b3de82175aff8db958fb1d11ae4
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s44
+  rev: 2
+  hash: fd10f154afeb91e24d74efa708573f39041fabfc4f1f3cf20c67a9e0033a2011
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-i-03-s53
+  rev: 2
+  hash: e424d4b67b7b0269328aa7c361a0169c7ac35479fb22f07f85f56f91411ff65f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s59
+  rev: 2
+  hash: bb12dbcc105d7198c5eb4a79a4ad1eeadc5d6c51b86b49c4bd1592bc80236092
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s63
+  rev: 2
+  hash: 8b884f15ea440229acb4670fba3c3e9530edbcc5648dc947ae22405e4f7ce45e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-i-03-s67
+  rev: 2
+  hash: b2e062966d5d27b1b8d68a188cbff78a8d8e28420963b392d6c60da485668495
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s71
+  rev: 2
+  hash: f603284e3dbb62ee40e996e387f916f93c6858433a243ad269286d7e86722707
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s74
+  rev: 2
+  hash: 0803c93f736fd754b42a78699ab2eb92d557b3f199b432137be19f7a2aaa1bbd
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-i-03-s79
+  rev: 2
+  hash: de24a958b4cb9cf3f37047193af9e616260552e4c9c1ef0d09c22b3db4d31834
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s80
+  rev: 2
+  hash: 8162a486a9a0f37e178d54d7ff3fb20138da572a9f72c4d75917bb67dccd381a
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-i-03-s85
+  rev: 2
+  hash: e312c6c83fa515b7bde1725d21dc9e50373368158070f83af94cf0b65edad4c4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s88
+  rev: 2
+  hash: c39c1cdd6509dfe76d2f3bbaadda5b4275caf5ea67633413977ca903b086e34d
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s91
+  rev: 2
+  hash: d8292de55edeef065b73f6537087ae9d15c170f74963b059b3594745d3bc1ea2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s100
+  rev: 2
+  hash: 85a15d22388ea17920e3071557eebdd06565b4c60d2086d60ff34b45d1de5fab
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-i-03-s102
+  rev: 2
+  hash: 19140f1db66271e4675c5b268242958ab295b9220d825cbbf6efdb0a484b2339
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-i-03-s107
+  rev: 2
+  hash: de2dcd411204d9f019ae630334d1599c9f1c7aae972636e93a3719e71d4cf64c
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s111
+  rev: 2
+  hash: ff1cfd336658bad057d3953c9d499e3325917de66f95a0ad1ba1ce6ab959296e
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s114
+  rev: 2
+  hash: 2695660575f3ba3e5665a3f2ff8106534c81689f3318add6024ed8df5ed7ef4d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s116
+  rev: 2
+  hash: 0e42aa45cc3d147b17d12a3a8d13970ae742e9ef2601e601f5e62f66842defc1
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null
+- item: sat-rw-i-03-s117
+  rev: 2
+  hash: 570056b23b3f8517b33987022e43779d2217718a8bee848ce3f13c9dfa747b6b
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; clear'
+  ruling: null

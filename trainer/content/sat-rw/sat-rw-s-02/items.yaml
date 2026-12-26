@@ -2,12 +2,12 @@ schema_version: 1
 skill: sat-rw-s-02
 items:
   - id: sat-rw-s-02-s01
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In 1923 a schoolteacher in a mining town began keeping a record of the weather. Every morning for the next thirty years, the teacher ______ the temperature in a green ledger before class began."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -20,12 +20,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s02
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Two neighboring bakeries buy their flour from one small mill that a single family has run for generations. When the ______ old waterwheel cracked last spring, neither bakery could fill its shelves."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -38,12 +38,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s03
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Before a rebound book leaves the workshop, its binder still has several jobs to do: to trim the pages, to press the covers flat, and ______ the title onto the spine."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -56,12 +56,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s04
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Far below the reach of sunlight, some female anglerfish, hanging almost motionless in the dark, ______ prey with glowing lures that dangle just above their mouths."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -74,12 +74,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s05
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The wire in some dental braces, unlike the steel in paper clips and coat hangers, can be bent sharply and will still spring back to ______ original curve once it is released."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -92,12 +92,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s06
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Spoonbills and herons both hunt by wading in shallow water, but they catch food in different ways, partly because the bill of a spoonbill is far wider at the tip than ______."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -110,12 +110,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s07
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Kofi Boateng, a marine biologist, ______ the same stretch of reef every month since 2015, and the pictures now show which corals recover fastest after a heat wave."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -128,12 +128,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s08
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The sequence of moves that an orb-weaving spider makes while building its web, from the first bridge line between two twigs to the tight spirals that will trap its meals, ______ to be largely inherited rather than learned."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -146,12 +146,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s09
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When the archaeologists finally cleared away the fallen beams, they found that against the north wall of the kitchen, under a crust of ash, ______, half buried in rubble from a collapsed chimney and still sealed with a thick layer of wax, three clay storage jars."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -164,12 +164,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s10
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Noura Rahman wrote a handbook of home remedies that few people outside one farming valley have ever heard of. Begun as a private list of which plants had eased which complaints, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -182,12 +182,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s11
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "At the autumn festival, each of the many paper lanterns now hanging above the old square ______ a wish that its maker has written on one side."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -200,12 +200,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s12
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The overnight express that left the capital at nine last evening, carrying mail, a few dozen sleeping passengers, and a crate of seedlings for a botanical garden, is not due at the far end of the line until eight. It is now a few minutes after five, which means that the driver who took over at midnight, when the first crew stepped down at a junction town, ______ the train for five hours."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -218,12 +218,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s13
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "All through last summer, before the library closed for repairs, the box of fossil shells, ferns, and fish teeth that a retired teacher had left to the school ______ on display beside the front door."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -236,12 +236,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s14
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The new software in a hospital laundry both ______ each load by its weight and chooses a wash cycle to suit it, so attendants no longer have to guess how much soap to add."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -254,12 +254,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s15
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Young tortoises hatch with shells that are still soft enough for a crow to pierce, and for the first several years ______ best defense is simply to stay hidden."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -272,12 +272,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s16
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Casting a large bell was a job that could not be paused halfway or cheaply repeated. In one medieval town, the workers dug a deep pit beside the church, built the mold inside it, lined up the furnaces above, and ______ molten bronze down a clay channel while half the neighborhood looked on. Metal that cooled too soon would have left them with a bell that cracked at its first ringing."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -290,12 +290,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s17
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On bare rock left behind by a shrinking glacier, long before any grass or shrub can take hold, crusts of orange and gray lichen ______ the slow work of turning stone into soil."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -308,12 +308,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s18
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The ride from the last station into the city takes just under an hour, stops at a dozen platforms, most of them poorly lit, and is seldom steady enough for a straight line. For a whole winter one art student used it for practice. Sketching the other passengers as the train swayed, braked, and filled up with shoppers and schoolchildren, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -326,12 +326,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s19
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The two sisters who run the corner print studio share one heavy press but never their carving tools. The ______ initials, burned into the wooden handles, make a borrowed blade easy to trace."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -344,12 +344,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s20
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Forecasting rents is hard because the forces that move them act at different speeds: a new bus line can raise them within months, while a change in who lives on a street may take ten years to matter. Since its release three years ago, the model that two economists built for one growing city from its building permits, its bus timetables, and the ages of the people on every block ______ closer to the real figures than the official estimates."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -362,12 +362,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s21
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When a team from the town council asks commuters these days why they take the bus, there ______, behind the usual talk of fuel costs, parking fees, and the trouble of finding a space near the clinic on market days, one answer that surprises the planners: they enjoy half an hour in which nothing has to be done."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -380,12 +380,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s22
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The observatory on the side of the volcano runs on batteries that are nearly worn out. Next year, when the new solar panels arrive, the engineers ______ them with a system that can last through a week of falling ash."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -398,12 +398,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s23
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The organ in the old chapel, a modest instrument of some four hundred pipes that had been silent since a spring flood warped its wooden parts, and that two builders restored last winter while working only from a box of faded photographs and a repair bill, ______ once again on Sunday mornings for people who had grown used to a borrowed keyboard."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -416,12 +416,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s24
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Frogs in a shallow marsh do not all begin calling at once, and the order in which they start can say a good deal about how the water is changing from year to year. Mariam Haddad, who teaches science at a school beside the marsh, has been listening for that order for years. Captured on a small recorder during eleven wet springs, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -434,12 +434,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s25
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Several ant colonies under one city park have been mapped by pouring thin plaster into their entrances and digging out the casts. The casts show that the ______ tunnels, although dug by thousands of workers with no plan that any single ant could hold, and through soils as different as loose sand and heavy clay, fall into a few repeating shapes."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -452,12 +452,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s26
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The quilting circle at the library has kept a ledger since 1987. Every entry describes one quilt: the date it was finished, the name of the pattern, and ______ present whereabouts, so far as these can be traced."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -470,12 +470,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s27
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For years the province checked on its rarest plants too seldom to notice when one vanished. Today the list of species in need of protection that its botanists keep, several of which grow nowhere but on one dry ridge above the old quarry, where goats are still allowed to graze from May until the first frost, ______ revised every spring."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -488,12 +488,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s28
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The finished play runs for ninety minutes, has only two characters, and feels as if it could not have gone any other way. By the time Obinna Reyes sat down to write it, though, Reyes ______ the same story twice for small local audiences, once as a broad comedy with seven parts and once as a single long speech for one actor."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -506,12 +506,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s29
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Twice a month, a van fitted with shelves climbs to the villages at the top of the valley ______ large-print novels, picture books, and a librarian who remembers what everyone likes."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -524,12 +524,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s30
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The cheese made on one hill farm owes much of its flavor to the place where it waits. Kept at a steady temperature in the damp rock under the farmhouse, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -542,12 +542,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s31
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "When the little theater opened in 1911, behind the painted backdrop, well out of sight of the audience, ______ the dozen hemp ropes that raised and lowered the scenery."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -560,12 +560,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s32
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Two scientists first photographed the glacier from a fixed rock in August 2010 and have returned every August since. If they keep to their plan, by the end of 2040 they ______ thirty-one pictures from the same spot, enough to follow the retreat of the ice year by year."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -578,12 +578,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s33
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Seven laboratories around the world agreed to pool their measurements of ocean acidity, something that none of them had done before. Each sent its files to a shared server, and within a year a graduate student, working alone through the combined records during a winter when the rest of the group was at sea, noticed a pattern that had been invisible in any of the ______ own results."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -596,12 +596,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s34
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A barn owl and a red-tailed hawk may hunt the same field at different hours, relying on different senses. The ears of the owl are far better at placing a rustle in the grass than ______."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -614,12 +614,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s35
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A robot built to pick strawberries has sensors in each fingertip, and they send their readings to a controller. This controller, a chip no larger than a coin that sits between the sensors in the soft fingers and the main computer on the tractor, does not wait for instructions from the grower or the computer but makes ______ own decision about how hard to squeeze each berry."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -632,12 +632,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s36
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Last summer the stall at the end of the row, which sells only honey and beeswax candles, ______ always the last one to close on market days."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -650,12 +650,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s37
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For twenty years, until satellites made the work unnecessary, an observer at a lonely station on the high plain sent up a balloon every morning with a small box of instruments hanging beneath it. As the balloon rose, a second observer, lying on a blanket so that the telescope would stay steady against the wind, ______ it through the glass and called out its position once a minute."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -668,12 +668,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s38
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A seed bank has a goal that is easy to state and hard to meet. Its workers ______ living samples of as many crop varieties as they can, so that no disease or drought can erase one for good."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -686,12 +686,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s39
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Nothing much happens in the first chapter, and that is its point. The hour is three, the house is silent, and the reader is left to work out why one woman, who seems to have every reason to be content, cannot rest. Unable to sleep, too proud to wake her sister, and too stubborn to admit that the quarrel at dinner is still on her mind, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -704,12 +704,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s40
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A choir director can ask for a single blended sound, but the singers who have to make it do not arrive as blank pages. After years in other ensembles, under conductors with other tastes and in halls that rewarded other habits, most of them, from the youngest soprano to the oldest bass, bring ______ own ways of breathing and of shaping a vowel."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -722,12 +722,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s41
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The school’s storeroom is where instruments go when no one can decide whether to repair them. Most are beyond saving, but behind a tangle of bent music stands, a rolled banner from a forgotten parade, and a drum with no skin, there still ______, under a sheet gray with dust, two cellos that need nothing more than new strings."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -740,12 +740,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s42
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The first room of the clock museum makes its point with two objects. A tall pendulum clock that once kept time for a railway station and a pocket watch small enough to hide under a thumb now ______ side by side in a single case."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -758,12 +758,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s43
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Gardeners often guess at what their soil lacks and spend money correcting the wrong thing. A proper test takes only three steps: digging small samples from several spots, mixing them thoroughly in a clean bucket so that no single patch decides the result, and ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -776,12 +776,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s44
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The clay tablets from one storeroom are mostly receipts, and they survive because the fire that destroyed the building baked them hard. The fire evidently came at harvest time. The last entries, scratched in that very morning by a writer who was clearly in a hurry, list sacks of barley that the clerks ______ from the outlying farms but had not yet measured."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -794,12 +794,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s45
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Cordgrass thrives where most plants would die, in mud that the tide floods twice a day. Small glands on ______ leaves push out the extra salt, which dries there as tiny white crystals."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -812,12 +812,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s46
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Listen to the talk at a dinner table in many cities and you may hear two languages in one sentence. Children who grow up with one language at home and another at school, and who move between them many times a day without apparent effort or any sense that they are doing something unusual, ______ a skill that researchers are still working to describe."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -830,12 +830,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s47
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A potter who sells at the weekend market keeps a notebook of glaze ______ so that a blue that pleased one customer can be mixed again a year later."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -848,12 +848,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s48
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The clinic had information sheets in only one language, and many patients could not read them. Working in pairs, with one partner reading each page aloud while the other typed, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -866,12 +866,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s49
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Much of what is known about the early Moon was learned on Earth. The study of the rocks and soils that astronauts carried home in sealed boxes ______ still producing new results, decades after the first of those boxes was opened."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -884,12 +884,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s50
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Last summer the city began licensing street musicians. In the first month alone, more than two hundred people ______ for a permit, far more than the office had expected."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -902,12 +902,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s51
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The panels on the library roof were a gamble, since the town’s spring storms had ruined skylights before and the installer could offer no promise. As it happened, the panels, bolted to frames that a local welder had built from scrap steel, ______ power for only eleven months when hailstones the size of walnuts tested them, and not one cracked."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -920,12 +920,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s52
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A set of songs that a librarian uncovered last spring, ______ for a century among old account books, turned out to be the work of a composer few people had heard of."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -938,12 +938,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s53
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Elephants say more to one another than a visitor to the reserve will ever notice. Many of their calls are pitched so low that human ears miss them, and sounds of that kind carry unusually well over open ground. Too deep for people to hear but strong enough to reach a herd some miles away across dry grass and scattered thorn trees, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -956,12 +956,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s54
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Members of the neighborhood tool library agree to clean whatever they borrow before they bring it back, and nearly all of them keep ______ word."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -974,12 +974,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s55
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Visitors to last Saturday’s open day at the printing museum could work a press two centuries old. Each sheet of paper that they fed through it ______ slightly damp, because a volunteer had misted the whole stack at dawn."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -992,12 +992,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s56
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A new antenna for small satellites borrows its folds from the paper cranes and boxes of origami. Before a launch, when every spare inch inside the rocket is fought over by the teams whose cameras, batteries, and radios must also fit, a technician can crease ______ into a packet no bigger than a paperback."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1010,12 +1010,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s57
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On a topographic map, each thin brown line joins points that lie at the same height. Wherever the lines crowd together, the ground ______ steeply, and a hiker who notices this can choose a gentler way up."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1028,12 +1028,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s58
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The Moretti sisters make wooden puppets as their grandfather taught them at his bench, ______ each head from a single block of lime wood so that no seam shows under the stage lights."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1046,12 +1046,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s59
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Far below the surface, where no plant can grow and the water stays close to freezing all year, there is little to eat, and most of what arrives is a thin drift of scraps from above. Now and then something much larger comes down. Settling on the muddy floor after a long, slow fall, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1064,12 +1064,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s60
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A grafted tree can bear several kinds of apple at once. To keep track of them, the grower ties a tag to each branch showing the ______ name and the year it was joined to the trunk."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1082,12 +1082,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s61
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A termite mound can stand taller than a person, yet the crowded nest beneath it does not suffocate. Running through the hard outer shell of the mound ______ dozens of narrow channels, many too thin for a finger, which help trade stale air for fresh as the day warms and cools."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1100,12 +1100,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s62
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Sap fresh from a maple is thin, clear, and only faintly sweet. A syrup maker boils ______ for hours, until most of the water has gone off as steam and a thick brown syrup is left."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1118,12 +1118,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s63
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Before there were refrigerators, ice was a winter crop. Crews sawed it from frozen ponds, floated the pieces to a chute, and hauled them into a windowless shed with double walls. A large mass of ice helps to keep itself cold, so far less melted than one might expect. After a mild winter, when there had been little to cut, summer prices climbed. Stacked in tiers with a blanket of sawdust between them and hardly ever touched by warm air, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1136,12 +1136,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s64
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "An octopus does much of its thinking outside its head. Most of its nerve cells, far more than are packed into the brain between its eyes, ______ in the eight arms, and an arm that has been cut off can still respond to a touch. Every sucker can taste as well as grip, so an arm feeling its way into a crevice learns a good deal on the spot. The animal can search several hiding places at once while its eyes keep watch for danger."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1154,12 +1154,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s65
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Some cicadas spend almost their whole lives underground, sucking sap from tree roots, and then climb out all at once in their millions. Birds and other hunters gorge for a few weeks but cannot eat them all. The insects’ cycles, ______ thirteen or seventeen years in the best-known groups, both of them prime numbers, may also make it hard for a predator with a shorter cycle to fall into step with them. A child who sees one of the longer broods come out may be nearly grown before its offspring appear."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1172,12 +1172,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s66
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A young otter at the rescue center was too small to groom itself, so the keepers brushed it several times a day. An ______ fur keeps out the cold only while air is trapped among the hairs."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1190,12 +1190,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s67
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A hermit crab does not make a shell of its own. It moves into one that a snail has left behind, and a crab ______ borrowed home has become too tight must go looking for a larger one."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1208,12 +1208,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s68
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A painter in true fresco works against the clock, because the color must go onto plaster that is still damp; as the wall dries, it locks the pigment into its own surface. Each morning, therefore, only as much fresh plaster as the day’s faces, folds of drapery, and patches of sky will cover ______ spread on the wall, and whatever is still bare at night is cut away. The method forgives little, for a mistake noticed after the wall has dried can only be painted over, and paint added to dry plaster tends to flake."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1226,12 +1226,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s69
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A dragonfly spends most of its life under water. By the time one of the larger kinds climbs a reed and unfolds its wings for the first time, it ______ in a pond or stream for a year or more, hunting tadpoles and shedding its skin again and again."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1244,12 +1244,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s70
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A pressed plant is only as useful as the card glued beside it. A label that does its job tells a botanist a century later not only where, on what kind of soil, at what height up the slope, and in which month the collector came upon the specimen but also ______. That last detail may be the one that matters most, since a plant’s companions reveal what sort of place it was before anyone built there. Some of the meadows recorded on old sheets are now parking lots."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1262,12 +1262,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s71
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A grower on a steep hillside has spent thirty years collecting old roses as cuttings from abandoned farms. She labels each with the name the farm family used, even where no book lists it, and she gives cuttings to anyone who promises to plant them. Among the forty kinds now standing in her rows, several of which survive nowhere else and two of which her neighbors remember from childhood, ______ a small, pale climber that no one has yet managed to name."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1280,12 +1280,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s72
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Some bamboos flower only once in many decades, and when a stand does, seeds rain down by the basketful. So many reach the ground that rats gorging on ______ can multiply many times over before turning to farmers’ grain. Villages near such forests have learned to dread a flowering year, because the swarm of rats that follows it can strip fields and storehouses and leave families without enough to eat until the next harvest."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1298,12 +1298,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s73
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A good sheepdog can hold a flock without making a sound. Crouched low in the wet grass and never taking its eyes off the ewes, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1316,12 +1316,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s74
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A pitcher plant catches insects without moving at all. ______ rolled leaf holds a little pool of water, and the slick rim sends a visiting ant sliding down into it."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1334,12 +1334,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s75
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Before film, a dance lived on mostly in the bodies of the people who had learned it. A system of written signs that records, bar by bar, which limb moves, in what direction, and at what height while a line of music runs alongside ______ a way to keep what would otherwise be lost. A choreographer who uses one can send a new work to a company that has never seen it danced. Reading such a page takes long training, as reading music does, and relatively few dancers ever acquire it."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1352,12 +1352,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s76
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "An axolotl that loses a leg can simply make another. A small bud forms on the stump and over several weeks lengthens into a new limb, its bones, muscles, and nerves ______ back into their proper places."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1370,12 +1370,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s77
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A silkworm spins its cocoon from one thread that may run for hundreds of meters. A reeler drops several cocoons into hot water to loosen the gum, finds the end of each thread, and twists the ______ strands together into a single strong yarn."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1388,12 +1388,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s78
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Some of the pines on a certain dry, windy ridge are older than any written history of the valley below. Their trunks are squat and twisted, often with only a strip of living bark down one side, and they look more dead than alive. When a researcher first drew a thin core from the largest trunk, the tree ______ there for more than four thousand years. Cold, drought, and poor soil, which keep it small, also keep away much of the rot and fire that end the lives of faster trees."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1406,12 +1406,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s79
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Long before electric fans, builders had found ways to make the weather work for them. In some hot, dry towns, old houses are cooled by a tall shaft that rises above the roof, catches the wind, and turns it downward. The temperature of the air that such a tower delivers to a cellar room, after passing over damp walls on the way, can be many degrees lower than ______. Some households set jars of water at the foot of the shaft, so that the moving air is chilled further as it passes their damp sides."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1424,12 +1424,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s80
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "After a long run, a careful musher checks the dogs’ paws, gives each animal a hot meal, and ______ straw on the snow for the team to sleep on."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1442,12 +1442,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s81
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A young songbird does not hatch knowing how its kind sings. Its first attempts are a long, loose babble. Over some weeks of repetition, during which the bird appears to check what it hears itself sing against what it remembers of an older male, the separate notes and phrases grow steadier, until they match ______ of the tutor closely enough that a trained ear can tell who taught whom. Birds raised where they can hear no adult still sing, but what they produce stays thin and odd."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1460,12 +1460,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s82
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Visitors who drift by boat into the deepest chamber of the cave look up and seem to see a night sky. Overhead there ______ thousands of tiny blue-green lights, each one a young insect waiting for something to fly into the sticky threads that hang around it."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1478,12 +1478,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s83
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "For centuries, much of the writing done in Europe was in an ink that began on oak twigs. Made from the hard swellings that certain wasps raise there and mixed with a salt of iron, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1496,12 +1496,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s84
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Conductors get the applause and soloists get the flowers. The most useful person in an orchestra, however, may be one the audience never sees: the librarian ______ penciled bowings, breath marks, and warnings of an awkward page turn, copied by hand into dozens of parts before the first rehearsal, spare ninety players from stopping to argue. The work begins weeks ahead, when the music arrives from the publisher almost bare of such advice."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1514,12 +1514,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s85
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On clear winter nights far to the north, a curtain of shifting green rays sometimes ______ across the sky for hours. It is made high overhead, where particles streaming from the Sun strike the thin upper air."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1532,12 +1532,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s86
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Much neon signage is still bent by hand, and the work cannot be hurried: glass that is too cool will not bend, while glass that is too hot slumps under its own weight. The bender first softens a stretch of glass tube over a ribbon of flame. The small, careful puffs that the bender then blows down a rubber hose, while laying the soft tube on a full-size drawing and coaxing it round the curve of each letter, ______ the walls of the hot glass from sagging shut. Cheaper strips of tiny lamps now imitate the look, but many shop owners still ask for the real thing."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1550,12 +1550,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s87
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The color of a firework depends on the metals packed into it. The salts that a maker presses into each small pellet of powder ______ off light of a particular shade when they burn: red from one metal, green from another."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1568,12 +1568,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s88
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Two kinds of finch feed along the same stony shore of a small island, one with a thin bill and one with a thick, blunt one. In a wet year, when soft seeds and insects are everywhere, the two eat much the same food, and the difference seems to matter little. When a drought leaves little but large, hard seeds, the thick-billed ______ weapon against hunger is that it can crack what its neighbor cannot. Over many dry years, such an edge may decide which birds live to breed."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1586,12 +1586,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s89
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A town by the sea often has milder winters and cooler summers than a town a long way inland. The reason is that a large body of water gains and loses heat far more slowly than ______."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1604,12 +1604,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s90
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Much of the flavor of chocolate is made before the beans ever reach a factory. Once the ripe pods are split, the grower’s task is to heap the wet seeds under leaves, to turn the heap every day or two so that air reaches its middle, and ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1622,12 +1622,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s91
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Mosses have no roots and take much of what they need straight from the air and the rain. A scientist who wants to map pollution in a city can therefore hang small bags of moss along its streets, collect ______ a few weeks later, and measure what they have caught."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1640,12 +1640,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s92
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A feature film may need more than a thousand captions, each on the screen for only a few seconds. Writing them is a craft of leaving things out, because quick talk outruns what a viewer can read while still watching the scene. Jokes that turn on the sound of a word are the hardest to keep. Forced to drop perhaps a third of what is said without losing the point of any of it, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1658,12 +1658,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s93
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Before clocks could be trusted, astronomers sometimes turned a great building into an instrument. In a few old churches a strip of brass runs north and south across the floor, and far overhead, among painted saints, carved angels, and windows paid for by the town’s guilds, ______ a small round hole that lets a single spot of sunlight fall on it at noon. Where the spot crosses the strip changes from day to day, and from its position a patient observer could work out the date."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1676,12 +1676,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s94
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Tanners once left raw hides for a year or more in pits of water and crushed oak bark. The slow soaking was worth the wait, since hides treated in this way do not rot when ______ wet."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1694,12 +1694,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s95
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The early slide fasteners from which the modern zipper descends, sewn into boots and tobacco pouches by the first makers willing to try them, ______ so often that many buyers went back to buttons and hooks."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1712,12 +1712,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s96
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A snowshoe hare does not wear the same coat all year. Each autumn it sheds, ______ its brown summer fur for white as the days grow short."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1730,12 +1730,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s97
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The row of curved wooden panels that hangs above the stage of the concert hall ______ the sound of the orchestra back down to the players, so that they can hear one another."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1748,12 +1748,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s98
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A club of pigeon racers has one unchanging habit. Every spring since it was founded, the members ______ their young birds a little farther from home each Saturday before letting them go, so that by June the pigeons can find the loft from far beyond the hills."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1766,12 +1766,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s99
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A crossword’s clues are written only after its grid is full, and a good constructor treats them as a second craft. The lively words that took the constructor a whole evening to fit into the grid, each crossing several others, will give a solver little pleasure if the path to every one of ______ runs through a flat definition."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1784,12 +1784,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s100
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A maker of bobbin lace works over a firm pillow studded with pins. The threads are twisted and crossed around them, and the ______ positions, pricked out on a card beforehand, settle the whole pattern."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1802,12 +1802,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s101
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "An opera audience seldom understands every word, even when the singing is in its own language. Scrolling across a narrow screen above the top of the stage, and sent one at a time by an operator who follows the score in a booth at the back of the hall, ______ the short translated lines that let listeners keep up with the plot. Timing them is an art of its own, since a joke that appears too early gets its laugh before the singer has delivered it."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1820,12 +1820,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s102
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "The continents are never quite still, though no one can feel them move. At this moment, while you read, North America ______ away from Europe at about the speed that a fingernail grows."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1838,12 +1838,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s103
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Some plants do not wait for wind or animals to carry off their seeds, and a walker who brushes past one late in summer may hear a faint crackle and feel a spray of grains. In one common garden weed, the walls of each seed pod dry unevenly, so that strain builds along the seams like the force in a bent bow. Brushed by a passing insect, or simply grown too taut to hold together any longer, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1856,12 +1856,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s104
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Many desert rocks wear a thin, dark, glossy skin, ______ growth is so slow that a line scratched through it may still look fresh after a hundred years. That is why pictures pecked into such rocks long ago can still be made out."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1874,12 +1874,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s105
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A printed letter is the same each time it appears, but a written one never quite is, because a calligrapher does not so much draw letters as perform them. The pressure of the hand, the angle at which the nib meets the paper, and the speed of each pull, all of which a pupil has to practice separately before they can be combined, ______ the shape of every stroke, and none can be touched up afterward without showing. This is why a page of good lettering has a liveliness that type seldom matches."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1892,12 +1892,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s106
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A plow in a farmer’s field struck what proved to be an old mosaic floor. Cleared of soil, it shows a hunt in full cry, the riders, dogs, and fleeing stag all ______ from thousands of small cubes of colored stone."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1910,12 +1910,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s107
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A band of volunteers is rebuilding an old narrow railway that once ran five miles from a village to a stone quarry. They began at the village end and have managed about half a mile in each of the last four summers. If they keep up that pace, then by the time the line’s hundred and fiftieth anniversary arrives, six summers from now, they ______ track all the way back to the quarry."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1928,12 +1928,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s108
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Certain wild crows make hooked tools from twigs, and a young bird does not learn the craft in a day. It follows its parents for months, picking up the tools they drop and trying them, at first with no success at all. The number of spoiled twigs that one of these beginners leaves lying beneath its perch during months of trial, along with the ragged stems it splits and abandons, ______ how hard the skill is to master."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1946,12 +1946,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s109
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A racing boat for eight rowers is built for one thing. It is long and narrow, and its oars are far longer than ______."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1964,12 +1964,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s110
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Along rivers that flood every year, many houses stand on tall posts. The posts are meant less to hold the water back than ______, under a floor that stays dry."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -1982,12 +1982,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s111
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "In some dry regions, farmers still draw water through long, gently sloping tunnels that were dug by hand into the foot of a hill. Because the tunnels run underground, the water in ______ loses very little to the sun on its way to the fields."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2000,12 +2000,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s112
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "To an audience, a skilled juggler’s act looks like a cheerful blur of clubs and hands. Behind that blur ______ a few strict rules of timing, which jugglers can write down as short strings of numbers and pass to one another."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2018,12 +2018,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s113
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A newly hardened steel chisel is so brittle that a hard blow may snap it. The cure is to warm it again, gently. Heated until a straw color creeps down to the tip and then plunged at once into water, ______"}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2036,12 +2036,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s114
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Many ladybugs pass the winter crowded together in sheltered cracks. A bird that pokes its head in finds hundreds of them, and ______ bright colors, massed like that, are a warning that is hard to miss."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2054,12 +2054,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s115
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On some warm nights, each stroke of a swimmer’s arm in a sheltered bay leaves a trail of blue sparks. The tiny drifting organisms responsible, which flash whenever the water around them is suddenly stirred, whether by a paddle, a darting fish, or a breaking wave, ______ by day as nothing more than a faint rusty tinge, if they can be seen at all. After dark the same water glows along the wake of every boat, and some researchers think the sudden light startles animals that would otherwise eat its makers."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2072,12 +2072,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s116
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "City ground is largely roofs and pavement, which shed rain almost as fast as it falls. A rain garden is a shallow hollow planted to catch what runs off a roof or a street. Instead of rushing into a drain, the water pools there and soaks away over a day or two, the soil and the matted roots ______ out much of the grit and oil that it picked up on the way. One such garden cannot stop a flood, but dozens along a street can spare the pipes below in an ordinary storm."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2090,12 +2090,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s117
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "A heap of grass cuttings and kitchen scraps can grow hot enough inside to steam on a cold morning. The heat is the work of bacteria, and it is also their undoing: as the temperature climbs, the first kinds to arrive are killed off by the warmth that ______ themselves produced. Hardier kinds then take over. A gardener who turns the pile lets in air and moves fresh scraps to the middle, which very often sets the whole heap steaming again."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2108,12 +2108,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s118
-    rev: 1
+    rev: 2
     difficulty: hard
     est_seconds: 90
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Gardeners have a name for the sweet rain that falls from a clear sky: honeydew. A bicycle left under a lime tree in early summer may be sticky by evening, and no one need have spilled anything. Hidden on the undersides of leaves far overhead, where a person standing below would never think to look, ______ the source of the mess: aphids by the thousand, each letting fall tiny drops of sap it cannot use. Ants, which prize the sweet liquid, often stand guard over the herds that make it."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2126,12 +2126,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s119
-    rev: 1
+    rev: 2
     difficulty: easy
     est_seconds: 40
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "On windy Sundays the field fills with kites, and by evening the oak at its edge wears several that did not get away. Each ______ string, wound tight round some branch, will stay there until it rots."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle
@@ -2144,12 +2144,12 @@ items:
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: blind}
   - id: sat-rw-s-02-s120
-    rev: 1
+    rev: 2
     difficulty: medium
     est_seconds: 65
     tags: {lo: [], code: null}
     passage: [{type: paragraph, text: "Paper cannot be recycled forever. Each time it is soaked, beaten, and pressed into new sheets, the average length of the fibers that give it strength ______ a little, until after several rounds they are too short to hold together well."}]
-    stem: [{type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}]
+    stem: [{type: paragraph, text: "Select the option that completes the text in edited standard English."}]
     answer:
       kind: choice
       order: shuffle

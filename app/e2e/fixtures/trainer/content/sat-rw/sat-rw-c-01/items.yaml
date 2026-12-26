@@ -13,7 +13,7 @@ items:
     text: The guide's directions were ______ . Each turn was named once, in order, with no extra remarks.
   stem:
   - type: paragraph
-    text: Which choice completes the text with the most logical and precise word?
+    text: Which word or phrase best fits the blank?
   answer:
     kind: choice
     order: shuffle
@@ -65,7 +65,7 @@ items:
     text: The new bridge design proved ______ . Engineers in three later towns copied it with few changes.
   stem:
   - type: paragraph
-    text: Which choice completes the text with the most logical and precise word?
+    text: Which word or phrase best fits the blank?
   answer:
     kind: choice
     order: shuffle
@@ -117,7 +117,7 @@ items:
     text: Mara's notes on the pond were ______ . She recorded the water level at dawn every day for two years.
   stem:
   - type: paragraph
-    text: Which choice completes the text with the most logical and precise word?
+    text: Which word or phrase best fits the blank?
   answer:
     kind: choice
     order: shuffle

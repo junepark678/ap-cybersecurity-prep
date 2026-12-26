@@ -2,12 +2,12 @@ schema_version: 1
 skill: sat-rw-c-01
 items:
 - id: sat-rw-c-01-s01
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Many gardeners assume that the small spotted beetle found on squash leaves in midsummer damages the plants. An entomologist’s field notes suggest that the assumption is ______: in the forty plots she watched, the beetles ate only the mildew growing on the leaves and left the leaves themselves untouched."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -20,12 +20,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s02
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Our town’s rules give the mayor broad powers over the market, but any new stall fee must be approved by a council of traders. The requirement serves as a check on the mayor, who cannot simply raise charges whenever the treasury runs low."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “check” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “check” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -38,12 +38,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s03
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 55
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My aunt kept her opinions about my cooking to herself, but she could not keep them off her face. Whenever I set down a new dish, she would thank me warmly, take one bite, and go very still, so that her praise, however generous, was never quite ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -56,30 +56,30 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s04
-  rev: 1
+  rev: 3
   difficulty: medium
   est_seconds: 60
   tags: {lo: [], code: null}
-  passage: [{type: paragraph, text: "Early accounts of the reef’s recovery were enthusiastic, describing coral cover that had doubled in five years. A marine ecologist does not dispute the figure but tempers the enthusiasm by noting that most of the new growth belongs to a single fast-spreading species, which one unusually warm summer could destroy."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “tempers” most nearly mean?"}]
+  passage: [{type: paragraph, text: "By June my uncle had discharged every obligation he had taken on at the local history society. He had labeled the old photographs as he promised, led the spring walk he had agreed to lead and repaid the last of the money lent to him for a camera. Only then did he hand in his resignation."}]
+  stem: [{type: paragraph, text: "What does the word “discharged” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
     options:
-      - {id: a, correct: false, content: [{type: paragraph, text: "provokes"}], feedback: "“Temper” can suggest anger, but nobody is being angered here. The ecologist gives a reason to be less excited.", trap: usual-meaning}
-      - {id: b, correct: false, content: [{type: paragraph, text: "toughens"}], feedback: "A smith tempers steel to toughen it, but the ecologist’s point makes the good news weaker, not stronger.", trap: usual-meaning}
-      - {id: c, correct: false, content: [{type: paragraph, text: "rejects"}], feedback: "The ecologist “does not dispute the figure,” so the good news is not thrown out. It is made more cautious.", trap: wrong-shade}
-      - {id: d, correct: true, content: [{type: paragraph, text: "moderates"}], feedback: "The figure is accepted and a worry is added, which lowers the excitement without removing it."}
-  explanation: [{type: paragraph, text: "The pattern “does not dispute … but” signals a partial correction. The fact that one species accounts for the growth is a reason for less enthusiasm, so to temper is to moderate."}]
+      - {id: a, correct: false, content: [{type: paragraph, text: "set free"}], feedback: "A patient or a prisoner who is discharged is set free, but nobody is holding an obligation. The next sentence shows the uncle doing what he owed.", trap: usual-meaning}
+      - {id: b, correct: false, content: [{type: paragraph, text: "unloaded"}], feedback: "The resignation may suggest a man getting rid of his duties, but he carried out each of them himself before he left.", trap: half-read}
+      - {id: c, correct: true, content: [{type: paragraph, text: "made good on"}], feedback: "A job done, a walk led and a debt repaid are all promises kept."}
+      - {id: d, correct: false, content: [{type: paragraph, text: "made a start on"}], feedback: "He did begin them, but the walk has been led and the last of the money repaid: they are finished.", trap: wrong-shade}
+  explanation: [{type: paragraph, text: "The second sentence lists what he had taken on, each item now complete. To discharge an obligation is to do what it requires, and only after that does he leave."}]
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s05
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Headphones that cancel noise listen to an incoming sound and play its mirror image, so that where one wave has a crest the other has a trough and the two largely wipe each other out. The circuit, however, needs a moment to hear and to answer. For the slow waves of an engine’s drone, that moment hardly matters. For certain quicker waves, though, what the circuit does is ______. By the time its reply reaches the ear, the incoming wave has moved on by half a cycle, and crest falls on crest."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -92,12 +92,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s06
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 45
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A school cafeteria wanted more students to take fruit with their lunch. Posters about vitamins made no difference, and neither did a talk at assembly. Then a member of the kitchen staff moved the fruit bowl from a corner behind the drinks cooler to the counter beside the register, within arm’s reach of everyone waiting in line. Fruit sales rose by half within a week. Taking a piece had simply become more ______. No one, it turned out, had needed persuading that fruit was good for them."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -110,12 +110,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s07
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 60
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My grandmother was not a woman who wasted words, and her letter to my father ran to four lines. It said that the house had been sold and by what date he must collect his trunk. He read it twice, admiring its economy even as he wished that she had spared him one sentence of feeling."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “economy” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “economy” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -128,12 +128,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s08
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Some frogs that live where winters are severe can survive being partly frozen. Their trick is to ______ the ice that they cannot keep out. As ice begins to form under the skin, the liver floods the blood with sugar. The sugar helps the cells hold on to their water and keeps them from freezing through, so that ice builds up mainly in the spaces between them, where it does less harm. A frog in this state may show no heartbeat for weeks and still hop away in spring."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -146,12 +146,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s09
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 35
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I asked the framer whether my grandfather’s old travel poster could be saved. It had spent thirty years rolled up in a closet, and he doubted that it would ever lie flat again without a month under weights."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “flat” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “flat” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -164,12 +164,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s10
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Scientists once treated the faint tremors beneath Mount Ysolde as background noise, too weak and irregular to mean anything. Instruments installed last year have shown that the tremors cluster in the hours before gas escapes from the summit. Signals once dismissed as ______ may in fact carry a warning. The observatory now keeps watch on them day and night."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -182,12 +182,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s11
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 60
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In a farming village, an economist found that older residents predicted the next day’s weather nearly as well as the regional forecast office did. She did not discount the office’s advantage over longer periods, however: for anything beyond two days, its computer models remained far superior."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “discount” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “discount” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -200,12 +200,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s12
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A dental office tried two text messages, each sent on the morning of a checkup. One warned that missed appointments would be billed. The other just repeated the hour and added a button that did what a call to the front desk had always done: move the visit to another day. People who got the second message missed fewer appointments, and many pressed the button within minutes. Some of them, it appears, had known for days that they could not come. What had kept them from saying so earlier was that changing an appointment had seemed ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -218,12 +218,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s13
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The weavers of one town filled their petitions to the governor with such warm expressions of devotion that the documents have been read as proof of loyalty. Yet the same households were, in those very months, hiding looms from the tax assessors. The devotion in the petitions is better understood as ______: a form of words the weavers had to use if their complaint was to be heard at all."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -236,12 +236,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s14
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 60
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The inn at the top of the pass offered a fire and a good bed. What it wanted was conversation. The landlord answered questions with nods, and the only other guest that week, a surveyor, ate facing the wall. By the third evening I would gladly have traded the fire for one talkative stranger."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “wanted” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “wanted” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -254,12 +254,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s15
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A drug that lowers blood pressure in a trial of volunteers aged twenty to thirty has not thereby been shown to lower it in people of seventy, whose kidneys clear the compound more slowly and who often take other medicines besides. No one need call the trial’s results false. The error lies in treating a finding that is ______ as though it were general."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -272,12 +272,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s16
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A glassblower I know says that beginners usually want to control molten glass completely, gripping the pipe hard and correcting every sag at once. Her advice is to be more ______. Let the glass move, she says, watch where its own weight takes it, and step in only when needed."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -290,12 +290,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s17
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "By the time conservators opened a chest of family letters from an old farmhouse, salt and damp had browned the outer sheets and begun to eat into the ink. Moving the collection to a dry, cool room arrested the damage: the letters are no better than they were, but ten years later they are no worse."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “arrested” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “arrested” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -308,12 +308,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s18
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Economists studying carpool lanes around one city expected the commuters who stood to save the most time to be the likeliest to share rides. Instead, sharing was most common on streets where neighbors already knew one another, even when the time saved was trivial. The finding does not show that time is irrelevant to commuters. It shows that a saving of time was, on its own, ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -326,12 +326,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s19
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 55
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I sat beside my friend while the committee read out the names of the new fellows. When his own was not among them, he congratulated the winners one by one in a voice that never wavered. Only his printed program, which he had rolled so tightly that the paper split, betrayed how much he had hoped."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “betrayed” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “betrayed” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -344,12 +344,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s20
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A wet cloth hung in the sun is dry within hours. A cushion of bog moss behaves differently. Its leaves are full of large hollow cells that ______ water, so that the cushion can stay damp for days after the rain has stopped. Press one two days after a shower and your fingers still come away wet."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -362,12 +362,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s21
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The founders of a mutual aid society voted to admit “any person of good character,” a phrase later praised as remarkably open. The minutes of the following year complicate that praise. Good character, it turns out, had to be vouched for by two current members. The door that the first vote seemed to open was thus in practice ______ by those already inside. Over the next decade the society did take in some forty newcomers, most of them cousins or neighbors of the members who spoke for them."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -380,12 +380,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s22
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "“By all means build your stage,” the headmistress told the drama club, and the members cheered before she had finished. Her support, they soon learned, was qualified. The stage could go up only if it came down again before examinations, and only if no school money paid for it."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “qualified” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “qualified” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -398,12 +398,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s23
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 35
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The lighthouse keeper’s daughter had seen the open sea every day of her life. When visitors climbed to the gallery and gasped at the view, she was therefore ______. To her it was simply what one saw from the window."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -416,12 +416,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s24
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 80
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Two instruments at an observatory picked up a faint companion beside a bright star. They work on different principles and share no parts, so a flaw in one is unlikely to be copied in the other. That is why their agreement is worth more than a hundred repeat readings from either. A companion so faint could easily be a trick of the optics, and the same optics would play the same trick every night. Repetition shows only that a signal is steady; the agreement of independent witnesses makes it ______ that the signal is not of the equipment’s own making."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -434,12 +434,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s25
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The joiner’s early chairs were spare: four legs, a seat, a back of two plain rails, and not one curve that a sitter’s spine had not asked for. The thirty she has just delivered to the town hall are another matter, carved from crest to foot with vines and herons."}]
-  stem: [{type: paragraph, text: "As used in the first sentence, what does the word “spare” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “spare” mean in the first sentence?"}]
   answer:
     kind: choice
     order: shuffle
@@ -452,12 +452,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s26
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When speakers of one language take a word from another, the newcomer does not always push an older word aside. Suppose a borrowed word for bread arrives by way of the shops. For a while both words may be used for any loaf at all. Gradually, though, the new one settles on the sliced kind sold in packets, while the old one is heard mainly at home, for loaves that someone has baked. Children grow up knowing that the two cannot be swapped. The older word survives, and may even be spoken with more affection than before. Yet a survey that noted only that both words are still heard would give a picture that is ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -470,12 +470,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s27
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The town council was prepared to entertain the engineer’s plan for a canal, which is not to say that it was disposed to accept it. Members heard him out over three afternoons and sent a clerk to measure the water at the upper ford before any vote was so much as scheduled."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “entertain” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “entertain” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -488,12 +488,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s28
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Uncle Ray liked to describe himself as a man with no use for ceremony. I have never met anyone whose account of himself was so ______ his conduct. He made the claim while seating us by age at his birthday dinner, and he made it again while ruling that the toasts be given in a fixed order."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -506,12 +506,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s29
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Field guides often cite the long tail of the male swallow as a trait that females prefer despite what it costs him. A long tail drags in the air, makes tight turns harder, and leaves its owner slower in pursuit of the insects he lives on. Some biologists dispute none of this, nor do they question the preference. They question the word “despite.” If only a vigorous bird can afford to fly with so awkward an ornament, then the cost is no drawback that the preference has to overcome. It is what makes the tail worth noticing, for a tail that any bird could afford would be ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -524,12 +524,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s30
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Our class has weighed the harvest from the old pear tree behind the school for as long as the notebook goes back, and we have noticed a rhythm. The tree yields about forty kilograms of fruit one year and barely twelve the next."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “yields” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “yields” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -542,12 +542,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s31
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 35
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The first mail service over the mountain pass was so ______ that villagers on the far side stopped expecting letters at any particular time. A parcel might arrive in a week, or it might arrive after the spring thaw."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -560,12 +560,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s32
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A new library’s reading room ignores the garden below: the windows are so high that a seated reader sees only sky. The architect drew the sills at that height in every version of the plan, and has said that a reader who can watch the gardeners will watch the gardeners. Whatever one thinks of the room, its refusal of the view was ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -578,12 +578,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s33
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 60
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I cycle to work, and I will not pretend it is free merely because it is cheap. I pay in soaked trousers and in minutes spent changing. And the long climb up from the river taxes me most on the mornings when a meeting is waiting at the top."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “taxes” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “taxes” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -596,12 +596,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s34
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A widely repeated claim holds that nothing shared by many households has ever lasted more than a few generations without an owner or a government to police it. The irrigation channel of one mountain village ______ that claim. Sixty households have drawn their water from it for three hundred years. It has no owner, and no official has ever inspected it. The households take turns by the hour and mend the banks together each spring, and a family that opens its gate early finds that no neighbor will lend it a mule that season."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -614,12 +614,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s35
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Nothing in the town charter sanctioned the Thursday night market. The charter named two market days, both in daylight, and was silent about any other. Yet for forty years officials bought their suppers at the lamp-lit stalls and fined no one, until a new magistrate, reading the charter strictly, treated its silence as a ban."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “sanctioned” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “sanctioned” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -632,12 +632,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s36
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A newsletter reported that towns with more libraries record more cases of eye strain, and it warned readers against long hours over books. But the towns with more libraries are also the bigger towns, which have more of nearly everything, including eye clinics to do the recording. A town with five clinics will note down complaints that a town with none never hears about. The figures do not show that reading is harmless. They are simply ______ on the question, since one would expect to see them whether or not reading hurts anyone’s eyes."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -650,12 +650,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s37
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The line between restoring a painting and repainting it is a fine one, the curator says, and it is tested whenever a conservator meets a bare patch. A few neutral strokes that keep the eye from snagging on the gap count as restoring. A confident reconstruction of a missing hand, however skillful, does not."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “fine” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “fine” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -668,12 +668,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s38
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A computer model of how heat passes through walls predicted that a brick with air pockets set in staggered rows would stay cool far longer than a solid brick of the same clay. No brick of that design had yet been made. Engineers then fired several, heated one face of each, and found the other face warming just as slowly as the model had said it would. The match counts for a great deal. Had the forecast been made after the firing, one might suspect that its figures had been ______ to suit the results. As things stand, that suspicion has no footing."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -686,12 +686,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s39
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 45
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "If you want to teach a finch a tune, start early, because a young bird is remarkably plastic. In its first spring it will reshape its song after hearing a new model only once or twice. A year later you may play it that model every day and change nothing."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “plastic” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “plastic” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -704,12 +704,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s40
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "“I used to rehearse every gesture,” the puppeteer told me, “and the shows were ______: I knew what the heron would do a full second before it did it, every night of the run. Now I leave the last scene loose. Some nights it fails, and some nights the bird does something I didn’t know it could do.”"}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -722,12 +722,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s41
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Readers who come to one woman’s diaries looking for the war are usually disappointed, and some call the author indifferent to it. The entries from its worst months record what she sowed and what the frost took; the shelling of the town across the river gets half a line, between the onions and a shortage of twine. Yet she had kept no garden notes before the fighting began, and she gave them up the week it ended. Set against those dates, the notes look less like a sign of indifference than like a way of ______ the war: somewhere to put an attention that would otherwise have gone, unbearably, to the news."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -740,12 +740,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s42
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 60
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I have sold apples at the Wednesday market for nine years, and my neighbors on the row are wrong to think our shoppers will take anything. They are more discriminating than that. Set two crates before them at one price, and most will pick up several from each, turn them to the light, and walk on if the stems look dry."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “discriminating” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “discriminating” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -758,12 +758,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s43
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For years the only sign that a fishing people had lived beside the upper river was its place names, and those of us who argued from them had nothing else to stand on. Then divers recovered net weights of a style found nowhere downstream. The weights cannot say what the people called themselves or what they spoke, yet they ______ our central claim."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -776,12 +776,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s44
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The carpenters in one workshop follow a rule of thumb for softwoods: leave boards indoors for two weeks before fitting them, and they will not twist afterward. Last month an apprentice waited the full two weeks, put up an oak shelf, and watched it warp within days. The rule, she announced, was wrong. The others were unmoved, and reasonably so. Oak is a hardwood and gives up its moisture much more slowly than pine, and no one had ever claimed that two weeks was enough for it. So far as softwoods are concerned, her shelf leaves the rule ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -794,12 +794,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s45
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Those who met one astronomer only in her old age assumed that a retiring scientist was simply one who had stopped working. Colleagues from the night shifts used the word differently. She had always been retiring: she sent others to collect her prizes and once hid in a dome stairwell to avoid a photographer."}]
-  stem: [{type: paragraph, text: "As used in the last sentence, what does the word “retiring” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “retiring” mean in the last sentence?"}]
   answer:
     kind: choice
     order: shuffle
@@ -812,12 +812,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s46
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When one city began posting each restaurant’s inspection grade in its window, reports of food poisoning fell by a third, and officials took this as proof of cleaner kitchens. Kitchens may well have improved. But a diner who falls ill after eating beneath a posted top grade is likely to suspect something else, such as a bug going around the office, and to file no report against the restaurant at all. Part of the decline, then, may reflect not fewer illnesses but illnesses differently ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -830,12 +830,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s47
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 35
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The seeds of this desert shrub can lie ______ in dry soil for years, showing no sign of life. Then a single heavy rain arrives, and within days the ground is green with seedlings."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -848,12 +848,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s48
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 35
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For twelve years one woman pressed the case for a public bathhouse. She spoke at every budget meeting and went door to door collecting signatures until the council finally voted the money to build it."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “pressed” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “pressed” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -866,12 +866,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s49
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In one town, poorer households paid far more than richer ones to heat their drafty homes, and the council offered a rebate on insulation to close the gap. Three winters later, the scheme has ______ it. The rebate is generous and no applicant has been refused, but it is paid only after the work is done and the builder’s bill settled, so the households that claim it are mostly those with money to spare. Their fuel use has dropped sharply. The rebates themselves are funded by a charge added to every household’s fuel bill."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -884,12 +884,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s50
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The guild’s rule limiting each baker to a single oven made sense when firewood was scarce and the town shared a few small woodlots. Those conditions no longer obtain. Coal now arrives by barge in any quantity a baker can pay for, yet the rule survives, defended on grounds its authors never mentioned."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “obtain” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “obtain” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -902,12 +902,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s51
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Botanists studying one mountain range hold that wind, not cold, is what keeps the pines near its ridges so stunted. A colleague’s discovery of pines three times the usual height, growing just below one of those ridges, ______ that view. The tall trees stand in a narrow cleft that is, if anything, colder than the open slope around it, since frost collects there and the sun reaches it late. What the cleft does offer the trees is shelter from moving air."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -920,12 +920,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s52
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "At public meetings about the new flood wall, the engineers answered questions on cost and schedule readily. One resident asked each time what would happen to the houses just downstream, which the wall would leave outside, and each time she was thanked and told that her point had been noted. Only at the fourth meeting did an engineer engage the question, unrolling a map and going through the expected water levels street by street until she had no more to ask."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “engage” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “engage” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -938,12 +938,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s53
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Each morning for a hundred days, a forecaster in one valley town announced a seventy percent chance of rain, and on every one of those days it rained. Such a record suggests that the forecaster was ______. A figure of seventy percent is a statement about frequency: of many days so described, about seven in ten should be wet and three dry. Had the forecaster announced ninety-five percent instead, the same hundred days would have matched the words far more closely."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -956,12 +956,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s54
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The museum’s largest carpet spent eighty years rolled in a dark storeroom. When staff unrolled it last month, the reds were still bright, far brighter than those of the smaller carpets that had hung all that time beside the windows."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “bright” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “bright” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -974,12 +974,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s55
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A lighting designer sets the angle and strength of every lamp while the stage is still bare, working from the script and a model of the set. What she has at that point is only a ______. She does not trust those settings until the cast has walked through the play in costume. A white dress throws light back into the audience’s eyes, a dark coat swallows it, and an actor who stands a step left of the chalk mark has half a face in shadow."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -992,12 +992,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s56
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Here in the hill villages we name a new barn after the debt that paid for it, a habit peculiar to us and one that nobody finds remarkable. Our children learn to tell the Second Mortgage from the Aunt’s Loan as early as they learn the names of birds."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “peculiar” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “peculiar” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1010,12 +1010,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s57
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In the craft of paper cutting, the artist cannot add a line but can only take paper away, and everything left must hang together as one sheet. An eye in the middle of a face has to be held to the cheek by at least a thin bridge. Beginners cut neatly all the way around it and watch it drop to the table. Experienced cutters plan these bridges first and often disguise them as eyelashes or strands of hair. However delicate the picture looks, every part of it has to stay ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1028,12 +1028,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s58
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 35
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My two aunts ran the same bakery, but their methods could hardly have been more ______. Aunt May weighed every ingredient to the gram. Aunt Rosa poured flour from the sack until the bowl looked about right."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1046,12 +1046,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s59
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A theory that can absorb any result is sometimes mistaken for a powerful one. Suppose its defenders would have been equally content had the liquid turned blue, turned red, or stayed clear. Then, when it turns blue, the theory has not so much explained the color as ______ it."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1064,12 +1064,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s60
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Critics call a new translation faithful, because it keeps the poet’s word order wherever English will bear it, and sometimes where it will not. But the poet wrote sentences that a child of his own country could follow at first hearing. A version that makes readers stop and untangle each line has saved his arrangement at the cost of his ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1082,12 +1082,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s61
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For the reproduction of one island orchid, the long-tongued moth that visits it after dark turns out to be ______. The orchid holds its nectar at the bottom of a spur longer than a finger, and bees crowd over its flowers all day. A researcher sealed one set of flower stalks in fine netting each evening and another set each morning, and lifted the nets twelve hours later. The stalks covered by day bore as much seed as stalks never covered at all. Those covered by night bore none."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1100,12 +1100,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s62
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The year that textbooks use to end one river civilization and begin the next is, as a dividing line, ______, though it is far from useless. A student can remember it, and two historians who cite it know that they mean the same span of time. But the pottery made in the decade after it looks just like the pottery made in the decade before, the same families farmed the same fields, and the script changed so slowly that no one who learned it could have noticed."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1118,12 +1118,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s63
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A violinist and an accordion player who work the same small square have never met, yet their sharing of it, in which neither ever drowns out the other, is entirely ______. The violinist comes when her morning pupils have gone home and leaves to fetch her son from school. The accordion player arrives on the one bus from his village, which gets to town an hour after she has gone, and plays until the cafés close. A shopkeeper who praises their good manners has never asked either of them about it."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1136,12 +1136,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s64
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The only account of the survey team’s final week is the log kept by its quartermaster, who had quarreled with the leader and made no secret of disliking him. The inquiry has therefore checked every remark about the leader against letters and pay sheets, and has struck out whatever it could not confirm. That does nothing about the river crossing, where the pack holding the log went under. Only the pages for Monday to Wednesday can still be read. What the inquiry has, after all its checking, is a partial record of the week."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “partial” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “partial” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1154,12 +1154,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s65
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A small crustacean lives in the cold depths of one basin and is missing from a second basin, just as cold, that lies beyond a shallow ridge. The adults never leave the deep mud. The young drift for about three days before settling, and a current could carry them over the ridge in one. Under present conditions, however, the ridge ______ the animal’s spread. Its young die within an hour in water warmer than ten degrees, and the water over the ridge has never been recorded below fifteen."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1172,12 +1172,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s66
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A school rewards its pupils for the number of pages they read each week. A child who races through a long adventure story earns more stars than one who spends the same evenings puzzling over a short poem. The scheme is meant to encourage good reading, but it ______ reading a great deal with reading well."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1190,12 +1190,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s67
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The samples were collected with great care and frozen within the hour. A week later a technician found that the freezer door had failed to seal one night and that the temperature inside had climbed for several hours. The team did not throw the samples away, but it could no longer be sure what they showed. The warming had compromised them."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “compromised” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “compromised” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1208,12 +1208,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s68
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Keeping a wide belt of mangroves in front of a coastal village ______ the danger from storm surges. The tangle of roots and trunks slows the water that a storm drives ashore, so that the surge is lower by the time it reaches the houses. In the largest storms on record, however, water still entered ground-floor rooms."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1226,12 +1226,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s69
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The little theater company lost its lease, two of its leading actors and most of a season’s takings in a single winter. That it weathered all this surprised even its founders, who opened again in spring with a smaller cast and a rented hall."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “weathered” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “weathered” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1244,12 +1244,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s70
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Tiny plastic fibers now appear to be ______. Researchers have found them near large cities, as might be guessed, but also in mountain snow, in mud from the deep ocean and in rain falling on islands where no one lives."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1262,12 +1262,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s71
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A question on one school’s homework survey does not merely ask about putting work off; it ______ it. Pupils were asked which of five changes would most help them stop leaving assignments to the last night. There was no box for “I don’t do that,” and the form could not be handed in with the question blank. A pupil who had finished every essay a week early still had to choose a remedy, and was then counted in the report among those who need one."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1280,12 +1280,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s72
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Either of the jet’s two hydraulic systems can move every control surface by itself, and so the engineers who look after it call the second one redundant. They inspect it as closely as the first. A leak found in it on a winter night keeps the aircraft on the ground until the line is replaced, however many passengers are waiting and however well the other system is working."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “redundant” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “redundant” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1298,12 +1298,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s73
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The team’s account of the trackway is ______, as such an account should be. Two lines of prints meet on a slab of old mudstone, one made by a large animal and one by a small one, and only the large prints lead away. The authors say that a chase ending in a meal is the explanation they favor. They add that the rock shows where feet fell and not when, and that the part of the slab still under soil may yet send them back to the beginning."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1316,12 +1316,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s74
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A novelist’s first book, much talked about in its year, has since been ______ by the three that followed it. Each of the later ones is far larger in scope, and a reader who finishes them seldom thinks to ask what came before. The few who do go back find a short, exact and very funny book, and wonder why no one had pressed it on them sooner."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1334,12 +1334,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s75
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Under the terms of the loan, the arts center that borrows the painted screen must report any material change in its condition. In June the registrar found a hairline scratch on the lacquer of the back, visible only under a slanting light and needing no treatment. She measured it, photographed it for her own file and sent nothing to the owner. In July, when one panel slipped in its frame by the width of a coin, she telephoned within the hour. The owner, reading her file at the end of the season, had no complaint."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “material” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “material” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1352,12 +1352,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s76
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The figure logged at the ford gauge on the third of May is ______, and anyone working out the stream’s usual spring level should not simply average it in with the rest. It is more than twice the height recorded on any other day that season. The gauge was tested that week and found to be sound. No rain had fallen upstream for several days, but a farmer there had opened a pond to clean it on the morning of the reading."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1370,12 +1370,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s77
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The inspector’s report on the town pool was short and, the manager felt, needlessly critical. It listed the cracked tiles and the slow filter, and it had not one word for the new changing rooms."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “critical” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “critical” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1388,12 +1388,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s78
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For someone who has twice swum across the strait, our club’s newest member is oddly ______ about it. Asked at supper how the second crossing went, she said that the water was cold, and then she wanted to hear how the juniors had done on Saturday."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1406,12 +1406,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s79
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A newspaper column had called the coach a fraud, by name, on the morning of the final. Her answer, when it came that evening, was measured: she listed the dates of her qualifications, corrected one figure and wished the writer a pleasant season."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “measured” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “measured” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1424,12 +1424,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s80
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In our town the ice man once called every other morning. Home refrigerators made his round ______, and within a few years the ice house had become a garage. A family that could make cold in the kitchen had no need of a block of it at the door."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1442,12 +1442,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s81
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For anyone asking whether the celebrated portraitist painted this picture, the blue in the sitter’s coat is ______. The brushwork is very like the master’s, and the canvas is of the sort the studio bought. The blue, however, is a factory-made pigment first produced some forty years after the portraitist’s death. Conservators took samples at five points on the coat, each from the lowest layer of paint, where the garment was first laid in, and found it in all five."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1460,12 +1460,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s82
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Our cellist has been offered the first chair of an orchestra across the country, and three weeks later she is still plainly ______ about it. She has not signed, and she has twice asked for more time. She has also priced flats near the concert hall. On Sunday she drove to see her old teacher, who told her to stay where she is, spent the afternoon disputing every one of his reasons and came home saying how good they were."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1478,12 +1478,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s83
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The wardens’ decisions this spring make sense only if they take the island’s rats to be ______. They have lifted the last of the bait stations and shipped the unused poison back to the mainland. They have also carried over chicks of a burrowing seabird, which will sit in open holes for weeks and, if all goes well, return to nest in about five years. A few rats left alive could be hundreds within a year."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1496,12 +1496,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s84
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The two neighbors agreed to put their quarrel about the well before someone disinterested. They passed over the retired postmaster, whose own field runs down to it, and settled on a schoolteacher from the far end of the valley who had never drawn a bucket there. She walked the boundary twice, read every deed and asked more questions than either of them cared to answer."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “disinterested” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “disinterested” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1514,12 +1514,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s85
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A florist’s new delivery cart ______ the rule that was meant to keep engines off the market street at midday. The rule, drafted after two shoppers were knocked down, bars “motor vehicles with four or more wheels” from ten until four. The cart has an engine, holds as many buckets as the old van and runs on three wheels. The warden who stopped it on the first morning read the sign, counted and waved the driver on."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1532,12 +1532,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s86
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The old tower on the ridge commands the whole valley. It was never manned by more than two people at a time, and it had no gate or wall that could stop anyone on the road below. Its builders opened a window on each of its four sides and fixed on the roof an iron basket in which a fire could be lit to warn the town."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “commands” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “commands” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1550,12 +1550,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s87
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The mill owners dammed the brook to keep their wheel turning through the dry months, and their account books say nothing about bathing. The wheel stopped long ago. The deep, still pool where children now swim every August was, for the people who made it, an ______ result."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1568,12 +1568,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s88
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In a weekly dance class, a thin turnout ______ itself. A newcomer who finds only four people there, and has to dance every number with a partner who is worn out, seldom comes a second time, and so the next newcomer finds four people too."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1586,12 +1586,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s89
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For years the chemist harbored a doubt about the result that had made her name. She mentioned it to no one, and at last she borrowed a colleague’s bench and ran the whole experiment again."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “harbored” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “harbored” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1604,12 +1604,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s90
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The surgeon’s memoir is unusually ______ about failure. It describes operations that went badly, says plainly which of them went badly through her own fault and admits that for one of them she still has no explanation."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1622,12 +1622,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s91
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Under a hand lens, sand from the crest of a wind-built dune is strikingly ______: grain after grain is about a quarter of a millimeter across, as if the whole handful had been passed through a sieve. Sand from the bed of a nearby stream holds everything from fine silt to pebbles as wide as a thumbnail."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1640,12 +1640,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s92
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The hardware store’s newest clerk was still green. Asked where the hinges were kept, he led a customer down three wrong aisles in turn before admitting that he would have to look it up."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “green” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “green” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1658,12 +1658,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s93
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The dinner rush at the noodle shop comes in two waves. Between the early families and the crowd from the cinema there is a ______ of about half an hour, when the cooks sit down on upturned crates and someone finally gets to eat."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1676,12 +1676,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s94
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In years when coffee was scarce and dear, some grocers stretched it with the roasted and ground root of chicory and said nothing about it on the label. The two powders are much the same color, and chicory makes a dark, bitter cup that many people took for a sign of strength. A customer who judged strength by color would therefore find the new tins as good as the old, so the very quality that made chicory a handy filler also served to ______ its presence."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1694,12 +1694,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s95
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A survey team cannot ask every household in a district exactly what it earns, so this one counted something easier to learn: how many days in a month each family bought meat. The authors present the count as no more than a ______ for income, since a rich and thrifty household may well buy meat less often than a poorer, careless one."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1712,12 +1712,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s96
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The committee choosing a site for the new bus shelter asks any member with an interest in one of the three sites to declare it and leave the room for the vote. The pharmacist, whose shop door opens onto one of them, did so at once, remarking as she went that she had never been so bored by a question in her life."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “interest” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “interest” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1730,12 +1730,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s97
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The stray who now sleeps by our stove was badly treated by someone before she reached us in the autumn, and we do not expect to learn by whom. She will climb into my daughter’s lap without being asked and stay there for an hour. With the rest of us, who have done nothing to her, she is still ______: she neither growls nor comes closer, and her eyes follow our hands until we sit down."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1748,12 +1748,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s98
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In one of her routines a conjurer fans a deck and asks a volunteer to take any card, and the volunteer does so after some visible hesitation. Just as the hand arrives, the conjurer’s thumb eases one card a little ahead of the rest. She has performed the routine some three hundred times. Not one volunteer has drawn a different card, and not one, asked afterward, has suspected that anything steered the choice. The freedom that each of them felt was ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1766,12 +1766,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s99
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The engineer has passed the plans for the boathouse with one reservation. The drawings stand as they are, but no digging is to begin until the soil by the river has been tested. She has no worry about that ground herself, having built on it twice; the county requires the test."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “reservation” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “reservation” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1784,12 +1784,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s100
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When a community garden doubled its yearly fee for a plot, the secretary held three evening meetings for angry members. She served coffee, thanked each speaker and offered to look at the matter again in the spring. Her diary shows that she had already settled that the new fee would stay, whatever anyone said at these meetings, and that she thought few members could be talked round. “If they go home less cross,” she wrote, “that will do.” The meetings were meant to ______ the members."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1802,12 +1802,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s101
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When the first electric kettle reached our valley, neighbors walked over in the evenings to watch it boil. The ______ soon wore off. By spring half the houses along the road had a kettle of their own, and nobody crossed it to see water do what water does."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1820,12 +1820,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s102
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The village paper has lost much of its old influence at the council. Still, every Friday before school Yusuf carries sixty copies of it up Chapel Hill, and by the top his shoulder knows about each one."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “carries” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “carries” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1838,12 +1838,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s103
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A brass plaque outside the town hall says that the town’s volunteer firemen “saved the city” on the night of the great blaze. The volunteers deserve a plaque, but this one ______ what they did. The records show that they held the flames back from the east side until dawn, at real risk to themselves. The west side, where a strong wind drove the fire all that night, burned to the ground, and the old market and both schools burned with it."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1856,12 +1856,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s104
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The idea that a goldfish forgets everything within three seconds enjoys a wide currency. Children hear it from their parents, advertisers borrow it for their jokes and grown people repeat it to one another as a thing well known. It has somehow survived a good many experiments in which goldfish learned to push a lever for food and still remembered how months later."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “currency” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “currency” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1874,12 +1874,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s105
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The heat of a chili seems to ______ the animals that would harm its seeds while leaving alone the ones that spread them. Mammals that taste the burning compound in the fruit tend to drop it, which is just as well for the plant, since their teeth grind seeds to pieces. Many birds do not feel the burn at all. They swallow the fruit freely and pass the seeds whole, often a long way from the parent bush."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1892,12 +1892,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s106
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My uncle’s recipe for bean stew says to add salt “as you like,” but on paprika it is firmer: “a liberal spoonful, and then ask yourself honestly whether that was enough.”"}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “liberal” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “liberal” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1910,12 +1910,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s107
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Damage of this kind is ______, which is why hardly a walker believes that he or she has done any. Press a boot once into the turf of an upland path, and the grass bends and then rises; by evening the print is gone. Yet on one trail where a few dozen people pass each day, a rut now runs ankle deep across a meadow that was level when the path was opened, and each autumn it is a little deeper."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1928,12 +1928,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s108
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "On a long delay, the eight passengers in one railway carriage fell to comparing the days of the week on which they had been born, and two turned out to share a Friday. A young man called this a remarkable piece of luck. A retired teacher across the aisle allowed that luck had chosen the day, and had chosen the two people, but nothing more. “Count us,” she said, “and then count the days in a week.” A shared day was a ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1946,12 +1946,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s109
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In her first month the new head librarian courted the anger of the chess club by moving its tables out of the bay window while the floor was relaid. She had been to two of its meetings to explain why, and she found every player a seat by the radiators, hoping to keep the grumbling small. But the floor could not wait for everyone to agree, and she knew what some of them would say."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “courted” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “courted” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1964,12 +1964,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s110
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The committee’s approval of the swim club’s accounts last week was ______. The club likes its meetings short, and this item was a model: the pages went round, every hand rose and within three minutes the chair was on to new lane ropes. The accounts ran to eleven pages. Two members admitted afterward that they had not turned past the first, and a total copied wrongly from page six went through with the rest."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1982,12 +1982,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s111
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The index at the back of my camping cookbook is ______. It lists every ingredient, every dish and even the kind of pot each recipe calls for, so that a hiker with one leek and a small lidded pan can find something to do with both."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2000,12 +2000,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s112
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My grandfather’s letters from that first winter away are full of affection for everyone at home, but what he writes about most is where to sit. Only one room in his lodging house was warm, he says, the one above the baker’s ovens, and seven lodgers wanted the chair by its window."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “warm” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “warm” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2018,12 +2018,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s113
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For a week after the old barge sank at its mooring below the mill, volunteers waded out whenever the river was low to ______ what they could. They had barely an hour each time, the water was bitterly cold and the mud pulled at their boots. Still, they came back with two anchors, a chest of tools, a tin box of account books and most of the brass fittings. The hull, far too heavy to move, stayed in the mud."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2036,12 +2036,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s114
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The mechanic told me cheerfully that my old van would certainly pass its yearly test, wiped her hands, and then added a single ______. She had not been able to see the top of the fuel tank, which is where rust on a van of that age likes to begin, and no inspector would see it either unless somebody first took the whole tank out, which is not part of the test."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2054,12 +2054,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s115
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When a new tea stall opened beside the station, the cab drivers’ association hurried to tell the magistrates that its charcoal stove was a danger to the whole street, and asked for the fire to be put out. The complaint was a ______. Three older stoves stood closer to timber houses than this one did, and the association had never objected to any of them. It dropped the matter, without a word of explanation, in the very week that the stallholder agreed to rent her cart from one of its members."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2072,12 +2072,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s116
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When Rana said that she could not stay late again on Thursday, Mr. Hale made a pointed remark about how pleasant it must be to have evenings. Nobody else at the table looked up, and nobody needed to ask whom he meant."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “pointed” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “pointed” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2090,12 +2090,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s117
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The town’s leaflets describe the new pool as open to all, and it is perfectly true that nobody is turned away at the door for who they are or where they come from. An hour’s swim, however, costs what a cleaner earns in half a morning. For a family of five from the flats across the road the price is ______, and their children still swim in the canal."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2108,12 +2108,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s118
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A town council can sometimes ______ an objection by granting it. In one market town, for instance, the notice that first told residents of a new charge for collecting garden waste, posted early in March, already said that the council had listened very carefully to worries about cost and would therefore excuse all pensioners. Nothing about the charge had been made public before that notice, and the many letters that residents had sent to the town hall over the winter were almost all about the leaking library roof."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2126,12 +2126,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s119
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Our only ground for saying that the two poets ever met is a copy of one’s first book, found among the other’s things with the author’s name signed inside the cover. The signature is genuine, and nobody doubts whose shelf the copy came from. Yet a signed book can pass through a sale, a loan or a bequest as easily as from hand to hand, and this one may have been signed for a stranger. As proof of a meeting, then, the book is ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2144,12 +2144,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s120
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Near the end of a long staff meeting, when most of the coffee was gone, Delia floated the notion of closing the branch library on Mondays to save on heating. She said it lightly, watched the faces, and by the second frown had moved on to the matter of the broken radiator. She has been surprised since to hear colleagues say that she wants the Monday closing, and has told two of them that she does not yet know what she thinks."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “floated” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “floated” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2162,12 +2162,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s121
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A thick double coat is a great asset to a sled dog in January. On the first warm afternoon of spring, when the same dog is asked to pull, it becomes a ______, and the animal is panting hard before the first mile is out."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2180,12 +2180,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s122
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Few things in our kitchen are as ______ as my mother’s iron pan. She fries eggs in it, bakes flat bread in it, roasts a chicken in it and once, when the hammer could not be found, drove a nail with the bottom of it."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2198,12 +2198,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s123
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A town clinic hired two more doctors to shorten the wait for appointments, yet the wait scarcely moved. The real ______, it turned out, was at the front desk. Every patient still had to be signed in by a single clerk, who also answered the telephone and filed the forms. The new doctors often sat in empty rooms while the line from the desk reached out through the door and along the pavement, past the windows of the rooms where they were waiting."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2216,12 +2216,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s124
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For weeks our new neighbor greeted me cheerfully over the fence by my sister’s name, and each morning I let it pass because correcting him seemed too much trouble. When at last I told him, he turned so red that I was sorry I had spoken. The rudeness, if it was rudeness at all, had been wholly ______. He had heard my mother calling from the back door on the day we met, and he had attached the name to the wrong daughter."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2234,12 +2234,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s125
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "No boat has crossed at Alder Ford since the bridge opened, but families on both banks still observe the old ferry custom. Whoever reaches the river first on New Year’s morning waits there, bread in hand, until someone appears on the other side."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “observe” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “observe” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2252,12 +2252,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s126
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Since fire destroyed the post office, the village hall has served in a new capacity. Ninety people can still be seated in it, as before. But on two mornings a week the chairs are stacked along the wall, a counter is set up below the stage and a clerk sells stamps and weighs parcels behind it."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “capacity” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “capacity” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2270,12 +2270,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s127
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The council of a low-lying river town called its surveyor timid when she advised against building on the water meadow. Any careful officer might have given that advice, for the meadow was always damp. Her note, however, went on for three pages. It said that the new drains would carry river water backward into the cellars the first time the snowmelt met a week of east wind, and that the houses at the corner of Mill Lane would fill first. Four years later, after six days of east wind in a thawing April, they did. Her note had been ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2288,12 +2288,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s128
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The organizers of a hill race give no medal for fourth place. Instead the fourth runner home receives a large wooden spoon, a custom that began as a joke at that runner’s expense. Imke, who missed third place by one second last autumn, says that she would trade twenty spoons for the bronze. Still, she admits that on the long drive home, sore and close to tears, she was glad to have the thing on the seat beside her. It was a real ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2306,12 +2306,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s129
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When the founder of a village choir announced that she was stepping back, the singers gave her a dinner and a framed program from their first concert. A year later it is fair to ask what she has in fact ______. The answer is the title of chair and the box of old minutes. The key to the music cupboard is still on her ring, the bank account is still in her name, and her successor has yet to choose a single song without telephoning her first."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2324,12 +2324,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s130
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "At a court where nearly everyone owed the king obedience, his painter was free in one respect: for the long gallery she could choose her own subject. She passed over the royal victories and painted, in eight tall panels, the stables at dawn."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “subject” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “subject” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2342,12 +2342,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s131
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "People who go looking for the forest wildcat rarely see it. It hunts at night, keeps off the trails and melts away at the crunch of a boot, so that even in woods where its tracks are common the animal itself remains ______."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2360,12 +2360,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s132
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Our stationmaster is very particular about the waiting-room clock. It must be wound on Monday and never on Sunday night, its glass must be wiped with a dry cloth only, and nobody but him is to touch the hands."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “particular” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “particular” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2378,12 +2378,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s133
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A school’s one-way rule for its two staircases, meant to ease the crush between lessons, in fact ______ it. A pupil whose next room lay just one floor below could no longer drop down the nearest stairs. She had to walk the length of the building, descend at the far end and walk all the way back. Hundreds were doing the same, so that the corridors stayed full for most of every break, and the queue at the foot of the far staircase often reached past the library."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2396,12 +2396,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s134
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For one evening, at their father’s birthday, the two sisters managed a ______. They laughed at the old story about the goat and kept off everything to do with the house, and an aunt said how good it was to see all that behind them. The first message about selling it arrived before seven next morning."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2414,12 +2414,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s135
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The bands of color on a soap bubble are ______. As the water drains toward the bottom, the film grows thinner, each patch turns from one shade to the next, and within a minute or so the whole display has ended with a tiny pop."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2432,12 +2432,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s136
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Rather than hire a specialist, the museum’s board charged its youngest curator with the care of the coin room. She was taken aback, having said at her interview that she could not tell one emperor from another, and she asked for a year of evening classes, which the board agreed to pay for."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “charged” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “charged” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2450,12 +2450,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s137
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When the chess coach was told that her most gifted pupil was moving abroad, her face registered nothing at all. She finished setting out the pieces, asked which week the family meant to leave and, finding the white queen missing, searched the box for it with great care."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “registered” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “registered” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2468,12 +2468,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s138
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The last twelve pages of my aunt’s photograph album are empty, and for years I supposed that she had simply run out of time. A note inside the cover says otherwise. The pages were left blank by design, for whoever came next to fill."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “design” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “design” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2486,12 +2486,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s139
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For years the groundskeeper of a hill school held that frost settles in the lowest bed, and she would plant nothing tender there. A colleague called this nonsense, since the whole garden drops barely three meters from top to bottom, and last autumn he planted a young fig in the bed against her advice. It came through the winter without a blackened leaf. He has not yet looked at the thermometers, which on every still night had the low bed two degrees colder than the terrace. The winter was mild enough to spare his fig, but the readings ______ her."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2504,12 +2504,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s140
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A vegetable garden in a school yard is often praised for teaching patience, and it may. But the gardens I have seen live past their first summer had something in common that has nothing to do with beans: some adult had promised to water them through August, when the school stands empty. Several gardens with such a person still failed, from thin soil or a broken tap. Not one without such a person survived. The August volunteer, then, is no guarantee of success but a ______ of it."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2522,12 +2522,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s141
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The final of the schools’ debate was so ______ that the judges hardly needed to confer. One team had figures, examples and a reply to every objection. The other made its first point four times and sat down with half its minutes unused."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2540,12 +2540,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s142
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A bright moon can ______ a meteor shower without doing anything to the shower itself. The fragments of rock and dust strike the air just as often as on a dark night, and each one burns just as hotly. But against a pale sky only the brightest streaks can be picked out, and a watcher who might have counted sixty in an hour goes to bed having seen nine."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2558,12 +2558,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s143
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The makers of one bird feeder hung its perch on a spring, so that anything heavier than a finch would drag a shutter down over the seed. The point was to ______ squirrels. For a week it did. Then one squirrel learned to hang from the roof of the feeder by its hind feet and lower its head into the tray, putting no weight on the perch at all, and the others, who had been watching from the fence, took up the method one by one."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2576,12 +2576,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s144
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Early photographs of city streets can seem to show that hardly anyone went out of doors. The streets were often crowded. A plate of that period needed several minutes of light, however, and a walker did not stay in one spot long enough to leave any mark on it, though a man who stood still to have his boots blacked might. What so slow a camera did was to ______ the people in motion."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2594,12 +2594,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s145
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A visiting laboratory reports that a certain pale mineral goes on glowing for a minute after it is rubbed. A second group borrows the very lump that was used and sees the glow. A third, which wants to be sure that the glow does not belong to one unusual stone, digs its own pieces from another quarry, builds its own apparatus and sees nothing. The claim was made about the mineral, not about one lump of it, so the only group that has yet tried to ______ the finding is the third."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2612,12 +2612,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s146
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The head of our school let Theo hand in his project a day late, because snow had stopped the buses on the hill road. Some teachers thought this unwise, though she was careful to write the reason on the form in full. Without that line, any pupil who was late for any cause could point to Theo and ask for the same. With it, what she has set is a ______ only for those whom the weather strands."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2630,12 +2630,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s147
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The new piano teacher and her shyest pupil have built up such a ______ in a single month that a raised eyebrow will send him back to the start of a phrase, and one tap on the lid of the piano will set him laughing."}]
-  stem: [{type: paragraph, text: "Which choice best completes the text?"}]
+  stem: [{type: paragraph, text: "Which word or phrase best fits the blank?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2648,12 +2648,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s148
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Visitors to the forge remark first on the noise. What an apprentice learns to hear in it is a pattern: the smith strikes the glowing bar three times and then the bare anvil once, to keep her arm swinging while she looks over the work."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “strikes” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “strikes” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2666,12 +2666,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s149
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Oona and Bet are fast friends now, and have been for thirty years. It did not happen quickly. They shared a desk for most of a winter before either said more than was needed about rulers and ink."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “fast” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “fast” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2684,12 +2684,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-01-s150
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My uncle, whose knee was very bad that winter, was at some pains to look as though the climb to our door had cost him nothing. He halted at the gate to admire a shrub that no living person could admire, halted again at the step to ask what we had paid for the knocker and, once inside, remained standing for half an hour to hear our news, since, he said, he had been sitting all day."}]
-  stem: [{type: paragraph, text: "As used in the text, what does the word “pains” most nearly mean?"}]
+  stem: [{type: paragraph, text: "What does the word “pains” mean in the text?"}]
   answer:
     kind: choice
     order: shuffle

@@ -1,6 +1,6 @@
 schema_version: 1
 skill: sat-rw-s-01
-rev: 2
+rev: 3
 title: Boundaries
 minutes: 5
 key_idea:
@@ -15,7 +15,7 @@ worked:
       - type: paragraph
         text: "The clock in the station hall, which was stopped for repairs most of last ______ keeps better time than any phone."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English?"
+        text: "Select the option that completes the text in edited standard English."
       - type: paragraph
         text: "1. winter, now"
       - type: paragraph
@@ -36,7 +36,7 @@ worked:
       - type: paragraph
         text: "Many people water their houseplants on a fixed day. A fern does not follow a ______ it dries out faster in a warm week than in a cool one."
       - type: paragraph
-        text: "Which choice completes the text so that it follows the conventions of standard English?"
+        text: "Select the option that completes the text in edited standard English."
       - type: paragraph
         text: "1. schedule, however;"
       - type: paragraph
@@ -57,7 +57,7 @@ more:
   - level: easy
     prompt:
       - {type: paragraph, text: "The dial on the boathouse wall does not tell the ______ shows how long remains until high water."}
-      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "Select the option that completes the text in edited standard English."}
       - {type: paragraph, text: "1. hour, it"}
       - {type: paragraph, text: "2. hour; it"}
       - {type: paragraph, text: "3. hour it"}
@@ -73,7 +73,7 @@ more:
   - level: medium
     prompt:
       - {type: paragraph, text: "The only road that crosses the hills between the mill and the ______ closed to trucks, so heavy loads go round by the coast."}
-      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "Select the option that completes the text in edited standard English."}
       - {type: paragraph, text: "1. harbor is"}
       - {type: paragraph, text: "2. harbor, is"}
       - {type: paragraph, text: "3. harbor; is"}
@@ -89,7 +89,7 @@ more:
   - level: hard
     prompt:
       - {type: paragraph, text: "The first rule that a new volunteer at the animal shelter hears, before learning where the leashes hang or which of the older dogs dislikes being ______ never to open two gates at once."}
-      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "Select the option that completes the text in edited standard English."}
       - {type: paragraph, text: "1. touched is"}
       - {type: paragraph, text: "2. touched; is"}
       - {type: paragraph, text: "3. touched: is"}
@@ -105,7 +105,7 @@ more:
   - level: hard
     prompt:
       - {type: paragraph, text: "Of all the habits that the head gardener, who has trained more apprentices than anyone else in the county, tries to pass on to the new ones, she insists on just ______ a tool goes back on its hook clean, however late the hour."}
-      - {type: paragraph, text: "Which choice completes the text so that it follows the conventions of standard English?"}
+      - {type: paragraph, text: "Select the option that completes the text in edited standard English."}
       - {type: paragraph, text: "1. one, a"}
       - {type: paragraph, text: "2. one: a"}
       - {type: paragraph, text: "3. one a"}

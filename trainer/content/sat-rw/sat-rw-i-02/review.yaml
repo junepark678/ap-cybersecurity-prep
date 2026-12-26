@@ -1105,3 +1105,93 @@ reviews:
   agrees: true
   note: 'level: medium'
   ruling: null
+- item: sat-rw-i-02-s03
+  rev: 2
+  hash: 3527742aab9d0477563ab0668553bb7ee78e0b73881bb28b54d4352058b35435
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-i-02-s06
+  rev: 2
+  hash: 447e7bd7671aa112f757f18870cf36b9df407d2045915b5a70d979c33e099795
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-i-02-s11
+  rev: 2
+  hash: bfe9a00bf01e2b336e3bacee43d1992907ed70536059085bdcb5936ade882fc2
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-i-02-s87
+  rev: 2
+  hash: be1709a749a931f028bd123abff3ed413cbacd057b784a4218deb683a0c46458
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-i-02-s91
+  rev: 2
+  hash: 8cd598b1c468e89325c6a1f77a14ce4bc0b1c8b89ed0e995630a6df141f0e6e7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-i-02-s92
+  rev: 2
+  hash: 82a9d3c3ec260603fb2c9bcdfd89ad0f53ada43432e93ad5109778c5b49b95a4
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: easy; clear.'
+  ruling: null
+- item: sat-rw-i-02-s95
+  rev: 2
+  hash: d2f13c0bded964f1340d1cced1c0087e395ad2835e9c224515d84435ab4831ac
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-i-02-s98
+  rev: 2
+  hash: eb2d402a09ae289d31a99710f6eb20cd897eaaad3a0680a666036e560241bc34
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null
+- item: sat-rw-i-02-s100
+  rev: 2
+  hash: e302bd595a38c61eeb2cabd7b21fa2d333f8efb61e253d242340f74b0a404a07
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: true
+  note: 'level: hard; clear.'
+  ruling: null
+- item: sat-rw-i-02-s103
+  rev: 2
+  hash: e009fff9d93519a5c9f71c262aef5dfc64a8e5464e1426a0312bc5fa7a03a73f
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: true
+  note: 'level: medium; clear.'
+  ruling: null

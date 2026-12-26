@@ -1162,3 +1162,56 @@ reviews:
   note: 'level: hard; ''and may still be unwilling'' coordinates with ''will find'' and takes ''a doubter''
     as its subject, though the placement permits a brief misreading.'
   ruling: null
+- item: sat-rw-s-01-s40
+  rev: 2
+  hash: 353bbb057ac129e599af5902d3d7119051b71a602fe7c3f7897bd543856a6a28
+  author: sonnet-5.6
+  solver: luna
+  given: c
+  agrees: false
+  note: 'level: medium; clear'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The list ends with a dash after "graze", so a dash has to open it. With a colon the later dash
+      has no partner, and "that kept the soil fertile" is cut off from "crops".
+- item: sat-rw-s-01-s73
+  rev: 2
+  hash: 53cd56bd02e51a1ca288133bc93c077ec23186d72f761623658c9a735b18ee86
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-s-01-s88
+  rev: 2
+  hash: 14b8a256a734c620e50c35ceebbd08f7d4f9d2e67495f8655bc71c8484d1a55e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-s-01-s94
+  rev: 2
+  hash: c22fec1a6dc98deea30fd405b15af84c1ba5df49571405f41fce4671dab1d9fc
+  author: sonnet-5.6
+  solver: luna
+  given: b
+  agrees: true
+  note: 'level: medium; clear'
+  ruling: null
+- item: sat-rw-s-01-s114
+  rev: 2
+  hash: 88adc3e2ca8a2394545b3ef8d8605cf2779f631eb069efbe66547573326f1e6d
+  author: sonnet-5.6
+  solver: luna
+  given: d
+  agrees: false
+  note: 'level: medium; clear'
+  ruling:
+    by: opus-5.6
+    verdict: keep
+    why: The option closes the description with a comma, so a comma has to open it. A dash before "a pair"
+      is never closed.

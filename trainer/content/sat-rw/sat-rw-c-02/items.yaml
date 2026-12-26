@@ -2,12 +2,12 @@ schema_version: 1
 skill: sat-rw-c-02
 items:
 - id: sat-rw-c-02-s01
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Birds often fly into large windows, because the glass reflects open sky and trees. A pattern of closely spaced dots on the outer surface helps a great deal. A bird approaching the pane now sees that something is in its way and turns aside before it strikes."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A pattern of closely spaced dots” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A pattern of closely spaced dots” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -20,12 +20,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s02
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The town’s first streetlamps burned oil, and a lamplighter climbed a ladder to light each one at dusk. When gas arrived, he traded the ladder for a long pole that let him light the flame from the sidewalk. Today electric lamps switch themselves on when the sky grows dim, and no one walks the route at all."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -38,12 +38,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s03
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The head cook at my first job never called a dish good. A bad one she described at once and at length. A good one drew no remark at all, but a few minutes later, when she thought no one was watching, she would slip back to the pot with a clean spoon and help herself to a little more. I took to washing pans very slowly, at the sink with the best view of the stove."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -56,12 +56,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s04
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 70
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The map that travelers carry in their heads can steer them more than the streets do. On one city’s subway map, two stations sit at opposite ends of a long U-shaped line, six stops apart. On the ground they are a five-minute walk from each other. A large sign at the first station’s entrance says exactly that, yet people bound for the second often stop, read it, and head down the stairs to the train anyway. A picture they have trusted for years seems to outweigh a plain statement of fact."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A large sign” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A large sign” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -74,12 +74,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s05
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Pine cones that stand open on a dry day are often shut after rain. Is the tree doing this, or can a cone manage it alone? To find out, a student gathered cones that had fallen long before and dried through, so that nothing in them was still alive, and stood them in a dish of water. Within hours their scales had drawn together. Set on a sunny shelf, the same cones opened again. Whatever moves the scales is built into the cone itself and needs no help from a living tree."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -92,12 +92,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s06
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 45
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "All afternoon the waiting room at the bus depot had been silent. People sat with their bags between their feet and their eyes on the clock, each careful not to notice the others. Then a paper sack split, and a dozen oranges went rolling under the benches. A man in a suit dropped to his knees. Two schoolgirls cut off the runaways at the door. By the time the last orange was back, the woman who owned them was getting advice about marmalade from three directions."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -110,12 +110,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s07
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Farmers in one valley once left a band of tall grass along every ditch, because a scythe swung right at the edge could easily pull the mower into the water. Tractors with long cutting arms ended that risk years ago. The bands are still there. Growers have found that the roots hold the banks together through the spring floods, and some who have never swung a scythe guard the grass more strictly than their grandparents did."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -128,12 +128,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s08
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Gardeners who grow marigolds beside their tomatoes often report seeing fewer whiteflies, and many credit the strong smell of the flowers with driving the insects off. The reports are probably accurate. But a person who takes the trouble to plant a second crop as a guard may well be one who also checks the leaves often and rinses off pests early. Either the flowers or the attention could leave a gardener with cleaner plants. To tell them apart, one gardener would need to give equal care to tomatoes grown with marigolds and to tomatoes grown without them."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The reports” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “The reports” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -146,12 +146,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s09
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Members of a neighborhood tool shed had taken to keeping drills and saws for months. The committee began charging for each late day. Tools a week or two overdue soon started coming back, but members who had run up large sums stopped visiting altogether, and whatever they had borrowed stayed with them. So the committee wiped out the debts and adopted a single rule: nothing new goes out until the last item comes back. A forgotten sander now costs its borrower the next loan, and no one has a bill to hide from."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -164,12 +164,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s10
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When I was twelve I took my mother’s lists for a kind of fear. She wrote down what to pack and whom to telephone, numbered the lines, and struck each one through against a ruler. I make such lists now. I should like to report that I have found them to be a form of calm, and on most mornings that is what they are. But some days I catch myself ruling a line through “water the fern” with a hand that is not quite steady, and I think that twelve-year-old was on to something."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -182,12 +182,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s11
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A beaver dam looks as though it should leave the stream below with less water. Over a dry summer, the opposite can happen. The pond behind the dam holds back the spring flood and spreads it across the valley floor, where much of it soaks into the soil instead of racing downstream. Through the hottest months this stored water seeps slowly back into the channel. A stream with a chain of such ponds may therefore go on flowing after its neighbors have shrunk to rows of puddles. The effect depends on the ground, however. Where the valley is bare rock, there is little soil to fill, and a dam stores hardly more than the pond itself holds."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -200,12 +200,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s12
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In several old building trades, a newly trained worker was expected to spend some years on the road before settling down. One rule of the journey was strict: until those years were over, the traveler was not to come near home. The rule had a purpose. A young carpenter who could slip back to familiar masters and familiar habits would have had little reason to learn anyone else’s methods."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -218,12 +218,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s13
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Visitors to the sculptor’s studio soon notice that her figures are finished on one side only. The faces are smooth down to the eyelids, while the backs still carry every bite of the chisel. She is often asked whether she simply ran out of time. She did not. A figure that rises out of rough stone, she holds, lets the viewer watch it in the act of arriving."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “She is often asked” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “She is often asked” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -236,12 +236,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s14
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A store with five tills can have shoppers form five short lines or one long line that feeds whichever till comes free. Where people are able to switch lines as they please, both arrangements get through about the same number of customers in an hour, since a till seldom stands idle in either. The difference lies in how the waiting is shared. With separate lines, one troublesome payment can hold up everyone behind it while people who arrived later stroll past on either side. The single line, discouraging as it looks from the door, serves people in very nearly the order in which they came. What it chiefly removes is the chance of waiting far longer than someone who walked in beside you."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -254,12 +254,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s15
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Oil and water do not mix, which is why plain water tends to slide off a mechanic’s greasy hands. A soap molecule has two unlike ends: one is drawn to oil and the other to water. With enough soap, the molecules crowd around each droplet of grease, oily ends inward. The droplet now presents a surface that water can take hold of and rinse away."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A soap molecule has” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A soap molecule has” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -272,12 +272,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s16
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A paved road found under a field might have been laid when the nearby fort was built, or a century earlier by traders carrying salt. Coins lying on its surface are no guide, since people go on dropping coins on a road long after it is built. Coins sealed beneath paving are another matter. They reached the ground before the stones covered them, so a road can be no older than what lies under it. The diggers therefore lifted the stones at three widely spaced points that showed no sign of repair. At each they found a coin struck after work on the fort had begun. Salt traders may well have come this way."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence “Salt traders may well have come this way” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence “Salt traders may well have come this way” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -290,12 +290,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s17
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For three summers the old climber had meant to reach the north ridge, and three times the weather had turned her back within sight of it. This year her knees began to protest on the walk in. She stopped at the last hut, borrowed the keeper’s field glasses and spent the afternoon following the ridge rock by rock, naming each hold aloud as her eyes came to it."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -308,12 +308,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s18
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Some contractors now give their crews a paid lunch at one long table instead of letting them scatter to their trucks. Their reason is safety: people who know one another, they argue, are quicker to speak up when a ladder looks badly set. Skeptics answer that friendship can work the other way, since it is awkward to correct someone you like. That happens. Still, the awkwardness of correcting a friend is a familiar thing that a crew can be trained to get past. Warning a stranger means first guessing how the stranger will take it, and on a busy site that guess is often what keeps a person silent. A shared lunch will not make speaking up easy, but it takes away one reason for not doing it."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence “That happens” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence “That happens” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -326,12 +326,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s19
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Why does a metal bench feel so much colder than a wooden one on the same winter morning? Leave a thermometer against each and the two will read alike. What differs is how fast each one draws heat from you. Metal carries it away from your body quickly and wood only slowly, and what you feel is that loss, not the temperature of the bench."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -344,12 +344,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s20
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In one river town, the public clock was once moved from local sun time to the time kept in the capital. A plaque beneath it says the railway was the reason, since trains could hardly run to a different clock at every station, and railways did press many towns into that change. This town’s station, however, opened six years after the clock was reset, and at the time of the reset no line to it had even been surveyed. Its telegraph office had opened that very spring. The operators there were already quoting capital time to grain merchants, who could lose a sale by mistaking the hour at which an offer closed. No one in town had more to gain from the new time than they did."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -362,12 +362,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s21
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Fish shed scraps of skin and slime all the time, and the DNA in them drifts in the water for some days before it breaks down. A bottle of lake water can therefore show which species live there without a single fish being caught. Saying how many there are is harder. A sample rich in one species’ DNA might come from many small fish or from a few large ones, and some of it might come from a fish that died the week before. Some survey teams deal with this by netting a handful of sites each season and using those catches to interpret the water samples from all the rest."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -380,12 +380,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s22
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The committee that looked after one village’s shared pump used to meet only when the pump broke. Those meetings were loud, full of blame and soon abandoned. Then a member proposed a short meeting on the first of each month, whether or not anything was wrong. Little of note happened at most of them. When the handle cracked the following winter, however, the members agreed on a repair in a single evening and without the old quarrel."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -398,12 +398,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s23
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In the courtroom the interpreter added nothing. She gave a witness’s stammers back as stammers and a lawyer’s scorn as scorn, and if a sentence made no sense she let it make none. Out in the corridor at the recess she could not stop adding. She told the witness where to find water, which bench was out of the draft and what the clerk had most likely meant by that raised hand. A colleague once asked how both could be the same woman. She said that without the second she could not have borne to be the first."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -416,12 +416,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s24
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Between two censuses, the number of households in one town rose by a third, and it is tempting to picture a wave of newcomers and a rush of building. The later count, however, was drawn up for officials who had to judge how much grain the town would need, and its clerks took a household to mean everyone who ate from one pot. The earlier clerks had simply counted front doors. A widowed grandmother who cooked on her own small stove in her son’s house was therefore part of his household in the first count and a household by herself in the second. The tax rolls list about as many names in the second year as in the first."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A widowed grandmother” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A widowed grandmother” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -434,12 +434,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s25
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Some wild crows shape twigs into hooks and use them to draw grubs out of holes. Do young birds learn this by watching their elders? Crows reared by hand, with no grown crow to copy, also began to pick up twigs and poke them into cracks. Watching others may well sharpen the skill. Its beginnings, though, seem not to depend on a model."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -452,12 +452,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s26
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A town laying out a new park might do well to leave the paths until last. Sow the whole ground with grass, open the gates, and after a season pave wherever the turf has worn through. Walkers are better than planners at finding the routes they want, and each bare strip records thousands of their choices. The record has a gap, however. Someone in a wheelchair may never try to cross rough grass at all, so the routes such a person would take leave no mark. Those have to be learned by asking, since the ground will not show them."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -470,12 +470,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s27
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Passengers who ask the ferry pilot how she reads the river often suggest the answer themselves: like a map. A map, she replies, shows what was there on the day someone drew it. The channel is closer to the face of a person you know well. You do not go over it feature by feature. You sense that something is off, a smoothness where the current usually wrinkles, before you can say what has changed, and only then do you look hard for the cause. All the same, her chart lies open beside the wheel. It shows where the rocks are, which on a day of high water no amount of watching would tell her."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “All the same” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “All the same” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -488,12 +488,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s28
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "One village began as a single inn at a ford, where carriers of salt waited for the river to drop. A smith set up beside it, and later a baker. Much the same happened wherever a trade route met an obstacle. At a river crossing or the foot of a high pass, travelers were forced to wait, and people who wait need things that others can sell them."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -506,12 +506,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s29
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I was sent to empty the lockers at the old print works before the builders came. Most held what such lockers usually hold, chiefly odd gloves and empty tins. At the rear of the last one lay a proof of a wedding notice, corrected and then corrected again, in two colors of ink, down to the spacing between the names. Somebody had stayed late over that one. I swept the rest into boxes and set the proof aside where it would not be creased."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Somebody had stayed late” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Somebody had stayed late” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -524,12 +524,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s30
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A company has ten people taste two recipes without knowing which is which, and all ten prefer the new one. A colleague objects that ten is far too few to show anything. Suppose, though, that the two recipes tasted exactly alike. Each taster would then be choosing as if by tossing a coin, and ten coins all land the same way up, whether heads or tails, about once in five hundred tries. Closer votes do call for larger panels."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Suppose, though” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Suppose, though” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -542,12 +542,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s31
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A student preparing a classroom demonstration left a dish of salty gel uncovered over a long weekend. She returned to find the salt laid out in neat rings, one inside the next, where she had expected a dull crust. Her first attempts to make the rings again gave only the crust. Over the next month she changed one thing at a time, such as the warmth of the room and the depth of the dish, until rings appeared every time she wanted them."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -560,12 +560,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s32
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Botanists often sort plants by what carries their seeds away from the parent. The test is what actually does the moving, whatever the seed may look built for. A maple seed has a papery blade that sets it spinning on the air, and the maple is duly counted among the plants that use the wind. An acorn has no wing and no hook, nothing that seems made for travel. Yet when a jay buries one a long way off and never returns, the oak has used an animal as surely as a cherry does."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The test is what” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “The test is what” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -578,12 +578,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s33
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Hill farmers who build terrace walls and road crews who build concrete barriers seldom consult one another. The farmer stacks stones with no mortar between them. The crew lays a slotted pipe behind the concrete before filling in the earth. Both are answering one threat. Soil that fills with rain grows heavier and pushes outward far harder than dry soil, and a wall built to hold back all of that pressure would be ruinously thick. So each builder gives the water a way out, one through every gap between the stones, the other through the pipe. Walls of both sorts depend on the water still being able to get out."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -596,12 +596,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s34
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Glacier, when I was small you were the one thing I was sure would stay. Houses were sold and friends moved off, but you filled the head of the valley as before. Now I climb to you past posts that mark where your edge once stood, and the oldest is an hour’s walk below the ice. I find that I speak more softly here than I used to, as one does at a bedside."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -614,12 +614,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s35
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A food pantry that once filled its shifts by telephone now lets volunteers claim them on their phones. Gaps are filled in minutes where they used to take days, and the coordinator has her evenings back. The same freedom lets people take Saturday mornings and leave the Monday unloading, which is heavy and dull, to whoever is slowest to look. Under the old system the coordinator, who knew who owed a turn, quietly saw that it went round. Nothing in the app stops her from still doing that. At pantries where someone does, the Monday lifting is shared as before. Where the screen has been left to manage alone, it has settled on the same few backs."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -632,12 +632,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s36
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Two members of our survey party still disagree about why we turned back below the pass. Orla holds that the guide lost his nerve. Benedikt says that the guide read the snow, and that the rest of us, who wanted to go on, did not know what we were looking at. I kept the day’s log, and I went back to it hoping to decide between them. It gives the hour, the temperature and the words “turned back on guide’s advice.” The temperature was high for that height, which is just what would trouble a man who understood snow. It is also just what a frightened man might seize upon."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -650,12 +650,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s37
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "To give teenagers more sleep, a school district moved their first lessons an hour later. Arrivals on time improved, and students reported longer nights. The buses, however, are shared with the primary schools, and they now make the primary run first, so some of the youngest children are collected before it is light."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The buses, however” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “The buses, however” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -668,12 +668,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s38
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The founders of a hill town set aside a south slope for an apple orchard, meaning to sell fruit in the valley below. Late frosts took the blossom three springs in four, and the crop never paid for the cart. The trees themselves, hardy stock chosen with the cold in mind, did well enough. Growers in other high places began asking for cuttings, and within a generation the slope was supplying young trees to orchards all across the uplands, a trade that supported several families."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -686,12 +686,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s39
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "As snow piles up on an ice sheet, the lower layers are slowly squeezed into ice, sealing off small pockets of air. Each bubble holds a sample of the atmosphere from around the time it closed. By drilling deep and drawing out that air, researchers can measure what the atmosphere contained many thousands of years ago."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -704,12 +704,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s40
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "After a council added benches along two shopping streets, counters recorded a fifth more people walking there than a year before. The council’s report puts the rise down to the benches. Yet both streets had also been repaved that spring, and their narrow, broken sidewalks widened. Two other streets nearby had their sidewalks rebuilt in the same way at the same time and received no benches. Older residents, it is true, say that they now go farther for having somewhere to sit along the way. On the two streets without benches, the counts rose by a tenth."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Older residents” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Older residents” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -722,12 +722,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s41
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "At sea the ship’s bell did not strike the hour of the day. A watch lasted four hours, and the bell was struck once after the first half hour, twice after the second, and so on up to eight. A sailor who heard five strokes knew that the watch was two and a half hours old."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -740,12 +740,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s42
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In some river forests, thousands of fireflies on a single tree come to flash at the same instant. No insect leads them. Each one flashes to a rhythm of its own, and when it sees a neighbor light up, it nudges that rhythm a little toward the neighbor’s. One nudge changes almost nothing. Repeated across a crowd, however, small corrections pull the stragglers into line until the whole tree blinks together. A set of simple electronic flashers, each built to respond only to the flashes it detects, falls into step in the same way, which suggests that no insect needs to grasp the pattern it helps to make."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -758,12 +758,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s43
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I went to the town race to cheer for my brother and no one else. He came in early, red and pleased, and I meant to leave with him at once. But the runners kept arriving, an old man walking the last stretch, a woman pushing a chair with a child in it, and somewhere along the way I had begun to shout for each of them. We stayed until the street was being swept."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -776,12 +776,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s44
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Of the forty-three names marked with a small cross in a village’s old rent book, forty-one belong to tenants who settled in grain or cheese and not in coin. The marks were once taken to flag late payers. If that were so, crosses should cluster beside entries dated after the autumn rent day, yet punctual tenants carry them as often as tardy ones. It seems the cross told the steward that something still had to be sold before there was any money. Two crosses stand beside payments in silver."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Two crosses stand beside” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Two crosses stand beside” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -794,12 +794,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s45
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For most of thirty years the night guard at a small museum wrote the same two words in the log: “Nothing unusual.” In his last year the entries grew. A moth had spent the night on the case of medals; rain came through the skylight in one place and then stopped. He saw no more than he had before. What had changed was that a new day guard now read the log each morning and asked him about what he had written."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -812,12 +812,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s46
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A town with money for only so many bus hours has to decide where to spend them. It can run frequent buses along a few main streets, so that riders there need no timetable, at the price of leaving some households a long walk from any stop. Or it can send a bus down nearly every street, so that few people are stranded and almost everyone waits a long while. Planners who favor the first plan speak of efficiency, and counted in riders carried they are right. A town whose chief aim is that no one be left out would be right to choose the second."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -830,12 +830,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s47
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Bats that hunt by echo are usually pictured chasing insects through the air, but the method can serve for other prey. Some bats catch fish. Their calls cannot reach down through the water, yet they do pick up the small ripples that a fish makes just beneath the surface, and the bat drags its long claws through that very spot."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Their calls cannot reach” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Their calls cannot reach” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -848,12 +848,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s48
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "At a weekly market the egg sellers are often placed side by side at the manager’s choosing. A customer there can compare one price with the next in a few steps. A seller who charges well above the neighbors soon sees buyers drift along the row, and so is slow to try it. Prices therefore settle close together, and shoppers can buy from whichever stall is nearest without much fear of being overcharged. In time the market as a whole gains a name for dealing fairly, which brings more custom to every stall, including those that would rather have stood alone."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A seller who charges” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A seller who charges” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -866,12 +866,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s49
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "To lift a boat through a canal lock, the keeper first lets it into the chamber and shuts the lower gates behind it. Small shutters in the upper gates are then opened, and water pours in until the level inside matches the level above. Only then will the upper gates move. While the water stands even a little higher on one side, it presses the gates shut with a force no keeper can overcome."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -884,12 +884,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s50
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When I point to the penalty spot, I do it without the least hesitation. I have refereed amateur matches for sixteen seasons, and I have doubted most of the close calls. The arm goes out firmly all the same. Twenty-two people cannot play on while I think aloud, and a decision offered as a guess invites each of them to make a better one. So the firmness is something I supply to the match, much as I supply the whistle. What I actually saw, which was often a blur of shins, I keep for the drive home, where I am free to wonder about it."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -902,12 +902,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s51
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A tree in a dry country adds a wide ring in a wet year and a thin one in a dry year, so its trunk holds a record of the rain. The record begins where the tree’s life began, perhaps only two or three centuries ago. Older wood survives, however, in roof beams and in logs buried in river gravel. A run of thin and thick rings works rather like a signature. Where the inner rings of a living tree repeat the pattern of the outer rings of a beam, the two were growing at the same time. Matched in this way, one piece after another, the record can be carried back far past the age of any single tree."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A run of thin and thick” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A run of thin and thick” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -920,12 +920,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s52
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Drivers crossing one bridge used to pay a toll in each direction, and at busy hours the lines at the booths stretched back into both towns. The bridge now charges twice as much going east and nothing going west. Almost everyone who crosses one way comes back the other, so the takings have barely changed, while half the stops are gone."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -938,12 +938,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s53
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "On the first morning the child took the two lines of weed on the beach for the same thing. Both were brown, both were strewn with bits of shell, and both ran the length of the cove. Her uncle had her sit by the lower one until the water came up to touch it, as it would twice that day. The upper line stayed dry all that week. It had been left, he said, by one great storm in the winter, and the sea had not been back to it since."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -956,12 +956,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s54
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In old market towns a street name often records what was once done there, and Tanner Row can be taken more or less at its word. A Glover Street, though, may owe nothing to gloves. Glover is also a family name, and the street may simply honor someone who bore it."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -974,12 +974,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s55
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "People who practice a run of notes in the evening are often a little quicker at it next morning, without having touched an instrument. Sleep might be the reason, or the mere passage of hours. To tell which, volunteers learned a finger sequence and were tested twelve hours later. Those who learned it at night and slept in between improved. Those who learned it in the morning and stayed awake all day did not. People may simply learn or perform differently at different times of day, however. A third group therefore learned in the morning and was tested a full day later, after a night’s sleep. At the same hour of the morning as before, they too had improved."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -992,12 +992,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s56
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Should every member of a rowing club pay the same dues? It sounds only fair. Yet one member rows four mornings a week and wears out oars accordingly, while another comes on summer Sundays and mostly for the company. A flat fee asks the second to pay for the first. Charging by the outing would end that, but it would also make people count the cost of each visit, and some might then come less often than the club needs them to."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1010,12 +1010,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s57
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The teacher who first put a violin under my chin died before I had written anything worth showing him. I had always meant to dedicate something to him. A name on a title page would reach no one who knew him, for he taught in a town I have not seen since. Instead I have taken one habit of his, that of having a child sing each note before playing it, and I ask it of every pupil I have."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A name on a title” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A name on a title” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1028,12 +1028,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s58
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Geese on long journeys often fly in a slanting line or a V. The beating of each bird’s wings leaves a swirl of air that rises just beyond the wingtips. A goose placed in that rising air needs less effort to stay aloft. The leader has no such help, and in many flocks the birds change places, so the hardest spot is shared."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1046,12 +1046,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s59
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Managers like to compare the change of shift on a hospital ward to a relay race, and the picture has sold many wards on rehearsed handovers in which a fixed list is recited in a fixed order. A baton is a single solid object, and it is plainly either held or not. What an outgoing nurse most needs to pass on is nothing of the kind: a half-formed suspicion about a patient, a worry that answers to no item on any list. A ward that drills its staff until the handover runs without a pause has removed the very moment at which such a thing might have come out."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1064,12 +1064,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s60
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I have told a generation of students that a rest is part of the music. The advice does good, since a player who treats silence as time off tends to come back late. Lately, though, I hear some of them hold every rest like a caught breath, and the line that follows arrives stiff, as if it had been kept waiting outside. A pause in speech belongs to its sentence too. When a friend tells me about her day, she stops now and then to find a word or draw air, and I do not lean forward each time."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence “A pause in speech belongs to its sentence too” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence “A pause in speech belongs to its sentence too” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1082,12 +1082,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s61
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A hummingbird burns its food so fast that in daylight it must feed several times an hour. How, then, does it get through a long, cold night with nothing to eat? It lets its body cool, sometimes to less than half its daytime temperature, and its heart slows to match. By morning it has spent only a small part of what staying warm would have cost."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “How, then” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “How, then” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1100,12 +1100,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s62
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I learned to swim at fifty-two, in a class made up of five children of six and me. They went under without a thought and came up spluttering and delighted. I spent a month negotiating with the water. By spring I could cross the pool, and the smallest of them, who had taken charge of me, clapped from the side."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1118,12 +1118,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s63
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "In one old city the houses had no numbers. A letter might be addressed to “the green door, two down from the well,” and a fresh coat of paint could send it astray. The council then numbered every door, chiefly so that its tax collectors could be sure that no household had been missed. Within a year, though, the people who praised the numbers most warmly were those who carried the letters."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1136,12 +1136,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s64
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A jar of honey that has turned cloudy and stiff is often thrown out as spoiled. It has not spoiled. Honey holds more sugar than its small share of water can keep dissolved for long, and in time some of the sugar settles out as fine crystals. Standing the jar in warm water will bring them back into solution. Fierce heat does the job faster, but it also drives off much of the flavor, so the slow way is the one to take."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1154,12 +1154,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s65
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A café put one of two cards beside the jar on its counter, changing them each Monday. One card said only “Tips.” The other said that the money would buy rain gear for the delivery riders. The jar filled faster in the rain-gear weeks, and the owner was delighted, perhaps rightly. Four weeks is a short run, however, and both of the rain-gear weeks were the wettest of the autumn, when riders came in streaming water in full view of the line."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1172,12 +1172,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s66
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Snow is cold, and it seems the last thing that an animal would choose to burrow into on a winter night. Yet a grouse may dive into a deep drift at dusk and stay there until morning. Fresh snow is mostly trapped air, which passes heat very slowly, so the warmth of the bird’s body is held close around it. The air above the drift may be far colder than the air in the small hollow where the grouse sits."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Snow is cold” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Snow is cold” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1190,12 +1190,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s67
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My father’s watch loses four minutes a day. I have had it looked at twice, and twice the man behind the counter has offered to fit a new works that would keep perfect time. Both times I very nearly agreed. Then I thought of my father winding it at breakfast and putting it right by the radio, four minutes’ worth, every morning of my childhood, and I took it home as it was."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1208,12 +1208,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s68
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A box of recipes handed down in one family is nearly all cakes, preserves and dishes for feast days. It would be a mistake to suppose that these people lived on sponge. Nobody writes out how to boil a potato. The cards themselves help a little. The few that do give a plain broth or a weekday loaf are brown and soft with handling, while several of the grandest cakes are as white and stiff as the day they were copied."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1226,12 +1226,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s69
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Ants are often said to keep aphids as farmers keep cows. The likeness is fair as far as it goes: the ants drive off beetles that would eat the aphids, they collect the sweet drops that the aphids give out, and some even carry their charges to a fresh stem. But a farmer plans. A farmer picks which animals to breed and lays up hay for a winter that has not yet come. Nothing of that kind has to happen on a bean plant. Each side need only do what pays it at the moment."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Each side need only” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Each side need only” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1244,12 +1244,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s70
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When pipes reached the old quarter, people expected its water carriers to be gone within the year. Many of them were. The pipes, however, stopped in the ground-floor halls, and the houses were six stories high. The carriers who stayed on gave up the long walk to the river, filled their pails at the new tap by the stairs and sold the climb. The trade that the pipes were supposed to finish lasted another twenty years, until the landlords put in pumps."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1262,12 +1262,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s71
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Our town library now lends seeds. In spring a member takes home a packet of beans or lettuce, and in autumn brings back seed saved from the plants. Many cannot, because slugs or a dry July got there first. Nothing is held against them, and they may borrow again the next year."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1280,12 +1280,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s72
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Now and then a second bow, fainter than the first, arches above a rainbow, and its colors run the other way, with red on the inside. Light that makes the main bow is reflected once inside each raindrop before it comes out again. Light that makes the outer bow is reflected twice. The extra bounce turns the order of the colors over, and because some light escapes at every bounce, it leaves the second bow dim."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Light that makes the main bow” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Light that makes the main bow” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1298,12 +1298,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s73
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A notice nailed to a post can be read at any hour, read again and pointed to in a quarrel, while a crier’s shout is gone as soon as it is made. Yet one market town went on paying a crier long after it could afford to print. Many of its people could not read, and the shout reached those whom the post did not. It also reached everyone at once, so that no one could claim to have heard the news later than a neighbor."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1316,12 +1316,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s74
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Many people believe that a camel’s hump is a tank of water. It is a store of fat. The belief is not as foolish as it sounds, for a camel really can go a very long while without drinking, and the hump is the most obvious thing it has that a horse lacks. The water is in fact saved elsewhere, by kidneys that waste very little and by a body that lets itself grow warm during the day instead of sweating."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The belief is not” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “The belief is not” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1334,12 +1334,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s75
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I ordered a small pair of scissors. They arrived sealed flat in a shell of hard plastic, welded shut round all four edges, that nothing in my kitchen could open except, I suppose, a pair of scissors. I went at it with a bread knife, then a key, then my teeth. Whoever designs these things has clearly never had to get into one. I should like to send them a present wrapped in the same way, on a day when they are in a hurry."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1352,12 +1352,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s76
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A young sunflower faces east at dawn, follows the sun across the sky and swings back again during the night. It manages this without any joint, by letting one side of its stem lengthen faster than the other, the east side by day and the west side by night. As the flower matures, the stem stops growing and the head comes to rest facing east, where the morning sun warms it early and draws more bees."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1370,12 +1370,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s77
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Since the county’s parish papers were scanned, people read them at their kitchen tables, and requests to handle the originals have nearly stopped. That spares fragile pages, and most archivists are glad. A scan, however, records only what the camera was aimed at. It misses the watermark, which shows when light is held behind the sheet, and the stitching that betrays a leaf added later. If no one calls for the originals, it may be forgotten that they held anything the pictures left out."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1388,12 +1388,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s78
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A town that lets people park free on its main street may suppose that it is doing its shopkeepers a favor. It may be. A driver who can stop at the door will stop for a loaf. But a free space can also be taken at eight by someone who works on the street and held until six, and then the driver who wants a loaf circles twice and goes elsewhere. The favor lasts only as long as the spaces keep changing hands."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “It may be” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “It may be” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1406,12 +1406,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s79
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "As a child I thought my grandmother’s kitchen enormous; I could walk under the table without stooping. Last spring the new owners let me in, and I found a narrow room where two people could hardly pass each other. I was getting ready to be sorry about this. Then the low sun reached the far wall, the same yellow stripe at the same slant, and for a moment I did not know what year it was, and the room was as large as it had ever been."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1424,12 +1424,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s80
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A sleeping animal is a defenseless one, and an animal that must surface to breathe cannot simply drop off under water. Dolphins meet both difficulties by sleeping with one half of the brain while the other stays awake, and later changing over. It is tempting to call this the way that a sea mammal has to sleep. Yet some fur seals, which also breathe air, sleep with both halves at once on land and mostly with one half at sea. The habit answers to where an animal is resting as much as to what it is."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1442,12 +1442,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s81
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A loaf shut tightly in a bag loses hardly any water, yet within a few days it turns firm, because its starch slowly settles back into a stiffer, more orderly form. Warming a slice loosens the starch again for a little while, which is why day-old bread comes back to life in the toaster."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1460,12 +1460,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s82
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "At six in the morning our harbor wall belongs to two old men with fishing rods, who say little to each other and less to anyone else. By noon they have gone, and people from the offices along the quay sit there with their lunches, their feet over the water. After school the far end is taken by boys daring one another to jump in. When the lamps come on, the whole length of it passes to couples, who notice nobody at all."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1478,12 +1478,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s83
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "On winter evenings trucks spread salt over our roads before any ice has formed. Salt water freezes at a lower temperature than fresh water does. A damp film that would have turned to ice therefore stays liquid, and tires keep their grip. In very bitter cold the method fails, and the crews put down sand."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Salt water freezes” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Salt water freezes” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1496,12 +1496,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s84
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A few old houses in our town still carry a small iron plate above the door, stamped with a sun. Visitors take it for a decoration. When it was nailed up it was more like a receipt, showing that the owner had paid a company that kept its own fire crew. A crew arriving at a blaze could tell at a glance whether the house was one of theirs. The tales of crews who stood by and watched an unmarked house burn are told with relish, though few can be traced."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A crew arriving” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A crew arriving” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1514,12 +1514,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s85
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The new footbridge over our river is ugly. I voted for it, and I will not pretend otherwise: it is a gray slab with rails like a cattle pen. The handsome arch that lost the vote would have needed a flight of steps at either end. For most of us that is nothing. For my neighbor, who crosses in a wheelchair to reach the only pharmacy, the arch would have been no bridge at all."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1532,12 +1532,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s86
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "About twice a month the sea climbs higher and falls lower than usual. At those times the sun and the moon lie nearly in a line with the earth, and their two pulls on the water work together. A week or so later the two stand at right angles as seen from here. Each then offsets part of what the other does, and the difference between high and low water shrinks."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1550,12 +1550,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s87
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The man who tunes our school’s piano cannot play it. He said so on his first visit, quite cheerfully, while the music teacher’s face fell. He works with a fork, a wrench and an ear that can catch two strings disagreeing by a hair. A surgeon need not be a sprinter to set a runner’s leg, he told us, and went back to his pins."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “A surgeon need” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “A surgeon need” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1568,12 +1568,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s88
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A form sent home about the new school lunches drew a handful of replies, most of them cross. When the cooks asked parents at the gate, they heard mainly praise, and the head teacher concluded that most families were content. But it is awkward to grumble to the face of someone who feeds your child, and nobody has to meet a form’s eye. Several of those who praised the lunches at the gate later asked for them to be changed."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Several of those” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Several of those” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1586,12 +1586,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s89
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The card below a hollowed stone in our museum reads “Used for grinding grain.” It may well have been. The hollow shows that something hard was worked in it thousands of times, and grain is what first comes to mind. Hides, pigments and acorns would each wear a stone too. The curator knows this. She says that nobody would stop to read “Used for something,” and that a visitor who pictures a person kneeling over the stone has grasped the main thing."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1604,12 +1604,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s90
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Owls and woodpeckers, which nest in holes, lay white eggs. Many birds that nest in the open lay speckled ones. The rule seems plain: an egg that nothing can see needs no disguise. Yet pigeons lay white eggs on open platforms of sticks. A pigeon, however, seldom leaves its eggs uncovered, since the two parents take turns sitting. Hidden under a bird is hidden too, and the rule survives if we count more than one way of being out of sight."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1622,12 +1622,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s91
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Before you bake in the village oven, sweep out the last baker’s ash, or your loaves will carry it home with them. Light the fire two hours ahead. When you leave, shut the iron door so that the bricks stay dry, and put the peel back on its hook where the next person will look for it."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1640,12 +1640,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s92
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My grandfather claimed that he could take the temperature by ear: count a cricket’s chirps and you would know how warm the night was. I doubted it. Last August I counted on twelve evenings and held each count up against the thermometer on the porch. The warmer the night, the faster the chirping, and his rough rule was seldom off by more than two degrees."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1658,12 +1658,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s93
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When the washerwomen of one cathedral town stopped work, the clergy expected them back within the week, since the women had next to no savings. Neither, it turned out, had the clergy much clean linen. On the eighth day a service was led in a visibly grubby robe, and the new rate of pay was agreed that same afternoon."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Neither, it turned” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Neither, it turned” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1676,12 +1676,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s94
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A pearl, the story goes, begins when a grain of sand slips into an oyster. Oysters live among sand, however, and are good at washing it out. A pearl more often starts when a small parasite or an injury pushes some of the shell-making tissue into the soft body, where it carries on with its work and lays down layer after layer around whatever is there."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1694,12 +1694,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s95
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A detective who finds a clue is not, as a rule, holding any string. Yet the word was once spelled “clew” and meant a ball of thread. In an old Greek story, a man who enters a maze unwinds such a ball behind him and follows it back out. From tales like that one, speakers of English came to use the word for anything that leads a person through a puzzle, and in time the thread dropped out of mind."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1712,12 +1712,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s96
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I have been putting my aunt’s letters from her first years abroad into English for my cousins, who cannot read them. Her spelling was poor and she knew it. In the original, the word for “beautiful” is written three ways on a single page, as though she were trying each one on. My version says “beautiful” three times, correctly. I have looked for a way to avoid this and have not found one."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “In the original” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “In the original” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1730,12 +1730,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s97
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "At noon in August our tree-lined streets are several degrees cooler than the bare ones, and those who would plant every road in the city have that figure ready. On still summer evenings, however, a canopy that closes over the whole street can hold warm air and exhaust down near the pavement, when an open street would be losing both to the sky. Nobody should give up the shade on that account. It is a reason to leave gaps."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Nobody should give” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Nobody should give” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1748,12 +1748,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s98
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Seeds are often said to need water, air and warmth to sprout. Light is left off the list, since most seeds start life in the dark of the soil. Yet some kinds of lettuce seed, shut in a drawer on damp paper, scarcely stir, while the same seed on a windowsill comes up thickly. For a seed that small, with very little food packed inside it, starting out too deep to reach daylight would be fatal."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “For a seed that” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “For a seed that” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1766,12 +1766,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s99
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "For a year I thought my colleague’s desk a disgrace. It is a disgrace. Folders slump against folders, last year’s calendar props up this year’s, and a sandwich has been known to surface. But when the auditor asked for a receipt from June, she reached into the third heap from the left and had it at once, while I, with my labeled drawers, was still reading labels. I shall not be taking up her method. I have merely stopped offering her mine."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1784,12 +1784,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s100
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Every stall in the old market once weighed with its own stones, and a buyer who suspected a light one had no way to prove it. At last the town fixed an iron pound to a chain in the market hall, against which anyone could try any stone on any day. Cheating did not stop, since a seller can rest a thumb on the pan. But one kind of cheating could now be shown to anybody, and the quarrels that remained were about thumbs."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1802,12 +1802,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s101
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I ran behind my son’s bicycle holding the saddle, promising at every yard not to let go. Somewhere past the third gate I let go. He rode on beautifully, the length of the lane, chattering to me over his shoulder. Then he looked round, saw how far back I was and fell off at once."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1820,12 +1820,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s102
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Where does the yellow of an autumn leaf come from? It has been in the leaf all summer, hidden under a much larger amount of green. As the days shorten, the tree stops replacing the green, which soon breaks down, and the yellow that was there all along at last shows through."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1838,12 +1838,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s103
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Most liquids shrink as they freeze, and the solid sinks in what is still liquid. Water does the reverse. It swells as it turns to ice, so that the ice floats. A pond therefore freezes from the top down, and the lid that forms helps to shelter the fish beneath it."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “Water does the reverse” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “Water does the reverse” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1856,12 +1856,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s104
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The new lift at the Station Hotel stood empty for a month. Guests looked at the iron cage, looked at the cables and took the stairs. The manager had already framed an engineer’s certificate and hung it beside the door, to no effect whatever. He now hung a long mirror at the back of the cage and set a velvet bench beneath it. People stepped in to see about their hats, someone shut the gate, and by summer the stairs were quiet."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1874,12 +1874,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s105
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "On a winter shore a fox keeps warm with its fur, which holds a deep layer of still air against the skin. A seal that dives deep cannot rely on that, since the water presses the air out of its coat; it is wrapped in thick fat instead. A newborn seal pup, lying on the ice before it can swim and before it has much fat, wears a woolly white coat for a few weeks and sheds it as the fat builds up."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1892,12 +1892,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s106
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Ask students how long their next essay will take, and most will name a figure that proves far too small. They picture the writing and forget the false starts, the lost source and the evening when nothing comes. One teacher now asks a different question first: how long did the last one take? The guesses that follow are still hopeful, but much closer."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1910,12 +1910,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s107
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A few reference books have carried an entry for something that does not exist, made up by their own editors. An ordinary reader is unlikely to meet it or to be harmed by it. A rival who gathers the facts afresh will never come across the thing at all. One who has merely copied the pages will print it too, and a borrowed invention is very hard to explain away."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “One who has merely” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “One who has merely” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1928,12 +1928,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s108
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "When my husband died I said I would let his garden go. I am no gardener and did not mean to become one. I only watered the tomatoes, because they were already planted. I tied up the sweet peas, which were lying on the path where anyone might trip. In October I saved the bean seed, it being a pity to waste it. This morning a catalog came, and I have been reading it with a pencil."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1946,12 +1946,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s109
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A river town once taxed each house by the number of its windows, on the reasoning that a rich family would have many and a collector could count them from the street without knocking. The reasoning was sound on the day it was made. Within a few years, owners were bricking up windows on their stairs and pantries, and new houses went up with as few as a family could bear. The count was still easy to take. What it counted had changed."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1964,12 +1964,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s110
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A bookshop put a card reading “our best seller” beside a slow travel guide, and its sales rose by a third. It is easy to smile at buyers who follow a crowd that was never there. But a stranger to a shelf has little to go on. The fault, if there is one, lies with whoever wrote the card."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “The fault, if there” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “The fault, if there” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1982,12 +1982,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s111
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "A fence of open slats set well back from a road can keep it clear of snow. The fence does not stop the wind but slows it, and slower wind cannot carry as much. The snow drops out just beyond the slats and piles up there, in a field where nobody minds it."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2000,12 +2000,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s112
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "So many cars stopped outside our school at half past eight that no child could safely cross. A few parents began taking turns to walk a line of children in from the church parking lot, five streets off. The curb is now nearly empty, and the teachers add that the walkers arrive wide awake."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2018,12 +2018,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s113
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "We began reading aloud to my father when his eyes failed him. The habit has outlived the reason, for since the operation he has read perfectly well, and still at eight o’clock he puts the book in my hands. A page read aloud goes at one pace for two people, so that they reach the surprise together. Anyone with a chair and a second person should try it."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2036,12 +2036,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s114
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Beside our oldest street trees the pavement heaves up in ridges. It is easy to picture the roots forcing their way upward in search of light. They are not forcing their way anywhere in search of anything above ground. Roots grow where they find water and air, and under a slab both are often to be had just beneath the surface. There a root thickens year by year, and a thick root needs room."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “They are not forcing” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “They are not forcing” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2054,12 +2054,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s115
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Riders on one long commuter line often called the journey lost time. Then floods closed the track for two months, and many of them worked from home. A surprising number said afterward that they had missed the train. It was the only hour, one explained, when nobody could reasonably ask anything of her."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “It was the only hour” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “It was the only hour” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2072,12 +2072,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s116
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "I carried mail for thirty-one years, and I remember my route by its dogs. There was the spaniel at number four, who wept with joy, and the pair of terriers behind the green fence who never once forgave me. I could not give you the names of the people who fed them. The exception is Mrs. Sato at the top of the hill, who waited at her gate with a glass of water every August, and who had no dog at all."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2090,12 +2090,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s117
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "The moon on the horizon can look enormous, far larger than the one that hangs overhead a few hours later. It is not larger. Photograph both with the same lens and the two discs match, which puts the difference in the viewer and not in the sky. About what the viewer is doing there is less agreement. Some accounts turn on the rooftops and trees beside the low moon, others on how far off the sky seems, and none has satisfied everyone."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2108,12 +2108,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s118
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "My editor says that the ending of my novel comes too fast and that readers will feel cheated. She is right about the speed. The last chapter covers nine years in six pages, where the others take a week apiece. But a reader is cheated only when something promised is withheld, and I spent three hundred pages promising that this family would not speak of anything until it was too late to matter."}]
-  stem: [{type: paragraph, text: "Which choice best describes the function of the sentence beginning “She is right about” in the text as a whole?"}]
+  stem: [{type: paragraph, text: "What does the sentence beginning “She is right about” do in the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2126,12 +2126,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s119
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "Eighty years ago the town straightened its stream so that floodwater would hurry past the mill. It did hurry, straight into the cellars of the village below. Engineers are now digging the old bends back into the fields above, to general applause from the people downstream. The owner of the mill asks where the water will go. He has a point. A bend holds back a flood by letting it spread over low ground, and some of the lowest ground is his."}]
-  stem: [{type: paragraph, text: "Which choice best describes the overall structure of the text?"}]
+  stem: [{type: paragraph, text: "Which description best matches the way the text is organized?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2144,12 +2144,12 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-c-02-s120
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage: [{type: paragraph, text: "We praise a nurse or a teacher for never letting a bad day show. I have come to have doubts about the praise. A colleague who never shows strain is hard to help, because nobody around her can tell which week would be a good one to take the late duty off her hands. Calm of that kind is a gift to the people she serves. It is not always one to the people who work beside her, or to herself."}]
-  stem: [{type: paragraph, text: "Which choice best states the main purpose of the text?"}]
+  stem: [{type: paragraph, text: "What is the main purpose of the text?"}]
   answer:
     kind: choice
     order: shuffle

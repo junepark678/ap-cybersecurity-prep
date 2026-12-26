@@ -2,13 +2,13 @@ schema_version: 1
 skill: sat-rw-e-02
 items:
 - id: sat-rw-e-02-s01
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The swimming pool behind the community center has no cover, and three large maple trees hang over it. ______ someone has to skim leaves off the water every morning in October."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -21,13 +21,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s02
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Almost all the clocks in the museum’s collection must be wound by hand once a week. The tall clock in the entrance hall, ______, runs on a small electric motor and needs no winding at all."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -40,13 +40,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s03
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Some animals get through winter by storing food rather than sleeping until spring. The pika, a small relative of the rabbit that lives among mountain rocks, ______, spends the summer cutting plants and stacking them to dry for the cold months."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -59,13 +59,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s04
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "To join the village orchestra, a player needs the votes of at least three quarters of the members present at the audition. ______ opposition from just over a quarter of those members is enough to keep a candidate out."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -78,13 +78,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s05
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Some walkers grumble that the new boardwalk across the marsh is far uglier than the muddy path it replaced, and they have a point: its raw yellow lumber can be seen from half a mile away. ______ the boardwalk is doing what it was built to do. Plants that were trampled beside the old path have started to grow back."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -97,13 +97,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s06
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The earliest recording of the ballad, made in 1931, takes it at a slow, solemn pace that few singers today would choose. The song did not speed up all at once. Recordings from the 1950s are only a little quicker than that first one. ______ in the 1970s, the tempo rises sharply, and it has stayed high ever since."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -116,13 +116,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s07
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A reef built by oysters is worth more than the oysters that can be gathered from it. Its hard, ridged mass breaks up waves before they reach the shore. ______ its residents clean the water, since each adult oyster filters many liters a day as it feeds."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -135,13 +135,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s08
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The volunteers who run a food bank have been trying out new scales for weighing donations. Each one costs about a fifth as much as the scale they used before, so every sorting table can now have its own instead of sharing one by the door. The new scales are also, as their maker readily admits, less precise: a reading may be off by several grams. ______ for the job the volunteers have in mind, recording roughly how many kilograms of food arrive each day, they are much the better choice. A few grams make no difference to that total, while a crate that skips the trip to the door is never counted at all."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -154,13 +154,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s09
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Fresh snow is mostly air, which makes it a poor conductor of heat. Under a deep layer of it, soil can stay close to the freezing point while the air above is many degrees colder. A mild winter may bring very little snow. Its gentler air might be expected to keep roots safe, yet that air offers the ground none of the cover that a thick blanket of snow would. ______ a mild, bare winter can leave soil frozen deeper than a bitter, snowy one."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -173,13 +173,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s10
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Not every rule that sounds strict turns out to be strict. Anyone in this town who wants to paint a mural on a wall facing the street must first apply for a permit. The form runs to nine pages and asks for a scale drawing, a list of paints, a schedule of the work and the written consent of the building’s owner. ______ of the 212 applications filed over the past five years, the permit office has turned down only two."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -192,13 +192,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s11
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Young tomato plants of some prized varieties are easily killed by diseases that live in the soil. ______ many growers join the top of such a plant to the roots of a hardier one."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -211,13 +211,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s12
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "At the north entrance of the stadium, a clerk sells each ticket and counts out change by hand. ______ the south entrance has only machines that take cards."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -230,13 +230,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s13
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Some crows make tools to reach food that their beaks cannot. ______ they have been seen trimming a leaf stem into a hook and using it to pull grubs out of holes in wood."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -249,13 +249,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s14
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The four climbers took turns through the night so that the stove never went out. Two of them melted snow for drinking water from nine until one. ______ the other two slept, packed close together in the small tent, so that they would be fresh to take over at one."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -268,13 +268,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s15
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "At the valley dairy cooperative, members vote on every large purchase, share the profits according to the milk each one delivers, and choose the manager from among themselves. ______ the people who supply the dairy are the people who run it."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -287,13 +287,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s16
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Glass can be melted and remade many times without losing its quality. Using old glass in a new batch, ______, lets the furnace run at a lower temperature, which saves fuel."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -306,13 +306,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s17
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A violinist learning a hard passage often plays it at a quarter of its proper speed. At that pace she can notice each faulty motion and correct it before it hardens into habit. ______ a basketball team walks through a new play before running it, so that each player learns exactly where to be."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -325,13 +325,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s18
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A cactus’s spines do more than one job, and which job matters most depends on the species and on where it grows. Against a grazing animal they are armor, stopping a mouth before it reaches the wet flesh. On some species they also crowd so thickly over the growing tip that they form a woolly cap, holding a layer of still air against the skin. ______ on a cold, clear night that cap can keep the tip several degrees warmer than the air around it."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -344,13 +344,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s19
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "When the town council proposed limiting leaf blowers to afternoons, landscaping firms warned that they could not finish their routes. Most of their customers, they said, expect lawns to be done in the morning, when crews are already busy mowing. The warning was not empty: in the first month, two firms dropped clients, and several crews worked past dusk. ______ by spring most firms were keeping the new hours without losing business, chiefly by assigning rakes to the small yards where a blower had never saved much time."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -363,13 +363,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s20
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A joke that turns on two meanings of one word is often called impossible to translate, since a second language rarely has a word with the same two meanings. A version that stays close to the original is usually accurate and not at all funny. Skilled translators do not try to keep the words. They keep what the words were doing. One, ______, faced with a pun on the “bank” of a river in a story about money, moved the scene to a bakery, where the characters could quarrel over who had the dough."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -382,13 +382,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s21
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A film of dust on a solar panel stops part of the sunlight before it can reach the cells. ______ a dusty panel produces less electricity than a clean one under the same sky."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -401,13 +401,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s22
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A loaf of raised bread bakes for half an hour or more in a moderately hot oven; ______ a thin flatbread cooks in a minute or two against a very hot surface."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -420,13 +420,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s23
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "When an ant finds food, the scent trail it lays on the way home guides its nestmates to the spot. The trail ______ fades unless more ants reinforce it, so that routes to places with no food left soon disappear."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -439,13 +439,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s24
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "In 1891 an enumerator walked the length of the valley, listing each household at its door. The loose sheets she carried were creased and stained by the end of the round. ______ she copied every line onto clean forms at a table, and it is this second version that the archive holds."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -458,13 +458,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s25
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Languages do not all divide up colors in the same places. Some use a single word for shades that English speakers call green and blue. ______ a speaker of such a language may describe both a clear sky and a fresh leaf with one term, adding a comparison when the difference matters."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -477,13 +477,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s26
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "An octopus can squeeze its soft body into almost any crack, and young ones often shelter in empty shells or discarded bottles. A large adult has far fewer places to choose from. ______ size alone does not settle where it lives: many adults dig and drag stones about until an unpromising hollow becomes a den."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -496,13 +496,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s27
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "When a builder says that a dry-stone wall “drains itself,” the claim is meant literally. ______ rain passes straight through the gaps between the stones, so that water never collects behind the wall and pushes it over."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -515,13 +515,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s28
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Gardeners in this dry valley learn early that the soil decides how to water. Newcomers who put every bed on one schedule soon pay for it with a row of dead beans. In the sandy beds on the ridge, water sinks fast and is soon gone, so plants need small amounts often; a long soaking mostly drains past their roots. ______ in the heavy clay beside the creek, water creeps downward and lingers, so plants do better with a thorough soaking followed by several dry days."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -534,13 +534,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s29
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A shopkeeper’s ledger from 1840 shows no sales for the whole of February, though the pages for January and March are crowded with lines. It would be rash to conclude that the shop was shut or that trade had stopped. Entries in the same hand show goods arriving all month. Nor is an empty sales page proof that nobody bought anything. ______ the ledger has a column only for purchases made on credit, so a customer who paid in coin gave the shopkeeper no reason to write anything down."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -553,13 +553,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s30
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A gardener who collects rainwater in a barrel has two things to reckon with. One is how fast the barrel fills, which is rarely a problem, since a single good storm will do it. In spring, when showers come every few days, even a small barrel is never empty for long. The other is how long the water must last, and that changes with the season. ______ the dry spells of July and August in this valley commonly run to five weeks, far longer than one barrel can supply a bed of tomatoes."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -572,13 +572,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s31
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Rubber brake pads press against the rim of a bicycle wheel to slow it, and every stop rubs away a little of the rubber. ______ pads that are used daily sooner or later need to be replaced."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -591,13 +591,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s32
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "This season the puppet theater has replaced its wooden benches with cushioned seats. ______ it has raised the back three rows so that children sitting there can see the stage."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -610,13 +610,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s33
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Most wildflowers in the meadow above town bloom every spring. The rare lily on the dry slope below, ______, may wait several years for enough rain before it flowers."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -629,13 +629,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s34
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Members of the town’s stamp club collect in very different ways. One retired member, ______, keeps only stamps that show bridges, whatever their age or country."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -648,13 +648,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s35
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A weaving draft records everything needed to set up a loom for a particular pattern. ______ it shows which threads pass through which frames, how the frames are tied to the pedals and in what order the pedals are pressed."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -667,13 +667,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s36
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "In a survey of one firm’s staff, most of those who now work from home said they got more done there, and their managers largely agreed. ______ the same employees reported that they learned less from colleagues than before, a loss that the firm’s count of finished tasks would not show."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -686,13 +686,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s37
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A young colony of leaf-cutter ants begins with a single queen and a pinch of fungus that she carries from the nest where she was born. For the first weeks she tends the fungus alone. ______ after her daughters have grown up and taken over the gardening, the colony may come to number in the millions."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -705,13 +705,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s38
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Two methods of counting forest birds tend to err in opposite directions. In thick forest, birds are seldom seen, so both methods rest on other evidence. A listener standing at a fixed point records the talkative species faithfully but can miss a silent one entirely, even where it is common near the ground. ______ a net strung low between trees takes silent birds and noisy ones alike, yet it may never catch a talkative species that keeps to the treetops. Neither tally, taken alone, describes the forest."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -724,13 +724,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s39
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A roundabout is safer than a crossroads with lights largely because drivers must slow to enter it, and because the crashes that do happen are glancing ones. At a crossroads, a driver who runs a red light can hit another car side-on at full speed. A roundabout works, though, only if approaching drivers actually slow down, and a wide, straight road invites them not to. ______ engineers put a bend in each entry road shortly before it meets the circle, so that no driver can arrive at speed without steering hard."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -743,13 +743,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s40
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Homeowners disagree about whether moss harms a tile roof. Some say it holds water against the tiles and lifts their edges as it spreads. Others answer that a thin green film does no measurable damage and may even shade the surface from the sun. The question of a thin film has not been settled to everyone’s satisfaction. ______ moss that has grown thick enough to choke a gutter should come off, since water that backs up under the eaves can rot the timber beneath."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -762,13 +762,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s41
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The channel at the river landing fills with more silt each year, and boats now scrape bottom when the water is low. ______ the town has hired a crew to dredge it this autumn."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -781,13 +781,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s42
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "To develop a roll of black-and-white film, a photographer first soaks it in developer, which brings out the image. A second bath stops the developing. ______ a fixing solution removes the material that is still sensitive to light, so that the negatives can be brought into daylight."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -800,13 +800,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s43
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The school has stopped ringing a bell between classes, which several teachers found harsh; ______ a short piece of music plays through the hall speakers."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -819,13 +819,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s44
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Many trees trade with fungi that wrap around their roots: the tree supplies sugar, and the fungus supplies water and minerals. ______ a reef coral trades with the algae that live inside it, providing shelter and nutrients and getting sugar in return."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -838,13 +838,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s45
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A test tile is a small slab of clay that is glazed and fired before the glaze is trusted on finished work. A potter in a hurry may be tempted to skip test tiles, which take up kiln room and an afternoon of work. Skipping them is usually a false saving. ______ a tile cannot show everything, since a glaze that merely coats a flat piece may run down the side of a tall vase. But it is far cheaper to learn that a glaze blisters from one tile than from thirty finished bowls."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -857,13 +857,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s46
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Letting residents vote on how part of a town’s budget is spent tends to draw in people who have never attended a council meeting. ______ the projects they choose are often ones that officials had not thought to propose, such as lighting on a footpath used by night-shift workers."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -876,13 +876,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s47
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The inspector found only one thing about the house that cannot wait: the roof. Loose porch steps and peeling paint on the windows can be left until spring. Most of the roof is sound, with years of wear left in the slates, and its gutters were cleared last month. The trouble is confined to places where the roof meets something else. ______ the strip of lead around the chimney has lifted, and water is getting in behind it."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -895,13 +895,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s48
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Owners put coin machines on a town’s market square so that nobody would have to stand beside them. The town’s old rule for such machines said that a machine that failed to deliver had to return the money. When owners asked to be excused if a customer had fed in a bent coin, the council refused. A seller who chooses to work without a clerk, it answered, takes on the clerk’s duty to hand money back when no sale is made. ______ when a machine keeps a customer’s coin and delivers nothing, its owner must hand the money back, just as a clerk would have."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -914,13 +914,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s49
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "In one memory experiment, people who read some words on a list aloud and others silently remembered the spoken words better. People who read a whole list aloud did little better than people who read a whole list silently. The voice by itself, then, does little. ______ what helps is difference: a spoken word stands out among silent ones."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -933,13 +933,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s50
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A gecko can hang from a ceiling by one toe. Its toe pads are dry, so no glue is involved, and they hold as well in a vacuum as in air, which rules out suction. ______ the grip comes from millions of hairs so fine that weak forces between molecules, too small for a human fingertip to notice, add up to more than the animal’s weight."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -952,13 +952,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s51
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The choir director picks warm-ups to suit what the group will sing that evening. ______ before a piece full of wide leaps, the singers practice jumping between low and high notes."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -971,13 +971,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s52
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The recipes in my grandmother’s box are now typed and kept in plastic sleeves. My aunt did the typing last winter. ______ they existed only as penciled notes on the backs of old envelopes."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -990,13 +990,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s53
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A good thermos flask has two walls with an empty space between them, which slows the flow of heat in both directions. ______ it keeps hot drinks hot and cold drinks cold."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1009,13 +1009,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s54
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Several things can go wrong when an old apple tree is pruned hard in a single winter. ______ the tree may answer the loss of wood by sending up a thicket of upright shoots that shade the fruit and bear none themselves."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1028,13 +1028,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s55
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Beavers are often called engineers, and anyone who has watched a valley after they return will not think the word too strong. ______ a single family’s dams can raise the water table under a whole meadow, turning dry ground that cattle once grazed into marsh where herons hunt."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1047,13 +1047,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s56
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Ships chart the sea floor by timing echoes, and the method is only as good as the figure used for the speed of sound in water. That speed is not fixed. It rises with temperature, salt and depth, so a value that serves in one sea misleads in another. Survey crews therefore lower instruments to measure the water itself before they trust their soundings; ______ an echo records only how long the trip took, not how fast the sound traveled on the way."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1066,13 +1066,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s57
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "At this neighborhood’s summer potluck, no one is told what to bring. Some years there are five salads and no bread, and people shrug and enjoy the salads. ______ when the hosts of the winter gathering find that only two guests have stayed to wash up, they simply hand round towels and take their time."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1085,13 +1085,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s58
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The archive shows the finished map of the parish as visitors expect to see it: coastline, streams and village names in crisp black ink. The mapmaker did not work in the order that the eye takes these in. Her notebooks show that she fixed the positions of the villages before anything else, since they were the only points she could measure from the hilltops. ______ she sketched the streams that ran between them, and she left the coastline to the very end."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1104,13 +1104,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s59
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Several countries have stopped making their smallest coin because each one cost more to produce than it was worth. When a coin is withdrawn, shoppers often fear that prices will creep upward. The usual rule rounds a cash total to the nearest five cents, down as often as up, and studies of past withdrawals have generally found tiny effects on prices. The fear is mostly misplaced. ______ it is not wholly so, since a seller who knows the rule can set prices so that a common purchase rounds upward."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1123,13 +1123,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s60
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The night-blooming cereus opens large white flowers after dusk, and they have wilted by the next morning. Their heavy scent carries a long way in cool night air, and their pale color shows up under the moon. Both suit the flower to moths and bats, which feed in the dark. ______ a blossom that waited for daylight would open just as its likeliest visitors were going to rest."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1142,13 +1142,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s61
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Much of what a film audience hears was not recorded while the cameras ran. ______ the crunch of boots on fresh snow may be made months later, indoors, by squeezing a bag of cornstarch."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1161,13 +1161,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s62
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A hummingbird burns fuel so fast that a long, cold night without food could leave it starving. ______ on such nights many hummingbirds let their body temperature drop and their hearts slow, which saves energy until morning."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1180,13 +1180,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s63
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The town gave each of its houses a number in 1805. ______ anyone sending a letter had to describe where it should go, as in “the green door beside the saddler.”"}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1199,13 +1199,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s64
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A single line that feeds several counters can look discouragingly long, especially at the end of a working day, and some shoppers turn back at the mere sight of it. A row of short lines, each with its own counter, seems to promise much quicker service. ______ the single line has something that the short ones lack: people are served in the order they arrive, so no one watches a latecomer get ahead."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1218,13 +1218,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s65
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Rust flakes away from iron as it forms, baring fresh metal underneath, so an unprotected iron rail can be eaten right through in time, until little of it is left to hold a train. Aluminum also reacts with air, and it does so far more readily than iron does. ______ an aluminum window frame can stand out in the rain for decades, because the oxide that forms on it clings tightly, as a thin, hard skin that shuts the air out from the metal below."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1237,13 +1237,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s66
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "An ice house could keep winter ice until late summer. Its thick walls were often sunk into a hillside, its door faced north, and straw packed round the blocks held warm air at bay, while a drain carried off whatever melted. ______ every part of the building did the same work: it slowed the arrival of heat."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1256,13 +1256,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s67
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Salmon returning from the sea do not swim up just any river. They appear to know the smell of the stream where they hatched. ______ young salmon given an added scent in a hatchery have later turned toward water carrying that same scent."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1275,13 +1275,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s68
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Libraries have long chosen sewn books over glued ones for works they mean to keep, since a sewn book opens flat on a desk and can be bound again when its covers give out. Glued spines, by contrast, tend to crack when a reader presses them open. ______ not every sewn book is well made, and some newer glues stay supple for decades. But for a volume that must pass through hundreds of hands, thread is still the safer choice."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1294,13 +1294,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s69
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The council did not pull down the old town wall, although carts had to queue for an hour at its single gate on market days. Demolishing it would have been quick and cheap, and several merchants had asked the councillors for exactly that, more than once. ______ the council cut broad arches through it at the ends of the two busiest streets, leaving the rest to stand."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1313,13 +1313,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s70
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A novel told in letters can bring its reader unusually close to the characters, because each of them writes in the first person, often late at night and while the events of the day are still raw, with no narrator standing by to explain or to judge. ______ the form can show how differently two people saw the very same afternoon, simply by printing their letters side by side."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1332,13 +1332,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s71
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The seeds of certain shrubs will not sprout until the heat of a fire has cracked their hard coats. A stretch of scrub that has not burned in many years may, ______ have very few young plants of these kinds, however many seeds lie in its soil."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1351,13 +1351,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s72
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A piano’s strings slowly stretch, and its wooden parts move with the seasons, so even an instrument that no one plays drifts out of tune. ______ a music school that wants its pianos to sound right has each of them tuned twice a year."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1370,13 +1370,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s73
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Collectors of folk tales seldom hear two tellings that match. In one village a grandmother’s version may give the youngest child a magic comb, while a neighbor’s gives the same child a ring. ______ a song passed from singer to singer gains and loses verses until no one can say which form came first."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1389,13 +1389,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s74
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A service charge added to every bill gives restaurant staff a steadier income than tips do, since tips swell on crowded nights and all but vanish on quiet ones. ______ a waiter with a real gift for making diners feel welcome may earn less under such a charge than before."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1408,13 +1408,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s75
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "When a dead whale sinks to the deep sea floor, sharks and hagfish strip away most of its flesh within months and leave a skeleton that may be as long as a bus. Worms and other small animals then settle on the bare skeleton, and certain bacteria slowly break down the oil locked inside the bones. The chemicals that those bacteria give off, ______ feed still other microbes, on which some clams and mussels depend for food."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1427,13 +1427,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s76
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A windmill could grind grain only while the wind blew, and no miller could choose the hour at which it rose or fell. ______ millers often worked far into the night when a good breeze came and stood idle through calm days."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1446,13 +1446,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s77
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "On an undisturbed beach, a newly hatched sea turtle crawls straight toward the brightest part of the horizon, which on a dark night is the open sea. It has never seen water before, and no parent waits at the edge of the surf to show it the way. ______ a young shearwater leaving its burrow for the first time at night sets off toward the pale sky above the ocean, steering by a rule that no older bird has taught it."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1465,13 +1465,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s78
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Cleaning the painted face of an old clock goes in a set order. The restorer first lifts loose dirt with a soft brush and then fixes any flaking paint in place, working under a magnifying lens with a brush a few hairs wide. This second stage can take weeks, and it is far the slowest part of the whole job. ______ when nothing is left that could come away, the whole face is gently wiped with damp swabs."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1484,13 +1484,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s79
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The soft rubber strip around a freezer door keeps the kitchen air out. That air is far warmer and damper than the air inside. ______ it would creep in, and frost would soon coat every shelf while the motor ran far more than it should."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1503,13 +1503,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s80
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Economists point out that money already spent should not sway what a person does next. A concert ticket that has been paid for is paid for whether or not its owner goes. ______ people who bought their seats will set out through a storm that keeps at home those whose seats were free."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1522,13 +1522,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s81
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The keepers of the old granary fought damp in several simple ways. ______ they raised the wooden floor on short stone posts, so that air could move freely beneath the sacks."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1541,13 +1541,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s82
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The compound that makes chili peppers burn causes pain to mice, which would grind the seeds to bits if they ate them. Birds, ______ do not feel the burn, and they carry the seeds away unharmed."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1560,13 +1560,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s83
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The actors spent the whole afternoon on stage running through the second act. ______ in a cramped workroom behind the theater, two dressers were still sewing buttons onto the costumes for the first."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1579,13 +1579,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s84
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Sleep researchers have found that light in the late evening can delay the body’s signal that it is time to rest, and that not every kind of light does this to the same degree. Color matters as well as strength. ______ the bluish light given off by many screens and cool white bulbs holds the signal back more than the warm glow of an old lamp or a candle, even when the two seem about equally bright to the person sitting under them."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1598,13 +1598,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s85
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The new biography does not present the composer as a lonely genius who wrote in spite of everyone around him. ______ it shows him borrowing tunes from street sellers and leaning on a patient copyist."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1617,13 +1617,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s86
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The charter that a medieval town obtained for its weekly market could be remarkably exact. ______ it might name the day of trading, forbid any rival market within a certain distance and fix the toll that each loaded cart had to pay at the gate."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1636,13 +1636,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s87
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "It may seem a strange habit that many spiders that spin round webs take down the old one and eat it before they build the next, often in the hour before dawn, although the threads were good enough to catch flies only the night before. The habit is far from wasteful. ______ silk is made largely of protein, which costs a small animal a great deal to produce, and by swallowing the old threads the spider recovers much of what it spent on them."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1655,13 +1655,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s88
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "For much of their early history, spectacles were sold by traveling peddlers from shallow trays, and a buyer tried on pair after pair until one seemed to make the letters sharper. The lenses came in only a few strengths, and both eyes received the same one. A fussy customer might stand over the tray for an hour, holding a printed page at arm’s length while the peddler waited. ______ an optician tests each eye separately and orders a lens ground to suit it alone."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1674,13 +1674,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s89
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Museum writers have two good reasons to keep the card beside an object short. Visitors tend to stand in front of any one piece for well under a minute, and many of them will not read past the third line, however carefully the fourth and the fifth have been written. Watch a crowded gallery for a while and this soon becomes plain. ______ a long card takes up wall space that could have held another drawing or a second shelf of pots."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1693,13 +1693,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s90
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Sharks can sense the faint electric fields that all living animals give off, and popular accounts sometimes describe this gift as though it let a shark locate a fish from across a bay. Experiments do show how good the sense is. A shark will dig a flatfish out from under sand it cannot see through, and it will snap just as eagerly at a buried pair of wires that imitates one. ______ such fields weaken so sharply with distance that the sense is of use only within about an arm’s length."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1712,13 +1712,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s91
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Once a young barnacle has cemented its head to a rock, it can never move again. ______ the spot it picks as a swimming larva is the spot where it will pass the whole of its adult life."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1731,13 +1731,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s92
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A pale moth resting on a birch trunk is hard to see because its speckled wings match the bark. ______ a flatfish lying on gravel all but vanishes by taking on the colors of the stones around it."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1750,13 +1750,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s93
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "To a potter whose works stood beside the new canal, the barges had an obvious merit: a single horse could draw a load that would once have needed dozens of carts, so clay came in and pots went out far more cheaply than before. ______ the water carried them so smoothly that cups and plates, which used to crack by the crate on rutted roads, now usually arrived whole."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1769,13 +1769,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s94
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Praise that names what a child did, such as “You kept trying different pieces until one fitted,” gives the child something to do again next time. ______ a bare “Good job” tells the child that someone is pleased but not what was good."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1788,13 +1788,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s95
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Today most people who put on a recording listen alone, often through earbuds, while doing something else. The first owners of phonographs would have found this strange. ______ the machine was a social thing: neighbors were invited in to hear it, shopkeepers set it up to draw a crowd, and a family might sit around its great horn for an evening as though a performer had come to call."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1807,13 +1807,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s96
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "No one can say whether the long crack in the old vase opened in the kiln, years before it left the pottery, or when it was knocked from a shelf much later. ______ the crack is now too deep to hide, and the vase can no longer hold water."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1826,13 +1826,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s97
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Weather forecasters are frank that a prediction for seven days ahead is far shakier than one for tomorrow. Small errors in the measurements taken today have a week in which to grow, and a storm that the models place off the coast may arrive two days early or never form. ______ a farmer planning to cut hay will study the week’s outlook before choosing a day, and is wise to, since a rough guide is better than none."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1845,13 +1845,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s98
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "While the grain was being brought in, every adult who could swing a sickle or bind a sheaf was out in the fields from first light. If rain threatened, the work went on into the dusk, and only when the last sheaf was under cover did anyone walk home to eat. ______ the oldest villagers, too frail for the fields, stayed by their own doors and minded all the infants together."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1864,13 +1864,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s99
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "There is a good case for dividing fields with hedges rather than wire fences. A hedge shelters birds and the insects that visit crops, breaks the force of the wind and holds soil on a slope that might otherwise wash away. ______ a hedge takes years to thicken and must be cut back now and then, while a fence does its work the day it is put up. For a farmer who can afford to wait, though, the hedge repays the trouble many times."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1883,13 +1883,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s100
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A tunnel under the strait would cut the crossing from two hours by ferry to about twenty minutes by car, and engineers no longer doubt that it can be built. For years they did, since nobody had yet drilled into the rock beneath the seabed. ______ the councils on both shores have voted the scheme down, unwilling to see the ferry towns lose the trade that keeps them alive."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1902,13 +1902,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s101
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Little snow fell in the hills last winter, and the spring brought hardly any rain. ______ the reservoir that supplies the town stands lower this August than it has in twenty years."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1921,13 +1921,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s102
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Warm air can carry far more water vapor than cold air can, a fact that anyone who hangs out washing learns without being told. A breeze on a hot afternoon dries a line of wet shirts in an hour or two, drawing moisture out of the cloth and bearing it away before it can settle again. ______ air that is cooled has to give some of its water up, as anyone can see from the beads that gather on the outside of a cold glass."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1940,13 +1940,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s103
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A floor of cork is pleasantly soft to stand on. ______ it deadens the sound of footsteps, which is one reason that libraries have often chosen it."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1959,13 +1959,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s104
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Economists use the term “opportunity cost” for whatever is given up when one thing is chosen over another, and they are quick to point out that the cost is not always paid in money. ______ a student who takes a Saturday shift at a café earns a day’s wages, but gives up as well the football match that was played that afternoon, the hours that might have gone to sleep and the chance to finish an essay without rushing on Sunday night."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1978,13 +1978,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s105
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A town map that marks every gate, drain and lamp post may be a fine record for the people who maintain the streets. A stranger who has only twelve minutes to reach the station, though, has no use for any of that and will find the way far faster on a hasty pencil sketch that shows four roads and nothing else. ______ what a map leaves out can be as much a part of its usefulness as what it puts in."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -1997,13 +1997,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s106
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Nearly everything that supporters promised for the new cycle lane on the high street has come about. Counts taken at both ends of it each month show far more riders than before, collisions have fallen by half, and the shops report takings no lower than last year, despite loud warnings beforehand that trade would collapse within months. ______ one objection has proved entirely fair: delivery vans now have nowhere to stop, and drivers carry crates across the lane while riders swerve around them."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2016,13 +2016,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s107
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Until the 1890s the village drew all its water from a single well beside the green. The well was deep, its water came up cold and clear even in August, and the oldest families still speak of it with affection, although not one person now living ever had to haul a bucket from it on a winter morning or queue beside it in a dry summer. ______ two reservoirs and a long line of pipe have taken over its work, and the well has been capped with a stone."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2035,13 +2035,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s108
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Historians have long disputed why the old fort was built on such low ground. Some hold that it was meant to guard the river crossing; others, that it was placed to overawe the market town beside it. Those who favor the crossing point out that a sentry on the walls could have watched every cart that used it. ______ the site was a poor bargain, for its lower rooms flooded nearly every winter and the garrison spent the spring bailing them out."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2054,13 +2054,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s109
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "An automatic station on the school roof now sends the town’s weather readings every ten minutes. ______ a teacher walked out to the gauges each morning and copied the figures into a notebook by hand."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2073,13 +2073,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s110
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The small painting is first recorded in 1790, hanging above a staircase in a grain merchant’s house, where a visitor noted it in a diary and judged it rather gloomy. It left the family when the merchant’s debts were settled after his death. ______ it passed through at least three dealers’ shops before a village school bought it for very little."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2092,13 +2092,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s111
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "This spring the library moved its book return from inside the lobby to a slot in the outer wall. ______ borrowers can now hand books back at any hour, whether or not the doors are open."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2111,13 +2111,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s112
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Many words for noises seem to copy the sounds that they name. ______ “hiss” begins with a puff of breath and ends in a long, thin s, much like the warning of a snake."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2130,13 +2130,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s113
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "City planners once treated street trees mainly as decoration, something to be added if money remained after the pipes and paving were paid for. Measurements have changed that view. A row of full-grown trees can keep the pavement beneath it many degrees cooler on a summer afternoon than bare pavement nearby. ______ their leaves and branches catch part of a downpour and let it evaporate or drip down slowly, which eases the load on the storm drains."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2149,13 +2149,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s114
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A runner who sets off much too fast in a long race often pays for it in the final miles, walking where she had meant to sprint. ______ a student who polishes the first answers of a long test with great care may find that only a few minutes remain for the last page."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2168,13 +2168,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s115
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The names of streets often keep a memory of what a place was once used for. A road called Tanyard Lane, ______ may run past the spot where hides were soaked in stinking pits, although nothing there now smells of leather."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2187,13 +2187,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s116
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The engineer who examined the old theater has sent the town a report of forty pages, most of it about paint, plaster and wiring. The sentence that matters comes near the end, where she writes that the main roof timbers are “approaching the limit of their useful life.” ______ the town must soon find the money to replace them or close the building."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2206,13 +2206,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s117
-  rev: 1
+  rev: 2
   difficulty: medium
   est_seconds: 65
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "Few translators would claim that a poem comes through the passage into another language unharmed. Its sounds are lost at once, and a rhyme that arrived freely in one tongue must be hunted for in another, often at some cost to the sense. A line that sings in the first language may plod in the second. ______ readers who know no word of Persian or Chinese have for generations found in translated poems something that they could not have found anywhere else."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2225,13 +2225,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s118
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "The rules of the allotment gardens require all holders to keep the paths beside their beds clear enough for a wheelbarrow to pass. Hardly anyone quarrels with this, although one or two members have muttered that the paths were laid out wider than any barrow could need and that a good foot of soil on each side is going to waste. ______ when squash vines sprawled across a walk last August, the committee asked their owner to tie them back."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2244,13 +2244,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s119
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A gardener who sprinkles the beds lightly every evening wets only the top few centimeters of soil, and the water goes no deeper. The plants seem to thank her for it: their leaves lift within the hour, and the darkened earth gives off the pleasant smell that comes after a summer shower, so the habit is easy to keep up. ______ their roots stay near the surface, where the next week of real heat will find them first."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
@@ -2263,13 +2263,13 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: sat-rw-e-02-s120
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags: {lo: [], code: null}
   passage:
   - {type: paragraph, text: "A chess player who has studied thousands of games does not weigh every move that the rules allow, although dozens may be open at any turn. A few promising ones seem to present themselves, and the rest are hardly noticed. A beginner, faced with the same board, may spend minutes checking one possibility after another and still overlook a threat. ______ a nurse with long experience often sees on entering a ward which patient needs attention first, without running through any list."}
-  stem: [{type: paragraph, text: "Which choice completes the text with the most logical transition?"}]
+  stem: [{type: paragraph, text: "Which transition best fits the logic of the text?"}]
   answer:
     kind: choice
     order: shuffle
