@@ -1013,11 +1013,12 @@ def _s10(q) -> str:
 
 
 def _s11(q) -> Fraction:
-    at = Fraction(re.search(r"P_\{3\}\((0\.\d+)\)", plain_text(q.stem[-1:]))[1])
+    asked_line = plain_text(q.stem[-2:-1])
+    at = Fraction(re.search(r"P_\{3\}\((0\.\d+)\)", asked_line)[1])
     if len(set(re.findall(r"0\.\d+", plain_text(q.stem)))) != 1:
         raise ValueError("two different points are named")
     values = _row(q)
-    order = int(re.search(r"P_\{(\d+)\}", plain_text(q.stem[-1:]))[1]) + 1
+    order = int(re.search(r"P_\{(\d+)\}", asked_line)[1]) + 1
     return abs(values[order]) * at**order / factorial(order)
 
 
@@ -1106,19 +1107,21 @@ CHECKS = {
         r"The table gives the derivatives of \\\(f\\\) at 0\. At \\\(x = 0\.\d+\\\) the "
         r"Maclaurin series of \\\(f\\\) alternates in sign, and the sizes of its terms decrease "
         r"to 0\.\nWhat bound does the alternating series error bound give for the error when "
-        r"\\\(P_\{\d+\}\(0\.\d+\)\\\) is used for \\\(f\(0\.\d+\)\\\)\?",
+        r"\\\(P_\{\d+\}\(0\.\d+\)\\\) is used for \\\(f\(0\.\d+\)\\\)\?\n"
+        r"Give a fraction or an exact decimal\.",
         _s11,
     ),
     "s12": when_asked(
         r"\\\(\\int_\{0\}\^\{0\.\d+\} e\^\{-x\^\{2\}\} \\, dx\\\) is estimated by integrating "
         r"the first two nonzero terms of the Maclaurin series of \\\(e\^\{-x\^\{2\}\}\\\)\.\n"
-        r"What bound does the alternating series error bound give for the error\?",
+        r"What bound does the alternating series error bound give for the error\?\n"
+        r"Give a fraction or an exact decimal\.",
         _s12,
     ),
     "s13": when_asked(
         r"The table gives the sizes \\\(b_\{n\}\\\) of the first six terms of .*\. After "
         r"\\\(b_\{6\}\\\) the sizes keep decreasing to 0\.\n"
-        r"What is the least \\\(N\\\) for which the alternating series test guarantees "
+        r"What is the least \\\(N\\\) for which the alternating series error bound gives "
         r"\\\(\|S - S_\{N\}\| \\le b_\{N\+1\}\\\)\?",
         _s13,
     ),

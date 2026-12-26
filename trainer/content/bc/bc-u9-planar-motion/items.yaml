@@ -296,7 +296,6 @@ items:
       'unit': null
       'near':
       - 'value': '1'
-        'trap': 'wrong-level'
         'feedback': 'This is the speed at \(t = 0\), where the path does not meet the y-axis. It crosses where \(x(t) = 0\).'
       - 'value': '2'
         'trap': 'wrong-level'
@@ -367,7 +366,7 @@ items:
       'src': 'figures/path.svg'
       'sha256': 'b3a0e4ac21e35f9823313a8e401a54ccb324d3961c124875d108a27363ced778'
       'alt': 'An ellipse centered at the origin, traced counterclockwise, with the point P (3, 2) marked in the first quadrant.'
-      'long_description': 'The path is an ellipse centered at the origin, wider than it is tall. Arrows show that it is traced counterclockwise. The point P (3, 2) lies on its upper right part, where the path slopes gently.'
+      'long_description': 'The path is an ellipse centered at the origin, wider than it is tall. Arrows show that it is traced counterclockwise. The point P (3, 2) lies on its upper right part, where the path falls from left to right by about 1 for every 3 across.'
       'caption': 'The path of the particle.'
     - 'type': 'paragraph'
       'text': 'Which vector could be its velocity as it passes through \(P\)?'
@@ -383,7 +382,6 @@ items:
         'feedback': 'The particle moves left and a little up, along the gentle slope at \(P\).'
       - 'id': 'b'
         'correct': false
-        'trap': 'components'
         'content':
         - 'type': 'math-inline'
           'tex': '\left\langle 3, -1 \right\rangle'
@@ -487,21 +485,18 @@ items:
         'feedback': 'Every velocity is a multiple of one vector, never a negative one, so the particle stays on one line and never goes back.'
       - 'id': 'b'
         'correct': false
-        'trap': 'displacement'
         'content':
         - 'type': 'paragraph'
           'text': 'They are equal, since neither component of the velocity is ever negative.'
         'feedback': 'This does not force equality: a particle can move right and up along a curve, and then the path is longer than the gap between its ends.'
       - 'id': 'c'
         'correct': false
-        'trap': 'one-zero'
         'content':
         - 'type': 'paragraph'
           'text': 'The total distance is greater, since the particle stops at \(t = 2\) and turns back there.'
         'feedback': 'It stops at t = 2, but the velocity just after has the same direction as just before. It does not turn back.'
       - 'id': 'd'
         'correct': false
-        'trap': 'displacement'
         'content':
         - 'type': 'paragraph'
           'text': 'The total distance is greater, since the speed changes, so the path is curved.'
@@ -550,18 +545,16 @@ items:
         'feedback': 'The derivative of the square of the speed is twice this sum, and the sum is −6.'
       - 'id': 'b'
         'correct': false
-        'trap': 'components'
         'content':
         - 'type': 'paragraph'
           'text': 'It is increasing, since \(x''''\) and \(y''''\) are both positive there.'
         'feedback': 'A positive component of acceleration slows a component of velocity that is negative.'
       - 'id': 'c'
         'correct': false
-        'trap': 'components'
         'content':
         - 'type': 'paragraph'
-          'text': 'It is decreasing, since \(x'' + y''\) is negative there.'
-        'feedback': 'The verdict holds, but the sum of the velocity components says nothing about how the speed changes.'
+          'text': 'It is decreasing, since \(x'' y'''' + y'' x''''\) is negative there.'
+        'feedback': 'The verdict holds, but this multiplies each component of the velocity by the other one''s acceleration. The speed changes with the sign of \(x'' x'''' + y'' y''''\).'
       - 'id': 'd'
         'correct': false
         'trap': 'wrong-level'
@@ -601,28 +594,28 @@ items:
         - '-8'
         - '6'
       - - '4'
-        - '-5'
-        - '-12'
+        - '8'
+        - '-15'
     - 'type': 'paragraph'
       'text': 'Using a trapezoidal sum with the two intervals in the table, what is the estimate of the total distance traveled for \(0 \le t \le 4\)?'
     'answer':
       'kind': 'numeric'
       'accept':
-      - '38'
+      - '42'
       'tolerance': null
       'entry': 'plain'
       'unit': null
       'near':
-      - 'value': '28'
+      - 'value': '32'
         'feedback': 'This adds the three speeds. A trapezoidal sum with width 2 adds the two end speeds and twice the middle one.'
-      - 'value': '56'
+      - 'value': '64'
         'feedback': 'This doubles all three speeds. The speeds at the two ends count once when the width is 2.'
-      - 'value': '18.439'
+      - 'value': '5.099'
         'trap': 'displacement'
         'feedback': 'This integrates each component first, which estimates the distance between start and end. Integrate the speed.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The speeds are 5, 10 and 13. The sum is \(\dfrac{2}{2}\left(5 + 2 \cdot 10 + 13\right) = 38\).'
+      'text': 'The speeds are 5, 10 and 17. The sum is \(\dfrac{2}{2}\left(5 + 2 \cdot 10 + 17\right) = 42\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -651,13 +644,10 @@ items:
       'unit': null
       'near':
       - 'value': '10'
-        'trap': 'wrong-level'
         'feedback': 'This is the y-coordinate of the highest point. The question asks for x.'
       - 'value': '12'
-        'trap': 'wrong-level'
         'feedback': 'This is the change in x. Add the starting value 3.'
       - 'value': '3'
-        'trap': 'wrong-level'
         'feedback': 'This is the time of the highest point. Put it into \(x(t)\).'
     'explanation':
     - 'type': 'paragraph'

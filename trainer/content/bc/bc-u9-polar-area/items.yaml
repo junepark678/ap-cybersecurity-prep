@@ -245,7 +245,7 @@ items:
       'text': 'The graph shows \(r = f(\theta)\) with \(\theta\) across. A region is bounded by the polar curve \(r = f(\theta)\) and the rays \(\theta = 0\) and \(\theta = \pi\).'
     - 'type': 'figure'
       'src': 'figures/r-steps.svg'
-      'sha256': 'a916881fbd1acace0dd92527db5179890e479b793fe0d27489a75f0ed2c8ecea'
+      'sha256': '6a5312e2cc54c26f60998e6524e04607b732df6d7c3c8c0ccd8f434fc6297c7c'
       'alt': 'Graph of r = f(θ) against θ from 0 to π: level at 4 on the first half and level at 2 on the second half.'
       'long_description': 'A graph of r against θ, with θ on the horizontal axis. r = 4 for θ from 0 to π/2, including π/2. r = 2 for θ greater than π/2, up to π.'
       'caption': 'r as a function of θ.'
@@ -431,9 +431,9 @@ items:
     'passage': null
     'stem':
     - 'type': 'paragraph'
-      'text': 'On the curve \(r = 2 - 4\cos\theta\), the value of \(r\) is negative for \(-\dfrac{\pi}{3} < \theta < \dfrac{\pi}{3}\).'
+      'text': 'The area enclosed by the circle \(r = 4\sin\theta\) is \(\dfrac{1}{2}\int_{0}^{\pi} r^{2} \, d\theta\). The same integral from 0 to \(2\pi\) gives twice that area.'
     - 'type': 'paragraph'
-      'text': 'Which statement about \(\dfrac{1}{2}\int_{-\frac{\pi}{3}}^{\frac{\pi}{3}} r^{2} \, d\theta\) is true and gives a correct reason?'
+      'text': 'Which is the reason for stopping at \(\pi\)?'
     'answer':
       'kind': 'choice'
       'order': 'shuffle'
@@ -442,32 +442,32 @@ items:
         'correct': true
         'content':
         - 'type': 'paragraph'
-          'text': 'It is the area of the inner loop, since \(r^{2}\) is positive there.'
-        'feedback': 'The points are plotted on the far side of the pole, and \(r^{2}\) measures their distance all the same.'
+          'text': 'For \(\pi < \theta < 2\pi\), \(r\) is negative, and the points plotted are the points of the circle already drawn.'
+        'feedback': 'The pair \((-r, \theta + \pi)\) names the same point as \((r, \theta)\), so the circle is traced a second time.'
       - 'id': 'b'
         'correct': false
-        'trap': 'r-not-squared'
+        'trap': 'wrong-limits'
         'content':
         - 'type': 'paragraph'
-          'text': 'It is the negative of the area of the inner loop, since \(r\) is negative there.'
-        'feedback': 'The integrand is \(r^{2}\), which is never negative, so the integral is positive.'
+          'text': '\(\sin(\pi - \theta) = \sin\theta\), so the curve is symmetric about the y-axis, and these angles trace one side of it.'
+        'feedback': 'The symmetry is true, but the angles from 0 to \(\pi\) trace the whole circle, both sides of the y-axis.'
       - 'id': 'c'
         'correct': false
         'trap': 'loop-mix'
         'content':
         - 'type': 'paragraph'
-          'text': 'It is the negative of the area of the outer loop, since \(r\) is negative there.'
-        'feedback': 'The integrand is \(r^{2}\), so the integral is positive, and these angles draw the small loop.'
+          'text': '\(r = 0\) at \(\theta = 0\) and at \(\theta = \pi\), and a curve that leaves the pole and returns to it is complete.'
+        'feedback': 'Returning to the pole can close just one loop of a curve that has more. For \(r = \sin 2\theta\) the next angles draw new petals.'
       - 'id': 'd'
         'correct': false
-        'trap': 'loop-mix'
+        'trap': 'r-not-squared'
         'content':
         - 'type': 'paragraph'
-          'text': 'It is the area of the outer loop, since \(r^{2}\) is positive there, as where \(r > 0\).'
-        'feedback': 'Squaring removes the sign but does not move the angles to another loop. They trace the loop where \(r < 0\).'
+          'text': '\(r^{2}\) repeats after \(\pi\), so the angles from \(\pi\) to \(2\pi\) give the same area a second time.'
+        'feedback': '\(r^{2}\) repeating gives equal areas, not the same region. For \(r = 4\cos 2\theta\) the second half draws other petals, which count.'
     'explanation':
     - 'type': 'paragraph'
-      'text': 'The curve is at the pole at both ends and \(r\) does not change sign between them, so these angles draw one whole loop, the inner one. Squaring \(r\) makes the integrand positive.'
+      'text': 'For \(\theta\) between \(\pi\) and \(2\pi\), \(\sin\theta < 0\), so each point lies on the opposite side of the pole from the direction \(\theta\). Those are the points drawn for \(\theta - \pi\).'
     'origin':
       'kind': 'authored'
       'author': 'sonnet-5.6'
@@ -498,21 +498,18 @@ items:
         'feedback': 'The part is \(\pi - 2\) and the whole circle is \(4\pi\).'
       - 'id': 'b'
         'correct': false
-        'trap': 'r-not-squared'
         'content':
         - 'type': 'math-inline'
           'tex': '\frac{1}{4}'
         'feedback': 'The angle is a quarter of the angles that draw the circle, but the radius is not the same at all of them.'
       - 'id': 'c'
         'correct': false
-        'trap': 'wrong-limits'
         'content':
         - 'type': 'math-inline'
           'tex': '\frac{1}{2}'
         'feedback': 'The ray at 45 degrees does not halve the circle. The circle''s center is straight above the pole.'
       - 'id': 'd'
         'correct': false
-        'trap': 'one-half'
         'content':
         - 'type': 'math-inline'
           'tex': '\frac{\pi - 2}{2\pi}'
@@ -573,7 +570,6 @@ items:
         'feedback': 'From 0 to \(4\pi\) the inside of the first turn is counted twice.'
       - 'id': 'd'
         'correct': false
-        'trap': 'r-not-squared'
         'content':
         - 'type': 'math-inline'
           'tex': '4\pi^{3}'
@@ -621,7 +617,6 @@ items:
         'feedback': '\(r\) is positive, but the halves differ: from 0 to \(\pi\) the curve reaches much farther than from \(\pi\) to \(2\pi\).'
       - 'id': 'c'
         'correct': false
-        'trap': 'one-half'
         'content':
         - 'type': 'paragraph'
           'text': 'Since the interval has length \(\pi\), which is half of \(2\pi\), these angles trace half of the area.'

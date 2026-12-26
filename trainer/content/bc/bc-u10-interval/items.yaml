@@ -252,9 +252,9 @@ items:
       'text': 'The interval of convergence of a power series is shown.'
     - 'type': 'figure'
       'src': 'figures/line-radius.svg'
-      'sha256': '3f1a070849dd84d9232da8d98542bb56d40b2bcd1e918bf48d4f1ef6231a4a7d'
+      'sha256': '605576e627d076b97b052c4cd18cf651eb7ff4c112c0a848ac14b206ed7978e0'
       'alt': 'A number line with the interval from −7 to 3 marked: a filled dot at −7 and an open dot at 3.'
-      'long_description': 'A number line from −9 to 5. A thick bar joins a filled dot at −7 to an open dot at 3.'
+      'long_description': 'A number line from −9 to 7. A thick bar joins a filled dot at −7 to an open dot at 3.'
       'caption': 'Where the series converges.'
     - 'type': 'paragraph'
       'text': 'What is the radius of convergence of the series?'
@@ -324,8 +324,8 @@ items:
         'trap': 'wrong-center'
         'content':
         - 'type': 'math-inline'
-          'tex': '(0, 5]'
-        'feedback': 'The ends are 2 and 3 away from 2. Both ends must be equally far.'
+          'tex': '[-5, 1)'
+        'feedback': 'This interval has center \(-2\). The center of the series is 2, with the other sign.'
     'explanation':
     - 'type': 'paragraph'
       'text': 'The interval of convergence has the center of the series at its middle. Only the ends may differ, in whether they belong to it.'
@@ -424,7 +424,6 @@ items:
         'feedback': 'It need not converge at 3: the two ends of an interval may differ.'
       - 'id': 'd'
         'correct': false
-        'trap': 'end-not-tested'
         'content':
         - 'type': 'paragraph'
           'text': 'The terms at \(x = -3\) alternate and shrink, so those at \(x = 2\) do too.'
@@ -651,22 +650,20 @@ items:
         'trap': 'mirror'
         'content':
         - 'type': 'paragraph'
-          'text': 'It converges at \(x = 3\) and diverges at \(x = -3\).'
-        'feedback': 'This happens when the convergence at 3 is conditional, as for \(\sum \frac{(-x)^{n}}{n \cdot 3^{n}}\).'
+          'text': 'It converges conditionally at \(x = 3\) and diverges at \(x = -3\).'
+        'feedback': 'This happens, for example, for \(\sum \frac{(-x)^{n}}{n \cdot 3^{n}}\): the two ends of an interval may differ.'
       - 'id': 'c'
         'correct': false
-        'trap': 'end-not-tested'
         'content':
         - 'type': 'paragraph'
           'text': 'It converges conditionally at \(x = 3\) and at \(x = -3\).'
         'feedback': 'This happens, for example, for \(\sum \frac{(-1)^{n} x^{2n}}{n \cdot 9^{n}}\).'
       - 'id': 'd'
         'correct': false
-        'trap': 'end-not-tested'
         'content':
         - 'type': 'paragraph'
-          'text': 'It diverges at \(x = 3\) and at \(x = -3\).'
-        'feedback': 'This happens, for example, for \(\sum \frac{x^{n}}{3^{n}}\).'
+          'text': 'It converges absolutely at \(x = 3\) and at \(x = -3\).'
+        'feedback': 'This happens, for example, for \(\sum \frac{x^{n}}{n^{2} \cdot 3^{n}}\).'
     'explanation':
     - 'type': 'paragraph'
       'text': 'At \(x = 3\) and \(x = -3\) the terms have the same sizes. If those sizes have a sum, the series converges at both.'
