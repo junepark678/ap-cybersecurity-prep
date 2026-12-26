@@ -10,7 +10,7 @@ const PROGRAMS: readonly Program[] = ['cy', 'bc', 'sat-rw', 'sat-math'];
 /** How far ahead of its own clock the log may stamp a record, after one from a faster device (ADR 0010 section 3.6). */
 const AHEAD = 5 * 60_000;
 type Bucket = 'weak' | 'due' | 'new' | 'stretch';
-const RHYTHM: readonly Bucket[] = ['weak', 'due', 'weak', 'new', 'due', 'weak', 'due', 'new', 'weak', 'stretch'];
+const RHYTHM: readonly Bucket[] = ['weak', 'due', 'new', 'weak', 'due', 'new', 'weak', 'due', 'new', 'stretch'];
 const FALLBACK: readonly Bucket[] = ['weak', 'due', 'new', 'stretch'];
 
 export interface PoolItem { item: string; rev: number; d: Difficulty }

@@ -143,13 +143,20 @@ describe('slot', () => {
 
   it('follows the rhythm, taking the lowest strength, the most overdue and the first new skill', () => {
     expect(play(state, index, 4).map(({ skill, why }) => [skill, why]))
-      .toEqual([[A, 'weak'], [C, 'due'], [B, 'weak'], [D, 'new']]);
+      .toEqual([[A, 'weak'], [C, 'due'], [D, 'new'], [A, 'weak']]);
   });
   it('starts the rhythm where the set id says, so a short set can begin at any slot', () => {
     const all = fakeLearner(index, { [A]: weak(0.4), [B]: due(3), [E]: solid });
     expect(Array.from({ length: 10 }, (_, offset) => ask(all, index, { set: setAt(offset) })!.why))
-      .toEqual(['weak', 'due', 'weak', 'new', 'due', 'weak', 'due', 'new', 'weak', 'stretch']);
+      .toEqual(['weak', 'due', 'new', 'weak', 'due', 'new', 'weak', 'due', 'new', 'stretch']);
     expect(play(all, index, 2, { set: setAt(9) }).map(pick => pick.why)).toEqual(['stretch', 'weak']);
+  });
+  it('gives a new skill three places in ten, so that every skill is met soon, and those places to the weak once all are met', () => {
+    const fresh = fakeLearner(index, { [A]: weak(0.4), [B]: due(3), [E]: solid });
+    const whys = (state: LearnerState) => Array.from({ length: 10 }, (_, offset) => ask(state, index, { set: setAt(offset) })!.why);
+    expect(whys(fresh).filter(why => why === 'new')).toHaveLength(3);
+    const met = fakeLearner(index, { [A]: weak(0.4), [B]: due(3), [C]: solid, [D]: solid, [E]: solid });
+    expect(whys(met)).toEqual(['weak', 'due', 'weak', 'weak', 'due', 'weak', 'weak', 'due', 'weak', 'stretch']);
   });
   it('lets the other weak skills come first once one has had two questions in the set', () => {
     const scoped = only(A, B, C, D);
@@ -161,7 +168,7 @@ describe('slot', () => {
   });
   it('takes the new skill with the fewest answers', () => {
     const some = fakeLearner(index, { [A]: { n: 2 }, [B]: { n: 1 } });
-    expect(ask(some, index, { set: setAt(3) })!.skill).toBe(C);
+    expect(ask(some, index, { set: setAt(2) })).toMatchObject({ skill: C, why: 'new' });
   });
   it('takes the solid skill left longest for a stretch', () => {
     const last = (days: number): Partial<SkillState> => ({ ...solid, lastT: NOW - days * DAY });
