@@ -842,8 +842,8 @@ def _s05(q) -> str:
     (said,) = page(
         q,
         FIG,
-        r"At which of these values of \\\(x\\\) does \\\(f\\\) have a limit that differs from "
-        r"the value of \\\(f\\\) there\?",
+        r"At which of these values of \\\(x\\\) does \\\(f\\\) have a limit and a value that "
+        r"are different\?",
     )
     pieces = _f(said)
     good = []

@@ -5,17 +5,7 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import (
-    answer,
-    fn,
-    frac,
-    lim,
-    mpmath,
-    options_where,
-    page,
-    re,
-    row,
-)
+from apcy.trainer.templates.bc._q622 import answer, fn, frac, lim, mpmath, options_where, page, re, row
 
 
 def _s04(q) -> str:

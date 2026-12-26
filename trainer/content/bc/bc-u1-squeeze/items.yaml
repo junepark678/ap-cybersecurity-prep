@@ -535,27 +535,41 @@ items:
       code: null
     passage: null
     stem:
-    - type: math-display
-      tex: \lim_{x \to 0} \frac{x^{2} \cos \frac{1}{x} + \sin(6x) + x}{3x}
     - type: paragraph
-      text: What is this limit?
+      text: Let \(f(x) = x \arctan\left(\frac{1}{x}\right)\) for \(x \neq 0\). Which describes \(\lim_{x \to 0} f(x)\)?
     answer:
-      kind: numeric
-      accept:
-      - 7/3
-      tolerance: '0.001'
-      entry: plain
-      unit: null
-      near:
-      - value: '7'
-        feedback: The bottom is \(3x\), not \(x\).
-        trap: argument-not-matched
-      - value: 8/3
-        feedback: \(\frac{x^{2} \cos(1/x)}{3x}\) goes to 0, not to \(\frac{1}{3}\).
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
         trap: oscillation-misjudged
+        content:
+        - type: paragraph
+          text: It does not exist.
+        feedback: \(\arctan\frac{1}{x}\) has no limit at 0, but the factor \(x\) presses the product to 0 whatever that factor does.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: It is 0.
+        feedback: \(\arctan\frac{1}{x}\) stays between \(-\frac{\pi}{2}\) and \(\frac{\pi}{2}\), so \(|f(x)| \le \frac{\pi}{2}|x|\).
+      - id: c
+        correct: false
+        trap: argument-not-matched
+        content:
+        - type: paragraph
+          text: It is 1.
+        feedback: This treats \(\arctan u\) as \(u\), which holds only for \(u\) near 0. Here \(u = \frac{1}{x}\) grows without bound.
+      - id: d
+        correct: false
+        content:
+        - type: paragraph
+          text: It is \(\frac{\pi}{2}\).
+        feedback: This takes the value of the arctangent from the right and forgets the factor \(x\).
     explanation:
     - type: paragraph
-      text: 'Split: \(\frac{x}{3} \cos \frac{1}{x} \to 0\) by squeezing, \(\frac{\sin 6x}{3x} \to 2\) and \(\frac{x}{3x} = \frac{1}{3}\).'
+      text: For \(x \neq 0\), \(\left|\arctan\frac{1}{x}\right| < \frac{\pi}{2}\), so \(-\frac{\pi}{2}|x| \le f(x) \le \frac{\pi}{2}|x|\). Both bounds go to 0, so \(f(x) \to 0\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -564,8 +578,8 @@ items:
       hook: bc._q622_u1_squeeze:s14
   - id: bc-u1-squeeze-s15
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null

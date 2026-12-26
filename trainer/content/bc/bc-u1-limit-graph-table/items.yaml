@@ -126,7 +126,7 @@ items:
       long_description: 'The graph of f is made of straight segments: from (−4, 1) to (−2, 3), closed at its left end and open at its right end; from (−2, 1) to (0, 2), closed at its left end and open at its right end; from (0, 2) to (2, 0), open at its left end and closed at its right end; from (2, 0) to (3, 1), open at its right end; from (3, 1) to (5, 3), open at its left end and closed at its right end; a single closed point at (0, 4).'
       caption: The graph of f.
     - type: paragraph
-      text: At which of these values of \(x\) does \(f\) have a limit that differs from the value of \(f\) there?
+      text: At which of these values of \(x\) does \(f\) have a limit and a value that are different?
     answer:
       kind: choice
       order: shuffle

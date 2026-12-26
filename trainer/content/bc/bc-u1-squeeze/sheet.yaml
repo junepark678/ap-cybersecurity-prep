@@ -53,54 +53,66 @@ more:
     - type: paragraph
       text: So \(f\) goes to 0 too. So the first choice.
     why: That is the squeeze theorem.
+  - do:
+    - type: paragraph
+      text: \(1\) and \(-1\) are not between bounds that both go to 0, and nothing is left unknown.
+    why: The bounds meet, so the value is fixed.
   answer:
   - type: paragraph
     text: The first choice.
 - level: medium
   prompt:
   - type: paragraph
-    text: What is \(\lim_{x \to 0} \frac{\tan 2x}{\sin 5x}\)?
+    text: What is \(\lim_{x \to \pi} \frac{\sin x}{x - \pi}\)?
   - type: paragraph
-    text: 1. \(\frac{5}{2}\)
+    text: 1. \(1\)
   - type: paragraph
-    text: 2. \(\frac{2}{5}\)
+    text: 2. \(-1\)
   - type: paragraph
-    text: 3. 1
+    text: 3. \(0\)
   - type: paragraph
-    text: 4. 0
+    text: 4. It does not exist.
   steps:
   - do:
     - type: paragraph
-      text: Write it as \(\frac{\tan 2x}{2x} \cdot \frac{5x}{\sin 5x} \cdot \frac{2}{5}\).
-    why: Give each function its own argument below it.
+      text: Put \(u = x - \pi\). Then \(\sin x = \sin(u + \pi) = -\sin u\).
+    why: Make the argument go to 0.
   - do:
     - type: paragraph
-      text: The first two factors go to 1. So the second choice.
-    why: Each is a standard limit.
+      text: 'The quotient is \(-\frac{\sin u}{u}\), which goes to \(-1\): the second choice.'
+    why: The standard limit needs its argument going to 0.
+  - do:
+    - type: paragraph
+      text: \(1\) reads it as the standard limit at once, \(0\) takes \(\sin \pi = 0\) over a number that is not 0, and the form \(\frac{0}{0}\) does not mean that the limit is missing.
+    why: The bottom goes to 0 as well.
   answer:
   - type: paragraph
     text: The second choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: What is \(\lim_{x \to 0} \frac{1 - \cos 3x}{x \sin x}\)?
+    text: What is \(\lim_{x \to \infty} x \sin\left(\frac{1}{x}\right)\)?
   - type: paragraph
-    text: 1. \(\frac{3}{2}\)
+    text: 1. \(0\)
   - type: paragraph
-    text: 2. 0
+    text: 2. \(\infty\)
   - type: paragraph
-    text: 3. \(\frac{9}{2}\)
+    text: 3. \(1\)
   - type: paragraph
-    text: 4. 9
+    text: 4. It does not exist.
   steps:
   - do:
     - type: paragraph
-      text: Multiply by \(1 + \cos 3x\) to get \(\frac{\sin^{2} 3x}{x \sin x (1 + \cos 3x)}\).
-    why: Turn the difference into a square.
+      text: Put \(u = \frac{1}{x}\). As \(x \to \infty\), \(u \to 0\).
+    why: Change the variable.
   - do:
     - type: paragraph
-      text: The limit is \(\frac{9}{2}\). So the third choice.
-    why: The square gives the factor 9, and \(1 + \cos 3x\) gives 2.
+      text: 'The expression is \(\frac{\sin u}{u} \to 1\): the third choice.'
+    why: This is the standard limit.
+  - do:
+    - type: paragraph
+      text: \(0\) sees \(\sin\frac{1}{x} \to 0\) and forgets the factor \(x\), \(\infty\) lets the factor \(x\) win, and \(\sin \frac{1}{x}\) does not swing here, since \(\frac{1}{x}\) goes to 0.
+    why: Both factors matter together.
   answer:
   - type: paragraph
     text: The third choice.
@@ -125,6 +137,10 @@ more:
     - type: paragraph
       text: Then \(\frac{f(x)}{x} = x \cdot \frac{f(x)}{x^{2}} \to 0 \cdot 1\). So the fourth choice.
     why: Then use the product rule.
+  - do:
+    - type: paragraph
+      text: \(1\) is the limit of \(\frac{f(x)}{x^{2}}\), not of \(\frac{f(x)}{x}\); \(2\) is the value of the upper bound at \(\frac{\pi}{2}\), not at 0; and it can be found.
+    why: Keep apart what was squeezed and what is asked.
   answer:
   - type: paragraph
     text: The fourth choice.

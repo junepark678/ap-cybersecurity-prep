@@ -5,23 +5,7 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import (
-    Fraction,
-    answer,
-    bisect,
-    covers,
-    d,
-    fn,
-    frac,
-    graph_value,
-    graphs,
-    mpmath,
-    need,
-    options_where,
-    page,
-    points,
-    slope_at,
-)
+from apcy.trainer.templates.bc._q622 import Fraction, answer, bisect, covers, d, fn, frac, graph_value, graphs, mpmath, need, options_where, page, points, slope_at
 
 
 def _s07(q) -> str:

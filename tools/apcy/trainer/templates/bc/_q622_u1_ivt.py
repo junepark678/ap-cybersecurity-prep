@@ -5,15 +5,7 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import (
-    answer,
-    graph_value,
-    graphs,
-    need,
-    options_where,
-    page,
-    row,
-)
+from apcy.trainer.templates.bc._q622 import Fraction, answer, graph_value, graphs, need, options_where, page, row
 
 
 def _s15(q) -> str:
@@ -138,7 +130,7 @@ def _s31(q) -> str:
         q,
         r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ 8\]\\\)\.\ The\ table\ gives\ some\ values\.",
         r"(TABLE .*)",
-        r"At\ the\ least,\ at\ how\ many\ values\ of\ \\\(x\\\)\ is\ \\\(f\(x\)\\\)\ equal\ to\ \\\((.+?)\\\)\ or\ to\ the\ opposite\ of\ \\\(2\\\)\?",
+        r"At\ the\ least,\ at\ how\ many\ values\ of\ \\\(x\\\)\ is\ \\\(\|f\(x\)\|\ =\ (.+?)\\\)\?",
     )
     need(not {int(a), -int(a)} & set(row(t, "f(x)").values()))
     return answer(
@@ -227,28 +219,16 @@ def _s36(q) -> str:
 
 
 def _s37(q) -> str:
-    t, k = page(
+    t,k = page(
         q,
-        r"A\ tank\ is\ filled\ and\ drained\.\ The\ amount\ of\ water\ \\\(W\(t\)\\\)\ is\ continuous\.\ The\ table\ gives\ some\ readings\.",
+        r"A\ submarine\ dives\ and\ rises\.\ Its\ depth\ \\\(D\(t\)\\\),\ in\ meters,\ is\ continuous\.\ The\ table\ gives\ some\ readings\.",
         r"(TABLE .*)",
-        r"Must\ there\ be\ a\ time\ when\ the\ tank\ held\ (.+?)\ liters\?",
+        r"Must\ there\ be\ a\ time\ when\ the\ submarine\ was\ (.+?)\ meters\ deep\?",
     )
-    return answer(
-        q,
-        q and options_where(q, lambda o: False)
-        if False
-        else (
-            r"Yes, since \(W\) is continuous and 50 lies between two of the readings."
-            if int(k) == 50
-            and any(
-                (a - int(k)) * (b - int(k)) < 0
-                for a, b in zip(
-                    row(t, "W(t) (liters)").values(), list(row(t, "W(t) (liters)").values())[1:]
-                )
-            )
-            else "unknown"
-        ),
-    )
+    values = list(row(t, "D(t) (meters)").values())
+    need(int(k) == 50)
+    need(any((a - int(k)) * (b - int(k)) < 0 for a, b in zip(values, values[1:])))
+    return answer(q, r"Yes, since \(D\) is continuous and 50 lies between two of the readings.")
 
 
 def _s38(q) -> str:
@@ -294,20 +274,35 @@ def _s39(q) -> str:
     )
 
 
-CHECKS = {
-    "s15": _s15,
-    "s18": _s18,
-    "s19": _s19,
-    "s22": _s22,
-    "s23": _s23,
-    "s27": _s27,
-    "s31": _s31,
-    "s32": _s32,
-    "s33": _s33,
-    "s34": _s34,
-    "s35": _s35,
-    "s36": _s36,
-    "s37": _s37,
-    "s38": _s38,
-    "s39": _s39,
-}
+def _s21(q) -> str:
+    g,v = page(
+        q,
+        r"The\ graph\ of\ \\\(f\\\)\ is\ shown\.",
+        r"FIGURE (.*)",
+        r"On\ which\ interval\ can\ the\ Intermediate\ Value\ Theorem\ be\ used\ to\ show\ that\ \\\(f\(x\)\ =\ (.+?)\\\)\ for\ some\ \\\(x\\\)\?",
+    )
+    pieces = graphs(g, True)["f"]
+    jumps = [p[2] for p, r in zip(pieces, pieces[1:]) if p[3] != r[1]]
+    
+    def good(t: str) -> bool:
+        a, b = (int(end) for end in t.strip("[]").split(","))
+        low, high = sorted((graph_value(pieces, a), graph_value(pieces, b)))
+        return not any(a <= jump < b for jump in jumps) and low < int(v) < high
+    
+    return answer(q, options_where(q, good))
+
+
+def _s28(q) -> str:
+    t, = page(
+        q,
+        r"\\\(f\\\)\ is\ continuous\ on\ \\\(\[0,\ 4\]\\\)\.\ The\ table\ gives\ some\ values\.",
+        r"(TABLE .*)",
+        r"Must\ there\ be\ a\ number\ \\\(c\\\)\ in\ \\\(\[0,\ 4\]\\\)\ with\ \\\(f\(c\)\\\)\ equal\ to\ the\ mean\ of\ the\ five\ values\ in\ the\ table\?",
+    )
+    values = list(row(t, "f(x)").values())
+    mean = Fraction(sum(values), len(values))
+    need(min(values) < mean < max(values))
+    return answer(q, r"Yes, since the mean lies between two of the values and \(f\) is continuous.")
+
+
+CHECKS = {"s15": _s15, "s18": _s18, "s19": _s19, "s21": _s21, "s22": _s22, "s23": _s23, "s27": _s27, "s28": _s28, "s31": _s31, "s32": _s32, "s33": _s33, "s34": _s34, "s35": _s35, "s36": _s36, "s37": _s37, "s38": _s38, "s39": _s39}

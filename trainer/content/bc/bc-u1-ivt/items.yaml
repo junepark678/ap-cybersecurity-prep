@@ -420,7 +420,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: The function \(f\) is continuous on \([1, 4]\), with \(f(1) = 1\) and \(f(4) = 4\). Which statement could also be true?
+      text: \(f\) is continuous on \([0, 5]\), with \(f(0) = -2\) and \(f(5) = 6\). Which further fact makes certain that \(f(x) = 0\) has exactly one solution in \((0, 5)\)?
     answer:
       kind: choice
       order: shuffle
@@ -429,29 +429,31 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: \(f(x) = 10\) for some \(x\) in \((1, 4)\).
-        feedback: The theorem says nothing against values outside the end values.
+          text: \(f\) is increasing on \([0, 5]\).
+        feedback: An increasing function takes no value twice, and the theorem gives at least one solution.
       - id: b
         correct: false
+        trap: more-than-promised
         content:
         - type: paragraph
-          text: \(f(x) = 2\) for no \(x\) in \((1, 4)\).
-        feedback: 2 lies between the end values, so it must be taken.
+          text: \(f(0)\) and \(f(5)\) have opposite signs.
+        feedback: This is already given. It gives at least one solution, not exactly one.
       - id: c
         correct: false
+        trap: more-than-promised
         content:
         - type: paragraph
-          text: \(f(x) = 3\) for no \(x\) in \((1, 4)\).
-        feedback: 3 lies between the end values, so it must be taken.
+          text: \(f\) is differentiable on \((0, 5)\).
+        feedback: A differentiable function may rise, fall and rise again across 0.
       - id: d
         correct: false
         content:
         - type: paragraph
-          text: \(f(x) = 2.5\) for no \(x\) in \((1, 4)\).
-        feedback: 2.5 lies between the end values.
+          text: \(f(x) < 6\) for every \(x\) with \(0 \le x < 5\).
+        feedback: This keeps the values below 6 but lets \(f\) cross 0 several times.
     explanation:
     - type: paragraph
-      text: The theorem promises the values in between. It does not forbid others.
+      text: The theorem gives at least one solution. If \(f\) is increasing, two different inputs cannot both give 0, so there is exactly one.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -489,8 +491,8 @@ items:
         correct: false
         content:
         - type: paragraph
-          text: \(p'(x) = 5x^{4} - 1\) is positive on \([1, 2]\).
-        feedback: A rising function need not reach 0.
+          text: \(p(x) = x^{5} - x - 1\) is a polynomial, so it is continuous on \([1, 2]\), and \(p'(x) = 5x^{4} - 1\) is positive there, so \(p\) is increasing.
+        feedback: A rising function need not reach 0. The signs of \(p(1)\) and \(p(2)\) are missing.
       - id: d
         correct: true
         content:
@@ -667,52 +669,63 @@ items:
       kind: blind
   - id: bc-u1-ivt-s21
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous on \([a, b]\) and \(f(a) < N < f(b)\). Which is the conclusion of the Intermediate Value Theorem?
+      text: The graph of \(f\) is shown.
+    - type: figure
+      src: figures/jump-interval.svg
+      sha256: 478e7ea4e976ae7111e9fe8bcd46de23a9adbfa0e795295bcf3f7a7a0c100587
+      alt: Graph of f.
+      long_description: 'The graph of f is made of straight segments: from (0, 1) to (3, 1), closed at its left end and closed at its right end; from (3, 3) to (5, 5), open at its left end and closed at its right end; from (5, 5) to (7, 0), closed at its left end and closed at its right end.'
+      caption: The graph of f.
+    - type: paragraph
+      text: On which interval can the Intermediate Value Theorem be used to show that \(f(x) = 2\) for some \(x\)?
     answer:
       kind: choice
       order: shuffle
       options:
       - id: a
         correct: false
+        trap: skipped-continuity
         content:
         - type: paragraph
-          text: There is a \(c\) in \((a, b)\) with \(f'(c) = N\).
-        feedback: That concerns slopes, and needs a derivative.
+          text: \([1, 4]\)
+        feedback: 2 lies between \(f(1) = 1\) and \(f(4) = 4\), but \(f\) jumps at \(x = 3\), so the theorem does not apply.
       - id: b
         correct: false
+        trap: outside-range
         content:
         - type: paragraph
-          text: There is a \(c\) in \((a, b)\) where \(f\) is greatest.
-        feedback: That is about extreme values.
+          text: \([0, 3]\)
+        feedback: \(f\) is continuous there, but \(f(0) = f(3) = 1\), and 2 is not between them.
       - id: c
         correct: false
-        trap: more-than-promised
+        trap: outside-range
         content:
         - type: paragraph
-          text: There is exactly one \(c\) in \((a, b)\) with \(f(c) = N\).
-        feedback: There may be several.
+          text: \([4, 5]\)
+        feedback: \(f\) is continuous there, but its end values 4 and 5 are both above 2.
       - id: d
         correct: true
         content:
         - type: paragraph
-          text: There is a \(c\) in \((a, b)\) with \(f(c) = N\).
-        feedback: A point where the function equals the value.
+          text: \([4, 7]\)
+        feedback: \(f\) is continuous there, with \(f(4) = 4\) and \(f(7) = 0\).
     explanation:
     - type: paragraph
-      text: The theorem gives at least one point with the value.
+      text: The theorem needs \(f\) continuous on the whole interval and 2 between the end values. On \([4, 7]\) both hold.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: blind
+      kind: machine
+      hook: bc._q622_u1_ivt:s21
   - id: bc-u1-ivt-s22
     rev: 1
     difficulty: medium
@@ -1016,7 +1029,24 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: \(f\) is continuous on \((0, 1)\), is close to \(-5\) near 0 and close to 5 near 1, but nothing is said about \(f(0)\) and \(f(1)\). Why can the theorem not be used on \([0, 1]\) as it stands?
+      text: \(f\) is continuous on \([0, 4]\). The table gives some values.
+    - type: table
+      columns:
+      - \(x\)
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      rows:
+      - - \(f(x)\)
+        - '5'
+        - '12'
+        - '2'
+        - '11'
+        - '6'
+    - type: paragraph
+      text: Must there be a number \(c\) in \([0, 4]\) with \(f(c)\) equal to the mean of the five values in the table?
     answer:
       kind: choice
       order: shuffle
@@ -1025,35 +1055,37 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: It needs continuity on the closed interval, ends included.
-        feedback: Nothing is known at the ends themselves.
+          text: Yes, since the mean lies between two of the values and \(f\) is continuous.
+        feedback: The mean is 7.2, which lies between 2 and 12.
       - id: b
         correct: false
         content:
         - type: paragraph
-          text: It needs a derivative, which is not given.
-        feedback: No derivative is needed.
+          text: Yes, since the mean of the values is taken at the middle input, \(c = 2\).
+        feedback: \(f(2) = 2\), while the mean is 7.2.
       - id: c
-        correct: false
-        content:
-        - type: paragraph
-          text: It needs \(f(0) = -f(1)\).
-        feedback: Any two end values will do.
-      - id: d
         correct: false
         trap: more-than-promised
         content:
         - type: paragraph
-          text: It needs \(f\) to be increasing.
-        feedback: It need not be.
+          text: No, since the mean of the values is not one of the five values in the table.
+        feedback: The theorem gives inputs between the table entries too.
+      - id: d
+        correct: false
+        trap: outside-range
+        content:
+        - type: paragraph
+          text: No, since the mean of the values is not between \(f(0) = 5\) and \(f(4) = 6\).
+        feedback: Any two inputs can serve as the ends, for example 1 and 2.
     explanation:
     - type: paragraph
-      text: A closed inner interval near the ends would still do, but not \([0, 1]\).
+      text: The mean is \(\frac{36}{5} = 7.2\). A mean is never below the least value nor above the greatest one, and here \(2 < 7.2 < 12\), so the theorem applies between those inputs.
     origin:
       kind: authored
       author: sonnet-5.6
     check:
-      kind: blind
+      kind: machine
+      hook: bc._q622_u1_ivt:s28
   - id: bc-u1-ivt-s29
     rev: 1
     difficulty: medium
@@ -1188,7 +1220,7 @@ items:
         - '4'
         - '-4'
     - type: paragraph
-      text: At the least, at how many values of \(x\) is \(f(x)\) equal to \(2\) or to the opposite of \(2\)?
+      text: At the least, at how many values of \(x\) is \(|f(x)| = 2\)?
     answer:
       kind: numeric
       accept:
@@ -1439,7 +1471,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: A tank is filled and drained. The amount of water \(W(t)\) is continuous. The table gives some readings.
+      text: A submarine dives and rises. Its depth \(D(t)\), in meters, is continuous. The table gives some readings.
     - type: table
       columns:
       - \(t\) (minutes)
@@ -1448,29 +1480,30 @@ items:
       - '9'
       - '15'
       rows:
-      - - \(W(t)\) (liters)
+      - - \(D(t)\) (meters)
         - '20'
         - '65'
         - '38'
         - '44'
     - type: paragraph
-      text: Must there be a time when the tank held 50 liters?
+      text: Must there be a time when the submarine was 50 meters deep?
     answer:
       kind: choice
       order: shuffle
       options:
       - id: a
         correct: false
+        trap: more-than-promised
         content:
         - type: paragraph
-          text: No, since no reading is 50 liters.
+          text: No, since no reading is 50 meters.
         feedback: The theorem gives times between readings.
       - id: b
         correct: false
         trap: outside-range
         content:
         - type: paragraph
-          text: No, since 50 is not between \(W(0) = 20\) and \(W(15) = 44\).
+          text: No, since 50 is not between \(D(0) = 20\) and \(D(15) = 44\).
         feedback: Any two readings can serve as ends.
       - id: c
         correct: false
@@ -1483,11 +1516,11 @@ items:
         correct: true
         content:
         - type: paragraph
-          text: Yes, since \(W\) is continuous and 50 lies between two of the readings.
-        feedback: \(W(0) = 20 < 50 < 65 = W(4)\).
+          text: Yes, since \(D\) is continuous and 50 lies between two of the readings.
+        feedback: \(D(0) = 20 < 50 < 65 = D(4)\).
     explanation:
     - type: paragraph
-      text: Use the theorem on \([0, 4]\).
+      text: Between the first two readings the depth goes from 20 to 65 meters. A continuous depth passes 50 on the way.
     origin:
       kind: authored
       author: sonnet-5.6
@@ -1594,8 +1627,8 @@ items:
       hook: bc._q622_u1_ivt:s39
   - id: bc-u1-ivt-s40
     rev: 1
-    difficulty: hard
-    est_seconds: 100
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
