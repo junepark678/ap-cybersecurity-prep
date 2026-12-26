@@ -112,7 +112,7 @@ PARTS = {
         r"of fence in all."
     ),
 }
-PEN_LIMIT = "The side of the pen along the wall may be {} {} meters long."
+PEN_LIMIT = "The side of the pen along the wall must be {} {} meters long."
 PEN_ALONG = "What length of the side along the wall, in meters, gives the greatest area?"
 PEN_ACROSS = "What length of each fence that meets the wall, in meters, gives the greatest area?"
 BOX_LIMIT = "The side of each square must be {} {} cm."
@@ -800,10 +800,11 @@ def _h_pen(rng: Random) -> Draft:
     if wanted != "along" and key in (fence, limit):
         raise Reject("a key that is printed")
     where = (
-        rf"That length is not allowed. \(A\) {_shut(bound)} on all the allowed lengths, so the "
-        rf"greatest area is at \(s = {limit}\)."
+        rf"Its derivative is 0 only at \(s = {best}\), and that length is not allowed. \(A\) "
+        rf"{_shut(bound)} on all the allowed lengths, so the greatest area is at \(s = {limit}\)."
         if end
-        else "That length is allowed, and \\(A\\) rises before it and falls after it."
+        else rf"Its derivative is 0 only at \(s = {best}\). That length is allowed, and \(A\) "
+        "rises before it and falls after it."
     )
     return number(
         [PARTS[extra].format(fence), PEN_LIMIT.format(bound, limit), question],
