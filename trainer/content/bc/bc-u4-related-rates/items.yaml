@@ -240,7 +240,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Water runs into a tank at \(6\) cubic meters per minute. The table gives the area \(A(h)\) of the water surface, in square meters, at depth \(h\) meters.
+      text: Water runs into a basin at \(6\) cubic meters per minute. The table gives the area \(A(h)\) of the water surface, in square meters, at depth \(h\) meters.
     - type: table
       columns:
       - \(h\)
