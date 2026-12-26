@@ -4,7 +4,7 @@ import type { NativeError } from '../native/types';
 import { fakeDeviceHost, fakePrivateStore, fakeSyncFolder } from '../trainer/fakes';
 import type { Line, TrainerIndex } from '../trainer/types';
 import { arrivedFrom } from '../screens/trainer';
-import { openBackend, packsArrival } from './trainer-host';
+import { holdScreen, IDLE_MS, openBackend, packsArrival } from './trainer-host';
 import { appVersion } from './version';
 
 const loader = (index: () => Promise<TrainerIndex>): TrainerPackLoader => ({ index, pack: () => Promise.reject(new Error('unused')) });
@@ -163,5 +163,44 @@ describe('the wait for a dropped pack', () => {
     expect(found).toBeUndefined();
     await vi.advanceTimersByTimeAsync(1);
     expect(found).toBe(false);
+  });
+});
+
+describe('the screen', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  const open = (hidden = false) => {
+    const page = Object.assign(new EventTarget(), { hidden });
+    const said: boolean[] = [];
+    const see = (shown: boolean) => { page.hidden = !shown; page.dispatchEvent(new Event('visibilitychange')); };
+    const release = holdScreen(on => said.push(on), page as unknown as Document);
+    return { page, said, see, release };
+  };
+
+  it('stays on while the page is used, goes back to the system after a while without a touch, and is held again by the next', () => {
+    const { page, said } = open();
+    vi.advanceTimersByTime(IDLE_MS - 1);
+    page.dispatchEvent(new Event('scroll'));
+    vi.advanceTimersByTime(IDLE_MS - 1);
+    expect(said).toEqual([true]);
+    vi.advanceTimersByTime(1);
+    expect(said).toEqual([true, false]);
+    page.dispatchEvent(new Event('pointerdown'));
+    page.dispatchEvent(new Event('keydown'));
+    expect(said).toEqual([true, false, true]);
+  });
+
+  it('is not held for a page out of sight, and is let go when the page is left', () => {
+    const { said, see, release, page } = open(true);
+    vi.advanceTimersByTime(IDLE_MS);
+    expect(said).toEqual([]);
+    see(true);
+    see(false);
+    see(true);
+    release();
+    page.dispatchEvent(new Event('pointerdown'));
+    expect(said).toEqual([true, false, true, false]);
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
