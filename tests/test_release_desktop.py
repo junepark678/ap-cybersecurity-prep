@@ -309,6 +309,7 @@ def test_populated_catalogue_and_launch_evidence(desktop: Path):
         ({"sat-rw"}, None),
         (None, "trainer/packs/bc-u3-chain.js"),
         ({"sat-rw"}, "trainer/packs/sat-rw-s-01.js"),
+        (None, "licences/texts.js"),
         (set(), None),
     ],
 )
@@ -323,6 +324,7 @@ def test_embedded_trainer_bank_has_whole_programs(desktop: Path, programs, lacki
         if programs is None or skill["program"] in programs
     }
     names |= {"trainer/index.js", "trainer/figures/cy-3-4/network.svg"}
+    names |= {"licences/index.js", "licences/texts.js"}
     for name in names - {lacking}:
         data["embeddedAssets"][name] = digest(name.encode())
     write(path, data)
@@ -330,7 +332,7 @@ def test_embedded_trainer_bank_has_whole_programs(desktop: Path, programs, lacki
     write_embedding(folder, expected, data["embeddedAssets"])
     checksums(folder)
     if lacking or programs == set():
-        with pytest.raises(ValueError, match="Trainer bank"):
+        with pytest.raises(ValueError, match="Trainer bank|complete catalogue inventory"):
             desktop_files(desktop, COMMIT)
     else:
         assert desktop_files(desktop, COMMIT)

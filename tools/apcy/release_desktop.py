@@ -122,10 +122,11 @@ def _signature(path: Path) -> None:
 
 def _trainer_assets(assets) -> set:
     """The Trainer's embedded files (#526): none, or the index, figures and every pack of
-    each program that has any."""
+    each program that has any, and the two scripts of its Licences page (#606)."""
     names = {name for name in assets if name.startswith("trainer/")}
     if not names:
         return names
+    licences = {"licences/index.js", "licences/texts.js"}
     programs: dict[str, set[str]] = {}
     for skill in load_json(_SKILLS)["skills"]:
         programs.setdefault(skill["program"], set()).add(f"trainer/packs/{skill['id']}.js")
@@ -136,7 +137,7 @@ def _trainer_assets(assets) -> set:
         bool(held) and packs <= names and all(re.fullmatch(figure, name) for name in names - packs),
         "incomplete or unexpected Trainer bank",
     )
-    return names
+    return names | licences
 
 
 def _summary(root: Path, commit: str) -> dict:
