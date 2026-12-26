@@ -47,24 +47,28 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: Which rule comes first for \(y = x^{2} \sin x\)?
+    text: Which rewriting of \(y = \frac{e^{x}}{x^{4}}\) lets the product rule take the place of the quotient rule?
   - type: paragraph
-    text: 1. The chain rule.
+    text: 1. \(e^{x} - x^{-4}\)
   - type: paragraph
-    text: 2. The product rule.
+    text: 2. \(e^{x} \cdot x^{-4}\)
   - type: paragraph
-    text: 3. The quotient rule.
+    text: 3. \((e^{x} x^{4})^{-1}\)
   - type: paragraph
-    text: 4. The power rule alone.
+    text: 4. \(e^{x - 4}\)
   steps:
   - do:
     - type: paragraph
-      text: The outermost operation is a product.
-    why: Find the last step of evaluating.
+      text: A division by \(x^{4}\) is a multiplication by \(x^{-4}\).
+    why: A negative power moves the bottom up.
   - do:
     - type: paragraph
-      text: So differentiate as \(u v\). So the second choice.
-    why: Then each factor on its own.
+      text: So \(y = e^{x} \cdot x^{-4}\), the second choice.
+    why: Now the product rule applies.
+  - do:
+    - type: paragraph
+      text: \(e^{x} - x^{-4}\) subtracts instead of multiplying, \((e^{x} x^{4})^{-1}\) puts \(e^{x}\) below as well, and \(e^{x - 4}\) treats \(x^{4}\) as a power of \(e\).
+    why: Only the sign of the exponent of \(x\) changes.
   answer:
   - type: paragraph
     text: The second choice.
@@ -89,6 +93,10 @@ more:
     - type: paragraph
       text: The derivative is 1. So the third choice.
     why: A short route has fewer slips.
+  - do:
+    - type: paragraph
+      text: Differentiating top and bottom apart is not a rule, the chain rule finds no inner function, and the quotient rule works but is not the only way.
+    why: Simplifying first is quicker.
   answer:
   - type: paragraph
     text: The third choice.
@@ -113,6 +121,10 @@ more:
     - type: paragraph
       text: So the derivative is \(\frac{3}{x}\). So the fourth choice.
     why: Constant multiple.
+  - do:
+    - type: paragraph
+      text: \(\frac{1}{x^{3}}\) drops the inner derivative \(3x^{2}\), \(\frac{3}{x^{3}}\) keeps only the 3 of it, and \(\ln(3x^{2})\) differentiates inside the logarithm.
+    why: All of the inner function is differentiated.
   answer:
   - type: paragraph
     text: The fourth choice.
@@ -137,6 +149,10 @@ more:
     - type: paragraph
       text: The derivative is \(2x\). So the first choice.
     why: Power rule.
+  - do:
+    - type: paragraph
+      text: \(e^{\ln(x^{2})}\) is the function itself, \(\frac{2}{x}\) is the derivative of the exponent, and \(e^{\frac{2}{x}}\) differentiates inside the exponent.
+    why: Simplify before differentiating.
   answer:
   - type: paragraph
     text: The first choice.

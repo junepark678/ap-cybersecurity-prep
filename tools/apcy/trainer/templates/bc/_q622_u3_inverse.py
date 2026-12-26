@@ -5,7 +5,9 @@
 
 from __future__ import annotations
 
-from apcy.trainer.templates.bc._q622 import Fraction, answer, frac, need, page, points
+import re
+
+from apcy.trainer.templates.bc._q622 import Fraction, answer, frac, need, page, points, row
 
 
 def _s08(q) -> str:
@@ -61,12 +63,15 @@ def _s14(q) -> str:
 
 
 def _s15(q) -> str:
-    a, b, c, e = page(
+    t,a = page(
         q,
-        r"\\\(f\\\)\ is\ increasing\ with\ inverse\ \\\(g\\\),\ \\\(f\((.+?)\)\ =\ (.+?)\\\)\ and\ \\\(f'\(1\)\ =\ (.+?)\\\)\.\ What\ is\ the\ derivative\ of\ \\\(g\(x\^\{2\}\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
+        r"The\ function\ \\\(f\\\)\ is\ increasing\ and\ differentiable,\ and\ \\\(g\\\)\ is\ its\ inverse\.\ The\ table\ gives\ values\ of\ \\\(f\\\)\ and\ \\\(f'\\\)\.",
+        r"(TABLE .*)",
+        r"What\ is\ the\ derivative\ of\ \\\(g\(g\(x\)\)\\\)\ at\ \\\(x\ =\ (.+?)\\\)\?",
     )
-    need(int(a) == 1)
-    return answer(q, frac(Fraction(2 * int(e), int(c))) if int(e) ** 2 == int(b) else "no")
+    slope, value = row(t, "f'(x)"), row(t, "f(x)")
+    back = {out: at for at, out in value.items()}
+    return answer(q, str(Fraction(1, slope[back[back[int(a)]]] * slope[back[int(a)]])))
 
 
 CHECKS = {"s08": _s08, "s12": _s12, "s13": _s13, "s14": _s14, "s15": _s15}

@@ -47,48 +47,56 @@ more:
 - level: easy
   prompt:
   - type: paragraph
-    text: What is \(\frac{d}{dx}(y^{5})\) when \(y\) is a function of \(x\)?
+    text: \(y\) is a function of \(x\) with \(y^{3} + y = x\). Which is true of \(\frac{dy}{dx}\)?
   - type: paragraph
-    text: 1. \(5y^{4}\)
+    text: 1. It is negative at every point.
   - type: paragraph
-    text: 2. \(5x^{4}\)
+    text: 2. It is \(0\) at some point.
   - type: paragraph
-    text: 3. \(y^{5} \frac{dy}{dx}\)
+    text: 3. Its sign depends on \(x\).
   - type: paragraph
-    text: 4. \(5y^{4} \frac{dy}{dx}\)
+    text: 4. It is positive at every point.
   steps:
   - do:
     - type: paragraph
-      text: The outer function is the fifth power.
-    why: Think of \(y\) as the inner function.
+      text: 'Differentiate: \(3y^{2} \frac{dy}{dx} + \frac{dy}{dx} = 1\).'
+    why: Each term in \(y\) carries \(\frac{dy}{dx}\).
   - do:
     - type: paragraph
-      text: Multiply by the derivative of \(y\). So the fourth choice.
-    why: The chain rule.
+      text: 'So \(\frac{dy}{dx} = \frac{1}{3y^{2} + 1}\), which is positive for every \(y\): the fourth choice.'
+    why: A square is never negative.
+  - do:
+    - type: paragraph
+      text: It is never negative or 0, because the top is 1 and the bottom is at least 1, and \(x\) does not turn the sign.
+    why: Read the sign from the formula.
   answer:
   - type: paragraph
     text: The fourth choice.
 - level: medium
   prompt:
   - type: paragraph
-    text: \(xy = 12\). What is \(\frac{dy}{dx}\) at \((3, 4)\)?
+    text: \(x + y^{2} = 10\). What is \(\frac{dx}{dy}\) at \((1, 3)\)?
   - type: paragraph
-    text: 1. \(-\frac{4}{3}\)
+    text: 1. \(-6\)
   - type: paragraph
-    text: 2. \(-\frac{3}{4}\)
+    text: 2. \(-\frac{1}{6}\)
   - type: paragraph
-    text: 3. \(\frac{4}{3}\)
+    text: 3. \(6\)
   - type: paragraph
-    text: 4. 12
+    text: 4. \(-3\)
   steps:
   - do:
     - type: paragraph
-      text: \(y + x y' = 0\).
-    why: Use the product rule.
+      text: 'Here \(x\) is the function of \(y\): \(\frac{dx}{dy} + 2y = 0\).'
+    why: Differentiate with respect to \(y\).
   - do:
     - type: paragraph
-      text: \(y' = -\frac{y}{x} = -\frac{4}{3}\). So the first choice.
-    why: Put in the point.
+      text: So \(\frac{dx}{dy} = -2y = -6\) at \(y = 3\), the first choice.
+    why: Use the \(y\) of the point.
+  - do:
+    - type: paragraph
+      text: \(-\frac{1}{6}\) is \(\frac{dy}{dx}\), \(6\) loses the sign, and \(-3\) drops the 2.
+    why: Check which letter is differentiated.
   answer:
   - type: paragraph
     text: The first choice.
@@ -113,30 +121,38 @@ more:
     - type: paragraph
       text: 'Set it to \(-\frac{1}{4}\): \(x = y\). So the second choice.'
     why: Solve for the relation.
+  - do:
+    - type: paragraph
+      text: \(x = 4y\) sets the slope to \(-1\), and \(y = x + 1\) and \(y = 4x\) do not turn \(-\frac{x}{4y}\) into \(-\frac{1}{4}\).
+    why: Each wrong choice is a different relation between the letters.
   answer:
   - type: paragraph
     text: The second choice.
 - level: hard
   prompt:
   - type: paragraph
-    text: The curve \(y^{2} = x^{3}\) at \((4, -8)\) has which slope?
+    text: The line tangent to \(x^{2} + y^{2} = 25\) at \((3, 4)\) meets the \(x\)-axis at which \(x\)?
   - type: paragraph
-    text: 1. 3
+    text: 1. \(3\)
   - type: paragraph
-    text: 2. \(-6\)
+    text: 2. \(\frac{25}{4}\)
   - type: paragraph
-    text: 3. \(-3\)
+    text: 3. \(\frac{25}{3}\)
   - type: paragraph
-    text: 4. \(-\frac{1}{3}\)
+    text: 4. \(0\)
   steps:
   - do:
     - type: paragraph
-      text: \(2y y' = 3x^{2}\).
-    why: Differentiate both sides.
+      text: \(2x + 2y y' = 0\) gives \(y' = -\frac{3}{4}\) at \((3, 4)\).
+    why: Find the slope first.
   - do:
     - type: paragraph
-      text: \(y' = \frac{48}{-16} = -3\). So the third choice.
-    why: Keep the sign of \(y\).
+      text: The line is \(y - 4 = -\frac{3}{4}(x - 3)\). With \(y = 0\), \(x = \frac{25}{3}\), the third choice.
+    why: Then set \(y\) to 0.
+  - do:
+    - type: paragraph
+      text: \(3\) is the \(x\) of the point, \(\frac{25}{4}\) is where the line meets the \(y\)-axis, and \(0\) is the centre of the circle.
+    why: Set \(y = 0\), not \(x = 0\).
   answer:
   - type: paragraph
     text: The third choice.

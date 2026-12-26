@@ -215,28 +215,57 @@ items:
       kind: blind
   - id: bc-u3-inverse-trig-s07
     rev: 1
-    difficulty: easy
-    est_seconds: 45
+    difficulty: medium
+    est_seconds: 75
     tags:
       lo: []
       code: null
     passage: null
     stem:
     - type: paragraph
-      text: Let \(f(x) = \arcsin(x - 2)\). What is \(f'(2)\)?
+      text: The graph of \(f\) is shown, and \(f\) is one of \(\arcsin x\), \(\arccos x\) and \(\arctan x\).
+    - type: figure
+      src: figures/falling-arc.svg
+      sha256: d75a1a9ab9c72cd530c9854a450c7146aee6ee44edc914311e92f2ccd522ec73
+      alt: Graph of f.
+      long_description: The graph of f falls from (−1, 3.14) through (0, 1.57) to (1, 0). It is steep near both ends and least steep at x = 0.
+      caption: The graph of f.
+    - type: paragraph
+      text: Which is \(f'(x)\)?
     answer:
-      kind: numeric
-      accept:
-      - '1'
-      tolerance: null
-      entry: plain
-      unit: null
-      near:
-      - value: '0'
-        feedback: \(\arcsin 0 = 0\) is the value, not the slope.
+      kind: choice
+      order: shuffle
+      options:
+      - id: a
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: \(\frac{1}{\sqrt{1 - x^{2}}}\)
+        feedback: This is the derivative of \(\arcsin x\), which rises. The drawn graph falls.
+      - id: b
+        correct: true
+        content:
+        - type: paragraph
+          text: \(-\frac{1}{\sqrt{1 - x^{2}}}\)
+        feedback: The graph lives on \(-1 \le x \le 1\) and falls, so \(f\) is \(\arccos x\).
+      - id: c
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: \(-\frac{1}{1 + x^{2}}\)
+        feedback: \(\arctan x\) is defined for every \(x\), and its graph does not end at \(x = \pm 1\).
+      - id: d
+        correct: false
+        trap: wrong-rule
+        content:
+        - type: paragraph
+          text: \(\frac{1}{1 + x^{2}}\)
+        feedback: This is the derivative of \(\arctan x\), which rises on the whole line.
     explanation:
     - type: paragraph
-      text: \(f'(x) = \frac{1}{\sqrt{1 - (x - 2)^{2}}}\).
+      text: The graph ends at \(x = -1\) and \(x = 1\) and falls from \(\pi\) to \(0\), so \(f(x) = \arccos x\) and \(f'(x) = -\frac{1}{\sqrt{1 - x^{2}}}\).
     origin:
       kind: authored
       author: sonnet-5.6
@@ -358,40 +387,48 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: Which is the derivative of \(\arctan(e^{x})\)?
+      text: Three curves, A, B and C, are shown.
+    - type: figure
+      src: figures/three-curves.svg
+      sha256: 30b97942ff2cdc1510c2de11a40ca0a97682ed1773f509352cb11b6314606f4a
+      alt: Three curves A, B and C.
+      long_description: Three curves are drawn for x from −3 to 3. Curve A has height 1 at x = 0, 0.71 at x = 1 and 0.32 at x = 3. Curve B has height 1 at x = 0, 0.5 at x = 1 and 0.1 at x = 3. Curve C, dashed, has height 0 at x = 0, 0.5 at x = 1 and 0.9 at x = 3.
+      caption: The curves A, B and C.
+    - type: paragraph
+      text: Which curve is the graph of the derivative of \(\arctan x\)?
     answer:
       kind: choice
       order: shuffle
       options:
       - id: a
         correct: false
-        trap: no-inner-derivative
+        trap: half-squared
         content:
         - type: paragraph
-          text: \(\frac{1}{1 + e^{2x}}\)
-        feedback: The inner derivative is missing.
+          text: Curve A
+        feedback: Curve A is at about 0.71 at \(x = 1\). It is \(\frac{1}{\sqrt{1 + x^{2}}}\).
       - id: b
         correct: true
         content:
         - type: paragraph
-          text: \(\frac{e^{x}}{1 + e^{2x}}\)
-        feedback: \(\frac{1}{1 + u^{2}} u'\) with \(u = e^{x}\).
+          text: Curve B
+        feedback: \(\frac{1}{1 + x^{2}}\) is 1 at 0 and \(\frac{1}{2}\) at 1.
       - id: c
         correct: false
-        trap: half-squared
         content:
         - type: paragraph
-          text: \(\frac{1}{1 + e^{x^{2}}}\)
-        feedback: The inner derivative is missing, and \((e^{x})^{2} = e^{2x}\).
+          text: Curve C
+        feedback: Curve C is 0 at \(x = 0\), but \(\arctan x\) is steepest there.
       - id: d
         correct: false
+        trap: wrong-rule
         content:
         - type: paragraph
-          text: \(\frac{1}{1 + x^{2}}\)
-        feedback: This is the slope of \(\arctan\) taken at \(x\), not at \(u = e^{x}\).
+          text: None of the three
+        feedback: \(\frac{1}{1 + x^{2}}\) is Curve B.
     explanation:
     - type: paragraph
-      text: Outer rule times inner derivative.
+      text: The derivative of \(\arctan x\) is \(\frac{1}{1 + x^{2}}\), which is 1 at \(x = 0\) and \(\frac{1}{2}\) at \(x = 1\). Only curve B does both.
     origin:
       kind: authored
       author: sonnet-5.6
