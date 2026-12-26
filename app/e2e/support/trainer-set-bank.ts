@@ -13,7 +13,7 @@ const base = { rev: 1, difficulty: 'medium', est_seconds: 60, tags: { lo: [], co
 const ITEMS = [
   {
     ...base, id: 'x-fxset-001', skill: 'sat-rw-i-01', passage: PASSAGE.map(text => ({ type: 'paragraph', text })),
-    stem: [{ type: 'paragraph', text: 'Which choice best states the main idea of the text?' }],
+    stem: [{ type: 'paragraph', text: 'What is the main idea of the text?' }],
     answer: { kind: 'choice', order: 'shuffle', options: [
       option('a', 'A record kept without a stated purpose came to show a change too slow for its writer to notice.',
         'The first paragraph gives the record and its missing purpose, and the second says what it showed later.'),
