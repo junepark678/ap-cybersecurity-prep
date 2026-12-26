@@ -24,6 +24,15 @@ it('opens on the index of a build with questions, and hands on the way to read a
   expect(backend.pack).toBe(from.pack);
 });
 
+it('opens the log while the index is still read', async () => {
+  let give = (_: TrainerIndex) => {};
+  const values = new Map<string, string>();
+  const opening = openBackend(loader(() => new Promise(done => { give = done; })), null, storage(values));
+  await vi.waitFor(() => expect(values.size).toBeGreaterThan(0));
+  give(holding('bc-u3'));
+  expect((await opening).index).not.toBeNull();
+});
+
 it.each(['missing', 'broken'] as const)('has no questions where the index is %s', async code => {
   expect((await openBackend(fault(code), null, storage())).index).toBeNull();
 });

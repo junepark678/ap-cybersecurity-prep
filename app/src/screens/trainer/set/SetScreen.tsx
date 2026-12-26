@@ -44,11 +44,17 @@ const titleOf = (index: TrainerIndex, { plan, n }: Running): string => plan.mode
 
 /** The running set (#532): one question at a time with its feedback. */
 export function SetScreen({ sets, index, pack, onFlag, onEnd, onLeave, intercept, onTrap, corner }: SetScreenProps) {
-  const view = useSetView(sets);
+  const now = useSetView(sets);
+  // The last question stays until the end of the set is written, so that the page of the end reads the log once and not twice.
+  const last = useRef(now);
+  if (now.phase !== 'ended' || now.saved !== 'saving') last.current = now;
+  const view = last.current;
   // A new index means new or changed packs, so what was loaded before them is not asked again.
   const items = useMemo(() => createItems(index, pack), [index]);
   useSetClock(sets, corner === undefined ? true : null);
   const guard = useLeaveGuard(view.phase === 'checked' ? view.saved : 'saved', intercept, onLeave);
+  // While the learner reads the feedback.
+  useEffect(() => items.ahead(sets.ahead()), [view, items]);
   const ended = view.phase === 'ended' ? view.plan.set : null;
   // Before the next paint, so that no empty page shows between the last question and the end.
   useLayoutEffect(() => { if (ended) onEnd(ended); }, [ended]);
