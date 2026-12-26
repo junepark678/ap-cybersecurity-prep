@@ -31,7 +31,7 @@ async function start() {
   const clock = () => NOW;
   const random = (bytes: number) => [...crypto.getRandomValues(new Uint8Array(bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
   const append = store.append.bind(store);
-  store.append = async (...given) => { if (window.progress?.failWrites) throw nativeFailure('no-space'); return append(...given); };
+  store.append = async (...given) => { if (window.progress?.failWrites) throw nativeFailure('no-space'); await window.progress?.slowWrites; return append(...given); };
   const log = await openEventLog(store, clock, random, async () => ({ name: 'Test device', platform: 'web', app: '0.1.0', tz: 'UTC' }));
   if (answers) await log.importLines(syntheticLog(index, { answers, days: Number(params.get('days') ?? 365), items: packs.flatMap(pack => pack.items) }));
   const programs = params.get('programs');

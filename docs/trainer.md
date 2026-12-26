@@ -74,7 +74,8 @@ If you already use the Trainer on your other device, do not answer yet. Go to
 The other pages:
 
 - **Start**: the next set, and its length from 2 to 20 minutes.
-- **Skills**: every skill with its strength and when it is due.
+- **Skills**: every skill with its strength and when it is due. **Choose
+  skills** opens the grid described below.
 - **Sheets**: the key idea, a worked example and common traps of a skill. Some
   hold more: open **More worked examples** below the quick checks. A focus
   session reads a sheet and then asks questions, for 15 to 45 minutes.
@@ -83,6 +84,26 @@ The other pages:
 
 **Placement**, on the first page or in **Settings**, asks a few questions from
 every unit to see where to begin. It has no time limit.
+
+### Choose what to practise
+
+Without a choice, the Trainer picks from all the skills of your programs. To
+practise only some of them:
+
+1. Open **Skills** and press **Choose skills**. Every skill is a tile with its
+   strength: **Shaky**, **Building**, **Solid** or **New**.
+2. Tap the tiles you want. **All** beside a unit or a program takes all of it.
+   **Find a skill** searches the names of skills and units. The buttons below it
+   show one program at a time, and a number on one says how many of its skills
+   you have chosen. Neither changes your choice.
+3. Press **Practise 3 skills**, or Enter on a tile if you use a keyboard. The
+   number is that of your choice.
+
+With several skills, the questions change between them and leave none out. The
+same skill comes three times in a row only when the others have no question left.
+
+Your choice stays when you leave the page or close the app. Your other device
+has it once you have started a set with it. **All skills** ends it.
 
 ## Share progress between the two
 
