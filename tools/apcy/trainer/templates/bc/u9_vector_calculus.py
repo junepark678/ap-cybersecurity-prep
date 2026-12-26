@@ -126,7 +126,8 @@ def _function(rng: Random) -> tuple:
         }
     else:
         f = [(k, r"\ln t")]
-        first, second = [(k, r"\frac{1}{t}")], [(-k, r"\frac{1}{t^{2}}")]
+        over_t, over_square = rf"\frac{{{k}}}{{t}}", rf"\frac{{{k}}}{{t^{{2}}}}"
+        first, second = [(1, over_t)], [(-1, over_square)]
         slips = {
             1: [
                 ([(1, r"\frac{1}{t}")], rf"the factor {k} is missing", None),
@@ -135,7 +136,7 @@ def _function(rng: Random) -> tuple:
             ],
             2: [
                 (first, *short),
-                ([(k, r"\frac{1}{t^{2}}")], "the sign is wrong", None),
+                ([(1, over_square)], "the sign is wrong", None),
                 ([(-1, r"\frac{1}{t^{2}}")], rf"the factor {k} is missing", None),
             ],
         }
@@ -207,7 +208,7 @@ def _velocity(rng: Random) -> tuple:
     if kind == "reciprocal":
         under = r"\ln\left(t + 1\right)"
         wrong = [([(1, under)], Fraction(0))]
-        return [(k, r"\frac{1}{t + 1}")], [(k, under)], Fraction(0), wrong
+        return [(1, rf"\frac{{{k}}}{{t + 1}}")], [(k, under)], Fraction(0), wrong
     wrong = [([(k, exp)], Fraction(k)), ([(1, exp)], Fraction(1))]
     return [(1, exp)], [(Fraction(1, k), exp)], Fraction(1, k), wrong
 
