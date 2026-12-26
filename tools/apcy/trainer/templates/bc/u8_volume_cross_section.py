@@ -117,6 +117,11 @@ PAIRS = {
 }
 
 
+def _times_unit(key: Fraction, unit: str) -> str:
+    """The value as printed: ``k`` alone, or ``k`` times pi or a root, without a coefficient 1."""
+    return mathwrite.term(key, unit) if unit else mathwrite.number(key)
+
+
 def _four_shapes(rng: Random, base: tuple) -> Draft:
     """``base`` is (name, statement, side and end across x, side and end across y)."""
     name, statement, *slicing = base
@@ -342,8 +347,8 @@ def _m_between(rng: Random) -> Draft:
         work(
             rf"Across the \({axis}\)-axis the side of a section is \(s = {side}\), for "
             rf"\({axis}\) from 0 to {end}.",
-            rf"{front}\int_{{0}}^{{{end}}} \left({side}\right)^{{2}}\,d{axis} = "
-            rf"{mathwrite.number(key)}{unit}",
+            rf"{front}{unit}\int_{{0}}^{{{end}}} \left({side}\right)^{{2}}\,d{axis} = "
+            rf"{_times_unit(key, unit)}",
         ),
         identity=f"between {kind} {shape} {axis}",
         places=True,
@@ -452,7 +457,7 @@ def _h_across(rng: Random) -> Draft:
         slips,
         work(
             rf"Across the \(y\)-axis the side is \(x = {side}\), for \(y\) from 0 to {c}.",
-            rf"{front}{unit}\int_{{0}}^{{{c}}} {inside}\,dy = {mathwrite.number(key)}{unit}",
+            rf"{front}{unit}\int_{{0}}^{{{c}}} {inside}\,dy = {_times_unit(key, unit)}",
         ),
         identity=f"across {curve} {shape}",
         places=True,
