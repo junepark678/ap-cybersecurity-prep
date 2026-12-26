@@ -1677,53 +1677,54 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-1-1-s39
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags:
     lo: [1.1.C]
     code: 1.D
   passage:
-  - {type: paragraph, text: 'A cinema rates each account after a scam call. Likelihood is High if the
-      caller now has all that the sign-in asks for, otherwise Low. Impact is High if the account moves
-      money, otherwise Low. A texted code works for the account it was sent for.'}
+  - {type: paragraph, text: 'After a week of scam calls, a dance school writes down the risk to each
+      account. Likelihood is High if the callers were given everything that the sign-in asks for,
+      otherwise Low. Impact is High if the account can move money or shows other people’s details,
+      otherwise Low. Each rating is written as likelihood, then impact.'}
   - type: table
-    columns: [Account, Sign-in asks, Money]
+    columns: [Account, Sign-in asks, Callers got, Rating]
     rows:
-    - [Refunds, 'password, code', 'yes']
-    - [Schedule, 'password, code', 'no']
-  - {type: paragraph, text: 'A worker told the caller the password both accounts share, then read out
-      a code just texted for the schedule.'}
+    - ['Payroll: bank details of staff', 'password, code', password, 'Low, High']
+    - ['Timetable: class times', password, password, 'High, Low']
+    - ['Refunds: sends money', code, code, 'Low, High']
+    - ['Pupils: home addresses', password, password, 'High, High']
   stem:
-  - {type: paragraph, text: 'How is the refunds account rated?'}
+  - {type: paragraph, text: 'Which account is rated wrongly?'}
   answer:
     kind: choice
-    order: shuffle
+    order: fixed
     options:
     - id: a
       correct: false
+      trap: password-only
       content:
-      - {type: paragraph, text: 'High likelihood, high impact'}
-      feedback: The code that was read out was for the schedule, so the refunds sign-in is still short
-        of one.
+      - {type: paragraph, text: Payroll}
+      feedback: A code is still missing, so Low is right, and the bank details make impact High.
     - id: b
-      correct: true
-      content:
-      - {type: paragraph, text: 'Low likelihood, high impact'}
-      feedback: A code is still missing for refunds, and the account moves money.
-    - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'High likelihood, low impact'}
-      feedback: 'This is the schedule’s rating: its sign-in is complete and it moves no money.'
+      - {type: paragraph, text: Timetable}
+      feedback: The password is all it asks, and class times move no money and show nobody’s details.
+    - id: c
+      correct: true
+      content:
+      - {type: paragraph, text: Refunds}
+      feedback: A code is all it asks, and the callers were given one, so likelihood is High.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'Low likelihood, low impact'}
-      feedback: Likelihood is right, but the refunds account moves money.
+      - {type: paragraph, text: Pupils}
+      feedback: The password opens it, and home addresses are other people’s details.
   explanation:
-  - {type: paragraph, text: 'The caller holds the shared password, but the only code given opens the schedule.
-      Refunds still lacks its code, so likelihood is Low. The account moves money, so impact is High.'}
+  - {type: paragraph, text: 'Read each row against both rules. Refunds asks for a code alone, so the
+      code that was given away is everything it asks for. Its likelihood is High, not Low.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_1_1:s39'}
 - id: cy-1-1-s40

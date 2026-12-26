@@ -523,19 +523,17 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s13
-  rev: 1
+  rev: 2
   difficulty: easy
   est_seconds: 40
   tags:
     lo: [2.4.A]
     code: 3.A
   passage:
-  - type: excerpt
-    title: 'Security desk note'
-    body:
-    - {type: paragraph, text: 'Phone call from a brewer: a stranger in coveralls is trying the server closet. No alarm has sounded and nobody was watching a screen.'}
+  - {type: paragraph, text: 'A bakery has motion sensors, cameras, door contacts and card readers. Each
+      writes its own lines in the night record.'}
   stem:
-  - {type: paragraph, text: 'Which detection method noticed the stranger?'}
+  - {type: paragraph, text: 'Which line could have come from a motion sensor alone?'}
   answer:
     kind: choice
     order: shuffle
@@ -543,25 +541,27 @@ items:
     - id: a
       correct: true
       content:
-      - {type: paragraph, text: 'An employee who works there'}
-      feedback: 'Staff who know a space are often the first to notice someone out of place.'
+      - {type: paragraph, text: 'Something moved in the storeroom at 02:14'}
+      feedback: A motion sensor reports that there was movement, and where and when.
     - id: b
       correct: false
+      trap: more-than-shown
       content:
-      - {type: paragraph, text: 'A security guard on patrol'}
-      feedback: 'Security learned of it from the brewer’s call.'
+      - {type: paragraph, text: 'A man in a gray jacket was in the storeroom'}
+      feedback: A sensor does not see who or what moved. That takes a picture.
     - id: c
       correct: false
       content:
-      - {type: paragraph, text: 'A camera watched live'}
-      feedback: 'Nobody was watching a screen.'
+      - {type: paragraph, text: 'Badge 31 opened the storeroom at 02:14'}
+      feedback: A badge number comes from a card reader.
     - id: d
       correct: false
       content:
-      - {type: paragraph, text: 'A motion sensor'}
-      feedback: 'No alarm sounded.'
+      - {type: paragraph, text: 'The storeroom door stood open for 40 seconds'}
+      feedback: A door contact reports whether a door is open. A motion sensor does not.
   explanation:
-  - {type: paragraph, text: 'Employees, guards, cameras and motion sensors are the four detection methods.'}
+  - {type: paragraph, text: 'A motion sensor tells that something moved. It does not tell who it was or
+      how they got in.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s14
@@ -1853,22 +1853,28 @@ items:
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: blind}
 - id: cy-2-4-s44
-  rev: 1
+  rev: 2
   difficulty: hard
   est_seconds: 90
   tags:
     lo: [2.4.C]
     code: 3.D
   passage:
-  - {type: paragraph, text: 'A review rule: flag an opening that lasts more than twice the door’s usual time. The dock door usually takes 12 seconds and the office door 4.'}
+  - {type: paragraph, text: 'A records room has one door, and staff are to read a badge both going in
+      and going out. A motion sensor in the room writes into the same record.'}
   - type: log
     rows:
-    - {n: 1, text: '09:00 dock door open 20s'}
-    - {n: 2, text: '09:25 office door open 7s'}
-    - {n: 3, text: '09:50 dock door open 23s'}
-    - {n: 4, text: '10:15 office door open 9s'}
+    - {n: 1, text: '18:00  in      badge 4'}
+    - {n: 2, text: '18:02  motion'}
+    - {n: 3, text: '18:05  in      badge 9'}
+    - {n: 4, text: '18:20  out     badge 4'}
+    - {n: 5, text: '18:21  motion'}
+    - {n: 6, text: '18:40  out     badge 9'}
+    - {n: 7, text: '18:52  motion'}
+    - {n: 8, text: '19:00  in      badge 4'}
+    - {n: 9, text: '19:01  motion'}
   stem:
-  - {type: paragraph, text: 'Which row does the rule flag?'}
+  - {type: paragraph, text: 'Which motion line do the badge reads leave unexplained?'}
   answer:
     kind: choice
     order: fixed
@@ -1876,26 +1882,26 @@ items:
     - id: a
       correct: false
       content:
-      - {type: paragraph, text: 'Row 1'}
-      feedback: 'Twice the dock door’s 12 seconds is 24, and 20 is under it.'
+      - {type: paragraph, text: Row 2}
+      feedback: Badge 4 went in two minutes earlier and had not gone out.
     - id: b
       correct: false
       content:
-      - {type: paragraph, text: 'Row 2'}
-      feedback: '7 seconds is under the office door’s limit of 8.'
+      - {type: paragraph, text: Row 5}
+      feedback: Badge 4 had gone out, but badge 9 was still inside.
     - id: c
-      correct: false
-      content:
-      - {type: paragraph, text: 'Row 3'}
-      feedback: 'It is the longest opening, but 23 seconds is under the dock door’s limit of 24.'
-      trap: more-than-shown
-    - id: d
       correct: true
       content:
-      - {type: paragraph, text: 'Row 4'}
-      feedback: 'Twice the office door’s 4 seconds is 8, and 9 is over it.'
+      - {type: paragraph, text: Row 7}
+      feedback: Both badges had gone out by then, so by the reads the room was empty.
+    - id: d
+      correct: false
+      content:
+      - {type: paragraph, text: Row 9}
+      feedback: Badge 4 had gone in again a minute earlier.
   explanation:
-  - {type: paragraph, text: 'Long is measured against what is usual for that door. The opening flagged here is far shorter than the longest one that passes.'}
+  - {type: paragraph, text: 'Keep count of who is inside after each read. Movement while the count is
+      zero means somebody is there without a read, or something else set off the sensor.'}
   origin: {kind: authored, author: sonnet-5.6}
   check: {kind: machine, hook: 'cy._topic_2_4:s44'}
 - id: cy-2-4-s45

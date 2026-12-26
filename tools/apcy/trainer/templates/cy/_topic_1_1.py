@@ -124,19 +124,17 @@ def _s30(q) -> str:
 
 
 def _s39(q) -> str:
+    """The one account whose written rating is not the one the two rules give."""
     (table,) = [block for block in q.passage if block["type"] == "table"]
-    rows = {row[0]: row[1:] for row in table["rows"]}
-    asked = re.search(r"the (\w+) account", plain_text(q.stem))[1]
-    needs, money = rows[asked.capitalize()]
-    told = _text(q).rsplit("A worker", 1)[1]
-    given = set()
-    if "password both accounts share" in told:
-        given.add("password")
-    if re.search(r"code just texted for the (\w+)", told)[1] == asked:
-        given.add("code")
-    likelihood = "High" if set(needs.split(", ")) <= given else "Low"
-    impact = "High" if money == "yes" else "Low"
-    return _option(q, rf"^{likelihood} likelihood, {impact.lower()} impact")
+    wrong = []
+    for account, asks, got, rating in table["rows"]:
+        name, holds = account.split(": ")
+        likelihood = "High" if set(asks.split(", ")) <= set(got.split(", ")) else "Low"
+        impact = "High" if re.search(r"money|bank|addresses", holds) else "Low"
+        if rating != f"{likelihood}, {impact}":
+            wrong.append(name)
+    (name,) = wrong
+    return _option(q, rf"^{name}$")
 
 
 def _s41(q) -> str:
