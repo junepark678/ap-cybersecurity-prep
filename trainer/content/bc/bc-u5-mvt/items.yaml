@@ -1104,7 +1104,7 @@ items:
     stem:
     - type: paragraph
       text: |-
-        A function \(f\) is defined on \([0, 4]\), and no \(c\) in \((0, 4)\) has \(f'(c) = \frac{f(4) - f(0)}{4}\). What must be true?
+        A function \(f\) is defined on \([0, 4]\), and no \(c\) in \((0, 4)\) has \(f'(c) = \frac{f(4) - f(0)}{4}\). Which of these must be true?
     answer:
       kind: choice
       order: shuffle
@@ -1154,7 +1154,7 @@ items:
     passage: null
     stem:
     - type: paragraph
-      text: For which of these functions is \(c = \frac{a + b}{2}\) a number given by the Mean Value Theorem on every interval \([a, b]\) with \(0 < a < b\)?
+      text: For which one of these functions is \(c = \frac{a + b}{2}\) a number given by the Mean Value Theorem on every interval \([a, b]\) with \(0 < a < b\)?
     answer:
       kind: choice
       order: shuffle
@@ -1249,7 +1249,7 @@ items:
     stem:
     - type: paragraph
       text: |-
-        Rolle's theorem applies to a function \(f\) on \([0, 4]\). To which of these must it also apply on \([0, 4]\)?
+        Rolle's theorem applies to a function \(f\) on \([0, 4]\). To which of these functions must it also apply on \([0, 4]\)?
     answer:
       kind: choice
       order: shuffle
@@ -1374,7 +1374,7 @@ items:
       long_description: Both graphs run from (0, 0) to (10, 10). The graph of P lies above the graph of Q between the ends. P bends downward and Q bends upward.
       caption: Position (vertical) against time for runners P (solid) and Q (dashed).
     - type: paragraph
-      text: The graph shows the positions of two runners on a straight track, who start together at time 0 and finish together at time 10. Which must be true?
+      text: The graph shows the positions of two runners on a straight track, who start together at time 0 and finish together at time 10. Which statement must be true?
     answer:
       kind: choice
       order: shuffle
