@@ -385,3 +385,31 @@ reviews:
   agrees: true
   note: 'level: medium; at θ=0 the point is (3,0), slope is −3.'
   ruling: null
+- item: bc-u9-polar-derivative-s14
+  rev: 1
+  hash: 34dde78b40befc060ee00982b84ba9d58cc980eb9f18e9ea1e022eafdf7858c7
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'Medium: x'' = f''(θ)cosθ − f(θ)sinθ is negative while y'' can have either sign; no second choice
+    is defensible from the page wording.'
+  ruling: null
+- item: bc-u9-polar-derivative-s07
+  rev: 1
+  hash: 2295594394faa6a1211404cdf2a24afece9cc75211c561aaa87617df64bc1c51
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; no second option is defensible. dy/dθ = f′(θ)sinθ + f(θ)cosθ, so at π it is −f(π).
+  ruling: null
+- item: bc-u9-polar-derivative-s11
+  rev: 1
+  hash: e70c4cac6f143e73e661d788551d34cd1dc792a27b326da9b3bd62ca61ad788e
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; at r=0 the f terms vanish from dx/dθ and dy/dθ, leaving their ratio f′sinθ₀/(f′cosθ₀)=tanθ₀.'
+  ruling: null

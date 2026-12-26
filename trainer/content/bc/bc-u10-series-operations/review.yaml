@@ -167,3 +167,33 @@ reviews:
   agrees: true
   note: 'level: medium; divide each exponential term by x, giving powers x^(2n-1) with alternating signs.'
   ruling: null
+- item: bc-u10-series-operations-s08
+  rev: 1
+  hash: 9433be5439a3d3575b38217b10078f5c2f82a8e6f585a8543ced00cdc1327a8a
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; no second option is defensible. The linear terms cancel, leaving x²/2 as the first nonzero
+    term.
+  ruling: null
+- item: bc-u10-series-operations-s09
+  rev: 1
+  hash: d81c15bb41982c7c047a8773c75d79754e998a28e8070067a422f17d03810a02
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; no second option is defensible. Substituting u=−x³ gives 1/(1−u)=1/(1+x³), with |u|<1 exactly
+    when |x|<1.
+  ruling: null
+- item: bc-u10-series-operations-s14
+  rev: 1
+  hash: 39628a65b387610c152b46f5990d064fe11133517419f7dbc842e241a0e09fe4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; twice differentiating the n≥1 terms shifts x^(2n)/(2n)! to x^(2n-2)/(2n-2)!, reproducing
+    the original series.'
+  ruling: null

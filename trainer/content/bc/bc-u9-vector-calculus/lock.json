@@ -19,6 +19,46 @@
   "bc-u9-vector-calculus-s05": {
    "hash": "7d8ab85dc5f291f1389bd6fe0d0e7df20071d6937b55fcef9edbdfba8474ce45",
    "rev": 1
+  },
+  "bc-u9-vector-calculus-s06": {
+   "hash": "cb7ad4cd1e9d298b654ee5c449b043b80f77410e4e4a8dcdc3b9b89e981b136e",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s07": {
+   "hash": "82e3cdd8c0185dff3de3ca73b111d6a0cb3180e1700e2a382d7aa5b8d4e9c9cc",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s08": {
+   "hash": "cb522afa5b097fd358dec589af113e04f82cc6c27f5db3b44acea405734aad65",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s09": {
+   "hash": "417ab9d65347d5139f6acdc73112fecda55db64c1574a43f01541f925be8602f",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s10": {
+   "hash": "6f53aa7ed9c488f31701fbac79b1c2f18bd6d49c87f83087dd7077df4fa9a392",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s11": {
+   "hash": "dd29ecd7f36b644bc6eadac7bc6a2b294c8dfadd861ce79b14f0a677ca61db42",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s12": {
+   "hash": "8a2fe9a7cb039e1bc1fa6530ab2e6575ca12b1aee1b35b73d5dbaced776cd405",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s13": {
+   "hash": "b4a2d7af13024d8e7370578c4dc5a50e02bbec9aca571ce2908c7b7e649dfde8",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s14": {
+   "hash": "7fc39f2b481756b3a816c428dc23f54d631c96e4dddf317101043620a7fbd85a",
+   "rev": 1
+  },
+  "bc-u9-vector-calculus-s15": {
+   "hash": "91d49c44386b4e9bab8e425ca3aa40588cefcce645d9eb61df4e013f69f0e060",
+   "rev": 1
   }
  },
  "schema_version": 1,

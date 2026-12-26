@@ -19,6 +19,46 @@
   "bc-u9-parametric-derivative-s05": {
    "hash": "b365299ba58db5888bc8f75a4af0a048d47c944361447857dea219e968aad4d5",
    "rev": 1
+  },
+  "bc-u9-parametric-derivative-s06": {
+   "hash": "35bad906794272d057e519be859f6e5927e8c1b0aa130b971a405b855f6bca5a",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s07": {
+   "hash": "39c8c28195692993a881c2a8a63de792fe26e8f6b2c58808894e7dd22fecad87",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s08": {
+   "hash": "68bf23dad5b3dd3a5e5b12b9bf06f47030a8138d596f8680c7aef9e11519b801",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s09": {
+   "hash": "5983777a695f4c0f262559cbb0fbf537bd4bfdfdcbda380672a74241faf8c8f3",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s10": {
+   "hash": "c5b3898c1d96260acbeb6d1bc76fd8fa42d64a836944a4810e2f99e1b9c74759",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s11": {
+   "hash": "309ca485c4ead8a51d2de770f7b7fe8ad907da5177909c7f8f6904ddffdd8711",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s12": {
+   "hash": "f3ec6b9fa14ebe072f22ae6e94577ed5e797717a31c31f7e970aaa78e7f7fa06",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s13": {
+   "hash": "498bc5a2a9e3d87dd6efbddf5ba6f52e23e98b7e6567bc0a41befd2a58bc08e6",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s14": {
+   "hash": "ab15e5e61dea8980c5a2e5374ccb7e69523d49e81d0fcfcd4296393a281c64b4",
+   "rev": 1
+  },
+  "bc-u9-parametric-derivative-s15": {
+   "hash": "4e62a3eed1192e14d21220d77f61cd630a13a6d471928ccc93e04914fd1d304c",
+   "rev": 1
   }
  },
  "schema_version": 1,

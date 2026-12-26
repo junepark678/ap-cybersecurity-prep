@@ -53,3 +53,100 @@ traps:
     right: 'If the terms do not go to 0, the series diverges. If they do, another test decides.'
 checks: [bc-u10-absolute-conditional-s07, bc-u10-absolute-conditional-s02]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which describes \(\sum \dfrac{(-1)^{n}}{n^{3}}\)?'
+  - 'type': 'paragraph'
+    'text': '1. It diverges.'
+  - 'type': 'paragraph'
+    'text': '2. It converges conditionally.'
+  - 'type': 'paragraph'
+    'text': '3. It converges absolutely.'
+  - 'type': 'paragraph'
+    'text': '4. It does neither, since the signs alternate.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The sizes \(\dfrac{1}{n^{3}}\) have a sum (\(p = 3\)).'
+    'why': 'Test the sizes first.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'So it converges absolutely: choice 3.'
+    'why': 'Choice 1 and choice 4 deny a convergence that the sizes give at once, and choice 2 reads the alternating signs as making it conditional.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which of these series diverges?'
+  - 'type': 'paragraph'
+    'text': '1. \(\sum \dfrac{(-1)^{n}}{n}\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\sum \dfrac{(-1)^{n}n}{n+1}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sum \dfrac{(-1)^{n}}{n^{2}}\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\sum \dfrac{(-1)^{n}}{2^{n}}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The terms of a convergent series go to 0.'
+    'why': 'The cheapest test first.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{n}{n+1} \to 1\), so the second diverges: choice 2.'
+    'why': 'Choice 1, choice 3 and choice 4 have sizes that decrease to 0, so each of them converges.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For which \(x\) does \(\sum \dfrac{x^{n}}{n}\) converge conditionally?'
+  - 'type': 'paragraph'
+    'text': '1. \(x = 1\)'
+  - 'type': 'paragraph'
+    'text': '2. \(x = \dfrac{1}{2}\)'
+  - 'type': 'paragraph'
+    'text': '3. \(x = 2\)'
+  - 'type': 'paragraph'
+    'text': '4. \(x = -1\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'At \(x = -1\) the series is the alternating harmonic series, and at \(x = 1\) the harmonic.'
+    'why': 'Put the value into the series.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Only at \(x = -1\) does it converge while the sizes have no sum: choice 4.'
+    'why': 'Choice 1 is the harmonic series, which diverges. Choice 2 converges absolutely, and choice 3 has terms that grow.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A series has \(\sum |a_{n}| = 5\). What can \(\sum a_{n}\) be?'
+  - 'type': 'paragraph'
+    'text': '1. Any number from \(-5\) to \(5\)'
+  - 'type': 'paragraph'
+    'text': '2. Only \(5\)'
+  - 'type': 'paragraph'
+    'text': '3. Only \(-5\) or \(5\)'
+  - 'type': 'paragraph'
+    'text': '4. It need not converge.'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Absolute convergence gives convergence, and \(\left|\sum a_{n}\right| \le \sum |a_{n}|\).'
+    'why': 'The size of a sum is at most the sum of sizes.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'So the sum lies in \([-5, 5]\): choice 1.'
+    'why': 'Choice 2 and choice 3 leave out that terms of both signs can cancel in part, and choice 4 denies that absolute convergence gives convergence.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'

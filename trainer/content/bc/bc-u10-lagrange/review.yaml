@@ -316,3 +316,33 @@ reviews:
   note: 'level: medium; f^(5)=32 cos(2x) has greatest absolute value 32 on [0,0.2], giving 32(0.2)^5/5!;
     no different least M on this interval.'
   ruling: null
+- item: bc-u10-lagrange-s10
+  rev: 1
+  hash: 2889ab9107250c2f833cbe2c6ad7ec0006feb60db079d3b5dc2e8dc9280c443c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. A zero Lagrange error bound forces f(x)=P₂(x) at each
+    x covered by the stated bound, so f is a polynomial of degree at most 2 there.
+  ruling: null
+- item: bc-u10-lagrange-s09
+  rev: 1
+  hash: 65d59e5b503a6923950df8b6f864797813a8a0b99611b9c47c007e360d10e904
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; the estimate 1.5 with error at most 0.02 confines f(b) to [1.48,1.52], so 1.47 cannot
+    occur.'
+  ruling: null
+- item: bc-u10-lagrange-s14
+  rev: 1
+  hash: 20af4ab4e623011c4250391c6fe97d8c255a89c5e35d64bdb90bd060bbae81bb
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; the degree-3 bound is 40·2^4/4!=80/3 and the degree-2 bound is 6·2^3/3!=8, so
+    the former is larger.'
+  ruling: null

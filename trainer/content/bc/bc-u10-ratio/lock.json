@@ -15,6 +15,50 @@
   "bc-u10-ratio-s04": {
    "hash": "4045876a5fc08da18279aac430ebb69f1ddfdb129e8e9386727a95624907ae86",
    "rev": 1
+  },
+  "bc-u10-ratio-s05": {
+   "hash": "990063523e9f42f5d69994084d3f26bc99677d95a8742da9ee21c4d1d712896f",
+   "rev": 1
+  },
+  "bc-u10-ratio-s06": {
+   "hash": "b82961206628c5d97c6e5344baa3e7c212dc1a9a649010ca0dc0bf31baba389a",
+   "rev": 1
+  },
+  "bc-u10-ratio-s07": {
+   "hash": "094c54e56a0414f7c866827079c96a9299801c18294d8bf2fbcf91bcf3291c50",
+   "rev": 1
+  },
+  "bc-u10-ratio-s08": {
+   "hash": "ff2f974ce1625fb7f83ff3e2de482f3fb75667977fb7fe213eea289cd337ec38",
+   "rev": 1
+  },
+  "bc-u10-ratio-s09": {
+   "hash": "7ea6c5915dd9e323bc1183f456d08c62ad15f3ff75eb9623a9207f818e0baa54",
+   "rev": 1
+  },
+  "bc-u10-ratio-s10": {
+   "hash": "dba7f72e92d39da441f787ce0099ac5da81b1e12e63c036e7a4fa33830cf6cfe",
+   "rev": 1
+  },
+  "bc-u10-ratio-s11": {
+   "hash": "619f00838515b384d42c27c5cbf4f4bd917bb873bee5e667211b2e84c7c4b457",
+   "rev": 1
+  },
+  "bc-u10-ratio-s12": {
+   "hash": "8c4b0f17addbd5a653d29db65e26322a0ea4d588147c5b8837d02511fdd2f65c",
+   "rev": 1
+  },
+  "bc-u10-ratio-s13": {
+   "hash": "1513407fdca46baf0d8c4cc9f428aae41e85f53e8c578ae81104e7e0bf3bc853",
+   "rev": 1
+  },
+  "bc-u10-ratio-s14": {
+   "hash": "822a53af30d995041319b282adee01586820c4f17dd37c14dbf3b7549e9b9f1c",
+   "rev": 1
+  },
+  "bc-u10-ratio-s15": {
+   "hash": "e42f97d83f0a1da4f100e0dd3dc93d9b7f18c3ac551701156a84a3df9a8628d3",
+   "rev": 1
   }
  },
  "schema_version": 1,
@@ -27,8 +71,8 @@
   },
   "t2": {
    "count": 120,
-   "digest": "9978a6f8df42a4c143e5ac4bc281bd01162053d0c5f2e24d16c8bf12849d43f3",
-   "version": 1
+   "digest": "b66785c32b2c181e63ef9f74b61756073a7aef5719f18405904bcb872b2ee148",
+   "version": 2
   }
  }
 }

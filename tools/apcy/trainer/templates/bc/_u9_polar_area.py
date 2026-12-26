@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Callable
 from fractions import Fraction
 
 import mpmath
@@ -183,6 +184,101 @@ def _check_s07(q) -> Fraction:
     return Fraction(area / math.pi).limit_denominator(100)
 
 
+def _swept(r, low: float, high: float) -> float:
+    return _enclosed(_points(r, low, high))
+
+
+def _check_s08(q) -> Fraction:
+    """The region as the two polygons of the arcs that the description lists."""
+    (figure,) = [b for b in q.stem if b["type"] == "figure"]
+    listed = re.fullmatch(
+        r"A graph of r against θ, with θ on the horizontal axis\. r = (\d+) for θ from 0 to π/2, "
+        r"including π/2\. r = (\d+) for θ greater than π/2, up to π\.",
+        figure["long_description"],
+    )
+    first, second = (int(listed[i]) for i in (1, 2))
+    area = _swept(lambda t: first, 0, math.pi / 2) + _swept(lambda t: second, math.pi / 2, math.pi)
+    return Fraction(area / math.pi).limit_denominator(100)
+
+
+def _check_s09(q) -> Fraction:
+    """A circular sector of the printed area, stretched by the printed factor."""
+    said = plain_text(q.stem)
+    area = int(re.search(r"has area \\\((\d+)\\\)", said)[1])
+    factor = int(re.search(r"r = (\d+)f", said)[1])
+    radius = math.sqrt(2 * area / math.pi)
+    return Fraction(_swept(lambda t: factor * radius, 0, math.pi)).limit_denominator(100)
+
+
+def _check_s10(q) -> str:
+    (table,) = [b for b in q.stem if b["type"] == "table"]
+    values = [int(cell) for cell in table["rows"][0][1:]]
+    angles = [float(mathread.read_expr(str(c)[2:-2])()) for c in table["columns"][1:]]
+    total = sum(
+        (b - a) / (2 * math.pi) * math.pi * value**2
+        for a, b, value in zip(angles, angles[1:], values[1:])
+    )
+    return _only(
+        [
+            identifier
+            for identifier, content in q.options.items()
+            if _close(float(mathread.read_expr(content[0]["tex"])()), total)
+        ]
+    )
+
+
+def _check_s11(q) -> Fraction:
+    said = plain_text(q.stem)
+    r = _cosine(re.search(r"the curve \\\(r = (.*?)\\\) and", said)[1])
+    parts = int(re.search(r"A'\\left\(\\dfrac\{\\pi\}\{(\d+)\}", said)[1])
+    at, step = math.pi / parts, 1e-3
+    rate = (_swept(r, at - step, at + step)) / (2 * step)
+    return Fraction(rate).limit_denominator(20)
+
+
+def _check_s13(q) -> str:
+    said = plain_text(q.stem)
+    r = _cosine(re.search(r"the circle \\\(r = (.*?)\\\)", said)[1])
+    ray = math.pi / int(re.search(r"The ray \\\(\\theta = \\dfrac\{\\pi\}\{(\d+)\}", said)[1])
+    if f"and \\(\\theta = \\dfrac{{\\pi}}{{{round(math.pi / ray)}}}\\)?" not in said:
+        raise ValueError("the question names another ray")
+    share = _swept(r, 0, ray) / _swept(r, 0, math.pi)
+    return _only(
+        [
+            identifier
+            for identifier, content in q.options.items()
+            if _close(float(mathread.read_expr(content[0]["tex"])()), share)
+        ]
+    )
+
+
+def _check_s14(q) -> str:
+    """The two turns as polygons from the pole, the outer less the inner."""
+    (figure,) = [b for b in q.stem if b["type"] == "figure"]
+    if "at distance 2π, the second at distance 4π" not in figure["long_description"]:
+        raise ValueError("another spiral")
+    r = lambda t: t  # noqa: E731
+    area = _swept(r, 2 * math.pi, 4 * math.pi) - _swept(r, 0, 2 * math.pi)
+    return _only(
+        [
+            identifier
+            for identifier, content in q.options.items()
+            if abs(float(mathread.read_expr(content[0]["tex"])()) - area) < 0.05
+        ]
+    )
+
+
+def _with_alt(alt: str, check: Callable) -> Callable:
+    """``check``, refused when the figure says another thing to a screen reader."""
+
+    def read(q):
+        if [block["alt"] for block in q.stem if block["type"] == "figure"] != [alt]:
+            raise ValueError("another figure")
+        return check(q)
+
+    return read
+
+
 CHECKS = {
     "s01": when_asked(
         [
@@ -250,4 +346,67 @@ CHECKS = {
         ],
         _check_s07,
     ),
+    "s08": when_asked(
+        [
+            r"The graph shows \\\(r = f\(\\theta\)\\\) with \\\(\\theta\\\) across\. A region is "
+            r"bounded by the polar curve \\\(r = f\(\\theta\)\\\) and the rays \\\(\\theta = "
+            r"0\\\) and \\\(\\theta = \\pi\\\)\.",
+            r"Graph of r = f\(θ\) against θ from 0 to π: .*",
+            r"The area of the region is \\\(k\\pi\\\)\. What is k\?",
+        ],
+        _check_s08,
+    ),
+    "s09": when_asked(
+        [
+            r"The function \\\(f\\\) is continuous and positive\. The region bounded by \\\(r = "
+            r"f\(\\theta\)\\\) and the rays \\\(\\theta = 0\\\) and \\\(\\theta = \\pi\\\) has "
+            r"area \\\(\d+\\\)\.",
+            r"What is the area of the region bounded by \\\(r = \d+f\(\\theta\)\\\) and the same "
+            r"two rays\?",
+        ],
+        _check_s09,
+    ),
+    "s10": when_asked(
+        [
+            r"The table gives values of \\\(r = f\(\\theta\)\\\) for a continuous function "
+            r"\\\(f\\\)\.",
+            r".*",
+            r"Using a right Riemann sum with the three intervals in the table, what is the "
+            r"estimate of the area bounded by \\\(r = f\(\\theta\)\\\) and the rays \\\(\\theta "
+            r"= 0\\\) and \\\(\\theta = \\dfrac\{\\pi\}\{2\}\\\)\?",
+        ],
+        _check_s10,
+    ),
+    "s11": when_asked(
+        [
+            r"For \\\(0 < k < \\dfrac\{\\pi\}\{2\}\\\), let \\\(A\(k\)\\\) be the area of the "
+            r"region bounded by the curve \\\(r = .*\\\) and the rays \\\(\\theta = 0\\\) and "
+            r"\\\(\\theta = k\\\)\.",
+            r"What is \\\(A'\\left\(\\dfrac\{\\pi\}\{\d+\}\\right\)\\\)\?",
+        ],
+        _check_s11,
+    ),
+    "s13": when_asked(
+        [
+            r"A region is bounded by the circle \\\(r = [^=]*\\\)\. The ray \\\(\\theta = "
+            r"\\dfrac\{\\pi\}\{\d+\}\\\) cuts it into two parts\.",
+            r"What fraction of the area of the circle lies between the rays \\\(\\theta = 0\\\) "
+            r"and \\\(\\theta = \\dfrac\{\\pi\}\{\d+\}\\\)\?",
+        ],
+        _check_s13,
+    ),
+    "s14": when_asked(
+        [
+            r"The spiral \\\(r = \\theta\\\) is shown for \\\(0 \\le \\theta \\le 4\\pi\\\)\.",
+            r"Polar graph of the spiral r = θ for θ from 0 to 4π\. The ring between the first "
+            r"turn and the second turn is shaded\.",
+            r"What is the area of the shaded region\?",
+        ],
+        _check_s14,
+    ),
 }
+CHECKS["s08"] = _with_alt(
+    "Graph of r = f(θ) against θ from 0 to π: level at 4 on the first half and level "
+    "at 2 on the second half.",
+    CHECKS["s08"],
+)

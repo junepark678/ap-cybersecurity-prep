@@ -15,6 +15,50 @@
   "bc-u10-series-basics-s04": {
    "hash": "bce025534ab780bbddf6543b0b155e332243e53a4bc32f7a457acfa44594ca75",
    "rev": 1
+  },
+  "bc-u10-series-basics-s05": {
+   "hash": "cd7cfa4ab5e4d3f095064a5024c6f6a7d6cd1ecf6f86bf67db54bcdfbca759ab",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s06": {
+   "hash": "5af3701427614684922384fd5f67ad4b3a76ffc90528ddc532d4982e49a2dc62",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s07": {
+   "hash": "a38cebee55e53d5ad5cca89dba4af66866a1aaf420363e70a36bf2bcd0fa07e1",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s08": {
+   "hash": "a2c7291cfdc88f4e10ba560cbf24f12787787f04ba16d0bdf75f82dff330a90c",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s09": {
+   "hash": "7441b948d7ca7ce643531473fe7a4211b06a80ed1fa12392556e5d97a40417de",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s10": {
+   "hash": "bcff4cedcbfbfd2cb599ba66c3caf8cda8f3c61bfee6effdc64a4fa02d4d8da5",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s11": {
+   "hash": "9ea9b55d70df0483ed03e4b4fa5c55b447f4fa1890dd12aa96c94035c35f7517",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s12": {
+   "hash": "e027cf6687b58f42bcd6673104b0ad3d6ee9969362b642901963a33d1722893e",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s13": {
+   "hash": "59b321ac7887a4d014f5c75795636c9de7f5994a93474afd6cd8818f7edceef7",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s14": {
+   "hash": "47f7b007ad6f6906b5a03b9a22ee14d8d90efa11514b553a22ca953c15c86c76",
+   "rev": 1
+  },
+  "bc-u10-series-basics-s15": {
+   "hash": "f46746d17bd4f0a097fda083b64679ada604bd11ddaed34c1e173390bdecacdd",
+   "rev": 1
   }
  },
  "schema_version": 1,

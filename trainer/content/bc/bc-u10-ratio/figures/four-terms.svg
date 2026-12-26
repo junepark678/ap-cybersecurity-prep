@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" height="330" viewBox="0 0 396 330" role="img" font-family="sans-serif" font-size="14">
+<title>Plot of the first four terms of a series: 16, 8, 4 and 2</title>
+<rect width="396" height="330" fill="#ffffff"/>
+<line x1="50" y1="282" x2="50" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="114" y1="282" x2="114" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="178" y1="282" x2="178" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="242" y1="282" x2="242" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="306" y1="282" x2="306" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="370" y1="282" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="282" x2="370" y2="282" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="254" x2="370" y2="254" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="226" x2="370" y2="226" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="198" x2="370" y2="198" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="170" x2="370" y2="170" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="142" x2="370" y2="142" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="114" x2="370" y2="114" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="86" x2="370" y2="86" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="58" x2="370" y2="58" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="30" x2="370" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="282" x2="370" y2="282" stroke="#111111" stroke-width="1.4"/>
+<line x1="50" y1="282" x2="50" y2="30" stroke="#111111" stroke-width="1.4"/>
+<text x="50" y="300" text-anchor="middle" fill="#111111">0</text>
+<text x="114" y="300" text-anchor="middle" fill="#111111">1</text>
+<text x="178" y="300" text-anchor="middle" fill="#111111">2</text>
+<text x="242" y="300" text-anchor="middle" fill="#111111">3</text>
+<text x="306" y="300" text-anchor="middle" fill="#111111">4</text>
+<text x="370" y="300" text-anchor="middle" fill="#111111">5</text>
+<text x="42" y="287" text-anchor="end" fill="#111111">0</text>
+<text x="42" y="259" text-anchor="end" fill="#111111">2</text>
+<text x="42" y="231" text-anchor="end" fill="#111111">4</text>
+<text x="42" y="203" text-anchor="end" fill="#111111">6</text>
+<text x="42" y="175" text-anchor="end" fill="#111111">8</text>
+<text x="42" y="147" text-anchor="end" fill="#111111">10</text>
+<text x="42" y="119" text-anchor="end" fill="#111111">12</text>
+<text x="42" y="91" text-anchor="end" fill="#111111">14</text>
+<text x="42" y="63" text-anchor="end" fill="#111111">16</text>
+<text x="42" y="35" text-anchor="end" fill="#111111">18</text>
+<text x="210" y="320" text-anchor="middle" fill="#111111" font-style="italic">n</text>
+<text x="20" y="18" text-anchor="start" fill="#111111" font-style="italic">term a_n</text>
+<circle cx="114" cy="58" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="178" cy="170" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="242" cy="226" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<circle cx="306" cy="254" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+</svg>

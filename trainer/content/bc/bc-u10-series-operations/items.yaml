@@ -220,3 +220,376 @@ items:
         text: 'Put \(-x^{2}\) into \(\dfrac{1}{1-u}\): \(1 - x^{2} + x^{4} - \cdots\).'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_series_operations:s07'}
+  - 'id': 'bc-u10-series-operations-s08'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'What is the first nonzero term of the Maclaurin series of \(e^{x} - 1 - \sin x\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\dfrac{x^{2}}{2}'
+        'feedback': 'The terms 1 and x cancel, and sine has no term in x².'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\dfrac{x^{3}}{6}'
+        'feedback': 'This is the cubic term of e^x alone. The x² of e^x comes before it.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'x'
+        'feedback': 'The x of the sine cancels the x of e^x.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\dfrac{x^{3}}{3}'
+        'feedback': 'This is the next nonzero term. The x² of e^x has nothing to cancel it.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(e^{x} - 1 = x + \dfrac{x^{2}}{2} + \dfrac{x^{3}}{6} + \cdots\) and \(\sin x = x - \dfrac{x^{3}}{6} + \cdots\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-series-operations-s09'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The series \(\dfrac{1}{1 + x^{3}} = 1 - x^{3} + x^{6} - \cdots\) holds for \(|x| < 1\).'
+    - 'type': 'paragraph'
+      'text': 'Which gets it from the geometric series \(\dfrac{1}{1 - u} = 1 + u + u^{2} + \cdots\), \(|u| < 1\), with a correct reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Put \(u = -x^{3}\): then \(|u| < 1\) exactly when \(|x| < 1\).'
+        'feedback': 'The identity holds for every u inside the interval, whatever u stands for.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'chain'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Put \(u = x^{3}\): then \(|u| < 1\) exactly when \(|x| < 1\).'
+        'feedback': 'The interval is right, but this gives \(1 + x^{3} + x^{6} + \cdots\), the series of \(\dfrac{1}{1 - x^{3}}\). The bottom here is \(1 + x^{3}\), so \(u\) is \(-x^{3}\).'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Cube each term of the series for \(\dfrac{1}{1 + x}\), since \(x^{3}\) stands where \(x\) stood.'
+        'feedback': 'Cubing the terms also cubes their signs and is not the same as putting in x³.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Put \(u = x^{3}\): then \(\dfrac{1}{1 - u}\) differs from \(\dfrac{1}{1 + x^{3}}\) only by a constant factor.'
+        'feedback': 'The two differ by the factor (1 − x³)/(1 + x³), which changes with x.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1}{1 + x^{3}} = \dfrac{1}{1 - (-x^{3})}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-series-operations-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The functions \(f\) and \(g\) have Maclaurin series with the coefficients below.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      'rows':
+      - - 'coefficient of \(x^{n}\) in \(f\)'
+        - '0'
+        - '0'
+        - '6'
+        - '4'
+      - - 'coefficient of \(x^{n}\) in \(g\)'
+        - '0'
+        - '0'
+        - '2'
+        - '-7'
+    - 'type': 'paragraph'
+      'text': 'What is \(\lim_{x \to 0} \dfrac{f(x)}{g(x)}\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '3'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '-4/7'
+        'feedback': 'This uses the coefficients of x³. Near 0 the lowest powers decide.'
+      - 'value': '0'
+        'feedback': 'The constant terms are both 0, which gives 0/0 and not a limit.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{f(x)}{g(x)} = \dfrac{6 + 4x + \cdots}{2 - 7x + \cdots} \to 3\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_so:s10'
+  - 'id': 'bc-u10-series-operations-s11'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For \(|x| < 1\), \(\sum_{n=0}^{\infty} x^{n} = \dfrac{1}{1 - x}\).'
+    - 'type': 'paragraph'
+      'text': 'What is \(\sum_{n=1}^{\infty} n \left(\dfrac{1}{3}\right)^{n-1}\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '9/4'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '3/2'
+        'feedback': 'This is the sum of the geometric series. Differentiate it to bring down the n.'
+      - 'value': '3/4'
+        'trap': 'power'
+        'feedback': 'The powers in the sum are n − 1, so no further factor 1/3 is needed.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Differentiating gives \(\sum nx^{n-1} = \dfrac{1}{(1 - x)^{2}}\), which is \(\dfrac{9}{4}\) at \(x = \dfrac{1}{3}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_so:s11'
+  - 'id': 'bc-u10-series-operations-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'What is the sum of the series below?'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=1}^{\infty} \frac{1}{n \cdot 2^{n}}'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\ln 2'
+        'feedback': 'Integrating the geometric series gives −ln(1 − x), used at one half.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'power'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '1'
+        'feedback': 'This is the sum without the n below.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\ln \dfrac{3}{2}'
+        'feedback': 'That is ln(1 + x) at one half, whose terms alternate.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\dfrac{1}{2}'
+        'feedback': 'This is only the first term.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\sum \dfrac{x^{n}}{n} = -\ln(1 - x)\), and \(-\ln\dfrac{1}{2} = \ln 2\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_so:s12'
+  - 'id': 'bc-u10-series-operations-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(g(x) = \dfrac{f(x)}{1 - x}\), where \(f(x) = \sum_{n=0}^{\infty} a_{n}x^{n}\).'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '0'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      'rows':
+      - - '\(a_{n}\)'
+        - '2'
+        - '7'
+        - '-3'
+        - '5'
+        - '10'
+    - 'type': 'paragraph'
+      'text': 'What is the coefficient of \(x^{3}\) in the Maclaurin series for \(g\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '11'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '5'
+        'feedback': 'This is the coefficient of f alone. Multiply by 1 + x + x² + x³ + ⋯ and collect x³.'
+      - 'value': '17'
+        'feedback': 'Keep the sign of the negative coefficient.'
+      - 'value': '8'
+        'feedback': 'Dividing by 1 − x multiplies by the geometric series, not by 1 − x.'
+      - 'value': '21'
+        'feedback': 'This adds the whole row. The term with x⁴ cannot give x³, so stop at the coefficient of x³.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(g(x) = f(x)(1 + x + x^{2} + \cdots)\). The terms of \(f\) up to \(x^{3}\) each give one term with \(x^{3}\), so the coefficient is \(2 + 7 - 3 + 5 = 11\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_so:s13'
+  - 'id': 'bc-u10-series-operations-s14'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(y = \sum_{n=0}^{\infty} \dfrac{x^{2n}}{(2n)!}\).'
+    - 'type': 'paragraph'
+      'text': 'Why is \(y'''' = y\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Differentiating twice turns the term with \(x^{2n}\) into \(\dfrac{x^{2n-2}}{(2n-2)!}\), so the same series comes back.'
+        'feedback': 'Each term becomes the term before it, and the constant term drops out.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Differentiating a power series twice leaves its radius of convergence the same, so the function is unchanged.'
+        'feedback': 'The radius is kept, but that says nothing about the sum.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Every term is an even function, and the second derivative of an even function equals the function.'
+        'feedback': 'x² is even, and its second derivative is 2.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The factorials grow so fast that the two derivatives make no difference in the limit.'
+        'feedback': 'Equality holds exactly, term by term.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{d^{2}}{dx^{2}} \dfrac{x^{2n}}{(2n)!} = \dfrac{x^{2n-2}}{(2n-2)!}\) for \(n \ge 1\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-series-operations-s15'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The Maclaurin series of \(\ln(1 + x)\) is \(x - \dfrac{x^{2}}{2} + \dfrac{x^{3}}{3} - \cdots\).'
+    - 'type': 'paragraph'
+      'text': 'What is the coefficient of \(x^{5}\) in the Maclaurin series for \(\ln\left(\dfrac{1 + x}{1 - x}\right)\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '2/5'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '0'
+        'feedback': 'This adds the series of ln(1 + x) and ln(1 − x). The logarithm of a quotient is their difference.'
+      - 'value': '1/5'
+        'feedback': 'Both series give an x⁵ term.'
+      - 'value': '1/25'
+        'feedback': 'The two series are subtracted, not multiplied.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\ln(1 + x) - \ln(1 - x) = 2x + \dfrac{2x^{3}}{3} + \dfrac{2x^{5}}{5} + \cdots\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_so:s15'

@@ -137,3 +137,542 @@ items:
         tex: '\frac{0+3}{0+2} = \frac{3}{2}'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_series_basics:s04'}
+  - 'id': 'bc-u10-series-basics-s05'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table gives the first four terms of a series.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      'rows':
+      - - '\(a_{n}\)'
+        - '3'
+        - '-1'
+        - '2'
+        - '-4'
+    - 'type': 'paragraph'
+      'text': 'Which list gives its first four partial sums?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '3,\; 2,\; 4,\; 0'
+        'feedback': 'Each partial sum adds the next term to the one before.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'partial-as-term'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '3,\; -1,\; 2,\; -4'
+        'feedback': 'These are the terms, not the sums.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'index'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '0,\; 3,\; 2,\; 4'
+        'feedback': 'The first partial sum is the first term, not 0.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '3,\; 4,\; 6,\; 10'
+        'feedback': 'The terms are added with their signs.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(3\), \(3 - 1 = 2\), \(2 + 2 = 4\), \(4 - 4 = 0\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-series-basics-s06'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows partial sums of a series \(\sum a_{n}\), and the plot goes on in the same way.'
+    - 'type': 'figure'
+      'src': 'figures/partial-sums-level.svg'
+      'sha256': '2472799fdc72985a6ace59bb948a1dc1b38457d46597994f23ff0faaaae187c8'
+      'alt': 'Plot of the partial sums of a series for n from 1 to 10, leveling off near 3.'
+      'long_description': 'Partial sums S_n plotted for n = 1 to 10. They rise, fall and rise by smaller and smaller amounts, closing in on the height 3, marked by a dashed line. The plot goes on in the same way.'
+    - 'type': 'paragraph'
+      'text': 'What is \(\lim_{n \to \infty} a_{n}\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '0'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '3'
+        'trap': 'partial-as-term'
+        'feedback': 'This is the sum of the series, the limit of the partial sums.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The terms are the jumps between partial sums, and they go to 0.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_basics:s06'
+  - 'id': 'bc-u10-series-basics-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(a_{n} = \dfrac{n+1}{n}\).'
+    - 'type': 'paragraph'
+      'text': 'Which statement about the sequence \(a_{n}\) and the series \(\sum a_{n}\) is right, with its reason?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The sequence converges to 1, and the series diverges, since its terms do not approach 0.'
+        'feedback': 'A sequence and a series of its terms have different limits.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Both converge to 1, since the terms of the series approach 1.'
+        'feedback': 'Adding terms near 1 forever gives no finite sum.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The series converges to 1, since the sequence of its terms converges to 1, and a series has the same limit as its terms.'
+        'feedback': 'The limit of the terms is not the sum of the series.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'terms-zero'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The series converges, since the sequence of its terms converges.'
+        'feedback': 'Terms must go to 0, and even then a series can diverge.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(a_{n} \to 1 \ne 0\), so the nth term test shows that \(\sum a_{n}\) diverges.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-series-basics-s08'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The terms of a series are \(a_{n} = \dfrac{1}{n(n+1)}\), and \(S_{n}\) is the sum of the first \(n\) terms.'
+    - 'type': 'paragraph'
+      'text': 'What is the least \(n\) with \(S_{n} > 0.9\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '10'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '9'
+        'trap': 'index'
+        'feedback': 'S₉ is exactly 0.9, and the sum must be greater.'
+      - 'value': '3'
+        'trap': 'partial-as-term'
+        'feedback': 'This compares the term with 0.1. Add the terms.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(a_{n} = \dfrac{1}{n} - \dfrac{1}{n+1}\), so \(S_{n} = \dfrac{n}{n+1}\), which exceeds 0.9 first at \(n = 10\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_basics:s08'
+  - 'id': 'bc-u10-series-basics-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The series \(\sum a_{n}\) converges and \(\sum b_{n}\) diverges.'
+    - 'type': 'paragraph'
+      'text': 'What does \(\sum (a_{n} + b_{n})\) do, and why?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges: if it converged, \(\sum b_{n}\), the difference of two convergent series, would converge.'
+        'feedback': 'Subtracting a convergent series keeps convergence.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It may converge, since the divergence of \(b_{n}\) can be cancelled by \(a_{n}\).'
+        'feedback': 'A convergent series cannot cancel a divergence.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since \(\sum a_{n}\) converges and so \(a_{n} \to 0\).'
+        'feedback': 'The terms do approach 0, but that does not show what the sum of the two series does.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'terms-zero'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges when \(b_{n} \to 0\), since the terms of the sum then approach 0.'
+        'feedback': 'Terms that go to 0 do not give a sum.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(b_{n} = (a_{n} + b_{n}) - a_{n}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-series-basics-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A series has \(\sum_{n=1}^{\infty} a_{n} = 13\). The table gives its first two partial sums.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '1'
+      - '2'
+      'rows':
+      - - '\(S_{n}\)'
+        - '4'
+        - '6'
+    - 'type': 'paragraph'
+      'text': 'What is \(\sum_{n=1}^{\infty} 2a_{n+2}\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '14'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '26'
+        'trap': 'index'
+        'feedback': 'This doubles the whole series. The new one starts with a₃.'
+      - 'value': '6'
+        'trap': 'partial-as-term'
+        'feedback': '4 and 6 are partial sums, not terms. The first two terms add up to 6.'
+      - 'value': '18'
+        'trap': 'index'
+        'feedback': 'This leaves out a₁ only. Leave out a₂ too.'
+      - 'value': '7'
+        'feedback': 'Double the remaining sum.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The sum runs through \(a_{3}, a_{4}, \dots\), so it is \(2(13 - S_{2}) = 14\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_basics:s10'
+  - 'id': 'bc-u10-series-basics-s11'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'What is the sum of the series below?'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=2}^{\infty} \ln\left(1 - \frac{1}{n^{2}}\right)'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '-\ln 2'
+        'feedback': 'The partial sums are logarithms that collapse to ln((N+1)/(2N)).'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\ln 4'
+        'feedback': 'This keeps only part of the factors at the start and loses the sign.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\ln 2'
+        'feedback': 'Every term is negative.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'index'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '-\ln 4'
+        'feedback': 'Only part of the factors at the start stays.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(1 - \dfrac{1}{n^{2}} = \dfrac{(n-1)(n+1)}{n \cdot n}\), and the product from 2 to \(N\) is \(\dfrac{N+1}{2N}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_basics:s11'
+  - 'id': 'bc-u10-series-basics-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The partial sums \(S_{n}\) of a series are all between \(-5\) and \(5\).'
+    - 'type': 'paragraph'
+      'text': 'Must the series converge?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: for \(\sum (-1)^{n}\) the partial sums stay between \(-1\) and 0 but have no limit.'
+        'feedback': 'Bounded partial sums need not have a limit.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: a bounded sequence of partial sums has a limit.'
+        'feedback': 'A bounded sequence can swing forever.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'terms-zero'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: bounded partial sums force the terms to approach 0, and so the series converges.'
+        'feedback': 'Neither step holds.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: a series can diverge although its terms approach 0, as \(\sum \dfrac{1}{n}\) does.'
+        'feedback': 'True, but the partial sums of that series are not bounded, so it does not answer this.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'A series converges when its partial sums have a limit.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-series-basics-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table gives values of \(b_{n}\), and \(b_{n}\) approaches 2 as \(n \to \infty\).'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      'rows':
+      - - '\(b_{n}\)'
+        - '7'
+        - '5'
+        - '4'
+        - '3.4'
+    - 'type': 'paragraph'
+      'text': 'What is \(\sum_{n=1}^{\infty} (b_{n} - b_{n+2})\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '8'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '12'
+        'trap': 'index'
+        'feedback': 'This is b₁ + b₂ with no tail. The terms that stay at the far end approach 2 each.'
+      - 'value': '5'
+        'trap': 'index'
+        'feedback': 'Two terms stay at the start, b₁ and b₂.'
+      - 'value': '10'
+        'trap': 'index'
+        'feedback': 'Only one end term is subtracted. Two terms at the far end approach 2 each.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(S_{N} = b_{1} + b_{2} - b_{N+1} - b_{N+2} \to 7 + 5 - 4 = 8\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_basics:s13'
+  - 'id': 'bc-u10-series-basics-s14'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The series \(\sum a_{n}\) converges, and no term is 0.'
+    - 'type': 'paragraph'
+      'text': 'What must \(\sum \dfrac{1}{a_{n}}\) do?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since \(\dfrac{1}{a_{n}}\) grows in size and so does not approach 0.'
+        'feedback': 'a_n goes to 0 in a convergent series.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since it is built from a convergent series.'
+        'feedback': 'Reciprocals of small numbers are large.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It may converge or diverge, depending on the signs of the terms, since alternating signs can give a sum to a series of any terms.'
+        'feedback': 'Signs cannot help when the terms grow in size.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since \(\dfrac{1}{a_{n}}\) is never 0.'
+        'feedback': 'True, but the terms of a convergent series can also be never 0. They must fail to approach 0.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(a_{n} \to 0\) gives \(\left|\dfrac{1}{a_{n}}\right| \to \infty\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-series-basics-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The partial sums with an even number of terms, \(S_{2n}\), approach 4, and \(a_{n} \to 0\).'
+    - 'type': 'paragraph'
+      'text': 'What can be said about \(\sum a_{n}\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges to 4, since \(S_{2n+1} = S_{2n} + a_{2n+1} \to 4\).'
+        'feedback': 'Both kinds of partial sums approach the same number.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Nothing, since the odd partial sums are not given.'
+        'feedback': 'They follow from the even ones and the terms.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges to 2, since the two kinds of partial sums share the total.'
+        'feedback': 'Partial sums are not parts of a total.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since only half of the partial sums have a limit that is known.'
+        'feedback': 'Not knowing is not diverging.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(S_{2n+1} - S_{2n} = a_{2n+1} \to 0\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'

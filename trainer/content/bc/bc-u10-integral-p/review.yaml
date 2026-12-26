@@ -168,3 +168,86 @@ reviews:
   agrees: true
   note: 'level: medium; option C has p-series exponent 9/10<1 and diverges.'
   ruling: null
+- item: bc-u10-integral-p-s06
+  rev: 1
+  hash: 1254f6e6e33c467e544ec57cbfc079c3492dc6378938650c6ecb0a14c3e78351
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; no second option is defensible. The integral test uses f(x)=3/(2x+1)² on [1,∞), matching
+    the term at integer x=n.
+  ruling: null
+- item: bc-u10-integral-p-s07
+  rev: 1
+  hash: 8cb668bc015c1aea30d2b6d038337a6664b4b8564125f71a49b88e39cfdb2007
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The areas over the stated consecutive intervals and all
+    their continuations each equal 1, so the improper integral diverges; by the integral test, the series
+    diverges. The figure description gives the repeated equal-area pattern.
+  ruling: null
+- item: bc-u10-integral-p-s10
+  rev: 1
+  hash: 22f11dcaccfebf7c636b66a738bc16a31d64a07d4a088e3a66dfc19c2e1c065c
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; no second option is defensible. Since f is decreasing, each left-endpoint rectangle lies
+    above the curve, so the left sum is greater than the integral on [1,5]. The figure description states
+    the rectangle heights and intervals.
+  ruling: null
+- item: bc-u10-integral-p-s11
+  rev: 1
+  hash: 58d85d51af320197db3f3d49c7683aa81b750c38245c7c7394e2923d66c66459
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: medium; no second option is defensible. The p-series converges when g(p)>1. From the parabola,
+    this occurs for p<−1 or p>5; at the boundary exponent 1 the series diverges. The figure description
+    supplies the relevant points and symmetry.
+  ruling: null
+- item: bc-u10-integral-p-s08
+  rev: 1
+  hash: 64302c89ac8a8ab67c5ff81b33ed9df9cc3dd0116839bead01f7f752a1237c30
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; integrate 1/(2x+1) to obtain (1/2)ln((2b+1)/3), which has no finite limit; the
+    function meets the test conditions.'
+  ruling: null
+- item: bc-u10-integral-p-s09
+  rev: 1
+  hash: 1ac80f270b0cdb474f51f7ea9a69f47f699c7fb05b7fb9f14a7bd68282513c84
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; for decreasing positive f, 3=integral_1^infinity f is strictly below the sum,
+    and the sum is at most f(1)+3=5; 4.2 fits.'
+  ruling: null
+- item: bc-u10-integral-p-s12
+  rev: 1
+  hash: 781efdd5e59be5247962370512675135a2fa9ed91ab09ff66073937020921b03
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; c^(ln n)=n^(ln c), so convergence requires ln c<-1, or 0<c<1/e.'
+  ruling: null
+- item: bc-u10-integral-p-s14
+  rev: 1
+  hash: 4737b990877c432ea6d315b0efefa3c5416b9413ca1e89fa0cbb77ef93d55e23
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: hard; divergence of the integral forces divergence of sum f(n), and each odd term after
+    the first is at most the preceding even term, so convergence of the even subsequence would force convergence
+    of the full sum, so sum f(2n) diverges.'
+  ruling: null

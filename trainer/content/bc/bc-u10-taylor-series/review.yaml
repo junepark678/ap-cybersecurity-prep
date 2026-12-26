@@ -266,3 +266,42 @@ reviews:
   note: 'level: medium; the sum from n=1 of 4^n/n! is e^4 - 1 after removing the n=0 term; wording is
     clear.'
   ruling: null
+- item: bc-u10-taylor-series-s11
+  rev: 1
+  hash: 66de7fae90e5029e7e47774ddda21dcf4db4279225044ef6a788c53a50441561
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: easy; no second option is defensible. A cubic polynomial's Taylor expansion about 1 terminates
+    after degree 3, and the finite Taylor expansion equals the polynomial everywhere.
+  ruling: null
+- item: bc-u10-taylor-series-s07
+  rev: 1
+  hash: 3601b0eec6b8c761fb84e39fbad33a05372d5f5e21be50180c7e72a7ea34ebf5
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; odd derivatives of cos are signed sin functions and vanish at 0, so all odd-power
+    Taylor coefficients are zero; option D gives this reason.'
+  ruling: null
+- item: bc-u10-taylor-series-s08
+  rev: 1
+  hash: cb7e1c875794d9ec87789fcaa26474b007cfa835f0d406b47c9f0fef2eeeee3d
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: easy; every derivative of e^x equals e^x and hence has value 1 at 0, so its nth coefficient
+    is 1/n!, option D.'
+  ruling: null
+- item: bc-u10-taylor-series-s13
+  rev: 1
+  hash: 8653c8ad41aaaee601dd475476d20f979c47b94dde0d370e65bcbe04e9cb79b4
+  author: sonnet-5.6
+  solver: luna
+  given: a
+  agrees: true
+  note: 'level: medium; writing h=x−π/2 gives sin(x)=cos(h)=1−h²/2!+h⁴/4!−…, matching option B.'
+  ruling: null

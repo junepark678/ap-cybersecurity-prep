@@ -849,8 +849,8 @@ def _which_undecided(rng: Random) -> Draft:
 
 C_INTRO = r"In the series below, \(c\) is a positive constant."
 C_Q = {
-    True: r"For which values of \(c\) does the ratio test show convergence?",
-    False: r"For which values of \(c\) does the ratio test show divergence?",
+    True: r"Which describes all \(c\) for which the ratio test shows convergence?",
+    False: r"Which describes all \(c\) for which the ratio test shows divergence?",
 }
 
 
@@ -1131,16 +1131,16 @@ def _draw_choice(rng: Random, level: str) -> Draft:
 TEMPLATES = [
     Template(
         key,
-        1,
+        version,
         ("easy", "medium", "hard"),
         draw,
         solve,
         est_seconds={"easy": 45, "medium": 70, "hard": 100},
         author=AUTHOR,
     )
-    for key, draw, solve in (
-        ("t1", _draw_typed, _solve_typed),
-        ("t2", _draw_choice, _solve_choice),
+    for key, version, draw, solve in (
+        ("t1", 1, _draw_typed, _solve_typed),
+        ("t2", 2, _draw_choice, _solve_choice),
     )
 ]
 

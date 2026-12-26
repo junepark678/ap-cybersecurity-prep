@@ -186,3 +186,494 @@ items:
         text: 'The harmonic series diverges. With alternating signs and sizes that fall to 0, the same terms give a sum.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_integral_p:s05'}
+  - 'id': 'bc-u10-integral-p-s06'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The integral test is to be used on \(\sum_{n=1}^{\infty} \dfrac{3}{(2n+1)^{2}}\).'
+    - 'type': 'paragraph'
+      'text': 'Which integral does the test use?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\int_{1}^{\infty} \dfrac{3}{(2x+1)^{2}} \, dx'
+        'feedback': 'The function takes the terms'' values at the whole numbers.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\int_{1}^{\infty} \dfrac{3}{(2x)^{2}+1} \, dx'
+        'feedback': 'This squares 2x alone. The whole of 2x + 1 is squared.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\int_{0}^{\infty} \dfrac{3}{(2x)^{2}+1} \, dx'
+        'feedback': 'The series starts at n = 1, so the integral starts at 1. And the whole of 2x + 1 is squared.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '\int_{1}^{\infty} \dfrac{3}{2x+1} \, dx'
+        'feedback': 'The square has been dropped.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(f(x) = \dfrac{3}{(2x+1)^{2}}\) is positive, continuous and decreasing for \(x \ge 1\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-integral-p-s07'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The function \(f\) is positive, continuous and decreasing. The figure shows areas under its graph, and the pattern goes on: over each following interval, twice as long as the one before, the area is 1 again.'
+    - 'type': 'figure'
+      'src': 'figures/equal-areas.svg'
+      'sha256': '472cef1b6f58395fe3f94e7a779ef11fa783dda4fc9022ad02c4494a9875c5bb'
+      'alt': 'Graph of a positive decreasing function with the areas over [1,2], [2,4] and [4,8] each labeled 1.'
+      'long_description': 'A positive, decreasing, continuous curve y = f(x). The region under it over [1, 2] has area 1, over [2, 4] area 1, over [4, 8] area 1, and each following interval, twice as long as the one before, has area 1 again.'
+    - 'type': 'paragraph'
+      'text': 'What does \(\sum_{n=1}^{\infty} f(n)\) do?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since the areas add up without bound.'
+        'feedback': 'The integral is infinitely many areas of 1.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since \(f(x) \to 0\).'
+        'feedback': 'A function going to 0 need not give a finite area.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since \(f(x) > 0\) for every \(x\).'
+        'feedback': 'True, but positive terms can have a finite sum. The areas are what decide.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It may do either, since the areas do not give the values \(f(n)\).'
+        'feedback': 'The integral test joins the series and the integral.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\int_{1}^{\infty} f\) diverges, so the series does.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-integral-p-s08'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The series \(\sum_{n=1}^{\infty} \dfrac{1}{2n+1}\) diverges.'
+    - 'type': 'paragraph'
+      'text': 'Which is the reason the integral test gives?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(f(x) = \dfrac{1}{2x+1}\) is positive, continuous and decreasing, and \(\int_{1}^{b} f(x) \, dx = \dfrac{1}{2}\ln\dfrac{2b+1}{3}\) has no limit.'
+        'feedback': 'All the conditions and the divergent integral.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The terms \(\dfrac{1}{2n+1}\) approach 0 and are positive.'
+        'feedback': 'True, but that does not decide divergence.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The function \(\dfrac{1}{2x+1}\) is decreasing and its limit at infinity is 0.'
+        'feedback': 'True conditions, but the integral has not been looked at.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Every term \(\dfrac{1}{2n+1}\) is smaller than the term \(\dfrac{1}{n}\), and \(\sum \dfrac{1}{n}\) diverges, so a series that stays below the harmonic series has to diverge with it.'
+        'feedback': 'Being below a divergent series shows nothing.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The integral diverges.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-integral-p-s09'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows a positive, decreasing, continuous function \(f\).'
+    - 'type': 'figure'
+      'src': 'figures/tail-area.svg'
+      'sha256': '8bc1bc6bfb375ef821ffed71c82aa75e3712babe816bdf0f02f3bc7483fe9dcd'
+      'alt': 'Graph of a positive decreasing curve from x = 1 on, with the area under it shaded.'
+      'long_description': 'A positive, decreasing, continuous curve y = f(x) for x ≥ 1, starting at the point (1, 2). The region under it from x = 1 on, without end, is shaded and has area 3.'
+    - 'type': 'paragraph'
+      'text': 'Which of these can be \(\sum_{n=1}^{\infty} f(n)\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '4.2'
+        'feedback': 'The sum lies between the integral 3 and f(1) + 3 = 5.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'conditions'
+        'content':
+        - 'type': 'math-inline'
+          'tex': '3'
+        'feedback': 'This is the integral. The sum is larger.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '2.5'
+        'feedback': 'The sum is larger than the integral 3.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '5.6'
+        'feedback': 'The sum is at most f(1) + 3 = 5.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\int_{1}^{\infty} f < \sum_{n=1}^{\infty} f(n) < f(1) + \int_{1}^{\infty} f\), so the sum lies between 3 and 5.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-integral-p-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows rectangles over the curve \(y = f(x)\).'
+    - 'type': 'figure'
+      'src': 'figures/rectangles-above.svg'
+      'sha256': '5808d7b79fc8f34e9e27178c0715b0c71eba24fd7c62b36e2360615683b8b11c'
+      'alt': 'Rectangles drawn over a decreasing curve from x = 1 to x = 5, each with the height of the curve at its left end.'
+      'long_description': 'A positive decreasing curve y = f(x) with rectangles of width 1 on [1, 2], [2, 3], [3, 4] and [4, 5]. Each rectangle has the height of the curve at its left end, so it reaches above the curve.'
+    - 'type': 'paragraph'
+      'text': 'Which inequality does it show?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'f(1) + f(2) + f(3) + f(4) > \int_{1}^{5} f(x) \, dx'
+        'feedback': 'The rectangles cover the area under the curve.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'f(1) + f(2) + f(3) + f(4) < \int_{1}^{5} f(x) \, dx'
+        'feedback': 'The rectangles reach above the curve.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'f(2) + f(3) + f(4) + f(5) > \int_{1}^{5} f(x) \, dx'
+        'feedback': 'The heights are taken at the left ends.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': 'f(2) + f(3) + f(4) + f(5) > \int_{1}^{\infty} f(x) \, dx'
+        'feedback': 'The heights are taken at the left ends, and the rectangles stop at x = 5.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Each rectangle has height \(f(k)\) and lies over the curve on \([k, k+1]\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-integral-p-s11'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graph shows the parabola \(y = g(p)\).'
+    - 'type': 'figure'
+      'src': 'figures/exponent-graph.svg'
+      'sha256': 'abe70eedaf77d6183212a4e56b2f17f864f91315fb69c54e032391116b57c21e'
+      'alt': 'Graph of y = g(p), a parabola opening upward.'
+      'long_description': 'A graph of y = g(p) against p, a parabola opening upward. Its lowest point is (2, −2). It passes through (-1, 1) and (5, 1), and it crosses the p-axis near p = −0.4 and p = 4.4.'
+    - 'type': 'paragraph'
+      'text': 'For which \(p\) does \(\sum_{n=1}^{\infty} \dfrac{1}{n^{g(p)}}\) converge?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(p < -1\) or \(p > 5\)'
+        'feedback': 'The series converges when the exponent g(p) is greater than 1.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(p < -0.4\) or \(p > 4.4\)'
+        'feedback': 'This asks for g(p) > 0. An exponent between 0 and 1 gives divergence.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(-0.4 < p < 4.4\)'
+        'feedback': 'This is where g(p) is below 0. A p-series converges only for an exponent above 1.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(p > 2\)'
+        'feedback': 'Where g rises says nothing about its size.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'A p-series converges exactly when the exponent is above 1.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-integral-p-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The number \(c\) is positive.'
+    - 'type': 'paragraph'
+      'text': 'For which \(c\) does \(\sum_{n=1}^{\infty} c^{\ln n}\) converge?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(0 < c < \dfrac{1}{e}\)'
+        'feedback': 'c^(ln n) = n^(ln c), a p-series with p = −ln c.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(0 < c < 1\)'
+        'feedback': 'This treats the series as geometric, but the exponent is ln n.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(0 < c < e\)'
+        'feedback': 'The exponent must be below −1, so ln c < −1.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\dfrac{1}{e} < c < 1\)'
+        'feedback': 'Then −1 < ln c < 0, so the power of n below is less than 1 and the series diverges.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(c^{\ln n} = e^{\ln c \ln n} = n^{\ln c}\), which converges exactly when \(\ln c < -1\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-integral-p-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For one value of the constant \(c\), the series below converges.'
+    - 'type': 'math-display'
+      'tex': '\sum_{n=1}^{\infty} \left(\frac{c}{2n + 1} - \frac{3}{n + 4}\right)'
+    - 'type': 'paragraph'
+      'text': 'What is \(c\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '6'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '3'
+        'feedback': 'This matches the numerators. The first fraction behaves like c/(2n), not like c/n.'
+      - 'value': '3/2'
+        'feedback': 'This turns the relation over: c/2 must equal 3.'
+      - 'value': '0'
+        'feedback': 'With c = 0 what is left behaves like −3/n, and that series diverges.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The term is \(\dfrac{(c - 6)n + 4c - 3}{(2n+1)(n+4)}\). Unless \(c = 6\) it behaves like a multiple of \(\dfrac{1}{n}\), whose series diverges. For \(c = 6\) it behaves like \(\dfrac{1}{n^{2}}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_intp:s13'
+  - 'id': 'bc-u10-integral-p-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The function \(f\) is positive, continuous and decreasing for \(x \ge 1\), and \(\int_{1}^{\infty} f(x) \, dx\) diverges.'
+    - 'type': 'paragraph'
+      'text': 'Which series must also diverge?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum f(2n)\)'
+        'feedback': '∫f(2x) dx is half of the integral of f from 2 on, which diverges.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum f(n^{2})\)'
+        'feedback': 'With f(x) = 1/x this is the sum of 1/n².'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum f(n)^{2}\)'
+        'feedback': 'With f(x) = 1/x this is the sum of 1/n².'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum \dfrac{f(n)}{n}\)'
+        'feedback': 'With f(x) = 1/x this is the sum of 1/n².'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\int_{1}^{\infty} f(2x) \, dx = \dfrac{1}{2}\int_{2}^{\infty} f(u) \, du\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-integral-p-s15'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Consider the three series below.'
+    - 'type': 'math-display'
+      'tex': '\sum \frac{1}{n^{p/3}}, \quad \sum \frac{1}{n^{p - 5}}, \quad \sum_{n=2}^{\infty} \frac{1}{n (\ln n)^{p - 8}}'
+    - 'type': 'paragraph'
+      'text': 'What is the least whole number \(p\) for which all three converge?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '10'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '9'
+        'trap': 'p-boundary'
+        'feedback': 'Then the third exponent is 1, where that series diverges.'
+      - 'value': '7'
+        'trap': 'log-factor'
+        'feedback': 'This satisfies the first two series only.'
+      - 'value': '4'
+        'feedback': 'This satisfies the first series only.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'They need \(p > 3\), \(p > 6\) and \(p > 9\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_intp:s15'

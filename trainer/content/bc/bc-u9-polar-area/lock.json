@@ -27,6 +27,38 @@
   "bc-u9-polar-area-s07": {
    "hash": "d3f689521b82accb43bd5251d910b6410412fabc1358cf3871db93a1e57bdce2",
    "rev": 1
+  },
+  "bc-u9-polar-area-s08": {
+   "hash": "8f45b9e464286377c24b38a8f50526b510f932ff285ecc205cdea8cf788cf981",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s09": {
+   "hash": "f64dcbaaa33147c98d4b0507143f6d7a9bae7f148396c88e8d11a904d9ae0725",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s10": {
+   "hash": "d7ad71c88535059f4b5a1a0b4738c1424e62595d169f6de00d144b206e7e96a1",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s11": {
+   "hash": "57dee56e54da8ea227c503b80504cdbe6bc29a416e046413a12879acdef7129d",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s12": {
+   "hash": "82b989025b0fa03063de95ab48012d5776f094d058b44c14eca6f92d17b91b71",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s13": {
+   "hash": "00cc7be80a8ef758f4f522ecca5d5c85b99fc2e2c22a69df4603fb9f5825777c",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s14": {
+   "hash": "dfde2245be91478f017683bd5bcf7e90e1224eff90e4d5e6b761f067b54e380a",
+   "rev": 1
+  },
+  "bc-u9-polar-area-s15": {
+   "hash": "e796f9bd09bd43124b0d968946d53e1693f86aa60a8b4bfc94d1430a788d492e",
+   "rev": 1
   }
  },
  "schema_version": 1,

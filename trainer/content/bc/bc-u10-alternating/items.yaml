@@ -249,3 +249,445 @@ items:
         text: 'In the first and third series the sizes decrease to 0, so the alternating series test applies. In the second, \(\dfrac{n}{n+3} \to 1\), so it diverges.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_alternating:s07'}
+  - 'id': 'bc-u10-alternating-s08'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows the first eight partial sums of three alternating series, A, B and C. Each plot goes on in the same way.'
+    - 'type': 'figure'
+      'src': 'figures/three-plots.svg'
+      'sha256': '62d3ac6da87f038539b10ac807d7c9d2f6f2d3a5fa8fdf683cbd8bde5d66196b'
+      'alt': 'Three plots, A, B and C, of the first eight partial sums of three series.'
+      'long_description': 'Three dot plots of partial sums. In A the dots jump up and down around one level, and the jumps shrink toward nothing. In B they jump up and down, the jumps shrink, but the upper dots level off well above the lower dots. In C the jumps grow. In A the upper and lower dots close in on one value; in B they stay at least 2 apart.'
+    - 'type': 'paragraph'
+      'text': 'Which can belong to a series whose terms have sizes that decrease to 0?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'A only'
+        'feedback': 'The jumps are the sizes of the terms, and they must shrink to 0.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'condition-missed'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'B only'
+        'feedback': 'In B the jumps shrink, but not toward 0: the upper dots stay well above the lower ones.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'condition-missed'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'A and B'
+        'feedback': 'Shrinking sizes are not enough: they have to go to 0.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'condition-missed'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'A, B and C'
+        'feedback': 'In C the sizes grow.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Each jump from one partial sum to the next is the size of a term. In A it shrinks to 0.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alternating-s09'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Consider the two series below.'
+    - 'type': 'math-display'
+      'tex': 'P = \sum_{n=1}^{\infty} \frac{(-1)^{n}}{\ln(n+1)}, \qquad Q = \sum_{n=1}^{\infty} \frac{(-1)^{n} (n+3)}{4n}'
+    - 'type': 'paragraph'
+      'text': 'Which statement, with its reason, is right?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(P\) converges and \(Q\) diverges, since \(\dfrac{1}{\ln(n+1)}\) decreases to 0 and \(\dfrac{n+3}{4n}\) does not approach 0.'
+        'feedback': 'Each series is decided by its own sizes.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'condition-missed'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Both converge, since both have alternating signs and sizes that decrease.'
+        'feedback': 'Both sizes do decrease, but the sizes of Q approach 1/4, so its terms do not go to 0.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(Q\) converges and \(P\) diverges, since \(\dfrac{n+3}{4n}\) is bounded and \(\ln(n+1)\) grows too slowly.'
+        'feedback': 'Slow is enough: 1/ln(n+1) still decreases to 0.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Both diverge, since neither series of sizes has a sum.'
+        'feedback': 'Sizes without a sum can still give an alternating series that converges.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(P\) meets the alternating series test. The terms of \(Q\) do not approach 0.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alternating-s10'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table gives the first six terms of a series whose terms alternate in sign.'
+    - 'type': 'table'
+      'columns':
+      - '\(n\)'
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      'rows':
+      - - '\(a_{n}\)'
+        - '1'
+        - '-0.5'
+        - '0.33'
+        - '-0.25'
+        - '0.2'
+        - '-0.17'
+    - 'type': 'paragraph'
+      'text': 'What do these six terms show about whether the series converges?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Nothing: a series with these terms may converge or diverge.'
+        'feedback': 'The terms that follow decide, and the table gives none of them.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges by the alternating series test, since the sizes shown decrease.'
+        'feedback': 'Six terms do not show what the sizes do later.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It diverges, since the sixth term is not yet 0.'
+        'feedback': 'Terms of a convergent series only approach 0.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It converges, since its partial sums after six terms are still between 0 and 1.'
+        'feedback': 'A few partial sums say nothing about the limit.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Convergence depends on the whole tail of a series.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alternating-s11'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The terms of \(\sum_{n=1}^{\infty} (-1)^{n+1} b_{n}\) have \(b_{n} > 0\), and \(b_{n}\) has a limit. The table gives the limits of the partial sums with odd and with even number of terms.'
+    - 'type': 'table'
+      'columns':
+      - 'partial sums'
+      - 'limit'
+      'rows':
+      - - '\(S_{1}, S_{3}, S_{5}, \dots\)'
+        - '5'
+      - - '\(S_{2}, S_{4}, S_{6}, \dots\)'
+        - '2'
+    - 'type': 'paragraph'
+      'text': 'What are \(\lim b_{n}\) and the behavior of the series?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\lim b_{n} = 3\), and the series diverges.'
+        'feedback': 'Each term is the difference of two partial sums, one odd and one even.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'condition-missed'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\lim b_{n} = 3\), and the series converges to 3.5.'
+        'feedback': 'Two different limits mean the partial sums have no limit.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\lim b_{n} = 3.5\), and the series diverges.'
+        'feedback': '3.5 is midway between the two limits. The size of a term is their difference.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'condition-missed'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\lim b_{n} = 0\), and the series converges to 3.5.'
+        'feedback': 'If the terms went to 0, both limits would be equal.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(b_{2k+1} = S_{2k+1} - S_{2k} \to 5 - 2 = 3\). The partial sums have no single limit.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alternating-s12'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The graph shows a function \(f\), and \(b_{n} = f(n)\). The points at whole numbers keep falling, toward 0.'
+    - 'type': 'figure'
+      'src': 'figures/wavy-f.svg'
+      'sha256': 'f2cbd55cc6f237b88beb223424cb9c90ff51f15e6dcad851ca674bdb134c3605'
+      'alt': 'Graph of a function f that wiggles, with the points at whole numbers marked and falling.'
+      'long_description': 'The graph of f for 1 ≤ x ≤ 7 rises and falls between each whole number and the next. The points at x = 1, 2, 3, 4, 5, 6 and 7 are marked, and each is lower than the one before.'
+    - 'type': 'paragraph'
+      'text': 'Can the alternating series test be used on \(\sum (-1)^{n} b_{n}\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: the test needs only the values \(b_{n}\), and they decrease to 0.'
+        'feedback': 'What f does between whole numbers plays no part.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: \(f\) is not decreasing, so the sizes do not decrease.'
+        'feedback': 'Only the sizes at whole numbers matter.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No: the test needs a function that is differentiable and decreasing for all \(x \ge 1\).'
+        'feedback': 'A decreasing function is one way to show the sizes fall, not a condition of the test.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: \(f\) approaches 0, and that alone is enough.'
+        'feedback': 'The values must also decrease.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The conditions of the test are about the sequence \(b_{n}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alternating-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The signs of the series below go in pairs.'
+    - 'type': 'math-display'
+      'tex': '-1 - \frac{1}{2} + \frac{1}{3} + \frac{1}{4} - \frac{1}{5} - \frac{1}{6} + \cdots'
+    - 'type': 'paragraph'
+      'text': 'Which statement about the alternating series test is right for this series as it is written?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It does not apply, since the signs do not change from each term to the next.'
+        'feedback': 'The test is about terms of alternating sign.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It applies, since \(\dfrac{1}{n}\) decreases to 0 and the signs change again and again.'
+        'feedback': 'Changing again and again is not alternating.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'proves-divergence'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It does not apply, since a series that it does not cover must diverge.'
+        'feedback': 'The test proves convergence only. This series converges.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'It applies, since the terms \(a_{n}\) approach 0.'
+        'feedback': 'Terms that go to 0 do not decide convergence.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The pattern of signs is \(-, -, +, +\). (Grouped in pairs, the series does alternate, and it converges.)'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alternating-s14'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The numbers \(b_{n}\) are positive and decrease to 0.'
+    - 'type': 'paragraph'
+      'text': 'Which of these series must converge?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum (-1)^{n} b_{n}^{2}\)'
+        'feedback': 'The squares are positive and also decrease to 0.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum b_{n}^{2}\)'
+        'feedback': 'With b = 1/√n this is the harmonic series.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'condition-missed'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum (-1)^{n} \left(b_{n} + 1\right)\)'
+        'feedback': 'Its sizes approach 1.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(\sum b_{n}\)'
+        'feedback': 'With b = 1/n this diverges.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(b_{n}^{2}\) is positive, decreasing and goes to 0, so the alternating series test applies.'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-alternating-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'For the series \(\sum (-1)^{n} b_{n}\) you know that \(b_{n} > 0\) and \(\lim b_{n} = 0\).'
+    - 'type': 'paragraph'
+      'text': 'Which further fact is enough to show that the series converges?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(b_{n+1} \le b_{n}\) for every \(n \ge 1000\).'
+        'feedback': 'The first thousand terms do not affect convergence.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(b_{n+1} < b_{n}\) for every \(n \le 1000\).'
+        'feedback': 'This says nothing about the tail.'
+      - 'id': 'c'
+        'correct': false
+        'trap': 'not-decreasing'
+        'content':
+        - 'type': 'paragraph'
+          'text': 'The sizes with odd \(n\) decrease, and the sizes with even \(n\) decrease.'
+        'feedback': 'With odd sizes 1/k and even sizes 1/k² both parts decrease, but the series diverges.'
+      - 'id': 'd'
+        'correct': false
+        'trap': 'not-decreasing'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(b_{n} < \dfrac{1}{\sqrt{n}}\) for every \(n\).'
+        'feedback': 'Sizes under 1/√n can still rise and fall in a way that gives no sum.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The test may be used on the tail that starts at \(n = 1000\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'

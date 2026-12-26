@@ -268,3 +268,325 @@ items:
         text: 'For degree \(n\), the bound uses \(f^{(n+1)}\). Here that is the fifth derivative.'
     origin: {kind: authored, author: sonnet-5.6}
     check: {kind: machine, hook: 'bc.u10_lagrange:s08'}
+  - 'id': 'bc-u10-lagrange-s09'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'A Taylor polynomial gives an estimate for \(f(b)\). The figure shows the estimate and the Lagrange error bound on each side of it.'
+    - 'type': 'figure'
+      'src': 'figures/estimate-bound.svg'
+      'sha256': 'f27783198e9a415037ed3b38077b36628ddb5a5dfbe7ffc3eb2ffc0735cb9763'
+      'alt': 'Number line with an estimate at 1.5 and an interval of half-width 0.02 around it.'
+      'long_description': 'A number line from 1.46 to 1.54. A dot marks the estimate 1.5, and a bar with end marks reaches 0.02 to each side of it.'
+    - 'type': 'paragraph'
+      'text': 'Which of these cannot be the value of \(f(b)\)?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'math-inline'
+          'tex': '1.47'
+        'feedback': 'It is 0.03 from the estimate.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '1.49'
+        'feedback': 'It is 0.01 away.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '1.505'
+        'feedback': 'It is 0.005 away.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'math-inline'
+          'tex': '1.515'
+        'feedback': 'It is 0.015 away.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'The value lies in \([1.48, 1.52]\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-lagrange-s10'
+    'rev': 1
+    'difficulty': 'easy'
+    'est_seconds': 50
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The Lagrange bound for the error of \(P_{2}\), the degree-2 Taylor polynomial of \(f\) about 0, is 0 at every \(x\).'
+    - 'type': 'paragraph'
+      'text': 'What does that say about \(f\), and why?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(f\) is a polynomial of degree at most 2, since the error is then 0 and \(f = P_{2}\).'
+        'feedback': 'The error is at most the bound.'
+      - 'id': 'b'
+        'correct': false
+        'trap': 'max-m'
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(f\) is known only to have \(f''''''(0) = 0\), since the Lagrange bound is made from the third derivative of \(f\) at the center and from nothing else.'
+        'feedback': 'The bound uses the largest third derivative between 0 and x.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': '\(f\) is a polynomial of degree at most 2, since \(P_{2}\) is one.'
+        'feedback': 'P₂ is a polynomial for every f. The bound of 0 is what makes f equal to it.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Only that the error is small, since a bound says how large the error can be, not what it is.'
+        'feedback': 'That holds for a positive bound. An error whose size is at most 0 is exactly 0, so here the bound does say what the error is.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(|f(x) - P_{2}(x)| \le 0\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-lagrange-s11'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'Let \(P_{1}\) and \(P_{2}\) be the Taylor polynomials of \(\sin x\) about 0 of degrees 1 and 2.'
+    - 'type': 'paragraph'
+      'text': 'The polynomials are equal. What is the smallest bound that the Lagrange form with \(M = 1\) gives for \(|\sin 0.3 - P_{1}(0.3)|\)?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or an exact decimal.'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '0.0045'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '0.045'
+        'feedback': 'This uses the degree-1 bound.'
+      - 'value': '0.027'
+        'trap': 'factorial'
+        'feedback': 'Divide by 3!.'
+      - 'value': '0.009'
+        'trap': 'factorial'
+        'feedback': 'Divide by 3! = 6, not by 3.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'Since \(P_{1} = P_{2}\), the degree-2 bound applies: \(\dfrac{0.3^{3}}{3!} = 0.0045\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_lag:s11'
+  - 'id': 'bc-u10-lagrange-s12'
+    'rev': 1
+    'difficulty': 'medium'
+    'est_seconds': 90
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The degree-3 Taylor polynomial of \(f\) about \(x = 1\) is used at \(x = 1.5\) and at \(x = 2\). The same \(M\) bounds \(|f^{(4)}|\) on \([1, 2]\).'
+    - 'type': 'paragraph'
+      'text': 'What is the ratio of the Lagrange bound at \(2\) to that at \(1.5\)?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '16'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '8'
+        'trap': 'degree'
+        'feedback': 'The power is the degree plus 1.'
+      - 'value': '2'
+        'feedback': 'The distance enters as a fourth power.'
+      - 'value': '4'
+        'feedback': 'The distance enters as a fourth power.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\left(\dfrac{2 - 1}{1.5 - 1}\right)^{4} = 16\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_lag:s12'
+  - 'id': 'bc-u10-lagrange-s13'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': '\(P_{2}\) is the degree-2 Taylor polynomial of \(f\) about 0, and \(|f''''''(x)| \le 24\) on \([0, 2]\). The integral \(\int_{1}^{2} P_{2}(x)\,dx\) is used for \(\int_{1}^{2} f(x)\,dx\).'
+    - 'type': 'paragraph'
+      'text': 'What is the smallest bound for the error that follows?'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '15'
+      'tolerance': null
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '32'
+        'feedback': 'This is the bound Mx³/3! at x = 2 alone. The error of the integral is at most the integral of that bound from 1 to 2.'
+      - 'value': '16'
+        'feedback': 'This integrates the bound from 0, or takes the bound of the next degree at x = 2. The integral runs from 1 to 2, which gives 16 − 1.'
+      - 'value': '4'
+        'feedback': 'This is the bound Mx³/3! at x = 1 alone. Integrate it from 1 to 2.'
+      - 'value': '90'
+        'trap': 'factorial'
+        'feedback': 'This integrates 24x³ and divides by no factorial.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': 'For \(1 \le x \le 2\) the error of \(P_{2}(x)\) is at most \(\dfrac{24x^{3}}{3!} = 4x^{3}\), and \(\int_{1}^{2} 4x^{3}\,dx = 16 - 1 = 15\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_lag:s13'
+  - 'id': 'bc-u10-lagrange-s14'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The table gives bounds on the derivatives of \(f\) on \([0, 2]\). Taylor polynomials about 0 are used at \(x = 2\).'
+    - 'type': 'table'
+      'columns':
+      - 'derivative'
+      - 'bound on \([0, 2]\)'
+      'rows':
+      - - '\(|f^{(3)}|\)'
+        - '6'
+      - - '\(|f^{(4)}|\)'
+        - '40'
+    - 'type': 'paragraph'
+      'text': 'Can the Lagrange bound for degree 3 be larger than the bound for degree 2, and why?'
+    'answer':
+      'kind': 'choice'
+      'order': 'shuffle'
+      'options':
+      - 'id': 'a'
+        'correct': true
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes: they are \(\dfrac{40 \cdot 2^{4}}{4!}\) and \(\dfrac{6 \cdot 2^{3}}{3!}\), and the first is larger.'
+        'feedback': 'The bounds are about 26.7 and 8.'
+      - 'id': 'b'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No, since a higher degree always gives a better bound.'
+        'feedback': 'A larger derivative can outgrow the factorial.'
+      - 'id': 'c'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'Yes, since 40 is larger than 6.'
+        'feedback': 'The bound has powers and factorials too.'
+      - 'id': 'd'
+        'correct': false
+        'content':
+        - 'type': 'paragraph'
+          'text': 'No, since the factorial in the bound for degree 3 is 24, and the factorial in the bound for degree 2 is only 6.'
+        'feedback': 'The factorial is only one part of the bound.'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{40 \cdot 16}{24} = \dfrac{80}{3} > \dfrac{6 \cdot 8}{6} = 8\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'blind'
+  - 'id': 'bc-u10-lagrange-s15'
+    'rev': 1
+    'difficulty': 'hard'
+    'est_seconds': 130
+    'tags':
+      'lo': []
+      'code': null
+    'passage': null
+    'stem':
+    - 'type': 'paragraph'
+      'text': 'The figure shows where the graph of \(f''''''\) lies on \([0, 1]\). The degree-2 Taylor polynomial of \(f\) about 0 has \(P_{2}(1) = 4\).'
+    - 'type': 'figure'
+      'src': 'figures/third-bound.svg'
+      'sha256': '68148f94512ce2300d0e6455d1749e6c5d0fa8ec1ad00a5b23fd71dce3504bba'
+      'alt': 'A shaded band between the heights 2 and 6 over the interval from 0 to 1.'
+      'long_description': 'Axes for f′′′ against x. A band over 0 ≤ x ≤ 1, between the heights 2 and 6, is shaded. The graph of f′′′ lies in this band.'
+    - 'type': 'paragraph'
+      'text': 'What is the least value that \(f(1)\) can be?'
+    - 'type': 'paragraph'
+      'text': 'Give a fraction or a decimal to three places.'
+    'answer':
+      'kind': 'numeric'
+      'accept':
+      - '13/3'
+      'tolerance': '0.001'
+      'entry': 'plain'
+      'unit': null
+      'near':
+      - 'value': '5'
+        'feedback': 'This takes the larger value, which gives the greatest value.'
+      - 'value': '6'
+        'trap': 'factorial'
+        'feedback': 'Divide by 3! as well.'
+      - 'value': '3'
+        'feedback': 'f'''''' is positive, so f(1) is above P₂(1).'
+    'explanation':
+    - 'type': 'paragraph'
+      'text': '\(f(1) - P_{2}(1) = \dfrac{f''''''(c)}{6}\), with \(2 \le f''''''(c) \le 6\), so the least value is \(4 + \dfrac{1}{3}\).'
+    'origin':
+      'kind': 'authored'
+      'author': 'sonnet-5.6'
+    'check':
+      'kind': 'machine'
+      'hook': 'bc._deep_lag:s15'

@@ -19,6 +19,46 @@
   "bc-u10-alt-error-s05": {
    "hash": "c87b85f079e2bd9607ac383e46cfe4bc6428a41abe4815e6209a0fcf317b5a9e",
    "rev": 1
+  },
+  "bc-u10-alt-error-s06": {
+   "hash": "8df06ebfa1b748b687f21b49b063964c2d89a9d6c43e1288570489b040310031",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s07": {
+   "hash": "4645b7a65b7fa33ef89378d200fb91aa11aa9346bd1472722c87bd7dc779deb5",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s08": {
+   "hash": "082772d63a6bb3738eb324dd5f3828b2394982c7d04049017b99a4c17904d388",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s09": {
+   "hash": "cf7cb153da652414e485f4edbf83ed7ba3cbb7b364f2607ed452afa7a93957ea",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s10": {
+   "hash": "e6a465aa0b9378937a4ca520aded95cc120a40d7aa4bf5d471b1f6383398055c",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s11": {
+   "hash": "e687f3085ce1f77078c8bebc1943165bedde8190b6b4831ae198d36a546288ab",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s12": {
+   "hash": "f83f13a11643559631987bbe57b25bae325c26ed24649b4f6d04f42a57882d97",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s13": {
+   "hash": "fb8fe09b6e2a6214a953b15ba657f0fc33161369cbe9e2cd074b1a970969068a",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s14": {
+   "hash": "4b61f74dfd08a92a59b30a1ba8d46e68f3593876236803a19e3c90c2579446ef",
+   "rev": 1
+  },
+  "bc-u10-alt-error-s15": {
+   "hash": "3935cfa8bb8f99cf909affdf706d9579b3fbac9d7eb4800f646c3f756206c9d2",
+   "rev": 1
   }
  },
  "schema_version": 1,

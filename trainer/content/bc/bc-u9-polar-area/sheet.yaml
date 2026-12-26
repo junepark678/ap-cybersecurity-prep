@@ -56,3 +56,116 @@ traps:
     right: 'The integrand is \(r^{2}\), and \(r^{2}\) is used as given.'
 checks: [bc-u9-polar-area-s02, bc-u9-polar-area-s01]
 see_also: []
+'more':
+- 'level': 'easy'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is the area of the region bounded by \(r = e^{\theta/2}\) and the rays \(\theta = 0\) and \(\theta = \ln 3\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(2\)'
+  - 'type': 'paragraph'
+    'text': '2. \(1\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\sqrt{3} - 1\)'
+  - 'type': 'paragraph'
+    'text': '4. \(\dfrac{3}{2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(r^{2} = e^{\theta}\), so the area is \(\dfrac{1}{2}\int_{0}^{\ln 3} e^{\theta} \, d\theta\).'
+    'why': 'Square the radius before integrating.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'That is \(\dfrac{1}{2}(3 - 1) = 1\): choice 2.'
+    'why': '\(e^{0}\) is 1, not 0.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 1 leaves out the \(\dfrac{1}{2}\), choice 3 integrates \(r\), and choice 4 drops the value at 0.'
+    'why': 'Each misses one part of the formula.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 2.'
+- 'level': 'medium'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'Which is the area of the region bounded by \(r = 4\sec\theta\) and the rays \(\theta = 0\) and \(\theta = \dfrac{\pi}{4}\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(16\)'
+  - 'type': 'paragraph'
+    'text': '2. \(2\pi\)'
+  - 'type': 'paragraph'
+    'text': '3. \(8\)'
+  - 'type': 'paragraph'
+    'text': '4. \(4\sqrt{2}\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(r\cos\theta = 4\), so the curve is the line \(x = 4\).'
+    'why': 'A look at the curve first shows what the region is.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': '\(\dfrac{1}{2}\int_{0}^{\frac{\pi}{4}} 16\sec^{2}\theta \, d\theta = 8\tan\dfrac{\pi}{4} = 8\): choice 3.'
+    'why': 'The region is a right triangle with both legs 4.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 1 leaves out the one half. Choice 2 treats the radius as always 4. Choice 4 is the length of a side.'
+    'why': 'The radius grows from 4 to \(4\sqrt{2}\).'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 3.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'For \(r = 2\theta\), what is the ratio of the area swept for \(0 \le \theta \le 1\) to the area swept for \(1 \le \theta \le 2\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(1\) to \(1\)'
+  - 'type': 'paragraph'
+    'text': '2. \(1\) to \(3\)'
+  - 'type': 'paragraph'
+    'text': '3. \(1\) to \(4\)'
+  - 'type': 'paragraph'
+    'text': '4. \(1\) to \(7\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The area from \(a\) to \(b\) is \(\dfrac{1}{2}\int_{a}^{b} 4\theta^{2} \, d\theta = \dfrac{2}{3}(b^{3} - a^{3})\).'
+    'why': 'Equal angles do not sweep equal areas when the radius grows.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The two areas are \(\dfrac{2}{3}\) and \(\dfrac{14}{3}\): choice 4.'
+    'why': '\(8 - 1 = 7\).'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 1 compares the angles, choice 2 integrates r without squaring, and choice 3 compares the squares of the final radii.'
+    'why': 'The area formula needs the integral of the square.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 4.'
+- 'level': 'hard'
+  'prompt':
+  - 'type': 'paragraph'
+    'text': 'A positive continuous \(f\) satisfies \(f(\theta + \pi) = f(\theta)\) for every \(\theta\). Which is the area inside \(r = f(\theta)\)?'
+  - 'type': 'paragraph'
+    'text': '1. \(\int_{0}^{\pi} (f(\theta))^{2} \, d\theta\)'
+  - 'type': 'paragraph'
+    'text': '2. \(\dfrac{1}{2}\int_{0}^{\pi} (f(\theta))^{2} \, d\theta\)'
+  - 'type': 'paragraph'
+    'text': '3. \(\int_{0}^{2\pi} (f(\theta))^{2} \, d\theta\)'
+  - 'type': 'paragraph'
+    'text': '4. \(2\int_{0}^{\pi} f(\theta) \, d\theta\)'
+  'steps':
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The curve closes after \(2\pi\), so the area is \(\dfrac{1}{2}\int_{0}^{2\pi} (f(\theta))^{2} \, d\theta\).'
+    'why': 'A period of \(\pi\) for \(f\) does not close the curve after \(\pi\): the direction is then opposite.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'The second half is the first one turned half way round, so the area is \(\int_{0}^{\pi} (f(\theta))^{2} \, d\theta\): choice 1.'
+    'why': 'Two matching halves let the factor one half go.'
+  - 'do':
+    - 'type': 'paragraph'
+      'text': 'Choice 2 is half the region, choice 3 is twice it, and choice 4 does not square the radius.'
+    'why': 'Test them with a constant f, a disk.'
+  'answer':
+  - 'type': 'paragraph'
+    'text': 'Choice 1.'

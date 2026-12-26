@@ -23,6 +23,42 @@
   "bc-u10-taylor-series-s06": {
    "hash": "dbc8ec93d284988b0b1cbb6c217fdb22e53b67ddbc38494b38587e74880e3f0c",
    "rev": 1
+  },
+  "bc-u10-taylor-series-s07": {
+   "hash": "5086e93c3259fd0a3bc83487024913539227c68486c9e969e03f2034a256b743",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s08": {
+   "hash": "56063981890d10c72597eb443aa4dfe74fb9c6d7164f3f9e39f42c76c076e6d2",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s09": {
+   "hash": "eea4c93706ce098184e8da88fc133ec710340c35af1c320e22bd633867e54203",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s10": {
+   "hash": "364c1d9a2e04351d58eeca5c9e0f0bce91c860665347e947076a0ff2073614ad",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s11": {
+   "hash": "0169633c3274d59a8f62ba21f915e0eebd0f342fa61744434469268b3f9009f5",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s12": {
+   "hash": "01afdb1823d02df32307fa5dc9eff56a4e72a599b0cdaeb458b4d8bfc79cb5ce",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s13": {
+   "hash": "bcf921ebd11f5bf03a9b9e4fd622cfc3867f16ef7d9730a00f8e4146cbf66f32",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s14": {
+   "hash": "b5b2a5141955134b5a181f0c1c1d00b44119607c2087f5f18c9aea1d9325f7a3",
+   "rev": 1
+  },
+  "bc-u10-taylor-series-s15": {
+   "hash": "4463c67aea8c120f1d98b0c75b3c7aad22847cc31bac59eeb9cac6217cd5cddf",
+   "rev": 1
   }
  },
  "schema_version": 1,

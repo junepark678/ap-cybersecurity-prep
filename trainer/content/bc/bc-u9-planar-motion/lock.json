@@ -19,6 +19,46 @@
   "bc-u9-planar-motion-s05": {
    "hash": "c2508a08bcbdd3a9000efc86dbf3466f13ec0e8108984db6a7f964bea2f7e146",
    "rev": 1
+  },
+  "bc-u9-planar-motion-s06": {
+   "hash": "4e3c5cdfd8a0c1657335a6d5a41d7049a62cba6cf686ae10e5f40d00f641439e",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s07": {
+   "hash": "8c670f944854c04ba427e201306bf90ba5f68cdb9f80be2c35d1b3c0a7a411cc",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s08": {
+   "hash": "6e17f74b7f3b93463c02a648e6a09c7b9bd602087d609da286608fdb1bd65d26",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s09": {
+   "hash": "bdacbafe21665cc03ac5e31700e8c1d82a9b1c9d3e2781ad5687802d9ccaf8ca",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s10": {
+   "hash": "836416bfe5e8b95cd318874f3690e8bb2e87ad0b8fd0d92723e8652086e2809a",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s11": {
+   "hash": "a3beb911a6f77efced3052eb9b95f7c607ed965db7b96ae4164b5f0cc8e5c780",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s12": {
+   "hash": "ba82e7e9e4009cef0552204e9f9a6fd03e51eddd93f0d55ea302eefe26ff8b06",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s13": {
+   "hash": "30a02eda2f141726a52bd683a05f48ab233675fd2e2e5ba114122987088b0c94",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s14": {
+   "hash": "9f68cdc430b05c214f56211d8eece93608888344cca4254d9c0b3cc6e1a06267",
+   "rev": 1
+  },
+  "bc-u9-planar-motion-s15": {
+   "hash": "34b8e56ef6c9e1e048b963edae49a14f6b0cd3da0588eee47d71791abddf755d",
+   "rev": 1
   }
  },
  "schema_version": 1,

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="346" height="378" viewBox="0 0 346 378" role="img" font-family="sans-serif" font-size="14">
+<title>Graphs of x′(t) and y′(t), each constant on two intervals</title>
+<rect width="346" height="378" fill="#ffffff"/>
+<line x1="50" y1="330" x2="50" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="140" y1="330" x2="140" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="230" y1="330" x2="230" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="320" y1="330" x2="320" y2="30" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="315" x2="320" y2="315" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="255" x2="320" y2="255" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="195" x2="320" y2="195" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="135" x2="320" y2="135" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="75" x2="320" y2="75" stroke="#d0d0d0" stroke-width="0.6"/>
+<line x1="50" y1="135" x2="320" y2="135" stroke="#111111" stroke-width="1.4"/>
+<line x1="50" y1="330" x2="50" y2="30" stroke="#111111" stroke-width="1.4"/>
+<text x="50" y="348" text-anchor="middle" fill="#111111">0</text>
+<text x="140" y="348" text-anchor="middle" fill="#111111">1</text>
+<text x="230" y="348" text-anchor="middle" fill="#111111">2</text>
+<text x="320" y="348" text-anchor="middle" fill="#111111">3</text>
+<text x="42" y="320" text-anchor="end" fill="#111111">−12</text>
+<text x="42" y="260" text-anchor="end" fill="#111111">−8</text>
+<text x="42" y="200" text-anchor="end" fill="#111111">−4</text>
+<text x="42" y="140" text-anchor="end" fill="#111111">0</text>
+<text x="42" y="80" text-anchor="end" fill="#111111">4</text>
+<text x="185" y="368" text-anchor="middle" fill="#111111" font-style="italic">t</text>
+<text x="20" y="18" text-anchor="start" fill="#111111" font-style="italic">derivative</text>
+<polyline fill="none" stroke="#111111" stroke-width="2.4" points="50,90 230,90"/>
+<polyline fill="none" stroke="#111111" stroke-width="2.4" points="230,60 320,60"/>
+<polyline fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="9 5" points="50,75 230,75"/>
+<polyline fill="none" stroke="#111111" stroke-width="2.4" stroke-dasharray="9 5" points="230,315 320,315"/>
+<text x="95" y="108" text-anchor="middle" fill="#111111">x′</text>
+<text x="95" y="67" text-anchor="middle" fill="#111111">y′ (dashed)</text>
+<text x="275" y="307" text-anchor="middle" fill="#111111">y′</text>
+<text x="275" y="52" text-anchor="middle" fill="#111111">x′</text>
+</svg>
