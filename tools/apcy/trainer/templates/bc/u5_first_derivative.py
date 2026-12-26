@@ -1,11 +1,12 @@
 r"""Variants for Calculus BC, ``bc-u5-first-derivative``.
 
-``t1`` is a typed number: where f has a relative maximum or minimum, from f' factored or as a
-quadratic (easy); a relative value of a cubic, or how many relative extrema a factored f' gives
+``t1`` is a typed number: where f has a relative maximum or minimum, from f' factored, as a
+quadratic or as a table, a relative value of a cubic, or how many relative extrema f' gives
 (medium); a constant found from one extremum before the other can be placed, or an extremum of
 f(x) + mx from f' (hard). ``t2`` is a choice of intervals: f' as a quadratic or a linear factor
-times a positive one (easy); f a cubic or x^n e^(±x/k) (medium); f' with a repeated factor or f a
-quadratic times e^(±x) (hard).
+times a positive one, f a cubic or x^n e^(±x/k), or a sine or cosine (medium); f' with a repeated
+factor or f a quadratic times e^(±x) (hard). Every form takes two steps or more, so none is
+easy.
 
 ``draw`` starts from the zeros and factors. ``solve`` reads the printed formula and works by
 numbers: it samples the sign of f' (from f by a numeric derivative) on a fine grid, refines each
@@ -117,7 +118,7 @@ def _pair(rng: Random) -> tuple[int, int]:
     return min(a, b), max(a, b)
 
 
-# -- t1 easy ------------------------------------------------------------------
+# -- t1 medium: where f turns ---------------------------------------------------
 
 
 def _from_factors(rng: Random) -> Draft:
@@ -599,8 +600,14 @@ def _ln_extremum(rng: Random) -> Draft:
 
 
 _T1 = {
-    "easy": (_from_factors, _from_quadratic, _table_extremum),
-    "medium": (_relative_value, _how_many, _table_count),
+    "medium": (
+        _from_factors,
+        _from_quadratic,
+        _table_extremum,
+        _relative_value,
+        _how_many,
+        _table_count,
+    ),
     "hard": (_unknown_constant, _shifted, _ln_extremum),
 }
 
@@ -682,7 +689,7 @@ def _quadratic_options(a: int, b: int, inside: bool, wanted: int, shape: str) ->
     return [key, wrong_side, flipped, both]
 
 
-def _e_quadratic(rng: Random) -> Draft:
+def _m_factored(rng: Random) -> Draft:
     a, b = _pair(rng)
     c = rng.choice((1, 1, 2, 3, -1, -2, -3))
     wanted = rng.choice((1, -1))
@@ -719,7 +726,7 @@ _POSITIVE = (
 )
 
 
-def _e_linear(rng: Random) -> Draft:
+def _m_linear(rng: Random) -> Draft:
     a = nonzero(rng, -8, 8)
     helper, never = rng.choice(_POSITIVE)
     reversed_ = a > 0 and rng.random() < 0.5
@@ -1068,8 +1075,7 @@ def _m_trig(rng: Random) -> Draft:
 
 
 _T2 = {
-    "easy": (_e_quadratic, _e_linear),
-    "medium": (_m_cubic, _m_power_exp, _m_trig),
+    "medium": (_m_factored, _m_linear, _m_cubic, _m_power_exp, _m_trig),
     "hard": (_h_repeated, _h_product),
 }
 
@@ -1299,22 +1305,22 @@ TEMPLATES = [
     Template(
         "t1",
         1,
-        ("easy", "medium", "hard"),
+        ("medium", "hard"),
         draw_typed,
         solve_typed,
-        est_seconds={"easy": 45, "medium": 75, "hard": 110},
+        est_seconds={"medium": 75, "hard": 110},
         author=AUTHOR,
-        count=12,
+        count={"medium": 20, "hard": 12},
     ),
     Template(
         "t2",
         1,
-        ("easy", "medium", "hard"),
+        ("medium", "hard"),
         draw_intervals,
         solve_intervals,
-        est_seconds={"easy": 40, "medium": 75, "hard": 100},
+        est_seconds={"medium": 75, "hard": 100},
         author=AUTHOR,
-        count=10,
+        count={"medium": 18, "hard": 10},
     ),
 ]
 

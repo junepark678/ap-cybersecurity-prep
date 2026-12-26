@@ -1,11 +1,11 @@
 r"""Variants for Calculus BC, ``bc-u5-concavity``.
 
-``t1`` mixes typed numbers and choices of intervals. Easy: where a cubic has its point of
-inflection; where the graph is concave up or down from a factored f''. Medium: how many points of
-inflection a factored f'' gives; where the concavity changes on a graph of f' given by its corner
-points; on which intervals such a graph makes f concave up or down. Hard: the point of
-inflection of a function of ln x; a constant found from a point of inflection; concavity from a
-formula for f' with a repeated factor.
+``t1`` mixes typed numbers and choices of intervals; every form takes two steps or more, so none
+is easy. Medium: where a cubic has its point of inflection; where the graph is concave up or down
+from a factored f''; how many points of inflection a factored f'' gives; where the concavity
+changes on a graph of f' given by its corner points; on which intervals such a graph makes f
+concave up or down. Hard: the point of inflection of a function of ln x; a constant found from a
+point of inflection; where the concavity changes, from a formula for f' with a repeated factor.
 
 The four interval options of the table form are the sets where the drawn f' rises, falls, is
 positive and is negative, with one turn and one change of sign at corners drawn alike, so the
@@ -75,6 +75,7 @@ CHANGE = (
     r"concave {}?"
 )
 ON = r"Which gives all the intervals on which the graph of \(f\) is concave {}?"
+TURN = r"At what value of \(x\) does the graph of \(f\) change from concave {} to concave {}?"
 AS_POWER = (
     r"The graph of \(f\) has a point of inflection at \(x = e^{k}\). What is the value of \(k\)?"
 )
@@ -105,10 +106,10 @@ def _pair(rng: Random) -> tuple[int, int]:
     return a, b
 
 
-# -- easy -------------------------------------------------------------------
+# -- medium: from a formula ---------------------------------------------------
 
 
-def _e_cubic(rng: Random) -> Draft:
+def _m_cubic(rng: Random) -> Draft:
     a = rng.choice((1, 1, 2, -1, -2))
     p = nonzero(rng, -5, 5)
     b = -3 * a * p
@@ -173,7 +174,7 @@ def _concave_options(a: int, b: int, inside: bool, wanted: int) -> list:
     ]
 
 
-def _e_intervals(rng: Random) -> Draft:
+def _m_factored(rng: Random) -> Draft:
     a, b = _pair(rng)
     c = rng.choice((1, 1, 2, 3, -1, -2, -3))
     wanted = rng.choice((1, -1))
@@ -478,27 +479,56 @@ def _h_constant(rng: Random) -> Draft:
 
 
 def _h_fprime(rng: Random) -> Draft:
+    """Where the concavity changes one way, from a factored f' with a squared factor. The key
+    is mostly the zero of f'' that is not printed."""
     a = nonzero(rng, -7, 7)
     b = nonzero(rng, -7, 7)
     if a == b or (a - b) % 3:
         raise Reject("no whole second zero")
     r = (a + 2 * b) // 3
-    low, high = sorted((a, r))
-    if not r or low == -high:
-        raise Reject("a zero and its negative, or zero")
     c = rng.choice((1, 1, 2, -1, -2))
-    wanted = rng.choice((1, -1))
-    word, sign = _word(wanted)
-    inside = (c > 0) == (wanted < 0)
+    wanted = rng.choice((1, -1))  # 1 asks for the change from concave down to concave up
+    key, other = (max(a, r), min(a, r)) if (c > 0) == (wanted > 0) else (min(a, r), max(a, r))
+    if (key == r) != rng.choice((True, True, True, False)):
+        raise Reject("keeps the printed zero from being the usual key")
+    half, turned = Fraction(a + b, 2), Fraction(2 * a + b, 3)
+    if len({Fraction(v) for v in (key, other, b, half, turned)}) < 5:
+        raise Reject("two answers alike")
+    before, after = _word(-wanted)[0], _word(wanted)[0]
+    square = rf"\(({mathwrite.shift('x', a)})^{{2}}\)"
+    slips = [
+        (
+            other,
+            rf"The graph of \(f\) changes there too, but from concave {after} to concave "
+            rf"{before}.",
+            SIGN,
+        ),
+        (
+            b,
+            r"This is a zero of \(f'\). The concavity changes where \(f''\) changes sign.",
+            GRAPH,
+        ),
+        (
+            half,
+            rf"The derivative of {square} is \(2({mathwrite.shift('x', a)})\). The factor 2 is "
+            r"missing.",
+            None,
+        ),
+        (
+            turned,
+            rf"The 2 belongs to the term that keeps the factor \({mathwrite.shift('x', b)}\).",
+            None,
+        ),
+    ]
     printed = _factored(c, (a, b), (2, 1))
-    rows = _concave_options(low, high, inside, wanted)
     inner = mathwrite.linear(3, -(a + 2 * b))
-    return four(
-        [DERIVATIVE.format(printed), ON.format(word)],
-        rows,
+    return number(
+        [DERIVATIVE.format(printed), TURN.format(before, after)],
+        key,
+        slips,
         work(
-            rf"Differentiate and factor. The zeros of \(f''\) are \({low}\) and \({high}\), and "
-            rf"\(f''\) is {sign} {'between' if inside else 'outside'} them.",
+            rf"Differentiate and factor. The zeros of \(f''\) are \({a}\) and \({r}\), and "
+            rf"\(f''\) goes from {_word(-wanted)[1]} to {_word(wanted)[1]} at \(x = {key}\).",
             rf"f''(x) = {_front(c)}({mathwrite.shift('x', a)})({inner})",
         ),
         identity=f"f' repeated {a} {b} {c > 0} {wanted}",
@@ -506,15 +536,14 @@ def _h_fprime(rng: Random) -> Draft:
 
 
 _T1 = {
-    "easy": (_e_cubic, _e_intervals),
-    "medium": (_m_count, _m_table_inflection, _m_table_intervals),
+    "medium": (_m_cubic, _m_factored, _m_count, _m_table_inflection, _m_table_intervals),
     "hard": (_h_ln, _h_constant, _h_fprime),
 }
 
 
 def draw(rng: Random, level: str) -> Draft:
     # the key of these is a place or a count read from what is printed
-    read = (_m_table_inflection, _m_count)
+    read = (_m_table_inflection, _m_count, _h_fprime)
     forms = [f if f in read else unprinted(f) for f in _T1[level]]
     return drawn(forms, rng, level)
 
@@ -570,6 +599,17 @@ def solve(q: Printed):
     ):
         return _solve_intervals(q, found[1])
     text = plain_text(q.stem[:-1])
+    if found := re.fullmatch(
+        r"At what value of \\\(x\\\) does the graph of \\\(f\\\) change from concave (up|down) "
+        r"to concave (up|down)\?",
+        last,
+    ):
+        if found[1] == found[2]:
+            raise ValueError("no change of concavity")
+        want = 1 if found[2] == "up" else -1
+        match(_FIRST, text)
+        (x,) = [x for x, way in sign_changes(_second_of(text), grid(-30, 30, 600)) if way == want]
+        return settled(x)
     if last == plain_text([paragraph(AT)]):
         ((x, _),) = sign_changes(_second_of(text), grid(-30, 30, 600))
         return mpmath.mpf(round(x * 1000)) / 1000
@@ -615,12 +655,12 @@ TEMPLATES = [
     Template(
         "t1",
         1,
-        ("easy", "medium", "hard"),
+        ("medium", "hard"),
         draw,
         solve,
-        est_seconds={"easy": 45, "medium": 75, "hard": 110},
+        est_seconds={"medium": 75, "hard": 110},
         author=AUTHOR,
-        count=12,
+        count={"medium": 20, "hard": 12},
     ),
 ]
 

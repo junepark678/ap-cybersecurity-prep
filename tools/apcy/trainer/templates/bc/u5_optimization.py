@@ -1,10 +1,12 @@
 r"""Variants for Calculus BC, ``bc-u5-optimization``.
 
 ``t1`` mixes typed numbers and choices of the function to optimize. Easy: a pen against a wall;
-two numbers with a given sum; the area function of one of four pens. Medium: an open box cut from
-a sheet; a rectangle under a parabola; the material of one of four boxes; the revenue of one of
-four price rules. Hard: the cheapest box with two prices of material; the squared distance for one
-of four points and curves.
+two numbers with a given sum; the greatest product under px + qy = s; the least px + qy for a
+given product; the area function of one of four pens. Medium: an open box cut from a sheet; a
+rectangle under one of several curves; the material of one of four boxes; the revenue of one of
+four price rules; the squared distance for one of four points and curves. Hard: the cheapest box
+with two prices of material; a pen or a box whose length is limited, where the best length is an
+end of the allowed interval in half of the draws.
 
 In each choice form two things vary among the options (a wall or none and one divider or two;
 the top or none and which price goes with which face; which axis the point is on and its sign), so
@@ -18,6 +20,7 @@ functions with it at sample points.
 
 from __future__ import annotations
 
+import math
 import re
 from fractions import Fraction
 from random import Random
@@ -26,7 +29,7 @@ import mpmath
 
 from apcy.trainer import mathread, mathwrite
 from apcy.trainer.template import Draft, Printed, Reject, Template, formulas, plain_text
-from apcy.trainer.templates.bc._shared import drawn, match, unprinted, work
+from apcy.trainer.templates.bc._shared import decimal, drawn, match, terminates, unprinted, work
 from apcy.trainer.templates.bc._u5_u8 import asked
 from apcy.trainer.templates.bc._u5_u8_draw import four, number
 from apcy.trainer.templates.bc._u5_u8_read import settled
@@ -36,6 +39,7 @@ AUTHOR = "sonnet-5.6"  # of the templates; a blind solver is another line
 
 VALUE = "critical-not-value"
 CONSTRAINT = "constraint"
+ENDS = "domain-ends"
 
 # -- the scenes ---------------------------------------------------------------
 
@@ -78,11 +82,40 @@ SHEET = (
 )
 BOX_VOLUME = "What is the greatest possible volume of the box, in cubic centimeters?"
 BOX_CUT = r"What value of \(x\) gives the greatest volume?"
+CORNER = (
+    r"A rectangle in the first quadrant has two of its sides on the axes and one corner on the "
+    r"graph of \(y = {}\)."
+)
 UNDER = (
-    r"A rectangle has its lower corners on the \(x\)-axis and its upper corners on the parabola "
+    r"A rectangle has its lower corners on the \(x\)-axis and its upper corners on the graph of "
     r"\(y = {}\)."
 )
 RECT_AREA = "What is the greatest possible area of the rectangle?"
+RECT_ACROSS = r"What length of the side along the \(x\)-axis gives the greatest area?"
+RECT_UP = "What height of the rectangle gives the greatest area?"
+LINEAR = r"Two positive numbers \(x\) and \(y\) satisfy \({}\)."
+TIMES = r"Two positive numbers \(x\) and \(y\) have a product of {}."
+MOST = r"What is the greatest possible value of \(xy\)?"
+MOST_AT = r"What value of \({}\) makes \(xy\) greatest?"
+LEAST = r"What is the least possible value of \({}\)?"
+LEAST_AT = r"What value of \({}\) makes \({}\) least?"
+PARTS = {
+    0: WALL,
+    1: (
+        r"A rectangular pen is built against a long straight wall, with no fence along the wall, "
+        r"and divided into two parts by one more fence that meets the wall. There are {} meters of "
+        r"fence in all."
+    ),
+    2: (
+        r"A rectangular pen is built against a long straight wall, with no fence along the wall, "
+        r"and divided into three parts by two more fences that meet the wall. There are {} meters "
+        r"of fence in all."
+    ),
+}
+PEN_LIMIT = "The side of the pen along the wall may be {} {} meters long."
+PEN_ALONG = "What length of the side along the wall, in meters, gives the greatest area?"
+PEN_ACROSS = "What length of each fence that meets the wall, in meters, gives the greatest area?"
+BOX_LIMIT = "The side of each square must be {} {} cm."
 BOX = (
     r"A box with a square base of side \(x\) centimeters holds {} cubic centimeters. It {}. "
     r"Material for the bottom{} costs {} per square centimeter, and material for the sides "
@@ -231,6 +264,125 @@ def _e_pens(rng: Random) -> Draft:
     )
 
 
+# (p, q) of px + qy with no common factor, so that no pair is another one scaled
+_PAIRS = tuple(
+    (p, q) for p in range(1, 7) for q in range(1, 7) if math.gcd(p, q) == 1 and (p, q) != (1, 1)
+)
+
+
+def _distinct(key, slips: list) -> list:
+    """The slips that are neither the key nor an earlier slip, two at least."""
+    seen, kept = {Fraction(key)}, []
+    for value, *rest in slips:
+        value = Fraction(value)
+        if value not in seen and terminates(value):
+            seen.add(value)
+            kept.append((value, *rest))
+    if len(kept) < 2:
+        raise Reject("under two slips")
+    return kept
+
+
+def _linear(p: int, q: int) -> str:
+    return f"{mathwrite.term(p, 'x')} + {mathwrite.term(q, 'y')}"
+
+
+def _e_most(rng: Random) -> Draft:
+    p, q = rng.choice(_PAIRS)
+    t = rng.randint(1, 8)
+    total, x, y = 2 * p * q * t, q * t, p * t
+    value = x * y
+    if value > 900 or total > 200:
+        raise Reject("too large to work by hand")
+    wanted = rng.choice(("x", "y", "value"))
+    equal = Fraction(total, p + q)
+    if wanted == "value":
+        key, question = value, MOST
+        slips = [
+            (
+                Fraction(total, 2) ** 2,
+                rf"This is the product of \({mathwrite.term(p, 'x')}\) and "
+                rf"\({mathwrite.term(q, 'y')}\). The question asks for \(xy\).",
+                CONSTRAINT,
+            ),
+            (equal**2, r"This takes \(x\) and \(y\) equal.", CONSTRAINT),
+            (x, r"This is the best \(x\), not the product.", VALUE),
+        ]
+    else:
+        key, other = (x, y) if wanted == "x" else (y, x)
+        question = MOST_AT.format(wanted)
+        name = "y" if wanted == "x" else "x"
+        slips = [
+            (other, rf"This is \({name}\), the other number.", VALUE),
+            (equal, r"This takes \(x\) and \(y\) equal.", CONSTRAINT),
+            (
+                Fraction(total, 2),
+                rf"This is half of the total, which is the value of "
+                rf"\({mathwrite.term(p if wanted == 'x' else q, wanted)}\).",
+                CONSTRAINT,
+            ),
+            (value, rf"This is the greatest product, not \({wanted}\).", VALUE),
+        ]
+    other_side = rf"{total} - {mathwrite.term(p, 'x')}"
+    if q != 1:
+        other_side = rf"\frac{{{other_side}}}{{{q}}}"
+    return number(
+        [LINEAR.format(f"{_linear(p, q)} = {total}"), question],
+        key,
+        _distinct(key, slips),
+        work(
+            rf"Write \(y = {other_side}\). The product \(xy\) is then a parabola in \(x\) "
+            r"that opens downward, and its top is where the derivative is 0.",
+            rf"{total} - {2 * p}x = 0 \text{{ gives }} x = {x} \text{{ and }} y = {y}",
+        ),
+        identity=f"most {p} {q} {wanted}",
+    )
+
+
+def _e_least(rng: Random) -> Draft:
+    p, q = rng.choice(_PAIRS)
+    t = rng.randint(1, 8)
+    product, x, y = p * q * t * t, q * t, p * t
+    value = 2 * p * q * t
+    if product > 900:
+        raise Reject("too large to work by hand")
+    wanted = rng.choice(("x", "y", "value"))
+    root = math.isqrt(product)
+    equal = root if root * root == product else None
+    if wanted == "value":
+        key, question = value, LEAST.format(_linear(p, q))
+        slips = [
+            (p * x, "This is one of the two terms. Add the other.", VALUE),
+            (x, r"This is the best \(x\), not the value asked for.", VALUE),
+            (product, r"This is the product \(xy\), which is given.", None),
+        ]
+        if equal:
+            slips.insert(0, ((p + q) * equal, r"This takes \(x\) and \(y\) equal.", CONSTRAINT))
+    else:
+        key, other = (x, y) if wanted == "x" else (y, x)
+        question = LEAST_AT.format(wanted, _linear(p, q))
+        name = "y" if wanted == "x" else "x"
+        slips = [
+            (other, rf"This is \({name}\), the other number.", VALUE),
+            (value, rf"This is the least value of \({_linear(p, q)}\), not \({wanted}\).", VALUE),
+            (p * x, "This is the value of one term.", VALUE),
+        ]
+        if equal:
+            slips.insert(0, (equal, r"This takes \(x\) and \(y\) equal.", CONSTRAINT))
+    return number(
+        [TIMES.format(product), question],
+        key,
+        _distinct(key, slips),
+        work(
+            rf"Write \(y = \frac{{{product}}}{{x}}\) and find where the derivative of "
+            rf"\({mathwrite.term(p, 'x')} + \frac{{{q * product}}}{{x}}\) is 0.",
+            rf"{p} - \frac{{{q * product}}}{{x^{{2}}}} = 0 \text{{ gives }} x = {x} "
+            rf"\text{{ and }} y = {y}",
+        ),
+        identity=f"least {p} {q} {wanted}",
+    )
+
+
 # -- medium -----------------------------------------------------------------
 
 # (width, height, best cut) of sheets whose best cut is a simple number, per unit
@@ -293,27 +445,101 @@ def _m_box(rng: Random) -> Draft:
     )
 
 
-def _m_under(rng: Random) -> Draft:
-    t = rng.randint(1, 6)
-    a = rng.choice((1, 1, 2, 3, 4))
-    c = 3 * a * t * t
-    printed = rf"{c} - {mathwrite.term(a, 'x^{2}')}"
-    key = 4 * a * t**3
-    slips = [
-        (2 * a * t**3, "This is half: the rectangle reaches both sides of the y-axis.", CONSTRAINT),
-        (t, r"This is the best \(x\), not the area.", VALUE),
-        (2 * a * t * t, "This is the height of the best rectangle, not its area.", VALUE),
-        (2 * t, "This is the width of the best rectangle, not its area.", VALUE),
-    ]
+def _curve(rng: Random, name: str) -> tuple:
+    """(as printed, best x, height there, A(x) over x's factor differentiated) of one curve."""
+    if name == "square":
+        t = rng.randint(1, 5)
+        a = 3 * t * t
+        return rf"{a} - x^{{2}}", t, 2 * t * t, rf"{a} - 3x^{{2}}"
+    if name == "fourth":
+        t = rng.randint(1, 3)
+        a = 5 * t**4
+        return rf"{a} - x^{{4}}", t, 4 * t**4, rf"{a} - 5x^{{4}}"
+    if name == "cube":
+        t = rng.randint(1, 3)
+        a = 4 * t**3
+        return rf"{a} - x^{{3}}", t, 3 * t**3, rf"{a} - 4x^{{3}}"
+    if name == "line":
+        b, t = rng.randint(1, 4), rng.randint(2, 8)
+        a = 2 * b * t
+        return rf"{a} - {mathwrite.term(b, 'x')}", t, b * t, rf"{a} - {2 * b}x"
+    if name == "root":
+        m = rng.randint(1, 5)
+        a = 3 * m * m
+        slope = rf"\frac{{{2 * a} - 3x}}{{2\sqrt{{{a} - x}}}}"
+        return rf"\sqrt{{{a} - x}}", 2 * m * m, m, slope
+    if name == "arc":
+        m = rng.randint(2, 9)
+        a = 2 * m * m
+        slope = rf"\frac{{{a} - 2x^{{2}}}}{{\sqrt{{{a} - x^{{2}}}}}}"
+        return rf"\sqrt{{{a} - x^{{2}}}}", m, m, slope
+    k, m = rng.randint(1, 5), rng.randint(1, 6)
+    c = 2 * m * k * k
+    slope = rf"\frac{{{c}({k * k} - x^{{2}})}}{{(x^{{2}} + {k * k})^{{2}}}}"
+    return rf"\frac{{{c}}}{{x^{{2}} + {k * k}}}", k, m, slope
+
+
+# (curve, whether the rectangle reaches both sides of the y-axis); only an even curve can
+_SCENES = tuple(
+    (name, both)
+    for name in ("arc", "cube", "fourth", "line", "over", "root", "square")
+    for both in ((False, True) if name in ("arc", "fourth", "over", "square") else (False,))
+)
+
+
+def _m_rectangle(rng: Random) -> Draft:
+    name, both = rng.choice(_SCENES)
+    printed, x, height, slope = _curve(rng, name)
+    sides = 2 if both else 1
+    width = sides * x
+    area = width * height
+    wanted = rng.choice(("area", "width", "height"))
+    halved = (
+        "This is half: the rectangle reaches both sides of the y-axis."
+        if both
+        else "This is twice the area: the rectangle reaches to one side of the y-axis only."
+    )
+    if wanted == "area":
+        key, question = area, RECT_AREA
+        slips = [
+            (width * height / Fraction(sides) if both else 2 * area, halved, CONSTRAINT),
+            (x, r"This is the best \(x\), not the area.", VALUE),
+            (height, "This is the height of the best rectangle, not its area.", VALUE),
+            (width, "This is a side of the best rectangle, not its area.", VALUE),
+        ]
+    elif wanted == "width":
+        key, question = width, RECT_ACROSS
+        slips = [
+            (
+                x if both else 2 * x,
+                "This is half of the side: it reaches both sides of the y-axis."
+                if both
+                else "This is twice the side: the rectangle starts at the y-axis.",
+                CONSTRAINT,
+            ),
+            (height, "This is the height, not the side along the x-axis.", VALUE),
+            (area, "This is the area, not a length.", VALUE),
+        ]
+    else:
+        key, question = height, RECT_UP
+        slips = [
+            (x, r"This is \(x\) at the best corner, not the height there.", VALUE),
+            (area, "This is the area, not the height.", VALUE),
+            (width, "This is the side along the x-axis, not the height.", VALUE),
+        ]
+    wording = UNDER if both else CORNER
+    lead = "2x" if both else "x"
     return number(
-        [UNDER.format(printed), RECT_AREA],
+        [wording.format(printed), question],
         key,
-        slips,
+        _distinct(key, slips),
         work(
-            rf"With the right corner at \(x\), the area is \(2x\left({printed}\right)\).",
-            rf"A'(x) = {2 * c} - {6 * a}x^{{2}} = 0 \text{{ at }} x = {t}",
+            rf"With the corner on the curve at \(x\), the area is "
+            rf"\(A(x) = {lead}\left({printed}\right)\).",
+            rf"A'(x) = {rf'2\left({slope}\right)' if both else slope} = 0 "
+            rf"\text{{ at }} x = {x}",
         ),
-        identity="under",
+        identity=f"rectangle {name} {both} {wanted}",
     )
 
 
@@ -418,6 +644,53 @@ def _m_revenue(rng: Random) -> Draft:
     )
 
 
+# curve: (as printed, its square as printed)
+_CURVES = {
+    "root": (r"\sqrt{x}", "x"),
+    "square": ("x^{2}", "x^{4}"),
+    "cube": ("x^{3}", "x^{6}"),
+    "over": (r"\frac{1}{x}", r"\frac{1}{x^{2}}"),
+    "exp": ("e^{x}", "e^{2x}"),
+}
+
+
+def _m_point(rng: Random) -> Draft:
+    a = rng.randint(2, 12)
+    name = rng.choice(sorted(_CURVES))
+    curve, squared = _CURVES[name]
+    on_x, sign = rng.choice((True, False)), rng.choice((1, -1))
+
+    def square(across: bool, side: int) -> str:
+        step = "-" if side > 0 else "+"
+        if across:
+            return rf"\((x {step} {a})^{{2}} + {squared}\)"
+        return rf"\(x^{{2}} + \left({curve} {step} {a}\right)^{{2}}\)"
+
+    point = (sign * a, 0) if on_x else (0, sign * a)
+
+    def at(across: bool, side: int) -> str:
+        where = (side * a, 0) if across else (0, side * a)
+        return rf"This is for the point \(({where[0]}, {where[1]})\)."
+
+    rows = [(square(on_x, sign), "The squares of the two differences, added.", None)]
+    rows += [
+        (square(across, side), at(across, side), CONSTRAINT)
+        for across in (True, False)
+        for side in (1, -1)
+        if (across, side) != (on_x, sign)
+    ]
+    return four(
+        [NEAR.format(curve), DISTANCE_OF.format(*point)],
+        rows,
+        work(
+            rf"The point is \(\left(x, {curve}\right)\). Take \({point[0]}\) from its first "
+            rf"coordinate and \({point[1]}\) from its second, and add the squares.",
+            square(on_x, sign)[2:-2],
+        ),
+        identity=f"point {name} {on_x} {sign}",
+    )
+
+
 # -- hard -------------------------------------------------------------------
 
 
@@ -467,62 +740,153 @@ def _h_cheap(rng: Random) -> Draft:
     )
 
 
-# curve: (as printed, its square as printed)
-_CURVES = {
-    "root": (r"\sqrt{x}", "x"),
-    "square": ("x^{2}", "x^{4}"),
-    "cube": ("x^{3}", "x^{6}"),
-    "over": (r"\frac{1}{x}", r"\frac{1}{x^{2}}"),
-    "exp": ("e^{x}", "e^{2x}"),
-}
+def _limit(rng: Random) -> tuple[str, bool, Fraction]:
+    """The kind of limit, whether it shuts out the critical point, and the limit as a share of
+    the best length."""
+    bound, end = rng.choice(("at most", "at least")), rng.random() < 0.5
+    below = (bound == "at most") == end
+    shares = (Fraction(1, 2), Fraction(3, 4)) if below else (Fraction(5, 4), Fraction(3, 2))
+    return bound, end, rng.choice(shares)
 
 
-def _h_point(rng: Random) -> Draft:
-    a = rng.randint(2, 12)
-    name = rng.choice(sorted(_CURVES))
-    curve, squared = _CURVES[name]
-    on_x, sign = rng.choice((True, False)), rng.choice((1, -1))
+def _shut(bound: str) -> str:
+    return "rises" if bound == "at most" else "falls"
 
-    def square(across: bool, side: int) -> str:
-        step = "-" if side > 0 else "+"
-        if across:
-            return rf"\((x {step} {a})^{{2}} + {squared}\)"
-        return rf"\(x^{{2}} + \left({curve} {step} {a}\right)^{{2}}\)"
 
-    point = (sign * a, 0) if on_x else (0, sign * a)
-
-    def at(across: bool, side: int) -> str:
-        where = (side * a, 0) if across else (0, side * a)
-        return rf"This is for the point \(({where[0]}, {where[1]})\)."
-
-    rows = [(square(on_x, sign), "The squares of the two differences, added.", None)]
-    rows += [
-        (square(across, side), at(across, side), CONSTRAINT)
-        for across in (True, False)
-        for side in (1, -1)
-        if (across, side) != (on_x, sign)
-    ]
-    return four(
-        [NEAR.format(curve), DISTANCE_OF.format(*point)],
-        rows,
+def _h_pen(rng: Random) -> Draft:
+    extra, n = rng.choice((0, 1, 2)), rng.randint(1, 8)
+    across = extra + 2  # the fences that meet the wall
+    fence, best = 4 * across * n, 2 * across * n
+    bound, end, share = _limit(rng)
+    limit = share * best
+    if limit.denominator != 1:
+        raise Reject("a limit that is not whole")
+    along = limit if end else Fraction(best)
+    other = (fence - along) / across
+    area = along * other
+    wanted = rng.choice(("along", "across", "area"))
+    wrong = Fraction(best) if end else limit
+    wrong_other = (fence - wrong) / across
+    if end:
+        why_not = (
+            r"This is where \(A'\) is 0, but the side along the wall may not have that length."
+        )
+    else:
+        why_not = (
+            "This is the end of the allowed lengths. The critical point is allowed, and the area "
+            "is greater there."
+        )
+    if wanted == "along":
+        key, question = along, PEN_ALONG
+        slips = [
+            (wrong, why_not, ENDS),
+            (other, "This is the length of a fence that meets the wall.", VALUE),
+            (area, "This is the area, not a length.", VALUE),
+        ]
+    elif wanted == "across":
+        key, question = other, PEN_ACROSS
+        slips = [
+            (wrong_other, why_not, ENDS),
+            (along, "This is the side along the wall.", VALUE),
+            (area, "This is the area, not a length.", VALUE),
+        ]
+    else:
+        key, question = area, WALL_AREA
+        slips = [
+            (wrong * wrong_other, why_not, ENDS),
+            (along, "This is the side along the wall, not the area.", VALUE),
+            (other, "This is a fence that meets the wall, not the area.", VALUE),
+        ]
+    if wanted != "along" and key in (fence, limit):
+        raise Reject("a key that is printed")
+    where = (
+        rf"That length is not allowed. \(A\) {_shut(bound)} on all the allowed lengths, so the "
+        rf"greatest area is at \(s = {limit}\)."
+        if end
+        else "That length is allowed, and \\(A\\) rises before it and falls after it."
+    )
+    return number(
+        [PARTS[extra].format(fence), PEN_LIMIT.format(bound, limit), question],
+        key,
+        _distinct(key, slips),
         work(
-            rf"The point is \(\left(x, {curve}\right)\). Take \({point[0]}\) from its first "
-            rf"coordinate and \({point[1]}\) from its second, and add the squares.",
-            square(on_x, sign)[2:-2],
+            rf"With \(s\) for the side along the wall, the area is "
+            rf"\(A(s) = \frac{{s({fence} - s)}}{{{across}}}\). {where}",
+            rf"A'(s) = \frac{{{fence} - 2s}}{{{across}}} = 0 \text{{ at }} s = {best}",
         ),
-        identity=f"point {name} {on_x} {sign}",
+        identity=f"pen limit {extra} {bound} {share} {wanted}",
+    )
+
+
+def _h_box(rng: Random) -> Draft:
+    width, height, cut = rng.choice(_SHEETS)
+    size = rng.choice([n for n in (1, 2, 3, 4, 5, 6) if n * width <= 48])
+    width, height, cut = width * size, height * size, Fraction(cut) * size
+    bound, end, share = _limit(rng)
+    limit = share * cut
+    if (100 * limit).denominator != 1 or 2 * limit >= min(width, height):
+        raise Reject("a limit that does not fit")
+
+    def volume(x):
+        return x * (width - 2 * x) * (height - 2 * x)
+
+    best = limit if end else cut
+    wrong = cut if end else limit
+    wanted = rng.choice(("cut", "volume"))
+    if end:
+        why_not = r"This is where \(V'\) is 0, but the squares may not have that size."
+    else:
+        why_not = (
+            "This is the end of the allowed sizes. The critical point is allowed, and the volume "
+            "is greater there."
+        )
+    if wanted == "cut":
+        key, question = best, BOX_CUT
+        slips = [
+            (wrong, why_not, ENDS),
+            (volume(best), "This is the volume, not the cut.", VALUE),
+            (Fraction(width + height, 3) - cut, r"This is the other zero of \(V'\).", None),
+        ]
+    else:
+        key, question = volume(best), BOX_VOLUME
+        slips = [
+            (volume(wrong), why_not, ENDS),
+            (best, r"This is the cut \(x\), not the volume.", VALUE),
+            ((width - 2 * best) * (height - 2 * best), "The height of the box is missing.", None),
+        ]
+        if key in (width, height, limit):
+            raise Reject("a key that is printed")
+    zero = decimal(cut)
+    where = (
+        rf"That size is not allowed. \(V\) {_shut(bound)} on all the allowed sizes, so the best "
+        rf"is \(x = {decimal(limit)}\)."
+        if end
+        else "That size is allowed, and \\(V\\) rises before it and falls after it."
+    )
+    return number(
+        [SHEET.format(width, height), BOX_LIMIT.format(bound, decimal(limit)), question],
+        key,
+        _distinct(key, slips),
+        work(
+            rf"The volume is \(V = x({width} - 2x)({height} - 2x)\). The only zero of \(V'\) "
+            rf"that leaves a base is \(x = {zero}\). {where}",
+            rf"V({decimal(best)}) = {decimal(volume(best))}",
+        ),
+        identity=f"box limit {Fraction(width, height)} {bound} {share} {wanted}",
     )
 
 
 _T1 = {
-    "easy": (_e_wall, _e_numbers, _e_pens),
-    "medium": (_m_box, _m_under, _m_material, _m_revenue),
-    "hard": (_h_cheap, _h_point),
+    "easy": (_e_wall, _e_numbers, _e_most, _e_least, _e_pens),
+    "medium": (_m_box, _m_rectangle, _m_material, _m_revenue, _m_point),
+    "hard": (_h_cheap, _h_pen, _h_box),
 }
 
 
 def draw(rng: Random, level: str) -> Draft:
-    return drawn([unprinted(f) for f in _T1[level]], rng, level)
+    # the best length of these may be the limit that is printed; they refuse other printed keys
+    read = (_h_pen, _h_box)
+    return drawn([f if f in read else unprinted(f) for f in _T1[level]], rng, level)
 
 
 # -- solving ------------------------------------------------------------------
@@ -577,12 +941,110 @@ def _scene(template: str, *parts) -> str:
     return pattern
 
 
+def _on(quantity, low, high) -> tuple:
+    """(x, value) where ``quantity`` is greatest on the closed interval."""
+    x, value = _best(quantity, low, high)
+    return max([(x, value), *((end, quantity(end)) for end in (low, high))], key=lambda r: r[1])
+
+
+def _limited(q: Printed, asked) -> Fraction | None:
+    """The questions with a limit on one length, or None."""
+    if len(q.stem) != 3:
+        return None
+    scene, limit = plain_text(q.stem[:1]), plain_text(q.stem[1:2])
+    size = r"(\d+(?:\.\d+)?)"
+    if found := re.fullmatch(_scene(PEN_LIMIT, "(at most|at least)", size), limit):
+        for extra, wording in PARTS.items():
+            fence = re.fullmatch(_scene(wording, _N), scene)
+            if fence:
+                break
+        else:
+            raise ValueError(f"another pen: {scene!r}")
+        fence, across, end = mpmath.mpf(fence[1]), extra + 2, mpmath.mpf(found[2])
+        low, high = (0, end) if found[1] == "at most" else (end, fence)
+        along, area = _on(lambda s: s * (fence - s) / across, low, high)
+        if asked(WALL_AREA):
+            return _rounded(area)
+        if asked(PEN_ACROSS):
+            return _rounded((fence - along) / across)
+        match(_scene(PEN_ALONG), plain_text([q.stem[-1]]))
+        return _rounded(along)
+    found = match(_scene(BOX_LIMIT, "(at most|at least)", size), limit)
+    width, height = (int(v) for v in match(_scene(SHEET, _N, _N), scene).groups())
+    end, half = mpmath.mpf(found[2]), mpmath.mpf(min(width, height)) / 2
+    low, high = (0, min(end, half)) if found[1] == "at most" else (end, half)
+    x, value = _on(lambda x: x * (width - 2 * x) * (height - 2 * x), low, high)
+    if asked(BOX_VOLUME):
+        return _rounded(value)
+    match(_scene(BOX_CUT), plain_text([q.stem[-1]]))
+    return _rounded(x)
+
+
+def _rectangle(stem: str, asked) -> Fraction | None:
+    """The rectangle under a falling curve, on one side of the y-axis or both, or None."""
+    for wording, sides in ((CORNER, 1), (UNDER, 2)):
+        found = re.fullmatch(_scene(wording, _TEX), stem)
+        if found:
+            break
+    else:
+        return None
+    curve = mathread.read_expr(found[1])
+
+    def positive(x) -> bool:
+        try:
+            return curve(x=x) > 0
+        except mathread.ReadError:  # a root past where it is real
+            return False
+
+    # the curve falls, so the corner stays left of where it reaches the axis
+    low, high = mpmath.mpf(0), mpmath.mpf(1)
+    while high < 100 and positive(high):
+        high *= 2
+    for _ in range(60):
+        middle = (low + high) / 2
+        low, high = (middle, high) if positive(middle) else (low, middle)
+    x, area = _best(lambda x: sides * x * curve(x=x), 0, low)
+    if asked(RECT_AREA):
+        return _rounded(area)
+    if asked(RECT_ACROSS):
+        return _rounded(sides * x)
+    if asked(RECT_UP):
+        return _rounded(curve(x=x))
+    raise ValueError("another question about the rectangle")
+
+
+def _pair_of_numbers(stem: str, last: str, asked) -> Fraction | None:
+    """px + qy with xy, one of them fixed, or None."""
+    linear = r"(\d*)x \+ (\d*)y"
+    if found := re.fullmatch(_scene(LINEAR, linear + r" = (\d+)"), stem):
+        p, q, total = int(found[1] or 1), int(found[2] or 1), int(found[3])
+        x, value = _best(lambda x: x * (total - p * x) / q, 0, mpmath.mpf(total) / p)
+        if asked(MOST):
+            return _rounded(value)
+        name = match(_scene(MOST_AT, "([xy])"), last)[1]
+        return _rounded(x if name == "x" else (total - p * x) / q)
+    if found := re.fullmatch(_scene(TIMES, _N), stem):
+        product = int(found[1])
+        terms = r"(\d*)x \+ (\d*)y"
+        if found := re.fullmatch(_scene(LEAST, terms), last):
+            name, p, q = None, int(found[1] or 1), int(found[2] or 1)
+        else:
+            found = match(_scene(LEAST_AT, "([xy])", terms), last)
+            name, p, q = found[1], int(found[2] or 1), int(found[3] or 1)
+        x, value = _best(lambda x: p * x + q * product / x, "0.05", 1000, False)
+        return _rounded(value if name is None else x if name == "x" else product / x)
+    return None
+
+
 def solve(q: Printed):
     stem, last = plain_text(q.stem[:-1]), plain_text([q.stem[-1]])
 
     def asked(wording: str) -> bool:
         return last == plain_text([{"type": "paragraph", "text": wording}])
 
+    for found in (_limited(q, asked), _pair_of_numbers(stem, last, asked), _rectangle(stem, asked)):
+        if found is not None:
+            return found
     if asked(WALL_AREA) or asked(WALL_SIDE):
         return _wall(q, stem, last)
     product = r"(x(?:\^\{\d\})?y(?:\^\{\d\})?)"
@@ -608,10 +1070,6 @@ def solve(q: Printed):
             lambda x: x * (width - 2 * x) * (height - 2 * x), 0, mpmath.mpf(min(width, height)) / 2
         )
         return _rounded(value if asked(BOX_VOLUME) else x)
-    if asked(RECT_AREA):
-        curve = mathread.read_expr(match(_scene(UNDER, _TEX), stem)[1])
-        _, value = _best(lambda x: 2 * x * curve(x=x), 0, 40)
-        return _rounded(value)
     if asked(COST_OF):
         price = "(1 cent|[23] cents)"
         found = match(
@@ -664,7 +1122,7 @@ TEMPLATES = [
         solve,
         est_seconds={"easy": 60, "medium": 90, "hard": 120},
         # scenes that differ only in scale are one question
-        count={"easy": 15, "medium": 24, "hard": 20},
+        count={"easy": 20, "medium": 24, "hard": 20},
         author=AUTHOR,
     ),
 ]

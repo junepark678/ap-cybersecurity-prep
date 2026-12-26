@@ -120,7 +120,7 @@ def _e_circle(rng: Random) -> Draft:
     )
 
 
-def _ellipse(rng: Random, square: bool = False) -> tuple:
+def _ellipse(rng: Random, square: bool = False, span: int = 6) -> tuple:
     """(m, n, t, equation) of x^2 - 2mxy + ny^2 = (n - m^2)t^2, whose tangent is horizontal at
     (mt, t) and (-mt, -t). With ``square``, n = s^2 and t = su, so that the upright tangents are
     at (s^2 u, mu) and its opposite."""
@@ -130,7 +130,7 @@ def _ellipse(rng: Random, square: bool = False) -> tuple:
         u = rng.randint(1, 3)
         n, t = s * s, s * u
     else:
-        n = m * m + rng.randint(1, 6)
+        n = m * m + rng.randint(1, span)
         t = rng.randint(1, 6)
     d = (n - m * m) * t * t
     if d > 400:
@@ -302,7 +302,7 @@ def _m_count(rng: Random) -> Draft:
 
 
 def _h_second(rng: Random) -> Draft:
-    m, n, t, equation = _ellipse(rng)
+    m, n, t, equation = _ellipse(rng, span=16)
     y = rng.choice((1, -1)) * t
     x = m * y
     quadrant = QUADRANTS[(1 if x > 0 else -1, 1 if y > 0 else -1)]
@@ -327,7 +327,8 @@ def _h_second(rng: Random) -> Draft:
             r"derivative is 1, because \(\frac{dy}{dx} = 0\). That leaves "
             rf"\(\frac{{1}}{{{bottom}}} = {mathwrite.number(key)}\).",
         ],
-        identity=f"second {m} {n} {y > 0}",
+        # the mirror image (-m) and the opposite quadrant show the same curve and slope
+        identity=f"second {abs(m)} {n}",
     )
 
 
@@ -365,14 +366,15 @@ def _h_parallel(rng: Random) -> Draft:
             rf"In the equation that means \(y^{{2}} = {y * y}\), and in the {quadrant} quadrant "
             rf"the point is \(({x}, {y})\).",
         ],
-        identity=f"parallel {m} {n} {slope} {y > 0}",
+        # as for the second derivative: mirrored, the slope changes sign with m
+        identity=f"parallel {abs(m)} {n} {slope if m > 0 else -slope}",
     )
 
 
 _T1 = {
     "easy": (_e_circle, _e_level),
     "medium": (_m_all, _m_count),
-    "hard": (_h_second, _h_second, _h_parallel),
+    "hard": (_h_second, _h_parallel),
 }
 
 

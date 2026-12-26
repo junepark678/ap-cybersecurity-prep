@@ -53,7 +53,7 @@ items:
     kind: blind
 - id: bc-u5-evt-critical-s02
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 45
   tags:
     lo: []
@@ -632,3 +632,47 @@ items:
   check:
     kind: machine
     hook: bc.u5_evt_critical:s13
+- id: bc-u5-evt-critical-s14
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/zigzag-function.svg
+    sha256: 184003f5fcc39d77ff5c08d401cf2095dfb6503bcd0514e055c076720ae0f838
+    alt: Graph of f, made of line segments.
+    long_description: The graph of f is drawn through the points (−3, 1), (−1, 4), (1, −1), (2, 1) and (4, 2), with a straight segment between neighboring points.
+    caption: The graph of f on [−3, 4].
+  - type: paragraph
+    text: The graph of a function \(f\) is shown for \(-3 \le x \le 4\).
+  - type: paragraph
+    text: At what value of \(x\) does \(f\) have its absolute maximum on \([-3, 4]\)?
+  answer:
+    kind: numeric
+    accept:
+    - '-1'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      trap: place-for-value
+      feedback: 4 is the greatest value of \(f\). The question asks where it is taken.
+    - value: '1'
+      feedback: This is where the graph is lowest.
+    - value: '-3'
+      trap: ends-forgotten
+      feedback: This is the left end, where \(f(-3) = 1\).
+  explanation:
+  - type: paragraph
+    text: The highest point of the graph is \((-1, 4)\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_evt_critical:s14

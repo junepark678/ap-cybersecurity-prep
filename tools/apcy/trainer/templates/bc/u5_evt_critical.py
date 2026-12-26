@@ -1,9 +1,9 @@
 r"""Variants for Calculus BC, ``bc-u5-evt-critical``.
 
-``t1`` mixes typed numbers and choices. Easy: the greatest or least critical point of a cubic; an
-absolute extreme value of a quadratic on a closed interval. Medium: which numbers are critical
-points of f, given f' and the domain of f; an absolute extreme value of a cubic on a closed
-interval. Hard: a constant found from an extreme value; the difference of the two extreme values.
+``t1`` mixes typed numbers and choices; every form takes two steps or more, so none is easy.
+Medium: the greatest or least critical point of a cubic; an absolute extreme value of a quadratic
+or a cubic on a closed interval; which numbers are critical points of f, given f' and the domain
+of f; a constant found from an extreme value. Hard: the difference of the two extreme values.
 
 The four sets of the critical point form hold the same numbers in every draw: the zero of one
 factor, and with it none, one or both of two special points, one where f' does not exist and one
@@ -163,10 +163,10 @@ def _shape(coefficients: tuple) -> tuple:
     return tuple(c // common for c in coefficients[:3])
 
 
-# -- easy -------------------------------------------------------------------
+# -- medium: one function, two steps ------------------------------------------
 
 
-def _e_critical(rng: Random) -> Draft:
+def _m_critical(rng: Random) -> Draft:
     coefficients, (p, q) = _cubic(rng)
     word = rng.choice(("greatest", "least"))
     key, other = (q, p) if word == "greatest" else (p, q)
@@ -191,7 +191,7 @@ def _e_critical(rng: Random) -> Draft:
     )
 
 
-def _e_quadratic(rng: Random) -> Draft:
+def _m_quadratic(rng: Random) -> Draft:
     a = rng.choice((1, -1, 2, -2))
     h = rng.randint(-4, 4)
     k = rng.randint(-9, 9)
@@ -367,9 +367,8 @@ def _h_range(rng: Random) -> Draft:
 
 
 _T1 = {
-    "easy": (_e_critical, _e_quadratic),
-    "medium": (_m_points, _m_cubic),
-    "hard": (_h_constant, _h_range),
+    "medium": (_m_critical, _m_quadratic, _m_points, _m_cubic, _h_constant),
+    "hard": (_h_range,),
 }
 
 
@@ -479,12 +478,12 @@ TEMPLATES = [
     Template(
         "t1",
         1,
-        ("easy", "medium", "hard"),
+        ("medium", "hard"),
         draw,
         solve,
-        est_seconds={"easy": 50, "medium": 80, "hard": 110},
+        est_seconds={"medium": 80, "hard": 110},
         author=AUTHOR,
-        count=12,
+        count={"medium": 20, "hard": 12},
     ),
 ]
 
@@ -512,6 +511,10 @@ def _s05(q, found) -> int:
     points = drawn_curve(SKILL, q)
     slopes = [(y1 - y0) / (x1 - x0) for (x0, y0), (x1, y1) in zip(points, points[1:])]
     return sum(abs(a - b) > 1e-6 for a, b in zip(slopes, slopes[1:]))
+
+
+def _s14(q, found) -> int:
+    return round(max(drawn_curve(SKILL, q), key=lambda point: point[1])[0])
 
 
 def _heights(q, start: int) -> list:
@@ -601,5 +604,10 @@ CHECKS = {
         r"Let \(f(x) = §\) for \(0 \le x \le 2\pi\).",
         r"What is the absolute maximum value of \(f\) on \([0, 2\pi]\)?",
         check=_s13,
+    ),
+    "s14": asked(
+        _SHOWN_F,
+        r"At what value of \(x\) does \(f\) have its absolute maximum on \([-3, 4]\)?",
+        check=_s14,
     ),
 }

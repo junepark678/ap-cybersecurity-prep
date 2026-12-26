@@ -1,10 +1,11 @@
 r"""Variants for Calculus BC, ``bc-u5-graph-connections``.
 
-Every form gives f' as the corner points of its graph, so the student reads f' for two things at
-once. Easy: which of four values of x has f rising or falling with a graph bending a given way;
-the value of f'' at a point. Medium: all the intervals for one of the four pairs of direction and
-bend; how many points of inflection lie where f increases or decreases. Hard: the same for
-g(x) = f(x) - px, whose derivative is the table moved down by p.
+Every form gives f' as the corner points of its graph. Easy, one fact read from the table: on
+which interval f rises or falls throughout; the value of f'' at a point. Medium, two things read
+at once: which of four values of x has f rising or falling with a graph bending a given way; all
+the intervals for one of the four pairs of direction and bend; how many points of inflection lie
+where f increases or decreases. Hard: the same for g(x) = f(x) - px, whose derivative is the
+table moved down by p.
 
 The four options of an interval question are the sets for the four pairs, and each pair is asked
 equally often, so the options alone do not tell which was asked.
@@ -42,6 +43,7 @@ MOVES = {1: "increasing", -1: "decreasing"}
 BENDS = {1: "up", -1: "down"}
 AT_WHICH = r"At which of these values of \(x\) is \(f\) {} and the graph of \(f\) concave {}?"
 SECOND_AT = r"What is the value of \(f''({})\)?"
+THROUGHOUT = r"On which of these intervals is \(f\) {} throughout?"
 ON = r"Which gives all the intervals on which \({}\) is {} and the graph of \({}\) is concave {}?"
 COUNT = r"How many points of inflection does the graph of \(f\) have at which \(f\) is {}?"
 SHIFTED = r"Let \(g(x) = f(x) {}\)."
@@ -57,6 +59,82 @@ def _values(rng: Random) -> list:
 
 
 # -- easy -------------------------------------------------------------------
+
+
+def _g_rises(rng: Random) -> Draft:
+    values = _values(rng)
+    wanted = rng.choice((1, -1))
+    signed = [(wanted * a, wanted * b) for a, b in zip(values, values[1:])]
+    holds = [min(a, b) >= 0 and max(a, b) > 0 for a, b in signed]
+    if sum(holds) != 1:
+        raise Reject("not one such interval")
+    key = holds.index(True)
+    others = [i for i in range(len(signed)) if i != key]
+    # one wrong interval where f' moves the asked way (read as f), one where f' changes sign
+    if not any(signed[i][1] > signed[i][0] for i in others):
+        raise Reject("nothing for a reading of the slope")
+    if not any(min(signed[i]) < 0 < max(signed[i]) for i in others):
+        raise Reject("nothing for a reading of one end")
+    sign = "positive" if wanted > 0 else "negative"
+    way = "rises" if wanted > 0 else "falls"
+
+    def told(i: int) -> tuple:
+        a, b = values[i], values[i + 1]
+        head = rf"Here \(f'\) goes from \({a}\) to \({b}\)"
+        if i == key:
+            return f"{head}, so it is {sign} between the ends.", None
+        if signed[i][1] > signed[i][0]:
+            return f"{head}. That \\(f'\\) {way} does not make it {sign} throughout.", GRAPH
+        return f"{head}, so it is not {sign} throughout.", None
+
+    order = [key, *others]
+    rows = [(rf"\(({CORNERS[i]}, {CORNERS[i + 1]})\)", *told(i)) for i in order]
+    return four(
+        table_stem(values, THROUGHOUT.format(MOVES[wanted])),
+        rows,
+        [
+            rf"\(f\) is {MOVES[wanted]} where \(f'\) is {sign}. Between \({CORNERS[key]}\) "
+            rf"and \({CORNERS[key + 1]}\) the values of \(f'\) stay {sign}."
+        ],
+        identity=f"rises {values} {wanted}",
+    )
+
+
+def _g_second(rng: Random) -> Draft:
+    values = _values(rng)
+    x = rng.choice(MIDDLES)
+    i = (x - 1) // 2
+    before, after = values[i], values[i + 1]
+    key = Fraction(after - before, 2)
+    if not key:
+        raise Reject("a level segment")
+    slips = [
+        (
+            after - before,
+            r"This is the change in \(f'\). Divide it by the change in \(x\).",
+            None,
+        ),
+        (
+            Fraction(before + after, 2),
+            rf"This is \(f'({x})\), the height of the graph. \(f''({x})\) is its slope.",
+            GRAPH,
+        ),
+        (-key, r"The sign is wrong: take the change from left to right.", None),
+        (Fraction(2, after - before), r"This is run over rise.", None),
+    ]
+    return number(
+        table_stem(values, SECOND_AT.format(x)),
+        key,
+        slips,
+        [
+            rf"\(f''({x})\) is the slope of the segment of \(f'\) over \(x = {x}\): "
+            rf"\(\frac{{{after} - ({before})}}{{2}} = {decimal(key)}\)."
+        ],
+        identity=f"second {before} {after} {x}",
+    )
+
+
+# -- medium -----------------------------------------------------------------
 
 
 @functools.cache
@@ -104,43 +182,6 @@ def _g_point(rng: Random) -> Draft:
     )
 
 
-def _g_second(rng: Random) -> Draft:
-    values = _values(rng)
-    x = rng.choice(MIDDLES)
-    i = (x - 1) // 2
-    before, after = values[i], values[i + 1]
-    key = Fraction(after - before, 2)
-    if not key:
-        raise Reject("a level segment")
-    slips = [
-        (
-            after - before,
-            r"This is the change in \(f'\). Divide it by the change in \(x\).",
-            None,
-        ),
-        (
-            Fraction(before + after, 2),
-            rf"This is \(f'({x})\), the height of the graph. \(f''({x})\) is its slope.",
-            GRAPH,
-        ),
-        (-key, r"The sign is wrong: take the change from left to right.", None),
-        (Fraction(2, after - before), r"This is run over rise.", None),
-    ]
-    return number(
-        table_stem(values, SECOND_AT.format(x)),
-        key,
-        slips,
-        [
-            rf"\(f''({x})\) is the slope of the segment of \(f'\) over \(x = {x}\): "
-            rf"\(\frac{{{after} - ({before})}}{{2}} = {decimal(key)}\)."
-        ],
-        identity=f"second {before} {after} {x}",
-    )
-
-
-# -- medium -----------------------------------------------------------------
-
-
 def _pieces(values: list) -> list:
     """(left, right, sign of f', sign of its slope) of the stretches, joined where neighbors
     agree."""
@@ -171,59 +212,30 @@ def _printed_end(value: Fraction) -> str:
     return decimal(value)
 
 
-def _sets(values: list) -> dict:
-    """The option text of each pair's set; every pair needs one or two intervals."""
+def _sets(values: list, pairs: tuple = PAIRS) -> dict:
+    """The option text of each pair's set; every pair named needs one or two intervals."""
     found = {pair: [] for pair in PAIRS}
     for a, b, moves, bends in _pieces(values):
         found[moves, bends].append((_printed_end(a), _printed_end(b)))
-    if not all(1 <= len(spans) <= 2 for spans in found.values()):
+    if not all(1 <= len(found[pair]) <= 2 for pair in pairs):
         raise Reject("a pair with no interval, or too many")
-    return {pair: union(*spans) for pair, spans in found.items()}
+    return {pair: union(*found[pair]) for pair in pairs}
 
 
-def _interval_draft(
-    rng: Random, stem_values: list, values: list, name: str, shift: int, identity: str
-) -> Draft:
-    """The interval question on the graph of f' (``values``) moved down by ``shift``."""
-    moved = [v - shift for v in values]
-    sets = _sets(moved)
-    asked = rng.choice(PAIRS)
-    slope = rf"\({name}'\)"
-
-    def told(pair) -> str:
-        return (
-            rf"Here {slope} is {'positive' if pair[0] > 0 else 'negative'} and "
-            rf"{'rising' if pair[1] > 0 else 'falling'}: \({name}\) is {MOVES[pair[0]]} and its "
-            rf"graph is concave {BENDS[pair[1]]}."
-        )
-
-    order = [asked, *(pair for pair in PAIRS if pair != asked)]
-    rows = [
-        (
-            sets[pair],
-            told(pair),
-            None if pair == asked else SIGN if pair[0] == asked[0] else GRAPH,
-        )
-        for pair in order
-    ]
-    why = (
-        rf"\({name}\) is {MOVES[asked[0]]} where {slope} is "
-        rf"{'positive' if asked[0] > 0 else 'negative'}, and its graph is concave "
-        rf"{BENDS[asked[1]]} where {slope} {'rises' if asked[1] > 0 else 'falls'}."
+def _told(name: str, pair: tuple) -> str:
+    return (
+        rf"Here \({name}'\) is {'positive' if pair[0] > 0 else 'negative'} and "
+        rf"{'rising' if pair[1] > 0 else 'falling'}: \({name}\) is {MOVES[pair[0]]} and its "
+        rf"graph is concave {BENDS[pair[1]]}."
     )
-    explanation = [why]
-    if shift:
-        explanation.insert(
-            0,
-            rf"\(g'(x) = f'(x) {'-' if shift > 0 else '+'} {abs(shift)}\): "
-            rf"{'lower' if shift > 0 else 'raise'} the values of the table by {abs(shift)}.",
-        )
-    stem = table_stem(stem_values, ON.format(name, MOVES[asked[0]], name, BENDS[asked[1]]))
-    if shift:
-        stem.insert(
-            -1, SHIFTED.format(f"- {_times(shift)}" if shift > 0 else f"+ {_times(-shift)}")
-        )
-    return four(stem, rows, explanation, identity=f"{identity} {stem_values} {asked} {shift}")
+
+
+def _why(name: str, pair: tuple) -> str:
+    return (
+        rf"\({name}\) is {MOVES[pair[0]]} where \({name}'\) is "
+        rf"{'positive' if pair[0] > 0 else 'negative'}, and its graph is concave "
+        rf"{BENDS[pair[1]]} where \({name}'\) {'rises' if pair[1] > 0 else 'falls'}."
+    )
 
 
 def _times(p: int) -> str:
@@ -232,7 +244,23 @@ def _times(p: int) -> str:
 
 def _g_intervals(rng: Random) -> Draft:
     values = _values(rng)
-    return _interval_draft(rng, values, values, "f", 0, "intervals")
+    sets = _sets(values)
+    asked = rng.choice(PAIRS)
+    order = [asked, *(pair for pair in PAIRS if pair != asked)]
+    rows = [
+        (
+            sets[pair],
+            _told("f", pair),
+            None if pair == asked else SIGN if pair[0] == asked[0] else GRAPH,
+        )
+        for pair in order
+    ]
+    return four(
+        table_stem(values, ON.format("f", MOVES[asked[0]], "f", BENDS[asked[1]])),
+        rows,
+        [_why("f", asked)],
+        identity=f"intervals {values} {asked}",
+    )
 
 
 def _g_count(rng: Random) -> Draft:
@@ -291,9 +319,45 @@ def _g_count(rng: Random) -> Draft:
 
 
 def _g_shifted_intervals(rng: Random) -> Draft:
+    """The four sets are the two steps crossed: the table moved or not, and the direction asked
+    or the other one. The bend, which the move leaves alone, is the one asked in all four."""
     values = _values(rng)
     shift = rng.choice((1, -1, 2, -2))
-    return _interval_draft(rng, values, values, "g", shift, "shifted")
+    moved = [v - shift for v in values]
+    asked = rng.choice(PAIRS)
+    other = (-asked[0], asked[1])
+    size = abs(shift)
+    sign = "-" if shift > 0 else "+"
+    step = f"subtract \\({size}\\) from" if shift > 0 else f"add \\({size}\\) to"
+    unmoved = (
+        rf"This reads the table for \(f\). \(g'(x) = f'(x) {sign} {size}\), so {step} each "
+        r"value first."
+    )
+    shifted, own = _sets(moved, (asked, other)), _sets(values, (asked, other))
+    rows = [
+        (shifted[asked], _told("g", asked), None),
+        (shifted[other], r"Here \(g'\) has the other sign, so \(g\) goes the other way.", GRAPH),
+        (own[asked], unmoved, None),
+        (
+            own[other],
+            rf"This is where \(f\) is {MOVES[other[0]]}. Both steps are off: move the "
+            rf"values first, then look for where \(g'\) is "
+            rf"{'positive' if asked[0] > 0 else 'negative'}.",
+            GRAPH,
+        ),
+    ]
+    stem = table_stem(values, ON.format("g", MOVES[asked[0]], "g", BENDS[asked[1]]))
+    stem.insert(-1, SHIFTED.format(f"- {_times(shift)}" if shift > 0 else f"+ {_times(-shift)}"))
+    return four(
+        stem,
+        rows,
+        [
+            rf"\(g'(x) = f'(x) {sign} {size}\): {'lower' if shift > 0 else 'raise'} the values "
+            rf"of the table by {size}.",
+            _why("g", asked),
+        ],
+        identity=f"shifted {values} {asked} {shift}",
+    )
 
 
 def _g_shifted_extremum(rng: Random) -> Draft:
@@ -362,8 +426,8 @@ def _g_shifted_extremum(rng: Random) -> Draft:
 
 
 _T1 = {
-    "easy": (_g_point, _g_second),
-    "medium": (_g_intervals, _g_count),
+    "easy": (_g_rises, _g_second),
+    "medium": (_g_point, _g_intervals, _g_count),
     "hard": (_g_shifted_intervals, _g_shifted_intervals, _g_shifted_extremum),
 }
 
@@ -445,6 +509,16 @@ def solve(q: Printed):
             if _is(first(x), found[1]) and _is(second(x), found[2]):
                 chosen.append(identifier)
         return chosen
+    if found := re.fullmatch(
+        r"On which of these intervals is \\\(f\\\) (increasing|decreasing) throughout\?", last
+    ):
+        first, _ = _read(q)
+        chosen = []
+        for identifier, content in q.options:
+            a, b = match(r"\\\(\((\d), (\d)\)\\\)", plain_text(content)).groups()
+            if all(_is(first(x), found[1]) for x in grid(int(a), int(b), 40)):
+                chosen.append(identifier)
+        return chosen
     if found := re.fullmatch(r"What is the value of \\\(f''\((\d)\)\\\)\?", last):
         _, second = _read(q)
         return mpmath.mpf(second.exact(int(found[1])))
@@ -492,7 +566,7 @@ TEMPLATES = [
         solve,
         est_seconds={"easy": 60, "medium": 90, "hard": 120},
         author=AUTHOR,
-        count={"easy": 10, "medium": 12, "hard": 12},
+        count={"easy": 10, "medium": 15, "hard": 12},
     ),
 ]
 
@@ -530,6 +604,10 @@ def _s10(q, found) -> int:
     return sum(way == -1 for _, way in crossings(drawn_curve(SKILL, q), 1))
 
 
+def _s19(q, found) -> int:
+    return len(crossings(drawn_curve(SKILL, q), -1.5))
+
+
 CHECKS = {
     "s04": asked(
         r"A function \(f\) has the derivative \(f'\) drawn here on the interval \([-3, 6]\).",
@@ -549,5 +627,11 @@ CHECKS = {
         r"At how many values of \(x\) in \((-3, 6)\) is the tangent line to the graph of \(f\) "
         r"parallel to \(y = x\) while the graph of \(f\) is concave down?",
         check=_s10,
+    ),
+    "s19": asked(
+        _SHOWN,
+        r"Let \(h(x) = f(x) + \frac{3x}{2}\). At how many values of \(x\) in \((-3, 6)\) does "
+        r"\(h\) have a relative extremum?",
+        check=_s19,
     ),
 }

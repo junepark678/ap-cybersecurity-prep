@@ -3,7 +3,7 @@ skill: bc-u5-graph-connections
 items:
 - id: bc-u5-graph-connections-s01
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 45
   tags:
     lo: []
@@ -340,7 +340,7 @@ items:
     kind: blind
 - id: bc-u5-graph-connections-s07
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 50
   tags:
     lo: []
@@ -537,7 +537,7 @@ items:
     hook: bc.u5_graph_connections:s10
 - id: bc-u5-graph-connections-s11
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 50
   tags:
     lo: []
@@ -656,7 +656,7 @@ items:
     kind: blind
 - id: bc-u5-graph-connections-s13
   rev: 1
-  difficulty: easy
+  difficulty: medium
   est_seconds: 30
   tags:
     lo: []
@@ -764,3 +764,278 @@ items:
     author: sonnet-5.6
   check:
     kind: blind
+- id: bc-u5-graph-connections-s15
+  rev: 1
+  difficulty: easy
+  est_seconds: 30
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cubic-graph.svg
+    sha256: 24ef02d1e19f1aa6588d93e425a3238630abe210da808247c35926642096fb0e
+    alt: Graph of a smooth function f.
+    long_description: The graph of f rises from (−1, 1/3) to a high point at (0, 1), falls to a low point at (2, 1/3), and rises to (3, 1). It bends downward on the left and upward on the right, with the change at (1, 2/3).
+    caption: The graph of f on [−1, 3].
+  - type: paragraph
+    text: The curve drawn is \(y = f(x)\).
+  - type: paragraph
+    text: Which of these slopes is positive?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(f'(2.5)\)
+      feedback: The graph of \(f\) is rising at \(x = 2.5\).
+    - id: b
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \(f'(0.5)\)
+      feedback: \(f(0.5)\) is positive, but the graph is falling there. \(f'\) is the slope, not the height.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \(f'(1)\)
+      feedback: The graph is falling at \(x = 1\), so \(f'(1) < 0\).
+    - id: d
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \(f'(1.5)\)
+      feedback: The graph bends upward there but is still falling, so \(f'(1.5) < 0\).
+  explanation:
+  - type: paragraph
+    text: \(f'(x) > 0\) where the graph of \(f\) rises. Of these places, that is only \(x = 2.5\).
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-graph-connections-s16
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/cubic-graph.svg
+    sha256: 24ef02d1e19f1aa6588d93e425a3238630abe210da808247c35926642096fb0e
+    alt: Graph of a smooth function f.
+    long_description: The graph of f rises from (−1, 1/3) to a high point at (0, 1), falls to a low point at (2, 1/3), and rises to (3, 1). It bends downward on the left and upward on the right, with the change at (1, 2/3).
+    caption: The graph of f on [−1, 3].
+  - type: paragraph
+    text: The graph of a function \(f\) is shown for \(-1 \le x \le 3\).
+  - type: paragraph
+    text: On which of these intervals is the graph of \(f\) concave up throughout?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \((1, 3)\)
+      feedback: 'Between 1 and 3 the slope keeps growing: the graph bends upward.'
+    - id: b
+      correct: false
+      trap: second-sign
+      content:
+      - type: paragraph
+        text: \((-1, 1)\)
+      feedback: 'The graph bends downward here: its slope keeps falling.'
+    - id: c
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \((0, 2)\)
+      feedback: \(f\) falls on this interval, and the way of bending changes at 1. Falling says nothing about concavity.
+    - id: d
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \((-1, 0)\)
+      feedback: \(f\) rises here, but the graph bends downward.
+  explanation:
+  - type: paragraph
+    text: A graph is concave up where its slope increases. Here that is so from \(x = 1\) on.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-graph-connections-s17
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/derivative-waves.svg
+    sha256: 8b487d621603e24f6e4f6bd434e0b1df3935442bb30c197b8d1fdf6da155c38d
+    alt: Graph of the derivative of f, made of line segments.
+    long_description: The graph of f′ is drawn through the points (−3, −2), (−1, 2), (1, −2), (3, 2) and (6, −1), with a straight segment between neighboring points.
+    caption: The graph of f′, the derivative of f, on [−3, 6].
+  - type: paragraph
+    text: The line segments drawn are \(y = f'(x)\).
+  - type: paragraph
+    text: On which interval does \(f\) rise the whole way?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \((2, 5)\)
+      feedback: \(f'\) is positive between 2 and 5.
+    - id: b
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \((1, 3)\)
+      feedback: \(f'\) increases here, but it is negative up to 2. \(f\) increases where \(f'\) is positive.
+    - id: c
+      correct: false
+      content:
+      - type: paragraph
+        text: \((-1, 1)\)
+      feedback: \(f'\) is negative from 0 to 1.
+    - id: d
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \((-3, -1)\)
+      feedback: \(f'\) increases here, but it is negative up to \(-2\).
+  explanation:
+  - type: paragraph
+    text: \(f\) increases where \(f' > 0\), which is where the drawn graph lies above the \(x\)-axis.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-graph-connections-s18
+  rev: 1
+  difficulty: easy
+  est_seconds: 35
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/derivative-waves.svg
+    sha256: 8b487d621603e24f6e4f6bd434e0b1df3935442bb30c197b8d1fdf6da155c38d
+    alt: Graph of the derivative of f, made of line segments.
+    long_description: The graph of f′ is drawn through the points (−3, −2), (−1, 2), (1, −2), (3, 2) and (6, −1), with a straight segment between neighboring points.
+    caption: The graph of f′, the derivative of f, on [−3, 6].
+  - type: paragraph
+    text: The broken line drawn is \(y = f'(x)\).
+  - type: paragraph
+    text: Where is the tangent line to \(y = f(x)\) level?
+  answer:
+    kind: choice
+    order: shuffle
+    options:
+    - id: a
+      correct: true
+      content:
+      - type: paragraph
+        text: \(x = 2\)
+      feedback: \(f'(2) = 0\), so the tangent line of \(f\) is horizontal.
+    - id: b
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \(x = 1\)
+      feedback: 'The graph shown turns here, but it is \(f''\): \(f''(1) = -2\) is the slope of \(f\).'
+    - id: c
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \(x = 3\)
+      feedback: 'The graph shown turns here, but it is \(f''\): \(f''(3) = 2\) is the slope of \(f\).'
+    - id: d
+      correct: false
+      trap: slope-not-height
+      content:
+      - type: paragraph
+        text: \(x = -1\)
+      feedback: \(f'(-1) = 2\), so the tangent line of \(f\) has slope 2.
+  explanation:
+  - type: paragraph
+    text: The tangent line is horizontal where \(f'(x) = 0\), where the drawn graph crosses the \(x\)-axis.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: blind
+- id: bc-u5-graph-connections-s19
+  rev: 1
+  difficulty: hard
+  est_seconds: 100
+  tags:
+    lo: []
+    code: null
+  passage: null
+  stem:
+  - type: figure
+    src: figures/derivative-waves.svg
+    sha256: 8b487d621603e24f6e4f6bd434e0b1df3935442bb30c197b8d1fdf6da155c38d
+    alt: Graph of the derivative of f, made of line segments.
+    long_description: The graph of f′ is drawn through the points (−3, −2), (−1, 2), (1, −2), (3, 2) and (6, −1), with a straight segment between neighboring points.
+    caption: The graph of f′, the derivative of f, on [−3, 6].
+  - type: paragraph
+    text: The graph of \(f'\), the derivative of a function \(f\), is shown for \(-3 \le x \le 6\).
+  - type: paragraph
+    text: Let \(h(x) = f(x) + \frac{3x}{2}\). At how many values of \(x\) in \((-3, 6)\) does \(h\) have a relative extremum?
+  answer:
+    kind: numeric
+    accept:
+    - '3'
+    tolerance: null
+    entry: plain
+    unit: null
+    near:
+    - value: '4'
+      trap: slope-not-height
+      feedback: This counts the relative extrema of \(f\). \(h'(x) = f'(x) + \frac{3}{2}\).
+    - value: '2'
+      feedback: This counts the relative minima only. Where \(h'\) goes from positive to negative, \(h\) has a maximum.
+    - value: '1'
+      feedback: This counts the relative maxima only. \(h\) has two relative minima too.
+    - value: '0'
+      feedback: \(h'\) is zero where \(f'(x) = -\frac{3}{2}\), and the drawn graph reaches that value.
+  explanation:
+  - type: paragraph
+    text: \(h'(x) = f'(x) + \frac{3}{2}\) changes sign where the drawn graph crosses \(y = -\frac{3}{2}\). It does so three times.
+  origin:
+    kind: authored
+    author: sonnet-5.6
+  check:
+    kind: machine
+    hook: bc.u5_graph_connections:s19
