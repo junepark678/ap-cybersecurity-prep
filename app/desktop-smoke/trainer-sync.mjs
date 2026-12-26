@@ -7,6 +7,8 @@
 //   node desktop-smoke/trainer-sync.mjs --apk <dev APK> [--release-apk <signed APK>] --appdir <extracted dev AppImage>
 //     --kit <smoke kit>
 //     --syncthing-apk <file> --scratch <dir, deleted> --out <dir, kept> [--image <name>] [STEP...]
+//     [--release-appdir <extracted release AppImage>]
+//     [--previous-apk <APK> --previous-appdir <extracted AppImage> --previous-kit <smoke kit>]
 
 import assert from 'node:assert/strict';
 import { execFile, execFileSync, spawn } from 'node:child_process';
@@ -25,13 +27,15 @@ import { openDevice, PACKAGE, sleep } from '../e2e-android/device.mjs';
 import { connect } from '../scripts/android/folder-cases.mjs';
 import { freePort } from './driver.mjs';
 import { processesWithToken } from './procfs.mjs';
-import { appFoldersIn, assertIsolated, createProfile, DEV_IDENTIFIER, realDataRoot } from './profile.mjs';
+import { appFoldersIn, assertIsolated, createProfile, DEV_IDENTIFIER, isInside, realDataRoot, RELEASE_IDENTIFIER } from './profile.mjs';
+import { inPage } from './trainer-controls.mjs';
+import { releaseSteps } from './trainer-release.mjs';
 import { WebDriverClient } from './webdriver.mjs';
 
 const run = promisify(execFile);
 const { values: options, positionals: wanted } = parseArgs({
   allowPositionals: true,
-  options: Object.fromEntries(['apk', 'release-apk', 'appdir', 'kit', 'syncthing-apk', 'scratch', 'out', 'image'].map(name => [name, { type: 'string' }])),
+  options: Object.fromEntries(['apk', 'release-apk', 'appdir', 'kit', 'release-appdir', 'previous-apk', 'previous-appdir', 'previous-kit', 'syncthing-apk', 'scratch', 'out', 'image'].map(name => [name, { type: 'string' }])),
 });
 const serial = process.env.ANDROID_SERIAL;
 for (const name of ['apk', 'appdir', 'kit', 'syncthing-apk', 'scratch', 'out']) assert.ok(options[name], `--${name} is needed`);
@@ -92,69 +96,17 @@ function counts({ lines, records, answers }) {
 const skillsOf = (log, index) => [...engine.foldLearner(log.records, index).skills.values()]
   .map(({ skill, n, strength, step, dueAt }) => ({ skill, n, strength, step, dueAt }));
 
-// ---- The page, the same on both sides -------------------------------------------------------------------------------
-
-const PAGE = `
-const wait = ms => new Promise(done => setTimeout(done, ms));
-const label = node => (node.getAttribute('aria-label') || node.textContent).trim();
-// The exam app's Home stays in the page behind the Trainer, out of sight.
-const find = (words, among = 'button') => [...document.querySelectorAll(among)].find(node => node.getClientRects().length && words.test(label(node)) && node.getAttribute('aria-disabled') !== 'true');
-const heading = () => (document.querySelector('.TrainerPage__title') ?? document.querySelector('h1'))?.textContent ?? '';
-const explained = () => [...document.querySelectorAll('h2')].some(node => node.textContent === 'Explanation');
-const until = async (test, what, within = 20000) => {
-  for (const end = Date.now() + within; ;) {
-    const value = test();
-    if (value) return value;
-    if (Date.now() > end) throw new Error('the page: waiting for ' + what + ' at "' + heading() + '": ' + document.body.innerText.slice(0, 300));
-    await wait(25);
-  }
-};
-const press = async (words, among) => (await until(() => find(words, among), String(words))).click();
-/** From anywhere to a question that waits for its answer. */
-const atQuestion = async () => {
-  for (const end = Date.now() + 40000; Date.now() < end; await wait(100)) {
-    if (/^Question \\d/.test(heading())) {
-      if (!explained()) {
-        await until(() => document.querySelector('.TrainerEntry__field, [data-option]'), 'the question');
-        // The screen takes a tap this soon after a new question for a slip.
-        await wait(400);
-        return;
-      }
-      await wait(400);
-      find(/^(Next|Finish)$/)?.click();
-      continue;
-    }
-    // The phone has Next up on. What is checked here goes by numbered questions.
-    document.querySelector('.NextSwitch input:checked')?.click();
-    const way = find(/^Open the Trainer$/) || find(/^Done$/) || find(/^Continue, /) || find(/^Start \\d+ minutes/) || find(/^Start$/);
-    way?.click();
-    if (way) await wait(300);
-  }
-  throw new Error('the page: no question at "' + heading() + '": ' + document.body.innerText.slice(0, 400) + ' | ' + [...document.querySelectorAll('button')].map(label).join(' ; '));
-};
-/** Chooses or types an answer and leaves it unchecked. */
-const enter = async turn => {
-  await atQuestion();
-  const options = [...document.querySelectorAll('[data-option]')];
-  if (options.length) options[turn % options.length].click();
-  else {
-    const field = document.querySelector('.TrainerEntry__field');
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(field, String(turn % 9 + 1));
-    field.dispatchEvent(new Event('input', { bubbles: true }));
-  }
-  await wait(30);
-  return options.length ? document.querySelector('.TrainerChoice--selected')?.dataset.option : document.querySelector('.TrainerEntry__field').value;
-};
-`;
-const inPage = (body, args) => `(async () => { ${PAGE}\n return await (${body})(...${JSON.stringify(args)}); })()`;
+// ---- The page, the same on both sides: its controls are in trainer-controls.mjs ------------------------------------
 
 /** What a device can be told and asked through its page. */
 class Page {
   go(name) {
     return this.page(async name => {
-      find(/^Open the Trainer$/)?.click();
+      find(NAMES.openTrainer)?.click();
       await wait(200);
-      if (/^Question \d/.test(heading())) await press(/^Leave$/);
+      // A set has no tabs and is left first. A question of Next up has them, and no Leave.
+      find(NAMES.leave)?.click();
+      await wait(200);
       if (name === 'sync') {
         if (heading() === 'Sync' || heading() === 'Use this folder?') return;
         await press(/^Settings$/);
@@ -479,14 +431,31 @@ class Fork extends Syncthing {
 const containers = new Set();
 const zone = sh('getprop persist.sys.timezone').trim();
 
-/** The development AppImage in its own container, profile, X server and session bus; `node` is its Syncthing. */
+/** Puts the page's clock `ms` from the computer's. The computer's own stays as it is, and so does the app's code. */
+const SHIFT_CLOCK = `(ms => {
+  if (window.__shifted) { window.__shifted.ms = ms; return true; }
+  const Real = Date, now = Real.now.bind(Real), at = window.__shifted = { ms };
+  window.Date = class extends Real {
+    constructor(...args) { if (args.length) super(...args); else super(now() + at.ms); }
+    static now() { return now() + at.ms; }
+  };
+  return true;
+})`;
+
+/**
+ * An AppImage in its own container, profile, X server and session bus; `node` is its Syncthing. `isolated`: the container
+ * has no network but its own loopback, and WebDriver is spoken to from inside it. `shift`: how far the page's clock is
+ * from the computer's, or null. `release`: the release build, in a throwaway home under its own identifier.
+ */
 class Desktop extends Page {
-  constructor(node, from = null) {
+  constructor(node, from = null, { appdir = options.appdir, kit = options.kit, isolated = false, shift = null, release = false } = {}) {
     super();
-    this.node = node;
+    Object.assign(this, { node, appdir: resolve(appdir), kit: resolve(kit), isolated, shift, release });
     this.name = `desktop ${node.name}`;
-    this.profile = createProfile({ identifier: DEV_IDENTIFIER, token: randomUUID(), base: scratch });
-    assertIsolated(this.profile);
+    this.profile = createProfile({ identifier: release ? RELEASE_IDENTIFIER : DEV_IDENTIFIER, token: randomUUID(), base: scratch, requireDev: !release });
+    // The container sees this profile and no other; the release identifier is at home only there.
+    if (release) assert.ok(isInside(scratch, this.profile.root) && isInside(this.profile.root, this.profile.data), 'a throwaway profile');
+    else assertIsolated(this.profile);
     // A copy of a profile sits where the original sat, inside its own container.
     this.seen = from ? from.seen : this.profile.root;
     this.env = from ? { ...from.env, APCY_SMOKE_TOKEN: this.profile.token } : this.profile.env;
@@ -504,18 +473,43 @@ class Desktop extends Page {
     const script = `Xvfb ${this.display} -screen 0 1440x900x24 -nolisten tcp -nolisten local >/dev/null 2>&1 &
       for i in $(seq 200); do [ -S /tmp/.X11-unix/X${this.display.slice(1)} ] && break; sleep 0.1; done
       export DISPLAY=${this.display}; exec dbus-run-session -- /kit/webdriver --port=${this.port} --host=127.0.0.1`;
-    await run('podman', ['run', '-d', '--rm', '--pull=never', '--name', this.container, '--network=host', '--userns=keep-id',
+    await run('podman', ['run', '-d', '--rm', '--pull=never', '--name', this.container, ...(this.isolated ? ['--network=none', '--cap-add=SYS_PTRACE'] : ['--network=host']), '--userns=keep-id',
       // The app takes the host's name as the device's, and this computer's own is not for a report.
       '--hostname', 'computer',
       '--security-opt', 'label=disable', '-v', `${this.profile.root}:${this.seen}`, '-v', `${this.node.dir}:/sync-root`,
-      '-v', `${resolve(options.appdir)}:/app:ro`, '-v', `${resolve(options.kit)}:/kit:ro`, ...env, image, 'bash', '-c', script]);
+      '-v', `${this.appdir}:/app:ro`, '-v', `${this.kit}:/kit:ro`, ...env, image, 'bash', '-c', script]);
     containers.add(this.container);
-    this.client = new WebDriverClient(`http://127.0.0.1:${this.port}`);
+    this.client = new WebDriverClient(`http://127.0.0.1:${this.port}`, this.isolated ? { fetch: this.fetchInside } : {});
     await this.client.waitReady(30_000);
     await this.client.newSession({ 'webkitgtk:browserOptions': { binary: '/app/AppRun', args: [] } }, { timeoutMs: 120_000 });
     await this.client.setTimeouts({ script: 180_000, pageLoad: 60_000, implicit: 0 });
-    await until(() => this.client.execute('return document.readyState === "complete" && !!document.querySelector("h1")'), 'the app', 60_000);
+    await this.ready();
+    if (this.shift === null) return;
+    // The Trainer keeps the clock it finds when it opens, so it must not be open yet.
+    if (await this.client.execute('return !!document.querySelector(".TrainerPage")')) {
+      await this.page(async () => { await press(NAMES.home); await wait(500); });
+      await this.client.refresh();
+      await this.ready();
+    }
+    await this.moveDay();
   }
+  ready() {
+    return until(() => this.client.execute('return document.readyState === "complete" && !!document.querySelector("h1")'), 'the app', 60_000);
+  }
+  moveDay() {
+    return this.client.execute(`return ${SHIFT_CLOCK}(arguments[0])`, [this.shift]);
+  }
+  /** `fetch` for a driver that only the container's own loopback reaches. */
+  fetchInside = (url, { method, headers, body, signal }) => new Promise((done, failed) => {
+    const child = execFile('podman', ['exec', '-i', this.container, 'curl', '-sS', '--noproxy', '*', '-X', method, '-w', '\n%{http_code}',
+      ...Object.entries(headers ?? {}).flatMap(([name, value]) => ['-H', `${name}: ${value}`]), ...(body === undefined ? [] : ['--data-binary', '@-']), url],
+    { maxBuffer: 1 << 28, signal }, (error, stdout) => {
+      if (error) return failed(error);
+      const cut = stdout.lastIndexOf('\n');
+      done({ status: Number(stdout.slice(cut + 1)), text: async () => stdout.slice(0, cut) });
+    });
+    child.stdin.end(body ?? '');
+  });
   async stop() {
     if (!this.container) return;
     await this.client?.deleteSession().catch(() => {});
@@ -581,7 +575,7 @@ let nodeA, desktop;
 const extras = [];
 
 /** New installations on both sides, an empty folder shared by the two Syncthing, and the folder chosen in both apps. */
-async function fresh({ choose = true } = {}) {
+async function fresh({ choose = true, desktop: setup = {} } = {}) {
   for (const one of [desktop, ...extras.splice(0)]) {
     await one?.stop();
     if (one?.node !== nodeA) await one?.node.kill();
@@ -603,12 +597,17 @@ async function fresh({ choose = true } = {}) {
   await fork.share('/storage/emulated/0/Documents/apcy-sync', [nodeA.id]);
   await nodeA.resume();
   await connected();
-  desktop = new Desktop(nodeA);
+  desktop = new Desktop(nodeA, null, setup);
   await desktop.start();
   await phone.launch();
   if (!choose) return;
   await phone.choose();
   await desktop.choose();
+  // The steps drive timed sets. Where a build opens with Next up on, it is switched off first; two-weeks moves it itself.
+  for (const side of [phone, desktop]) {
+    await side.go('Start');
+    await side.page(async () => { await wait(300); const moved = nextUpSwitch(); if (moved?.checked) { moved.click(); await wait(800); } });
+  }
 }
 
 const connected = () => until(async () => (await nodeA.api('GET', '/rest/system/connections')).connections[fork.id]?.connected, 'the two Syncthing to connect', 90_000, 500);
@@ -693,7 +692,7 @@ async function killAround(side, delay, turn) {
   if (!saved) assert.equal(side.draft().given, entry, 'the entry of the unchecked question is kept');
   await side.relaunch();
   await side.go('Start');
-  await side.page(async () => { await press(/^Continue, /); await until(() => /^Question \d/.test(heading()), 'the set to go on'); });
+  await side.page(async () => { await press(NAMES.resume); await until(() => asking() || explained(), 'the set to go on'); });
   assert.deepEqual(ownAnswers(side), after, `${side.name}, ${delay}: the same answers after the next start`);
   return saved;
 }
@@ -1203,9 +1202,18 @@ const steps = {
   },
 };
 
+Object.assign(steps, releaseSteps({
+  options, sdk, image, zone, phone, fork, device, adb, sh, note, until, sleep, fresh, converge, compare, noneLostOrDoubled, ownAnswers, counts, run, spawn, Desktop,
+  get desktop() { return desktop; },
+  set desktop(one) { desktop = one; },
+  get nodeA() { return nodeA; },
+  current: () => current,
+}));
+
 // ---- Run and clean up -----------------------------------------------------------------------------------------------
 
-const names = wanted.length ? wanted : Object.keys(steps);
+// Without the builds they need, the release steps are left out of a run of all steps, and fail when asked for.
+const names = wanted.length ? wanted : Object.keys(steps).filter(name => (name !== 'update' || options['previous-apk']) && (name !== 'no-network' || options['release-appdir']));
 for (const name of names) assert.ok(steps[name], `no step ${name}: ${Object.keys(steps).join(' ')}`);
 
 const realBefore = appFoldersIn(realDataRoot());

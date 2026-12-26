@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# Proves that Trainer progress syncs between a phone and a desktop through Syncthing (#540).
+# Proves that Trainer progress syncs between a phone and a desktop through Syncthing (#540), and runs the release
+# acceptance's steps on the same two apps (#559).
 # Usage: ANDROID_SERIAL=emulator-5554 tools/trainer-sync-proof.sh BUILDS SYNCTHING_APK [STEP...]
 #   BUILDS         a folder with app-x86_64-dev.apk and Practice_Exam-dev-x86_64.AppImage, and, to time the folder
-#                  as shipped, one signed trainer-*-x86_64.apk
+#                  as shipped, one signed trainer-*-x86_64.apk. The steps update and no-network also need
+#                  Practice_Exam-release-x86_64.AppImage, and update the previous release in BUILDS/previous:
+#                  a signed trainer-*-x86_64.apk, its Practice_Exam-release-x86_64.AppImage and, where its
+#                  WebKit is another one, the smoke kit of its build as previous/kit
 #   SYNCTHING_APK  Syncthing-Fork 2.2.0.2 for x86_64, from its GitHub release (docs/verification/trainer-sync.md)
 #   STEP           offline concurrent kill-apps kill-syncthing reboot folder-deleted reinstall copy clock revoke
-#                  conflict saf-time; all of them without one
+#                  conflict saf-time two-weeks update no-network; all of them without one
 # APCY_SYNC_WORK is where a run keeps its logs and screenshots. The app and Syncthing-Fork on the emulator are removed.
 set -euo pipefail
 
@@ -40,21 +44,43 @@ RUN=$(mktemp -d "$(realpath "$WORK")/run.XXXXXXXX")
 trap 'rm -rf "$RUN/scratch"' EXIT
 mkdir -p "$RUN/scratch/appimage" "$RUN/out"
 # The AppImage unpacks itself where it has no network and sees nothing else.
-podman run --rm --pull=never --network=none -v "$BUILDS/Practice_Exam-dev-x86_64.AppImage:/in.AppImage:ro" \
-  -v "$RUN/scratch/appimage:/work" -w /work "$IMAGE" /in.AppImage --appimage-extract >/dev/null
-RELEASE=("$BUILDS"/trainer-*-x86_64.apk)
-if [ -e "${RELEASE[0]}" ]; then
-  [ ${#RELEASE[@]} -eq 1 ] || die "more than one release APK in $BUILDS"
-else
-  RELEASE=()
+unpack() {
+  mkdir -p "$2"
+  podman run --rm --pull=never --network=none -v "$1:/in.AppImage:ro" -v "$2:/work" -w /work "$IMAGE" /in.AppImage --appimage-extract >/dev/null
+}
+unpack "$BUILDS/Practice_Exam-dev-x86_64.AppImage" "$RUN/scratch/appimage"
+one_apk() {
+  local found=("$1"/trainer-*-x86_64.apk)
+  [ -e "${found[0]}" ] || return 0
+  [ ${#found[@]} -eq 1 ] || die "more than one release APK in $1"
+  echo "${found[0]}"
+}
+FILES=(app-x86_64-dev.apk Practice_Exam-dev-x86_64.AppImage)
+MORE=()
+RELEASE=$(one_apk "$BUILDS")
+[ -z "$RELEASE" ] || { FILES+=("${RELEASE#"$BUILDS/"}"); MORE+=(--release-apk "$RELEASE"); }
+if [ -e "$BUILDS/Practice_Exam-release-x86_64.AppImage" ]; then
+  unpack "$BUILDS/Practice_Exam-release-x86_64.AppImage" "$RUN/scratch/release"
+  FILES+=(Practice_Exam-release-x86_64.AppImage)
+  MORE+=(--release-appdir "$RUN/scratch/release/squashfs-root")
 fi
-( cd "$BUILDS" && sha256sum app-x86_64-dev.apk Practice_Exam-dev-x86_64.AppImage "${RELEASE[@]##*/}" ) | tee "$RUN/out/builds.sha256"
+OLD=$BUILDS/previous
+if [ -e "$OLD/Practice_Exam-release-x86_64.AppImage" ]; then
+  OLD_APK=$(one_apk "$OLD")
+  [ -n "$OLD_APK" ] || die "no signed APK in $OLD"
+  unpack "$OLD/Practice_Exam-release-x86_64.AppImage" "$RUN/scratch/previous"
+  OLD_KIT=$KIT
+  [ ! -d "$OLD/kit" ] || OLD_KIT=$OLD/kit
+  FILES+=(previous/Practice_Exam-release-x86_64.AppImage "${OLD_APK#"$BUILDS/"}")
+  MORE+=(--previous-appdir "$RUN/scratch/previous/squashfs-root" --previous-apk "$OLD_APK" --previous-kit "$OLD_KIT")
+fi
+( cd "$BUILDS" && sha256sum "${FILES[@]}" ) | tee "$RUN/out/builds.sha256"
 echo "logs and screenshots: $RUN/out"
 
 exec 8>"$LOCK"
 flock 8
 node "$ROOT/app/desktop-smoke/trainer-sync.mjs" --apk "$BUILDS/app-x86_64-dev.apk" --appdir "$RUN/scratch/appimage/squashfs-root" \
-  ${RELEASE[0]:+--release-apk "${RELEASE[0]}"} --kit "$KIT" --image "$IMAGE" --syncthing-apk "$SYNCTHING_APK" --scratch "$RUN/scratch" --out "$RUN/out" "$@" 8>&- &
+  "${MORE[@]}" --kit "$KIT" --image "$IMAGE" --syncthing-apk "$SYNCTHING_APK" --scratch "$RUN/scratch" --out "$RUN/out" "$@" 8>&- &
 NODE=$!
 # A signal to this script is passed on, and the lock and the scratch directory stay until the run has cleaned up.
 trap 'kill -TERM "$NODE" 2>/dev/null || true' HUP INT TERM
